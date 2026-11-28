@@ -5,6 +5,7 @@ using CubeHaul.Presentation;
 using CubeHaul.Presentation.Fx;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Roads;
+using CubeHaul.Presentation.Scenery;
 using CubeHaul.Presentation.Session;
 using CubeHaul.UI.Hud;
 using CubeHaul.Presentation.Trucks;
@@ -50,6 +51,7 @@ namespace CubeHaul.UI
             public ParticleFx Fx;
             public VisualQualityApplier Quality;
             public Light Sun;
+            public TableView Table;
             public Canvas Canvas;
             public CanvasScaler Scaler;
             public SafeAreaFitter SafeArea;
@@ -89,6 +91,14 @@ namespace CubeHaul.UI
 
             var world = new GameObject("World");
             world.transform.SetParent(c.Root.transform, false);
+            // The wooden table under everything (cube-hunt's planked background).
+            var tableGo = new GameObject("Table");
+            tableGo.transform.SetParent(world.transform, false);
+            tableGo.SetActive(false);
+            c.Table = tableGo.AddComponent<TableView>();
+            c.Table.BaseMaterial = cubeMaterial;
+            tableGo.SetActive(true);
+
             var previewGo = new GameObject("Layout Preview");
             previewGo.transform.SetParent(world.transform, false);
             previewGo.SetActive(false);

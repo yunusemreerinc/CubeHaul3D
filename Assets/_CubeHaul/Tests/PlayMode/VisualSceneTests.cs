@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
-    /// Task 18 acceptance (docs/VISUALS.md): the game scene is clearly 3D (a tilted orthographic camera, bevelled cubes,
+    /// Task 18 acceptance (docs/VISUALS.md): the game scene is clearly 3D (a tilted orthographic camera, rounded glossy cubes,
     /// a road with lines, walls and a ramp portal, a warm sun and ambient light), and on the Low quality level it stays
     /// readable and keeps its effects: the cube lifting into the bed and settling, dust, landing puffs, blob shadows
     /// under the trucks in place of shadow maps, the win confetti.
@@ -73,11 +73,28 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.Camera.transform.eulerAngles.x, Is.EqualTo(55f).Within(0.01f));
             Assert.That(scene.Camera.transform.eulerAngles.y, Is.EqualTo(0f).Within(0.01f));
 
-            // Bevelled cubes; the light is warm, from above, with a three-colour ambient.
-            Assert.That(scene.Grid.CubeMeshShared.vertexCount, Is.EqualTo(96), "bevelled cubes");
+            // Rounded, glossy cubes; the light is warm, from above, with a three-colour ambient.
+            Assert.That(scene.Grid.CubeMeshShared.vertexCount, Is.EqualTo(216), "rounded cubes");
+            Material cubeMaterial = scene.Grid.MaterialOf(0);
+            Assert.That(cubeMaterial.GetFloat("_Smoothness"), Is.GreaterThan(0.5f), "glossy");
             Assert.That(scene.Sun.intensity, Is.GreaterThan(1f));
             Assert.That(scene.Sun.transform.forward.y, Is.LessThan(-0.5f), "the sun shines down");
             Assert.That(RenderSettings.ambientMode, Is.EqualTo(AmbientMode.Trilight));
+
+            // The wooden table fills the whole view round the board: every screen corner looks down onto it.
+            Renderer table = scene.Table.Renderer;
+            Assert.That(table, Is.Not.Null);
+            Assert.That(scene.Table.Texture.width, Is.EqualTo(256));
+            foreach (Vector2 corner in new[] { Vector2.zero, Vector2.right, Vector2.up, Vector2.one })
+            {
+                Ray ray = scene.Camera.ViewportPointToRay(new Vector3(corner.x, corner.y, 0));
+                float y = table.bounds.max.y;
+                float t = (y - ray.origin.y) / ray.direction.y;
+                Vector3 hit = ray.origin + ray.direction * t;
+                Assert.That(hit.x > table.bounds.min.x && hit.x < table.bounds.max.x && hit.z > table.bounds.min.z && hit.z < table.bounds.max.z, Is.True,
+                    $"the view's corner {corner} lands on the table at {hit} ({table.bounds})");
+            }
+            Assert.That(table.bounds.max.y, Is.LessThan(0f), "under the board");
 
             // The road: asphalt, curbs, edge lines, a dashed center line, the driveway's lanes, walls, the ramp portal.
             foreach (string part in new[] { "Asphalt", "Curb", "EdgeLine", "CenterDash", "LaneDash", "Portal", "Tunnel", "Lamp" })
@@ -187,7 +204,7 @@ namespace CubeHaul.Tests.PlayMode
             for (int f = 0; f < 3000 && watched == null; f++) driver.Frame(Dt);
             Assert.That(watched, Is.Not.Null);
             TruckVisual truck = scene.Trucks.VisualOf(watched);
-            Assert.That(truck.Cargo.GetComponent<MeshFilter>().sharedMesh, Is.SameAs(scene.Grid.CubeMeshShared), "the same bevelled cube");
+            Assert.That(truck.Cargo.GetComponent<MeshFilter>().sharedMesh, Is.SameAs(scene.Grid.CubeMeshShared), "the same rounded cube");
             Assert.That(truck.Cargo.sharedMaterial, Is.SameAs(scene.Grid.MaterialOf(watched.Color)), "in the same material");
             Vector3 rest = truck.Cargo.transform.localScale;
             // Until it lands the bed's cube is hidden; when it lands it is a little squashed, then springs back.

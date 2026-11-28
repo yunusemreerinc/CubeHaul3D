@@ -180,7 +180,7 @@ namespace CubeHaul.Presentation.Trucks
             TruckVisual visual = Pool.Get();
             (Material paint, Material trim, Material accent) = MaterialsFor(color);
             visual.SetPaint(paint, trim, accent);
-            // The cube in the bed is one of the board's cubes: same bevelled mesh, same material.
+            // The cube in the bed is one of the board's cubes: same rounded mesh, same material.
             if (grid != null) visual.SetCargoLook(grid.CubeMeshShared, grid.MaterialOf(motion.Color));
             visual.SetCargo(false);
             visual.SetCargoSettle(1);

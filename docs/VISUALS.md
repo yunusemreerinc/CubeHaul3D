@@ -3,7 +3,7 @@
 Görünümü mobile uygun, stilize bir 3D'ye taşıyan değişiklikler:
 
 - Biraz daha yatık ortografik kamera.
-- Pahlı (bevel) küpler.
+- Yuvarlatılmış, parlak küpler ve ahşap zemin.
 - Kabini ve kasası ayrı okunan kamyon.
 - Sıcak ışık ve renkli ortam ışığı.
 - 3D yol, şerit çizgileri, tuğla duvarlar ve rampa kapısı.
@@ -22,16 +22,14 @@ Oyun kuralları, rotalar, hücre ve dokunma alanları değişmedi. Bu görevde y
 
 ## 2. Okunaklı küpler
 
-`BevelCube` (Gameplay, motordan bağımsız): kenarları pahlı birim küp. Yapısı:
+`RoundedCube` (Gameplay, motordan bağımsız): kenarları ve köşeleri yuvarlatılmış birim küp. cube-hunt'taki yuvarlak,
+parlak küplerin karşılığı.
 
-- 6 yüz, 12 eğik kenar şeridi, 8 köşe üçgeni.
-- 96 köşe, 44 üçgen.
-
-Eğik şeritler ışığı yüzlerden farklı yakalar. Böylece aynı renkteki iki komşu küp de, gölge olmadan da ayrı okunur
-(cube-hunt'ın küp sprite'ındaki bevel'in karşılığı). Tahtadaki bütün küpler bu mesh'i paylaşır.
-
-Kamyonun kasasındaki küp de tahtadaki küplerle aynı mesh'i ve aynı materyali kullanır. Kasaya uçan küp, indiğinde
-birebir aynı görünür.
+- **Yapı:** Her yüzün ortası düz, kenar bandı 0,16 yarıçapla bükülü. Her kenar iki parçadan oluşuyor; normaller yumuşak, böylece ışık kenarların üstünden kayıyor.
+- **Boyut:** 216 köşe, 300 üçgen.
+- **Malzeme:** Parlaklık (smoothness) 0,62; kenarlarda belirgin bir parıltı oluşuyor.
+- **Okunaklılık:** Aynı renkteki iki komşu küp de, gölge olmadan da ayrı okunuyor.
+- **Paylaşım:** Tahtadaki bütün küpler bu mesh'i paylaşıyor. Kamyonun kasasındaki küp de tahtadaki küplerle aynı mesh'i ve aynı materyali kullanıyor; kasaya uçan küp indiğinde birebir aynı görünüyor.
 
 ## 3. Kamyon (model sürümü 2)
 
@@ -53,7 +51,7 @@ birebir aynı görünür.
 
 main.ts `drawBoard`, `drawWalls` ve `drawTunnel` 3D'ye taşındı:
 
-- **Halka:** ROAD_W (23) genişliğinde asfalt, iki yanda 2'şer bordür. Bordürlerin 2,5 içinde beyaz kenar çizgileri, ortada sarı kesik çizgi (6 dolu, 7 boş).
+- **Halka:** ROAD_W (23) genişliğinde asfalt, iki yanda 2'şer bordür. Bordürlerin 2,5 içinde beyaz kenar çizgileri, ortada sarı kesik çizgi (6 dolu, 7 boş). Köşeler cube-hunt'taki gibi yuvarlak (main.ts `loop(out)`: yarıçap `max(1, 8 + out)`); her köşe çeyreği 8 dilimden oluşuyor, kesik çizgi de köşelerde kavisi izliyor.
 - **Giriş yolu:** Rampaya inen giriş yolu; bordürleri, kenar çizgileri ve şeritler arasında kesik beyaz çizgiler var.
 - **Duvarlar:** Kapalı kenarlarda tuğla duvar (WALL_T 9,5). Yukarıdan bakınca cube-hunt'taki gibi okunur (draw.ts `brickWall`): harç rengi bir başlığın içine iki sıra tuğla oturur, ikinci sıra yarım tuğla kaydırılmıştır, tuğlalar 11 birim uzunluğunda ve 0,9 birim çıkıntılıdır. Işık her tuğlanın üstünü aydınlatıp yanlarını gölgeler. Duvarın gövdesi koyu tuğla rengindedir. Alt kenar açıksa duvar üstte ve iki yanda, yanlar açıksa yalnızca üstte durur. Yükseklik en az 7 birim ve her bölümde küplerin 1,5 birim üstündedir (küpler 0,9 hücre).
 - **Rampa kapısı:** Metal çerçeve, koyu tünel ağzı, üstünde sıcak lamba sırası. Eski düz "Ramp" kutusunun yerini aldı.
@@ -64,6 +62,18 @@ Rotalar `RoadPathPlanner`'dan gelmeye devam ediyor; yol yalnızca görüntü. Te
 - Kamyonların sürdüğü her nokta ya asfaltta ya da açık kenarda yol ile tarla arasındaki dar şeritte.
 - Hiçbir rota duvardan geçmiyor.
 - Hiçbir yol parçası küplerin üstüne binmiyor.
+
+## 4b. Ahşap zemin (`WoodPattern` → `TableView`)
+
+cube-hunt'ın arka planı açık renk ahşap kalaslar. Tahtanın hemen altına, kameranın gördüğü her yeri kaplayan geniş bir
+zemin serildi. Ekranda kalaslar yukarı doğru uzanıyor.
+
+- **Doku:** Kodla üretilen 256×256 ahşap; dosya yok.
+  - 4 dikey kalas, her biri biraz farklı sıcak bir ton.
+  - Her kalasın sol kenarında koyu bir derz, yanında açık bir pervaz, boyunca hafif damarlar.
+  - Doku yukarı doğru dikişsiz tekrarlanıyor.
+- **Ölçek:** Kalaslar yaklaşık 60 tasarım birimi aralıklı (cube-hunt'taki gibi).
+- **Gölge:** Zemin tahtanın gölgesini alıyor.
 
 ## 5. Efektler (`ParticleFx`)
 
@@ -94,7 +104,7 @@ Tek bir ParticleSystem istek üzerine yayın yapıyor; bütün efektler tek draw
 | Konfeti | 24 | 48 | 80 |
 | Varsayılan | — | Android, iOS | Masaüstü |
 
-**Low'da korunanlar:** Pahlı ve aydınlatılmış küpler, yol ve duvarlar, küpün havalanıp kasaya oturması, toz, puf,
+**Low'da korunanlar:** Yuvarlak, parlak ve aydınlatılmış küpler, ahşap zemin, yol ve duvarlar, küpün havalanıp kasaya oturması, toz, puf,
 konfeti ve kamyonların altında gölge. Çözünürlük her seviyede tam; sayılar keskin kalır, UI ölçekten zaten etkilenmez.
 
 `VisualQualityApplier`, kalite seviyesi değişince seviyenin profilini (`VisualProfile`) uyguluyor: güneşin gölgesi,
@@ -104,10 +114,10 @@ blob gölgeler ve partikül payı. Oyun sırasında seviye değiştirilirse bir 
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `VisualTests` (19) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Tuğlalar duvarın içinde, iki kaydırmalı sırada, üst üste binmiyor, aralarında harç görünüyor (draw.ts oranı, ~%72 tuğla). Orta çizgi halka boyunca kesik. Pahlı küp kapalı, yüzleri dışa dönük, normalleri birim, alanı hesaplananla aynı. Her kalite seviyesi okunurluğu ve efektleri koruyor |
+| `VisualTests` (21) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Tuğlalar duvarın içinde, iki kaydırmalı sırada, üst üste binmiyor, aralarında harç görünüyor (draw.ts oranı, ~%72 tuğla). Orta çizgi halka boyunca kesik. Yol köşeleri yuvarlak (keskin dış köşe kesik, rotanın döndüğü nokta asfaltta) ve orta çizgi köşelerde kavisi izliyor. Yuvarlak küp kapalı ve yüzleri dışa dönük; her köşe yuvarlak yüzeyde, keskin köşe yok. Ahşap desen sıcak tonlu; derzler, damarlar ve dikişsiz tekrar test ediliyor. Her kalite seviyesi okunurluğu ve efektleri koruyor |
 | `HudModelTests` (değişti) | EditMode | Tepsi ve slotlar 14 ekranda hem 55° hem 60° eğimde sığıyor |
 | `UnityProjectTests.EachQualityLevelHasItsOwnUrpProfile` | `dotnet test` | Low/Medium/High sırası, her birinin kendi URP asset'i ve ortak renderer'ı; Low'da gölge, MSAA ve HDR yok; Medium sert gölge ve 2× MSAA; High yumuşak gölge ve 4× MSAA; çözünürlük ölçeği 1; telefonlarda Medium, masaüstünde High |
-| `VisualSceneTests` (4) | **PlayMode** | **Kabul:** sahne belirgin şekilde 3D (55° ortografik kamera, pahlı küpler, sıcak ışık ve trilight ortam; yol, çizgiler, rampa kapısı, kapalı kenarlarda duvarlar). Low'da Low'un URP asset'i, gölge haritası yok, kamyonlarda blob gölge; küpler kasaya uçuyor ve iniyor, toz ve puf çıkıyor, konfeti Low payıyla. High'da yumuşak gölge, blob yok; oyun sırasında Medium'a geçiş bir karede uygulanıyor. Kasadaki küp tahtadaki küplerle aynı; iniyor, yassılıyor, eski boyuna dönüyor |
+| `VisualSceneTests` (4) | **PlayMode** | **Kabul:** sahne belirgin şekilde 3D (55° ortografik kamera, yuvarlak parlak küpler, ahşap zemin bütün görüntüyü kaplıyor, sıcak ışık ve trilight ortam; yol, çizgiler, rampa kapısı, kapalı kenarlarda tuğla duvarlar). Low'da Low'un URP asset'i, gölge haritası yok, kamyonlarda blob gölge; küpler kasaya uçuyor ve iniyor, toz ve puf çıkıyor, konfeti Low payıyla. High'da yumuşak gölge, blob yok; oyun sırasında Medium'a geçiş bir karede uygulanıyor. Kasadaki küp tahtadaki küplerle aynı; iniyor, yassılıyor, eski boyuna dönüyor |
 | `TruckTests` (değişti) | **PlayMode** | Kabin ve kaput kasanın renginde, kasa koyu tonda, tavan ve kasa ağzı açık tonda; camlar, ızgara, tampon, stop lambaları var; blob gölge kapalı başlıyor, gölge düşürmüyor |
 | `GameSceneLayoutTests` (değişti) | **PlayMode** | En büyük bölümün yolu, duvarları ve rampa kapısı 7 ekran boyunda çubukların arasında kalıyor |
 
@@ -116,7 +126,7 @@ blob gölgeler ve partikül payı. Oyun sırasında seviye değiştirilirse bir 
 1. Projeyi aç. **Edit ▸ Project Settings ▸ Quality**'de Low, Medium ve High olmalı, her birinin URP asset'i ayrı.
 2. **CubeHaul ▸ Setup ▸ Create Game Scene** → Rebuild. Kamyon prefab'ı ve `Art/Materials/Particles.mat` kendiliğinden kurulur.
 3. Game penceresini dikey bir çözünürlüğe (ör. 1080×1920) al ve Play. Şunlar görünmeli:
-   - Pahlı küpler ve asfalt yol: kenar ve orta çizgiler, giriş yolu, rampa kapısı ile lambaları.
+   - Ahşap zemin üzerinde yuvarlak, parlak küpler; köşeleri yuvarlak asfalt yol: kenar ve orta çizgiler, giriş yolu, rampa kapısı ile lambaları.
    - 2. bölümden itibaren tuğla duvarlar.
    - Kabini ve kasası ayrı okunan kamyonlar.
    - Küplerin havalanıp kasaya otururken çıkardığı toz ve puf.
