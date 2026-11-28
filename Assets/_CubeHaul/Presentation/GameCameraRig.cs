@@ -14,7 +14,7 @@ namespace CubeHaul.Presentation
     public sealed class GameCameraRig : MonoBehaviour
     {
         [SerializeField, Range(30f, 90f), Tooltip("Tilt from the horizontal; 90 = straight down.")]
-        float pitch = 60f;
+        float pitch = 55f; // Task 18: a little lower than Task 11's 60°, so the cubes' sides show more
         [SerializeField, Tooltip("How tall things on the ground get, design units; their tops stay in view.")]
         float objectHeight = 40f;
         [SerializeField, Tooltip("False: the screen size and safe area come from Apply (tests, render textures).")]

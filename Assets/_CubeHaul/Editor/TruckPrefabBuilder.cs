@@ -28,7 +28,9 @@ namespace CubeHaul.EditorTools
         public static TruckVisual EnsurePrefab()
         {
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-            if (existing != null && existing.GetComponent<TruckVisual>() != null) return existing.GetComponent<TruckVisual>();
+            TruckVisual visual = existing != null ? existing.GetComponent<TruckVisual>() : null;
+            // An older design (Task 14's) is rebuilt, so the scene always gets the current truck.
+            if (visual != null && visual.ModelVersion >= TruckModelBuilder.ModelVersion) return visual;
             return Build();
         }
 
@@ -41,6 +43,9 @@ namespace CubeHaul.EditorTools
                 Tire = MaterialAsset("TruckTire", new Color(0.12f, 0.1f, 0.09f), 0.1f),
                 Glass = MaterialAsset("TruckGlass", new Color(0.16f, 0.24f, 0.32f), 0.8f),
                 Light = MaterialAsset("TruckLight", new Color(1f, 0.97f, 0.78f), 0.5f),
+                Accent = MaterialAsset("TruckAccent", new Color(1f, 1f, 1f), 0.4f),
+                Tail = MaterialAsset("TruckTail", new Color(1f, 0.3f, 0.3f), 0.5f),
+                Shadow = ShadowAsset("TruckShadow"),
             };
             TruckVisual truck = TruckModelBuilder.Build(materials);
             Directory.CreateDirectory(Path.GetDirectoryName(PrefabPath));
@@ -48,6 +53,16 @@ namespace CubeHaul.EditorTools
             Object.DestroyImmediate(truck.gameObject);
             Debug.Log("CubeHaul: " + PrefabPath + " saved. Commit it with its .meta and the Truck*.mat materials.");
             return saved.GetComponent<TruckVisual>();
+        }
+
+        static Material ShadowAsset(string name)
+        {
+            string path = MaterialsFolder + "/" + name + ".mat";
+            var m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null) return m;
+            m = TruckModelBuilder.ShadowMaterial(name);
+            AssetDatabase.CreateAsset(m, path);
+            return m;
         }
 
         static Material MaterialAsset(string name, Color color, float smoothness)

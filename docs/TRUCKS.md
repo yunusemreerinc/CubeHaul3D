@@ -17,6 +17,7 @@ model Unity'nin yerleşik küp ve silindir mesh'lerinden kuruluyor ve sonradan d
 | Yük | `Bed/Cargo` (7 birimlik küp) | Kasanın rengi; yalnızca yüklüyken görünür |
 | Dört teker | `Wheels/Wheel FL, FR, RL, RR` | Koyu lastik; kamyon ilerledikçe döner |
 
+- **Görev 18 (model sürümü 2):** Kabin ve kaput kasanın renginde, tavanı açık tonda; kasa koyu tonda, ağzı açık tonda. Camlar, ızgara, tampon, stop lambaları ve Low kalitede blob gölge eklendi. Ayrıntılar [VISUALS.md §3](VISUALS.md#3-kamyon-model-sürümü-2).
 - **Ölçü:** Bir model birimi bir tasarım birimi. cube-hunt'ın kamyonu gibi 21,4 uzun, 11,4 geniş. Model +Z'ye bakıyor, orijini zeminde. Ekranda `carScale` (hücre boyu / 13, 0,5–1 arası) ile küçülüyor.
 - **Fizik:** Collider yok.
 - **Modeli değiştirmek:**

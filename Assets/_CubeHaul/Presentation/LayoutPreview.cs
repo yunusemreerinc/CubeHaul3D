@@ -22,6 +22,8 @@ namespace CubeHaul.Presentation
         bool showField = true;
         [SerializeField, Tooltip("Draw placeholder boxes for the slots and the tray. Off when the UI draws them (Task 16).")]
         bool showDockAndTray = true;
+        [SerializeField, Tooltip("Draw a placeholder box for the ramp. Off when the RoadView draws the portal (Task 18).")]
+        bool showRamp = true;
 
         public const float CrateHeight = 30f;
         /// <summary>The board box: its top is where the cubes stand (GridPresenter.BoardTop).</summary>
@@ -43,6 +45,17 @@ namespace CubeHaul.Presentation
             {
                 if (showField == value) return;
                 showField = value;
+                if (isActiveAndEnabled) Rebuild();
+            }
+        }
+
+        public bool ShowRamp
+        {
+            get => showRamp;
+            set
+            {
+                if (showRamp == value) return;
+                showRamp = value;
                 if (isActiveAndEnabled) Rebuild();
             }
         }
@@ -90,7 +103,7 @@ namespace CubeHaul.Presentation
 
             Box("Board", DesignLayout.Board, BoardHeight, BoardColor);
             if (showField) Field(Picture());
-            Box("Ramp", DesignLayout.Tunnel, 2, new Color32(0x56, 0x5c, 0x68, 0xff));
+            if (showRamp) Box("Ramp", DesignLayout.Tunnel, 2, new Color32(0x56, 0x5c, 0x68, 0xff));
             if (!showDockAndTray) return;
             for (int i = 0; i < slots; i++) Box("Slot " + i, DesignLayout.SlotRect(i, slots), SlotPadHeight, new Color32(0xd8, 0xc8, 0xb0, 0xff));
             for (int row = 0; row < DesignLayout.TrayRows; row++)

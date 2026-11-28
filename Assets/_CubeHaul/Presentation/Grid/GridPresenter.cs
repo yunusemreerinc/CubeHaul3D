@@ -62,6 +62,12 @@ namespace CubeHaul.Presentation.Grid
             set => unlit = value;
         }
 
+        /// <summary>The cubes' mesh (bevelled), shared with the cargo cube in the trucks' beds.</summary>
+        public Mesh CubeMeshShared => mesh;
+
+        /// <summary>The material of a palette color's cubes, or null.</summary>
+        public Material MaterialOf(int color) => color >= 0 && color < materials.Length ? materials[color] : null;
+
         /// <summary>Side of a cube, design units.</summary>
         public float CubeSize => field == null ? 0f : (float)(field.CellSize * (1 - gap));
 
@@ -182,7 +188,7 @@ namespace CubeHaul.Presentation.Grid
             var root = new GameObject("Cubes") { hideFlags = HideFlags.DontSave };
             root.transform.SetParent(transform, false);
             cubeRoot = root.transform;
-            mesh = CubeMesh.Create();
+            mesh = CubeMesh.CreateBevelled();
             mesh.hideFlags = HideFlags.DontSave;
             pool = new CubePool(cubeRoot, mesh);
         }

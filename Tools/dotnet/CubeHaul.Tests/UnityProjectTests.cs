@@ -210,18 +210,47 @@ namespace CubeHaul.Tests.Project
             Assert.That(Setting("ProjectSettings.asset", "productName"), Is.EqualTo("CubeHaul3D"));
         }
 
+        static readonly string[] QualityLevels = { "Low", "Medium", "High" };
+
+        /// <summary>
+        /// Task 18 (docs/VISUALS.md): three quality levels, Low, Medium and High, each with its own URP asset
+        /// (Art/Rendering/CubeHaul_URP_&lt;level&gt;.asset) and the one renderer. Phones start on Medium, desktops on High.
+        /// </summary>
         [Test]
-        public void UrpIsTheActivePipelineOnEveryQualityLevel()
+        public void EachQualityLevelHasItsOwnUrpProfile()
         {
             const string rendering = "Assets/_CubeHaul/Art/Rendering/";
-            string urp = GuidOf(rendering + "CubeHaul_URP.asset");
-            StringAssert.Contains("guid: " + urp, Setting("GraphicsSettings.asset", "m_CustomRenderPipeline"));
-            string[] levels = Regex.Matches(File.ReadAllText(Path.Combine(Repo, "ProjectSettings", "QualitySettings.asset")), @"customRenderPipeline: (.*)")
-                .Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
-            Assert.That(levels, Is.Not.Empty);
-            foreach (string level in levels) StringAssert.Contains("guid: " + urp, level);
+            string quality = File.ReadAllText(Path.Combine(Repo, "ProjectSettings", "QualitySettings.asset"));
+            string[] names = Regex.Matches(quality, @"^    name: (.*)$", RegexOptions.Multiline).Cast<Match>().Select(m => m.Groups[1].Value.Trim()).ToArray();
+            CollectionAssert.AreEqual(QualityLevels, names, "Low, Medium, High, in that order");
+            string[] pipelines = Regex.Matches(quality, @"customRenderPipeline: (.*)").Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
+            string renderer = GuidOf(rendering + "CubeHaul_URP_Renderer.asset");
+            var profileGuids = new List<string>();
+            for (int k = 0; k < QualityLevels.Length; k++)
+            {
+                string asset = rendering + "CubeHaul_URP_" + QualityLevels[k] + ".asset";
+                string guid = GuidOf(asset);
+                profileGuids.Add(guid);
+                StringAssert.Contains("guid: " + guid, pipelines[k], QualityLevels[k] + " uses its own URP asset");
+                string text = File.ReadAllText(Path.Combine(Repo, asset));
+                StringAssert.Contains("m_Name: CubeHaul_URP_" + QualityLevels[k], text);
+                StringAssert.Contains("guid: " + renderer, text, "one renderer for all");
+                StringAssert.Contains("mainObjectFileID: 11400000", File.ReadAllText(Path.Combine(Repo, asset + ".meta")), "a native asset");
+            }
+            Assert.That(profileGuids.Distinct().Count(), Is.EqualTo(3));
+            Func<string, string, string> field = (level, key) =>
+                Regex.Match(File.ReadAllText(Path.Combine(Repo, rendering + "CubeHaul_URP_" + level + ".asset")), "^  " + key + @": (.*)$", RegexOptions.Multiline).Groups[1].Value.Trim();
+            Assert.That((field("Low", "m_MainLightShadowsSupported"), field("Low", "m_MSAA"), field("Low", "m_SupportsHDR")), Is.EqualTo(("0", "1", "0")), "Low: no realtime shadows, no MSAA, no HDR");
+            Assert.That((field("Medium", "m_MainLightShadowsSupported"), field("Medium", "m_SoftShadowsSupported"), field("Medium", "m_MSAA")), Is.EqualTo(("1", "0", "2")), "Medium: hard shadows, 2x MSAA");
+            Assert.That((field("High", "m_MainLightShadowsSupported"), field("High", "m_SoftShadowsSupported"), field("High", "m_MSAA")), Is.EqualTo(("1", "1", "4")), "High: soft shadows, 4x MSAA");
+            foreach (string level in QualityLevels) Assert.That(field(level, "m_RenderScale"), Is.EqualTo("1"), level + ": full resolution, numbers stay sharp");
+
+            CollectionAssert.Contains(profileGuids, Regex.Match(Setting("GraphicsSettings.asset", "m_CustomRenderPipeline"), "guid: ([0-9a-f]{32})").Groups[1].Value, "the Graphics default is one of them");
             StringAssert.Contains("guid: " + GuidOf(rendering + "UniversalRenderPipelineGlobalSettings.asset"),
                 Setting("GraphicsSettings.asset", "UnityEngine.Rendering.Universal.UniversalRenderPipeline"));
+            foreach (string phone in new[] { "Android", "iPhone" })
+                Assert.That(Regex.Match(quality, "^    " + phone + @": (\d+)$", RegexOptions.Multiline).Groups[1].Value, Is.EqualTo("1"), phone + " starts on Medium");
+            Assert.That(Regex.Match(quality, @"^    Standalone: (\d+)$", RegexOptions.Multiline).Groups[1].Value, Is.EqualTo("2"), "desktops on High");
             CollectionAssert.IsEmpty(Directory.GetFiles(Path.Combine(Repo, "Assets"), "*.asset"), "rendering assets live in " + rendering);
         }
 

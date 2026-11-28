@@ -73,7 +73,7 @@ namespace CubeHaul.EditorTools
                 Debug.LogError("CubeHaul: could not load " + LibraryPath + "; the scene was not built.");
                 return;
             }
-            GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab());
+            GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!openAfterwards)
             {
@@ -86,7 +86,7 @@ namespace CubeHaul.EditorTools
             AssetDatabase.SaveAssets();
             if (EditorBuildSettings.scenes.Length == 0 || EditorBuildSettings.scenes[0].path != ScenePath)
                 Debug.LogWarning("CubeHaul: could not put " + ScenePath + " first in Build Settings; add it in File > Build Profiles > Scene List.");
-            Debug.Log("CubeHaul: " + ScenePath + " created. Commit it with its .meta, ProjectSettings/EditorBuildSettings.asset, " + LibraryPath + ", " + CubeMaterialPath + " and " + TruckPrefabBuilder.PrefabPath + " (with its materials).");
+            Debug.Log("CubeHaul: " + ScenePath + " created. Commit it with its .meta, ProjectSettings/EditorBuildSettings.asset, " + LibraryPath + ", " + CubeMaterialPath + ", " + ParticleMaterialPath + " and " + TruckPrefabBuilder.PrefabPath + " (with its materials).");
         }
 
         /// <summary>The cubes' base material: URP Lit, GPU instancing on. The grid makes one copy per palette color.</summary>
@@ -103,6 +103,29 @@ namespace CubeHaul.EditorTools
             material = new Material(lit) { name = "Cube", enableInstancing = true };
             material.SetFloat("_Smoothness", 0.25f);
             AssetDatabase.CreateAsset(material, CubeMaterialPath);
+            AssetDatabase.SaveAssets();
+            return material;
+        }
+
+        public const string ParticleMaterialPath = "Assets/_CubeHaul/Art/Materials/Particles.mat";
+
+        /// <summary>
+        /// The particles' material (URP Particles/Unlit, alpha blended): saved as an asset so the shader is part of a player
+        /// build (a shader only found by name at run time would be stripped).
+        /// </summary>
+        public static Material EnsureParticleMaterial()
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(ParticleMaterialPath);
+            if (material != null) return material;
+            Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (shader == null)
+            {
+                Debug.LogWarning("CubeHaul: URP Particles/Unlit shader not found; the particles will pick a shader at runtime.");
+                return null;
+            }
+            material = new Material(shader) { name = "Particles" };
+            CubeHaul.Presentation.Trucks.TruckModelBuilder.MakeTransparent(material, Color.white);
+            AssetDatabase.CreateAsset(material, ParticleMaterialPath);
             AssetDatabase.SaveAssets();
             return material;
         }

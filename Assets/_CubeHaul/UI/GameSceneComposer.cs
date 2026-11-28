@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using CubeHaul.Gameplay.Layout;
 using CubeHaul.Levels;
 using CubeHaul.Presentation;
+using CubeHaul.Presentation.Fx;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Roads;
 using CubeHaul.Presentation.Session;
@@ -44,6 +45,11 @@ namespace CubeHaul.UI
             public GameFlowView Flow;
             public RoadDebugGizmos Roads;
             public TruckFleetView Trucks;
+            /// <summary>Task 18: the 3D road, the particles, the quality level's effects.</summary>
+            public RoadView Road;
+            public ParticleFx Fx;
+            public VisualQualityApplier Quality;
+            public Light Sun;
             public Canvas Canvas;
             public CanvasScaler Scaler;
             public SafeAreaFitter SafeArea;
@@ -53,7 +59,7 @@ namespace CubeHaul.UI
             public List<RectTransform> Controls = new List<RectTransform>();
         }
 
-        public static Composition Compose(LevelLibrary library = null, Material cubeMaterial = null, TruckVisual truckPrefab = null)
+        public static Composition Compose(LevelLibrary library = null, Material cubeMaterial = null, TruckVisual truckPrefab = null, Material particleMaterial = null)
         {
             var c = new Composition { Root = new GameObject("Game") };
 
@@ -64,13 +70,22 @@ namespace CubeHaul.UI
             c.Camera.backgroundColor = Background;
             c.Rig = camGo.AddComponent<GameCameraRig>();
 
+            // Task 18: a warm sun from the upper left (cube-hunt lights its cubes from the top left), soft shadows on High,
+            // and a warm three-colour ambient so the shaded sides stay colourful, not grey.
             var light = new GameObject("Directional Light", typeof(Light));
             light.transform.SetParent(c.Root.transform, false);
-            light.transform.rotation = Quaternion.Euler(55f, -30f, 0f);
+            light.transform.rotation = Quaternion.Euler(52f, -38f, 0f);
             Light l = light.GetComponent<Light>();
             l.type = LightType.Directional;
-            l.intensity = 1.1f;
+            l.color = new Color(1f, 0.96f, 0.9f);
+            l.intensity = 1.15f;
             l.shadows = LightShadows.Soft;
+            l.shadowStrength = 0.55f;
+            c.Sun = l;
+            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = new Color(0.86f, 0.84f, 0.8f);
+            RenderSettings.ambientEquatorColor = new Color(0.72f, 0.66f, 0.6f);
+            RenderSettings.ambientGroundColor = new Color(0.5f, 0.42f, 0.36f);
 
             var world = new GameObject("World");
             world.transform.SetParent(c.Root.transform, false);
@@ -81,6 +96,7 @@ namespace CubeHaul.UI
             c.Preview.Library = library;
             c.Preview.ShowField = false; // the GridPresenter draws the cubes
             c.Preview.ShowDockAndTray = false; // the UI draws the slots and the tray
+            c.Preview.ShowRamp = false; // the RoadView draws the ramp's portal
             previewGo.SetActive(true);
 
             var gridGo = new GameObject("Grid");
@@ -100,6 +116,21 @@ namespace CubeHaul.UI
             sessionGo.transform.SetParent(c.Root.transform, false);
             c.Session = sessionGo.AddComponent<GameSessionDriver>();
             c.Session.Configure(c.Grid, c.Trucks, library);
+
+            var roadGo = new GameObject("Road");
+            roadGo.transform.SetParent(world.transform, false);
+            roadGo.SetActive(false);
+            c.Road = roadGo.AddComponent<RoadView>();
+            c.Road.Configure(c.Session, library, cubeMaterial);
+            roadGo.SetActive(true);
+
+            var fxGo = new GameObject("Effects");
+            fxGo.transform.SetParent(world.transform, false);
+            c.Fx = fxGo.AddComponent<ParticleFx>();
+            c.Fx.Material = particleMaterial;
+            c.Trucks.Fx = c.Fx;
+            c.Quality = fxGo.AddComponent<VisualQualityApplier>();
+            c.Quality.Configure(l, c.Trucks, c.Fx, c.Session);
 
             var roadsGo = new GameObject("Road Debug");
             roadsGo.transform.SetParent(world.transform, false);
