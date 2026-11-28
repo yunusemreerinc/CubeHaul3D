@@ -13,7 +13,7 @@ namespace CubeHaul.Gameplay.Visual
     /// <summary>
     /// What each quality level draws (Task 18, docs/VISUALS.md). The URP asset of the level sets the renderer side
     /// (shadow maps, MSAA, HDR); this sets the game's side. Low keeps everything that makes the game readable and alive:
-    /// lit, bevelled cubes, the road and walls, the cube lifting into the bed, dust and landing puffs, the win confetti,
+    /// lit, rounded glossy cubes, the road and walls, the cube lifting into the bed, dust and landing puffs, the win confetti,
     /// with soft blob shadows under the trucks instead of realtime ones, and fewer particles. Engine-free.
     /// </summary>
     public readonly struct VisualProfile

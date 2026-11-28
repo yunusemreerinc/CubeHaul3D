@@ -23,7 +23,9 @@ namespace CubeHaul.Presentation.Roads
     public sealed class RoadView : MonoBehaviour
     {
         /// <summary>Heights above the board top, design units: flat paint layers stacked, walls and the portal standing up.</summary>
-        public const float CurbHeight = 0.5f, AsphaltHeight = 0.7f, LineHeight = 0.8f, WallHeight = 7f, CapHeight = 0.8f, PortalHeight = 4f;
+        public const float CurbHeight = 0.5f, AsphaltHeight = 0.7f, LineHeight = 0.8f, WallHeight = 7f, PortalHeight = 4f;
+        /// <summary>How far the bricks stand out of the mortar on top of a wall.</summary>
+        public const float BrickRelief = 0.9f;
 
         [SerializeField] GameSessionDriver driver;
         [SerializeField] LevelLibrary library;
@@ -36,8 +38,12 @@ namespace CubeHaul.Presentation.Roads
         static readonly Color CenterLine = new Color32(0xff, 0xd3, 0x6b, 0xff);
         static readonly Color LaneLine = new Color32(0xf4, 0xf4, 0xf4, 0xff);
         static readonly Color Brick = new Color32(0xc2, 0x55, 0x3a, 0xff);
-        /// <summary>The wall's top: seen from above it is most of the wall, so a lighter brick, not mortar (it read as a curb).</summary>
-        static readonly Color WallTop = new Color32(0xd9, 0x72, 0x55, 0xff);
+        /// <summary>
+        /// cube-hunt's brick wall from above (draw.ts brickWall): mortar, with bricks set in two staggered courses. The
+        /// wall's body is a deeper brick, so its sides read as brickwork too.
+        /// </summary>
+        static readonly Color Mortar = new Color32(0xe9, 0xd3, 0xb8, 0xff);
+        static readonly Color WallSide = new Color32(0xa8, 0x47, 0x30, 0xff);
         static readonly Color Metal = new Color32(0xd3, 0xcc, 0xc1, 0xff);
         static readonly Color Tunnel = new Color32(0x14, 0x17, 0x1d, 0xff);
         static readonly Color Lamp = new Color32(0xff, 0xd3, 0x6b, 0xff);
@@ -53,7 +59,7 @@ namespace CubeHaul.Presentation.Roads
             baseMaterial = material;
         }
 
-        /// <summary>The meshes by part name (Asphalt, Curb, EdgeLine, CenterDash, LaneDash, Wall, WallCap, Portal, Tunnel, Lamp).</summary>
+        /// <summary>The meshes by part name (Asphalt, Curb, EdgeLine, CenterDash, LaneDash, Wall, Mortar, Brick, Portal, Tunnel, Lamp).</summary>
         public Mesh MeshOf(string part) => parts.TryGetValue(part, out var p) ? p.mesh : null;
         public IReadOnlyList<RoadPiece> Pieces { get; private set; } = new RoadPiece[0];
 
@@ -97,11 +103,13 @@ namespace CubeHaul.Presentation.Roads
             List<RoadPiece> pieces = RoadGeometry.Build(level.Picture.Width, level.Picture.Height, level.Edges);
             Pieces = pieces;
 
-            var boxes = new Dictionary<string, List<(RectD r, float h0, float h1)>>();
-            void Add(string part, RectD r, float h0, float h1)
+            var boxes = new Dictionary<string, List<Prism>>();
+            void Add(string part, RectD r, float h0, float h1) => AddPrism(part, new Prism(r, null, h0, h1));
+            void AddPiece(string part, RoadPiece piece, float h0, float h1) => AddPrism(part, new Prism(piece.Rect, piece.Corners, h0, h1));
+            void AddPrism(string part, Prism prism)
             {
-                if (!boxes.TryGetValue(part, out var list)) boxes[part] = list = new List<(RectD, float, float)>();
-                list.Add((r, h0, h1));
+                if (!boxes.TryGetValue(part, out var list)) boxes[part] = list = new List<Prism>();
+                list.Add(prism);
             }
             float top = GridPresenter.BoardTop;
             // Walls stand a little above the cubes, whatever the cell size (cubes are 0.9 cells high).
@@ -111,14 +119,16 @@ namespace CubeHaul.Presentation.Roads
             {
                 switch (p.Kind)
                 {
-                    case RoadPieceKind.Curb: Add("Curb", p.Rect, top, top + CurbHeight); break;
-                    case RoadPieceKind.Asphalt: Add("Asphalt", p.Rect, top, top + AsphaltHeight); break;
-                    case RoadPieceKind.EdgeLine: Add("EdgeLine", p.Rect, top, top + LineHeight); break;
-                    case RoadPieceKind.CenterDash: Add("CenterDash", p.Rect, top, top + LineHeight); break;
-                    case RoadPieceKind.LaneDash: Add("LaneDash", p.Rect, top, top + LineHeight); break;
+                    case RoadPieceKind.Curb: AddPiece("Curb", p, top, top + CurbHeight); break;
+                    case RoadPieceKind.Asphalt: AddPiece("Asphalt", p, top, top + AsphaltHeight); break;
+                    case RoadPieceKind.EdgeLine: AddPiece("EdgeLine", p, top, top + LineHeight); break;
+                    case RoadPieceKind.CenterDash: AddPiece("CenterDash", p, top, top + LineHeight); break;
+                    case RoadPieceKind.LaneDash: AddPiece("LaneDash", p, top, top + LineHeight); break;
                     case RoadPieceKind.Wall:
+                        // The body, a layer of mortar on top, and the bricks set in it, standing out a little.
                         Add("Wall", p.Rect, top, top + wall);
-                        Add("WallCap", Grow(p.Rect, 0.4), top + wall, top + wall + CapHeight);
+                        Add("Mortar", p.Rect, top + wall, top + wall + 0.2f);
+                        foreach (RectD brick in RoadGeometry.Bricks(p.Rect)) Add("Brick", brick, top + wall, top + wall + BrickRelief);
                         break;
                 }
             }
@@ -135,7 +145,7 @@ namespace CubeHaul.Presentation.Roads
 
             foreach (var kv in boxes) SetPart(kv.Key, kv.Value);
             foreach (string part in new List<string>(parts.Keys))
-                if (!boxes.ContainsKey(part)) SetPart(part, new List<(RectD, float, float)>());
+                if (!boxes.ContainsKey(part)) SetPart(part, new List<Prism>());
         }
 
         /// <summary>A wall's height for this cell size: at least <see cref="WallHeight"/>, and 1.5 above the cubes.</summary>
@@ -143,7 +153,24 @@ namespace CubeHaul.Presentation.Roads
 
         static RectD Grow(RectD r, double by) => RectD.FromMinMax(r.XMin - by, r.YMin - by, r.XMax + by, r.YMax + by);
 
-        void SetPart(string part, List<(RectD r, float h0, float h1)> boxes)
+        /// <summary>A piece standing from h0 to h1: a box over <c>Rect</c>, or a prism over <c>Corners</c> (a corner slice).</summary>
+        readonly struct Prism
+        {
+            public Prism(RectD rect, PointD[] corners, float h0, float h1)
+            {
+                Rect = rect;
+                Corners = corners;
+                H0 = h0;
+                H1 = h1;
+            }
+
+            public RectD Rect { get; }
+            public PointD[] Corners { get; }
+            public float H0 { get; }
+            public float H1 { get; }
+        }
+
+        void SetPart(string part, List<Prism> boxes)
         {
             if (!parts.TryGetValue(part, out var p) || p.filter == null)
             {
@@ -154,7 +181,7 @@ namespace CubeHaul.Presentation.Roads
                 var renderer = go.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = material;
                 // The flat road layers receive shadows but cast none (they would only shadow each other).
-                bool stands = part == "Wall" || part == "WallCap" || part == "Portal" || part == "Lamp";
+                bool stands = part == "Wall" || part == "Brick" || part == "Portal" || part == "Lamp";
                 renderer.shadowCastingMode = stands ? ShadowCastingMode.On : ShadowCastingMode.Off;
                 renderer.receiveShadows = part != "Lamp";
                 renderer.lightProbeUsage = LightProbeUsage.Off;
@@ -167,14 +194,21 @@ namespace CubeHaul.Presentation.Roads
             p.filter.gameObject.SetActive(boxes.Count > 0);
         }
 
-        /// <summary>Boxes on the board as one mesh: five faces each (no bottom), flat shaded.</summary>
-        static void Fill(Mesh mesh, List<(RectD r, float h0, float h1)> boxes)
+        /// <summary>Boxes and prisms on the board as one mesh: no bottom faces, flat shaded.</summary>
+        static void Fill(Mesh mesh, List<Prism> boxes)
         {
             var v = new List<Vector3>(boxes.Count * 20);
             var n = new List<Vector3>(boxes.Count * 20);
             var tri = new List<int>(boxes.Count * 30);
-            foreach (var (r, h0, h1) in boxes)
+            foreach (Prism prism in boxes)
             {
+                if (prism.Corners != null)
+                {
+                    AddPrism(v, n, tri, prism.Corners, prism.H0, prism.H1);
+                    continue;
+                }
+                RectD r = prism.Rect;
+                float h0 = prism.H0, h1 = prism.H1;
                 Vector3 a = WorldMapper.FromDesign(r.XMin, r.YMax, h0); // near-left, bottom (design y down → world −z)
                 Vector3 b = WorldMapper.FromDesign(r.XMax, r.YMin, h1); // far-right, top
                 float x0 = a.x, x1 = b.x, y0 = a.y, y1 = b.y, z0 = a.z, z1 = b.z; // z0 near (smaller design y → larger z)
@@ -191,6 +225,47 @@ namespace CubeHaul.Presentation.Roads
             mesh.SetNormals(n);
             mesh.SetTriangles(tri, 0);
             mesh.RecalculateBounds();
+        }
+
+        /// <summary>A convex outline (design units) extruded from h0 to h1: its top, and a side for every edge, facing out.</summary>
+        static void AddPrism(List<Vector3> v, List<Vector3> n, List<int> tri, PointD[] outline, float h0, float h1)
+        {
+            int count = outline.Length;
+            var top = new Vector3[count];
+            var bottom = new Vector3[count];
+            Vector3 center = Vector3.zero;
+            for (int k = 0; k < count; k++)
+            {
+                top[k] = WorldMapper.FromDesign(outline[k].X, outline[k].Y, h1);
+                bottom[k] = WorldMapper.FromDesign(outline[k].X, outline[k].Y, h0);
+                center += top[k];
+            }
+            center /= count;
+            // Top: a fan from the first corner (degenerate triangles of a pie slice's tip have no area and draw nothing).
+            for (int k = 1; k + 1 < count; k++) Triangle(v, n, tri, top[0], top[k], top[k + 1], Vector3.up);
+            for (int k = 0; k < count; k++)
+            {
+                Vector3 a = top[k], b = top[(k + 1) % count];
+                Vector3 edge = b - a;
+                if (edge.sqrMagnitude < 1e-12f) continue;
+                Vector3 normal = new Vector3(edge.z, 0, -edge.x).normalized;
+                if (Vector3.Dot(normal, (a + b) / 2 - center) < 0) normal = -normal;
+                Quad(v, n, tri, bottom[k], a, b, bottom[(k + 1) % count], normal);
+            }
+        }
+
+        static void Triangle(List<Vector3> v, List<Vector3> n, List<int> tri, Vector3 a, Vector3 b, Vector3 c, Vector3 normal)
+        {
+            if (Vector3.Cross(b - a, c - a).sqrMagnitude < 1e-14f) return;
+            int s = v.Count;
+            v.Add(a);
+            v.Add(b);
+            v.Add(c);
+            for (int k = 0; k < 3; k++) n.Add(normal);
+            bool forward = Vector3.Dot(Vector3.Cross(b - a, c - a), normal) > 0;
+            tri.Add(s);
+            tri.Add(forward ? s + 1 : s + 2);
+            tri.Add(forward ? s + 2 : s + 1);
         }
 
         /// <summary>A quad a-b-c-d facing <paramref name="normal"/> (wound so cross(b − a, c − a) points along it).</summary>
@@ -226,8 +301,9 @@ namespace CubeHaul.Presentation.Roads
                 case "EdgeLine": color = EdgeLine; break;
                 case "CenterDash": color = CenterLine; break;
                 case "LaneDash": color = LaneLine; break;
-                case "Wall": color = Brick; smooth = 0.05f; break;
-                case "WallCap": color = WallTop; break;
+                case "Wall": color = WallSide; smooth = 0.05f; break;
+                case "Mortar": color = Mortar; smooth = 0.05f; break;
+                case "Brick": color = Brick; smooth = 0.1f; break;
                 case "Portal": color = Metal; smooth = 0.5f; break;
                 case "Tunnel": color = Tunnel; smooth = 0; break;
                 default: color = Lamp; smooth = 0.6f; break;

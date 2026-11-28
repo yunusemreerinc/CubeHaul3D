@@ -62,7 +62,7 @@ namespace CubeHaul.Presentation.Grid
             set => unlit = value;
         }
 
-        /// <summary>The cubes' mesh (bevelled), shared with the cargo cube in the trucks' beds.</summary>
+        /// <summary>The cubes' mesh (rounded), shared with the cargo cube in the trucks' beds.</summary>
         public Mesh CubeMeshShared => mesh;
 
         /// <summary>The material of a palette color's cubes, or null.</summary>
@@ -188,7 +188,7 @@ namespace CubeHaul.Presentation.Grid
             var root = new GameObject("Cubes") { hideFlags = HideFlags.DontSave };
             root.transform.SetParent(transform, false);
             cubeRoot = root.transform;
-            mesh = CubeMesh.CreateBevelled();
+            mesh = CubeMesh.CreateRounded();
             mesh.hideFlags = HideFlags.DontSave;
             pool = new CubePool(cubeRoot, mesh);
         }
@@ -205,6 +205,8 @@ namespace CubeHaul.Presentation.Grid
             m.enableInstancing = true;
             m.SetColor("_BaseColor", color);
             m.color = color;
+            // Glossy like cube-hunt's cubes: a clear highlight rolls over the rounded edges.
+            if (!unlit) m.SetFloat("_Smoothness", 0.62f);
             return m;
         }
 

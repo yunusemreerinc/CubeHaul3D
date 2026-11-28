@@ -4,15 +4,16 @@ using UnityEngine;
 namespace CubeHaul.Presentation.Grid
 {
     /// <summary>
-    /// Unit cubes (side 1, centered on the origin), flat shaded: plain (24 vertices, 12 triangles), or with bevelled edges
-    /// (Task 18: <see cref="BevelCube"/>, 96 vertices), which the board's cubes use so each reads on its own.
+    /// Unit cubes (side 1, centered on the origin): plain and flat shaded (24 vertices, 12 triangles), or rounded with
+    /// smooth normals (Task 18: <see cref="RoundedCube"/>, 216 vertices), which the board's cubes use so each reads on
+    /// its own, as cube-hunt's rounded glossy cubes do.
     /// </summary>
     public static class CubeMesh
     {
-        /// <summary>The board's cube: <see cref="BevelCube"/> as a Unity mesh.</summary>
-        public static Mesh CreateBevelled(float bevel = 0.1f)
+        /// <summary>The board's cube: <see cref="RoundedCube"/> as a Unity mesh.</summary>
+        public static Mesh CreateRounded(float radius = 0.16f)
         {
-            BevelCube b = BevelCube.Create(bevel);
+            RoundedCube b = RoundedCube.Create(radius);
             int n = b.VertexCount;
             var vertices = new Vector3[n];
             var normals = new Vector3[n];
@@ -23,7 +24,7 @@ namespace CubeHaul.Presentation.Grid
                 normals[k] = new Vector3(b.Normals[3 * k], b.Normals[3 * k + 1], b.Normals[3 * k + 2]);
                 uvs[k] = new Vector2(vertices[k].x + vertices[k].z + 0.5f, vertices[k].y + 0.5f);
             }
-            var mesh = new Mesh { name = "CubeHaul Bevelled Cube" };
+            var mesh = new Mesh { name = "CubeHaul Rounded Cube" };
             mesh.vertices = vertices;
             mesh.normals = normals;
             mesh.uv = uvs;
