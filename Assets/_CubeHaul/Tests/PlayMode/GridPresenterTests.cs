@@ -129,10 +129,17 @@ namespace CubeHaul.Tests.PlayMode
                 Color32 px = image.GetPixel(Mathf.RoundToInt(s.x), Mathf.RoundToInt(s.y));
                 int nearest = Nearest(palette, px, out int distance);
                 if (cube && (nearest != p.Cells[i] || distance > 12)) wrong.Add($"cell {i}: expected {p.Palette[p.Cells[i]]}, got {Hex(px)}");
-                if (!cube && distance <= 40) wrong.Add($"empty cell {i}: shows {Hex(px)}, close to {p.Palette[nearest]}");
+                // A cube hides the back of the cell behind it: seen at 55°, its top (0.9 cells high) rises 0.52 cells on
+                // screen, past the middle of the empty cell behind it (0.55 cells back, 0.45 on screen). That is the 3D
+                // view, not a missing cube: only empty cells with nothing in front of them are checked.
+                int inFront = i + p.Width;
+                bool hidden = inFront < p.Cells.Length && p.Cells[inFront] >= 0;
+                if (!cube && !hidden && distance <= 40) wrong.Add($"empty cell {i}: shows {Hex(px)}, close to {p.Palette[nearest]}");
             }
             Object.Destroy(image);
             Assert.That(wrong, Is.Empty, string.Join("\n", wrong.Take(20)));
+            // And there are such empty cells to check (the transparent border round the strawberry).
+            Assert.That(Enumerable.Range(0, p.Cells.Length).Count(i => p.Cells[i] < 0 && (i + p.Width >= p.Cells.Length || p.Cells[i + p.Width] < 0)), Is.GreaterThan(50));
         }
 
         [UnityTest]
