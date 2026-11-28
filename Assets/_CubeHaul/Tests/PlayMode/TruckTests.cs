@@ -64,7 +64,20 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(truck.Wheels.Length, Is.EqualTo(4));
             Assert.That(t.Find("Wheels").childCount, Is.EqualTo(4));
             Assert.That(truck.GetComponentsInChildren<Collider>(true), Is.Empty, "no physics");
-            Assert.That(truck.Paint.Length, Is.GreaterThanOrEqualTo(4));
+            // Task 18: the cab and the bed read apart: the cab in the crate's color with a light roof, the bed dark with a
+            // light rim; tinted windows, tail lights, and a blob shadow that is off until a quality level asks for it.
+            Assert.That(truck.Paint, Has.Member(t.Find("Cabin/Cab").GetComponent<Renderer>()));
+            Assert.That(truck.Paint, Has.Member(t.Find("Cabin/Hood").GetComponent<Renderer>()));
+            Assert.That(truck.Trim, Has.Member(t.Find("Bed/Side L").GetComponent<Renderer>()), "the bed is a deep shade");
+            Assert.That(truck.Trim, Has.Member(t.Find("Bed/Tailgate").GetComponent<Renderer>()));
+            Assert.That(truck.Accent, Has.Member(t.Find("Cabin/Roof").GetComponent<Renderer>()));
+            Assert.That(truck.Accent, Has.Member(t.Find("Bed/Rim L").GetComponent<Renderer>()));
+            foreach (string part in new[] { "Cabin/Window L", "Cabin/Window R", "Cabin/Rear Window", "Cabin/Grille", "Cabin/Bumper", "Bed/Tail Light L", "Bed/Tail Light R" })
+                Assert.That(t.Find(part), Is.Not.Null, part);
+            Assert.That(truck.BlobShadow, Is.Not.Null);
+            Assert.That(truck.BlobShadow.gameObject.activeSelf, Is.False);
+            Assert.That(truck.BlobShadow.shadowCastingMode, Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.Off));
+            Assert.That(truck.ModelVersion, Is.EqualTo(TruckModelBuilder.ModelVersion));
             Assert.That(truck.Cargo.gameObject.activeSelf, Is.False, "empty until it loads");
             // About cube-hunt's truck: 21.4 long, 11.4 wide, facing +Z, standing on the ground.
             Bounds b = new Bounds(t.position, Vector3.zero);

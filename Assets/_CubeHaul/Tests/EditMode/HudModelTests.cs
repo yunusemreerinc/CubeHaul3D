@@ -253,7 +253,13 @@ namespace CubeHaul.Tests.EditMode
         [TestCaseSource(nameof(Screens))]
         public void TheSlotsAndTheTrayFitEveryScreenWithFingertipTargets(ScreenLayoutTests.Screen screen)
         {
-            ScreenLayout layout = ScreenLayout.Compute(new ScreenLayoutInput { ScreenWidth = screen.W, ScreenHeight = screen.H, SafeArea = screen.Safe });
+            // The game's camera pitch (55°, Task 18) and Task 11's 60°.
+            foreach (double pitch in new[] { 55.0, 60.0 }) FitsAtPitch(screen, pitch);
+        }
+
+        static void FitsAtPitch(ScreenLayoutTests.Screen screen, double pitch)
+        {
+            ScreenLayout layout = ScreenLayout.Compute(new ScreenLayoutInput { ScreenWidth = screen.W, ScreenHeight = screen.H, SafeArea = screen.Safe, PitchDegrees = pitch });
             var map = new HudLayout(layout);
             foreach (int slots in new[] { 5, 6 })
             {

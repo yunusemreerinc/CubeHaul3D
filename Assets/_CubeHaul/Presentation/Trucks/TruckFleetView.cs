@@ -4,6 +4,7 @@ using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Roads;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Trucks;
+using CubeHaul.Presentation.Fx;
 using CubeHaul.Presentation.Grid;
 using UnityEngine;
 
@@ -31,6 +32,10 @@ namespace CubeHaul.Presentation.Trucks
         float speed = 1f;
         [SerializeField, Tooltip("Move trucks sent by hand in Update. Off: the owner calls Step.")]
         bool autoStep = true;
+        [SerializeField, Tooltip("Dust when a cube is lifted, a puff when it lands in the bed. Optional.")]
+        ParticleFx fx;
+        [SerializeField, Tooltip("A soft dark patch under each truck (the Low quality level, without shadow maps).")]
+        bool blobShadows;
 
         sealed class Active
         {
@@ -42,11 +47,13 @@ namespace CubeHaul.Presentation.Trucks
             public GameObject LoadCube;
             public Vector3 LoadFrom;
             public Vector3 LoadFromScale;
+            /// <summary>The cube has landed in the bed (the puff was shown).</summary>
+            public bool Landed;
         }
 
         readonly List<Active> active = new List<Active>();
         readonly Dictionary<TruckMotion, Active> byMotion = new Dictionary<TruckMotion, Active>();
-        readonly Dictionary<int, (Material paint, Material trim)> materials = new Dictionary<int, (Material, Material)>();
+        readonly Dictionary<int, (Material paint, Material trim, Material accent)> materials = new Dictionary<int, (Material, Material, Material)>();
         TruckPool pool;
         GameSession session;
         GridPresenter grid;
@@ -77,6 +84,21 @@ namespace CubeHaul.Presentation.Trucks
             get => prefab;
             set => prefab = value;
         }
+
+        public ParticleFx Fx
+        {
+            get => fx;
+            set => fx = value;
+        }
+
+        public bool BlobShadows
+        {
+            get => blobShadows;
+            set => blobShadows = value;
+        }
+
+        /// <summary>Cubes that have landed in a bed so far (each with its puff).</summary>
+        public int Landings { get; private set; }
 
         public bool AutoStep
         {
@@ -134,6 +156,8 @@ namespace CubeHaul.Presentation.Trucks
             a.LoadCube = cube;
             a.LoadFrom = cube.transform.position;
             a.LoadFromScale = cube.transform.lossyScale;
+            // A little dust where it comes loose (main.ts pickUp).
+            if (fx != null) fx.Dust(a.LoadFrom, a.LoadFromScale.x);
         }
 
         PaletteColor ColorOf(int color)
@@ -154,9 +178,13 @@ namespace CubeHaul.Presentation.Trucks
         void Track(TruckMotion motion, PaletteColor color, bool owned)
         {
             TruckVisual visual = Pool.Get();
-            (Material paint, Material trim) = MaterialsFor(color);
-            visual.SetPaint(paint, trim);
+            (Material paint, Material trim, Material accent) = MaterialsFor(color);
+            visual.SetPaint(paint, trim, accent);
+            // The cube in the bed is one of the board's cubes: same bevelled mesh, same material.
+            if (grid != null) visual.SetCargoLook(grid.CubeMeshShared, grid.MaterialOf(motion.Color));
             visual.SetCargo(false);
+            visual.SetCargoSettle(1);
+            visual.SetBlobShadow(blobShadows);
             visual.ResetWheels();
             var a = new Active { Motion = motion, Visual = visual, Owned = owned };
             active.Add(a);
@@ -219,6 +247,20 @@ namespace CubeHaul.Presentation.Trucks
                 t.localRotation = Quaternion.Euler(0f, 90f + (float)(angle * Mathf.Rad2Deg), 0f);
                 t.localScale = Vector3.one * scale;
                 v.SetCargo(m.CargoVisible);
+                v.SetBlobShadow(blobShadows);
+                // The cube settles into the bed: it lands a little squashed and springs back while the truck finishes loading.
+                if (m.CargoVisible && m.State == TruckState.Load)
+                {
+                    double k = (m.LoadProgress - TruckMotion.LandAt) / (1 - TruckMotion.LandAt);
+                    v.SetCargoSettle((float)(1 + 0.18 * (1 - k) * (1 - k)));
+                }
+                else v.SetCargoSettle(1);
+                if (!a.Landed && m.HasCargo && m.CargoVisible)
+                {
+                    a.Landed = true;
+                    Landings++;
+                    if (fx != null && v.Cargo != null) fx.Puff(v.Cargo.transform.position, v.transform.lossyScale.x / WorldMapper.UnitsPerDesign);
+                }
                 v.Roll(m.Odometer, (float)(1 / m.CarScale));
             }
             if (a.LoadCube != null) PlaceLoadingCube(a, angle);
@@ -258,10 +300,10 @@ namespace CubeHaul.Presentation.Trucks
             byMotion.Remove(a.Motion);
         }
 
-        (Material, Material) MaterialsFor(PaletteColor p)
+        (Material, Material, Material) MaterialsFor(PaletteColor p)
         {
             int key = p.GetHashCode();
-            if (materials.TryGetValue(key, out var pair) && pair.Item1 != null) return pair;
+            if (materials.TryGetValue(key, out var set) && set.Item1 != null) return set;
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
             Material paint = paintMaterial != null ? new Material(paintMaterial) : new Material(lit);
             var color = new Color32(p.R, p.G, p.B, 255);
@@ -275,8 +317,13 @@ namespace CubeHaul.Presentation.Trucks
             dark.a = 1;
             trim.SetColor("_BaseColor", dark);
             trim.color = dark;
-            materials[key] = (paint, trim);
-            return (paint, trim);
+            // The roof and the bed's rim: a lighter tint (cube-hunt's truck: shade(color, 0.3) on the roof).
+            Material accent = new Material(paint) { name = "Truck Accent " + p, hideFlags = HideFlags.DontSave };
+            Color light = Color.Lerp(color, Color.white, 0.35f);
+            accent.SetColor("_BaseColor", light);
+            accent.color = light;
+            materials[key] = (paint, trim, accent);
+            return (paint, trim, accent);
         }
 
         /// <summary>Sends every truck back to the pool at once (a new level), and every cube being loaded to the grid.</summary>
@@ -291,10 +338,11 @@ namespace CubeHaul.Presentation.Trucks
         {
             Unbind();
             pool?.DestroyAll();
-            foreach (var pair in materials.Values)
+            foreach (var set in materials.Values)
             {
-                DestroyNow(pair.Item1);
-                DestroyNow(pair.Item2);
+                DestroyNow(set.Item1);
+                DestroyNow(set.Item2);
+                DestroyNow(set.Item3);
             }
             materials.Clear();
         }

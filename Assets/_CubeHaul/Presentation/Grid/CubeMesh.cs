@@ -1,10 +1,37 @@
+using CubeHaul.Gameplay.Visual;
 using UnityEngine;
 
 namespace CubeHaul.Presentation.Grid
 {
-    /// <summary>A unit cube (side 1, centered on the origin) with flat-shaded faces: 24 vertices, 12 triangles.</summary>
+    /// <summary>
+    /// Unit cubes (side 1, centered on the origin), flat shaded: plain (24 vertices, 12 triangles), or with bevelled edges
+    /// (Task 18: <see cref="BevelCube"/>, 96 vertices), which the board's cubes use so each reads on its own.
+    /// </summary>
     public static class CubeMesh
     {
+        /// <summary>The board's cube: <see cref="BevelCube"/> as a Unity mesh.</summary>
+        public static Mesh CreateBevelled(float bevel = 0.1f)
+        {
+            BevelCube b = BevelCube.Create(bevel);
+            int n = b.VertexCount;
+            var vertices = new Vector3[n];
+            var normals = new Vector3[n];
+            var uvs = new Vector2[n];
+            for (int k = 0; k < n; k++)
+            {
+                vertices[k] = new Vector3(b.Positions[3 * k], b.Positions[3 * k + 1], b.Positions[3 * k + 2]);
+                normals[k] = new Vector3(b.Normals[3 * k], b.Normals[3 * k + 1], b.Normals[3 * k + 2]);
+                uvs[k] = new Vector2(vertices[k].x + vertices[k].z + 0.5f, vertices[k].y + 0.5f);
+            }
+            var mesh = new Mesh { name = "CubeHaul Bevelled Cube" };
+            mesh.vertices = vertices;
+            mesh.normals = normals;
+            mesh.uv = uvs;
+            mesh.triangles = b.Triangles;
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
         public static Mesh Create()
         {
             var normals = new[] { Vector3.up, Vector3.down, Vector3.forward, Vector3.back, Vector3.right, Vector3.left };

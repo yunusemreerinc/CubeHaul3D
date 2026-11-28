@@ -60,9 +60,11 @@ Game
 ├─ Main Camera        Camera (Solid Color #f6efe4), AudioListener, GameCameraRig
 ├─ Directional Light
 ├─ World
-│  ├─ Layout Preview  LayoutPreview: tahta ve rampa (yer tutucu kutular; slotları ve tepsiyi Görev 16'dan beri UI çizer)
+│  ├─ Layout Preview  LayoutPreview: tahta (yer tutucu kutu; slotları ve tepsiyi UI, rampayı RoadView çizer)
 │  ├─ Grid            GridPresenter: bölümün 3D küpleri (Görev 12, GRID_VIEW.md)
 │  ├─ Trucks          TruckFleetView: havuzlanmış kamyonlar (Görev 14, TRUCKS.md)
+│  ├─ Road            RoadView: yol, şerit çizgileri, duvarlar, rampa kapısı (Görev 18, VISUALS.md)
+│  ├─ Effects         ParticleFx + VisualQualityApplier: partiküller, kalite seviyesinin efektleri (Görev 18)
 │  └─ Road Debug      RoadDebugGizmos: kamyon rotaları gizmo olarak (Görev 13, ROADS.md)
 ├─ Game Loop          GameSessionDriver: oyun döngüsü, motor + kamyonlar (Görev 15, SESSION.md)
 ├─ UI                 Canvas, CanvasScaler, GraphicRaycaster, SessionControls (üst ve alt çubuk)

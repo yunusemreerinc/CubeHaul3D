@@ -105,8 +105,13 @@ namespace CubeHaul.Tests.PlayMode
             ScreenLayout layout = scene.Rig.Layout;
             Assert.That(layout.Fits, Is.True, layout.ToString());
             Rect region = ToRect(layout.WorldRegion);
-            Assert.That(scene.Preview.Renderers.Count, Is.GreaterThanOrEqualTo(2), "the board and the ramp (the UI draws the slots and the tray)");
-            foreach (Renderer r in scene.Preview.Renderers)
+            Assert.That(scene.Preview.Renderers.Count, Is.GreaterThanOrEqualTo(1), "the board (the UI draws the slots and the tray, the road view the ramp)");
+            // Task 18: the road, its walls and the ramp portal, for the largest picture.
+            scene.Road.Show(CubeHaul.Levels.LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors().Get("ringed-planet"));
+            var shown = new List<Renderer>(scene.Preview.Renderers);
+            shown.AddRange(scene.Road.GetComponentsInChildren<Renderer>());
+            Assert.That(shown.Count, Is.GreaterThan(8));
+            foreach (Renderer r in shown)
             {
                 Rect onScreen = ScreenRect(r.bounds);
                 Assert.That(Inside(region, onScreen), Is.True, $"{s}: {r.name} at {onScreen} leaves the world region {region}");
