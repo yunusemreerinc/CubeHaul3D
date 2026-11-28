@@ -66,7 +66,8 @@ Rotalar `RoadPathPlanner`'dan gelmeye devam ediyor; yol yalnızca görüntü. Te
 ## 4b. Ahşap zemin (`WoodPattern` → `TableView`)
 
 cube-hunt'ın arka planı açık renk ahşap kalaslar. Tahtanın hemen altına, kameranın gördüğü her yeri kaplayan geniş bir
-zemin serildi. Ekranda kalaslar yukarı doğru uzanıyor.
+zemin serildi. Ekranda kalaslar yukarı doğru uzanıyor. Zemin tek bir quad ve her yönde ekranın çok ötesine uzanıyor
+(tahtadan ~8000 tasarım birimi), böylece geniş bir editör Game penceresinde de kenarı görünmüyor.
 
 - **Doku:** Kodla üretilen 256×256 ahşap; dosya yok.
   - 4 dikey kalas, her biri biraz farklı sıcak bir ton.
