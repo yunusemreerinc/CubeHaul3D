@@ -7,8 +7,10 @@ namespace CubeHaul.UI.Hud
     /// A dashed rounded-rectangle outline filling its rect (draw.ts well: <c>setLineDash([4, 4])</c>, a one-unit line):
     /// dashes of <see cref="Dash"/> canvas units with <see cref="Gap"/> between them, <see cref="Thickness"/> wide,
     /// running clockwise from the top left corner's end like a canvas roundRect path, bent round the corners.
+    /// An Image without a sprite underneath (white texture, the same mesh path as the bays' other parts); only its
+    /// mesh is its own.
     /// </summary>
-    public sealed class UiDashedOutline : MaskableGraphic
+    public sealed class UiDashedOutline : Image
     {
         float radius = 10, dash = 4, gap = 4, thickness = 1;
 
@@ -28,7 +30,10 @@ namespace CubeHaul.UI.Hud
             SetVerticesDirty();
         }
 
-        protected override void OnPopulateMesh(VertexHelper vh)
+        protected override void OnPopulateMesh(VertexHelper vh) => Populate(vh);
+
+        /// <summary>Builds the dashes into <paramref name="vh"/> (tests read the mesh through it).</summary>
+        public void Populate(VertexHelper vh)
         {
             vh.Clear();
             Rect rect = GetPixelAdjustedRect();
