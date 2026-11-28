@@ -51,6 +51,8 @@ namespace CubeHaul.Gameplay.Roads
         public const double LaneDash = 5, LaneGap = 6, LaneLineWidth = 1.3;
         /// <summary>Brick wall thickness, and how far outside the cubes it stands (main.ts WALL_T, out).</summary>
         public const double WallThickness = 9.5, WallOut = 1;
+        /// <summary>A brick's length, and the mortar between bricks (draw.ts brickWall: 11 long, 0.5 in from each side).</summary>
+        public const double BrickLength = 11, Mortar = 1;
 
         /// <summary>Half the driveway's width: the outer ramp lane plus 14 (main.ts apron).</summary>
         public static double Apron => SimConstants.RampLanes[SimConstants.RampLanes.Count - 1] + 14;
@@ -98,6 +100,33 @@ namespace CubeHaul.Gameplay.Roads
                 }
             }
             return pieces;
+        }
+
+        /// <summary>
+        /// The bricks of a wall seen from above (draw.ts brickWall): two courses along the wall's long side, the second
+        /// shifted by half a brick, each brick inset by half the mortar on every side so the mortar shows between them.
+        /// Bricks cut by the wall's ends are cut, not dropped.
+        /// </summary>
+        public static List<RectD> Bricks(RectD wall)
+        {
+            var bricks = new List<RectD>();
+            bool along = wall.Width >= wall.Height;
+            double len = along ? wall.Width : wall.Height, thick = along ? wall.Height : wall.Width;
+            double course = thick / 2, m = Mortar / 2;
+            for (int row = 0; row < 2; row++)
+            {
+                double top = row * course;
+                for (double b = row == 0 ? 0 : -BrickLength / 2; b < len; b += BrickLength)
+                {
+                    double left = Math.Max(0, b) + m, right = Math.Min(len, b + BrickLength) - m;
+                    if (right - left < 0.5) continue;
+                    double a0 = top + m, a1 = top + course - m;
+                    bricks.Add(along
+                        ? RectD.FromMinMax(wall.XMin + left, wall.YMin + a0, wall.XMin + right, wall.YMin + a1)
+                        : RectD.FromMinMax(wall.XMin + a0, wall.YMin + left, wall.XMin + a1, wall.YMin + right));
+                }
+            }
+            return bricks;
         }
 
         /// <summary>A loop of the ring, <paramref name="offset"/> outside its center line, <paramref name="width"/> wide (main.ts loop(out) stroked).</summary>

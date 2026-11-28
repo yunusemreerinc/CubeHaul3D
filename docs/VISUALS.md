@@ -55,7 +55,7 @@ main.ts `drawBoard`, `drawWalls` ve `drawTunnel` 3D'ye taşındı:
 
 - **Halka:** ROAD_W (23) genişliğinde asfalt, iki yanda 2'şer bordür. Bordürlerin 2,5 içinde beyaz kenar çizgileri, ortada sarı kesik çizgi (6 dolu, 7 boş).
 - **Giriş yolu:** Rampaya inen giriş yolu; bordürleri, kenar çizgileri ve şeritler arasında kesik beyaz çizgiler var.
-- **Duvarlar:** Kapalı kenarlarda tuğla duvar (WALL_T 9,5), üstünde açık tuğla renginde bir başlık. Kamera yukarıdan baktığı için duvarın en çok görünen yüzü üstü; harç rengi başlık onu bordür gibi gösteriyordu. Alt kenar açıksa üst ve iki yan, yanlar açıksa yalnızca üst. Yükseklik en az 7 birim ve her bölümde küplerin 1,5 birim üstünde (küpler 0,9 hücre).
+- **Duvarlar:** Kapalı kenarlarda tuğla duvar (WALL_T 9,5). Yukarıdan bakınca cube-hunt'taki gibi okunur (draw.ts `brickWall`): harç rengi bir başlığın içine iki sıra tuğla oturur, ikinci sıra yarım tuğla kaydırılmıştır, tuğlalar 11 birim uzunluğunda ve 0,9 birim çıkıntılıdır. Işık her tuğlanın üstünü aydınlatıp yanlarını gölgeler. Duvarın gövdesi koyu tuğla rengindedir. Alt kenar açıksa duvar üstte ve iki yanda, yanlar açıksa yalnızca üstte durur. Yükseklik en az 7 birim ve her bölümde küplerin 1,5 birim üstündedir (küpler 0,9 hücre).
 - **Rampa kapısı:** Metal çerçeve, koyu tünel ağzı, üstünde sıcak lamba sırası. Eski düz "Ramp" kutusunun yerini aldı.
 - **Çizim maliyeti:** Her renk tek mesh, yolun tamamı yaklaşık 10 draw call. Düz katmanlar gölge düşürmez, alır. Duvarlar ve kapı gölge düşürür.
 
@@ -104,7 +104,7 @@ blob gölgeler ve partikül payı. Oyun sırasında seviye değiştirilirse bir 
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `VisualTests` (16) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Orta çizgi halka boyunca kesik. Pahlı küp kapalı, yüzleri dışa dönük, normalleri birim, alanı hesaplananla aynı. Her kalite seviyesi okunurluğu ve efektleri koruyor |
+| `VisualTests` (19) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Tuğlalar duvarın içinde, iki kaydırmalı sırada, üst üste binmiyor, aralarında harç görünüyor (draw.ts oranı, ~%72 tuğla). Orta çizgi halka boyunca kesik. Pahlı küp kapalı, yüzleri dışa dönük, normalleri birim, alanı hesaplananla aynı. Her kalite seviyesi okunurluğu ve efektleri koruyor |
 | `HudModelTests` (değişti) | EditMode | Tepsi ve slotlar 14 ekranda hem 55° hem 60° eğimde sığıyor |
 | `UnityProjectTests.EachQualityLevelHasItsOwnUrpProfile` | `dotnet test` | Low/Medium/High sırası, her birinin kendi URP asset'i ve ortak renderer'ı; Low'da gölge, MSAA ve HDR yok; Medium sert gölge ve 2× MSAA; High yumuşak gölge ve 4× MSAA; çözünürlük ölçeği 1; telefonlarda Medium, masaüstünde High |
 | `VisualSceneTests` (4) | **PlayMode** | **Kabul:** sahne belirgin şekilde 3D (55° ortografik kamera, pahlı küpler, sıcak ışık ve trilight ortam; yol, çizgiler, rampa kapısı, kapalı kenarlarda duvarlar). Low'da Low'un URP asset'i, gölge haritası yok, kamyonlarda blob gölge; küpler kasaya uçuyor ve iniyor, toz ve puf çıkıyor, konfeti Low payıyla. High'da yumuşak gölge, blob yok; oyun sırasında Medium'a geçiş bir karede uygulanıyor. Kasadaki küp tahtadaki küplerle aynı; iniyor, yassılıyor, eski boyuna dönüyor |

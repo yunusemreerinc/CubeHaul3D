@@ -23,7 +23,9 @@ namespace CubeHaul.Presentation.Roads
     public sealed class RoadView : MonoBehaviour
     {
         /// <summary>Heights above the board top, design units: flat paint layers stacked, walls and the portal standing up.</summary>
-        public const float CurbHeight = 0.5f, AsphaltHeight = 0.7f, LineHeight = 0.8f, WallHeight = 7f, CapHeight = 0.8f, PortalHeight = 4f;
+        public const float CurbHeight = 0.5f, AsphaltHeight = 0.7f, LineHeight = 0.8f, WallHeight = 7f, PortalHeight = 4f;
+        /// <summary>How far the bricks stand out of the mortar on top of a wall.</summary>
+        public const float BrickRelief = 0.9f;
 
         [SerializeField] GameSessionDriver driver;
         [SerializeField] LevelLibrary library;
@@ -36,8 +38,12 @@ namespace CubeHaul.Presentation.Roads
         static readonly Color CenterLine = new Color32(0xff, 0xd3, 0x6b, 0xff);
         static readonly Color LaneLine = new Color32(0xf4, 0xf4, 0xf4, 0xff);
         static readonly Color Brick = new Color32(0xc2, 0x55, 0x3a, 0xff);
-        /// <summary>The wall's top: seen from above it is most of the wall, so a lighter brick, not mortar (it read as a curb).</summary>
-        static readonly Color WallTop = new Color32(0xd9, 0x72, 0x55, 0xff);
+        /// <summary>
+        /// cube-hunt's brick wall from above (draw.ts brickWall): mortar, with bricks set in two staggered courses. The
+        /// wall's body is a deeper brick, so its sides read as brickwork too.
+        /// </summary>
+        static readonly Color Mortar = new Color32(0xe9, 0xd3, 0xb8, 0xff);
+        static readonly Color WallSide = new Color32(0xa8, 0x47, 0x30, 0xff);
         static readonly Color Metal = new Color32(0xd3, 0xcc, 0xc1, 0xff);
         static readonly Color Tunnel = new Color32(0x14, 0x17, 0x1d, 0xff);
         static readonly Color Lamp = new Color32(0xff, 0xd3, 0x6b, 0xff);
@@ -53,7 +59,7 @@ namespace CubeHaul.Presentation.Roads
             baseMaterial = material;
         }
 
-        /// <summary>The meshes by part name (Asphalt, Curb, EdgeLine, CenterDash, LaneDash, Wall, WallCap, Portal, Tunnel, Lamp).</summary>
+        /// <summary>The meshes by part name (Asphalt, Curb, EdgeLine, CenterDash, LaneDash, Wall, Mortar, Brick, Portal, Tunnel, Lamp).</summary>
         public Mesh MeshOf(string part) => parts.TryGetValue(part, out var p) ? p.mesh : null;
         public IReadOnlyList<RoadPiece> Pieces { get; private set; } = new RoadPiece[0];
 
@@ -117,8 +123,10 @@ namespace CubeHaul.Presentation.Roads
                     case RoadPieceKind.CenterDash: Add("CenterDash", p.Rect, top, top + LineHeight); break;
                     case RoadPieceKind.LaneDash: Add("LaneDash", p.Rect, top, top + LineHeight); break;
                     case RoadPieceKind.Wall:
+                        // The body, a layer of mortar on top, and the bricks set in it, standing out a little.
                         Add("Wall", p.Rect, top, top + wall);
-                        Add("WallCap", Grow(p.Rect, 0.4), top + wall, top + wall + CapHeight);
+                        Add("Mortar", p.Rect, top + wall, top + wall + 0.2f);
+                        foreach (RectD brick in RoadGeometry.Bricks(p.Rect)) Add("Brick", brick, top + wall, top + wall + BrickRelief);
                         break;
                 }
             }
@@ -154,7 +162,7 @@ namespace CubeHaul.Presentation.Roads
                 var renderer = go.GetComponent<MeshRenderer>();
                 renderer.sharedMaterial = material;
                 // The flat road layers receive shadows but cast none (they would only shadow each other).
-                bool stands = part == "Wall" || part == "WallCap" || part == "Portal" || part == "Lamp";
+                bool stands = part == "Wall" || part == "Brick" || part == "Portal" || part == "Lamp";
                 renderer.shadowCastingMode = stands ? ShadowCastingMode.On : ShadowCastingMode.Off;
                 renderer.receiveShadows = part != "Lamp";
                 renderer.lightProbeUsage = LightProbeUsage.Off;
@@ -226,8 +234,9 @@ namespace CubeHaul.Presentation.Roads
                 case "EdgeLine": color = EdgeLine; break;
                 case "CenterDash": color = CenterLine; break;
                 case "LaneDash": color = LaneLine; break;
-                case "Wall": color = Brick; smooth = 0.05f; break;
-                case "WallCap": color = WallTop; break;
+                case "Wall": color = WallSide; smooth = 0.05f; break;
+                case "Mortar": color = Mortar; smooth = 0.05f; break;
+                case "Brick": color = Brick; smooth = 0.1f; break;
                 case "Portal": color = Metal; smooth = 0.5f; break;
                 case "Tunnel": color = Tunnel; smooth = 0; break;
                 default: color = Lamp; smooth = 0.6f; break;

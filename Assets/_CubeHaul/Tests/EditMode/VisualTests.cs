@@ -100,6 +100,32 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(w.All(r => r.YMax <= field.YMax + 1e-9), Is.True, "never across the open bottom");
         }
 
+        [TestCase(0, 0, 300, 9.5)]
+        [TestCase(0, 0, 9.5, 250)]
+        [TestCase(10, 20, 17, 9.5)]
+        public void BricksLieInTwoStaggeredCoursesInsideTheirWall(double x, double y, double w, double h)
+        {
+            var wall = new RectD(x, y, w, h);
+            List<RectD> bricks = RoadGeometry.Bricks(wall);
+            double len = Math.Max(w, h), thick = Math.Min(w, h);
+            Assert.That(bricks, Is.Not.Empty);
+            foreach (RectD b in bricks) Assert.That(wall.Contains(b, 1e-9), Is.True, $"{b} outside {wall}");
+            for (int i = 0; i < bricks.Count; i++)
+                for (int j = i + 1; j < bricks.Count; j++)
+                    Assert.That(bricks[i].Overlaps(bricks[j], 1e-9), Is.False, $"{bricks[i]} and {bricks[j]} overlap");
+            double covered = bricks.Sum(b => b.Width * b.Height);
+            // draw.ts: each brick 10 × 3.75 in an 11 × 4.75 cell, about 72%; cut end bricks a little less.
+            Assert.That(covered / (w * h), Is.GreaterThan(0.65).And.LessThan(0.8), "mostly brick, with mortar showing between");
+            // Two courses, each a brick ahead of the other by half a brick (draw.ts: the second starts at -brick/2).
+            bool along = w >= h;
+            var starts = bricks.Select(b => along ? b.XMin : b.YMin).Distinct().OrderBy(v => v).ToArray();
+            var courses = bricks.Select(b => along ? b.YMin : b.XMin).Distinct().Count();
+            Assert.That(courses, Is.EqualTo(2));
+            if (len > 2 * RoadGeometry.BrickLength)
+                Assert.That(starts.Any(s => Math.Abs(s - ((along ? x : y) + RoadGeometry.BrickLength / 2 + RoadGeometry.Mortar / 2)) < 1e-9), Is.True, "the second course is staggered");
+            Assert.That(bricks.All(b => Math.Min(b.Width, b.Height) <= thick / 2), Is.True);
+        }
+
         [Test]
         public void TheCenterLineIsDashedAllRound()
         {

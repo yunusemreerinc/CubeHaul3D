@@ -103,12 +103,18 @@ namespace CubeHaul.Tests.PlayMode
             walls = scene.Road.MeshOf("Wall");
             Assert.That(walls.vertexCount, Is.EqualTo(3 * 20), "three walls, five faces each");
             Assert.That(walls.bounds.size.y, Is.GreaterThan(scene.Road.MeshOf("Asphalt").bounds.size.y * 4));
-            Assert.That(scene.Road.MeshOf("WallCap").vertexCount, Is.EqualTo(3 * 20));
-            // Taller than the cubes, so they never hide the wall, and red on top, so it reads as brick, not as a curb.
+            Assert.That(scene.Road.MeshOf("Mortar").vertexCount, Is.EqualTo(3 * 20), "mortar on top of each wall");
+            // Taller than the cubes, so they never hide the wall, and brickwork on top: cube-hunt's two staggered
+            // courses of bricks set in mortar (draw.ts brickWall).
             float cubeTop = scene.Grid.TopCenter(0).y;
             Assert.That(walls.bounds.max.y, Is.GreaterThan(cubeTop), "the walls stand above the cubes");
-            Color capColor = scene.Road.transform.Find("WallCap").GetComponent<MeshRenderer>().sharedMaterial.GetColor("_BaseColor");
-            Assert.That(capColor.r, Is.GreaterThan(capColor.g + 0.2f), "a brick-red top");
+            Mesh bricks = scene.Road.MeshOf("Brick");
+            Assert.That(bricks.vertexCount / 20, Is.GreaterThan(60), "rows of bricks, not one slab");
+            Assert.That(bricks.bounds.max.y, Is.GreaterThan(walls.bounds.max.y), "standing out of the mortar");
+            Color brick = scene.Road.transform.Find("Brick").GetComponent<MeshRenderer>().sharedMaterial.GetColor("_BaseColor");
+            Color mortar = scene.Road.transform.Find("Mortar").GetComponent<MeshRenderer>().sharedMaterial.GetColor("_BaseColor");
+            Assert.That(brick.r, Is.GreaterThan(brick.g + 0.3f), "brick red");
+            Assert.That(mortar.g, Is.GreaterThan(brick.g + 0.3f), "light mortar between the bricks");
         }
 
         [UnityTest]
