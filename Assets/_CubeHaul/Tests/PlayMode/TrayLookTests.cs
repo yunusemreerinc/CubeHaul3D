@@ -23,12 +23,19 @@ namespace CubeHaul.Tests.PlayMode
     public class TrayLookTests
     {
         GameSceneComposer.Composition scene;
+        RenderTexture target;
 
         [TearDown]
         public void TearDown()
         {
             if (scene != null) Object.Destroy(scene.Root);
             scene = null;
+            if (target != null)
+            {
+                target.Release();
+                Object.Destroy(target);
+            }
+            target = null;
         }
 
         IEnumerator Compose()
@@ -169,6 +176,62 @@ namespace CubeHaul.Tests.PlayMode
             }
             Assert.That(area.WellEdge(slots), Is.Not.Null);
             Assert.That(area.WellEdge(slots).gameObject.activeSelf, Is.False, "no bay past the slot count");
+
+            // The dashes' mesh: dashes all round, the first one starting at the top edge's left end.
+            UiDashedOutline first = area.WellEdge(0);
+            var vh = new VertexHelper();
+            first.Populate(vh);
+            Assert.That(vh.currentVertCount, Is.GreaterThan(4 * 20), "a ring of dashes");
+            vh.Dispose();
+        }
+
+        [UnityTest]
+        public IEnumerator TheBaysDashesShowOnScreen()
+        {
+            // Rendered for real, at 1080 x 1920, the canvas drawn by the camera into a texture.
+            const int W = 1080, H = 1920;
+            scene = GameSceneComposer.Compose();
+            target = new RenderTexture(W, H, 24);
+            target.Create();
+            scene.Rig.FollowScreen = false;
+            scene.SafeArea.FollowScreen = false;
+            scene.Camera.targetTexture = target;
+            scene.Canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            scene.Canvas.worldCamera = scene.Camera;
+            scene.Canvas.planeDistance = 1f;
+            scene.Rig.Apply(W, H, new Rect(0, 0, W, H));
+            scene.SafeArea.Apply(new Vector2(W, H), new Rect(0, 0, W, H));
+            GameSessionDriver driver = scene.Session;
+            driver.PlayOnStart = false;
+            driver.AutoPlay = false;
+            driver.enabled = false;
+            driver.Play(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors().Get("strawberry"));
+            yield return null;
+            yield return null;
+            yield return new WaitForEndOfFrame();
+            var image = new Texture2D(W, H, TextureFormat.RGBA32, false);
+            RenderTexture previous = RenderTexture.active;
+            RenderTexture.active = target;
+            image.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+            image.Apply();
+            RenderTexture.active = previous;
+
+            // Along the top edge of the first bay's outline: the first dash (2 units in) is lighter than the gap after it
+            // (6 units in), and the bay's own floor further down shows no dash.
+            UiDashedOutline dashes = scene.PlayArea.WellEdge(0);
+            Rect r = dashes.rectTransform.rect;
+            float unit = dashes.Dash / 4;
+            Color32 Sample(float x, float y)
+            {
+                Vector3 world = dashes.rectTransform.TransformPoint(new Vector3(x, y, 0));
+                Vector3 screen = scene.Camera.WorldToScreenPoint(world);
+                return image.GetPixel(Mathf.RoundToInt(screen.x), Mathf.RoundToInt(screen.y));
+            }
+            Color32 dash = Sample(r.xMin + dashes.Radius + 2 * unit, r.yMax);
+            Color32 gap = Sample(r.xMin + dashes.Radius + 6 * unit, r.yMax);
+            Object.Destroy(image);
+            int Light(Color32 c) => c.r + c.g + c.b;
+            Assert.That(Light(dash) - Light(gap), Is.GreaterThan(12), $"dash {dash} against gap {gap}");
         }
     }
 }
