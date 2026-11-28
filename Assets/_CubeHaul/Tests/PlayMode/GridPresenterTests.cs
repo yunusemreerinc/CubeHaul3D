@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Layout;
 using CubeHaul.Levels;
 using CubeHaul.Presentation;
 using CubeHaul.Presentation.Grid;
@@ -77,6 +78,7 @@ namespace CubeHaul.Tests.PlayMode
             for (int i = 0; i < p.Cells.Length; i++)
             {
                 GameObject cube = grid.CubeAt(i);
+                Assert.That(grid.HasBed(i), Is.EqualTo(p.Cells[i] >= 0), "cell " + i + ": a bed exactly under each cube");
                 if (p.Cells[i] < 0)
                 {
                     Assert.That(cube, Is.Null, "empty cell " + i + " has no cube");
@@ -102,6 +104,19 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(right.x, Is.GreaterThan(a.x));
             Assert.That(front.y, Is.LessThan(a.y));
             Assert.That(grid.GetComponentsInChildren<Collider>(true), Is.Empty, "no physics");
+
+            // The beds: one mesh per color, a darker tone of it, matte, just above the board, under the cubes.
+            for (int c = 0; c < p.Palette.Length; c++)
+            {
+                Color32 bed = grid.BedMaterialOf(c).GetColor("_BaseColor");
+                PaletteColor expected = grid.Field.BedColor(c);
+                Assert.That((bed.r, bed.g, bed.b), Is.EqualTo((expected.R, expected.G, expected.B)), "bed color " + c);
+                Assert.That(grid.BedMaterialOf(c).GetFloat("_Smoothness"), Is.LessThan(0.5f), "matte");
+                Bounds b = grid.BedMeshOf(c).bounds;
+                float y = GridPresenter.BoardTop * WorldMapper.UnitsPerDesign, lift = GridPresenter.BedLift * WorldMapper.UnitsPerDesign;
+                Assert.That(b.min.y, Is.EqualTo(y + lift).Within(1e-5f));
+                Assert.That(b.max.y, Is.EqualTo(y + lift).Within(1e-5f));
+            }
         }
 
         [UnityTest]
@@ -136,8 +151,27 @@ namespace CubeHaul.Tests.PlayMode
                 bool hidden = inFront < p.Cells.Length && p.Cells[inFront] >= 0;
                 if (!cube && !hidden && distance <= 40) wrong.Add($"empty cell {i}: shows {Hex(px)}, close to {p.Palette[nearest]}");
             }
+            // The gaps between columns: seen at the camera's pitch nothing hides them, and they show the bed (the cube's
+            // color, darker), not light stripes of board. Sampled between two cubes of a color whose cells in front are
+            // that color too.
+            int seams = 0;
+            var light = new List<string>();
+            for (int i = 0; i < p.Cells.Length; i++)
+            {
+                int col = i % p.Width, row = i / p.Width, c = p.Cells[i];
+                if (c < 0 || col + 1 >= p.Width || row + 1 >= p.Height) continue;
+                if (p.Cells[i + 1] != c || p.Cells[i + p.Width] != c || p.Cells[i + p.Width + 1] != c) continue;
+                RectD cell = grid.Field.CellRect(i);
+                Vector3 s = scene.Camera.WorldToScreenPoint(WorldMapper.FromDesign(cell.XMax, cell.CenterY, GridPresenter.BoardTop + GridPresenter.BedLift));
+                Color32 px = image.GetPixel(Mathf.RoundToInt(s.x), Mathf.RoundToInt(s.y));
+                PaletteColor bed = grid.Field.BedColor(c);
+                seams++;
+                if (Distance(px, new Color32(bed.R, bed.G, bed.B, 255)) > 30) light.Add($"seam right of cell {i}: {Hex(px)}, bed {bed}");
+            }
             Object.Destroy(image);
             Assert.That(wrong, Is.Empty, string.Join("\n", wrong.Take(20)));
+            Assert.That(seams, Is.GreaterThan(100));
+            Assert.That(light.Count, Is.LessThanOrEqualTo(seams / 10), $"{light.Count} of {seams} seams are not the bed's color:\n" + string.Join("\n", light.Take(20)));
             // And there are such empty cells to check (the transparent border round the strawberry).
             Assert.That(Enumerable.Range(0, p.Cells.Length).Count(i => p.Cells[i] < 0 && (i + p.Width >= p.Cells.Length || p.Cells[i + p.Width] < 0)), Is.GreaterThan(50));
         }
@@ -161,13 +195,26 @@ namespace CubeHaul.Tests.PlayMode
             }
             Assert.That(grid.Pool.InUseCount, Is.EqualTo(527));
 
+            foreach (Dispatch d in sent) Assert.That(grid.HasBed(d.Cell), Is.True, "claimed cube " + d.Cell + " keeps its bed");
+
             GameObject first = grid.CubeAt(sent[0].Cell);
+            int color = grid.Field.ColorOf(sent[0].Cell);
+            int collapsedBefore = Collapsed(grid.BedMeshOf(color));
             game.Collect(sent[0].Cell);
             yield return null;
             Assert.That(grid.CubeAt(sent[0].Cell), Is.Null, "collected cube is gone");
+            Assert.That(grid.HasBed(sent[0].Cell), Is.False, "and its bed with it");
+            Assert.That(Collapsed(grid.BedMeshOf(color)), Is.EqualTo(collapsedBefore + 1), "the bed is no longer drawn");
             Assert.That(first.activeSelf, Is.False, "and back in the pool");
             Assert.That((grid.Pool.InUseCount, grid.Pool.FreeCount), Is.EqualTo((526, 1)));
             Assert.That(grid.Field.VisibleCount, Is.EqualTo(game.Board.Remaining));
+
+            // A cube a truck takes off the board (to lift it into its bed) leaves no bed behind either.
+            Assert.That(sent.Count, Is.GreaterThan(1));
+            GameObject taken = grid.TakeCube(sent[1].Cell);
+            Assert.That(taken, Is.Not.Null);
+            Assert.That(grid.HasBed(sent[1].Cell), Is.False, "a taken cube's bed goes with it");
+            grid.ReturnCube(taken);
 
             foreach (Dispatch d in sent.Skip(1)) game.Collect(d.Cell);
             Assert.That(grid.SyncNow(), Is.EqualTo(sent.Count - 1));
@@ -192,6 +239,18 @@ namespace CubeHaul.Tests.PlayMode
         static Color Parse(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 
         static string Hex(Color32 c) => $"#{c.r:x2}{c.g:x2}{c.b:x2}";
+
+        static int Distance(Color32 a, Color32 b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b);
+
+        /// <summary>Beds collapsed to a point (no longer drawn) in a bed mesh.</summary>
+        static int Collapsed(Mesh mesh)
+        {
+            Vector3[] v = mesh.vertices;
+            int n = 0;
+            for (int q = 0; q < v.Length; q += 4)
+                if (v[q] == v[q + 1] && v[q] == v[q + 2] && v[q] == v[q + 3]) n++;
+            return n;
+        }
 
         static int Nearest(Color32[] palette, Color32 px, out int distance)
         {
