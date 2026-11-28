@@ -12,8 +12,11 @@ namespace CubeHaul.Presentation.Scenery
     [ExecuteAlways]
     public sealed class TableView : MonoBehaviour
     {
-        /// <summary>The table's extent, design units (y down): well past the screen on every side.</summary>
-        public const float Left = -500, Right = 920, Top = -400, Bottom = 1300;
+        /// <summary>
+        /// The table's extent, design units (y down): far past the screen on every side, whatever the window's shape
+        /// (a wide editor Game view shows much more than a phone does). One quad, so the size costs nothing.
+        /// </summary>
+        public const float Left = -8000, Right = 8420, Top = -8000, Bottom = 9000;
         /// <summary>Design units per texture repeat (four planks of 60).</summary>
         public const float Repeat = 240;
         const int TextureSize = 256;
