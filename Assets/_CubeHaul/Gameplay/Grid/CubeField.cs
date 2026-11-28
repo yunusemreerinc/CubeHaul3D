@@ -80,6 +80,22 @@ namespace CubeHaul.Gameplay.Grid
         public (double x, double y) DesignCenter(int cell) =>
             (field.X + (cell % Width + 0.5) * CellSize, field.Y + (cell / Width + 0.5) * CellSize);
 
+        /// <summary>The whole cell, design units: the cube stands in its middle, a gap's width short of its sides.</summary>
+        public RectD CellRect(int cell) =>
+            new RectD(field.X + cell % Width * CellSize, field.Y + cell / Width * CellSize, CellSize, CellSize);
+
+        /// <summary>
+        /// How much black goes into a cube's color for the bed under it (Task 18 follow-up, docs/VISUALS.md). Seen at the
+        /// camera's pitch, each cube's front face hides the gap to the row in front, but nothing hid the gaps between
+        /// columns: the cream board showed through as light stripes. A darker bed of the cube's own color under each
+        /// cell makes those gaps read as seams between cubes; when the cube is taken its bed goes too, and the cream
+        /// board shows, as in cube-hunt.
+        /// </summary>
+        public const double BedShade = -0.4;
+
+        /// <summary>The color of the bed under a cube of this palette color.</summary>
+        public PaletteColor BedColor(int color) => Palette[color].Shade(BedShade);
+
         /// <summary>The cell under a design point, or -1 outside the field. The inverse of <see cref="DesignCenter"/>.</summary>
         public int CellAt(double designX, double designY)
         {

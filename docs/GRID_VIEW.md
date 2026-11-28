@@ -56,7 +56,7 @@ hiçbir kararda kullanılmıyor.
 |---|---|---|
 | `CubeFieldTests` (20) | EditMode + `dotnet test` | Çilekte 527 küp, renkleri ve palet aynı. 10 bölümün her hücresinde indeks, renk, konum ve ters eşleme (`CellAt`) tahta ve cube-hunt ile aynı. Claim edilen küp kalıyor, toplanan gidiyor. 5 eşdeğerlik senaryosu (TS'te kaydedilmiş oyunlar) adım adım oynatılınca görünen küpler tahtadaki küpler, claim edilenler tahtadaki claim'ler, giden küpler de TS'in boşalttığı hücreler |
 | `GameAllocationTests.FollowingTheBoardWithTheCubeFieldAllocatesNothing` | `dotnet test` | Oyunu izlemek bellek ayırmıyor |
-| `GridPresenterTests` (4) | **PlayMode** | Çilek 1080×1920'de: her renkli hücrede kendi renginde küp, boş hücrede küp yok; küpün üst yüzü ekranda hücre merkezinde (0,5 px). Çizilen görüntüde her hücrenin rengi doğru. Claim edilen küp kalıyor, toplanan havuza dönüyor. Havuz bölümler arasında küpleri yeniden kullanıyor. Collider yok |
+| `GridPresenterTests` (4) | **PlayMode** | Çilek 1080×1920'de: her renkli hücrede kendi renginde küp, boş hücrede küp yok; küpün üst yüzü ekranda hücre merkezinde (0,5 px). Çizilen görüntüde her hücrenin rengi doğru. Her küpün altında kendi renginin koyu tonunda bir taban var; sütun araları krem değil taban renginde çiziliyor. Claim edilen küp tabanıyla kalıyor, toplanan ya da kamyona alınan küpün tabanı da kalkıyor, küp havuza dönüyor. Havuz bölümler arasında küpleri yeniden kullanıyor. Collider yok |
 
 ## 6. Elle doğrulama
 

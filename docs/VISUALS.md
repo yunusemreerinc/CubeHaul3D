@@ -29,6 +29,12 @@ parlak küplerin karşılığı.
 - **Boyut:** 216 köşe, 300 üçgen.
 - **Malzeme:** Parlaklık (smoothness) 0,62; kenarlarda belirgin bir parıltı oluşuyor.
 - **Okunaklılık:** Aynı renkteki iki komşu küp de, gölge olmadan da ayrı okunuyor.
+- **Taban:** Her küpün altında, hücresi büyüklüğünde, kendi renginin %40 koyu tonunda mat ve ince bir taban var
+  (`CubeField.BedColor`, `GridPresenter`; her renk tek mesh). Kamera eğik baktığı için her küpün ön yüzü önündeki
+  sıranın boşluğunu kapatıyor, sütun aralarını ise hiçbir şey kapatmıyordu: krem tahta açık renkli dikey çizgiler
+  olarak görünüyordu. Artık bu aralar küpler arasındaki gölge gibi okunuyor. Küp kamyona alınınca ya da toplanınca
+  tabanı da kalkıyor ve altta cube-hunt'taki gibi krem tahta görünüyor. Küp boyu, boşluk ve hücre/hitbox mantığı
+  değişmedi.
 - **Paylaşım:** Tahtadaki bütün küpler bu mesh'i paylaşıyor. Kamyonun kasasındaki küp de tahtadaki küplerle aynı mesh'i ve aynı materyali kullanıyor; kasaya uçan küp indiğinde birebir aynı görünüyor.
 
 ## 3. Kamyon (model sürümü 2)
@@ -115,7 +121,7 @@ blob gölgeler ve partikül payı. Oyun sırasında seviye değiştirilirse bir 
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `VisualTests` (21) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Tuğlalar duvarın içinde, iki kaydırmalı sırada, üst üste binmiyor, aralarında harç görünüyor (draw.ts oranı, ~%72 tuğla). Orta çizgi halka boyunca kesik. Yol köşeleri yuvarlak (keskin dış köşe kesik, rotanın döndüğü nokta asfaltta) ve orta çizgi köşelerde kavisi izliyor. Yuvarlak küp kapalı ve yüzleri dışa dönük; her köşe yuvarlak yüzeyde, keskin köşe yok. Ahşap desen sıcak tonlu; derzler, damarlar ve dikişsiz tekrar test ediliyor. Her kalite seviyesi okunurluğu ve efektleri koruyor |
+| `VisualTests` (22) | EditMode + `dotnet test` | 10 bölümde rotalardaki her nokta asfaltta ya da tarlaya yaklaşma şeridinde; hiçbir rota duvardan geçmiyor; yol küplerin üstüne binmiyor; çizgiler asfaltta. Duvarlar tam kapalı kenarlarda (All 0, Sides 1, Bottom 3). Tuğlalar duvarın içinde, iki kaydırmalı sırada, üst üste binmiyor, aralarında harç görünüyor (draw.ts oranı, ~%72 tuğla). Orta çizgi halka boyunca kesik. Yol köşeleri yuvarlak (keskin dış köşe kesik, rotanın döndüğü nokta asfaltta) ve orta çizgi köşelerde kavisi izliyor. Yuvarlak küp kapalı ve yüzleri dışa dönük; her köşe yuvarlak yüzeyde, keskin köşe yok. Ahşap desen sıcak tonlu; derzler, damarlar ve dikişsiz tekrar test ediliyor. Küp tabanları hücreyi tam kaplıyor, komşu tabanlar birleşiyor, renk küpün %40 koyu tonu. Her kalite seviyesi okunurluğu ve efektleri koruyor |
 | `HudModelTests` (değişti) | EditMode | Tepsi ve slotlar 14 ekranda hem 55° hem 60° eğimde sığıyor |
 | `UnityProjectTests.EachQualityLevelHasItsOwnUrpProfile` | `dotnet test` | Low/Medium/High sırası, her birinin kendi URP asset'i ve ortak renderer'ı; Low'da gölge, MSAA ve HDR yok; Medium sert gölge ve 2× MSAA; High yumuşak gölge ve 4× MSAA; çözünürlük ölçeği 1; telefonlarda Medium, masaüstünde High |
 | `VisualSceneTests` (4) | **PlayMode** | **Kabul:** sahne belirgin şekilde 3D (55° ortografik kamera, yuvarlak parlak küpler, ahşap zemin bütün görüntüyü kaplıyor, sıcak ışık ve trilight ortam; yol, çizgiler, rampa kapısı, kapalı kenarlarda tuğla duvarlar). Low'da Low'un URP asset'i, gölge haritası yok, kamyonlarda blob gölge; küpler kasaya uçuyor ve iniyor, toz ve puf çıkıyor, konfeti Low payıyla. High'da yumuşak gölge, blob yok; oyun sırasında Medium'a geçiş bir karede uygulanıyor. Kasadaki küp tahtadaki küplerle aynı; iniyor, yassılıyor, eski boyuna dönüyor |

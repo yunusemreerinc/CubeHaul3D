@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Layout;
 using CubeHaul.Levels;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace CubeHaul.Presentation.Grid
 {
@@ -14,12 +16,18 @@ namespace CubeHaul.Presentation.Grid
     ///
     /// Rendering: cubes share one mesh and one material per palette color (GPU instancing enabled), so URP's SRP Batcher
     /// draws a whole level in a handful of batches; the cube GameObjects come from a pool and are reused between levels.
+    ///
+    /// Beds: under each cube lies a flat square the size of its cell in a darker tone of its color
+    /// (<see cref="CubeField.BedColor"/>), so the gaps between cubes read as seams instead of light stripes of board.
+    /// One mesh per palette color; a bed goes when its cube leaves the cell (taken by a truck, or collected).
     /// </summary>
     [ExecuteAlways]
     public sealed class GridPresenter : MonoBehaviour
     {
         /// <summary>Top of the board the cubes stand on, design units (LayoutPreview's board box).</summary>
         public const float BoardTop = 2f;
+        /// <summary>How far the beds lie above the board, design units: just enough never to fight with its top.</summary>
+        public const float BedLift = 0.1f;
 
         [SerializeField, Tooltip("Shows this level of the library when enabled (and in the Editor).")]
         LevelLibrary library;
@@ -39,6 +47,14 @@ namespace CubeHaul.Presentation.Grid
         Transform cubeRoot;
         Mesh mesh;
         Board board;
+        Transform bedRoot;
+        GameObject[] bedObjects = new GameObject[0];
+        Mesh[] bedMeshes = new Mesh[0];
+        Vector3[][] bedVertices = new Vector3[0][];
+        Material[] bedMaterials = new Material[0];
+        bool[] bedDirty = new bool[0];
+        /// <summary>Per cell: its bed's quad in its color's mesh, or -1 (no bed).</summary>
+        int[] bedQuad = new int[0];
 
         public CubeField Field => field;
         public CubePool Pool => pool;
@@ -68,6 +84,15 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>The material of a palette color's cubes, or null.</summary>
         public Material MaterialOf(int color) => color >= 0 && color < materials.Length ? materials[color] : null;
 
+        /// <summary>The material of the beds under a palette color's cubes, or null.</summary>
+        public Material BedMaterialOf(int color) => color >= 0 && color < bedMaterials.Length ? bedMaterials[color] : null;
+
+        /// <summary>The mesh of the beds under a palette color's cubes (a taken cube's bed is collapsed to a point), or null.</summary>
+        public Mesh BedMeshOf(int color) => color >= 0 && color < bedMeshes.Length ? bedMeshes[color] : null;
+
+        /// <summary>Whether the cell has a bed under it: exactly while its cube is on the board.</summary>
+        public bool HasBed(int cell) => cell >= 0 && cell < bedQuad.Length && bedQuad[cell] >= 0;
+
         /// <summary>Side of a cube, design units.</summary>
         public float CubeSize => field == null ? 0f : (float)(field.CellSize * (1 - gap));
 
@@ -89,11 +114,14 @@ namespace CubeHaul.Presentation.Grid
             mesh = null;
             if (cubeRoot != null) DestroyNow(cubeRoot.gameObject);
             cubeRoot = null;
+            if (bedRoot != null) DestroyNow(bedRoot.gameObject);
+            bedRoot = null;
         }
 
         void LateUpdate()
         {
             if (board != null) SyncNow();
+            FlushBeds();
         }
 
         /// <summary>Shows a picture's cubes, all present. Any game previously bound is unbound.</summary>
@@ -117,6 +145,7 @@ namespace CubeHaul.Presentation.Grid
                 go.transform.localScale = scale;
                 cubes[i] = go;
             }
+            BuildBeds();
         }
 
         /// <summary>Follows this board from now on: every frame, cubes of cells it has emptied go; claimed ones stay.</summary>
@@ -139,7 +168,9 @@ namespace CubeHaul.Presentation.Grid
                 if (cubes[cell] == null) continue; // taken by its truck (TakeCube)
                 pool.Release(cubes[cell]);
                 cubes[cell] = null;
+                HideBed(cell);
             }
+            FlushBeds();
             return n;
         }
 
@@ -153,7 +184,11 @@ namespace CubeHaul.Presentation.Grid
         public GameObject TakeCube(int cell)
         {
             GameObject go = CubeAt(cell);
-            if (go != null) cubes[cell] = null;
+            if (go != null)
+            {
+                cubes[cell] = null;
+                HideBed(cell);
+            }
             return go;
         }
 
@@ -179,7 +214,114 @@ namespace CubeHaul.Presentation.Grid
             cubes = new GameObject[0];
             foreach (Material m in materials) DestroyNow(m);
             materials = new Material[0];
+            foreach (GameObject go in bedObjects) DestroyNow(go);
+            foreach (Mesh m in bedMeshes) DestroyNow(m);
+            foreach (Material m in bedMaterials) DestroyNow(m);
+            bedObjects = new GameObject[0];
+            bedMeshes = new Mesh[0];
+            bedVertices = new Vector3[0][];
+            bedMaterials = new Material[0];
+            bedDirty = new bool[0];
+            bedQuad = new int[0];
             field = null;
+        }
+
+        /// <summary>One mesh per palette color: a flat square over each of its cubes' cells, just above the board.</summary>
+        void BuildBeds()
+        {
+            if (bedRoot == null)
+            {
+                var root = new GameObject("Beds") { hideFlags = HideFlags.DontSave };
+                root.transform.SetParent(transform, false);
+                bedRoot = root.transform;
+            }
+            int colors = field.Palette.Length;
+            var counts = new int[colors];
+            bedQuad = new int[field.CellCount];
+            for (int i = 0; i < field.CellCount; i++)
+            {
+                if (!field.IsVisible(i)) { bedQuad[i] = -1; continue; }
+                bedQuad[i] = counts[field.ColorOf(i)]++;
+            }
+            bedObjects = new GameObject[colors];
+            bedMeshes = new Mesh[colors];
+            bedVertices = new Vector3[colors][];
+            bedMaterials = new Material[colors];
+            bedDirty = new bool[colors];
+            for (int c = 0; c < colors; c++)
+            {
+                if (counts[c] == 0) continue;
+                var vertices = new Vector3[4 * counts[c]];
+                var normals = new Vector3[vertices.Length];
+                var triangles = new int[6 * counts[c]];
+                for (int i = 0; i < field.CellCount; i++)
+                {
+                    if (bedQuad[i] < 0 || field.ColorOf(i) != c) continue;
+                    int q = bedQuad[i], v = 4 * q, t = 6 * q;
+                    RectD r = field.CellRect(i);
+                    // Front left, back left, back right, front right (y down in design, so the back is the smaller y):
+                    // seen from above, clockwise, so the square faces up.
+                    vertices[v] = WorldMapper.FromDesign(r.XMin, r.YMax, BoardTop + BedLift);
+                    vertices[v + 1] = WorldMapper.FromDesign(r.XMin, r.YMin, BoardTop + BedLift);
+                    vertices[v + 2] = WorldMapper.FromDesign(r.XMax, r.YMin, BoardTop + BedLift);
+                    vertices[v + 3] = WorldMapper.FromDesign(r.XMax, r.YMax, BoardTop + BedLift);
+                    for (int k = 0; k < 4; k++) normals[v + k] = Vector3.up;
+                    triangles[t] = v;
+                    triangles[t + 1] = v + 1;
+                    triangles[t + 2] = v + 2;
+                    triangles[t + 3] = v;
+                    triangles[t + 4] = v + 2;
+                    triangles[t + 5] = v + 3;
+                }
+                var m = new Mesh { name = "Beds " + field.Palette[c], hideFlags = HideFlags.DontSave };
+                if (vertices.Length > 65535) m.indexFormat = IndexFormat.UInt32;
+                m.MarkDynamic();
+                m.vertices = vertices;
+                m.normals = normals;
+                m.triangles = triangles;
+                m.RecalculateBounds();
+
+                Material material = MaterialFor(field.BedColor(c));
+                material.name = "Bed " + field.Palette[c];
+                if (!unlit) material.SetFloat("_Smoothness", 0.2f); // a matte seam, no highlight of its own
+
+                var go = new GameObject("Beds " + field.Palette[c], typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
+                go.transform.SetParent(bedRoot, false);
+                go.GetComponent<MeshFilter>().sharedMesh = m;
+                var renderer = go.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = ShadowCastingMode.Off;
+                renderer.receiveShadows = true;
+                renderer.lightProbeUsage = LightProbeUsage.Off;
+                renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+
+                bedObjects[c] = go;
+                bedMeshes[c] = m;
+                bedVertices[c] = vertices;
+                bedMaterials[c] = material;
+            }
+        }
+
+        /// <summary>The cell's cube has left it: its bed collapses to a point (drawn as nothing) on the next flush.</summary>
+        void HideBed(int cell)
+        {
+            if (!HasBed(cell)) return;
+            int c = field.ColorOf(cell), v = 4 * bedQuad[cell];
+            Vector3[] vertices = bedVertices[c];
+            vertices[v + 1] = vertices[v + 2] = vertices[v + 3] = vertices[v];
+            bedQuad[cell] = -1;
+            bedDirty[c] = true;
+        }
+
+        /// <summary>Uploads the bed meshes that changed. Allocation-free.</summary>
+        void FlushBeds()
+        {
+            for (int c = 0; c < bedDirty.Length; c++)
+            {
+                if (!bedDirty[c]) continue;
+                bedMeshes[c].vertices = bedVertices[c];
+                bedDirty[c] = false;
+            }
         }
 
         void EnsurePool()

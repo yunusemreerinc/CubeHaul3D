@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay;
+using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Layout;
 using CubeHaul.Gameplay.Roads;
 using CubeHaul.Gameplay.Visual;
@@ -219,6 +220,42 @@ namespace CubeHaul.Tests.EditMode
             foreach (var kv in edges)
                 Assert.That(edges.TryGetValue((kv.Key.Item2, kv.Key.Item1), out int back) && back == kv.Value, Is.True, $"edge {kv.Key} is not shared both ways");
             Assert.Throws<ArgumentOutOfRangeException>(() => RoundedCube.Create(0.5f));
+        }
+
+        [Test]
+        public void EachCubeLiesOnADarkerBedThatFillsItsCell()
+        {
+            foreach (string id in LevelIds())
+            {
+                var f = new CubeField(Repo.Get(id).Picture);
+                for (int i = 0; i < f.CellCount; i++)
+                {
+                    RectD r = f.CellRect(i);
+                    (double x, double y) = f.DesignCenter(i);
+                    Assert.That(r.CenterX, Is.EqualTo(x).Within(1e-9), $"{id} cell {i}: the bed is centered on the cube");
+                    Assert.That(r.CenterY, Is.EqualTo(y).Within(1e-9), $"{id} cell {i}: the bed is centered on the cube");
+                    Assert.That(r.Width, Is.EqualTo(f.CellSize).Within(1e-9), $"{id} cell {i}: the whole cell");
+                    Assert.That(r.Height, Is.EqualTo(f.CellSize).Within(1e-9), $"{id} cell {i}: the whole cell");
+                    Assert.That(f.CellAt(x, y), Is.EqualTo(i));
+                    // Neighbouring beds meet: no board shows between them, whatever the gap between the cubes.
+                    if (f.Column(i) + 1 < f.Width) Assert.That(f.CellRect(i + 1).XMin, Is.EqualTo(r.XMax).Within(1e-9), $"{id} cell {i}: right");
+                    if (f.Row(i) + 1 < f.Height) Assert.That(f.CellRect(i + f.Width).YMin, Is.EqualTo(r.YMax).Within(1e-9), $"{id} cell {i}: front");
+                }
+                RectD first = f.CellRect(0), last = f.CellRect(f.CellCount - 1);
+                double off = Math.Abs(first.XMin - f.Field.XMin) + Math.Abs(first.YMin - f.Field.YMin) + Math.Abs(last.XMax - f.Field.XMax) + Math.Abs(last.YMax - f.Field.YMax);
+                Assert.That(off, Is.LessThan(1e-9), $"{id}: the beds cover the field exactly");
+
+                // Each bed is its cube's color, darker (draw.ts shade, 40% black): a seam, not a different color.
+                for (int c = 0; c < f.Palette.Length; c++)
+                {
+                    PaletteColor color = f.Palette[c], bed = f.BedColor(c);
+                    Assert.That(bed, Is.EqualTo(color.Shade(CubeField.BedShade)));
+                    Assert.That(bed.R, Is.EqualTo(color.R * 0.6).Within(0.5), $"{id} {color}");
+                    Assert.That(bed.G, Is.EqualTo(color.G * 0.6).Within(0.5), $"{id} {color}");
+                    Assert.That(bed.B, Is.EqualTo(color.B * 0.6).Within(0.5), $"{id} {color}");
+                    if (color.Luminance > 0.05) Assert.That(bed.Luminance, Is.LessThan(color.Luminance * 0.65), $"{id} {color}: clearly darker");
+                }
+            }
         }
 
         [Test]
