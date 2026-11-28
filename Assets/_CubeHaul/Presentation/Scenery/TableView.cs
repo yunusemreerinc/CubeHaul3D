@@ -53,7 +53,9 @@ namespace CubeHaul.Presentation.Scenery
             texture.wrapMode = TextureWrapMode.Repeat;
             texture.filterMode = FilterMode.Bilinear;
             texture.anisoLevel = 2;
-            texture.LoadRawTextureData(WoodPattern.Pixels(TextureSize));
+            // Only the top mip level's pixels; Apply makes the smaller levels. (LoadRawTextureData would want every level's
+            // data for a mipmapped texture, and throws on one level's worth.)
+            texture.SetPixelData(WoodPattern.Pixels(TextureSize), 0);
             texture.Apply(true, true);
 
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
