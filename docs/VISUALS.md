@@ -55,7 +55,7 @@ main.ts `drawBoard`, `drawWalls` ve `drawTunnel` 3D'ye taşındı:
 
 - **Halka:** ROAD_W (23) genişliğinde asfalt, iki yanda 2'şer bordür. Bordürlerin 2,5 içinde beyaz kenar çizgileri, ortada sarı kesik çizgi (6 dolu, 7 boş).
 - **Giriş yolu:** Rampaya inen giriş yolu; bordürleri, kenar çizgileri ve şeritler arasında kesik beyaz çizgiler var.
-- **Duvarlar:** Kapalı kenarlarda tuğla duvar (WALL_T 9,5), üstünde harç rengi başlık. Alt kenar açıksa üst ve iki yan, yanlar açıksa yalnızca üst. Duvarlar 7 birim yüksekliğinde.
+- **Duvarlar:** Kapalı kenarlarda tuğla duvar (WALL_T 9,5), üstünde açık tuğla renginde bir başlık. Kamera yukarıdan baktığı için duvarın en çok görünen yüzü üstü; harç rengi başlık onu bordür gibi gösteriyordu. Alt kenar açıksa üst ve iki yan, yanlar açıksa yalnızca üst. Yükseklik en az 7 birim ve her bölümde küplerin 1,5 birim üstünde (küpler 0,9 hücre).
 - **Rampa kapısı:** Metal çerçeve, koyu tünel ağzı, üstünde sıcak lamba sırası. Eski düz "Ramp" kutusunun yerini aldı.
 - **Çizim maliyeti:** Her renk tek mesh, yolun tamamı yaklaşık 10 draw call. Düz katmanlar gölge düşürmez, alır. Duvarlar ve kapı gölge düşürür.
 

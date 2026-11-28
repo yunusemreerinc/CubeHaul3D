@@ -104,6 +104,11 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(walls.vertexCount, Is.EqualTo(3 * 20), "three walls, five faces each");
             Assert.That(walls.bounds.size.y, Is.GreaterThan(scene.Road.MeshOf("Asphalt").bounds.size.y * 4));
             Assert.That(scene.Road.MeshOf("WallCap").vertexCount, Is.EqualTo(3 * 20));
+            // Taller than the cubes, so they never hide the wall, and red on top, so it reads as brick, not as a curb.
+            float cubeTop = scene.Grid.TopCenter(0).y;
+            Assert.That(walls.bounds.max.y, Is.GreaterThan(cubeTop), "the walls stand above the cubes");
+            Color capColor = scene.Road.transform.Find("WallCap").GetComponent<MeshRenderer>().sharedMaterial.GetColor("_BaseColor");
+            Assert.That(capColor.r, Is.GreaterThan(capColor.g + 0.2f), "a brick-red top");
         }
 
         [UnityTest]

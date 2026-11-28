@@ -36,7 +36,8 @@ namespace CubeHaul.Presentation.Roads
         static readonly Color CenterLine = new Color32(0xff, 0xd3, 0x6b, 0xff);
         static readonly Color LaneLine = new Color32(0xf4, 0xf4, 0xf4, 0xff);
         static readonly Color Brick = new Color32(0xc2, 0x55, 0x3a, 0xff);
-        static readonly Color Mortar = new Color32(0xe9, 0xd3, 0xb8, 0xff);
+        /// <summary>The wall's top: seen from above it is most of the wall, so a lighter brick, not mortar (it read as a curb).</summary>
+        static readonly Color WallTop = new Color32(0xd9, 0x72, 0x55, 0xff);
         static readonly Color Metal = new Color32(0xd3, 0xcc, 0xc1, 0xff);
         static readonly Color Tunnel = new Color32(0x14, 0x17, 0x1d, 0xff);
         static readonly Color Lamp = new Color32(0xff, 0xd3, 0x6b, 0xff);
@@ -103,6 +104,9 @@ namespace CubeHaul.Presentation.Roads
                 list.Add((r, h0, h1));
             }
             float top = GridPresenter.BoardTop;
+            // Walls stand a little above the cubes, whatever the cell size (cubes are 0.9 cells high).
+            double cellSize = DesignLayout.CellSize(level.Picture.Width, level.Picture.Height);
+            float wall = WallHeightFor(cellSize);
             foreach (RoadPiece p in pieces)
             {
                 switch (p.Kind)
@@ -113,8 +117,8 @@ namespace CubeHaul.Presentation.Roads
                     case RoadPieceKind.CenterDash: Add("CenterDash", p.Rect, top, top + LineHeight); break;
                     case RoadPieceKind.LaneDash: Add("LaneDash", p.Rect, top, top + LineHeight); break;
                     case RoadPieceKind.Wall:
-                        Add("Wall", p.Rect, top, top + WallHeight);
-                        Add("WallCap", Grow(p.Rect, 0.4), top + WallHeight, top + WallHeight + CapHeight);
+                        Add("Wall", p.Rect, top, top + wall);
+                        Add("WallCap", Grow(p.Rect, 0.4), top + wall, top + wall + CapHeight);
                         break;
                 }
             }
@@ -133,6 +137,9 @@ namespace CubeHaul.Presentation.Roads
             foreach (string part in new List<string>(parts.Keys))
                 if (!boxes.ContainsKey(part)) SetPart(part, new List<(RectD, float, float)>());
         }
+
+        /// <summary>A wall's height for this cell size: at least <see cref="WallHeight"/>, and 1.5 above the cubes.</summary>
+        public static float WallHeightFor(double cellSize) => Mathf.Max(WallHeight, (float)(cellSize * 0.9 + 1.5));
 
         static RectD Grow(RectD r, double by) => RectD.FromMinMax(r.XMin - by, r.YMin - by, r.XMax + by, r.YMax + by);
 
@@ -220,7 +227,7 @@ namespace CubeHaul.Presentation.Roads
                 case "CenterDash": color = CenterLine; break;
                 case "LaneDash": color = LaneLine; break;
                 case "Wall": color = Brick; smooth = 0.05f; break;
-                case "WallCap": color = Mortar; break;
+                case "WallCap": color = WallTop; break;
                 case "Portal": color = Metal; smooth = 0.5f; break;
                 case "Tunnel": color = Tunnel; smooth = 0; break;
                 default: color = Lamp; smooth = 0.6f; break;
