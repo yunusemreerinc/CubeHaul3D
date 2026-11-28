@@ -1,13 +1,15 @@
 using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Hud;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CubeHaul.UI.Hud
 {
     /// <summary>
-    /// One crate as uGUI images (Task 16): cube-hunt's "pod" (view/draw.ts) — a darker base under the face for depth, the
-    /// face in the crate's color with a gloss band, a thin edge — and its count ("countLabel": white lettering with an
-    /// outline in a deep shade of the color and a drop under it; dark lettering on light colors). Slot crates also have
+    /// One crate as uGUI images (Task 16): cube-hunt's "pod" (view/draw.ts) — a soft shadow, a darker base under the face
+    /// for depth, the face fading from a light tint to the crate's color (<see cref="UiGradient"/>), a gloss band fading
+    /// out downwards, a thin edge — and its count ("countLabel", <see cref="CountLabelEffect"/>: Nunito Black, white
+    /// lettering with a round outline in a deep shade of the color and a drop under it; dark lettering on light colors). Slot crates also have
     /// the progress bar and the "on hold" stripes. Placed by its bottom middle in canvas units, so it can stretch, dip
     /// and wobble from its base like main.ts's crates. Nothing in it takes touches.
     /// </summary>
@@ -18,16 +20,25 @@ namespace CubeHaul.UI.Hud
         public Text Label { get; private set; }
 
         CanvasGroup bodyGroup;
-        Image baseImage, face, gloss, edge, flash;
-        RectTransform faceRect, baseRect, glossRect, edgeRect, flashRect, labelRect;
-        Outline labelOutline;
-        Shadow labelDrop;
+        Image shadow, baseImage, face, gloss, edge, flash;
+        RectTransform shadowRect, faceRect, baseRect, glossRect, edgeRect, flashRect, labelRect;
+        UiGradient faceGradient, glossGradient;
+        CountLabelEffect labelEffect;
         RectTransform stripesClip;
         Image stripes, barTrack, barFill;
         int shownCount = int.MinValue;
         string shownText;
 
         public bool Visible => Root.gameObject.activeSelf;
+
+        /// <summary>The face's gradient (tests).</summary>
+        public VerticalGradient FaceGradient => faceGradient.Gradient;
+        public VerticalGradient GlossGradient => glossGradient.Gradient;
+        public CountLabelEffect LabelEffect => labelEffect;
+        public RectTransform ShadowRect => shadowRect;
+
+        /// <summary>draw.ts pod's shadow: rgba(80,45,15,0.28), blur 10, 4 down.</summary>
+        public static readonly Color ShadowColor = new Color(80 / 255f, 45 / 255f, 15 / 255f, 0.28f);
 
         public static CrateWidget Create(Transform parent, string name, bool slotParts, Font font)
         {
@@ -39,9 +50,17 @@ namespace CubeHaul.UI.Hud
             w.bodyGroup = w.Body.gameObject.AddComponent<CanvasGroup>();
             w.bodyGroup.blocksRaycasts = false;
             w.bodyGroup.interactable = false;
+            w.shadow = ImageOf(w.Body, "Shadow", UiShapes.Soft, out w.shadowRect);
+            w.shadow.color = ShadowColor;
             w.baseImage = ImageOf(w.Body, "Base", UiShapes.Rounded, out w.baseRect);
             w.face = ImageOf(w.Body, "Face", UiShapes.Rounded, out w.faceRect);
+            w.face.color = Color.white;
+            w.faceGradient = w.face.gameObject.AddComponent<UiGradient>();
             w.gloss = ImageOf(w.Body, "Gloss", UiShapes.Rounded, out w.glossRect);
+            w.gloss.color = Color.white;
+            w.glossGradient = w.gloss.gameObject.AddComponent<UiGradient>();
+            // draw.ts: white at 0.4 at the top of the band, gone at its bottom.
+            w.glossGradient.Set(0, new Rgba(1, 1, 1, 0.4), 1, new Rgba(1, 1, 1, 0));
             w.edge = ImageOf(w.Body, "Edge", UiShapes.Outline, out w.edgeRect);
             if (slotParts)
             {
@@ -61,13 +80,12 @@ namespace CubeHaul.UI.Hud
             w.labelRect = Rect("Count", w.Root);
             w.Label = w.labelRect.gameObject.AddComponent<Text>();
             w.Label.font = font;
-            w.Label.fontStyle = FontStyle.Bold;
+            w.Label.fontStyle = font == UiFonts.Label ? UiFonts.LabelStyle : FontStyle.Bold;
             w.Label.alignment = TextAnchor.MiddleCenter;
             w.Label.horizontalOverflow = HorizontalWrapMode.Overflow;
             w.Label.verticalOverflow = VerticalWrapMode.Overflow;
             w.Label.raycastTarget = false;
-            w.labelDrop = w.labelRect.gameObject.AddComponent<Shadow>();
-            w.labelOutline = w.labelRect.gameObject.AddComponent<Outline>();
+            w.labelEffect = w.labelRect.gameObject.AddComponent<CountLabelEffect>();
             return w;
         }
 
@@ -88,6 +106,10 @@ namespace CubeHaul.UI.Hud
             Root.sizeDelta = new Vector2(width, height);
             float faceH = Mathf.Max(1, height - depth);
             float mult = UiShapes.RadiusMultiplier(radius);
+            // The soft shadow under the base, 4 of 14 corner radii lower, its blur reaching past it.
+            float margin = UiShapes.SoftMargin(radius), drop = radius * 4f / 14f;
+            Set(shadowRect, -margin, -drop - margin, width + 2 * margin, faceH + 2 * margin);
+            shadow.pixelsPerUnitMultiplier = mult;
             Set(baseRect, 0, 0, width, faceH);
             Set(faceRect, 0, depth, width, faceH);
             Set(edgeRect, 0, depth, width, faceH);
@@ -107,8 +129,8 @@ namespace CubeHaul.UI.Hud
         public void Paint(PaletteColor color, float alpha)
         {
             baseImage.color = ToColor(color.Shade(-0.32));
-            face.color = ToColor(color);
-            gloss.color = new Color(1, 1, 1, 0.3f);
+            // draw.ts pod: shade(color, 0.22) at the top of the face, the color at 0.6, shade(color, -0.05) at the bottom.
+            faceGradient.Set(0, Rgba.Of(color.Shade(0.22)), 0.6, Rgba.Of(color), 1, Rgba.Of(color.Shade(-0.05)));
             edge.color = ToColor(color.Shade(-0.45), 0.35f);
             bodyGroup.alpha = alpha;
         }
@@ -144,15 +166,10 @@ namespace CubeHaul.UI.Hud
 
         void StyleLabel(PaletteColor color, float size, float fromBottom, float alpha, bool flat, float pop)
         {
-            bool light = color.IsLight;
             Label.fontSize = Mathf.Max(1, Mathf.RoundToInt(size));
-            Label.color = light ? ToColor(color.Shade(-0.6), alpha) : new Color(1, 1, 1, alpha);
-            float outline = size * (flat ? 0.1f : 0.16f) * 0.5f;
-            labelOutline.effectColor = light ? new Color(1, 1, 1, alpha) : ToColor(color.Shade(-0.62), alpha);
-            labelOutline.effectDistance = new Vector2(outline, -outline);
-            labelDrop.enabled = !flat;
-            labelDrop.effectColor = ToColor(light ? color.Shade(-0.2) : color.Shade(-0.75), alpha * 0.9f);
-            labelDrop.effectDistance = new Vector2(0, -Mathf.Max(1.5f, size * 0.08f) - outline);
+            // The effect paints the colors; the Text's own color only carries the alpha.
+            Label.color = new Color(1, 1, 1, alpha);
+            labelEffect.Style(color, size, flat);
             labelRect.anchorMin = labelRect.anchorMax = new Vector2(0.5f, 0);
             labelRect.pivot = new Vector2(0.5f, 0.5f);
             labelRect.anchoredPosition = new Vector2(0, fromBottom);
