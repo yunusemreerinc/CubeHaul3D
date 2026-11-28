@@ -336,10 +336,10 @@ namespace CubeHaul.UI
             rt.anchoredPosition = center;
             rt.sizeDelta = size;
             var t = rt.gameObject.AddComponent<Text>();
-            t.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            t.font = Hud.UiFonts.Label;
             t.text = text;
             t.fontSize = fontSize;
-            t.fontStyle = FontStyle.Bold;
+            t.fontStyle = Hud.UiFonts.LabelStyle;
             t.alignment = TextAnchor.MiddleCenter;
             t.color = color;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;

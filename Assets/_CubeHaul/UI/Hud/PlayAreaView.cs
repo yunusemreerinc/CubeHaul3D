@@ -30,10 +30,13 @@ namespace CubeHaul.UI.Hud
         [SerializeField] GameCameraRig rig;
 
         static readonly PaletteColor Pill = PaletteColor.Parse("#6e4a2e");
-        static readonly Color DockColor = new Color32(0x58, 0x5e, 0x6a, 0xff);
+        // view/draw.ts dock, well, shelf and lane.
+        static readonly Rgba DockTop = Hex("#666d7a"), DockBottom = Hex("#4a505b");
+        static readonly Color DockShadow = new Color(60 / 255f, 35 / 255f, 15 / 255f, 0.3f);
         static readonly Color WellColor = new Color32(0x36, 0x3b, 0x45, 0xff);
-        static readonly Color ShelfColor = new Color32(0xf8, 0xf1, 0xe6, 0xff);
-        static readonly Color LaneColor = new Color(140 / 255f, 95 / 255f, 50 / 255f, 0.1f);
+        static readonly Rgba ShelfTop = Hex("#fcf7ef"), ShelfBottom = Hex("#efe3d1");
+        static readonly Color ShelfShadow = new Color(90 / 255f, 55 / 255f, 20 / 255f, 0.22f);
+        static readonly Color LaneColor = new Color(140 / 255f, 95 / 255f, 50 / 255f, 0.08f);
         static readonly Color WarningColor = new Color32(0xff, 0x5a, 0x4f, 0xff);
 
         HudModel model;
@@ -41,8 +44,11 @@ namespace CubeHaul.UI.Hud
         GameSession bound;
         Font font;
         RectTransform area, shelfLayer, trayLayer, dockLayer, slotLayer, flyerLayer, targetLayer;
-        Image shelf, shelfEdge, dock, dockEdge;
-        Image[] lanes = new Image[0], wells = new Image[0], wellEdges = new Image[0], rings = new Image[0];
+        Image shelf, shelfEdge, shelfShadow, shelfShine, dock, dockEdge, dockShadow;
+        UiGradient shelfGradient, dockGradient;
+        Image[] lanes = new Image[0], laneShades = new Image[0], wells = new Image[0], wellShades = new Image[0], wellLips = new Image[0], rings = new Image[0];
+        UiGradient[] laneGradients = new UiGradient[0];
+        UiDashedOutline[] wellEdges = new UiDashedOutline[0];
         CrateWidget[,] tray = new CrateWidget[0, 0];
         CrateWidget[] slotCrates = new CrateWidget[0], pills = new CrateWidget[0], flyers = new CrateWidget[0];
         ColumnTapTarget[] targets = new ColumnTapTarget[0];
@@ -70,6 +76,10 @@ namespace CubeHaul.UI.Hud
         public RectTransform TrayCrate(int col, int row) => col >= 0 && col < tray.GetLength(0) && row >= 0 && row < tray.GetLength(1) ? tray[col, row].Root : null;
         public RectTransform Dock => dock != null ? dock.rectTransform : null;
         public Image DockEdge => dockEdge;
+        public UiGradient DockGradient => dockGradient;
+        public UiDashedOutline WellEdge(int slot) => slot >= 0 && slot < wellEdges.Length ? wellEdges[slot] : null;
+        public Image WellShade(int slot) => slot >= 0 && slot < wellShades.Length ? wellShades[slot] : null;
+        public CrateWidget TrayWidget(int col, int row) => col >= 0 && col < tray.GetLength(0) && row >= 0 && row < tray.GetLength(1) ? tray[col, row] : null;
 
         /// <summary>A pointer pressed column <paramref name="col"/>'s front crate (ColumnTapTarget).</summary>
         public int TapColumn(int col, string pointer)
@@ -109,7 +119,7 @@ namespace CubeHaul.UI.Hud
         void Build(int columns)
         {
             if (area == null) area = (RectTransform)transform;
-            if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font == null) font = UiFonts.Label;
             for (int k = area.childCount - 1; k >= 0; k--) DestroyNow(area.GetChild(k).gameObject);
 
             shelfLayer = Layer("Shelf");
@@ -119,27 +129,44 @@ namespace CubeHaul.UI.Hud
             flyerLayer = Layer("Flying");
             targetLayer = Layer("Tap Targets");
 
+            shelfShadow = CrateWidget.ImageOf(shelfLayer, "Shelf Shadow", UiShapes.Soft, out _);
+            shelfShadow.color = ShelfShadow;
             shelf = CrateWidget.ImageOf(shelfLayer, "Shelf", UiShapes.Rounded, out _);
-            shelf.color = ShelfColor;
+            shelf.color = Color.white;
+            shelfGradient = shelf.gameObject.AddComponent<UiGradient>();
+            shelfGradient.Set(0, ShelfTop, 1, ShelfBottom);
             shelfEdge = CrateWidget.ImageOf(shelfLayer, "Shelf Edge", UiShapes.Outline, out _);
-            shelfEdge.color = new Color(150 / 255f, 105 / 255f, 60 / 255f, 0.25f);
+            shelfEdge.color = new Color(150 / 255f, 105 / 255f, 60 / 255f, 0.22f);
+            shelfShine = Line(shelfLayer, "Shelf Shine", new Color(1, 1, 1, 0.9f));
             lanes = new Image[columns];
+            laneShades = new Image[columns];
+            laneGradients = new UiGradient[columns];
             for (int c = 0; c < columns; c++)
             {
                 lanes[c] = CrateWidget.ImageOf(shelfLayer, "Lane " + c, UiShapes.Rounded, out _);
                 lanes[c].color = LaneColor;
+                // A soft shade along the lane's top edge, as if recessed.
+                laneShades[c] = CrateWidget.ImageOf(shelfLayer, "Lane Shade " + c, UiShapes.Rounded, out _);
+                laneShades[c].color = Color.white;
+                laneGradients[c] = laneShades[c].gameObject.AddComponent<UiGradient>();
             }
             tray = new CrateWidget[columns, DesignLayout.TrayRows];
             for (int row = DesignLayout.TrayRows - 1; row >= 0; row--) // back rows first, under the front ones
                 for (int c = 0; c < columns; c++)
                     tray[c, row] = CrateWidget.Create(trayLayer, $"Crate {c},{row}", false, font);
 
+            dockShadow = CrateWidget.ImageOf(dockLayer, "Dock Shadow", UiShapes.Soft, out _);
+            dockShadow.color = DockShadow;
             dock = CrateWidget.ImageOf(dockLayer, "Dock", UiShapes.Rounded, out _);
-            dock.color = DockColor;
+            dock.color = Color.white;
+            dockGradient = dock.gameObject.AddComponent<UiGradient>();
+            dockGradient.Set(0, DockTop, 1, DockBottom);
             dockEdge = CrateWidget.ImageOf(dockLayer, "Dock Rim", UiShapes.Outline, out _);
             int slots = SimConstants.MaxSlots;
             wells = new Image[slots];
-            wellEdges = new Image[slots];
+            wellShades = new Image[slots];
+            wellLips = new Image[slots];
+            wellEdges = new UiDashedOutline[slots];
             rings = new Image[slots];
             slotCrates = new CrateWidget[slots];
             pills = new CrateWidget[slots];
@@ -148,8 +175,16 @@ namespace CubeHaul.UI.Hud
             {
                 wells[i] = CrateWidget.ImageOf(dockLayer, "Well " + i, UiShapes.Rounded, out _);
                 wells[i].color = WellColor;
-                wellEdges[i] = CrateWidget.ImageOf(dockLayer, "Well Edge " + i, UiShapes.Outline, out _);
+                // An inner shadow fading down from the top edge.
+                wellShades[i] = CrateWidget.ImageOf(dockLayer, "Well Shade " + i, UiShapes.Rounded, out _);
+                wellShades[i].color = Color.white;
+                wellShades[i].gameObject.AddComponent<UiGradient>().Set(0, new Rgba(0, 0, 0, 0.35), 0.3, new Rgba(0, 0, 0, 0));
+                // A faint dashed outline inside it, and light catching its bottom lip.
+                RectTransform dashes = CrateWidget.Rect("Well Edge " + i, dockLayer);
+                wellEdges[i] = dashes.gameObject.AddComponent<UiDashedOutline>();
                 wellEdges[i].color = new Color(1, 1, 1, 0.16f);
+                wellEdges[i].raycastTarget = false;
+                wellLips[i] = Line(dockLayer, "Well Lip " + i, new Color(1, 1, 1, 0.14f));
                 rings[i] = CrateWidget.ImageOf(slotLayer, "Ring " + i, UiShapes.Outline, out _);
             }
             for (int i = 0; i < slots; i++) slotCrates[i] = CrateWidget.Create(slotLayer, "Slot " + i, true, font);
@@ -168,6 +203,18 @@ namespace CubeHaul.UI.Hud
                 targets[c] = t;
             }
         }
+
+        /// <summary>A plain one-color bar (a line one design unit thick once placed).</summary>
+        static Image Line(RectTransform parent, string name, Color color)
+        {
+            RectTransform rt = CrateWidget.Rect(name, parent);
+            Image img = rt.gameObject.AddComponent<Image>();
+            img.color = color;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        static Rgba Hex(string hex) => Rgba.Of(PaletteColor.Parse(hex));
 
         RectTransform Layer(string name)
         {
@@ -200,14 +247,24 @@ namespace CubeHaul.UI.Hud
             area.sizeDelta = Vector2.zero;
 
             // Shelf, lanes and stacks.
-            SetRect(shelf, map, model.Shelf, 20);
-            SetRect(shelfEdge, map, model.Shelf, 20);
+            RectD sh = model.Shelf;
+            SoftShadow(shelfShadow, map, sh, 20, 4);
+            SetRect(shelf, map, sh, 20);
+            SetRect(shelfEdge, map, sh, 20);
+            SetRect(shelfShine.rectTransform, map, new RectD(sh.X + 20, sh.Y + 1, Math.Max(0, sh.Width - 40), 1));
             int cols = tray.GetLength(0);
             for (int c = 0; c < cols; c++)
             {
                 RectD lane = model.Lane(c);
                 Show(lanes[c], lane.Width > 0);
-                if (lane.Width > 0) SetRect(lanes[c], map, lane, 16);
+                Show(laneShades[c], lane.Width > 0);
+                if (lane.Width > 0)
+                {
+                    SetRect(lanes[c], map, lane, 16);
+                    SetRect(laneShades[c], map, lane, 16);
+                    // draw.ts lane: rgba(110,70,30,0.12) along the top, gone 14 units down.
+                    laneGradients[c].Set(0, new Rgba(110 / 255.0, 70 / 255.0, 30 / 255.0, 0.12), Math.Min(1, 14 / Math.Max(1, lane.Height)), new Rgba(110 / 255.0, 70 / 255.0, 30 / 255.0, 0));
+                }
                 for (int row = 0; row < DesignLayout.TrayRows; row++)
                 {
                     TrayCrateLook look = model.TrayCrate(c, row);
@@ -230,6 +287,7 @@ namespace CubeHaul.UI.Hud
 
             // The dock and its bays; its rim flashes while a refused tap shakes the slots.
             int n = model.SlotCount;
+            SoftShadow(dockShadow, map, model.Dock, 20, 5);
             SetRect(dock, map, model.Dock, 20);
             SetRect(dockEdge, map, model.Dock, 20);
             float warn = (float)(model.Shake / HudModel.ShakeTime);
@@ -238,11 +296,16 @@ namespace CubeHaul.UI.Hud
             {
                 bool used = i < n;
                 Show(wells[i], used);
+                Show(wellShades[i], used);
                 Show(wellEdges[i], used);
+                Show(wellLips[i], used);
                 if (!used) continue;
                 RectD r = DesignLayout.SlotRect(i, n);
                 SetRect(wells[i], map, r, 14);
-                SetRect(wellEdges[i], map, new RectD(r.X + 4.5, r.Y + 4.5, r.Width - 9, r.Height - 9), 10);
+                SetRect(wellShades[i], map, r, 14);
+                SetRect(wellEdges[i].rectTransform, map, new RectD(r.X + 4.5, r.Y + 4.5, r.Width - 9, r.Height - 9));
+                wellEdges[i].Configure(Across(map, 10), Across(map, 4), Across(map, 4), Across(map, 1));
+                SetRect(wellLips[i].rectTransform, map, new RectD(r.X + 14, r.YMax - 1, Math.Max(0, r.Width - 28), 1));
             }
 
             for (int i = 0; i < slotCrates.Length; i++)
@@ -335,6 +398,16 @@ namespace CubeHaul.UI.Hud
 
         static float Across(HudLayout map, double design) => (float)map.CanvasAcross(design);
         static float Down(HudLayout map, double design) => (float)map.CanvasDown(design);
+
+        /// <summary>A soft shadow under a box (draw.ts shadowBlur / shadowOffsetY): the box <paramref name="drop"/> lower, blurred past its edges.</summary>
+        void SoftShadow(Image image, HudLayout map, RectD box, double radius, double drop)
+        {
+            float r = Across(map, radius);
+            // The blur's reach, canvas units, back in design units across and down (the pitch squeezes "down").
+            double m = UiShapes.SoftMargin(r), mx = m / map.CanvasAcross(1), my = m / map.CanvasDown(1);
+            SetRect(image.rectTransform, map, new RectD(box.X - mx, box.Y + drop - my, box.Width + 2 * mx, box.Height + 2 * my));
+            image.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(r);
+        }
 
         void SetRect(Image image, HudLayout map, RectD design, double radius)
         {
