@@ -8,15 +8,15 @@ namespace CubeHaul.Gameplay.Themes
 {
     /// <summary>
     /// Every level in four difficulties (docs/DIFFICULTY.md): Easy, Medium, Hard and Extreme. Each difficulty of a level
-    /// is a level file of its own (the same picture, another tray); <c>Levels/difficulties.json</c> says which files are
-    /// a level's four:
+    /// is a level file of its own (the level's picture, busier the harder, and its own tray); <c>Levels/difficulties.json</c>
+    /// says which files are a level's four:
     /// <code>
     /// { "format": "cubehaul.difficulties", "schemaVersion": 1, "levels": [
-    ///   { "level": "fish", "tiers": ["fish", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
+    ///   { "level": "fish", "tiers": ["fish-easy", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
     /// </code>
-    /// "level" is the id the themes list (the tile in the theme menu); it is one of its own four (the level as it was
-    /// before there were difficulties: Fish is its Easy, Cat its Extreme). Read never throws: what it cannot use is left
-    /// out and said in <see cref="Problems"/>. Engine-free.
+    /// "level" is the id the themes list (the tile in the theme menu, its picture); the level's own file stays as it was
+    /// (cube-hunt's, the published one, what saves from before difficulties won) and is not one of the four. Read never
+    /// throws: what it cannot use is left out and said in <see cref="Problems"/>. Engine-free.
     /// </summary>
     public sealed class DifficultyTiers
     {
@@ -44,7 +44,7 @@ namespace CubeHaul.Gameplay.Themes
         /// <summary>The ids of a level's four difficulties (Easy first), or null for a level without difficulties.</summary>
         public IReadOnlyList<string> TiersOf(string levelId) => levelId != null && tiersOf.TryGetValue(levelId, out string[] t) ? t : null;
 
-        /// <summary>Which level and difficulty a level file is (its own level for the themes' ids). False for other files.</summary>
+        /// <summary>Which level and difficulty a level file is. False for other files (the themes' levels among them).</summary>
         public bool TryFind(string levelId, out string level, out int tier)
         {
             if (levelId != null && owner.TryGetValue(levelId, out (string level, int tier) o))
@@ -83,8 +83,12 @@ namespace CubeHaul.Gameplay.Themes
                 problems.Add(where + $" must list {Count} level ids (easy, medium, hard, extreme); left out");
                 return;
             }
+            if (owner.ContainsKey(level))
+            {
+                problems.Add(where + ": it is already a difficulty of \"" + owner[level].level + "\"; left out");
+                return;
+            }
             var ids = new string[Count];
-            bool own = false;
             for (int k = 0; k < Count; k++)
             {
                 ids[k] = tiers[k];
@@ -93,8 +97,7 @@ namespace CubeHaul.Gameplay.Themes
                     problems.Add(where + $": its {Keys[k]} level id is empty; left out");
                     return;
                 }
-                if (ids[k] == level) own = true;
-                if (owner.ContainsKey(ids[k]))
+                if (owner.ContainsKey(ids[k]) || tiersOf.ContainsKey(ids[k]))
                 {
                     problems.Add(where + $": \"{ids[k]}\" is already a difficulty of \"{owner[ids[k]].level}\"; left out");
                     return;
@@ -105,11 +108,6 @@ namespace CubeHaul.Gameplay.Themes
                         problems.Add(where + $": \"{ids[k]}\" is listed twice; left out");
                         return;
                     }
-            }
-            if (!own)
-            {
-                problems.Add(where + ": the level itself must be one of its four; left out");
-                return;
             }
             order.Add(level);
             tiersOf[level] = ids;

@@ -48,7 +48,7 @@ namespace CubeHaul.LevelPack
                         return Build(rest.Length > 0 ? rest[0] : DefaultPack(), replace);
                     }
                     case "tiers":
-                        return Tiers(args.Contains("--check"));
+                        return Tiers(args.Contains("--check"), args.Contains("--rebuild"));
                     case "tune":
                         if (args.Length < 2) break;
                         return Tune(args[1], args.Length > 2 ? int.Parse(args[2]) : 1, args.Length > 3 ? int.Parse(args[3]) : 30, args.Length > 4 ? args[4] : DefaultPack());
@@ -59,7 +59,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -230,21 +230,24 @@ namespace CubeHaul.LevelPack
                 (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 10.0, 1) },
         };
 
-        static int TierOfLabel(DifficultyLabel label) =>
-            label == DifficultyLabel.Easy ? 0 : label == DifficultyLabel.Medium ? 1 : label == DifficultyLabel.Hard ? 2 : 3;
-
         /// <summary>
-        /// Every level of the themes in four difficulties (docs/DIFFICULTY.md). The level's own file stays as the
-        /// difficulty its label names; the three others are made from the same picture, each the closest to its target
-        /// win rate among the settings tried, strictly easier than the next one up. Levels that have their four already
-        /// are left as they are (with --check, their files must come out the same from their settings).
+        /// Every level of the themes in four difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
+        /// Easy is the level's picture, Medium, Hard and Extreme the picture with a busier background
+        /// (<see cref="TierPictures"/>). Each tray is the closest to its difficulty's target win rate among the settings
+        /// tried, strictly harder than the difficulty below. Levels that have their four already are left as they are
+        /// (with --check, each file must come out the same from its settings); --rebuild makes them all again (and the
+        /// published-tiers lock with them: only before the difficulties ship).
         /// </summary>
-        static int Tiers(bool check)
+        static int Tiers(bool check, bool rebuild)
         {
             ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
             LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
             Directory.CreateDirectory(TiersDir);
-            DifficultyTiers known = File.Exists(DifficultiesPath) ? DifficultyTiers.Read(File.ReadAllText(DifficultiesPath)) : DifficultyTiers.Of(new KeyValuePair<string, string[]>[0]);
+            if (rebuild)
+            {
+                foreach (string f in Directory.GetFiles(TiersDir)) File.Delete(f);
+                if (File.Exists(TiersLockPath)) File.Delete(TiersLockPath);
+            }
             var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).ToList();
             var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
             var log = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
@@ -252,52 +255,55 @@ namespace CubeHaul.LevelPack
             System.Threading.Tasks.Parallel.ForEach(bases, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, b =>
             {
                 LevelDefinition level = repo.Get(b.id);
-                int own = TierOfLabel(level.DifficultyMetadata.Label);
-                // Its four already made: from difficulties.json, else the files a run before wrote (fish-medium, …).
-                IReadOnlyList<string> have = known.TiersOf(b.id) ??
-                    Enumerable.Range(0, DifficultyTiers.Count).Select(k => k == own ? b.id : b.id + "-" + DifficultyTiers.Keys[k]).ToArray();
-                if (have != null && have.All(id => id == b.id || File.Exists(Path.Combine(TiersDir, id + LevelFiles.Extension))))
+                string[] ids = DifficultyTiers.Keys.Select(k => b.id + "-" + k).ToArray();
+                if (ids.All(id => File.Exists(Path.Combine(TiersDir, id + LevelFiles.Extension))))
                 {
-                    result[b.id] = have.ToArray();
+                    result[b.id] = ids;
                     if (check)
-                        foreach (string id in have.Where(x => x != b.id))
+                        foreach (string id in ids)
                         {
                             string text = File.ReadAllText(Path.Combine(TiersDir, id + LevelFiles.Extension));
-                            BakeFileResult again = LevelBaker.BakeFile(RemoveTray(text));
-                            if (again.Text != text.Replace("\r\n", "\n")) { log[id] = "DIFFERS from what its settings give"; System.Threading.Interlocked.Increment(ref failures); }
+                            if (LevelBaker.BakeFile(RemoveTray(text)).Text != text.Replace("\r\n", "\n"))
+                            {
+                                log[id] = "DIFFERS from what its settings give";
+                                System.Threading.Interlocked.Increment(ref failures);
+                            }
                         }
                     return;
                 }
                 var win = new double[DifficultyTiers.Count];
                 var made = new LevelDefinition[DifficultyTiers.Count];
-                win[own] = level.DifficultyMetadata.WinRate;
-                // Outward from the level's own difficulty, so each is fitted against the one already made next to it.
-                var order = Enumerable.Range(0, own).Reverse().Concat(Enumerable.Range(own + 1, DifficultyTiers.Count - own - 1));
-                foreach (int k in order)
+                for (int k = 0; k < DifficultyTiers.Count; k++)
                 {
-                    // The bound from the neighbour already fixed: easier ones must win more than the one above them, harder less.
-                    double upper = k > own ? win[k - 1] : 1.0001, lower = k < own ? win[k + 1] : -0.0001;
+                    // Each harder than the one below it.
+                    double upper = k > 0 ? win[k - 1] : 1.0001;
+                    PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id);
                     LevelDefinition best = null;
                     double bestScore = double.PositiveInfinity;
                     foreach ((OpenEdges edges, double shuffle, int slots) in TierPresets[k])
                     {
                         for (int seed = 1; seed <= 12; seed++)
                         {
-                            LevelDraft d = LevelDraft.FromDefinition(level);
-                            d.LevelId = b.id + "-" + DifficultyTiers.Keys[k];
-                            d.ThemeId = b.theme;
-                            d.Edges = edges;
-                            d.SlotCount = slots;
+                            LevelDraft d = LevelDraft.FromDefinition(new LevelDefinition
+                            {
+                                LevelId = ids[k],
+                                ThemeId = b.theme,
+                                Name = level.Name,
+                                Picture = picture.DeepCopy(),
+                                Edges = edges,
+                                SlotCount = slots,
+                            });
                             d.Shuffle = shuffle;
                             d.Seed = seed;
                             d.TargetWinRate = Math.Max(TierLow[k], Math.Min(TierHigh[k], TierTarget[k]));
                             d.Generate();
                             if (d.Problems().Count > 0) continue;
                             double w = d.Difficulty.WinRate;
-                            if (!(w < upper && w > lower)) continue;
+                            if (!(w < upper)) continue;
                             bool inBand = w >= TierLow[k] && (k == 0 ? w <= TierHigh[k] : w < TierHigh[k]);
                             double score = Math.Abs(w - TierTarget[k]) + (inBand ? 0 : 10);
-                            if (score < bestScore)
+                            // Only a tray a careful player wins in the game's session (trucks' timing, no booster).
+                            if (score < bestScore && CarefulWins(d.ToDefinition()))
                             {
                                 bestScore = score;
                                 best = d.ToDefinition();
@@ -308,28 +314,21 @@ namespace CubeHaul.LevelPack
                     }
                     if (best == null)
                     {
-                        log[b.id + "-" + DifficultyTiers.Keys[k]] = $"NO tray between {lower:0.00} and {upper:0.00}";
+                        log[ids[k]] = $"NO tray below {upper:0.00}";
                         System.Threading.Interlocked.Increment(ref failures);
                         return;
                     }
                     made[k] = best;
                     win[k] = best.DifficultyMetadata.WinRate;
                 }
-                var ids = new string[DifficultyTiers.Count];
                 for (int k = 0; k < ids.Length; k++)
                 {
-                    if (k == own)
-                    {
-                        ids[k] = b.id;
-                        continue;
-                    }
-                    ids[k] = made[k].LevelId;
                     File.WriteAllText(Path.Combine(TiersDir, ids[k] + LevelFiles.Extension), LevelDefinitionWriter.ToJson(made[k]));
                     WriteMeta("Assets/_CubeHaul/Levels/Content/Tiers/" + ids[k] + LevelFiles.Extension);
                 }
                 result[b.id] = ids;
                 log[b.id] = string.Join("  ", Enumerable.Range(0, DifficultyTiers.Count).Select(k =>
-                    $"{DifficultyTiers.Names[k]} {win[k]:0.00}{(k == own ? "*" : "")} {(made[k] != null ? $"[{OpenEdgesJson.ToJson(made[k].Edges)} s{made[k].SlotCount} x{made[k].Generation.Shuffle:0.#}]" : "")}"));
+                    $"{DifficultyTiers.Names[k]} {win[k]:0.00} [{made[k].Picture.Palette.Length}c {made[k].Picture.CubeCount}q {OpenEdgesJson.ToJson(made[k].Edges)} s{made[k].SlotCount} x{made[k].Generation.Shuffle:0.#}]"));
             });
             foreach (var b in bases)
                 if (log.TryGetValue(b.id, out string line)) Console.WriteLine($"{b.id}: {line}");
@@ -351,6 +350,14 @@ namespace CubeHaul.LevelPack
             Console.WriteLine($"difficulties.json: {set.Levels.Count} levels; published-tiers.json: {added.Count} added");
             WriteLibrary();
             return 0;
+        }
+
+        /// <summary>Whether CarefulPlayer wins the level in a game session at speed 3, without the booster.</summary>
+        static bool CarefulWins(LevelDefinition level)
+        {
+            var s = CubeHaul.Gameplay.Session.GameSession.For(level);
+            s.SetSpeed(3);
+            return CubeHaul.Gameplay.Session.CarefulPlayer.Play(s, 1 / 60.0) == GameStatus.Won && s.TrucksOut == 0 && !s.SlotBoostUsed;
         }
 
         /// <summary>A level file's text without its baked tray, to bake again from its settings.</summary>
