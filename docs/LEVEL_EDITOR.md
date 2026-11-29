@@ -72,6 +72,11 @@ Ortak algoritmalar oyunun ve araçların kullandıklarıyla aynı:
      Aynı kimlikte bir bölüm varsa reddediyor.
    - **Test in Play Mode** oyun sahnesini açıp bölümü hemen oynatıyor.
 
+Play Mode'a girip çıkmak Unity'de script'leri yeniden yüklüyor. Pencere düzenlenen bölümü bu sırada JSON olarak
+saklayıp geri okuyor; ızgara, palet, ayarlar ve üretilmiş tepsi korunuyor. Kaynak resim dosyası hâlâ yerindeyse
+yeniden bağlanıyor, böylece **Read the image again** de çalışmaya devam ediyor. Kimliği ya da ayarları henüz geçersiz
+olan bir taslak JSON'dan geri okunamıyorsa pencere bunu bir uyarıyla söylüyor.
+
 Varsayılanlar: ızgara 32, en çok 6 renk, alfa 128, tüm kenarlar açık, 5 slot, seed 1, shuffle 0,2, hedef kazanma
 oranı 1 (kolay). cube-hunt'ın "Your image" ayarları (40 küp, seed 1234, shuffle 0,7, alt kenar, hedef 0,6) pencerede
 elle seçilebilir.
@@ -97,12 +102,13 @@ klasöründe yalnızca cube-hunt'tan dışa aktarılan `level-01` … `level-10`
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `LevelEditorTests` (7) | EditMode + `dotnet test` | Kantizasyon TS ile birebir (25 durum: saydam pikseller, birbirine çok yakın renkler, k = 1…8, tek renk, tamamen saydam). Ölçekleyici: oranlar, en az 4, alfa ağırlıklı ortalama, alttan yukarı satırlar. **Kabul:** kodla çizilmiş bir resim → taslak → üretim (doğrulandı) → solveGreedy ve randomWinRate oyunun fonksiyonlarıyla aynı sonucu veriyor → JSON → oyunun deposu okuyor → oyun kuruluyor ve kazanılabiliyor; JSON geri okunuyor, aynı ayarlar aynı tepsiyi veriyor. Düzenlemeler eski tepsiyi düşürüyor, palet tutarlı kalıyor. Sorunlar anlatılıyor. `themes.json` okuyup yazınca aynı; yeni bölüm temaya ekleniyor. Dosya numarası sonuncudan sonra |
+| `LevelEditorTests` (8) | EditMode + `dotnet test` | Kantizasyon TS ile birebir (25 durum: saydam pikseller, birbirine çok yakın renkler, k = 1…8, tek renk, tamamen saydam). Ölçekleyici: oranlar, en az 4, alfa ağırlıklı ortalama, alttan yukarı satırlar. **Kabul:** kodla çizilmiş bir resim → taslak → üretim (doğrulandı) → solveGreedy ve randomWinRate oyunun fonksiyonlarıyla aynı sonucu veriyor → JSON → oyunun deposu okuyor → oyun kuruluyor ve kazanılabiliyor; JSON geri okunuyor, aynı ayarlar aynı tepsiyi veriyor. Düzenlemeler eski tepsiyi düşürüyor, palet tutarlı kalıyor. Sorunlar anlatılıyor. `themes.json` okuyup yazınca aynı; yeni bölüm temaya ekleniyor. Dosya numarası sonuncudan sonra. JSON'dan geri okunan taslak düzenlemelerini koruyor; resim yeniden bağlanınca yeniden okuma, resimden yeni açılmış taslakla aynı ızgarayı veriyor |
 | `EditorTestLevelTests` (2) | **PlayMode** | Editörden gönderilen bölüm sahnede başlangıç ekranında oynanıyor, tema menüsü kapalı, dosya bir kez alınıyor. Oynanamaz bölüm uyarıyla reddediliyor, oyun her zamanki gibi açılıyor |
 
 ## 6. Elle doğrulama
 
 1. **CubeHaul ▸ Level Editor** → **Import PNG…** ile herhangi bir PNG (saydam arka planlı bir simge iyi bir deneme).
-2. **Generate tray** → **Test in Play Mode**: bölüm oynanmalı.
+2. **Generate tray** → **Test in Play Mode**: bölüm oynanmalı. Play'de ve Play'den çıkınca pencerede ızgara ve
+   ayarlar yerinde kalmalı.
 3. **Add to catalog** → **CubeHaul ▸ Validate Level Files**: Console'da hata olmamalı. Play'de bölüm, seçilen temanın
    son bölümü olarak görünmeli.

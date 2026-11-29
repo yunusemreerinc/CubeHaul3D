@@ -117,6 +117,20 @@ namespace CubeHaul.Levels.Editing
             return draft;
         }
 
+        /// <summary>
+        /// Gives a draft (read back from JSON, say) its source image again, without reading it: the picture and its
+        /// edits stay; <see cref="Requantize"/> can then read the image anew.
+        /// </summary>
+        public void AttachSource(byte[] rgba, int width, int height, bool bottomUp)
+        {
+            if (rgba == null) throw new ArgumentNullException(nameof(rgba));
+            if (width < 1 || height < 1 || rgba.Length < width * height * 4) throw new ArgumentException("rgba must hold width x height pixels", nameof(rgba));
+            source = (byte[])rgba.Clone();
+            sourceWidth = width;
+            sourceHeight = height;
+            sourceBottomUp = bottomUp;
+        }
+
         /// <summary>The image again, at another size or color count (the cell edits are replaced).</summary>
         public void Requantize(int maxSide, int maxColors, int alphaThreshold = ImageQuantizer.DefaultAlphaThreshold)
         {

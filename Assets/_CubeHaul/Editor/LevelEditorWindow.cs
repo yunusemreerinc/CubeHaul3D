@@ -22,7 +22,7 @@ namespace CubeHaul.EditorTools
     /// the published-levels lock) or played at once in the game scene. Every rule lives in the engine-free
     /// <see cref="LevelDraft"/>; this window only shows it and passes the clicks on.
     /// </summary>
-    public sealed class LevelEditorWindow : EditorWindow
+    public sealed class LevelEditorWindow : EditorWindow, ISerializationCallbackReceiver
     {
         const string ContentFolder = "Assets/_CubeHaul/Levels/Content";
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
@@ -38,6 +38,8 @@ namespace CubeHaul.EditorTools
         MessageType messageType = MessageType.Info;
         Vector2 scroll;
         Texture2D checker;
+        // Entering and leaving Play Mode reloads the scripts: the draft is kept as its JSON through the reload.
+        [SerializeField] string draftJson;
 
         [MenuItem("CubeHaul/Level Editor")]
         public static void Open() => GetWindow<LevelEditorWindow>("Level Editor").minSize = new Vector2(420, 560);
@@ -47,6 +49,60 @@ namespace CubeHaul.EditorTools
         void OnDisable()
         {
             if (checker != null) DestroyImmediate(checker);
+        }
+
+        public void OnBeforeSerialize()
+        {
+            try
+            {
+                draftJson = draft != null && draft.Width > 0 ? draft.ToJson() : null;
+            }
+            catch (Exception)
+            {
+                draftJson = null;
+            }
+        }
+
+        public void OnAfterDeserialize()
+        {
+            if (draft != null || string.IsNullOrEmpty(draftJson)) return;
+            draft = LevelDraft.FromJson(draftJson, out _);
+            if (draft == null) Say("The level being edited could not be kept through the script reload (its id or settings were not valid yet).", MessageType.Warning);
+        }
+
+        void OnEnable()
+        {
+            // The source image again (its pixels are not kept through a reload): Read the image again keeps working.
+            if (draft == null || draft.HasSource || string.IsNullOrEmpty(sourcePath) || !File.Exists(sourcePath)) return;
+            if (TryReadPng(sourcePath, out byte[] rgba, out int w, out int h)) draft.AttachSource(rgba, w, h, bottomUp: true);
+        }
+
+        /// <summary>A PNG's pixels (Texture2D order: bottom row first).</summary>
+        static bool TryReadPng(string path, out byte[] rgba, out int width, out int height)
+        {
+            rgba = null;
+            width = height = 0;
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            try
+            {
+                if (!texture.LoadImage(File.ReadAllBytes(path))) return false;
+                Color32[] pixels = texture.GetPixels32();
+                rgba = new byte[pixels.Length * 4];
+                for (int i = 0; i < pixels.Length; i++)
+                {
+                    rgba[i * 4] = pixels[i].r;
+                    rgba[i * 4 + 1] = pixels[i].g;
+                    rgba[i * 4 + 2] = pixels[i].b;
+                    rgba[i * 4 + 3] = pixels[i].a;
+                }
+                width = texture.width;
+                height = texture.height;
+                return true;
+            }
+            finally
+            {
+                DestroyImmediate(texture);
+            }
         }
 
         void OnGUI()
@@ -91,34 +147,17 @@ namespace CubeHaul.EditorTools
         {
             string path = EditorUtility.OpenFilePanel("Import PNG", "", "png");
             if (string.IsNullOrEmpty(path)) return;
-            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
-            try
+            if (!TryReadPng(path, out byte[] rgba, out int w, out int h))
             {
-                if (!texture.LoadImage(File.ReadAllBytes(path)))
-                {
-                    Say("Not a picture Unity can read: " + path, MessageType.Error);
-                    return;
-                }
-                Color32[] pixels = texture.GetPixels32();
-                var rgba = new byte[pixels.Length * 4];
-                for (int i = 0; i < pixels.Length; i++)
-                {
-                    rgba[i * 4] = pixels[i].r;
-                    rgba[i * 4 + 1] = pixels[i].g;
-                    rgba[i * 4 + 2] = pixels[i].b;
-                    rgba[i * 4 + 3] = pixels[i].a;
-                }
-                // Texture2D rows run bottom to top.
-                draft = LevelDraft.FromImage(rgba, texture.width, texture.height, bottomUp: true, name: Path.GetFileNameWithoutExtension(path), maxSide, maxColors, alphaThreshold);
-                sourcePath = path;
-                brush = 0;
-                ClearResults();
-                Say($"Imported {texture.width} x {texture.height} as {draft.Width} x {draft.Height} cells, {draft.Palette.Count} colors.", MessageType.Info);
+                Say("Not a picture Unity can read: " + path, MessageType.Error);
+                return;
             }
-            finally
-            {
-                DestroyImmediate(texture);
-            }
+            // Texture2D rows run bottom to top.
+            draft = LevelDraft.FromImage(rgba, w, h, bottomUp: true, name: Path.GetFileNameWithoutExtension(path), maxSide, maxColors, alphaThreshold);
+            sourcePath = path;
+            brush = 0;
+            generateResult = greedyResult = winRateResult = null;
+            Say($"Imported {w} x {h} as {draft.Width} x {draft.Height} cells, {draft.Palette.Count} colors.", MessageType.Info);
         }
 
         void ImportJson()
