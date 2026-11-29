@@ -76,10 +76,12 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won), $"{levelId}: {driver.Session.Game.Status} after {taps} taps");
             Assert.That(driver.Session.SlotBoostUsed, Is.False, "no booster needed");
             Assert.That(taps, Is.EqualTo(level.Tray.Columns.Sum(c => c.Length)), "every crate tapped once");
-            Assert.That(scene.Grid.Field.VisibleCount, Is.Zero, "every cube collected");
+            Assert.That(driver.Session.Game.Board.Remaining, Is.Zero, "every cube collected");
             Assert.That((scene.Trucks.ActiveCount, driver.Session.TrucksOut), Is.EqualTo((0, 0)), "every truck home");
             Assert.That(driver.Catalog.Progress.IsCompleted(levelId), Is.True);
+            // The board's cubes follow the game in the grid's LateUpdate: one frame later, none is left.
             yield return null;
+            Assert.That(scene.Grid.Field.VisibleCount, Is.Zero, "the board shows no cube");
             Assert.That(scene.Flow.WonPanel.activeSelf, Is.True, "Picture complete!");
             Assert.That(scene.Flow.NextLabel.text, Is.EqualTo(driver.IsLastLevel ? "All themes" : "Next level"));
         }
