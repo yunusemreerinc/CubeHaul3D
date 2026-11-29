@@ -1,0 +1,123 @@
+# Seviye kataloğu ve oyuncu ilerlemesi (Görev 19)
+
+cube-hunt'ta kayıt yok: önceki/sonraki düğmeleri serbest, her açılış birinci bölümden başlıyor. CubeHaul3D'de
+bölümler sabit bir sırayla listeleniyor. Oyuncunun ilerlemesi sürümlü bir yerel dosyada tutuluyor. Oyun kapanıp
+açıldığında oyuncu kaldığı yerden devam ediyor.
+
+## 1. Parçalar
+
+| Katman | Sınıf | Görev |
+|---|---|---|
+| Gameplay (motordan bağımsız) | `LevelCatalog` | Bölümler yayın sırasıyla. Her biri için tema (`themeId`), kimlik (`levelId`), sıra numarası (1'den), kilit, tamamlanma ve bir sonraki bölüm. Ayrıca açılışta açılacak bölüm (`ResumeIndex`), seçim, kazanma (`Complete`) ve üst çubuğun açık bölümler arasında gezinmesi (`Browse`) |
+| Gameplay | `PlayerProgress` | Seçili bölüm ve tamamlanan bölümler; hepsi **bölüm kimliğiyle**, sırayla değil |
+| Gameplay | `ProgressCodec` | Kaydın metni: sürümlü JSON ve sağlama toplamı (checksum) |
+| Gameplay | `ProgressStore`, `IProgressStorage` | Yükleme ve kaydetme. Bozuk kayıtta önce yedeğe, o da okunamazsa temiz başlangıca dönüyor. Kullanılamayan kayıt kenara kopyalanıyor |
+| Gameplay | `FileProgressStorage`, `MemoryProgressStorage` | Dosya (oyun) ve bellek (testler, araçlar) |
+| Levels | `PublishedLevels` | Yayınlanan bölümlerin sırası, teması ve içerik özeti (SHA-256); `Levels/published-levels.json` |
+| Presentation | `GameSessionDriver` | Açılışta kaldığı bölümü yüklüyor. Seçilen bölümü ve kazanılan bölümü anında kaydediyor. Üst çubuk için `BrowseLevel` ve `CanBrowse` |
+| UI | `SessionControls` | Üst çubuktaki < ve > yalnızca açık bölümlere gidiyor; gidecek açık bölüm yoksa pasif |
+| Editor | `ProgressMenu` | **CubeHaul ▸ Progress ▸ Show Saved Progress / Reset Saved Progress / Open Save Folder** |
+
+## 2. Bölümler çalışma anında yükleniyor, üretilmiyor
+
+- Bölümler `LevelLibrary` asset'inden `TextAsset` JSON olarak çalışma anında okunuyor (`LevelRepository`).
+- Her bölüm dosyasında resim, tepsi ve slot sayısı hazır (bake edilmiş). Oyun hiçbir zaman seed'den bölüm üretmiyor:
+  - Tepsisi olmayan bir bölüm oynanamıyor; `CreateGame` hata veriyor.
+  - Her açılışta aynı bölümler aynı sırayla geliyor.
+- **Yayın kilidi:** `Levels/published-levels.json` yayınlanan her bölümün sırasını, temasını ve içeriğinin SHA-256
+  özetini tutuyor. `PublishedLevelsTests` şunlarda düşüyor:
+  - yayınlanmış bir bölüm yer değiştirirse,
+  - içeriği değişirse,
+  - teması değişirse,
+  - kaybolursa,
+  - araya yeni bölüm girerse.
+- **Yeni bölüm eklemek:** Yeni bölümler sona ekleniyor ve şu komutla yayınlanıyor. Komut yalnızca yeni girdileri
+  ekliyor, yayınlanmış girdilere dokunmuyor.
+
+  ```bash
+  cd Tools/dotnet && CUBEHAUL_UPDATE_LEVEL_LOCK=1 dotnet test CubeHaul.Tests --filter PublishedLevelsTests
+  ```
+
+## 3. Kilit ve devam kuralları
+
+- **Kilit:**
+  - İlk bölüm her zaman açık.
+  - Bir bölüm, kendinden önceki tamamlanınca açılıyor.
+  - Tamamlanan bölüm açık kalıyor.
+- **Kazanınca:** Bölüm tamamlanıyor ve bir sonraki açılıyor. Sonraki bölüm seçili bölüm oluyor (sonuncudan sonra
+  birincisi), kayıt hemen yazılıyor. Oyuncu "Next level"a basmadan oyunu kapatsa da bir sonraki açılış yeni bölümde
+  oluyor.
+- **Açılış (`ResumeIndex`):**
+  - Seçili bölüm bu sürümde varsa ve açıksa, o bölüm.
+  - Yoksa, açık ve tamamlanmamış ilk bölüm.
+  - Hepsi tamamlandıysa birinci bölüm.
+- **Üst çubuk:** < ve > yalnızca açık bölümlere gidiyor ve listenin başına/sonuna sarıyor. Kazanma panelindeki
+  "Next level" bir sonraki bölüme gidiyor; o bölüm kazanınca açılmış oluyor.
+- **Unlock All Levels:** `GameSessionDriver`'daki seçenek, test ve bölüm tasarımı için bütün bölümleri açıyor. Bu
+  durum kaydedilmiyor.
+
+## 4. Kayıt dosyası
+
+Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
+`Application.persistentDataPath/progress.json`'a yazıyor. Bu klasör uygulama güncellemelerinde korunuyor.
+
+```json
+{
+  "format": "cubehaul.progress",
+  "schemaVersion": 1,
+  "selectedLevelId": "mushroom",
+  "completedLevelIds": ["strawberry"],
+  "checksum": "1f0c55ab"
+}
+```
+
+- **Sürüm:** `schemaVersion`.
+  - Daha eski bir sürüm okunurken yeni biçime taşınıyor (göç). İlk sürüm 1 olduğu için şimdilik göç yok.
+  - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
+- **Sağlama toplamı:** Şema sürümü, seçili bölüm ve tamamlananlar üzerinden FNV-1a (32 bit). Yarım kalmış ya da
+  elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
+- **Güvenli yazma:**
+  1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor.
+  2. Mevcut kayıt `progress.json.bak` oluyor.
+  3. Yeni metin `progress.json`'ın yerine geçiyor.
+
+  Yazma hangi anda kesilirse kesilsin okunabilir bir kayıt kalıyor.
+- **Güvenli okuma (`ProgressStore.Load`):**
+  1. Önce `progress.json` deneniyor, olmazsa bir önceki kayıt (`.bak`).
+  2. İkisi de okunamazsa temiz başlangıç yapılıyor.
+  3. Kullanılamayan kayıt üstüne yazılmadan önce `progress.json.unreadable` olarak saklanıyor.
+
+  Oyun hiçbir durumda durmuyor; Console'a bir uyarı düşüyor.
+- **Testler ve araçlar:** `GameSceneComposer` ile kurulan sahneler (PlayMode testleri) varsayılan olarak bellekte
+  çalışıyor; oyuncunun kaydına dokunmuyor. Testler kendi geçici dosyalarını kullanıyor.
+
+## 5. Yeni bölümler ve eski kayıtlar
+
+İlerleme bölüm kimliğiyle tutulduğu için eski kayıt bozulmuyor:
+
+- **Sona eklenen bölümler:** Eski kayıt aynen geçerli. Tüm eski bölümleri bitirmiş oyuncuda yeni ilk bölüm açılıyor
+  ve oyun orada açılıyor.
+- **Araya giren bölüm** (yayından önce bir tasarım değişikliği): Tamamlananlar kimlikleriyle yerinde kalıyor. Araya
+  giren bölüm, öncesindeki bölüm tamamlanmışsa açık oluyor.
+- **Çıkarılan bölüm:** Tamamlanma bilgisi kayıtta saklanıyor (bölüm geri gelirse yine tamamlanmış görünüyor).
+  Diğerleri etkilenmiyor.
+- **Seçili bölüm artık yoksa ya da kilitliyse:** Açık ve tamamlanmamış ilk bölüm açılıyor.
+
+## 6. Testler
+
+| Test | Nerede | Ne sınar |
+|---|---|---|
+| `ProgressTests` (22) | EditMode + `dotnet test` | Kaydın metni sürümü ve checksum'ıyla gidip geliyor (tırnaklı ve Türkçe karakterli kimlikler dahil). 10 bozuk kayıt türü tanınıyor; elle değiştirilen ya da her uzunlukta kesilmiş kayıt okunmuyor; yeni sürümün kaydı kullanılmıyor. Kayıt yoksa yeni oyuncu. Bozuk kayıtta önceki kayıt kullanılıyor ve bozuk dosya kenara alınıyor; ikisi de okunamazsa temiz başlangıç. Gerçek dosyalarla: iki bölüm oynanıp kaydediliyor, yeni bir depo ile açılınca 3. bölümde; yarıda kalan yazma yok sayılıyor; bozuk kayıtta yedekten bir bölüm geri. Katalog: tema, kimlik, numara, kilit, tamamlanma ve sonraki bölüm. Yeni oyuncuda yalnızca 1. bölüm açık, kazanınca sonraki açılıyor. Üst çubuk yalnızca açık bölümlerde geziyor. Açılış kuralları. **Kabul:** sona iki bölüm eklenince, araya bir bölüm girince ve bir bölüm çıkarılınca eski kayıt bozulmuyor |
+| `PublishedLevelsTests` (3) | EditMode + `dotnet test` | Bölümler bake edilmiş; iki kez okununca aynı içerik ve aynı tepsi. Tepsisi olmayan bölüm oynanmıyor. Yayın kilidi tutuyor; yer değiştiren, değişen, kaybolan, araya giren bölüm ve tema değişikliği yakalanıyor |
+| `ProgressSceneTests` (3) | **PlayMode** | **Kabul:** sahnede 1. bölüm kazanılınca kayıt yazılıyor. Sahne aynı kayıt dosyasıyla yeniden kurulunca ("kapanıp açılınca") oyun kendiliğinden 2. bölümde, başlangıç ekranında açılıyor; 1. bölüm tamamlanmış, 3. bölüm kilitli. Geri dönülen bölüm hatırlanıyor. Üst çubuk kilitli bölüme gitmiyor, Unlock All ile gidiyor. Bozuk kayıtla oyun 1. bölümden başlıyor, bozuk dosya kenarda, yerine sağlam kayıt yazılıyor |
+| `GameFlowSceneTests.TheTopBarGoesRoundTheLevels` (değişti) | **PlayMode** | Unlock All açık; üst çubuk 10 bölümü sarıyor |
+
+## 7. Elle doğrulama
+
+1. **CubeHaul ▸ Setup ▸ Create Game Scene** → **Rebuild** (sahnede kayıt açık olur), `GameScene.unity`'yi commit edin.
+2. **CubeHaul ▸ Progress ▸ Reset Saved Progress** ile yeni oyuncu olarak başlayın. Play:
+   - Strawberry açılmalı.
+   - Üst çubuktaki > pasif olmalı.
+3. Bölümü kazanın, "Next level"a basmadan Play'i durdurun. Yeniden Play: oyun Mushroom'da, başlangıç ekranında
+   açılmalı.
+4. **CubeHaul ▸ Progress ▸ Show Saved Progress** Console'a kaydı yazar: `Loaded; selected mushroom, completed [strawberry]`.

@@ -1,0 +1,146 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using CubeHaul.Levels.Json;
+
+namespace CubeHaul.Gameplay.Progress
+{
+    /// <summary>How reading a save went.</summary>
+    public enum ProgressReadStatus
+    {
+        /// <summary>Read; written by this schema version or an older one (then migrated).</summary>
+        Ok,
+        /// <summary>Not a save, cut short, edited, or not valid: nothing of it is used.</summary>
+        Corrupt,
+        /// <summary>A save from a newer version of the game: not understood, nothing of it is used (it is kept aside).</summary>
+        NewerVersion,
+    }
+
+    public readonly struct ProgressReadResult
+    {
+        public ProgressReadResult(ProgressReadStatus status, PlayerProgress progress, int schemaVersion, string problem)
+        {
+            Status = status;
+            Progress = progress;
+            SchemaVersion = schemaVersion;
+            Problem = problem;
+        }
+
+        public ProgressReadStatus Status { get; }
+        /// <summary>The progress read (Ok), or null.</summary>
+        public PlayerProgress Progress { get; }
+        /// <summary>The schema version the save said it had, or 0.</summary>
+        public int SchemaVersion { get; }
+        /// <summary>Why it could not be used, or null.</summary>
+        public string Problem { get; }
+        public bool Ok => Status == ProgressReadStatus.Ok;
+    }
+
+    /// <summary>
+    /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
+    /// is recognised and never half-used.
+    /// <code>
+    /// { "format": "cubehaul.progress", "schemaVersion": 1, "selectedLevelId": "mushroom",
+    ///   "completedLevelIds": ["strawberry"], "checksum": "1f0c55ab" }
+    /// </code>
+    /// The checksum is FNV-1a (32 bits) over the schema version, the selected id and the completed ids. A save with a
+    /// lower schema version is migrated when read (version 1 is the first); one with a higher version comes from a newer
+    /// game and is not used. Engine-free.
+    /// </summary>
+    public static class ProgressCodec
+    {
+        public const string Format = "cubehaul.progress";
+
+        public static string Write(PlayerProgress progress)
+        {
+            if (progress == null) throw new ArgumentNullException(nameof(progress));
+            var sb = new StringBuilder();
+            sb.Append("{\n  \"format\": ");
+            JsonWriter.WriteString(sb, Format);
+            sb.Append(",\n  \"schemaVersion\": ").Append(PlayerProgress.CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture));
+            sb.Append(",\n  \"selectedLevelId\": ");
+            if (progress.SelectedLevelId == null) sb.Append("null");
+            else JsonWriter.WriteString(sb, progress.SelectedLevelId);
+            sb.Append(",\n  \"completedLevelIds\": [");
+            for (int i = 0; i < progress.CompletedLevelIds.Count; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                JsonWriter.WriteString(sb, progress.CompletedLevelIds[i]);
+            }
+            sb.Append("],\n  \"checksum\": ");
+            JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds));
+            sb.Append("\n}\n");
+            return sb.ToString();
+        }
+
+        public static ProgressReadResult Read(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return Corrupt("empty", 0);
+            JsonValue root;
+            try
+            {
+                root = JsonParser.Parse(text);
+            }
+            catch (Exception e)
+            {
+                return Corrupt("not JSON: " + e.Message, 0);
+            }
+            if (!root.IsObject) return Corrupt("not a JSON object", 0);
+            JsonValue format = root.Get("format");
+            if (format == null || format.Kind != JsonKind.String || format.String != Format) return Corrupt("not a CubeHaul progress save", 0);
+            JsonValue version = root.Get("schemaVersion");
+            if (version == null || !version.IsInteger || version.Number < 1 || version.Number > int.MaxValue) return Corrupt("no valid schemaVersion", 0);
+            int v = (int)version.Number;
+            if (v > PlayerProgress.CurrentSchemaVersion)
+                return new ProgressReadResult(ProgressReadStatus.NewerVersion, null, v, $"schema version {v} is newer than this game's {PlayerProgress.CurrentSchemaVersion}");
+
+            // Version 1 (the first): selectedLevelId, completedLevelIds, checksum. Older versions would be migrated here.
+            JsonValue selected = root.Get("selectedLevelId");
+            string selectedId = null;
+            if (selected != null && selected.Kind == JsonKind.String) selectedId = selected.String.Length > 0 ? selected.String : null;
+            else if (selected != null && selected.Kind != JsonKind.Null) return Corrupt("selectedLevelId is not a string", v);
+            JsonValue list = root.Get("completedLevelIds");
+            if (list == null || !list.IsArray) return Corrupt("no completedLevelIds list", v);
+            var ids = new List<string>();
+            foreach (JsonValue item in list.Items)
+            {
+                if (item.Kind != JsonKind.String || item.String.Length == 0) return Corrupt("a completed level id is not a non-empty string", v);
+                ids.Add(item.String);
+            }
+            JsonValue checksum = root.Get("checksum");
+            if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids), StringComparison.Ordinal)) return Corrupt("checksum does not match: cut short or edited", v);
+
+            var progress = new PlayerProgress { SelectedLevelId = selectedId };
+            foreach (string id in ids) progress.MarkCompleted(id);
+            return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
+        }
+
+        /// <summary>FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…", as 8 lower-case hex digits.</summary>
+        public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds)
+        {
+            uint h = 2166136261;
+            void Mix(string s)
+            {
+                foreach (char c in s)
+                {
+                    h ^= c;
+                    h *= 16777619;
+                }
+            }
+            Mix(schemaVersion.ToString(CultureInfo.InvariantCulture));
+            Mix("|");
+            Mix(selectedLevelId ?? "");
+            Mix("|");
+            for (int i = 0; i < completedLevelIds.Count; i++)
+            {
+                if (i > 0) Mix(",");
+                Mix(completedLevelIds[i]);
+            }
+            return h.ToString("x8", CultureInfo.InvariantCulture);
+        }
+
+        static ProgressReadResult Corrupt(string problem, int version) => new ProgressReadResult(ProgressReadStatus.Corrupt, null, version, problem);
+    }
+}

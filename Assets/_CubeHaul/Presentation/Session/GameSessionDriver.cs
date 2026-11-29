@@ -1,5 +1,7 @@
 using System;
+using System.IO;
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Levels;
 using CubeHaul.Presentation.Grid;
@@ -19,6 +21,12 @@ namespace CubeHaul.Presentation.Session
     /// until Play), and opens the won or stuck panel only once the game is over and every truck is home. Restart and
     /// Retry play the level again, Next and Previous go round the library (after the last level, the first), +1 Slot
     /// calls GameEngine.AddSlot through the session (free: no ad or purchase in front of it).
+    ///
+    /// Progress (Task 19, docs/PROGRESS.md): the levels are listed by a <see cref="LevelCatalog"/> with the player's
+    /// <see cref="PlayerProgress"/>. The game opens on the level the player is on, a won level is completed and opens
+    /// the next, and both are saved at once (<see cref="ProgressStore"/>, a versioned file with a backup in
+    /// Application.persistentDataPath) when <see cref="SaveProgress"/> is on, which the game scene sets. Off (the
+    /// default, so tests and tools never touch the player's save) the progress lives in memory only.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -34,6 +42,12 @@ namespace CubeHaul.Presentation.Session
         bool playOnStart = true;
         [SerializeField, Tooltip("Open on the start screen (the level shown, nothing moving until Play).")]
         bool showStartScreen = true;
+        [SerializeField, Tooltip("Keep the player's progress in a save file (persistentDataPath). Off: in memory only (tests, tools).")]
+        bool saveProgress;
+        [SerializeField, Tooltip("The save file's name in Application.persistentDataPath.")]
+        string progressFile = "progress.json";
+        [SerializeField, Tooltip("Every level open (testing, level design). Never saved.")]
+        bool unlockAllLevels;
 
         readonly GameFlow flow = new GameFlow();
         LevelRepository levels;
@@ -41,6 +55,8 @@ namespace CubeHaul.Presentation.Session
         SessionLoop loop;
         int playing = -1;
         FlowScreen reported = FlowScreen.Playing;
+        ProgressStore store;
+        LevelCatalog catalog;
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
@@ -70,6 +86,81 @@ namespace CubeHaul.Presentation.Session
             }
         }
         public int LevelCount => Levels?.Count ?? 0;
+
+        public bool SaveProgress
+        {
+            get => saveProgress;
+            set
+            {
+                if (saveProgress == value) return;
+                saveProgress = value;
+                store = null;
+                catalog = null;
+            }
+        }
+
+        public bool UnlockAllLevels
+        {
+            get => unlockAllLevels;
+            set
+            {
+                unlockAllLevels = value;
+                if (catalog != null) catalog.UnlockAll = value;
+            }
+        }
+
+        /// <summary>The save file's full path when progress is saved to a file.</summary>
+        public string ProgressPath => store?.Storage is FileProgressStorage f ? f.MainPath : Path.Combine(Application.persistentDataPath, progressFile);
+
+        /// <summary>Where the progress is kept; made on first use (a file, or memory, see <see cref="SaveProgress"/>).</summary>
+        public ProgressStore ProgressStore
+        {
+            get
+            {
+                if (store == null)
+                    store = new ProgressStore(saveProgress ? new FileProgressStorage(Path.Combine(Application.persistentDataPath, progressFile)) : (IProgressStorage)new MemoryProgressStorage());
+                return store;
+            }
+        }
+
+        /// <summary>
+        /// The levels with the player's progress (loaded from the save on first use), or null without levels. A bad save
+        /// falls back to its backup or a fresh start, and says so in the console.
+        /// </summary>
+        public LevelCatalog Catalog
+        {
+            get
+            {
+                if (catalog == null && Levels != null)
+                {
+                    ProgressStore s = ProgressStore;
+                    PlayerProgress progress = s.Load();
+                    if (s.LastOutcome == ProgressLoadOutcome.FromBackup || s.LastOutcome == ProgressLoadOutcome.Reset)
+                        Debug.LogWarning($"GameSessionDriver: the saved progress could not be read ({s.LastProblem}); " +
+                                         (s.LastOutcome == ProgressLoadOutcome.FromBackup ? "the save before it is used." : "starting fresh. The unreadable save is kept aside."), this);
+                    catalog = LevelCatalog.For(Levels, progress);
+                    catalog.UnlockAll = unlockAllLevels;
+                }
+                return catalog;
+            }
+        }
+
+        /// <summary>
+        /// Keeps the progress in this file from now on (tests: a temporary file, closed and reopened by building the
+        /// scene again). Call before the first level loads.
+        /// </summary>
+        public void UseProgressFile(string path)
+        {
+            saveProgress = true;
+            store = new ProgressStore(new FileProgressStorage(path));
+            catalog = null;
+        }
+
+        /// <summary>The level the game opens on: where the player is (with progress saved), else the Inspector's index.</summary>
+        public int ResumeIndex => saveProgress && Catalog != null ? Catalog.ResumeIndex : levelIndex;
+
+        /// <summary>Whether the top bar can go to another level that way (an open one; going round the list).</summary>
+        public bool CanBrowse(int step) => playing >= 0 && Catalog != null && Catalog.Browse(playing, step) != playing;
         /// <summary>The library index of the level being played, or -1 for a level given to <see cref="Play"/> directly.</summary>
         public int PlayingIndex => playing;
         /// <summary>The top bar's title: "2/10 · Mushroom", or the level's name for a level from outside the library.</summary>
@@ -117,13 +208,14 @@ namespace CubeHaul.Presentation.Session
 
         void Start()
         {
-            if (playOnStart && Levels != null) LoadLevel(levelIndex, showStartScreen);
+            if (playOnStart && Levels != null) LoadLevel(ResumeIndex, showStartScreen);
         }
 
         /// <summary>Plays these levels instead of the library's (tests, tools).</summary>
         public void UseLevels(LevelRepository repository)
         {
             levels = repository;
+            catalog = null;
         }
 
         /// <summary>
@@ -136,7 +228,22 @@ namespace CubeHaul.Presentation.Session
             if (repo == null || repo.Count == 0) return false;
             levelIndex = ((index % repo.Count) + repo.Count) % repo.Count;
             Begin(repo.GetAt(levelIndex), levelIndex, showStart);
+            if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
+        }
+
+        /// <summary>The top bar's previous / next: the nearest open level that way, going round. False if there is none.</summary>
+        public bool BrowseLevel(int step)
+        {
+            if (playing < 0 || Catalog == null) return step < 0 ? PreviousLevel() : NextLevel();
+            int target = Catalog.Browse(playing, step);
+            return target != playing && LoadLevel(target);
+        }
+
+        void Save()
+        {
+            if (store == null || !saveProgress) return;
+            if (!store.Save(catalog.Progress)) Debug.LogWarning("GameSessionDriver: " + store.LastProblem, this);
         }
 
         /// <summary>The next level of the library (after the last, the first); a level from outside it is played again.</summary>
@@ -247,6 +354,12 @@ namespace CubeHaul.Presentation.Session
             {
                 reported = flow.Screen;
                 GameSession s = loop.Session;
+                // Won: the level is completed and the next one opens, saved at once.
+                if (reported == FlowScreen.Won && playing >= 0 && Catalog != null)
+                {
+                    Catalog.Complete(playing);
+                    Save();
+                }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +
                               $"{level.Picture.CubeCount - s.Game.Board.Remaining} of {level.Picture.CubeCount} cubes collected.", this);

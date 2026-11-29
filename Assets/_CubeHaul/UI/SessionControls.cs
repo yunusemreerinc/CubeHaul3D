@@ -94,7 +94,19 @@ namespace CubeHaul.UI
 
         void Update()
         {
-            if (addSlotButton == null || driver == null || driver.Session == null) return;
+            if (driver == null || driver.Session == null) return;
+            // Previous / next go only to open levels (Task 19); with nowhere to go they are off.
+            if (previousButton != null)
+            {
+                bool back = driver.PlayingIndex < 0 || driver.CanBrowse(-1);
+                if (previousButton.interactable != back) previousButton.interactable = back;
+            }
+            if (nextButton != null)
+            {
+                bool forward = driver.PlayingIndex < 0 || driver.CanBrowse(+1);
+                if (nextButton.interactable != forward) nextButton.interactable = forward;
+            }
+            if (addSlotButton == null) return;
             // Spent: used this level, six slots, or won. On the start screen nothing can be pressed yet.
             bool can = driver.CanAddSlot && driver.Screen != FlowScreen.Start;
             if (addSlotButton.interactable != can) addSlotButton.interactable = can;
@@ -122,12 +134,12 @@ namespace CubeHaul.UI
 
         void OnPrevious()
         {
-            if (driver != null) driver.PreviousLevel();
+            if (driver != null) driver.BrowseLevel(-1);
         }
 
         void OnNext()
         {
-            if (driver != null) driver.NextLevel();
+            if (driver != null) driver.BrowseLevel(+1);
         }
 
         void ShowSpeed(int speed)

@@ -1,0 +1,15 @@
+{
+  "format": "cubehaul.published-levels",
+  "levels": [
+    { "levelId": "strawberry", "themeId": "default", "sha256": "87155a070bdbecd879732a79cb654de9ee0094a9ac4ab944c41b556acfb27006" },
+    { "levelId": "mushroom", "themeId": "default", "sha256": "e8276b2fcf87eea1c123eb9fe5e3f56fc50e1f12477dd6e8fa093332d0bab202" },
+    { "levelId": "sunset", "themeId": "default", "sha256": "6ea5200d616db7ec97edfb6a31c32f8e7d8c06ee9e89a3cea608ed7fbdcf2848" },
+    { "levelId": "ringed-planet", "themeId": "default", "sha256": "0a777287aaa8f59d3d95c3f530c692ccee43d90630daf336e3faa3d2874b8f7b" },
+    { "levelId": "cat", "themeId": "default", "sha256": "2de2c948e6d497a652ffb7e554007ecd31d6d70699766daf4c56f7fab2d7ae3a" },
+    { "levelId": "cactus", "themeId": "default", "sha256": "c86274777665bf6e1d8648983ffea1aa1dfa6c354991a7e47cb2762c6fa5d2d8" },
+    { "levelId": "rocket", "themeId": "default", "sha256": "95ea7a19991b14fa5304ea10d633914087068ba9b054343b905b260701c3b7ff" },
+    { "levelId": "rubber-duck", "themeId": "default", "sha256": "7361aa71b2cae977f9f2720bb885e80003a5af7104937bced0c33e23b308976a" },
+    { "levelId": "ice-cream", "themeId": "default", "sha256": "af0bc431b6c999081119fd1bbd2e6fe314ef12b176ba38023cbb7dd1f86d4508" },
+    { "levelId": "watermelon", "themeId": "default", "sha256": "8832259d9f95493a684b3439e01615313a7cd8a2820d0131557c1c84df6726d3" }
+  ]
+}
