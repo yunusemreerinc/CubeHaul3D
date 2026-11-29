@@ -1,0 +1,201 @@
+using System;
+using System.Globalization;
+using CubeHaul.Domain;
+
+namespace CubeHaul.Levels.Images
+{
+    /// <summary>
+    /// A level's preview picture without an engine (Task 22): the name and difficulty, the board with its cubes and its
+    /// open edges, the slots, and the whole baked tray with every crate's color and count, laid out as the game lays
+    /// them out (board on top, slots, tray below). Made the same way on every machine, so it can be checked against
+    /// the committed one.
+    /// </summary>
+    public static class LevelPreview
+    {
+        public const string DefaultBoardColor = "#e9dcc6";
+
+        const int Margin = 16;
+        const int CrateWidth = 40, CrateHeight = 24, CrateGap = 4;
+        const int SlotWidth = 40, SlotHeight = 26;
+        const int EdgeStrip = 4;
+
+        static readonly byte[] Background = { 0x24, 0x30, 0x3f };
+        static readonly byte[] Title = { 0xff, 0xff, 0xff };
+        static readonly byte[] Subtitle = { 0xb8, 0xc4, 0xd4 };
+        static readonly byte[] Edge = { 0xff, 0xd1, 0x66 };
+        static readonly byte[] SlotLine = { 0x8a, 0xa0, 0xb8 };
+
+        /// <summary>The cell size: big pictures get smaller cells, so the board is about 300 to 460 pixels wide.</summary>
+        public static int CellSize(int width, int height) => Math.Max(6, Math.Min(18, 460 / Math.Max(width, height)));
+
+        public static RgbaImage Render(LevelDefinition level, string boardColor = null)
+        {
+            if (level == null) throw new ArgumentNullException(nameof(level));
+            PictureDefinition p = level.Picture;
+            int cs = CellSize(p.Width, p.Height);
+            int boardW = p.Width * cs, boardH = p.Height * cs;
+            BlockDefinition[][] columns = level.Tray?.Columns ?? new BlockDefinition[0][];
+            int rows = 0;
+            foreach (BlockDefinition[] column in columns) rows = Math.Max(rows, column.Length);
+            int trayW = columns.Length * (CrateWidth + CrateGap) - CrateGap;
+            int slotsW = level.SlotCount * (SlotWidth + CrateGap) - CrateGap;
+
+            string title = (level.Name ?? level.LevelId).ToUpperInvariant();
+            string subtitle = Describe(level);
+            int titleW = PixelFont.Width(title) * 3, subtitleW = PixelFont.Width(subtitle) * 2;
+            int contentW = Math.Max(Math.Max(boardW + 2 * (EdgeStrip + 3), trayW), Math.Max(slotsW, Math.Max(titleW, subtitleW)));
+            int width = contentW + 2 * Margin;
+
+            int y = Margin;
+            int titleY = y;
+            y += PixelFont.GlyphHeight * 3 + 8;
+            int subtitleY = y;
+            y += PixelFont.GlyphHeight * 2 + 14;
+            int boardY = y + EdgeStrip + 3;
+            y = boardY + boardH + EdgeStrip + 3 + 14;
+            int slotsY = y;
+            y += SlotHeight + 14;
+            int trayY = y;
+            y += rows * (CrateHeight + CrateGap) - (rows > 0 ? CrateGap : 0);
+            int height = y + Margin;
+
+            var c = new Canvas(width, height);
+            c.Fill(0, 0, width, height, Background);
+            c.Text(title, (width - titleW) / 2, titleY, 3, Title, null);
+            c.Text(subtitle, (width - subtitleW) / 2, subtitleY, 2, Subtitle, null);
+
+            // The board, its empty cells checkered, the open edges marked outside it.
+            int boardX = (width - boardW) / 2;
+            byte[] board = Rgb(boardColor ?? DefaultBoardColor);
+            byte[] boardDark = Shade(board, -14);
+            for (int cy = 0; cy < p.Height; cy++)
+                for (int cx = 0; cx < p.Width; cx++)
+                {
+                    int x0 = boardX + cx * cs, y0 = boardY + cy * cs;
+                    int cell = p.Cells[cy * p.Width + cx];
+                    if (cell == Cells.Empty)
+                    {
+                        c.Fill(x0, y0, cs, cs, (cx + cy) % 2 == 0 ? board : boardDark);
+                        continue;
+                    }
+                    Cube(c, x0, y0, cs, Rgb(p.Palette[cell]));
+                }
+            int gap = 3;
+            // The bottom is open in every layout.
+            c.Fill(boardX, boardY + boardH + gap, boardW, EdgeStrip, Edge);
+            if (level.Edges == OpenEdges.All || level.Edges == OpenEdges.Sides)
+            {
+                c.Fill(boardX - gap - EdgeStrip, boardY, EdgeStrip, boardH, Edge);
+                c.Fill(boardX + boardW + gap, boardY, EdgeStrip, boardH, Edge);
+            }
+            if (level.Edges == OpenEdges.All) c.Fill(boardX, boardY - gap - EdgeStrip, boardW, EdgeStrip, Edge);
+
+            // The slots, empty.
+            int slotsX = (width - slotsW) / 2;
+            for (int s = 0; s < level.SlotCount; s++)
+                c.Frame(slotsX + s * (SlotWidth + CrateGap), slotsY, SlotWidth, SlotHeight, 2, SlotLine);
+
+            // The tray: every crate, front row on top.
+            int trayX = (width - trayW) / 2;
+            for (int col = 0; col < columns.Length; col++)
+                for (int row = 0; row < columns[col].Length; row++)
+                {
+                    BlockDefinition b = columns[col][row];
+                    int x0 = trayX + col * (CrateWidth + CrateGap), y0 = trayY + row * (CrateHeight + CrateGap);
+                    byte[] color = Rgb(p.Palette[b.Color]);
+                    c.Fill(x0, y0, CrateWidth, CrateHeight, Shade(color, -60));
+                    c.Fill(x0 + 2, y0 + 2, CrateWidth - 4, CrateHeight - 4, color);
+                    c.Fill(x0 + 2, y0 + 2, CrateWidth - 4, 2, Shade(color, 45));
+                    string count = b.Count.ToString(CultureInfo.InvariantCulture);
+                    int tw = PixelFont.Width(count) * 2;
+                    c.Text(count, x0 + (CrateWidth - tw) / 2, y0 + (CrateHeight - PixelFont.GlyphHeight * 2) / 2, 2, Title, new byte[] { 0x1c, 0x22, 0x2c });
+                }
+            return new RgbaImage(width, height, c.Pixels);
+        }
+
+        /// <summary>The line under the name: difficulty, size, cubes, colors, slots, open edges.</summary>
+        public static string Describe(LevelDefinition level)
+        {
+            int cubes = level.Picture.CubeCount;
+            string edges = OpenEdgesJson.ToJson(level.Edges);
+            string head = level.DifficultyMetadata != null
+                ? string.Format(CultureInfo.InvariantCulture, "{0} · WIN {1}% · ", level.DifficultyMetadata.Label.ToString().ToUpperInvariant(),
+                    Math.Round(level.DifficultyMetadata.WinRate * 100))
+                : "";
+            return head + string.Format(CultureInfo.InvariantCulture, "{0}x{1} · {2} CUBES · {3} COLORS · {4} SLOTS · EDGES {5}",
+                level.Picture.Width, level.Picture.Height, cubes, level.Picture.Palette.Length, level.SlotCount, edges.ToUpperInvariant());
+        }
+
+        static void Cube(Canvas c, int x, int y, int cs, byte[] color)
+        {
+            c.Fill(x, y, cs, cs, color);
+            if (cs < 8) return;
+            c.Fill(x, y, cs, 1, Shade(color, 50));
+            c.Fill(x, y, 1, cs, Shade(color, 30));
+            c.Fill(x, y + cs - 1, cs, 1, Shade(color, -55));
+            c.Fill(x + cs - 1, y, 1, cs, Shade(color, -40));
+        }
+
+        static byte[] Rgb(string hex)
+        {
+            if (hex == null || hex.Length != 7 || hex[0] != '#') return new byte[] { 0xff, 0x00, 0xff };
+            int v = int.Parse(hex.Substring(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
+            return new[] { (byte)(v >> 16), (byte)(v >> 8), (byte)v };
+        }
+
+        static byte[] Shade(byte[] c, int by) => new[] { Clamp(c[0] + by), Clamp(c[1] + by), Clamp(c[2] + by) };
+        static byte Clamp(int v) => (byte)Math.Max(0, Math.Min(255, v));
+
+        sealed class Canvas
+        {
+            readonly int width, height;
+            public readonly byte[] Pixels;
+
+            public Canvas(int width, int height)
+            {
+                this.width = width;
+                this.height = height;
+                Pixels = new byte[width * height * 4];
+            }
+
+            public void Fill(int x, int y, int w, int h, byte[] rgb)
+            {
+                int x0 = Math.Max(0, x), y0 = Math.Max(0, y), x1 = Math.Min(width, x + w), y1 = Math.Min(height, y + h);
+                for (int yy = y0; yy < y1; yy++)
+                    for (int xx = x0; xx < x1; xx++)
+                    {
+                        int o = (yy * width + xx) * 4;
+                        Pixels[o] = rgb[0];
+                        Pixels[o + 1] = rgb[1];
+                        Pixels[o + 2] = rgb[2];
+                        Pixels[o + 3] = 255;
+                    }
+            }
+
+            public void Frame(int x, int y, int w, int h, int t, byte[] rgb)
+            {
+                Fill(x, y, w, t, rgb);
+                Fill(x, y + h - t, w, t, rgb);
+                Fill(x, y, t, h, rgb);
+                Fill(x + w - t, y, t, h, rgb);
+            }
+
+            /// <summary>Text at a scale, with a one-pixel outline when <paramref name="outline"/> is given.</summary>
+            public void Text(string text, int x, int y, int scale, byte[] rgb, byte[] outline)
+            {
+                for (int pass = outline == null ? 1 : 0; pass < 2; pass++)
+                    for (int i = 0; i < text.Length; i++)
+                    {
+                        int gx = x + i * (PixelFont.GlyphWidth + PixelFont.Spacing) * scale;
+                        for (int py = 0; py < PixelFont.GlyphHeight; py++)
+                            for (int px = 0; px < PixelFont.GlyphWidth; px++)
+                            {
+                                if (!PixelFont.Pixel(text[i], px, py)) continue;
+                                if (pass == 0) Fill(gx + px * scale - 1, y + py * scale - 1, scale + 2, scale + 2, outline);
+                                else Fill(gx + px * scale, y + py * scale, scale, scale, rgb);
+                            }
+                    }
+            }
+        }
+    }
+}

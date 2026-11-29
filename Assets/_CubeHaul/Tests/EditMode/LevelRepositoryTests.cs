@@ -18,10 +18,11 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelRepository repo = LevelRepository.LoadDirectory(Dir);
             Assert.That(repo.HasErrors, Is.False, string.Join("\n", repo.Errors));
-            // The ten from cube-hunt first, in its order, then CubeHaul's own levels (Task 20).
+            // The ten from cube-hunt first, in its order, then CubeHaul's own levels (Task 20), then the starter pack (Task 22).
             CollectionAssert.AreEqual(CubeHuntLevels.Ids, repo.LevelIds.Take(10));
-            CollectionAssert.AreEqual(new[] { "fish", "car", "bus", "letter-a", "letter-b", "letter-c", "number-1", "number-2", "number-3" }, repo.LevelIds.Skip(10));
-            Assert.That(repo.Count, Is.EqualTo(19));
+            CollectionAssert.AreEqual(new[] { "fish", "car", "bus", "letter-a", "letter-b", "letter-c", "number-1", "number-2", "number-3" }, repo.LevelIds.Skip(10).Take(9));
+            CollectionAssert.AreEqual(StarterPack.Ids, repo.LevelIds.Skip(19));
+            Assert.That(repo.Count, Is.EqualTo(44));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

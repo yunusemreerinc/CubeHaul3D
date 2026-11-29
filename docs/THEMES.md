@@ -24,11 +24,14 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 
 | Tema | Bölümler (oynanış sırası) | Kilit |
 |---|---|---|
-| Animals | Fish, Rubber Duck, Cat | Baştan açık |
-| Nature | Strawberry, Mushroom, Cactus, Sunset, Ringed Planet, Ice Cream, Watermelon | 2 Animals bölümü |
-| Cars | Car, Bus, Rocket | 2 Nature bölümü |
-| Letters | Letter A, Letter B, Letter C | 2 Cars bölümü |
-| Numbers | Number 1, Number 2, Number 3 | 2 Letters bölümü |
+| Animals | Fish, Chick, Frog, Turtle, Rubber Duck, Penguin, Cat, Fox | Baştan açık |
+| Nature | Strawberry, Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Ice Cream, Sunflower, Watermelon | 2 Animals bölümü |
+| Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
+| Letters | Letter A … Letter H | 2 Cars bölümü |
+| Numbers | Number 1 … Number 8 | 2 Letters bölümü |
+
+Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
+([LEVEL_PACK.md](LEVEL_PACK.md)).
 
 - **Bölüm sırası:** Her temanın ilk bölümü Easy. Tema içinde bölümler kolaydan zora sıralı.
 - **Yeni 9 bölüm:** Fish, Car, Bus, A/B/C ve 1/2/3 bu görevde çizildi. Tepsileri mevcut C# üreticisiyle

@@ -1,0 +1,267 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using CubeHaul.Domain;
+using CubeHaul.Gameplay.Session;
+using CubeHaul.Gameplay.Themes;
+using CubeHaul.Levels;
+using CubeHaul.Levels.Editing;
+using CubeHaul.Levels.Generation;
+using CubeHaul.Levels.Images;
+using NUnit.Framework;
+
+namespace CubeHaul.Tests.EditMode
+{
+    /// <summary>
+    /// Task 22 acceptance (docs/LEVEL_PACK.md): 25 new levels, five per theme, each its own level file made from an
+    /// original picture with the Level Editor's code. Each has a baked tray that the editor gives again from the
+    /// picture and settings, a valid grid, and is solved by the game's greedy check and played to the win by the game's
+    /// session. Difficulty rises within every theme; the earlier levels are all kept; every preview matches its level.
+    /// </summary>
+    public class StarterPackTests
+    {
+        const double Dt = 1 / 60.0;
+
+        static LevelRepository Repo() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors();
+        static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/themes.json")));
+
+        static string FileText(string levelId)
+        {
+            string file = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "level-*-" + levelId + ".level.json").Single();
+            return File.ReadAllText(file).Replace("\r\n", "\n");
+        }
+
+        [Test]
+        public void FiveNewLevelsPerThemeEachInItsOwnFile()
+        {
+            LevelPack pack = StarterPack.Read();
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.Ids));
+            foreach (string theme in StarterPack.Themes)
+                Assert.That(pack.Levels.Count(e => e.ThemeId == theme), Is.EqualTo(5), theme);
+            LevelRepository repo = Repo();
+            ThemeSet themes = Themes();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                Assert.That(CubeHuntLevels.IsPorted(e.LevelId), Is.False, e.LevelId + " is new");
+                Assert.That(File.Exists(Path.Combine(StarterPack.Folder, e.Image)), Is.True, e.LevelId + ": its picture");
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId + ": a level file of its own");
+                Assert.That(level.ThemeId, Is.EqualTo(e.ThemeId));
+                Assert.That(level.Name, Is.EqualTo(e.Name));
+                Assert.That(themes.Find(e.ThemeId).LevelIds, Does.Contain(e.LevelId), e.LevelId + " is played in its theme");
+            }
+            // Nothing about a level is in code: the game finds them as files, as it finds every level.
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + StarterPack.Ids.Length));
+        }
+
+        static IEnumerable<string> Ids => StarterPack.Ids;
+
+        /// <summary>
+        /// The level file is exactly what the Level Editor makes of the picture with the pack's settings: Import PNG
+        /// (as Unity's Texture2D gives the pixels, bottom row first, and top row first as the tools read them), the
+        /// settings, Generate tray. So the tray is fixed and anyone can make the level again.
+        /// </summary>
+        [TestCaseSource(nameof(Ids))]
+        public void TheLevelIsWhatTheLevelEditorMakesOfItsPicture(string levelId)
+        {
+            LevelPackEntry entry = StarterPack.Read().Find(levelId);
+            LevelDraft draft = LevelPack.Build(entry, StarterPack.Picture(entry), out List<string> problems);
+            Assert.That(problems, Is.Empty, string.Join("; ", problems));
+            string text = FileText(levelId);
+            Assert.That(draft.ToJson(), Is.EqualTo(text), "the shipped file is the editor's output, byte for byte");
+
+            // As in Unity: the same pixels bottom row first.
+            RgbaImage image = PngCodec.Decode(StarterPack.Picture(entry));
+            int row = image.Width * 4;
+            var flipped = new byte[image.Rgba.Length];
+            for (int y = 0; y < image.Height; y++) Buffer.BlockCopy(image.Rgba, y * row, flipped, (image.Height - 1 - y) * row, row);
+            LevelDraft inUnity = LevelPack.Draft(entry, flipped, image.Width, image.Height, bottomUp: true);
+            Assert.That((inUnity.Width, inUnity.Height), Is.EqualTo((draft.Width, draft.Height)));
+            Assert.That(inUnity.Palette, Is.EqualTo(draft.Palette), "Import PNG in the Level Editor gives the same colors");
+            Assert.That(inUnity.Picture.Cells, Is.EqualTo(draft.Picture.Cells), "and the same grid");
+
+            // The picture is drawn one pixel per cube: the grid is the picture.
+            Assert.That((draft.Width, draft.Height), Is.EqualTo((image.Width, image.Height)));
+            for (int i = 0; i < image.Width * image.Height; i++)
+            {
+                int cell = draft.Picture.Cells[i];
+                if (image.Rgba[i * 4 + 3] < entry.AlphaThreshold)
+                {
+                    Assert.That(cell, Is.EqualTo(Cells.Empty));
+                    continue;
+                }
+                string hex = $"#{image.Rgba[i * 4]:x2}{image.Rgba[i * 4 + 1]:x2}{image.Rgba[i * 4 + 2]:x2}";
+                Assert.That(draft.Palette[cell], Is.EqualTo(hex), $"cell {i % image.Width},{i / image.Width} keeps its exact color");
+            }
+        }
+
+        /// <summary>Grid validation, the baked tray and the automatic solvability check.</summary>
+        [TestCaseSource(nameof(Ids))]
+        public void TheLevelIsValidAndSolvable(string levelId)
+        {
+            LevelReadResult read = LevelDefinitionReader.Read(FileText(levelId));
+            Assert.That(read.Ok, Is.True, string.Join("; ", read.Errors.Select(e => e.ToString())));
+            Assert.That(read.Warnings, Is.Empty, string.Join("; ", read.Warnings.Select(e => e.ToString())));
+            LevelDefinition level = read.Level;
+            Assert.That(level.HasStaticTray, Is.True, "the tray is baked into the file");
+
+            // The grid: every cell empty or a palette color; every color used; one truck per cube of each color.
+            PictureDefinition p = level.Picture;
+            Assert.That(p.Cells.Length, Is.EqualTo(p.Width * p.Height));
+            Assert.That(p.Cells.All(c => c == Cells.Empty || (c >= 0 && c < p.Palette.Length)), Is.True);
+            int[] cubes = new int[p.Palette.Length], trucks = new int[p.Palette.Length];
+            foreach (int c in p.Cells)
+                if (c != Cells.Empty) cubes[c]++;
+            foreach (BlockDefinition b in level.Tray.Columns.SelectMany(c => c)) trucks[b.Color] += b.Count;
+            Assert.That(cubes.All(n => n > 0), Is.True, "no unused palette color");
+            Assert.That(trucks, Is.EqualTo(cubes), "the tray carries exactly the board's cubes, color by color");
+            Assert.That(level.Tray.Columns.SelectMany(c => c).Select(b => b.Id).Distinct().Count(), Is.EqualTo(level.Tray.Columns.Sum(c => c.Length)), "crate ids unique");
+
+            // Solvable: the game's greedy player clears the board, as the file records.
+            SolveResult greedy = GreedySolver.Solve(level);
+            Assert.That(greedy.Solved, Is.True, "solveGreedy wins it");
+            DifficultyMetadata d = level.DifficultyMetadata;
+            Assert.That(d, Is.Not.Null);
+            Assert.That(d.Greedy.Solved, Is.True);
+            Assert.That((d.Greedy.Ticks, d.Greedy.Taps), Is.EqualTo((greedy.Ticks, greedy.Taps)), "the recorded check is the game's");
+            Assert.That(d.Label, Is.EqualTo(DifficultyLabels.FromWinRate(d.WinRate)));
+        }
+
+        static IEnumerable<TestCaseData> PackAtBothSpeeds() =>
+            StarterPack.Ids.SelectMany(id => new[] { new TestCaseData(id, 1), new TestCaseData(id, 3) });
+
+        /// <summary>
+        /// A sample play-through in the game's own session (trucks driving out on the roads, cubes loaded, trucks coming
+        /// home, with the scene's timing) by a careful player: won without the +1 Slot booster, at speed 1 and 3.
+        /// </summary>
+        [TestCaseSource(nameof(PackAtBothSpeeds))]
+        public void TheGameSessionPlaysItToTheWin(string levelId, int speed)
+        {
+            LevelDefinition level = Repo().Get(levelId);
+            GameSession s = GameSession.For(level);
+            s.SetSpeed(speed);
+            int slots = s.Game.State.SlotCount, taps = 0, frames = 0;
+            while (!(s.Game.Status == GameStatus.Won && s.TrucksOut == 0) && s.Game.Status != GameStatus.Stuck && frames++ < 400_000)
+            {
+                taps += CarefulPlayer.Act(s);
+                s.Advance(Dt);
+            }
+            Assert.That(s.Game.Status, Is.EqualTo(GameStatus.Won), $"{levelId}: after {taps} taps");
+            Assert.That(s.Game.Board.Remaining, Is.Zero, "every cube collected");
+            Assert.That(s.TrucksOut, Is.Zero, "every truck home");
+            Assert.That(s.SlotBoostUsed, Is.False);
+            Assert.That(s.Game.State.SlotCount, Is.EqualTo(slots), "won without the booster");
+            Assert.That(taps, Is.EqualTo(level.Tray.Columns.Sum(c => c.Length)), "every crate tapped once");
+        }
+
+        /// <summary>The careful player wins every shipped level, the earlier ones too (Rocket included).</summary>
+        [Test]
+        public void TheCarefulPlayerWinsEveryShippedLevel()
+        {
+            LevelRepository repo = Repo();
+            var lost = new List<string>();
+            foreach (string id in repo.LevelIds)
+            {
+                GameSession s = GameSession.For(repo.Get(id));
+                s.SetSpeed(3);
+                if (CarefulPlayer.Play(s, Dt) != GameStatus.Won || s.TrucksOut != 0 || s.SlotBoostUsed) lost.Add(id);
+            }
+            Assert.That(lost, Is.Empty);
+        }
+
+        [Test]
+        public void DifficultyRisesWithinEveryTheme()
+        {
+            LevelRepository repo = Repo();
+            foreach (ThemeDefinition theme in Themes().Themes)
+            {
+                double[] win = theme.LevelIds.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                for (int i = 1; i < win.Length; i++)
+                    Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {theme.LevelIds[i]} is not easier than {theme.LevelIds[i - 1]}");
+                // The pack's five: each harder than the one before, from Easy or Medium up to Expert.
+                double[] pack = theme.LevelIds.Where(StarterPack.Ids.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                Assert.That(pack.Length, Is.EqualTo(5));
+                for (int i = 1; i < pack.Length; i++) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
+                Assert.That(DifficultyLabels.FromWinRate(pack[4]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");
+                Assert.That(repo.Get(theme.LevelIds[0]).DifficultyMetadata.Label, Is.EqualTo(DifficultyLabel.Easy), theme.ThemeId + " starts easy");
+            }
+            // Letters and numbers keep their natural order.
+            ThemeSet themes = Themes();
+            Assert.That(themes.Find("letters").LevelIds, Is.EqualTo("abcdefgh".Select(c => "letter-" + c)));
+            Assert.That(themes.Find("numbers").LevelIds, Is.EqualTo(Enumerable.Range(1, 8).Select(n => "number-" + n)));
+        }
+
+        [Test]
+        public void TheEarlierLevelsAreKeptInTheirThemes()
+        {
+            LevelRepository repo = Repo();
+            ThemeSet themes = Themes();
+            var earlier = new Dictionary<string, string[]>
+            {
+                ["animals"] = new[] { "fish", "rubber-duck", "cat" },
+                ["nature"] = new[] { "strawberry", "mushroom", "cactus", "sunset", "ringed-planet", "ice-cream", "watermelon" },
+                ["cars"] = new[] { "car", "bus", "rocket" },
+                ["letters"] = new[] { "letter-a", "letter-b", "letter-c" },
+                ["numbers"] = new[] { "number-1", "number-2", "number-3" },
+            };
+            foreach (KeyValuePair<string, string[]> t in earlier)
+            {
+                Assert.That(t.Value.All(id => repo.Get(id) != null), Is.True, t.Key);
+                // Still in their theme and in the same order among themselves; the first level of each theme stays first.
+                Assert.That(themes.Find(t.Key).LevelIds.Where(t.Value.Contains), Is.EqualTo(t.Value), t.Key);
+                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Value[0]));
+            }
+            Assert.That(CubeHuntLevels.Ids.All(id => repo.Get(id) != null), Is.True, "cube-hunt's ten");
+        }
+
+        /// <summary>docs/level-pack/&lt;id&gt;.png shows the level as it is (drawn again here, compared pixel by pixel).</summary>
+        [TestCaseSource(nameof(Ids))]
+        public void ThePreviewShowsTheLevel(string levelId)
+        {
+            LevelDefinition level = Repo().Get(levelId);
+            string board = Themes().Find(level.ThemeId).Visual.BoardColor.ToString();
+            RgbaImage expected = LevelPreview.Render(level, board);
+            Assert.That(File.Exists(StarterPack.PreviewPath(levelId)), Is.True, "run the pack tool's build to draw it");
+            RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(StarterPack.PreviewPath(levelId)));
+            Assert.That((shipped.Width, shipped.Height), Is.EqualTo((expected.Width, expected.Height)));
+            Assert.That(shipped.Rgba.SequenceEqual(expected.Rgba), Is.True, "the preview is up to date");
+        }
+
+        [Test]
+        public void PngCodecReadsWhatItWritesAndRefusesBrokenFiles()
+        {
+            var rgba = new byte[7 * 5 * 4];
+            var rng = new Random(22);
+            rng.NextBytes(rgba);
+            var image = new RgbaImage(7, 5, rgba);
+            byte[] png = PngCodec.Encode(image);
+            Assert.That(PngCodec.IsPng(png), Is.True);
+            RgbaImage back = PngCodec.Decode(png);
+            Assert.That((back.Width, back.Height), Is.EqualTo((7, 5)));
+            Assert.That(back.Rgba, Is.EqualTo(rgba));
+
+            byte[] damaged = (byte[])png.Clone();
+            damaged[damaged.Length / 2] ^= 0xff;
+            Assert.Throws<FormatException>(() => PngCodec.Decode(damaged));
+            Assert.Throws<FormatException>(() => PngCodec.Decode(png.Take(png.Length - 20).ToArray()));
+            Assert.Throws<FormatException>(() => PngCodec.Decode(new byte[] { 1, 2, 3 }));
+            // The pack's pictures are saved as palette PNGs by image editors; they read too.
+            foreach (LevelPackEntry e in StarterPack.Read().Levels)
+                Assert.That(PngCodec.Decode(StarterPack.Picture(e)).Width, Is.GreaterThan(0), e.Image);
+        }
+
+        [Test]
+        public void ABadPackFileIsRefusedWithItsProblems()
+        {
+            Assert.Throws<FormatException>(() => LevelPack.Read("{ nope"));
+            Assert.Throws<FormatException>(() => LevelPack.Read("{\"format\": \"something-else\"}"));
+            var e = Assert.Throws<FormatException>(() => LevelPack.Read(
+                "{\"format\": \"cubehaul.level-pack\", \"schemaVersion\": 1, \"levels\": [" +
+                "{\"levelId\": \"Bad Id\", \"name\": \"x\", \"themeId\": \"animals\", \"image\": \"a.png\", \"edges\": \"left\", \"slotCount\": 9}]}"));
+            StringAssert.Contains("levelId", e.Message);
+            StringAssert.Contains("edges", e.Message);
+            StringAssert.Contains("slotCount", e.Message);
+        }
+    }
+}

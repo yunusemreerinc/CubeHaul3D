@@ -77,24 +77,27 @@ namespace CubeHaul.Tests.EditMode
         public void ANewPlayerStartsWithTheFirstAnimalAndThemesOpenInTurn()
         {
             LevelCatalog c = Catalog();
-            int fish = Index(c, "fish"), duck = Index(c, "rubber-duck"), cat = Index(c, "cat"), strawberry = Index(c, "strawberry");
+            // Animals: Fish, Chick, ... Fox (Task 22's starter pack placed by difficulty); Nature: Strawberry, Leaf, ...
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), fox = Index(c, "fox"), strawberry = Index(c, "strawberry");
+            Assert.That(c.Layout.LevelsOf(0).First(), Is.EqualTo(fish));
+            Assert.That(c.Layout.LevelsOf(0).Last(), Is.EqualTo(fox));
             Assert.That(Enumerable.Range(0, 5).Select(c.IsThemeUnlocked), Is.EqualTo(new[] { true, false, false, false, false }));
             Assert.That(c.ResumeIndex, Is.EqualTo(fish), "the game opens on Fish");
-            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(duck), c.IsUnlocked(strawberry)), Is.EqualTo((true, false, false)));
+            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(chick), c.IsUnlocked(strawberry)), Is.EqualTo((true, false, false)));
             Assert.That(c.LevelsToUnlock(1), Is.EqualTo(2), "two Animals levels open Nature");
 
-            Assert.That(c.Complete(fish), Is.EqualTo(duck), "the next level of the theme");
-            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("rubber-duck"));
-            Assert.That(c.IsUnlocked(duck), Is.True);
+            Assert.That(c.Complete(fish), Is.EqualTo(chick), "the next level of the theme");
+            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("chick"));
+            Assert.That(c.IsUnlocked(chick), Is.True);
             Assert.That(c.LevelsToUnlock(1), Is.EqualTo(1));
-            c.Complete(duck);
+            c.Complete(chick);
             Assert.That(c.IsThemeUnlocked(1), Is.True, "Nature opens");
             Assert.That(c.IsUnlocked(strawberry), Is.True);
-            Assert.That(c.IsUnlocked(Index(c, "mushroom")), Is.False, "within Nature, one after another");
+            Assert.That(c.IsUnlocked(Index(c, "leaf")), Is.False, "within Nature, one after another");
             Assert.That(c.IsThemeUnlocked(2), Is.False);
 
             // The last level of a theme: the player goes on with the first level still to play.
-            c.Complete(cat);
+            foreach (int i in c.Layout.LevelsOf(0).Skip(2)) c.Complete(i);
             Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("strawberry"));
             Assert.That(c.ResumeIndexIn(0), Is.EqualTo(fish), "a finished theme reopens on its first level");
             Assert.That(c.ResumeIndexIn(1), Is.EqualTo(strawberry));
@@ -105,17 +108,18 @@ namespace CubeHaul.Tests.EditMode
         public void TheTopBarStaysWithinTheTheme()
         {
             LevelCatalog c = Catalog();
-            int fish = Index(c, "fish"), duck = Index(c, "rubber-duck"), cat = Index(c, "cat");
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), frog = Index(c, "frog"), fox = Index(c, "fox");
             c.Complete(fish);
-            Assert.That(c.Browse(fish, +1), Is.EqualTo(duck));
-            Assert.That(c.Browse(duck, +1), Is.EqualTo(fish), "Cat is locked: round to Fish");
-            Assert.That(c.Browse(fish, -1), Is.EqualTo(duck));
+            Assert.That(c.Browse(fish, +1), Is.EqualTo(chick));
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "Frog is locked: round to Fish");
+            Assert.That(c.Browse(fish, -1), Is.EqualTo(chick));
             c.UnlockAll = true;
-            Assert.That(c.Browse(duck, +1), Is.EqualTo(cat));
-            Assert.That(c.Browse(cat, +1), Is.EqualTo(fish), "not into Nature");
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(frog));
+            Assert.That(c.Browse(fish, -1), Is.EqualTo(fox), "round to the theme's last");
+            Assert.That(c.Browse(fox, +1), Is.EqualTo(fish), "not into Nature");
             Assert.That(Enumerable.Range(0, 5).All(c.IsThemeUnlocked), Is.True);
-            Assert.That(c[cat].NextIndex, Is.EqualTo(-1), "Cat is the last animal");
-            Assert.That(c[fish].NextIndex, Is.EqualTo(duck));
+            Assert.That(c[fox].NextIndex, Is.EqualTo(-1), "Fox is the last animal");
+            Assert.That(c[fish].NextIndex, Is.EqualTo(chick));
         }
 
         [Test]
