@@ -57,4 +57,6 @@ MonoBehaviour:
   - {fileID: 4900000, guid: d18737e3bb668113833009cfafdeae04, type: 3}
   - {fileID: 4900000, guid: 9141fa3fff8049170bbcbb7a379c2b07, type: 3}
   - {fileID: 4900000, guid: fb2e9722baaeb4f64526ef2efdae0867, type: 3}
+  - {fileID: 4900000, guid: 736655748b44f3509ef8cbae85db8996, type: 3}
+  - {fileID: 4900000, guid: 038d2870fa419c380d0a87d7d2497842, type: 3}
   themes: {fileID: 4900000, guid: e2f6cea771574b16b04aacc8122f3021, type: 3}

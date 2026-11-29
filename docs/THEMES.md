@@ -28,7 +28,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Nature | Strawberry, Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Ice Cream, Sunflower, Watermelon | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter H | 2 Cars bölümü |
-| Numbers | Number 1 … Number 8 | 2 Letters bölümü |
+| Numbers | Number 0 … Number 9 (cube-hunt'ın sayı tasarımı, [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

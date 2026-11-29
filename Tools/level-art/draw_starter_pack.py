@@ -2,7 +2,8 @@
 
 Every picture is made here from simple shapes (ellipses, polygons, lines) and a 5 x 7 block font: no outside image,
 font file or artwork is used, so the pack carries no third-party rights (docs/LEVEL_PACK.md). This script drew the
-first version of LevelSources/starter-pack/<theme>/<id>.png; the PNG files are the source from then on (edit them in
+first version of LevelSources/starter-pack/<theme>/<id>.png (the digit levels moved to
+LevelSources/numbers and Tools/level-art/draw_numbers.py); the PNG files are the source from then on (edit them in
 any pixel editor, or change a picture here and draw it again).
 
     python3 Tools/level-art/draw_starter_pack.py LevelSources/starter-pack [contact-sheet.png]
@@ -268,18 +269,13 @@ def racecar():
     return p
 pics['race-car'] = racecar()
 
-# ---------------- Letters and numbers ----------------
+# ---------------- Letters ----------------
 FONT = {
  'D': ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
  'E': ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
  'F': ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
  'G': [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
  'H': ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
- '4': ["...#.", "..##.", ".#.#.", "#..#.", "#####", "...#.", "...#."],
- '5': ["#####", "#....", "####.", "....#", "....#", "#...#", ".###."],
- '6': ["..##.", ".#...", "#....", "####.", "#...#", "#...#", ".###."],
- '7': ["#####", "....#", "...#.", "..#..", ".#...", ".#...", ".#..."],
- '8': [".###.", "#...#", "#...#", ".###.", "#...#", "#...#", ".###."],
 }
 
 def glyph_mask(ch, s):
@@ -331,18 +327,11 @@ pics['letter-f'] = lettering('F', 3, 2, [LIME, TEAL], {'fill': 'dots', 'outline'
 pics['letter-g'] = lettering('G', 4, 2, [PINK, PUR, BLUE], {'fill': 'bands', 'outline': NAVY}, bg=SKY)
 pics['letter-h'] = lettering('H', 5, 2, [ORG, RED, PUR], {'fill': 'checker', 'outline': NAVY, 'shadow': '#5a6270'}, bg=CREAM, bg2='#ffe2a8')
 
-pics['number-4'] = lettering('4', 3, 1, [PUR, PINK], {'fill': 'stripes', 'outline': NAVY})
-pics['number-5'] = lettering('5', 3, 2, [TEAL, LIME], {'fill': 'stripes', 'outline': NAVY}, bg=CREAM)
-pics['number-6'] = lettering('6', 3, 2, [ORG, '#ffd23f'], {'fill': 'dots', 'outline': NAVY}, bg=CREAM)
-pics['number-7'] = lettering('7', 4, 2, [RED, ORG, '#ffd23f'], {'fill': 'bands', 'outline': NAVY}, bg=SKY)
-pics['number-8'] = lettering('8', 5, 2, [BLUE, TEAL, LIME], {'fill': 'checker', 'outline': NAVY, 'shadow': '#5a6270'}, bg=CREAM, bg2='#ffe2a8')
-
 THEMES = {
     'animals': ['chick', 'frog', 'turtle', 'penguin', 'fox'],
     'nature': ['leaf', 'tulip', 'pine-tree', 'rainbow', 'sunflower'],
     'cars': ['scooter', 'taxi', 'tractor', 'fire-truck', 'race-car'],
     'letters': ['letter-d', 'letter-e', 'letter-f', 'letter-g', 'letter-h'],
-    'numbers': ['number-4', 'number-5', 'number-6', 'number-7', 'number-8'],
 }
 
 for theme, ids in THEMES.items():

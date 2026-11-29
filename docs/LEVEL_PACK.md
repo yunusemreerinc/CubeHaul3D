@@ -1,7 +1,13 @@
 # Başlangıç bölüm paketi (Görev 22)
 
-Her temaya beşer özgün bölüm eklendi: 25 yeni bölüm, her biri kendi `LevelDefinition` dosyasında
-(`Levels/Content/level-20-chick.level.json` … `level-44-number-8.level.json`). Toplam 44 bölüm var. cube-hunt'ın 10
+İki paket var, bölümlerin her biri kendi `LevelDefinition` dosyasında:
+
+- **Başlangıç paketi (Görev 22):** Animals, Nature, Cars ve Letters temalarına beşer özgün bölüm, toplam 20
+  (`Levels/Content/level-20-chick.level.json` … `level-39-letter-h.level.json`).
+- **Rakamlar 0–9:** cube-hunt'ın sayı bölümlerinin tasarımıyla (`src/levels/numbers.ts`) Numbers temasının tamamı, 0'dan
+  9'a sırayla ve kolaydan uzmana (§3.1).
+
+Toplam 46 bölüm var. cube-hunt'ın 10
 bölümü ve Görev 20'nin 9 bölümü değişmedi; yayın kilidi bunu denetliyor. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
 
@@ -11,7 +17,7 @@ Oyun hepsini dosya olarak buluyor.
 | Nature | <img src="level-pack/leaf.png" width="160" alt="Leaf"> | <img src="level-pack/tulip.png" width="160" alt="Tulip"> | <img src="level-pack/pine-tree.png" width="160" alt="Pine Tree"> | <img src="level-pack/rainbow.png" width="160" alt="Rainbow"> | <img src="level-pack/sunflower.png" width="160" alt="Sunflower"> |
 | Cars | <img src="level-pack/scooter.png" width="160" alt="Scooter"> | <img src="level-pack/taxi.png" width="160" alt="Taxi"> | <img src="level-pack/tractor.png" width="160" alt="Tractor"> | <img src="level-pack/fire-truck.png" width="160" alt="Fire Truck"> | <img src="level-pack/race-car.png" width="160" alt="Race Car"> |
 | Letters | <img src="level-pack/letter-d.png" width="160" alt="Letter D"> | <img src="level-pack/letter-e.png" width="160" alt="Letter E"> | <img src="level-pack/letter-f.png" width="160" alt="Letter F"> | <img src="level-pack/letter-g.png" width="160" alt="Letter G"> | <img src="level-pack/letter-h.png" width="160" alt="Letter H"> |
-| Numbers | <img src="level-pack/number-4.png" width="160" alt="Number 4"> | <img src="level-pack/number-5.png" width="160" alt="Number 5"> | <img src="level-pack/number-6.png" width="160" alt="Number 6"> | <img src="level-pack/number-7.png" width="160" alt="Number 7"> | <img src="level-pack/number-8.png" width="160" alt="Number 8"> |
+| Numbers | <img src="level-pack/number-0.png" width="160" alt="Number 0"> | <img src="level-pack/number-2.png" width="160" alt="Number 2"> | <img src="level-pack/number-5.png" width="160" alt="Number 5"> | <img src="level-pack/number-7.png" width="160" alt="Number 7"> | <img src="level-pack/number-9.png" width="160" alt="Number 9"> |
 
 Her önizleme (`docs/level-pack/<id>.png`) şunları gösteriyor:
 
@@ -25,7 +31,10 @@ Her önizleme (`docs/level-pack/<id>.png`) şunları gösteriyor:
 Resimlerin hepsi bu proje için sıfırdan çizildi; dışarıdan resim, yazı tipi ya da çizim kullanılmadı:
 
 - **Hayvanlar, doğa, araçlar:** elips, çokgen ve çizgilerle çizildi.
-- **Harfler ve rakamlar:** 5×7'lik bir blok yazıyla, desenler (şerit, benek, bant, dama) ve dış çizgiyle çizildi.
+- **Harfler:** 5×7'lik bir blok yazıyla, desenler (şerit, benek, bant, dama) ve dış çizgiyle çizildi.
+- **Rakamlar:** cube-hunt'ın tasarımı (projenin kendi TypeScript oyunu): 32×40 koyu zemin, 5×7 glif, her glif pikseli 4×4
+  küp, üç renk bandı. `Tools/level-art/draw_numbers.py` bunları piksel piksel aynı çiziyor; kaynaklar
+  `LevelSources/numbers/`.
 
 Kaynaklar `LevelSources/starter-pack/<tema>/<id>.png`'de, ızgara çözünürlüğünde: bir piksel bir küp. Saydam
 pikseller boş hücre oluyor. İlk sürümü `Tools/level-art/draw_starter_pack.py` çizdi (Pillow gerekir). Betiği
@@ -96,8 +105,31 @@ Etiketler: ≥ %90 Easy, ≥ %65 Medium, ≥ %45 Hard, altı Expert.
 - **Tema sırası:** Bütün temada kazanma oranı hiç artmıyor. Araç yeni bölümleri eski bölümlerin arasına bu kurala
   göre yerleştiriyor. Eşitlikte önce eski bölüm geliyor, eski bölümlerin kendi aralarındaki sırası korunuyor. Bu
   yüzden her temanın ilk bölümü (ve kapağı) aynı kaldı.
-- **Harfler ve rakamlar:** Alfabetik ve sayısal sıra korunuyor (A … H, 1 … 8). D, E, 4 ve 5'in zorluğu buna göre
-  ayarlandı.
+- **Harfler:** Alfabetik sıra korunuyor (A … H). D ve E'nin zorluğu buna göre ayarlandı.
+- **Rakamlar:** Paket `"themeOrder": "pack"` ile temayı kendi sırasıyla (0 … 9) diziyor. Zorluk 0'dan 9'a kesin olarak
+  artıyor (§3.1).
+
+### 3.1 Rakamlar 0–9 (cube-hunt'ın sayı bölümleri)
+
+Resimler cube-hunt'la birebir aynı; açık kenar (alt) ve `shuffle 1` de onunki. cube-hunt bütün rakamlara aynı hedefi
+veriyor (0,6). Bu ayarla zorluk 0–9 arasında karışık çıkıyor (Medium/Hard). Burada yalnızca `seed` ve
+`targetWinRate` seçildi; böylece Numbers teması 0'da kolay başlayıp 9'da uzmana çıkıyor:
+%100 → %96 → %92 → %88 → %83 → %75 → %67 → %58 → %50 → %38.
+
+Yeni tasarım eski sayı bölümlerinin yerini aldı:
+
+- `number-1` … `number-8` dosyaları aynı adla ve yayın kilidindeki aynı yerleriyle yeniden yazıldı. Kilitteki parmak
+  izleri güncellendi.
+- `number-0` (`level-45`) ve `number-9` (`level-46`) eklendi.
+
+Bu, aracın `--replace` seçeneğiyle ve bilerek yapıldı:
+
+```bash
+dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- build LevelSources/numbers/pack.json --replace
+```
+
+Bu seçenek olmadan araç, yayınlanmış bir bölüm farklı çıkınca hâlâ durur. Kayıtlar bölüm kimliğini tuttuğu için eski
+ilerleme bozulmaz: bitirilmiş bir rakam bölümü bitirilmiş sayılır, yalnızca resmi yeni.
 - **Eski kayıtlar:** Kayıt bölüm kimliklerini tutuyor, sırayı tutmuyor (Görev 19). Tamamlanmış bölümler açık
   kalıyor; araya giren yeni bir bölüm, önceki bölüm tamamlanmışsa açık.
 
@@ -162,20 +194,22 @@ Etiketler: ≥ %90 Easy, ≥ %65 Medium, ≥ %45 Hard, altı Expert.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Number 1 | `level-17-number-1.level.json` | 23×27 | 621 | 3 | all | 5 | 42 | %100 | Easy |
-| 2 | Number 2 | `level-18-number-2.level.json` | 23×27 | 621 | 3 | all | 5 | 47 | %100 | Easy |
-| 3 | Number 3 | `level-19-number-3.level.json` | 23×27 | 621 | 3 | all | 5 | 52 | %92 | Easy |
-| 4 | **Number 4** | `level-40-number-4.level.json` | 17×23 | 222 | 3 | all | 5 | 24 | %92 | Easy |
-| 5 | **Number 5** | `level-41-number-5.level.json` | 19×25 | 475 | 4 | sides | 5 | 47 | %83 | Medium |
-| 6 | **Number 6** | `level-42-number-6.level.json` | 19×25 | 475 | 4 | sides | 5 | 49 | %75 | Medium |
-| 7 | **Number 7** | `level-43-number-7.level.json` | 24×32 | 768 | 5 | bottom | 5 | 66 | %58 | Hard |
-| 8 | **Number 8** | `level-44-number-8.level.json` | 29×39 | 1131 | 7 | bottom | 5 | 69 | %42 | Expert |
+| 1 | **Number 0** | `level-45-number-0.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 73 | %100 | Easy |
+| 2 | **Number 1** | `level-17-number-1.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 70 | %96 | Easy |
+| 3 | **Number 2** | `level-18-number-2.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 68 | %92 | Easy |
+| 4 | **Number 3** | `level-19-number-3.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 72 | %88 | Medium |
+| 5 | **Number 4** | `level-40-number-4.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 68 | %83 | Medium |
+| 6 | **Number 5** | `level-41-number-5.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 74 | %75 | Medium |
+| 7 | **Number 6** | `level-42-number-6.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 71 | %67 | Medium |
+| 8 | **Number 7** | `level-43-number-7.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 67 | %58 | Hard |
+| 9 | **Number 8** | `level-44-number-8.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 68 | %50 | Hard |
+| 10 | **Number 9** | `level-46-number-9.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 72 | %38 | Expert |
 
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (131) | EditMode + `dotnet test` | Paketin 25 bölümü, her temada 5, her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (157) | EditMode + `dotnet test` | Başlangıç paketinin 20 bölümü (4 temada beşer) ve 0–9 rakamları (Numbers teması tam olarak 0…9, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "8/8 · Letter H"). Letters'ın son bölümü Letter H sahnede baştan sona oynanıyor |
 
@@ -183,7 +217,7 @@ Etiketler: ≥ %90 Easy, ≥ %65 Medium, ≥ %45 Hard, altı Expert.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-44 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+46 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 ve Letter H'yi ise kaybediyor. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -195,8 +229,8 @@ görmek mümkün. Unity'de:
 1. **CubeHaul ▸ Setup ▸ Open Game Scene** → Play.
 2. Bölümleri açmak için tema menüsünü kullanın. Hepsini hızlıca açmak için sahnedeki `GameSessionDriver`'da
    **Unlock All Levels**'ı işaretleyin.
-3. Her temadan en az iki bölüm oynayın: paketin ilk bölümü (Chick, Leaf, Scooter, Letter D, Number 4) ve sonuncusu
-   (Fox, Sunflower, Race Car, Letter H, Number 8).
+3. Her temadan en az iki bölüm oynayın: paketin ilk bölümü (Chick, Leaf, Scooter, Letter D, Number 0) ve sonuncusu
+   (Fox, Sunflower, Race Car, Letter H, Number 9).
 4. Her bölümde bakılacaklar:
    - resim tahtada tanınıyor mu,
    - açık kenarlar ve kamyon yolları doğru mu,
