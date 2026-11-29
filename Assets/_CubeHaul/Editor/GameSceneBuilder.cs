@@ -73,7 +73,9 @@ namespace CubeHaul.EditorTools
                 Debug.LogError("CubeHaul: could not load " + LibraryPath + "; the scene was not built.");
                 return;
             }
-            GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
+            GameSceneComposer.Composition built = GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
+            // The game scene keeps the player's progress in its save file (Task 19); composed elsewhere (tests) it stays in memory.
+            built.Session.SaveProgress = true;
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!openAfterwards)
             {

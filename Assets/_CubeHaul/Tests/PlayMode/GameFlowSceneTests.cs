@@ -167,6 +167,8 @@ namespace CubeHaul.Tests.PlayMode
         public IEnumerator TheTopBarGoesRoundTheLevels()
         {
             GameSessionDriver driver = Compose();
+            // Every level open (Task 19 locks levels until the one before is won; ProgressSceneTests covers that).
+            driver.UnlockAllLevels = true;
             driver.LoadLevel(0);
             yield return null;
             SessionControls bar = scene.SessionControls;
