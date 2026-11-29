@@ -14,8 +14,9 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Task 22 acceptance (docs/LEVEL_PACK.md): 25 new levels, five per theme, each its own level file made from an
-    /// original picture with the Level Editor's code. Each has a baked tray that the editor gives again from the
+    /// Task 22 acceptance (docs/LEVEL_PACK.md): new levels, each its own level file made from a picture with the Level
+    /// Editor's code: the starter pack (five per theme for Animals, Nature, Cars and Letters) and the digits 0 to 9
+    /// (cube-hunt's design). Each has a baked tray that the editor gives again from the
     /// picture and settings, a valid grid, and is solved by the game's greedy check and played to the win by the game's
     /// session. Difficulty rises within every theme; the earlier levels are all kept; every preview matches its level.
     /// </summary>
@@ -51,11 +52,33 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Name, Is.EqualTo(e.Name));
                 Assert.That(themes.Find(e.ThemeId).LevelIds, Does.Contain(e.LevelId), e.LevelId + " is played in its theme");
             }
-            // Nothing about a level is in code: the game finds them as files, as it finds every level.
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + StarterPack.Ids.Length));
+            // Nothing about a level is in code: the game finds them as files, as it finds every level. cube-hunt's ten,
+            // Task 20's nine, Task 22's twenty-five files (number-4 to number-8 since remade as digits) and number-0, -9.
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2));
         }
 
-        static IEnumerable<string> Ids => StarterPack.Ids;
+        [Test]
+        public void TheDigitsZeroToNineAreLevelsInNumericOrder()
+        {
+            LevelPack pack = StarterPack.ReadNumbers();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.NumberIds));
+            Assert.That(Themes().Find("numbers").LevelIds, Is.EqualTo(StarterPack.NumberIds), "the Numbers theme is the ten digits, 0 first");
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("numbers", e.Name)));
+                // cube-hunt's design: 32 x 40, a dark background and the digit in three color bands.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((32, 40)));
+                Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
+                Assert.That(level.Edges, Is.EqualTo(OpenEdges.Bottom));
+            }
+        }
+
+        static IEnumerable<string> Ids => StarterPack.AllIds;
 
         /// <summary>
         /// The level file is exactly what the Level Editor makes of the picture with the pack's settings: Import PNG
@@ -65,14 +88,14 @@ namespace CubeHaul.Tests.EditMode
         [TestCaseSource(nameof(Ids))]
         public void TheLevelIsWhatTheLevelEditorMakesOfItsPicture(string levelId)
         {
-            LevelPackEntry entry = StarterPack.Read().Find(levelId);
-            LevelDraft draft = LevelPack.Build(entry, StarterPack.Picture(entry), out List<string> problems);
+            (LevelPackEntry entry, string folder) = StarterPack.Find(levelId);
+            LevelDraft draft = LevelPack.Build(entry, StarterPack.Picture(entry, folder), out List<string> problems);
             Assert.That(problems, Is.Empty, string.Join("; ", problems));
             string text = FileText(levelId);
             Assert.That(draft.ToJson(), Is.EqualTo(text), "the shipped file is the editor's output, byte for byte");
 
             // As in Unity: the same pixels bottom row first.
-            RgbaImage image = PngCodec.Decode(StarterPack.Picture(entry));
+            RgbaImage image = PngCodec.Decode(StarterPack.Picture(entry, folder));
             int row = image.Width * 4;
             var flipped = new byte[image.Rgba.Length];
             for (int y = 0; y < image.Height; y++) Buffer.BlockCopy(image.Rgba, y * row, flipped, (image.Height - 1 - y) * row, row);
@@ -129,7 +152,7 @@ namespace CubeHaul.Tests.EditMode
         }
 
         static IEnumerable<TestCaseData> PackAtBothSpeeds() =>
-            StarterPack.Ids.SelectMany(id => new[] { new TestCaseData(id, 1), new TestCaseData(id, 3) });
+            StarterPack.AllIds.SelectMany(id => new[] { new TestCaseData(id, 1), new TestCaseData(id, 3) });
 
         /// <summary>
         /// A sample play-through in the game's own session (trucks driving out on the roads, cubes loaded, trucks coming
@@ -179,17 +202,17 @@ namespace CubeHaul.Tests.EditMode
                 double[] win = theme.LevelIds.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 for (int i = 1; i < win.Length; i++)
                     Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {theme.LevelIds[i]} is not easier than {theme.LevelIds[i - 1]}");
-                // The pack's five: each harder than the one before, from Easy or Medium up to Expert.
-                double[] pack = theme.LevelIds.Where(StarterPack.Ids.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(5));
+                // A pack's levels (the starter pack's five, the ten digits): each harder than the one before, up to Expert.
+                double[] pack = theme.LevelIds.Where(StarterPack.AllIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : 5));
                 for (int i = 1; i < pack.Length; i++) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
-                Assert.That(DifficultyLabels.FromWinRate(pack[4]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");
+                Assert.That(DifficultyLabels.FromWinRate(pack[pack.Length - 1]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");
                 Assert.That(repo.Get(theme.LevelIds[0]).DifficultyMetadata.Label, Is.EqualTo(DifficultyLabel.Easy), theme.ThemeId + " starts easy");
             }
             // Letters and numbers keep their natural order.
             ThemeSet themes = Themes();
             Assert.That(themes.Find("letters").LevelIds, Is.EqualTo("abcdefgh".Select(c => "letter-" + c)));
-            Assert.That(themes.Find("numbers").LevelIds, Is.EqualTo(Enumerable.Range(1, 8).Select(n => "number-" + n)));
+            Assert.That(themes.Find("numbers").LevelIds, Is.EqualTo(Enumerable.Range(0, 10).Select(n => "number-" + n)));
         }
 
         [Test]
@@ -208,9 +231,10 @@ namespace CubeHaul.Tests.EditMode
             foreach (KeyValuePair<string, string[]> t in earlier)
             {
                 Assert.That(t.Value.All(id => repo.Get(id) != null), Is.True, t.Key);
-                // Still in their theme and in the same order among themselves; the first level of each theme stays first.
+                // Still in their theme and in the same order among themselves; the first level of each theme stays first
+                // (Numbers now opens on 0: its digits were remade after cube-hunt's and number-0 put before them).
                 Assert.That(themes.Find(t.Key).LevelIds.Where(t.Value.Contains), Is.EqualTo(t.Value), t.Key);
-                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Value[0]));
+                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Key == "numbers" ? "number-0" : t.Value[0]));
             }
             Assert.That(CubeHuntLevels.Ids.All(id => repo.Get(id) != null), Is.True, "cube-hunt's ten");
         }
@@ -247,8 +271,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.Throws<FormatException>(() => PngCodec.Decode(png.Take(png.Length - 20).ToArray()));
             Assert.Throws<FormatException>(() => PngCodec.Decode(new byte[] { 1, 2, 3 }));
             // The pack's pictures are saved as palette PNGs by image editors; they read too.
-            foreach (LevelPackEntry e in StarterPack.Read().Levels)
-                Assert.That(PngCodec.Decode(StarterPack.Picture(e)).Width, Is.GreaterThan(0), e.Image);
+            foreach (string id in StarterPack.AllIds)
+            {
+                (LevelPackEntry e, string folder) = StarterPack.Find(id);
+                Assert.That(PngCodec.Decode(StarterPack.Picture(e, folder)).Width, Is.GreaterThan(0), e.Image);
+            }
         }
 
         [Test]

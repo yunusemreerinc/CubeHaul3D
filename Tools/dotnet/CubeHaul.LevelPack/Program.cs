@@ -40,7 +40,11 @@ namespace CubeHaul.LevelPack
                 switch (args.Length > 0 ? args[0] : "")
                 {
                     case "build":
-                        return Build(args.Length > 1 ? args[1] : DefaultPack());
+                    {
+                        bool replace = args.Contains("--replace");
+                        string[] rest = args.Skip(1).Where(a => a != "--replace").ToArray();
+                        return Build(rest.Length > 0 ? rest[0] : DefaultPack(), replace);
+                    }
                     case "tune":
                         if (args.Length < 2) break;
                         return Tune(args[1], args.Length > 2 ? int.Parse(args[2]) : 1, args.Length > 3 ? int.Parse(args[3]) : 30, args.Length > 4 ? args[4] : DefaultPack());
@@ -51,7 +55,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -82,7 +86,11 @@ namespace CubeHaul.LevelPack
             return 0;
         }
 
-        static int Build(string packPath)
+        /// <param name="replace">
+        /// A level already shipped that now comes out different is written again (its place in the published-levels
+        /// lock kept, its fingerprint updated) instead of stopping the build: only when its content is meant to change.
+        /// </param>
+        static int Build(string packPath, bool replace)
         {
             Levels.Editing.LevelPack pack = ReadPack(packPath);
             ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
@@ -97,6 +105,7 @@ namespace CubeHaul.LevelPack
                 if (r.Ok) fileOf[r.Level.LevelId] = f;
             }
             var built = new Dictionary<string, LevelDefinition>();
+            var replaced = new HashSet<string>();
             int failures = 0;
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -114,7 +123,14 @@ namespace CubeHaul.LevelPack
                 {
                     if (File.ReadAllText(Path.Combine(Content, existing)) != json)
                     {
-                        Console.Error.WriteLine($"{e.LevelId}: {existing} differs from what its picture and settings give; published levels never change (add a new level instead)");
+                        if (replace)
+                        {
+                            File.WriteAllText(Path.Combine(Content, existing), json);
+                            replaced.Add(e.LevelId);
+                            Console.WriteLine($"{e.LevelId}: REPLACED {existing} ({d.Difficulty.Label}, win {d.Difficulty.WinRate:0.00})");
+                            continue;
+                        }
+                        Console.Error.WriteLine($"{e.LevelId}: {existing} differs from what its picture and settings give; published levels never change (add a new level instead, or pass --replace to change it on purpose)");
                         failures++;
                     }
                     else Console.WriteLine($"{e.LevelId}: {existing} unchanged");
@@ -138,6 +154,15 @@ namespace CubeHaul.LevelPack
             {
                 var ids = t.LevelIds.ToList();
                 ids.AddRange(pack.Levels.Where(e => e.ThemeId == t.ThemeId && !ids.Contains(e.LevelId)).Select(e => e.LevelId));
+                if (pack.ThemeOrder == Levels.Editing.LevelPack.OrderByPack && pack.Levels.Any(e => e.ThemeId == t.ThemeId))
+                {
+                    // The pack's levels first, in the pack's order; the theme's other levels after them, as they were.
+                    var inPack = pack.Levels.Where(e => e.ThemeId == t.ThemeId).Select(e => e.LevelId).ToList();
+                    var packOrder = inPack.Concat(ids.Where(id => !inPack.Contains(id))).ToList();
+                    defs.Add(new ThemeDefinition { ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = packOrder, Visual = t.Visual });
+                    Console.WriteLine($"{t.ThemeId}: {string.Join(", ", packOrder.Select(id => $"{id} {repo.Get(id)?.DifficultyMetadata?.WinRate:0.00}"))} (pack order)");
+                    continue;
+                }
                 var ordered = ids
                     .Select((id, i) => (id, i, isNew: packIndex.ContainsKey(id) && !t.LevelIds.Contains(id), win: repo.Get(id)?.DifficultyMetadata?.WinRate ?? 1))
                     .OrderByDescending(x => x.win)
@@ -152,6 +177,13 @@ namespace CubeHaul.LevelPack
 
             // 3. The published-levels lock: new levels appended, published ones never rewritten.
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(LockPath));
+            if (replaced.Count > 0)
+            {
+                // The levels changed on purpose keep their place; their fingerprint is the new content's.
+                Dictionary<string, PublishedLevel> now = PublishedLevels.Of(repo).ToDictionary(x => x.LevelId);
+                published = published.Select(x => replaced.Contains(x.LevelId) ? now[x.LevelId] : x).ToList();
+                Console.WriteLine($"published-levels.json: {replaced.Count} replaced ({string.Join(", ", replaced)})");
+            }
             List<string> lockProblems = PublishedLevels.Compare(published, PublishedLevels.Of(repo), out List<PublishedLevel> added);
             if (lockProblems.Count > 0) throw new FormatException("published-levels.json: " + string.Join("; ", lockProblems));
             if (added.Count > 0) File.WriteAllText(LockPath, PublishedLevels.Write(published.Concat(added).ToList()));

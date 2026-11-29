@@ -22,11 +22,6 @@
     {"levelId": "letter-e", "name": "Letter E", "themeId": "letters", "image": "letters/letter-e.png", "gridSize": 25, "maxColors": 4, "edges": "sides", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.79},
     {"levelId": "letter-f", "name": "Letter F", "themeId": "letters", "image": "letters/letter-f.png", "gridSize": 25, "maxColors": 4, "edges": "sides", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.75},
     {"levelId": "letter-g", "name": "Letter G", "themeId": "letters", "image": "letters/letter-g.png", "gridSize": 32, "maxColors": 5, "edges": "bottom", "slotCount": 5, "seed": 11, "shuffle": 1.5, "targetWinRate": 0.6},
-    {"levelId": "letter-h", "name": "Letter H", "themeId": "letters", "image": "letters/letter-h.png", "gridSize": 39, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 64, "shuffle": 2.0, "targetWinRate": 0.45},
-    {"levelId": "number-4", "name": "Number 4", "themeId": "numbers", "image": "numbers/number-4.png", "gridSize": 23, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.9},
-    {"levelId": "number-5", "name": "Number 5", "themeId": "numbers", "image": "numbers/number-5.png", "gridSize": 25, "maxColors": 4, "edges": "sides", "slotCount": 5, "seed": 41, "shuffle": 1.0, "targetWinRate": 0.83},
-    {"levelId": "number-6", "name": "Number 6", "themeId": "numbers", "image": "numbers/number-6.png", "gridSize": 25, "maxColors": 4, "edges": "sides", "slotCount": 5, "seed": 44, "shuffle": 1.0, "targetWinRate": 0.75},
-    {"levelId": "number-7", "name": "Number 7", "themeId": "numbers", "image": "numbers/number-7.png", "gridSize": 32, "maxColors": 5, "edges": "bottom", "slotCount": 5, "seed": 77, "shuffle": 1.5, "targetWinRate": 0.6},
-    {"levelId": "number-8", "name": "Number 8", "themeId": "numbers", "image": "numbers/number-8.png", "gridSize": 39, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 49, "shuffle": 2.0, "targetWinRate": 0.45}
+    {"levelId": "letter-h", "name": "Letter H", "themeId": "letters", "image": "letters/letter-h.png", "gridSize": 39, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 64, "shuffle": 2.0, "targetWinRate": 0.45}
   ]
 }

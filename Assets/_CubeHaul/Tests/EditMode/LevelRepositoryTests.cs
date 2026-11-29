@@ -21,8 +21,9 @@ namespace CubeHaul.Tests.EditMode
             // The ten from cube-hunt first, in its order, then CubeHaul's own levels (Task 20), then the starter pack (Task 22).
             CollectionAssert.AreEqual(CubeHuntLevels.Ids, repo.LevelIds.Take(10));
             CollectionAssert.AreEqual(new[] { "fish", "car", "bus", "letter-a", "letter-b", "letter-c", "number-1", "number-2", "number-3" }, repo.LevelIds.Skip(10).Take(9));
-            CollectionAssert.AreEqual(StarterPack.Ids, repo.LevelIds.Skip(19));
-            Assert.That(repo.Count, Is.EqualTo(44));
+            // Task 22's files (number-4 … number-8 among them, since remade as cube-hunt's digits), then number-0 and number-9.
+            CollectionAssert.AreEqual(StarterPack.Ids.Concat(new[] { "number-4", "number-5", "number-6", "number-7", "number-8", "number-0", "number-9" }), repo.LevelIds.Skip(19));
+            Assert.That(repo.Count, Is.EqualTo(46));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

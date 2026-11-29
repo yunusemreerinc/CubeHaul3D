@@ -1,0 +1,18 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Numbers 0-9 (cube-hunt's digit levels)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "number-0", "name": "Number 0", "themeId": "numbers", "image": "number-0.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 41, "shuffle": 1.0, "targetWinRate": 0.97},
+    {"levelId": "number-1", "name": "Number 1", "themeId": "numbers", "image": "number-1.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.93},
+    {"levelId": "number-2", "name": "Number 2", "themeId": "numbers", "image": "number-2.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.89},
+    {"levelId": "number-3", "name": "Number 3", "themeId": "numbers", "image": "number-3.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 71, "shuffle": 1.0, "targetWinRate": 0.84},
+    {"levelId": "number-4", "name": "Number 4", "themeId": "numbers", "image": "number-4.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.8},
+    {"levelId": "number-5", "name": "Number 5", "themeId": "numbers", "image": "number-5.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 46, "shuffle": 1.0, "targetWinRate": 0.72},
+    {"levelId": "number-6", "name": "Number 6", "themeId": "numbers", "image": "number-6.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 39, "shuffle": 1.0, "targetWinRate": 0.64},
+    {"levelId": "number-7", "name": "Number 7", "themeId": "numbers", "image": "number-7.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 16, "shuffle": 1.0, "targetWinRate": 0.55},
+    {"levelId": "number-8", "name": "Number 8", "themeId": "numbers", "image": "number-8.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.47},
+    {"levelId": "number-9", "name": "Number 9", "themeId": "numbers", "image": "number-9.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 36, "shuffle": 1.0, "targetWinRate": 0.34}
+  ]
+}

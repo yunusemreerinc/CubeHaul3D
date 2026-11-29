@@ -47,6 +47,14 @@ namespace CubeHaul.Levels.Editing
         public string Name { get; set; }
         public List<LevelPackEntry> Levels { get; } = new List<LevelPackEntry>();
 
+        /// <summary>
+        /// How the pack's levels are placed in their themes: "difficulty" (the default: by win rate among the theme's
+        /// levels) or "pack" (in the pack's order, first in the theme: digits 0 to 9, say).
+        /// </summary>
+        public string ThemeOrder { get; set; } = OrderByDifficulty;
+
+        public const string OrderByDifficulty = "difficulty", OrderByPack = "pack";
+
         /// <summary>Reads a pack file; <see cref="FormatException"/> naming every problem.</summary>
         public static LevelPack Read(string text)
         {
@@ -65,6 +73,12 @@ namespace CubeHaul.Levels.Editing
             if (version == null || !version.IsInteger || version.Number < 1 || version.Number > CurrentSchemaVersion)
                 problems.Add($"schemaVersion must be 1..{CurrentSchemaVersion}");
             var pack = new LevelPack { Name = root.Get("name")?.String ?? "" };
+            JsonValue order = root.Get("themeOrder");
+            if (order != null)
+            {
+                if (order.Kind == JsonKind.String && (order.String == OrderByDifficulty || order.String == OrderByPack)) pack.ThemeOrder = order.String;
+                else problems.Add($"themeOrder must be \"{OrderByDifficulty}\" or \"{OrderByPack}\"");
+            }
             JsonValue list = root.Get("levels");
             if (list == null || !list.IsArray) problems.Add("no levels list");
             else

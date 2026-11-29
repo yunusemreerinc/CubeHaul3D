@@ -17,9 +17,9 @@
     { "levelId": "letter-a", "themeId": "letters", "sha256": "c9e9a6efb7fbf93101004be3dfd52052696b7dbb46e89c6cfc1bd55169bda981" },
     { "levelId": "letter-b", "themeId": "letters", "sha256": "2cea9f502479126e488da98e4a97004632e08ae9f6f8d94abd8ba37b83ee809b" },
     { "levelId": "letter-c", "themeId": "letters", "sha256": "3ae893b211b6e759a703aa9e7484e5087aadc54024264f0ac3394088d110c168" },
-    { "levelId": "number-1", "themeId": "numbers", "sha256": "895084c0d677fd4050f90e14964c25ca3e8c9f3fd91fdefbe635dbd89759a5ab" },
-    { "levelId": "number-2", "themeId": "numbers", "sha256": "fd10fc3684aba8c0b8fe48e2501b51b74ad7eeb54fd0058f11ceba3803fdb713" },
-    { "levelId": "number-3", "themeId": "numbers", "sha256": "60b6ce9e2481b9c2771a02132dff2293482cd08844341787c528db0b1f5db4f6" },
+    { "levelId": "number-1", "themeId": "numbers", "sha256": "94f4fba99cd3a45e9d3df5feb99d4b176b6fabc6dc30abce8f72d5e9064e60c9" },
+    { "levelId": "number-2", "themeId": "numbers", "sha256": "6c691500c5f8d97b0252146709f9afffa4c76f0ed302d212fd633e4d2329ce15" },
+    { "levelId": "number-3", "themeId": "numbers", "sha256": "8408d61d8e042e3cbf670e83da8e5d7ea8b9eaea3228e3af69f4f954cf9b8f79" },
     { "levelId": "chick", "themeId": "animals", "sha256": "e45abf00b098accf9e6f8e1fde1606b849b73dd6cfff2f6afde3527568fa1fc8" },
     { "levelId": "frog", "themeId": "animals", "sha256": "93ae583d5060cbf3a2dd7c895f8a7d99865f666ca4a9c5f1a0841711a7b760b0" },
     { "levelId": "turtle", "themeId": "animals", "sha256": "f822aa681a00b94410e013a03fedd3085b786c9bf5f4728c79f110532c3dc574" },
@@ -40,10 +40,12 @@
     { "levelId": "letter-f", "themeId": "letters", "sha256": "fe5eb23be7b864683c94155acd1a97d888246c098e95749619d5f919293b3903" },
     { "levelId": "letter-g", "themeId": "letters", "sha256": "f84c4638f746180cdc1488a1ffd025308ba3a46064bd613ecbdec51d2912c462" },
     { "levelId": "letter-h", "themeId": "letters", "sha256": "d4e3fd8fe8f5bbaa0c40464567964fa86565a6820871bb3db5d783fdc22c357b" },
-    { "levelId": "number-4", "themeId": "numbers", "sha256": "63efa85aa090826a58f62fd37a5f79c239980b24dbaa58ae42aadc28f1d88087" },
-    { "levelId": "number-5", "themeId": "numbers", "sha256": "6a6be6b541bfee8bdca131caa854dbc596f2a001831b59ab16319a22d812c6c6" },
-    { "levelId": "number-6", "themeId": "numbers", "sha256": "f47bb6687697d47501db383bc0183cbcf2a2104a344f06e8e40572b5f19e94ee" },
-    { "levelId": "number-7", "themeId": "numbers", "sha256": "27b2c5a2770f77f6a870b9de897fb25f59c72c921099781743ad7db5024f8bb9" },
-    { "levelId": "number-8", "themeId": "numbers", "sha256": "8f47a8f7dac2626c9f855cbb0b9a31c64bbda038baa0da095226ad83ef9e538f" }
+    { "levelId": "number-4", "themeId": "numbers", "sha256": "804c8af44a4e031409c2009e31076e254264220f6e5f2ed2db169a0146b279f9" },
+    { "levelId": "number-5", "themeId": "numbers", "sha256": "917bddee94b5dbc40cb48aaf617f38f62cafdc7728054925680fc0e974541c65" },
+    { "levelId": "number-6", "themeId": "numbers", "sha256": "b9d8972f51c85cdad28d1643f7328f0dabe949262c89a1f4b7b02469a8757e6f" },
+    { "levelId": "number-7", "themeId": "numbers", "sha256": "a446e1744f841c3b13b2c0892a780a20efed813b701962f4c622b21a50599f4c" },
+    { "levelId": "number-8", "themeId": "numbers", "sha256": "a9d796ae09b2e1fe9330bb3279c3fd2fd08fb372fd6652d20285284f4333ac27" },
+    { "levelId": "number-0", "themeId": "numbers", "sha256": "d810b07e0e785eb7da3f12f94736de15dff5b2daf304da12b989f4a7a90f9fe0" },
+    { "levelId": "number-9", "themeId": "numbers", "sha256": "c325f5066e7b9ed817ff09b9024e9642264179bec3c39c9e6a555a6d91ae9b52" }
   ]
 }
