@@ -23,6 +23,13 @@ namespace CubeHaul.Gameplay.Layout
             SimConstants.TunnelWidth, SimConstants.TunnelHeight);
 
         public const double SlotY = 540;
+
+        /// <summary>
+        /// The top of the slots' dock (8 above the slots). From here down, the slots and the tray are UI drawn flat:
+        /// at the same scale across and down, so their crates keep cube-hunt's proportions. Above it the board and the
+        /// ramp lie on the ground, seen at the camera's angle (ScreenLayout, HudLayout).
+        /// </summary>
+        public const double HudTop = SlotY - 8;
         public const double SlotHeight = 66;
         public const double SlotGap = 10;
         public const double SlotMaxWidth = 68;

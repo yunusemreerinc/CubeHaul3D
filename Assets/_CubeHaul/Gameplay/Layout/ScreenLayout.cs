@@ -91,8 +91,9 @@ namespace CubeHaul.Gameplay.Layout
             double u = input.UnitsPerDesign;
             RectD c = DesignLayout.WorldContent;
             // Content on the camera plane (x right, y up): the ground rectangle foreshortened by sin, object tops lifted by cos.
+            // Below DesignLayout.HudTop the content is the flat UI (slots and tray): not foreshortened.
             double left = c.XMin * u, right = c.XMax * u;
-            double bottom = -c.YMax * u * l.sin;
+            double bottom = -PlaneDown(c.YMax, l.sin) * u;
             double top = -c.YMin * u * l.sin + input.ObjectHeight * u * l.cos;
             double s = Math.Max(1e-9, Math.Min(l.WorldRegion.Width / (right - left), Math.Max(1e-9, l.WorldRegion.Height) / (top - bottom)));
             l.PixelsPerWorldUnit = s;
@@ -106,6 +107,20 @@ namespace CubeHaul.Gameplay.Layout
             l.CameraZ = l.planeCenterY * l.sin - d * l.cos;
             l.ContentOnScreen = RectD.FromMinMax(l.PlaneToScreenX(left), l.PlaneToScreenY(bottom), l.PlaneToScreenX(right), l.PlaneToScreenY(top));
             return l;
+        }
+
+        /// <summary>How far below design y 0 a design y lies on the camera plane, design units: foreshortened down to the HUD, flat below it.</summary>
+        static double PlaneDown(double designY, double sin) =>
+            designY <= DesignLayout.HudTop ? designY * sin : DesignLayout.HudTop * sin + (designY - DesignLayout.HudTop);
+
+        /// <summary>
+        /// Where a point of the HUD (the slots and the tray, below <see cref="DesignLayout.HudTop"/>) appears on screen:
+        /// the top of the HUD where the ground shows it, under the ramp; below it the same scale down as across.
+        /// </summary>
+        public (double x, double y) HudToScreen(double designX, double designY)
+        {
+            (double x, double top) = DesignToScreen(designX, DesignLayout.HudTop);
+            return (x, top - (designY - DesignLayout.HudTop) * PixelsPerDesignUnit);
         }
 
         double PlaneToScreenX(double x) => ScreenWidth / 2 + (x - planeCenterX) * PixelsPerWorldUnit;
