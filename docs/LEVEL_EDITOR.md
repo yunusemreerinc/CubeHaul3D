@@ -92,6 +92,9 @@ elle seçilebilir.
 6. **Add to catalog**. Ardından yeni dosyayı (`.meta`'sıyla), `themes.json`, `published-levels.json` ve
    `LevelLibrary.asset`'i commit edin.
 
+Birçok bölüm birden yapmak için aynı kod bir paket dosyasından da çalışıyor: Görev 22'nin 25 bölümü böyle yapıldı
+([LEVEL_PACK.md](LEVEL_PACK.md)). Paketteki her resim, `pack.json`'daki ayarlarla editörde açılınca aynı bölümü veriyor.
+
 ## 4. Araç düzeltmesi
 
 `Tools/ts-reference/scripts/export-golden.ts`, ürettiği listede olmayan dosyaları "stale" sayıp siliyordu. Bu liste

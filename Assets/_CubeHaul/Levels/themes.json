@@ -6,35 +6,35 @@
       "themeId": "animals",
       "name": "Animals",
       "unlockAfter": 0,
-      "levels": ["fish", "rubber-duck", "cat"],
+      "levels": ["fish", "chick", "frog", "turtle", "rubber-duck", "penguin", "cat", "fox"],
       "visual": { "cover": "fish", "cardColor": "#ff9f43", "cardShade": "#c0651d", "boardColor": "#f6e6c8", "tableTint": "#ffffff", "truckVariant": "standard" }
     },
     {
       "themeId": "nature",
       "name": "Nature",
       "unlockAfter": 2,
-      "levels": ["strawberry", "mushroom", "cactus", "sunset", "ringed-planet", "ice-cream", "watermelon"],
+      "levels": ["strawberry", "leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "ice-cream", "sunflower", "watermelon"],
       "visual": { "cover": "mushroom", "cardColor": "#4cb963", "cardShade": "#2c7a3e", "boardColor": "#eef3d9", "tableTint": "#f1f7e6", "truckVariant": "standard" }
     },
     {
       "themeId": "cars",
       "name": "Cars",
       "unlockAfter": 2,
-      "levels": ["car", "bus", "rocket"],
+      "levels": ["car", "scooter", "bus", "taxi", "tractor", "rocket", "fire-truck", "race-car"],
       "visual": { "cover": "car", "cardColor": "#e8424f", "cardShade": "#9e2433", "boardColor": "#e9e6e1", "tableTint": "#e6e3df", "truckVariant": "standard" }
     },
     {
       "themeId": "letters",
       "name": "Letters",
       "unlockAfter": 2,
-      "levels": ["letter-a", "letter-b", "letter-c"],
+      "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h"],
       "visual": { "cover": "letter-a", "cardColor": "#3a86ff", "cardShade": "#1f4fa8", "boardColor": "#e8f0fb", "tableTint": "#e9eefa", "truckVariant": "standard" }
     },
     {
       "themeId": "numbers",
       "name": "Numbers",
       "unlockAfter": 2,
-      "levels": ["number-1", "number-2", "number-3"],
+      "levels": ["number-1", "number-2", "number-3", "number-4", "number-5", "number-6", "number-7", "number-8"],
       "visual": { "cover": "number-1", "cardColor": "#9b5de5", "cardShade": "#5e2ea3", "boardColor": "#f1e9fb", "tableTint": "#f0e8f7", "truckVariant": "standard" }
     }
   ]

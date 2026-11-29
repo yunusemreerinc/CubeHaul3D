@@ -234,14 +234,15 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(moved.Find("animals").LevelIds, Does.Not.Contain("red-blob"), "a level is in one theme");
             Assert.That(moved.Find("cars").LevelIds.Last(), Is.EqualTo("red-blob"));
             Assert.That(set.WithLevel("space", "red-blob"), Is.SameAs(set), "no such theme: unchanged");
-            Assert.That(ThemeSet.Read(ThemeSet.Write(more)).Find("animals").LevelIds.Count, Is.EqualTo(4));
+            Assert.That(ThemeSet.Read(ThemeSet.Write(more)).Find("animals").LevelIds.Count, Is.EqualTo(set.Find("animals").LevelIds.Count + 1));
         }
 
         [Test]
         public void ANewLevelFileIsNumberedAfterTheLast()
         {
             string[] files = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "*.level.json");
-            Assert.That(LevelFiles.NextFileName(files, "red-blob"), Is.EqualTo("level-20-red-blob.level.json"));
+            // The shipped files are numbered 01 to N without gaps.
+            Assert.That(LevelFiles.NextFileName(files, "red-blob"), Is.EqualTo($"level-{files.Length + 1:00}-red-blob.level.json"));
             Assert.That(LevelFiles.NextFileName(new string[0], "a"), Is.EqualTo("level-01-a.level.json"));
             Assert.That(LevelFiles.NextFileName(new[] { "level-99-x.level.json", "notes.txt" }, "b"), Is.EqualTo("level-100-b.level.json"));
             Assert.Throws<ArgumentException>(() => LevelFiles.NextFileName(files, "Bad Id"));

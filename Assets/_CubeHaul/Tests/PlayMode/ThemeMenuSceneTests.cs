@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
+using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Presentation.Session;
@@ -66,14 +67,15 @@ namespace CubeHaul.Tests.PlayMode
             return driver;
         }
 
+        /// <summary>Plays the level to the win, tapping the tray as a careful player would (CarefulPlayer, Task 22).</summary>
         IEnumerator Win(GameSessionDriver driver)
         {
             driver.StartPlaying();
-            driver.AutoPlay = true;
             driver.SetSpeed(3);
             int frames = 0;
-            while (driver.Screen != FlowScreen.Won && frames++ < 12_000)
+            while (driver.Screen != FlowScreen.Won && frames++ < 20_000)
             {
+                CarefulPlayer.Act(driver.Session, driver.Tap);
                 driver.Frame(Dt);
                 if (frames % 600 == 0) yield return null;
             }
@@ -91,7 +93,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.True, "the game waits under the menu");
             Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Numbers" }));
             Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true }));
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/3 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/8 levels"));
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
             Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
             Assert.That(menu.Cards[0].Cover.texture.width, Is.EqualTo(26), "Fish's picture, a texel per cube");
@@ -101,8 +103,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
             menu.Cards[0].Button.onClick.Invoke();
             Assert.That((menu.Page, menu.ShownTheme, menu.Title.text), Is.EqualTo((MenuPage.Levels, 0, "Animals")));
-            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(new[] { "1", "2", "3" }));
-            Assert.That(menu.Tiles.Select(t => t.Locked), Is.EqualTo(new[] { false, true, true }));
+            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 8).Select(n => n.ToString())));
+            Assert.That(menu.Tiles.Select(t => t.Locked), Is.EqualTo(new[] { false }.Concat(Enumerable.Repeat(true, 7))));
             Assert.That(menu.Tiles[1].Lock, Is.Not.Null);
             menu.Tiles[1].Button.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Levels), "a locked level does nothing");
@@ -113,7 +115,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.False);
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/3 · Fish"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"));
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("fish"), "the choice is saved");
 
             yield return Win(driver);
@@ -121,12 +123,12 @@ namespace CubeHaul.Tests.PlayMode
 
             // The menu shows the progress: one animal done, the next open.
             menu.ShowThemes();
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/3 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/8 levels"));
             Assert.That(menu.Cards[0].Fill.gameObject.activeSelf, Is.True);
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 1 more Animals level"));
             Assert.That(menu.CloseButton.gameObject.activeSelf, Is.True, "back to the game in progress");
             menu.Cards[0].Button.onClick.Invoke();
-            Assert.That(menu.Tiles.Select(t => (t.Completed, t.Locked)), Is.EqualTo(new[] { (true, false), (false, false), (false, true) }));
+            Assert.That(menu.Tiles.Select(t => (t.Completed, t.Locked)), Is.EqualTo(new[] { (true, false), (false, false) }.Concat(Enumerable.Repeat((false, true), 6))));
             Assert.That(menu.Tiles[0].Badge, Is.Not.Null, "a completed level is marked");
             menu.BackButton.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
@@ -138,9 +140,9 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Catalog, Is.Not.Null, "the save is read when the catalog is first needed");
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
             Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
-            Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("rubber-duck")));
+            Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("chick")));
             scene.Menu.ShowThemes();
-            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/3 levels"));
+            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/8 levels"));
             Assert.That(scene.Menu.CloseButton.gameObject.activeSelf, Is.False, "no game to go back to");
             scene.Menu.Cards[0].Button.onClick.Invoke();
             Assert.That(scene.Menu.Tiles[0].Completed, Is.True);
@@ -187,19 +189,20 @@ namespace CubeHaul.Tests.PlayMode
         {
             GameSessionDriver driver = Launch();
             LevelCatalog catalog = driver.Catalog;
-            // Everything before Letter C done (as if played).
-            foreach (string id in new[] { "fish", "rubber-duck", "strawberry", "mushroom", "car", "bus", "letter-a", "letter-b" })
+            // Everything before Letter H done (as if played): two levels of each theme before it opens the next.
+            foreach (string id in new[] { "fish", "chick", "strawberry", "leaf", "car", "scooter" }.Concat("abcdefg".Select(c => "letter-" + c)))
                 catalog.Complete(catalog.IndexOf(id));
-            Assert.That(driver.OpenLevel("letter-c"), Is.True);
-            Assert.That(driver.IsLastLevel, Is.True, "Letter C ends Letters");
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("3/3 · Letter C"));
+            Assert.That(driver.OpenLevel("letter-h"), Is.True);
+            Assert.That(driver.IsLastLevel, Is.True, "Letter H ends Letters");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("8/8 · Letter H"));
+            // Letters' Expert level, played to the win in the scene.
             yield return Win(driver);
             Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("All themes"));
             scene.Flow.NextButton.onClick.Invoke();
             Assert.That(scene.Menu.Page, Is.EqualTo(MenuPage.Themes));
-            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("3/3 levels"));
+            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("8/8 levels"));
             Assert.That(scene.Menu.Cards[4].Locked, Is.False, "Letters opened Numbers");
-            Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("cat"), "the first level still to play");
+            Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("frog"), "the first level still to play");
         }
 
         [UnityTest]

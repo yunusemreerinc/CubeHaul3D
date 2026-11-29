@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Builds a level pack (LevelSources/*/pack.json) into the game's level files with the engine-free code the Level
+    Editor uses (docs/LEVEL_PACK.md):
+
+      dotnet run (project Tools/dotnet/CubeHaul.LevelPack) build [pack.json]
+      dotnet run (project Tools/dotnet/CubeHaul.LevelPack) tune <levelId> [firstSeed] [count] [pack.json]
+    (with "dash dash project" and "dash dash" before the command; see the docs)
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CubeHaul.Domain/CubeHaul.Domain.csproj" />
+    <ProjectReference Include="../CubeHaul.Levels/CubeHaul.Levels.csproj" />
+    <ProjectReference Include="../CubeHaul.Gameplay/CubeHaul.Gameplay.csproj" />
+  </ItemGroup>
+</Project>
