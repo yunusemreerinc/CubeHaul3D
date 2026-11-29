@@ -60,8 +60,10 @@ namespace CubeHaul.UI.Menu
         [SerializeField, Tooltip("The bottom bar's Themes button: opens the theme cards.")]
         Button openButton;
 
-        static readonly Color Cream = new Color32(0xf6, 0xef, 0xe4, 0xff);
-        static readonly Color Ink = new Color32(0xb5, 0x76, 0x3c, 0xff);
+        // A warm tan, a little deeper towards the bottom, so the bright cards stand out; dark brown lettering on it.
+        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#e2cfb2"));
+        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#c9b08b"));
+        static readonly Color Ink = new Color32(0x6e, 0x45, 0x22, 0xff);
         static readonly PaletteColor LockedTile = PaletteColor.Parse("#b9b2a8");
         static readonly PaletteColor Done = PaletteColor.Parse("#3bb273");
 
@@ -217,7 +219,8 @@ namespace CubeHaul.UI.Menu
             var bg = Child("Background", root);
             Stretch(bg);
             var image = bg.gameObject.AddComponent<Image>();
-            image.color = Cream;
+            image.color = Color.white;
+            bg.gameObject.AddComponent<UiGradient>().Set(0, BackgroundTop, 1, BackgroundBottom);
             image.raycastTarget = true; // the game under the menu takes no touches
             RectTransform safe = Child("Safe", root);
             Stretch(safe);
