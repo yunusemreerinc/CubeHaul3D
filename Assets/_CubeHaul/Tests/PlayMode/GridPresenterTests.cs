@@ -222,6 +222,52 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator InPlayModeTheBoardsCubesAreDrawnInstancedPerColor()
+        {
+            // 1296 cubes, each its own draw and its own shadow draw, were heavy; in Play mode the board's cubes are drawn
+            // with GPU instancing, one draw per color. Their GameObjects stay (places, materials), their renderers off.
+            yield return Build("strawberry");
+            GridPresenter grid = scene.Grid;
+            yield return null;
+            Assert.That(grid.DrawsInstanced, Is.True);
+            Assert.That(grid.InstancedCount, Is.EqualTo(527), "every cube on the board");
+            PictureDefinition p = repo.Get("strawberry").Picture;
+            int draws = p.Cells.Where(c => c >= 0).GroupBy(c => c).Sum(g => (g.Count() + 499) / 500);
+            Assert.That(grid.InstancedDraws, Is.EqualTo(draws), "one draw per color (per 500 cubes of it)");
+            Assert.That(draws, Is.LessThan(20), "a handful, not 527");
+            for (int i = 0; i < p.Cells.Length; i++)
+                if (grid.CubeAt(i) != null)
+                    Assert.That(grid.CubeAt(i).GetComponent<MeshRenderer>().forceRenderingOff, Is.True, "cell " + i + " is drawn instanced, not by itself");
+            foreach (Material m in Enumerable.Range(0, p.Palette.Length).Select(grid.MaterialOf))
+                Assert.That(m.enableInstancing, Is.True);
+
+            // A cube a truck takes leaves the instanced draws and is drawn by its own renderer; a collected one is gone.
+            LevelDefinition level = repo.Get("strawberry");
+            GameEngine game = level.CreateGame();
+            grid.Bind(game.Board);
+            for (int c = 0; c < game.State.ColumnCount && game.State.HasFreeSlot(); c++) game.Tap(c);
+            List<Dispatch> sent = game.Tick();
+            Assert.That(sent.Count, Is.GreaterThan(1));
+            yield return null;
+            Assert.That(grid.InstancedCount, Is.EqualTo(527), "claimed cubes stay on the board");
+            GameObject taken = grid.TakeCube(sent[0].Cell);
+            Assert.That(taken.GetComponent<MeshRenderer>().forceRenderingOff, Is.False, "drawn by itself while it flies");
+            yield return null;
+            Assert.That(grid.InstancedCount, Is.EqualTo(526));
+            grid.ReturnCube(taken);
+            game.Collect(sent[1].Cell);
+            yield return null;
+            Assert.That(grid.InstancedCount, Is.EqualTo(525));
+
+            // A big level: over 500 cubes of one color go in more than one draw, all of them drawn.
+            grid.Show(repo.Get("watermelon").Picture);
+            yield return null;
+            Assert.That(grid.InstancedCount, Is.EqualTo(1610));
+            int[] perColor = repo.Get("watermelon").Picture.Cells.Where(c => c >= 0).GroupBy(c => c).Select(g => g.Count()).ToArray();
+            Assert.That(grid.InstancedDraws, Is.EqualTo(perColor.Sum(n => (n + 499) / 500)));
+        }
+
+        [UnityTest]
         public IEnumerator ThePoolReusesCubesBetweenLevels()
         {
             yield return Build("watermelon"); // 1610 cubes

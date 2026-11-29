@@ -43,8 +43,14 @@ hiçbir kararda kullanılmıyor.
 - **Fizik yok:** Küplerde collider yok; seçim ve kararlar hücre indeksiyle yapılıyor.
 - **Havuzlama:** Küpler `CubePool`'dan alınıp geri veriliyor. Bölüm değişince yeni nesne yalnızca önceki en büyük
   bölümü aşan kadar üretiliyor (örnek: watermelon 1610 → cactus 1720 için 110 yeni küp, sonra çilek için hiç).
-- **Toplu çizim:** Tüm küpler tek bir mesh'i, aynı renktekiler tek bir materyali paylaşıyor. URP'nin SRP Batcher'ı
-  böyle bir sahneyi renk başına birkaç çizim grubuyla çizer. Materyallerde GPU instancing de açık.
+- **Toplu çizim:** Tüm küpler tek bir mesh'i, aynı renktekiler tek bir materyali paylaşıyor; materyallerde GPU
+  instancing açık. Play'de tahtadaki küpler `Graphics.RenderMeshInstanced` ile renk başına tek çizimle (500 küpte
+  bir bölünerek) çiziliyor; gölge haritasına da öyle. Önceden her küp kendi çizimini ve kendi gölge çizimini
+  yapıyordu; 1296 küplük bölümlerde bu ağırdı.
+  - Küp GameObject'leri, yerleri ve materyalleri duruyor. Yalnızca renderer'ları çizim dışı (`forceRenderingOff`),
+    böylece `CubeAt`, havuz ve testler aynı kalıyor.
+  - Kamyonun aldığı küp (`TakeCube`) instanced çizimden çıkıyor ve kasaya uçarken kendi renderer'ıyla çiziliyor.
+  - Edit modunda küpler eskisi gibi kendi renderer'larıyla çiziliyor.
 - **Sahneye kaydedilmez:** Küpler, mesh ve materyal kopyaları `HideFlags.DontSave`. Sahne dosyasında yalnızca
   `GridPresenter` bileşeni ve ayarları var. Editor'de de (`[ExecuteAlways]`) seçili bölüm görünüyor.
 - **Ölçüm:** En büyük bölümde 2116 küp var. Cihazda ölçülmedi. Gerekirse tek mesh'e birleştirme ya da
@@ -56,7 +62,7 @@ hiçbir kararda kullanılmıyor.
 |---|---|---|
 | `CubeFieldTests` (20) | EditMode + `dotnet test` | Çilekte 527 küp, renkleri ve palet aynı. 10 bölümün her hücresinde indeks, renk, konum ve ters eşleme (`CellAt`) tahta ve cube-hunt ile aynı. Claim edilen küp kalıyor, toplanan gidiyor. 5 eşdeğerlik senaryosu (TS'te kaydedilmiş oyunlar) adım adım oynatılınca görünen küpler tahtadaki küpler, claim edilenler tahtadaki claim'ler, giden küpler de TS'in boşalttığı hücreler |
 | `GameAllocationTests.FollowingTheBoardWithTheCubeFieldAllocatesNothing` | `dotnet test` | Oyunu izlemek bellek ayırmıyor |
-| `GridPresenterTests` (4) | **PlayMode** | Çilek 1080×1920'de: her renkli hücrede kendi renginde küp, boş hücrede küp yok; küpün üst yüzü ekranda hücre merkezinde (0,5 px). Çizilen görüntüde her hücrenin rengi doğru. Her küpün altında kendi renginin koyu tonunda bir taban var; sütun araları krem değil taban renginde çiziliyor. Claim edilen küp tabanıyla kalıyor, toplanan ya da kamyona alınan küpün tabanı da kalkıyor, küp havuza dönüyor. Havuz bölümler arasında küpleri yeniden kullanıyor. Collider yok |
+| `GridPresenterTests` (5) | **PlayMode** | Çilek 1080×1920'de: her renkli hücrede kendi renginde küp, boş hücrede küp yok; küpün üst yüzü ekranda hücre merkezinde (0,5 px). Çizilen görüntüde her hücrenin rengi doğru. Her küpün altında kendi renginin koyu tonunda bir taban var; sütun araları krem değil taban renginde çiziliyor. Claim edilen küp tabanıyla kalıyor, toplanan ya da kamyona alınan küpün tabanı da kalkıyor, küp havuza dönüyor. Havuz bölümler arasında küpleri yeniden kullanıyor. Collider yok. Play'de küpler renk başına instanced çiziliyor (çilek 527 küp, renk başına bir çizim; karpuz 1610 küp, 500'lük parçalar); küplerin kendi renderer'ları kapalı, kamyonun aldığı küp kendi renderer'ıyla çiziliyor ve instanced sayısından düşüyor |
 
 ## 6. Elle doğrulama
 
