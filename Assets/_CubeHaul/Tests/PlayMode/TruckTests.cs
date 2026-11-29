@@ -90,6 +90,50 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator InPlayModeATrucksStillPartsAreOneRenderer()
+        {
+            // A board full of trucks must stay cheap to draw: the parts that never move on their own are merged into one
+            // mesh (one submesh per material), one renderer and one shadow caster per truck instead of about twenty.
+            scene = GameSceneComposer.Compose();
+            LevelDefinition level = Strawberry();
+            Board board = Peeled(level, 8);
+            scene.Grid.Show(level.Picture);
+            scene.Grid.Bind(board);
+            TruckFleetView fleet = scene.Trucks;
+            fleet.AutoStep = false;
+            RoadPathPlanner roads = RoadPathPlanner.ForBoard(board);
+            int cell = board.PickTarget(0);
+            board.Claim(cell);
+            PaletteColor red = PaletteColor.Parse(level.Picture.Palette[0]);
+            TruckMotion motion = fleet.Send(roads.PlanTruck(cell), roads.Center(cell), roads.CellSize, roads.Ring, red);
+            TruckVisual truck = fleet.VisualOf(motion);
+            for (int k = 0; k < 30; k++) fleet.Step(Dt);
+            yield return null;
+
+            MeshRenderer body = truck.MergedBody;
+            Assert.That(body, Is.Not.Null, "merged");
+            Assert.That(truck.MergedPartCount, Is.GreaterThan(15));
+            Renderer[] drawn = truck.GetComponentsInChildren<Renderer>().Where(r => r.enabled).ToArray();
+            Assert.That(drawn.Length, Is.LessThanOrEqualTo(1 + 4 + 2), "the body, four wheels, the cargo and the blob at most: " + string.Join(", ", drawn.Select(r => r.name)));
+            Assert.That(body.shadowCastingMode, Is.EqualTo(UnityEngine.Rendering.ShadowCastingMode.On), "still casts its shadow");
+
+            // Nothing lost: every merged part's vertices, one submesh per material, painted in the crate's color.
+            Mesh mesh = body.GetComponent<MeshFilter>().sharedMesh;
+            int partVertices = truck.GetComponentsInChildren<MeshRenderer>(true)
+                .Where(r => !r.enabled && r != truck.Cargo && r != truck.BlobShadow)
+                .Sum(r => r.GetComponent<MeshFilter>().sharedMesh.vertexCount);
+            Assert.That(mesh.vertexCount, Is.EqualTo(partVertices));
+            Assert.That(mesh.subMeshCount, Is.EqualTo(body.sharedMaterials.Length));
+            Assert.That(body.sharedMaterials, Has.Member(truck.Paint[0].sharedMaterial), "the crate's color");
+            Assert.That(body.sharedMaterials, Has.Member(truck.Trim[0].sharedMaterial), "the bed's deep shade");
+            Color32 paint = truck.Paint[0].sharedMaterial.GetColor("_BaseColor");
+            Assert.That((paint.r, paint.g, paint.b), Is.EqualTo((red.R, red.G, red.B)));
+            // Where the parts were: the merged body spans the truck (21.4 long) in the truck's own space.
+            Assert.That(mesh.bounds.size.z, Is.EqualTo(21.4f).Within(0.6f));
+            Assert.That(mesh.bounds.min.y, Is.GreaterThan(0f), "above the wheels' ground line, the wheels stay apart");
+        }
+
+        [UnityTest]
         public IEnumerator ATruckDrivesItsRouteToItsCubeAndBackDownItsRamp()
         {
             scene = GameSceneComposer.Compose();
