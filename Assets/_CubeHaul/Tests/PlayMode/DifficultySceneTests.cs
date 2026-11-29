@@ -97,7 +97,7 @@ namespace CubeHaul.Tests.PlayMode
             menu.Tiles[0].Button.onClick.Invoke();
             menu.TierButtons[0].Button.onClick.Invoke();
             Assert.That(menu.IsOpen, Is.False);
-            Assert.That(driver.Level.LevelId, Is.EqualTo("fish"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fish-easy"));
             Assert.That(driver.Tier, Is.EqualTo(0));
             yield return null;
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"));
@@ -113,6 +113,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"), "the same level");
             Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Medium"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width));
+            Assert.That(driver.Level.Picture.Palette.Length, Is.GreaterThan(8), "Medium's background is busier than Easy's (Fish has eight colours)");
 
             // The menu agrees: Easy won, Medium open, Hard locked; the next level open; the tile has one dot filled.
             Assert.That(menu.ShowLevels(0), Is.True);
@@ -126,20 +127,20 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator ALevelWhoseOwnFileIsItsHardestOpensOnItsEasy()
+        public IEnumerator ALevelOpensOnItsEasy()
         {
             yield return null;
             GameSessionDriver driver = Launch();
-            // Every Animal before Cat done: Cat's tile opens its page on Easy (cat-easy); its own file, Extreme, is locked.
+            // Every Animal before Cat done (their Easy): Cat's tile opens its page on Easy, the others locked.
             foreach (string id in new[] { "fish", "chick", "frog", "turtle", "rubber-duck", "penguin" })
-                driver.Catalog.Complete(driver.Catalog.IndexOf(id));
+                driver.Catalog.Complete(driver.Catalog.IndexOf(id + "-easy"));
             ThemeMenuView menu = scene.Menu;
             menu.ShowLevels(0);
             yield return null;
             ThemeMenuView.LevelTile cat = menu.Tiles.First(t => driver.Catalog[t.Level].LevelId == "cat");
             Assert.That(cat.Locked, Is.False);
             cat.Button.onClick.Invoke();
-            Assert.That(menu.TierButtons.Select(b => driver.Catalog[b.Level].LevelId), Is.EqualTo(new[] { "cat-easy", "cat-medium", "cat-hard", "cat" }));
+            Assert.That(menu.TierButtons.Select(b => driver.Catalog[b.Level].LevelId), Is.EqualTo(new[] { "cat-easy", "cat-medium", "cat-hard", "cat-extreme" }));
             Assert.That(menu.TierButtons.Select(b => b.Locked), Is.EqualTo(new[] { false, true, true, true }));
             menu.TierButtons[0].Button.onClick.Invoke();
             Assert.That(driver.Level.LevelId, Is.EqualTo("cat-easy"));

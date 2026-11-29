@@ -177,6 +177,8 @@ namespace CubeHaul.Gameplay.Progress
         {
             if (index < 0 || index >= levels.Length) return false;
             if (Layout == null || !Layout.HasTiers(index)) return Progress.IsCompleted(levels[index].LevelId);
+            // The level's own file won (a save from before difficulties) counts too.
+            if (Progress.IsCompleted(levels[Layout.BaseOf(index)].LevelId)) return true;
             for (int k = 0; k < DifficultyTiers.Count; k++)
             {
                 int t = Layout.TierLevel(index, k);
@@ -203,6 +205,13 @@ namespace CubeHaul.Gameplay.Progress
 
         /// <summary>The index of difficulty <paramref name="tier"/> of the level, or -1.</summary>
         public int TierLevel(int index, int tier) => Layout != null ? Layout.TierLevel(index, tier) : -1;
+
+        /// <summary>
+        /// The level index to play for an index: a level with difficulties is played in them, so its own file (a save
+        /// from before difficulties may have it selected) gives its Easy.
+        /// </summary>
+        public int PlayableOf(int index) =>
+            index >= 0 && Layout != null && Layout.HasTiers(index) && Layout.TierOf(index) < 0 ? TierStart(index) : index;
 
         /// <summary>Where a level starts: its Easy, or itself without difficulties.</summary>
         public int TierStart(int index)
@@ -275,7 +284,7 @@ namespace CubeHaul.Gameplay.Progress
             get
             {
                 if (levels.Length == 0) return -1;
-                int selected = IndexOf(Progress.SelectedLevelId);
+                int selected = PlayableOf(IndexOf(Progress.SelectedLevelId));
                 if (selected >= 0 && IsUnlocked(selected)) return selected;
                 return FirstToPlay();
             }
@@ -304,7 +313,7 @@ namespace CubeHaul.Gameplay.Progress
         public int ResumeIndexIn(int theme)
         {
             if (Layout == null || !IsThemeUnlocked(theme) || Layout.LevelsOf(theme).Count == 0) return -1;
-            int selected = IndexOf(Progress.SelectedLevelId);
+            int selected = PlayableOf(IndexOf(Progress.SelectedLevelId));
             if (selected >= 0 && Layout.ThemeOf(selected) == theme && IsUnlocked(selected)) return selected;
             foreach (int i in Layout.LevelsOf(theme))
                 if (IsUnlocked(TierStart(i)) && !IsDone(i)) return TierStart(i);
