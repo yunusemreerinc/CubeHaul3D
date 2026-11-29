@@ -31,7 +31,8 @@ namespace CubeHaul.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
-            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            // At once: the next test builds its scene (and its EventSystem) right away.
+            if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
             scene = null;
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
         }

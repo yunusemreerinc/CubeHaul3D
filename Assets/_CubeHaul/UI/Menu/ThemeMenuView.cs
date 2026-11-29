@@ -302,6 +302,7 @@ namespace CubeHaul.UI.Menu
             Image body = Rounded(rt, "Body", Color.white, 18);
             Stretch(body.rectTransform);
             body.gameObject.AddComponent<UiGradient>().Set(0, Rgba.Of(tone.Shade(0.15)), 1, Rgba.Of(tile.Locked ? tone.Shade(-0.15) : def.Visual.CardShade));
+            body.raycastTarget = true; // the tile takes the tap (its picture, number and badges let it through)
             tile.Button = rt.gameObject.AddComponent<Button>();
             tile.Button.targetGraphic = body;
             tile.Button.onClick.AddListener(() => ChooseLevel(index));

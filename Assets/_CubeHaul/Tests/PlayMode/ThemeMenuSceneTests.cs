@@ -13,7 +13,9 @@ using CubeHaul.UI;
 using CubeHaul.UI.Menu;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.TestTools;
+using UnityEngine.UI;
 
 namespace CubeHaul.Tests.PlayMode
 {
@@ -36,7 +38,8 @@ namespace CubeHaul.Tests.PlayMode
         [TearDown]
         public void TearDown()
         {
-            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            // At once: the next test builds its scene (and its EventSystem) right away.
+            if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
             scene = null;
             if (toy != null) UnityEngine.Object.Destroy(toy.gameObject);
             if (Directory.Exists(dir)) Directory.Delete(dir, true);
@@ -141,6 +144,42 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.Menu.CloseButton.gameObject.activeSelf, Is.False, "no game to go back to");
             scene.Menu.Cards[0].Button.onClick.Invoke();
             Assert.That(scene.Menu.Tiles[0].Completed, Is.True);
+        }
+
+        /// <summary>What a finger on this control's middle would press: the button the UI raycast finds first there.</summary>
+        static Button Pressed(RectTransform control)
+        {
+            Vector2 at = RectTransformUtility.WorldToScreenPoint(null, control.TransformPoint(control.rect.center));
+            var hits = new System.Collections.Generic.List<RaycastResult>();
+            EventSystem.current.RaycastAll(new PointerEventData(EventSystem.current) { position = at }, hits);
+            return hits.Count > 0 ? hits[0].gameObject.GetComponentInParent<Button>() : null;
+        }
+
+        [UnityTest]
+        public IEnumerator EveryCardTileAndButtonTakesARealTap()
+        {
+            // Through the EventSystem's raycast, as a finger: every card and tile is hit by its own button (a test that
+            // only calls onClick would not see a tile whose images let the tap through).
+            yield return null; // the scene of the test before is gone, with its EventSystem
+            GameSessionDriver driver = Launch();
+            driver.Catalog.Complete(driver.Catalog.IndexOf("fish"));
+            ThemeMenuView menu = scene.Menu;
+            menu.ShowThemes();
+            yield return null;
+            Assert.That(EventSystem.current, Is.Not.Null);
+            foreach (ThemeMenuView.ThemeCard card in menu.Cards)
+                Assert.That(Pressed((RectTransform)card.Button.transform), Is.SameAs(card.Button), card.Name.text);
+            menu.ShowLevels(0);
+            yield return null;
+            foreach (ThemeMenuView.LevelTile tile in menu.Tiles)
+                Assert.That(Pressed((RectTransform)tile.Button.transform), Is.SameAs(tile.Button), "tile " + tile.Number.text);
+            Assert.That(Pressed((RectTransform)menu.BackButton.transform), Is.SameAs(menu.BackButton));
+            // And the game under the open menu takes no tap: the menu's background is hit there.
+            Assert.That(Pressed((RectTransform)scene.SessionControls.RestartButton.transform), Is.Null.Or.Not.SameAs(scene.SessionControls.RestartButton));
+            // The bottom bar's Themes button, with the menu closed.
+            menu.Close();
+            yield return null;
+            Assert.That(Pressed((RectTransform)menu.OpenButton.transform), Is.SameAs(menu.OpenButton));
         }
 
         [UnityTest]
