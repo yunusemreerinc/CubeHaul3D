@@ -29,7 +29,20 @@ namespace CubeHaul.Presentation.Scenery
         Material material;
         Texture2D texture;
 
+        Color tint = Color.white;
+
         public Renderer Renderer => plane != null ? plane.GetComponent<Renderer>() : null;
+
+        /// <summary>The wood's tint (a theme's table tint, Task 20; white: as it is).</summary>
+        public Color Tint => tint;
+
+        public void SetTint(Color color)
+        {
+            tint = color;
+            if (material == null) return;
+            material.SetColor("_BaseColor", color);
+            material.color = color;
+        }
         public Texture2D Texture => texture;
 
         public Material BaseMaterial
@@ -65,8 +78,8 @@ namespace CubeHaul.Presentation.Scenery
             material = baseMaterial != null ? new Material(baseMaterial) : new Material(lit != null ? lit : Shader.Find("Standard"));
             material.name = "Table Wood";
             material.hideFlags = HideFlags.DontSave;
-            material.SetColor("_BaseColor", Color.white);
-            material.color = Color.white;
+            material.SetColor("_BaseColor", tint);
+            material.color = tint;
             material.SetTexture("_BaseMap", texture);
             material.mainTexture = texture;
             material.SetFloat("_Smoothness", 0.18f);

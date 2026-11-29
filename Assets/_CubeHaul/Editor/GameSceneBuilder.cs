@@ -21,6 +21,7 @@ namespace CubeHaul.EditorTools
         public const string LibraryPath = "Assets/_CubeHaul/Levels/LevelLibrary.asset";
         public const string CubeMaterialPath = "Assets/_CubeHaul/Art/Materials/Cube.mat";
         const string LevelsFolder = "Assets/_CubeHaul/Levels/Content";
+        const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
         const string AutoKey = "CubeHaul.GameSceneBuilder.AutoChecked";
 
         static GameSceneBuilder()
@@ -76,6 +77,8 @@ namespace CubeHaul.EditorTools
             GameSceneComposer.Composition built = GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
             // The game scene keeps the player's progress in its save file (Task 19); composed elsewhere (tests) it stays in memory.
             built.Session.SaveProgress = true;
+            // And opens on the theme cards (Task 20); composed elsewhere the menu stays closed.
+            built.Menu.ShowOnStart = true;
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!openAfterwards)
             {
@@ -146,6 +149,8 @@ namespace CubeHaul.EditorTools
             SerializedProperty levels = so.FindProperty("levels");
             levels.arraySize = files.Length;
             for (int i = 0; i < files.Length; i++) levels.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(files[i]);
+            // The themes (Task 20).
+            so.FindProperty("themes").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(ThemesPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();

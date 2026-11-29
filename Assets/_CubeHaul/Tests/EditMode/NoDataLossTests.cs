@@ -48,7 +48,8 @@ namespace CubeHaul.Tests.EditMode
         public void TraysMatchTheHashesTheTypeScriptGeneratorRecorded()
         {
             JsonValue build = JsonParser.Parse(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Tests/Fixtures/Golden/build.json"), Encoding.UTF8));
-            string[] files = Files();
+            // The ten from cube-hunt (build.json has no entries for CubeHaul's own levels).
+            string[] files = Files().Where(CubeHuntLevels.IsPortedFile).ToArray();
             Assert.That(build.Get("levels").Items.Count, Is.EqualTo(files.Length));
             for (int i = 0; i < files.Length; i++)
             {

@@ -1,5 +1,6 @@
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Presentation.Session;
+using CubeHaul.UI.Menu;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,7 +11,8 @@ namespace CubeHaul.UI
     /// every touch so nothing underneath can be played, and a card.
     /// <list type="bullet">
     /// <item><b>Start:</b> the level's title, Play.</item>
-    /// <item><b>Won</b> ("Picture complete!"): Next level, or Back to level 1 after the last.</item>
+    /// <item><b>Won</b> ("Picture complete!"): Next level; after a theme's last level, All themes (the theme menu,
+    /// Task 20), or Back to level 1 without themes.</item>
     /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry.</item>
     /// </list>
     /// Which one shows is <see cref="GameSessionDriver.Screen"/>: the won and stuck panels open only once every truck
@@ -24,6 +26,14 @@ namespace CubeHaul.UI
         [SerializeField] Text startTitle;
         [SerializeField] Button playButton, nextButton, addSlotButton, retryButton;
         [SerializeField] Text nextLabel;
+        [SerializeField, Tooltip("The theme menu (Task 20): the won panel's button opens it after a theme's last level.")]
+        ThemeMenuView menu;
+
+        public ThemeMenuView Menu
+        {
+            get => menu;
+            set => menu = value;
+        }
 
         public GameObject Blocker => blocker;
         public GameObject StartPanel => startPanel;
@@ -84,7 +94,7 @@ namespace CubeHaul.UI
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
-            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = driver.IsLastLevel ? "Back to level 1" : "Next level";
+            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot);
         }
 
@@ -117,9 +127,13 @@ namespace CubeHaul.UI
             Refresh();
         }
 
+        /// <summary>After a theme's last level the won panel leads to the theme menu.</summary>
+        bool ShowsThemes => menu != null && driver != null && driver.ThemeIndex >= 0;
+
         void OnNext()
         {
-            if (driver != null) driver.NextLevel();
+            if (driver != null && driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
+            else if (driver != null) driver.NextLevel();
             Refresh();
         }
 

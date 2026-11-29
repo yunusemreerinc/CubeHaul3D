@@ -39,6 +39,7 @@ namespace CubeHaul.Tests.PlayMode
         string SavePath => Path.Combine(dir, "progress.json");
 
         static LevelRepository Levels() => LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
+        static Gameplay.Themes.ThemeSet Themes() => Gameplay.Themes.ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json"));
 
         /// <summary>The game "launched": the scene built, the levels and the save file given before it starts.</summary>
         GameSessionDriver Launch(bool start = false)
@@ -50,6 +51,7 @@ namespace CubeHaul.Tests.PlayMode
             driver.enabled = start;
             scene.Trucks.AutoStep = false;
             driver.UseLevels(Levels());
+            driver.UseThemes(Themes()); // as in the game (Task 20): Animals first, Fish its first level
             driver.UseProgressFile(SavePath);
             return driver;
         }
@@ -57,9 +59,10 @@ namespace CubeHaul.Tests.PlayMode
         [UnityTest]
         public IEnumerator AfterClosingAndReopeningThePlayerIsWhereTheyLeftOff()
         {
-            // First launch: a new player, on level 1.
+            // First launch: a new player, on the first level (Animals: Fish).
             GameSessionDriver driver = Launch();
-            Assert.That(driver.ResumeIndex, Is.EqualTo(0));
+            int fish = driver.Catalog.IndexOf("fish"), duck = driver.Catalog.IndexOf("rubber-duck"), cat = driver.Catalog.IndexOf("cat");
+            Assert.That(driver.ResumeIndex, Is.EqualTo(fish));
             Assert.That(driver.LoadLevel(driver.ResumeIndex), Is.True);
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.New));
             Assert.That(File.Exists(SavePath), Is.True, "choosing a level saves it");
@@ -72,60 +75,62 @@ namespace CubeHaul.Tests.PlayMode
                 if (frames % 600 == 0) yield return null;
             }
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won));
-            Assert.That(driver.Catalog[0].IsCompleted, Is.True);
-            Assert.That(driver.Catalog[1].IsLocked, Is.False, "winning opens the next level");
+            Assert.That(driver.Catalog[fish].IsCompleted, Is.True);
+            Assert.That(driver.Catalog[duck].IsLocked, Is.False, "winning opens the next level");
             PlayerProgress saved = ProgressCodec.Read(File.ReadAllText(SavePath)).Progress;
-            Assert.That(saved.IsCompleted("strawberry"), Is.True, "saved the moment it was won");
-            Assert.That(saved.SelectedLevelId, Is.EqualTo("mushroom"));
+            Assert.That(saved.IsCompleted("fish"), Is.True, "saved the moment it was won");
+            Assert.That(saved.SelectedLevelId, Is.EqualTo("rubber-duck"));
 
-            // Closed without pressing Next, and opened again: the game starts on level 2, by itself.
+            // Closed without pressing Next, and opened again: the game starts on the next level, by itself.
             driver = Launch(start: true);
             yield return null;
             yield return null;
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
-            Assert.That(driver.PlayingIndex, Is.EqualTo(1));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/10 · Mushroom"));
+            Assert.That(driver.PlayingIndex, Is.EqualTo(duck));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/3 · Rubber Duck"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start), "on the start screen");
             LevelCatalog catalog = driver.Catalog;
-            Assert.That((catalog[0].IsCompleted, catalog[1].IsCompleted, catalog[1].IsLocked, catalog[2].IsLocked), Is.EqualTo((true, false, false, true)));
+            Assert.That((catalog[fish].IsCompleted, catalog[duck].IsCompleted, catalog[duck].IsLocked, catalog[cat].IsLocked), Is.EqualTo((true, false, false, true)));
 
-            // Going back to level 1 and closing again: it reopens there (the chosen level is remembered).
+            // Going back to the first level and closing again: it reopens there (the chosen level is remembered).
             driver.enabled = false;
             Assert.That(driver.BrowseLevel(-1), Is.True);
-            Assert.That(driver.PlayingIndex, Is.EqualTo(0));
+            Assert.That(driver.PlayingIndex, Is.EqualTo(fish));
             driver = Launch();
-            Assert.That(driver.ResumeIndex, Is.EqualTo(0));
-            Assert.That(driver.Catalog[0].IsCompleted, Is.True, "and still completed");
+            Assert.That(driver.ResumeIndex, Is.EqualTo(fish));
+            Assert.That(driver.Catalog[fish].IsCompleted, Is.True, "and still completed");
         }
 
         [UnityTest]
         public IEnumerator TheTopBarOnlyGoesToOpenLevels()
         {
             GameSessionDriver driver = Launch();
-            driver.LoadLevel(0);
+            int fish = driver.Catalog.IndexOf("fish");
+            driver.LoadLevel(driver.ResumeIndex);
             yield return null;
             SessionControls bar = scene.SessionControls;
             bar.enabled = true;
             yield return null;
-            Assert.That(bar.NextButton.interactable, Is.False, "a new player: level 2 is locked");
-            Assert.That(bar.PreviousButton.interactable, Is.False, "and there is nothing before level 1 that is open");
+            Assert.That(driver.PlayingIndex, Is.EqualTo(fish));
+            Assert.That(bar.NextButton.interactable, Is.False, "a new player: the next animal is locked");
+            Assert.That(bar.PreviousButton.interactable, Is.False, "and nothing else in the theme is open");
             bar.NextButton.onClick.Invoke();
-            Assert.That(driver.PlayingIndex, Is.EqualTo(0), "a locked level is not opened");
+            Assert.That(driver.PlayingIndex, Is.EqualTo(fish), "a locked level is not opened");
 
-            driver.Catalog.Complete(0);
-            driver.LoadLevel(0);
+            driver.Catalog.Complete(fish);
+            driver.LoadLevel(fish);
             yield return null;
             Assert.That(bar.NextButton.interactable, Is.True);
             bar.NextButton.onClick.Invoke();
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/10 · Mushroom"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/3 · Rubber Duck"));
             bar.NextButton.onClick.Invoke();
-            Assert.That(driver.PlayingIndex, Is.EqualTo(0), "past the last open level, round to the first");
+            Assert.That(driver.PlayingIndex, Is.EqualTo(fish), "past the last open level of the theme, round to its first");
 
-            // Unlock All (testing): every level.
+            // Unlock All (testing): every level, still within the theme.
             driver.UnlockAllLevels = true;
             bar.PreviousButton.onClick.Invoke();
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("10/10 · Watermelon"));
-            Assert.That(driver.Catalog.Progress.IsCompleted("watermelon"), Is.False, "opening is not completing");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("3/3 · Cat"));
+            Assert.That(driver.Catalog.Progress.IsCompleted("cat"), Is.False, "opening is not completing");
         }
 
         [UnityTest]
@@ -138,7 +143,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Reset));
-            Assert.That(driver.PlayingIndex, Is.EqualTo(0), "a fresh start on level 1");
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fish"), "a fresh start on the first level");
             Assert.That(File.Exists(SavePath + ".unreadable"), Is.True, "the damaged save is kept aside");
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Ok, Is.True, "and a good save written in its place");
         }

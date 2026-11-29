@@ -1,0 +1,109 @@
+# Temalar ve tema seçim ekranı (Görev 20)
+
+Oyunda beş tema var: **Animals, Nature, Cars, Letters, Numbers**. Oyuncu bir tema kartı seçiyor, sonra temanın
+içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
+dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
+tutuluyor ([PROGRESS.md](PROGRESS.md)).
+
+## 1. Parçalar
+
+| Katman | Sınıf | Görev |
+|---|---|---|
+| Veri | `Levels/themes.json` | Temaların sırası, adı, kilit kuralı (`unlockAfter`), tema içi bölüm sırası (`levels`) ve görünüşü (`visual`) |
+| Gameplay (motordan bağımsız) | `ThemeSet` | `themes.json`'ı okuyor. Kullanılamayan girdileri (kimliği olmayan, iki kez geçen tema, bozuk renk, geçersiz `unlockAfter`) atlıyor ya da varsayılan değer veriyor ve `Problems`'a yazıyor; istisna fırlatmıyor |
+| Gameplay | `ThemeVisual` | Görünüş: kart rengi ve gölgesi, kapak resmi (temanın bir bölümü), tahta rengi, masa tonu, kamyon varyantı |
+| Gameplay | `ThemeLayout` | Temaları bölüm listesine yerleştiriyor. Geçersiz kimlikler aşağıdaki kurallarla ele alınıyor ve `Problems`'a yazılıyor |
+| Gameplay | `LevelCatalog` (genişletildi) | Tema içinde sıralı kilit, tema kilidi, tema içi sonraki bölüm, gezinme ve devam etme |
+| Presentation | `GameSessionDriver` (genişletildi) | `OpenTheme`, `OpenLevel`: kimlik ya da sıra numarasıyla. Bilinmeyen ya da kilitli olanı oynatmıyor, `false` döndürüyor. Başlık tema içinde sayıyor ("2/3 · Rubber Duck"). Menü açıkken oyun duraklıyor (`Paused`) |
+| Presentation | `ThemeVisualApplier` | Oynanan bölümün temasına göre tahta rengini, masa tonunu ve kamyon modelini (varyant → prefab) uyguluyor. Kurallara dokunmuyor |
+| UI | `ThemeMenuView` | Tema kartları ve tema içi bölüm ekranı; her açılışta katalogdan (kayıttan) yeniden kuruluyor |
+| UI | `GameFlowView` (genişletildi) | Kazanma panelinde, temanın son bölümünden sonra "All themes" |
+| Editor | `GameSceneBuilder` | Kütüphaneye `themes.json`'ı bağlıyor; oyun sahnesinde menü açılışta gösteriliyor |
+
+## 2. Temalar ve bölümler
+
+| Tema | Bölümler (oynanış sırası) | Kilit |
+|---|---|---|
+| Animals | Fish, Rubber Duck, Cat | Baştan açık |
+| Nature | Strawberry, Mushroom, Cactus, Sunset, Ringed Planet, Ice Cream, Watermelon | 2 Animals bölümü |
+| Cars | Car, Bus, Rocket | 2 Nature bölümü |
+| Letters | Letter A, Letter B, Letter C | 2 Cars bölümü |
+| Numbers | Number 1, Number 2, Number 3 | 2 Letters bölümü |
+
+- **Bölüm sırası:** Her temanın ilk bölümü Easy. Tema içinde bölümler kolaydan zora sıralı.
+- **Yeni 9 bölüm:** Fish, Car, Bus, A/B/C ve 1/2/3 bu görevde çizildi. Tepsileri mevcut C# üreticisiyle
+  (`LevelBaker`) önceden üretildi ve çözülebilir oldukları doğrulandı. Bölüm dosyaları `level-11` … `level-19`,
+  temalarını kendi dosyalarında yazıyorlar.
+- **cube-hunt'tan gelen 10 bölüm:** Dosyaları TypeScript'in yazdığı gibi bayt bayt aynı kalıyor (golden manifest);
+  `themeId` alanları `"default"`. Hangi temada oldukları yalnızca `themes.json`'da yazıyor.
+- **Yayın kilidi:** Yeni 9 bölüm yayın kilidine sona eklendi; eski 10 girdi değişmedi ([PROGRESS.md §2](PROGRESS.md)).
+
+## 3. Kilit kuralları
+
+- Bir bölüm, temasında kendinden önceki bölüm tamamlanınca açılıyor; temanın ilk bölümü tema açılınca açılıyor.
+- Bir tema, kendinden önceki tema açıksa ve o temadan `unlockAfter` kadar bölüm tamamlanmışsa açılıyor. Önceki
+  temada daha az bölüm varsa hepsi yeterli. İlk tema baştan açık.
+- Tamamlanmış bölüm ve içinde tamamlanmış bölüm olan tema her zaman açık. Görev 19'dan kalma bir kayıt da böylece
+  geçerli kalıyor.
+- **Temanın son bölümünü kazanınca:** Kazanma panelinde "All themes" çıkıyor. Seçili bölüm, oynanacak ilk bölüm
+  oluyor (çoğu zaman yeni açılan temada).
+- **Unlock All Levels:** Test ve tasarım için her temayı ve her bölümü açıyor; kaydedilmiyor.
+
+## 4. Geçersiz kimlikler
+
+| Durum | Ne oluyor |
+|---|---|
+| Bir tema var olmayan bir bölümü listeliyor | Kimlik atlanıyor, sorun yazılıyor |
+| Bir bölüm iki temada listeleniyor | İlk temada kalıyor |
+| Bir bölümün dosyası başka bir tema yazıyor | `themes.json`'daki liste geçerli (`"default"` "tema belirtilmemiş" demek) |
+| Hiçbir temanın listelemediği bölüm | Dosyasında yazan temanın sonuna ekleniyor. O tema yoksa dışarıda kalıyor ve hiç oynanamıyor; Unlock All ile bile |
+| Bölümü olmayan tema | Kartta "Coming soon" yazıyor, açılmıyor |
+| `OpenLevel("ghost")`, `OpenTheme("space")`, sınır dışı sıra numarası | `false` dönüyor, Console'a uyarı düşüyor, hiçbir şey değişmiyor |
+| Kilitli bölüm ya da tema (kod veya dokunuşla) | Açılmıyor |
+| Kayıtta artık olmayan seçili bölüm ya da tamamlanan bölümler | Kayıt okunuyor. Bilinmeyen kimlikler saklanıyor; oyun oynanacak ilk bölümde açılıyor |
+| `themes.json` okunamıyor | Temasız devam ediliyor (Görev 19'daki tek liste), Console'a uyarı düşüyor, menü açılmıyor |
+
+`ThemeTests`, sevk edilen `themes.json` ile bölümlerin hiçbir sorun üretmediğini denetliyor.
+
+## 5. Görünüş ve oynanış ayrı
+
+- **Görünüş:** `ThemeVisual` yalnızca renkleri ve modeli tutuyor. Kapak resmi temanın bir bölümünün resmi; tema
+  kartları ve bölüm kutuları resimleri küp başına bir piksel olarak gösteriyor.
+- **Tahta ve masa:** Tahta rengi ve masa tonu her bölüm başında `ThemeVisualApplier` ile uygulanıyor.
+- **Kamyon varyantı:** Her tema `visual.truckVariant` ile bir kamyon varyantı adlandırabiliyor. Varyantın prefab'ı
+  `ThemeVisualApplier`'da tanımlanıyor; bilinmeyen varyant standart kamyon oluyor. Sevk edilen temaların hepsi
+  `"standard"` kullanıyor.
+- **Palet varyantı:** Temanın kendi renkleri `cardColor`, `cardShade`, `boardColor` ve `tableTint`. Bölüm
+  resimlerinin renkleri bölüm dosyasında kalıyor, oynanışı etkilemiyor.
+- **Oynanış:** Tema motoru değiştirmiyor; her bölüm `LevelDefinition.CreateGame()` ile aynı `GameEngine`'i kuruyor.
+
+## 6. Ekranlar
+
+- **Açılış (oyun sahnesi):** Tema kartları açılıyor. Her kartta şunlar var:
+  - kapak resmi,
+  - ad,
+  - "1/3 levels" ilerlemesi ve çubuğu.
+
+  Kilitli kartta kilit simgesi ve "Win 2 more Animals levels" ipucu görünüyor.
+- **Tema içi ekran:** 3 sütunlu ızgara. Her kutuda resim ve numara var. Tamamlanan bölümde yeşil tik var, kilitli
+  bölümde kilit simgesi. ‹ ile temalara dönülüyor.
+- **Bölüm seçince:** Bölüm başlangıç ekranında açılıyor, menü kapanıyor.
+- **Alt çubuk:** "Themes" düğmesi menüyü açıyor. Oyun sürüyorsa × ile oyuna dönülüyor. Menü açıkken oyun duraklıyor.
+
+## 7. Testler
+
+| Test | Nerede | Ne sınar |
+|---|---|---|
+| `ThemeTests` (10) | EditMode + `dotnet test` | **Sevk edilen temalar:** beş tema sırasıyla; her bölüm tek temada; her temada en az 3 bölüm; ilk bölümler Easy; kapak temanın resmi; `themes.json` ve bölümler sorun üretmiyor. Her tema aynı `GameEngine` ile oynanıyor. **Kilit:** yeni oyuncu Fish'te başlıyor; Animals'tan 2 bölüm Nature'ı açıyor; tema içinde sıralı; son bölümden sonra oynanacak ilk bölüme geçiliyor. Üst çubuk tema içinde kalıyor. Görev 19 kaydı temalarla okunuyor. **Geçersiz kimlikler:** her durum (yukarıdaki tablo) istisnasız ele alınıyor; okunamayan ve bozuk girdili `themes.json` |
+| `PublishedLevelsTests`, `LevelRepositoryTests`, golden testler (değişti) | EditMode + `dotnet test` | 19 bölüm; TS eşdeğerlik ve golden testleri cube-hunt'ın 10 bölümünde (`CubeHuntLevels`), kural ve görsel testleri 19 bölümün hepsinde |
+| `ThemeMenuSceneTests` (4) | **PlayMode** | **Kabul:** Menüde 5 kart, kilitler, ipuçları, kapaklar. Kilitli tema ve bölüm açılmıyor. Fish menüden seçilip oynanıyor ve seçim kaydediliyor. Kazanınca menü 1/3 gösteriyor, bölüm işaretli. Oyun yeniden açılınca kayıt ve menü aynı. Letter C kazanılınca "All themes" menüyü açıyor ve Numbers açılmış. Geçersiz ve kilitli kimlikler reddediliyor; kayıtta bilinmeyen kimlikler sorun çıkarmıyor; bozuk `themes.json`'la oyun temasız oynanıyor. Sahne temanın tahta rengini, masa tonunu ve kamyon varyantını alıyor; tema dışı bölüm varsayılan görünüşte |
+| `GameFlowSceneTests`, `ProgressSceneTests` (değişti) | **PlayMode** | Temalarla: başlıklar tema içinde ("1/7 · Strawberry", "2/3 · Rubber Duck"); yeni oyuncu Fish'te başlıyor |
+
+## 8. Elle doğrulama
+
+1. **CubeHaul ▸ Setup ▸ Create Game Scene** → **Rebuild**. Bu adım kütüphaneye `themes.json`'ı ve sahneye menüyü
+   ekliyor. `GameScene.unity` ve `LevelLibrary.asset`'i commit edin.
+2. **CubeHaul ▸ Progress ▸ Reset Saved Progress**, sonra Play:
+   - Tema kartları açılmalı; yalnızca Animals açık olmalı.
+   - Animals → Fish seçilince bölüm başlangıç ekranında açılmalı.
+3. Fish'i kazanın, alt çubuktan **Themes**'e basın: Animals kartında "1/3 levels" görünmeli.

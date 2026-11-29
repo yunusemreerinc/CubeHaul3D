@@ -1,0 +1,179 @@
+using System;
+using System.Collections.Generic;
+using CubeHaul.Gameplay.Grid;
+using CubeHaul.Levels.Json;
+
+namespace CubeHaul.Gameplay.Themes
+{
+    /// <summary>
+    /// How a theme looks (Task 20, docs/THEMES.md): only the look; the rules are the same C# GameEngine for every theme.
+    /// The pictures are the theme's levels; these are the colors around them and the truck model variant.
+    /// </summary>
+    public sealed class ThemeVisual
+    {
+        /// <summary>The level whose picture is the theme card's cover (one of its levels).</summary>
+        public string Cover { get; set; }
+        /// <summary>The theme card's color, and the darker shade under it.</summary>
+        public PaletteColor CardColor { get; set; } = PaletteColor.Parse("#8a8f99");
+        public PaletteColor CardShade { get; set; } = PaletteColor.Parse("#5b5f68");
+        /// <summary>The cream board the picture stands on.</summary>
+        public PaletteColor BoardColor { get; set; } = PaletteColor.Parse("#e9dcc6");
+        /// <summary>Multiplies the wooden table's color (white: as it is).</summary>
+        public PaletteColor TableTint { get; set; } = PaletteColor.Parse("#ffffff");
+        /// <summary>The truck model variant (ThemeLibrary maps it to a prefab); "standard" is the built-in truck.</summary>
+        public string TruckVariant { get; set; } = StandardTruck;
+
+        public const string StandardTruck = "standard";
+    }
+
+    /// <summary>One theme: its id, name, levels in play order, what opens it, and its look.</summary>
+    public sealed class ThemeDefinition
+    {
+        public string ThemeId { get; set; }
+        public string Name { get; set; }
+        /// <summary>Levels of the theme before it the player must complete to open it (0: open from the start).</summary>
+        public int UnlockAfter { get; set; }
+        /// <summary>The theme's level ids, in play order.</summary>
+        public IReadOnlyList<string> LevelIds { get; set; } = new string[0];
+        public ThemeVisual Visual { get; set; } = new ThemeVisual();
+
+        public override string ToString() => $"{ThemeId} ({Name}, {LevelIds.Count} levels)";
+    }
+
+    /// <summary>
+    /// The game's themes in order (Task 20, docs/THEMES.md), read from <c>Levels/themes.json</c>. Reading never throws:
+    /// an entry that cannot be used (no id, a repeated id, a bad color) is left out or given a default, and reported in
+    /// <see cref="Problems"/>, so a mistake in the file shows up in tests and in the console, never as a crash.
+    /// Engine-free.
+    /// </summary>
+    public sealed class ThemeSet
+    {
+        public const string Format = "cubehaul.themes";
+        public const int CurrentSchemaVersion = 1;
+
+        readonly List<ThemeDefinition> themes = new List<ThemeDefinition>();
+        readonly List<string> problems = new List<string>();
+
+        public IReadOnlyList<ThemeDefinition> Themes => themes;
+        /// <summary>What was wrong with the file (empty when it is right).</summary>
+        public IReadOnlyList<string> Problems => problems;
+        public int Count => themes.Count;
+
+        public ThemeDefinition Find(string themeId)
+        {
+            if (themeId == null) return null;
+            foreach (ThemeDefinition t in themes)
+                if (string.Equals(t.ThemeId, themeId, StringComparison.Ordinal)) return t;
+            return null;
+        }
+
+        public int IndexOf(string themeId)
+        {
+            for (int i = 0; i < themes.Count; i++)
+                if (string.Equals(themes[i].ThemeId, themeId, StringComparison.Ordinal)) return i;
+            return -1;
+        }
+
+        /// <summary>Themes built in code (tests, tools).</summary>
+        public static ThemeSet Of(params ThemeDefinition[] definitions)
+        {
+            var set = new ThemeSet();
+            foreach (ThemeDefinition d in definitions) set.themes.Add(d);
+            return set;
+        }
+
+        public static ThemeSet Read(string text)
+        {
+            var set = new ThemeSet();
+            JsonValue root;
+            try
+            {
+                root = JsonParser.Parse(text ?? "");
+            }
+            catch (Exception e)
+            {
+                set.problems.Add("themes file is not JSON: " + e.Message);
+                return set;
+            }
+            if (!root.IsObject || root.Get("format")?.String != Format)
+            {
+                set.problems.Add("not a themes file (format \"" + Format + "\")");
+                return set;
+            }
+            JsonValue version = root.Get("schemaVersion");
+            if (version == null || !version.IsInteger || version.Number > CurrentSchemaVersion)
+                set.problems.Add($"themes schemaVersion must be 1..{CurrentSchemaVersion}");
+            JsonValue list = root.Get("themes");
+            if (list == null || !list.IsArray)
+            {
+                set.problems.Add("no themes list");
+                return set;
+            }
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < list.Items.Count; i++)
+            {
+                JsonValue t = list.Items[i];
+                string where = $"theme {i + 1}";
+                string id = t.IsObject ? t.Get("themeId")?.String : null;
+                if (string.IsNullOrWhiteSpace(id))
+                {
+                    set.problems.Add(where + " has no themeId; left out");
+                    continue;
+                }
+                where = $"theme \"{id}\"";
+                if (!seen.Add(id))
+                {
+                    set.problems.Add(where + " appears twice; the second is left out");
+                    continue;
+                }
+                var def = new ThemeDefinition { ThemeId = id, Name = t.Get("name")?.String };
+                if (string.IsNullOrWhiteSpace(def.Name))
+                {
+                    set.problems.Add(where + " has no name; its id is shown");
+                    def.Name = id;
+                }
+                JsonValue unlock = t.Get("unlockAfter");
+                if (unlock != null && unlock.IsInteger && unlock.Number >= 0 && unlock.Number <= 1000) def.UnlockAfter = (int)unlock.Number;
+                else if (unlock != null) set.problems.Add(where + ": unlockAfter must be a whole number 0..1000; 0 is used");
+                var ids = new List<string>();
+                JsonValue levels = t.Get("levels");
+                if (levels != null && levels.IsArray)
+                {
+                    foreach (JsonValue l in levels.Items)
+                    {
+                        if (l.Kind == JsonKind.String && l.String.Length > 0) ids.Add(l.String);
+                        else set.problems.Add(where + ": a level id is not a non-empty string; left out");
+                    }
+                }
+                else set.problems.Add(where + " has no levels list");
+                def.LevelIds = ids;
+                def.Visual = ReadVisual(t.Get("visual"), where, set.problems);
+                set.themes.Add(def);
+            }
+            return set;
+        }
+
+        static ThemeVisual ReadVisual(JsonValue v, string where, List<string> problems)
+        {
+            var visual = new ThemeVisual();
+            if (v == null || !v.IsObject) return visual;
+            visual.Cover = v.Get("cover")?.String;
+            visual.CardColor = Color(v, "cardColor", visual.CardColor, where, problems);
+            visual.CardShade = Color(v, "cardShade", visual.CardShade, where, problems);
+            visual.BoardColor = Color(v, "boardColor", visual.BoardColor, where, problems);
+            visual.TableTint = Color(v, "tableTint", visual.TableTint, where, problems);
+            string truck = v.Get("truckVariant")?.String;
+            if (!string.IsNullOrWhiteSpace(truck)) visual.TruckVariant = truck;
+            return visual;
+        }
+
+        static PaletteColor Color(JsonValue v, string key, PaletteColor fallback, string where, List<string> problems)
+        {
+            JsonValue c = v.Get(key);
+            if (c == null) return fallback;
+            if (c.Kind == JsonKind.String && PaletteColor.TryParse(c.String, out PaletteColor parsed)) return parsed;
+            problems.Add($"{where}: {key} is not a #rrggbb color; the default is used");
+            return fallback;
+        }
+    }
+}
