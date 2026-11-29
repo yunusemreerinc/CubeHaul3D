@@ -25,6 +25,7 @@ namespace CubeHaul.UI.Hud
         UiGradient faceGradient, glossGradient;
         CountLabelEffect labelEffect;
         RectTransform stripesClip;
+        Image stripesMask;
         Image stripes, barTrack, barFill;
         int shownCount = int.MinValue;
         string shownText;
@@ -66,6 +67,7 @@ namespace CubeHaul.UI.Hud
             {
                 w.stripesClip = Rect("Stripes", w.Body);
                 Image clip = w.stripesClip.gameObject.AddComponent<Image>();
+                w.stripesMask = clip;
                 clip.sprite = UiShapes.Rounded;
                 clip.type = Image.Type.Sliced;
                 clip.raycastTarget = false;
@@ -101,27 +103,29 @@ namespace CubeHaul.UI.Hud
         public void Place(Vector2 bottomCenter, float width, float height, float depth, float radius, float pivotY = 0)
         {
             // Scaled and turned around (0.5, pivotY) of the box: its base, or its middle for a crate spinning away.
-            Root.pivot = new Vector2(0.5f, pivotY);
-            Root.anchoredPosition = bottomCenter + new Vector2(0, pivotY * height);
-            Root.sizeDelta = new Vector2(width, height);
+            UiSet.Pivot(Root, new Vector2(0.5f, pivotY));
+            UiSet.Box(Root, bottomCenter + new Vector2(0, pivotY * height), new Vector2(width, height));
             float faceH = Mathf.Max(1, height - depth);
             float mult = UiShapes.RadiusMultiplier(radius);
             // The soft shadow under the base, 4 of 14 corner radii lower, its blur reaching past it.
             float margin = UiShapes.SoftMargin(radius), drop = radius * 4f / 14f;
             Set(shadowRect, -margin, -drop - margin, width + 2 * margin, faceH + 2 * margin);
-            shadow.pixelsPerUnitMultiplier = mult;
+            UiSet.Multiplier(shadow, mult);
             Set(baseRect, 0, 0, width, faceH);
             Set(faceRect, 0, depth, width, faceH);
             Set(edgeRect, 0, depth, width, faceH);
             Set(flashRect, 0, depth, width, faceH);
             // The gloss band: 84% wide, the top 46% of the face, a little below its edge.
             Set(glossRect, width * 0.08f, depth + faceH * 0.54f - faceH * 0.03f, width * 0.84f, faceH * 0.46f);
-            baseImage.pixelsPerUnitMultiplier = face.pixelsPerUnitMultiplier = edge.pixelsPerUnitMultiplier = flash.pixelsPerUnitMultiplier = mult;
-            gloss.pixelsPerUnitMultiplier = mult / 0.75f;
+            UiSet.Multiplier(baseImage, mult);
+            UiSet.Multiplier(face, mult);
+            UiSet.Multiplier(edge, mult);
+            UiSet.Multiplier(flash, mult);
+            UiSet.Multiplier(gloss, mult / 0.75f);
             if (stripesClip != null)
             {
                 Set(stripesClip, 0, depth, width, faceH);
-                stripesClip.GetComponent<Image>().pixelsPerUnitMultiplier = mult;
+                UiSet.Multiplier(stripesMask, mult);
             }
         }
 
@@ -132,7 +136,7 @@ namespace CubeHaul.UI.Hud
             // draw.ts pod: shade(color, 0.22) at the top of the face, the color at 0.6, shade(color, -0.05) at the bottom.
             faceGradient.Set(0, Rgba.Of(color.Shade(0.22)), 0.6, Rgba.Of(color), 1, Rgba.Of(color.Shade(-0.05)));
             edge.color = ToColor(color.Shade(-0.45), 0.35f);
-            bodyGroup.alpha = alpha;
+            if (bodyGroup.alpha != alpha) bodyGroup.alpha = alpha;
         }
 
         /// <summary>The press flash over the face (main.ts pressGlow: white at 0.22 · dip).</summary>
@@ -170,11 +174,10 @@ namespace CubeHaul.UI.Hud
             // The effect paints the colors; the Text's own color only carries the alpha.
             Label.color = new Color(1, 1, 1, alpha);
             labelEffect.Style(color, size, flat);
-            labelRect.anchorMin = labelRect.anchorMax = new Vector2(0.5f, 0);
-            labelRect.pivot = new Vector2(0.5f, 0.5f);
-            labelRect.anchoredPosition = new Vector2(0, fromBottom);
-            labelRect.sizeDelta = new Vector2(Root.sizeDelta.x * 1.5f + size, size * 1.4f);
-            labelRect.localScale = new Vector3(pop, pop, 1);
+            UiSet.Anchor(labelRect, new Vector2(0.5f, 0));
+            UiSet.Pivot(labelRect, new Vector2(0.5f, 0.5f));
+            UiSet.Box(labelRect, new Vector2(0, fromBottom), new Vector2(Root.sizeDelta.x * 1.5f + size, size * 1.4f));
+            UiSet.Scale(labelRect, new Vector3(pop, pop, 1));
         }
 
         /// <summary>The slot's progress bar: <paramref name="progress"/> of the trucks still to go (draw: a recessed track, a bright fill).</summary>
@@ -184,18 +187,17 @@ namespace CubeHaul.UI.Hud
             if (barTrack.gameObject.activeSelf != shown) barTrack.gameObject.SetActive(shown);
             if (!shown) return;
             var track = barTrack.rectTransform;
-            track.anchorMin = track.anchorMax = Vector2.zero;
-            track.pivot = Vector2.zero;
-            track.anchoredPosition = new Vector2(x, bottom);
-            track.sizeDelta = new Vector2(width, height);
+            UiSet.Anchor(track, Vector2.zero);
+            UiSet.Pivot(track, Vector2.zero);
+            UiSet.Box(track, new Vector2(x, bottom), new Vector2(width, height));
             float mult = UiShapes.RadiusMultiplier(height / 2);
-            barTrack.pixelsPerUnitMultiplier = barFill.pixelsPerUnitMultiplier = mult;
+            UiSet.Multiplier(barTrack, mult);
+            UiSet.Multiplier(barFill, mult);
             barTrack.color = new Color(0, 0, 0, 0.22f * alpha);
             var fill = barFill.rectTransform;
-            fill.anchorMin = fill.anchorMax = Vector2.zero;
-            fill.pivot = Vector2.zero;
-            fill.anchoredPosition = Vector2.zero;
-            fill.sizeDelta = new Vector2(Mathf.Max(height, width * Mathf.Clamp01(progress)), height);
+            UiSet.Anchor(fill, Vector2.zero);
+            UiSet.Pivot(fill, Vector2.zero);
+            UiSet.Box(fill, Vector2.zero, new Vector2(Mathf.Max(height, width * Mathf.Clamp01(progress)), height));
             barFill.color = color.IsLight ? ToColor(color.Shade(-0.55), alpha) : new Color(1, 1, 1, 0.9f * alpha);
         }
 
@@ -206,22 +208,21 @@ namespace CubeHaul.UI.Hud
             if (stripesClip.gameObject.activeSelf != shown) stripesClip.gameObject.SetActive(shown);
             if (!shown) return;
             stripes.color = color.Luminance < 0.35 ? new Color(1, 1, 1, 0.16f) : new Color(40 / 255f, 20 / 255f, 5 / 255f, 0.16f);
-            stripes.pixelsPerUnitMultiplier = 32f / Mathf.Max(1, period);
+            UiSet.Multiplier(stripes, 32f / Mathf.Max(1, period));
         }
 
         /// <summary>Stretch, wobble and spin around the base.</summary>
         public void Transform(float scaleX, float scaleY, float turnDegrees)
         {
-            Root.localScale = new Vector3(scaleX, scaleY, 1);
-            Root.localRotation = Quaternion.Euler(0, 0, turnDegrees);
+            UiSet.Scale(Root, new Vector3(scaleX, scaleY, 1));
+            UiSet.Rotation(Root, Quaternion.Euler(0, 0, turnDegrees));
         }
 
         public static Color ToColor(PaletteColor c, float alpha = 1) => new Color(c.R / 255f, c.G / 255f, c.B / 255f, alpha);
 
         static void Set(RectTransform rt, float x, float y, float w, float h)
         {
-            rt.anchoredPosition = new Vector2(x, y);
-            rt.sizeDelta = new Vector2(w, h);
+            UiSet.Box(rt, new Vector2(x, y), new Vector2(w, h));
         }
 
         internal static RectTransform Rect(string name, Transform parent)
