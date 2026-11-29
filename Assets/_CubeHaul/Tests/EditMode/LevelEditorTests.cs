@@ -140,6 +140,33 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
+        public void ADraftReadBackFromJsonCanTakeItsPictureAgain()
+        {
+            // What the editor window does through Play Mode's script reload: keep the draft as JSON, then attach the image.
+            byte[] rgba = Picture(out int w, out int h);
+            LevelDraft draft = LevelDraft.FromImage(rgba, w, h, false, "Blob", 20, 4);
+            draft.SetCell(3, 3, Cells.Empty);
+            LevelDraft kept = LevelDraft.FromJson(draft.ToJson(), out var errors);
+            Assert.That(errors, Is.Empty);
+            Assert.That(kept.HasSource, Is.False);
+            Assert.That(kept.CellAt(3, 3), Is.EqualTo(Cells.Empty), "the edits are kept");
+
+            kept.AttachSource(rgba, w, h, bottomUp: false);
+            Assert.That(kept.HasSource, Is.True);
+            Assert.That(kept.CellAt(3, 3), Is.EqualTo(Cells.Empty), "attaching does not read the image again");
+            Assert.That(() => kept.AttachSource(new byte[4], w, h, false), Throws.ArgumentException);
+
+            kept.Requantize(20, 4);
+            LevelDraft fresh = LevelDraft.FromImage(rgba, w, h, false, "Blob", 20, 4);
+            Assert.That(kept.Width, Is.EqualTo(fresh.Width));
+            Assert.That(kept.Height, Is.EqualTo(fresh.Height));
+            Assert.That(kept.Palette, Is.EqualTo(fresh.Palette));
+            for (int y = 0; y < kept.Height; y++)
+                for (int x = 0; x < kept.Width; x++)
+                    Assert.That(kept.CellAt(x, y), Is.EqualTo(fresh.CellAt(x, y)), $"cell {x},{y}");
+        }
+
+        [Test]
         public void EditingDropsTheStaleTrayAndKeepsThePaletteConsistent()
         {
             byte[] rgba = Picture(out int w, out int h);
