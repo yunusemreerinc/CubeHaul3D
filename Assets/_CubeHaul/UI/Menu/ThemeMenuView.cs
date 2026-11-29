@@ -20,6 +20,8 @@ namespace CubeHaul.UI.Menu
         Themes,
         /// <summary>One theme's levels.</summary>
         Levels,
+        /// <summary>One level's four difficulties (docs/DIFFICULTY.md).</summary>
+        Difficulties,
     }
 
     /// <summary>
@@ -52,6 +54,17 @@ namespace CubeHaul.UI.Menu
             public Text Number;
             public RawImage Picture;
             public GameObject Badge, Lock;
+            /// <summary>The difficulties won (dots under the number), 0 to 4; -1 for a level without difficulties.</summary>
+            public int TiersDone = -1;
+        }
+
+        /// <summary>One of a level's four difficulties on its page.</summary>
+        public sealed class TierButton
+        {
+            public int Tier, Level;
+            public Button Button;
+            public bool Locked, Completed;
+            public Text Label;
         }
 
         [SerializeField] GameSessionDriver driver;
@@ -86,6 +99,11 @@ namespace CubeHaul.UI.Menu
         public Button CloseButton => close;
         /// <summary>Opens the settings (Task 23): on the themes page, where the back button is on a theme's page.</summary>
         public Button SettingsButton => settingsButton;
+        /// <summary>The difficulties shown (on a level's page), Easy first.</summary>
+        public IReadOnlyList<TierButton> TierButtons => tierButtons;
+        /// <summary>The level whose difficulties are shown, or -1.</summary>
+        public int ShownLevel { get; private set; } = -1;
+        readonly List<TierButton> tierButtons = new List<TierButton>();
         /// <summary>The scroll view of a theme's levels (null on the themes page).</summary>
         public ScrollRect LevelScroll => Page == MenuPage.Levels ? levelScroll : null;
         public GameSessionDriver Driver => driver;
@@ -187,6 +205,75 @@ namespace CubeHaul.UI.Menu
             return true;
         }
 
+        /// <summary>The back button: from a level's difficulties to its theme's levels, from those to the themes.</summary>
+        public void Back()
+        {
+            if (Page == MenuPage.Difficulties && ShownTheme >= 0) ShowLevels(ShownTheme);
+            else ShowThemes();
+        }
+
+        /// <summary>A level tile's tap: its difficulties when it has them (and is open), else plays it.</summary>
+        public bool ChooseTile(int levelIndex)
+        {
+            LevelCatalog catalog = driver != null ? driver.Catalog : null;
+            if (catalog?.Layout != null && catalog.Layout.HasTiers(levelIndex)) return ShowTiers(levelIndex);
+            return ChooseLevel(levelIndex);
+        }
+
+        /// <summary>
+        /// A level's page: its four difficulties, each open once the one before it is won (docs/DIFFICULTY.md). False,
+        /// nothing changing, for a level without difficulties or one not open yet.
+        /// </summary>
+        public bool ShowTiers(int levelIndex)
+        {
+            LevelCatalog catalog = driver != null ? driver.Catalog : null;
+            if (catalog?.Layout == null || !catalog.Layout.HasTiers(levelIndex)) return false;
+            int level = catalog.Layout.BaseOf(levelIndex);
+            if (!catalog.IsUnlocked(catalog.TierStart(level))) return false;
+            int theme = catalog.Layout.ThemeOf(level);
+            Clear();
+            Page = MenuPage.Difficulties;
+            ShownTheme = theme;
+            ShownLevel = level;
+            ThemeDefinition def = catalog.Layout.Theme(theme);
+            title.text = catalog[level].Name;
+            back.gameObject.SetActive(true);
+            settingsButton.gameObject.SetActive(false);
+            close.gameObject.SetActive(false);
+            Image frame = Rounded(page, "Frame", new Color(1, 1, 1, 0.9f), 14);
+            Place(frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -146), new Vector2(112, 112));
+            Picture(frame.rectTransform, catalog[level].LevelId, new Vector2(100, 100));
+            const float w = 300, h = 76, gap = 14, top = 222;
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                int index = catalog.TierLevel(level, k);
+                if (index < 0) continue;
+                var tb = new TierButton { Tier = k, Level = index, Locked = !catalog.IsUnlocked(index), Completed = catalog.Progress.IsCompleted(catalog[index].LevelId) };
+                RectTransform rt = Child("Difficulty " + DifficultyTiers.Keys[k], page);
+                Place(rt, new Vector2(0.5f, 1), new Vector2(0, -(top + k * (h + gap) + h / 2)), new Vector2(w, h));
+                Color tone = tb.Locked ? ToColor(LockedTile) : DifficultyChipColors.For(k == 0 ? DifficultyLabel.Easy : k == 1 ? DifficultyLabel.Medium : k == 2 ? DifficultyLabel.Hard : DifficultyLabel.Expert);
+                Image body = Rounded(rt, "Body", tone, 20);
+                Stretch(body.rectTransform);
+                body.raycastTarget = true;
+                tb.Button = rt.gameObject.AddComponent<Button>();
+                tb.Button.targetGraphic = body;
+                int play = index;
+                tb.Button.onClick.AddListener(() => ChooseLevel(play));
+                tb.Label = Text(rt, "Label", DifficultyTiers.NameOf(k), 28, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 1), new Vector2(w - 80, h));
+                if (tb.Completed) DoneBadge(rt);
+                if (tb.Locked)
+                {
+                    GameObject icon = LockIcon(rt, new Vector2(0, 0.5f), new Vector2(34, 0));
+                    icon.transform.localScale = Vector3.one * 0.8f;
+                }
+                tierButtons.Add(tb);
+            }
+            Text(page, "Hint", "Win a difficulty to open the next", 15, new Color(1, 1, 1, 0.75f), new Vector2(0.5f, 1),
+                new Vector2(0, -(top + DifficultyTiers.Count * (h + gap) + 12)), new Vector2(320, 24));
+            SetVisible(true);
+            return true;
+        }
+
         /// <summary>A theme card's tap: its levels if it is open; false otherwise.</summary>
         public bool ChooseTheme(int theme) => Page == MenuPage.Themes && ShowLevels(theme);
 
@@ -219,6 +306,8 @@ namespace CubeHaul.UI.Menu
         {
             cards.Clear();
             tiles.Clear();
+            tierButtons.Clear();
+            ShownLevel = -1;
             if (page == null) return;
             for (int k = page.childCount - 1; k >= 0; k--) Destroy(page.GetChild(k).gameObject);
         }
@@ -237,7 +326,7 @@ namespace CubeHaul.UI.Menu
             Stretch(safe);
             safe.gameObject.AddComponent<SafeAreaFitter>();
             title = Text(safe, "Title", "Themes", 30, Ink, new Vector2(0.5f, 1), new Vector2(0, -40), new Vector2(260, 40));
-            back = SmallButton(safe, "Back", "‹", new Vector2(0, 1), new Vector2(36, -40), () => ShowThemes());
+            back = SmallButton(safe, "Back", "‹", new Vector2(0, 1), new Vector2(36, -40), Back);
             close = SmallButton(safe, "Close", "×", new Vector2(1, 1), new Vector2(-36, -40), Close);
             // Settings (Task 23): the SettingsView listens to this button. Its icon: three bars.
             settingsButton = SmallButton(safe, "Settings", "", new Vector2(0, 1), new Vector2(36, -40), () => { });
@@ -347,7 +436,15 @@ namespace CubeHaul.UI.Menu
         LevelTile BuildTile(LevelCatalog catalog, ThemeDefinition def, int index, int position, Vector2 center, Vector2 size, RectTransform parent)
         {
             LevelCatalogEntry entry = catalog[index];
-            var tile = new LevelTile { Level = index, Locked = entry.IsLocked, Completed = entry.IsCompleted };
+            // A level with difficulties is open when its Easy is (the level itself may be one of its harder ones).
+            bool tiered = catalog.Layout != null && catalog.Layout.HasTiers(index);
+            var tile = new LevelTile
+            {
+                Level = index,
+                Locked = tiered ? !catalog.IsUnlocked(catalog.TierStart(index)) : entry.IsLocked,
+                Completed = entry.IsCompleted,
+                TiersDone = tiered ? catalog.TiersDone(index) : -1,
+            };
             RectTransform rt = Child("Level " + entry.LevelId, parent);
             Place(rt, new Vector2(0.5f, 1), center, size);
             PaletteColor tone = tile.Locked ? LockedTile : def.Visual.CardColor;
@@ -357,7 +454,7 @@ namespace CubeHaul.UI.Menu
             body.raycastTarget = true; // the tile takes the tap (its picture, number and badges let it through)
             tile.Button = rt.gameObject.AddComponent<Button>();
             tile.Button.targetGraphic = body;
-            tile.Button.onClick.AddListener(() => ChooseLevel(index));
+            tile.Button.onClick.AddListener(() => ChooseTile(index));
 
             Image frame = Rounded(rt, "Frame", new Color(1, 1, 1, tile.Locked ? 0.5f : 0.9f), 12);
             Place(frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -54), new Vector2(92, 92));
@@ -367,6 +464,13 @@ namespace CubeHaul.UI.Menu
                 new Vector2(0.5f, 0), new Vector2(0, 20), new Vector2(80, 30));
             tile.Number.gameObject.AddComponent<CountLabelEffect>().Style(tone, 24, false);
             if (tile.Completed) tile.Badge = DoneBadge(rt);
+            if (tile.TiersDone >= 0)
+                // A dot for each difficulty, filled when won.
+                for (int k = 0; k < DifficultyTiers.Count; k++)
+                {
+                    Image dot = Rounded(rt, "Tier " + k, new Color(1, 1, 1, k < tile.TiersDone ? 0.95f : 0.3f), 4);
+                    Place(dot.rectTransform, new Vector2(0.5f, 0), new Vector2((k - 1.5f) * 13, 5), new Vector2(8, 8));
+                }
             if (tile.Locked) tile.Lock = LockIcon(rt, new Vector2(0.5f, 1), new Vector2(0, -54));
             return tile;
         }

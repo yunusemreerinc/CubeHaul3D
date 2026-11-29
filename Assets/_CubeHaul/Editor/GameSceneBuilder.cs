@@ -22,6 +22,7 @@ namespace CubeHaul.EditorTools
         public const string CubeMaterialPath = "Assets/_CubeHaul/Art/Materials/Cube.mat";
         const string LevelsFolder = "Assets/_CubeHaul/Levels/Content";
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
+        const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
         const string AutoKey = "CubeHaul.GameSceneBuilder.AutoChecked";
 
         static GameSceneBuilder()
@@ -153,6 +154,15 @@ namespace CubeHaul.EditorTools
             for (int i = 0; i < files.Length; i++) levels.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(files[i]);
             // The themes (Task 20).
             so.FindProperty("themes").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(ThemesPath);
+            // Every level's other difficulties and which they are (docs/DIFFICULTY.md).
+            string tiersFolder = LevelsFolder + "/Tiers";
+            string[] tierFiles = Directory.Exists(tiersFolder)
+                ? Directory.GetFiles(tiersFolder, "*.level.json").Select(f => f.Replace('\\', '/')).OrderBy(f => f, System.StringComparer.Ordinal).ToArray()
+                : new string[0];
+            SerializedProperty tiers = so.FindProperty("tierLevels");
+            tiers.arraySize = tierFiles.Length;
+            for (int i = 0; i < tierFiles.Length; i++) tiers.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(tierFiles[i]);
+            so.FindProperty("difficulties").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DifficultiesPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();

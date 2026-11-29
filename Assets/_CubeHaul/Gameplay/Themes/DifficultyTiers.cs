@@ -1,0 +1,186 @@
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
+using CubeHaul.Levels.Json;
+
+namespace CubeHaul.Gameplay.Themes
+{
+    /// <summary>
+    /// Every level in four difficulties (docs/DIFFICULTY.md): Easy, Medium, Hard and Extreme. Each difficulty of a level
+    /// is a level file of its own (the same picture, another tray); <c>Levels/difficulties.json</c> says which files are
+    /// a level's four:
+    /// <code>
+    /// { "format": "cubehaul.difficulties", "schemaVersion": 1, "levels": [
+    ///   { "level": "fish", "tiers": ["fish", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
+    /// </code>
+    /// "level" is the id the themes list (the tile in the theme menu); it is one of its own four (the level as it was
+    /// before there were difficulties: Fish is its Easy, Cat its Extreme). Read never throws: what it cannot use is left
+    /// out and said in <see cref="Problems"/>. Engine-free.
+    /// </summary>
+    public sealed class DifficultyTiers
+    {
+        public const string Format = "cubehaul.difficulties";
+        public const int CurrentSchemaVersion = 1;
+        public const int Count = 4;
+
+        /// <summary>The difficulties' names in files and ids ("fish-hard").</summary>
+        public static readonly string[] Keys = { "easy", "medium", "hard", "extreme" };
+
+        /// <summary>The difficulties' names on screen.</summary>
+        public static readonly string[] Names = { "Easy", "Medium", "Hard", "Extreme" };
+
+        readonly List<string> order = new List<string>();
+        readonly Dictionary<string, string[]> tiersOf = new Dictionary<string, string[]>(StringComparer.Ordinal);
+        readonly Dictionary<string, (string level, int tier)> owner = new Dictionary<string, (string, int)>(StringComparer.Ordinal);
+        readonly List<string> problems = new List<string>();
+
+        /// <summary>The levels that have difficulties (the themes' ids), in the file's order.</summary>
+        public IReadOnlyList<string> Levels => order;
+        public IReadOnlyList<string> Problems => problems;
+
+        public static string NameOf(int tier) => tier >= 0 && tier < Count ? Names[tier] : "";
+
+        /// <summary>The ids of a level's four difficulties (Easy first), or null for a level without difficulties.</summary>
+        public IReadOnlyList<string> TiersOf(string levelId) => levelId != null && tiersOf.TryGetValue(levelId, out string[] t) ? t : null;
+
+        /// <summary>Which level and difficulty a level file is (its own level for the themes' ids). False for other files.</summary>
+        public bool TryFind(string levelId, out string level, out int tier)
+        {
+            if (levelId != null && owner.TryGetValue(levelId, out (string level, int tier) o))
+            {
+                level = o.level;
+                tier = o.tier;
+                return true;
+            }
+            level = null;
+            tier = -1;
+            return false;
+        }
+
+        /// <summary>Difficulties built in code (tests, tools). Each entry: the level's id and its four ids, Easy first.</summary>
+        public static DifficultyTiers Of(IEnumerable<KeyValuePair<string, string[]>> levels)
+        {
+            var set = new DifficultyTiers();
+            foreach (KeyValuePair<string, string[]> l in levels) set.Add(l.Key, l.Value, "level \"" + l.Key + "\"");
+            return set;
+        }
+
+        void Add(string level, IReadOnlyList<string> tiers, string where)
+        {
+            if (string.IsNullOrWhiteSpace(level))
+            {
+                problems.Add(where + " has no level id; left out");
+                return;
+            }
+            if (tiersOf.ContainsKey(level))
+            {
+                problems.Add(where + " appears twice; the second is left out");
+                return;
+            }
+            if (tiers == null || tiers.Count != Count)
+            {
+                problems.Add(where + $" must list {Count} level ids (easy, medium, hard, extreme); left out");
+                return;
+            }
+            var ids = new string[Count];
+            bool own = false;
+            for (int k = 0; k < Count; k++)
+            {
+                ids[k] = tiers[k];
+                if (string.IsNullOrWhiteSpace(ids[k]))
+                {
+                    problems.Add(where + $": its {Keys[k]} level id is empty; left out");
+                    return;
+                }
+                if (ids[k] == level) own = true;
+                if (owner.ContainsKey(ids[k]))
+                {
+                    problems.Add(where + $": \"{ids[k]}\" is already a difficulty of \"{owner[ids[k]].level}\"; left out");
+                    return;
+                }
+                for (int j = 0; j < k; j++)
+                    if (ids[j] == ids[k])
+                    {
+                        problems.Add(where + $": \"{ids[k]}\" is listed twice; left out");
+                        return;
+                    }
+            }
+            if (!own)
+            {
+                problems.Add(where + ": the level itself must be one of its four; left out");
+                return;
+            }
+            order.Add(level);
+            tiersOf[level] = ids;
+            for (int k = 0; k < Count; k++) owner[ids[k]] = (level, k);
+        }
+
+        public static DifficultyTiers Read(string text)
+        {
+            var set = new DifficultyTiers();
+            JsonValue root;
+            try
+            {
+                root = JsonParser.Parse(text ?? "");
+            }
+            catch (Exception e)
+            {
+                set.problems.Add("difficulties file is not JSON: " + e.Message);
+                return set;
+            }
+            if (!root.IsObject || root.Get("format")?.String != Format)
+            {
+                set.problems.Add("not a difficulties file (format \"" + Format + "\")");
+                return set;
+            }
+            JsonValue version = root.Get("schemaVersion");
+            if (version == null || !version.IsInteger || version.Number < 1 || version.Number > CurrentSchemaVersion)
+                set.problems.Add($"difficulties schemaVersion must be 1..{CurrentSchemaVersion}");
+            JsonValue list = root.Get("levels");
+            if (list == null || !list.IsArray)
+            {
+                set.problems.Add("no levels list");
+                return set;
+            }
+            for (int i = 0; i < list.Items.Count; i++)
+            {
+                JsonValue l = list.Items[i];
+                string id = l.IsObject ? l.Get("level")?.String : null;
+                string where = id != null ? $"level \"{id}\"" : $"entry {i + 1}";
+                JsonValue tiers = l.IsObject ? l.Get("tiers") : null;
+                var ids = new List<string>();
+                if (tiers != null && tiers.IsArray)
+                    foreach (JsonValue t in tiers.Items) ids.Add(t.Kind == JsonKind.String ? t.String : null);
+                set.Add(id, tiers != null && tiers.IsArray ? ids : null, where);
+            }
+            return set;
+        }
+
+        /// <summary>The file's text: one level a line.</summary>
+        public static string Write(DifficultyTiers set)
+        {
+            if (set == null) throw new ArgumentNullException(nameof(set));
+            var sb = new StringBuilder();
+            sb.Append("{\n  \"format\": ");
+            JsonWriter.WriteString(sb, Format);
+            sb.Append(",\n  \"schemaVersion\": ").Append(CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture));
+            sb.Append(",\n  \"levels\": [");
+            for (int i = 0; i < set.order.Count; i++)
+            {
+                sb.Append(i == 0 ? "\n" : ",\n").Append("    { \"level\": ");
+                JsonWriter.WriteString(sb, set.order[i]);
+                sb.Append(", \"tiers\": [");
+                string[] ids = set.tiersOf[set.order[i]];
+                for (int k = 0; k < ids.Length; k++)
+                {
+                    if (k > 0) sb.Append(", ");
+                    JsonWriter.WriteString(sb, ids[k]);
+                }
+                sb.Append("] }");
+            }
+            sb.Append("\n  ]\n}\n");
+            return sb.ToString();
+        }
+    }
+}

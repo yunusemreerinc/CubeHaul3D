@@ -1,4 +1,5 @@
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Presentation.Session;
 using UnityEngine;
@@ -154,8 +155,15 @@ namespace CubeHaul.UI
             bool known = meta != null;
             if (difficultyChip != null && difficultyChip.gameObject.activeSelf != known) difficultyChip.gameObject.SetActive(known);
             if (!known) return;
-            if (difficultyChip != null) difficultyChip.color = DifficultyChipColors.For(meta.Label);
-            if (difficultyLabel != null) difficultyLabel.text = DifficultyLabels.ToJson(meta.Label);
+            // The difficulty chosen (docs/DIFFICULTY.md): its name, in the color of the matching label; else the level's label.
+            int tier = d.Tier;
+            CubeHaul.Levels.DifficultyLabel look = tier < 0 ? meta.Label
+                : tier == 0 ? CubeHaul.Levels.DifficultyLabel.Easy
+                : tier == 1 ? CubeHaul.Levels.DifficultyLabel.Medium
+                : tier == 2 ? CubeHaul.Levels.DifficultyLabel.Hard
+                : CubeHaul.Levels.DifficultyLabel.Expert;
+            if (difficultyChip != null) difficultyChip.color = DifficultyChipColors.For(look);
+            if (difficultyLabel != null) difficultyLabel.text = tier >= 0 ? DifficultyTiers.NameOf(tier) : DifficultyLabels.ToJson(meta.Label);
         }
     }
 }
