@@ -294,10 +294,28 @@ namespace CubeHaul.Presentation.Session
             library = levels;
         }
 
+        LevelDefinition editorTest;
+
+        void Awake()
+        {
+            // A level sent from the level editor (Task 21) is taken here, before any Start, so the theme menu knows in
+            // its Start that it stays closed; it is played in Start.
+            if (Application.isPlaying && Application.isEditor && EditorTestLevel.TryTake(out editorTest)) IsTestLevel = true;
+        }
+
         void Start()
         {
+            if (playOnStart && editorTest != null)
+            {
+                Play(editorTest, showStartScreen);
+                editorTest = null;
+                return;
+            }
             if (playOnStart && Levels != null) LoadLevel(ResumeIndex, showStartScreen);
         }
+
+        /// <summary>True when the game opened on a level sent from the level editor (Task 21).</summary>
+        public bool IsTestLevel { get; private set; }
 
         /// <summary>Plays these levels instead of the library's (tests, tools).</summary>
         public void UseLevels(LevelRepository repository)
@@ -364,10 +382,13 @@ namespace CubeHaul.Presentation.Session
         public void StartPlaying() => flow.Play();
 
         /// <summary>Starts this level from the beginning, straight into play.</summary>
-        public bool Play(LevelDefinition definition)
+        public bool Play(LevelDefinition definition) => Play(definition, false);
+
+        /// <summary>Starts this level from the beginning, on the start screen if <paramref name="showStart"/>.</summary>
+        public bool Play(LevelDefinition definition, bool showStart)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
-            Begin(definition, -1, false);
+            Begin(definition, -1, showStart);
             return true;
         }
 

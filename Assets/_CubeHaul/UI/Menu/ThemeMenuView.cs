@@ -122,7 +122,9 @@ namespace CubeHaul.UI.Menu
 
         void Start()
         {
-            if (showOnStart) ShowThemes();
+            // Not over a level sent from the level editor (Task 21).
+            bool testing = driver != null && driver.IsTestLevel; // the driver took it in its Awake, before every Start
+            if (showOnStart && !testing) ShowThemes();
         }
 
         void OnDestroy()

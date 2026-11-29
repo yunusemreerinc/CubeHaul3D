@@ -1,0 +1,108 @@
+# Bölüm editörü (Görev 21)
+
+**CubeHaul ▸ Level Editor** penceresiyle, kod yazmadan yeni bir resimden oynanabilir bir bölüm dosyası yapılıyor.
+Pencerede şunlar var:
+
+- PNG içe aktarma, ızgara önizleme ve düzenleme
+- bölüm ayarları ve tepsi üretimi
+- çözüm ve zorluk kontrolü
+- JSON dışa/içe aktarma
+- kataloğa ekleme
+- Play Mode'da hemen deneme
+
+Önizleme ve düzenleme Play Mode gerektirmiyor. Pencere yalnızca gösteriyor ve tıklamaları iletiyor. Bütün kurallar
+motordan bağımsız `LevelDraft`'ta ve oyunun kullandığı algoritmalarla çalışıyor.
+
+## 1. Parçalar
+
+| Katman | Sınıf | Görev |
+|---|---|---|
+| Levels (motordan bağımsız) | `ImageScaler` | Resmi küçük bir ızgaraya indiriyor: uzun kenar seçilen küp sayısı, kısa kenar orantılı, ikisi de en az 4 (cube-hunt `pictureFromFile` gibi). Her hücre, kapladığı piksellerin alan ortalaması; renkler alfa ağırlıklı, böylece saydam pikseller kenarları karartmıyor. Unity'nin alttan yukarı satırlarını düzeltiyor |
+| Levels | `ImageQuantizer` | cube-hunt'ın `levels/image.ts quantize` fonksiyonunun birebir karşılığı: alfa < eşik (varsayılan 128) boş hücre; deterministik başlangıçlı k-means, en çok k renk; kullanılmayan kümeler atılıyor. `quantize.json` golden'ı TS çıktısıyla birebir doğruluyor |
+| Levels | `LevelDraft` | Editördeki bölüm: resimden ya da JSON'dan oluşturma, hücre boyama/silme, renk değiştirme/ekleme/birleştirme, kullanılmayan renkleri atma, ayarlar, üretim, kontroller, sorunlar, JSON. Resim ya da ayar değişince üretilmiş tepsi düşüyor; bölüm ancak yeniden üretilince oynanabilir oluyor |
+| Levels | `LevelFiles` | Yeni dosya adı: `level-NN-id.level.json`, son numaradan sonra |
+| Gameplay | `ThemeSet.Write`, `ThemeSet.WithLevel` | `themes.json`'ı bugünkü biçimiyle (okuyup yazınca bayt bayt aynı) yazıyor; bölümü bir temanın sonuna ekliyor |
+| Presentation | `EditorTestLevel` | "Test in Play Mode": bölüm `Temp/CubeHaul/test-level.json`'a yazılıyor. Oyun sürücüsü onu `Awake`'te alıyor, `Start`'ta başlangıç ekranında oynatıyor; tema menüsü kapalı kalıyor. Yalnızca editörde, bir kez |
+| Editor | `LevelEditorWindow` | **CubeHaul ▸ Level Editor** (IMGUI) |
+
+Ortak algoritmalar oyunun ve araçların kullandıklarıyla aynı:
+
+- **Üretici:** `LevelBaker` / `LevelBuilder`, cube-hunt `buildLevel`'in C# karşılığı.
+- **Çözüm kontrolü:** `GreedySolver`, `solveGreedy`.
+- **Zorluk tahmini:** `RandomPlayer.WinRate`, `randomWinRate`; etiket `DifficultyLabels.FromWinRate` ile.
+- **JSON:** `LevelDefinitionWriter` / `LevelDefinitionReader`.
+- **Doğrulayıcı:** `LevelValidator`.
+
+## 2. Pencere
+
+1. **Picture:**
+   - **Import PNG…** resmi okuyor. Üç ayar var: **Grid size** (uzun kenar, 4–64), **Max colors** (1–32), **See-through below alpha** (1–255).
+   - **Read the image again** bu ayarlarla resmi yeniden okuyor; ızgara düzenlemeleri silinir.
+   - **Import level JSON…** var olan bir bölüm dosyasını açıyor.
+2. **Grid:** Hücreler pencerede çiziliyor, boş hücreler damalı görünüyor.
+   - Sol tık ya da sürükleme seçili fırça rengiyle boyuyor.
+   - Sağ tık siliyor (boş hücre).
+3. **Palette:**
+   - Her renk için fırça seçimi, renk seçici ve onaltılık kod.
+   - **Merge into… → Here** bir rengi başka bir renge katıyor.
+   - **Add color**, **Remove unused colors**.
+4. **Level:**
+   - Kimlik ve ad.
+   - Tema: `themes.json`'daki temalar.
+   - Açık kenarlar (All / Sides / Bottom) ve slot sayısı (1–6).
+   - Üretici ayarları: **seed**, **shuffle**, **target win rate**, tepsi kolonları, aday sayısı.
+5. **Generate and check:**
+   - **Generate tray** tepsiyi ve zorluğu üretiyor. Sonuç: çözülebilir olarak doğrulandı mı, kolon ve kasa sayısı, kazanma oranı ve etiket, greedy sonucu.
+   - **solveGreedy** basit oyuncunun tahtayı bitirip bitirmediğini söylüyor.
+   - **randomWinRate** verilen sayıda rastgele oyunun kazanma oranını ve yaklaşık zorluğu veriyor.
+6. **Sorunlar:** Bölümü oynanamaz yapan her şey listeleniyor:
+   - geçersiz kimlik,
+   - küp yok,
+   - doğrulayıcı hataları,
+   - tepsi yok ya da doğrulanamadı,
+   - tema `themes.json`'da yok.
+7. **Level file:**
+   - **Export JSON…** dosyayı oyunun yazdığı kanonik biçimde yazıyor.
+   - **Add to catalog** şunları yapıyor:
+     - dosyayı `Levels/Content`'e sonraki numarayla yazıyor,
+     - bölümü seçili temanın sonuna ekliyor (`themes.json`),
+     - yayın kilidine sona ekliyor (`published-levels.json`),
+     - `LevelLibrary.asset`'i yeniden kuruyor.
+
+     Aynı kimlikte bir bölüm varsa reddediyor.
+   - **Test in Play Mode** oyun sahnesini açıp bölümü hemen oynatıyor.
+
+Varsayılanlar: ızgara 32, en çok 6 renk, alfa 128, tüm kenarlar açık, 5 slot, seed 1, shuffle 0,2, hedef kazanma
+oranı 1 (kolay). cube-hunt'ın "Your image" ayarları (40 küp, seed 1234, shuffle 0,7, alt kenar, hedef 0,6) pencerede
+elle seçilebilir.
+
+## 3. Yeni bir resimden bölüm
+
+1. **CubeHaul ▸ Level Editor** → **Import PNG…** → resmi seçin. Izgara boyutunu ve renk sayısını ayarlayıp
+   **Read the image again** ile deneyin.
+2. Gerekirse hücreleri boyayın ya da silin, benzer renkleri birleştirin.
+3. Kimlik, ad ve tema seçin; kenarları, slotları, seed'i ve hedef kazanma oranını ayarlayın.
+4. **Generate tray**. "Verified solvable" görünmeli. **solveGreedy** ve **randomWinRate** ile kontrol edin.
+5. **Test in Play Mode**: bölüm oyun sahnesinde başlangıç ekranında açılır.
+6. **Add to catalog**. Ardından yeni dosyayı (`.meta`'sıyla), `themes.json`, `published-levels.json` ve
+   `LevelLibrary.asset`'i commit edin.
+
+## 4. Araç düzeltmesi
+
+`Tools/ts-reference/scripts/export-golden.ts`, ürettiği listede olmayan dosyaları "stale" sayıp siliyordu. Bu liste
+bölüm klasörünü de kapsıyordu; yani CubeHaul'un kendi bölümlerini (`level-11` ve sonrası) silebilirdi. Artık bölüm
+klasöründe yalnızca cube-hunt'tan dışa aktarılan `level-01` … `level-10` dosyalarını yönetiyor.
+
+## 5. Testler
+
+| Test | Nerede | Ne sınar |
+|---|---|---|
+| `LevelEditorTests` (7) | EditMode + `dotnet test` | Kantizasyon TS ile birebir (25 durum: saydam pikseller, birbirine çok yakın renkler, k = 1…8, tek renk, tamamen saydam). Ölçekleyici: oranlar, en az 4, alfa ağırlıklı ortalama, alttan yukarı satırlar. **Kabul:** kodla çizilmiş bir resim → taslak → üretim (doğrulandı) → solveGreedy ve randomWinRate oyunun fonksiyonlarıyla aynı sonucu veriyor → JSON → oyunun deposu okuyor → oyun kuruluyor ve kazanılabiliyor; JSON geri okunuyor, aynı ayarlar aynı tepsiyi veriyor. Düzenlemeler eski tepsiyi düşürüyor, palet tutarlı kalıyor. Sorunlar anlatılıyor. `themes.json` okuyup yazınca aynı; yeni bölüm temaya ekleniyor. Dosya numarası sonuncudan sonra |
+| `EditorTestLevelTests` (2) | **PlayMode** | Editörden gönderilen bölüm sahnede başlangıç ekranında oynanıyor, tema menüsü kapalı, dosya bir kez alınıyor. Oynanamaz bölüm uyarıyla reddediliyor, oyun her zamanki gibi açılıyor |
+
+## 6. Elle doğrulama
+
+1. **CubeHaul ▸ Level Editor** → **Import PNG…** ile herhangi bir PNG (saydam arka planlı bir simge iyi bir deneme).
+2. **Generate tray** → **Test in Play Mode**: bölüm oynanmalı.
+3. **Add to catalog** → **CubeHaul ▸ Validate Level Files**: Console'da hata olmamalı. Play'de bölüm, seçilen temanın
+   son bölümü olarak görünmeli.

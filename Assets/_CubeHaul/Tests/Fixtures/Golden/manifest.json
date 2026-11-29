@@ -198,6 +198,11 @@
       "sha256": "674d7689046d44df52e0497dbe34cdee62fe0ae525d51878b5a94858d83efed2"
     },
     {
+      "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/quantize.json",
+      "bytes": 55129,
+      "sha256": "aeac7f7ebdd33f2d8766c86eb269c7fcfa5e1b16704011c0c1cc37ee0a51b972"
+    },
+    {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/rng.json",
       "bytes": 18686,
       "sha256": "7ac6b74e8d4f08803addbbebb76d80c369d52acc2d4e3e568b682d013714bbd2"

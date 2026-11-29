@@ -1,5 +1,8 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Levels.Json;
 
@@ -80,6 +83,70 @@ namespace CubeHaul.Gameplay.Themes
             var set = new ThemeSet();
             foreach (ThemeDefinition d in definitions) set.themes.Add(d);
             return set;
+        }
+
+        /// <summary>
+        /// The same themes with <paramref name="levelId"/> played last in theme <paramref name="themeId"/> (taken out of any
+        /// other theme first). The level editor's "add to catalog" (Task 21). Unchanged if the theme does not exist.
+        /// </summary>
+        public ThemeSet WithLevel(string themeId, string levelId)
+        {
+            var copy = new ThemeSet();
+            copy.problems.AddRange(problems);
+            foreach (ThemeDefinition t in themes)
+            {
+                var ids = t.LevelIds.Where(id => id != levelId).ToList();
+                if (t.ThemeId == themeId) ids.Add(levelId);
+                copy.themes.Add(new ThemeDefinition { ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = ids, Visual = t.Visual });
+            }
+            return Find(themeId) != null ? copy : this;
+        }
+
+        /// <summary>The themes file's text, in the layout of Levels/themes.json (Read then Write gives the file back).</summary>
+        public static string Write(ThemeSet set)
+        {
+            if (set == null) throw new ArgumentNullException(nameof(set));
+            var sb = new StringBuilder();
+            sb.Append("{\n  \"format\": ");
+            JsonWriter.WriteString(sb, Format);
+            sb.Append(",\n  \"schemaVersion\": ").Append(CurrentSchemaVersion.ToString(CultureInfo.InvariantCulture));
+            sb.Append(",\n  \"themes\": [");
+            for (int i = 0; i < set.themes.Count; i++)
+            {
+                ThemeDefinition t = set.themes[i];
+                sb.Append(i == 0 ? "\n" : ",\n").Append("    {\n      \"themeId\": ");
+                JsonWriter.WriteString(sb, t.ThemeId);
+                sb.Append(",\n      \"name\": ");
+                JsonWriter.WriteString(sb, t.Name);
+                sb.Append(",\n      \"unlockAfter\": ").Append(t.UnlockAfter.ToString(CultureInfo.InvariantCulture));
+                sb.Append(",\n      \"levels\": [");
+                for (int k = 0; k < t.LevelIds.Count; k++)
+                {
+                    if (k > 0) sb.Append(", ");
+                    JsonWriter.WriteString(sb, t.LevelIds[k]);
+                }
+                sb.Append("],\n      \"visual\": { ");
+                ThemeVisual v = t.Visual ?? new ThemeVisual();
+                if (!string.IsNullOrEmpty(v.Cover))
+                {
+                    sb.Append("\"cover\": ");
+                    JsonWriter.WriteString(sb, v.Cover);
+                    sb.Append(", ");
+                }
+                sb.Append("\"cardColor\": ");
+                JsonWriter.WriteString(sb, v.CardColor.ToString());
+                sb.Append(", \"cardShade\": ");
+                JsonWriter.WriteString(sb, v.CardShade.ToString());
+                sb.Append(", \"boardColor\": ");
+                JsonWriter.WriteString(sb, v.BoardColor.ToString());
+                sb.Append(", \"tableTint\": ");
+                JsonWriter.WriteString(sb, v.TableTint.ToString());
+                sb.Append(", \"truckVariant\": ");
+                JsonWriter.WriteString(sb, v.TruckVariant ?? ThemeVisual.StandardTruck);
+                sb.Append(" }\n    }");
+            }
+            sb.Append("\n  ]\n}\n");
+            return sb.ToString();
         }
 
         public static ThemeSet Read(string text)
