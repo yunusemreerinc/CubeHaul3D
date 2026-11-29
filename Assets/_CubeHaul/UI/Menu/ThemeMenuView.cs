@@ -60,10 +60,10 @@ namespace CubeHaul.UI.Menu
         [SerializeField, Tooltip("The bottom bar's Themes button: opens the theme cards.")]
         Button openButton;
 
-        // A warm tan, a little deeper towards the bottom, so the bright cards stand out; dark brown lettering on it.
-        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#cbb08a"));
-        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#a88c64"));
-        static readonly Color Ink = new Color32(0x58, 0x35, 0x18, 0xff);
+        // A slate blue, deeper towards the bottom, so the bright cards stand out; white lettering on it.
+        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#5a7799"));
+        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#34506e"));
+        static readonly Color Ink = new Color32(0xff, 0xff, 0xff, 0xff);
         static readonly PaletteColor LockedTile = PaletteColor.Parse("#b9b2a8");
         static readonly PaletteColor Done = PaletteColor.Parse("#3bb273");
 
