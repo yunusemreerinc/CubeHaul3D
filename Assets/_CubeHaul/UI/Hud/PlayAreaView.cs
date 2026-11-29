@@ -241,10 +241,9 @@ namespace CubeHaul.UI.Hud
         public void Render(HudLayout map)
         {
             if (model == null) return;
-            area.anchorMin = area.anchorMax = Vector2.zero;
-            area.pivot = Vector2.zero;
-            area.anchoredPosition = Vector2.zero;
-            area.sizeDelta = Vector2.zero;
+            UiSet.Anchor(area, Vector2.zero);
+            UiSet.Pivot(area, Vector2.zero);
+            UiSet.Box(area, Vector2.zero, Vector2.zero);
 
             // Shelf, lanes and stacks.
             RectD sh = model.Shelf;
@@ -406,22 +405,22 @@ namespace CubeHaul.UI.Hud
             // The blur's reach, canvas units, back in design units across and down (the pitch squeezes "down").
             double m = UiShapes.SoftMargin(r), mx = m / map.CanvasAcross(1), my = m / map.CanvasDown(1);
             SetRect(image.rectTransform, map, new RectD(box.X - mx, box.Y + drop - my, box.Width + 2 * mx, box.Height + 2 * my));
-            image.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(r);
+            UiSet.Multiplier(image, UiShapes.RadiusMultiplier(r));
         }
 
         void SetRect(Image image, HudLayout map, RectD design, double radius)
         {
             SetRect(image.rectTransform, map, design);
-            image.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(Across(map, radius));
+            UiSet.Multiplier(image, UiShapes.RadiusMultiplier(Across(map, radius)));
         }
 
         void SetRect(RectTransform rt, HudLayout map, RectD design)
         {
             RectD screen = map.Rect(design);
-            rt.anchorMin = rt.anchorMax = Vector2.zero;
-            rt.pivot = Vector2.zero;
-            rt.anchoredPosition = new Vector2((float)(screen.XMin / map.CanvasScale), (float)(screen.YMin / map.CanvasScale));
-            rt.sizeDelta = new Vector2((float)(screen.Width / map.CanvasScale), (float)(screen.Height / map.CanvasScale));
+            UiSet.Anchor(rt, Vector2.zero);
+            UiSet.Pivot(rt, Vector2.zero);
+            UiSet.Box(rt, new Vector2((float)(screen.XMin / map.CanvasScale), (float)(screen.YMin / map.CanvasScale)),
+                new Vector2((float)(screen.Width / map.CanvasScale), (float)(screen.Height / map.CanvasScale)));
         }
 
         static void DestroyNow(UnityEngine.Object o)

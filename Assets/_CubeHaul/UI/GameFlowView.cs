@@ -97,15 +97,12 @@ namespace CubeHaul.UI
             var retry = (RectTransform)retryButton.transform;
             if (canSlot)
             {
-                slot.sizeDelta = new Vector2(130, slot.sizeDelta.y);
-                retry.sizeDelta = new Vector2(130, retry.sizeDelta.y);
-                slot.anchoredPosition = new Vector2(-73, slot.anchoredPosition.y);
-                retry.anchoredPosition = new Vector2(73, retry.anchoredPosition.y);
+                Hud.UiSet.Box(slot, new Vector2(-73, slot.anchoredPosition.y), new Vector2(130, slot.sizeDelta.y));
+                Hud.UiSet.Box(retry, new Vector2(73, retry.anchoredPosition.y), new Vector2(130, retry.sizeDelta.y));
             }
             else
             {
-                retry.sizeDelta = new Vector2(200, retry.sizeDelta.y);
-                retry.anchoredPosition = new Vector2(0, retry.anchoredPosition.y);
+                Hud.UiSet.Box(retry, new Vector2(0, retry.anchoredPosition.y), new Vector2(200, retry.sizeDelta.y));
             }
         }
 

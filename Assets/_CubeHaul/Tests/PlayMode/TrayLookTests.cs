@@ -186,6 +186,39 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator AStillTrayRebuildsNothing()
+        {
+            // The tray and the slots are laid out every frame; while nothing moves, no mesh may be rebuilt (each rebuild
+            // runs the gradients and the label outlines again and re-batches the canvas).
+            yield return Compose();
+            for (int k = 0; k < 30; k++) yield return null; // let everything settle
+            Graphic[] graphics = scene.PlayArea.Area.GetComponentsInChildren<Graphic>(true);
+            Assert.That(graphics.Length, Is.GreaterThan(100));
+            var rebuilt = new HashSet<string>();
+            var callbacks = new List<UnityEngine.Events.UnityAction>();
+            foreach (Graphic g in graphics)
+            {
+                Graphic graphic = g;
+                UnityEngine.Events.UnityAction a = () => rebuilt.Add(graphic.name);
+                callbacks.Add(a);
+                graphic.RegisterDirtyVerticesCallback(a);
+            }
+            for (int k = 0; k < 10; k++) yield return null;
+            for (int k = 0; k < graphics.Length; k++)
+                if (graphics[k] != null) graphics[k].UnregisterDirtyVerticesCallback(callbacks[k]);
+            Assert.That(rebuilt, Is.Empty, "rebuilt while still: " + string.Join(", ", rebuilt.Take(20)));
+
+            // A tap moves things: then they are rebuilt.
+            scene.Session.Tap(0);
+            int dirty = 0;
+            UnityEngine.Events.UnityAction count = () => dirty++;
+            foreach (Graphic g in graphics) g.RegisterDirtyVerticesCallback(count);
+            for (int k = 0; k < 5; k++) yield return null;
+            foreach (Graphic g in graphics) if (g != null) g.UnregisterDirtyVerticesCallback(count);
+            Assert.That(dirty, Is.GreaterThan(0), "a tap's animation redraws");
+        }
+
+        [UnityTest]
         public IEnumerator TheBaysDashesShowOnScreen()
         {
             // Rendered for real, at 1080 x 1920, the canvas drawn by the camera into a texture.
