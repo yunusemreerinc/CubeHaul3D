@@ -212,6 +212,16 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(w.SymbolShown, Is.True, "the tray's crates carry their color's symbol");
                 Assert.That(w.Symbol.ColorIndex, Is.EqualTo(state.Front(col).Color));
                 Assert.That(w.Symbol.TriangleCount, Is.GreaterThan(0));
+                // In the face's top left corner, clear of its rounded edge, and the count moved right of it.
+                RectTransform sym = w.SymbolRect;
+                Vector2 box = w.Root.sizeDelta;
+                float size = sym.sizeDelta.x;
+                Assert.That(size, Is.GreaterThanOrEqualTo(box.y * 0.3f), "big enough to read");
+                Assert.That(sym.anchoredPosition.x, Is.GreaterThanOrEqualTo(size * 0.3f), "in from the left edge");
+                Assert.That(box.y - (sym.anchoredPosition.y + size), Is.GreaterThanOrEqualTo(size * 0.3f), "in from the top edge");
+                Assert.That(w.LabelShift, Is.GreaterThan(0));
+                float labelLeft = box.x / 2 + w.LabelShift - w.Label.preferredWidth / 2;
+                Assert.That(sym.anchoredPosition.x + size, Is.LessThanOrEqualTo(labelLeft + 1), $"column {col}: the symbol clear of the count");
             }
             // A crate in a slot too.
             driver.Tap(0);
@@ -228,6 +238,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.Grid.SymbolCount, Is.Zero);
             Assert.That(scene.Grid.SymbolDraws, Is.Zero);
             Assert.That(scene.PlayArea.TrayWidget(1, 0).SymbolShown, Is.False);
+            Assert.That(scene.PlayArea.TrayWidget(1, 0).LabelShift, Is.Zero, "the count back in the middle");
         }
 
         [UnityTest]

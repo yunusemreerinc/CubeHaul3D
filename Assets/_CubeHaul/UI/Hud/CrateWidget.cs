@@ -30,6 +30,9 @@ namespace CubeHaul.UI.Hud
         UiSymbol symbol;
         RectTransform symbolRect;
         float placedWidth, placedFaceH, placedDepth;
+        // The count moves a little right while a symbol sits in the corner (Task 23).
+        float labelShift, labelFromBottom;
+        Vector2 labelBox;
         int shownCount = int.MinValue;
         string shownText;
 
@@ -158,6 +161,7 @@ namespace CubeHaul.UI.Hud
             if (!shown)
             {
                 if (symbol != null && symbol.gameObject.activeSelf) symbol.gameObject.SetActive(false);
+                ShiftLabel(0);
                 return;
             }
             if (symbol == null)
@@ -168,11 +172,25 @@ namespace CubeHaul.UI.Hud
             }
             if (!symbol.gameObject.activeSelf) symbol.gameObject.SetActive(true);
             symbol.ColorIndex = colorIndex;
-            float size = Mathf.Max(4, Mathf.Min(placedFaceH * 0.34f, placedWidth * 0.24f));
-            Set(symbolRect, 3, placedDepth + placedFaceH - size - 4, size, size);
+            // Clear of the rounded corner: inset by a third of its size from the face's left and top edges.
+            float size = Mathf.Max(4, Mathf.Min(placedFaceH * 0.42f, placedWidth * 0.3f));
+            float inset = Mathf.Max(3, size * 0.36f);
+            Set(symbolRect, inset, placedDepth + placedFaceH - size - inset, size, size);
+            ShiftLabel(size * 0.5f);
             Color ink = ToColor(Gameplay.Visual.ColorSymbols.InkFor(color), 0.9f * alpha);
             if (symbol.color != ink) symbol.color = ink;
         }
+
+        void ShiftLabel(float shift)
+        {
+            if (labelShift == shift) return;
+            labelShift = shift;
+            UiSet.Box(labelRect, new Vector2(labelShift, labelFromBottom), labelBox);
+        }
+
+        /// <summary>How far the count sits right of the middle (a symbol in the corner).</summary>
+        public float LabelShift => labelShift;
+        public RectTransform SymbolRect => symbolRect;
 
         public void Flash(float amount) => flash.color = new Color(1, 1, 1, 0.22f * Mathf.Clamp01(amount));
 
@@ -210,7 +228,9 @@ namespace CubeHaul.UI.Hud
             labelEffect.Style(color, size, flat);
             UiSet.Anchor(labelRect, new Vector2(0.5f, 0));
             UiSet.Pivot(labelRect, new Vector2(0.5f, 0.5f));
-            UiSet.Box(labelRect, new Vector2(0, fromBottom), new Vector2(Root.sizeDelta.x * 1.5f + size, size * 1.4f));
+            labelFromBottom = fromBottom;
+            labelBox = new Vector2(Root.sizeDelta.x * 1.5f + size, size * 1.4f);
+            UiSet.Box(labelRect, new Vector2(labelShift, labelFromBottom), labelBox);
             UiSet.Scale(labelRect, new Vector3(pop, pop, 1));
         }
 

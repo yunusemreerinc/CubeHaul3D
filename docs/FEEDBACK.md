@@ -95,7 +95,8 @@ Paletin k. rengi k. şekli alıyor. On üçüncü renkten sonra şekil, altında
   büyük.
 - **Çizim:** Şekiller düz üçgenler (`ColorSymbols`).
   - Tahtada her küpün üstünde, renk başına tek örneklenmiş çizimle (`GridPresenter.ShowSymbols`).
-  - Tepsideki, slottaki ve uçan kasalarda sol üst köşede bir UI grafiği olarak (`UiSymbol`).
+  - Tepsideki, slottaki ve uçan kasalarda sol üst köşede bir UI grafiği olarak (`UiSymbol`). Sembol yüzün yüksekliğinin
+    %42'si kadar ve köşenin yuvarlağından içeride duruyor; sayı da sembolün yanına, biraz sağa kayıyor.
 - Doku ya da yeni shader gerekmiyor.
 
 ## 5. Azaltılmış hareket ve efektler
