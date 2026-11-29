@@ -37,8 +37,10 @@ for (const [path, content] of Object.entries(files)) {
   writeFileSync(abs, content);
   written++;
 }
-// Files the exporter no longer produces would silently go stale.
-for (const path of [...listFiles(GOLDEN_DIR), ...listFiles(LEVELS_DIR)]) {
+// Files the exporter no longer produces would silently go stale. In the levels folder only cube-hunt's ten exported
+// files (level-01 … level-10) are the exporter's; CubeHaul's own levels (level-11 on, Task 20) are left alone.
+const exported = (path: string) => !path.startsWith(LEVELS_DIR + "/") || /\/level-(0[1-9]|10)-[^/]*$/.test(path);
+for (const path of [...listFiles(GOLDEN_DIR), ...listFiles(LEVELS_DIR)].filter(exported)) {
   if (path in files) continue;
   if (check) problems.push(`stale (not generated any more): ${path}`);
   else {

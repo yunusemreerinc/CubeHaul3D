@@ -38,6 +38,7 @@ bağlı hiçbir girdi kullanılmaz.
 | `…/Golden/peel-layers.json` | Her bölümün kendi kenar türüyle `peelLayers` sonucu | G-03 |
 | `…/Golden/generate.json` | Her bölüm için `generateLevel`, tohum {1, 77} × karıştırma {0, 1.5}: kasa sayısı, kolon uzunlukları, öndeki kasalar, kolon özeti | G-05 |
 | `…/Golden/build.json` | `buildLevel`'in tam izi: denenen her aday (tohum, kolon özeti, açgözlü çözücü sonucu, 24 rastgele oyunun tek tek sonucu, kazanma oranı), seçilen aday | G-06, G-07 |
+| `…/Golden/quantize.json` | cube-hunt `levels/image.ts quantize` (Görev 21): 5 sentetik RGBA resim × k = 1, 2, 4, 6, 8; palet ve hücreler. C# `ImageQuantizer` birebir aynı sonucu veriyor (`LevelEditorTests`) | — |
 | `…/Golden/generator-cases.json` | Yerleşik bölümlerin ulaşmadığı üretim durumları (Görev 09): elle verilen seçenekler, büyük seed'ler, `buildLevel`'in yedek ve doğrulanamadı yolları; her durum için tam `generateLevel` tepsisi, `buildLevel`'in denediği her tepsi ve döndürdüğü tepsi | G-05, G-06, G-07 |
 | `…/Golden/scenarios/*.json` | 10 senaryo: her işlemden sonra oyunun tam durumu | G-08 |
 | `…/Golden/roads.json` | Kamyon rotaları (Görev 13): 56 tahta durumunda 1235 hedef için üç şeridin maliyeti, seçilen şerit ve rota; cube-hunt `RoadMap` + `main.ts` geometrisi ([ROADS.md](ROADS.md)) | B-34 |

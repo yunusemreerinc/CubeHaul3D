@@ -7,6 +7,7 @@
 import { Game } from "../../vendor/cube-hunt/src/core/game";
 import type { Level, Picture } from "../../vendor/cube-hunt/src/core/types";
 import { builtInLevels } from "../../vendor/cube-hunt/src/levels/art";
+import { quantize } from "../../vendor/cube-hunt/src/levels/image";
 import { buildLevel, generateLevel, peelLayers, type BuildOptions } from "../../vendor/cube-hunt/src/levels/generator";
 import { mulberry32 } from "../../vendor/cube-hunt/src/levels/rng";
 import { randomWinRate, solveGreedy } from "../../vendor/cube-hunt/src/levels/solver";
@@ -602,6 +603,52 @@ export function runScenario(s: Scenario, levels: Record<string, string>) {
 // ---------------------------------------------------------------- all files
 
 /** Every golden file: repo-relative path -> exact content. */
+/**
+ * Task 21: cube-hunt's image quantizer (levels/image.ts quantize) on small synthetic RGBA images: transparent pixels,
+ * near-duplicate colors, few and many clusters. The Unity level editor imports pictures with its C# port.
+ */
+function quantizeFixture() {
+  const rng = mulberry32(2101);
+  const image = (w: number, h: number, paint: (x: number, y: number) => [number, number, number, number]) => {
+    const rgba = new Uint8ClampedArray(w * h * 4);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) rgba.set(paint(x, y), (y * w + x) * 4);
+    return rgba;
+  };
+  const noise = (v: number, n: number) => Math.max(0, Math.min(255, Math.round(v + (rng() - 0.5) * n)));
+  const sources: { name: string; width: number; height: number; rgba: Uint8ClampedArray }[] = [
+    // A red disc with a dark outline on a sky gradient, a transparent corner.
+    { name: "disc", width: 14, height: 12, rgba: image(14, 12, (x, y) => {
+      const d = Math.hypot(x - 6.5, y - 6);
+      if (x > 11 && y < 3) return [0, 0, 0, 0];
+      if (d < 3.6) return [noise(230, 24), noise(60, 24), noise(70, 24), 255];
+      if (d < 4.6) return [noise(40, 10), noise(30, 10), noise(50, 10), 255];
+      return [noise(120 + x * 6, 16), noise(190, 16), noise(240 - y * 4, 16), x === 0 && y > 8 ? 90 : 255];
+    }) },
+    // Stripes of six colors with noise, one stripe almost the same as another.
+    { name: "stripes", width: 18, height: 9, rgba: image(18, 9, (x) => {
+      const pal: [number, number, number][] = [[250, 210, 40], [40, 160, 80], [30, 90, 200], [252, 212, 44], [200, 40, 160], [20, 20, 30]];
+      const c = pal[Math.floor(x / 3)];
+      return [noise(c[0], 8), noise(c[1], 8), noise(c[2], 8), 255];
+    }) },
+    // Random pixels, half of them see-through.
+    { name: "speckle", width: 10, height: 10, rgba: image(10, 10, () => [Math.floor(rng() * 256), Math.floor(rng() * 256), Math.floor(rng() * 256), rng() < 0.5 ? 255 : Math.floor(rng() * 128)]) },
+    // One flat color; and nothing opaque at all.
+    { name: "flat", width: 5, height: 4, rgba: image(5, 4, () => [12, 200, 99, 255]) },
+    { name: "clear", width: 4, height: 4, rgba: image(4, 4, () => [255, 255, 255, 0]) },
+  ];
+  const cases = [];
+  for (const s of sources)
+    for (const k of [1, 2, 4, 6, 8]) {
+      const p = quantize(s.rgba, s.width, s.height, k);
+      cases.push({ name: `${s.name} k=${k}`, width: s.width, height: s.height, k, rgba: Array.from(s.rgba), palette: p.palette, cells: Array.from(p.cells) });
+    }
+  return {
+    ...header("quantize", "levels/image.ts quantize: RGBA pixels to at most k colors (k-means, deterministic start), alpha < 128 empty."),
+    cases,
+  };
+}
+
 export function buildGoldenFiles(): Record<string, string> {
   const files: Record<string, string> = {};
   builtInLevels().forEach((_, i) => {
@@ -614,6 +661,7 @@ export function buildGoldenFiles(): Record<string, string> {
   files[`${GOLDEN_DIR}/generate.json`] = toFile(generateFixture());
   files[`${GOLDEN_DIR}/build.json`] = toFile(buildFixture());
   files[`${GOLDEN_DIR}/generator-cases.json`] = toFile(genCasesFixture(files));
+  files[`${GOLDEN_DIR}/quantize.json`] = toFile(quantizeFixture());
   for (const s of SCENARIOS) files[`${GOLDEN_DIR}/scenarios/${s.name}.json`] = toFile(runScenario(s, files));
   Object.assign(files, parityFiles(files));
   Object.assign(files, roadsFile(files));

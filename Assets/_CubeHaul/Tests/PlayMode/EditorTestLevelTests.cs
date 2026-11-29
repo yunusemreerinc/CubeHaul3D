@@ -1,0 +1,82 @@
+using System.Collections;
+using System.IO;
+using System.Text.RegularExpressions;
+using CubeHaul.Gameplay.Flow;
+using CubeHaul.Levels;
+using CubeHaul.Levels.Editing;
+using CubeHaul.Presentation.Session;
+using CubeHaul.UI;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace CubeHaul.Tests.PlayMode
+{
+    /// <summary>
+    /// Task 21 (docs/LEVEL_EDITOR.md): the level editor's "Test in Play Mode". A level sent to Play Mode is what the game
+    /// scene plays on start, on the start screen, with the theme menu closed; it is taken once; an unplayable one is
+    /// refused with a warning and the game starts as usual.
+    /// </summary>
+    public class EditorTestLevelTests
+    {
+        GameSceneComposer.Composition scene;
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (scene != null) Object.DestroyImmediate(scene.Root);
+            scene = null;
+            if (File.Exists(EditorTestLevel.FilePath)) File.Delete(EditorTestLevel.FilePath);
+        }
+
+        GameSessionDriver Launch()
+        {
+            scene = GameSceneComposer.Compose();
+            GameSessionDriver driver = scene.Session;
+            driver.UseLevels(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors());
+            driver.UseThemes(Gameplay.Themes.ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json")));
+            scene.Menu.ShowOnStart = true; // as in the game scene
+            return driver;
+        }
+
+        [UnityTest]
+        public IEnumerator ALevelFromTheEditorIsPlayedOnStart()
+        {
+            // A level made in the editor: a picture's level, generated, never added to the catalog.
+            LevelDraft draft = LevelDraft.FromDefinition(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").Get("letter-a"));
+            draft.LevelId = "editor-test";
+            draft.Name = "Editor Test";
+            draft.SetCell(0, 0, 1);
+            draft.Generate();
+            Assert.That(draft.Problems(), Is.Empty, string.Join("\n", draft.Problems()));
+            EditorTestLevel.Put(draft.ToJson());
+            Assert.That(EditorTestLevel.IsPending, Is.True);
+
+            GameSessionDriver driver = Launch();
+            yield return null;
+            yield return null;
+            Assert.That(driver.IsTestLevel, Is.True);
+            Assert.That(driver.Level.LevelId, Is.EqualTo("editor-test"));
+            Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start), "on the start screen");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("Editor Test"));
+            Assert.That(scene.Menu.IsOpen, Is.False, "the theme menu stays closed");
+            Assert.That(EditorTestLevel.IsPending, Is.False, "taken once");
+            Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(draft.CubeCount));
+        }
+
+        [UnityTest]
+        public IEnumerator AnUnplayableLevelIsRefusedAndTheGameStartsAsUsual()
+        {
+            LevelDraft draft = LevelDraft.FromDefinition(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").Get("letter-a"));
+            draft.SetCell(0, 0, 1); // the tray is gone: not generated again
+            EditorTestLevel.Put(draft.ToJson());
+            LogAssert.Expect(LogType.Warning, new Regex("could not be played"));
+            GameSessionDriver driver = Launch();
+            yield return null;
+            yield return null;
+            Assert.That(driver.IsTestLevel, Is.False);
+            Assert.That(EditorTestLevel.IsPending, Is.False);
+            Assert.That(scene.Menu.IsOpen, Is.True, "the game starts as usual, on the theme cards");
+        }
+    }
+}
