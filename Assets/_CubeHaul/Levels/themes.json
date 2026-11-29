@@ -27,7 +27,7 @@
       "themeId": "letters",
       "name": "Letters",
       "unlockAfter": 2,
-      "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h"],
+      "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h", "letter-i", "letter-j", "letter-k", "letter-l", "letter-m", "letter-n", "letter-o", "letter-p", "letter-q", "letter-r", "letter-s", "letter-t", "letter-u", "letter-v", "letter-w", "letter-x", "letter-y", "letter-z"],
       "visual": { "cover": "letter-a", "cardColor": "#3a86ff", "cardShade": "#1f4fa8", "boardColor": "#e8f0fb", "tableTint": "#e9eefa", "truckVariant": "standard" }
     },
     {

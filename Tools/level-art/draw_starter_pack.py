@@ -2,8 +2,8 @@
 
 Every picture is made here from simple shapes (ellipses, polygons, lines) and a 5 x 7 block font: no outside image,
 font file or artwork is used, so the pack carries no third-party rights (docs/LEVEL_PACK.md). This script drew the
-first version of LevelSources/starter-pack/<theme>/<id>.png (the digit levels moved to
-LevelSources/numbers and Tools/level-art/draw_numbers.py); the PNG files are the source from then on (edit them in
+first version of LevelSources/starter-pack/<theme>/<id>.png (the digit and letter levels moved to
+LevelSources/numbers and LevelSources/letters, drawn by Tools/level-art/draw_numbers.py and draw_letters.py); the PNG files are the source from then on (edit them in
 any pixel editor, or change a picture here and draw it again).
 
     python3 Tools/level-art/draw_starter_pack.py LevelSources/starter-pack [contact-sheet.png]
@@ -269,69 +269,10 @@ def racecar():
     return p
 pics['race-car'] = racecar()
 
-# ---------------- Letters ----------------
-FONT = {
- 'D': ["####.", "#...#", "#...#", "#...#", "#...#", "#...#", "####."],
- 'E': ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
- 'F': ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
- 'G': [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
- 'H': ["#...#", "#...#", "#...#", "#####", "#...#", "#...#", "#...#"],
-}
-
-def glyph_mask(ch, s):
-    rows = FONT[ch]
-    return [[rows[y // s][x // s] == '#' for x in range(5 * s)] for y in range(7 * s)]
-
-def lettering(ch, s, pad, colors, style, bg=None, bg2=None):
-    """A block glyph scaled by s, padded; style picks how the colors are laid on it."""
-    m = glyph_mask(ch, s)
-    gw, gh = 5 * s, 7 * s
-    w, h = gw + 2 * pad, gh + 2 * pad
-    p = Pic(w, h)
-    def inside(x, y):
-        gx, gy = x - pad, y - pad
-        return 0 <= gx < gw and 0 <= gy < gh and m[gy][gx]
-    if bg:
-        for y in range(h):
-            for x in range(w):
-                c = bg if bg2 is None or ((x // 3 + y // 3) % 2 == 0) else bg2
-                p.px(x, y, c)
-    # outline ring
-    if 'outline' in style:
-        for y in range(h):
-            for x in range(w):
-                if not inside(x, y) and any(inside(x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
-                    p.px(x, y, style['outline'])
-    if 'shadow' in style:
-        for y in range(h):
-            for x in range(w):
-                if not inside(x, y) and inside(x - 1, y - 1) and (style.get('outline') is None or True):
-                    p.px(x, y, style['shadow'])
-    for y in range(h):
-        for x in range(w):
-            if not inside(x, y): continue
-            kind = style['fill']
-            if kind == 'solid': c = colors[0]
-            elif kind == 'bands': c = colors[((y - pad) * len(colors)) // gh]
-            elif kind == 'stripes': c = colors[((x + y) // 2) % len(colors)]
-            elif kind == 'checker': c = colors[((x - pad) // s + (y - pad) // s) % len(colors)]
-            elif kind == 'dots': c = colors[1] if ((x - pad) % s == s // 2 and (y - pad) % s == s // 2) else colors[0]
-            p.px(x, y, c)
-    return p
-
-BLUE, NAVY, SKY, PINK, LIME, ORG, PUR, RED, TEAL, CREAM = '#3a86ff', '#1f3c88', '#bfe0ff', '#ff6fa8', '#8bd346', '#ff9a2e', '#9b5de5', '#e8424f', '#1fb5a8', '#fff3d6'
-
-pics['letter-d'] = lettering('D', 3, 2, [BLUE], {'fill': 'solid', 'outline': NAVY}, bg=CREAM)
-pics['letter-e'] = lettering('E', 3, 2, [RED, ORG], {'fill': 'stripes', 'outline': NAVY}, bg=CREAM)
-pics['letter-f'] = lettering('F', 3, 2, [LIME, TEAL], {'fill': 'dots', 'outline': NAVY}, bg=CREAM)
-pics['letter-g'] = lettering('G', 4, 2, [PINK, PUR, BLUE], {'fill': 'bands', 'outline': NAVY}, bg=SKY)
-pics['letter-h'] = lettering('H', 5, 2, [ORG, RED, PUR], {'fill': 'checker', 'outline': NAVY, 'shadow': '#5a6270'}, bg=CREAM, bg2='#ffe2a8')
-
 THEMES = {
     'animals': ['chick', 'frog', 'turtle', 'penguin', 'fox'],
     'nature': ['leaf', 'tulip', 'pine-tree', 'rainbow', 'sunflower'],
     'cars': ['scooter', 'taxi', 'tractor', 'fire-truck', 'race-car'],
-    'letters': ['letter-d', 'letter-e', 'letter-f', 'letter-g', 'letter-h'],
 }
 
 for theme, ids in THEMES.items():
