@@ -7,7 +7,9 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using CubeHaul.Gameplay.Themes;
+using CubeHaul.Domain;
 using CubeHaul.Levels;
+using CubeHaul.Levels.Generation;
 using CubeHaul.Levels.Editing;
 using CubeHaul.Levels.Images;
 
@@ -45,6 +47,8 @@ namespace CubeHaul.LevelPack
                         string[] rest = args.Skip(1).Where(a => a != "--replace").ToArray();
                         return Build(rest.Length > 0 ? rest[0] : DefaultPack(), replace);
                     }
+                    case "tiers":
+                        return Tiers(args.Contains("--check"));
                     case "tune":
                         if (args.Length < 2) break;
                         return Tune(args[1], args.Length > 2 ? int.Parse(args[2]) : 1, args.Length > 3 ? int.Parse(args[3]) : 30, args.Length > 4 ? args[4] : DefaultPack());
@@ -55,7 +59,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -190,10 +194,7 @@ namespace CubeHaul.LevelPack
             Console.WriteLine($"published-levels.json: {added.Count} added");
 
             // 4. LevelLibrary.asset lists every level file, in file order (as CubeHaul > Setup builds it).
-            string library = File.ReadAllText(LibraryPath);
-            string list = string.Concat(files.OrderBy(f => f, StringComparer.Ordinal).Select(f => $"  - {{fileID: 4900000, guid: {Guid(Path.Combine(Content, f + ".meta"))}, type: 3}}\n"));
-            library = Regex.Replace(library, @"  levels:\n(  - \{fileID: 4900000, guid: [0-9a-f]{32}, type: 3\}\n)*", "  levels:\n" + list);
-            File.WriteAllText(LibraryPath, library);
+            WriteLibrary();
 
             // 5. Previews.
             Directory.CreateDirectory(PreviewDir);
@@ -204,6 +205,179 @@ namespace CubeHaul.LevelPack
             }
             Console.WriteLine($"previews: {pack.Levels.Count} in docs/level-pack");
             return 0;
+        }
+
+        static string TiersDir => Path.Combine(Content, "Tiers");
+        static string DifficultiesPath => Path.Combine(root, "Assets/_CubeHaul/Levels/difficulties.json");
+        static string TiersLockPath => Path.Combine(root, "Assets/_CubeHaul/Levels/published-tiers.json");
+
+        /// <summary>The win rate each difficulty aims at, and the band its label wants (Easy ≥ 0.9, … Extreme &lt; 0.45).</summary>
+        static readonly double[] TierTarget = { 1.0, 0.75, 0.55, 0.35 };
+        static readonly double[] TierLow = { 0.9, 0.65, 0.45, 0.0 };
+        static readonly double[] TierHigh = { 1.0, 0.9, 0.65, 0.45 };
+
+        /// <summary>Settings tried for each difficulty, gentlest first: (open edges, shuffle, slots).</summary>
+        static readonly (OpenEdges edges, double shuffle, int slots)[][] TierPresets =
+        {
+            new[] { (OpenEdges.All, 0.2, 5), (OpenEdges.All, 0.0, 5), (OpenEdges.Sides, 0.2, 5), (OpenEdges.All, 0.2, 6) },
+            // The last ones, with fewer slots, only for small pictures that every careless player wins otherwise.
+            new[] { (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Bottom, 0.6, 5), (OpenEdges.All, 0.2, 6),
+                (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 1.5, 3), (OpenEdges.Bottom, 2.5, 3), (OpenEdges.Bottom, 2.5, 2),
+                (OpenEdges.Bottom, 3.0, 1), (OpenEdges.Bottom, 5.0, 1) },
+            new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.Bottom, 1.5, 5), (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.0, 3),
+                (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 8.0, 1) },
+            new[] { (OpenEdges.Bottom, 2.0, 5), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.5, 4), (OpenEdges.Bottom, 2.5, 3), (OpenEdges.Bottom, 3.0, 3),
+                (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 10.0, 1) },
+        };
+
+        static int TierOfLabel(DifficultyLabel label) =>
+            label == DifficultyLabel.Easy ? 0 : label == DifficultyLabel.Medium ? 1 : label == DifficultyLabel.Hard ? 2 : 3;
+
+        /// <summary>
+        /// Every level of the themes in four difficulties (docs/DIFFICULTY.md). The level's own file stays as the
+        /// difficulty its label names; the three others are made from the same picture, each the closest to its target
+        /// win rate among the settings tried, strictly easier than the next one up. Levels that have their four already
+        /// are left as they are (with --check, their files must come out the same from their settings).
+        /// </summary>
+        static int Tiers(bool check)
+        {
+            ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
+            LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
+            Directory.CreateDirectory(TiersDir);
+            DifficultyTiers known = File.Exists(DifficultiesPath) ? DifficultyTiers.Read(File.ReadAllText(DifficultiesPath)) : DifficultyTiers.Of(new KeyValuePair<string, string[]>[0]);
+            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).ToList();
+            var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
+            var log = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
+            int failures = 0;
+            System.Threading.Tasks.Parallel.ForEach(bases, new System.Threading.Tasks.ParallelOptions { MaxDegreeOfParallelism = Environment.ProcessorCount }, b =>
+            {
+                LevelDefinition level = repo.Get(b.id);
+                int own = TierOfLabel(level.DifficultyMetadata.Label);
+                // Its four already made: from difficulties.json, else the files a run before wrote (fish-medium, …).
+                IReadOnlyList<string> have = known.TiersOf(b.id) ??
+                    Enumerable.Range(0, DifficultyTiers.Count).Select(k => k == own ? b.id : b.id + "-" + DifficultyTiers.Keys[k]).ToArray();
+                if (have != null && have.All(id => id == b.id || File.Exists(Path.Combine(TiersDir, id + LevelFiles.Extension))))
+                {
+                    result[b.id] = have.ToArray();
+                    if (check)
+                        foreach (string id in have.Where(x => x != b.id))
+                        {
+                            string text = File.ReadAllText(Path.Combine(TiersDir, id + LevelFiles.Extension));
+                            BakeFileResult again = LevelBaker.BakeFile(RemoveTray(text));
+                            if (again.Text != text.Replace("\r\n", "\n")) { log[id] = "DIFFERS from what its settings give"; System.Threading.Interlocked.Increment(ref failures); }
+                        }
+                    return;
+                }
+                var win = new double[DifficultyTiers.Count];
+                var made = new LevelDefinition[DifficultyTiers.Count];
+                win[own] = level.DifficultyMetadata.WinRate;
+                // Outward from the level's own difficulty, so each is fitted against the one already made next to it.
+                var order = Enumerable.Range(0, own).Reverse().Concat(Enumerable.Range(own + 1, DifficultyTiers.Count - own - 1));
+                foreach (int k in order)
+                {
+                    // The bound from the neighbour already fixed: easier ones must win more than the one above them, harder less.
+                    double upper = k > own ? win[k - 1] : 1.0001, lower = k < own ? win[k + 1] : -0.0001;
+                    LevelDefinition best = null;
+                    double bestScore = double.PositiveInfinity;
+                    foreach ((OpenEdges edges, double shuffle, int slots) in TierPresets[k])
+                    {
+                        for (int seed = 1; seed <= 12; seed++)
+                        {
+                            LevelDraft d = LevelDraft.FromDefinition(level);
+                            d.LevelId = b.id + "-" + DifficultyTiers.Keys[k];
+                            d.ThemeId = b.theme;
+                            d.Edges = edges;
+                            d.SlotCount = slots;
+                            d.Shuffle = shuffle;
+                            d.Seed = seed;
+                            d.TargetWinRate = Math.Max(TierLow[k], Math.Min(TierHigh[k], TierTarget[k]));
+                            d.Generate();
+                            if (d.Problems().Count > 0) continue;
+                            double w = d.Difficulty.WinRate;
+                            if (!(w < upper && w > lower)) continue;
+                            bool inBand = w >= TierLow[k] && (k == 0 ? w <= TierHigh[k] : w < TierHigh[k]);
+                            double score = Math.Abs(w - TierTarget[k]) + (inBand ? 0 : 10);
+                            if (score < bestScore)
+                            {
+                                bestScore = score;
+                                best = d.ToDefinition();
+                            }
+                            if (inBand && Math.Abs(w - TierTarget[k]) < 0.05) break;
+                        }
+                        if (bestScore < 0.05) break;
+                    }
+                    if (best == null)
+                    {
+                        log[b.id + "-" + DifficultyTiers.Keys[k]] = $"NO tray between {lower:0.00} and {upper:0.00}";
+                        System.Threading.Interlocked.Increment(ref failures);
+                        return;
+                    }
+                    made[k] = best;
+                    win[k] = best.DifficultyMetadata.WinRate;
+                }
+                var ids = new string[DifficultyTiers.Count];
+                for (int k = 0; k < ids.Length; k++)
+                {
+                    if (k == own)
+                    {
+                        ids[k] = b.id;
+                        continue;
+                    }
+                    ids[k] = made[k].LevelId;
+                    File.WriteAllText(Path.Combine(TiersDir, ids[k] + LevelFiles.Extension), LevelDefinitionWriter.ToJson(made[k]));
+                    WriteMeta("Assets/_CubeHaul/Levels/Content/Tiers/" + ids[k] + LevelFiles.Extension);
+                }
+                result[b.id] = ids;
+                log[b.id] = string.Join("  ", Enumerable.Range(0, DifficultyTiers.Count).Select(k =>
+                    $"{DifficultyTiers.Names[k]} {win[k]:0.00}{(k == own ? "*" : "")} {(made[k] != null ? $"[{OpenEdgesJson.ToJson(made[k].Edges)} s{made[k].SlotCount} x{made[k].Generation.Shuffle:0.#}]" : "")}"));
+            });
+            foreach (var b in bases)
+                if (log.TryGetValue(b.id, out string line)) Console.WriteLine($"{b.id}: {line}");
+            foreach (var kv in log.Where(kv => kv.Value.StartsWith("NO") || kv.Value.StartsWith("DIFFERS"))) Console.Error.WriteLine($"{kv.Key}: {kv.Value}");
+            if (failures > 0) return 1;
+
+            DifficultyTiers set = DifficultyTiers.Of(bases.Select(b => new KeyValuePair<string, string[]>(b.id, result[b.id])));
+            if (set.Problems.Count > 0) throw new FormatException("difficulties: " + string.Join("; ", set.Problems));
+            File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(set));
+            WriteMeta("Assets/_CubeHaul/Levels/difficulties.json");
+
+            // Their own lock, as the levels' (published difficulties never change).
+            LevelRepository tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
+            List<PublishedLevel> published = File.Exists(TiersLockPath) ? PublishedLevels.Read(File.ReadAllText(TiersLockPath)) : new List<PublishedLevel>();
+            List<string> problems = PublishedLevels.Compare(published, PublishedLevels.Of(tiers), out List<PublishedLevel> added);
+            if (problems.Count > 0) throw new FormatException("published-tiers.json: " + string.Join("; ", problems));
+            File.WriteAllText(TiersLockPath, PublishedLevels.Write(published.Concat(added).ToList()));
+            WriteMeta("Assets/_CubeHaul/Levels/published-tiers.json");
+            Console.WriteLine($"difficulties.json: {set.Levels.Count} levels; published-tiers.json: {added.Count} added");
+            WriteLibrary();
+            return 0;
+        }
+
+        /// <summary>A level file's text without its baked tray, to bake again from its settings.</summary>
+        static string RemoveTray(string text)
+        {
+            LevelReadResult r = LevelDefinitionReader.Read(text);
+            LevelDefinition d = r.Level;
+            d.Tray = null;
+            d.DifficultyMetadata = null;
+            return LevelDefinitionWriter.ToJson(d);
+        }
+
+        /// <summary>LevelLibrary.asset: every level file in file order, the difficulties' files, the difficulties file.</summary>
+        static void WriteLibrary()
+        {
+            string library = File.ReadAllText(LibraryPath);
+            string Ref(string path) => $"{{fileID: 4900000, guid: {Guid(path + ".meta")}, type: 3}}";
+            IEnumerable<string> Files(string dir) => Directory.GetFiles(dir, "*" + LevelFiles.Extension).OrderBy(f => Path.GetFileName(f), StringComparer.Ordinal);
+            string levels = string.Concat(Files(Content).Select(f => $"  - {Ref(f)}\n"));
+            library = Regex.Replace(library, @"  levels:\n(  - \{fileID: 4900000, guid: [0-9a-f]{32}, type: 3\}\n)*", "  levels:\n" + levels);
+            library = Regex.Replace(library, @"  tierLevels:\n(  - \{fileID: 4900000, guid: [0-9a-f]{32}, type: 3\}\n)*", "");
+            library = Regex.Replace(library, @"  difficulties: \{[^\n]*\}\n", "");
+            string tiers = Directory.Exists(TiersDir) ? string.Concat(Files(TiersDir).Select(f => $"  - {Ref(f)}\n")) : "";
+            if (!library.EndsWith("\n")) library += "\n";
+            library += "  tierLevels:\n" + tiers;
+            if (File.Exists(DifficultiesPath)) library += $"  difficulties: {Ref(DifficultiesPath)}\n";
+            File.WriteAllText(LibraryPath, library);
         }
 
         /// <summary>A .meta as Tools/unity/metas.mjs writes it (GUID from the path), unless one exists.</summary>

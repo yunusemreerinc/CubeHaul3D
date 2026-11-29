@@ -26,11 +26,15 @@ namespace CubeHaul.Gameplay.Themes
         readonly ThemeDefinition[] themes;
         readonly int[][] levelsOf;
         readonly int[] themeOf, positionOf;
+        // Difficulties (docs/DIFFICULTY.md): each level index's own level (itself for the themes' levels) and difficulty
+        // (-1 without difficulties); each themes' level's four level indices.
+        readonly int[] baseOf, tierOf;
+        readonly Dictionary<int, int[]> tierLevels = new Dictionary<int, int[]>();
         readonly List<string> problems = new List<string>();
 
         /// <param name="levelIds">Every level's id, in the level list's order.</param>
         /// <param name="levelThemeIds">The theme each level's file names, same order (may be null).</param>
-        public ThemeLayout(ThemeSet set, IReadOnlyList<string> levelIds, IReadOnlyList<string> levelThemeIds = null)
+        public ThemeLayout(ThemeSet set, IReadOnlyList<string> levelIds, IReadOnlyList<string> levelThemeIds = null, DifficultyTiers tiers = null)
         {
             if (set == null) throw new ArgumentNullException(nameof(set));
             if (levelIds == null) throw new ArgumentNullException(nameof(levelIds));
@@ -41,7 +45,40 @@ namespace CubeHaul.Gameplay.Themes
                 if (levelIds[i] != null && !index.ContainsKey(levelIds[i])) index[levelIds[i]] = i;
             themeOf = new int[levelIds.Count];
             positionOf = new int[levelIds.Count];
-            for (int i = 0; i < themeOf.Length; i++) themeOf[i] = -1;
+            baseOf = new int[levelIds.Count];
+            tierOf = new int[levelIds.Count];
+            for (int i = 0; i < themeOf.Length; i++)
+            {
+                themeOf[i] = -1;
+                baseOf[i] = i;
+                tierOf[i] = -1;
+            }
+            // A level's other difficulties belong to it: no theme lists them, they play where it plays.
+            var variant = new bool[levelIds.Count];
+            if (tiers != null)
+                foreach (string level in tiers.Levels)
+                {
+                    if (!index.TryGetValue(level, out int b))
+                    {
+                        problems.Add($"difficulties are given for level \"{level}\", which does not exist; skipped");
+                        continue;
+                    }
+                    IReadOnlyList<string> ids = tiers.TiersOf(level);
+                    var four = new int[DifficultyTiers.Count];
+                    for (int k = 0; k < four.Length; k++)
+                    {
+                        if (!index.TryGetValue(ids[k], out four[k]))
+                        {
+                            four[k] = -1;
+                            problems.Add($"level \"{level}\": its {DifficultyTiers.Keys[k]} level \"{ids[k]}\" does not exist");
+                            continue;
+                        }
+                        tierOf[four[k]] = k;
+                        baseOf[four[k]] = b;
+                        if (four[k] != b) variant[four[k]] = true;
+                    }
+                    tierLevels[b] = four;
+                }
             var lists = new List<int>[themes.Length];
             for (int t = 0; t < themes.Length; t++)
             {
@@ -51,6 +88,11 @@ namespace CubeHaul.Gameplay.Themes
                     if (!index.TryGetValue(id, out int i))
                     {
                         problems.Add($"theme \"{themes[t].ThemeId}\" lists level \"{id}\", which does not exist; skipped");
+                        continue;
+                    }
+                    if (variant[i])
+                    {
+                        problems.Add($"theme \"{themes[t].ThemeId}\" lists \"{id}\", a difficulty of \"{levelIds[baseOf[i]]}\"; skipped");
                         continue;
                     }
                     if (themeOf[i] >= 0)
@@ -68,7 +110,7 @@ namespace CubeHaul.Gameplay.Themes
             // Levels no theme lists: to the end of the theme their file names, else left out.
             for (int i = 0; i < themeOf.Length; i++)
             {
-                if (themeOf[i] >= 0) continue;
+                if (themeOf[i] >= 0 || variant[i]) continue;
                 string declared = levelThemeIds != null && i < levelThemeIds.Count ? levelThemeIds[i] : null;
                 int t = Array.FindIndex(themes, d => string.Equals(d.ThemeId, declared, StringComparison.Ordinal));
                 if (t >= 0)
@@ -86,7 +128,30 @@ namespace CubeHaul.Gameplay.Themes
                 for (int p = 0; p < levelsOf[t].Length; p++) positionOf[levelsOf[t][p]] = p;
                 if (levelsOf[t].Length == 0) problems.Add($"theme \"{themes[t].ThemeId}\" has no levels");
             }
+            // The difficulties play in their level's theme, at its place.
+            for (int i = 0; i < themeOf.Length; i++)
+            {
+                if (!variant[i]) continue;
+                themeOf[i] = themeOf[baseOf[i]];
+                positionOf[i] = positionOf[baseOf[i]];
+            }
         }
+
+        /// <summary>The level a level index is a difficulty of (the theme's level: itself for a theme's level).</summary>
+        public int BaseOf(int level) => level >= 0 && level < baseOf.Length ? baseOf[level] : -1;
+
+        /// <summary>The difficulty of a level index (0 Easy … 3 Extreme), or -1 for a level without difficulties.</summary>
+        public int TierOf(int level) => level >= 0 && level < tierOf.Length ? tierOf[level] : -1;
+
+        /// <summary>Whether the level has the four difficulties.</summary>
+        public bool HasTiers(int level) => tierLevels.ContainsKey(BaseOf(level));
+
+        /// <summary>The level index of difficulty <paramref name="tier"/> of <paramref name="level"/>'s level, or -1.</summary>
+        public int TierLevel(int level, int tier) =>
+            tier >= 0 && tier < DifficultyTiers.Count && tierLevels.TryGetValue(BaseOf(level), out int[] four) ? four[tier] : -1;
+
+        /// <summary>Whether the index is another difficulty of a theme's level (no theme lists it; it plays at its level's place).</summary>
+        public bool IsVariant(int level) => BaseOf(level) >= 0 && BaseOf(level) != level;
 
         public int ThemeCount => themes.Length;
         public int LevelCount => themeOf.Length;

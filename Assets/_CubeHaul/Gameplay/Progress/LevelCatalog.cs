@@ -87,7 +87,7 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         /// <summary>The catalog of a level repository's levels, in its order.</summary>
-        public static LevelCatalog For(LevelRepository repository, PlayerProgress progress, ThemeSet themes = null)
+        public static LevelCatalog For(LevelRepository repository, PlayerProgress progress, ThemeSet themes = null, DifficultyTiers tiers = null)
         {
             if (repository == null) throw new ArgumentNullException(nameof(repository));
             var infos = new List<LevelInfo>(repository.Count);
@@ -106,7 +106,7 @@ namespace CubeHaul.Gameplay.Progress
                     ids.Add(info.LevelId);
                     themeIds.Add(info.ThemeId);
                 }
-                layout = new ThemeLayout(themes, ids, themeIds);
+                layout = new ThemeLayout(themes, ids, themeIds, tiers);
             }
             return new LevelCatalog(infos, progress, layout);
         }
@@ -130,7 +130,8 @@ namespace CubeHaul.Gameplay.Progress
             {
                 int t = Layout.ThemeOf(index);
                 info = new LevelInfo(info.LevelId, t >= 0 ? Layout.Theme(t).ThemeId : info.ThemeId, info.Name);
-                return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), Layout.NextInTheme(index));
+                bool done = Layout.HasTiers(index) && !Layout.IsVariant(index) ? IsDone(index) : Progress.IsCompleted(info.LevelId);
+                return new LevelCatalogEntry(index, info, !IsUnlocked(index), done, NextAfter(index));
             }
             return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), index + 1 < levels.Length ? index + 1 : -1);
         }
@@ -162,8 +163,69 @@ namespace CubeHaul.Gameplay.Progress
             if (Layout == null || theme < 0 || theme >= Layout.ThemeCount) return 0;
             int n = 0;
             foreach (int i in Layout.LevelsOf(theme))
-                if (Progress.IsCompleted(levels[i].LevelId)) n++;
+                if (IsDone(i)) n++;
             return n;
+        }
+
+        // ---- Difficulties (docs/DIFFICULTY.md) ----
+
+        /// <summary>
+        /// Whether the level is done: one of its difficulties won (they open one after another, Easy first, so that is
+        /// its Easy; a save from before difficulties may have won only the one it had). Without difficulties: won.
+        /// </summary>
+        public bool IsDone(int index)
+        {
+            if (index < 0 || index >= levels.Length) return false;
+            if (Layout == null || !Layout.HasTiers(index)) return Progress.IsCompleted(levels[index].LevelId);
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                int t = Layout.TierLevel(index, k);
+                if (t >= 0 && Progress.IsCompleted(levels[t].LevelId)) return true;
+            }
+            return false;
+        }
+
+        /// <summary>The level's difficulties won (0 to 4); 0 or 1 for a level without difficulties.</summary>
+        public int TiersDone(int index)
+        {
+            if (Layout == null || !Layout.HasTiers(index)) return IsDone(index) ? 1 : 0;
+            int n = 0;
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                int t = Layout.TierLevel(index, k);
+                if (t >= 0 && Progress.IsCompleted(levels[t].LevelId)) n++;
+            }
+            return n;
+        }
+
+        /// <summary>The difficulty of a level index (0 Easy … 3 Extreme), or -1 for a level without difficulties.</summary>
+        public int TierOf(int index) => Layout != null ? Layout.TierOf(index) : -1;
+
+        /// <summary>The index of difficulty <paramref name="tier"/> of the level, or -1.</summary>
+        public int TierLevel(int index, int tier) => Layout != null ? Layout.TierLevel(index, tier) : -1;
+
+        /// <summary>Where a level starts: its Easy, or itself without difficulties.</summary>
+        public int TierStart(int index)
+        {
+            int easy = TierLevel(index, 0);
+            return easy >= 0 ? easy : index;
+        }
+
+        /// <summary>
+        /// What follows a win of this level index: its next difficulty; after its Extreme (or without difficulties) the
+        /// next level of the theme, from its Easy. -1 after the theme's last.
+        /// </summary>
+        public int NextAfter(int index)
+        {
+            if (Layout == null) return index + 1 < levels.Length ? index + 1 : -1;
+            int k = Layout.TierOf(index);
+            if (k >= 0 && k + 1 < DifficultyTiers.Count)
+            {
+                int harder = Layout.TierLevel(index, k + 1);
+                if (harder >= 0) return harder;
+            }
+            int next = Layout.NextInTheme(Layout.BaseOf(index));
+            return next >= 0 ? TierStart(next) : -1;
         }
 
         /// <summary>Play index of a level id, or -1 (not in this version).</summary>
@@ -177,9 +239,19 @@ namespace CubeHaul.Gameplay.Progress
             int theme = Layout.ThemeOf(index);
             if (theme < 0) return false; // left out of every theme: never playable
             if (Progress.IsCompleted(levels[index].LevelId)) return true;
-            if (!IsThemeUnlocked(theme)) return false;
-            int before = Layout.PreviousInTheme(index);
-            return before < 0 || Progress.IsCompleted(levels[before].LevelId);
+            // The level opens when the one before it in the theme is done (its Easy won) …
+            int level = Layout.BaseOf(index);
+            if (!IsDone(level))
+            {
+                if (!IsThemeUnlocked(theme)) return false;
+                int before = Layout.PreviousInTheme(level);
+                if (before >= 0 && !IsDone(before)) return false;
+            }
+            // … and within it each difficulty when the one below it is won.
+            int k = Layout.TierOf(index);
+            if (k <= 0) return true;
+            int easier = Layout.TierLevel(index, k - 1);
+            return easier < 0 || Progress.IsCompleted(levels[easier].LevelId);
         }
 
         /// <summary>Levels of this version the player has completed.</summary>
@@ -188,8 +260,8 @@ namespace CubeHaul.Gameplay.Progress
             get
             {
                 int n = 0;
-                foreach (LevelInfo l in levels)
-                    if (Progress.IsCompleted(l.LevelId)) n++;
+                for (int i = 0; i < levels.Length; i++)
+                    if (Layout == null || !Layout.IsVariant(i) ? IsDone(i) : false) n++;
                 return n;
             }
         }
@@ -223,9 +295,9 @@ namespace CubeHaul.Gameplay.Progress
                 foreach (int i in Layout.LevelsOf(t))
                 {
                     if (first < 0) first = i;
-                    if (IsUnlocked(i) && !Progress.IsCompleted(levels[i].LevelId)) return i;
+                    if (IsUnlocked(TierStart(i)) && !IsDone(i)) return TierStart(i);
                 }
-            return first >= 0 ? first : 0;
+            return first >= 0 ? TierStart(first) : 0;
         }
 
         /// <summary>The level to open a theme on: its first open level not yet completed, else its first; -1 for a locked or empty theme.</summary>
@@ -235,8 +307,8 @@ namespace CubeHaul.Gameplay.Progress
             int selected = IndexOf(Progress.SelectedLevelId);
             if (selected >= 0 && Layout.ThemeOf(selected) == theme && IsUnlocked(selected)) return selected;
             foreach (int i in Layout.LevelsOf(theme))
-                if (IsUnlocked(i) && !Progress.IsCompleted(levels[i].LevelId)) return i;
-            return Layout.LevelsOf(theme)[0];
+                if (IsUnlocked(TierStart(i)) && !IsDone(i)) return TierStart(i);
+            return TierStart(Layout.LevelsOf(theme)[0]);
         }
 
         /// <summary>Records the level the player is on; true if that changed the progress.</summary>
@@ -259,10 +331,11 @@ namespace CubeHaul.Gameplay.Progress
             Progress.MarkCompleted(levels[index].LevelId);
             if (Layout != null && Layout.ThemeOf(index) >= 0)
             {
-                // The next level of the theme; after its last, the first level still to play (often in the theme just opened).
-                int after = Layout.NextInTheme(index);
+                // The level's next difficulty, else the next level of the theme; after its last, the first level still to
+                // play (often in the theme just opened).
+                int after = NextAfter(index);
                 Progress.SelectedLevelId = levels[after >= 0 ? after : FirstToPlay()].LevelId;
-                return after >= 0 ? after : Layout.LevelsOf(Layout.ThemeOf(index))[0];
+                return after >= 0 ? after : TierStart(Layout.LevelsOf(Layout.ThemeOf(index))[0]);
             }
             int next = index + 1 < levels.Length ? index + 1 : 0;
             Progress.SelectedLevelId = levels[next].LevelId;
@@ -281,10 +354,21 @@ namespace CubeHaul.Gameplay.Progress
             {
                 IReadOnlyList<int> list = Layout.LevelsOf(Layout.ThemeOf(from));
                 int at = Layout.PositionOf(from);
+                int tier = Layout.TierOf(from);
                 for (int k = 1; k < list.Count; k++)
                 {
                     int i = list[((at + dir * k) % list.Count + list.Count) % list.Count];
-                    if (IsUnlocked(i)) return i;
+                    if (!Layout.HasTiers(i))
+                    {
+                        if (IsUnlocked(i)) return i;
+                        continue;
+                    }
+                    // Another level at the same difficulty if it is open there, else the hardest open one below it.
+                    for (int t = Math.Max(0, tier); t >= 0; t--)
+                    {
+                        int at2 = Layout.TierLevel(i, t);
+                        if (at2 >= 0 && IsUnlocked(at2)) return at2;
+                    }
                 }
                 return from;
             }

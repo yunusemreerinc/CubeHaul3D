@@ -64,6 +64,8 @@ namespace CubeHaul.Presentation.Session
         LevelCatalog catalog;
         ThemeSet themes;
         bool themesRead;
+        DifficultyTiers tiers;
+        bool tiersRead;
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
@@ -148,7 +150,10 @@ namespace CubeHaul.Presentation.Session
                     ThemeSet set = Themes;
                     if (set != null && set.Problems.Count > 0)
                         Debug.LogWarning("GameSessionDriver: the themes file has problems:\n" + string.Join("\n", set.Problems), this);
-                    catalog = LevelCatalog.For(Levels, progress, set);
+                    DifficultyTiers difficulties = Tiers;
+                    if (difficulties != null && difficulties.Problems.Count > 0)
+                        Debug.LogWarning("GameSessionDriver: the difficulties file has problems:\n" + string.Join("\n", difficulties.Problems), this);
+                    catalog = LevelCatalog.For(Levels, progress, set, difficulties);
                     catalog.UnlockAll = unlockAllLevels;
                     if (catalog.Layout != null && catalog.Layout.Problems.Count > 0)
                         Debug.LogWarning("GameSessionDriver: the themes and the levels do not match:\n" + string.Join("\n", catalog.Layout.Problems), this);
@@ -170,6 +175,31 @@ namespace CubeHaul.Presentation.Session
                 return themes;
             }
         }
+
+        /// <summary>The library's difficulties (read once), or those given to <see cref="UseTiers"/>; null: one difficulty a level.</summary>
+        public DifficultyTiers Tiers
+        {
+            get
+            {
+                if (!tiersRead)
+                {
+                    tiersRead = true;
+                    if (tiers == null && library != null) tiers = library.LoadDifficulties();
+                }
+                return tiers;
+            }
+        }
+
+        /// <summary>Plays each level in its four difficulties as given (tests, tools); null: one difficulty a level.</summary>
+        public void UseTiers(DifficultyTiers set)
+        {
+            tiers = set;
+            tiersRead = true;
+            catalog = null;
+        }
+
+        /// <summary>The difficulty being played (0 Easy … 3 Extreme), or -1 for a level without difficulties.</summary>
+        public int Tier => playing >= 0 && Catalog != null ? Catalog.TierOf(playing) : -1;
 
         /// <summary>Plays the levels theme by theme with these themes (tests, tools); null: one list.</summary>
         public void UseThemes(ThemeSet set)
@@ -254,7 +284,7 @@ namespace CubeHaul.Presentation.Session
         }
 
         /// <summary>The won panel's button: the last level (of its theme, with themes): "All themes" or "Back to level 1".</summary>
-        public bool IsLastLevel => playing >= 0 && (ThemeIndex >= 0 ? Catalog.Layout.NextInTheme(playing) < 0 : GameFlow.IsLast(playing, LevelCount));
+        public bool IsLastLevel => playing >= 0 && (ThemeIndex >= 0 ? Catalog.NextAfter(playing) < 0 : GameFlow.IsLast(playing, LevelCount));
 
         public bool ShowStartScreen
         {
@@ -358,8 +388,9 @@ namespace CubeHaul.Presentation.Session
             if (playing < 0) return Restart();
             if (ThemeIndex >= 0)
             {
-                // The next level of the theme; after its last, the level to play next (often in the theme it opened).
-                int next = Catalog.Layout.NextInTheme(playing);
+                // The level's next difficulty, else the next level of the theme; after its last, the level to play next
+                // (often in the theme it opened).
+                int next = Catalog.NextAfter(playing);
                 return LoadLevel(next >= 0 ? next : Catalog.ResumeIndex);
             }
             return LoadLevel(GameFlow.NextIndex(playing, LevelCount));
