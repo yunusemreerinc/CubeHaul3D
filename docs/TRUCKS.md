@@ -32,6 +32,20 @@ model Unity'nin yerleşik küp ve silindir mesh'lerinden kuruluyor ve sonradan d
 - **Renk:** Kamyon, gönderildiği kasanın rengine boyanıyor (cube-hunt'taki gibi). Her renk için tek bir boya ve tek bir koyu ton materyali var; aynı renkteki kamyonlar aynı materyali paylaşıyor.
 - **Havuz (`TruckPool`):** Kamyon gönderilince havuzdan alınıyor, tünele inince geri veriliyor. En çok aynı anda yolda olan kadar kamyon üretiliyor.
 
+### Çizim maliyeti
+
+Model yaklaşık 28 parçadan oluşuyor; her biri ayrı bir renderer ve ayrı bir gölge çizimi. Tahtada çok kamyon
+olduğunda bu FPS'i düşürüyordu. Play'de kamyon ilk boyandığında (`TruckVisual.SetPaint`) kendi kendine hareket
+etmeyen parçalar birleştiriliyor: tekerlekler, kargo küpü ve blob gölge dışındaki her şey tek bir mesh'e giriyor,
+malzeme başına bir alt mesh oluyor. Kamyon başına yaklaşık 20 renderer ve gölge çizimi yerine 1 tane kalıyor.
+
+- **Malzeme yuvaları:** Boya, koyu ton ve açık ton yuvaları her gönderimde kasanın rengine göre değişiyor. Cam,
+  far ve stop lambası yuvaları sabit kalıyor.
+- **Parçalar:** Yerlerinde duruyor, yalnızca renderer'ları kapalı. Modelin yapısı ve `Paint` / `Trim` / `Accent`
+  listeleri değişmiyor.
+- **Havuz:** Birleştirme kamyon başına bir kez yapılıyor ve havuzdan yeniden kullanımda korunuyor.
+- **Editör:** Edit modunda birleştirme yapılmıyor; prefab ve sahne olduğu gibi kalıyor.
+
 ## 3. Hareket (`Gameplay/Trucks/TruckMotion`, motordan bağımsız)
 
 `main.ts`'teki araç güncellemesinin portu:
@@ -62,7 +76,7 @@ zamanlarını, dolayısıyla hangi küplerin ne zaman açılacağını değişti
 |---|---|---|
 | `TruckMotionTests` (12) | EditMode + `dotnet test` | Kamyon rotasının uzunluğu / hız sürede varıyor, 0,42 sn yüklüyor, aynı yoldan dönüp tünel noktasında bitiyor. Her karede rotanın üstünde ve dönüşü 14 rad/sn'yi geçmiyor (40 rotada). Yüklerken küpe dönüyor. Yolda sağ şeritte, tarlada ortada. Tünelde görünmüyor. Küp %78'de kasada. `turnToward` kısa yönden dönüyor. Rocket bölümü baştan sona: küp başına bir kamyon, hepsi eve dönüyor |
 | `GameAllocationTests.MovingATruckAllocatesNothing` | `dotnet test` | Kamyon hareketi bellek ayırmıyor |
-| `TruckTests` (5) | **PlayMode** | Modelde gövde, kabin, kasa, yük ve 4 teker var, collider yok, ölçüler doğru. Sahnede bir kamyon kasanın rengine boyanıyor, rotasını izliyor (model konumu ve yönü hareketle aynı), varınca küp toplanıyor, rampadan tünele iniyor ve havuza dönüyor. Üç tur gönderimde aynı kamyonlar kullanılıyor; tünelde gizlenmiş kamyon da havuza dönüyor. Çilek kamyonlarla baştan sona oynanıyor |
+| `TruckTests` (6) | **PlayMode** | Modelde gövde, kabin, kasa, yük ve 4 teker var, collider yok, ölçüler doğru. Play'de kamyonun sabit parçaları tek renderer'da birleşiyor: en çok 7 renderer çiziliyor, hiçbir köşe kaybolmuyor, alt mesh sayısı malzeme sayısına eşit, boya ve koyu ton yuvalarda, gövde gölge düşürüyor. Sahnede bir kamyon kasanın rengine boyanıyor, rotasını izliyor (model konumu ve yönü hareketle aynı), varınca küp toplanıyor, rampadan tünele iniyor ve havuza dönüyor. Üç tur gönderimde aynı kamyonlar kullanılıyor; tünelde gizlenmiş kamyon da havuza dönüyor. Çilek kamyonlarla baştan sona oynanıyor |
 
 ## 6. Elle doğrulama
 

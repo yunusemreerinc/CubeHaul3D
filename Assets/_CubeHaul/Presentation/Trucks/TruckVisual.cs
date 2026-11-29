@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace CubeHaul.Presentation.Trucks
 {
@@ -7,6 +9,11 @@ namespace CubeHaul.Presentation.Trucks
     /// renderers take the crate's color, which take a darker shade of it, the cargo cube, and the wheels to spin.
     /// A new model (an artist's FBX, say) replaces the placeholder by putting this on its root and filling these in:
     /// the model faces +Z, its origin on the ground between the wheels, one unit = one design unit (21.4 long).
+    ///
+    /// In Play mode the parts that never move on their own (everything but the wheels, the cargo cube and the blob
+    /// shadow) are merged, the first time the truck is painted, into one mesh with one submesh per material: one
+    /// renderer and one shadow caster instead of about twenty, so a board full of trucks stays cheap to draw. The
+    /// parts stay where they are (their renderers off), so the model's structure and its paint lists are unchanged.
     /// </summary>
     public sealed class TruckVisual : MonoBehaviour
     {
@@ -26,6 +33,13 @@ namespace CubeHaul.Presentation.Trucks
         [SerializeField, Tooltip("Which TruckModelBuilder design made it (the scene builder rebuilds an older prefab).")]
         int modelVersion;
 
+        enum Role : byte { Paint, Trim, Accent, Fixed }
+
+        MeshRenderer merged;
+        Mesh mergedMesh;
+        Material[] mergedMaterials;
+        Role[] mergedRoles;
+        bool mergeTried;
         double lastOdometer;
         Vector3 cargoScale;
         bool cargoScaleKnown;
@@ -37,6 +51,12 @@ namespace CubeHaul.Presentation.Trucks
         public Renderer[] Accent => accent;
         public Renderer BlobShadow => blobShadow;
         public int ModelVersion => modelVersion;
+
+        /// <summary>The merged body (Play mode, once painted), or null.</summary>
+        public MeshRenderer MergedBody => merged;
+
+        /// <summary>The parts merged into <see cref="MergedBody"/> (their renderers are off).</summary>
+        public int MergedPartCount { get; private set; }
 
         /// <summary>Sets every part (used by the model builder).</summary>
         public void Configure(Renderer[] paintParts, Renderer[] trimParts, Renderer cargoCube, Transform[] wheelParts, float radius)
@@ -59,6 +79,17 @@ namespace CubeHaul.Presentation.Trucks
         /// <summary>Colors the truck: shared materials per color, so trucks of one color batch together.</summary>
         public void SetPaint(Material paintMaterial, Material trimMaterial, Material accentMaterial = null)
         {
+            if (Application.isPlaying) EnsureMerged();
+            if (merged != null)
+            {
+                for (int k = 0; k < mergedRoles.Length; k++)
+                {
+                    if (mergedRoles[k] == Role.Paint) mergedMaterials[k] = paintMaterial;
+                    else if (mergedRoles[k] == Role.Trim) mergedMaterials[k] = trimMaterial;
+                    else if (mergedRoles[k] == Role.Accent && accentMaterial != null) mergedMaterials[k] = accentMaterial;
+                }
+                merged.sharedMaterials = mergedMaterials;
+            }
             foreach (Renderer r in paint) if (r != null) r.sharedMaterial = paintMaterial;
             foreach (Renderer r in trim) if (r != null) r.sharedMaterial = trimMaterial;
             if (accentMaterial != null)
@@ -109,5 +140,97 @@ namespace CubeHaul.Presentation.Trucks
         }
 
         public void ResetWheels() => lastOdometer = 0;
+
+        void OnDestroy()
+        {
+            if (mergedMesh == null) return;
+            if (Application.isPlaying) Destroy(mergedMesh);
+            else DestroyImmediate(mergedMesh);
+        }
+
+        /// <summary>Merges the still parts into one renderer (once; see the class notes).</summary>
+        void EnsureMerged()
+        {
+            if (mergeTried) return;
+            mergeTried = true;
+            var parts = new List<MeshRenderer>();
+            foreach (MeshRenderer r in GetComponentsInChildren<MeshRenderer>(true))
+            {
+                if (r == cargo || r == blobShadow || !r.enabled || !r.gameObject.activeSelf || OnAWheel(r.transform)) continue;
+                var f = r.GetComponent<MeshFilter>();
+                if (f == null || f.sharedMesh == null || f.sharedMesh.subMeshCount != 1 || r.sharedMaterials.Length != 1) continue;
+                parts.Add(r);
+            }
+            if (parts.Count < 2) return;
+
+            // One group per role (the colors change per truck) and per fixed material (glass, lights, ...).
+            var roles = new List<Role>();
+            var materials = new List<Material>();
+            var groups = new List<List<CombineInstance>>();
+            foreach (MeshRenderer r in parts)
+            {
+                Role role = RoleOf(r);
+                Material m = r.sharedMaterial;
+                int g = -1;
+                for (int k = 0; k < roles.Count && g < 0; k++)
+                    if (roles[k] == role && (role != Role.Fixed || materials[k] == m)) g = k;
+                if (g < 0)
+                {
+                    g = roles.Count;
+                    roles.Add(role);
+                    materials.Add(m);
+                    groups.Add(new List<CombineInstance>());
+                }
+                groups[g].Add(new CombineInstance { mesh = r.GetComponent<MeshFilter>().sharedMesh, transform = LocalMatrix(r.transform) });
+            }
+            var submeshes = new CombineInstance[groups.Count];
+            var pieces = new List<Mesh>();
+            for (int g = 0; g < groups.Count; g++)
+            {
+                var piece = new Mesh { hideFlags = HideFlags.DontSave };
+                piece.CombineMeshes(groups[g].ToArray(), true, true);
+                pieces.Add(piece);
+                submeshes[g] = new CombineInstance { mesh = piece, transform = Matrix4x4.identity };
+            }
+            mergedMesh = new Mesh { name = "Truck Body (merged)", hideFlags = HideFlags.DontSave };
+            mergedMesh.CombineMeshes(submeshes, false, false);
+            foreach (Mesh piece in pieces) Destroy(piece);
+
+            var go = new GameObject("Merged Body", typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave, layer = gameObject.layer };
+            go.transform.SetParent(transform, false);
+            go.GetComponent<MeshFilter>().sharedMesh = mergedMesh;
+            merged = go.GetComponent<MeshRenderer>();
+            merged.shadowCastingMode = parts[0].shadowCastingMode;
+            merged.receiveShadows = parts[0].receiveShadows;
+            mergedRoles = roles.ToArray();
+            mergedMaterials = materials.ToArray();
+            merged.sharedMaterials = mergedMaterials;
+            foreach (MeshRenderer r in parts) r.enabled = false;
+            MergedPartCount = parts.Count;
+        }
+
+        Role RoleOf(Renderer r)
+        {
+            if (System.Array.IndexOf(paint, r) >= 0) return Role.Paint;
+            if (System.Array.IndexOf(trim, r) >= 0) return Role.Trim;
+            if (System.Array.IndexOf(accent, r) >= 0) return Role.Accent;
+            return Role.Fixed;
+        }
+
+        bool OnAWheel(Transform t)
+        {
+            foreach (Transform w in wheels)
+                if (w != null && t.IsChildOf(w)) return true;
+            return false;
+        }
+
+        /// <summary>A part's placement in the truck's own space, from its local transforms (whatever the truck's scale now).</summary>
+        Matrix4x4 LocalMatrix(Transform part)
+        {
+            Matrix4x4 m = Matrix4x4.identity;
+            for (Transform t = part; t != null && t != transform; t = t.parent)
+                m = Matrix4x4.TRS(t.localPosition, t.localRotation, t.localScale) * m;
+            return m;
+        }
     }
 }
