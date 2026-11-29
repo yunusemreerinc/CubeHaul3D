@@ -115,7 +115,10 @@ describe("parity scenarios replay exactly from their recorded calls (docs/PARITY
   const dir = `${GOLDEN_DIR}/parity`;
   const names = readdirSync(join(REPO, dir)).filter((f) => f.endsWith(".json")).sort();
   const levelFiles = Object.fromEntries(
-    readdirSync(join(REPO, LEVELS_DIR)).map((f) => [`${LEVELS_DIR}/${f}`, disk(`${LEVELS_DIR}/${f}`)]),
+    // Level files only (the folder also holds .meta files and the Tiers folder of the levels' other difficulties).
+    readdirSync(join(REPO, LEVELS_DIR))
+      .filter((f) => f.endsWith(".level.json"))
+      .map((f) => [`${LEVELS_DIR}/${f}`, disk(`${LEVELS_DIR}/${f}`)]),
   );
 
   it("there are at least 20, covering every level twice", () => {
