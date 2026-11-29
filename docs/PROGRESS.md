@@ -4,6 +4,9 @@ cube-hunt'ta kayıt yok: önceki/sonraki düğmeleri serbest, her açılış bir
 bölümler sabit bir sırayla listeleniyor. Oyuncunun ilerlemesi sürümlü bir yerel dosyada tutuluyor. Oyun kapanıp
 açıldığında oyuncu kaldığı yerden devam ediyor.
 
+Görev 20'den beri bölümler temalara ayrılıyor; kilit ve gezinme tema içinde işliyor ([THEMES.md](THEMES.md)).
+Aşağıdaki kurallar temasız (tek liste) kullanım için geçerli. Kayıt biçimi değişmedi.
+
 ## 1. Parçalar
 
 | Katman | Sınıf | Görev |
@@ -110,7 +113,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 | `ProgressTests` (22) | EditMode + `dotnet test` | Kaydın metni sürümü ve checksum'ıyla gidip geliyor (tırnaklı ve Türkçe karakterli kimlikler dahil). 10 bozuk kayıt türü tanınıyor; elle değiştirilen ya da her uzunlukta kesilmiş kayıt okunmuyor; yeni sürümün kaydı kullanılmıyor. Kayıt yoksa yeni oyuncu. Bozuk kayıtta önceki kayıt kullanılıyor ve bozuk dosya kenara alınıyor; ikisi de okunamazsa temiz başlangıç. Gerçek dosyalarla: iki bölüm oynanıp kaydediliyor, yeni bir depo ile açılınca 3. bölümde; yarıda kalan yazma yok sayılıyor; bozuk kayıtta yedekten bir bölüm geri. Katalog: tema, kimlik, numara, kilit, tamamlanma ve sonraki bölüm. Yeni oyuncuda yalnızca 1. bölüm açık, kazanınca sonraki açılıyor. Üst çubuk yalnızca açık bölümlerde geziyor. Açılış kuralları. **Kabul:** sona iki bölüm eklenince, araya bir bölüm girince ve bir bölüm çıkarılınca eski kayıt bozulmuyor |
 | `PublishedLevelsTests` (3) | EditMode + `dotnet test` | Bölümler bake edilmiş; iki kez okununca aynı içerik ve aynı tepsi. Tepsisi olmayan bölüm oynanmıyor. Yayın kilidi tutuyor; yer değiştiren, değişen, kaybolan, araya giren bölüm ve tema değişikliği yakalanıyor |
 | `ProgressSceneTests` (3) | **PlayMode** | **Kabul:** sahnede 1. bölüm kazanılınca kayıt yazılıyor. Sahne aynı kayıt dosyasıyla yeniden kurulunca ("kapanıp açılınca") oyun kendiliğinden 2. bölümde, başlangıç ekranında açılıyor; 1. bölüm tamamlanmış, 3. bölüm kilitli. Geri dönülen bölüm hatırlanıyor. Üst çubuk kilitli bölüme gitmiyor, Unlock All ile gidiyor. Bozuk kayıtla oyun 1. bölümden başlıyor, bozuk dosya kenarda, yerine sağlam kayıt yazılıyor |
-| `GameFlowSceneTests.TheTopBarGoesRoundTheLevels` (değişti) | **PlayMode** | Unlock All açık; üst çubuk 10 bölümü sarıyor |
+| `GameFlowSceneTests.TheTopBarGoesRoundTheLevels` (değişti) | **PlayMode** | Unlock All açık; üst çubuk temanın bölümlerini sarıyor (Görev 20: temalar, [THEMES.md](THEMES.md)) |
 
 ## 7. Elle doğrulama
 

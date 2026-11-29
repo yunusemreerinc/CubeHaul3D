@@ -1,0 +1,248 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Progress;
+using CubeHaul.Gameplay.Themes;
+using CubeHaul.Levels;
+using CubeHaul.Presentation.Session;
+using CubeHaul.Presentation.Trucks;
+using CubeHaul.UI;
+using CubeHaul.UI.Menu;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.TestTools;
+
+namespace CubeHaul.Tests.PlayMode
+{
+    /// <summary>
+    /// Task 20 acceptance (docs/THEMES.md), in the game scene: the theme cards and a theme's levels choose what is
+    /// played, the save records it and the menu shows it, also after the game is closed and opened again; the last level
+    /// of a theme leads back to the themes; ids that do not exist (or are locked) are refused; and the scene takes each
+    /// theme's look. The save is a temporary file.
+    /// </summary>
+    public class ThemeMenuSceneTests
+    {
+        const float Dt = 1 / 60f;
+        GameSceneComposer.Composition scene;
+        string dir;
+        TruckVisual toy;
+
+        [SetUp]
+        public void SetUp() => dir = Path.Combine(Path.GetTempPath(), "cubehaul-themes-" + Guid.NewGuid().ToString("N"));
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            scene = null;
+            if (toy != null) UnityEngine.Object.Destroy(toy.gameObject);
+            if (Directory.Exists(dir)) Directory.Delete(dir, true);
+        }
+
+        string SavePath => Path.Combine(dir, "progress.json");
+
+        static LevelRepository Levels() => LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
+        static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json"));
+
+        GameSessionDriver Launch(ThemeSet themes = null)
+        {
+            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            scene = GameSceneComposer.Compose();
+            GameSessionDriver driver = scene.Session;
+            driver.PlayOnStart = false;
+            driver.enabled = false;
+            scene.Trucks.AutoStep = false;
+            driver.UseLevels(Levels());
+            driver.UseThemes(themes ?? Themes());
+            driver.UseProgressFile(SavePath);
+            return driver;
+        }
+
+        IEnumerator Win(GameSessionDriver driver)
+        {
+            driver.StartPlaying();
+            driver.AutoPlay = true;
+            driver.SetSpeed(3);
+            int frames = 0;
+            while (driver.Screen != FlowScreen.Won && frames++ < 12_000)
+            {
+                driver.Frame(Dt);
+                if (frames % 600 == 0) yield return null;
+            }
+            Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won), driver.Level.LevelId);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ThemesAndLevelsAreChosenFromTheMenuAndKeptInTheSave()
+        {
+            GameSessionDriver driver = Launch();
+            ThemeMenuView menu = scene.Menu;
+            Assert.That(menu.ShowThemes(), Is.True);
+            yield return null;
+            Assert.That(driver.Paused, Is.True, "the game waits under the menu");
+            Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Numbers" }));
+            Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true }));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/3 levels"));
+            Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
+            Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
+            Assert.That(menu.Cards[0].Cover.texture.width, Is.EqualTo(26), "Fish's picture, a texel per cube");
+
+            // A locked theme does nothing; an open one shows its levels.
+            menu.Cards[1].Button.onClick.Invoke();
+            Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
+            menu.Cards[0].Button.onClick.Invoke();
+            Assert.That((menu.Page, menu.ShownTheme, menu.Title.text), Is.EqualTo((MenuPage.Levels, 0, "Animals")));
+            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(new[] { "1", "2", "3" }));
+            Assert.That(menu.Tiles.Select(t => t.Locked), Is.EqualTo(new[] { false, true, true }));
+            Assert.That(menu.Tiles[1].Lock, Is.Not.Null);
+            menu.Tiles[1].Button.onClick.Invoke();
+            Assert.That(menu.Page, Is.EqualTo(MenuPage.Levels), "a locked level does nothing");
+
+            // Choosing Fish plays it, on the start screen.
+            menu.Tiles[0].Button.onClick.Invoke();
+            Assert.That(menu.IsOpen, Is.False);
+            Assert.That(driver.Paused, Is.False);
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fish"));
+            Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/3 · Fish"));
+            Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("fish"), "the choice is saved");
+
+            yield return Win(driver);
+            Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("Next level"));
+
+            // The menu shows the progress: one animal done, the next open.
+            menu.ShowThemes();
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/3 levels"));
+            Assert.That(menu.Cards[0].Fill.gameObject.activeSelf, Is.True);
+            Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 1 more Animals level"));
+            Assert.That(menu.CloseButton.gameObject.activeSelf, Is.True, "back to the game in progress");
+            menu.Cards[0].Button.onClick.Invoke();
+            Assert.That(menu.Tiles.Select(t => (t.Completed, t.Locked)), Is.EqualTo(new[] { (true, false), (false, false), (false, true) }));
+            Assert.That(menu.Tiles[0].Badge, Is.Not.Null, "a completed level is marked");
+            menu.BackButton.onClick.Invoke();
+            Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
+            menu.CloseButton.onClick.Invoke();
+            Assert.That(menu.IsOpen, Is.False);
+
+            // Closed and opened again: the save and the menu agree.
+            driver = Launch();
+            Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
+            Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
+            Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("rubber-duck")));
+            scene.Menu.ShowThemes();
+            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/3 levels"));
+            Assert.That(scene.Menu.CloseButton.gameObject.activeSelf, Is.False, "no game to go back to");
+            scene.Menu.Cards[0].Button.onClick.Invoke();
+            Assert.That(scene.Menu.Tiles[0].Completed, Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator TheLastLevelOfAThemeLeadsBackToTheThemes()
+        {
+            GameSessionDriver driver = Launch();
+            LevelCatalog catalog = driver.Catalog;
+            // Everything before Letter C done (as if played).
+            foreach (string id in new[] { "fish", "rubber-duck", "strawberry", "mushroom", "car", "bus", "letter-a", "letter-b" })
+                catalog.Complete(catalog.IndexOf(id));
+            Assert.That(driver.OpenLevel("letter-c"), Is.True);
+            Assert.That(driver.IsLastLevel, Is.True, "Letter C ends Letters");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("3/3 · Letter C"));
+            yield return Win(driver);
+            Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("All themes"));
+            scene.Flow.NextButton.onClick.Invoke();
+            Assert.That(scene.Menu.Page, Is.EqualTo(MenuPage.Themes));
+            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("3/3 levels"));
+            Assert.That(scene.Menu.Cards[4].Locked, Is.False, "Letters opened Numbers");
+            Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("cat"), "the first level still to play");
+        }
+
+        [UnityTest]
+        public IEnumerator IdsThatDoNotExistOrAreLockedAreRefused()
+        {
+            GameSessionDriver driver = Launch();
+            int cat = driver.Catalog.IndexOf("cat");
+            LogAssert.Expect(LogType.Warning, new Regex("no level \"ghost\""));
+            Assert.That(driver.OpenLevel("ghost"), Is.False);
+            LogAssert.Expect(LogType.Warning, new Regex("no theme \"space\""));
+            Assert.That(driver.OpenTheme("space"), Is.False);
+            Assert.That(driver.OpenTheme(99), Is.False);
+            Assert.That(driver.OpenTheme(-1), Is.False);
+            Assert.That(driver.OpenLevel(-1), Is.False);
+            Assert.That(driver.OpenLevel(999), Is.False);
+            Assert.That(driver.OpenLevel(cat), Is.False, "a locked level");
+            Assert.That(driver.OpenTheme("nature"), Is.False, "a locked theme");
+            Assert.That(driver.Level, Is.Null, "nothing was played");
+            ThemeMenuView menu = scene.Menu;
+            menu.ShowThemes();
+            Assert.That(menu.ShowLevels(1), Is.False, "locked");
+            Assert.That(menu.ShowLevels(42), Is.False);
+            Assert.That(menu.ChooseLevel(cat), Is.False);
+            Assert.That(menu.ChooseLevel(-5), Is.False);
+            Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
+            Assert.That(menu.PictureOf("ghost"), Is.Null);
+            yield return null;
+
+            // A save naming a level that is gone, and completions of unknown levels: read, kept, harmless.
+            Directory.CreateDirectory(dir);
+            var odd = new PlayerProgress { SelectedLevelId = "ghost" };
+            odd.MarkCompleted("old-level");
+            File.WriteAllText(SavePath, ProgressCodec.Write(odd));
+            driver = Launch();
+            Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
+            Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("fish")));
+            Assert.That(driver.Catalog.Progress.IsCompleted("old-level"), Is.True, "kept");
+            Assert.That(driver.LoadLevel(driver.ResumeIndex), Is.True);
+
+            // A broken themes file: no themes (one list of levels) and a warning; the game still plays.
+            LogAssert.Expect(LogType.Warning, new Regex("themes file has problems"));
+            driver = Launch(ThemeSet.Read("{ broken"));
+            Assert.That(driver.Catalog.Layout, Is.Null);
+            Assert.That(scene.Menu.ShowThemes(), Is.False, "no menu without themes");
+            Assert.That(driver.LoadLevel(driver.ResumeIndex), Is.True);
+        }
+
+        [UnityTest]
+        public IEnumerator TheSceneWearsEachThemesLook()
+        {
+            // The shipped themes, Cars driving a toy truck model.
+            ThemeSet themes = Themes();
+            themes.Find("cars").Visual.TruckVariant = "toy";
+            GameSessionDriver driver = Launch(themes);
+            toy = TruckModelBuilder.Build();
+            toy.gameObject.SetActive(false);
+            scene.ThemeVisuals.SetTruckVariant("toy", toy);
+            TruckVisual standard = scene.Trucks.Prefab;
+            driver.UnlockAllLevels = true;
+            yield return null;
+
+            Assert.That(driver.OpenTheme("nature"), Is.True);
+            Assert.That(driver.CurrentTheme.ThemeId, Is.EqualTo("nature"));
+            Assert.That(Hex(scene.Preview.BoardTint), Is.EqualTo(themes.Find("nature").Visual.BoardColor.ToString()));
+            Assert.That(Hex(scene.Table.Tint), Is.EqualTo(themes.Find("nature").Visual.TableTint.ToString()));
+            Assert.That(scene.Trucks.Prefab, Is.SameAs(standard));
+
+            Assert.That(driver.OpenTheme("cars"), Is.True);
+            Assert.That(Hex(scene.Preview.BoardTint), Is.EqualTo(themes.Find("cars").Visual.BoardColor.ToString()));
+            Assert.That(scene.Trucks.Prefab, Is.SameAs(toy), "the theme's truck variant");
+            // The rules are the same: the level is an ordinary GameEngine game.
+            Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(driver.Level.Picture.CubeCount));
+
+            Assert.That(driver.OpenTheme("letters"), Is.True);
+            Assert.That(scene.Trucks.Prefab, Is.SameAs(standard), "back to the standard truck");
+            // A level from outside every theme wears the default look.
+            driver.Play(Levels().Get("strawberry"));
+            Assert.That(scene.ThemeVisuals.AppliedTheme, Is.Null);
+            Assert.That(Hex(scene.Preview.BoardTint), Is.EqualTo("#e9dcc6"));
+        }
+
+        static string Hex(Color c)
+        {
+            Color32 c32 = c;
+            return $"#{c32.r:x2}{c32.g:x2}{c32.b:x2}";
+        }
+    }
+}

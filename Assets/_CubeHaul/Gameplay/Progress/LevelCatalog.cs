@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 
 namespace CubeHaul.Gameplay.Progress
@@ -57,14 +58,18 @@ namespace CubeHaul.Gameplay.Progress
     ///
     /// Unlocking: the first level is always open; a level opens when the one before it is completed, and a completed
     /// level stays open. So a level added at the end opens for a player who had finished the old last one, and a level
-    /// put in between opens once the level before it is done. Engine-free.
+    /// put in between opens once the level before it is done.
+    ///
+    /// With themes (Task 20, a <see cref="ThemeLayout"/>), "the one before it" is the one before it in its theme, and a
+    /// theme opens once enough levels of the theme before it are completed (<see cref="ThemeDefinition.UnlockAfter"/>;
+    /// the first theme is open). Next, browsing and resuming stay within a theme. Engine-free.
     /// </summary>
     public sealed class LevelCatalog
     {
         readonly LevelInfo[] levels;
         readonly Dictionary<string, int> indexById = new Dictionary<string, int>(StringComparer.Ordinal);
 
-        public LevelCatalog(IReadOnlyList<LevelInfo> levelsInOrder, PlayerProgress progress)
+        public LevelCatalog(IReadOnlyList<LevelInfo> levelsInOrder, PlayerProgress progress, ThemeLayout layout = null)
         {
             if (levelsInOrder == null) throw new ArgumentNullException(nameof(levelsInOrder));
             levels = new LevelInfo[levelsInOrder.Count];
@@ -77,10 +82,12 @@ namespace CubeHaul.Gameplay.Progress
                 levels[i] = info;
             }
             Progress = progress ?? new PlayerProgress();
+            if (layout != null && layout.LevelCount != levels.Length) throw new ArgumentException("the theme layout is for another level list", nameof(layout));
+            Layout = layout;
         }
 
         /// <summary>The catalog of a level repository's levels, in its order.</summary>
-        public static LevelCatalog For(LevelRepository repository, PlayerProgress progress)
+        public static LevelCatalog For(LevelRepository repository, PlayerProgress progress, ThemeSet themes = null)
         {
             if (repository == null) throw new ArgumentNullException(nameof(repository));
             var infos = new List<LevelInfo>(repository.Count);
@@ -89,10 +96,25 @@ namespace CubeHaul.Gameplay.Progress
                 LevelDefinition d = repository.GetAt(i);
                 infos.Add(new LevelInfo(d.LevelId, string.IsNullOrEmpty(d.ThemeId) ? "default" : d.ThemeId, d.Name));
             }
-            return new LevelCatalog(infos, progress);
+            ThemeLayout layout = null;
+            if (themes != null && themes.Count > 0)
+            {
+                var ids = new List<string>(infos.Count);
+                var themeIds = new List<string>(infos.Count);
+                foreach (LevelInfo info in infos)
+                {
+                    ids.Add(info.LevelId);
+                    themeIds.Add(info.ThemeId);
+                }
+                layout = new ThemeLayout(themes, ids, themeIds);
+            }
+            return new LevelCatalog(infos, progress, layout);
         }
 
         public PlayerProgress Progress { get; }
+
+        /// <summary>The themes over the levels, or null (one list, Task 19).</summary>
+        public ThemeLayout Layout { get; }
         public int Count => levels.Length;
 
         /// <summary>Every level open (testing and level design; never saved).</summary>
@@ -103,7 +125,45 @@ namespace CubeHaul.Gameplay.Progress
         public LevelCatalogEntry Entry(int index)
         {
             if (index < 0 || index >= levels.Length) throw new ArgumentOutOfRangeException(nameof(index), $"there are {levels.Length} levels");
-            return new LevelCatalogEntry(index, levels[index], !IsUnlocked(index), Progress.IsCompleted(levels[index].LevelId), index + 1 < levels.Length ? index + 1 : -1);
+            LevelInfo info = levels[index];
+            if (Layout != null)
+            {
+                int t = Layout.ThemeOf(index);
+                info = new LevelInfo(info.LevelId, t >= 0 ? Layout.Theme(t).ThemeId : info.ThemeId, info.Name);
+                return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), Layout.NextInTheme(index));
+            }
+            return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), index + 1 < levels.Length ? index + 1 : -1);
+        }
+
+        /// <summary>The level's theme (index into <see cref="Layout"/>), or -1 without themes or for a level left out.</summary>
+        public int ThemeOf(int index) => Layout != null ? Layout.ThemeOf(index) : -1;
+
+        /// <summary>Whether a theme is open: the first always; another once the theme before it is open and enough of its levels are completed.</summary>
+        public bool IsThemeUnlocked(int theme)
+        {
+            if (Layout == null || theme < 0 || theme >= Layout.ThemeCount) return false;
+            if (UnlockAll || theme == 0 || CompletedIn(theme) > 0) return true;
+            int before = theme - 1;
+            int needed = Math.Min(Layout.Theme(theme).UnlockAfter, Layout.LevelsOf(before).Count);
+            return IsThemeUnlocked(before) && CompletedIn(before) >= needed;
+        }
+
+        /// <summary>How many more levels of the theme before it open this theme (0 when open).</summary>
+        public int LevelsToUnlock(int theme)
+        {
+            if (Layout == null || theme <= 0 || IsThemeUnlocked(theme)) return 0;
+            int before = theme - 1;
+            return Math.Max(1, Math.Min(Layout.Theme(theme).UnlockAfter, Layout.LevelsOf(before).Count) - CompletedIn(before));
+        }
+
+        /// <summary>Completed levels of a theme.</summary>
+        public int CompletedIn(int theme)
+        {
+            if (Layout == null || theme < 0 || theme >= Layout.ThemeCount) return 0;
+            int n = 0;
+            foreach (int i in Layout.LevelsOf(theme))
+                if (Progress.IsCompleted(levels[i].LevelId)) n++;
+            return n;
         }
 
         /// <summary>Play index of a level id, or -1 (not in this version).</summary>
@@ -112,7 +172,14 @@ namespace CubeHaul.Gameplay.Progress
         public bool IsUnlocked(int index)
         {
             if (index < 0 || index >= levels.Length) return false;
-            return UnlockAll || index == 0 || Progress.IsCompleted(levels[index].LevelId) || Progress.IsCompleted(levels[index - 1].LevelId);
+            if (UnlockAll) return Layout == null || Layout.ThemeOf(index) >= 0;
+            if (Layout == null) return index == 0 || Progress.IsCompleted(levels[index].LevelId) || Progress.IsCompleted(levels[index - 1].LevelId);
+            int theme = Layout.ThemeOf(index);
+            if (theme < 0) return false; // left out of every theme: never playable
+            if (Progress.IsCompleted(levels[index].LevelId)) return true;
+            if (!IsThemeUnlocked(theme)) return false;
+            int before = Layout.PreviousInTheme(index);
+            return before < 0 || Progress.IsCompleted(levels[before].LevelId);
         }
 
         /// <summary>Levels of this version the player has completed.</summary>
@@ -138,10 +205,38 @@ namespace CubeHaul.Gameplay.Progress
                 if (levels.Length == 0) return -1;
                 int selected = IndexOf(Progress.SelectedLevelId);
                 if (selected >= 0 && IsUnlocked(selected)) return selected;
+                return FirstToPlay();
+            }
+        }
+
+        /// <summary>The first open level not yet completed (theme by theme), else the first level.</summary>
+        int FirstToPlay()
+        {
+            if (Layout == null)
+            {
                 for (int i = 0; i < levels.Length; i++)
                     if (IsUnlocked(i) && !Progress.IsCompleted(levels[i].LevelId)) return i;
                 return 0;
             }
+            int first = -1;
+            for (int t = 0; t < Layout.ThemeCount; t++)
+                foreach (int i in Layout.LevelsOf(t))
+                {
+                    if (first < 0) first = i;
+                    if (IsUnlocked(i) && !Progress.IsCompleted(levels[i].LevelId)) return i;
+                }
+            return first >= 0 ? first : 0;
+        }
+
+        /// <summary>The level to open a theme on: its first open level not yet completed, else its first; -1 for a locked or empty theme.</summary>
+        public int ResumeIndexIn(int theme)
+        {
+            if (Layout == null || !IsThemeUnlocked(theme) || Layout.LevelsOf(theme).Count == 0) return -1;
+            int selected = IndexOf(Progress.SelectedLevelId);
+            if (selected >= 0 && Layout.ThemeOf(selected) == theme && IsUnlocked(selected)) return selected;
+            foreach (int i in Layout.LevelsOf(theme))
+                if (IsUnlocked(i) && !Progress.IsCompleted(levels[i].LevelId)) return i;
+            return Layout.LevelsOf(theme)[0];
         }
 
         /// <summary>Records the level the player is on; true if that changed the progress.</summary>
@@ -162,6 +257,13 @@ namespace CubeHaul.Gameplay.Progress
         {
             if (index < 0 || index >= levels.Length) throw new ArgumentOutOfRangeException(nameof(index));
             Progress.MarkCompleted(levels[index].LevelId);
+            if (Layout != null && Layout.ThemeOf(index) >= 0)
+            {
+                // The next level of the theme; after its last, the first level still to play (often in the theme just opened).
+                int after = Layout.NextInTheme(index);
+                Progress.SelectedLevelId = levels[after >= 0 ? after : FirstToPlay()].LevelId;
+                return after >= 0 ? after : Layout.LevelsOf(Layout.ThemeOf(index))[0];
+            }
             int next = index + 1 < levels.Length ? index + 1 : 0;
             Progress.SelectedLevelId = levels[next].LevelId;
             return next;
@@ -175,6 +277,17 @@ namespace CubeHaul.Gameplay.Progress
         {
             if (levels.Length == 0) return -1;
             int dir = step < 0 ? -1 : 1;
+            if (Layout != null && Layout.ThemeOf(from) >= 0)
+            {
+                IReadOnlyList<int> list = Layout.LevelsOf(Layout.ThemeOf(from));
+                int at = Layout.PositionOf(from);
+                for (int k = 1; k < list.Count; k++)
+                {
+                    int i = list[((at + dir * k) % list.Count + list.Count) % list.Count];
+                    if (IsUnlocked(i)) return i;
+                }
+                return from;
+            }
             for (int k = 1; k < levels.Length; k++)
             {
                 int i = ((from + dir * k) % levels.Length + levels.Length) % levels.Length;

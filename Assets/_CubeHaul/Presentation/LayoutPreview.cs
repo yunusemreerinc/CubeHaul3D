@@ -101,7 +101,7 @@ namespace CubeHaul.Presentation
             lit = Keep(new Material(litShader) { name = "Layout Preview Lit" });
             unlit = Keep(new Material(unlitShader) { name = "Layout Preview Field" });
 
-            Box("Board", DesignLayout.Board, BoardHeight, BoardColor);
+            Box("Board", DesignLayout.Board, BoardHeight, boardTint);
             if (showField) Field(Picture());
             if (showRamp) Box("Ramp", DesignLayout.Tunnel, 2, new Color32(0x56, 0x5c, 0x68, 0xff));
             if (!showDockAndTray) return;
@@ -123,6 +123,26 @@ namespace CubeHaul.Presentation
             var cells = new int[29 * 29];
             for (int i = 0; i < cells.Length; i++) cells[i] = (i % 29 / 4 + i / 29 / 4) % 2;
             return new PictureDefinition(29, 29, cells, new[] { "#e8424f", "#5cc464" });
+        }
+
+        Color boardTint = BoardColor;
+
+        /// <summary>The board's color now (a theme's board color, Task 20; BoardColor by default).</summary>
+        public Color BoardTint => boardTint;
+
+        /// <summary>Paints the board (the theme's look); kept across rebuilds.</summary>
+        public void SetBoardColor(Color color)
+        {
+            boardTint = color;
+            foreach (Renderer r in renderers)
+            {
+                if (r == null || r.name != "Board") continue;
+                var block = new MaterialPropertyBlock();
+                r.GetPropertyBlock(block);
+                block.SetColor("_BaseColor", color);
+                block.SetColor("_Color", color);
+                r.SetPropertyBlock(block);
+            }
         }
 
         void Box(string name, RectD design, float height, Color color)

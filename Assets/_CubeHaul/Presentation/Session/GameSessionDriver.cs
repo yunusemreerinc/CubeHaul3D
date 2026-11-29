@@ -3,6 +3,7 @@ using System.IO;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
+using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Trucks;
@@ -27,6 +28,10 @@ namespace CubeHaul.Presentation.Session
     /// the next, and both are saved at once (<see cref="ProgressStore"/>, a versioned file with a backup in
     /// Application.persistentDataPath) when <see cref="SaveProgress"/> is on, which the game scene sets. Off (the
     /// default, so tests and tools never touch the player's save) the progress lives in memory only.
+    ///
+    /// Themes (Task 20, docs/THEMES.md): with the library's themes file the catalog plays the levels theme by theme.
+    /// The top bar's title counts within the theme ("2/3 · Rubber Duck"), Next and Previous stay in it, and a level or
+    /// theme asked for by an id that does not exist (or is locked) is refused, not played.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -57,6 +62,8 @@ namespace CubeHaul.Presentation.Session
         FlowScreen reported = FlowScreen.Playing;
         ProgressStore store;
         LevelCatalog catalog;
+        ThemeSet themes;
+        bool themesRead;
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
@@ -138,11 +145,81 @@ namespace CubeHaul.Presentation.Session
                     if (s.LastOutcome == ProgressLoadOutcome.FromBackup || s.LastOutcome == ProgressLoadOutcome.Reset)
                         Debug.LogWarning($"GameSessionDriver: the saved progress could not be read ({s.LastProblem}); " +
                                          (s.LastOutcome == ProgressLoadOutcome.FromBackup ? "the save before it is used." : "starting fresh. The unreadable save is kept aside."), this);
-                    catalog = LevelCatalog.For(Levels, progress);
+                    ThemeSet set = Themes;
+                    if (set != null && set.Problems.Count > 0)
+                        Debug.LogWarning("GameSessionDriver: the themes file has problems:\n" + string.Join("\n", set.Problems), this);
+                    catalog = LevelCatalog.For(Levels, progress, set);
                     catalog.UnlockAll = unlockAllLevels;
+                    if (catalog.Layout != null && catalog.Layout.Problems.Count > 0)
+                        Debug.LogWarning("GameSessionDriver: the themes and the levels do not match:\n" + string.Join("\n", catalog.Layout.Problems), this);
                 }
                 return catalog;
             }
+        }
+
+        /// <summary>The library's themes (read once), or those given to <see cref="UseThemes"/>; null for one list of levels.</summary>
+        public ThemeSet Themes
+        {
+            get
+            {
+                if (!themesRead)
+                {
+                    themesRead = true;
+                    if (themes == null && library != null) themes = library.LoadThemes();
+                }
+                return themes;
+            }
+        }
+
+        /// <summary>Plays the levels theme by theme with these themes (tests, tools); null: one list.</summary>
+        public void UseThemes(ThemeSet set)
+        {
+            themes = set;
+            themesRead = true;
+            catalog = null;
+        }
+
+        /// <summary>The theme of the level being played (index into Catalog.Layout), or -1.</summary>
+        public int ThemeIndex => playing >= 0 && Catalog?.Layout != null ? Catalog.ThemeOf(playing) : -1;
+
+        /// <summary>The theme of the level being played, or null.</summary>
+        public ThemeDefinition CurrentTheme => ThemeIndex >= 0 ? Catalog.Layout.Theme(ThemeIndex) : null;
+
+        /// <summary>While true nothing moves (a menu over the game); the trucks are still drawn.</summary>
+        public bool Paused { get; set; }
+
+        /// <summary>
+        /// Opens a theme on its level to play (its first open level not completed, else its first), on the start screen.
+        /// False, and nothing changes, for a theme that does not exist, is locked or has no levels.
+        /// </summary>
+        public bool OpenTheme(int theme, bool showStart = true)
+        {
+            int index = Catalog != null ? Catalog.ResumeIndexIn(theme) : -1;
+            return index >= 0 && LoadLevel(index, showStart);
+        }
+
+        public bool OpenTheme(string themeId, bool showStart = true)
+        {
+            int t = Catalog?.Layout != null ? Catalog.Layout.IndexOfTheme(themeId) : -1;
+            if (t < 0) Debug.LogWarning($"GameSessionDriver: there is no theme \"{themeId}\".", this);
+            return t >= 0 && OpenTheme(t, showStart);
+        }
+
+        /// <summary>
+        /// Plays a level the player may play (an open one), on the start screen. False, and nothing changes, for an
+        /// index or id that does not exist or a locked level.
+        /// </summary>
+        public bool OpenLevel(int index, bool showStart = true)
+        {
+            if (Catalog == null || index < 0 || index >= Catalog.Count || !Catalog.IsUnlocked(index)) return false;
+            return LoadLevel(index, showStart);
+        }
+
+        public bool OpenLevel(string levelId, bool showStart = true)
+        {
+            int index = Catalog != null ? Catalog.IndexOf(levelId) : -1;
+            if (index < 0) Debug.LogWarning($"GameSessionDriver: there is no level \"{levelId}\".", this);
+            return index >= 0 && OpenLevel(index, showStart);
         }
 
         /// <summary>
@@ -164,9 +241,20 @@ namespace CubeHaul.Presentation.Session
         /// <summary>The library index of the level being played, or -1 for a level given to <see cref="Play"/> directly.</summary>
         public int PlayingIndex => playing;
         /// <summary>The top bar's title: "2/10 · Mushroom", or the level's name for a level from outside the library.</summary>
-        public string LevelTitle => level == null ? "" : playing >= 0 ? $"{playing + 1}/{LevelCount} · {level.Name}" : level.Name;
-        /// <summary>The won panel's button: "Back to level 1" after the last level.</summary>
-        public bool IsLastLevel => playing >= 0 && GameFlow.IsLast(playing, LevelCount);
+        public string LevelTitle
+        {
+            get
+            {
+                if (level == null) return "";
+                if (playing < 0) return level.Name;
+                int theme = ThemeIndex;
+                if (theme >= 0) return $"{Catalog.Layout.PositionOf(playing) + 1}/{Catalog.Layout.LevelsOf(theme).Count} · {level.Name}";
+                return $"{playing + 1}/{LevelCount} · {level.Name}";
+            }
+        }
+
+        /// <summary>The won panel's button: the last level (of its theme, with themes): "All themes" or "Back to level 1".</summary>
+        public bool IsLastLevel => playing >= 0 && (ThemeIndex >= 0 ? Catalog.Layout.NextInTheme(playing) < 0 : GameFlow.IsLast(playing, LevelCount));
 
         public bool ShowStartScreen
         {
@@ -247,9 +335,30 @@ namespace CubeHaul.Presentation.Session
         }
 
         /// <summary>The next level of the library (after the last, the first); a level from outside it is played again.</summary>
-        public bool NextLevel() => playing >= 0 ? LoadLevel(GameFlow.NextIndex(playing, LevelCount)) : Restart();
+        public bool NextLevel()
+        {
+            if (playing < 0) return Restart();
+            if (ThemeIndex >= 0)
+            {
+                // The next level of the theme; after its last, the level to play next (often in the theme it opened).
+                int next = Catalog.Layout.NextInTheme(playing);
+                return LoadLevel(next >= 0 ? next : Catalog.ResumeIndex);
+            }
+            return LoadLevel(GameFlow.NextIndex(playing, LevelCount));
+        }
 
-        public bool PreviousLevel() => playing >= 0 ? LoadLevel(GameFlow.PreviousIndex(playing, LevelCount)) : Restart();
+        public bool PreviousLevel()
+        {
+            if (playing < 0) return Restart();
+            int theme = ThemeIndex;
+            if (theme >= 0)
+            {
+                int before = Catalog.Layout.PreviousInTheme(playing);
+                var list = Catalog.Layout.LevelsOf(theme);
+                return LoadLevel(before >= 0 ? before : list[list.Count - 1]);
+            }
+            return LoadLevel(GameFlow.PreviousIndex(playing, LevelCount));
+        }
 
         /// <summary>The start screen's Play: the level starts moving.</summary>
         public void StartPlaying() => flow.Play();
@@ -344,6 +453,11 @@ namespace CubeHaul.Presentation.Session
         public void Frame(float seconds)
         {
             if (loop == null) return;
+            if (Paused)
+            {
+                if (trucks != null) trucks.Render((float)loop.Alpha);
+                return;
+            }
             if (flow.Screen != FlowScreen.Start)
             {
                 loop.Frame(seconds);

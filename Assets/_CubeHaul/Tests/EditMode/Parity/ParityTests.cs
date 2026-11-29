@@ -32,7 +32,8 @@ namespace CubeHaul.Tests.EditMode.Parity
 
         static IEnumerable<string> Files() => ParityScenario.Files();
 
-        static IEnumerable<string> LevelIds() => LevelRepository.LoadDirectory(ProjectPaths.Of(Content)).ThrowIfErrors().LevelIds;
+        // The ten levels ported from cube-hunt (the TypeScript reference has scenarios for these).
+        static IEnumerable<string> LevelIds() => CubeHuntLevels.Ids;
 
         static List<ParityScenario> All() => Files().Select(Scenario).ToList();
 

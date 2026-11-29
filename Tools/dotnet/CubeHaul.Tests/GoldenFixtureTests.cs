@@ -27,8 +27,11 @@ namespace CubeHaul.Tests.LevelFormat
         static IEnumerable<string> ScenarioFiles() =>
             Directory.GetFiles(Path.Combine(Repo, GoldenDir, "scenarios"), "*.json").Select(Path.GetFileName).OrderBy(f => f, StringComparer.Ordinal);
 
+        // The ten level files exported from cube-hunt (the manifest pins them byte for byte); CubeHaul's own levels
+        // (Task 20) are not TypeScript output.
         static IEnumerable<string> LevelFiles() =>
-            Directory.GetFiles(Path.Combine(Repo, LevelsDir), "*.json").Select(Path.GetFileName).OrderBy(f => f, StringComparer.Ordinal);
+            Directory.GetFiles(Path.Combine(Repo, LevelsDir), "*.json").Select(Path.GetFileName)
+                .Where(EditMode.CubeHuntLevels.IsPortedFile).OrderBy(f => f, StringComparer.Ordinal);
 
         /// <summary>FNV-1a 32 over int32 values fed as 4 little-endian bytes (scripts/golden/hash.ts).</summary>
         public static string Fnv1a(IEnumerable<int> values)
@@ -66,7 +69,7 @@ namespace CubeHaul.Tests.LevelFormat
                 }
             }
             var onDisk = Directory.GetFiles(Path.Combine(Repo, GoldenDir), "*.json", SearchOption.AllDirectories)
-                .Concat(Directory.GetFiles(Path.Combine(Repo, LevelsDir), "*.json"))
+                .Concat(LevelFiles().Select(f => Path.Combine(Repo, LevelsDir, f)))
                 .Select(p => Path.GetRelativePath(Repo, p).Replace('\\', '/'))
                 .Where(p => !p.EndsWith("manifest.json"))
                 .OrderBy(p => p, StringComparer.Ordinal);

@@ -158,7 +158,7 @@ Henüz karar bekleyen: **Company Name** (`DefaultCompany`) ve uygulama paket kim
 
 | Takım | Yer | Ne sınar | Nerede koşar |
 |---|---|---|---|
-| EditMode | `Tests/EditMode` | Saf katmanların Unity'ye başvurmaması ve bağımlılık yönü; 10 bölüm dosyasının oyunun okuyucusuyla yüklenmesi; `SimConstants` değerleri | Unity Test Runner **ve** `dotnet test` (testler yalnızca NUnit ve saf .NET kullanır) |
+| EditMode | `Tests/EditMode` | Saf katmanların Unity'ye başvurmaması ve bağımlılık yönü; bölüm dosyalarının oyunun okuyucusuyla yüklenmesi; `SimConstants` değerleri | Unity Test Runner **ve** `dotnet test` (testler yalnızca NUnit ve saf .NET kullanır) |
 | PlayMode | `Tests/PlayMode` | Motorun kare ilerletmesi; `WorldMapper` dönüşümü; oyun sahnesinin her ekran boyunda taşmadan yerleşmesi (Görev 11) | Yalnızca Unity |
 | Yapı | `Tools/dotnet/CubeHaul.Tests/UnityProjectTests.cs` | Klasörler, asmdef kuralları, paket sürümlerinin tam sabitlenmesi, editör sürümü, proje ayarları (§3.1), URP ataması, `.meta` dosyaları | `dotnet test` |
 
@@ -174,13 +174,13 @@ EditMode testleri proje kökünü çalışma dizininden bulur (`ProjectPaths`). 
    `Library/`'yi kurar; ilk açılış birkaç dakika sürer.
 3. **Console** penceresinde derleme hatası olmamalı. Paket sürümüyle ilgili bir uyarı çıkarsa
    **Window ▸ Package Manager**'da önerilen sürüme güncelleyin.
-4. **Window ▸ General ▸ Test Runner** › **EditMode** › **Run All**: 777 testin hepsi yeşil olmalı (Görev 19 itibarıyla; Board için 48, Game için 73, üretici/çözücü için 114, eşdeğerlik için 41, ekran yerleşimi için 53, küp alanı için 20, yollar için 168, kamyon hareketi için 12, oyun döngüsü için 56, JSON sayı okuma için 35, tepsi ve slot arayüzü için 28, oyun akışı için 6, 3D görünüm için 22, ilerleme ve yayın kilidi için 25 test dahil; [PROGRESS.md](PROGRESS.md), [VISUALS.md](VISUALS.md), [GAME_FLOW.md](GAME_FLOW.md), [TRAY_UI.md](TRAY_UI.md), [SESSION.md](SESSION.md)). Eşdeğerlik raporu `Logs/cubehaul-parity-report.txt`'ye yazılır ([PARITY.md](PARITY.md))
+4. **Window ▸ General ▸ Test Runner** › **EditMode** › **Run All**: 914 testin hepsi yeşil olmalı (Görev 20 itibarıyla; Board için 48, Game için 73, üretici/çözücü için 114, eşdeğerlik için 41, ekran yerleşimi için 53, küp alanı için 20, yollar için 168, kamyon hareketi için 12, oyun döngüsü için 56, JSON sayı okuma için 35, tepsi ve slot arayüzü için 28, oyun akışı için 6, 3D görünüm için 22, ilerleme ve yayın kilidi için 25, temalar için 10 test dahil; 19 bölümün kural ve görsel testleri de buna dahil; [THEMES.md](THEMES.md), [PROGRESS.md](PROGRESS.md), [VISUALS.md](VISUALS.md), [GAME_FLOW.md](GAME_FLOW.md), [TRAY_UI.md](TRAY_UI.md), [SESSION.md](SESSION.md)). Eşdeğerlik raporu `Logs/cubehaul-parity-report.txt`'ye yazılır ([PARITY.md](PARITY.md))
    (Görev 05'in 9 testi ve Görev 06'nın veri modeli testleri: `NoDataLossTests`, `RealLevelTests`, `DeepCopyTests`,
    `LevelRepositoryTests`, `ErrorReportTests`, `JsonWriterTests`).
-5. Aynı pencerede **PlayMode** › **Run All**: 67 test yeşil olmalı (Görev 19: `ProgressSceneTests` ilerlemenin kapanıp açılınca korunduğunu sınar; Görev 18: `TrayLookTests` tepsi ve slotların cube-hunt görünümünü sınar; `VisualSceneTests` 3D sahneyi ve Low/High kalite seviyelerini sınar; Görev 17: `GameFlowSceneTests` ilk 3 bölümü art arda oynar; Görev 16: `TrayInputTests` sanal fare ve dokunmatik ekranla aynı hamleleri, `GameSceneLayoutTests` 7 ekranda tepsiyi ve slotları sınar; Görev 15: `GameLoopTests` ilk bölümü sahnede baştan sona oynar; Görev 14: `TruckTests`; Görev 13: `RoadDebugGizmosTests`; Görev 12: `GridPresenterTests` çileği 3D küplerle çizer, [GRID_VIEW §5](GRID_VIEW.md#5-doğrulama); Görev 11: `GameSceneLayoutTests` sahneyi 7 ekran boyunda ölçer, [SCENE_LAYOUT §5](SCENE_LAYOUT.md#5-doğrulama)).
-6. Menüden **CubeHaul ▸ Validate Level Files**: Console'da "all 10 level files are valid" yazmalı.
+5. Aynı pencerede **PlayMode** › **Run All**: 71 test yeşil olmalı (Görev 20: `ThemeMenuSceneTests` tema ve bölüm seçimini kayıtla birlikte sınar; Görev 19: `ProgressSceneTests` ilerlemenin kapanıp açılınca korunduğunu sınar; Görev 18: `TrayLookTests` tepsi ve slotların cube-hunt görünümünü sınar; `VisualSceneTests` 3D sahneyi ve Low/High kalite seviyelerini sınar; Görev 17: `GameFlowSceneTests` ilk 3 bölümü art arda oynar; Görev 16: `TrayInputTests` sanal fare ve dokunmatik ekranla aynı hamleleri, `GameSceneLayoutTests` 7 ekranda tepsiyi ve slotları sınar; Görev 15: `GameLoopTests` ilk bölümü sahnede baştan sona oynar; Görev 14: `TruckTests`; Görev 13: `RoadDebugGizmosTests`; Görev 12: `GridPresenterTests` çileği 3D küplerle çizer, [GRID_VIEW §5](GRID_VIEW.md#5-doğrulama); Görev 11: `GameSceneLayoutTests` sahneyi 7 ekran boyunda ölçer, [SCENE_LAYOUT §5](SCENE_LAYOUT.md#5-doğrulama)).
+6. Menüden **CubeHaul ▸ Validate Level Files**: Console'da "all 19 level files are valid" yazmalı.
 7. **CubeHaul ▸ Setup ▸ Open Game Scene** ile sahneyi açıp Play: Game penceresinde 1080×1920 ve 1170×2532 çözünürlüklerinde tahta üstte, slotlar ortada, tepsi altta, hiçbir şey taşmadan görünmeli. Oluşan sahneyi, `LevelLibrary.asset`'i ve `ProjectSettings/EditorBuildSettings.asset`'i commit edin.
-8. Menüden **CubeHaul ▸ Levels ▸ Verify Baked Trays**: Console'da "10 level files, 0 out of date, 0 without generation settings, 0 unreadable, 0 unverified" yazmalı (birkaç saniye sürer).
+8. Menüden **CubeHaul ▸ Levels ▸ Verify Baked Trays**: Console'da "19 level files, 0 out of date, 0 without generation settings, 0 unreadable, 0 unverified" yazmalı (birkaç saniye sürer).
 9. URP, giriş sistemi ve oynatıcı ayarları depoda hazırdır (§3.1); elle bir şey atamak gerekmez.
 10. Unity bir ayarı ya da paketi değiştirirse ilgili dosyaları commit edin (`Packages/*.json`, `ProjectSettings/*`,
    `.meta`). `Library/`, `Temp/`, `Logs/`, `UserSettings/` ve kökteki `.csproj`/`.sln` dosyaları `.gitignore`'dadır.
@@ -216,7 +216,7 @@ dotnet build Tools/dotnet/CubeHaul.UnityNUnitCheck
   `netstandard2.1` + C# 9 ile, **UnityEngine olmadan** derler; proje başvuruları asmdef başvurularıyla aynıdır
   (test edilir).
 - `Tools/dotnet/CubeHaul.Tests`: Unity EditMode testlerini (`Assets/_CubeHaul/Tests/EditMode`) aynen derleyip koşturur;
-  bölüm formatı, golden fixture ve proje yapısı testleri de buradadır. **983 / 983 geçti**, EditMode'un 777 testi dahil (Görev 18). Bellek ayırmama testleri (`BoardAllocationTests`,
+  bölüm formatı, golden fixture ve proje yapısı testleri de buradadır. **1119 / 1119 geçti**, EditMode'un 914 testi dahil (Görev 18). Bellek ayırmama testleri (`BoardAllocationTests`,
   `GameAllocationTests`) yalnızca burada koşar: `GC.GetAllocatedBytesForCurrentThread` Unity profilinde yok.
   `GeneratorTimingTests` bölüm başına üretim süresini yazar ([LEVEL_GENERATION §5](LEVEL_GENERATION.md#5-önceden-üretim-ve-çalışma-zamanı)).
 - `Tools/dotnet/CubeHaul.UnityNUnitCheck`: yalnızca derleme, test koşmaz. EditMode testlerini Unity'nin derlediği gibi

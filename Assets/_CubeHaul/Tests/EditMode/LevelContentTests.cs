@@ -19,8 +19,10 @@ namespace CubeHaul.Tests.EditMode
                 .Select(Path.GetFileName)
                 .OrderBy(f => f, StringComparer.Ordinal)
                 .ToArray();
-            Assert.That(files.Length, Is.EqualTo(Ids.Length));
-            for (int i = 0; i < files.Length; i++)
+            // The ten from cube-hunt first, in its order; CubeHaul's own levels (Task 20) come after them.
+            Assert.That(files.Length, Is.GreaterThanOrEqualTo(Ids.Length));
+            Assert.That(files.Take(Ids.Length), Is.EqualTo(CubeHuntLevels.Files));
+            for (int i = 0; i < Ids.Length; i++)
             {
                 string text = File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content/" + files[i]));
                 LevelReadResult result = LevelDefinitionReader.Read(text);

@@ -85,6 +85,19 @@ namespace CubeHaul.Presentation.Trucks
             set => prefab = value;
         }
 
+        /// <summary>
+        /// Drives this truck model from now on (a theme's truck variant, Task 20): every truck goes back, and the pool
+        /// of the old model is emptied. Call between levels.
+        /// </summary>
+        public void UsePrefab(TruckVisual model)
+        {
+            if (model == prefab) return;
+            Clear();
+            pool?.DestroyAll();
+            pool = null;
+            prefab = model;
+        }
+
         public ParticleFx Fx
         {
             get => fx;

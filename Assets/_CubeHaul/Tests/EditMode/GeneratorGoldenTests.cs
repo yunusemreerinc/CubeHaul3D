@@ -113,7 +113,8 @@ namespace CubeHaul.Tests.EditMode
 
         // ---- build.json ----
 
-        static IEnumerable<string> LevelIds() => LevelRepository.LoadDirectory(ProjectPaths.Of(Content)).ThrowIfErrors().LevelIds;
+        // The ten levels ported from cube-hunt: the TypeScript generator has fixtures for these (CubeHuntLevels).
+        static IEnumerable<string> LevelIds() => CubeHuntLevels.Ids;
 
         [TestCaseSource(nameof(LevelIds))]
         public void BuildTriesTheSameCandidatesAndChoosesTheSameTray(string levelId)

@@ -7,7 +7,9 @@ using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Roads;
 using CubeHaul.Presentation.Scenery;
 using CubeHaul.Presentation.Session;
+using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Menu;
 using CubeHaul.Presentation.Trucks;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -44,6 +46,9 @@ namespace CubeHaul.UI
             public PlayAreaView PlayArea;
             /// <summary>The start, won and stuck screens over everything (Task 17).</summary>
             public GameFlowView Flow;
+            /// <summary>Task 20: the theme cards and a theme's levels, over everything; and the themes' look in the scene.</summary>
+            public ThemeMenuView Menu;
+            public ThemeVisualApplier ThemeVisuals;
             public RoadDebugGizmos Roads;
             public TruckFleetView Trucks;
             /// <summary>Task 18: the 3D road, the particles, the quality level's effects.</summary>
@@ -126,6 +131,8 @@ namespace CubeHaul.UI
             sessionGo.transform.SetParent(c.Root.transform, false);
             c.Session = sessionGo.AddComponent<GameSessionDriver>();
             c.Session.Configure(c.Grid, c.Trucks, library);
+            c.ThemeVisuals = sessionGo.AddComponent<ThemeVisualApplier>();
+            c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks);
 
             var roadGo = new GameObject("Road");
             roadGo.transform.SetParent(world.transform, false);
@@ -224,6 +231,9 @@ namespace CubeHaul.UI
             c.Footer.anchoredPosition = Vector2.zero;
             RectTransform slot = Button(c.Footer, "Add Slot", "+1 Slot", new Vector2(0.5f, 0), new Vector2(0, 6 + 27), new Vector2(176, 54), ButtonGreen, 20);
             c.Controls.Add(slot);
+            // Task 20: the theme menu, at the left of the bottom bar.
+            RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(60, 6 + 27), new Vector2(92, 44), Purple, 17);
+            c.Controls.Add(themes);
 
             c.SessionControls = c.Canvas.gameObject.AddComponent<SessionControls>();
             c.SessionControls.Configure(c.Session, speed.GetComponent<Button>(), speed.Find("Label").GetComponent<Text>(),
@@ -232,6 +242,13 @@ namespace CubeHaul.UI
                 titleRect.GetComponent<Text>(), chip.GetComponent<Image>(), chip.Find("Label").GetComponent<Text>());
 
             BuildOverlay(c, canvasGo.transform);
+
+            // The theme menu over everything (Task 20). It builds its pages at run time from the level catalog.
+            RectTransform menu = Rect("Theme Menu", canvasGo.transform);
+            Stretch(menu);
+            c.Menu = menu.gameObject.AddComponent<ThemeMenuView>();
+            c.Menu.Configure(c.Session, themes.GetComponent<Button>());
+            c.Flow.Menu = c.Menu;
         }
 
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);
