@@ -77,6 +77,8 @@ namespace CubeHaul.EditorTools
             GameSceneComposer.Composition built = GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
             // The game scene keeps the player's progress in its save file (Task 19); composed elsewhere (tests) it stays in memory.
             built.Session.SaveProgress = true;
+            // And the settings in theirs (Task 23).
+            built.Settings.SaveSettings = true;
             // And opens on the theme cards (Task 20); composed elsewhere the menu stays closed.
             built.Menu.ShowOnStart = true;
             EditorSceneManager.SaveScene(scene, ScenePath);

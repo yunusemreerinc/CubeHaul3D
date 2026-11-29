@@ -27,6 +27,9 @@ namespace CubeHaul.UI.Hud
         RectTransform stripesClip;
         Image stripesMask;
         Image stripes, barTrack, barFill;
+        UiSymbol symbol;
+        RectTransform symbolRect;
+        float placedWidth, placedFaceH, placedDepth;
         int shownCount = int.MinValue;
         string shownText;
 
@@ -37,6 +40,9 @@ namespace CubeHaul.UI.Hud
         public VerticalGradient GlossGradient => glossGradient.Gradient;
         public CountLabelEffect LabelEffect => labelEffect;
         public RectTransform ShadowRect => shadowRect;
+        /// <summary>The color symbol (Task 23), or null before one was first shown.</summary>
+        public UiSymbol Symbol => symbol;
+        public bool SymbolShown => Visible && symbol != null && symbol.gameObject.activeSelf;
 
         /// <summary>draw.ts pod's shadow: rgba(80,45,15,0.28), blur 10, 4 down.</summary>
         public static readonly Color ShadowColor = new Color(80 / 255f, 45 / 255f, 15 / 255f, 0.28f);
@@ -106,6 +112,9 @@ namespace CubeHaul.UI.Hud
             UiSet.Pivot(Root, new Vector2(0.5f, pivotY));
             UiSet.Box(Root, bottomCenter + new Vector2(0, pivotY * height), new Vector2(width, height));
             float faceH = Mathf.Max(1, height - depth);
+            placedWidth = width;
+            placedFaceH = faceH;
+            placedDepth = depth;
             float mult = UiShapes.RadiusMultiplier(radius);
             // The soft shadow under the base, 4 of 14 corner radii lower, its blur reaching past it.
             float margin = UiShapes.SoftMargin(radius), drop = radius * 4f / 14f;
@@ -140,6 +149,31 @@ namespace CubeHaul.UI.Hud
         }
 
         /// <summary>The press flash over the face (main.ts pressGlow: white at 0.22 · dip).</summary>
+        /// <summary>
+        /// The color symbol of palette color <paramref name="colorIndex"/> in the face's top left corner (Task 23), in
+        /// ink that stands out on <paramref name="color"/>; or none (<paramref name="shown"/> false). Call after Place.
+        /// </summary>
+        public void ShowSymbol(bool shown, int colorIndex, PaletteColor color, float alpha)
+        {
+            if (!shown)
+            {
+                if (symbol != null && symbol.gameObject.activeSelf) symbol.gameObject.SetActive(false);
+                return;
+            }
+            if (symbol == null)
+            {
+                symbolRect = Rect("Symbol", Body);
+                symbol = symbolRect.gameObject.AddComponent<UiSymbol>();
+                symbol.raycastTarget = false;
+            }
+            if (!symbol.gameObject.activeSelf) symbol.gameObject.SetActive(true);
+            symbol.ColorIndex = colorIndex;
+            float size = Mathf.Max(4, Mathf.Min(placedFaceH * 0.34f, placedWidth * 0.24f));
+            Set(symbolRect, 3, placedDepth + placedFaceH - size - 4, size, size);
+            Color ink = ToColor(Gameplay.Visual.ColorSymbols.InkFor(color), 0.9f * alpha);
+            if (symbol.color != ink) symbol.color = ink;
+        }
+
         public void Flash(float amount) => flash.color = new Color(1, 1, 1, 0.22f * Mathf.Clamp01(amount));
 
         /// <summary>

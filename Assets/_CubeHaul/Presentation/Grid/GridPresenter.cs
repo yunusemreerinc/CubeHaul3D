@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Visual;
 using CubeHaul.Gameplay.Layout;
 using CubeHaul.Levels;
 using UnityEngine;
@@ -50,6 +51,13 @@ namespace CubeHaul.Presentation.Grid
         CubePool pool;
         Transform cubeRoot;
         Mesh mesh;
+        // Color symbols (Task 23): a flat symbol on each cube's top, one instanced draw per color, in dark or light ink.
+        bool showSymbols;
+        Mesh[] symbolMeshes = new Mesh[0];
+        Material inkDark, inkLight;
+        Matrix4x4[][] symbolInstances = new Matrix4x4[0][];
+        RenderParams[] symbolParams = new RenderParams[0];
+        static readonly Matrix4x4 SymbolOnTop = Matrix4x4.TRS(new Vector3(0, 0.505f, 0), Quaternion.identity, new Vector3(0.74f, 1, 0.74f));
         Board board;
         Transform bedRoot;
         GameObject[] bedObjects = new GameObject[0];
@@ -100,6 +108,27 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>The mesh of the beds under a palette color's cubes (a taken cube's bed is collapsed to a point), or null.</summary>
         public Mesh BedMeshOf(int color) => color >= 0 && color < bedMeshes.Length ? bedMeshes[color] : null;
 
+        /// <summary>A symbol on every cube for its color (Task 23); drawn in Play mode, with the instanced cubes.</summary>
+        public bool ShowSymbols
+        {
+            get => showSymbols;
+            set
+            {
+                if (showSymbols == value) return;
+                showSymbols = value;
+                instancesDirty = true;
+            }
+        }
+
+        /// <summary>Symbol draws issued in the last frame.</summary>
+        public int SymbolDraws { get; private set; }
+
+        /// <summary>Symbols drawn in the last frame (one per cube on the board with symbols on).</summary>
+        public int SymbolCount { get; private set; }
+
+        /// <summary>The mesh of color <paramref name="color"/>'s symbol (tests), or null.</summary>
+        public Mesh SymbolMeshOf(int color) => color >= 0 && color < symbolMeshes.Length ? symbolMeshes[color] : null;
+
         /// <summary>True when the board's cubes are drawn instanced (Play mode) rather than by their own renderers.</summary>
         public bool DrawsInstanced => instanced;
 
@@ -135,6 +164,9 @@ namespace CubeHaul.Presentation.Grid
             cubeRoot = null;
             if (bedRoot != null) DestroyNow(bedRoot.gameObject);
             bedRoot = null;
+            DestroyNow(inkDark);
+            DestroyNow(inkLight);
+            inkDark = inkLight = null;
         }
 
         void LateUpdate()
@@ -254,6 +286,11 @@ namespace CubeHaul.Presentation.Grid
             instanceCounts = new int[0];
             instanceParams = new RenderParams[0];
             InstancedCount = 0;
+            foreach (Mesh m in symbolMeshes) DestroyNow(m);
+            symbolMeshes = new Mesh[0];
+            symbolInstances = new Matrix4x4[0][];
+            symbolParams = new RenderParams[0];
+            SymbolCount = 0;
             field = null;
         }
 
@@ -277,7 +314,64 @@ namespace CubeHaul.Presentation.Grid
                     lightProbeUsage = LightProbeUsage.Off,
                     reflectionProbeUsage = ReflectionProbeUsage.Off,
                 };
+            // The symbols' meshes and their places, the same size as the cubes'.
+            symbolMeshes = new Mesh[colors];
+            symbolInstances = new Matrix4x4[colors][];
+            symbolParams = new RenderParams[colors];
+            for (int c = 0; c < colors; c++)
+            {
+                symbolMeshes[c] = SymbolMesh(c);
+                symbolInstances[c] = new Matrix4x4[counts[c]];
+                symbolParams[c] = new RenderParams(InkFor(field.Palette[c]))
+                {
+                    shadowCastingMode = ShadowCastingMode.Off,
+                    receiveShadows = true,
+                    layer = gameObject.layer,
+                    lightProbeUsage = LightProbeUsage.Off,
+                    reflectionProbeUsage = ReflectionProbeUsage.Off,
+                };
+            }
             instancesDirty = true;
+        }
+
+        Material InkFor(PaletteColor color)
+        {
+            bool dark = ColorSymbols.DarkInk(color);
+            if (dark && inkDark == null) inkDark = MaterialFor(ColorSymbols.Dark);
+            if (!dark && inkLight == null) inkLight = MaterialFor(ColorSymbols.Light);
+            return dark ? inkDark : inkLight;
+        }
+
+        /// <summary>Color <paramref name="color"/>'s symbol as a flat mesh in the cube's top plane, seen from both sides.</summary>
+        static Mesh SymbolMesh(int color)
+        {
+            float[] t = ColorSymbols.Triangles(color);
+            int n = t.Length / 2;
+            var vertices = new Vector3[n];
+            var normals = new Vector3[n];
+            // The picture's top (design y up) is the board's far side (+z).
+            for (int k = 0; k < n; k++)
+            {
+                vertices[k] = new Vector3(t[2 * k], 0, t[2 * k + 1]);
+                normals[k] = Vector3.up;
+            }
+            var tris = new int[n * 2];
+            for (int k = 0; k < n; k += 3)
+            {
+                // Both windings: visible from above whichever way the shape was wound.
+                tris[2 * k] = k;
+                tris[2 * k + 1] = k + 1;
+                tris[2 * k + 2] = k + 2;
+                tris[2 * k + 3] = k;
+                tris[2 * k + 4] = k + 2;
+                tris[2 * k + 5] = k + 1;
+            }
+            var mesh = new Mesh { name = "Symbol " + color, hideFlags = HideFlags.DontSave };
+            mesh.vertices = vertices;
+            mesh.normals = normals;
+            mesh.triangles = tris;
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         /// <summary>Issues this frame's instanced draws (Play mode): one per color, in chunks. Allocation-free.</summary>
@@ -291,6 +385,14 @@ namespace CubeHaul.Presentation.Grid
                 {
                     Graphics.RenderMeshInstanced(instanceParams[c], mesh, 0, instances[c], Mathf.Min(InstanceChunk, instanceCounts[c] - start), start);
                     InstancedDraws++;
+                }
+            SymbolDraws = 0;
+            if (!showSymbols) return;
+            for (int c = 0; c < symbolInstances.Length; c++)
+                for (int start = 0; start < instanceCounts[c]; start += InstanceChunk)
+                {
+                    Graphics.RenderMeshInstanced(symbolParams[c], symbolMeshes[c], 0, symbolInstances[c], Mathf.Min(InstanceChunk, instanceCounts[c] - start), start);
+                    SymbolDraws++;
                 }
         }
 
@@ -307,7 +409,9 @@ namespace CubeHaul.Presentation.Grid
                 GameObject go = cubes[i];
                 if (go == null) continue;
                 int c = field.ColorOf(i);
-                instances[c][instanceCounts[c]++] = go.transform.localToWorldMatrix;
+                Matrix4x4 m = go.transform.localToWorldMatrix;
+                if (showSymbols) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
+                instances[c][instanceCounts[c]++] = m;
                 InstancedCount++;
                 Bounds b = go.GetComponent<MeshRenderer>().bounds;
                 if (any) bounds.Encapsulate(b);
@@ -320,6 +424,13 @@ namespace CubeHaul.Presentation.Grid
                 rp.worldBounds = bounds;
                 instanceParams[c] = rp;
             }
+            for (int c = 0; c < symbolParams.Length; c++)
+            {
+                RenderParams rp = symbolParams[c];
+                rp.worldBounds = bounds;
+                symbolParams[c] = rp;
+            }
+            SymbolCount = showSymbols ? InstancedCount : 0;
         }
 
         /// <summary>One mesh per palette color: a flat square over each of its cubes' cells, just above the board.</summary>

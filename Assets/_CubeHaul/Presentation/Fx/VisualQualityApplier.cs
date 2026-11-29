@@ -23,6 +23,23 @@ namespace CubeHaul.Presentation.Fx
         FlowScreen lastScreen = FlowScreen.Playing;
 
         public VisualProfile Profile { get; private set; } = VisualProfile.Medium;
+
+        /// <summary>No particles and no confetti at all (Task 23: effects off).</summary>
+        public bool ParticlesOff
+        {
+            get => particlesOff;
+            set
+            {
+                if (particlesOff == value) return;
+                particlesOff = value;
+                Apply(true);
+            }
+        }
+
+        /// <summary>The win confetti (off with reduced motion, Task 23).</summary>
+        public bool ConfettiOn { get; set; } = true;
+
+        bool particlesOff;
         public int ConfettiBursts { get; private set; }
 
         public void Configure(Light light, TruckFleetView fleet, ParticleFx particles, GameSessionDriver gameDriver)
@@ -57,6 +74,7 @@ namespace CubeHaul.Presentation.Fx
 
         public void Apply(VisualProfile profile)
         {
+            if (particlesOff) profile = profile.WithoutParticles();
             Profile = profile;
             if (sun != null) sun.shadows = !profile.RealtimeShadows ? LightShadows.None : profile.SoftShadows ? LightShadows.Soft : LightShadows.Hard;
             if (trucks != null) trucks.BlobShadows = profile.BlobShadows;
@@ -66,7 +84,7 @@ namespace CubeHaul.Presentation.Fx
         /// <summary>Confetti in the picture's colors over the board.</summary>
         public void Celebrate()
         {
-            if (fx == null || driver == null || driver.Level == null) return;
+            if (fx == null || driver == null || driver.Level == null || !ConfettiOn || !Profile.HasParticles) return;
             string[] palette = driver.Level.Picture.Palette;
             var colors = new Color[palette.Length];
             for (int k = 0; k < palette.Length; k++)

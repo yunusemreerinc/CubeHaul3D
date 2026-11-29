@@ -57,6 +57,12 @@ namespace CubeHaul.UI.Hud
         public event Action<int, int, string> ColumnTapped;
 
         public HudModel Model => model;
+
+        /// <summary>Color symbols on the crates (Task 23).</summary>
+        public bool ShowSymbols { get; set; }
+
+        /// <summary>Reduced motion (Task 23): no shake, wobble, pop, overshoot, lift or spin.</summary>
+        public bool ReducedMotion { get; set; }
         public GameSessionDriver Driver => driver;
         public RectTransform Area => area;
         public int TapTargetCount => targets.Length;
@@ -227,6 +233,7 @@ namespace CubeHaul.UI.Hud
             GameSession session = driver != null ? driver.Session : null;
             if (session != bound) Bind(session);
             if (model == null) return;
+            model.ReducedMotion = ReducedMotion;
             model.Advance(Mathf.Min(Time.deltaTime, 0.05f));
             ScreenLayout layout = rig != null && rig.Layout != null ? rig.Layout : ScreenLayout.Compute(new ScreenLayoutInput
             {
@@ -277,6 +284,7 @@ namespace CubeHaul.UI.Hud
                     w.Paint(color, (float)look.BodyAlpha);
                     w.Flash((float)look.Dip);
                     w.Count(look.Count, color, Across(map, look.LabelSize), h * 0.58f, (float)look.LabelAlpha, !look.Front);
+                    w.ShowSymbol(ShowSymbols, look.Color, color, (float)look.LabelAlpha);
                 }
                 RectD front = model.FrontBox(c);
                 bool live = front.Width > 0;
@@ -321,16 +329,17 @@ namespace CubeHaul.UI.Hud
                 {
                     PaletteColor color = palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
                     float h = Down(map, r.Height);
-                    float wob = (float)HudModel.Wobble(look.Land);
+                    float wob = (float)model.LandWobble(look.Land);
                     w.Place(Point(map, r.CenterX, r.YMax), Across(map, r.Width), h, Down(map, Math.Max(3, r.Height * 0.1)), Across(map, 14));
                     w.Transform(1 + wob, 1 - wob, 0);
                     w.Paint(color, 1);
                     w.Flash(0);
                     w.Stripes(look.Blocked, color, Across(map, 11));
                     float alpha = look.Blocked ? 0.6f : 1f;
-                    w.Count(look.Count, color, Across(map, 25), h * 0.6f, alpha, false, (float)HudModel.Pop(look.Bump));
+                    w.Count(look.Count, color, Across(map, 25), h * 0.6f, alpha, false, (float)model.CountPop(look.Bump));
+                    w.ShowSymbol(ShowSymbols, look.Color, color, alpha);
                     w.Bar(true, color, (float)look.Progress, Across(map, 11), Down(map, r.Height * 0.29 - 5), Across(map, r.Width - 22), Down(map, 5), alpha);
-                    if (look.Land > 0)
+                    if (look.Land > 0 && model.LandRing)
                     {
                         double grow = (1 - look.Land) * 12;
                         Show(rings[i], true);
@@ -353,7 +362,7 @@ namespace CubeHaul.UI.Hud
                 else if (leaving)
                 {
                     PaletteColor color = palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
-                    (double scale, double alpha, double turn, double ring) = HudModel.Leaving(look.LeaveT);
+                    (double scale, double alpha, double turn, double ring) = model.LeavingLook(look.LeaveT);
                     float h = Down(map, r.Height);
                     w.Place(Point(map, r.CenterX, r.YMax), Across(map, r.Width), h, Down(map, Math.Max(3, r.Height * 0.1)), Across(map, 14), 0.5f);
                     w.Transform((float)scale, (float)scale, (float)(-turn * Mathf.Rad2Deg));
@@ -362,7 +371,8 @@ namespace CubeHaul.UI.Hud
                     w.Stripes(false, color, 1);
                     w.Bar(false, color, 0, 0, 0, 0, 0, 0);
                     w.Text("0", color, Across(map, 25), h * 0.6f, (float)alpha, false);
-                    Show(rings[i], true);
+                    w.ShowSymbol(ShowSymbols, look.Color, color, (float)alpha);
+                    Show(rings[i], ring > 0);
                     SetRect(rings[i], map, new RectD(r.X - ring, r.Y - ring, r.Width + 2 * ring, r.Height + 2 * ring), 14 + ring);
                     rings[i].color = new Color(1, 1, 1, (float)((1 - look.LeaveT) * 0.85));
                 }
@@ -381,6 +391,7 @@ namespace CubeHaul.UI.Hud
                 w.Paint(color, 1);
                 w.Flash(0);
                 w.Count(f.Count, color, Across(map, f.LabelSize), h * 0.58f, 1, false);
+                w.ShowSymbol(ShowSymbols, f.Color, color, 1);
             }
         }
 
