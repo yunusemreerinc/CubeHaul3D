@@ -61,8 +61,8 @@ namespace CubeHaul.UI.Menu
         Button openButton;
 
         // A slate blue, deeper towards the bottom, so the bright cards stand out; white lettering on it.
-        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#5a7799"));
-        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#34506e"));
+        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#3f5a7a"));
+        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#1f3149"));
         static readonly Color Ink = new Color32(0xff, 0xff, 0xff, 0xff);
         static readonly PaletteColor LockedTile = PaletteColor.Parse("#b9b2a8");
         static readonly PaletteColor Done = PaletteColor.Parse("#3bb273");
