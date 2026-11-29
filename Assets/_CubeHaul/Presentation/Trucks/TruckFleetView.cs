@@ -98,6 +98,9 @@ namespace CubeHaul.Presentation.Trucks
             prefab = model;
         }
 
+        /// <summary>Reduced motion (Task 23): the cube lands in the bed without the squash.</summary>
+        public bool ReducedMotion { get; set; }
+
         public ParticleFx Fx
         {
             get => fx;
@@ -262,7 +265,7 @@ namespace CubeHaul.Presentation.Trucks
                 v.SetCargo(m.CargoVisible);
                 v.SetBlobShadow(blobShadows);
                 // The cube settles into the bed: it lands a little squashed and springs back while the truck finishes loading.
-                if (m.CargoVisible && m.State == TruckState.Load)
+                if (m.CargoVisible && m.State == TruckState.Load && !ReducedMotion)
                 {
                     double k = (m.LoadProgress - TruckMotion.LandAt) / (1 - TruckMotion.LandAt);
                     v.SetCargoSettle((float)(1 + 0.18 * (1 - k) * (1 - k)));

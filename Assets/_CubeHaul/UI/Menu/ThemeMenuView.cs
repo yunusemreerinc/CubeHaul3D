@@ -72,7 +72,7 @@ namespace CubeHaul.UI.Menu
         readonly Dictionary<string, Texture2D> pictures = new Dictionary<string, Texture2D>();
         RectTransform root, page;
         Text title;
-        Button back, close;
+        Button back, close, settingsButton;
 
         public MenuPage Page { get; private set; } = MenuPage.Closed;
         /// <summary>The theme whose levels are showing, or -1.</summary>
@@ -83,6 +83,8 @@ namespace CubeHaul.UI.Menu
         public Text Title => title;
         public Button BackButton => back;
         public Button CloseButton => close;
+        /// <summary>Opens the settings (Task 23): on the themes page, where the back button is on a theme's page.</summary>
+        public Button SettingsButton => settingsButton;
         public GameSessionDriver Driver => driver;
 
         public bool ShowOnStart
@@ -144,6 +146,7 @@ namespace CubeHaul.UI.Menu
             ShownTheme = -1;
             title.text = "Themes";
             back.gameObject.SetActive(false);
+            settingsButton.gameObject.SetActive(true);
             close.gameObject.SetActive(driver.Session != null);
             ThemeLayout layout = catalog.Layout;
             const float w = 376, h = 128, gap = 16, top = 84;
@@ -165,6 +168,7 @@ namespace CubeHaul.UI.Menu
             ThemeDefinition def = catalog.Layout.Theme(theme);
             title.text = def.Name;
             back.gameObject.SetActive(true);
+            settingsButton.gameObject.SetActive(false);
             close.gameObject.SetActive(false);
             IReadOnlyList<int> levels = catalog.Layout.LevelsOf(theme);
             const float w = 112, h = 136, gap = 14, top = 84;
@@ -230,6 +234,14 @@ namespace CubeHaul.UI.Menu
             title = Text(safe, "Title", "Themes", 30, Ink, new Vector2(0.5f, 1), new Vector2(0, -40), new Vector2(260, 40));
             back = SmallButton(safe, "Back", "‹", new Vector2(0, 1), new Vector2(36, -40), () => ShowThemes());
             close = SmallButton(safe, "Close", "×", new Vector2(1, 1), new Vector2(-36, -40), Close);
+            // Settings (Task 23): the SettingsView listens to this button. Its icon: three bars.
+            settingsButton = SmallButton(safe, "Settings", "", new Vector2(0, 1), new Vector2(36, -40), () => { });
+            RectTransform icon = Child("Icon", settingsButton.transform);
+            Place(icon, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(24, 24));
+            UiSymbol bars = icon.gameObject.AddComponent<UiSymbol>();
+            bars.ColorIndex = (int)Gameplay.Visual.SymbolShape.Bars;
+            bars.color = Color.white;
+            bars.raycastTarget = false;
             page = Child("Page", safe);
             Stretch(page);
         }

@@ -2,11 +2,13 @@ using System.Collections.Generic;
 using CubeHaul.Gameplay.Layout;
 using CubeHaul.Levels;
 using CubeHaul.Presentation;
+using CubeHaul.Presentation.Feedback;
 using CubeHaul.Presentation.Fx;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Roads;
 using CubeHaul.Presentation.Scenery;
 using CubeHaul.Presentation.Session;
+using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Menu;
@@ -48,6 +50,10 @@ namespace CubeHaul.UI
             public GameFlowView Flow;
             /// <summary>Task 20: the theme cards and a theme's levels, over everything; and the themes' look in the scene.</summary>
             public ThemeMenuView Menu;
+            public GameSettings Settings;
+            public GameFeedback Feedback;
+            public SettingsView SettingsPanel;
+            public SettingsApplier SettingsApplier;
             public ThemeVisualApplier ThemeVisuals;
             public RoadDebugGizmos Roads;
             public TruckFleetView Trucks;
@@ -131,6 +137,10 @@ namespace CubeHaul.UI
             sessionGo.transform.SetParent(c.Root.transform, false);
             c.Session = sessionGo.AddComponent<GameSessionDriver>();
             c.Session.Configure(c.Grid, c.Trucks, library);
+            // Task 23: the player's settings, and the sound, music and vibration that follow the session.
+            c.Settings = sessionGo.AddComponent<GameSettings>();
+            c.Feedback = sessionGo.AddComponent<GameFeedback>();
+            c.Feedback.Configure(c.Session, c.Settings);
             c.ThemeVisuals = sessionGo.AddComponent<ThemeVisualApplier>();
             c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks);
 
@@ -234,6 +244,9 @@ namespace CubeHaul.UI
             // Task 20: the theme menu, at the left of the bottom bar.
             RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(60, 6 + 27), new Vector2(92, 44), Purple, 17);
             c.Controls.Add(themes);
+            // Task 23: the settings, at the right of the bottom bar.
+            RectTransform options = Button(c.Footer, "Settings", "Settings", new Vector2(1, 0), new Vector2(-60, 6 + 27), new Vector2(92, 44), Purple, 16);
+            c.Controls.Add(options);
 
             c.SessionControls = c.Canvas.gameObject.AddComponent<SessionControls>();
             c.SessionControls.Configure(c.Session, speed.GetComponent<Button>(), speed.Find("Label").GetComponent<Text>(),
@@ -249,6 +262,14 @@ namespace CubeHaul.UI
             c.Menu = menu.gameObject.AddComponent<ThemeMenuView>();
             c.Menu.Configure(c.Session, themes.GetComponent<Button>());
             c.Flow.Menu = c.Menu;
+
+            // The settings panel over everything (Task 23), and what puts the settings to work.
+            RectTransform panel = Rect("Settings Panel", canvasGo.transform);
+            Stretch(panel);
+            c.SettingsPanel = panel.gameObject.AddComponent<SettingsView>();
+            c.SettingsPanel.Configure(c.Settings, c.Feedback, c.Session, options.GetComponent<Button>(), c.Menu);
+            c.SettingsApplier = canvasGo.AddComponent<SettingsApplier>();
+            c.SettingsApplier.Configure(c.Settings, c.Grid, c.PlayArea, c.Trucks, c.Quality);
         }
 
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);

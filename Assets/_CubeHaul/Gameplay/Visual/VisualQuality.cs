@@ -62,6 +62,11 @@ namespace CubeHaul.Gameplay.Visual
         }
 
         /// <summary>How many particles an effect of <paramref name="full"/> particles emits here: never none.</summary>
-        public int Particles(int full) => full <= 0 ? 0 : Math.Max(1, (int)Math.Round(full * ParticleScale, MidpointRounding.AwayFromZero));
+        public int Particles(int full) => full <= 0 || ParticleScale <= 0 ? 0 : Math.Max(1, (int)Math.Round(full * ParticleScale, MidpointRounding.AwayFromZero));
+
+        /// <summary>The same look without any particles or confetti (Task 23: effects off, for older devices).</summary>
+        public VisualProfile WithoutParticles() => new VisualProfile(Tier, RealtimeShadows, SoftShadows, BlobShadows, 0, 0);
+
+        public bool HasParticles => ParticleScale > 0;
     }
 }

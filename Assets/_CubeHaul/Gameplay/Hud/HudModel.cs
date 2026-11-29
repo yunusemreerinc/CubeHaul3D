@@ -114,7 +114,13 @@ namespace CubeHaul.Gameplay.Hud
         /// <summary>Seconds of shaking left: every slot was full when a crate was tapped.</summary>
         public double Shake { get; private set; }
         /// <summary>The dock's sideways offset now, design units (main.ts: sin(shake · 60) · 6).</summary>
-        public double ShakeOffset => Shake > 0 ? Math.Sin(Shake * 60) * ShakeAmplitude : 0;
+        public double ShakeOffset => Shake > 0 && !ReducedMotion ? Math.Sin(Shake * 60) * ShakeAmplitude : 0;
+
+        /// <summary>
+        /// Reduced motion (Task 23, a setting): no shaking, wobbling, popping, overshoot, lift or spin. Crates still go
+        /// where they go, on the same timing (the rules are untouched): straight and without the flourishes.
+        /// </summary>
+        public bool ReducedMotion { get; set; }
         /// <summary>Taps refused so far (every slot full).</summary>
         public int RefusedCount { get; private set; }
 
@@ -269,8 +275,8 @@ namespace CubeHaul.Gameplay.Hud
             if (b == null || row >= DesignLayout.TrayRows) return look;
             double since = col < trayRise.Length ? trayRise[col] : double.PositiveInfinity;
             double p = Math.Max(0, Math.Min(1, (since - row * RiseStagger) / RiseTime));
-            double rise = 1 - EaseOutBack(p); // rows still to go; a little below 0 when overshooting
-            double moving = Math.Sin(Math.PI * p);
+            double rise = ReducedMotion ? 1 - p * p * (3 - 2 * p) : 1 - EaseOutBack(p); // rows still to go; a little below 0 when overshooting
+            double moving = ReducedMotion ? 0 : Math.Sin(Math.PI * p);
             double depth = row + Math.Max(0, rise);
             double alpha = AtDepth(TrayAlpha, depth);
             if (alpha <= 0.01) return look;
@@ -289,7 +295,7 @@ namespace CubeHaul.Gameplay.Hud
             look.LabelSize = AtDepth(TrayLabel, depth);
             look.Front = depth < 0.5;
             // A tap that could not send the crate (every slot full) still shows: it dips in place.
-            if (row == 0 && pressCol == col && !IsFlyingFrom(col)) look.Dip = Math.Sin(Math.PI * Math.Min(1, pressT / PressTime));
+            if (row == 0 && pressCol == col && !IsFlyingFrom(col) && !ReducedMotion) look.Dip = Math.Sin(Math.PI * Math.Min(1, pressT / PressTime));
             return look;
         }
 
@@ -360,7 +366,7 @@ namespace CubeHaul.Gameplay.Hud
             double ft = session.Scheduler.FlightOf(slot);
             RectD r = DesignLayout.SlotRect(slot, Math.Max(1, State.SlotCount));
             double t = 1 - Math.Pow(1 - ft, 3);
-            double lift = Math.Sin(Math.PI * ft);
+            double lift = ReducedMotion ? 0 : Math.Sin(Math.PI * ft);
             double grow = 1 + 0.12 * lift;
             double bw = DesignLayout.BlockWidth, bh = DesignLayout.BlockHeight;
             look.Slot = slot;
@@ -383,6 +389,13 @@ namespace CubeHaul.Gameplay.Hud
             double scale = t < swell ? 1 + 0.12 * (t / swell) : 1.12 * (1 - k * k);
             return (scale, 1 - k, 0.35 * k, t * 16);
         }
+
+        /// <summary>The landing wobble, the count's pop and the leaving crate with this model's motion setting.</summary>
+        public double LandWobble(double land) => ReducedMotion ? 0 : Wobble(land);
+        public double CountPop(double bump) => ReducedMotion ? 1 : Pop(bump);
+        /// <summary>The ring that grows round a crate as it lands: not with reduced motion.</summary>
+        public bool LandRing => !ReducedMotion;
+        public (double scale, double alpha, double turn, double ring) LeavingLook(double t) => ReducedMotion ? (1, 1 - t, 0, 0) : Leaving(t);
 
         /// <summary>Landing wobble of a slot's crate (main.ts: sin((1 − land) · 3π) · land · 0.1).</summary>
         public static double Wobble(double land) => land > 0 ? Math.Sin((1 - land) * Math.PI * 3) * land * 0.1 : 0;
