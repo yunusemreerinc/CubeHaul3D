@@ -292,11 +292,20 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(front.YMax, Is.LessThan(dock.YMin), $"{screen}: the tray is under the dock");
                 if (c > 0) Assert.That(front.Overlaps(map.Rect(DesignLayout.BlockRect(c - 1, 0, 5)), 0.5), Is.False);
             }
-            // The camera maps the ground linearly: the HUD's points are where the world shows them.
-            (double x, double y) = map.Point(210, 540);
-            (double ex, double ey) = layout.DesignToScreen(210, 540);
+            // The top of the dock is where the world shows it, right under the ramp; from there down the HUD is flat:
+            // as many pixels per design unit down as across, so the crates keep cube-hunt's proportions.
+            (double x, double y) = map.Point(210, DesignLayout.HudTop);
+            (double ex, double ey) = layout.DesignToScreen(210, DesignLayout.HudTop);
             Assert.That(x, Is.EqualTo(ex).Within(1e-6));
             Assert.That(y, Is.EqualTo(ey).Within(1e-6));
+            Assert.That(map.PixelsDown, Is.EqualTo(map.PixelsAcross).Within(1e-9), $"{screen}: flat");
+            RectD crate = map.Rect(DesignLayout.BlockRect(0, 0, 5));
+            Assert.That(crate.Width / crate.Height, Is.EqualTo(DesignLayout.BlockWidth / DesignLayout.BlockHeight).Within(1e-9), $"{screen}: a crate's proportions");
+            // The ramp, on the ground, ends above the dock.
+            (double _, double rampBottom) = layout.DesignToScreen(210, DesignLayout.Tunnel.YMax);
+            Assert.That(rampBottom, Is.GreaterThan(ey), $"{screen}: the ramp is above the dock");
+            // And the camera's fit counts the flat HUD: the bottom of the content is where the HUD puts it.
+            Assert.That(layout.ContentOnScreen.YMin, Is.EqualTo(map.Point(0, DesignLayout.WorldContent.YMax).y).Within(1e-6), $"{screen}: the fit includes the flat tray");
         }
     }
 }

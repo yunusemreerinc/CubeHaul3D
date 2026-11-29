@@ -5,10 +5,11 @@ namespace CubeHaul.Gameplay.Hud
 {
     /// <summary>
     /// Where the tray and the slots go on screen (Task 16, docs/TRAY_UI.md). They are UI, but they sit in the world's
-    /// layout: main.ts draws them on the same 420 x 900 page as the board and the ramp, so here a design point goes where
-    /// the camera shows that point of the ground (<see cref="ScreenLayout.DesignToScreen(double, double, double)"/>).
-    /// The ground is seen at an angle, so design lengths across the screen and down it have their own scale
-    /// (<see cref="PixelsAcross"/>, <see cref="PixelsDown"/>). Screen pixels, origin bottom-left, as Unity's.
+    /// layout: main.ts draws them on the same 420 x 900 page as the board and the ramp. The top of the slots' dock
+    /// (<see cref="DesignLayout.HudTop"/>) goes where the camera shows that point of the ground, right under the ramp;
+    /// from there down they are drawn flat, at the ground's scale across the screen in both directions
+    /// (<see cref="ScreenLayout.HudToScreen"/>), so the crates keep cube-hunt's proportions instead of being squashed
+    /// by the camera's pitch. Screen pixels, origin bottom-left, as Unity's.
     /// </summary>
     public readonly struct HudLayout
     {
@@ -17,9 +18,9 @@ namespace CubeHaul.Gameplay.Hud
         public HudLayout(ScreenLayout layout)
         {
             if (layout == null) throw new ArgumentNullException(nameof(layout));
-            (originX, originY) = layout.DesignToScreen(0, 0);
-            (double ax, _) = layout.DesignToScreen(1, 0);
-            (_, double dy) = layout.DesignToScreen(0, 1);
+            (originX, originY) = layout.HudToScreen(0, 0);
+            (double ax, _) = layout.HudToScreen(1, 0);
+            (_, double dy) = layout.HudToScreen(0, 1);
             PixelsAcross = ax - originX;
             PixelsDown = originY - dy;
             CanvasScale = layout.CanvasScale;
@@ -27,7 +28,7 @@ namespace CubeHaul.Gameplay.Hud
         }
 
         public ScreenLayout Screen { get; }
-        /// <summary>Screen pixels per design unit across (x) and down (y, foreshortened by the camera's pitch).</summary>
+        /// <summary>Screen pixels per design unit across (x) and down (y): the same, the HUD is flat.</summary>
         public double PixelsAcross { get; }
         public double PixelsDown { get; }
         /// <summary>Screen pixels per canvas unit (CanvasScaler: 420 x 900, Expand).</summary>

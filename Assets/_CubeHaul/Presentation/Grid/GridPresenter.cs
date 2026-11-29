@@ -14,8 +14,12 @@ namespace CubeHaul.Presentation.Grid
     /// cube stays, a collected one is released to the <see cref="CubePool"/>. No physics: there are no colliders, and
     /// nothing is decided by collisions.
     ///
-    /// Rendering: cubes share one mesh and one material per palette color (GPU instancing enabled), so URP's SRP Batcher
-    /// draws a whole level in a handful of batches; the cube GameObjects come from a pool and are reused between levels.
+    /// Rendering: cubes share one mesh and one material per palette color (GPU instancing enabled); the cube GameObjects
+    /// come from a pool and are reused between levels. In Play mode the cubes on the board are drawn with GPU instancing,
+    /// one instanced draw per palette color (and one per color in the shadow map) instead of one per cube: their own
+    /// renderers are kept but switched off (<c>forceRenderingOff</c>), so the GameObjects, their places and their
+    /// materials stay what the rest of the game and the tests read. A cube a truck takes (<see cref="TakeCube"/>)
+    /// leaves the instanced set and is drawn by its own renderer while it flies into the bed.
     ///
     /// Beds: under each cube lies a flat square the size of its cell in a darker tone of its color
     /// (<see cref="CubeField.BedColor"/>), so the gaps between cubes read as seams instead of light stripes of board.
@@ -55,6 +59,12 @@ namespace CubeHaul.Presentation.Grid
         bool[] bedDirty = new bool[0];
         /// <summary>Per cell: its bed's quad in its color's mesh, or -1 (no bed).</summary>
         int[] bedQuad = new int[0];
+        // Instanced drawing (Play mode): per palette color, the board's cubes' matrices.
+        const int InstanceChunk = 500;
+        bool instanced, instancesDirty;
+        Matrix4x4[][] instances = new Matrix4x4[0][];
+        int[] instanceCounts = new int[0];
+        RenderParams[] instanceParams = new RenderParams[0];
 
         public CubeField Field => field;
         public CubePool Pool => pool;
@@ -90,6 +100,15 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>The mesh of the beds under a palette color's cubes (a taken cube's bed is collapsed to a point), or null.</summary>
         public Mesh BedMeshOf(int color) => color >= 0 && color < bedMeshes.Length ? bedMeshes[color] : null;
 
+        /// <summary>True when the board's cubes are drawn instanced (Play mode) rather than by their own renderers.</summary>
+        public bool DrawsInstanced => instanced;
+
+        /// <summary>Cubes in the instanced draws now (refreshed each frame).</summary>
+        public int InstancedCount { get; private set; }
+
+        /// <summary>Instanced draws issued in the last frame (the shadow map's come on top).</summary>
+        public int InstancedDraws { get; private set; }
+
         /// <summary>Whether the cell has a bed under it: exactly while its cube is on the board.</summary>
         public bool HasBed(int cell) => cell >= 0 && cell < bedQuad.Length && bedQuad[cell] >= 0;
 
@@ -122,6 +141,7 @@ namespace CubeHaul.Presentation.Grid
         {
             if (board != null) SyncNow();
             FlushBeds();
+            DrawInstanced();
         }
 
         /// <summary>Shows a picture's cubes, all present. Any game previously bound is unbound.</summary>
@@ -133,6 +153,7 @@ namespace CubeHaul.Presentation.Grid
             materials = new Material[field.Palette.Length];
             for (int c = 0; c < materials.Length; c++) materials[c] = MaterialFor(field.Palette[c]);
             cubes = new GameObject[field.CellCount];
+            instanced = Application.isPlaying;
             float size = CubeSize;
             Vector3 scale = Vector3.one * (size * WorldMapper.UnitsPerDesign);
             for (int i = 0; i < field.CellCount; i++)
@@ -143,9 +164,11 @@ namespace CubeHaul.Presentation.Grid
                 go.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + size / 2);
                 go.transform.localRotation = Quaternion.identity;
                 go.transform.localScale = scale;
+                go.GetComponent<MeshRenderer>().forceRenderingOff = instanced;
                 cubes[i] = go;
             }
             BuildBeds();
+            BuildInstances();
         }
 
         /// <summary>Follows this board from now on: every frame, cubes of cells it has emptied go; claimed ones stay.</summary>
@@ -169,6 +192,7 @@ namespace CubeHaul.Presentation.Grid
                 pool.Release(cubes[cell]);
                 cubes[cell] = null;
                 HideBed(cell);
+                instancesDirty = true;
             }
             FlushBeds();
             return n;
@@ -188,6 +212,9 @@ namespace CubeHaul.Presentation.Grid
             {
                 cubes[cell] = null;
                 HideBed(cell);
+                // Out of the instanced draws: from now on it is drawn by its own renderer, wherever it is carried.
+                go.GetComponent<MeshRenderer>().forceRenderingOff = false;
+                instancesDirty = true;
             }
             return go;
         }
@@ -223,7 +250,76 @@ namespace CubeHaul.Presentation.Grid
             bedMaterials = new Material[0];
             bedDirty = new bool[0];
             bedQuad = new int[0];
+            instances = new Matrix4x4[0][];
+            instanceCounts = new int[0];
+            instanceParams = new RenderParams[0];
+            InstancedCount = 0;
             field = null;
+        }
+
+        /// <summary>Room for each color's matrices (the most it will hold: its cubes at the start).</summary>
+        void BuildInstances()
+        {
+            int colors = field.Palette.Length;
+            var counts = new int[colors];
+            for (int i = 0; i < field.CellCount; i++)
+                if (cubes[i] != null) counts[field.ColorOf(i)]++;
+            instances = new Matrix4x4[colors][];
+            for (int c = 0; c < colors; c++) instances[c] = new Matrix4x4[counts[c]];
+            instanceCounts = new int[colors];
+            instanceParams = new RenderParams[colors];
+            for (int c = 0; c < colors; c++)
+                instanceParams[c] = new RenderParams(materials[c])
+                {
+                    shadowCastingMode = ShadowCastingMode.On,
+                    receiveShadows = true,
+                    layer = gameObject.layer,
+                    lightProbeUsage = LightProbeUsage.Off,
+                    reflectionProbeUsage = ReflectionProbeUsage.Off,
+                };
+            instancesDirty = true;
+        }
+
+        /// <summary>Issues this frame's instanced draws (Play mode): one per color, in chunks. Allocation-free.</summary>
+        void DrawInstanced()
+        {
+            InstancedDraws = 0;
+            if (!instanced || field == null || mesh == null) return;
+            if (instancesDirty) GatherInstances();
+            for (int c = 0; c < instances.Length; c++)
+                for (int start = 0; start < instanceCounts[c]; start += InstanceChunk)
+                {
+                    Graphics.RenderMeshInstanced(instanceParams[c], mesh, 0, instances[c], Mathf.Min(InstanceChunk, instanceCounts[c] - start), start);
+                    InstancedDraws++;
+                }
+        }
+
+        /// <summary>The matrices of the cubes still on the board, and the box round them for culling.</summary>
+        void GatherInstances()
+        {
+            instancesDirty = false;
+            for (int c = 0; c < instanceCounts.Length; c++) instanceCounts[c] = 0;
+            Bounds bounds = default;
+            bool any = false;
+            InstancedCount = 0;
+            for (int i = 0; i < cubes.Length; i++)
+            {
+                GameObject go = cubes[i];
+                if (go == null) continue;
+                int c = field.ColorOf(i);
+                instances[c][instanceCounts[c]++] = go.transform.localToWorldMatrix;
+                InstancedCount++;
+                Bounds b = go.GetComponent<MeshRenderer>().bounds;
+                if (any) bounds.Encapsulate(b);
+                else bounds = b;
+                any = true;
+            }
+            for (int c = 0; c < instanceParams.Length; c++)
+            {
+                RenderParams rp = instanceParams[c];
+                rp.worldBounds = bounds;
+                instanceParams[c] = rp;
+            }
         }
 
         /// <summary>One mesh per palette color: a flat square over each of its cubes' cells, just above the board.</summary>

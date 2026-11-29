@@ -16,7 +16,7 @@ Oyun kuralları, rotalar, hücre ve dokunma alanları değişmedi. Bu görevde y
 
 | | Değer | Not |
 |---|---|---|
-| Kamera | Ortografik, eğim **55°** (önceden 60°), yaw yok | Küplerin yan yüzleri daha çok görünür. `ScreenLayout`, `HudLayout` ve tepsi/slot UI'si her eğimde hizalı; 14 ekranda 55° ve 60° test ediliyor |
+| Kamera | Ortografik, eğim **55°** (önceden 60°), yaw yok | Küplerin yan yüzleri daha çok görünür. `ScreenLayout`, `HudLayout` ve tepsi/slot UI'si her eğimde hizalı; 14 ekranda 55° ve 60° test ediliyor. Dock'tan aşağısı (slotlar, tepsi) düz çiziliyor, kutular basık görünmüyor |
 | Güneş | Sıcak beyaz (1, 0,96, 0,9), şiddet 1,15, sol üstten (52°, −38°), gölge gücü 0,55 | cube-hunt küplerini sol üstten aydınlatır |
 | Ortam | Trilight: gökyüzü açık krem, ufuk sıcak, zemin kahverengimsi | Gölgedeki yüzler griye değil sıcak tona düşer |
 

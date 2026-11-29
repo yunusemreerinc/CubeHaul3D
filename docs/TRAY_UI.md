@@ -18,7 +18,7 @@ tekrarlamıyor: neyin nerede olduğunu `GameState`'ten okuyor, hamleyi `GameSess
 | Katman | Sınıf | Görev |
 |---|---|---|
 | Gameplay | `HudModel` | main.ts'nin çizim durumu, motordan bağımsız. Her kasanın dokunulduğu andaki sayısı (ilerleme çubuğu için), uçan kasanın kalktığı yer, kolonların kayması (`columnTargetX`), sıraların yükselmesi, basma çukuru, dolu slotta titreme, iniş, sayı zıplaması, boşalan kasanın ayrılması. Hepsi gerçek zamanda. Kural kararı yok |
-| Gameplay | `HudLayout` | Tasarım noktası → ekran. Tepsi ve slotlar main.ts'de tahta ve rampayla aynı 420×900 sayfada; kamera zemini nerede gösteriyorsa UI da orada (eğik bakış yüzünden yatay ve düşey ölçek ayrı) |
+| Gameplay | `HudLayout` | Tasarım noktası → ekran. Tepsi ve slotlar main.ts'de tahta ve rampayla aynı 420×900 sayfada. Dock'un üst kenarı (`DesignLayout.HudTop` = 532) kameranın zeminde gösterdiği yerde, rampanın hemen altında. Oradan aşağısı düz çiziliyor: yatay ve düşey ölçek aynı (`ScreenLayout.HudToScreen`), kutular cube-hunt'taki oranlarını koruyor |
 | Gameplay | `PaletteColor.Shade`, `Luminance` | draw.ts `shade`, `luminance` |
 | Gameplay | `VerticalGradient`, `BandSplitter` | draw.ts'deki `createLinearGradient(0, top, 0, bottom)`: en çok 4 durak. Bir grafiğin üçgenleri durak yüksekliklerinden yatay olarak kesiliyor; köşe sayısı ne olursa olsun gradyan birebir uygulanıyor, sprite'ın yumuşak köşeleri korunuyor |
 | UI | `PlayAreaView` | `Canvas ▸ Play Area`: raf, şeritler, kasa yığınları, slot yuvası, slotlar, uçan kasalar, dokunma hedefleri. Her karede `HudModel`'i çizer |
@@ -61,8 +61,10 @@ slotun ve tepsi kasasının bu kaynaklarla aynı olduğunu denetliyor.
 
 ## 4. Ekranlar
 
-`HudLayout` slotları ve tepsiyi kameranın zemini gösterdiği yere koyuyor. Yuva rampanın altında, raf yuvanın altında
-kalıyor. `HudModelTests`, `ScreenLayoutTests`'in 14 ekranında (16:9'dan 22,5:9'a, çentik / ada / alt çubuk, tabletler)
+`HudLayout` dock'un üst kenarını kameranın zeminde gösterdiği yere, rampanın hemen altına koyuyor. Oradan aşağısı düz:
+önceden eğik bakış dikeyi yaklaşık %18 kısaltıyor, kutular TS'dekinden basık görünüyordu. Kameranın sığdırma hesabı
+(`ScreenLayout`) da bu düz bölümü sayıyor. 19,5:9 ve daha uzun telefonlarda tahta küçülmüyor; 16:9 ve tabletlerde
+yaklaşık %7 küçülüyor. Raf yuvanın altında kalıyor. `HudModelTests`, `ScreenLayoutTests`'in 14 ekranında (16:9'dan 22,5:9'a, çentik / ada / alt çubuk, tabletler)
 5 ve 6 slotla şunları denetliyor:
 
 - Her slot, "blocked" rozeti ve tepsi kutusu oyun bölgesinde ve güvenli alanın içinde; hiçbiri üst ya da alt çubuğun altında değil.
