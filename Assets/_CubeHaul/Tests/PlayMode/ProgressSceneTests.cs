@@ -44,7 +44,9 @@ namespace CubeHaul.Tests.PlayMode
         /// <summary>The game "launched": the scene built, the levels and the save file given before it starts.</summary>
         GameSessionDriver Launch(bool start = false)
         {
-            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            // The game closed: gone at once, so the new scene makes its own EventSystem (a deferred Destroy would leave the
+            // old one alive for this frame, the new scene would find it and make none, and none would remain).
+            if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
             scene = GameSceneComposer.Compose();
             GameSessionDriver driver = scene.Session;
             driver.PlayOnStart = start;

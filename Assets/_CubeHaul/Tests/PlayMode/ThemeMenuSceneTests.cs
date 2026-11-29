@@ -49,7 +49,9 @@ namespace CubeHaul.Tests.PlayMode
 
         GameSessionDriver Launch(ThemeSet themes = null)
         {
-            if (scene != null) UnityEngine.Object.Destroy(scene.Root);
+            // The game closed: gone at once, so the new scene makes its own EventSystem (a deferred Destroy would leave the
+            // old one alive for this frame, the new scene would find it and make none, and none would remain).
+            if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
             scene = GameSceneComposer.Compose();
             GameSessionDriver driver = scene.Session;
             driver.PlayOnStart = false;
@@ -130,6 +132,7 @@ namespace CubeHaul.Tests.PlayMode
 
             // Closed and opened again: the save and the menu agree.
             driver = Launch();
+            Assert.That(driver.Catalog, Is.Not.Null, "the save is read when the catalog is first needed");
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
             Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
             Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("rubber-duck")));
@@ -192,6 +195,7 @@ namespace CubeHaul.Tests.PlayMode
             odd.MarkCompleted("old-level");
             File.WriteAllText(SavePath, ProgressCodec.Write(odd));
             driver = Launch();
+            Assert.That(driver.Catalog, Is.Not.Null, "the save is read when the catalog is first needed");
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
             Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("fish")));
             Assert.That(driver.Catalog.Progress.IsCompleted("old-level"), Is.True, "kept");
