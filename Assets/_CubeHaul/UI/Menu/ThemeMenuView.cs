@@ -73,6 +73,7 @@ namespace CubeHaul.UI.Menu
         RectTransform root, page;
         Text title;
         Button back, close, settingsButton;
+        ScrollRect levelScroll;
 
         public MenuPage Page { get; private set; } = MenuPage.Closed;
         /// <summary>The theme whose levels are showing, or -1.</summary>
@@ -85,6 +86,8 @@ namespace CubeHaul.UI.Menu
         public Button CloseButton => close;
         /// <summary>Opens the settings (Task 23): on the themes page, where the back button is on a theme's page.</summary>
         public Button SettingsButton => settingsButton;
+        /// <summary>The scroll view of a theme's levels (null on the themes page).</summary>
+        public ScrollRect LevelScroll => Page == MenuPage.Levels ? levelScroll : null;
         public GameSessionDriver Driver => driver;
 
         public bool ShowOnStart
@@ -171,12 +174,14 @@ namespace CubeHaul.UI.Menu
             settingsButton.gameObject.SetActive(false);
             close.gameObject.SetActive(false);
             IReadOnlyList<int> levels = catalog.Layout.LevelsOf(theme);
-            const float w = 112, h = 136, gap = 14, top = 84;
+            const float w = 112, h = 136, gap = 14, top = 84, lead = 8;
+            // The tiles scroll under the title (A to Z is 26 levels, nine rows: more than a screen).
+            RectTransform content = BuildScroll(top - lead, lead + ((levels.Count + 2) / 3) * (h + gap));
             for (int p = 0; p < levels.Count; p++)
             {
                 int col = p % 3, row = p / 3;
-                var center = new Vector2((col - 1) * (w + gap), -(top + row * (h + gap) + h / 2));
-                tiles.Add(BuildTile(catalog, def, levels[p], p, center, new Vector2(w, h)));
+                var center = new Vector2((col - 1) * (w + gap), -(lead + row * (h + gap) + h / 2));
+                tiles.Add(BuildTile(catalog, def, levels[p], p, center, new Vector2(w, h), content));
             }
             SetVisible(true);
             return true;
@@ -309,11 +314,41 @@ namespace CubeHaul.UI.Menu
             return $"Win {more} more {before} level{(more == 1 ? "" : "s")}";
         }
 
-        LevelTile BuildTile(LevelCatalog catalog, ThemeDefinition def, int index, int position, Vector2 center, Vector2 size)
+        /// <summary>
+        /// A vertical scroll view from <paramref name="top"/> below the page's top to its bottom, clipping what it holds;
+        /// returns its content (as wide as the page, <paramref name="height"/> tall, from the top).
+        /// </summary>
+        RectTransform BuildScroll(float top, float height)
+        {
+            RectTransform viewport = Child("Scroll", page);
+            Stretch(viewport);
+            viewport.offsetMax = new Vector2(0, -top);
+            var catcher = viewport.gameObject.AddComponent<Image>();
+            catcher.color = new Color(1, 1, 1, 0);
+            catcher.raycastTarget = true; // a drag between the tiles still scrolls
+            viewport.gameObject.AddComponent<RectMask2D>();
+            RectTransform content = Child("Tiles", viewport);
+            content.anchorMin = new Vector2(0, 1);
+            content.anchorMax = new Vector2(1, 1);
+            content.pivot = new Vector2(0.5f, 1);
+            content.anchoredPosition = Vector2.zero;
+            content.sizeDelta = new Vector2(0, height);
+            levelScroll = viewport.gameObject.AddComponent<ScrollRect>();
+            levelScroll.viewport = viewport;
+            levelScroll.content = content;
+            levelScroll.horizontal = false;
+            levelScroll.vertical = true;
+            levelScroll.movementType = ScrollRect.MovementType.Clamped;
+            levelScroll.scrollSensitivity = 30;
+            levelScroll.verticalNormalizedPosition = 1;
+            return content;
+        }
+
+        LevelTile BuildTile(LevelCatalog catalog, ThemeDefinition def, int index, int position, Vector2 center, Vector2 size, RectTransform parent)
         {
             LevelCatalogEntry entry = catalog[index];
             var tile = new LevelTile { Level = index, Locked = entry.IsLocked, Completed = entry.IsCompleted };
-            RectTransform rt = Child("Level " + entry.LevelId, page);
+            RectTransform rt = Child("Level " + entry.LevelId, parent);
             Place(rt, new Vector2(0.5f, 1), center, size);
             PaletteColor tone = tile.Locked ? LockedTile : def.Visual.CardColor;
             Image body = Rounded(rt, "Body", Color.white, 18);

@@ -53,8 +53,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(themes.Find(e.ThemeId).LevelIds, Does.Contain(e.LevelId), e.LevelId + " is played in its theme");
             }
             // Nothing about a level is in code: the game finds them as files, as it finds every level. cube-hunt's ten,
-            // Task 20's nine, Task 22's twenty-five files (number-4 to number-8 since remade as digits) and number-0, -9.
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2));
+            // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
+            // characters), number-0 and number-9, letter-i to letter-z.
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18));
         }
 
         [Test]
@@ -71,6 +72,28 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("numbers", e.Name)));
                 // cube-hunt's design: 32 x 40, a dark background and the digit in three color bands.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((32, 40)));
+                Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
+                Assert.That(level.Edges, Is.EqualTo(OpenEdges.Bottom));
+            }
+        }
+
+        [Test]
+        public void TheLettersAToZAreLevelsInAlphabeticalOrder()
+        {
+            LevelPack pack = StarterPack.ReadLetters();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LetterIds));
+            Assert.That(Themes().Find("letters").LevelIds, Is.EqualTo(StarterPack.LetterIds), "the Letters theme is the English alphabet, A first");
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("letters", e.Name)));
+                Assert.That(level.Name, Is.EqualTo("Letter " + e.LevelId.Substring(7).ToUpperInvariant()));
+                // cube-hunt's design: 32 x 40, a dark background and the letter in three color bands.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((32, 40)));
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
@@ -203,15 +226,21 @@ namespace CubeHaul.Tests.EditMode
                 for (int i = 1; i < win.Length; i++)
                     Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {theme.LevelIds[i]} is not easier than {theme.LevelIds[i - 1]}");
                 // A pack's levels (the starter pack's five, the ten digits): each harder than the one before, up to Expert.
+                // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
+                // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.AllIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : 5));
-                for (int i = 1; i < pack.Length; i++) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : theme.ThemeId == "letters" ? 26 : 5));
+                for (int i = 1; i < pack.Length; i++)
+                {
+                    if (theme.ThemeId != "letters") Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
+                    else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"letters: three in a row on one step at {theme.LevelIds[i]}");
+                }
                 Assert.That(DifficultyLabels.FromWinRate(pack[pack.Length - 1]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");
                 Assert.That(repo.Get(theme.LevelIds[0]).DifficultyMetadata.Label, Is.EqualTo(DifficultyLabel.Easy), theme.ThemeId + " starts easy");
             }
             // Letters and numbers keep their natural order.
             ThemeSet themes = Themes();
-            Assert.That(themes.Find("letters").LevelIds, Is.EqualTo("abcdefgh".Select(c => "letter-" + c)));
+            Assert.That(themes.Find("letters").LevelIds, Is.EqualTo("abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c)));
             Assert.That(themes.Find("numbers").LevelIds, Is.EqualTo(Enumerable.Range(0, 10).Select(n => "number-" + n)));
         }
 

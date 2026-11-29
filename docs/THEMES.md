@@ -27,7 +27,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Animals | Fish, Chick, Frog, Turtle, Rubber Duck, Penguin, Cat, Fox | Baştan açık |
 | Nature | Strawberry, Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Ice Cream, Sunflower, Watermelon | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
-| Letters | Letter A … Letter H | 2 Cars bölümü |
+| Letters | Letter A … Letter Z (cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
 | Numbers | Number 0 … Number 9 (cube-hunt'ın sayı tasarımı, [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
