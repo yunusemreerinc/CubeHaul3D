@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 using CubeHaul.Domain;
 
@@ -110,6 +111,41 @@ namespace CubeHaul.Levels.Images
                     int tw = PixelFont.Width(count) * 2;
                     c.Text(count, x0 + (CrateWidth - tw) / 2, y0 + (CrateHeight - PixelFont.GlyphHeight * 2) / 2, 2, Title, new byte[] { 0x1c, 0x22, 0x2c });
                 }
+            return new RgbaImage(width, height, c.Pixels);
+        }
+
+        /// <summary>
+        /// A level's difficulties side by side (docs/levels): each drawn by <see cref="Render"/> with the difficulty's
+        /// name after the level's, top-aligned, in the order given (Easy first).
+        /// </summary>
+        public static RgbaImage Sheet(IReadOnlyList<LevelDefinition> levels, IReadOnlyList<string> names, string boardColor = null)
+        {
+            if (levels == null || levels.Count == 0) throw new ArgumentException("at least one level", nameof(levels));
+            var panels = new List<RgbaImage>();
+            for (int i = 0; i < levels.Count; i++)
+            {
+                LevelDefinition named = levels[i].DeepCopy();
+                string name = names != null && i < names.Count ? names[i] : null;
+                if (!string.IsNullOrEmpty(name)) named.Name = (named.Name ?? named.LevelId) + " - " + name;
+                panels.Add(Render(named, boardColor));
+            }
+            int width = Margin, height = 0;
+            foreach (RgbaImage p in panels)
+            {
+                width += p.Width + Margin;
+                height = Math.Max(height, p.Height);
+            }
+            var c = new Canvas(width, height);
+            c.Fill(0, 0, width, height, Background);
+            int x = Margin;
+            foreach (RgbaImage p in panels)
+            {
+                // A thin line between the panels.
+                if (x > Margin) c.Fill(x - Margin / 2 - 1, Margin, 2, height - 2 * Margin, SlotLine);
+                for (int y = 0; y < p.Height; y++)
+                    Buffer.BlockCopy(p.Rgba, y * p.Width * 4, c.Pixels, (y * width + x) * 4, p.Width * 4);
+                x += p.Width + Margin;
+            }
             return new RgbaImage(width, height, c.Pixels);
         }
 
