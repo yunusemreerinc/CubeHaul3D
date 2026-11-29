@@ -9,6 +9,7 @@ using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Levels.Editing;
 using CubeHaul.Levels.Generation;
+using CubeHaul.Levels.Images;
 using NUnit.Framework;
 
 namespace CubeHaul.Tests.EditMode
@@ -192,6 +193,34 @@ namespace CubeHaul.Tests.EditMode
                 if (CarefulPlayer.Play(s, Dt) != GameStatus.Won || s.SlotBoostUsed) lost.Add(id);
             }
             Assert.That(lost, Is.Empty, "in the game's session, without the booster");
+        }
+
+        static string SheetsDir => ProjectPaths.Of("docs/levels");
+        static IEnumerable<string> ThemedLevels => Themes().Themes.SelectMany(t => t.LevelIds);
+
+        /// <summary>docs/levels/&lt;level&gt;.png shows the level's four difficulties as they are (drawn again here, compared pixel by pixel).</summary>
+        [TestCaseSource(nameof(ThemedLevels))]
+        public void TheLevelsPictureShowsItsFourDifficulties(string levelId)
+        {
+            LevelRepository files = TierFiles();
+            LevelDefinition[] four = Difficulties().TiersOf(levelId).Select(files.Get).ToArray();
+            string board = Themes().Themes.First(t => t.LevelIds.Contains(levelId)).Visual.BoardColor.ToString();
+            RgbaImage expected = LevelPreview.Sheet(four, DifficultyTiers.Names, board);
+            string path = Path.Combine(SheetsDir, levelId + ".png");
+            Assert.That(File.Exists(path), Is.True, "run the pack tool's previews to draw it");
+            RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(path));
+            Assert.That((shipped.Width, shipped.Height), Is.EqualTo((expected.Width, expected.Height)));
+            Assert.That(shipped.Rgba.SequenceEqual(expected.Rgba), Is.True, "the picture is up to date (dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews)");
+        }
+
+        [Test]
+        public void TheLevelsPicturesAreListedAndNothingElseIsThere()
+        {
+            string[] levels = ThemedLevels.ToArray();
+            string[] there = Directory.GetFiles(SheetsDir).Select(Path.GetFileName).OrderBy(x => x, StringComparer.Ordinal).ToArray();
+            Assert.That(there, Is.EquivalentTo(levels.Select(id => id + ".png").Append("README.md")));
+            string index = File.ReadAllText(Path.Combine(SheetsDir, "README.md"));
+            foreach (string id in levels) Assert.That(index, Does.Contain("](" + id + ".png)"), id);
         }
 
         [Test]

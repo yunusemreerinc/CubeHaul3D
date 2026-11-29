@@ -49,6 +49,8 @@ namespace CubeHaul.LevelPack
                     }
                     case "tiers":
                         return Tiers(args.Contains("--check"), args.Contains("--rebuild"));
+                    case "previews":
+                        return Previews(args.Contains("--check"));
                     case "tune":
                         if (args.Length < 2) break;
                         return Tune(args[1], args.Length > 2 ? int.Parse(args[2]) : 1, args.Length > 3 ? int.Parse(args[3]) : 30, args.Length > 4 ? args[4] : DefaultPack());
@@ -59,7 +61,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] | previews [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -205,6 +207,71 @@ namespace CubeHaul.LevelPack
             }
             Console.WriteLine($"previews: {pack.Levels.Count} in docs/level-pack");
             return 0;
+        }
+
+        static string SheetsDir => Path.Combine(root, "docs/levels");
+
+        /// <summary>
+        /// docs/levels: a picture of every level of the themes with its four difficulties side by side, and README.md
+        /// listing them by theme. <c>--check</c> writes nothing and says which are out of date.
+        /// </summary>
+        static int Previews(bool check)
+        {
+            ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
+            DifficultyTiers tiers = DifficultyTiers.Read(File.ReadAllText(DifficultiesPath));
+            if (tiers.Problems.Count > 0) throw new FormatException("difficulties.json: " + string.Join("; ", tiers.Problems));
+            LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
+            LevelRepository tierFiles = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
+            Directory.CreateDirectory(SheetsDir);
+            var expected = new System.Collections.Concurrent.ConcurrentDictionary<string, byte[]>();
+            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t, id))).ToList();
+            System.Threading.Tasks.Parallel.ForEach(bases, b =>
+            {
+                IReadOnlyList<string> ids = tiers.TiersOf(b.id) ?? throw new FormatException($"\"{b.id}\" has no difficulties: run tiers first");
+                LevelDefinition[] levels = ids.Select(id => tierFiles.Get(id) ?? throw new FormatException($"no level file \"{id}\"")).ToArray();
+                expected[b.id + ".png"] = PngCodec.Encode(LevelPreview.Sheet(levels, DifficultyTiers.Names, b.theme.Visual?.BoardColor.ToString()));
+            });
+            expected["README.md"] = Encoding.UTF8.GetBytes(SheetsIndex(themes, repo));
+
+            int stale = 0;
+            foreach (string f in Directory.GetFiles(SheetsDir))
+            {
+                if (expected.ContainsKey(Path.GetFileName(f))) continue;
+                stale++;
+                Console.WriteLine((check ? "not a level's: " : "removed: ") + Path.GetFileName(f));
+                if (!check) File.Delete(f);
+            }
+            foreach (KeyValuePair<string, byte[]> e in expected.OrderBy(e => e.Key, StringComparer.Ordinal))
+            {
+                string path = Path.Combine(SheetsDir, e.Key);
+                if (File.Exists(path) && File.ReadAllBytes(path).SequenceEqual(e.Value)) continue;
+                stale++;
+                Console.WriteLine((check ? "out of date: " : "written: ") + e.Key);
+                if (!check) File.WriteAllBytes(path, e.Value);
+            }
+            Console.WriteLine($"docs/levels: {bases.Count} levels, {stale} {(check ? "out of date" : "changed")}");
+            return check && stale > 0 ? 1 : 0;
+        }
+
+        static string SheetsIndex(ThemeSet themes, LevelRepository repo)
+        {
+            var sb = new StringBuilder();
+            sb.Append("# Bölümler\n\n");
+            sb.Append("Her bölüm dört zorluğuyla yan yana: Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun\n");
+            sb.Append("motorsuz önizlemesi: tahta, açık kenarlar (sarı), slotlar ve tepsideki bütün kasalar.\n\n");
+            sb.Append("Yeniden çizmek için:\n\n```bash\ndotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews\n```\n");
+            foreach (ThemeDefinition t in themes.Themes)
+            {
+                sb.Append("\n## ").Append(t.Name).Append("\n");
+                for (int i = 0; i < t.LevelIds.Count; i++)
+                {
+                    string id = t.LevelIds[i];
+                    string name = repo.Get(id)?.Name ?? id;
+                    sb.Append("\n### ").Append(i + 1).Append(". ").Append(name).Append("\n\n");
+                    sb.Append("![").Append(name).Append("](").Append(id).Append(".png)\n");
+                }
+            }
+            return sb.ToString();
         }
 
         static string TiersDir => Path.Combine(Content, "Tiers");

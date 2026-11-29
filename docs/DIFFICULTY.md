@@ -121,11 +121,27 @@ yalnızca yeni bölümün dört zorluğu üretilir. O zamana kadar bölüm kendi
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `DifficultyTests` (266) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün dört zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Easy resmin aynısı; Medium/Hard/Extreme'de zemin 2/3/5 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Easy kolay, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (256 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Kurallar:** Easy kazanılınca Medium ve sonraki bölüm açılıyor, Next sırayla Medium, Hard, Extreme ve sonraki bölümün Easy'si; bölümün kendi dosyası dördünden biri değil, Cat cat-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Easy'den dönüyor; üst çubuk zorluğu koruyor |
+| `DifficultyTests` (331) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün dört zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Easy resmin aynısı; Medium/Hard/Extreme'de zemin 2/3/5 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Easy kolay, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (256 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (64 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Easy kazanılınca Medium ve sonraki bölüm açılıyor, Next sırayla Medium, Hard, Extreme ve sonraki bölümün Easy'si; bölümün kendi dosyası dördünden biri değil, Cat cat-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Easy'den dönüyor; üst çubuk zorluğu koruyor |
 | `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Easy oynanıyor, çipte "Easy"; kazanınca Next aynı resmin Medium'unu açıyor, çipte "Medium"; Medium'un resmi Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-easy … cat-extreme |
 | `UnityProjectTests` (değişti) | `dotnet test` | `LevelLibrary.asset` bölümleri, zorlukları ve `difficulties.json`'ı dosya sırasıyla listeliyor |
 
-## 6. Elle doğrulama
+## 6. Bölüm resimleri (`docs/levels`)
+
+Her bölümün dört zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), toplam 64 resim.
+`docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
+
+- Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,
+  renk ve slot sayısı, açık kenarları (sarı), tahtası (temanın tahta rengiyle) ve tepsideki bütün kasaları.
+- Her makinede aynı çiziliyor; `DifficultyTests` resimlerin güncel olduğunu denetliyor.
+- Bir bölüm ya da zorluk değişince yeniden çizilir:
+
+  ```bash
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
+  ```
+
+  `--check` hiçbir şey yazmıyor, yalnızca eskimiş resimleri söylüyor. Artık temalarda olmayan bir bölümün resmi siliniyor.
+
+## 7. Elle doğrulama
 
 1. **CubeHaul ▸ Setup ▸ Open Game Scene** → Play.
 2. **Themes** › **Animals** › **Fish** → zorluk sayfası açılmalı; yalnızca Easy açık olmalı.
