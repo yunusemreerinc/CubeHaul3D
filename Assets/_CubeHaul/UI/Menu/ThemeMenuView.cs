@@ -142,7 +142,7 @@ namespace CubeHaul.UI.Menu
             back.gameObject.SetActive(false);
             close.gameObject.SetActive(driver.Session != null);
             ThemeLayout layout = catalog.Layout;
-            const float w = 376, h = 118, gap = 14, top = 84;
+            const float w = 376, h = 128, gap = 16, top = 84;
             for (int t = 0; t < layout.ThemeCount; t++)
                 cards.Add(BuildCard(catalog, t, new Vector2(0, -(top + t * (h + gap) + h / 2)), new Vector2(w, h)));
             SetVisible(true);
@@ -251,6 +251,13 @@ namespace CubeHaul.UI.Menu
             Image frame = Rounded(rt, "Frame", new Color(1, 1, 1, 0.9f), 14);
             Place(frame.rectTransform, new Vector2(0, 0.5f), new Vector2(16 + 45, 0), new Vector2(90, 90));
             card.Cover = Picture(frame.rectTransform, CoverOf(def), new Vector2(80, 80));
+            // A locked card is dimmed under its writing, so the name and the hint stay clear.
+            if (card.Locked)
+            {
+                Image shade = Rounded(rt, "Locked", new Color(0.12f, 0.1f, 0.14f, 0.45f), 22);
+                Stretch(shade.rectTransform);
+                shade.raycastTarget = false;
+            }
 
             card.Name = Text(rt, "Name", def.Name, 28, Color.white, new Vector2(0, 0.5f), new Vector2(124 + 110, 22), new Vector2(220, 34));
             card.Name.alignment = TextAnchor.MiddleLeft;
@@ -259,7 +266,9 @@ namespace CubeHaul.UI.Menu
             card.Progress = Text(rt, "Progress", empty ? "Coming soon" : $"{done}/{total} levels", 15, Color.white, new Vector2(0, 0.5f), new Vector2(124 + 110, -10), new Vector2(220, 22));
             card.Progress.alignment = TextAnchor.MiddleLeft;
             Image track = Rounded(rt, "Track", new Color(0, 0, 0, 0.22f), 5);
-            Place(track.rectTransform, new Vector2(0, 0.5f), new Vector2(124 + 100, -34), new Vector2(200, 10));
+            // Shorter on a locked card: the lock and its hint take the right side.
+            float trackWidth = card.Locked ? 112 : 200;
+            Place(track.rectTransform, new Vector2(0, 0.5f), new Vector2(124 + trackWidth / 2, -34), new Vector2(trackWidth, 10));
             card.Fill = Rounded(track.rectTransform, "Fill", Color.white, 5);
             card.Fill.rectTransform.anchorMin = Vector2.zero;
             card.Fill.rectTransform.anchorMax = new Vector2(total > 0 ? Mathf.Clamp01((float)done / total) : 0, 1);
@@ -268,12 +277,9 @@ namespace CubeHaul.UI.Menu
 
             if (card.Locked)
             {
-                Image shade = Rounded(rt, "Locked", new Color(0.12f, 0.1f, 0.14f, 0.5f), 22);
-                Stretch(shade.rectTransform);
-                shade.raycastTarget = false;
-                LockIcon(rt, new Vector2(1, 0.5f), new Vector2(-46, 12));
+                LockIcon(rt, new Vector2(1, 0.5f), new Vector2(-66, 16));
                 string hint = empty ? "Coming soon" : HintFor(catalog, t);
-                card.Hint = Text(rt, "Hint", hint, 13, Color.white, new Vector2(1, 0.5f), new Vector2(-62, -26), new Vector2(120, 34));
+                card.Hint = Text(rt, "Hint", hint, 12, Color.white, new Vector2(1, 0.5f), new Vector2(-66, -26), new Vector2(104, 34));
                 card.Hint.alignment = TextAnchor.MiddleCenter;
             }
             return card;
