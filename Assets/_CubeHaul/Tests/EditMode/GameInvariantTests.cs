@@ -16,13 +16,12 @@ namespace CubeHaul.Tests.EditMode
     {
         const int Ops = 1500;
 
-        static IEnumerable<string> LevelIds() =>
-            LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors().LevelIds;
+        static IEnumerable<TestCaseData> LevelIds() => TestLevels.Cases(TestLevels.Content.LevelIds);
 
         [TestCaseSource(nameof(LevelIds))]
         public void InvariantsHoldUnderRandomPlay(string levelId)
         {
-            LevelDefinition level = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors().Get(levelId);
+            LevelDefinition level = TestLevels.Content.Get(levelId);
             foreach (int seed in new[] { 1, 2 })
             {
                 var rng = new Random(1000 * level.LevelId.Length + seed);

@@ -27,21 +27,14 @@ namespace CubeHaul.Tests.EditMode
 
         static string Content => ProjectPaths.Of("Assets/_CubeHaul/Levels/Content");
         static string TiersDir => Path.Combine(Content, "Tiers");
-        static LevelRepository Levels() => LevelRepository.LoadDirectory(Content).ThrowIfErrors();
-        static LevelRepository TierFiles() => LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
-        static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/themes.json")));
-        static string DifficultiesText => File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/difficulties.json"));
+        static LevelRepository Levels() => TestLevels.Content;
+        static LevelRepository TierFiles() => TestLevels.Tiers;
+        static ThemeSet Themes() => TestLevels.Themes;
+        static string DifficultiesText => TestLevels.DifficultiesText;
         static DifficultyTiers Difficulties() => DifficultyTiers.Read(DifficultiesText);
 
         /// <summary>The game's levels as the library gives them: the levels, then their other difficulties.</summary>
-        public static LevelRepository WithTiers()
-        {
-            var sources = new List<LevelSource>();
-            foreach (string dir in new[] { Content, TiersDir })
-                foreach (string f in Directory.GetFiles(dir, "*.level.json").OrderBy(Path.GetFileName, LevelFileOrder.Instance))
-                    sources.Add(new LevelSource(Path.GetFileName(f), File.ReadAllText(f)));
-            return LevelRepository.Load(sources).ThrowIfErrors();
-        }
+        public static LevelRepository WithTiers() => TestLevels.WithTiers;
 
         static IEnumerable<string> TierIds => Directory.GetFiles(TiersDir, "*.level.json").Select(f => Path.GetFileName(f).Replace(".level.json", "")).OrderBy(x => x, StringComparer.Ordinal);
 
@@ -174,7 +167,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(unlabelled.Count, Is.LessThanOrEqualTo(6), "most levels' Medium is Medium or Hard: " + string.Join(", ", unlabelled));
         }
 
-        static IEnumerable<string> Tiers => TierIds;
+        static IEnumerable<TestCaseData> Tiers => TestLevels.Cases(TierIds);
 
         [TestCaseSource(nameof(Tiers))]
         public void EveryDifficultyIsBakedSolvableMadeAgainAndWonByTheCarefulPlayer(string id)
@@ -200,7 +193,8 @@ namespace CubeHaul.Tests.EditMode
         }
 
         static string SheetsDir => ProjectPaths.Of("docs/levels");
-        static IEnumerable<string> ThemedLevels => Themes().Themes.SelectMany(t => t.LevelIds);
+        static IEnumerable<string> ThemedLevelIds => Themes().Themes.SelectMany(t => t.LevelIds);
+        static IEnumerable<TestCaseData> ThemedLevels => TestLevels.Cases(ThemedLevelIds);
 
         /// <summary>docs/levels/&lt;level&gt;.png shows the level's five difficulties as they are (drawn again here, compared pixel by pixel).</summary>
         [TestCaseSource(nameof(ThemedLevels))]
@@ -220,7 +214,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheLevelsPicturesAreListedAndNothingElseIsThere()
         {
-            string[] levels = ThemedLevels.ToArray();
+            string[] levels = ThemedLevelIds.ToArray();
             string[] there = Directory.GetFiles(SheetsDir).Select(Path.GetFileName).OrderBy(x => x, StringComparer.Ordinal).ToArray();
             Assert.That(there, Is.EquivalentTo(levels.Select(id => id + ".png").Append("README.md")));
             string index = File.ReadAllText(Path.Combine(SheetsDir, "README.md"));

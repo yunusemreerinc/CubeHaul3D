@@ -15,8 +15,7 @@ namespace CubeHaul.Tests.EditMode
     /// </summary>
     public class GeneratorRuleTests
     {
-        static LevelRepository repo;
-        static LevelRepository Repo => repo ?? (repo = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors());
+        static LevelRepository Repo => TestLevels.Content;
 
         static LevelDefinition Level(string id) => Repo.Get(id);
 
@@ -179,19 +178,18 @@ namespace CubeHaul.Tests.EditMode
 
         // ---- the ten levels (core.test.ts "levels", generator.test.ts golden) ----
 
-        [Test]
-        public void EveryLevelsTrayMatchesItsPictureAndGreedyPlayWinsIt()
+        static IEnumerable<TestCaseData> ShippedLevels() => TestLevels.Cases(Repo.LevelIds);
+
+        [TestCaseSource(nameof(ShippedLevels))]
+        public void TheLevelsTrayMatchesItsPictureAndGreedyPlayWinsIt(string id)
         {
-            foreach (string id in Repo.LevelIds)
-            {
-                LevelDefinition level = Level(id);
-                for (int c = 0; c < level.Picture.Palette.Length; c++)
-                    Assert.That(level.Tray.TrucksOf(c), Is.EqualTo(level.Picture.CountOf(c)), id + " color " + c);
-                SolveResult greedy = GreedySolver.Solve(level);
-                Assert.That(greedy.Solved, Is.True, id);
-                Assert.That((greedy.Ticks, greedy.Taps), Is.EqualTo((level.DifficultyMetadata.Greedy.Ticks, level.DifficultyMetadata.Greedy.Taps)), id);
-                Assert.That(RandomPlayer.WinRate(level, 24, level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
-            }
+            LevelDefinition level = Level(id);
+            for (int c = 0; c < level.Picture.Palette.Length; c++)
+                Assert.That(level.Tray.TrucksOf(c), Is.EqualTo(level.Picture.CountOf(c)), id + " color " + c);
+            SolveResult greedy = GreedySolver.Solve(level);
+            Assert.That(greedy.Solved, Is.True, id);
+            Assert.That((greedy.Ticks, greedy.Taps), Is.EqualTo((level.DifficultyMetadata.Greedy.Ticks, level.DifficultyMetadata.Greedy.Taps)), id);
+            Assert.That(RandomPlayer.WinRate(level, 24, level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
         }
 
         [Test]
@@ -204,11 +202,11 @@ namespace CubeHaul.Tests.EditMode
 
         static IEnumerable<TestCaseData> TrayRuleCases()
         {
-            foreach (string id in LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors().LevelIds)
+            foreach (string id in TestLevels.Content.LevelIds)
             {
-                yield return new TestCaseData(id, 0, -1.0, null).SetName($"TrayRules({id}, own settings)");
-                yield return new TestCaseData(id, 1, 0.0, null).SetName($"TrayRules({id}, seed + 1, shuffle 0)");
-                yield return new TestCaseData(id, 2, 3.0, OpenEdges.All).SetName($"TrayRules({id}, seed + 2, shuffle 3, all edges)");
+                yield return TestLevels.Tag(new TestCaseData(id, 0, -1.0, null).SetName($"TrayRules({id}, own settings)"), id);
+                yield return TestLevels.Tag(new TestCaseData(id, 1, 0.0, null).SetName($"TrayRules({id}, seed + 1, shuffle 0)"), id);
+                yield return TestLevels.Tag(new TestCaseData(id, 2, 3.0, OpenEdges.All).SetName($"TrayRules({id}, seed + 2, shuffle 3, all edges)"), id);
             }
         }
 

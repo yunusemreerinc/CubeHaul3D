@@ -16,8 +16,7 @@ namespace CubeHaul.Tests.EditMode
     /// </summary>
     public class RoadRuleTests
     {
-        static LevelRepository repo;
-        static LevelRepository Repo => repo ?? (repo = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors());
+        static LevelRepository Repo => TestLevels.Content;
 
         // ---- roads.test.ts: 10-unit cells from (100, 100), the ring 20 outside them ----
 
@@ -71,7 +70,7 @@ namespace CubeHaul.Tests.EditMode
             CollectionAssert.Contains(route, new PointD(roads.Ring.X0, roads.Ring.Y1), "passes the bottom-left corner");
         }
 
-        static IEnumerable<string> LevelIds() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors().LevelIds;
+        static IEnumerable<TestCaseData> LevelIds() => TestLevels.Cases(TestLevels.Content.LevelIds);
 
         /// <summary>roads.test.ts per level: a whole game, every truck's route avoids cubes and ends beside its cube.</summary>
         [TestCaseSource(nameof(LevelIds))]
@@ -110,9 +109,9 @@ namespace CubeHaul.Tests.EditMode
 
         static IEnumerable<TestCaseData> States()
         {
-            foreach (string id in LevelIds())
+            foreach (string id in TestLevels.Content.LevelIds)
                 foreach (OpenEdges edges in new[] { OpenEdges.Bottom, OpenEdges.Sides, OpenEdges.All })
-                    yield return new TestCaseData(id, edges).SetName($"EveryReachableCellIsRoutedByTheRules({id}, {edges})");
+                    yield return TestLevels.Tag(new TestCaseData(id, edges).SetName($"EveryReachableCellIsRoutedByTheRules({id}, {edges})"), id);
         }
 
         /// <summary>
@@ -298,7 +297,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheRoadRingAndRampSitBetweenTheBoardAndTheSlots()
         {
-            foreach (string id in LevelIds())
+            foreach (string id in Repo.LevelIds)
             {
                 PictureDefinition p = Repo.Get(id).Picture;
                 RoadRing ring = new BoardCoordinateMapper(p.Width, p.Height).Ring;

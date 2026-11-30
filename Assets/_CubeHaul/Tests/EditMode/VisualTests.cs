@@ -19,10 +19,9 @@ namespace CubeHaul.Tests.EditMode
     /// </summary>
     public class VisualTests
     {
-        static LevelRepository repo;
-        static LevelRepository Repo => repo ?? (repo = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors());
+        static LevelRepository Repo => TestLevels.Content;
 
-        static IEnumerable<string> LevelIds() => Repo.LevelIds;
+        static IEnumerable<TestCaseData> LevelIds() => TestLevels.Cases(Repo.LevelIds);
 
         static bool Inside(RectD r, double x, double y, double tol = 1e-6) =>
             x >= r.XMin - tol && x <= r.XMax + tol && y >= r.YMin - tol && y <= r.YMax + tol;
@@ -225,7 +224,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void EachCubeLiesOnADarkerBedThatFillsItsCell()
         {
-            foreach (string id in LevelIds())
+            foreach (string id in Repo.LevelIds)
             {
                 var f = new CubeField(Repo.Get(id).Picture);
                 for (int i = 0; i < f.CellCount; i++)
