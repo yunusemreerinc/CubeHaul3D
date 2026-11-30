@@ -13,7 +13,7 @@
     { "levelId": "watermelon", "themeId": "default", "sha256": "8832259d9f95493a684b3439e01615313a7cd8a2820d0131557c1c84df6726d3" },
     { "levelId": "fish", "themeId": "animals", "sha256": "4d5571c5ada6f7e2335f6d37891a57f4beb0e0512f0bde969366b0dd37c3340f" },
     { "levelId": "car", "themeId": "cars", "sha256": "321f26dbc4f1ce116c0fdaaaad9f35b5613766c122753803b248f53767f0eb77" },
-    { "levelId": "bus", "themeId": "cars", "sha256": "7cf7be0a0b4d67926f29822923e4d65fc83766e8fbfea9dd037e591aaeff9fc8" },
+    { "levelId": "bus", "themeId": "cars", "sha256": "a996aa0083bd472304a474b685b35ddeea8e834335cacd8ec06c75e483d892d0" },
     { "levelId": "letter-a", "themeId": "letters", "sha256": "212ce3273a66a3e8e64dae5715ba92b86fecdfa40c1fafa4bbfeaa09fcecebed" },
     { "levelId": "letter-b", "themeId": "letters", "sha256": "61fab82d222f17ce132101bccf975e842629a1b293970a8d9353a6e84dbd6618" },
     { "levelId": "letter-c", "themeId": "letters", "sha256": "527f22cb0c1ae18e710a08124224013f3e559559a6d81b00d240d5adabdfa26a" },

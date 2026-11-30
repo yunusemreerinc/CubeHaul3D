@@ -33,11 +33,12 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
 
-Her bölüm dört zorlukta oynanıyor (Easy, Medium, Hard, Extreme); bir zorluk alttakini kazanınca, sonraki bölüm Easy'yi
-kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
+Her bölüm beş zorlukta oynanıyor (Very Easy, Easy, Medium, Hard, Extreme); bir zorluk alttakini kazanınca, sonraki
+bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
 
 - **Bölüm sırası:** Her temanın ilk bölümü Easy. Tema içinde bölümler kolaydan zora sıralı.
-- **Yeni 9 bölüm:** Fish, Car, Bus, A/B/C ve 1/2/3 bu görevde çizildi. Tepsileri mevcut C# üreticisiyle
+- **Yeni 9 bölüm:** Fish, Car, Bus, A/B/C ve 1/2/3 bu görevde çizildi (Bus sonradan 48×30'luk, daha ayrıntılı bir
+  resimle yeniden çizildi; yayın kilidindeki girdisi bilerek güncellendi). Tepsileri mevcut C# üreticisiyle
   (`LevelBaker`) önceden üretildi ve çözülebilir oldukları doğrulandı. Bölüm dosyaları `level-11` … `level-19`,
   temalarını kendi dosyalarında yazıyorlar.
 - **cube-hunt'tan gelen 10 bölüm:** Dosyaları TypeScript'in yazdığı gibi bayt bayt aynı kalıyor (golden manifest);
