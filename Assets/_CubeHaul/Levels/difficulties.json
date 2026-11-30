@@ -207,6 +207,17 @@
     { "level": "element-mc", "tiers": ["element-mc-very-easy", "element-mc-easy", "element-mc-medium", "element-mc-hard", "element-mc-extreme"] },
     { "level": "element-lv", "tiers": ["element-lv-very-easy", "element-lv-easy", "element-lv-medium", "element-lv-hard", "element-lv-extreme"] },
     { "level": "element-ts", "tiers": ["element-ts-very-easy", "element-ts-easy", "element-ts-medium", "element-ts-hard", "element-ts-extreme"] },
-    { "level": "element-og", "tiers": ["element-og-very-easy", "element-og-easy", "element-og-medium", "element-og-hard", "element-og-extreme"] }
+    { "level": "element-og", "tiers": ["element-og-very-easy", "element-og-easy", "element-og-medium", "element-og-hard", "element-og-extreme"] },
+    { "level": "planet-sun", "tiers": ["planet-sun-very-easy", "planet-sun-easy", "planet-sun-medium", "planet-sun-hard", "planet-sun-extreme"] },
+    { "level": "planet-mercury", "tiers": ["planet-mercury-very-easy", "planet-mercury-easy", "planet-mercury-medium", "planet-mercury-hard", "planet-mercury-extreme"] },
+    { "level": "planet-venus", "tiers": ["planet-venus-very-easy", "planet-venus-easy", "planet-venus-medium", "planet-venus-hard", "planet-venus-extreme"] },
+    { "level": "planet-earth", "tiers": ["planet-earth-very-easy", "planet-earth-easy", "planet-earth-medium", "planet-earth-hard", "planet-earth-extreme"] },
+    { "level": "planet-moon", "tiers": ["planet-moon-very-easy", "planet-moon-easy", "planet-moon-medium", "planet-moon-hard", "planet-moon-extreme"] },
+    { "level": "planet-mars", "tiers": ["planet-mars-very-easy", "planet-mars-easy", "planet-mars-medium", "planet-mars-hard", "planet-mars-extreme"] },
+    { "level": "planet-jupiter", "tiers": ["planet-jupiter-very-easy", "planet-jupiter-easy", "planet-jupiter-medium", "planet-jupiter-hard", "planet-jupiter-extreme"] },
+    { "level": "planet-saturn", "tiers": ["planet-saturn-very-easy", "planet-saturn-easy", "planet-saturn-medium", "planet-saturn-hard", "planet-saturn-extreme"] },
+    { "level": "planet-uranus", "tiers": ["planet-uranus-very-easy", "planet-uranus-easy", "planet-uranus-medium", "planet-uranus-hard", "planet-uranus-extreme"] },
+    { "level": "planet-neptune", "tiers": ["planet-neptune-very-easy", "planet-neptune-easy", "planet-neptune-medium", "planet-neptune-hard", "planet-neptune-extreme"] },
+    { "level": "planet-pluto", "tiers": ["planet-pluto-very-easy", "planet-pluto-easy", "planet-pluto-medium", "planet-pluto-hard", "planet-pluto-extreme"] }
   ]
 }
