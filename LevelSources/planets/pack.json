@@ -1,0 +1,19 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Planets (the Sun out to Pluto)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "planet-sun", "name": "Sun", "themeId": "planets", "image": "planet-sun.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "planet-mercury", "name": "Mercury", "themeId": "planets", "image": "planet-mercury.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "planet-venus", "name": "Venus", "themeId": "planets", "image": "planet-venus.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "planet-earth", "name": "Earth", "themeId": "planets", "image": "planet-earth.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "planet-moon", "name": "Moon", "themeId": "planets", "image": "planet-moon.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.83},
+    {"levelId": "planet-mars", "name": "Mars", "themeId": "planets", "image": "planet-mars.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "planet-jupiter", "name": "Jupiter", "themeId": "planets", "image": "planet-jupiter.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.67},
+    {"levelId": "planet-saturn", "name": "Saturn", "themeId": "planets", "image": "planet-saturn.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "planet-uranus", "name": "Uranus", "themeId": "planets", "image": "planet-uranus.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "planet-neptune", "name": "Neptune", "themeId": "planets", "image": "planet-neptune.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "planet-pluto", "name": "Pluto", "themeId": "planets", "image": "planet-pluto.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.38}
+  ]
+}

@@ -44,7 +44,7 @@ karışıklaşıyor.
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Toplam 1030
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Toplam 1085
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
 - **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
@@ -81,7 +81,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 206 bölümün hepsinde Very Easy ≥ %90 > Easy (%83–88) > Medium (%63–67) > Hard > Extreme (%0–29). Kalabalık
+**Sonuç:** 217 bölümün hepsinde Very Easy ≥ %90 > Easy (%83–88) > Medium (%63–67) > Hard > Extreme (%0–29). Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
@@ -126,13 +126,13 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `DifficultyTests` (1247) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (1030 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (206 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
+| `DifficultyTests` (1313) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (1085 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (217 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
 | `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (beş düğme, Very Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Very Easy oynanıyor, çipte "Very Easy"; kazanınca Next aynı resmin Easy'sini açıyor, çipte "Easy"; Easy'nin resmi Very Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-very-easy … cat-extreme |
 | `UnityProjectTests` (değişti) | `dotnet test` | `LevelLibrary.asset` bölümleri, zorlukları ve `difficulties.json`'ı dosya sırasıyla listeliyor |
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), toplam 206 resim.
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), toplam 217 resim.
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,

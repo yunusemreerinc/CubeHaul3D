@@ -1,6 +1,6 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Oyunda sekiz tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements**. Oyuncu bir tema kartı seçiyor, sonra temanın
+Oyunda dokuz tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets**. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
 tutuluyor ([PROGRESS.md](PROGRESS.md)).
@@ -32,6 +32,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Math | Plus, Minus, Times, Divide, Equals, Percent, Square Root, Pi, Infinity, Sigma, Integral, Derivative (kara tahtada matematik işaretleri, [LEVEL_PACK.md §3.3](LEVEL_PACK.md)) | 2 Numbers bölümü |
 | Geometry | Circle, Square, Triangle, Rectangle, Diamond, Oval, Pentagon, Hexagon, Octagon, Star, Cube, Pyramid (mavi teknik çizimde geometrik şekiller, [LEVEL_PACK.md §3.4](LEVEL_PACK.md)) | 2 Math bölümü |
 | Elements | Hydrogen … Oganesson: periyodik tablonun 118 elementi, atom numarası sırasıyla ([LEVEL_PACK.md §3.5](LEVEL_PACK.md)) | 2 Geometry bölümü |
+| Planets | Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto (gece gökyüzünde Güneş Sistemi, [LEVEL_PACK.md §3.6](LEVEL_PACK.md)) | 2 Elements bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
@@ -104,7 +105,7 @@ bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `ThemeTests` (10) | EditMode + `dotnet test` | **Sevk edilen temalar:** sekiz tema sırasıyla; her bölüm tek temada; her temada en az 3 bölüm; ilk bölümler Easy; kapak temanın resmi; `themes.json` ve bölümler sorun üretmiyor. Her tema aynı `GameEngine` ile oynanıyor. **Kilit:** yeni oyuncu Fish'te başlıyor; Animals'tan 2 bölüm Nature'ı açıyor; tema içinde sıralı; son bölümden sonra oynanacak ilk bölüme geçiliyor. Üst çubuk tema içinde kalıyor. Görev 19 kaydı temalarla okunuyor. **Geçersiz kimlikler:** her durum (yukarıdaki tablo) istisnasız ele alınıyor; okunamayan ve bozuk girdili `themes.json` |
+| `ThemeTests` (10) | EditMode + `dotnet test` | **Sevk edilen temalar:** dokuz tema sırasıyla; her bölüm tek temada; her temada en az 3 bölüm; ilk bölümler Easy; kapak temanın resmi; `themes.json` ve bölümler sorun üretmiyor. Her tema aynı `GameEngine` ile oynanıyor. **Kilit:** yeni oyuncu Fish'te başlıyor; Animals'tan 2 bölüm Nature'ı açıyor; tema içinde sıralı; son bölümden sonra oynanacak ilk bölüme geçiliyor. Üst çubuk tema içinde kalıyor. Görev 19 kaydı temalarla okunuyor. **Geçersiz kimlikler:** her durum (yukarıdaki tablo) istisnasız ele alınıyor; okunamayan ve bozuk girdili `themes.json` |
 | `PublishedLevelsTests`, `LevelRepositoryTests`, golden testler (değişti) | EditMode + `dotnet test` | 19 bölüm; TS eşdeğerlik ve golden testleri cube-hunt'ın 10 bölümünde (`CubeHuntLevels`), kural ve görsel testleri 19 bölümün hepsinde |
 | `ThemeMenuSceneTests` (5) | **PlayMode** | **Kabul:** Her kart, bölüm kutusu ve düğme gerçek bir dokunuşla (EventSystem raycast) kendi düğmesine ulaşıyor; menü açıkken alttaki oyun dokunuş almıyor. Menüde 5 kart, kilitler, ipuçları, kapaklar. Kilitli tema ve bölüm açılmıyor. Fish menüden seçilip oynanıyor ve seçim kaydediliyor. Kazanınca menü 1/3 gösteriyor, bölüm işaretli. Oyun yeniden açılınca kayıt ve menü aynı. Letter C kazanılınca "All themes" menüyü açıyor ve Numbers açılmış. Geçersiz ve kilitli kimlikler reddediliyor; kayıtta bilinmeyen kimlikler sorun çıkarmıyor; bozuk `themes.json`'la oyun temasız oynanıyor. Sahne temanın tahta rengini, masa tonunu ve kamyon varyantını alıyor; tema dışı bölüm varsayılan görünüşte |
 | `GameFlowSceneTests`, `ProgressSceneTests` (değişti) | **PlayMode** | Temalarla: başlıklar tema içinde ("1/7 · Strawberry", "2/3 · Rubber Duck"); yeni oyuncu Fish'te başlıyor |

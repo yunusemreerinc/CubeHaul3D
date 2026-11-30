@@ -57,6 +57,13 @@
       "unlockAfter": 2,
       "levels": ["element-h", "element-he", "element-li", "element-be", "element-b", "element-c", "element-n", "element-o", "element-f", "element-ne", "element-na", "element-mg", "element-al", "element-si", "element-p", "element-s", "element-cl", "element-ar", "element-k", "element-ca", "element-sc", "element-ti", "element-v", "element-cr", "element-mn", "element-fe", "element-co", "element-ni", "element-cu", "element-zn", "element-ga", "element-ge", "element-as", "element-se", "element-br", "element-kr", "element-rb", "element-sr", "element-y", "element-zr", "element-nb", "element-mo", "element-tc", "element-ru", "element-rh", "element-pd", "element-ag", "element-cd", "element-in", "element-sn", "element-sb", "element-te", "element-i", "element-xe", "element-cs", "element-ba", "element-la", "element-ce", "element-pr", "element-nd", "element-pm", "element-sm", "element-eu", "element-gd", "element-tb", "element-dy", "element-ho", "element-er", "element-tm", "element-yb", "element-lu", "element-hf", "element-ta", "element-w", "element-re", "element-os", "element-ir", "element-pt", "element-au", "element-hg", "element-tl", "element-pb", "element-bi", "element-po", "element-at", "element-rn", "element-fr", "element-ra", "element-ac", "element-th", "element-pa", "element-u", "element-np", "element-pu", "element-am", "element-cm", "element-bk", "element-cf", "element-es", "element-fm", "element-md", "element-no", "element-lr", "element-rf", "element-db", "element-sg", "element-bh", "element-hs", "element-mt", "element-ds", "element-rg", "element-cn", "element-nh", "element-fl", "element-mc", "element-lv", "element-ts", "element-og"],
       "visual": { "cover": "element-fe", "cardColor": "#4dabf7", "cardShade": "#1c6fb8", "boardColor": "#e7f3fd", "tableTint": "#e8f2fa", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "planets",
+      "name": "Planets",
+      "unlockAfter": 2,
+      "levels": ["planet-sun", "planet-mercury", "planet-venus", "planet-earth", "planet-moon", "planet-mars", "planet-jupiter", "planet-saturn", "planet-uranus", "planet-neptune", "planet-pluto"],
+      "visual": { "cover": "planet-saturn", "cardColor": "#5c4bc4", "cardShade": "#352a85", "boardColor": "#ebe8fa", "tableTint": "#ece9f7", "truckVariant": "standard" }
     }
   ]
 }

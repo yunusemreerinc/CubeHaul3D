@@ -13,6 +13,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Math theme's twelve signs, plus to the derivative, on a chalkboard (Tools/level-art/draw_math.py).</item>
     /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
     /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
+    /// <item>The Planets theme: the Sun out to Pluto, with the Moon after the Earth (Tools/level-art/draw_planets.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -48,8 +49,13 @@ namespace CubeHaul.Tests.EditMode
         /// <summary>The Elements theme's levels, hydrogen first.</summary>
         public static readonly string[] ElementIds = ElementSymbols.Select(s => "element-" + s.ToLowerInvariant()).ToArray();
 
-        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes, the elements.</summary>
-        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds);
+        /// <summary>The Planets theme's levels, the Sun first.</summary>
+        public static readonly string[] PlanetIds =
+            new[] { "sun", "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto" }
+                .Select(s => "planet-" + s).ToArray();
+
+        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes, the elements, the planets.</summary>
+        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds);
 
         public static string Folder => ProjectPaths.Of("LevelSources/starter-pack");
         public static string NumbersFolder => ProjectPaths.Of("LevelSources/numbers");
@@ -60,6 +66,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadGeometry() => LevelPack.Read(File.ReadAllText(Path.Combine(GeometryFolder, "pack.json")));
         public static string ElementsFolder => ProjectPaths.Of("LevelSources/elements");
         public static LevelPack ReadElements() => LevelPack.Read(File.ReadAllText(Path.Combine(ElementsFolder, "pack.json")));
+        public static string PlanetsFolder => ProjectPaths.Of("LevelSources/planets");
+        public static LevelPack ReadPlanets() => LevelPack.Read(File.ReadAllText(Path.Combine(PlanetsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -81,7 +89,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadMath().Find(levelId);
             if (e != null) return (e, MathFolder);
             e = ReadGeometry().Find(levelId);
-            return e != null ? (e, GeometryFolder) : (ReadElements().Find(levelId), ElementsFolder);
+            if (e != null) return (e, GeometryFolder);
+            e = ReadElements().Find(levelId);
+            return e != null ? (e, ElementsFolder) : (ReadPlanets().Find(levelId), PlanetsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

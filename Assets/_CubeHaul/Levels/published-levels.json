@@ -206,6 +206,17 @@
     { "levelId": "element-mc", "themeId": "elements", "sha256": "923cacd538a5c7f53e6f857db9fe66e83b509199f38a5050623463ae0643c830" },
     { "levelId": "element-lv", "themeId": "elements", "sha256": "cd3d0807f819b26be2c2b27152f6c079e8f6e7d2a6bac5730b9c9a608030b4e6" },
     { "levelId": "element-ts", "themeId": "elements", "sha256": "c1b9d63394171162318355e3eb1ea71ce6a5862c88e9d72e73c6122f80f43276" },
-    { "levelId": "element-og", "themeId": "elements", "sha256": "698e389b75bcc17532dd144b7775b198f9c9f8e7d30d9903c0de880444289c8c" }
+    { "levelId": "element-og", "themeId": "elements", "sha256": "698e389b75bcc17532dd144b7775b198f9c9f8e7d30d9903c0de880444289c8c" },
+    { "levelId": "planet-sun", "themeId": "planets", "sha256": "9476a092907fe301940b7f1e79ef8de7c4381601d92ea39931efe42b54dc6248" },
+    { "levelId": "planet-mercury", "themeId": "planets", "sha256": "f30864ee0e91d55aa1062da02bfd3128fb8579dbc5a1a37658148b1e6844d16c" },
+    { "levelId": "planet-venus", "themeId": "planets", "sha256": "2cdddc445f728cb36528bce5a4f25fbde1276f8da371c1018813af4815e20f77" },
+    { "levelId": "planet-earth", "themeId": "planets", "sha256": "99f581966acc9dc6f242ebdc69e2f21256c97ec4df49d6c6b1e3506c1ea68221" },
+    { "levelId": "planet-moon", "themeId": "planets", "sha256": "380b076f69c57db8164e7a3e7eeac97b699985fc6120913902b021b6deccb57d" },
+    { "levelId": "planet-mars", "themeId": "planets", "sha256": "6020ae247ba5a75ce66ba727ea271d767579193dbedfeb8c1ac07ca1c912c87e" },
+    { "levelId": "planet-jupiter", "themeId": "planets", "sha256": "25daf9c3ab7ec41369320f7d1078135966d73f4e30299ee55a778ceac96fcc29" },
+    { "levelId": "planet-saturn", "themeId": "planets", "sha256": "0293df6bd20411665b6e7f9845e71422d9f1055a19416a4f3111db79e6933763" },
+    { "levelId": "planet-uranus", "themeId": "planets", "sha256": "e195398b8e8015a4a8c75170d8a149a12020e9dfbc2c3bb420ff27cfa1b34247" },
+    { "levelId": "planet-neptune", "themeId": "planets", "sha256": "a8d3a8481e2b1fd453400616183902770bf0103d9723a07fa7575eeaab41fe7f" },
+    { "levelId": "planet-pluto", "themeId": "planets", "sha256": "f96dbf84537aaf6eec4e51ad0c10acbd792a948a21c4a9992e82179060537dbb" }
   ]
 }
