@@ -43,6 +43,13 @@
       "unlockAfter": 2,
       "levels": ["math-plus", "math-minus", "math-times", "math-divide", "math-equals", "math-percent", "math-square-root", "math-pi", "math-infinity", "math-sigma", "math-integral", "math-derivative"],
       "visual": { "cover": "math-plus", "cardColor": "#2a9d8f", "cardShade": "#1d6b62", "boardColor": "#e4f3ef", "tableTint": "#e6f2ee", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "geometry",
+      "name": "Geometry",
+      "unlockAfter": 2,
+      "levels": ["geometry-circle", "geometry-square", "geometry-triangle", "geometry-rectangle", "geometry-diamond", "geometry-oval", "geometry-pentagon", "geometry-hexagon", "geometry-octagon", "geometry-star", "geometry-cube", "geometry-pyramid"],
+      "visual": { "cover": "geometry-star", "cardColor": "#e76f9a", "cardShade": "#a83d66", "boardColor": "#f7e8ef", "tableTint": "#f6eaf0", "truckVariant": "standard" }
     }
   ]
 }

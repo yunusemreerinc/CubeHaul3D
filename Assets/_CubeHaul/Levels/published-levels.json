@@ -76,6 +76,18 @@
     { "levelId": "math-infinity", "themeId": "math", "sha256": "5412d52b4da131a4f9c1bf60cc1952af28d51cbf19e4dd482b9f3546ff6696f0" },
     { "levelId": "math-sigma", "themeId": "math", "sha256": "7a13f0d53ee87eb462b17ed72da8aa3dd1e69712e44e3fd1ef74e1ffae1ee7a4" },
     { "levelId": "math-integral", "themeId": "math", "sha256": "e28adcee0bbb37f09c4af2d24929297f5de30a77dbb46b0d1db328e97e564a25" },
-    { "levelId": "math-derivative", "themeId": "math", "sha256": "b7c91c7c295c2b62a1d9606c0e0ddd26386d31db100cdd9525cc2134c4ffb1d8" }
+    { "levelId": "math-derivative", "themeId": "math", "sha256": "b7c91c7c295c2b62a1d9606c0e0ddd26386d31db100cdd9525cc2134c4ffb1d8" },
+    { "levelId": "geometry-circle", "themeId": "geometry", "sha256": "f35c0a5ec3918a86893bd18e3a05581b7e5a4fdadc94ea43cdd8dde031a9f817" },
+    { "levelId": "geometry-square", "themeId": "geometry", "sha256": "7b966d78b402c98f79f2d0e9a2132bf5119c0d837fb1c2552878f2c7e2e6f891" },
+    { "levelId": "geometry-triangle", "themeId": "geometry", "sha256": "aef55d1ddf0214c2e72cd1a887e5c2168e116c1a6ca6242b73ffe79e35891edc" },
+    { "levelId": "geometry-rectangle", "themeId": "geometry", "sha256": "25295f49b62c8e40aeca4c1217c1f4b56ca0546b9b32bc58e669729d3c34acce" },
+    { "levelId": "geometry-diamond", "themeId": "geometry", "sha256": "3bab6adf8e9c1e070973c2559885171fb1d59abf8fcd24f11695681d9b3a6b5e" },
+    { "levelId": "geometry-oval", "themeId": "geometry", "sha256": "9012c95e3d1b566e538851148a8fd744507e68a9574744e83c9b7d97b4b5ac4e" },
+    { "levelId": "geometry-pentagon", "themeId": "geometry", "sha256": "1000fd21d6b12bec7d5f69a9b5fdb66d2561bffea92e6bfe39ba8332bd4d0244" },
+    { "levelId": "geometry-hexagon", "themeId": "geometry", "sha256": "0cbb911e3250edf3f2a30265bc38f97bdaf64c7ccf4e51c8e81ce0d282939dae" },
+    { "levelId": "geometry-octagon", "themeId": "geometry", "sha256": "e18fb8a186c37a3efef52d6043fe5b172192bccfe2154c7ab7987b204ec5d5a6" },
+    { "levelId": "geometry-star", "themeId": "geometry", "sha256": "7c08e02fc2b84e591d04dc291983d9d0413237f6fbd478336f5218c69d220b82" },
+    { "levelId": "geometry-cube", "themeId": "geometry", "sha256": "3957ce1fd98cb184eaea16ef3952d2edfa031de307208da4bb03b884c1803eed" },
+    { "levelId": "geometry-pyramid", "themeId": "geometry", "sha256": "4e6869e915da798320b9191edd3d0f65e75ce9eec21f9a3c7d5ca31e00191f0e" }
   ]
 }

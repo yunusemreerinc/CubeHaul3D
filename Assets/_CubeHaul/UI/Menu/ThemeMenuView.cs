@@ -170,10 +170,11 @@ namespace CubeHaul.UI.Menu
             settingsButton.gameObject.SetActive(true);
             close.gameObject.SetActive(driver.Session != null);
             ThemeLayout layout = catalog.Layout;
-            // Up to five cards as they were; six (Math) a little lower, so all of them fit the 900-high page.
-            const float w = 376, top = 84;
+            // Up to five cards as they were; more of them (Math, Geometry) lower, so all of them fit the 900-high page.
+            const float w = 376, top = 84, room = 900 - top - 16;
             bool many = layout.ThemeCount > 5;
-            float h = many ? 112 : 128, gap = many ? 12 : 16;
+            float gap = many ? 10 : 16;
+            float h = many ? Mathf.Min(112, room / layout.ThemeCount - gap) : 128;
             for (int t = 0; t < layout.ThemeCount; t++)
                 cards.Add(BuildCard(catalog, t, new Vector2(0, -(top + t * (h + gap) + h / 2)), new Vector2(w, h)));
             SetVisible(true);

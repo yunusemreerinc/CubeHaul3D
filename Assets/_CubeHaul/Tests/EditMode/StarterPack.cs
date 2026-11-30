@@ -11,6 +11,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>Task 22's starter pack: 15 levels, five for each of Animals, Nature and Cars (easiest first).</item>
     /// <item>The digit levels 0 to 9 and the letter levels A to Z (cube-hunt's design), each in its own pack, in order.</item>
     /// <item>The Math theme's twelve signs, plus to the derivative, on a chalkboard (Tools/level-art/draw_math.py).</item>
+    /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -35,14 +36,21 @@ namespace CubeHaul.Tests.EditMode
             new[] { "plus", "minus", "times", "divide", "equals", "percent", "square-root", "pi", "infinity", "sigma", "integral", "derivative" }
                 .Select(s => "math-" + s).ToArray();
 
-        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs.</summary>
-        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds);
+        /// <summary>The Geometry theme's levels, plainest shape first.</summary>
+        public static readonly string[] GeometryIds =
+            new[] { "circle", "square", "triangle", "rectangle", "diamond", "oval", "pentagon", "hexagon", "octagon", "star", "cube", "pyramid" }
+                .Select(s => "geometry-" + s).ToArray();
+
+        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes.</summary>
+        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds);
 
         public static string Folder => ProjectPaths.Of("LevelSources/starter-pack");
         public static string NumbersFolder => ProjectPaths.Of("LevelSources/numbers");
         public static string LettersFolder => ProjectPaths.Of("LevelSources/letters");
         public static string MathFolder => ProjectPaths.Of("LevelSources/math");
         public static LevelPack ReadMath() => LevelPack.Read(File.ReadAllText(Path.Combine(MathFolder, "pack.json")));
+        public static string GeometryFolder => ProjectPaths.Of("LevelSources/geometry");
+        public static LevelPack ReadGeometry() => LevelPack.Read(File.ReadAllText(Path.Combine(GeometryFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -60,7 +68,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadNumbers().Find(levelId);
             if (e != null) return (e, NumbersFolder);
             e = ReadLetters().Find(levelId);
-            return e != null ? (e, LettersFolder) : (ReadMath().Find(levelId), MathFolder);
+            if (e != null) return (e, LettersFolder);
+            e = ReadMath().Find(levelId);
+            return e != null ? (e, MathFolder) : (ReadGeometry().Find(levelId), GeometryFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));
