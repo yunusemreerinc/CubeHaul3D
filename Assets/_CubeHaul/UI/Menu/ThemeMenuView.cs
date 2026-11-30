@@ -243,7 +243,7 @@ namespace CubeHaul.UI.Menu
             Image frame = Rounded(page, "Frame", new Color(1, 1, 1, 0.9f), 14);
             Place(frame.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -146), new Vector2(112, 112));
             Picture(frame.rectTransform, catalog[level].LevelId, new Vector2(100, 100));
-            const float w = 300, h = 76, gap = 14, top = 222;
+            const float w = 300, h = 66, gap = 12, top = 222;
             for (int k = 0; k < DifficultyTiers.Count; k++)
             {
                 int index = catalog.TierLevel(level, k);
@@ -251,7 +251,7 @@ namespace CubeHaul.UI.Menu
                 var tb = new TierButton { Tier = k, Level = index, Locked = !catalog.IsUnlocked(index), Completed = catalog.Progress.IsCompleted(catalog[index].LevelId) };
                 RectTransform rt = Child("Difficulty " + DifficultyTiers.Keys[k], page);
                 Place(rt, new Vector2(0.5f, 1), new Vector2(0, -(top + k * (h + gap) + h / 2)), new Vector2(w, h));
-                Color tone = tb.Locked ? ToColor(LockedTile) : DifficultyChipColors.For(k == 0 ? DifficultyLabel.Easy : k == 1 ? DifficultyLabel.Medium : k == 2 ? DifficultyLabel.Hard : DifficultyLabel.Expert);
+                Color tone = tb.Locked ? ToColor(LockedTile) : DifficultyChipColors.ForTier(k);
                 Image body = Rounded(rt, "Body", tone, 20);
                 Stretch(body.rectTransform);
                 body.raycastTarget = true;
@@ -469,7 +469,7 @@ namespace CubeHaul.UI.Menu
                 for (int k = 0; k < DifficultyTiers.Count; k++)
                 {
                     Image dot = Rounded(rt, "Tier " + k, new Color(1, 1, 1, k < tile.TiersDone ? 0.95f : 0.3f), 4);
-                    Place(dot.rectTransform, new Vector2(0.5f, 0), new Vector2((k - 1.5f) * 13, 5), new Vector2(8, 8));
+                    Place(dot.rectTransform, new Vector2(0.5f, 0), new Vector2((k - (DifficultyTiers.Count - 1) / 2f) * 13, 5), new Vector2(8, 8));
                 }
             if (tile.Locked) tile.Lock = LockIcon(rt, new Vector2(0.5f, 1), new Vector2(0, -54));
             return tile;

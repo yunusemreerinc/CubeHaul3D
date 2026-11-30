@@ -212,7 +212,7 @@ namespace CubeHaul.LevelPack
         static string SheetsDir => Path.Combine(root, "docs/levels");
 
         /// <summary>
-        /// docs/levels: a picture of every level of the themes with its four difficulties side by side, and README.md
+        /// docs/levels: a picture of every level of the themes with its five difficulties side by side, and README.md
         /// listing them by theme. <c>--check</c> writes nothing and says which are out of date.
         /// </summary>
         static int Previews(bool check)
@@ -257,7 +257,7 @@ namespace CubeHaul.LevelPack
         {
             var sb = new StringBuilder();
             sb.Append("# Bölümler\n\n");
-            sb.Append("Her bölüm dört zorluğuyla yan yana: Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun\n");
+            sb.Append("Her bölüm beş zorluğuyla yan yana: Very Easy, Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun\n");
             sb.Append("motorsuz önizlemesi: tahta, açık kenarlar (sarı), slotlar ve tepsideki bütün kasalar.\n\n");
             sb.Append("Yeniden çizmek için:\n\n```bash\ndotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews\n```\n");
             foreach (ThemeDefinition t in themes.Themes)
@@ -278,30 +278,35 @@ namespace CubeHaul.LevelPack
         static string DifficultiesPath => Path.Combine(root, "Assets/_CubeHaul/Levels/difficulties.json");
         static string TiersLockPath => Path.Combine(root, "Assets/_CubeHaul/Levels/published-tiers.json");
 
-        /// <summary>The win rate each difficulty aims at, and the band its label wants (Easy ≥ 0.9, … Extreme &lt; 0.45).</summary>
-        static readonly double[] TierTarget = { 1.0, 0.75, 0.55, 0.35 };
-        static readonly double[] TierLow = { 0.9, 0.65, 0.45, 0.0 };
-        static readonly double[] TierHigh = { 1.0, 0.9, 0.65, 0.45 };
+        /// <summary>The win rate each difficulty aims at, and its band (Very Easy ≥ 0.9, Easy 0.75–0.95, … Extreme &lt; 0.35).</summary>
+        static readonly double[] TierTarget = { 1.0, 0.85, 0.65, 0.45, 0.25 };
+        static readonly double[] TierLow = { 0.9, 0.75, 0.55, 0.35, 0.0 };
+        static readonly double[] TierHigh = { 1.0, 0.95, 0.75, 0.55, 0.35 };
 
         /// <summary>Settings tried for each difficulty, gentlest first: (open edges, shuffle, slots).</summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierPresets =
         {
             new[] { (OpenEdges.All, 0.2, 5), (OpenEdges.All, 0.0, 5), (OpenEdges.Sides, 0.2, 5), (OpenEdges.All, 0.2, 6) },
             // The last ones, with fewer slots, only for small pictures that every careless player wins otherwise.
-            new[] { (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Bottom, 0.6, 5), (OpenEdges.All, 0.2, 6),
-                (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 1.5, 3), (OpenEdges.Bottom, 2.5, 3), (OpenEdges.Bottom, 2.5, 2),
-                (OpenEdges.Bottom, 3.0, 1), (OpenEdges.Bottom, 5.0, 1) },
-            new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.Bottom, 1.5, 5), (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.0, 3),
-                (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 8.0, 1) },
-            new[] { (OpenEdges.Bottom, 2.0, 5), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.5, 4), (OpenEdges.Bottom, 2.5, 3), (OpenEdges.Bottom, 3.0, 3),
-                (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 10.0, 1) },
+            new[] { (OpenEdges.All, 0.4, 5), (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Sides, 1.0, 5),
+                (OpenEdges.All, 1.0, 4), (OpenEdges.Bottom, 0.6, 5), (OpenEdges.All, 0.2, 6),
+                (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 1.5, 3), (OpenEdges.Bottom, 2.5, 3), (OpenEdges.Bottom, 2.5, 2), (OpenEdges.Bottom, 3.0, 1) },
+            new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Bottom, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.0, 4),
+                (OpenEdges.Bottom, 1.5, 4), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.0, 3),
+                (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1) },
+            new[] { (OpenEdges.Bottom, 1.5, 5), (OpenEdges.Bottom, 2.0, 5), (OpenEdges.Bottom, 2.0, 4), (OpenEdges.Bottom, 2.5, 4), (OpenEdges.Bottom, 2.5, 3),
+                (OpenEdges.Bottom, 3.0, 3), (OpenEdges.Bottom, 3.0, 2), (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 8.0, 1) },
+            // Extreme's cell-by-cell background cannot be cleared from the bottom edge alone in big pictures: the sides first.
+            new[] { (OpenEdges.Sides, 2.0, 5), (OpenEdges.Sides, 3.0, 5), (OpenEdges.Sides, 2.0, 4), (OpenEdges.Sides, 3.0, 4), (OpenEdges.All, 2.0, 4),
+                (OpenEdges.All, 3.0, 4), (OpenEdges.All, 3.0, 3), (OpenEdges.Bottom, 2.5, 4), (OpenEdges.Bottom, 3.0, 3), (OpenEdges.Bottom, 3.0, 2),
+                (OpenEdges.Bottom, 4.0, 2), (OpenEdges.Bottom, 5.0, 1), (OpenEdges.Bottom, 10.0, 1) },
         };
 
         /// <summary>
-        /// Every level of the themes in four difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
-        /// Easy is the level's picture, Medium, Hard and Extreme the picture with a busier background
+        /// Every level of the themes in five difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
+        /// Very Easy is the level's picture, Easy to Extreme the picture with a busier background
         /// (<see cref="TierPictures"/>). Each tray is the closest to its difficulty's target win rate among the settings
-        /// tried, strictly harder than the difficulty below. Levels that have their four already are left as they are
+        /// tried, strictly harder than the difficulty below. Levels that have their five already are left as they are
         /// (with --check, each file must come out the same from its settings); --rebuild makes them all again (and the
         /// published-tiers lock with them: only before the difficulties ship).
         /// </summary>

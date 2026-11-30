@@ -1,6 +1,6 @@
 # Bölümler
 
-Her bölüm dört zorluğuyla yan yana: Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun
+Her bölüm beş zorluğuyla yan yana: Very Easy, Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun
 motorsuz önizlemesi: tahta, açık kenarlar (sarı), slotlar ve tepsideki bütün kasalar.
 
 Yeniden çizmek için:

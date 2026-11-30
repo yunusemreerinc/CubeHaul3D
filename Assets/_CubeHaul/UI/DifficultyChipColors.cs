@@ -16,5 +16,21 @@ namespace CubeHaul.UI
                 default: return new Color32(0xe8, 0x42, 0x4f, 0xff);
             }
         }
+
+        /// <summary>
+        /// A difficulty's color (docs/DIFFICULTY.md): Very Easy sky blue, then the labels' green, yellow, orange and red
+        /// for Easy, Medium, Hard and Extreme.
+        /// </summary>
+        public static Color ForTier(int tier)
+        {
+            switch (tier)
+            {
+                case 0: return new Color32(0x4a, 0xb4, 0xe8, 0xff);
+                case 1: return For(DifficultyLabel.Easy);
+                case 2: return For(DifficultyLabel.Medium);
+                case 3: return For(DifficultyLabel.Hard);
+                default: return For(DifficultyLabel.Expert);
+            }
+        }
     }
 }

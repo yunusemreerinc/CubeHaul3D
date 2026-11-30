@@ -7,28 +7,28 @@ using CubeHaul.Levels.Json;
 namespace CubeHaul.Gameplay.Themes
 {
     /// <summary>
-    /// Every level in four difficulties (docs/DIFFICULTY.md): Easy, Medium, Hard and Extreme. Each difficulty of a level
+    /// Every level in five difficulties (docs/DIFFICULTY.md): Very Easy, Easy, Medium, Hard and Extreme. Each difficulty of a level
     /// is a level file of its own (the level's picture, busier the harder, and its own tray); <c>Levels/difficulties.json</c>
-    /// says which files are a level's four:
+    /// says which files are a level's five:
     /// <code>
     /// { "format": "cubehaul.difficulties", "schemaVersion": 1, "levels": [
-    ///   { "level": "fish", "tiers": ["fish-easy", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
+    ///   { "level": "fish", "tiers": ["fish-very-easy", "fish-easy", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
     /// </code>
     /// "level" is the id the themes list (the tile in the theme menu, its picture); the level's own file stays as it was
-    /// (cube-hunt's, the published one, what saves from before difficulties won) and is not one of the four. Read never
+    /// (cube-hunt's, the published one, what saves from before difficulties won) and is not one of the five. Read never
     /// throws: what it cannot use is left out and said in <see cref="Problems"/>. Engine-free.
     /// </summary>
     public sealed class DifficultyTiers
     {
         public const string Format = "cubehaul.difficulties";
         public const int CurrentSchemaVersion = 1;
-        public const int Count = 4;
+        public const int Count = 5;
 
         /// <summary>The difficulties' names in files and ids ("fish-hard").</summary>
-        public static readonly string[] Keys = { "easy", "medium", "hard", "extreme" };
+        public static readonly string[] Keys = { "very-easy", "easy", "medium", "hard", "extreme" };
 
         /// <summary>The difficulties' names on screen.</summary>
-        public static readonly string[] Names = { "Easy", "Medium", "Hard", "Extreme" };
+        public static readonly string[] Names = { "Very Easy", "Easy", "Medium", "Hard", "Extreme" };
 
         readonly List<string> order = new List<string>();
         readonly Dictionary<string, string[]> tiersOf = new Dictionary<string, string[]>(StringComparer.Ordinal);
@@ -41,7 +41,7 @@ namespace CubeHaul.Gameplay.Themes
 
         public static string NameOf(int tier) => tier >= 0 && tier < Count ? Names[tier] : "";
 
-        /// <summary>The ids of a level's four difficulties (Easy first), or null for a level without difficulties.</summary>
+        /// <summary>The ids of a level's five difficulties (Very Easy first), or null for a level without difficulties.</summary>
         public IReadOnlyList<string> TiersOf(string levelId) => levelId != null && tiersOf.TryGetValue(levelId, out string[] t) ? t : null;
 
         /// <summary>Which level and difficulty a level file is. False for other files (the themes' levels among them).</summary>
@@ -58,7 +58,7 @@ namespace CubeHaul.Gameplay.Themes
             return false;
         }
 
-        /// <summary>Difficulties built in code (tests, tools). Each entry: the level's id and its four ids, Easy first.</summary>
+        /// <summary>Difficulties built in code (tests, tools). Each entry: the level's id and its five ids, Very Easy first.</summary>
         public static DifficultyTiers Of(IEnumerable<KeyValuePair<string, string[]>> levels)
         {
             var set = new DifficultyTiers();
@@ -80,7 +80,7 @@ namespace CubeHaul.Gameplay.Themes
             }
             if (tiers == null || tiers.Count != Count)
             {
-                problems.Add(where + $" must list {Count} level ids (easy, medium, hard, extreme); left out");
+                problems.Add(where + $" must list {Count} level ids (very-easy, easy, medium, hard, extreme); left out");
                 return;
             }
             if (owner.ContainsKey(level))
