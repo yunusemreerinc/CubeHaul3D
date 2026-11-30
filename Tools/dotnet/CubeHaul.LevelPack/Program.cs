@@ -433,7 +433,8 @@ namespace CubeHaul.LevelPack
                 Dictionary<string, PublishedLevel> now = PublishedLevels.Of(tiers).ToDictionary(x => x.LevelId);
                 published = published.Select(x => set.TryFind(x.LevelId, out string of, out _) && redo.Contains(of) && now.ContainsKey(x.LevelId) ? now[x.LevelId] : x).ToList();
             }
-            List<string> problems = PublishedLevels.Compare(published, PublishedLevels.Of(tiers), out List<PublishedLevel> added);
+            // Difficulty files are named after their level, so a new level's sort in among the old: compared by id.
+            List<string> problems = PublishedLevels.Compare(published, PublishedLevels.InPublishedOrder(published, PublishedLevels.Of(tiers)), out List<PublishedLevel> added);
             if (problems.Count > 0) throw new FormatException("published-tiers.json: " + string.Join("; ", problems));
             File.WriteAllText(TiersLockPath, PublishedLevels.Write(published.Concat(added).ToList()));
             WriteMeta("Assets/_CubeHaul/Levels/published-tiers.json");

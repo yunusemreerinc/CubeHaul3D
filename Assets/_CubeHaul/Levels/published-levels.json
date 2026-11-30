@@ -64,6 +64,18 @@
     { "levelId": "letter-w", "themeId": "letters", "sha256": "b2edb352830571d93f5375bd27b6a6f6f9f1bccdc36b17c09dbc2ccc545dcc94" },
     { "levelId": "letter-x", "themeId": "letters", "sha256": "271fc9e98b4b45193e79f16e3dbf23199c02e5a88750b06dadb2b03da85f8798" },
     { "levelId": "letter-y", "themeId": "letters", "sha256": "cc95f5e9a636a390555dc6965482c4ff5caa34af323d9f160ff883e91a64715b" },
-    { "levelId": "letter-z", "themeId": "letters", "sha256": "e84ce69c2915de2ee311d197b1e53e2994406a69af6264ff960b8aa483af4eb6" }
+    { "levelId": "letter-z", "themeId": "letters", "sha256": "e84ce69c2915de2ee311d197b1e53e2994406a69af6264ff960b8aa483af4eb6" },
+    { "levelId": "math-plus", "themeId": "math", "sha256": "b9d797ae3db2c470cd7e53d7944326fcaf2bee5dc252a953788961eea8a2fe57" },
+    { "levelId": "math-minus", "themeId": "math", "sha256": "76b0db7317ff769c4984f797c7f0c2bc4f457621f5207f087bd1bdc419a5c49a" },
+    { "levelId": "math-times", "themeId": "math", "sha256": "96ea1e170b271bbef3b6ae77e5eeae134056aabfbf2eb9b706b7f6c546e86ad9" },
+    { "levelId": "math-divide", "themeId": "math", "sha256": "585e424ddbcab2aa44aef5ca1bf08f30f43dbb6971d7d01ff53f0c53d38653f6" },
+    { "levelId": "math-equals", "themeId": "math", "sha256": "70111e558fa5790d1d0b58600669123b0ae51f5e7a6f97879d6fb4640b82d51a" },
+    { "levelId": "math-percent", "themeId": "math", "sha256": "b850bd284de6b948cfbed4e621367fb9f6e2779c6f6b9e8ef9da4b3897f1deac" },
+    { "levelId": "math-square-root", "themeId": "math", "sha256": "fb265e06a5358157d9c8031901215713c2906eed8523683c4ba0e89d15283aa1" },
+    { "levelId": "math-pi", "themeId": "math", "sha256": "5d440fe98a331073d6ed39f2acc2fce055d57cf8592833b08bc2098301e62190" },
+    { "levelId": "math-infinity", "themeId": "math", "sha256": "5412d52b4da131a4f9c1bf60cc1952af28d51cbf19e4dd482b9f3546ff6696f0" },
+    { "levelId": "math-sigma", "themeId": "math", "sha256": "7a13f0d53ee87eb462b17ed72da8aa3dd1e69712e44e3fd1ef74e1ffae1ee7a4" },
+    { "levelId": "math-integral", "themeId": "math", "sha256": "e28adcee0bbb37f09c4af2d24929297f5de30a77dbb46b0d1db328e97e564a25" },
+    { "levelId": "math-derivative", "themeId": "math", "sha256": "b7c91c7c295c2b62a1d9606c0e0ddd26386d31db100cdd9525cc2134c4ffb1d8" }
   ]
 }

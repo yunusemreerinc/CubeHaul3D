@@ -8,8 +8,9 @@
   0'dan 9'a sırayla ve kolaydan uzmana (§3.1).
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
   İngiliz alfabesi sırasıyla ve kolaydan uzmana (§3.2).
+- **Math:** artıdan türeve 12 matematik işareti, kara tahtada, kolaydan uzmana (§3.3).
 
-Toplam 64 bölüm var. cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 76 bölüm var. cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -261,11 +262,49 @@ dönüyor), açık kenar alt, `shuffle 1`; yalnızca `seed` ve `targetWinRate` s
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- build LevelSources/letters/pack.json --replace
 ```
 
+### 3.3 Math: matematik işaretleri
+
+Math teması 12 bölüm: artıdan türeve kadar birer matematik işareti, kara tahtada. Rakam ve harf bölümlerinin üslubunda
+çizildi (`Tools/level-art/draw_math.py`, kaynaklar `LevelSources/math/`):
+
+- 40×40 tahta, koyu yeşil zemin (`#1f3a33`, palet rengi 0), 1600 küp.
+- İşaretin 16×16'lık glifi; her glif pikseli 2×2 küp, sol üstten 4 küp içeride.
+- Üç yatay tebeşir rengi bandı (glif satırları 0–4, 5–10, 11–15); renkler bölümle altı tebeşir rengi arasında dönüyor.
+  Eksi gibi tek banda düşen işaretlerde renk sayısı az.
+
+Sıralama en sade işaretten en kalabalığa ve kolaydan uzmana (`themeOrder: "pack"`): her bölüm bir öncekinden kesin
+olarak daha zor. Ayarlar her basamağın hedefine en yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle seçildi.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Plus** | `level-65-math-plus.level.json` | 40×40 | 1600 | 4 | all | 5 | 70 | %100 | Easy |
+| 2 | **Minus** | `level-66-math-minus.level.json` | 40×40 | 1600 | 2 | all | 5 | 52 | %96 | Easy |
+| 3 | **Times** | `level-67-math-times.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %92 | Easy |
+| 4 | **Divide** | `level-68-math-divide.level.json` | 40×40 | 1600 | 4 | all | 5 | 63 | %88 | Medium |
+| 5 | **Equals** | `level-69-math-equals.level.json` | 40×40 | 1600 | 4 | all | 5 | 60 | %83 | Medium |
+| 6 | **Percent** | `level-70-math-percent.level.json` | 40×40 | 1600 | 4 | all | 5 | 64 | %79 | Medium |
+| 7 | **Square Root** | `level-71-math-square-root.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %75 | Medium |
+| 8 | **Pi** | `level-72-math-pi.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %67 | Medium |
+| 9 | **Infinity** | `level-73-math-infinity.level.json` | 40×40 | 1600 | 4 | all | 5 | 63 | %58 | Hard |
+| 10 | **Sigma** | `level-74-math-sigma.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %50 | Hard |
+| 11 | **Integral** | `level-75-math-integral.level.json` | 40×40 | 1600 | 4 | bottom | 5 | 62 | %42 | Expert |
+| 12 | **Derivative** | `level-76-math-derivative.level.json` | 40×40 | 1600 | 4 | all | 5 | 73 | %38 | Expert |
+
+```bash
+python3 Tools/level-art/draw_math.py LevelSources/math
+dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- build LevelSources/math/pack.json
+dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
+dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
+```
+
+Tema `themes.json`'da Numbers'tan sonra geliyor ve 2 Numbers bölümüyle açılıyor; kapağı Plus. Tema menüsü altı kartı
+sığdırmak için kartları biraz alçaltıyor (128 yerine 112 piksel).
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (263) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları ve A–Z harfleri (Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (324) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri ve Math temasının 12 işareti (Math: artıdan türeve, 40×40 kara tahta, 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -273,7 +312,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- build LevelSources/lette
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-64 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+76 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
