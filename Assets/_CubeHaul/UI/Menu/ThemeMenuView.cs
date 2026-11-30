@@ -170,7 +170,7 @@ namespace CubeHaul.UI.Menu
             settingsButton.gameObject.SetActive(true);
             close.gameObject.SetActive(driver.Session != null);
             ThemeLayout layout = catalog.Layout;
-            // Up to five cards as they were; more of them (Math, Geometry) lower, so all of them fit the 900-high page.
+            // Up to five cards as they were; more of them (Math, Geometry, Elements) lower, so all of them fit the 900-high page.
             const float w = 376, top = 84, room = 900 - top - 16;
             bool many = layout.ThemeCount > 5;
             float gap = many ? 10 : 16;
@@ -362,10 +362,11 @@ namespace CubeHaul.UI.Menu
             int theme = t;
             card.Button.onClick.AddListener(() => ChooseTheme(theme));
 
-            // The cover: the picture of one of its levels, on a light frame.
+            // The cover: the picture of one of its levels, on a light frame (smaller on a lower card).
+            float cover = Mathf.Min(90, size.y - 12);
             Image frame = Rounded(rt, "Frame", new Color(1, 1, 1, 0.9f), 14);
-            Place(frame.rectTransform, new Vector2(0, 0.5f), new Vector2(16 + 45, 0), new Vector2(90, 90));
-            card.Cover = Picture(frame.rectTransform, CoverOf(def), new Vector2(80, 80));
+            Place(frame.rectTransform, new Vector2(0, 0.5f), new Vector2(16 + 45, 0), new Vector2(cover, cover));
+            card.Cover = Picture(frame.rectTransform, CoverOf(def), new Vector2(cover - 10, cover - 10));
             // A locked card is dimmed under its writing, so the name and the hint stay clear.
             if (card.Locked)
             {

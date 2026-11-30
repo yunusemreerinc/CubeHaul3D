@@ -54,8 +54,9 @@ namespace CubeHaul.Tests.EditMode
             }
             // Nothing about a level is in code: the game finds them as files, as it finds every level. cube-hunt's ten,
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
-            // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes.
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12));
+            // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
+            // 118 elements.
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118));
         }
 
         [Test]
@@ -113,7 +114,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition geometry = Themes().Find("geometry");
             Assert.That(geometry.Name, Is.EqualTo("Geometry"));
             Assert.That(geometry.LevelIds, Is.EqualTo(StarterPack.GeometryIds), "the Geometry theme is the twelve shapes, the circle first");
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("geometry"), "after Math");
+            Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "math").Skip(1).First(), Is.EqualTo("geometry"), "after Math");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Circle", "Square", "Triangle", "Rectangle", "Diamond", "Oval", "Pentagon", "Hexagon", "Octagon", "Star", "Cube", "Pyramid" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
@@ -126,6 +127,33 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(5));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1b3a5c"), "the blueprint");
+            }
+        }
+
+        [Test]
+        public void TheElementsAreLevelsInAtomicOrder()
+        {
+            LevelPack pack = StarterPack.ReadElements();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ElementIds));
+            ThemeDefinition elements = Themes().Find("elements");
+            Assert.That(elements.Name, Is.EqualTo("Elements"));
+            Assert.That(elements.LevelIds, Is.EqualTo(StarterPack.ElementIds), "the Elements theme is the 118 elements, hydrogen first");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("elements"), "after Geometry");
+            Assert.That(StarterPack.ElementIds.Length, Is.EqualTo(118));
+            Assert.That(pack.Levels.Select(e => e.Name).Take(3), Is.EqualTo(new[] { "Hydrogen", "Helium", "Lithium" }));
+            Assert.That((pack.Find("element-fe").Name, pack.Find("element-au").Name, pack.Find("element-og").Name), Is.EqualTo(("Iron", "Gold", "Oganesson")));
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("elements", e.Name)));
+                // An element's square: 40 x 40, a dark background (also the ink of the symbol), its group's fill and rim.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                Assert.That(level.Picture.Palette.Length, Is.EqualTo(3));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#1d2333"), "the background");
             }
         }
 
@@ -279,9 +307,11 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.AllIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
+                    // The 118 elements cannot each be harder either: never easier (checked above for every theme) is all.
+                    if (theme.ThemeId == "elements") continue;
                     if (theme.ThemeId != "letters") Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
                     else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"letters: three in a row on one step at {theme.LevelIds[i]}");
                 }

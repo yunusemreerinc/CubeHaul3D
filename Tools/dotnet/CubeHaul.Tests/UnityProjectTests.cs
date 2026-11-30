@@ -295,7 +295,7 @@ namespace CubeHaul.Tests.Project
             string text = File.ReadAllText(library);
             string[] Listed(string field) => Regex.Matches(Regex.Match(text, field + @":\n((?:  - \{[^\n]*\}\n)*)").Groups[1].Value, @"- \{fileID: 4900000, guid: ([0-9a-f]{32}), type: 3\}")
                 .Cast<Match>().Select(m => m.Groups[1].Value).ToArray();
-            string[] files = Directory.GetFiles(Path.Combine(Root, "Levels", "Content"), "*.level.json").OrderBy(f => f, StringComparer.Ordinal).ToArray();
+            string[] files = Directory.GetFiles(Path.Combine(Root, "Levels", "Content"), "*.level.json").OrderBy(f => f, CubeHaul.Levels.LevelFileOrder.Instance).ToArray();
             CollectionAssert.AreEqual(files.Select(f => Guid(f + ".meta")), Listed("  levels"));
             // Every level's other difficulties (docs/DIFFICULTY.md), and which they are.
             string[] tiers = Directory.GetFiles(Path.Combine(Root, "Levels", "Content", "Tiers"), "*.level.json").OrderBy(f => Path.GetFileName(f), StringComparer.Ordinal).ToArray();

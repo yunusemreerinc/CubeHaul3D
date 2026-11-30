@@ -12,6 +12,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The digit levels 0 to 9 and the letter levels A to Z (cube-hunt's design), each in its own pack, in order.</item>
     /// <item>The Math theme's twelve signs, plus to the derivative, on a chalkboard (Tools/level-art/draw_math.py).</item>
     /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
+    /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -41,8 +42,14 @@ namespace CubeHaul.Tests.EditMode
             new[] { "circle", "square", "triangle", "rectangle", "diamond", "oval", "pentagon", "hexagon", "octagon", "star", "cube", "pyramid" }
                 .Select(s => "geometry-" + s).ToArray();
 
-        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes.</summary>
-        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds);
+        /// <summary>The 118 elements' symbols, in atomic order (1 H … 118 Og).</summary>
+        public static readonly string[] ElementSymbols = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".Split(' ');
+
+        /// <summary>The Elements theme's levels, hydrogen first.</summary>
+        public static readonly string[] ElementIds = ElementSymbols.Select(s => "element-" + s.ToLowerInvariant()).ToArray();
+
+        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes, the elements.</summary>
+        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds);
 
         public static string Folder => ProjectPaths.Of("LevelSources/starter-pack");
         public static string NumbersFolder => ProjectPaths.Of("LevelSources/numbers");
@@ -51,6 +58,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadMath() => LevelPack.Read(File.ReadAllText(Path.Combine(MathFolder, "pack.json")));
         public static string GeometryFolder => ProjectPaths.Of("LevelSources/geometry");
         public static LevelPack ReadGeometry() => LevelPack.Read(File.ReadAllText(Path.Combine(GeometryFolder, "pack.json")));
+        public static string ElementsFolder => ProjectPaths.Of("LevelSources/elements");
+        public static LevelPack ReadElements() => LevelPack.Read(File.ReadAllText(Path.Combine(ElementsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -70,7 +79,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadLetters().Find(levelId);
             if (e != null) return (e, LettersFolder);
             e = ReadMath().Find(levelId);
-            return e != null ? (e, MathFolder) : (ReadGeometry().Find(levelId), GeometryFolder);
+            if (e != null) return (e, MathFolder);
+            e = ReadGeometry().Find(levelId);
+            return e != null ? (e, GeometryFolder) : (ReadElements().Find(levelId), ElementsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));
