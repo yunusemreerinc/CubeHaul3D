@@ -27,8 +27,8 @@ namespace CubeHaul.Tests.EditMode
 
         public static readonly string[] Themes = { "animals", "nature", "cars" };
 
-        /// <summary>The digit levels, 0 to 9.</summary>
-        public static readonly string[] NumberIds = Enumerable.Range(0, 10).Select(d => "number-" + d).ToArray();
+        /// <summary>The number levels, 0 to 99 (the digits, then the two-digit numbers).</summary>
+        public static readonly string[] NumberIds = Enumerable.Range(0, 100).Select(d => "number-" + d).ToArray();
 
         /// <summary>The letter levels, A to Z.</summary>
         public static readonly string[] LetterIds = "abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c).ToArray();

@@ -20,7 +20,9 @@ namespace CubeHaul.Tests.Domain
             LevelRepository repo = LevelRepository.LoadDirectory(dir).ThrowIfErrors();
             LevelBaker.Bake(repo.Get("strawberry")); // warm up the JIT
             var total = Stopwatch.StartNew();
-            foreach (string id in repo.LevelIds)
+            // cube-hunt's ten, the bound's reference (docs/LEVEL_GENERATION.md §5); the other levels' baking is checked,
+            // not timed, by their own tests.
+            foreach (string id in EditMode.CubeHuntLevels.Ids)
             {
                 LevelDefinition level = repo.Get(id);
                 var watch = Stopwatch.StartNew();
