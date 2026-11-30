@@ -107,7 +107,7 @@ namespace CubeHaul.LevelPack
             if (themes.Problems.Count > 0) throw new FormatException("themes.json: " + string.Join("; ", themes.Problems));
 
             // 1. The levels, as the Level Editor makes them.
-            var files = Directory.GetFiles(Content, "*" + LevelFiles.Extension).Select(Path.GetFileName).OrderBy(f => f, StringComparer.Ordinal).ToList();
+            var files = Directory.GetFiles(Content, "*" + LevelFiles.Extension).Select(Path.GetFileName).OrderBy(f => f, LevelFileOrder.Instance).ToList();
             var fileOf = new Dictionary<string, string>();
             foreach (string f in files)
             {
@@ -466,7 +466,7 @@ namespace CubeHaul.LevelPack
         {
             string library = File.ReadAllText(LibraryPath);
             string Ref(string path) => $"{{fileID: 4900000, guid: {Guid(path + ".meta")}, type: 3}}";
-            IEnumerable<string> Files(string dir) => Directory.GetFiles(dir, "*" + LevelFiles.Extension).OrderBy(f => Path.GetFileName(f), StringComparer.Ordinal);
+            IEnumerable<string> Files(string dir) => Directory.GetFiles(dir, "*" + LevelFiles.Extension).OrderBy(f => Path.GetFileName(f), LevelFileOrder.Instance);
             string levels = string.Concat(Files(Content).Select(f => $"  - {Ref(f)}\n"));
             library = Regex.Replace(library, @"  levels:\n(  - \{fileID: 4900000, guid: [0-9a-f]{32}, type: 3\}\n)*", "  levels:\n" + levels);
             library = Regex.Replace(library, @"  tierLevels:\n(  - \{fileID: 4900000, guid: [0-9a-f]{32}, type: 3\}\n)*", "");

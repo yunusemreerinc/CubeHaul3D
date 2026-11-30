@@ -90,13 +90,14 @@ namespace CubeHaul.Levels
         }
 
         /// <summary>
-        /// Loads every file matching the pattern in a folder, in ordinal file-name order (level-01-…, level-02-…).
+        /// Loads every file matching the pattern in a folder, in level-file order (<see cref="LevelFileOrder"/>: level-01-…,
+        /// level-02-…, … level-99-…, level-100-…).
         /// For tools, tests and the editor; on devices levels come from TextAssets through <see cref="Load"/>.
         /// </summary>
         public static LevelRepository LoadDirectory(string directory, string searchPattern = "*.level.json")
         {
             string[] files = Directory.GetFiles(directory, searchPattern);
-            Array.Sort(files, StringComparer.Ordinal);
+            Array.Sort(files, LevelFileOrder.Instance);
             var sources = new List<LevelSource>();
             foreach (string file in files) sources.Add(new LevelSource(Path.GetFileName(file), File.ReadAllText(file, Encoding.UTF8)));
             return Load(sources);

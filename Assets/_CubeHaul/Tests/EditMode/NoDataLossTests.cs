@@ -19,7 +19,7 @@ namespace CubeHaul.Tests.EditMode
         const string LevelsDir = "Assets/_CubeHaul/Levels/Content";
 
         static string[] Files() =>
-            Directory.GetFiles(ProjectPaths.Of(LevelsDir), "*.level.json").Select(Path.GetFileName).OrderBy(f => f, StringComparer.Ordinal).ToArray();
+            Directory.GetFiles(ProjectPaths.Of(LevelsDir), "*.level.json").Select(Path.GetFileName).OrderBy(f => f, LevelFileOrder.Instance).ToArray();
 
         static string Text(string file) => File.ReadAllText(ProjectPaths.Of(LevelsDir + "/" + file), Encoding.UTF8);
 

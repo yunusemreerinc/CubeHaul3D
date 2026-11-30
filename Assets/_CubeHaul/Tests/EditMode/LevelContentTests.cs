@@ -17,7 +17,7 @@ namespace CubeHaul.Tests.EditMode
         {
             string[] files = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "*.level.json")
                 .Select(Path.GetFileName)
-                .OrderBy(f => f, StringComparer.Ordinal)
+                .OrderBy(f => f, LevelFileOrder.Instance)
                 .ToArray();
             // The ten from cube-hunt first, in its order; CubeHaul's own levels (Task 20) come after them.
             Assert.That(files.Length, Is.GreaterThanOrEqualTo(Ids.Length));

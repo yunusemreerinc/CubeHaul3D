@@ -38,7 +38,7 @@ namespace CubeHaul.Tests.EditMode
         {
             var sources = new List<LevelSource>();
             foreach (string dir in new[] { Content, TiersDir })
-                foreach (string f in Directory.GetFiles(dir, "*.level.json").OrderBy(Path.GetFileName, StringComparer.Ordinal))
+                foreach (string f in Directory.GetFiles(dir, "*.level.json").OrderBy(Path.GetFileName, LevelFileOrder.Instance))
                     sources.Add(new LevelSource(Path.GetFileName(f), File.ReadAllText(f)));
             return LevelRepository.Load(sources).ThrowIfErrors();
         }

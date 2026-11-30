@@ -147,7 +147,7 @@ namespace CubeHaul.EditorTools
                 library = ScriptableObject.CreateInstance<LevelLibrary>();
                 AssetDatabase.CreateAsset(library, LibraryPath);
             }
-            string[] files = Directory.GetFiles(LevelsFolder, "*.level.json").Select(f => f.Replace('\\', '/')).OrderBy(f => f, System.StringComparer.Ordinal).ToArray();
+            string[] files = Directory.GetFiles(LevelsFolder, "*.level.json").Select(f => f.Replace('\\', '/')).OrderBy(f => f, CubeHaul.Levels.LevelFileOrder.Instance).ToArray();
             var so = new SerializedObject(library);
             SerializedProperty levels = so.FindProperty("levels");
             levels.arraySize = files.Length;
