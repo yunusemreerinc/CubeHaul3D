@@ -15,10 +15,11 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Every level in four difficulties (docs/DIFFICULTY.md): Easy, Medium, Hard and Extreme, each a level file of its
-    /// own with the level's picture (its background busier the harder), each harder than the one below, baked, solvable and made again the same from its
-    /// settings, locked like the levels. A difficulty opens when the one below it is won; the next level opens when a
-    /// level's Easy is won; a win leads to the level's next difficulty, after Extreme to the next level's Easy.
+    /// Every level in five difficulties (docs/DIFFICULTY.md): Very Easy, Easy, Medium, Hard and Extreme, each a level
+    /// file of its own with the level's picture (its background busier the harder), each harder than the one below,
+    /// baked, solvable and made again the same from its settings, locked like the levels. A difficulty opens when the
+    /// one below it is won; the next level opens when a level's Very Easy is won; a win leads to the level's next
+    /// difficulty, after Extreme to the next level's Very Easy.
     /// </summary>
     public class DifficultyTests
     {
@@ -45,7 +46,7 @@ namespace CubeHaul.Tests.EditMode
         static IEnumerable<string> TierIds => Directory.GetFiles(TiersDir, "*.level.json").Select(f => Path.GetFileName(f).Replace(".level.json", "")).OrderBy(x => x, StringComparer.Ordinal);
 
         [Test]
-        public void EveryLevelOfTheThemesHasFourDifficultiesOfItsPicture()
+        public void EveryLevelOfTheThemesHasFiveDifficultiesOfItsPicture()
         {
             DifficultyTiers tiers = Difficulties();
             Assert.That(tiers.Problems, Is.Empty, string.Join("\n", tiers.Problems));
@@ -54,30 +55,31 @@ namespace CubeHaul.Tests.EditMode
             LevelRepository levels = Levels(), files = TierFiles();
             string[] themed = themes.Themes.SelectMany(t => t.LevelIds).ToArray();
             Assert.That(tiers.Levels, Is.EquivalentTo(themed), "every level of the themes, and only those");
-            Assert.That(files.Count, Is.EqualTo(themed.Length * 4), "four files a level");
+            Assert.That(files.Count, Is.EqualTo(themed.Length * DifficultyTiers.Count), "five files a level");
             foreach (ThemeDefinition theme in themes.Themes)
                 foreach (string id in theme.LevelIds)
                 {
-                    IReadOnlyList<string> four = tiers.TiersOf(id);
+                    IReadOnlyList<string> five = tiers.TiersOf(id);
                     LevelDefinition level = levels.Get(id);
-                    Assert.That(tiers.TryFind(id, out _, out _), Is.False, id + "'s own file is not one of its four (it stays as it was)");
-                    for (int k = 0; k < 4; k++)
+                    Assert.That(tiers.TryFind(id, out _, out _), Is.False, id + "'s own file is not one of its five (it stays as it was)");
+                    for (int k = 0; k < DifficultyTiers.Count; k++)
                     {
-                        Assert.That(four[k], Is.EqualTo(id + "-" + DifficultyTiers.Keys[k]));
-                        LevelDefinition t = files.Get(four[k]);
+                        Assert.That(five[k], Is.EqualTo(id + "-" + DifficultyTiers.Keys[k]));
+                        LevelDefinition t = files.Get(five[k]);
                         PictureDefinition expected = TierPictures.ForTier(level.Picture, k, id);
                         Assert.That(t.Picture.Width == expected.Width && t.Picture.Height == expected.Height &&
                                     t.Picture.Cells.SequenceEqual(expected.Cells) && t.Picture.Palette.SequenceEqual(expected.Palette), Is.True,
-                            four[k] + " is " + id + "'s picture at " + DifficultyTiers.Names[k]);
+                            five[k] + " is " + id + "'s picture at " + DifficultyTiers.Names[k]);
                         Assert.That((t.Name, t.ThemeId), Is.EqualTo((level.Name, theme.ThemeId)));
-                        Assert.That(tiers.TryFind(four[k], out string of, out int tier) && of == id && tier == k, Is.True);
+                        Assert.That(tiers.TryFind(five[k], out string of, out int tier) && of == id && tier == k, Is.True);
                     }
                 }
         }
 
         /// <summary>
-        /// The harder, the busier: Easy is the picture as it is; from Medium on the background (the edge's colour, or the
-        /// empty space) takes 2, 3 and 5 colours, and the picture itself does not change.
+        /// The harder, the busier: Very Easy is the picture as it is; from Easy on the background (the edge's colour, or
+        /// the empty space) takes 2, 3, 5 and 7 colours, and the picture itself does not change. Extreme's is cell by
+        /// cell: no background cell has the colour of the background cell to its left or above.
         /// </summary>
         [Test]
         public void TheHarderTheBusierTheBackground()
@@ -87,9 +89,9 @@ namespace CubeHaul.Tests.EditMode
             {
                 PictureDefinition p = levels.Get(id).Picture;
                 int backdrop = TierPictures.Backdrop(p);
-                Assert.That(files.Get(id + "-easy").Picture.Cells, Is.EqualTo(p.Cells), id + ": Easy is the picture as it is");
+                Assert.That(files.Get(id + "-very-easy").Picture.Cells, Is.EqualTo(p.Cells), id + ": Very Easy is the picture as it is");
                 int before = p.Palette.Length;
-                for (int k = 1; k < 4; k++)
+                for (int k = 1; k < DifficultyTiers.Count; k++)
                 {
                     PictureDefinition t = files.Get(id + "-" + DifficultyTiers.Keys[k]).Picture;
                     var colors = new HashSet<string>();
@@ -108,6 +110,15 @@ namespace CubeHaul.Tests.EditMode
                     Assert.That(t.Palette.Length, Is.GreaterThan(before), id + ": more colours to sort than the difficulty below");
                     Assert.That(t.Palette.Distinct().Count(), Is.EqualTo(t.Palette.Length), "no colour twice");
                     before = t.Palette.Length;
+                    if (k == DifficultyTiers.Count - 1)
+                        for (int y = 0; y < p.Height; y++)
+                            for (int x = 0; x < p.Width; x++)
+                            {
+                                int i = y * p.Width + x;
+                                if (p.Cells[i] != backdrop) continue;
+                                if (x > 0 && p.Cells[i - 1] == backdrop) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - 1]), $"{id} extreme: ({x}, {y}) and its left");
+                                if (y > 0 && p.Cells[i - p.Width] == backdrop) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - p.Width]), $"{id} extreme: ({x}, {y}) and above");
+                            }
                 }
             }
         }
@@ -121,9 +132,10 @@ namespace CubeHaul.Tests.EditMode
                 for (int x = 8; x < 12; x++) cells[y * 20 + x] = 1;
             var p = new PictureDefinition(20, 20, cells, new[] { "#252b50", "#ff586b" });
             Assert.That(TierPictures.Backdrop(p), Is.EqualTo(0));
-            PictureDefinition extreme = TierPictures.ForTier(p, 3, "test");
-            Assert.That(extreme.Palette.Length, Is.EqualTo(6), "the glyph's colour and five for the background");
-            Assert.That(TierPictures.ForTier(p, 3, "test").Cells, Is.EqualTo(extreme.Cells), "the same every time");
+            Assert.That(TierPictures.ForTier(p, 3, "test").Palette.Length, Is.EqualTo(6), "Hard: the glyph's colour and five for the background");
+            PictureDefinition extreme = TierPictures.ForTier(p, 4, "test");
+            Assert.That(extreme.Palette.Length, Is.EqualTo(8), "Extreme: the glyph's colour and seven for the background");
+            Assert.That(TierPictures.ForTier(p, 4, "test").Cells, Is.EqualTo(extreme.Cells), "the same every time");
             for (int a = 0; a < extreme.Palette.Length; a++)
                 for (int b = a + 1; b < extreme.Palette.Length; b++)
                     Assert.That(Distance(extreme.Palette[a], extreme.Palette[b]), Is.GreaterThanOrEqualTo(30), $"{extreme.Palette[a]} and {extreme.Palette[b]}");
@@ -151,14 +163,15 @@ namespace CubeHaul.Tests.EditMode
             foreach (string id in tiers.Levels)
             {
                 double[] win = tiers.TiersOf(id).Select(x => all.Get(x).DifficultyMetadata.WinRate).ToArray();
-                for (int k = 1; k < 4; k++)
+                for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
-                Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Easy is easy");
-                Assert.That(DifficultyLabels.FromWinRate(win[3]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");
-                // Medium and Hard aim at their labels; a small picture may not get that far apart (said, not hidden).
-                if (DifficultyLabels.FromWinRate(win[1]) != DifficultyLabel.Medium || DifficultyLabels.FromWinRate(win[2]) != DifficultyLabel.Hard) unlabelled.Add(id);
+                Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
+                Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");
+                Assert.That(DifficultyLabels.FromWinRate(win[4]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");
+                // Medium and Hard aim at their labels; a big picture may come out harder (said, not hidden).
+                if (DifficultyLabels.FromWinRate(win[2]) != DifficultyLabel.Medium && DifficultyLabels.FromWinRate(win[2]) != DifficultyLabel.Hard) unlabelled.Add(id);
             }
-            Assert.That(unlabelled.Count, Is.LessThanOrEqualTo(6), "most levels' Medium and Hard carry their labels: " + string.Join(", ", unlabelled));
+            Assert.That(unlabelled.Count, Is.LessThanOrEqualTo(6), "most levels' Medium is Medium or Hard: " + string.Join(", ", unlabelled));
         }
 
         static IEnumerable<string> Tiers => TierIds;
@@ -198,14 +211,14 @@ namespace CubeHaul.Tests.EditMode
         static string SheetsDir => ProjectPaths.Of("docs/levels");
         static IEnumerable<string> ThemedLevels => Themes().Themes.SelectMany(t => t.LevelIds);
 
-        /// <summary>docs/levels/&lt;level&gt;.png shows the level's four difficulties as they are (drawn again here, compared pixel by pixel).</summary>
+        /// <summary>docs/levels/&lt;level&gt;.png shows the level's five difficulties as they are (drawn again here, compared pixel by pixel).</summary>
         [TestCaseSource(nameof(ThemedLevels))]
-        public void TheLevelsPictureShowsItsFourDifficulties(string levelId)
+        public void TheLevelsPictureShowsItsFiveDifficulties(string levelId)
         {
             LevelRepository files = TierFiles();
-            LevelDefinition[] four = Difficulties().TiersOf(levelId).Select(files.Get).ToArray();
+            LevelDefinition[] five = Difficulties().TiersOf(levelId).Select(files.Get).ToArray();
             string board = Themes().Themes.First(t => t.LevelIds.Contains(levelId)).Visual.BoardColor.ToString();
-            RgbaImage expected = LevelPreview.Sheet(four, DifficultyTiers.Names, board);
+            RgbaImage expected = LevelPreview.Sheet(five, DifficultyTiers.Names, board);
             string path = Path.Combine(SheetsDir, levelId + ".png");
             Assert.That(File.Exists(path), Is.True, "run the pack tool's previews to draw it");
             RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(path));
@@ -237,16 +250,16 @@ namespace CubeHaul.Tests.EditMode
         {
             Assert.That(DifficultyTiers.Read("{ nope").Problems, Is.Not.Empty);
             DifficultyTiers odd = DifficultyTiers.Read("{\"format\": \"cubehaul.difficulties\", \"schemaVersion\": 1, \"levels\": [" +
-                "{\"level\": \"a\", \"tiers\": [\"a\", \"a-medium\", \"a-hard\", \"a-extreme\"]}," +
-                "{\"level\": \"b\", \"tiers\": [\"x\", \"y\", \"z\", \"w\"]}," +
-                "{\"level\": \"c\", \"tiers\": [\"c\", \"c\"]}," +
-                "{\"level\": \"d\", \"tiers\": [\"d\", \"a-medium\", \"d-hard\", \"d-extreme\"]}]}");
-            Assert.That(odd.Levels, Is.EqualTo(new[] { "a", "b" }), "a level's four need not carry its own id");
-            Assert.That(odd.Problems.Count, Is.EqualTo(2), "c: not four; d: a-medium is a's already");
+                "{\"level\": \"a\", \"tiers\": [\"a\", \"a-easy\", \"a-medium\", \"a-hard\", \"a-extreme\"]}," +
+                "{\"level\": \"b\", \"tiers\": [\"x\", \"y\", \"z\", \"w\", \"v\"]}," +
+                "{\"level\": \"c\", \"tiers\": [\"c\", \"c\", \"c-hard\", \"c-extreme\"]}," +
+                "{\"level\": \"d\", \"tiers\": [\"d\", \"d-easy\", \"a-medium\", \"d-hard\", \"d-extreme\"]}]}");
+            Assert.That(odd.Levels, Is.EqualTo(new[] { "a", "b" }), "a level's five need not carry its own id");
+            Assert.That(odd.Problems.Count, Is.EqualTo(2), "c: not five (four was the old count); d: a-medium is a's already");
             Assert.That(odd.TiersOf("c"), Is.Null);
             Assert.That(odd.TiersOf("d"), Is.Null);
-            Assert.That(odd.TryFind("a-hard", out string level, out int tier) && level == "a" && tier == 2, Is.True);
-            Assert.That(DifficultyTiers.NameOf(3), Is.EqualTo("Extreme"));
+            Assert.That(odd.TryFind("a-hard", out string level, out int tier) && level == "a" && tier == 3, Is.True);
+            Assert.That((DifficultyTiers.NameOf(0), DifficultyTiers.NameOf(4)), Is.EqualTo(("Very Easy", "Extreme")));
         }
 
         // ---- What opens what ----
@@ -254,66 +267,68 @@ namespace CubeHaul.Tests.EditMode
         static LevelCatalog Catalog(PlayerProgress progress = null) => LevelCatalog.For(WithTiers(), progress ?? new PlayerProgress(), Themes(), Difficulties());
 
         [Test]
-        public void EachDifficultyOpensWhenTheOneBelowIsWonAndEasyOpensTheNextLevel()
+        public void EachDifficultyOpensWhenTheOneBelowIsWonAndVeryEasyOpensTheNextLevel()
         {
             LevelCatalog c = Catalog();
             Assert.That(c.Layout.Problems, Is.Empty, string.Join("\n", c.Layout.Problems));
             Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(8), "the theme menu still shows a tile a level");
-            int fish = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"), hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
-            int chick = c.IndexOf("chick-easy");
-            Assert.That((c.TierOf(fish), c.TierOf(medium), c.TierOf(extreme)), Is.EqualTo((0, 1, 3)));
+            int fish = c.IndexOf("fish-very-easy"), easy = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"),
+                hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
+            int chick = c.IndexOf("chick-very-easy");
+            Assert.That((c.TierOf(fish), c.TierOf(easy), c.TierOf(extreme)), Is.EqualTo((0, 1, 4)));
             Assert.That(c.Layout.PositionOf(extreme), Is.EqualTo(c.Layout.PositionOf(fish)), "a difficulty plays at its level's place");
-            Assert.That(c.ResumeIndex, Is.EqualTo(fish), "a new player starts on Fish, Easy");
-            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(medium), c.IsUnlocked(chick)), Is.EqualTo((true, false, false)));
+            Assert.That(c.ResumeIndex, Is.EqualTo(fish), "a new player starts on Fish, Very Easy");
+            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(easy), c.IsUnlocked(chick)), Is.EqualTo((true, false, false)));
 
-            // Easy won: the level's Medium and the next level open; Next leads to Medium.
-            Assert.That(c.Complete(fish), Is.EqualTo(medium));
-            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("fish-medium"));
-            Assert.That((c.IsUnlocked(medium), c.IsUnlocked(hard), c.IsUnlocked(chick)), Is.EqualTo((true, false, true)));
+            // Very Easy won: the level's Easy and the next level open; Next leads to Easy.
+            Assert.That(c.Complete(fish), Is.EqualTo(easy));
+            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("fish-easy"));
+            Assert.That((c.IsUnlocked(easy), c.IsUnlocked(medium), c.IsUnlocked(chick)), Is.EqualTo((true, false, true)));
             int tile = c.IndexOf("fish");
             Assert.That((c.IsDone(tile), c.TiersDone(tile), c.CompletedIn(0)), Is.EqualTo((true, 1, 1)));
             Assert.That(c[tile].IsCompleted, Is.True, "the tile shows the level done");
+            Assert.That(c.Complete(easy), Is.EqualTo(medium));
             Assert.That(c.Complete(medium), Is.EqualTo(hard));
             Assert.That(c.Complete(hard), Is.EqualTo(extreme));
-            // After Extreme: the next level, from its Easy.
+            // After Extreme: the next level, from its Very Easy.
             Assert.That(c.Complete(extreme), Is.EqualTo(chick));
-            Assert.That(c.TiersDone(tile), Is.EqualTo(4));
+            Assert.That(c.TiersDone(tile), Is.EqualTo(5));
             Assert.That(c.CompletedIn(0), Is.EqualTo(1), "a level counts once, however many difficulties are won");
 
-            // A level's own file is not one of its four: Cat's tile opens on cat-easy.
-            int cat = c.IndexOf("cat"), catEasy = c.IndexOf("cat-easy"), catExtreme = c.IndexOf("cat-extreme");
-            Assert.That((c.TierOf(cat), c.TierStart(cat), c.PlayableOf(cat)), Is.EqualTo((-1, catEasy, catEasy)));
-            Assert.That(c.IsUnlocked(catEasy), Is.False);
+            // A level's own file is not one of its five: Cat's tile opens on cat-very-easy.
+            int cat = c.IndexOf("cat"), catStart = c.IndexOf("cat-very-easy"), catExtreme = c.IndexOf("cat-extreme");
+            Assert.That((c.TierOf(cat), c.TierStart(cat), c.PlayableOf(cat)), Is.EqualTo((-1, catStart, catStart)));
+            Assert.That(c.IsUnlocked(catStart), Is.False);
             c.Complete(chick);
-            foreach (string id in new[] { "frog", "turtle", "rubber-duck", "penguin" }) c.Complete(c.IndexOf(id + "-easy"));
-            Assert.That((c.IsUnlocked(catEasy), c.IsUnlocked(catExtreme)), Is.EqualTo((true, false)), "Cat opens on its Easy; its Extreme waits for its Hard");
+            foreach (string id in new[] { "frog", "turtle", "rubber-duck", "penguin" }) c.Complete(c.IndexOf(id + "-very-easy"));
+            Assert.That((c.IsUnlocked(catStart), c.IsUnlocked(catExtreme)), Is.EqualTo((true, false)), "Cat opens on its Very Easy; its Extreme waits for its Hard");
             Assert.That(c.NextAfter(c.IndexOf("cat-hard")), Is.EqualTo(catExtreme));
         }
 
         [Test]
         public void ASaveFromBeforeDifficultiesKeepsItsProgress()
         {
-            // Fish and Cat won before there were difficulties (their own files, not one of their four).
+            // Fish and Cat won before there were difficulties (their own files, not one of their five).
             var old = new PlayerProgress { SelectedLevelId = "cat" };
             old.MarkCompleted("fish");
             old.MarkCompleted("cat");
             LevelCatalog c = Catalog(ProgressCodec.Read(ProgressCodec.Write(old)).Progress);
             int cat = c.IndexOf("cat");
             Assert.That(c.IsDone(cat), Is.True, "still done");
-            Assert.That(c.IsUnlocked(c.IndexOf("cat-easy")), Is.True, "a won level stays open, from its Easy");
-            Assert.That(c.IsUnlocked(c.IndexOf("cat-medium")), Is.False, "the difficulties in between still open one after another");
-            Assert.That(c.IsUnlocked(c.TierStart(c.IndexOf("fox"))), Is.True, "the level after a done one is open (from its Easy)");
-            Assert.That(c.ResumeIndex, Is.EqualTo(c.IndexOf("cat-easy")), "the game reopens on the level it was on, at Easy");
+            Assert.That(c.IsUnlocked(c.IndexOf("cat-very-easy")), Is.True, "a won level stays open, from its Very Easy");
+            Assert.That(c.IsUnlocked(c.IndexOf("cat-easy")), Is.False, "the difficulties in between still open one after another");
+            Assert.That(c.IsUnlocked(c.TierStart(c.IndexOf("fox"))), Is.True, "the level after a done one is open (from its Very Easy)");
+            Assert.That(c.ResumeIndex, Is.EqualTo(c.IndexOf("cat-very-easy")), "the game reopens on the level it was on, at Very Easy");
         }
 
         [Test]
         public void TheTopBarKeepsTheDifficultyWhereItCan()
         {
             LevelCatalog c = Catalog();
-            foreach (string id in new[] { "fish-easy", "fish-medium", "fish-hard", "chick-easy" }) c.Complete(c.IndexOf(id));
-            // From Fish Hard to Chick: Chick's Hard is not open, its Medium is (Easy won).
-            Assert.That(c.Browse(c.IndexOf("fish-hard"), +1), Is.EqualTo(c.IndexOf("chick-medium")));
-            Assert.That(c.Browse(c.IndexOf("chick-medium"), -1), Is.EqualTo(c.IndexOf("fish-medium")));
+            foreach (string id in new[] { "fish-very-easy", "fish-easy", "fish-medium", "chick-very-easy" }) c.Complete(c.IndexOf(id));
+            // From Fish Medium to Chick: Chick's Medium is not open, its Easy is (Very Easy won).
+            Assert.That(c.Browse(c.IndexOf("fish-medium"), +1), Is.EqualTo(c.IndexOf("chick-easy")));
+            Assert.That(c.Browse(c.IndexOf("chick-easy"), -1), Is.EqualTo(c.IndexOf("fish-easy")));
             c.UnlockAll = true;
             Assert.That(c.Browse(c.IndexOf("fish-extreme"), +1), Is.EqualTo(c.IndexOf("chick-extreme")));
         }

@@ -17,8 +17,8 @@ using UnityEngine.TestTools;
 namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
-    /// Every level in four difficulties, in the game scene (docs/DIFFICULTY.md): a level's tile opens its page of
-    /// difficulties, Easy open and the others locked; the chosen one is played with its name in the top bar; a win
+    /// Every level in five difficulties, in the game scene (docs/DIFFICULTY.md): a level's tile opens its page of
+    /// difficulties, Very Easy open and the others locked; the chosen one is played with its name in the top bar; a win
     /// opens the next difficulty and Next plays it; the tile counts the difficulties won.
     /// </summary>
     public class DifficultySceneTests
@@ -84,12 +84,12 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.Tiles[0].Locked, Is.False);
             Assert.That(menu.Tiles.Skip(1).All(t => t.Locked), Is.True);
 
-            // Fish's tile: its four difficulties, Easy open.
+            // Fish's tile: its five difficulties, Very Easy open.
             menu.Tiles[0].Button.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Difficulties));
             Assert.That(menu.Title.text, Is.EqualTo("Fish"));
-            Assert.That(menu.TierButtons.Select(b => b.Label.text), Is.EqualTo(new[] { "Easy", "Medium", "Hard", "Extreme" }));
-            Assert.That(menu.TierButtons.Select(b => b.Locked), Is.EqualTo(new[] { false, true, true, true }));
+            Assert.That(menu.TierButtons.Select(b => b.Label.text), Is.EqualTo(new[] { "Very Easy", "Easy", "Medium", "Hard", "Extreme" }));
+            Assert.That(menu.TierButtons.Select(b => b.Locked), Is.EqualTo(new[] { false, true, true, true, true }));
             menu.TierButtons[2].Button.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Difficulties), "a locked difficulty does nothing");
             menu.BackButton.onClick.Invoke();
@@ -97,53 +97,53 @@ namespace CubeHaul.Tests.PlayMode
             menu.Tiles[0].Button.onClick.Invoke();
             menu.TierButtons[0].Button.onClick.Invoke();
             Assert.That(menu.IsOpen, Is.False);
-            Assert.That(driver.Level.LevelId, Is.EqualTo("fish-easy"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fish-very-easy"));
             Assert.That(driver.Tier, Is.EqualTo(0));
             yield return null;
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"));
-            Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Easy"));
+            Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Very Easy"));
 
-            // Won: Next plays the same picture at Medium.
+            // Won: Next plays the same picture at Easy.
             yield return Win(driver);
             Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("Next level"));
             scene.Flow.NextButton.onClick.Invoke();
             yield return null;
-            Assert.That(driver.Level.LevelId, Is.EqualTo("fish-medium"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fish-easy"));
             Assert.That(driver.Tier, Is.EqualTo(1));
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"), "the same level");
-            Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Medium"));
+            Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Easy"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width));
-            Assert.That(driver.Level.Picture.Palette.Length, Is.GreaterThan(8), "Medium's background is busier than Easy's (Fish has eight colours)");
+            Assert.That(driver.Level.Picture.Palette.Length, Is.GreaterThan(8), "Easy's background is busier than Very Easy's (Fish has eight colours)");
 
-            // The menu agrees: Easy won, Medium open, Hard locked; the next level open; the tile has one dot filled.
+            // The menu agrees: Very Easy won, Easy open, Medium locked; the next level open; the tile has one dot filled.
             Assert.That(menu.ShowLevels(0), Is.True);
             yield return null;
             Assert.That(menu.Tiles[0].TiersDone, Is.EqualTo(1));
             Assert.That(menu.Tiles[0].Completed, Is.True);
-            Assert.That(menu.Tiles[1].Locked, Is.False, "Easy won opens the next level");
+            Assert.That(menu.Tiles[1].Locked, Is.False, "Very Easy won opens the next level");
             Assert.That(menu.ShowTiers(menu.Tiles[0].Level), Is.True);
-            Assert.That(menu.TierButtons.Select(b => (b.Completed, b.Locked)), Is.EqualTo(new[] { (true, false), (false, false), (false, true), (false, true) }));
+            Assert.That(menu.TierButtons.Select(b => (b.Completed, b.Locked)), Is.EqualTo(new[] { (true, false), (false, false), (false, true), (false, true), (false, true) }));
             menu.Close();
         }
 
         [UnityTest]
-        public IEnumerator ALevelOpensOnItsEasy()
+        public IEnumerator ALevelOpensOnItsVeryEasy()
         {
             yield return null;
             GameSessionDriver driver = Launch();
-            // Every Animal before Cat done (their Easy): Cat's tile opens its page on Easy, the others locked.
+            // Every Animal before Cat done (their Very Easy): Cat's tile opens its page on Very Easy, the others locked.
             foreach (string id in new[] { "fish", "chick", "frog", "turtle", "rubber-duck", "penguin" })
-                driver.Catalog.Complete(driver.Catalog.IndexOf(id + "-easy"));
+                driver.Catalog.Complete(driver.Catalog.IndexOf(id + "-very-easy"));
             ThemeMenuView menu = scene.Menu;
             menu.ShowLevels(0);
             yield return null;
             ThemeMenuView.LevelTile cat = menu.Tiles.First(t => driver.Catalog[t.Level].LevelId == "cat");
             Assert.That(cat.Locked, Is.False);
             cat.Button.onClick.Invoke();
-            Assert.That(menu.TierButtons.Select(b => driver.Catalog[b.Level].LevelId), Is.EqualTo(new[] { "cat-easy", "cat-medium", "cat-hard", "cat-extreme" }));
-            Assert.That(menu.TierButtons.Select(b => b.Locked), Is.EqualTo(new[] { false, true, true, true }));
+            Assert.That(menu.TierButtons.Select(b => driver.Catalog[b.Level].LevelId), Is.EqualTo(new[] { "cat-very-easy", "cat-easy", "cat-medium", "cat-hard", "cat-extreme" }));
+            Assert.That(menu.TierButtons.Select(b => b.Locked), Is.EqualTo(new[] { false, true, true, true, true }));
             menu.TierButtons[0].Button.onClick.Invoke();
-            Assert.That(driver.Level.LevelId, Is.EqualTo("cat-easy"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("cat-very-easy"));
             Assert.That(driver.Tier, Is.EqualTo(0));
         }
     }

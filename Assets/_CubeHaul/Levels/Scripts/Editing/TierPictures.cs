@@ -6,23 +6,24 @@ using CubeHaul.Domain;
 namespace CubeHaul.Levels.Editing
 {
     /// <summary>
-    /// A level's picture at a difficulty (docs/DIFFICULTY.md): the harder, the busier its background. Easy is the
-    /// picture as it is. From Medium on, the background (the colour, or the empty space, most of the picture's edge
-    /// is made of) becomes a pattern of several colours: two in stripes for Medium, three in diagonal blocks for Hard,
-    /// five in a mosaic of 2 x 2 blocks for Extreme. The picture itself (every other cell) stays as it is. Every
+    /// A level's picture at a difficulty (docs/DIFFICULTY.md): the harder, the busier its background. Very Easy is the
+    /// picture as it is. From Easy on, the background (the colour, or the empty space, most of the picture's edge
+    /// is made of) becomes a pattern of several colours: two in stripes for Easy, three in diagonal blocks for Medium,
+    /// five in a mosaic of 2 x 2 blocks for Hard, seven cell by cell for Extreme (no cell the colour of the background
+    /// cell to its left or above). The picture itself (every other cell) stays as it is. Every
     /// background colour is a cube colour of its own, so a busier background is more to sort: the trucks have more
     /// colours to fetch, and the cubes round the picture are no longer all one colour. The new colours are kept well
     /// apart from the picture's and from each other. Deterministic (the mosaic is seeded by the level id). Engine-free.
     /// </summary>
     public static class TierPictures
     {
-        /// <summary>The background's colours at each difficulty (Easy keeps the picture's one).</summary>
-        public static readonly int[] BackgroundColors = { 1, 2, 3, 5 };
+        /// <summary>The background's colours at each difficulty (Very Easy keeps the picture's one).</summary>
+        public static readonly int[] BackgroundColors = { 1, 2, 3, 5, 7 };
 
         /// <summary>The least distance (RGB) between a new background colour and any other colour of the picture.</summary>
         public const double MinDistance = 60;
 
-        /// <summary>The picture at difficulty <paramref name="tier"/> (0 Easy … 3 Extreme).</summary>
+        /// <summary>The picture at difficulty <paramref name="tier"/> (0 Very Easy … 4 Extreme).</summary>
         public static PictureDefinition ForTier(PictureDefinition picture, int tier, string levelId)
         {
             if (picture == null) throw new ArgumentNullException(nameof(picture));
@@ -55,7 +56,15 @@ namespace CubeHaul.Levels.Editing
                 {
                     int i = y * w + x;
                     if (cells[i] != backdrop) continue;
-                    cells[i] = background[Pattern(tier, x, y, n, seed)];
+                    int pick = Pattern(tier, x, y, n, seed);
+                    if (tier >= 4)
+                    {
+                        // Cell by cell: never the colour of the background cell to the left or above.
+                        int left = x > 0 && picture.Cells[i - 1] == backdrop ? Array.IndexOf(background, cells[i - 1]) : -1;
+                        int up = y > 0 && picture.Cells[i - w] == backdrop ? Array.IndexOf(background, cells[i - w]) : -1;
+                        while (pick == left || pick == up) pick = (pick + 1) % n;
+                    }
+                    cells[i] = background[pick];
                 }
             return Compact(new PictureDefinition(w, h, cells, palette.ToArray()));
         }
@@ -88,19 +97,21 @@ namespace CubeHaul.Levels.Editing
             return best;
         }
 
-        /// <summary>Which background colour a cell takes: stripes (Medium), diagonal blocks (Hard), a mosaic (Extreme).</summary>
+        /// <summary>Which background colour a cell takes: stripes (Easy), diagonal blocks (Medium), a mosaic of 2 x 2 blocks (Hard), of cells (Extreme).</summary>
         static int Pattern(int tier, int x, int y, int n, uint seed)
         {
             switch (tier)
             {
                 case 1: return ((x + y) / 2) % n;
                 case 2: return (x / 2 + y / 2) % n;
-                default:
+                case 3:
                     // 2 x 2 blocks, each a colour picked by a hash of its place (never the same as the block to its left).
                     int bx = x / 2, by = y / 2;
                     int pick = (int)(Mix(seed ^ (uint)(bx * 73856093) ^ (uint)(by * 19349663)) % (uint)n);
                     int left = bx > 0 ? (int)(Mix(seed ^ (uint)((bx - 1) * 73856093) ^ (uint)(by * 19349663)) % (uint)n) : -1;
                     return pick == left ? (pick + 1) % n : pick;
+                default:
+                    return (int)(Mix(seed ^ 0x9e3779b9u ^ (uint)(x * 73856093) ^ (uint)(y * 19349663)) % (uint)n);
             }
         }
 

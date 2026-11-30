@@ -1,24 +1,25 @@
-# Zorluk seçimi: Easy, Medium, Hard, Extreme
+# Zorluk seçimi: Very Easy, Easy, Medium, Hard, Extreme
 
-Her bölüm dört zorlukta oynanıyor: **Easy**, **Medium**, **Hard** ve **Extreme**. Zorluk arttıkça hem tepsi, kenarlar
+Her bölüm beş zorlukta oynanıyor: **Very Easy**, **Easy**, **Medium**, **Hard** ve **Extreme**. Zorluk arttıkça hem tepsi, kenarlar
 ve karışıklık sertleşiyor hem de **resmin zemini kalabalıklaşıyor**. Resmin kendisi (rakam, harf, balık…) aynı kalıyor;
 çevresi artık tek renk olmuyor.
 
 | Zorluk | Zemin | Tipik ayar |
 |---|---|---|
-| Easy | Bölümün resmi olduğu gibi (tek renk zemin ya da boşluk) | Tüm kenarlar, `shuffle` 0,2 |
-| Medium | 2 renk, çapraz şeritler | Tüm kenarlar ya da yanlar |
-| Hard | 3 renk, çapraz bloklar | Yanlar ya da alt kenar |
-| Extreme | 5 renk, 2×2'lik bloklardan mozaik | Alt kenar, `shuffle` 2 |
+| Very Easy | Bölümün resmi olduğu gibi (tek renk zemin ya da boşluk) | Tüm kenarlar, `shuffle` 0,2 |
+| Easy | 2 renk, çapraz şeritler | Tüm kenarlar ya da yanlar, `shuffle` 0,4–1 |
+| Medium | 3 renk, çapraz bloklar | Yanlar, `shuffle` 1 |
+| Hard | 5 renk, 2×2'lik bloklardan mozaik | Alt kenar, `shuffle` 1,5–2 |
+| Extreme | 7 renk, hücre hücre mozaik (hiçbir hücre solundaki ya da üstündeki zemin hücresiyle aynı renk değil) | Yanlar, `shuffle` 2–3 |
 
 Her zemin rengi ayrı bir kamyon rengi. Zemin kalabalıklaştıkça sıralanacak renk artıyor, rakamın ya da resmin çevresi
 karışıklaşıyor.
 
 | Kural | Davranış |
 |---|---|
-| Zorluk kilidi | Bir zorluk, bir altındaki kazanılınca açılıyor (Easy her zaman açık) |
-| Bölüm kilidi | Sonraki bölüm, bu bölümün Easy'si kazanılınca açılıyor. Temalar arası kilit de böyle sayıyor: "2 Animals bölümü" = iki bölümün Easy'si |
-| Next | Kazanınca **aynı bölümün bir sonraki zorluğu**; Extreme'den sonra sonraki bölümün Easy'si; temanın son bölümünün Extreme'inden sonra "All themes" |
+| Zorluk kilidi | Bir zorluk, bir altındaki kazanılınca açılıyor (Very Easy her zaman açık) |
+| Bölüm kilidi | Sonraki bölüm, bu bölümün Very Easy'si kazanılınca açılıyor. Temalar arası kilit de böyle sayıyor: "2 Animals bölümü" = iki bölümün Very Easy'si |
+| Next | Kazanınca **aynı bölümün bir sonraki zorluğu**; Extreme'den sonra sonraki bölümün Very Easy'si; temanın son bölümünün Extreme'inden sonra "All themes" |
 
 ## 1. Resim (`TierPictures`, motordan bağımsız)
 
@@ -26,28 +27,29 @@ karışıklaşıyor.
   - Rakam ve harflerde koyu lacivert zemin,
   - Fish'te deniz mavisi,
   - Chick'te boşluk.
-- **Desen:** Zemin hücreleri zorluğun desenine göre 2, 3 ya da 5 renge bölünüyor. Diğer hücrelere (resmin kendisine)
+- **Desen:** Zemin hücreleri zorluğun desenine göre 2, 3, 5 ya da 7 renge bölünüyor. Diğer hücrelere (resmin kendisine)
   dokunulmuyor.
   - Zeminin kendi rengi varsa ilk renk o oluyor; yeni renkler onun açık-koyu tonları ve renk tekerleğinde döndürülmüş
     halleri.
   - Boş zemin yumuşak pastel renklerle dolduruluyor (küp sayısı artıyor).
 - **Renk mesafesi:** Yeni renkler resmin renklerinden ve birbirinden en az 60 birim (RGB) uzakta seçiliyor. Yer kalmazsa
   sınır adım adım düşürülüyor.
-- **Mozaik:** Bölüm kimliğiyle tohumlanıyor; her seferinde aynı. Bir blok solundakiyle aynı renk olmuyor.
+- **Mozaik:** Bölüm kimliğiyle tohumlanıyor; her seferinde aynı. Hard'da bir 2×2 blok solundakiyle, Extreme'de bir hücre
+  solundaki ve üstündeki zemin hücresiyle aynı renk olmuyor.
 
 ## 2. Veri
 
-- **Bölümün kendi dosyası** (`Levels/Content/…`) olduğu gibi kalıyor ve dört zorluktan biri değil. Şunlar için var:
+- **Bölümün kendi dosyası** (`Levels/Content/…`) olduğu gibi kalıyor ve beş zorluktan biri değil. Şunlar için var:
   - temanın karosu ve resmi,
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Dört zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-easy`, `cat-extreme`). Toplam 256
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Toplam 320
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
-- **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için dört dosyanın kimliği, Easy'den başlayarak.
+- **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
   ```json
-  { "level": "cat", "tiers": ["cat-easy", "cat-medium", "cat-hard", "cat-extreme"] }
+  { "level": "cat", "tiers": ["cat-very-easy", "cat-easy", "cat-medium", "cat-hard", "cat-extreme"] }
   ```
 - **`Levels/published-tiers.json`:** Zorluk dosyalarının kendi yayın kilidi. Yayınlanmış bir zorluk değişmez.
 - **`LevelLibrary.asset`:** Bölümleri (`levels`), zorlukları (`tierLevels`) ve `difficulties`'i tutuyor. Oyun hepsini tek
@@ -60,31 +62,32 @@ karışıklaşıyor.
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 ```
 
-- **Sıra:** Her bölümün dört zorluğu, kendi resimleriyle Easy'den Extreme'e sırayla üretiliyor; her biri bir alttakinden
+- **Sıra:** Her bölümün beş zorluğu, kendi resimleriyle Very Easy'den Extreme'e sırayla üretiliyor; her biri bir alttakinden
   kesin olarak daha zor olmak zorunda.
-- **Hedef kazanma oranları** (24 rastgele oyunda): Easy %100 (en az %90), Medium %75, Hard %55, Extreme %35 (%45'in
-  altında).
+- **Hedef kazanma oranları** (24 rastgele oyunda): Very Easy %100 (en az %90), Easy %85, Medium %65, Hard %45,
+  Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
 - **Seçim kuralı:** Seçilen tepsi doğrulanmış (`solveGreedy`) ve hedefe en yakın olan oluyor. Ayrıca **dikkatli oyuncu
   onu oyunun gerçek oturumunda, kamyonların zamanlamasıyla ve ek slot kullanmadan kazanmak zorunda**; kazanamıyorsa
   seçilmiyor.
-- **Yeniden çalıştırma:** Dört zorluğu hazır bölümlere dokunulmuyor.
+- **Yeniden çalıştırma:** Beş zorluğu hazır bölümlere dokunulmuyor.
   - `--check`: her dosyanın kendi ayarlarından bayt bayt aynı çıktığını denetliyor.
   - `--rebuild`: hepsini, yayın kiliditleriyle birlikte yeniden yapıyor. Bu yalnızca zorluklar yayınlanmadan önce
     yapılır.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
-yalnızca yeni bölümün dört zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
+yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 64 bölümün hepsinde Easy ≥ %90 > Medium > Hard > Extreme < %45. Kalabalık zemin sayesinde en küçük resimler
-(Chick, Scooter, Leaf) de 5 slotla zorlaşıyor.
+**Sonuç:** 64 bölümün hepsinde Very Easy ≥ %90 > Easy (%83–88) > Medium (%63–67) > Hard > Extreme (%0–29). Kalabalık
+zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
+resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
 ## 3. Kurallar (motordan bağımsız)
 
 **`ThemeLayout`** (`difficulties` ile):
 - `BaseOf`: bir zorluğun bölümü.
-- `TierOf`: 0 Easy … 3 Extreme.
+- `TierOf`: 0 Very Easy … 4 Extreme.
 - `TierLevel(bölüm, zorluk)`.
 - `HasTiers`, `IsVariant`.
 - Zorluklar bölümlerinin teması ve yerinde. `LevelsOf` yalnızca temaların bölümlerini veriyor (karolar).
@@ -93,10 +96,10 @@ yalnızca yeni bölümün dört zorluğu üretilir. O zamana kadar bölüm kendi
 
 | Kural | Ne yapar |
 |---|---|
-| `IsDone(bölüm)` | Bölümün herhangi bir zorluğu (ya da, zorluklardan önceki bir kayıtta, bölümün kendi dosyası) kazanıldı mı. Zorluklar sırayla açıldığı için bu Easy demek |
-| `PlayableOf(i)` | Bölümün kendi dosyası (eski bir kaydın seçili bölümü) → onun Easy'si |
+| `IsDone(bölüm)` | Bölümün herhangi bir zorluğu (ya da, zorluklardan önceki bir kayıtta, bölümün kendi dosyası) kazanıldı mı. Zorluklar sırayla açıldığı için bu Very Easy demek |
+| `PlayableOf(i)` | Bölümün kendi dosyası (eski bir kaydın seçili bölümü) → onun Very Easy'si |
 | `IsUnlocked(i)` | Kazanılmış zorluk açık. Değilse önce bölüm açık olmalı (tema açık ve önceki bölüm `IsDone`, ya da bölüm `IsDone`), sonra bir alttaki zorluk kazanılmış olmalı |
-| `NextAfter(i)` | Bir sonraki zorluk, yoksa sonraki bölümün Easy'si (`TierStart`), yoksa -1 |
+| `NextAfter(i)` | Bir sonraki zorluk, yoksa sonraki bölümün Very Easy'si (`TierStart`), yoksa -1 |
 | `Complete(i)` | `NextAfter`'ı seçili yapıyor |
 | `CompletedIn(tema)` | `IsDone` bölümleri sayıyor; temalar arası kilit için |
 | `Browse` | Üst çubuk başka bölüme geçerken aynı zorlukta kalıyor, kilitliyse açık olan en yakın alt zorluğa iniyor |
@@ -108,26 +111,26 @@ yalnızca yeni bölümün dört zorluğu üretilir. O zamana kadar bölüm kendi
 
 - **Tema menüsü:** Bir bölümün karosu artık o bölümün **zorluk sayfasını** açıyor. Sayfada:
   - üstte bölümün resmi,
-  - altında Easy, Medium, Hard ve Extreme düğmeleri: kendi renklerinde, kilitliyse gri ve kilitli, kazanıldıysa tikli.
+  - altında Very Easy, Easy, Medium, Hard ve Extreme düğmeleri: kendi renklerinde, kilitliyse gri ve kilitli, kazanıldıysa tikli.
 
   Kilitli zorluk hiçbir şey yapmıyor; geri düğmesi temanın bölümlerine dönüyor.
 - **Karolar:**
-  - Altlarında dört nokta: kazanılan zorluk kadar dolu.
-  - Bir bölüm, Easy'si açıksa açık görünüyor.
+  - Altlarında beş nokta: kazanılan zorluk kadar dolu.
+  - Bir bölüm, Very Easy'si açıksa açık görünüyor.
 - **Üst çubuk:** Başlık bölümün yerini gösteriyor ("1/8 · Fish"); zorluk çipi oynanan zorluğun adını ve rengini
-  gösteriyor (Easy yeşil, Medium sarı, Hard turuncu, Extreme mor; renkler `DifficultyChipColors`).
+  gösteriyor (Very Easy mavi, Easy yeşil, Medium sarı, Hard turuncu, Extreme kırmızı; renkler `DifficultyChipColors.ForTier`).
 
 ## 5. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `DifficultyTests` (331) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün dört zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Easy resmin aynısı; Medium/Hard/Extreme'de zemin 2/3/5 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Easy kolay, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (256 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (64 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Easy kazanılınca Medium ve sonraki bölüm açılıyor, Next sırayla Medium, Hard, Extreme ve sonraki bölümün Easy'si; bölümün kendi dosyası dördünden biri değil, Cat cat-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Easy'den dönüyor; üst çubuk zorluğu koruyor |
-| `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Easy oynanıyor, çipte "Easy"; kazanınca Next aynı resmin Medium'unu açıyor, çipte "Medium"; Medium'un resmi Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-easy … cat-extreme |
+| `DifficultyTests` (395) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (320 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (64 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
+| `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (beş düğme, Very Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Very Easy oynanıyor, çipte "Very Easy"; kazanınca Next aynı resmin Easy'sini açıyor, çipte "Easy"; Easy'nin resmi Very Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-very-easy … cat-extreme |
 | `UnityProjectTests` (değişti) | `dotnet test` | `LevelLibrary.asset` bölümleri, zorlukları ve `difficulties.json`'ı dosya sırasıyla listeliyor |
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün dört zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), toplam 64 resim.
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), toplam 64 resim.
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,
@@ -144,9 +147,9 @@ Her bölümün dört zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.pn
 ## 7. Elle doğrulama
 
 1. **CubeHaul ▸ Setup ▸ Open Game Scene** → Play.
-2. **Themes** › **Animals** › **Fish** → zorluk sayfası açılmalı; yalnızca Easy açık olmalı.
-3. Easy'yi kazanın → **Next** Fish'in Medium'unu açmalı; çipte "Medium" yazmalı.
+2. **Themes** › **Animals** › **Fish** → zorluk sayfası beş düğmeyle açılmalı; yalnızca Very Easy açık olmalı.
+3. Very Easy'yi kazanın → **Next** Fish'in Easy'sini açmalı; çipte "Easy" yazmalı.
 4. Menüye dönün:
    - Fish'in karosunda bir nokta dolu olmalı.
    - Chick açılmış olmalı.
-   - Fish'in sayfasında Medium açık, Hard kilitli olmalı.
+   - Fish'in sayfasında Easy açık, Medium kilitli olmalı.
