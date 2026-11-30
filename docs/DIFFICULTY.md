@@ -74,6 +74,8 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   - `--check`: her dosyanın kendi ayarlarından bayt bayt aynı çıktığını denetliyor.
   - `--rebuild`: hepsini, yayın kiliditleriyle birlikte yeniden yapıyor. Bu yalnızca zorluklar yayınlanmadan önce
     yapılır.
+  - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde, yeniden yapıyor; kilit
+    girdileri yerinde kalıp yeni parmak izini alıyor.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve

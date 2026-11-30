@@ -9,8 +9,9 @@
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
   İngiliz alfabesi sırasıyla ve kolaydan uzmana (§3.2).
 
-Toplam 64 bölüm var. cube-hunt'ın 10
-bölümü ve Görev 20'nin 9 bölümü değişmedi; yayın kilidi bunu denetliyor. Bölümlerin hiçbiri C# koduna gömülü değil.
+Toplam 64 bölüm var. cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
+yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
 
 | Tema | 1 | 2 | 3 | 4 | 5 |
@@ -36,6 +37,25 @@ Resimlerin hepsi bu proje için sıfırdan çizildi; dışarıdan resim, yazı t
 - **Rakamlar ve harfler:** cube-hunt'ın tasarımı (projenin kendi TypeScript oyunu): 32×40 koyu zemin, 5×7 glif, her
   glif pikseli 4×4 küp, üç renk bandı. `Tools/level-art/draw_numbers.py` ve `draw_letters.py` bunları piksel piksel
   aynı çiziyor; kaynaklar `LevelSources/numbers/` ve `LevelSources/letters/`.
+
+### 1.1 Büyütülmüş resimler
+
+İlk çizimde başlangıç paketinin resimleri 109–806 küptü (Scooter 16×12, Leaf 14×16…); Fish ve Car 520 ve 640. Hepsi
+`Tools/level-art/draw_bigger_levels.py` ile yeniden çizildi: her biri ızgarasını dolduran bir sahne (gökyüzü, su, çimen,
+yol…) ve daha çok ayrıntı (pencereler, farlar, jantlar, bulutlar, çiçekler…), 40×30 ile 50×46 arası, 1200–1840 küp.
+
+```bash
+python3 Tools/level-art/draw_bigger_levels.py LevelSources/starter-pack <fish-ve-car-için-klasör>
+```
+
+- **Ayarlar:** Her bölümün slot sayısı ve hedefi aynı kaldı. Açık kenar, `shuffle` ve seed, **eski kazanma oranı birebir
+  tutacak** şekilde seçildi; böylece temalardaki sıralar değişmedi. Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
+- **Paket:** `pack.json`'da `gridSize`, `maxColors`, `edges`, `shuffle` ve `seed` güncellendi;
+  `build --replace` bölümleri ve yayın kilidini yeniden yazdı.
+- **Fish ve Car:** Paket dışındalar; aynı ayarlarla, aynı çizimden üretilip kendi dosyalarına yazıldı.
+- **Zorluklar:** `tiers --redo <id,…>` bu bölümlerin beş zorluğunu yeniden üretti; kilit girdileri yerinde kaldı.
+- **Strawberry** (527 küp) cube-hunt'ın 10 bölümünden biri olduğu ve golden testlerle bayt bayt sabit olduğu için
+  değişmedi.
 
 Kaynaklar `LevelSources/starter-pack/<tema>/<id>.png`'de, ızgara çözünürlüğünde: bir piksel bir küp. Saydam
 pikseller boş hücre oluyor. İlk sürümü `Tools/level-art/draw_starter_pack.py` çizdi (Pillow gerekir). Betiği
@@ -138,44 +158,44 @@ ilerleme bozulmaz: bitirilmiş bir rakam bölümü bitirilmiş sayılır, yalnı
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Fish | `level-11-fish.level.json` | 26×20 | 520 | 8 | all | 5 | 45 | %100 | Easy |
-| 2 | **Chick** | `level-20-chick.level.json` | 14×15 | 122 | 3 | all | 5 | 15 | %100 | Easy |
-| 3 | **Frog** | `level-21-frog.level.json` | 18×15 | 198 | 4 | all | 4 | 21 | %92 | Easy |
-| 4 | **Turtle** | `level-22-turtle.level.json` | 23×16 | 231 | 5 | sides | 5 | 25 | %75 | Medium |
+| 1 | Fish | `level-11-fish.level.json` | 44×32 | 1408 | 9 | all | 5 | 70 | %100 | Easy |
+| 2 | **Chick** | `level-20-chick.level.json` | 40×36 | 1440 | 9 | all | 5 | 63 | %100 | Easy |
+| 3 | **Frog** | `level-21-frog.level.json` | 44×34 | 1496 | 8 | all | 4 | 55 | %92 | Easy |
+| 4 | **Turtle** | `level-22-turtle.level.json` | 46×32 | 1472 | 8 | sides | 5 | 64 | %75 | Medium |
 | 5 | Rubber Duck | `level-08-rubber-duck.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 60 | %71 | Medium |
-| 6 | **Penguin** | `level-23-penguin.level.json` | 22×26 | 382 | 5 | bottom | 5 | 39 | %58 | Hard |
+| 6 | **Penguin** | `level-23-penguin.level.json` | 36×44 | 1584 | 7 | bottom | 5 | 63 | %58 | Hard |
 | 7 | Cat | `level-05-cat.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 64 | %42 | Expert |
-| 8 | **Fox** | `level-24-fox.level.json` | 28×24 | 439 | 6 | bottom | 5 | 41 | %42 | Expert |
+| 8 | **Fox** | `level-24-fox.level.json` | 46×36 | 1656 | 9 | bottom | 5 | 67 | %42 | Expert |
 
 ### Nature
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
-| 2 | **Leaf** | `level-25-leaf.level.json` | 14×16 | 111 | 3 | all | 5 | 13 | %100 | Easy |
-| 3 | **Tulip** | `level-26-tulip.level.json` | 18×22 | 202 | 5 | all | 5 | 19 | %88 | Medium |
+| 2 | **Leaf** | `level-25-leaf.level.json` | 36×40 | 1440 | 7 | all | 5 | 68 | %100 | Easy |
+| 3 | **Tulip** | `level-26-tulip.level.json` | 34×44 | 1496 | 8 | all | 5 | 65 | %88 | Medium |
 | 4 | Mushroom | `level-02-mushroom.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 61 | %83 | Medium |
 | 5 | Cactus | `level-06-cactus.level.json` | 40×43 | 1720 | 6 | bottom | 5 | 72 | %79 | Medium |
-| 6 | **Pine Tree** | `level-27-pine-tree.level.json` | 22×27 | 291 | 7 | bottom | 5 | 30 | %75 | Medium |
-| 7 | **Rainbow** | `level-28-rainbow.level.json` | 28×17 | 342 | 7 | bottom | 5 | 35 | %58 | Hard |
+| 6 | **Pine Tree** | `level-27-pine-tree.level.json` | 40×46 | 1840 | 7 | bottom | 5 | 67 | %75 | Medium |
+| 7 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
 | 8 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
 | 9 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
 | 10 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 11 | **Sunflower** | `level-29-sunflower.level.json` | 26×31 | 806 | 7 | bottom | 5 | 64 | %42 | Expert |
+| 11 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
 | 12 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
 
 ### Cars
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Car | `level-12-car.level.json` | 32×20 | 640 | 9 | all | 5 | 51 | %100 | Easy |
-| 2 | **Scooter** | `level-30-scooter.level.json` | 16×12 | 109 | 3 | all | 5 | 13 | %100 | Easy |
+| 1 | Car | `level-12-car.level.json` | 46×28 | 1288 | 11 | all | 5 | 71 | %100 | Easy |
+| 2 | **Scooter** | `level-30-scooter.level.json` | 40×30 | 1200 | 9 | all | 5 | 63 | %100 | Easy |
 | 3 | Bus | `level-13-bus.level.json` | 48×30 | 1440 | 10 | sides | 5 | 62 | %96 | Easy |
-| 4 | **Taxi** | `level-31-taxi.level.json` | 21×13 | 191 | 6 | all | 5 | 22 | %92 | Easy |
-| 5 | **Tractor** | `level-32-tractor.level.json` | 23×18 | 247 | 5 | sides | 5 | 19 | %79 | Medium |
+| 4 | **Taxi** | `level-31-taxi.level.json` | 44×28 | 1232 | 8 | all | 5 | 57 | %92 | Easy |
+| 5 | **Tractor** | `level-32-tractor.level.json` | 44×34 | 1496 | 9 | sides | 5 | 70 | %79 | Medium |
 | 6 | Rocket | `level-07-rocket.level.json` | 39×46 | 1794 | 6 | bottom | 5 | 65 | %71 | Medium |
-| 7 | **Fire Truck** | `level-33-fire-truck.level.json` | 31×16 | 382 | 6 | bottom | 5 | 38 | %58 | Hard |
-| 8 | **Race Car** | `level-34-race-car.level.json` | 31×20 | 457 | 9 | bottom | 5 | 43 | %42 | Expert |
+| 7 | **Fire Truck** | `level-33-fire-truck.level.json` | 50×30 | 1500 | 11 | bottom | 5 | 60 | %58 | Hard |
+| 8 | **Race Car** | `level-34-race-car.level.json` | 50×28 | 1400 | 10 | bottom | 5 | 69 | %42 | Expert |
 
 ### Letters
 

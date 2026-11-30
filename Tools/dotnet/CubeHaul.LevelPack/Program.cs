@@ -48,7 +48,11 @@ namespace CubeHaul.LevelPack
                         return Build(rest.Length > 0 ? rest[0] : DefaultPack(), replace);
                     }
                     case "tiers":
-                        return Tiers(args.Contains("--check"), args.Contains("--rebuild"));
+                    {
+                        int r = Array.IndexOf(args, "--redo");
+                        string[] redo = r >= 0 && r + 1 < args.Length ? args[r + 1].Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[0];
+                        return Tiers(args.Contains("--check"), args.Contains("--rebuild"), redo);
+                    }
                     case "previews":
                         return Previews(args.Contains("--check"));
                     case "tune":
@@ -61,7 +65,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] | previews [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -192,7 +196,8 @@ namespace CubeHaul.LevelPack
             }
             List<string> lockProblems = PublishedLevels.Compare(published, PublishedLevels.Of(repo), out List<PublishedLevel> added);
             if (lockProblems.Count > 0) throw new FormatException("published-levels.json: " + string.Join("; ", lockProblems));
-            if (added.Count > 0) File.WriteAllText(LockPath, PublishedLevels.Write(published.Concat(added).ToList()));
+            // Written when a level was added or replaced (a replaced level's new fingerprint is in "published" already).
+            if (added.Count > 0 || replaced.Count > 0) File.WriteAllText(LockPath, PublishedLevels.Write(published.Concat(added).ToList()));
             Console.WriteLine($"published-levels.json: {added.Count} added");
 
             // 4. LevelLibrary.asset lists every level file, in file order (as CubeHaul > Setup builds it).
@@ -309,8 +314,10 @@ namespace CubeHaul.LevelPack
         /// tried, strictly harder than the difficulty below. Levels that have their five already are left as they are
         /// (with --check, each file must come out the same from its settings); --rebuild makes them all again (and the
         /// published-tiers lock with them: only before the difficulties ship).
+        /// --redo id,id makes these levels' difficulties again (their picture changed on purpose): their tier-lock
+        /// entries keep their place and take the new fingerprints.
         /// </summary>
-        static int Tiers(bool check, bool rebuild)
+        static int Tiers(bool check, bool rebuild, string[] redo)
         {
             ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
             LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
@@ -320,6 +327,12 @@ namespace CubeHaul.LevelPack
                 foreach (string f in Directory.GetFiles(TiersDir)) File.Delete(f);
                 if (File.Exists(TiersLockPath)) File.Delete(TiersLockPath);
             }
+            // --redo: these levels' difficulties are made again (their picture changed on purpose); their tier-lock
+            // entries keep their place and take the new fingerprints.
+            foreach (string id in redo)
+                foreach (string key in DifficultyTiers.Keys)
+                    foreach (string f in new[] { id + "-" + key + LevelFiles.Extension, id + "-" + key + LevelFiles.Extension + ".meta" })
+                        if (File.Exists(Path.Combine(TiersDir, f))) File.Delete(Path.Combine(TiersDir, f));
             var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).ToList();
             var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
             var log = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
@@ -415,6 +428,11 @@ namespace CubeHaul.LevelPack
             // Their own lock, as the levels' (published difficulties never change).
             LevelRepository tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
             List<PublishedLevel> published = File.Exists(TiersLockPath) ? PublishedLevels.Read(File.ReadAllText(TiersLockPath)) : new List<PublishedLevel>();
+            if (redo.Length > 0)
+            {
+                Dictionary<string, PublishedLevel> now = PublishedLevels.Of(tiers).ToDictionary(x => x.LevelId);
+                published = published.Select(x => set.TryFind(x.LevelId, out string of, out _) && redo.Contains(of) && now.ContainsKey(x.LevelId) ? now[x.LevelId] : x).ToList();
+            }
             List<string> problems = PublishedLevels.Compare(published, PublishedLevels.Of(tiers), out List<PublishedLevel> added);
             if (problems.Count > 0) throw new FormatException("published-tiers.json: " + string.Join("; ", problems));
             File.WriteAllText(TiersLockPath, PublishedLevels.Write(published.Concat(added).ToList()));
