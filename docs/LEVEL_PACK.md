@@ -170,7 +170,7 @@ ilerleme bozulmaz: bitirilmiş bir rakam bölümü bitirilmiş sayılır, yalnı
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Car | `level-12-car.level.json` | 32×20 | 640 | 9 | all | 5 | 51 | %100 | Easy |
 | 2 | **Scooter** | `level-30-scooter.level.json` | 16×12 | 109 | 3 | all | 5 | 13 | %100 | Easy |
-| 3 | Bus | `level-13-bus.level.json` | 34×20 | 680 | 8 | bottom | 5 | 55 | %92 | Easy |
+| 3 | Bus | `level-13-bus.level.json` | 48×30 | 1440 | 10 | sides | 5 | 62 | %96 | Easy |
 | 4 | **Taxi** | `level-31-taxi.level.json` | 21×13 | 191 | 6 | all | 5 | 22 | %92 | Easy |
 | 5 | **Tractor** | `level-32-tractor.level.json` | 23×18 | 247 | 5 | sides | 5 | 19 | %79 | Medium |
 | 6 | Rocket | `level-07-rocket.level.json` | 39×46 | 1794 | 6 | bottom | 5 | 65 | %71 | Medium |

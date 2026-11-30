@@ -1,11 +1,11 @@
 {
   "format": "cubehaul.published-levels",
   "levels": [
-    { "levelId": "bus-easy", "themeId": "cars", "sha256": "d2ea6bce7c093f2dfdce829e59104299d69c3e480c33d88c5b36d3c951176651" },
-    { "levelId": "bus-extreme", "themeId": "cars", "sha256": "fcabcf01a3a3fb527e7bf25fe706ac39a4a6de0751b9cb8b80d77f84229b6282" },
-    { "levelId": "bus-hard", "themeId": "cars", "sha256": "50f763a476d558a65a8485e9a2899d1a186236cb977927e27b2ef4c5938de2b7" },
-    { "levelId": "bus-medium", "themeId": "cars", "sha256": "2e4371159d966d243d10834f3ddd1df0cb12ff32a5ef5aac871498c233e197e5" },
-    { "levelId": "bus-very-easy", "themeId": "cars", "sha256": "63fba9231bb7f74098de92280c69ec62ab14bf69e64014daa28b6c609e72d4fa" },
+    { "levelId": "bus-easy", "themeId": "cars", "sha256": "e447fd765248c9788c79839c598967232a264d0658507f655f30f0e65a2c66bc" },
+    { "levelId": "bus-extreme", "themeId": "cars", "sha256": "7485c3475dc35858b5202d4dc693c71da7401803e64203a7720f689b2c48a2a3" },
+    { "levelId": "bus-hard", "themeId": "cars", "sha256": "bab41e6a0819a6be5a572fc1902996785712264b5c715d976b896680071599d2" },
+    { "levelId": "bus-medium", "themeId": "cars", "sha256": "8c7c92ef6113cf39c3eb9db784ffb86603e692c2a86e8be6f4626ce73dc81c5d" },
+    { "levelId": "bus-very-easy", "themeId": "cars", "sha256": "3100f82031e6d8e9c28fbd2d7eca757d3363116039c50f70c2246c2c11912f03" },
     { "levelId": "cactus-easy", "themeId": "nature", "sha256": "3512995ef355f173675f88768f71201807f77b7e5327c97a61c4ca71c0a640a5" },
     { "levelId": "cactus-extreme", "themeId": "nature", "sha256": "6932860fc44ad7fbed18ffed19ac72e68f2ccc2a69a91941ab1a27ed6e65fe48" },
     { "levelId": "cactus-hard", "themeId": "nature", "sha256": "af72df8692ac65b313d0f8a2c80371632f66b64a40246fc26992cac6f08c7183" },
