@@ -177,7 +177,7 @@ namespace CubeHaul.Tests.EditMode
         static IEnumerable<string> Tiers => TierIds;
 
         [TestCaseSource(nameof(Tiers))]
-        public void EveryDifficultyIsBakedSolvableAndMadeAgainFromItsSettings(string id)
+        public void EveryDifficultyIsBakedSolvableMadeAgainAndWonByTheCarefulPlayer(string id)
         {
             string text = File.ReadAllText(Path.Combine(TiersDir, id + ".level.json")).Replace("\r\n", "\n");
             LevelReadResult read = LevelDefinitionReader.Read(text);
@@ -192,20 +192,11 @@ namespace CubeHaul.Tests.EditMode
             bare.Tray = null;
             bare.DifficultyMetadata = null;
             Assert.That(LevelBaker.BakeFile(LevelDefinitionWriter.ToJson(bare)).Text, Is.EqualTo(text));
-        }
-
-        [Test]
-        public void TheCarefulPlayerWinsEveryDifficulty()
-        {
-            var lost = new List<string>();
-            LevelRepository files = TierFiles();
-            foreach (string id in files.LevelIds)
-            {
-                GameSession s = GameSession.For(files.Get(id));
-                s.SetSpeed(3);
-                if (CarefulPlayer.Play(s, Dt) != GameStatus.Won || s.SlotBoostUsed) lost.Add(id);
-            }
-            Assert.That(lost, Is.Empty, "in the game's session, without the booster");
+            // And the careful player wins it in the game's session, without the booster. (Here, a file a test, rather
+            // than every file in one test: over 1500 of them took longer than Unity's three minutes a test.)
+            GameSession s = GameSession.For(level);
+            s.SetSpeed(3);
+            Assert.That((CarefulPlayer.Play(s, Dt), s.SlotBoostUsed), Is.EqualTo((GameStatus.Won, false)), "the careful player wins it in the game's session, without the booster");
         }
 
         static string SheetsDir => ProjectPaths.Of("docs/levels");
