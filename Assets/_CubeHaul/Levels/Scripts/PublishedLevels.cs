@@ -91,6 +91,27 @@ namespace CubeHaul.Levels
         }
 
         /// <summary>
+        /// <paramref name="current"/> with the published levels first, in their published order, and the others after
+        /// them in their own order: for files whose order means nothing (the difficulties, named after their level, so
+        /// a new level's sort in among the old), so that only a missing or changed one is a problem, and new ones are added.
+        /// </summary>
+        public static List<PublishedLevel> InPublishedOrder(IReadOnlyList<PublishedLevel> published, IReadOnlyList<PublishedLevel> current)
+        {
+            var byId = new Dictionary<string, PublishedLevel>(StringComparer.Ordinal);
+            foreach (PublishedLevel c in current) byId[c.LevelId] = c;
+            var known = new HashSet<string>(StringComparer.Ordinal);
+            var list = new List<PublishedLevel>(current.Count);
+            foreach (PublishedLevel p in published)
+            {
+                known.Add(p.LevelId);
+                if (byId.TryGetValue(p.LevelId, out PublishedLevel c)) list.Add(c);
+            }
+            foreach (PublishedLevel c in current)
+                if (!known.Contains(c.LevelId)) list.Add(c);
+            return list;
+        }
+
+        /// <summary>
         /// What breaks the published order: a published level missing, moved or changed. Levels after the published
         /// ones are new; they are listed in <paramref name="added"/>, not as problems.
         /// </summary>

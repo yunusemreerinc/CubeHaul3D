@@ -36,6 +36,13 @@
       "unlockAfter": 2,
       "levels": ["number-0", "number-1", "number-2", "number-3", "number-4", "number-5", "number-6", "number-7", "number-8", "number-9"],
       "visual": { "cover": "number-1", "cardColor": "#9b5de5", "cardShade": "#5e2ea3", "boardColor": "#f1e9fb", "tableTint": "#f0e8f7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "math",
+      "name": "Math",
+      "unlockAfter": 2,
+      "levels": ["math-plus", "math-minus", "math-times", "math-divide", "math-equals", "math-percent", "math-square-root", "math-pi", "math-infinity", "math-sigma", "math-integral", "math-derivative"],
+      "visual": { "cover": "math-plus", "cardColor": "#2a9d8f", "cardShade": "#1d6b62", "boardColor": "#e4f3ef", "tableTint": "#e6f2ee", "truckVariant": "standard" }
     }
   ]
 }

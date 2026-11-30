@@ -240,7 +240,7 @@ namespace CubeHaul.Tests.EditMode
         public void TheDifficultiesArePublishedAndNeverChange()
         {
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/published-tiers.json")));
-            List<string> problems = PublishedLevels.Compare(published, PublishedLevels.Of(TierFiles()), out List<PublishedLevel> added);
+            List<string> problems = PublishedLevels.Compare(published, PublishedLevels.InPublishedOrder(published, PublishedLevels.Of(TierFiles())), out List<PublishedLevel> added);
             Assert.That(problems, Is.Empty, string.Join("\n", problems));
             Assert.That(added, Is.Empty, "new difficulties are published by the pack tool's tiers command");
         }

@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Math signs (plus to the derivative)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "math-plus", "name": "Plus", "themeId": "math", "image": "math-plus.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "math-minus", "name": "Minus", "themeId": "math", "image": "math-minus.png", "gridSize": 40, "maxColors": 2, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "math-times", "name": "Times", "themeId": "math", "image": "math-times.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "math-divide", "name": "Divide", "themeId": "math", "image": "math-divide.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.88},
+    {"levelId": "math-equals", "name": "Equals", "themeId": "math", "image": "math-equals.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.83},
+    {"levelId": "math-percent", "name": "Percent", "themeId": "math", "image": "math-percent.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "math-square-root", "name": "Square Root", "themeId": "math", "image": "math-square-root.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "math-pi", "name": "Pi", "themeId": "math", "image": "math-pi.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.67},
+    {"levelId": "math-infinity", "name": "Infinity", "themeId": "math", "image": "math-infinity.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "math-sigma", "name": "Sigma", "themeId": "math", "image": "math-sigma.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "math-integral", "name": "Integral", "themeId": "math", "image": "math-integral.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 13, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "math-derivative", "name": "Derivative", "themeId": "math", "image": "math-derivative.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

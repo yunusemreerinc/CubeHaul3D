@@ -274,3 +274,53 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 ### 10. Number 9
 
 ![Number 9](number-9.png)
+
+## Math
+
+### 1. Plus
+
+![Plus](math-plus.png)
+
+### 2. Minus
+
+![Minus](math-minus.png)
+
+### 3. Times
+
+![Times](math-times.png)
+
+### 4. Divide
+
+![Divide](math-divide.png)
+
+### 5. Equals
+
+![Equals](math-equals.png)
+
+### 6. Percent
+
+![Percent](math-percent.png)
+
+### 7. Square Root
+
+![Square Root](math-square-root.png)
+
+### 8. Pi
+
+![Pi](math-pi.png)
+
+### 9. Infinity
+
+![Infinity](math-infinity.png)
+
+### 10. Sigma
+
+![Sigma](math-sigma.png)
+
+### 11. Integral
+
+![Integral](math-integral.png)
+
+### 12. Derivative
+
+![Derivative](math-derivative.png)

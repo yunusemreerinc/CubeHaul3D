@@ -34,7 +34,7 @@ namespace CubeHaul.Tests.PlayMode
         static LevelRepository Levels() => LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
         static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json"));
 
-        static readonly string[] Samples = { "fox", "sunflower", "race-car", "letter-g", "number-7" };
+        static readonly string[] Samples = { "fox", "sunflower", "race-car", "letter-g", "number-7", "math-integral" };
 
         [UnityTest]
         public IEnumerator OneLevelOfEachThemeIsPlayedToTheWinInTheScene([ValueSource(nameof(Samples))] string levelId)

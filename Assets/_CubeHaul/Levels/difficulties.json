@@ -65,6 +65,18 @@
     { "level": "number-6", "tiers": ["number-6-very-easy", "number-6-easy", "number-6-medium", "number-6-hard", "number-6-extreme"] },
     { "level": "number-7", "tiers": ["number-7-very-easy", "number-7-easy", "number-7-medium", "number-7-hard", "number-7-extreme"] },
     { "level": "number-8", "tiers": ["number-8-very-easy", "number-8-easy", "number-8-medium", "number-8-hard", "number-8-extreme"] },
-    { "level": "number-9", "tiers": ["number-9-very-easy", "number-9-easy", "number-9-medium", "number-9-hard", "number-9-extreme"] }
+    { "level": "number-9", "tiers": ["number-9-very-easy", "number-9-easy", "number-9-medium", "number-9-hard", "number-9-extreme"] },
+    { "level": "math-plus", "tiers": ["math-plus-very-easy", "math-plus-easy", "math-plus-medium", "math-plus-hard", "math-plus-extreme"] },
+    { "level": "math-minus", "tiers": ["math-minus-very-easy", "math-minus-easy", "math-minus-medium", "math-minus-hard", "math-minus-extreme"] },
+    { "level": "math-times", "tiers": ["math-times-very-easy", "math-times-easy", "math-times-medium", "math-times-hard", "math-times-extreme"] },
+    { "level": "math-divide", "tiers": ["math-divide-very-easy", "math-divide-easy", "math-divide-medium", "math-divide-hard", "math-divide-extreme"] },
+    { "level": "math-equals", "tiers": ["math-equals-very-easy", "math-equals-easy", "math-equals-medium", "math-equals-hard", "math-equals-extreme"] },
+    { "level": "math-percent", "tiers": ["math-percent-very-easy", "math-percent-easy", "math-percent-medium", "math-percent-hard", "math-percent-extreme"] },
+    { "level": "math-square-root", "tiers": ["math-square-root-very-easy", "math-square-root-easy", "math-square-root-medium", "math-square-root-hard", "math-square-root-extreme"] },
+    { "level": "math-pi", "tiers": ["math-pi-very-easy", "math-pi-easy", "math-pi-medium", "math-pi-hard", "math-pi-extreme"] },
+    { "level": "math-infinity", "tiers": ["math-infinity-very-easy", "math-infinity-easy", "math-infinity-medium", "math-infinity-hard", "math-infinity-extreme"] },
+    { "level": "math-sigma", "tiers": ["math-sigma-very-easy", "math-sigma-easy", "math-sigma-medium", "math-sigma-hard", "math-sigma-extreme"] },
+    { "level": "math-integral", "tiers": ["math-integral-very-easy", "math-integral-easy", "math-integral-medium", "math-integral-hard", "math-integral-extreme"] },
+    { "level": "math-derivative", "tiers": ["math-derivative-very-easy", "math-derivative-easy", "math-derivative-medium", "math-derivative-hard", "math-derivative-extreme"] }
   ]
 }
