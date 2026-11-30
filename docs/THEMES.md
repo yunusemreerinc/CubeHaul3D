@@ -28,7 +28,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Nature | Strawberry, Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Ice Cream, Sunflower, Watermelon | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter Z (cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
-| Numbers | Number 0 … Number 9 (cube-hunt'ın sayı tasarımı, [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
+| Numbers | Number 0 … Number 99 (cube-hunt'ın sayı tasarımı, 10–99 aynı tarzda; [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Math | Plus, Minus, Times, Divide, Equals, Percent, Square Root, Pi, Infinity, Sigma, Integral, Derivative (kara tahtada matematik işaretleri, [LEVEL_PACK.md §3.3](LEVEL_PACK.md)) | 2 Numbers bölümü |
 | Geometry | Circle, Square, Triangle, Rectangle, Diamond, Oval, Pentagon, Hexagon, Octagon, Star, Cube, Pyramid (mavi teknik çizimde geometrik şekiller, [LEVEL_PACK.md §3.4](LEVEL_PACK.md)) | 2 Math bölümü |
 | Elements | Hydrogen … Oganesson: periyodik tablonun 118 elementi, atom numarası sırasıyla ([LEVEL_PACK.md §3.5](LEVEL_PACK.md)) | 2 Geometry bölümü |

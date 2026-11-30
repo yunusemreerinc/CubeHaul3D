@@ -22,7 +22,7 @@ namespace CubeHaul.Tests.EditMode
             CollectionAssert.AreEqual(CubeHuntLevels.Ids, repo.LevelIds.Take(10));
             CollectionAssert.AreEqual(new[] { "fish", "car", "bus", "letter-a", "letter-b", "letter-c", "number-1", "number-2", "number-3" }, repo.LevelIds.Skip(10).Take(9));
             // Task 22's files (letter-d … letter-h and number-4 … number-8 among them, since remade as cube-hunt's
-            // characters), then number-0 and number-9, then letter-i … letter-z, then the math signs, the shapes, the elements and the planets.
+            // characters), then number-0 and number-9, then letter-i … letter-z, then the math signs, the shapes, the elements, the planets and the numbers 10 … 99.
             CollectionAssert.AreEqual(StarterPack.Ids
                 .Concat("defgh".Select(c => "letter-" + c))
                 .Concat(new[] { "number-4", "number-5", "number-6", "number-7", "number-8", "number-0", "number-9" })
@@ -30,8 +30,9 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.MathIds)
                 .Concat(StarterPack.GeometryIds)
                 .Concat(StarterPack.ElementIds)
-                .Concat(StarterPack.PlanetIds), repo.LevelIds.Skip(19));
-            Assert.That(repo.Count, Is.EqualTo(217));
+                .Concat(StarterPack.PlanetIds)
+                .Concat(Enumerable.Range(10, 90).Select(n => "number-" + n)), repo.LevelIds.Skip(19));
+            Assert.That(repo.Count, Is.EqualTo(307));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));
