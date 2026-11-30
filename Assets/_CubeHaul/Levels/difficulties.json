@@ -77,6 +77,18 @@
     { "level": "math-infinity", "tiers": ["math-infinity-very-easy", "math-infinity-easy", "math-infinity-medium", "math-infinity-hard", "math-infinity-extreme"] },
     { "level": "math-sigma", "tiers": ["math-sigma-very-easy", "math-sigma-easy", "math-sigma-medium", "math-sigma-hard", "math-sigma-extreme"] },
     { "level": "math-integral", "tiers": ["math-integral-very-easy", "math-integral-easy", "math-integral-medium", "math-integral-hard", "math-integral-extreme"] },
-    { "level": "math-derivative", "tiers": ["math-derivative-very-easy", "math-derivative-easy", "math-derivative-medium", "math-derivative-hard", "math-derivative-extreme"] }
+    { "level": "math-derivative", "tiers": ["math-derivative-very-easy", "math-derivative-easy", "math-derivative-medium", "math-derivative-hard", "math-derivative-extreme"] },
+    { "level": "geometry-circle", "tiers": ["geometry-circle-very-easy", "geometry-circle-easy", "geometry-circle-medium", "geometry-circle-hard", "geometry-circle-extreme"] },
+    { "level": "geometry-square", "tiers": ["geometry-square-very-easy", "geometry-square-easy", "geometry-square-medium", "geometry-square-hard", "geometry-square-extreme"] },
+    { "level": "geometry-triangle", "tiers": ["geometry-triangle-very-easy", "geometry-triangle-easy", "geometry-triangle-medium", "geometry-triangle-hard", "geometry-triangle-extreme"] },
+    { "level": "geometry-rectangle", "tiers": ["geometry-rectangle-very-easy", "geometry-rectangle-easy", "geometry-rectangle-medium", "geometry-rectangle-hard", "geometry-rectangle-extreme"] },
+    { "level": "geometry-diamond", "tiers": ["geometry-diamond-very-easy", "geometry-diamond-easy", "geometry-diamond-medium", "geometry-diamond-hard", "geometry-diamond-extreme"] },
+    { "level": "geometry-oval", "tiers": ["geometry-oval-very-easy", "geometry-oval-easy", "geometry-oval-medium", "geometry-oval-hard", "geometry-oval-extreme"] },
+    { "level": "geometry-pentagon", "tiers": ["geometry-pentagon-very-easy", "geometry-pentagon-easy", "geometry-pentagon-medium", "geometry-pentagon-hard", "geometry-pentagon-extreme"] },
+    { "level": "geometry-hexagon", "tiers": ["geometry-hexagon-very-easy", "geometry-hexagon-easy", "geometry-hexagon-medium", "geometry-hexagon-hard", "geometry-hexagon-extreme"] },
+    { "level": "geometry-octagon", "tiers": ["geometry-octagon-very-easy", "geometry-octagon-easy", "geometry-octagon-medium", "geometry-octagon-hard", "geometry-octagon-extreme"] },
+    { "level": "geometry-star", "tiers": ["geometry-star-very-easy", "geometry-star-easy", "geometry-star-medium", "geometry-star-hard", "geometry-star-extreme"] },
+    { "level": "geometry-cube", "tiers": ["geometry-cube-very-easy", "geometry-cube-easy", "geometry-cube-medium", "geometry-cube-hard", "geometry-cube-extreme"] },
+    { "level": "geometry-pyramid", "tiers": ["geometry-pyramid-very-easy", "geometry-pyramid-easy", "geometry-pyramid-medium", "geometry-pyramid-hard", "geometry-pyramid-extreme"] }
   ]
 }

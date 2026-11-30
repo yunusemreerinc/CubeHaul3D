@@ -54,8 +54,8 @@ namespace CubeHaul.Tests.EditMode
             }
             // Nothing about a level is in code: the game finds them as files, as it finds every level. cube-hunt's ten,
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
-            // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs.
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12));
+            // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes.
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12));
         }
 
         [Test]
@@ -88,7 +88,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition math = Themes().Find("math");
             Assert.That(math.Name, Is.EqualTo("Math"));
             Assert.That(math.LevelIds, Is.EqualTo(StarterPack.MathIds), "the Math theme is the twelve signs, plus first");
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("math"), "after Numbers");
+            Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "numbers").Skip(1).First(), Is.EqualTo("math"), "after Numbers");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Plus", "Minus", "Times", "Divide", "Equals", "Percent", "Square Root", "Pi", "Infinity", "Sigma", "Integral", "Derivative" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
@@ -101,6 +101,31 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
                 Assert.That(level.Picture.Palette.Length, Is.InRange(2, 4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1f3a33"), "the chalkboard");
+            }
+        }
+
+        [Test]
+        public void TheGeometryShapesAreLevelsFromTheCircleToThePyramid()
+        {
+            LevelPack pack = StarterPack.ReadGeometry();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GeometryIds));
+            ThemeDefinition geometry = Themes().Find("geometry");
+            Assert.That(geometry.Name, Is.EqualTo("Geometry"));
+            Assert.That(geometry.LevelIds, Is.EqualTo(StarterPack.GeometryIds), "the Geometry theme is the twelve shapes, the circle first");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("geometry"), "after Math");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Circle", "Square", "Triangle", "Rectangle", "Diamond", "Oval", "Pentagon", "Hexagon", "Octagon", "Star", "Cube", "Pyramid" }));
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("geometry", e.Name)));
+                // A blueprint: 40 x 40, a blue background, the shape in a light outline and three colours.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                Assert.That(level.Picture.Palette.Length, Is.EqualTo(5));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#1b3a5c"), "the blueprint");
             }
         }
 
@@ -254,7 +279,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.AllIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" ? 12 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 10 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     if (theme.ThemeId != "letters") Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");

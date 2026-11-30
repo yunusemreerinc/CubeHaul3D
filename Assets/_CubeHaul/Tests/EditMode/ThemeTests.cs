@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Task 20 (docs/THEMES.md): the six themes, their levels and what opens them, the look kept apart from the rules,
+    /// Task 20 (docs/THEMES.md): the seven themes, their levels and what opens them, the look kept apart from the rules,
     /// and every bad id handled: a theme naming a missing level, a level in two themes, a level in no theme, a bad
     /// themes file, a save naming levels that are gone.
     /// </summary>
@@ -26,12 +26,12 @@ namespace CubeHaul.Tests.EditMode
         // ---- The shipped themes ----
 
         [Test]
-        public void TheSixThemesPlaceEveryLevelOnce()
+        public void TheSevenThemesPlaceEveryLevelOnce()
         {
             ThemeSet themes = Shipped();
             Assert.That(themes.Problems, Is.Empty, string.Join("\n", themes.Problems));
             Assert.That(themes.Themes.Select(t => (t.ThemeId, t.Name)),
-                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("numbers", "Numbers"), ("math", "Math") }));
+                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("numbers", "Numbers"), ("math", "Math"), ("geometry", "Geometry") }));
             LevelCatalog catalog = Catalog();
             ThemeLayout layout = catalog.Layout;
             Assert.That(layout.Problems, Is.Empty, string.Join("\n", layout.Problems));

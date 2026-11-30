@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Geometry (circle to the pyramid)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "geometry-circle", "name": "Circle", "themeId": "geometry", "image": "geometry-circle.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "geometry-square", "name": "Square", "themeId": "geometry", "image": "geometry-square.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "geometry-triangle", "name": "Triangle", "themeId": "geometry", "image": "geometry-triangle.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "geometry-rectangle", "name": "Rectangle", "themeId": "geometry", "image": "geometry-rectangle.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "geometry-diamond", "name": "Diamond", "themeId": "geometry", "image": "geometry-diamond.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "geometry-oval", "name": "Oval", "themeId": "geometry", "image": "geometry-oval.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "geometry-pentagon", "name": "Pentagon", "themeId": "geometry", "image": "geometry-pentagon.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "geometry-hexagon", "name": "Hexagon", "themeId": "geometry", "image": "geometry-hexagon.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "geometry-octagon", "name": "Octagon", "themeId": "geometry", "image": "geometry-octagon.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "geometry-star", "name": "Star", "themeId": "geometry", "image": "geometry-star.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "geometry-cube", "name": "Cube", "themeId": "geometry", "image": "geometry-cube.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "geometry-pyramid", "name": "Pyramid", "themeId": "geometry", "image": "geometry-pyramid.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}

@@ -9,8 +9,9 @@
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
   İngiliz alfabesi sırasıyla ve kolaydan uzmana (§3.2).
 - **Math:** artıdan türeve 12 matematik işareti, kara tahtada, kolaydan uzmana (§3.3).
+- **Geometry:** daireden piramide 12 geometrik şekil, mavi teknik çizim üzerinde, kolaydan uzmana (§3.4).
 
-Toplam 76 bölüm var. cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 88 bölüm var. cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -297,14 +298,45 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 ```
 
-Tema `themes.json`'da Numbers'tan sonra geliyor ve 2 Numbers bölümüyle açılıyor; kapağı Plus. Tema menüsü altı kartı
-sığdırmak için kartları biraz alçaltıyor (128 yerine 112 piksel).
+Tema `themes.json`'da Numbers'tan sonra geliyor ve 2 Numbers bölümüyle açılıyor; kapağı Plus. Tema menüsü altı ya da daha
+çok kartı sığdırmak için kartları alçaltıyor (§3.4).
+
+### 3.4 Geometry: geometrik şekiller
+
+Geometry teması 12 bölüm: daireden piramide birer geometrik şekil, mavi bir teknik çizim (blueprint) üzerinde
+(`Tools/level-art/draw_geometry.py`, kaynaklar `LevelSources/geometry/`):
+
+- 40×40 tahta, mavi zemin (`#1b3a5c`, palet rengi 0), 1600 küp.
+- Düz şekiller açık renk tek küplük bir çizgiyle çevrili; içleri üç yatay renk bandında (şeklin üst, orta, alt üçte biri).
+- Cisimler (küp, piramit) bant yerine üç tonda yüzlerini gösteriyor; piramidin üçüncü tonu yerdeki gölgesi.
+- Renkler bölümle altı renk arasında dönüyor; her bölüm 5 renk.
+
+Sıralama en sade şekilden en karmaşığa ve kolaydan uzmana (`themeOrder: "pack"`): her bölüm bir öncekinden kesin olarak
+daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Circle** | `level-77-geometry-circle.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %100 | Easy |
+| 2 | **Square** | `level-78-geometry-square.level.json` | 40×40 | 1600 | 5 | all | 5 | 56 | %96 | Easy |
+| 3 | **Triangle** | `level-79-geometry-triangle.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %92 | Easy |
+| 4 | **Rectangle** | `level-80-geometry-rectangle.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %88 | Medium |
+| 5 | **Diamond** | `level-81-geometry-diamond.level.json` | 40×40 | 1600 | 5 | all | 5 | 70 | %83 | Medium |
+| 6 | **Oval** | `level-82-geometry-oval.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %79 | Medium |
+| 7 | **Pentagon** | `level-83-geometry-pentagon.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %75 | Medium |
+| 8 | **Hexagon** | `level-84-geometry-hexagon.level.json` | 40×40 | 1600 | 5 | all | 5 | 56 | %67 | Medium |
+| 9 | **Octagon** | `level-85-geometry-octagon.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %58 | Hard |
+| 10 | **Star** | `level-86-geometry-star.level.json` | 40×40 | 1600 | 5 | all | 5 | 72 | %50 | Hard |
+| 11 | **Cube** | `level-87-geometry-cube.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %42 | Expert |
+| 12 | **Pyramid** | `level-88-geometry-pyramid.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %38 | Expert |
+
+Tema Math'ten sonra geliyor ve 2 Math bölümüyle açılıyor; kapağı Star. Tema menüsü yedi kartı sayfaya sığdırmak için
+kartları alçaltıyor (beş temaya kadar 128, fazlasında en çok 112 piksel; yedide yaklaşık 104).
 
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (324) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri ve Math temasının 12 işareti (Math: artıdan türeve, 40×40 kara tahta, 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (385) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti ve Geometry temasının 12 şekli (Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -312,7 +344,7 @@ sığdırmak için kartları biraz alçaltıyor (128 yerine 112 piksel).
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-76 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+88 bölümün hepsini kazanıyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 

@@ -324,3 +324,53 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 ### 12. Derivative
 
 ![Derivative](math-derivative.png)
+
+## Geometry
+
+### 1. Circle
+
+![Circle](geometry-circle.png)
+
+### 2. Square
+
+![Square](geometry-square.png)
+
+### 3. Triangle
+
+![Triangle](geometry-triangle.png)
+
+### 4. Rectangle
+
+![Rectangle](geometry-rectangle.png)
+
+### 5. Diamond
+
+![Diamond](geometry-diamond.png)
+
+### 6. Oval
+
+![Oval](geometry-oval.png)
+
+### 7. Pentagon
+
+![Pentagon](geometry-pentagon.png)
+
+### 8. Hexagon
+
+![Hexagon](geometry-hexagon.png)
+
+### 9. Octagon
+
+![Octagon](geometry-octagon.png)
+
+### 10. Star
+
+![Star](geometry-star.png)
+
+### 11. Cube
+
+![Cube](geometry-cube.png)
+
+### 12. Pyramid
+
+![Pyramid](geometry-pyramid.png)
