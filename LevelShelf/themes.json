@@ -57,6 +57,13 @@
       "unlockAfter": 2,
       "levels": ["sea-starfish", "sea-jellyfish", "sea-crab", "sea-seahorse", "sea-pufferfish", "sea-octopus", "sea-dolphin", "sea-whale", "sea-shark", "sea-stingray", "sea-lobster", "sea-squid"],
       "visual": { "cover": "sea-octopus", "cardColor": "#2f8fd1", "cardShade": "#1b5e8f", "boardColor": "#e3f1fb", "tableTint": "#e4eff8", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "space",
+      "name": "Space",
+      "unlockAfter": 2,
+      "levels": ["space-shooting-star", "space-comet", "space-rocket", "space-ufo", "space-satellite", "space-alien", "space-telescope", "space-astronaut", "space-rover", "space-shuttle", "space-station", "space-galaxy"],
+      "visual": { "cover": "space-rocket", "cardColor": "#2b2f7a", "cardShade": "#161a4a", "boardColor": "#e7e8f6", "tableTint": "#e8e9f4", "truckVariant": "standard" }
     }
   ]
 }

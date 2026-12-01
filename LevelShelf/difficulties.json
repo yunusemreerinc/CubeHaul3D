@@ -290,6 +290,18 @@
     { "level": "sea-shark", "tiers": ["sea-shark-very-easy", "sea-shark-easy", "sea-shark-medium", "sea-shark-hard", "sea-shark-extreme"] },
     { "level": "sea-stingray", "tiers": ["sea-stingray-very-easy", "sea-stingray-easy", "sea-stingray-medium", "sea-stingray-hard", "sea-stingray-extreme"] },
     { "level": "sea-lobster", "tiers": ["sea-lobster-very-easy", "sea-lobster-easy", "sea-lobster-medium", "sea-lobster-hard", "sea-lobster-extreme"] },
-    { "level": "sea-squid", "tiers": ["sea-squid-very-easy", "sea-squid-easy", "sea-squid-medium", "sea-squid-hard", "sea-squid-extreme"] }
+    { "level": "sea-squid", "tiers": ["sea-squid-very-easy", "sea-squid-easy", "sea-squid-medium", "sea-squid-hard", "sea-squid-extreme"] },
+    { "level": "space-shooting-star", "tiers": ["space-shooting-star-very-easy", "space-shooting-star-easy", "space-shooting-star-medium", "space-shooting-star-hard", "space-shooting-star-extreme"] },
+    { "level": "space-comet", "tiers": ["space-comet-very-easy", "space-comet-easy", "space-comet-medium", "space-comet-hard", "space-comet-extreme"] },
+    { "level": "space-rocket", "tiers": ["space-rocket-very-easy", "space-rocket-easy", "space-rocket-medium", "space-rocket-hard", "space-rocket-extreme"] },
+    { "level": "space-ufo", "tiers": ["space-ufo-very-easy", "space-ufo-easy", "space-ufo-medium", "space-ufo-hard", "space-ufo-extreme"] },
+    { "level": "space-satellite", "tiers": ["space-satellite-very-easy", "space-satellite-easy", "space-satellite-medium", "space-satellite-hard", "space-satellite-extreme"] },
+    { "level": "space-alien", "tiers": ["space-alien-very-easy", "space-alien-easy", "space-alien-medium", "space-alien-hard", "space-alien-extreme"] },
+    { "level": "space-telescope", "tiers": ["space-telescope-very-easy", "space-telescope-easy", "space-telescope-medium", "space-telescope-hard", "space-telescope-extreme"] },
+    { "level": "space-astronaut", "tiers": ["space-astronaut-very-easy", "space-astronaut-easy", "space-astronaut-medium", "space-astronaut-hard", "space-astronaut-extreme"] },
+    { "level": "space-rover", "tiers": ["space-rover-very-easy", "space-rover-easy", "space-rover-medium", "space-rover-hard", "space-rover-extreme"] },
+    { "level": "space-shuttle", "tiers": ["space-shuttle-very-easy", "space-shuttle-easy", "space-shuttle-medium", "space-shuttle-hard", "space-shuttle-extreme"] },
+    { "level": "space-station", "tiers": ["space-station-very-easy", "space-station-easy", "space-station-medium", "space-station-hard", "space-station-extreme"] },
+    { "level": "space-galaxy", "tiers": ["space-galaxy-very-easy", "space-galaxy-easy", "space-galaxy-medium", "space-galaxy-hard", "space-galaxy-extreme"] }
   ]
 }
