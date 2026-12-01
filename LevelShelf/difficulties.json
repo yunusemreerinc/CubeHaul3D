@@ -278,6 +278,18 @@
     { "level": "construction-skid-steer", "tiers": ["construction-skid-steer-very-easy", "construction-skid-steer-easy", "construction-skid-steer-medium", "construction-skid-steer-hard", "construction-skid-steer-extreme"] },
     { "level": "construction-asphalt-paver", "tiers": ["construction-asphalt-paver-very-easy", "construction-asphalt-paver-easy", "construction-asphalt-paver-medium", "construction-asphalt-paver-hard", "construction-asphalt-paver-extreme"] },
     { "level": "construction-mobile-crane", "tiers": ["construction-mobile-crane-very-easy", "construction-mobile-crane-easy", "construction-mobile-crane-medium", "construction-mobile-crane-hard", "construction-mobile-crane-extreme"] },
-    { "level": "construction-tower-crane", "tiers": ["construction-tower-crane-very-easy", "construction-tower-crane-easy", "construction-tower-crane-medium", "construction-tower-crane-hard", "construction-tower-crane-extreme"] }
+    { "level": "construction-tower-crane", "tiers": ["construction-tower-crane-very-easy", "construction-tower-crane-easy", "construction-tower-crane-medium", "construction-tower-crane-hard", "construction-tower-crane-extreme"] },
+    { "level": "sea-starfish", "tiers": ["sea-starfish-very-easy", "sea-starfish-easy", "sea-starfish-medium", "sea-starfish-hard", "sea-starfish-extreme"] },
+    { "level": "sea-jellyfish", "tiers": ["sea-jellyfish-very-easy", "sea-jellyfish-easy", "sea-jellyfish-medium", "sea-jellyfish-hard", "sea-jellyfish-extreme"] },
+    { "level": "sea-crab", "tiers": ["sea-crab-very-easy", "sea-crab-easy", "sea-crab-medium", "sea-crab-hard", "sea-crab-extreme"] },
+    { "level": "sea-seahorse", "tiers": ["sea-seahorse-very-easy", "sea-seahorse-easy", "sea-seahorse-medium", "sea-seahorse-hard", "sea-seahorse-extreme"] },
+    { "level": "sea-pufferfish", "tiers": ["sea-pufferfish-very-easy", "sea-pufferfish-easy", "sea-pufferfish-medium", "sea-pufferfish-hard", "sea-pufferfish-extreme"] },
+    { "level": "sea-octopus", "tiers": ["sea-octopus-very-easy", "sea-octopus-easy", "sea-octopus-medium", "sea-octopus-hard", "sea-octopus-extreme"] },
+    { "level": "sea-dolphin", "tiers": ["sea-dolphin-very-easy", "sea-dolphin-easy", "sea-dolphin-medium", "sea-dolphin-hard", "sea-dolphin-extreme"] },
+    { "level": "sea-whale", "tiers": ["sea-whale-very-easy", "sea-whale-easy", "sea-whale-medium", "sea-whale-hard", "sea-whale-extreme"] },
+    { "level": "sea-shark", "tiers": ["sea-shark-very-easy", "sea-shark-easy", "sea-shark-medium", "sea-shark-hard", "sea-shark-extreme"] },
+    { "level": "sea-stingray", "tiers": ["sea-stingray-very-easy", "sea-stingray-easy", "sea-stingray-medium", "sea-stingray-hard", "sea-stingray-extreme"] },
+    { "level": "sea-lobster", "tiers": ["sea-lobster-very-easy", "sea-lobster-easy", "sea-lobster-medium", "sea-lobster-hard", "sea-lobster-extreme"] },
+    { "level": "sea-squid", "tiers": ["sea-squid-very-easy", "sea-squid-easy", "sea-squid-medium", "sea-squid-hard", "sea-squid-extreme"] }
   ]
 }

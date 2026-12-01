@@ -1,8 +1,8 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-On bir tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets, Traffic Signs,
-Construction**. Geliştirme sırasında oyunda yalnızca ilk dördü var; Numbers, Math, Geometry, Elements, Planets,
-Traffic Signs ve Construction rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+On iki tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets, Traffic Signs,
+Construction, Sea Life**. Geliştirme sırasında oyunda yalnızca ilk dördü var; Numbers, Math, Geometry, Elements,
+Planets, Traffic Signs, Construction ve Sea Life rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -38,6 +38,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Planets | Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto (gece gökyüzünde Güneş Sistemi, [LEVEL_PACK.md §3.6](LEVEL_PACK.md)) | 2 Elements bölümü |
 | Traffic Signs | Stop, Yield, No Entry, Parking, Pedestrian Crossing, Speed Limit 50, No Left Turn, No U-Turn, School Crossing, Slippery Road, Road Works, Traffic Lights (trafik işaretleri, rafta; [LEVEL_PACK.md §3.7](LEVEL_PACK.md)) | 2 Planets bölümü |
 | Construction | Dump Truck, Bulldozer, Road Roller, Forklift, Cement Mixer, Wheel Loader, Excavator, Backhoe Loader, Skid Steer, Asphalt Paver, Mobile Crane, Tower Crane (inşaat makineleri, rafta; [LEVEL_PACK.md §3.8](LEVEL_PACK.md)) | 2 Traffic Signs bölümü |
+| Sea Life | Starfish, Jellyfish, Crab, Seahorse, Pufferfish, Octopus, Dolphin, Whale, Shark, Stingray, Lobster, Squid (deniz canlıları, rafta; [LEVEL_PACK.md §3.9](LEVEL_PACK.md)) | 2 Construction bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

@@ -277,6 +277,18 @@
     { "levelId": "construction-skid-steer", "themeId": "construction", "sha256": "d196f2909b5e8cf8af2c3e1d075cc8447706a98536b5091300084ba8f7abd407" },
     { "levelId": "construction-asphalt-paver", "themeId": "construction", "sha256": "8a9cee4956fe2542323aa9c05d6b7d42943c4f2e6871f0c5e8d134421f7f0eb4" },
     { "levelId": "construction-mobile-crane", "themeId": "construction", "sha256": "aaf8313f610930c44d86af73dbd738273df5d7188f2a7462a84d4a0f19124982" },
-    { "levelId": "construction-tower-crane", "themeId": "construction", "sha256": "f0bb240ac16ef9cf0ba055409c498a0d13c57bdf2a50f0bfaa4cf9c69ccff3ce" }
+    { "levelId": "construction-tower-crane", "themeId": "construction", "sha256": "f0bb240ac16ef9cf0ba055409c498a0d13c57bdf2a50f0bfaa4cf9c69ccff3ce" },
+    { "levelId": "sea-starfish", "themeId": "sea-life", "sha256": "2bcddf5bb452c6705258cdb9014cfc406e3d6c4fcfa412e8756a087b6da7f8ee" },
+    { "levelId": "sea-jellyfish", "themeId": "sea-life", "sha256": "20229b7fdc1497b4aa8f265fa10782f48668f74dd1870d7dcf94e3b21f0a740b" },
+    { "levelId": "sea-crab", "themeId": "sea-life", "sha256": "3d42721a49830a07e136c8623f8875e3c9106a3f363307d1cfad9eb02c4e7fc0" },
+    { "levelId": "sea-seahorse", "themeId": "sea-life", "sha256": "9ff6513b52228ca6850f3d5e41d99776f93ec2dc03a25f0d87c992fe4e6dd408" },
+    { "levelId": "sea-pufferfish", "themeId": "sea-life", "sha256": "d73ac7929fa92ea9d5bb25a824e93b8bb96d5339fa6c96026e0c49c388dbdeb9" },
+    { "levelId": "sea-octopus", "themeId": "sea-life", "sha256": "881bf90b05b664d8839fa3e65f98ae681fc6dd370e172f271dbeb055598a4a5a" },
+    { "levelId": "sea-dolphin", "themeId": "sea-life", "sha256": "e2cf2f92cc1a74a0e4bdc06540fb5cd668bf7adebcb372148712d984eb9df14b" },
+    { "levelId": "sea-whale", "themeId": "sea-life", "sha256": "9e58a1268ef64af901ae875c05466359453f7dcb74afb8c4125742e604b7c746" },
+    { "levelId": "sea-shark", "themeId": "sea-life", "sha256": "1a5cf5ea249860094d9c14de1bcf70220c751935bafabde73393eb1734f17f9b" },
+    { "levelId": "sea-stingray", "themeId": "sea-life", "sha256": "93bbb45c32b785b82874a2b00edd875495048fe9c600081914e913218c6ba251" },
+    { "levelId": "sea-lobster", "themeId": "sea-life", "sha256": "1533cbcdd4779f0d6a88b21a34fbbb46111eb0d9ab77bd295985150e8b03ac5d" },
+    { "levelId": "sea-squid", "themeId": "sea-life", "sha256": "93f81efba6f495fbaef3ca2adb91127b3c4689a20ad52df2ee9600d1b175cfc5" }
   ]
 }

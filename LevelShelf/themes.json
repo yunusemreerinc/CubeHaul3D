@@ -50,6 +50,13 @@
       "unlockAfter": 2,
       "levels": ["construction-dump-truck", "construction-bulldozer", "construction-road-roller", "construction-forklift", "construction-cement-mixer", "construction-wheel-loader", "construction-excavator", "construction-backhoe-loader", "construction-skid-steer", "construction-asphalt-paver", "construction-mobile-crane", "construction-tower-crane"],
       "visual": { "cover": "construction-excavator", "cardColor": "#e0a100", "cardShade": "#8a6200", "boardColor": "#f6eedc", "tableTint": "#f4ecdd", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "sea-life",
+      "name": "Sea Life",
+      "unlockAfter": 2,
+      "levels": ["sea-starfish", "sea-jellyfish", "sea-crab", "sea-seahorse", "sea-pufferfish", "sea-octopus", "sea-dolphin", "sea-whale", "sea-shark", "sea-stingray", "sea-lobster", "sea-squid"],
+      "visual": { "cover": "sea-octopus", "cardColor": "#2f8fd1", "cardShade": "#1b5e8f", "boardColor": "#e3f1fb", "tableTint": "#e4eff8", "truckVariant": "standard" }
     }
   ]
 }
