@@ -49,7 +49,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Aircraft | Paper Plane, Hot Air Balloon, Blimp, Glider, Biplane, Propeller Plane, Seaplane, Helicopter, Drone, Fighter Jet, Cargo Plane, Airliner (hava araçları, rafta; [LEVEL_PACK.md §3.16](LEVEL_PACK.md)) | 2 Boats bölümü |
 | Land Vehicles | Skateboard, Bicycle, Motorcycle, Go-Kart, Delivery Van, Ambulance, Police Car, Camper Van, Garbage Truck, Monster Truck, Tram, Steam Train (kara araçları, rafta; [LEVEL_PACK.md §3.17](LEVEL_PACK.md)) | 2 Aircraft bölümü |
 | Instruments | Triangle, Maracas, Tambourine, Drum, Trumpet, Xylophone, Guitar, Violin, Saxophone, Harp, Accordion, Piano (müzik aletleri, rafta; [LEVEL_PACK.md §3.18](LEVEL_PACK.md)) | 2 Land Vehicles bölümü |
-| Sports | Dumbbell, Soccer Ball, Basketball, Shuttlecock, Baseball, Tennis, Ping-Pong, Golf, Bowling, Boxing Glove, Hockey, Roller Skate (spor aletleri, rafta; [LEVEL_PACK.md §3.19](LEVEL_PACK.md)) | 2 Instruments bölümü |
+| Sports | Dumbbell, Soccer Ball, Basketball, Shuttlecock, Baseball, Tennis, Ping-Pong, Table Tennis, Golf, Tennis Court, Bowling, Soccer Goal, Boxing Glove, Basketball Hoop, Hockey, Roller Skate, Soccer Field, Beach Volleyball, Swimming Pool, Ski Slope (spor aletleri ve sporlar, rafta; [LEVEL_PACK.md §3.19](LEVEL_PACK.md)) | 2 Instruments bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

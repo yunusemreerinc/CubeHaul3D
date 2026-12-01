@@ -382,10 +382,18 @@
     { "level": "sport-baseball", "tiers": ["sport-baseball-very-easy", "sport-baseball-easy", "sport-baseball-medium", "sport-baseball-hard", "sport-baseball-extreme"] },
     { "level": "sport-tennis", "tiers": ["sport-tennis-very-easy", "sport-tennis-easy", "sport-tennis-medium", "sport-tennis-hard", "sport-tennis-extreme"] },
     { "level": "sport-ping-pong", "tiers": ["sport-ping-pong-very-easy", "sport-ping-pong-easy", "sport-ping-pong-medium", "sport-ping-pong-hard", "sport-ping-pong-extreme"] },
+    { "level": "sport-table-tennis", "tiers": ["sport-table-tennis-very-easy", "sport-table-tennis-easy", "sport-table-tennis-medium", "sport-table-tennis-hard", "sport-table-tennis-extreme"] },
     { "level": "sport-golf", "tiers": ["sport-golf-very-easy", "sport-golf-easy", "sport-golf-medium", "sport-golf-hard", "sport-golf-extreme"] },
+    { "level": "sport-tennis-court", "tiers": ["sport-tennis-court-very-easy", "sport-tennis-court-easy", "sport-tennis-court-medium", "sport-tennis-court-hard", "sport-tennis-court-extreme"] },
     { "level": "sport-bowling", "tiers": ["sport-bowling-very-easy", "sport-bowling-easy", "sport-bowling-medium", "sport-bowling-hard", "sport-bowling-extreme"] },
+    { "level": "sport-soccer-goal", "tiers": ["sport-soccer-goal-very-easy", "sport-soccer-goal-easy", "sport-soccer-goal-medium", "sport-soccer-goal-hard", "sport-soccer-goal-extreme"] },
     { "level": "sport-boxing-glove", "tiers": ["sport-boxing-glove-very-easy", "sport-boxing-glove-easy", "sport-boxing-glove-medium", "sport-boxing-glove-hard", "sport-boxing-glove-extreme"] },
+    { "level": "sport-basketball-hoop", "tiers": ["sport-basketball-hoop-very-easy", "sport-basketball-hoop-easy", "sport-basketball-hoop-medium", "sport-basketball-hoop-hard", "sport-basketball-hoop-extreme"] },
     { "level": "sport-hockey", "tiers": ["sport-hockey-very-easy", "sport-hockey-easy", "sport-hockey-medium", "sport-hockey-hard", "sport-hockey-extreme"] },
-    { "level": "sport-roller-skate", "tiers": ["sport-roller-skate-very-easy", "sport-roller-skate-easy", "sport-roller-skate-medium", "sport-roller-skate-hard", "sport-roller-skate-extreme"] }
+    { "level": "sport-roller-skate", "tiers": ["sport-roller-skate-very-easy", "sport-roller-skate-easy", "sport-roller-skate-medium", "sport-roller-skate-hard", "sport-roller-skate-extreme"] },
+    { "level": "sport-soccer-field", "tiers": ["sport-soccer-field-very-easy", "sport-soccer-field-easy", "sport-soccer-field-medium", "sport-soccer-field-hard", "sport-soccer-field-extreme"] },
+    { "level": "sport-beach-volleyball", "tiers": ["sport-beach-volleyball-very-easy", "sport-beach-volleyball-easy", "sport-beach-volleyball-medium", "sport-beach-volleyball-hard", "sport-beach-volleyball-extreme"] },
+    { "level": "sport-swimming-pool", "tiers": ["sport-swimming-pool-very-easy", "sport-swimming-pool-easy", "sport-swimming-pool-medium", "sport-swimming-pool-hard", "sport-swimming-pool-extreme"] },
+    { "level": "sport-ski-slope", "tiers": ["sport-ski-slope-very-easy", "sport-ski-slope-easy", "sport-ski-slope-medium", "sport-ski-slope-hard", "sport-ski-slope-extreme"] }
   ]
 }
