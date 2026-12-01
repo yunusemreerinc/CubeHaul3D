@@ -338,6 +338,18 @@
     { "level": "boat-ferry", "tiers": ["boat-ferry-very-easy", "boat-ferry-easy", "boat-ferry-medium", "boat-ferry-hard", "boat-ferry-extreme"] },
     { "level": "boat-yacht", "tiers": ["boat-yacht-very-easy", "boat-yacht-easy", "boat-yacht-medium", "boat-yacht-hard", "boat-yacht-extreme"] },
     { "level": "boat-cargo-ship", "tiers": ["boat-cargo-ship-very-easy", "boat-cargo-ship-easy", "boat-cargo-ship-medium", "boat-cargo-ship-hard", "boat-cargo-ship-extreme"] },
-    { "level": "boat-cruise-ship", "tiers": ["boat-cruise-ship-very-easy", "boat-cruise-ship-easy", "boat-cruise-ship-medium", "boat-cruise-ship-hard", "boat-cruise-ship-extreme"] }
+    { "level": "boat-cruise-ship", "tiers": ["boat-cruise-ship-very-easy", "boat-cruise-ship-easy", "boat-cruise-ship-medium", "boat-cruise-ship-hard", "boat-cruise-ship-extreme"] },
+    { "level": "air-paper-plane", "tiers": ["air-paper-plane-very-easy", "air-paper-plane-easy", "air-paper-plane-medium", "air-paper-plane-hard", "air-paper-plane-extreme"] },
+    { "level": "air-hot-air-balloon", "tiers": ["air-hot-air-balloon-very-easy", "air-hot-air-balloon-easy", "air-hot-air-balloon-medium", "air-hot-air-balloon-hard", "air-hot-air-balloon-extreme"] },
+    { "level": "air-blimp", "tiers": ["air-blimp-very-easy", "air-blimp-easy", "air-blimp-medium", "air-blimp-hard", "air-blimp-extreme"] },
+    { "level": "air-glider", "tiers": ["air-glider-very-easy", "air-glider-easy", "air-glider-medium", "air-glider-hard", "air-glider-extreme"] },
+    { "level": "air-biplane", "tiers": ["air-biplane-very-easy", "air-biplane-easy", "air-biplane-medium", "air-biplane-hard", "air-biplane-extreme"] },
+    { "level": "air-propeller-plane", "tiers": ["air-propeller-plane-very-easy", "air-propeller-plane-easy", "air-propeller-plane-medium", "air-propeller-plane-hard", "air-propeller-plane-extreme"] },
+    { "level": "air-seaplane", "tiers": ["air-seaplane-very-easy", "air-seaplane-easy", "air-seaplane-medium", "air-seaplane-hard", "air-seaplane-extreme"] },
+    { "level": "air-helicopter", "tiers": ["air-helicopter-very-easy", "air-helicopter-easy", "air-helicopter-medium", "air-helicopter-hard", "air-helicopter-extreme"] },
+    { "level": "air-drone", "tiers": ["air-drone-very-easy", "air-drone-easy", "air-drone-medium", "air-drone-hard", "air-drone-extreme"] },
+    { "level": "air-fighter-jet", "tiers": ["air-fighter-jet-very-easy", "air-fighter-jet-easy", "air-fighter-jet-medium", "air-fighter-jet-hard", "air-fighter-jet-extreme"] },
+    { "level": "air-cargo-plane", "tiers": ["air-cargo-plane-very-easy", "air-cargo-plane-easy", "air-cargo-plane-medium", "air-cargo-plane-hard", "air-cargo-plane-extreme"] },
+    { "level": "air-airliner", "tiers": ["air-airliner-very-easy", "air-airliner-easy", "air-airliner-medium", "air-airliner-hard", "air-airliner-extreme"] }
   ]
 }

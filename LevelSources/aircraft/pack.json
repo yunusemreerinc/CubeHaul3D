@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Aircraft (the paper plane to the airliner)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "air-paper-plane", "name": "Paper Plane", "themeId": "aircraft", "image": "air-paper-plane.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "air-hot-air-balloon", "name": "Hot Air Balloon", "themeId": "aircraft", "image": "air-hot-air-balloon.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "air-blimp", "name": "Blimp", "themeId": "aircraft", "image": "air-blimp.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "air-glider", "name": "Glider", "themeId": "aircraft", "image": "air-glider.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "air-biplane", "name": "Biplane", "themeId": "aircraft", "image": "air-biplane.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "air-propeller-plane", "name": "Propeller Plane", "themeId": "aircraft", "image": "air-propeller-plane.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.79},
+    {"levelId": "air-seaplane", "name": "Seaplane", "themeId": "aircraft", "image": "air-seaplane.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "air-helicopter", "name": "Helicopter", "themeId": "aircraft", "image": "air-helicopter.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "air-drone", "name": "Drone", "themeId": "aircraft", "image": "air-drone.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 2.5, "targetWinRate": 0.58},
+    {"levelId": "air-fighter-jet", "name": "Fighter Jet", "themeId": "aircraft", "image": "air-fighter-jet.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "air-cargo-plane", "name": "Cargo Plane", "themeId": "aircraft", "image": "air-cargo-plane.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "air-airliner", "name": "Airliner", "themeId": "aircraft", "image": "air-airliner.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}

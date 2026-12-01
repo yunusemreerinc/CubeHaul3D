@@ -337,6 +337,18 @@
     { "levelId": "boat-ferry", "themeId": "boats", "sha256": "ad505cf61c97aff6b5a0fd2aee53cc9cdd38e01d185a758dd032cf9fbc393f3f" },
     { "levelId": "boat-yacht", "themeId": "boats", "sha256": "a2707420ce1c856119b3ec682570d2964ad65cd5f66e355936418069d7a3b176" },
     { "levelId": "boat-cargo-ship", "themeId": "boats", "sha256": "5d0c605b456bbbb6e70beda693bcf6cdad86269ab576fbf49b02b2647fde5963" },
-    { "levelId": "boat-cruise-ship", "themeId": "boats", "sha256": "9a9ad1ccefad7689d8d5147e6935fd6a70c5fb2ceb33a13702b3554da7bf5d80" }
+    { "levelId": "boat-cruise-ship", "themeId": "boats", "sha256": "9a9ad1ccefad7689d8d5147e6935fd6a70c5fb2ceb33a13702b3554da7bf5d80" },
+    { "levelId": "air-paper-plane", "themeId": "aircraft", "sha256": "fe9764a98ca35e51d58c70c15f456b652284827a4abc2c86a1389c64f9f1c2af" },
+    { "levelId": "air-hot-air-balloon", "themeId": "aircraft", "sha256": "e57cf229bd034469f9b028640d9f924a1ecb402dfee760e6dde2f8214310ceee" },
+    { "levelId": "air-blimp", "themeId": "aircraft", "sha256": "0fd7a0e6c8a82fc2909eff64a49890be71863649fd74ff13c16c3a6d5412bac0" },
+    { "levelId": "air-glider", "themeId": "aircraft", "sha256": "113f9cc5e582d8ab3290e2380f3808cc6bc71562b4393217c1e625707fa52ad0" },
+    { "levelId": "air-biplane", "themeId": "aircraft", "sha256": "98fe5518c091db585be50766f3fc5ac23beca229aa692ec60ab7f67b6b22f171" },
+    { "levelId": "air-propeller-plane", "themeId": "aircraft", "sha256": "84e1fb5d91d24c70b762c107090a517114e36918274cb336de97c37574c5ee64" },
+    { "levelId": "air-seaplane", "themeId": "aircraft", "sha256": "c51adf3f25b89613e5bc6eead971ad8766a024d1d156cba62fd4ae3859521778" },
+    { "levelId": "air-helicopter", "themeId": "aircraft", "sha256": "dd12dc8f07de97dc052964839634de3a7a4a72b578147d2c6dcd13c88a389bb2" },
+    { "levelId": "air-drone", "themeId": "aircraft", "sha256": "898670f36d43a96d205d1cdaac8f51f14d0846832967c596c1f078ff43f971fd" },
+    { "levelId": "air-fighter-jet", "themeId": "aircraft", "sha256": "2b4533054d1551408decca9a1a1471cf194fac3269519d0e0bc3ce70da747733" },
+    { "levelId": "air-cargo-plane", "themeId": "aircraft", "sha256": "5a76020503bb4bbb5e57511caf76c13f0b81e129ec05eeaf8f569cbbc2efcebf" },
+    { "levelId": "air-airliner", "themeId": "aircraft", "sha256": "7c00b86558cce27f87bfaa88c2a1fd99ecc79c96abc2971d8f4fc3088e025c38" }
   ]
 }

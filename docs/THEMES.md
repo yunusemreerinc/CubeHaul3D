@@ -1,8 +1,8 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-On sekiz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
-Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park ve Boats rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+On dokuz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats ve Aircraft rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -45,6 +45,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Vegetables | Tomato, Carrot, Potato, Onion, Radish, Pepper, Cucumber, Eggplant, Corn, Peas, Broccoli, Pumpkin (sebzeler, rafta; [LEVEL_PACK.md §3.12](LEVEL_PACK.md)) | 2 Space bölümü |
 | Amusement Park | Balloons, Cotton Candy, Popcorn, Ticket, Circus Tent, Bumper Car, Swing Ride, Drop Tower, Pirate Ship, Carousel, Ferris Wheel, Roller Coaster (lunapark, rafta; [LEVEL_PACK.md §3.13](LEVEL_PACK.md)) | 2 Vegetables bölümü |
 | Boats | Canoe, Rowboat, Sailboat, Jet Ski, Speedboat, Fishing Boat, Tugboat, Submarine, Ferry, Yacht, Cargo Ship, Cruise Ship (deniz araçları, rafta; [LEVEL_PACK.md §3.15](LEVEL_PACK.md)) | 2 Amusement Park bölümü |
+| Aircraft | Paper Plane, Hot Air Balloon, Blimp, Glider, Biplane, Propeller Plane, Seaplane, Helicopter, Drone, Fighter Jet, Cargo Plane, Airliner (hava araçları, rafta; [LEVEL_PACK.md §3.16](LEVEL_PACK.md)) | 2 Boats bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

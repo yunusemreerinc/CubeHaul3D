@@ -85,6 +85,13 @@
       "unlockAfter": 2,
       "levels": ["boat-canoe", "boat-rowboat", "boat-sailboat", "boat-jet-ski", "boat-speedboat", "boat-fishing-boat", "boat-tugboat", "boat-submarine", "boat-ferry", "boat-yacht", "boat-cargo-ship", "boat-cruise-ship"],
       "visual": { "cover": "boat-sailboat", "cardColor": "#2f7fc1", "cardShade": "#1d4f7a", "boardColor": "#e4f1fb", "tableTint": "#e5eef7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "aircraft",
+      "name": "Aircraft",
+      "unlockAfter": 2,
+      "levels": ["air-paper-plane", "air-hot-air-balloon", "air-blimp", "air-glider", "air-biplane", "air-propeller-plane", "air-seaplane", "air-helicopter", "air-drone", "air-fighter-jet", "air-cargo-plane", "air-airliner"],
+      "visual": { "cover": "air-airliner", "cardColor": "#4a90d9", "cardShade": "#2a5d94", "boardColor": "#e8f3fd", "tableTint": "#e7f0f9", "truckVariant": "standard" }
     }
   ]
 }
