@@ -13,7 +13,7 @@
       "themeId": "nature",
       "name": "Nature",
       "unlockAfter": 2,
-      "levels": ["strawberry", "leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "ice-cream", "sunflower", "watermelon"],
+      "levels": ["leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "ice-cream", "sunflower"],
       "visual": { "cover": "mushroom", "cardColor": "#4cb963", "cardShade": "#2c7a3e", "boardColor": "#eef3d9", "tableTint": "#f1f7e6", "truckVariant": "standard" }
     },
     {
@@ -29,6 +29,13 @@
       "unlockAfter": 2,
       "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h", "letter-i", "letter-j", "letter-k", "letter-l", "letter-m", "letter-n", "letter-o", "letter-p", "letter-q", "letter-r", "letter-s", "letter-t", "letter-u", "letter-v", "letter-w", "letter-x", "letter-y", "letter-z"],
       "visual": { "cover": "letter-a", "cardColor": "#3a86ff", "cardShade": "#1f4fa8", "boardColor": "#e8f0fb", "tableTint": "#e9eefa", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "fruits",
+      "name": "Fruits",
+      "unlockAfter": 2,
+      "levels": ["strawberry", "fruit-apple", "fruit-cherry", "fruit-lemon", "fruit-orange", "fruit-pear", "fruit-banana", "fruit-peach", "fruit-kiwi", "fruit-grapes", "fruit-pineapple", "watermelon"],
+      "visual": { "cover": "strawberry", "cardColor": "#f25c54", "cardShade": "#a8322c", "boardColor": "#fdf0e6", "tableTint": "#fbefe6", "truckVariant": "standard" }
     }
   ]
 }

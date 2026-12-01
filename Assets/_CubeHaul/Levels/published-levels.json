@@ -54,6 +54,16 @@
     { "levelId": "letter-w", "themeId": "letters", "sha256": "b2edb352830571d93f5375bd27b6a6f6f9f1bccdc36b17c09dbc2ccc545dcc94" },
     { "levelId": "letter-x", "themeId": "letters", "sha256": "271fc9e98b4b45193e79f16e3dbf23199c02e5a88750b06dadb2b03da85f8798" },
     { "levelId": "letter-y", "themeId": "letters", "sha256": "cc95f5e9a636a390555dc6965482c4ff5caa34af323d9f160ff883e91a64715b" },
-    { "levelId": "letter-z", "themeId": "letters", "sha256": "e84ce69c2915de2ee311d197b1e53e2994406a69af6264ff960b8aa483af4eb6" }
+    { "levelId": "letter-z", "themeId": "letters", "sha256": "e84ce69c2915de2ee311d197b1e53e2994406a69af6264ff960b8aa483af4eb6" },
+    { "levelId": "fruit-apple", "themeId": "fruits", "sha256": "e96b3fe3e57b10e5b40293e7405162d8cec1885fcab737f94a03da5fbce720c0" },
+    { "levelId": "fruit-cherry", "themeId": "fruits", "sha256": "247cb51513cb1a5d310ee7630b6a341a50287e67809ca975c1aeb896971c7f77" },
+    { "levelId": "fruit-lemon", "themeId": "fruits", "sha256": "2a1d1579119a288f377a2493bba00eab52afbf01bbe7594490c63d37b9663be0" },
+    { "levelId": "fruit-orange", "themeId": "fruits", "sha256": "b3486e1caff3e012c7c83205ad6a1746cba2b6b4f6983cacd550747f42812166" },
+    { "levelId": "fruit-pear", "themeId": "fruits", "sha256": "c52d05510e1316ee097728b10a303a659c051dfa71c0654604ba2c86842a892b" },
+    { "levelId": "fruit-banana", "themeId": "fruits", "sha256": "f0f3d9136c81e09e1c8d446f880740c8c7b2569b8673d00d7638a2ceddb79ea9" },
+    { "levelId": "fruit-peach", "themeId": "fruits", "sha256": "7083dd001c5b66c2c0bf01aeb7af87831adaaa931526088dcd4ac63bfe669207" },
+    { "levelId": "fruit-kiwi", "themeId": "fruits", "sha256": "6398e806ccbfc8bed9ab60defa7d9b75176c7ab6be41618cd95e813a7920996d" },
+    { "levelId": "fruit-grapes", "themeId": "fruits", "sha256": "0c7f8f5374048e2141d518afdd10f2a8557d125a26c1e8d04603ebce2ce8682a" },
+    { "levelId": "fruit-pineapple", "themeId": "fruits", "sha256": "52fd01af7de53bf2bf2cf08932b5e711875ae80db924629d1b798e0bd86c4df3" }
   ]
 }
