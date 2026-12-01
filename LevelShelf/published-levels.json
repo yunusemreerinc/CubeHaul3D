@@ -313,6 +313,18 @@
     { "levelId": "vegetable-corn", "themeId": "vegetables", "sha256": "4fcaaf56b535410dfb9ece57d0e1d66a8e4744dddf6fc57a14b6d46b678a99d2" },
     { "levelId": "vegetable-peas", "themeId": "vegetables", "sha256": "0ad75bc088d4925d4e985190019a7ba0fc4237159923d9b357c83079cdc1aa85" },
     { "levelId": "vegetable-broccoli", "themeId": "vegetables", "sha256": "0670e48ef2170fe23fb164d2df73691a3fefddb923246cbb249e39daaa6a9fd0" },
-    { "levelId": "vegetable-pumpkin", "themeId": "vegetables", "sha256": "938e3b54181378c4118636937d38b35ae504d86b0039ae6478c12472577c1035" }
+    { "levelId": "vegetable-pumpkin", "themeId": "vegetables", "sha256": "938e3b54181378c4118636937d38b35ae504d86b0039ae6478c12472577c1035" },
+    { "levelId": "park-balloons", "themeId": "amusement-park", "sha256": "141c477fb8b73cef8d961c60ff608a45b503d71f6ea3b85c00db46b5b4737642" },
+    { "levelId": "park-cotton-candy", "themeId": "amusement-park", "sha256": "ad1a4fa18db587d6459a3380d4e150fdb26ee35e8fc29c9cb274031d40ee1dcc" },
+    { "levelId": "park-popcorn", "themeId": "amusement-park", "sha256": "46879081807368ac8b9f36a72b5615377fce8f80d28fc2bfd564c783d16d46c2" },
+    { "levelId": "park-ticket", "themeId": "amusement-park", "sha256": "7d46b48f195d592b4ab3a8f92056ae5cbf72f1a70682c3c6652bbb00fcc2dbd0" },
+    { "levelId": "park-circus-tent", "themeId": "amusement-park", "sha256": "f8d78c9b8dfc7fbce722dfe617bb5d841ce57c9acf285ed32eddc464aae66221" },
+    { "levelId": "park-bumper-car", "themeId": "amusement-park", "sha256": "e37e1c4b95e5cd99a8c569e0b18ddeddad8eeab000429dc40d346d7801047c36" },
+    { "levelId": "park-swing-ride", "themeId": "amusement-park", "sha256": "ced8c0b08d73f968aac5fafd9212ad91b6e8d8ae0367da245a4960b2ac29d220" },
+    { "levelId": "park-drop-tower", "themeId": "amusement-park", "sha256": "bef96177fa9b3bfb573810e257f328745ef02b37013321792a23f5a8850ba79d" },
+    { "levelId": "park-pirate-ship", "themeId": "amusement-park", "sha256": "1fd98ac81e3f8530498f3e1f656cfad6c56755e4d85d18ca5bdc9ecfa5bd760e" },
+    { "levelId": "park-carousel", "themeId": "amusement-park", "sha256": "eb1a04a771d566b1836c0cfa5e07bb40aa4ef27b9699700f451eb4e15b72e96d" },
+    { "levelId": "park-ferris-wheel", "themeId": "amusement-park", "sha256": "3c6a13bdac457fe61a98ad02668d1e7bedfe36cd3e617f32c71655997e0a210b" },
+    { "levelId": "park-roller-coaster", "themeId": "amusement-park", "sha256": "21f2938e4df91c7343e26e036db694d3a80e2a357a62172284a8c05893684e9e" }
   ]
 }
