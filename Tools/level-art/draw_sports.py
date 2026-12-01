@@ -2,7 +2,9 @@
 
 Twelve pieces of sports equipment, each on a 48 x 36 board of a pale gym wall over a wooden court: dumbbell, soccer
 ball, basketball, shuttlecock, baseball, tennis, ping-pong, golf, bowling, boxing glove, hockey and roller skate, from
-the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
+the plainest to the busiest; and eight sports in their places, each a whole 48 x 36 scene: table tennis, tennis court,
+soccer goal, basketball hoop, soccer field, beach volleyball, swimming pool and ski slope. Drawn from simple shapes only
+(no outside artwork).
 
     python3 Tools/level-art/draw_sports.py LevelSources/sports
 
@@ -16,10 +18,16 @@ WALL, COURT, LINE = '#e6eef6', '#d7a46b', '#ffffff'
 RED, YEL, BLU, ORG, GRN, WHT, INK, GRY, BRN, DGR = ('#e63946', '#ffd23f', '#3a86ff', '#f3722c', '#2a9d8f', '#ffffff',
                                                    '#2b2d3a', '#b8c0d0', '#8a5a2b', '#5a6275')
 ORDER = ['dumbbell', 'soccer-ball', 'basketball', 'shuttlecock', 'baseball', 'tennis', 'ping-pong', 'golf', 'bowling',
-         'boxing-glove', 'hockey', 'roller-skate']
+         'boxing-glove', 'hockey', 'roller-skate',
+         'table-tennis', 'tennis-court', 'soccer-goal', 'basketball-hoop', 'soccer-field', 'beach-volleyball',
+         'swimming-pool', 'ski-slope']
 NAMES = {'dumbbell': 'Dumbbell', 'soccer-ball': 'Soccer Ball', 'basketball': 'Basketball', 'shuttlecock': 'Shuttlecock',
          'baseball': 'Baseball', 'tennis': 'Tennis', 'ping-pong': 'Ping-Pong', 'golf': 'Golf', 'bowling': 'Bowling',
-         'boxing-glove': 'Boxing Glove', 'hockey': 'Hockey', 'roller-skate': 'Roller Skate'}
+         'boxing-glove': 'Boxing Glove', 'hockey': 'Hockey', 'roller-skate': 'Roller Skate',
+         'table-tennis': 'Table Tennis', 'tennis-court': 'Tennis Court', 'soccer-goal': 'Soccer Goal',
+         'basketball-hoop': 'Basketball Hoop', 'soccer-field': 'Soccer Field', 'beach-volleyball': 'Beach Volleyball',
+         'swimming-pool': 'Swimming Pool', 'ski-slope': 'Ski Slope'}
+GRASS, GRASS2, SKY, SAND, SEA, SNOW = '#4caf50', '#43a047', '#bfe3f5', '#f2d49b', '#2f8fd1', '#f4f8ff'
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
@@ -141,6 +149,104 @@ def roller_skate(p):
     p.rect((8, 24, 40, 26), INK)                                         # the plate
     p.ell((38, 20, 42, 26), RED)                                         # toe stop
     for x in (12, 20, 28, 36): p.ell((x - 3, 25, x + 3, 31), YEL); p.ell((x - 1, 27, x + 1, 29), INK)  # wheels
+
+
+# ---- The sports in their places: each scene paints its whole board. ----
+
+def table_tennis(p):
+    p.rect((0, 0, W - 1, H - 1), '#c98b52')                              # the hall floor
+    p.rect((5, 5, 42, 30), '#1f6fbf'); p.d.rectangle((5, 5, 42, 30), outline=rgb(WHT))  # the table, from above
+    p.rect((6, 17, 41, 17), WHT)                                         # the centre line
+    p.rect((23, 3, 24, 32), INK)                                         # the net
+    p.ell((8, 7, 15, 14), RED); p.rect((10, 14, 12, 18), BRN)            # paddles
+    p.ell((33, 21, 40, 28), INK); p.rect((35, 18, 37, 21), BRN)
+    p.ell((29, 10, 31, 12), ORG)                                         # the ball
+
+
+def tennis_court(p):
+    p.rect((0, 0, W - 1, H - 1), GRASS)                                  # grass round the court
+    p.rect((3, 4, 44, 31), '#3a7dc9')                                    # the court, from above
+    p.d.rectangle((3, 4, 44, 31), outline=rgb(WHT))
+    p.rect((3, 8, 44, 8), WHT); p.rect((3, 27, 44, 27), WHT)             # doubles alleys
+    p.rect((13, 8, 13, 27), WHT); p.rect((34, 8, 34, 27), WHT)           # service lines
+    p.rect((13, 17, 34, 17), WHT)                                        # centre service line
+    p.rect((23, 2, 24, 33), INK); p.rect((23, 2, 24, 3), GRY); p.rect((23, 32, 24, 33), GRY)  # the net and posts
+    p.ell((37, 12, 39, 14), '#d7f25a')                                   # the ball
+
+
+def soccer_goal(p):
+    p.rect((0, 0, W - 1, H - 1), SKY)
+    p.rect((0, 24, W - 1, H - 1), GRASS); p.rect((0, 30, W - 1, H - 1), GRASS2)
+    for x in range(6, 43, 3): p.line([(x, 6), (x, 24)], GRY)             # the net
+    for y in range(8, 25, 3): p.line([(6, y), (42, y)], GRY)
+    p.rect((4, 4, 43, 5), WHT); p.rect((4, 4, 5, 25), WHT); p.rect((42, 4, 43, 25), WHT)  # posts and crossbar
+    p.ell((28, 15, 36, 23), WHT); p.poly([(32, 17), (34, 19), (33, 21), (31, 21), (30, 19)], INK)  # the ball in the net
+    p.rect((0, 26, W - 1, 26), WHT)                                      # the goal line
+
+
+def basketball_hoop(p):
+    p.rect((0, 0, W - 1, H - 1), SKY)
+    p.rect((0, 30, W - 1, H - 1), '#d7a46b'); p.rect((0, 32, W - 1, 32), WHT)  # the court
+    p.rect((38, 6, 40, 30), GRY)                                         # the pole
+    p.rect((16, 2, 38, 16), WHT); p.d.rectangle((16, 2, 38, 16), outline=rgb(INK))  # the backboard
+    p.d.rectangle((23, 7, 31, 13), outline=rgb(RED))
+    p.rect((20, 15, 34, 16), ORG)                                        # the rim
+    for x in range(21, 34, 3): p.line([(x, 17), (x + 1, 24)], WHT)       # the net
+    p.line([(21, 20), (33, 20)], WHT)
+    p.ell((4, 6, 14, 16), ORG); p.line([(9, 6), (9, 16)], INK); p.line([(4, 11), (14, 11)], INK)  # the ball, flying
+
+
+def soccer_field(p):
+    for x in range(0, W, 6): p.rect((x, 0, x + 2, H - 1), GRASS); p.rect((x + 3, 0, x + 5, H - 1), GRASS2)  # mown stripes
+    p.d.rectangle((2, 2, 45, 33), outline=rgb(WHT))                      # touchlines
+    p.rect((23, 2, 24, 33), WHT)                                         # the halfway line
+    p.d.ellipse((17, 11, 30, 24), outline=rgb(WHT))                      # centre circle
+    p.d.rectangle((2, 10, 9, 25), outline=rgb(WHT)); p.d.rectangle((38, 10, 45, 25), outline=rgb(WHT))  # penalty boxes
+    p.rect((0, 14, 1, 21), WHT); p.rect((46, 14, 47, 21), WHT)           # goals
+    p.ell((22, 16, 25, 19), INK); p.rect((23, 17, 24, 18), WHT)          # the ball on the spot
+    for (x, y, c) in ((12, 8, RED), (14, 26, RED), (34, 9, BLU), (31, 26, BLU)):
+        p.ell((x - 1, y - 1, x + 1, y + 1), c)                           # players, from above
+
+
+def beach_volleyball(p):
+    p.rect((0, 0, W - 1, H - 1), SKY)
+    p.ell((38, 1, 46, 9), YEL)                                           # the sun
+    p.rect((0, 18, W - 1, 22), SEA); p.rect((4, 19, 8, 19), WHT); p.rect((30, 20, 35, 20), WHT)  # the sea
+    p.rect((0, 23, W - 1, H - 1), SAND)
+    p.rect((10, 8, 11, 31), DGR); p.rect((36, 8, 37, 31), DGR)           # posts
+    p.rect((11, 9, 36, 15), WHT)                                         # the net
+    for x in range(13, 36, 3): p.line([(x, 9), (x, 15)], GRY)
+    for y in (11, 13): p.line([(11, y), (36, y)], GRY)
+    p.rect((11, 8, 36, 8), INK)                                          # its top band
+    p.ell((20, 1, 27, 8), YEL); p.d.arc((20, 1, 27, 8), 200, 340, fill=rgb(BLU), width=2)  # the ball, over the net
+    p.ell((2, 26, 10, 29), '#e0b878')                                    # footprints in the sand
+    p.ell((38, 28, 46, 31), '#e0b878')
+
+
+def swimming_pool(p):
+    p.rect((0, 0, W - 1, H - 1), '#dfe9f2')                              # the tiled edge
+    p.rect((3, 3, 44, 32), '#3fa7e0')                                    # the water, from above
+    for y in (10, 17, 24):                                               # lane ropes
+        for x in range(3, 45, 2): p.rect((x, y, x, y), RED if (x // 2) % 2 else WHT)
+    for y in (5, 12, 19, 26): p.rect((0, y, 2, y + 3), BLU)               # starting blocks
+    p.ell((26, 12, 30, 16), '#f2c98a'); p.rect((26, 12, 30, 13), RED)    # a swimmer's head and cap
+    p.line([(22, 14), (25, 14)], '#f2c98a', 2); p.line([(31, 13), (35, 11)], '#f2c98a', 2)  # arms
+    for x in (19, 21): p.rect((x, 13, x, 15), WHT)                       # splashes
+    p.rect((44, 3, 46, 32), '#9fb6c8')                                   # the far wall
+
+
+def ski_slope(p):
+    p.rect((0, 0, W - 1, H - 1), SKY)
+    p.poly([(0, 18), (12, 4), (22, 16), (32, 2), (47, 18), (47, 35), (0, 35)], '#8fa8c0')  # mountains
+    p.poly([(12, 4), (8, 9), (16, 9)], SNOW); p.poly([(32, 2), (27, 8), (37, 8)], SNOW)  # snowy peaks
+    p.poly([(0, 10), (47, 24), (47, 35), (0, 35)], SNOW)                 # the slope
+    for (x, y) in ((5, 20), (42, 33), (12, 31)):                         # pines
+        p.poly([(x, y - 7), (x - 3, y), (x + 3, y)], '#2e7d32'); p.rect((x, y, x, y + 1), BRN)
+    for (x, y, c) in ((33, 28, RED), (40, 31, BLU)):                     # gates
+        p.line([(x, y), (x, y - 5)], DGR); p.poly([(x, y - 5), (x + 3, y - 4), (x, y - 3)], c)
+    p.ell((21, 13, 24, 16), '#f2c98a'); p.rect((20, 16, 25, 21), RED)    # the skier, on the snow
+    p.line([(20, 18), (16, 23)], DGR); p.line([(25, 18), (29, 23)], DGR)  # poles
+    p.line([(15, 23), (28, 26)], INK, 1); p.line([(16, 24), (29, 27)], INK, 1)  # skis
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
