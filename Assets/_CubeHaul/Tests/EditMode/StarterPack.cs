@@ -54,8 +54,11 @@ namespace CubeHaul.Tests.EditMode
             new[] { "sun", "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto" }
                 .Select(s => "planet-" + s).ToArray();
 
-        /// <summary>Every pack level: the starter pack's, the digits, the letters, the math signs, the shapes, the elements, the planets.</summary>
-        public static IEnumerable<string> AllIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds);
+
+        /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
+        public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
 
         public static string Folder => ProjectPaths.Of("LevelSources/starter-pack");
         public static string NumbersFolder => ProjectPaths.Of("LevelSources/numbers");

@@ -9,7 +9,7 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Task 20 (docs/THEMES.md): the nine themes, their levels and what opens them, the look kept apart from the rules,
+    /// Task 20 (docs/THEMES.md): the game's four themes (the others on the shelf), their levels and what opens them, the look kept apart from the rules,
     /// and every bad id handled: a theme naming a missing level, a level in two themes, a level in no theme, a bad
     /// themes file, a save naming levels that are gone.
     /// </summary>
@@ -26,12 +26,12 @@ namespace CubeHaul.Tests.EditMode
         // ---- The shipped themes ----
 
         [Test]
-        public void TheNineThemesPlaceEveryLevelOnce()
+        public void TheFourThemesInTheGamePlaceEveryLevelOnce()
         {
             ThemeSet themes = Shipped();
             Assert.That(themes.Problems, Is.Empty, string.Join("\n", themes.Problems));
             Assert.That(themes.Themes.Select(t => (t.ThemeId, t.Name)),
-                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("numbers", "Numbers"), ("math", "Math"), ("geometry", "Geometry"), ("elements", "Elements"), ("planets", "Planets") }));
+                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters") }), "the others are on the shelf (docs/LEVEL_PACK.md §6)");
             LevelCatalog catalog = Catalog();
             ThemeLayout layout = catalog.Layout;
             Assert.That(layout.Problems, Is.Empty, string.Join("\n", layout.Problems));
@@ -117,7 +117,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(c.Browse(chick, +1), Is.EqualTo(frog));
             Assert.That(c.Browse(fish, -1), Is.EqualTo(fox), "round to the theme's last");
             Assert.That(c.Browse(fox, +1), Is.EqualTo(fish), "not into Nature");
-            Assert.That(Enumerable.Range(0, 5).All(c.IsThemeUnlocked), Is.True);
+            Assert.That(Enumerable.Range(0, c.Layout.ThemeCount).All(c.IsThemeUnlocked), Is.True);
             Assert.That(c[fox].NextIndex, Is.EqualTo(-1), "Fox is the last animal");
             Assert.That(c[fish].NextIndex, Is.EqualTo(chick));
         }

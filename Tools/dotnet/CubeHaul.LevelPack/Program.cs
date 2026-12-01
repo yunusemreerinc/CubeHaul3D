@@ -55,6 +55,10 @@ namespace CubeHaul.LevelPack
                     }
                     case "previews":
                         return Previews(args.Contains("--check"));
+                    case "shelve":
+                    case "unshelve":
+                        if (args.Length < 2) break;
+                        return Shelve(args[0] == "shelve", args[1].Split(',', StringSplitOptions.RemoveEmptyEntries));
                     case "tune":
                         if (args.Length < 2) break;
                         return Tune(args[1], args.Length > 2 ? int.Parse(args[2]) : 1, args.Length > 3 ? int.Parse(args[3]) : 30, args.Length > 4 ? args[4] : DefaultPack());
@@ -65,7 +69,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -146,7 +150,8 @@ namespace CubeHaul.LevelPack
                     else Console.WriteLine($"{e.LevelId}: {existing} unchanged");
                     continue;
                 }
-                string name = LevelFiles.NextFileName(files, e.LevelId);
+                // Numbered after the shelved levels' files too: a theme brought back keeps its files' names.
+                string name = LevelFiles.NextFileName(files.Concat(ShelvedFileNames()), e.LevelId);
                 File.WriteAllText(Path.Combine(Content, name), json);
                 WriteMeta("Assets/_CubeHaul/Levels/Content/" + name);
                 files.Add(name);
@@ -436,7 +441,7 @@ namespace CubeHaul.LevelPack
             // Difficulty files are named after their level, so a new level's sort in among the old: compared by id.
             List<string> problems = PublishedLevels.Compare(published, PublishedLevels.InPublishedOrder(published, PublishedLevels.Of(tiers)), out List<PublishedLevel> added);
             if (problems.Count > 0) throw new FormatException("published-tiers.json: " + string.Join("; ", problems));
-            File.WriteAllText(TiersLockPath, PublishedLevels.Write(published.Concat(added).ToList()));
+            File.WriteAllText(TiersLockPath, PublishedLevels.Write(published.Concat(added).OrderBy(p => p.LevelId, StringComparer.Ordinal).ToList()));
             WriteMeta("Assets/_CubeHaul/Levels/published-tiers.json");
             Console.WriteLine($"difficulties.json: {set.Levels.Count} levels; published-tiers.json: {added.Count} added");
             WriteLibrary();
@@ -459,6 +464,113 @@ namespace CubeHaul.LevelPack
             d.Tray = null;
             d.DifficultyMetadata = null;
             return LevelDefinitionWriter.ToJson(d);
+        }
+
+        // ---- The shelf: themes kept out of the game (docs/LEVEL_PACK.md §6) ----
+
+        static string Shelf => Path.Combine(root, "LevelShelf");
+        static string ShelfContent => Path.Combine(Shelf, "Content");
+        static string ShelfTiers => Path.Combine(ShelfContent, "Tiers");
+        static string ShelfThemes => Path.Combine(Shelf, "themes.json");
+        static string ShelfDifficulties => Path.Combine(Shelf, "difficulties.json");
+        static string ShelfLock => Path.Combine(Shelf, "published-levels.json");
+        static string ShelfTiersLock => Path.Combine(Shelf, "published-tiers.json");
+
+        static IEnumerable<string> ShelvedFileNames() =>
+            Directory.Exists(ShelfContent) ? Directory.GetFiles(ShelfContent, "*" + LevelFiles.Extension).Select(Path.GetFileName) : Enumerable.Empty<string>();
+
+        static ThemeSet ReadThemes(string path) => File.Exists(path) ? ThemeSet.Read(File.ReadAllText(path)) : ThemeSet.Of();
+        static DifficultyTiers ReadDifficulties(string path) => File.Exists(path) ? DifficultyTiers.Read(File.ReadAllText(path)) : DifficultyTiers.Of(new KeyValuePair<string, string[]>[0]);
+        static List<PublishedLevel> ReadLock(string path) => File.Exists(path) ? PublishedLevels.Read(File.ReadAllText(path)) : new List<PublishedLevel>();
+
+        /// <summary>
+        /// Moves whole themes between the game and the shelf (LevelShelf/, outside Assets so Unity neither imports nor
+        /// tests them): the levels' files (by their names, which they keep), their five difficulties' files, the theme in
+        /// themes.json, the levels' difficulties.json entries, their entries in both publish locks, and their pictures
+        /// in docs/levels and docs/level-pack. A theme brought back goes after the game's themes; its files get their
+        /// .meta again (the same GUIDs: they come from the path), the locks take their entries back in file order, and
+        /// LevelLibrary.asset lists them again. Nothing is rebaked or changed.
+        /// </summary>
+        static int Shelve(bool toShelf, string[] themeIds)
+        {
+            ThemeSet game = ReadThemes(ThemesPath), shelf = ReadThemes(ShelfThemes);
+            ThemeSet from = toShelf ? game : shelf, to = toShelf ? shelf : game;
+            var moving = themeIds.Select(id => from.Find(id) ?? throw new FormatException($"no theme \"{id}\" {(toShelf ? "in the game" : "on the shelf")}")).ToList();
+            if (toShelf && moving.Count >= game.Themes.Count) throw new FormatException("the game keeps at least one theme");
+            DifficultyTiers gameTiers = ReadDifficulties(DifficultiesPath), shelfTiers = ReadDifficulties(ShelfDifficulties);
+            DifficultyTiers fromTiers = toShelf ? gameTiers : shelfTiers;
+            string fromContent = toShelf ? Content : ShelfContent, toContent = toShelf ? ShelfContent : Content;
+            string fromTierDir = toShelf ? TiersDir : ShelfTiers, toTierDir = toShelf ? ShelfTiers : TiersDir;
+            Directory.CreateDirectory(toTierDir);
+            var fileOf = Directory.GetFiles(fromContent, "*" + LevelFiles.Extension)
+                .ToDictionary(f => LevelDefinitionReader.Read(File.ReadAllText(f)).Level.LevelId, f => f);
+            var levelIds = moving.SelectMany(t => t.LevelIds).ToList();
+            var tierIds = levelIds.SelectMany(id => fromTiers.TiersOf(id) ?? new string[0]).ToList();
+
+            void Move(string fromFile, string toDir)
+            {
+                string toFile = Path.Combine(toDir, Path.GetFileName(fromFile));
+                File.Move(fromFile, toFile, true);
+                if (File.Exists(fromFile + ".meta")) File.Delete(fromFile + ".meta");
+                if (!toShelf) WriteMeta(Path.GetRelativePath(root, toFile).Replace('\\', '/'));
+            }
+            foreach (string id in levelIds)
+                Move(fileOf.TryGetValue(id, out string f) ? f : throw new FormatException($"no level file for \"{id}\""), toContent);
+            foreach (string id in tierIds)
+                Move(Path.Combine(fromTierDir, id + LevelFiles.Extension), toTierDir);
+            foreach (string pictures in new[] { "docs/levels", "docs/level-pack" })
+            {
+                string inGame = Path.Combine(root, pictures), onShelf = Path.Combine(Shelf, pictures);
+                Directory.CreateDirectory(toShelf ? onShelf : inGame);
+                foreach (string id in levelIds)
+                {
+                    string png = Path.Combine(toShelf ? inGame : onShelf, id + ".png");
+                    if (File.Exists(png)) File.Move(png, Path.Combine(toShelf ? onShelf : inGame, id + ".png"), true);
+                }
+            }
+
+            // Themes: out of one list, onto the end of the other.
+            ThemeSet Without(ThemeSet set) => ThemeSet.Of(set.Themes.Where(t => !moving.Any(m => m.ThemeId == t.ThemeId)).ToArray());
+            ThemeSet With(ThemeSet set) => ThemeSet.Of(set.Themes.Concat(moving).ToArray());
+            ThemeSet newFrom = Without(from), newTo = With(to);
+            File.WriteAllText(toShelf ? ThemesPath : ShelfThemes, ThemeSet.Write(newFrom));
+            File.WriteAllText(toShelf ? ShelfThemes : ThemesPath, ThemeSet.Write(newTo));
+
+            // Difficulties: each file lists its own themes' levels, in their themes' order.
+            var all = gameTiers.Levels.Concat(shelfTiers.Levels).Distinct().ToDictionary(id => id, id => (gameTiers.TiersOf(id) ?? shelfTiers.TiersOf(id)).ToArray());
+            DifficultyTiers For(ThemeSet set) => DifficultyTiers.Of(set.Themes.SelectMany(t => t.LevelIds).Where(all.ContainsKey).Select(id => new KeyValuePair<string, string[]>(id, all[id])));
+            ThemeSet newGame = toShelf ? newFrom : newTo, newShelf = toShelf ? newTo : newFrom;
+            File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(For(newGame)));
+            File.WriteAllText(ShelfDifficulties, DifficultyTiers.Write(For(newShelf)));
+
+            // Locks: the entries follow their levels. The game's level lock stays in file order (it is compared place by
+            // place); the difficulties' lock is compared by id.
+            var levelSet = new HashSet<string>(levelIds);
+            var tierSet = new HashSet<string>(tierIds);
+            List<PublishedLevel> gameLock = ReadLock(LockPath), shelfLock = ReadLock(ShelfLock);
+            List<PublishedLevel> gameTierLock = ReadLock(TiersLockPath), shelfTierLock = ReadLock(ShelfTiersLock);
+            List<PublishedLevel> fromLock = toShelf ? gameLock : shelfLock, toLock = toShelf ? shelfLock : gameLock;
+            List<PublishedLevel> fromTierLock = toShelf ? gameTierLock : shelfTierLock, toTierLock = toShelf ? shelfTierLock : gameTierLock;
+            toLock.AddRange(fromLock.Where(p => levelSet.Contains(p.LevelId)));
+            fromLock.RemoveAll(p => levelSet.Contains(p.LevelId));
+            toTierLock.AddRange(fromTierLock.Where(p => tierSet.Contains(p.LevelId)));
+            fromTierLock.RemoveAll(p => tierSet.Contains(p.LevelId));
+            List<PublishedLevel> InFileOrder(List<PublishedLevel> list, string dir)
+            {
+                var name = Directory.GetFiles(dir, "*" + LevelFiles.Extension).ToDictionary(f => LevelDefinitionReader.Read(File.ReadAllText(f)).Level.LevelId, Path.GetFileName);
+                return list.OrderBy(p => name.TryGetValue(p.LevelId, out string n) ? n : "~" + p.LevelId, LevelFileOrder.Instance).ToList();
+            }
+            File.WriteAllText(LockPath, PublishedLevels.Write(InFileOrder(gameLock, Content)));
+            File.WriteAllText(ShelfLock, PublishedLevels.Write(InFileOrder(shelfLock, ShelfContent)));
+            // The difficulties' lock is compared by id, so it is kept in id order: the same file however themes move.
+            File.WriteAllText(TiersLockPath, PublishedLevels.Write(gameTierLock.OrderBy(p => p.LevelId, StringComparer.Ordinal).ToList()));
+            File.WriteAllText(ShelfTiersLock, PublishedLevels.Write(shelfTierLock.OrderBy(p => p.LevelId, StringComparer.Ordinal).ToList()));
+
+            WriteLibrary();
+            Console.WriteLine($"{(toShelf ? "shelved" : "brought back")}: {string.Join(", ", moving.Select(t => $"{t.ThemeId} ({t.LevelIds.Count} levels)"))}; " +
+                              $"{levelIds.Count} level files and {tierIds.Count} difficulty files moved");
+            Console.WriteLine($"the game: {string.Join(", ", newGame.Themes.Select(t => t.ThemeId))}; the shelf: {string.Join(", ", newShelf.Themes.Select(t => t.ThemeId))}");
+            return Previews(false);
         }
 
         /// <summary>LevelLibrary.asset: every level file in file order, the difficulties' files, the difficulties file.</summary>

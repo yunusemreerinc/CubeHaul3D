@@ -24,8 +24,10 @@ namespace CubeHaul.Tests.EditMode
     {
         const double Dt = 1 / 60.0;
 
-        static LevelRepository Repo() => TestLevels.Content;
-        static ThemeSet Themes() => TestLevels.Themes;
+        // Every level and theme, in the game and on the shelf: a shelved pack is still checked whole (its per-level
+        // cases run for the game's levels only).
+        static LevelRepository Repo() => TestLevels.Everything;
+        static ThemeSet Themes() => TestLevels.AllThemes;
 
         static string FileText(string levelId)
         {
@@ -55,7 +57,7 @@ namespace CubeHaul.Tests.EditMode
             // Nothing about a level is in code: the game finds them as files, as it finds every level. cube-hunt's ten,
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
-            // 118 elements, the eleven planets, the numbers 10 to 99.
+            // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
             Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90));
         }
 
@@ -332,7 +334,7 @@ namespace CubeHaul.Tests.EditMode
                 // A pack's levels (the starter pack's five, the math signs…): each harder than the one before, up to Expert.
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
-                double[] pack = theme.LevelIds.Where(StarterPack.AllIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {

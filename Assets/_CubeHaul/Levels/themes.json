@@ -29,41 +29,6 @@
       "unlockAfter": 2,
       "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h", "letter-i", "letter-j", "letter-k", "letter-l", "letter-m", "letter-n", "letter-o", "letter-p", "letter-q", "letter-r", "letter-s", "letter-t", "letter-u", "letter-v", "letter-w", "letter-x", "letter-y", "letter-z"],
       "visual": { "cover": "letter-a", "cardColor": "#3a86ff", "cardShade": "#1f4fa8", "boardColor": "#e8f0fb", "tableTint": "#e9eefa", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "numbers",
-      "name": "Numbers",
-      "unlockAfter": 2,
-      "levels": ["number-0", "number-1", "number-2", "number-3", "number-4", "number-5", "number-6", "number-7", "number-8", "number-9", "number-10", "number-11", "number-12", "number-13", "number-14", "number-15", "number-16", "number-17", "number-18", "number-19", "number-20", "number-21", "number-22", "number-23", "number-24", "number-25", "number-26", "number-27", "number-28", "number-29", "number-30", "number-31", "number-32", "number-33", "number-34", "number-35", "number-36", "number-37", "number-38", "number-39", "number-40", "number-41", "number-42", "number-43", "number-44", "number-45", "number-46", "number-47", "number-48", "number-49", "number-50", "number-51", "number-52", "number-53", "number-54", "number-55", "number-56", "number-57", "number-58", "number-59", "number-60", "number-61", "number-62", "number-63", "number-64", "number-65", "number-66", "number-67", "number-68", "number-69", "number-70", "number-71", "number-72", "number-73", "number-74", "number-75", "number-76", "number-77", "number-78", "number-79", "number-80", "number-81", "number-82", "number-83", "number-84", "number-85", "number-86", "number-87", "number-88", "number-89", "number-90", "number-91", "number-92", "number-93", "number-94", "number-95", "number-96", "number-97", "number-98", "number-99"],
-      "visual": { "cover": "number-1", "cardColor": "#9b5de5", "cardShade": "#5e2ea3", "boardColor": "#f1e9fb", "tableTint": "#f0e8f7", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "math",
-      "name": "Math",
-      "unlockAfter": 2,
-      "levels": ["math-plus", "math-minus", "math-times", "math-divide", "math-equals", "math-percent", "math-square-root", "math-pi", "math-infinity", "math-sigma", "math-integral", "math-derivative"],
-      "visual": { "cover": "math-plus", "cardColor": "#2a9d8f", "cardShade": "#1d6b62", "boardColor": "#e4f3ef", "tableTint": "#e6f2ee", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "geometry",
-      "name": "Geometry",
-      "unlockAfter": 2,
-      "levels": ["geometry-circle", "geometry-square", "geometry-triangle", "geometry-rectangle", "geometry-diamond", "geometry-oval", "geometry-pentagon", "geometry-hexagon", "geometry-octagon", "geometry-star", "geometry-cube", "geometry-pyramid"],
-      "visual": { "cover": "geometry-star", "cardColor": "#e76f9a", "cardShade": "#a83d66", "boardColor": "#f7e8ef", "tableTint": "#f6eaf0", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "elements",
-      "name": "Elements",
-      "unlockAfter": 2,
-      "levels": ["element-h", "element-he", "element-li", "element-be", "element-b", "element-c", "element-n", "element-o", "element-f", "element-ne", "element-na", "element-mg", "element-al", "element-si", "element-p", "element-s", "element-cl", "element-ar", "element-k", "element-ca", "element-sc", "element-ti", "element-v", "element-cr", "element-mn", "element-fe", "element-co", "element-ni", "element-cu", "element-zn", "element-ga", "element-ge", "element-as", "element-se", "element-br", "element-kr", "element-rb", "element-sr", "element-y", "element-zr", "element-nb", "element-mo", "element-tc", "element-ru", "element-rh", "element-pd", "element-ag", "element-cd", "element-in", "element-sn", "element-sb", "element-te", "element-i", "element-xe", "element-cs", "element-ba", "element-la", "element-ce", "element-pr", "element-nd", "element-pm", "element-sm", "element-eu", "element-gd", "element-tb", "element-dy", "element-ho", "element-er", "element-tm", "element-yb", "element-lu", "element-hf", "element-ta", "element-w", "element-re", "element-os", "element-ir", "element-pt", "element-au", "element-hg", "element-tl", "element-pb", "element-bi", "element-po", "element-at", "element-rn", "element-fr", "element-ra", "element-ac", "element-th", "element-pa", "element-u", "element-np", "element-pu", "element-am", "element-cm", "element-bk", "element-cf", "element-es", "element-fm", "element-md", "element-no", "element-lr", "element-rf", "element-db", "element-sg", "element-bh", "element-hs", "element-mt", "element-ds", "element-rg", "element-cn", "element-nh", "element-fl", "element-mc", "element-lv", "element-ts", "element-og"],
-      "visual": { "cover": "element-fe", "cardColor": "#4dabf7", "cardShade": "#1c6fb8", "boardColor": "#e7f3fd", "tableTint": "#e8f2fa", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "planets",
-      "name": "Planets",
-      "unlockAfter": 2,
-      "levels": ["planet-sun", "planet-mercury", "planet-venus", "planet-earth", "planet-moon", "planet-mars", "planet-jupiter", "planet-saturn", "planet-uranus", "planet-neptune", "planet-pluto"],
-      "visual": { "cover": "planet-saturn", "cardColor": "#5c4bc4", "cardShade": "#352a85", "boardColor": "#ebe8fa", "tableTint": "#ece9f7", "truckVariant": "standard" }
     }
   ]
 }

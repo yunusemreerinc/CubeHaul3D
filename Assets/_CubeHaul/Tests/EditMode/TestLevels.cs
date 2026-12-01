@@ -26,13 +26,17 @@ namespace CubeHaul.Tests.EditMode
         public const string ContentCategory = "Content";
 
         static readonly Regex LevelFile = new Regex(@"^level-\d+-(.+)\.level\.json$");
-        static LevelRepository content, tiers, withTiers;
-        static ThemeSet themes;
+        static LevelRepository content, tiers, withTiers, shelf, everything;
+        static ThemeSet themes, shelfThemes, allThemes;
         static string difficultiesText;
         static HashSet<string> sample;
 
         public static string ContentDir => ProjectPaths.Of("Assets/_CubeHaul/Levels/Content");
         public static string TiersDir => Path.Combine(ContentDir, "Tiers");
+
+        /// <summary>The shelf (docs/LEVEL_PACK.md §6): themes kept out of the game, outside Assets.</summary>
+        public static string ShelfDir => ProjectPaths.Of("LevelShelf");
+        public static string ShelfContentDir => Path.Combine(ShelfDir, "Content");
 
         /// <summary>The levels (Levels/Content), in file order.</summary>
         public static LevelRepository Content => content ?? (content = LevelRepository.LoadDirectory(ContentDir).ThrowIfErrors());
@@ -55,6 +59,35 @@ namespace CubeHaul.Tests.EditMode
         }
 
         public static ThemeSet Themes => themes ?? (themes = ThemeSet.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/themes.json"))));
+
+        /// <summary>The shelved levels (LevelShelf/Content); empty when nothing is shelved.</summary>
+        public static LevelRepository Shelf => shelf ?? (shelf = Directory.Exists(ShelfContentDir)
+            ? LevelRepository.LoadDirectory(ShelfContentDir).ThrowIfErrors()
+            : LevelRepository.Load(new LevelSource[0]));
+
+        /// <summary>The shelved themes (LevelShelf/themes.json).</summary>
+        public static ThemeSet ShelfThemes => shelfThemes ?? (shelfThemes = File.Exists(Path.Combine(ShelfDir, "themes.json"))
+            ? ThemeSet.Read(File.ReadAllText(Path.Combine(ShelfDir, "themes.json")))
+            : ThemeSet.Of());
+
+        /// <summary>Every level, in the game or on the shelf, in file order.</summary>
+        public static LevelRepository Everything
+        {
+            get
+            {
+                if (everything != null) return everything;
+                var files = Directory.GetFiles(ContentDir, "*.level.json").ToList();
+                if (Directory.Exists(ShelfContentDir)) files.AddRange(Directory.GetFiles(ShelfContentDir, "*.level.json"));
+                return everything = LevelRepository.Load(files.OrderBy(Path.GetFileName, LevelFileOrder.Instance)
+                    .Select(f => new LevelSource(Path.GetFileName(f), File.ReadAllText(f))).ToList()).ThrowIfErrors();
+            }
+        }
+
+        /// <summary>The game's themes, then the shelved ones.</summary>
+        public static ThemeSet AllThemes => allThemes ?? (allThemes = ThemeSet.Of(Themes.Themes.Concat(ShelfThemes.Themes).ToArray()));
+
+        /// <summary>Whether a level is in the game (not shelved).</summary>
+        public static bool InGame(string levelId) => Content.IndexOf(levelId) >= 0;
 
         public static string DifficultiesText =>
             difficultiesText ?? (difficultiesText = File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/difficulties.json")));
@@ -99,8 +132,8 @@ namespace CubeHaul.Tests.EditMode
 
         public static void Forget()
         {
-            content = tiers = withTiers = null;
-            themes = null;
+            content = tiers = withTiers = shelf = everything = null;
+            themes = shelfThemes = allThemes = null;
             difficultiesText = null;
             sample = null;
         }

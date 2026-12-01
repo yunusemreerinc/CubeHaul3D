@@ -34,7 +34,8 @@ namespace CubeHaul.Tests.PlayMode
         static LevelRepository Levels() => LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
         static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json"));
 
-        static readonly string[] Samples = { "fox", "sunflower", "race-car", "letter-g", "number-7", "number-42", "math-integral", "geometry-cube", "element-fe", "planet-saturn" };
+        // One level of each theme in the game (the shelved themes' levels are not in the game: docs/LEVEL_PACK.md §6).
+        static readonly string[] Samples = { "fox", "sunflower", "race-car", "letter-g" };
 
         [UnityTest]
         public IEnumerator OneLevelOfEachThemeIsPlayedToTheWinInTheScene([ValueSource(nameof(Samples))] string levelId)
