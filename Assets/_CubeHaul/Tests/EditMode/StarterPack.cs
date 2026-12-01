@@ -15,6 +15,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
     /// <item>The Planets theme: the Sun out to Pluto, with the Moon after the Earth (Tools/level-art/draw_planets.py).</item>
     /// <item>The Traffic Signs theme: twelve road signs, stop to the traffic lights (Tools/level-art/draw_traffic_signs.py).</item>
+    /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -60,8 +61,13 @@ namespace CubeHaul.Tests.EditMode
             new[] { "stop", "yield", "no-entry", "parking", "pedestrian-crossing", "speed-limit-50", "no-left-turn", "no-u-turn",
                     "school-crossing", "slippery-road", "road-works", "traffic-lights" }.Select(s => "sign-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds);
+        /// <summary>The Construction theme's levels, the plainest machine first.</summary>
+        public static readonly string[] ConstructionIds =
+            new[] { "dump-truck", "bulldozer", "road-roller", "forklift", "cement-mixer", "wheel-loader", "excavator", "backhoe-loader",
+                    "skid-steer", "asphalt-paver", "mobile-crane", "tower-crane" }.Select(s => "construction-" + s).ToArray();
+
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -79,6 +85,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadPlanets() => LevelPack.Read(File.ReadAllText(Path.Combine(PlanetsFolder, "pack.json")));
         public static string SignsFolder => ProjectPaths.Of("LevelSources/traffic-signs");
         public static LevelPack ReadSigns() => LevelPack.Read(File.ReadAllText(Path.Combine(SignsFolder, "pack.json")));
+        public static string ConstructionFolder => ProjectPaths.Of("LevelSources/construction");
+        public static LevelPack ReadConstruction() => LevelPack.Read(File.ReadAllText(Path.Combine(ConstructionFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -104,7 +112,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadElements().Find(levelId);
             if (e != null) return (e, ElementsFolder);
             e = ReadPlanets().Find(levelId);
-            return e != null ? (e, PlanetsFolder) : (ReadSigns().Find(levelId), SignsFolder);
+            if (e != null) return (e, PlanetsFolder);
+            e = ReadSigns().Find(levelId);
+            return e != null ? (e, SignsFolder) : (ReadConstruction().Find(levelId), ConstructionFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

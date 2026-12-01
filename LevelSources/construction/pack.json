@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Construction (the dump truck to the tower crane)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "construction-dump-truck", "name": "Dump Truck", "themeId": "construction", "image": "construction-dump-truck.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "construction-bulldozer", "name": "Bulldozer", "themeId": "construction", "image": "construction-bulldozer.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 2.0, "targetWinRate": 0.96},
+    {"levelId": "construction-road-roller", "name": "Road Roller", "themeId": "construction", "image": "construction-road-roller.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "construction-forklift", "name": "Forklift", "themeId": "construction", "image": "construction-forklift.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "construction-cement-mixer", "name": "Cement Mixer", "themeId": "construction", "image": "construction-cement-mixer.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "construction-wheel-loader", "name": "Wheel Loader", "themeId": "construction", "image": "construction-wheel-loader.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "construction-excavator", "name": "Excavator", "themeId": "construction", "image": "construction-excavator.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "construction-backhoe-loader", "name": "Backhoe Loader", "themeId": "construction", "image": "construction-backhoe-loader.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "construction-skid-steer", "name": "Skid Steer", "themeId": "construction", "image": "construction-skid-steer.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "construction-asphalt-paver", "name": "Asphalt Paver", "themeId": "construction", "image": "construction-asphalt-paver.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 9, "shuffle": 2.5, "targetWinRate": 0.5},
+    {"levelId": "construction-mobile-crane", "name": "Mobile Crane", "themeId": "construction", "image": "construction-mobile-crane.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "construction-tower-crane", "name": "Tower Crane", "themeId": "construction", "image": "construction-tower-crane.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}
