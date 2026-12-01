@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Sea Life (the starfish to the squid)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "sea-starfish", "name": "Starfish", "themeId": "sea-life", "image": "sea-starfish.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "sea-jellyfish", "name": "Jellyfish", "themeId": "sea-life", "image": "sea-jellyfish.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "sea-crab", "name": "Crab", "themeId": "sea-life", "image": "sea-crab.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.5, "targetWinRate": 0.92},
+    {"levelId": "sea-seahorse", "name": "Seahorse", "themeId": "sea-life", "image": "sea-seahorse.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "sea-pufferfish", "name": "Pufferfish", "themeId": "sea-life", "image": "sea-pufferfish.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "sea-octopus", "name": "Octopus", "themeId": "sea-life", "image": "sea-octopus.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "sea-dolphin", "name": "Dolphin", "themeId": "sea-life", "image": "sea-dolphin.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "sea-whale", "name": "Whale", "themeId": "sea-life", "image": "sea-whale.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "sea-shark", "name": "Shark", "themeId": "sea-life", "image": "sea-shark.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "sea-stingray", "name": "Stingray", "themeId": "sea-life", "image": "sea-stingray.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "sea-lobster", "name": "Lobster", "themeId": "sea-life", "image": "sea-lobster.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "sea-squid", "name": "Squid", "themeId": "sea-life", "image": "sea-squid.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 2.5, "targetWinRate": 0.38}
+  ]
+}
