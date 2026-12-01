@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Instruments (the triangle to the piano)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "music-triangle", "name": "Triangle", "themeId": "instruments", "image": "music-triangle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "music-maracas", "name": "Maracas", "themeId": "instruments", "image": "music-maracas.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "music-tambourine", "name": "Tambourine", "themeId": "instruments", "image": "music-tambourine.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "music-drum", "name": "Drum", "themeId": "instruments", "image": "music-drum.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "music-trumpet", "name": "Trumpet", "themeId": "instruments", "image": "music-trumpet.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "music-xylophone", "name": "Xylophone", "themeId": "instruments", "image": "music-xylophone.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "music-guitar", "name": "Guitar", "themeId": "instruments", "image": "music-guitar.png", "gridSize": 48, "maxColors": 7, "edges": "sides", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "music-violin", "name": "Violin", "themeId": "instruments", "image": "music-violin.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.67},
+    {"levelId": "music-saxophone", "name": "Saxophone", "themeId": "instruments", "image": "music-saxophone.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.58},
+    {"levelId": "music-harp", "name": "Harp", "themeId": "instruments", "image": "music-harp.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "music-accordion", "name": "Accordion", "themeId": "instruments", "image": "music-accordion.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.42},
+    {"levelId": "music-piano", "name": "Piano", "themeId": "instruments", "image": "music-piano.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}

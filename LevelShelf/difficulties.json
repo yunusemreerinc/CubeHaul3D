@@ -362,6 +362,18 @@
     { "level": "land-garbage-truck", "tiers": ["land-garbage-truck-very-easy", "land-garbage-truck-easy", "land-garbage-truck-medium", "land-garbage-truck-hard", "land-garbage-truck-extreme"] },
     { "level": "land-monster-truck", "tiers": ["land-monster-truck-very-easy", "land-monster-truck-easy", "land-monster-truck-medium", "land-monster-truck-hard", "land-monster-truck-extreme"] },
     { "level": "land-tram", "tiers": ["land-tram-very-easy", "land-tram-easy", "land-tram-medium", "land-tram-hard", "land-tram-extreme"] },
-    { "level": "land-steam-train", "tiers": ["land-steam-train-very-easy", "land-steam-train-easy", "land-steam-train-medium", "land-steam-train-hard", "land-steam-train-extreme"] }
+    { "level": "land-steam-train", "tiers": ["land-steam-train-very-easy", "land-steam-train-easy", "land-steam-train-medium", "land-steam-train-hard", "land-steam-train-extreme"] },
+    { "level": "music-triangle", "tiers": ["music-triangle-very-easy", "music-triangle-easy", "music-triangle-medium", "music-triangle-hard", "music-triangle-extreme"] },
+    { "level": "music-maracas", "tiers": ["music-maracas-very-easy", "music-maracas-easy", "music-maracas-medium", "music-maracas-hard", "music-maracas-extreme"] },
+    { "level": "music-tambourine", "tiers": ["music-tambourine-very-easy", "music-tambourine-easy", "music-tambourine-medium", "music-tambourine-hard", "music-tambourine-extreme"] },
+    { "level": "music-drum", "tiers": ["music-drum-very-easy", "music-drum-easy", "music-drum-medium", "music-drum-hard", "music-drum-extreme"] },
+    { "level": "music-trumpet", "tiers": ["music-trumpet-very-easy", "music-trumpet-easy", "music-trumpet-medium", "music-trumpet-hard", "music-trumpet-extreme"] },
+    { "level": "music-xylophone", "tiers": ["music-xylophone-very-easy", "music-xylophone-easy", "music-xylophone-medium", "music-xylophone-hard", "music-xylophone-extreme"] },
+    { "level": "music-guitar", "tiers": ["music-guitar-very-easy", "music-guitar-easy", "music-guitar-medium", "music-guitar-hard", "music-guitar-extreme"] },
+    { "level": "music-violin", "tiers": ["music-violin-very-easy", "music-violin-easy", "music-violin-medium", "music-violin-hard", "music-violin-extreme"] },
+    { "level": "music-saxophone", "tiers": ["music-saxophone-very-easy", "music-saxophone-easy", "music-saxophone-medium", "music-saxophone-hard", "music-saxophone-extreme"] },
+    { "level": "music-harp", "tiers": ["music-harp-very-easy", "music-harp-easy", "music-harp-medium", "music-harp-hard", "music-harp-extreme"] },
+    { "level": "music-accordion", "tiers": ["music-accordion-very-easy", "music-accordion-easy", "music-accordion-medium", "music-accordion-hard", "music-accordion-extreme"] },
+    { "level": "music-piano", "tiers": ["music-piano-very-easy", "music-piano-easy", "music-piano-medium", "music-piano-hard", "music-piano-extreme"] }
   ]
 }
