@@ -22,8 +22,9 @@
 - **Food:** 11 yeni yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.14).
 - **Boats:** 12 deniz aracı, kanodan yolcu gemisine, kolaydan uzmana; rafta (§3.15).
 - **Aircraft:** 12 hava aracı, kâğıt uçaktan yolcu uçağına, kolaydan uzmana; rafta (§3.16).
+- **Land Vehicles:** 12 kara aracı, kaykaydan buharlı trene, kolaydan uzmana; rafta (§3.17).
 
-Toplam 424 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 349'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 436 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 361'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -703,11 +704,40 @@ Aircraft teması 12 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/l
 | 11 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
 | 12 | **Airliner** | `level-424-air-airliner.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %38 | Expert |
 
+### 3.17 Land Vehicles: kara araçları (rafta)
+
+Land Vehicles teması 12 bölüm: karada giden araçlar, en sadeden en kalabalığa
+(`Tools/level-art/draw_land_vehicles.py`, kaynaklar `LevelSources/land-vehicles/`). Cars (oyunda) ve Construction
+(rafta) temalarındaki araçlar tekrar edilmedi.
+
+- **Tahta:** 48×36. Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); 1728 küp, 6–11 renk.
+- **Bölümler:** Kaykay, bisiklet, motosiklet, go-kart, kargo minibüsü, ambulans, polis arabası, karavan, çöp kamyonu,
+  canavar kamyon, tramvay ve buharlı tren.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve land-vehicles`; tema oyunun temalarının sonuna eklenir,
+  2 bölümle açılır, kapağı buharlı tren.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Skateboard** | `level-425-land-skateboard.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %100 | Easy |
+| 2 | **Bicycle** | `level-426-land-bicycle.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %96 | Easy |
+| 3 | **Motorcycle** | `level-427-land-motorcycle.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %92 | Easy |
+| 4 | **Go-Kart** | `level-428-land-go-kart.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %88 | Medium |
+| 5 | **Delivery Van** | `level-429-land-delivery-van.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %83 | Medium |
+| 6 | **Ambulance** | `level-430-land-ambulance.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %79 | Medium |
+| 7 | **Police Car** | `level-431-land-police-car.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %75 | Medium |
+| 8 | **Camper Van** | `level-432-land-camper-van.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %67 | Medium |
+| 9 | **Garbage Truck** | `level-433-land-garbage-truck.level.json` | 48×36 | 1728 | 11 | all | 5 | 71 | %58 | Hard |
+| 10 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
+| 11 | **Tram** | `level-435-land-tram.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %42 | Expert |
+| 12 | **Steam Train** | `level-436-land-steam-train.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (406) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (407) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -715,7 +745,7 @@ Aircraft teması 12 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/l
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-424 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+436 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -738,7 +768,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats ve Aircraft** (349 bölüm, 1745 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft ve Land Vehicles** (361 bölüm, 1805 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
