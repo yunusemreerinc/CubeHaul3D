@@ -1,7 +1,7 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Dokuz tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets**. Geliştirme sırasında
-oyunda yalnızca ilk dördü var; Numbers, Math, Geometry, Elements ve Planets rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+On tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets, Traffic Signs**. Geliştirme
+sırasında oyunda yalnızca ilk dördü var; Numbers, Math, Geometry, Elements, Planets ve Traffic Signs rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -35,6 +35,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Geometry | Circle, Square, Triangle, Rectangle, Diamond, Oval, Pentagon, Hexagon, Octagon, Star, Cube, Pyramid (mavi teknik çizimde geometrik şekiller, [LEVEL_PACK.md §3.4](LEVEL_PACK.md)) | 2 Math bölümü |
 | Elements | Hydrogen … Oganesson: periyodik tablonun 118 elementi, atom numarası sırasıyla ([LEVEL_PACK.md §3.5](LEVEL_PACK.md)) | 2 Geometry bölümü |
 | Planets | Sun, Mercury, Venus, Earth, Moon, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto (gece gökyüzünde Güneş Sistemi, [LEVEL_PACK.md §3.6](LEVEL_PACK.md)) | 2 Elements bölümü |
+| Traffic Signs | Stop, Yield, No Entry, Parking, Pedestrian Crossing, Speed Limit 50, No Left Turn, No U-Turn, School Crossing, Slippery Road, Road Works, Traffic Lights (trafik işaretleri, rafta; [LEVEL_PACK.md §3.7](LEVEL_PACK.md)) | 2 Planets bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

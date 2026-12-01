@@ -12,8 +12,9 @@
 - **Geometry:** daireden piramide 12 geometrik şekil, mavi teknik çizim üzerinde, kolaydan uzmana (§3.4).
 - **Elements:** periyodik tablonun 118 elementi, atom numarası sırasıyla, kolaydan uzmana (§3.5).
 - **Planets:** Güneş'ten Plüton'a 11 gök cismi, gece gökyüzünde, kolaydan uzmana (§3.6).
+- **Traffic Signs:** 12 bilinen trafik işareti, kolaydan uzmana; rafta (§3.7).
 
-Toplam 307 bölüm var: oyunda 54'ü (Animals, Nature, Cars, Letters), rafta 253'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 319 bölüm var: oyunda 54'ü (Animals, Nature, Cars, Letters), rafta 265'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -406,11 +407,40 @@ tepsiyi ek slotsuz kazanıyor.
 Tema Elements'ten sonra geliyor ve 2 Elements bölümüyle açılıyor; kapağı Satürn. Tema menüsü dokuz kartı sığdırmak
 için kartları yaklaşık 79 piksele indiriyor.
 
+### 3.7 Traffic Signs: trafik işaretleri (rafta)
+
+Traffic Signs teması 12 bölüm: bilinen trafik işaretleri, en sadeden en kalabalığa
+(`Tools/level-art/draw_traffic_signs.py`, kaynaklar `LevelSources/traffic-signs/`).
+
+- **Tahta:** 40×40; gökyüzü zemin (`#bfe3f5`, palet rengi 0), ortada direği üzerinde işaret; 1600 küp, 4–7 renk.
+- **İşaretler:** Dur, yol ver, giriş yok, park yeri, yaya geçidi, hız sınırı 50, sola dönülmez, U dönüşü yasak, okul
+  geçidi, kaygan yol, yol çalışması ve trafik ışığı.
+- **Çizim:** Yaygın (Viyana Sözleşmesi) biçim ve renkler, ızgaraya göre sadeleştirildi; yalnızca basit şekiller ve
+  küçük piksel yazıtipleri kullanıldı.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve traffic-signs`; Planets'tan sonra geliyor, 2 bölümle açılıyor,
+  kapağı Stop.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Stop** | `level-308-sign-stop.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %100 | Easy |
+| 2 | **Yield** | `level-309-sign-yield.level.json` | 40×40 | 1600 | 4 | all | 5 | 58 | %96 | Easy |
+| 3 | **No Entry** | `level-310-sign-no-entry.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %92 | Easy |
+| 4 | **Parking** | `level-311-sign-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %88 | Medium |
+| 5 | **Pedestrian Crossing** | `level-312-sign-pedestrian-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %83 | Medium |
+| 6 | **Speed Limit 50** | `level-313-sign-speed-limit-50.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %79 | Medium |
+| 7 | **No Left Turn** | `level-314-sign-no-left-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %75 | Medium |
+| 8 | **No U-Turn** | `level-315-sign-no-u-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %67 | Medium |
+| 9 | **School Crossing** | `level-316-sign-school-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 58 | %58 | Hard |
+| 10 | **Slippery Road** | `level-317-sign-slippery-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %50 | Hard |
+| 11 | **Road Works** | `level-318-sign-road-works.level.json` | 40×40 | 1600 | 5 | all | 5 | 59 | %42 | Expert |
+| 12 | **Traffic Lights** | `level-319-sign-traffic-lights.level.json` | 40×40 | 1600 | 7 | all | 5 | 67 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (270) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (271) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -418,7 +448,7 @@ için kartları yaklaşık 79 piksele indiriyor.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-307 bölümün hepsini kazanıyor (testler oyundaki 54'ünü sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+319 bölümün hepsini kazanıyor (testler oyundaki 54'ünü sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -441,7 +471,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun dört temayla çalışıyor: **Animals, Nature, Cars, Letters** (54 bölüm, 270 zorluk dosyası).
-**Numbers, Math, Geometry, Elements ve Planets** (253 bölüm, 1265 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets ve Traffic Signs** (265 bölüm, 1325 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

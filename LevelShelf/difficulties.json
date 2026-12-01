@@ -254,6 +254,18 @@
     { "level": "planet-saturn", "tiers": ["planet-saturn-very-easy", "planet-saturn-easy", "planet-saturn-medium", "planet-saturn-hard", "planet-saturn-extreme"] },
     { "level": "planet-uranus", "tiers": ["planet-uranus-very-easy", "planet-uranus-easy", "planet-uranus-medium", "planet-uranus-hard", "planet-uranus-extreme"] },
     { "level": "planet-neptune", "tiers": ["planet-neptune-very-easy", "planet-neptune-easy", "planet-neptune-medium", "planet-neptune-hard", "planet-neptune-extreme"] },
-    { "level": "planet-pluto", "tiers": ["planet-pluto-very-easy", "planet-pluto-easy", "planet-pluto-medium", "planet-pluto-hard", "planet-pluto-extreme"] }
+    { "level": "planet-pluto", "tiers": ["planet-pluto-very-easy", "planet-pluto-easy", "planet-pluto-medium", "planet-pluto-hard", "planet-pluto-extreme"] },
+    { "level": "sign-stop", "tiers": ["sign-stop-very-easy", "sign-stop-easy", "sign-stop-medium", "sign-stop-hard", "sign-stop-extreme"] },
+    { "level": "sign-yield", "tiers": ["sign-yield-very-easy", "sign-yield-easy", "sign-yield-medium", "sign-yield-hard", "sign-yield-extreme"] },
+    { "level": "sign-no-entry", "tiers": ["sign-no-entry-very-easy", "sign-no-entry-easy", "sign-no-entry-medium", "sign-no-entry-hard", "sign-no-entry-extreme"] },
+    { "level": "sign-parking", "tiers": ["sign-parking-very-easy", "sign-parking-easy", "sign-parking-medium", "sign-parking-hard", "sign-parking-extreme"] },
+    { "level": "sign-pedestrian-crossing", "tiers": ["sign-pedestrian-crossing-very-easy", "sign-pedestrian-crossing-easy", "sign-pedestrian-crossing-medium", "sign-pedestrian-crossing-hard", "sign-pedestrian-crossing-extreme"] },
+    { "level": "sign-speed-limit-50", "tiers": ["sign-speed-limit-50-very-easy", "sign-speed-limit-50-easy", "sign-speed-limit-50-medium", "sign-speed-limit-50-hard", "sign-speed-limit-50-extreme"] },
+    { "level": "sign-no-left-turn", "tiers": ["sign-no-left-turn-very-easy", "sign-no-left-turn-easy", "sign-no-left-turn-medium", "sign-no-left-turn-hard", "sign-no-left-turn-extreme"] },
+    { "level": "sign-no-u-turn", "tiers": ["sign-no-u-turn-very-easy", "sign-no-u-turn-easy", "sign-no-u-turn-medium", "sign-no-u-turn-hard", "sign-no-u-turn-extreme"] },
+    { "level": "sign-school-crossing", "tiers": ["sign-school-crossing-very-easy", "sign-school-crossing-easy", "sign-school-crossing-medium", "sign-school-crossing-hard", "sign-school-crossing-extreme"] },
+    { "level": "sign-slippery-road", "tiers": ["sign-slippery-road-very-easy", "sign-slippery-road-easy", "sign-slippery-road-medium", "sign-slippery-road-hard", "sign-slippery-road-extreme"] },
+    { "level": "sign-road-works", "tiers": ["sign-road-works-very-easy", "sign-road-works-easy", "sign-road-works-medium", "sign-road-works-hard", "sign-road-works-extreme"] },
+    { "level": "sign-traffic-lights", "tiers": ["sign-traffic-lights-very-easy", "sign-traffic-lights-easy", "sign-traffic-lights-medium", "sign-traffic-lights-hard", "sign-traffic-lights-extreme"] }
   ]
 }

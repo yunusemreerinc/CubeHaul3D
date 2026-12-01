@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Traffic Signs (stop to the traffic lights)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "sign-stop", "name": "Stop", "themeId": "traffic-signs", "image": "sign-stop.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "sign-yield", "name": "Yield", "themeId": "traffic-signs", "image": "sign-yield.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "sign-no-entry", "name": "No Entry", "themeId": "traffic-signs", "image": "sign-no-entry.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "sign-parking", "name": "Parking", "themeId": "traffic-signs", "image": "sign-parking.png", "gridSize": 40, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "sign-pedestrian-crossing", "name": "Pedestrian Crossing", "themeId": "traffic-signs", "image": "sign-pedestrian-crossing.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "sign-speed-limit-50", "name": "Speed Limit 50", "themeId": "traffic-signs", "image": "sign-speed-limit-50.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.79},
+    {"levelId": "sign-no-left-turn", "name": "No Left Turn", "themeId": "traffic-signs", "image": "sign-no-left-turn.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "sign-no-u-turn", "name": "No U-Turn", "themeId": "traffic-signs", "image": "sign-no-u-turn.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.67},
+    {"levelId": "sign-school-crossing", "name": "School Crossing", "themeId": "traffic-signs", "image": "sign-school-crossing.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "sign-slippery-road", "name": "Slippery Road", "themeId": "traffic-signs", "image": "sign-slippery-road.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "sign-road-works", "name": "Road Works", "themeId": "traffic-signs", "image": "sign-road-works.png", "gridSize": 40, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.5, "targetWinRate": 0.42},
+    {"levelId": "sign-traffic-lights", "name": "Traffic Lights", "themeId": "traffic-signs", "image": "sign-traffic-lights.png", "gridSize": 40, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

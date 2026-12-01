@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90));
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12), "and the twelve road signs");
         }
 
         [Test]
@@ -170,7 +170,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition planets = Themes().Find("planets");
             Assert.That(planets.Name, Is.EqualTo("Planets"));
             Assert.That(planets.LevelIds, Is.EqualTo(StarterPack.PlanetIds), "the Planets theme is the Sun out to Pluto");
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("planets"), "after Elements");
+            Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "elements").Skip(1).First(), Is.EqualTo("planets"), "after Elements");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Sun", "Mercury", "Venus", "Earth", "Moon", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
@@ -183,6 +183,32 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(44 * 44));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#0f1530"), "the night sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 7));
+            }
+        }
+
+        [Test]
+        public void TheTrafficSignsAreLevelsFromStopToTheTrafficLights()
+        {
+            LevelPack pack = StarterPack.ReadSigns();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SignIds));
+            ThemeDefinition signs = Themes().Find("traffic-signs");
+            Assert.That(signs.Name, Is.EqualTo("Traffic Signs"));
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the twelve signs, stop first");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("traffic-signs"), "after Planets");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Stop", "Yield", "No Entry", "Parking", "Pedestrian Crossing", "Speed Limit 50",
+                "No Left Turn", "No U-Turn", "School Crossing", "Slippery Road", "Road Works", "Traffic Lights" }));
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("traffic-signs", e.Name)));
+                // A sign on its post against the sky: 40 x 40, every cell filled, the sky the first colour.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#bfe3f5"), "the sky");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 7));
             }
         }
 
@@ -335,7 +361,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" ? 12 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for
