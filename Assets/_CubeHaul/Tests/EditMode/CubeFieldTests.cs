@@ -16,10 +16,9 @@ namespace CubeHaul.Tests.EditMode
     /// </summary>
     public class CubeFieldTests
     {
-        static LevelRepository repo;
-        static LevelRepository Repo => repo ?? (repo = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors());
+        static LevelRepository Repo => TestLevels.Content;
 
-        static IEnumerable<string> LevelIds() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors().LevelIds;
+        static IEnumerable<TestCaseData> LevelIds() => TestLevels.Cases(Repo.LevelIds);
 
         [Test]
         public void TheStrawberryHasACubeForEveryColoredCellInItsColor()

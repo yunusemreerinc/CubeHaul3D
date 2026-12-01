@@ -166,6 +166,41 @@ Henüz karar bekleyen: **Company Name** (`DefaultCompany`) ve uygulama paket kim
 EditMode testleri proje kökünü çalışma dizininden bulur (`ProjectPaths`). Editörde çalışma dizini proje köküdür,
 `dotnet`'te ise derleme klasöründen yukarı çıkılır.
 
+### 4.1 Testlerin süresi
+
+EditMode testleri Unity'nin ana iş parçacığında koşar; testler sürerken editörün yanıt vermemesi bundandır. Bölümler
+çoğaldıkça (307 bölüm, 1535 zorluk dosyası) bölüm başına testler çok uzadı. Bunun için dört şey var:
+
+- **Önbellek (`Tests/EditMode/TestLevels.cs`):** Bölümler, zorlukları, temalar ve `difficulties.json` bir test koşusunda
+  bir kez okunup bütün testlerce paylaşılıyor. Önceden pek çok test her vakasında bütün bölüm klasörünü yeniden
+  okuyup ayrıştırıyordu (bir resim testi 307 vakanın her birinde 1535 zorluk dosyasını). Her koşu dosyaları baştan
+  okur (`TestLevelsFreshEachRun`).
+- **`Content` kategorisi:** Bölüm başına vakaların çoğu `[Category("Content")]` taşıyor. Hızlı koşuda bunlar dışarıda
+  kalıyor; ama örnek bölümler (cube-hunt'ın 10'u ve her temanın ilk ve son bölümü) bütün bölüm başına kontrollerden yine
+  geçiyor. Tek parça testler (bütün bölümleri tek testte oynayan) bölüm başına vakalara bölündü; hiçbiri Unity'nin
+  test başına 3 dakika sınırına yaklaşmıyor.
+  - **Unity Test Runner:** Category menüsünde yalnızca **Uncategorized**'ı işaretleyip **Run All** hızlı koşu;
+    filtresiz **Run All** her şey.
+  - **`dotnet test`:** `--filter "TestCategory!=Content"` hızlı koşu (burada yaklaşık 4 dakika), filtresiz her şey.
+- **Ayrı bir Unity'de koşmak (`Tools/unity/run-tests.bat` / `run-tests.ps1`, Windows):** Testleri pencere açmadan,
+  projenin yanındaki bir kopyasında (`..\CubeHaul3D-testrun`) koşar; açık editör kilitlenmez. Kopya her koşudan önce
+  `Assets`, `Packages`, `ProjectSettings`, `LevelSources`, `LevelFormat` ve `docs`'tan aynalanır; `Library`'si korunur,
+  yalnızca ilk koşu her şeyi içe aktarır. Sonuçlar NUnit XML olarak yazılır, sonunda özet ve kırmızılar basılır.
+  Unity'nin yolu `ProjectSettings/ProjectVersion.txt`'teki sürümün Hub klasöründen bulunur (`-UnityPath` ile
+  değiştirilir). Diskteki dosyalar aynalandığı için önce kaydedin.
+
+  ```bat
+  Tools\unity\run-tests.bat -Quick
+  Tools\unity\run-tests.bat
+  Tools\unity\run-tests.bat -Platform PlayMode
+  Tools\unity\run-tests.bat -Filter DifficultyTests
+  ```
+- **GitHub Actions (`.github/workflows/tests.yml`):** Her PR'da ve `main`'e her push'ta Unity'siz testler:
+  - `quick` işi: `.meta` denetimi, `Content` dışı testler ve TypeScript testleri.
+  - `content` işleri: `Content` kategorisi üç parçada yan yana (zorluklar, paketler, kurallar).
+
+  Depo açık olduğu için dakikalar ücretsiz. Unity'nin kendi EditMode/PlayMode koşusu yine Unity'li bir makinede.
+
 ## 5. Unity Editor'de doğrulama adımları
 
 1. Depoyu **eşitlenmeyen** yerel bir klasöre klonlayın (örn. `C:\Dev\CubeHaul3D`). OneDrive/Dropbox/Google Drive
@@ -175,7 +210,7 @@ EditMode testleri proje kökünü çalışma dizininden bulur (`ProjectPaths`). 
    `Library/`'yi kurar; ilk açılış birkaç dakika sürer.
 3. **Console** penceresinde derleme hatası olmamalı. Paket sürümüyle ilgili bir uyarı çıkarsa
    **Window ▸ Package Manager**'da önerilen sürüme güncelleyin.
-4. **Window ▸ General ▸ Test Runner** › **EditMode** › **Run All**: 8298 testin hepsi yeşil olmalı (Görev 23, 0–9 rakam ve A–Z harf bölümleri ve zorluk seçimi itibarıyla; zorluklar ve bölüm resimleri için 1852 test ([DIFFICULTY.md](DIFFICULTY.md)), ses, ayarlar ve erişilebilirlik için 11 test ([FEEDBACK.md](FEEDBACK.md)), başlangıç paketi, rakamlar, harfler, Math, Geometry, Elements ve Planets için 1482 test ([LEVEL_PACK.md](LEVEL_PACK.md)), Board için 48, Game için 73, üretici/çözücü için 114, eşdeğerlik için 41, ekran yerleşimi için 53, küp alanı için 20, yollar için 168, kamyon hareketi için 12, oyun döngüsü için 56, JSON sayı okuma için 35, tepsi ve slot arayüzü için 28, oyun akışı için 6, 3D görünüm için 22, ilerleme ve yayın kilidi için 25, temalar için 10, bölüm editörü için 8 test dahil; [LEVEL_EDITOR.md](LEVEL_EDITOR.md), 64 bölümün kural ve görsel testleri de buna dahil; [THEMES.md](THEMES.md), [PROGRESS.md](PROGRESS.md), [VISUALS.md](VISUALS.md), [GAME_FLOW.md](GAME_FLOW.md), [TRAY_UI.md](TRAY_UI.md), [SESSION.md](SESSION.md)). Eşdeğerlik raporu `Logs/cubehaul-parity-report.txt`'ye yazılır ([PARITY.md](PARITY.md))
+4. **Window ▸ General ▸ Test Runner** › **EditMode** › **Run All**: 9217 testin hepsi yeşil olmalı (Görev 23, 0–9 rakam ve A–Z harf bölümleri ve zorluk seçimi itibarıyla; zorluklar ve bölüm resimleri için 1852 test ([DIFFICULTY.md](DIFFICULTY.md)), ses, ayarlar ve erişilebilirlik için 11 test ([FEEDBACK.md](FEEDBACK.md)), başlangıç paketi, rakamlar, harfler, Math, Geometry, Elements ve Planets için 1788 test ([LEVEL_PACK.md](LEVEL_PACK.md)), Board için 48, Game için 73, üretici/çözücü için 114, eşdeğerlik için 41, ekran yerleşimi için 53, küp alanı için 20, yollar için 168, kamyon hareketi için 12, oyun döngüsü için 56, JSON sayı okuma için 35, tepsi ve slot arayüzü için 28, oyun akışı için 6, 3D görünüm için 22, ilerleme ve yayın kilidi için 25, temalar için 10, bölüm editörü için 8 test dahil; [LEVEL_EDITOR.md](LEVEL_EDITOR.md), 64 bölümün kural ve görsel testleri de buna dahil; [THEMES.md](THEMES.md), [PROGRESS.md](PROGRESS.md), [VISUALS.md](VISUALS.md), [GAME_FLOW.md](GAME_FLOW.md), [TRAY_UI.md](TRAY_UI.md), [SESSION.md](SESSION.md)). Eşdeğerlik raporu `Logs/cubehaul-parity-report.txt`'ye yazılır ([PARITY.md](PARITY.md))
    (Görev 05'in 9 testi ve Görev 06'nın veri modeli testleri: `NoDataLossTests`, `RealLevelTests`, `DeepCopyTests`,
    `LevelRepositoryTests`, `ErrorReportTests`, `JsonWriterTests`).
 5. Aynı pencerede **PlayMode** › **Run All**: 91 test yeşil olmalı (zorluk seçimi: `DifficultySceneTests` zorluk sayfasını ve Next ile sonraki zorluğu sınar; A–Z harfleri: `ThemeMenuSceneTests.AThemesLevelsScrollWhenTheyDoNotFit` bölüm sayfasının kaydırılmasını sınar; Görev 23: `SettingsSceneTests` ayarlar panelini, kalıcılığı, sesleri, sembolleri ve efekt ayarlarını sahnede sınar; Görev 22: `StarterPackSceneTests` her temadan bir yeni bölümü sahnede baştan sona oynar; Görev 21: `EditorTestLevelTests` bölüm editörünün Play Mode denemesini sınar; Görev 20: `ThemeMenuSceneTests` tema ve bölüm seçimini kayıtla birlikte sınar; Görev 19: `ProgressSceneTests` ilerlemenin kapanıp açılınca korunduğunu sınar; Görev 18: `TrayLookTests` tepsi ve slotların cube-hunt görünümünü sınar; `VisualSceneTests` 3D sahneyi ve Low/High kalite seviyelerini sınar; Görev 17: `GameFlowSceneTests` ilk 3 bölümü art arda oynar; Görev 16: `TrayInputTests` sanal fare ve dokunmatik ekranla aynı hamleleri, `GameSceneLayoutTests` 7 ekranda tepsiyi ve slotları sınar; Görev 15: `GameLoopTests` ilk bölümü sahnede baştan sona oynar; Görev 14: `TruckTests`; Görev 13: `RoadDebugGizmosTests`; Görev 12: `GridPresenterTests` çileği 3D küplerle çizer, [GRID_VIEW §5](GRID_VIEW.md#5-doğrulama); Görev 11: `GameSceneLayoutTests` sahneyi 7 ekran boyunda ölçer, [SCENE_LAYOUT §5](SCENE_LAYOUT.md#5-doğrulama)).
@@ -217,7 +252,7 @@ dotnet build Tools/dotnet/CubeHaul.UnityNUnitCheck
   `netstandard2.1` + C# 9 ile, **UnityEngine olmadan** derler; proje başvuruları asmdef başvurularıyla aynıdır
   (test edilir).
 - `Tools/dotnet/CubeHaul.Tests`: Unity EditMode testlerini (`Assets/_CubeHaul/Tests/EditMode`) aynen derleyip koşturur;
-  bölüm formatı, golden fixture ve proje yapısı testleri de buradadır. **8504 / 8504 geçti**, EditMode'un 8298 testi (yaklaşık 1 saat; Elements'in 118 ve Numbers'ın 100 bölümüyle bölüm başına testler arttı) dahil (Görev 18). Bellek ayırmama testleri (`BoardAllocationTests`,
+  bölüm formatı, golden fixture ve proje yapısı testleri de buradadır. **9423 / 9423 geçti**, EditMode'un 9217 testi (yaklaşık 46 dakika; `--filter "TestCategory!=Content"` ile yaklaşık 4 dakika, §4.1) dahil (Görev 18). Bellek ayırmama testleri (`BoardAllocationTests`,
   `GameAllocationTests`) yalnızca burada koşar: `GC.GetAllocatedBytesForCurrentThread` Unity profilinde yok.
   `GeneratorTimingTests` bölüm başına üretim süresini yazar ([LEVEL_GENERATION §5](LEVEL_GENERATION.md#5-önceden-üretim-ve-çalışma-zamanı)).
 - `Tools/dotnet/CubeHaul.UnityNUnitCheck`: yalnızca derleme, test koşmaz. EditMode testlerini Unity'nin derlediği gibi

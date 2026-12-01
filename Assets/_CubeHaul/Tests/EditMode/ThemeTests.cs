@@ -16,7 +16,7 @@ namespace CubeHaul.Tests.EditMode
     public class ThemeTests
     {
         static string ThemesPath => ProjectPaths.Of("Assets/_CubeHaul/Levels/themes.json");
-        static LevelRepository Repo() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors();
+        static LevelRepository Repo() => TestLevels.Content;
         static ThemeSet Shipped() => ThemeSet.Read(File.ReadAllText(ThemesPath));
 
         static LevelCatalog Catalog(PlayerProgress progress = null) => LevelCatalog.For(Repo(), progress ?? new PlayerProgress(), Shipped());

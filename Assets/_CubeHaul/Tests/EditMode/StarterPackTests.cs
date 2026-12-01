@@ -24,8 +24,8 @@ namespace CubeHaul.Tests.EditMode
     {
         const double Dt = 1 / 60.0;
 
-        static LevelRepository Repo() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors();
-        static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/themes.json")));
+        static LevelRepository Repo() => TestLevels.Content;
+        static ThemeSet Themes() => TestLevels.Themes;
 
         static string FileText(string levelId)
         {
@@ -206,7 +206,7 @@ namespace CubeHaul.Tests.EditMode
             }
         }
 
-        static IEnumerable<string> Ids => StarterPack.AllIds;
+        static IEnumerable<TestCaseData> Ids => TestLevels.Cases(StarterPack.AllIds);
 
         /// <summary>
         /// The level file is exactly what the Level Editor makes of the picture with the pack's settings: Import PNG
@@ -280,7 +280,7 @@ namespace CubeHaul.Tests.EditMode
         }
 
         static IEnumerable<TestCaseData> PackAtBothSpeeds() =>
-            StarterPack.AllIds.SelectMany(id => new[] { new TestCaseData(id, 1), new TestCaseData(id, 3) });
+            StarterPack.AllIds.SelectMany(id => new[] { TestLevels.Tag(new TestCaseData(id, 1), id), TestLevels.Tag(new TestCaseData(id, 3), id) });
 
         /// <summary>
         /// A sample play-through in the game's own session (trucks driving out on the roads, cubes loaded, trucks coming
@@ -306,19 +306,18 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(taps, Is.EqualTo(level.Tray.Columns.Sum(c => c.Length)), "every crate tapped once");
         }
 
-        /// <summary>The careful player wins every shipped level, the earlier ones too (Rocket included).</summary>
-        [Test]
-        public void TheCarefulPlayerWinsEveryShippedLevel()
+        static IEnumerable<TestCaseData> ShippedLevels => TestLevels.Cases(TestLevels.Content.LevelIds);
+
+        /// <summary>
+        /// The careful player wins every shipped level, the earlier ones too (Rocket included): a level a test (all of
+        /// them in one test took longer than Unity's three minutes a test).
+        /// </summary>
+        [TestCaseSource(nameof(ShippedLevels))]
+        public void TheCarefulPlayerWinsTheShippedLevel(string id)
         {
-            LevelRepository repo = Repo();
-            var lost = new List<string>();
-            foreach (string id in repo.LevelIds)
-            {
-                GameSession s = GameSession.For(repo.Get(id));
-                s.SetSpeed(3);
-                if (CarefulPlayer.Play(s, Dt) != GameStatus.Won || s.TrucksOut != 0 || s.SlotBoostUsed) lost.Add(id);
-            }
-            Assert.That(lost, Is.Empty);
+            GameSession s = GameSession.For(Repo().Get(id));
+            s.SetSpeed(3);
+            Assert.That((CarefulPlayer.Play(s, Dt), s.TrucksOut, s.SlotBoostUsed), Is.EqualTo((GameStatus.Won, 0, false)), id);
         }
 
         [Test]

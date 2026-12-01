@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Security.Cryptography;
@@ -18,8 +19,10 @@ namespace CubeHaul.Tests.EditMode
     {
         const string LevelsDir = "Assets/_CubeHaul/Levels/Content";
 
-        static string[] Files() =>
+        static string[] FileNames() =>
             Directory.GetFiles(ProjectPaths.Of(LevelsDir), "*.level.json").Select(Path.GetFileName).OrderBy(f => f, LevelFileOrder.Instance).ToArray();
+
+        static IEnumerable<TestCaseData> Files() => TestLevels.Cases(FileNames());
 
         static string Text(string file) => File.ReadAllText(ProjectPaths.Of(LevelsDir + "/" + file), Encoding.UTF8);
 
@@ -49,7 +52,7 @@ namespace CubeHaul.Tests.EditMode
         {
             JsonValue build = JsonParser.Parse(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Tests/Fixtures/Golden/build.json"), Encoding.UTF8));
             // The ten from cube-hunt (build.json has no entries for CubeHaul's own levels).
-            string[] files = Files().Where(CubeHuntLevels.IsPortedFile).ToArray();
+            string[] files = FileNames().Where(CubeHuntLevels.IsPortedFile).ToArray();
             Assert.That(build.Get("levels").Items.Count, Is.EqualTo(files.Length));
             for (int i = 0; i < files.Length; i++)
             {

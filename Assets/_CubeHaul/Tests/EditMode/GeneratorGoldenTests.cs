@@ -259,15 +259,20 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(stripped.Tray, Is.Null, "the input level is not changed");
         }
 
-        [Test]
-        public void TheBakeMenuLeavesUpToDateFilesAloneAndFixesStaleOnes()
-        {
-            foreach (string path in Directory.GetFiles(ProjectPaths.Of(Content), "*.level.json"))
-            {
-                BakeFileResult fresh = LevelBaker.BakeFile(File.ReadAllText(path, Encoding.UTF8));
-                Assert.That((fresh.ReadFailed, fresh.HasGeneration, fresh.Changed), Is.EqualTo((false, true, false)), path);
-            }
+        static IEnumerable<TestCaseData> ShippedFiles() =>
+            TestLevels.Cases(Directory.GetFiles(ProjectPaths.Of(Content), "*.level.json").Select(Path.GetFileName).OrderBy(f => f, LevelFileOrder.Instance));
 
+        /// <summary>The bake menu leaves an up-to-date shipped file alone (a file a test).</summary>
+        [TestCaseSource(nameof(ShippedFiles))]
+        public void TheBakeMenuLeavesAnUpToDateFileAlone(string file)
+        {
+            BakeFileResult fresh = LevelBaker.BakeFile(File.ReadAllText(Path.Combine(ProjectPaths.Of(Content), file), Encoding.UTF8));
+            Assert.That((fresh.ReadFailed, fresh.HasGeneration, fresh.Changed), Is.EqualTo((false, true, false)), file);
+        }
+
+        [Test]
+        public void TheBakeMenuFixesAStaleFile()
+        {
             string text = File.ReadAllText(Directory.GetFiles(ProjectPaths.Of(Content), "*-cat.level.json").Single(), Encoding.UTF8);
             LevelDefinition stale = LevelDefinitionReader.Read(text).Level;
             BlockDefinition[] col = stale.Tray.Columns[0];

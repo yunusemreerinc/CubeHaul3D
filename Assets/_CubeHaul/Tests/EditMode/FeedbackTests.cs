@@ -25,7 +25,7 @@ namespace CubeHaul.Tests.EditMode
     {
         const double Dt = 1.0 / 60;
 
-        static LevelRepository Repo() => LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors();
+        static LevelRepository Repo() => TestLevels.Content;
 
         // ---- Settings ----
 
