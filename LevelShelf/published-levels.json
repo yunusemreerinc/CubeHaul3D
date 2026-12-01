@@ -373,6 +373,18 @@
     { "levelId": "music-saxophone", "themeId": "instruments", "sha256": "f001cc64e9bad3a90165020b596e1a7534b41517db4cd0c9f104d3676b9f23f6" },
     { "levelId": "music-harp", "themeId": "instruments", "sha256": "32f1bec221ad143569b5aabb617aaea48c0f6afa78d67c42de94f78b3ffd0127" },
     { "levelId": "music-accordion", "themeId": "instruments", "sha256": "c56ccf09736824ca0c15f4ba0e1e97e1cfda4135c1cad8ddb585046669e89a98" },
-    { "levelId": "music-piano", "themeId": "instruments", "sha256": "82f26a360f8e8ec54a96c94f99acf3430f277b6ea0d99023f0c1fcf644e7a119" }
+    { "levelId": "music-piano", "themeId": "instruments", "sha256": "82f26a360f8e8ec54a96c94f99acf3430f277b6ea0d99023f0c1fcf644e7a119" },
+    { "levelId": "sport-dumbbell", "themeId": "sports", "sha256": "51502c1eac6a22a55a804221b1d4f7bf3512de3c55f73ba17677f8df87ba9807" },
+    { "levelId": "sport-soccer-ball", "themeId": "sports", "sha256": "d2b8df90936901e0b1822d3156b66eabf0cd038aebc793b5236fd210ad21cbe5" },
+    { "levelId": "sport-basketball", "themeId": "sports", "sha256": "85412d10428a1bb7c355225fd593a7256ec7b2b88f1830e55fccdb56480883ad" },
+    { "levelId": "sport-shuttlecock", "themeId": "sports", "sha256": "97090953318e9ff98638fd2d86cb0a271f530ca8a4adeed2aefdd603cbbaf7fb" },
+    { "levelId": "sport-baseball", "themeId": "sports", "sha256": "e345751a66e183afb0b093a76de8d5f9bcbb96fa4d722629e7f7f648bc65cedc" },
+    { "levelId": "sport-tennis", "themeId": "sports", "sha256": "870e6bffcc402bc10d4bb5c133d6347e343eb4391683810cb75f51851ce4b2b2" },
+    { "levelId": "sport-ping-pong", "themeId": "sports", "sha256": "03c5b6b889a7d285e4f737af9fca9be75d6a21722d49a02a761fc84253f02504" },
+    { "levelId": "sport-golf", "themeId": "sports", "sha256": "a42179e4c302f1543b115d5f6962a6b8ed222ef35643e6052e97fc9ad8084732" },
+    { "levelId": "sport-bowling", "themeId": "sports", "sha256": "2af5ca801c747186c6e7adf43612b3f239d51afe5b20982a02c0ee4f323613b2" },
+    { "levelId": "sport-boxing-glove", "themeId": "sports", "sha256": "2687e0cc08d616814051fe2a6dd6ec09a3863cd168629f5a07f2a0ff700a11c3" },
+    { "levelId": "sport-hockey", "themeId": "sports", "sha256": "a5c18e7b0180f2bce2ae537e972c7aa1562e715d2ca04401598e16d0b775171b" },
+    { "levelId": "sport-roller-skate", "themeId": "sports", "sha256": "25f02406aec6aa4fdce31a6110cc866e9069b7e18f657f9e853e9c772ce1f3ba" }
   ]
 }

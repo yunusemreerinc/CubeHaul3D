@@ -374,6 +374,18 @@
     { "level": "music-saxophone", "tiers": ["music-saxophone-very-easy", "music-saxophone-easy", "music-saxophone-medium", "music-saxophone-hard", "music-saxophone-extreme"] },
     { "level": "music-harp", "tiers": ["music-harp-very-easy", "music-harp-easy", "music-harp-medium", "music-harp-hard", "music-harp-extreme"] },
     { "level": "music-accordion", "tiers": ["music-accordion-very-easy", "music-accordion-easy", "music-accordion-medium", "music-accordion-hard", "music-accordion-extreme"] },
-    { "level": "music-piano", "tiers": ["music-piano-very-easy", "music-piano-easy", "music-piano-medium", "music-piano-hard", "music-piano-extreme"] }
+    { "level": "music-piano", "tiers": ["music-piano-very-easy", "music-piano-easy", "music-piano-medium", "music-piano-hard", "music-piano-extreme"] },
+    { "level": "sport-dumbbell", "tiers": ["sport-dumbbell-very-easy", "sport-dumbbell-easy", "sport-dumbbell-medium", "sport-dumbbell-hard", "sport-dumbbell-extreme"] },
+    { "level": "sport-soccer-ball", "tiers": ["sport-soccer-ball-very-easy", "sport-soccer-ball-easy", "sport-soccer-ball-medium", "sport-soccer-ball-hard", "sport-soccer-ball-extreme"] },
+    { "level": "sport-basketball", "tiers": ["sport-basketball-very-easy", "sport-basketball-easy", "sport-basketball-medium", "sport-basketball-hard", "sport-basketball-extreme"] },
+    { "level": "sport-shuttlecock", "tiers": ["sport-shuttlecock-very-easy", "sport-shuttlecock-easy", "sport-shuttlecock-medium", "sport-shuttlecock-hard", "sport-shuttlecock-extreme"] },
+    { "level": "sport-baseball", "tiers": ["sport-baseball-very-easy", "sport-baseball-easy", "sport-baseball-medium", "sport-baseball-hard", "sport-baseball-extreme"] },
+    { "level": "sport-tennis", "tiers": ["sport-tennis-very-easy", "sport-tennis-easy", "sport-tennis-medium", "sport-tennis-hard", "sport-tennis-extreme"] },
+    { "level": "sport-ping-pong", "tiers": ["sport-ping-pong-very-easy", "sport-ping-pong-easy", "sport-ping-pong-medium", "sport-ping-pong-hard", "sport-ping-pong-extreme"] },
+    { "level": "sport-golf", "tiers": ["sport-golf-very-easy", "sport-golf-easy", "sport-golf-medium", "sport-golf-hard", "sport-golf-extreme"] },
+    { "level": "sport-bowling", "tiers": ["sport-bowling-very-easy", "sport-bowling-easy", "sport-bowling-medium", "sport-bowling-hard", "sport-bowling-extreme"] },
+    { "level": "sport-boxing-glove", "tiers": ["sport-boxing-glove-very-easy", "sport-boxing-glove-easy", "sport-boxing-glove-medium", "sport-boxing-glove-hard", "sport-boxing-glove-extreme"] },
+    { "level": "sport-hockey", "tiers": ["sport-hockey-very-easy", "sport-hockey-easy", "sport-hockey-medium", "sport-hockey-hard", "sport-hockey-extreme"] },
+    { "level": "sport-roller-skate", "tiers": ["sport-roller-skate-very-easy", "sport-roller-skate-easy", "sport-roller-skate-medium", "sport-roller-skate-hard", "sport-roller-skate-extreme"] }
   ]
 }
