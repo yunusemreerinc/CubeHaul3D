@@ -265,6 +265,18 @@
     { "levelId": "sign-school-crossing", "themeId": "traffic-signs", "sha256": "04b78be1535a4cf98b950cfc9b56a9d7789907f9675d7cba2d60daf64f6fcfd5" },
     { "levelId": "sign-slippery-road", "themeId": "traffic-signs", "sha256": "b373a8bafd90682289eae9890d6e501e430081bbca0aad4582028aa072a2cadc" },
     { "levelId": "sign-road-works", "themeId": "traffic-signs", "sha256": "6bc5d918e6ab81e5f83294069b7612d10f89906024d1b7cf5301238ade65740e" },
-    { "levelId": "sign-traffic-lights", "themeId": "traffic-signs", "sha256": "36a7586a6dcea36d6af3ccb0f7da0e422fc2b0dac94d4b84f89579eca8d0fb8d" }
+    { "levelId": "sign-traffic-lights", "themeId": "traffic-signs", "sha256": "36a7586a6dcea36d6af3ccb0f7da0e422fc2b0dac94d4b84f89579eca8d0fb8d" },
+    { "levelId": "construction-dump-truck", "themeId": "construction", "sha256": "100ffe917cdbec36eb48d59a31df0560abd6a6a76d6a722f141a209ca266db49" },
+    { "levelId": "construction-bulldozer", "themeId": "construction", "sha256": "01628e984c9bbcc8c3f45480534c18b8c26ae9b0f5355ef31b48a082cc621f3a" },
+    { "levelId": "construction-road-roller", "themeId": "construction", "sha256": "c415a7cb646798ed72077179b65f1d67eb1da35dab4d09c8a10e36cab188deac" },
+    { "levelId": "construction-forklift", "themeId": "construction", "sha256": "124c21086a48c1a53dd477f912efa0e927e54751f6fd5ccf76e8bc2037dbbc19" },
+    { "levelId": "construction-cement-mixer", "themeId": "construction", "sha256": "217d8a1558a29e45bdd09fe0f19e9f05148d8d03205dbe1fdf80fa1644a17e78" },
+    { "levelId": "construction-wheel-loader", "themeId": "construction", "sha256": "b0adbe6857770b62bccc8e9142a767ca0afdcfcc92f4df9605af4adeba2d3d8c" },
+    { "levelId": "construction-excavator", "themeId": "construction", "sha256": "46a43c1facffcf11984ef2ba041e002fcf2eb8022835ac27e115878e3e4a0845" },
+    { "levelId": "construction-backhoe-loader", "themeId": "construction", "sha256": "48edea520b0c63c6700069e8a6dade4661a743e967a4179a2eeb1efb97487dce" },
+    { "levelId": "construction-skid-steer", "themeId": "construction", "sha256": "d196f2909b5e8cf8af2c3e1d075cc8447706a98536b5091300084ba8f7abd407" },
+    { "levelId": "construction-asphalt-paver", "themeId": "construction", "sha256": "8a9cee4956fe2542323aa9c05d6b7d42943c4f2e6871f0c5e8d134421f7f0eb4" },
+    { "levelId": "construction-mobile-crane", "themeId": "construction", "sha256": "aaf8313f610930c44d86af73dbd738273df5d7188f2a7462a84d4a0f19124982" },
+    { "levelId": "construction-tower-crane", "themeId": "construction", "sha256": "f0bb240ac16ef9cf0ba055409c498a0d13c57bdf2a50f0bfaa4cf9c69ccff3ce" }
   ]
 }

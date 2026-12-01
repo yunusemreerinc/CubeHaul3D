@@ -43,6 +43,13 @@
       "unlockAfter": 2,
       "levels": ["sign-stop", "sign-yield", "sign-no-entry", "sign-parking", "sign-pedestrian-crossing", "sign-speed-limit-50", "sign-no-left-turn", "sign-no-u-turn", "sign-school-crossing", "sign-slippery-road", "sign-road-works", "sign-traffic-lights"],
       "visual": { "cover": "sign-stop", "cardColor": "#f4a300", "cardShade": "#b06f00", "boardColor": "#fdf3dc", "tableTint": "#fbf1dd", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "construction",
+      "name": "Construction",
+      "unlockAfter": 2,
+      "levels": ["construction-dump-truck", "construction-bulldozer", "construction-road-roller", "construction-forklift", "construction-cement-mixer", "construction-wheel-loader", "construction-excavator", "construction-backhoe-loader", "construction-skid-steer", "construction-asphalt-paver", "construction-mobile-crane", "construction-tower-crane"],
+      "visual": { "cover": "construction-excavator", "cardColor": "#e0a100", "cardShade": "#8a6200", "boardColor": "#f6eedc", "tableTint": "#f4ecdd", "truckVariant": "standard" }
     }
   ]
 }
