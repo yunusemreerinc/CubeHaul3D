@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11 + 12 + 12 + 12 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights, the eleven dishes, the twelve boats, the twelve aircraft, the twelve land vehicles and the twelve instruments");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11 + 12 + 12 + 12 + 12 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights, the eleven dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments and the twelve pieces of sports equipment");
         }
 
         [Test]
@@ -498,7 +498,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition instruments = Themes().Find("instruments");
             Assert.That(instruments.Name, Is.EqualTo("Instruments"));
             Assert.That(instruments.LevelIds, Is.EqualTo(StarterPack.InstrumentIds), "the theme is the twelve, the triangle first");
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("instruments"), "on the shelf, after Land Vehicles");
+            Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "land-vehicles").Skip(1).First(), Is.EqualTo("instruments"), "on the shelf, after Land Vehicles");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Triangle", "Maracas", "Tambourine", "Drum", "Trumpet", "Xylophone",
                 "Guitar", "Violin", "Saxophone", "Harp", "Accordion", "Piano" }));
             LevelRepository repo = Repo();
@@ -513,6 +513,33 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#efe6ff"), "the wall");
                 Assert.That(level.Picture.Palette, Does.Contain("#c8935a"), "the stage");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 13));
+            }
+        }
+
+        [Test]
+        public void TheSportsAreLevelsFromTheDumbbellToTheRollerSkate()
+        {
+            LevelPack pack = StarterPack.ReadSports();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SportIds));
+            ThemeDefinition sports = Themes().Find("sports");
+            Assert.That(sports.Name, Is.EqualTo("Sports"));
+            Assert.That(sports.LevelIds, Is.EqualTo(StarterPack.SportIds), "the theme is the twelve, the dumbbell first");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("sports"), "on the shelf, after Instruments");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dumbbell", "Soccer Ball", "Basketball", "Shuttlecock", "Baseball",
+                "Tennis", "Ping-Pong", "Golf", "Bowling", "Boxing Glove", "Hockey", "Roller Skate" }));
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sports", e.Name)));
+                // In the gym: 48 x 36, a pale wall over a wooden court, every cell filled, the wall the first colour.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#e6eef6"), "the wall");
+                Assert.That(level.Picture.Palette, Does.Contain("#d7a46b"), "the court");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
             }
         }
 
@@ -665,7 +692,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" ? 12 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" || theme.ThemeId == "sports" ? 12 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for

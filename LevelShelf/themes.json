@@ -106,6 +106,13 @@
       "unlockAfter": 2,
       "levels": ["music-triangle", "music-maracas", "music-tambourine", "music-drum", "music-trumpet", "music-xylophone", "music-guitar", "music-violin", "music-saxophone", "music-harp", "music-accordion", "music-piano"],
       "visual": { "cover": "music-guitar", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f3eefc", "tableTint": "#f1ecf8", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "sports",
+      "name": "Sports",
+      "unlockAfter": 2,
+      "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-golf", "sport-bowling", "sport-boxing-glove", "sport-hockey", "sport-roller-skate"],
+      "visual": { "cover": "sport-soccer-ball", "cardColor": "#2a9d8f", "cardShade": "#1b6b61", "boardColor": "#eaf2f8", "tableTint": "#e8eff4", "truckVariant": "standard" }
     }
   ]
 }

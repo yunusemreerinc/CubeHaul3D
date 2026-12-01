@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Sports (the dumbbell to the roller skate)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "sport-dumbbell", "name": "Dumbbell", "themeId": "sports", "image": "sport-dumbbell.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "sport-soccer-ball", "name": "Soccer Ball", "themeId": "sports", "image": "sport-soccer-ball.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "sport-basketball", "name": "Basketball", "themeId": "sports", "image": "sport-basketball.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 2.0, "targetWinRate": 0.92},
+    {"levelId": "sport-shuttlecock", "name": "Shuttlecock", "themeId": "sports", "image": "sport-shuttlecock.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "sport-baseball", "name": "Baseball", "themeId": "sports", "image": "sport-baseball.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 2.0, "targetWinRate": 0.83},
+    {"levelId": "sport-tennis", "name": "Tennis", "themeId": "sports", "image": "sport-tennis.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.79},
+    {"levelId": "sport-ping-pong", "name": "Ping-Pong", "themeId": "sports", "image": "sport-ping-pong.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "sport-golf", "name": "Golf", "themeId": "sports", "image": "sport-golf.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "sport-bowling", "name": "Bowling", "themeId": "sports", "image": "sport-bowling.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "sport-boxing-glove", "name": "Boxing Glove", "themeId": "sports", "image": "sport-boxing-glove.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "sport-hockey", "name": "Hockey", "themeId": "sports", "image": "sport-hockey.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "sport-roller-skate", "name": "Roller Skate", "themeId": "sports", "image": "sport-roller-skate.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 2.0, "targetWinRate": 0.38}
+  ]
+}
