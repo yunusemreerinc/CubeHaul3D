@@ -64,6 +64,13 @@
       "unlockAfter": 2,
       "levels": ["space-shooting-star", "space-comet", "space-rocket", "space-ufo", "space-satellite", "space-alien", "space-telescope", "space-astronaut", "space-rover", "space-shuttle", "space-station", "space-galaxy"],
       "visual": { "cover": "space-rocket", "cardColor": "#2b2f7a", "cardShade": "#161a4a", "boardColor": "#e7e8f6", "tableTint": "#e8e9f4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "vegetables",
+      "name": "Vegetables",
+      "unlockAfter": 2,
+      "levels": ["vegetable-tomato", "vegetable-carrot", "vegetable-potato", "vegetable-onion", "vegetable-radish", "vegetable-pepper", "vegetable-cucumber", "vegetable-eggplant", "vegetable-corn", "vegetable-peas", "vegetable-broccoli", "vegetable-pumpkin"],
+      "visual": { "cover": "vegetable-carrot", "cardColor": "#43a047", "cardShade": "#2e6b31", "boardColor": "#eef6e0", "tableTint": "#edf3e2", "truckVariant": "standard" }
     }
   ]
 }

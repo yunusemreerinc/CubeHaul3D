@@ -301,6 +301,18 @@
     { "levelId": "space-rover", "themeId": "space", "sha256": "d4a5c5e5fda604e8b53d5024bf0de53c56f7f8424b65c9b2ba9caa79f6537677" },
     { "levelId": "space-shuttle", "themeId": "space", "sha256": "02ce37f1ebc372e7798925a34d75258fca50e781000872756f1bd7023f7c34ea" },
     { "levelId": "space-station", "themeId": "space", "sha256": "80a316cbb2e9dbc9c7d7a4478e51cb990d5c372c026e534b6f26a41b8ee32968" },
-    { "levelId": "space-galaxy", "themeId": "space", "sha256": "c57291d9e35c6b0acbef289141c6838634cd3d0ae61218fd762f75b94603d8f5" }
+    { "levelId": "space-galaxy", "themeId": "space", "sha256": "c57291d9e35c6b0acbef289141c6838634cd3d0ae61218fd762f75b94603d8f5" },
+    { "levelId": "vegetable-tomato", "themeId": "vegetables", "sha256": "884fdf7139c0ba7d7082882f72fa803fe84fee803a3a8d51503ba2704ac4ea32" },
+    { "levelId": "vegetable-carrot", "themeId": "vegetables", "sha256": "ae7d08583c2c4398a906d2391ecee95c01e75a542eb16c53b520cfeb31e2e0e6" },
+    { "levelId": "vegetable-potato", "themeId": "vegetables", "sha256": "a145e1cd92ad973f3f488e757fc66a3733bf2fa322a945ac4796938b9582778b" },
+    { "levelId": "vegetable-onion", "themeId": "vegetables", "sha256": "2d4648d6107f06996dfe483dbc93041a9a487a109f0c5dd24684d3d0d864a1fd" },
+    { "levelId": "vegetable-radish", "themeId": "vegetables", "sha256": "d35eabc7b6a7df31ef4665754dd9a8cf2f7f30948e4978dcd43fa80526f04c0a" },
+    { "levelId": "vegetable-pepper", "themeId": "vegetables", "sha256": "1f24da3f0c0136e7c0fd7ab3ee9e496fed798dcb58f035864c557239f631cc7c" },
+    { "levelId": "vegetable-cucumber", "themeId": "vegetables", "sha256": "ee0e7a7f373d7a802d1ca7285bbdd9b55f85971c73e5a95316fff5153469ac3a" },
+    { "levelId": "vegetable-eggplant", "themeId": "vegetables", "sha256": "da011eb6fa4991721020224c6fb089766de2d0b6b7300474c33baed89756f1b2" },
+    { "levelId": "vegetable-corn", "themeId": "vegetables", "sha256": "4fcaaf56b535410dfb9ece57d0e1d66a8e4744dddf6fc57a14b6d46b678a99d2" },
+    { "levelId": "vegetable-peas", "themeId": "vegetables", "sha256": "0ad75bc088d4925d4e985190019a7ba0fc4237159923d9b357c83079cdc1aa85" },
+    { "levelId": "vegetable-broccoli", "themeId": "vegetables", "sha256": "0670e48ef2170fe23fb164d2df73691a3fefddb923246cbb249e39daaa6a9fd0" },
+    { "levelId": "vegetable-pumpkin", "themeId": "vegetables", "sha256": "938e3b54181378c4118636937d38b35ae504d86b0039ae6478c12472577c1035" }
   ]
 }

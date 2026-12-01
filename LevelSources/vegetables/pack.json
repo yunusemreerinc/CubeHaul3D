@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Vegetables (the tomato to the pumpkin)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "vegetable-tomato", "name": "Tomato", "themeId": "vegetables", "image": "vegetable-tomato.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "vegetable-carrot", "name": "Carrot", "themeId": "vegetables", "image": "vegetable-carrot.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 2.0, "targetWinRate": 0.96},
+    {"levelId": "vegetable-potato", "name": "Potato", "themeId": "vegetables", "image": "vegetable-potato.png", "gridSize": 36, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "vegetable-onion", "name": "Onion", "themeId": "vegetables", "image": "vegetable-onion.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "vegetable-radish", "name": "Radish", "themeId": "vegetables", "image": "vegetable-radish.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 2.0, "targetWinRate": 0.83},
+    {"levelId": "vegetable-pepper", "name": "Pepper", "themeId": "vegetables", "image": "vegetable-pepper.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.5, "targetWinRate": 0.79},
+    {"levelId": "vegetable-cucumber", "name": "Cucumber", "themeId": "vegetables", "image": "vegetable-cucumber.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "vegetable-eggplant", "name": "Eggplant", "themeId": "vegetables", "image": "vegetable-eggplant.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "vegetable-corn", "name": "Corn", "themeId": "vegetables", "image": "vegetable-corn.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "vegetable-peas", "name": "Peas", "themeId": "vegetables", "image": "vegetable-peas.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "vegetable-broccoli", "name": "Broccoli", "themeId": "vegetables", "image": "vegetable-broccoli.png", "gridSize": 36, "maxColors": 5, "edges": "sides", "slotCount": 5, "seed": 22, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "vegetable-pumpkin", "name": "Pumpkin", "themeId": "vegetables", "image": "vegetable-pumpkin.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.5, "targetWinRate": 0.38}
+  ]
+}
