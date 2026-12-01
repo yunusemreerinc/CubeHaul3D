@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Amusement Park (the balloons to the roller coaster)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "park-balloons", "name": "Balloons", "themeId": "amusement-park", "image": "park-balloons.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "park-cotton-candy", "name": "Cotton Candy", "themeId": "amusement-park", "image": "park-cotton-candy.png", "gridSize": 48, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "park-popcorn", "name": "Popcorn", "themeId": "amusement-park", "image": "park-popcorn.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 2.5, "targetWinRate": 0.92},
+    {"levelId": "park-ticket", "name": "Ticket", "themeId": "amusement-park", "image": "park-ticket.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "park-circus-tent", "name": "Circus Tent", "themeId": "amusement-park", "image": "park-circus-tent.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.83},
+    {"levelId": "park-bumper-car", "name": "Bumper Car", "themeId": "amusement-park", "image": "park-bumper-car.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.5, "targetWinRate": 0.79},
+    {"levelId": "park-swing-ride", "name": "Swing Ride", "themeId": "amusement-park", "image": "park-swing-ride.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "park-drop-tower", "name": "Drop Tower", "themeId": "amusement-park", "image": "park-drop-tower.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 2.5, "targetWinRate": 0.67},
+    {"levelId": "park-pirate-ship", "name": "Pirate Ship", "themeId": "amusement-park", "image": "park-pirate-ship.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "park-carousel", "name": "Carousel", "themeId": "amusement-park", "image": "park-carousel.png", "gridSize": 48, "maxColors": 7, "edges": "sides", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "park-ferris-wheel", "name": "Ferris Wheel", "themeId": "amusement-park", "image": "park-ferris-wheel.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "park-roller-coaster", "name": "Roller Coaster", "themeId": "amusement-park", "image": "park-roller-coaster.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 2.5, "targetWinRate": 0.38}
+  ]
+}

@@ -71,6 +71,13 @@
       "unlockAfter": 2,
       "levels": ["vegetable-tomato", "vegetable-carrot", "vegetable-potato", "vegetable-onion", "vegetable-radish", "vegetable-pepper", "vegetable-cucumber", "vegetable-eggplant", "vegetable-corn", "vegetable-peas", "vegetable-broccoli", "vegetable-pumpkin"],
       "visual": { "cover": "vegetable-carrot", "cardColor": "#43a047", "cardShade": "#2e6b31", "boardColor": "#eef6e0", "tableTint": "#edf3e2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "amusement-park",
+      "name": "Amusement Park",
+      "unlockAfter": 2,
+      "levels": ["park-balloons", "park-cotton-candy", "park-popcorn", "park-ticket", "park-circus-tent", "park-bumper-car", "park-swing-ride", "park-drop-tower", "park-pirate-ship", "park-carousel", "park-ferris-wheel", "park-roller-coaster"],
+      "visual": { "cover": "park-ferris-wheel", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f1ebfb", "tableTint": "#efeaf7", "truckVariant": "standard" }
     }
   ]
 }

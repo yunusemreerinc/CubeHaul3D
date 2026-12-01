@@ -20,6 +20,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
     /// <item>The Fruits theme's ten new fruits, the apple to the pineapple (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
+    /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -90,8 +91,13 @@ namespace CubeHaul.Tests.EditMode
             new[] { "tomato", "carrot", "potato", "onion", "radish", "pepper", "cucumber", "eggplant", "corn", "peas", "broccoli", "pumpkin" }
                 .Select(s => "vegetable-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds);
+        /// <summary>The Amusement Park theme's levels, the plainest first.</summary>
+        public static readonly string[] ParkIds =
+            new[] { "balloons", "cotton-candy", "popcorn", "ticket", "circus-tent", "bumper-car", "swing-ride", "drop-tower", "pirate-ship", "carousel", "ferris-wheel", "roller-coaster" }
+                .Select(s => "park-" + s).ToArray();
+
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -119,6 +125,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadFruits() => LevelPack.Read(File.ReadAllText(Path.Combine(FruitsFolder, "pack.json")));
         public static string VegetablesFolder => ProjectPaths.Of("LevelSources/vegetables");
         public static LevelPack ReadVegetables() => LevelPack.Read(File.ReadAllText(Path.Combine(VegetablesFolder, "pack.json")));
+        public static string ParkFolder => ProjectPaths.Of("LevelSources/amusement-park");
+        public static LevelPack ReadPark() => LevelPack.Read(File.ReadAllText(Path.Combine(ParkFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -154,7 +162,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadSpace().Find(levelId);
             if (e != null) return (e, SpaceFolder);
             e = ReadFruits().Find(levelId);
-            return e != null ? (e, FruitsFolder) : (ReadVegetables().Find(levelId), VegetablesFolder);
+            if (e != null) return (e, FruitsFolder);
+            e = ReadVegetables().Find(levelId);
+            return e != null ? (e, VegetablesFolder) : (ReadPark().Find(levelId), ParkFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

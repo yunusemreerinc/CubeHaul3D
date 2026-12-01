@@ -314,6 +314,18 @@
     { "level": "vegetable-corn", "tiers": ["vegetable-corn-very-easy", "vegetable-corn-easy", "vegetable-corn-medium", "vegetable-corn-hard", "vegetable-corn-extreme"] },
     { "level": "vegetable-peas", "tiers": ["vegetable-peas-very-easy", "vegetable-peas-easy", "vegetable-peas-medium", "vegetable-peas-hard", "vegetable-peas-extreme"] },
     { "level": "vegetable-broccoli", "tiers": ["vegetable-broccoli-very-easy", "vegetable-broccoli-easy", "vegetable-broccoli-medium", "vegetable-broccoli-hard", "vegetable-broccoli-extreme"] },
-    { "level": "vegetable-pumpkin", "tiers": ["vegetable-pumpkin-very-easy", "vegetable-pumpkin-easy", "vegetable-pumpkin-medium", "vegetable-pumpkin-hard", "vegetable-pumpkin-extreme"] }
+    { "level": "vegetable-pumpkin", "tiers": ["vegetable-pumpkin-very-easy", "vegetable-pumpkin-easy", "vegetable-pumpkin-medium", "vegetable-pumpkin-hard", "vegetable-pumpkin-extreme"] },
+    { "level": "park-balloons", "tiers": ["park-balloons-very-easy", "park-balloons-easy", "park-balloons-medium", "park-balloons-hard", "park-balloons-extreme"] },
+    { "level": "park-cotton-candy", "tiers": ["park-cotton-candy-very-easy", "park-cotton-candy-easy", "park-cotton-candy-medium", "park-cotton-candy-hard", "park-cotton-candy-extreme"] },
+    { "level": "park-popcorn", "tiers": ["park-popcorn-very-easy", "park-popcorn-easy", "park-popcorn-medium", "park-popcorn-hard", "park-popcorn-extreme"] },
+    { "level": "park-ticket", "tiers": ["park-ticket-very-easy", "park-ticket-easy", "park-ticket-medium", "park-ticket-hard", "park-ticket-extreme"] },
+    { "level": "park-circus-tent", "tiers": ["park-circus-tent-very-easy", "park-circus-tent-easy", "park-circus-tent-medium", "park-circus-tent-hard", "park-circus-tent-extreme"] },
+    { "level": "park-bumper-car", "tiers": ["park-bumper-car-very-easy", "park-bumper-car-easy", "park-bumper-car-medium", "park-bumper-car-hard", "park-bumper-car-extreme"] },
+    { "level": "park-swing-ride", "tiers": ["park-swing-ride-very-easy", "park-swing-ride-easy", "park-swing-ride-medium", "park-swing-ride-hard", "park-swing-ride-extreme"] },
+    { "level": "park-drop-tower", "tiers": ["park-drop-tower-very-easy", "park-drop-tower-easy", "park-drop-tower-medium", "park-drop-tower-hard", "park-drop-tower-extreme"] },
+    { "level": "park-pirate-ship", "tiers": ["park-pirate-ship-very-easy", "park-pirate-ship-easy", "park-pirate-ship-medium", "park-pirate-ship-hard", "park-pirate-ship-extreme"] },
+    { "level": "park-carousel", "tiers": ["park-carousel-very-easy", "park-carousel-easy", "park-carousel-medium", "park-carousel-hard", "park-carousel-extreme"] },
+    { "level": "park-ferris-wheel", "tiers": ["park-ferris-wheel-very-easy", "park-ferris-wheel-easy", "park-ferris-wheel-medium", "park-ferris-wheel-hard", "park-ferris-wheel-extreme"] },
+    { "level": "park-roller-coaster", "tiers": ["park-roller-coaster-very-easy", "park-roller-coaster-easy", "park-roller-coaster-medium", "park-roller-coaster-hard", "park-roller-coaster-extreme"] }
   ]
 }
