@@ -349,6 +349,18 @@
     { "levelId": "air-drone", "themeId": "aircraft", "sha256": "898670f36d43a96d205d1cdaac8f51f14d0846832967c596c1f078ff43f971fd" },
     { "levelId": "air-fighter-jet", "themeId": "aircraft", "sha256": "2b4533054d1551408decca9a1a1471cf194fac3269519d0e0bc3ce70da747733" },
     { "levelId": "air-cargo-plane", "themeId": "aircraft", "sha256": "5a76020503bb4bbb5e57511caf76c13f0b81e129ec05eeaf8f569cbbc2efcebf" },
-    { "levelId": "air-airliner", "themeId": "aircraft", "sha256": "7c00b86558cce27f87bfaa88c2a1fd99ecc79c96abc2971d8f4fc3088e025c38" }
+    { "levelId": "air-airliner", "themeId": "aircraft", "sha256": "7c00b86558cce27f87bfaa88c2a1fd99ecc79c96abc2971d8f4fc3088e025c38" },
+    { "levelId": "land-skateboard", "themeId": "land-vehicles", "sha256": "a599fe2778eace40d52611708214a3285bc439c6931524867d98758e469f449f" },
+    { "levelId": "land-bicycle", "themeId": "land-vehicles", "sha256": "0c2b58a0fc36b91fd15b27e6163dd7cca5356025b4a2546001912236c5844469" },
+    { "levelId": "land-motorcycle", "themeId": "land-vehicles", "sha256": "375c4b7d1ef33717f66677dbad01da39b85c1311a6380231d327410360ad139a" },
+    { "levelId": "land-go-kart", "themeId": "land-vehicles", "sha256": "bdcba1de3ac40df1c44234d041bfb0ab82db3f9a849587679cbbf526262e1758" },
+    { "levelId": "land-delivery-van", "themeId": "land-vehicles", "sha256": "7ba54062ae1040af44f76099d04091aa1a3d1fe07cf6b3f932e79675175e90a7" },
+    { "levelId": "land-ambulance", "themeId": "land-vehicles", "sha256": "4d6883daaa5641bffec9c8280743367c921c8291fb4f771490a5e652d3c7c924" },
+    { "levelId": "land-police-car", "themeId": "land-vehicles", "sha256": "b2cb9358d1fd330c0664c2901c16df31c7fb9a2ac15d4a5d2b3db28acd15285d" },
+    { "levelId": "land-camper-van", "themeId": "land-vehicles", "sha256": "12c776d474837f87e254f4ccc5d34248e03f889c12c6e60f7df79de223417e86" },
+    { "levelId": "land-garbage-truck", "themeId": "land-vehicles", "sha256": "c8656b9478ab8226abb4051b2a42080a9e73cfe8f602506c0558d113f6394bf4" },
+    { "levelId": "land-monster-truck", "themeId": "land-vehicles", "sha256": "14c3421b6d382ecb5d34332ac36b04a064244225521c7b258494999aacfce12c" },
+    { "levelId": "land-tram", "themeId": "land-vehicles", "sha256": "ac52211c64484ca637e7902ae585e2a928cee9c794555f9f544311bd913dbcff" },
+    { "levelId": "land-steam-train", "themeId": "land-vehicles", "sha256": "463f8d6741114b1b9bf13443e2bad19f71adb27f78e841aca01ad50303f013ad" }
   ]
 }

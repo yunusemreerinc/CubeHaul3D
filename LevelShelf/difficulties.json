@@ -350,6 +350,18 @@
     { "level": "air-drone", "tiers": ["air-drone-very-easy", "air-drone-easy", "air-drone-medium", "air-drone-hard", "air-drone-extreme"] },
     { "level": "air-fighter-jet", "tiers": ["air-fighter-jet-very-easy", "air-fighter-jet-easy", "air-fighter-jet-medium", "air-fighter-jet-hard", "air-fighter-jet-extreme"] },
     { "level": "air-cargo-plane", "tiers": ["air-cargo-plane-very-easy", "air-cargo-plane-easy", "air-cargo-plane-medium", "air-cargo-plane-hard", "air-cargo-plane-extreme"] },
-    { "level": "air-airliner", "tiers": ["air-airliner-very-easy", "air-airliner-easy", "air-airliner-medium", "air-airliner-hard", "air-airliner-extreme"] }
+    { "level": "air-airliner", "tiers": ["air-airliner-very-easy", "air-airliner-easy", "air-airliner-medium", "air-airliner-hard", "air-airliner-extreme"] },
+    { "level": "land-skateboard", "tiers": ["land-skateboard-very-easy", "land-skateboard-easy", "land-skateboard-medium", "land-skateboard-hard", "land-skateboard-extreme"] },
+    { "level": "land-bicycle", "tiers": ["land-bicycle-very-easy", "land-bicycle-easy", "land-bicycle-medium", "land-bicycle-hard", "land-bicycle-extreme"] },
+    { "level": "land-motorcycle", "tiers": ["land-motorcycle-very-easy", "land-motorcycle-easy", "land-motorcycle-medium", "land-motorcycle-hard", "land-motorcycle-extreme"] },
+    { "level": "land-go-kart", "tiers": ["land-go-kart-very-easy", "land-go-kart-easy", "land-go-kart-medium", "land-go-kart-hard", "land-go-kart-extreme"] },
+    { "level": "land-delivery-van", "tiers": ["land-delivery-van-very-easy", "land-delivery-van-easy", "land-delivery-van-medium", "land-delivery-van-hard", "land-delivery-van-extreme"] },
+    { "level": "land-ambulance", "tiers": ["land-ambulance-very-easy", "land-ambulance-easy", "land-ambulance-medium", "land-ambulance-hard", "land-ambulance-extreme"] },
+    { "level": "land-police-car", "tiers": ["land-police-car-very-easy", "land-police-car-easy", "land-police-car-medium", "land-police-car-hard", "land-police-car-extreme"] },
+    { "level": "land-camper-van", "tiers": ["land-camper-van-very-easy", "land-camper-van-easy", "land-camper-van-medium", "land-camper-van-hard", "land-camper-van-extreme"] },
+    { "level": "land-garbage-truck", "tiers": ["land-garbage-truck-very-easy", "land-garbage-truck-easy", "land-garbage-truck-medium", "land-garbage-truck-hard", "land-garbage-truck-extreme"] },
+    { "level": "land-monster-truck", "tiers": ["land-monster-truck-very-easy", "land-monster-truck-easy", "land-monster-truck-medium", "land-monster-truck-hard", "land-monster-truck-extreme"] },
+    { "level": "land-tram", "tiers": ["land-tram-very-easy", "land-tram-easy", "land-tram-medium", "land-tram-hard", "land-tram-extreme"] },
+    { "level": "land-steam-train", "tiers": ["land-steam-train-very-easy", "land-steam-train-easy", "land-steam-train-medium", "land-steam-train-hard", "land-steam-train-extreme"] }
   ]
 }

@@ -92,6 +92,13 @@
       "unlockAfter": 2,
       "levels": ["air-paper-plane", "air-hot-air-balloon", "air-blimp", "air-glider", "air-biplane", "air-propeller-plane", "air-seaplane", "air-helicopter", "air-drone", "air-fighter-jet", "air-cargo-plane", "air-airliner"],
       "visual": { "cover": "air-airliner", "cardColor": "#4a90d9", "cardShade": "#2a5d94", "boardColor": "#e8f3fd", "tableTint": "#e7f0f9", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "land-vehicles",
+      "name": "Land Vehicles",
+      "unlockAfter": 2,
+      "levels": ["land-skateboard", "land-bicycle", "land-motorcycle", "land-go-kart", "land-delivery-van", "land-ambulance", "land-police-car", "land-camper-van", "land-garbage-truck", "land-monster-truck", "land-tram", "land-steam-train"],
+      "visual": { "cover": "land-steam-train", "cardColor": "#d64545", "cardShade": "#8f2a2a", "boardColor": "#eef4f9", "tableTint": "#ecf0f4", "truckVariant": "standard" }
     }
   ]
 }

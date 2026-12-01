@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Land Vehicles (the skateboard to the steam train)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "land-skateboard", "name": "Skateboard", "themeId": "land-vehicles", "image": "land-skateboard.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "land-bicycle", "name": "Bicycle", "themeId": "land-vehicles", "image": "land-bicycle.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "land-motorcycle", "name": "Motorcycle", "themeId": "land-vehicles", "image": "land-motorcycle.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.92},
+    {"levelId": "land-go-kart", "name": "Go-Kart", "themeId": "land-vehicles", "image": "land-go-kart.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.88},
+    {"levelId": "land-delivery-van", "name": "Delivery Van", "themeId": "land-vehicles", "image": "land-delivery-van.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "land-ambulance", "name": "Ambulance", "themeId": "land-vehicles", "image": "land-ambulance.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "land-police-car", "name": "Police Car", "themeId": "land-vehicles", "image": "land-police-car.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "land-camper-van", "name": "Camper Van", "themeId": "land-vehicles", "image": "land-camper-van.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "land-garbage-truck", "name": "Garbage Truck", "themeId": "land-vehicles", "image": "land-garbage-truck.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 2.0, "targetWinRate": 0.58},
+    {"levelId": "land-monster-truck", "name": "Monster Truck", "themeId": "land-vehicles", "image": "land-monster-truck.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "land-tram", "name": "Tram", "themeId": "land-vehicles", "image": "land-tram.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "land-steam-train", "name": "Steam Train", "themeId": "land-vehicles", "image": "land-steam-train.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.38}
+  ]
+}
