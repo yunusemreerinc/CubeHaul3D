@@ -99,6 +99,13 @@
       "unlockAfter": 2,
       "levels": ["land-skateboard", "land-bicycle", "land-motorcycle", "land-go-kart", "land-delivery-van", "land-ambulance", "land-police-car", "land-camper-van", "land-garbage-truck", "land-monster-truck", "land-tram", "land-steam-train"],
       "visual": { "cover": "land-steam-train", "cardColor": "#d64545", "cardShade": "#8f2a2a", "boardColor": "#eef4f9", "tableTint": "#ecf0f4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "instruments",
+      "name": "Instruments",
+      "unlockAfter": 2,
+      "levels": ["music-triangle", "music-maracas", "music-tambourine", "music-drum", "music-trumpet", "music-xylophone", "music-guitar", "music-violin", "music-saxophone", "music-harp", "music-accordion", "music-piano"],
+      "visual": { "cover": "music-guitar", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f3eefc", "tableTint": "#f1ecf8", "truckVariant": "standard" }
     }
   ]
 }

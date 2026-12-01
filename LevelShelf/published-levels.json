@@ -361,6 +361,18 @@
     { "levelId": "land-garbage-truck", "themeId": "land-vehicles", "sha256": "c8656b9478ab8226abb4051b2a42080a9e73cfe8f602506c0558d113f6394bf4" },
     { "levelId": "land-monster-truck", "themeId": "land-vehicles", "sha256": "14c3421b6d382ecb5d34332ac36b04a064244225521c7b258494999aacfce12c" },
     { "levelId": "land-tram", "themeId": "land-vehicles", "sha256": "ac52211c64484ca637e7902ae585e2a928cee9c794555f9f544311bd913dbcff" },
-    { "levelId": "land-steam-train", "themeId": "land-vehicles", "sha256": "463f8d6741114b1b9bf13443e2bad19f71adb27f78e841aca01ad50303f013ad" }
+    { "levelId": "land-steam-train", "themeId": "land-vehicles", "sha256": "463f8d6741114b1b9bf13443e2bad19f71adb27f78e841aca01ad50303f013ad" },
+    { "levelId": "music-triangle", "themeId": "instruments", "sha256": "51b618858ff26be6a42d69fc3821407e5ba4bbc93cdb99753da77ceb721d0927" },
+    { "levelId": "music-maracas", "themeId": "instruments", "sha256": "52e4f78017c8b0b9fcdec3bb19985c53cfc65d660b6ae740902940a6594f6515" },
+    { "levelId": "music-tambourine", "themeId": "instruments", "sha256": "56ffb56ffe68b5a6388b2370572e6b33076c6dedd026d1d26e2f6810a3a6e670" },
+    { "levelId": "music-drum", "themeId": "instruments", "sha256": "defa8ce37ac2d6aa18ecd6ea2b18d6537143a7b88e08f35378824cd792a59b8c" },
+    { "levelId": "music-trumpet", "themeId": "instruments", "sha256": "a6ee90c4f1991823bdd7c42d5d4aad2dad619d8e720082ccd5d8e2f91fa8afb4" },
+    { "levelId": "music-xylophone", "themeId": "instruments", "sha256": "4421100e2803924cfa87861e909e78fd93574031f93f05dc3e963ac471944c58" },
+    { "levelId": "music-guitar", "themeId": "instruments", "sha256": "6363b568f78296c2510a640f85b49d415461605638973f5f86ee80abc5513330" },
+    { "levelId": "music-violin", "themeId": "instruments", "sha256": "977a5a2d63c505d287b8d221140672685ebfc87b5b1de1844585d8b26c513503" },
+    { "levelId": "music-saxophone", "themeId": "instruments", "sha256": "f001cc64e9bad3a90165020b596e1a7534b41517db4cd0c9f104d3676b9f23f6" },
+    { "levelId": "music-harp", "themeId": "instruments", "sha256": "32f1bec221ad143569b5aabb617aaea48c0f6afa78d67c42de94f78b3ffd0127" },
+    { "levelId": "music-accordion", "themeId": "instruments", "sha256": "c56ccf09736824ca0c15f4ba0e1e97e1cfda4135c1cad8ddb585046669e89a98" },
+    { "levelId": "music-piano", "themeId": "instruments", "sha256": "82f26a360f8e8ec54a96c94f99acf3430f277b6ea0d99023f0c1fcf644e7a119" }
   ]
 }

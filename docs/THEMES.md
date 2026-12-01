@@ -1,8 +1,8 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Yirmi tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
-Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft ve Land Vehicles rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Yirmi bir tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles ve Instruments rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -47,6 +47,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Boats | Canoe, Rowboat, Sailboat, Jet Ski, Speedboat, Fishing Boat, Tugboat, Submarine, Ferry, Yacht, Cargo Ship, Cruise Ship (deniz araçları, rafta; [LEVEL_PACK.md §3.15](LEVEL_PACK.md)) | 2 Amusement Park bölümü |
 | Aircraft | Paper Plane, Hot Air Balloon, Blimp, Glider, Biplane, Propeller Plane, Seaplane, Helicopter, Drone, Fighter Jet, Cargo Plane, Airliner (hava araçları, rafta; [LEVEL_PACK.md §3.16](LEVEL_PACK.md)) | 2 Boats bölümü |
 | Land Vehicles | Skateboard, Bicycle, Motorcycle, Go-Kart, Delivery Van, Ambulance, Police Car, Camper Van, Garbage Truck, Monster Truck, Tram, Steam Train (kara araçları, rafta; [LEVEL_PACK.md §3.17](LEVEL_PACK.md)) | 2 Aircraft bölümü |
+| Instruments | Triangle, Maracas, Tambourine, Drum, Trumpet, Xylophone, Guitar, Violin, Saxophone, Harp, Accordion, Piano (müzik aletleri, rafta; [LEVEL_PACK.md §3.18](LEVEL_PACK.md)) | 2 Land Vehicles bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

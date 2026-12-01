@@ -143,6 +143,8 @@ def accordion(p):
 def piano(p):
     p.rect((4, 4, 44, 20), '#5a3a22')                                    # the upright case, dark wood
     p.rect((6, 6, 42, 9), BRN)                                           # the music desk
+    p.rect((8, 12, 40, 18), '#b07a45')                                   # a lighter front panel
+    for x in (16, 24, 32): p.rect((x, 12, x, 18), '#5a3a22')             # its carving
     p.rect((14, 6, 20, 9), WHT); p.rect((28, 6, 34, 9), WHT)             # sheet music
     p.rect((4, 20, 44, 24), WHT)                                         # the keys
     for x in range(6, 44, 3): p.line([(x, 20), (x, 24)], GRY)
