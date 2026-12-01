@@ -300,7 +300,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
-            Assert.That(themes.Themes.Last().ThemeId, Is.EqualTo("fruits"), "in the game, after Letters");
+            Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("fruits"), "in the game, after Letters");
             Assert.That(fruits.Visual.Cover, Is.EqualTo("strawberry"));
             // cube-hunt's Strawberry first and its Watermelon last, moved from Nature (their files unchanged: themes.json
             // places them); the ten new fruits between them, each harder than the one before.

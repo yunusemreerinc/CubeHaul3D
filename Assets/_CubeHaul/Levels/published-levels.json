@@ -62,7 +62,7 @@
     { "levelId": "fruit-pear", "themeId": "fruits", "sha256": "c52d05510e1316ee097728b10a303a659c051dfa71c0654604ba2c86842a892b" },
     { "levelId": "fruit-banana", "themeId": "fruits", "sha256": "f0f3d9136c81e09e1c8d446f880740c8c7b2569b8673d00d7638a2ceddb79ea9" },
     { "levelId": "fruit-peach", "themeId": "fruits", "sha256": "7083dd001c5b66c2c0bf01aeb7af87831adaaa931526088dcd4ac63bfe669207" },
-    { "levelId": "fruit-kiwi", "themeId": "fruits", "sha256": "366195781e54dd68b2eaad0f4db8b77b60453b257c5794374f1b7716e19b291c" },
+    { "levelId": "fruit-kiwi", "themeId": "fruits", "sha256": "6398e806ccbfc8bed9ab60defa7d9b75176c7ab6be41618cd95e813a7920996d" },
     { "levelId": "fruit-grapes", "themeId": "fruits", "sha256": "0c7f8f5374048e2141d518afdd10f2a8557d125a26c1e8d04603ebce2ce8682a" },
     { "levelId": "fruit-pineapple", "themeId": "fruits", "sha256": "52fd01af7de53bf2bf2cf08932b5e711875ae80db924629d1b798e0bd86c4df3" }
   ]

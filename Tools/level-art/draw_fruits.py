@@ -93,7 +93,7 @@ def kiwi(p):
     p.ell((3, 10, 9, 15), '#a8885a')
     p.ell((11, 5, 34, 30), '#6b8e23')                                    # the half: skin
     p.ell((13, 7, 32, 28), '#9acd32')                                    # flesh
-    p.ell((19, 13, 26, 22), '#f3f7d6')                                   # core
+    p.ell((19, 13, 26, 22), '#d4ec8c')                                   # core
     for k in range(10):                                                  # seeds round the core
         a = k * math.pi / 5
         p.im.putpixel((int(22.5 + 6 * math.cos(a)), int(17.5 + 7 * math.sin(a))), rgb('#222222'))

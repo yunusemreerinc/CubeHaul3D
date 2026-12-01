@@ -10,7 +10,7 @@
     {"levelId": "fruit-pear", "name": "Pear", "themeId": "fruits", "image": "fruit-pear.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.0, "targetWinRate": 0.79},
     {"levelId": "fruit-banana", "name": "Banana", "themeId": "fruits", "image": "fruit-banana.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.75},
     {"levelId": "fruit-peach", "name": "Peach", "themeId": "fruits", "image": "fruit-peach.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.67},
-    {"levelId": "fruit-kiwi", "name": "Kiwi", "themeId": "fruits", "image": "fruit-kiwi.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.58},
+    {"levelId": "fruit-kiwi", "name": "Kiwi", "themeId": "fruits", "image": "fruit-kiwi.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.6, "targetWinRate": 0.58},
     {"levelId": "fruit-grapes", "name": "Grapes", "themeId": "fruits", "image": "fruit-grapes.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.2, "targetWinRate": 0.5},
     {"levelId": "fruit-pineapple", "name": "Pineapple", "themeId": "fruits", "image": "fruit-pineapple.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.42}
   ]
