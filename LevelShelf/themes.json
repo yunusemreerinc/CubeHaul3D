@@ -78,6 +78,13 @@
       "unlockAfter": 2,
       "levels": ["park-balloons", "park-cotton-candy", "park-popcorn", "park-ticket", "park-circus-tent", "park-bumper-car", "park-swing-ride", "park-drop-tower", "park-pirate-ship", "park-carousel", "park-ferris-wheel", "park-roller-coaster"],
       "visual": { "cover": "park-ferris-wheel", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f1ebfb", "tableTint": "#efeaf7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "boats",
+      "name": "Boats",
+      "unlockAfter": 2,
+      "levels": ["boat-canoe", "boat-rowboat", "boat-sailboat", "boat-jet-ski", "boat-speedboat", "boat-fishing-boat", "boat-tugboat", "boat-submarine", "boat-ferry", "boat-yacht", "boat-cargo-ship", "boat-cruise-ship"],
+      "visual": { "cover": "boat-sailboat", "cardColor": "#2f7fc1", "cardShade": "#1d4f7a", "boardColor": "#e4f1fb", "tableTint": "#e5eef7", "truckVariant": "standard" }
     }
   ]
 }

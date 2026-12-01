@@ -325,6 +325,18 @@
     { "levelId": "park-pirate-ship", "themeId": "amusement-park", "sha256": "1fd98ac81e3f8530498f3e1f656cfad6c56755e4d85d18ca5bdc9ecfa5bd760e" },
     { "levelId": "park-carousel", "themeId": "amusement-park", "sha256": "eb1a04a771d566b1836c0cfa5e07bb40aa4ef27b9699700f451eb4e15b72e96d" },
     { "levelId": "park-ferris-wheel", "themeId": "amusement-park", "sha256": "3c6a13bdac457fe61a98ad02668d1e7bedfe36cd3e617f32c71655997e0a210b" },
-    { "levelId": "park-roller-coaster", "themeId": "amusement-park", "sha256": "21f2938e4df91c7343e26e036db694d3a80e2a357a62172284a8c05893684e9e" }
+    { "levelId": "park-roller-coaster", "themeId": "amusement-park", "sha256": "21f2938e4df91c7343e26e036db694d3a80e2a357a62172284a8c05893684e9e" },
+    { "levelId": "boat-canoe", "themeId": "boats", "sha256": "610fd9b348aae34297c95b2a438ea1cf5b2eca33c5fbf9cc34f421138a48c21e" },
+    { "levelId": "boat-rowboat", "themeId": "boats", "sha256": "7be2046699e42a7ac27732cdced9d5fcf9f4069d5e9cdb086a1e622a3127f87c" },
+    { "levelId": "boat-sailboat", "themeId": "boats", "sha256": "4089f91d628bd6e1b9e58759049ebcdb4bf882fa0f5b674d289730f9de2bb11a" },
+    { "levelId": "boat-jet-ski", "themeId": "boats", "sha256": "550e1c1b0b66e24ef376f15eec4e49958b5d703f57294514cdb918ebcd35b1dd" },
+    { "levelId": "boat-speedboat", "themeId": "boats", "sha256": "58a3ab91f8ac314e78f67b08934b02ca1fb298e29be7371b056d05bdd115269d" },
+    { "levelId": "boat-fishing-boat", "themeId": "boats", "sha256": "4610dadcbeaec43bb3066bd5ecc0b7f057c1b31953576488cc40cc770d2c3565" },
+    { "levelId": "boat-tugboat", "themeId": "boats", "sha256": "9f6758f8c2fd9ee426e842c94377496b7ebe50347977d7bc0ef9dc7fb7ed63ce" },
+    { "levelId": "boat-submarine", "themeId": "boats", "sha256": "36b61aab5b10d5589526aba2ae42cb9797260c1542210ae8b90838855aa16325" },
+    { "levelId": "boat-ferry", "themeId": "boats", "sha256": "ad505cf61c97aff6b5a0fd2aee53cc9cdd38e01d185a758dd032cf9fbc393f3f" },
+    { "levelId": "boat-yacht", "themeId": "boats", "sha256": "a2707420ce1c856119b3ec682570d2964ad65cd5f66e355936418069d7a3b176" },
+    { "levelId": "boat-cargo-ship", "themeId": "boats", "sha256": "5d0c605b456bbbb6e70beda693bcf6cdad86269ab576fbf49b02b2647fde5963" },
+    { "levelId": "boat-cruise-ship", "themeId": "boats", "sha256": "9a9ad1ccefad7689d8d5147e6935fd6a70c5fb2ceb33a13702b3554da7bf5d80" }
   ]
 }

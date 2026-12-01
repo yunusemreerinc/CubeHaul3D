@@ -326,6 +326,18 @@
     { "level": "park-pirate-ship", "tiers": ["park-pirate-ship-very-easy", "park-pirate-ship-easy", "park-pirate-ship-medium", "park-pirate-ship-hard", "park-pirate-ship-extreme"] },
     { "level": "park-carousel", "tiers": ["park-carousel-very-easy", "park-carousel-easy", "park-carousel-medium", "park-carousel-hard", "park-carousel-extreme"] },
     { "level": "park-ferris-wheel", "tiers": ["park-ferris-wheel-very-easy", "park-ferris-wheel-easy", "park-ferris-wheel-medium", "park-ferris-wheel-hard", "park-ferris-wheel-extreme"] },
-    { "level": "park-roller-coaster", "tiers": ["park-roller-coaster-very-easy", "park-roller-coaster-easy", "park-roller-coaster-medium", "park-roller-coaster-hard", "park-roller-coaster-extreme"] }
+    { "level": "park-roller-coaster", "tiers": ["park-roller-coaster-very-easy", "park-roller-coaster-easy", "park-roller-coaster-medium", "park-roller-coaster-hard", "park-roller-coaster-extreme"] },
+    { "level": "boat-canoe", "tiers": ["boat-canoe-very-easy", "boat-canoe-easy", "boat-canoe-medium", "boat-canoe-hard", "boat-canoe-extreme"] },
+    { "level": "boat-rowboat", "tiers": ["boat-rowboat-very-easy", "boat-rowboat-easy", "boat-rowboat-medium", "boat-rowboat-hard", "boat-rowboat-extreme"] },
+    { "level": "boat-sailboat", "tiers": ["boat-sailboat-very-easy", "boat-sailboat-easy", "boat-sailboat-medium", "boat-sailboat-hard", "boat-sailboat-extreme"] },
+    { "level": "boat-jet-ski", "tiers": ["boat-jet-ski-very-easy", "boat-jet-ski-easy", "boat-jet-ski-medium", "boat-jet-ski-hard", "boat-jet-ski-extreme"] },
+    { "level": "boat-speedboat", "tiers": ["boat-speedboat-very-easy", "boat-speedboat-easy", "boat-speedboat-medium", "boat-speedboat-hard", "boat-speedboat-extreme"] },
+    { "level": "boat-fishing-boat", "tiers": ["boat-fishing-boat-very-easy", "boat-fishing-boat-easy", "boat-fishing-boat-medium", "boat-fishing-boat-hard", "boat-fishing-boat-extreme"] },
+    { "level": "boat-tugboat", "tiers": ["boat-tugboat-very-easy", "boat-tugboat-easy", "boat-tugboat-medium", "boat-tugboat-hard", "boat-tugboat-extreme"] },
+    { "level": "boat-submarine", "tiers": ["boat-submarine-very-easy", "boat-submarine-easy", "boat-submarine-medium", "boat-submarine-hard", "boat-submarine-extreme"] },
+    { "level": "boat-ferry", "tiers": ["boat-ferry-very-easy", "boat-ferry-easy", "boat-ferry-medium", "boat-ferry-hard", "boat-ferry-extreme"] },
+    { "level": "boat-yacht", "tiers": ["boat-yacht-very-easy", "boat-yacht-easy", "boat-yacht-medium", "boat-yacht-hard", "boat-yacht-extreme"] },
+    { "level": "boat-cargo-ship", "tiers": ["boat-cargo-ship-very-easy", "boat-cargo-ship-easy", "boat-cargo-ship-medium", "boat-cargo-ship-hard", "boat-cargo-ship-extreme"] },
+    { "level": "boat-cruise-ship", "tiers": ["boat-cruise-ship-very-easy", "boat-cruise-ship-easy", "boat-cruise-ship-medium", "boat-cruise-ship-hard", "boat-cruise-ship-extreme"] }
   ]
 }

@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Boats (the canoe to the cruise ship)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "boat-canoe", "name": "Canoe", "themeId": "boats", "image": "boat-canoe.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "boat-rowboat", "name": "Rowboat", "themeId": "boats", "image": "boat-rowboat.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "boat-sailboat", "name": "Sailboat", "themeId": "boats", "image": "boat-sailboat.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "boat-jet-ski", "name": "Jet Ski", "themeId": "boats", "image": "boat-jet-ski.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 3.0, "targetWinRate": 0.88},
+    {"levelId": "boat-speedboat", "name": "Speedboat", "themeId": "boats", "image": "boat-speedboat.png", "gridSize": 48, "maxColors": 7, "edges": "sides", "slotCount": 5, "seed": 10, "shuffle": 2.0, "targetWinRate": 0.83},
+    {"levelId": "boat-fishing-boat", "name": "Fishing Boat", "themeId": "boats", "image": "boat-fishing-boat.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "boat-tugboat", "name": "Tugboat", "themeId": "boats", "image": "boat-tugboat.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 2.0, "targetWinRate": 0.75},
+    {"levelId": "boat-submarine", "name": "Submarine", "themeId": "boats", "image": "boat-submarine.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 2.5, "targetWinRate": 0.67},
+    {"levelId": "boat-ferry", "name": "Ferry", "themeId": "boats", "image": "boat-ferry.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "boat-yacht", "name": "Yacht", "themeId": "boats", "image": "boat-yacht.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "boat-cargo-ship", "name": "Cargo Ship", "themeId": "boats", "image": "boat-cargo-ship.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "boat-cruise-ship", "name": "Cruise Ship", "themeId": "boats", "image": "boat-cruise-ship.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}
