@@ -19,8 +19,9 @@
 - **Fruits:** 10 yeni meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.11).
 - **Vegetables:** 12 sebze, domatesten balkabağına, kolaydan uzmana; rafta (§3.12).
 - **Amusement Park:** 12 lunapark bölümü, balonlardan hız trenine, kolaydan uzmana; rafta (§3.13).
+- **Food:** 11 yeni yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.14).
 
-Toplam 389 bölüm var: oyunda 64'ü (Animals, Nature, Cars, Letters, Fruits), rafta 325'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 400 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 325'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -193,7 +194,8 @@ Numbers teması sonradan 0'dan 99'a 100 bölüme çıktı (`number-10` … `numb
 
 ### Nature
 
-Strawberry ve Watermelon Fruits temasına taşındı (§3.11); Nature artık Leaf ile başlıyor.
+Strawberry ve Watermelon Fruits temasına (§3.11), Ice Cream Food temasına (§3.14) taşındı; Nature artık Leaf ile
+başlıyor.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -205,8 +207,7 @@ Strawberry ve Watermelon Fruits temasına taşındı (§3.11); Nature artık Lea
 | 6 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
 | 7 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
 | 8 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
-| 9 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 10 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
+| 9 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
 
 ### Cars
 
@@ -613,6 +614,36 @@ Amusement Park teması 12 bölüm: lunaparktan görüntüler, en sadeden en kala
 | 11 | **Ferris Wheel** | `level-388-park-ferris-wheel.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %42 | Expert |
 | 12 | **Roller Coaster** | `level-389-park-roller-coaster.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %38 | Expert |
 
+### 3.14 Food: yemekler (oyunda)
+
+Food teması 12 bölüm ve oyunda, Fruits'ten sonra. 11 yeni yemek ve cube-hunt'ın **Ice Cream**'i var. Ice Cream Nature
+temasından taşındı; dosyası cube-hunt'ın, değişmedi (`themeId` "default"; temasını `themes.json` belirliyor, yayın
+kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Taco ile Pancakes arasında
+(`Tools/level-art/draw_food.py`, kaynaklar `LevelSources/food/`).
+
+- **Tahta:** Yeni yemekler 36×36. Sıcak şeftali rengi zemin (`#fde8d7`, palet rengi 0), altında yumuşak bir gölge;
+  1296 küp, 5–7 renk.
+- **Yemekler:** Kurabiye, donut, patates kızartması, cupcake, sandviç, sosisli, hamburger, pizza, taco, pankek ve suşi.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her yeni yemek bir öncekinden kesin olarak daha zor; ilk dokuzu Ice Cream'den kolay, son ikisi zor.
+  Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Tema:** 2 Fruits bölümüyle açılır, kapağı pizza.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Cookie** | `level-390-food-cookie.level.json` | 36×36 | 1296 | 5 | all | 5 | 67 | %100 | Easy |
+| 2 | **Donut** | `level-391-food-donut.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %96 | Easy |
+| 3 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
+| 4 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
+| 5 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
+| 6 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 7 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
+| 8 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
+| 9 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
+| 10 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
+| 11 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
+| 12 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -625,7 +656,7 @@ Amusement Park teması 12 bölüm: lunaparktan görüntüler, en sadeden en kala
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-389 bölümün hepsini kazanıyor (testler oyundaki 64'ünü sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+400 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -647,7 +678,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun beş temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits** (64 bölüm, 320 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables ve Amusement Park** (325 bölüm, 1625 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

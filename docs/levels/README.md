@@ -77,11 +77,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Ringed Planet](ringed-planet.png)
 
-### 9. Ice Cream
-
-![Ice Cream](ice-cream.png)
-
-### 10. Sunflower
+### 9. Sunflower
 
 ![Sunflower](sunflower.png)
 
@@ -274,3 +270,53 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 ### 12. Watermelon
 
 ![Watermelon](watermelon.png)
+
+## Food
+
+### 1. Cookie
+
+![Cookie](food-cookie.png)
+
+### 2. Donut
+
+![Donut](food-donut.png)
+
+### 3. Fries
+
+![Fries](food-fries.png)
+
+### 4. Cupcake
+
+![Cupcake](food-cupcake.png)
+
+### 5. Sandwich
+
+![Sandwich](food-sandwich.png)
+
+### 6. Hot Dog
+
+![Hot Dog](food-hot-dog.png)
+
+### 7. Burger
+
+![Burger](food-burger.png)
+
+### 8. Pizza
+
+![Pizza](food-pizza.png)
+
+### 9. Taco
+
+![Taco](food-taco.png)
+
+### 10. Ice Cream
+
+![Ice Cream](ice-cream.png)
+
+### 11. Pancakes
+
+![Pancakes](food-pancakes.png)
+
+### 12. Sushi
+
+![Sushi](food-sushi.png)

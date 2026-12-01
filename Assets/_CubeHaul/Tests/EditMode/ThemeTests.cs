@@ -26,12 +26,12 @@ namespace CubeHaul.Tests.EditMode
         // ---- The shipped themes ----
 
         [Test]
-        public void TheFiveThemesInTheGamePlaceEveryLevelOnce()
+        public void TheSixThemesInTheGamePlaceEveryLevelOnce()
         {
             ThemeSet themes = Shipped();
             Assert.That(themes.Problems, Is.Empty, string.Join("\n", themes.Problems));
             Assert.That(themes.Themes.Select(t => (t.ThemeId, t.Name)),
-                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("fruits", "Fruits") }), "the others are on the shelf (docs/LEVEL_PACK.md §6)");
+                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("fruits", "Fruits"), ("food", "Food") }), "the others are on the shelf (docs/LEVEL_PACK.md §6)");
             LevelCatalog catalog = Catalog();
             ThemeLayout layout = catalog.Layout;
             Assert.That(layout.Problems, Is.Empty, string.Join("\n", layout.Problems));
@@ -55,6 +55,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(repo.Get("strawberry").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
             Assert.That(catalog[Index(catalog, "strawberry")].ThemeId, Is.EqualTo("fruits"));
             Assert.That(catalog[Index(catalog, "watermelon")].ThemeId, Is.EqualTo("fruits"));
+            Assert.That(catalog[Index(catalog, "ice-cream")].ThemeId, Is.EqualTo("food"));
         }
 
         [Test]
