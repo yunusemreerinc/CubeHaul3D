@@ -302,6 +302,18 @@
     { "level": "space-rover", "tiers": ["space-rover-very-easy", "space-rover-easy", "space-rover-medium", "space-rover-hard", "space-rover-extreme"] },
     { "level": "space-shuttle", "tiers": ["space-shuttle-very-easy", "space-shuttle-easy", "space-shuttle-medium", "space-shuttle-hard", "space-shuttle-extreme"] },
     { "level": "space-station", "tiers": ["space-station-very-easy", "space-station-easy", "space-station-medium", "space-station-hard", "space-station-extreme"] },
-    { "level": "space-galaxy", "tiers": ["space-galaxy-very-easy", "space-galaxy-easy", "space-galaxy-medium", "space-galaxy-hard", "space-galaxy-extreme"] }
+    { "level": "space-galaxy", "tiers": ["space-galaxy-very-easy", "space-galaxy-easy", "space-galaxy-medium", "space-galaxy-hard", "space-galaxy-extreme"] },
+    { "level": "vegetable-tomato", "tiers": ["vegetable-tomato-very-easy", "vegetable-tomato-easy", "vegetable-tomato-medium", "vegetable-tomato-hard", "vegetable-tomato-extreme"] },
+    { "level": "vegetable-carrot", "tiers": ["vegetable-carrot-very-easy", "vegetable-carrot-easy", "vegetable-carrot-medium", "vegetable-carrot-hard", "vegetable-carrot-extreme"] },
+    { "level": "vegetable-potato", "tiers": ["vegetable-potato-very-easy", "vegetable-potato-easy", "vegetable-potato-medium", "vegetable-potato-hard", "vegetable-potato-extreme"] },
+    { "level": "vegetable-onion", "tiers": ["vegetable-onion-very-easy", "vegetable-onion-easy", "vegetable-onion-medium", "vegetable-onion-hard", "vegetable-onion-extreme"] },
+    { "level": "vegetable-radish", "tiers": ["vegetable-radish-very-easy", "vegetable-radish-easy", "vegetable-radish-medium", "vegetable-radish-hard", "vegetable-radish-extreme"] },
+    { "level": "vegetable-pepper", "tiers": ["vegetable-pepper-very-easy", "vegetable-pepper-easy", "vegetable-pepper-medium", "vegetable-pepper-hard", "vegetable-pepper-extreme"] },
+    { "level": "vegetable-cucumber", "tiers": ["vegetable-cucumber-very-easy", "vegetable-cucumber-easy", "vegetable-cucumber-medium", "vegetable-cucumber-hard", "vegetable-cucumber-extreme"] },
+    { "level": "vegetable-eggplant", "tiers": ["vegetable-eggplant-very-easy", "vegetable-eggplant-easy", "vegetable-eggplant-medium", "vegetable-eggplant-hard", "vegetable-eggplant-extreme"] },
+    { "level": "vegetable-corn", "tiers": ["vegetable-corn-very-easy", "vegetable-corn-easy", "vegetable-corn-medium", "vegetable-corn-hard", "vegetable-corn-extreme"] },
+    { "level": "vegetable-peas", "tiers": ["vegetable-peas-very-easy", "vegetable-peas-easy", "vegetable-peas-medium", "vegetable-peas-hard", "vegetable-peas-extreme"] },
+    { "level": "vegetable-broccoli", "tiers": ["vegetable-broccoli-very-easy", "vegetable-broccoli-easy", "vegetable-broccoli-medium", "vegetable-broccoli-hard", "vegetable-broccoli-extreme"] },
+    { "level": "vegetable-pumpkin", "tiers": ["vegetable-pumpkin-very-easy", "vegetable-pumpkin-easy", "vegetable-pumpkin-medium", "vegetable-pumpkin-hard", "vegetable-pumpkin-extreme"] }
   ]
 }
