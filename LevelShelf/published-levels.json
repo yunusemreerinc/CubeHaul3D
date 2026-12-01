@@ -253,6 +253,18 @@
     { "levelId": "number-96", "themeId": "numbers", "sha256": "e5166ca6310340af9e737ebc9d055b83df8ea60e37d7ef2a8b2873cbe660fd9a" },
     { "levelId": "number-97", "themeId": "numbers", "sha256": "e697ff0c300a1a7c6f4b0e4a6ac47a05344e6070b4e52741aef4b5de98023d38" },
     { "levelId": "number-98", "themeId": "numbers", "sha256": "3820f32f3183fc96492f36a1aa67bbb399d436bc608d6d2a859d0552093b5709" },
-    { "levelId": "number-99", "themeId": "numbers", "sha256": "c3b25c73ecbe35e2008cf47badf6a5e778508add8cdf4cc10b5e75a8f15161f3" }
+    { "levelId": "number-99", "themeId": "numbers", "sha256": "c3b25c73ecbe35e2008cf47badf6a5e778508add8cdf4cc10b5e75a8f15161f3" },
+    { "levelId": "sign-stop", "themeId": "traffic-signs", "sha256": "4c4cecd2e59b9f5eab1544a891d8c124aeb79c3ac15a9cb490370c4ba288e6f1" },
+    { "levelId": "sign-yield", "themeId": "traffic-signs", "sha256": "915ec87b9c0d9f9ac83f0d0272b82555f24ba70fd3e4195b18d78f74d03f74e0" },
+    { "levelId": "sign-no-entry", "themeId": "traffic-signs", "sha256": "ce59b543f968b9c70966e09d4a7349199724f450990163a489dc26a656c06f3a" },
+    { "levelId": "sign-parking", "themeId": "traffic-signs", "sha256": "f1bf4848c79bf69bc3e386df99010f90b49b144770cdcf1134b66b6323df924e" },
+    { "levelId": "sign-pedestrian-crossing", "themeId": "traffic-signs", "sha256": "c9f5ebb9626af09e56c179569d1008948dac93c8406f5b0ab6a737ad499193c0" },
+    { "levelId": "sign-speed-limit-50", "themeId": "traffic-signs", "sha256": "7376aa3ce62374f0d0e7cc2566b9efda0003d2728b1cc2028a099bfce5af97b0" },
+    { "levelId": "sign-no-left-turn", "themeId": "traffic-signs", "sha256": "40e140b3f0a08b644735294e069f3af8f36e1ab30f54289d66c018337350b465" },
+    { "levelId": "sign-no-u-turn", "themeId": "traffic-signs", "sha256": "6a6d29a02f585964b1fc3e5ee2aea0d0d50f2843f9f92057b37d9d514dee3e78" },
+    { "levelId": "sign-school-crossing", "themeId": "traffic-signs", "sha256": "04b78be1535a4cf98b950cfc9b56a9d7789907f9675d7cba2d60daf64f6fcfd5" },
+    { "levelId": "sign-slippery-road", "themeId": "traffic-signs", "sha256": "b373a8bafd90682289eae9890d6e501e430081bbca0aad4582028aa072a2cadc" },
+    { "levelId": "sign-road-works", "themeId": "traffic-signs", "sha256": "6bc5d918e6ab81e5f83294069b7612d10f89906024d1b7cf5301238ade65740e" },
+    { "levelId": "sign-traffic-lights", "themeId": "traffic-signs", "sha256": "36a7586a6dcea36d6af3ccb0f7da0e422fc2b0dac94d4b84f89579eca8d0fb8d" }
   ]
 }

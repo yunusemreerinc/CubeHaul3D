@@ -14,6 +14,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
     /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
     /// <item>The Planets theme: the Sun out to Pluto, with the Moon after the Earth (Tools/level-art/draw_planets.py).</item>
+    /// <item>The Traffic Signs theme: twelve road signs, stop to the traffic lights (Tools/level-art/draw_traffic_signs.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -54,8 +55,13 @@ namespace CubeHaul.Tests.EditMode
             new[] { "sun", "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto" }
                 .Select(s => "planet-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds);
+        /// <summary>The Traffic Signs theme's levels, the plainest sign first.</summary>
+        public static readonly string[] SignIds =
+            new[] { "stop", "yield", "no-entry", "parking", "pedestrian-crossing", "speed-limit-50", "no-left-turn", "no-u-turn",
+                    "school-crossing", "slippery-road", "road-works", "traffic-lights" }.Select(s => "sign-" + s).ToArray();
+
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -71,6 +77,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadElements() => LevelPack.Read(File.ReadAllText(Path.Combine(ElementsFolder, "pack.json")));
         public static string PlanetsFolder => ProjectPaths.Of("LevelSources/planets");
         public static LevelPack ReadPlanets() => LevelPack.Read(File.ReadAllText(Path.Combine(PlanetsFolder, "pack.json")));
+        public static string SignsFolder => ProjectPaths.Of("LevelSources/traffic-signs");
+        public static LevelPack ReadSigns() => LevelPack.Read(File.ReadAllText(Path.Combine(SignsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -94,7 +102,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadGeometry().Find(levelId);
             if (e != null) return (e, GeometryFolder);
             e = ReadElements().Find(levelId);
-            return e != null ? (e, ElementsFolder) : (ReadPlanets().Find(levelId), PlanetsFolder);
+            if (e != null) return (e, ElementsFolder);
+            e = ReadPlanets().Find(levelId);
+            return e != null ? (e, PlanetsFolder) : (ReadSigns().Find(levelId), SignsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

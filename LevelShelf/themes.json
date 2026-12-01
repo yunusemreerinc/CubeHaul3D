@@ -36,6 +36,13 @@
       "unlockAfter": 2,
       "levels": ["planet-sun", "planet-mercury", "planet-venus", "planet-earth", "planet-moon", "planet-mars", "planet-jupiter", "planet-saturn", "planet-uranus", "planet-neptune", "planet-pluto"],
       "visual": { "cover": "planet-saturn", "cardColor": "#5c4bc4", "cardShade": "#352a85", "boardColor": "#ebe8fa", "tableTint": "#ece9f7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "traffic-signs",
+      "name": "Traffic Signs",
+      "unlockAfter": 2,
+      "levels": ["sign-stop", "sign-yield", "sign-no-entry", "sign-parking", "sign-pedestrian-crossing", "sign-speed-limit-50", "sign-no-left-turn", "sign-no-u-turn", "sign-school-crossing", "sign-slippery-road", "sign-road-works", "sign-traffic-lights"],
+      "visual": { "cover": "sign-stop", "cardColor": "#f4a300", "cardShade": "#b06f00", "boardColor": "#fdf3dc", "tableTint": "#fbf1dd", "truckVariant": "standard" }
     }
   ]
 }
