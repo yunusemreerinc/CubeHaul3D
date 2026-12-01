@@ -18,7 +18,6 @@
     { "level": "rainbow", "tiers": ["rainbow-very-easy", "rainbow-easy", "rainbow-medium", "rainbow-hard", "rainbow-extreme"] },
     { "level": "sunset", "tiers": ["sunset-very-easy", "sunset-easy", "sunset-medium", "sunset-hard", "sunset-extreme"] },
     { "level": "ringed-planet", "tiers": ["ringed-planet-very-easy", "ringed-planet-easy", "ringed-planet-medium", "ringed-planet-hard", "ringed-planet-extreme"] },
-    { "level": "ice-cream", "tiers": ["ice-cream-very-easy", "ice-cream-easy", "ice-cream-medium", "ice-cream-hard", "ice-cream-extreme"] },
     { "level": "sunflower", "tiers": ["sunflower-very-easy", "sunflower-easy", "sunflower-medium", "sunflower-hard", "sunflower-extreme"] },
     { "level": "car", "tiers": ["car-very-easy", "car-easy", "car-medium", "car-hard", "car-extreme"] },
     { "level": "scooter", "tiers": ["scooter-very-easy", "scooter-easy", "scooter-medium", "scooter-hard", "scooter-extreme"] },
@@ -65,6 +64,18 @@
     { "level": "fruit-kiwi", "tiers": ["fruit-kiwi-very-easy", "fruit-kiwi-easy", "fruit-kiwi-medium", "fruit-kiwi-hard", "fruit-kiwi-extreme"] },
     { "level": "fruit-grapes", "tiers": ["fruit-grapes-very-easy", "fruit-grapes-easy", "fruit-grapes-medium", "fruit-grapes-hard", "fruit-grapes-extreme"] },
     { "level": "fruit-pineapple", "tiers": ["fruit-pineapple-very-easy", "fruit-pineapple-easy", "fruit-pineapple-medium", "fruit-pineapple-hard", "fruit-pineapple-extreme"] },
-    { "level": "watermelon", "tiers": ["watermelon-very-easy", "watermelon-easy", "watermelon-medium", "watermelon-hard", "watermelon-extreme"] }
+    { "level": "watermelon", "tiers": ["watermelon-very-easy", "watermelon-easy", "watermelon-medium", "watermelon-hard", "watermelon-extreme"] },
+    { "level": "food-cookie", "tiers": ["food-cookie-very-easy", "food-cookie-easy", "food-cookie-medium", "food-cookie-hard", "food-cookie-extreme"] },
+    { "level": "food-donut", "tiers": ["food-donut-very-easy", "food-donut-easy", "food-donut-medium", "food-donut-hard", "food-donut-extreme"] },
+    { "level": "food-fries", "tiers": ["food-fries-very-easy", "food-fries-easy", "food-fries-medium", "food-fries-hard", "food-fries-extreme"] },
+    { "level": "food-cupcake", "tiers": ["food-cupcake-very-easy", "food-cupcake-easy", "food-cupcake-medium", "food-cupcake-hard", "food-cupcake-extreme"] },
+    { "level": "food-sandwich", "tiers": ["food-sandwich-very-easy", "food-sandwich-easy", "food-sandwich-medium", "food-sandwich-hard", "food-sandwich-extreme"] },
+    { "level": "food-hot-dog", "tiers": ["food-hot-dog-very-easy", "food-hot-dog-easy", "food-hot-dog-medium", "food-hot-dog-hard", "food-hot-dog-extreme"] },
+    { "level": "food-burger", "tiers": ["food-burger-very-easy", "food-burger-easy", "food-burger-medium", "food-burger-hard", "food-burger-extreme"] },
+    { "level": "food-pizza", "tiers": ["food-pizza-very-easy", "food-pizza-easy", "food-pizza-medium", "food-pizza-hard", "food-pizza-extreme"] },
+    { "level": "food-taco", "tiers": ["food-taco-very-easy", "food-taco-easy", "food-taco-medium", "food-taco-hard", "food-taco-extreme"] },
+    { "level": "ice-cream", "tiers": ["ice-cream-very-easy", "ice-cream-easy", "ice-cream-medium", "ice-cream-hard", "ice-cream-extreme"] },
+    { "level": "food-pancakes", "tiers": ["food-pancakes-very-easy", "food-pancakes-easy", "food-pancakes-medium", "food-pancakes-hard", "food-pancakes-extreme"] },
+    { "level": "food-sushi", "tiers": ["food-sushi-very-easy", "food-sushi-easy", "food-sushi-medium", "food-sushi-hard", "food-sushi-extreme"] }
   ]
 }

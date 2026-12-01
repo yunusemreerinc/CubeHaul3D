@@ -1,7 +1,7 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-On altı tema var: **Animals, Nature, Cars, Letters, Fruits, Numbers, Math, Geometry, Elements, Planets, Traffic
-Signs, Construction, Sea Life, Space, Vegetables, Amusement Park**. Geliştirme sırasında oyunda yalnızca ilk beşi var; Numbers, Math, Geometry,
+On yedi tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
 Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables ve Amusement Park rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
@@ -28,10 +28,11 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Tema | Bölümler (oynanış sırası) | Kilit |
 |---|---|---|
 | Animals | Fish, Chick, Frog, Turtle, Rubber Duck, Penguin, Cat, Fox | Baştan açık |
-| Nature | Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Ice Cream, Sunflower (Strawberry ve Watermelon Fruits'e taşındı) | 2 Animals bölümü |
+| Nature | Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı) | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter Z (cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
 | Fruits | Strawberry, Apple, Cherry, Lemon, Orange, Pear, Banana, Peach, Kiwi, Grapes, Pineapple, Watermelon (meyveler; Strawberry ve Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
+| Food | Cookie, Donut, Fries, Cupcake, Sandwich, Hot Dog, Burger, Pizza, Taco, Ice Cream, Pancakes, Sushi (yemekler; Ice Cream cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.14](LEVEL_PACK.md)) | 2 Fruits bölümü |
 | Numbers | Number 0 … Number 99 (cube-hunt'ın sayı tasarımı, 10–99 aynı tarzda; [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Math | Plus, Minus, Times, Divide, Equals, Percent, Square Root, Pi, Infinity, Sigma, Integral, Derivative (kara tahtada matematik işaretleri, [LEVEL_PACK.md §3.3](LEVEL_PACK.md)) | 2 Numbers bölümü |
 | Geometry | Circle, Square, Triangle, Rectangle, Diamond, Oval, Pentagon, Hexagon, Octagon, Star, Cube, Pyramid (mavi teknik çizimde geometrik şekiller, [LEVEL_PACK.md §3.4](LEVEL_PACK.md)) | 2 Math bölümü |

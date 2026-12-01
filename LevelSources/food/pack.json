@@ -1,0 +1,18 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Food (the cookie to the sushi; Ice Cream is cube-hunt's)",
+  "levels": [
+{"levelId": "food-cookie", "name": "Cookie", "themeId": "food", "image": "food-cookie.png", "gridSize": 36, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "food-donut", "name": "Donut", "themeId": "food", "image": "food-donut.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "food-fries", "name": "Fries", "themeId": "food", "image": "food-fries.png", "gridSize": 36, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "food-cupcake", "name": "Cupcake", "themeId": "food", "image": "food-cupcake.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "food-sandwich", "name": "Sandwich", "themeId": "food", "image": "food-sandwich.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "food-hot-dog", "name": "Hot Dog", "themeId": "food", "image": "food-hot-dog.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.79},
+    {"levelId": "food-burger", "name": "Burger", "themeId": "food", "image": "food-burger.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "food-pizza", "name": "Pizza", "themeId": "food", "image": "food-pizza.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "food-taco", "name": "Taco", "themeId": "food", "image": "food-taco.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "food-pancakes", "name": "Pancakes", "themeId": "food", "image": "food-pancakes.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "food-sushi", "name": "Sushi", "themeId": "food", "image": "food-sushi.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

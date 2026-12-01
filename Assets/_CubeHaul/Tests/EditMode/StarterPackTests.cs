@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables and the twelve fairground sights");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights and the eleven dishes");
         }
 
         [Test]
@@ -300,7 +300,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
-            Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("fruits"), "in the game, after Letters");
+            Assert.That(TestLevels.Themes.Themes.Select(t => t.ThemeId).SkipWhile(t => t != "letters").Skip(1).First(), Is.EqualTo("fruits"), "in the game, after Letters");
             Assert.That(fruits.Visual.Cover, Is.EqualTo("strawberry"));
             // cube-hunt's Strawberry first and its Watermelon last, moved from Nature (their files unchanged: themes.json
             // places them); the ten new fruits between them, each harder than the one before.
@@ -372,6 +372,37 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#bde4ff"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
+            }
+        }
+
+        [Test]
+        public void TheFoodIsLevelsFromTheCookieToTheSushiWithTheIceCreamAmongThem()
+        {
+            LevelPack pack = StarterPack.ReadFood();
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FoodIds));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Cookie", "Donut", "Fries", "Cupcake", "Sandwich", "Hot Dog",
+                "Burger", "Pizza", "Taco", "Pancakes", "Sushi" }));
+            ThemeDefinition food = TestLevels.Themes.Find("food");
+            Assert.That(food.Name, Is.EqualTo("Food"));
+            Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("food"), "in the game, after Fruits");
+            Assert.That(food.Visual.Cover, Is.EqualTo("food-pizza"));
+            // cube-hunt's Ice Cream, moved from Nature (its file unchanged: themes.json places it), between the Taco and
+            // the Pancakes by its difficulty; the eleven new dishes each harder than the one before.
+            Assert.That(food.LevelIds, Is.EqualTo(StarterPack.FoodIds.Take(9).Concat(new[] { "ice-cream" }).Concat(StarterPack.FoodIds.Skip(9))));
+            Assert.That(TestLevels.Themes.Find("nature").LevelIds, Does.Not.Contain("ice-cream"));
+            LevelRepository repo = Repo();
+            Assert.That(repo.Get("ice-cream").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That(TestLevels.InGame(e.LevelId), Is.True, e.LevelId + " is in the game");
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("food", e.Name)));
+                // A dish on a warm peach board with a soft shadow: 36 x 36, every cell filled, the peach the first colour.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
+                Assert.That(level.Picture.Palette[0], Is.EqualTo("#fde8d7"), "the peach board");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
         }
 
@@ -524,7 +555,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" ? 12 : theme.ThemeId == "fruits" ? 10 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" ? 12 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for
@@ -550,8 +581,9 @@ namespace CubeHaul.Tests.EditMode
             var earlier = new Dictionary<string, string[]>
             {
                 ["animals"] = new[] { "fish", "rubber-duck", "cat" },
-                ["nature"] = new[] { "mushroom", "cactus", "sunset", "ringed-planet", "ice-cream" },
+                ["nature"] = new[] { "mushroom", "cactus", "sunset", "ringed-planet" },
                 ["fruits"] = new[] { "strawberry", "watermelon" },
+                ["food"] = new[] { "ice-cream" },
                 ["cars"] = new[] { "car", "bus", "rocket" },
                 ["letters"] = new[] { "letter-a", "letter-b", "letter-c" },
                 ["numbers"] = new[] { "number-1", "number-2", "number-3" },
@@ -561,9 +593,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(t.Value.All(id => repo.Get(id) != null), Is.True, t.Key);
                 // Still in their theme and in the same order among themselves; the first level of each theme stays first
                 // (Numbers now opens on 0: its digits were remade after cube-hunt's and number-0 put before them; Nature on
-                // Leaf: Strawberry and Watermelon moved to Fruits, which Strawberry opens and Watermelon closes).
+                // Leaf: Strawberry and Watermelon moved to Fruits, which Strawberry opens and Watermelon closes, and Ice
+                // Cream to Food, which opens on the Cookie).
                 Assert.That(themes.Find(t.Key).LevelIds.Where(t.Value.Contains), Is.EqualTo(t.Value), t.Key);
-                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Key == "numbers" ? "number-0" : t.Key == "nature" ? "leaf" : t.Value[0]));
+                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Key == "numbers" ? "number-0" : t.Key == "nature" ? "leaf" : t.Key == "food" ? "food-cookie" : t.Value[0]));
             }
             Assert.That(CubeHuntLevels.Ids.All(id => repo.Get(id) != null), Is.True, "cube-hunt's ten");
         }

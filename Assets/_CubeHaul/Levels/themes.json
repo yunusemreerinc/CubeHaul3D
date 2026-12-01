@@ -13,7 +13,7 @@
       "themeId": "nature",
       "name": "Nature",
       "unlockAfter": 2,
-      "levels": ["leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "ice-cream", "sunflower"],
+      "levels": ["leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "sunflower"],
       "visual": { "cover": "mushroom", "cardColor": "#4cb963", "cardShade": "#2c7a3e", "boardColor": "#eef3d9", "tableTint": "#f1f7e6", "truckVariant": "standard" }
     },
     {
@@ -36,6 +36,13 @@
       "unlockAfter": 2,
       "levels": ["strawberry", "fruit-apple", "fruit-cherry", "fruit-lemon", "fruit-orange", "fruit-pear", "fruit-banana", "fruit-peach", "fruit-kiwi", "fruit-grapes", "fruit-pineapple", "watermelon"],
       "visual": { "cover": "strawberry", "cardColor": "#f25c54", "cardShade": "#a8322c", "boardColor": "#fdf0e6", "tableTint": "#fbefe6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "food",
+      "name": "Food",
+      "unlockAfter": 2,
+      "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
+      "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
     }
   ]
 }

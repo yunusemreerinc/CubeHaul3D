@@ -64,6 +64,17 @@
     { "levelId": "fruit-peach", "themeId": "fruits", "sha256": "7083dd001c5b66c2c0bf01aeb7af87831adaaa931526088dcd4ac63bfe669207" },
     { "levelId": "fruit-kiwi", "themeId": "fruits", "sha256": "6398e806ccbfc8bed9ab60defa7d9b75176c7ab6be41618cd95e813a7920996d" },
     { "levelId": "fruit-grapes", "themeId": "fruits", "sha256": "0c7f8f5374048e2141d518afdd10f2a8557d125a26c1e8d04603ebce2ce8682a" },
-    { "levelId": "fruit-pineapple", "themeId": "fruits", "sha256": "52fd01af7de53bf2bf2cf08932b5e711875ae80db924629d1b798e0bd86c4df3" }
+    { "levelId": "fruit-pineapple", "themeId": "fruits", "sha256": "52fd01af7de53bf2bf2cf08932b5e711875ae80db924629d1b798e0bd86c4df3" },
+    { "levelId": "food-cookie", "themeId": "food", "sha256": "237286c94b55bdf560f16395248018167adb92bdf7586ab9dedfa5d0ce29be7b" },
+    { "levelId": "food-donut", "themeId": "food", "sha256": "9db2be6e309cd633fca5594c2319446aa63609c53ce552a2aed8ab37bf7e2bc0" },
+    { "levelId": "food-fries", "themeId": "food", "sha256": "1138b9d1643cc42b86343570092e0d0caf3b7e40899302e25c2d0b7352b8a61a" },
+    { "levelId": "food-cupcake", "themeId": "food", "sha256": "8e0c05721e805c24a96c1b22e61b385798caf36cccc3181ba5bba04496a58eb9" },
+    { "levelId": "food-sandwich", "themeId": "food", "sha256": "01498d49d0a788ff7b8c6b1e5dff23b45d6d6ba430f8f4548ae966c9a7f2a32d" },
+    { "levelId": "food-hot-dog", "themeId": "food", "sha256": "5d23afb3c7e3d9a52c0ac46de3772c7d2e925a5f0df805e0c4f4f16199461b15" },
+    { "levelId": "food-burger", "themeId": "food", "sha256": "81319c98d2b19d876628013b7414e1c799f4993e22e526171573e8a0f1517dea" },
+    { "levelId": "food-pizza", "themeId": "food", "sha256": "78583b01108aa6f437931dbcf8e94a22efc898711e8b48451ab62a08f913bfa0" },
+    { "levelId": "food-taco", "themeId": "food", "sha256": "9862b356cec1178561ee11164bde77384f5a69c03779180cd930d4a47e3a3425" },
+    { "levelId": "food-pancakes", "themeId": "food", "sha256": "8c5e0305e70bca5eea594572814190d991ed72dcf1daab32b91bae02be1d015f" },
+    { "levelId": "food-sushi", "themeId": "food", "sha256": "9afa01160ec0d6292baa3956cff64698095fc61285e75c6935beabdaed2510f4" }
   ]
 }
