@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Space (the shooting star to the galaxy)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "space-shooting-star", "name": "Shooting Star", "themeId": "space", "image": "space-shooting-star.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "space-comet", "name": "Comet", "themeId": "space", "image": "space-comet.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "space-rocket", "name": "Rocket", "themeId": "space", "image": "space-rocket.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "space-ufo", "name": "UFO", "themeId": "space", "image": "space-ufo.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "space-satellite", "name": "Satellite", "themeId": "space", "image": "space-satellite.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "space-alien", "name": "Alien", "themeId": "space", "image": "space-alien.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "space-telescope", "name": "Telescope", "themeId": "space", "image": "space-telescope.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "space-astronaut", "name": "Astronaut", "themeId": "space", "image": "space-astronaut.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "space-rover", "name": "Rover", "themeId": "space", "image": "space-rover.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 2.0, "targetWinRate": 0.58},
+    {"levelId": "space-shuttle", "name": "Space Shuttle", "themeId": "space", "image": "space-shuttle.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "space-station", "name": "Space Station", "themeId": "space", "image": "space-station.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "space-galaxy", "name": "Galaxy", "themeId": "space", "image": "space-galaxy.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.5, "targetWinRate": 0.38}
+  ]
+}

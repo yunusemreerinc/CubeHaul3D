@@ -289,6 +289,18 @@
     { "levelId": "sea-shark", "themeId": "sea-life", "sha256": "1a5cf5ea249860094d9c14de1bcf70220c751935bafabde73393eb1734f17f9b" },
     { "levelId": "sea-stingray", "themeId": "sea-life", "sha256": "93bbb45c32b785b82874a2b00edd875495048fe9c600081914e913218c6ba251" },
     { "levelId": "sea-lobster", "themeId": "sea-life", "sha256": "1533cbcdd4779f0d6a88b21a34fbbb46111eb0d9ab77bd295985150e8b03ac5d" },
-    { "levelId": "sea-squid", "themeId": "sea-life", "sha256": "93f81efba6f495fbaef3ca2adb91127b3c4689a20ad52df2ee9600d1b175cfc5" }
+    { "levelId": "sea-squid", "themeId": "sea-life", "sha256": "93f81efba6f495fbaef3ca2adb91127b3c4689a20ad52df2ee9600d1b175cfc5" },
+    { "levelId": "space-shooting-star", "themeId": "space", "sha256": "efdfe83eb52995371bb65765e67f99c336dafbf31f33ad2d3e0bfcaf2a83521a" },
+    { "levelId": "space-comet", "themeId": "space", "sha256": "a39bab7f493fe28435bf751552058ec945de2d838c9fd13c4b2721177d9a3d5b" },
+    { "levelId": "space-rocket", "themeId": "space", "sha256": "47780771ebfcc9a1baa0642d3406d9eea658b94258f3cfc13db0d1d39769cbd3" },
+    { "levelId": "space-ufo", "themeId": "space", "sha256": "6a181ca6ff4613e0a86de5803a2b9867ba05c0612c6ea2e9e492416e97b7d9a1" },
+    { "levelId": "space-satellite", "themeId": "space", "sha256": "b79dceccf8d1293ac6c7de10f0f98f42d0786ed0065ee4d630fdc7916a70f74c" },
+    { "levelId": "space-alien", "themeId": "space", "sha256": "f8dcf839006eac3b89e80a63072b549de916e3fb61fce3eaafe69a870b043b66" },
+    { "levelId": "space-telescope", "themeId": "space", "sha256": "f7ae155df0c824897b60fd3b3ca4878477023f5fbd95130de679a010d06317bd" },
+    { "levelId": "space-astronaut", "themeId": "space", "sha256": "e9a2fda274f37ac260b69b40ca3dd941f06b7f05576983bcb33a558ca37456a3" },
+    { "levelId": "space-rover", "themeId": "space", "sha256": "d4a5c5e5fda604e8b53d5024bf0de53c56f7f8424b65c9b2ba9caa79f6537677" },
+    { "levelId": "space-shuttle", "themeId": "space", "sha256": "02ce37f1ebc372e7798925a34d75258fca50e781000872756f1bd7023f7c34ea" },
+    { "levelId": "space-station", "themeId": "space", "sha256": "80a316cbb2e9dbc9c7d7a4478e51cb990d5c372c026e534b6f26a41b8ee32968" },
+    { "levelId": "space-galaxy", "themeId": "space", "sha256": "c57291d9e35c6b0acbef289141c6838634cd3d0ae61218fd762f75b94603d8f5" }
   ]
 }
