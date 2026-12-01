@@ -40,7 +40,7 @@ namespace CubeHaul.Tests.PlayMode
             driver.enabled = false;
             scene.Trucks.AutoStep = false;
             driver.UseLevels(Levels());
-            // Theme by theme, as in the game (Task 20): Strawberry is Nature's first level.
+            // Theme by theme, as in the game (Task 20): Strawberry is Fruits' first level.
             driver.UseThemes(Themes());
             return driver;
         }
@@ -75,8 +75,8 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(flow.StartPanel.activeSelf || flow.Blocker.activeSelf, Is.False);
 
-            // Nature's first three levels, one after another.
-            string[] titles = { "1/12 · Strawberry", "2/12 · Leaf", "3/12 · Tulip" };
+            // Fruits' first three levels, one after another.
+            string[] titles = { "1/12 · Strawberry", "2/12 · Apple", "3/12 · Cherry" };
             for (int level = 0; level < 3; level++)
             {
                 Assert.That(scene.SessionControls.Title.text, Is.EqualTo(titles[level]));
@@ -104,8 +104,8 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(flow.WonPanel.activeSelf, Is.False);
                 Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Playing), "the next level starts at once");
             }
-            Assert.That(driver.Level.LevelId, Is.EqualTo("mushroom"));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("4/12 · Mushroom"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fruit-lemon"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("4/12 · Lemon"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width), "the board shows the new level");
         }
 
@@ -183,14 +183,14 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(bar.Title.text, Is.EqualTo("1/12 · Strawberry"), "after its last, its first");
             Assert.That(bar.DifficultyLabel.text, Is.EqualTo(DifficultyLabels.ToJson(driver.Level.DifficultyMetadata.Label)));
             bar.NextButton.onClick.Invoke();
-            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Leaf"));
+            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Apple"));
             // Restart mid-level: the same level from the beginning.
             driver.AutoPlay = true;
             for (int k = 0; k < 300; k++) driver.Frame(Dt);
             Assert.That(driver.Session.Game.Board.Remaining, Is.LessThan(driver.Level.Picture.CubeCount));
             bar.RestartButton.onClick.Invoke();
             Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(driver.Level.Picture.CubeCount));
-            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Leaf"));
+            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Apple"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Playing));
         }
     }

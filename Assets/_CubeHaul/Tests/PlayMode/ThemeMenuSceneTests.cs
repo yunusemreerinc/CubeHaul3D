@@ -91,8 +91,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.ShowThemes(), Is.True);
             yield return null;
             Assert.That(driver.Paused, Is.True, "the game waits under the menu");
-            Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters" }));
-            Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true }));
+            Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Fruits" }));
+            Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true }));
             Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/8 levels"));
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
             Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
@@ -190,7 +190,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = Launch();
             LevelCatalog catalog = driver.Catalog;
             // Everything before Letter Z done (as if played): two levels of each theme before it opens the next.
-            foreach (string id in new[] { "fish", "chick", "strawberry", "leaf", "car", "scooter" }.Concat("abcdefghijklmnopqrstuvwxy".Select(c => "letter-" + c)))
+            foreach (string id in new[] { "fish", "chick", "leaf", "tulip", "car", "scooter" }.Concat("abcdefghijklmnopqrstuvwxy".Select(c => "letter-" + c)))
                 catalog.Complete(catalog.IndexOf(id));
             Assert.That(driver.OpenLevel("letter-z"), Is.True);
             Assert.That(driver.IsLastLevel, Is.True, "Letter Z ends Letters");

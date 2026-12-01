@@ -18,6 +18,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
+    /// <item>The Fruits theme's ten new fruits, the apple to the pineapple (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -78,8 +79,13 @@ namespace CubeHaul.Tests.EditMode
             new[] { "shooting-star", "comet", "rocket", "ufo", "satellite", "alien", "telescope", "astronaut", "rover", "shuttle", "station", "galaxy" }
                 .Select(s => "space-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds);
+        /// <summary>The Fruits theme's own levels, the plainest first (Strawberry and Watermelon, cube-hunt's, open and close the theme).</summary>
+        public static readonly string[] FruitIds =
+            new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple" }
+                .Select(s => "fruit-" + s).ToArray();
+
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -103,6 +109,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadSea() => LevelPack.Read(File.ReadAllText(Path.Combine(SeaFolder, "pack.json")));
         public static string SpaceFolder => ProjectPaths.Of("LevelSources/space");
         public static LevelPack ReadSpace() => LevelPack.Read(File.ReadAllText(Path.Combine(SpaceFolder, "pack.json")));
+        public static string FruitsFolder => ProjectPaths.Of("LevelSources/fruits");
+        public static LevelPack ReadFruits() => LevelPack.Read(File.ReadAllText(Path.Combine(FruitsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -134,7 +142,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadConstruction().Find(levelId);
             if (e != null) return (e, ConstructionFolder);
             e = ReadSea().Find(levelId);
-            return e != null ? (e, SeaFolder) : (ReadSpace().Find(levelId), SpaceFolder);
+            if (e != null) return (e, SeaFolder);
+            e = ReadSpace().Find(levelId);
+            return e != null ? (e, SpaceFolder) : (ReadFruits().Find(levelId), FruitsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

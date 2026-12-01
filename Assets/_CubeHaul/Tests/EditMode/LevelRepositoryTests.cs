@@ -25,8 +25,9 @@ namespace CubeHaul.Tests.EditMode
             // Task 22's files (letter-d … letter-h among them, since remade as cube-hunt's characters), then letter-i … letter-z.
             CollectionAssert.AreEqual(StarterPack.Ids
                 .Concat("defgh".Select(c => "letter-" + c))
-                .Concat("ijklmnopqrstuvwxyz".Select(c => "letter-" + c)), repo.LevelIds.Skip(16));
-            Assert.That(repo.Count, Is.EqualTo(54), "Animals, Nature, Cars and Letters; the other themes are on the shelf");
+                .Concat("ijklmnopqrstuvwxyz".Select(c => "letter-" + c))
+                .Concat(StarterPack.FruitIds), repo.LevelIds.Skip(16));
+            Assert.That(repo.Count, Is.EqualTo(64), "Animals, Nature, Cars, Letters and Fruits; the other themes are on the shelf");
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

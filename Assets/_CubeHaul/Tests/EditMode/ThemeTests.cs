@@ -26,12 +26,12 @@ namespace CubeHaul.Tests.EditMode
         // ---- The shipped themes ----
 
         [Test]
-        public void TheFourThemesInTheGamePlaceEveryLevelOnce()
+        public void TheFiveThemesInTheGamePlaceEveryLevelOnce()
         {
             ThemeSet themes = Shipped();
             Assert.That(themes.Problems, Is.Empty, string.Join("\n", themes.Problems));
             Assert.That(themes.Themes.Select(t => (t.ThemeId, t.Name)),
-                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters") }), "the others are on the shelf (docs/LEVEL_PACK.md §6)");
+                Is.EqualTo(new[] { ("animals", "Animals"), ("nature", "Nature"), ("cars", "Cars"), ("letters", "Letters"), ("fruits", "Fruits") }), "the others are on the shelf (docs/LEVEL_PACK.md §6)");
             LevelCatalog catalog = Catalog();
             ThemeLayout layout = catalog.Layout;
             Assert.That(layout.Problems, Is.Empty, string.Join("\n", layout.Problems));
@@ -53,7 +53,8 @@ namespace CubeHaul.Tests.EditMode
             // CubeHaul's own levels name their theme; cube-hunt's ten say "default" and are placed by themes.json.
             Assert.That(repo.Get("letter-a").ThemeId, Is.EqualTo("letters"));
             Assert.That(repo.Get("strawberry").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
-            Assert.That(catalog[Index(catalog, "strawberry")].ThemeId, Is.EqualTo("nature"));
+            Assert.That(catalog[Index(catalog, "strawberry")].ThemeId, Is.EqualTo("fruits"));
+            Assert.That(catalog[Index(catalog, "watermelon")].ThemeId, Is.EqualTo("fruits"));
         }
 
         [Test]
@@ -77,13 +78,13 @@ namespace CubeHaul.Tests.EditMode
         public void ANewPlayerStartsWithTheFirstAnimalAndThemesOpenInTurn()
         {
             LevelCatalog c = Catalog();
-            // Animals: Fish, Chick, ... Fox (Task 22's starter pack placed by difficulty); Nature: Strawberry, Leaf, ...
-            int fish = Index(c, "fish"), chick = Index(c, "chick"), fox = Index(c, "fox"), strawberry = Index(c, "strawberry");
+            // Animals: Fish, Chick, ... Fox (Task 22's starter pack placed by difficulty); Nature: Leaf, Tulip, ...
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), fox = Index(c, "fox"), leaf = Index(c, "leaf");
             Assert.That(c.Layout.LevelsOf(0).First(), Is.EqualTo(fish));
             Assert.That(c.Layout.LevelsOf(0).Last(), Is.EqualTo(fox));
             Assert.That(Enumerable.Range(0, 5).Select(c.IsThemeUnlocked), Is.EqualTo(new[] { true, false, false, false, false }));
             Assert.That(c.ResumeIndex, Is.EqualTo(fish), "the game opens on Fish");
-            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(chick), c.IsUnlocked(strawberry)), Is.EqualTo((true, false, false)));
+            Assert.That((c.IsUnlocked(fish), c.IsUnlocked(chick), c.IsUnlocked(leaf)), Is.EqualTo((true, false, false)));
             Assert.That(c.LevelsToUnlock(1), Is.EqualTo(2), "two Animals levels open Nature");
 
             Assert.That(c.Complete(fish), Is.EqualTo(chick), "the next level of the theme");
@@ -92,15 +93,15 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(c.LevelsToUnlock(1), Is.EqualTo(1));
             c.Complete(chick);
             Assert.That(c.IsThemeUnlocked(1), Is.True, "Nature opens");
-            Assert.That(c.IsUnlocked(strawberry), Is.True);
-            Assert.That(c.IsUnlocked(Index(c, "leaf")), Is.False, "within Nature, one after another");
+            Assert.That(c.IsUnlocked(leaf), Is.True);
+            Assert.That(c.IsUnlocked(Index(c, "tulip")), Is.False, "within Nature, one after another");
             Assert.That(c.IsThemeUnlocked(2), Is.False);
 
             // The last level of a theme: the player goes on with the first level still to play.
             foreach (int i in c.Layout.LevelsOf(0).Skip(2)) c.Complete(i);
-            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("strawberry"));
+            Assert.That(c.Progress.SelectedLevelId, Is.EqualTo("leaf"));
             Assert.That(c.ResumeIndexIn(0), Is.EqualTo(fish), "a finished theme reopens on its first level");
-            Assert.That(c.ResumeIndexIn(1), Is.EqualTo(strawberry));
+            Assert.That(c.ResumeIndexIn(1), Is.EqualTo(leaf));
             Assert.That(c.ResumeIndexIn(2), Is.EqualTo(-1), "a locked theme");
         }
 

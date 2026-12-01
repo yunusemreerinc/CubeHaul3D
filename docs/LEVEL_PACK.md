@@ -16,8 +16,9 @@
 - **Construction:** 12 inşaat makinesi, kolaydan uzmana; rafta (§3.8).
 - **Sea Life:** 12 deniz canlısı, kolaydan uzmana; rafta (§3.9).
 - **Space:** 12 uzay bölümü (roket, astronot, galaksi…), kolaydan uzmana; rafta (§3.10).
+- **Fruits:** 10 yeni meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.11).
 
-Toplam 355 bölüm var: oyunda 54'ü (Animals, Nature, Cars, Letters), rafta 301'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 365 bölüm var: oyunda 64'ü (Animals, Nature, Cars, Letters, Fruits), rafta 301'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -190,20 +191,20 @@ Numbers teması sonradan 0'dan 99'a 100 bölüme çıktı (`number-10` … `numb
 
 ### Nature
 
+Strawberry ve Watermelon Fruits temasına taşındı (§3.11); Nature artık Leaf ile başlıyor.
+
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
-| 2 | **Leaf** | `level-25-leaf.level.json` | 36×40 | 1440 | 7 | all | 5 | 68 | %100 | Easy |
-| 3 | **Tulip** | `level-26-tulip.level.json` | 34×44 | 1496 | 8 | all | 5 | 65 | %88 | Medium |
-| 4 | Mushroom | `level-02-mushroom.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 61 | %83 | Medium |
-| 5 | Cactus | `level-06-cactus.level.json` | 40×43 | 1720 | 6 | bottom | 5 | 72 | %79 | Medium |
-| 6 | **Pine Tree** | `level-27-pine-tree.level.json` | 40×46 | 1840 | 7 | bottom | 5 | 67 | %75 | Medium |
-| 7 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
-| 8 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
-| 9 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
-| 10 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 11 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
-| 12 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
+| 1 | **Leaf** | `level-25-leaf.level.json` | 36×40 | 1440 | 7 | all | 5 | 68 | %100 | Easy |
+| 2 | **Tulip** | `level-26-tulip.level.json` | 34×44 | 1496 | 8 | all | 5 | 65 | %88 | Medium |
+| 3 | Mushroom | `level-02-mushroom.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 61 | %83 | Medium |
+| 4 | Cactus | `level-06-cactus.level.json` | 40×43 | 1720 | 6 | bottom | 5 | 72 | %79 | Medium |
+| 5 | **Pine Tree** | `level-27-pine-tree.level.json` | 40×46 | 1840 | 7 | bottom | 5 | 67 | %75 | Medium |
+| 6 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
+| 7 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
+| 8 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
+| 9 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
+| 10 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
 
 ### Cars
 
@@ -524,6 +525,36 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 | 11 | **Space Station** | `level-354-space-station.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %42 | Expert |
 | 12 | **Galaxy** | `level-355-space-galaxy.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %38 | Expert |
 
+### 3.11 Fruits: meyveler (oyunda)
+
+Fruits teması 12 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
+ilk, **Watermelon** son bölüm. İkisi Nature temasından taşındı; dosyaları cube-hunt'ın, değişmedi (`themeId`
+"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 10 yeni meyve var, en sadeden en
+kalabalığa (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
+
+- **Tahta:** Yeni meyveler 36×36. Krem zemin (`#fff4dc`, palet rengi 0), altında yumuşak bir gölge; 1296 küp, 5–9
+  renk.
+- **Meyveler:** Elma, kiraz, limon, portakal, armut, muz, şeftali, kivi, üzüm ve ananas.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her yeni meyve bir öncekinden kesin olarak daha zor; hepsi Strawberry'den (%100) zor, Watermelon'dan
+  (%33) kolay. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Tema:** 2 Letters bölümüyle açılır, kapağı Strawberry.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
+| 2 | **Apple** | `level-356-fruit-apple.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %96 | Easy |
+| 3 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
+| 4 | **Lemon** | `level-358-fruit-lemon.level.json` | 36×36 | 1296 | 5 | bottom | 5 | 67 | %88 | Medium |
+| 5 | **Orange** | `level-359-fruit-orange.level.json` | 36×36 | 1296 | 8 | all | 5 | 59 | %83 | Medium |
+| 6 | **Pear** | `level-360-fruit-pear.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 7 | **Banana** | `level-361-fruit-banana.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %75 | Medium |
+| 8 | **Peach** | `level-362-fruit-peach.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %67 | Medium |
+| 9 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
+| 10 | **Grapes** | `level-364-fruit-grapes.level.json` | 36×36 | 1296 | 7 | all | 5 | 69 | %50 | Hard |
+| 11 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
+| 12 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -536,7 +567,7 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-355 bölümün hepsini kazanıyor (testler oyundaki 54'ünü sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+365 bölümün hepsini kazanıyor (testler oyundaki 64'ünü sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -558,7 +589,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun dört temayla çalışıyor: **Animals, Nature, Cars, Letters** (54 bölüm, 270 zorluk dosyası).
+Geliştirme sırasında oyun beş temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits** (64 bölüm, 320 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life ve Space** (301 bölüm, 1505 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

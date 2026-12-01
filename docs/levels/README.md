@@ -45,53 +45,45 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ## Nature
 
-### 1. Strawberry
-
-![Strawberry](strawberry.png)
-
-### 2. Leaf
+### 1. Leaf
 
 ![Leaf](leaf.png)
 
-### 3. Tulip
+### 2. Tulip
 
 ![Tulip](tulip.png)
 
-### 4. Mushroom
+### 3. Mushroom
 
 ![Mushroom](mushroom.png)
 
-### 5. Cactus
+### 4. Cactus
 
 ![Cactus](cactus.png)
 
-### 6. Pine Tree
+### 5. Pine Tree
 
 ![Pine Tree](pine-tree.png)
 
-### 7. Rainbow
+### 6. Rainbow
 
 ![Rainbow](rainbow.png)
 
-### 8. Sunset
+### 7. Sunset
 
 ![Sunset](sunset.png)
 
-### 9. Ringed Planet
+### 8. Ringed Planet
 
 ![Ringed Planet](ringed-planet.png)
 
-### 10. Ice Cream
+### 9. Ice Cream
 
 ![Ice Cream](ice-cream.png)
 
-### 11. Sunflower
+### 10. Sunflower
 
 ![Sunflower](sunflower.png)
-
-### 12. Watermelon
-
-![Watermelon](watermelon.png)
 
 ## Cars
 
@@ -232,3 +224,53 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 ### 26. Letter Z
 
 ![Letter Z](letter-z.png)
+
+## Fruits
+
+### 1. Strawberry
+
+![Strawberry](strawberry.png)
+
+### 2. Apple
+
+![Apple](fruit-apple.png)
+
+### 3. Cherry
+
+![Cherry](fruit-cherry.png)
+
+### 4. Lemon
+
+![Lemon](fruit-lemon.png)
+
+### 5. Orange
+
+![Orange](fruit-orange.png)
+
+### 6. Pear
+
+![Pear](fruit-pear.png)
+
+### 7. Banana
+
+![Banana](fruit-banana.png)
+
+### 8. Peach
+
+![Peach](fruit-peach.png)
+
+### 9. Kiwi
+
+![Kiwi](fruit-kiwi.png)
+
+### 10. Grapes
+
+![Grapes](fruit-grapes.png)
+
+### 11. Pineapple
+
+![Pineapple](fruit-pineapple.png)
+
+### 12. Watermelon
+
+![Watermelon](watermelon.png)

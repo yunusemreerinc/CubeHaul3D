@@ -10,7 +10,6 @@
     { "level": "penguin", "tiers": ["penguin-very-easy", "penguin-easy", "penguin-medium", "penguin-hard", "penguin-extreme"] },
     { "level": "cat", "tiers": ["cat-very-easy", "cat-easy", "cat-medium", "cat-hard", "cat-extreme"] },
     { "level": "fox", "tiers": ["fox-very-easy", "fox-easy", "fox-medium", "fox-hard", "fox-extreme"] },
-    { "level": "strawberry", "tiers": ["strawberry-very-easy", "strawberry-easy", "strawberry-medium", "strawberry-hard", "strawberry-extreme"] },
     { "level": "leaf", "tiers": ["leaf-very-easy", "leaf-easy", "leaf-medium", "leaf-hard", "leaf-extreme"] },
     { "level": "tulip", "tiers": ["tulip-very-easy", "tulip-easy", "tulip-medium", "tulip-hard", "tulip-extreme"] },
     { "level": "mushroom", "tiers": ["mushroom-very-easy", "mushroom-easy", "mushroom-medium", "mushroom-hard", "mushroom-extreme"] },
@@ -21,7 +20,6 @@
     { "level": "ringed-planet", "tiers": ["ringed-planet-very-easy", "ringed-planet-easy", "ringed-planet-medium", "ringed-planet-hard", "ringed-planet-extreme"] },
     { "level": "ice-cream", "tiers": ["ice-cream-very-easy", "ice-cream-easy", "ice-cream-medium", "ice-cream-hard", "ice-cream-extreme"] },
     { "level": "sunflower", "tiers": ["sunflower-very-easy", "sunflower-easy", "sunflower-medium", "sunflower-hard", "sunflower-extreme"] },
-    { "level": "watermelon", "tiers": ["watermelon-very-easy", "watermelon-easy", "watermelon-medium", "watermelon-hard", "watermelon-extreme"] },
     { "level": "car", "tiers": ["car-very-easy", "car-easy", "car-medium", "car-hard", "car-extreme"] },
     { "level": "scooter", "tiers": ["scooter-very-easy", "scooter-easy", "scooter-medium", "scooter-hard", "scooter-extreme"] },
     { "level": "bus", "tiers": ["bus-very-easy", "bus-easy", "bus-medium", "bus-hard", "bus-extreme"] },
@@ -55,6 +53,18 @@
     { "level": "letter-w", "tiers": ["letter-w-very-easy", "letter-w-easy", "letter-w-medium", "letter-w-hard", "letter-w-extreme"] },
     { "level": "letter-x", "tiers": ["letter-x-very-easy", "letter-x-easy", "letter-x-medium", "letter-x-hard", "letter-x-extreme"] },
     { "level": "letter-y", "tiers": ["letter-y-very-easy", "letter-y-easy", "letter-y-medium", "letter-y-hard", "letter-y-extreme"] },
-    { "level": "letter-z", "tiers": ["letter-z-very-easy", "letter-z-easy", "letter-z-medium", "letter-z-hard", "letter-z-extreme"] }
+    { "level": "letter-z", "tiers": ["letter-z-very-easy", "letter-z-easy", "letter-z-medium", "letter-z-hard", "letter-z-extreme"] },
+    { "level": "strawberry", "tiers": ["strawberry-very-easy", "strawberry-easy", "strawberry-medium", "strawberry-hard", "strawberry-extreme"] },
+    { "level": "fruit-apple", "tiers": ["fruit-apple-very-easy", "fruit-apple-easy", "fruit-apple-medium", "fruit-apple-hard", "fruit-apple-extreme"] },
+    { "level": "fruit-cherry", "tiers": ["fruit-cherry-very-easy", "fruit-cherry-easy", "fruit-cherry-medium", "fruit-cherry-hard", "fruit-cherry-extreme"] },
+    { "level": "fruit-lemon", "tiers": ["fruit-lemon-very-easy", "fruit-lemon-easy", "fruit-lemon-medium", "fruit-lemon-hard", "fruit-lemon-extreme"] },
+    { "level": "fruit-orange", "tiers": ["fruit-orange-very-easy", "fruit-orange-easy", "fruit-orange-medium", "fruit-orange-hard", "fruit-orange-extreme"] },
+    { "level": "fruit-pear", "tiers": ["fruit-pear-very-easy", "fruit-pear-easy", "fruit-pear-medium", "fruit-pear-hard", "fruit-pear-extreme"] },
+    { "level": "fruit-banana", "tiers": ["fruit-banana-very-easy", "fruit-banana-easy", "fruit-banana-medium", "fruit-banana-hard", "fruit-banana-extreme"] },
+    { "level": "fruit-peach", "tiers": ["fruit-peach-very-easy", "fruit-peach-easy", "fruit-peach-medium", "fruit-peach-hard", "fruit-peach-extreme"] },
+    { "level": "fruit-kiwi", "tiers": ["fruit-kiwi-very-easy", "fruit-kiwi-easy", "fruit-kiwi-medium", "fruit-kiwi-hard", "fruit-kiwi-extreme"] },
+    { "level": "fruit-grapes", "tiers": ["fruit-grapes-very-easy", "fruit-grapes-easy", "fruit-grapes-medium", "fruit-grapes-hard", "fruit-grapes-extreme"] },
+    { "level": "fruit-pineapple", "tiers": ["fruit-pineapple-very-easy", "fruit-pineapple-easy", "fruit-pineapple-medium", "fruit-pineapple-hard", "fruit-pineapple-extreme"] },
+    { "level": "watermelon", "tiers": ["watermelon-very-easy", "watermelon-easy", "watermelon-medium", "watermelon-hard", "watermelon-extreme"] }
   ]
 }
