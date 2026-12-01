@@ -1,6 +1,8 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Oyunda dokuz tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets**. Oyuncu bir tema kartı seçiyor, sonra temanın
+Dokuz tema var: **Animals, Nature, Cars, Letters, Numbers, Math, Geometry, Elements, Planets**. Geliştirme sırasında
+oyunda yalnızca ilk dördü var; Numbers, Math, Geometry, Elements ve Planets rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
 tutuluyor ([PROGRESS.md](PROGRESS.md)).

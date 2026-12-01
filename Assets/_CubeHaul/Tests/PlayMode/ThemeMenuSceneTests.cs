@@ -91,8 +91,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.ShowThemes(), Is.True);
             yield return null;
             Assert.That(driver.Paused, Is.True, "the game waits under the menu");
-            Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Numbers", "Math", "Geometry", "Elements", "Planets" }));
-            Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true, true, true, true, true }));
+            Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters" }));
+            Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true }));
             Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/8 levels"));
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
             Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
@@ -201,7 +201,6 @@ namespace CubeHaul.Tests.PlayMode
             scene.Flow.NextButton.onClick.Invoke();
             Assert.That(scene.Menu.Page, Is.EqualTo(MenuPage.Themes));
             Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("26/26 levels"));
-            Assert.That(scene.Menu.Cards[4].Locked, Is.False, "Letters opened Numbers");
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("frog"), "the first level still to play");
         }
 

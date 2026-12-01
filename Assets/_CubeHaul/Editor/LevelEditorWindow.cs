@@ -27,6 +27,7 @@ namespace CubeHaul.EditorTools
         const string ContentFolder = "Assets/_CubeHaul/Levels/Content";
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
         const string LockPath = "Assets/_CubeHaul/Levels/published-levels.json";
+        const string ShelfFolder = "LevelShelf/Content";
 
         LevelDraft draft;
         string sourcePath;
@@ -377,7 +378,9 @@ namespace CubeHaul.EditorTools
                 Say($"No theme \"{draft.ThemeId}\" in themes.json.", MessageType.Error);
                 return;
             }
-            string fileName = LevelFiles.NextFileName(files, draft.LevelId);
+            // Numbered after the shelved levels too (LevelShelf/, docs/LEVEL_PACK.md §6): a theme brought back keeps its files' names.
+            string[] shelved = Directory.Exists(ShelfFolder) ? Directory.GetFiles(ShelfFolder, "*" + LevelFiles.Extension) : new string[0];
+            string fileName = LevelFiles.NextFileName(files.Concat(shelved), draft.LevelId);
             if (!EditorUtility.DisplayDialog("Add to catalog", $"Write {fileName}, play it last in {themes.Find(draft.ThemeId).Name}, and publish it?", "Add", "Cancel")) return;
             string path = ContentFolder + "/" + fileName;
             File.WriteAllText(path, draft.ToJson());

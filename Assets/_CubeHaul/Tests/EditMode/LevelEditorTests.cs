@@ -240,8 +240,9 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ANewLevelFileIsNumberedAfterTheLast()
         {
-            string[] files = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "*.level.json");
-            // The shipped files are numbered 01 to N without gaps.
+            // The shipped files, in the game and on the shelf (docs/LEVEL_PACK.md §6), are numbered 01 to N without gaps.
+            string[] files = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "*.level.json")
+                .Concat(Directory.Exists(TestLevels.ShelfContentDir) ? Directory.GetFiles(TestLevels.ShelfContentDir, "*.level.json") : new string[0]).ToArray();
             Assert.That(LevelFiles.NextFileName(files, "red-blob"), Is.EqualTo($"level-{files.Length + 1:00}-red-blob.level.json"));
             Assert.That(LevelFiles.NextFileName(new string[0], "a"), Is.EqualTo("level-01-a.level.json"));
             Assert.That(LevelFiles.NextFileName(new[] { "level-99-x.level.json", "notes.txt" }, "b"), Is.EqualTo("level-100-b.level.json"));
