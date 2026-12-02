@@ -1255,6 +1255,28 @@ Cars'ın roketi tekrar edilmedi.
 | 11 | **Launch Pad** | `level-630-craft-launch-pad.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
 | 12 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×36 | 1728 | 12 | all | 5 | 61 | %38 | Expert |
 
+### 3.34 Emojis: emojiler (rafta)
+
+Emojis teması Unicode'un (Emoji 17.0) Smileys & Emotion grubunun 171 emojisinin hepsi: yüz ifadeleri, kafatası ve
+canavarlar, kedi ve maymun yüzleri, kalpler, öpücük izi, "100", konuşma ve düşünce balonları, "ZZZ"
+(`Tools/level-art/draw_emojis.py`, kaynaklar `LevelSources/emojis/`). Tema ileride başka emoji grupları da alacak.
+
+- **Tahta:** 48×36, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 1728 küp, 2–9 renk.
+- **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
+  Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
+  Face aynı yüzün döndürülmüşü.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Adlar:** Unicode'daki İngilizce adlar (Grinning Face, Face with Tears of Joy …); kimlikler `emoji-<ad>`. Halloween'in
+  Ghost'u ve Space'in Alien'ı yüzünden bu ikisi **Ghost Emoji** ve **Alien Emoji**, zzz de **ZZZ**.
+- **Zorluk:** Her emojiye karmaşıklığına (renk sayısı, dolu alan) göre %100'den %36'ya bir hedef verildi; her biri
+  açık kenar "all" ve birkaç `shuffle`/seed içinden hedefe en yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle
+  kuruldu. Tema bölümleri ölçülen zorluğa göre diziyor (`"themeOrder": "pack"`): %100'den (Dotted Line Face) %38'e
+  (Partying Face). 171 bölüm 24 oyunla ölçülen 16 basamağa sığmadığından, Elements gibi, her bölüm bir öncekinden
+  kesin olarak zor değil ama hiçbiri bir öncekinden kolay değil.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve emojis`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Grinning Face. Bölümlerin tam listesi `LevelSources/emojis/pack.json`'da, resimleri
+  `docs/theme-sheets`'te.
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
