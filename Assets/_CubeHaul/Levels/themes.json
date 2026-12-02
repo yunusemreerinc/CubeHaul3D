@@ -43,6 +43,13 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "dinosaurs",
+      "name": "Dinosaurs",
+      "unlockAfter": 2,
+      "levels": [],
+      "visual": { "cover": "dino-t-rex", "cardColor": "#6a9a3a", "cardShade": "#3f6122", "boardColor": "#f4eedd", "tableTint": "#efe9d8", "truckVariant": "standard" }
     }
   ]
 }
