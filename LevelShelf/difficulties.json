@@ -454,6 +454,18 @@
     { "level": "robot-chef-bot", "tiers": ["robot-chef-bot-very-easy", "robot-chef-bot-easy", "robot-chef-bot-medium", "robot-chef-bot-hard", "robot-chef-bot-extreme"] },
     { "level": "robot-jetpack-bot", "tiers": ["robot-jetpack-bot-very-easy", "robot-jetpack-bot-easy", "robot-jetpack-bot-medium", "robot-jetpack-bot-hard", "robot-jetpack-bot-extreme"] },
     { "level": "robot-mech", "tiers": ["robot-mech-very-easy", "robot-mech-easy", "robot-mech-medium", "robot-mech-hard", "robot-mech-extreme"] },
-    { "level": "robot-robot-factory", "tiers": ["robot-robot-factory-very-easy", "robot-robot-factory-easy", "robot-robot-factory-medium", "robot-robot-factory-hard", "robot-robot-factory-extreme"] }
+    { "level": "robot-robot-factory", "tiers": ["robot-robot-factory-very-easy", "robot-robot-factory-easy", "robot-robot-factory-medium", "robot-robot-factory-hard", "robot-robot-factory-extreme"] },
+    { "level": "dino-egg", "tiers": ["dino-egg-very-easy", "dino-egg-easy", "dino-egg-medium", "dino-egg-hard", "dino-egg-extreme"] },
+    { "level": "dino-skull", "tiers": ["dino-skull-very-easy", "dino-skull-easy", "dino-skull-medium", "dino-skull-hard", "dino-skull-extreme"] },
+    { "level": "dino-ammonite", "tiers": ["dino-ammonite-very-easy", "dino-ammonite-easy", "dino-ammonite-medium", "dino-ammonite-hard", "dino-ammonite-extreme"] },
+    { "level": "dino-stegosaurus", "tiers": ["dino-stegosaurus-very-easy", "dino-stegosaurus-easy", "dino-stegosaurus-medium", "dino-stegosaurus-hard", "dino-stegosaurus-extreme"] },
+    { "level": "dino-brachiosaurus", "tiers": ["dino-brachiosaurus-very-easy", "dino-brachiosaurus-easy", "dino-brachiosaurus-medium", "dino-brachiosaurus-hard", "dino-brachiosaurus-extreme"] },
+    { "level": "dino-triceratops", "tiers": ["dino-triceratops-very-easy", "dino-triceratops-easy", "dino-triceratops-medium", "dino-triceratops-hard", "dino-triceratops-extreme"] },
+    { "level": "dino-pteranodon", "tiers": ["dino-pteranodon-very-easy", "dino-pteranodon-easy", "dino-pteranodon-medium", "dino-pteranodon-hard", "dino-pteranodon-extreme"] },
+    { "level": "dino-t-rex", "tiers": ["dino-t-rex-very-easy", "dino-t-rex-easy", "dino-t-rex-medium", "dino-t-rex-hard", "dino-t-rex-extreme"] },
+    { "level": "dino-ankylosaurus", "tiers": ["dino-ankylosaurus-very-easy", "dino-ankylosaurus-easy", "dino-ankylosaurus-medium", "dino-ankylosaurus-hard", "dino-ankylosaurus-extreme"] },
+    { "level": "dino-hatchling", "tiers": ["dino-hatchling-very-easy", "dino-hatchling-easy", "dino-hatchling-medium", "dino-hatchling-hard", "dino-hatchling-extreme"] },
+    { "level": "dino-volcano", "tiers": ["dino-volcano-very-easy", "dino-volcano-easy", "dino-volcano-medium", "dino-volcano-hard", "dino-volcano-extreme"] },
+    { "level": "dino-prehistoric-valley", "tiers": ["dino-prehistoric-valley-very-easy", "dino-prehistoric-valley-easy", "dino-prehistoric-valley-medium", "dino-prehistoric-valley-hard", "dino-prehistoric-valley-extreme"] }
   ]
 }
