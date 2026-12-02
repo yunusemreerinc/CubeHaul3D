@@ -169,6 +169,13 @@
       "unlockAfter": 2,
       "levels": ["continent-australia", "continent-antarctica", "continent-africa", "continent-south-america", "continent-europe", "continent-north-america", "continent-asia", "continent-world-map"],
       "visual": { "cover": "continent-world-map", "cardColor": "#2f7fd1", "cardShade": "#1b4f8a", "boardColor": "#e9f1fa", "tableTint": "#e6edf5", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "clocks",
+      "name": "Clocks",
+      "unlockAfter": 2,
+      "levels": ["clock-wall-clock", "clock-hourglass", "clock-alarm-clock", "clock-wristwatch", "clock-stopwatch", "clock-digital-clock", "clock-pocket-watch", "clock-sundial", "clock-cuckoo-clock", "clock-grandfather-clock", "clock-clock-tower", "clock-clock-shop"],
+      "visual": { "cover": "clock-alarm-clock", "cardColor": "#c0392b", "cardShade": "#7d2219", "boardColor": "#f7efe0", "tableTint": "#f3ebdc", "truckVariant": "standard" }
     }
   ]
 }

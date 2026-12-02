@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Clocks (the wall clock to the clock shop)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "clock-wall-clock", "name": "Wall Clock", "themeId": "clocks", "image": "clock-wall-clock.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "clock-hourglass", "name": "Hourglass", "themeId": "clocks", "image": "clock-hourglass.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "clock-alarm-clock", "name": "Alarm Clock", "themeId": "clocks", "image": "clock-alarm-clock.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "clock-wristwatch", "name": "Wristwatch", "themeId": "clocks", "image": "clock-wristwatch.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "clock-stopwatch", "name": "Stopwatch", "themeId": "clocks", "image": "clock-stopwatch.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "clock-digital-clock", "name": "Digital Clock", "themeId": "clocks", "image": "clock-digital-clock.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "clock-pocket-watch", "name": "Pocket Watch", "themeId": "clocks", "image": "clock-pocket-watch.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "clock-sundial", "name": "Sundial", "themeId": "clocks", "image": "clock-sundial.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "clock-cuckoo-clock", "name": "Cuckoo Clock", "themeId": "clocks", "image": "clock-cuckoo-clock.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "clock-grandfather-clock", "name": "Grandfather Clock", "themeId": "clocks", "image": "clock-grandfather-clock.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "clock-clock-tower", "name": "Clock Tower", "themeId": "clocks", "image": "clock-clock-tower.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "clock-clock-shop", "name": "Clock Shop", "themeId": "clocks", "image": "clock-clock-shop.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}

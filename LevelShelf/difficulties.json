@@ -486,6 +486,18 @@
     { "level": "continent-europe", "tiers": ["continent-europe-very-easy", "continent-europe-easy", "continent-europe-medium", "continent-europe-hard", "continent-europe-extreme"] },
     { "level": "continent-north-america", "tiers": ["continent-north-america-very-easy", "continent-north-america-easy", "continent-north-america-medium", "continent-north-america-hard", "continent-north-america-extreme"] },
     { "level": "continent-asia", "tiers": ["continent-asia-very-easy", "continent-asia-easy", "continent-asia-medium", "continent-asia-hard", "continent-asia-extreme"] },
-    { "level": "continent-world-map", "tiers": ["continent-world-map-very-easy", "continent-world-map-easy", "continent-world-map-medium", "continent-world-map-hard", "continent-world-map-extreme"] }
+    { "level": "continent-world-map", "tiers": ["continent-world-map-very-easy", "continent-world-map-easy", "continent-world-map-medium", "continent-world-map-hard", "continent-world-map-extreme"] },
+    { "level": "clock-wall-clock", "tiers": ["clock-wall-clock-very-easy", "clock-wall-clock-easy", "clock-wall-clock-medium", "clock-wall-clock-hard", "clock-wall-clock-extreme"] },
+    { "level": "clock-hourglass", "tiers": ["clock-hourglass-very-easy", "clock-hourglass-easy", "clock-hourglass-medium", "clock-hourglass-hard", "clock-hourglass-extreme"] },
+    { "level": "clock-alarm-clock", "tiers": ["clock-alarm-clock-very-easy", "clock-alarm-clock-easy", "clock-alarm-clock-medium", "clock-alarm-clock-hard", "clock-alarm-clock-extreme"] },
+    { "level": "clock-wristwatch", "tiers": ["clock-wristwatch-very-easy", "clock-wristwatch-easy", "clock-wristwatch-medium", "clock-wristwatch-hard", "clock-wristwatch-extreme"] },
+    { "level": "clock-stopwatch", "tiers": ["clock-stopwatch-very-easy", "clock-stopwatch-easy", "clock-stopwatch-medium", "clock-stopwatch-hard", "clock-stopwatch-extreme"] },
+    { "level": "clock-digital-clock", "tiers": ["clock-digital-clock-very-easy", "clock-digital-clock-easy", "clock-digital-clock-medium", "clock-digital-clock-hard", "clock-digital-clock-extreme"] },
+    { "level": "clock-pocket-watch", "tiers": ["clock-pocket-watch-very-easy", "clock-pocket-watch-easy", "clock-pocket-watch-medium", "clock-pocket-watch-hard", "clock-pocket-watch-extreme"] },
+    { "level": "clock-sundial", "tiers": ["clock-sundial-very-easy", "clock-sundial-easy", "clock-sundial-medium", "clock-sundial-hard", "clock-sundial-extreme"] },
+    { "level": "clock-cuckoo-clock", "tiers": ["clock-cuckoo-clock-very-easy", "clock-cuckoo-clock-easy", "clock-cuckoo-clock-medium", "clock-cuckoo-clock-hard", "clock-cuckoo-clock-extreme"] },
+    { "level": "clock-grandfather-clock", "tiers": ["clock-grandfather-clock-very-easy", "clock-grandfather-clock-easy", "clock-grandfather-clock-medium", "clock-grandfather-clock-hard", "clock-grandfather-clock-extreme"] },
+    { "level": "clock-clock-tower", "tiers": ["clock-clock-tower-very-easy", "clock-clock-tower-easy", "clock-clock-tower-medium", "clock-clock-tower-hard", "clock-clock-tower-extreme"] },
+    { "level": "clock-clock-shop", "tiers": ["clock-clock-shop-very-easy", "clock-clock-shop-easy", "clock-clock-shop-medium", "clock-clock-shop-hard", "clock-clock-shop-extreme"] }
   ]
 }
