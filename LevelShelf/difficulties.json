@@ -522,6 +522,17 @@
     { "level": "energy-wave-energy", "tiers": ["energy-wave-energy-very-easy", "energy-wave-energy-easy", "energy-wave-energy-medium", "energy-wave-energy-hard", "energy-wave-energy-extreme"] },
     { "level": "energy-coal-plant", "tiers": ["energy-coal-plant-very-easy", "energy-coal-plant-easy", "energy-coal-plant-medium", "energy-coal-plant-hard", "energy-coal-plant-extreme"] },
     { "level": "energy-biogas", "tiers": ["energy-biogas-very-easy", "energy-biogas-easy", "energy-biogas-medium", "energy-biogas-hard", "energy-biogas-extreme"] },
-    { "level": "energy-power-grid", "tiers": ["energy-power-grid-very-easy", "energy-power-grid-easy", "energy-power-grid-medium", "energy-power-grid-hard", "energy-power-grid-extreme"] }
+    { "level": "energy-power-grid", "tiers": ["energy-power-grid-very-easy", "energy-power-grid-easy", "energy-power-grid-medium", "energy-power-grid-hard", "energy-power-grid-extreme"] },
+    { "level": "building-igloo", "tiers": ["building-igloo-very-easy", "building-igloo-easy", "building-igloo-medium", "building-igloo-hard", "building-igloo-extreme"] },
+    { "level": "building-tent", "tiers": ["building-tent-very-easy", "building-tent-easy", "building-tent-medium", "building-tent-hard", "building-tent-extreme"] },
+    { "level": "building-log-cabin", "tiers": ["building-log-cabin-very-easy", "building-log-cabin-easy", "building-log-cabin-medium", "building-log-cabin-hard", "building-log-cabin-extreme"] },
+    { "level": "building-lighthouse", "tiers": ["building-lighthouse-very-easy", "building-lighthouse-easy", "building-lighthouse-medium", "building-lighthouse-hard", "building-lighthouse-extreme"] },
+    { "level": "building-windmill", "tiers": ["building-windmill-very-easy", "building-windmill-easy", "building-windmill-medium", "building-windmill-hard", "building-windmill-extreme"] },
+    { "level": "building-skyscraper", "tiers": ["building-skyscraper-very-easy", "building-skyscraper-easy", "building-skyscraper-medium", "building-skyscraper-hard", "building-skyscraper-extreme"] },
+    { "level": "building-treehouse", "tiers": ["building-treehouse-very-easy", "building-treehouse-easy", "building-treehouse-medium", "building-treehouse-hard", "building-treehouse-extreme"] },
+    { "level": "building-castle", "tiers": ["building-castle-very-easy", "building-castle-easy", "building-castle-medium", "building-castle-hard", "building-castle-extreme"] },
+    { "level": "building-pagoda", "tiers": ["building-pagoda-very-easy", "building-pagoda-easy", "building-pagoda-medium", "building-pagoda-hard", "building-pagoda-extreme"] },
+    { "level": "building-suspension-bridge", "tiers": ["building-suspension-bridge-very-easy", "building-suspension-bridge-easy", "building-suspension-bridge-medium", "building-suspension-bridge-hard", "building-suspension-bridge-extreme"] },
+    { "level": "building-stadium", "tiers": ["building-stadium-very-easy", "building-stadium-easy", "building-stadium-medium", "building-stadium-hard", "building-stadium-extreme"] }
   ]
 }
