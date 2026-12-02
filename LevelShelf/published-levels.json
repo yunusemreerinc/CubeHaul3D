@@ -497,6 +497,18 @@
     { "levelId": "clock-cuckoo-clock", "themeId": "clocks", "sha256": "02ced2565a3e7c84899d636324e136c1961fe86061aabb359c26254d066bc267" },
     { "levelId": "clock-grandfather-clock", "themeId": "clocks", "sha256": "d68bcb7518e028efaf8b84aff0b940c0da38182b41992e4ebea79093fd113429" },
     { "levelId": "clock-clock-tower", "themeId": "clocks", "sha256": "8cd43b92ae38d4e03ae2b462b1a9c296574846d0fa85becc56ef54d2471f3106" },
-    { "levelId": "clock-clock-shop", "themeId": "clocks", "sha256": "a64405e9f4ce8fc99dbd9a7b2d2d764d1469e11c3e13dcaea0d0c26e9a0eec40" }
+    { "levelId": "clock-clock-shop", "themeId": "clocks", "sha256": "a64405e9f4ce8fc99dbd9a7b2d2d764d1469e11c3e13dcaea0d0c26e9a0eec40" },
+    { "levelId": "job-chef", "themeId": "professions", "sha256": "b2829041b95adeddb9a2d05b9b3780fb24602cd9b001f7c5c25b18e9b655aae2" },
+    { "levelId": "job-doctor", "themeId": "professions", "sha256": "f107b1f52f5465b6d3e6f0e79d83eb3ba69e7fa4df502797a2932f0fa99bf1ec" },
+    { "levelId": "job-builder", "themeId": "professions", "sha256": "e2aecaa5d4cc33d629a8202bb28fcec79abae5d249a68ed904f890c3edbdf172" },
+    { "levelId": "job-police-officer", "themeId": "professions", "sha256": "a7f675699b0036980f7dd98c8be10546afde63b72ef5356196f42a4eb72871d6" },
+    { "levelId": "job-firefighter", "themeId": "professions", "sha256": "a6d28a76445dda6fea27330fb7b8c84499399b7e460de30ce1867f6ac1aece26" },
+    { "levelId": "job-farmer", "themeId": "professions", "sha256": "2d77ff317e6f9022fc93440a89f0943007fa841cfcfcc7c8a444c8ba2f999a36" },
+    { "levelId": "job-painter", "themeId": "professions", "sha256": "93a4034f6d773c434ac4c2f10ab0df46fb67c935b4f99e454e5b4c798957a6bf" },
+    { "levelId": "job-mail-carrier", "themeId": "professions", "sha256": "fc6442d8739f65a21f26f1a0626e88b06f8eeae59a3a6b3fd48b108125224ee2" },
+    { "levelId": "job-pilot", "themeId": "professions", "sha256": "edbc8e894b3b6eac6fa698f8103cc99ab2529afe57e4bb5af1b078c5c1918640" },
+    { "levelId": "job-teacher", "themeId": "professions", "sha256": "0a22b5b50978feb3a88e847d2726b46f6596c1739c114869804170d48ec0d5f3" },
+    { "levelId": "job-scientist", "themeId": "professions", "sha256": "79b5878c20102a12ce34c271579cb7a639b7391c0cc06cac35318a40c3ddb2d9" },
+    { "levelId": "job-librarian", "themeId": "professions", "sha256": "f0da1e82a772db8a56398b558da125bf4cb003e6d5071d5b48b2a388686e632a" }
   ]
 }

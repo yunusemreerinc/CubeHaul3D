@@ -1091,6 +1091,38 @@ Clocks teması 12 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalı�
 | 11 | **Clock Tower** | `level-571-clock-clock-tower.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %42 | Expert |
 | 12 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %38 | Expert |
 
+### 3.29 Professions: meslekler (rafta)
+
+Professions teması 12 bölüm: meslekler, en sadeden en kalabalığa (`Tools/level-art/draw_professions.py`, kaynaklar
+`LevelSources/professions/`). Space'in astronotu tekrar edilmedi.
+
+- **Tahta:** 48×36. Her bölüm belden yukarısı görünen bir kişi: mesleğinin şapkası, kıyafeti ve aletleriyle, çalıştığı
+  yerin önünde (mutfak, hastane, şantiye, tarla, atölye, sınıf, laboratuvar, kütüphane…); 1728 küp, 6–15 renk.
+- **İnsanlar:** Üç ten rengi var (`#f3cfa6`, `#c68642`, `#8d5524`), her birinden dörder kişi.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Aşçı, doktor, inşaat işçisi, polis, itfaiyeci, çiftçi, ressam, postacı, pilot, öğretmen, bilim insanı ve
+  kütüphaneci.
+- **Çizim:** Yalnızca basit şekillerle. Pilotun arkasındaki bulutlar ve uzaktaki uçak, en kolay zorluğu kolay
+  kalmadığı için çıkarıldı.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve professions`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı itfaiyeci.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Chef** | `level-573-job-chef.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
+| 2 | **Doctor** | `level-574-job-doctor.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %96 | Easy |
+| 3 | **Builder** | `level-575-job-builder.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %92 | Easy |
+| 4 | **Police Officer** | `level-576-job-police-officer.level.json` | 48×36 | 1728 | 8 | all | 5 | 58 | %88 | Medium |
+| 5 | **Firefighter** | `level-577-job-firefighter.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %83 | Medium |
+| 6 | **Farmer** | `level-578-job-farmer.level.json` | 48×36 | 1728 | 12 | all | 5 | 73 | %79 | Medium |
+| 7 | **Painter** | `level-579-job-painter.level.json` | 48×36 | 1728 | 14 | all | 5 | 68 | %75 | Medium |
+| 8 | **Mail Carrier** | `level-580-job-mail-carrier.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %67 | Medium |
+| 9 | **Pilot** | `level-581-job-pilot.level.json` | 48×36 | 1728 | 7 | all | 5 | 56 | %58 | Hard |
+| 10 | **Teacher** | `level-582-job-teacher.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %50 | Hard |
+| 11 | **Scientist** | `level-583-job-scientist.level.json` | 48×36 | 1728 | 15 | all | 5 | 76 | %42 | Expert |
+| 12 | **Librarian** | `level-584-job-librarian.level.json` | 48×36 | 1728 | 14 | all | 5 | 69 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

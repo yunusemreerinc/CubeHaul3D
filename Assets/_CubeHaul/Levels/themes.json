@@ -43,13 +43,6 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "professions",
-      "name": "Professions",
-      "unlockAfter": 2,
-      "levels": [],
-      "visual": { "cover": "job-firefighter", "cardColor": "#3f6fb5", "cardShade": "#23447a", "boardColor": "#eef2f7", "tableTint": "#eaeef4", "truckVariant": "standard" }
     }
   ]
 }

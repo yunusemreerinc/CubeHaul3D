@@ -498,6 +498,18 @@
     { "level": "clock-cuckoo-clock", "tiers": ["clock-cuckoo-clock-very-easy", "clock-cuckoo-clock-easy", "clock-cuckoo-clock-medium", "clock-cuckoo-clock-hard", "clock-cuckoo-clock-extreme"] },
     { "level": "clock-grandfather-clock", "tiers": ["clock-grandfather-clock-very-easy", "clock-grandfather-clock-easy", "clock-grandfather-clock-medium", "clock-grandfather-clock-hard", "clock-grandfather-clock-extreme"] },
     { "level": "clock-clock-tower", "tiers": ["clock-clock-tower-very-easy", "clock-clock-tower-easy", "clock-clock-tower-medium", "clock-clock-tower-hard", "clock-clock-tower-extreme"] },
-    { "level": "clock-clock-shop", "tiers": ["clock-clock-shop-very-easy", "clock-clock-shop-easy", "clock-clock-shop-medium", "clock-clock-shop-hard", "clock-clock-shop-extreme"] }
+    { "level": "clock-clock-shop", "tiers": ["clock-clock-shop-very-easy", "clock-clock-shop-easy", "clock-clock-shop-medium", "clock-clock-shop-hard", "clock-clock-shop-extreme"] },
+    { "level": "job-chef", "tiers": ["job-chef-very-easy", "job-chef-easy", "job-chef-medium", "job-chef-hard", "job-chef-extreme"] },
+    { "level": "job-doctor", "tiers": ["job-doctor-very-easy", "job-doctor-easy", "job-doctor-medium", "job-doctor-hard", "job-doctor-extreme"] },
+    { "level": "job-builder", "tiers": ["job-builder-very-easy", "job-builder-easy", "job-builder-medium", "job-builder-hard", "job-builder-extreme"] },
+    { "level": "job-police-officer", "tiers": ["job-police-officer-very-easy", "job-police-officer-easy", "job-police-officer-medium", "job-police-officer-hard", "job-police-officer-extreme"] },
+    { "level": "job-firefighter", "tiers": ["job-firefighter-very-easy", "job-firefighter-easy", "job-firefighter-medium", "job-firefighter-hard", "job-firefighter-extreme"] },
+    { "level": "job-farmer", "tiers": ["job-farmer-very-easy", "job-farmer-easy", "job-farmer-medium", "job-farmer-hard", "job-farmer-extreme"] },
+    { "level": "job-painter", "tiers": ["job-painter-very-easy", "job-painter-easy", "job-painter-medium", "job-painter-hard", "job-painter-extreme"] },
+    { "level": "job-mail-carrier", "tiers": ["job-mail-carrier-very-easy", "job-mail-carrier-easy", "job-mail-carrier-medium", "job-mail-carrier-hard", "job-mail-carrier-extreme"] },
+    { "level": "job-pilot", "tiers": ["job-pilot-very-easy", "job-pilot-easy", "job-pilot-medium", "job-pilot-hard", "job-pilot-extreme"] },
+    { "level": "job-teacher", "tiers": ["job-teacher-very-easy", "job-teacher-easy", "job-teacher-medium", "job-teacher-hard", "job-teacher-extreme"] },
+    { "level": "job-scientist", "tiers": ["job-scientist-very-easy", "job-scientist-easy", "job-scientist-medium", "job-scientist-hard", "job-scientist-extreme"] },
+    { "level": "job-librarian", "tiers": ["job-librarian-very-easy", "job-librarian-easy", "job-librarian-medium", "job-librarian-hard", "job-librarian-extreme"] }
   ]
 }

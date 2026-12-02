@@ -176,6 +176,13 @@
       "unlockAfter": 2,
       "levels": ["clock-wall-clock", "clock-hourglass", "clock-alarm-clock", "clock-wristwatch", "clock-stopwatch", "clock-digital-clock", "clock-pocket-watch", "clock-sundial", "clock-cuckoo-clock", "clock-grandfather-clock", "clock-clock-tower", "clock-clock-shop"],
       "visual": { "cover": "clock-alarm-clock", "cardColor": "#c0392b", "cardShade": "#7d2219", "boardColor": "#f7efe0", "tableTint": "#f3ebdc", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "professions",
+      "name": "Professions",
+      "unlockAfter": 2,
+      "levels": ["job-chef", "job-doctor", "job-builder", "job-police-officer", "job-firefighter", "job-farmer", "job-painter", "job-mail-carrier", "job-pilot", "job-teacher", "job-scientist", "job-librarian"],
+      "visual": { "cover": "job-firefighter", "cardColor": "#3f6fb5", "cardShade": "#23447a", "boardColor": "#eef2f7", "tableTint": "#eaeef4", "truckVariant": "standard" }
     }
   ]
 }

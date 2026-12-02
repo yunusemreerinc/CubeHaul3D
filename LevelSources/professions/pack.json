@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Professions (the chef to the librarian)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "job-chef", "name": "Chef", "themeId": "professions", "image": "job-chef.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "job-doctor", "name": "Doctor", "themeId": "professions", "image": "job-doctor.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "job-builder", "name": "Builder", "themeId": "professions", "image": "job-builder.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 2.0, "targetWinRate": 0.92},
+    {"levelId": "job-police-officer", "name": "Police Officer", "themeId": "professions", "image": "job-police-officer.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "job-firefighter", "name": "Firefighter", "themeId": "professions", "image": "job-firefighter.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 2.0, "targetWinRate": 0.83},
+    {"levelId": "job-farmer", "name": "Farmer", "themeId": "professions", "image": "job-farmer.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 0.6, "targetWinRate": 0.79},
+    {"levelId": "job-painter", "name": "Painter", "themeId": "professions", "image": "job-painter.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "job-mail-carrier", "name": "Mail Carrier", "themeId": "professions", "image": "job-mail-carrier.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "job-pilot", "name": "Pilot", "themeId": "professions", "image": "job-pilot.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "job-teacher", "name": "Teacher", "themeId": "professions", "image": "job-teacher.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "job-scientist", "name": "Scientist", "themeId": "professions", "image": "job-scientist.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "job-librarian", "name": "Librarian", "themeId": "professions", "image": "job-librarian.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}

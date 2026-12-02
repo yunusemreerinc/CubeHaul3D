@@ -139,14 +139,11 @@ def mail_carrier(p, skin):
 
 
 def pilot(p, skin):
-    p.ell((2, 3, 12, 7), WHT); p.ell((36, 1, 46, 5), WHT)                # clouds
-    p.poly([(34, 10), (46, 9), (46, 11)], GREY); p.poly([(40, 10), (37, 6), (39, 10)], GREY)  # a plane far away
     p.person(skin, NAVY)
     p.poly([(19, 22), (29, 22), (24, 30)], WHT); p.line([(24, 24), (24, 31)], INK)  # shirt and tie
     p.rect((12, 23, 16, 24), GOLD); p.rect((32, 23, 36, 24), GOLD)       # epaulettes
     p.rect((15, 2, 33, 7), WHT); p.rect((14, 7, 34, 8), INK)             # the white cap
     p.line([(20, 4), (28, 4)], GOLD); p.ell((23, 3, 25, 5), GOLD)        # its wings
-    p.line([(29, 27), (33, 27)], GOLD)                                   # wings on the chest
 
 
 def teacher(p, skin):
