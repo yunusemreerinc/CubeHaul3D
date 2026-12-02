@@ -159,6 +159,10 @@ Etiketler: ≥ %90 Easy, ≥ %65 Medium, ≥ %45 Hard, altı Expert.
   yüzden her temanın ilk bölümü (ve kapağı) aynı kaldı.
 - **Rakamlar ve harfler:** Paketleri `"themeOrder": "pack"` ile temayı kendi sırasıyla (0 … 9, A … Z) diziyor. Zorluk
   0'dan 9'a kesin olarak, A'dan Z'ye hiç düşmeden artıyor (§3.1, §3.2).
+- **Bölüm adları:** Oyundaki ve raftaki her bölümün adı başka hiçbir bölümünkiyle aynı değil (büyük/küçük harf
+  ayırmadan; `StarterPackTests.EveryLevelHasANameOfItsOwn`). Bunun için Space'in roketi **Space Rocket**, Instruments'ın
+  üçgeni **Music Triangle**, Elements'in cıvası **Mercury (Hg)**, Spacecraft'ın kargo gemisi **Space Freighter** oldu
+  (Cars'ın Rocket'ı, Geometry'nin Triangle'ı, Planets'in Mercury'si ve Boats'un Cargo Ship'i adlarını korudu).
 
 ### 3.1 Rakamlar 0–9 (cube-hunt'ın sayı bölümleri)
 
@@ -536,7 +540,7 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
 | 2 | **Comet** | `level-345-space-comet.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %96 | Easy |
-| 3 | **Rocket** | `level-346-space-rocket.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %92 | Easy |
+| 3 | **Space Rocket** | `level-346-space-rocket.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %92 | Easy |
 | 4 | **UFO** | `level-347-space-ufo.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %88 | Medium |
 | 5 | **Satellite** | `level-348-space-satellite.level.json` | 48×36 | 1728 | 9 | all | 5 | 59 | %83 | Medium |
 | 6 | **Alien** | `level-349-space-alien.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %79 | Medium |
@@ -765,7 +769,7 @@ kaynaklar `LevelSources/instruments/`).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Triangle** | `level-437-music-triangle.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
+| 1 | **Music Triangle** | `level-437-music-triangle.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
 | 2 | **Maracas** | `level-438-music-maracas.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %96 | Easy |
 | 3 | **Tambourine** | `level-439-music-tambourine.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %92 | Easy |
 | 4 | **Drum** | `level-440-music-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %88 | Medium |
@@ -1228,7 +1232,7 @@ Cars'ın roketi tekrar edilmedi.
   helikopterinin altında Mars, fırlatma rampasının altında Dünya; 1728 küp, 6–12 renk.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dönüş kapsülü, Ay iniş aracı, uzay sondası, güneş yelkeni, kaçış kapsülü, Mars helikopteri, uzay
-  uçağı, kargo gemisi, yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
+  uçağı, kargo gemisi (Space Freighter), yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
 - **Çizim:** Yalnızca basit şekillerle. Uzay limanının kolu önce tahtanın iki kenarına kadar uzanıyordu; Hard zorluğu
   %0'a düşüp Extreme yapılamadığı için iki yanda boşluk bırakıldı.
 - **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
@@ -1244,7 +1248,7 @@ Cars'ın roketi tekrar edilmedi.
 | 5 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %83 | Medium |
 | 6 | **Mars Helicopter** | `level-625-craft-mars-helicopter.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %79 | Medium |
 | 7 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
-| 8 | **Cargo Ship** | `level-627-craft-cargo-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %67 | Medium |
+| 8 | **Space Freighter** | `level-627-craft-cargo-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %67 | Medium |
 | 9 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
 | 10 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %50 | Hard |
 | 11 | **Launch Pad** | `level-630-craft-launch-pad.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
@@ -1254,7 +1258,7 @@ Cars'ın roketi tekrar edilmedi.
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (423) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (424) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 

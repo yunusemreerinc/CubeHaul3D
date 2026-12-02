@@ -4,7 +4,7 @@
   "name": "Instruments (the triangle to the piano)",
   "themeOrder": "pack",
   "levels": [
-{"levelId": "music-triangle", "name": "Triangle", "themeId": "instruments", "image": "music-triangle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+{"levelId": "music-triangle", "name": "Music Triangle", "themeId": "instruments", "image": "music-triangle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
     {"levelId": "music-maracas", "name": "Maracas", "themeId": "instruments", "image": "music-maracas.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
     {"levelId": "music-tambourine", "name": "Tambourine", "themeId": "instruments", "image": "music-tambourine.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.92},
     {"levelId": "music-drum", "name": "Drum", "themeId": "instruments", "image": "music-drum.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},

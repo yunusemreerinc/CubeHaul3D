@@ -18,6 +18,7 @@ RED, YEL, BLU, ORG, GRN, WHT, INK, GRY, BRN, GOLD, PUR = ('#e63946', '#ffd23f', 
 ORDER = ['triangle', 'maracas', 'tambourine', 'drum', 'trumpet', 'xylophone', 'guitar', 'violin', 'saxophone', 'harp',
          'accordion', 'piano']
 NAMES = {n: n.capitalize() for n in ORDER}
+NAMES['triangle'] = 'Music Triangle'  # the shape Triangle is a Geometry level; every level's name is its own
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)

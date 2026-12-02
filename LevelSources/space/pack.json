@@ -6,7 +6,7 @@
   "levels": [
 {"levelId": "space-shooting-star", "name": "Shooting Star", "themeId": "space", "image": "space-shooting-star.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
     {"levelId": "space-comet", "name": "Comet", "themeId": "space", "image": "space-comet.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.96},
-    {"levelId": "space-rocket", "name": "Rocket", "themeId": "space", "image": "space-rocket.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "space-rocket", "name": "Space Rocket", "themeId": "space", "image": "space-rocket.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.92},
     {"levelId": "space-ufo", "name": "UFO", "themeId": "space", "image": "space-ufo.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
     {"levelId": "space-satellite", "name": "Satellite", "themeId": "space", "image": "space-satellite.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.2, "targetWinRate": 0.83},
     {"levelId": "space-alien", "name": "Alien", "themeId": "space", "image": "space-alien.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.79},

@@ -83,7 +83,7 @@
     {"levelId": "element-ir", "name": "Iridium", "themeId": "elements", "image": "element-ir.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.542},
     {"levelId": "element-pt", "name": "Platinum", "themeId": "elements", "image": "element-pt.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.6, "targetWinRate": 0.542},
     {"levelId": "element-au", "name": "Gold", "themeId": "elements", "image": "element-au.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.542},
-    {"levelId": "element-hg", "name": "Mercury", "themeId": "elements", "image": "element-hg.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "element-hg", "name": "Mercury (Hg)", "themeId": "elements", "image": "element-hg.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.542},
     {"levelId": "element-tl", "name": "Thallium", "themeId": "elements", "image": "element-tl.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.542},
     {"levelId": "element-pb", "name": "Lead", "themeId": "elements", "image": "element-pb.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.5},
     {"levelId": "element-bi", "name": "Bismuth", "themeId": "elements", "image": "element-bi.png", "gridSize": 40, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.5},

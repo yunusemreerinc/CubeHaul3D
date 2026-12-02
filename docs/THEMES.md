@@ -45,13 +45,13 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Traffic Signs | Stop, Yield, No Entry, Parking, Pedestrian Crossing, Speed Limit 50, No Left Turn, No U-Turn, School Crossing, Slippery Road, Road Works, Traffic Lights (trafik işaretleri, rafta; [LEVEL_PACK.md §3.7](LEVEL_PACK.md)) | 2 Planets bölümü |
 | Construction | Dump Truck, Bulldozer, Road Roller, Forklift, Cement Mixer, Wheel Loader, Excavator, Backhoe Loader, Skid Steer, Asphalt Paver, Mobile Crane, Tower Crane (inşaat makineleri, rafta; [LEVEL_PACK.md §3.8](LEVEL_PACK.md)) | 2 Traffic Signs bölümü |
 | Sea Life | Starfish, Jellyfish, Crab, Seahorse, Pufferfish, Octopus, Dolphin, Whale, Shark, Stingray, Lobster, Squid (deniz canlıları, rafta; [LEVEL_PACK.md §3.9](LEVEL_PACK.md)) | 2 Construction bölümü |
-| Space | Shooting Star, Comet, Rocket, UFO, Satellite, Alien, Telescope, Astronaut, Rover, Space Shuttle, Space Station, Galaxy (uzay, rafta; [LEVEL_PACK.md §3.10](LEVEL_PACK.md)) | 2 Sea Life bölümü |
+| Space | Shooting Star, Comet, Space Rocket, UFO, Satellite, Alien, Telescope, Astronaut, Rover, Space Shuttle, Space Station, Galaxy (uzay, rafta; [LEVEL_PACK.md §3.10](LEVEL_PACK.md)) | 2 Sea Life bölümü |
 | Vegetables | Tomato, Carrot, Potato, Onion, Radish, Pepper, Cucumber, Eggplant, Corn, Peas, Broccoli, Pumpkin (sebzeler, rafta; [LEVEL_PACK.md §3.12](LEVEL_PACK.md)) | 2 Space bölümü |
 | Amusement Park | Balloons, Cotton Candy, Popcorn, Ticket, Circus Tent, Bumper Car, Swing Ride, Drop Tower, Pirate Ship, Carousel, Ferris Wheel, Roller Coaster (lunapark, rafta; [LEVEL_PACK.md §3.13](LEVEL_PACK.md)) | 2 Vegetables bölümü |
 | Boats | Canoe, Rowboat, Sailboat, Jet Ski, Speedboat, Fishing Boat, Tugboat, Submarine, Ferry, Yacht, Cargo Ship, Cruise Ship (deniz araçları, rafta; [LEVEL_PACK.md §3.15](LEVEL_PACK.md)) | 2 Amusement Park bölümü |
 | Aircraft | Paper Plane, Hot Air Balloon, Blimp, Glider, Biplane, Propeller Plane, Seaplane, Helicopter, Drone, Fighter Jet, Cargo Plane, Airliner (hava araçları, rafta; [LEVEL_PACK.md §3.16](LEVEL_PACK.md)) | 2 Boats bölümü |
 | Land Vehicles | Skateboard, Bicycle, Motorcycle, Go-Kart, Delivery Van, Ambulance, Police Car, Camper Van, Garbage Truck, Monster Truck, Tram, Steam Train (kara araçları, rafta; [LEVEL_PACK.md §3.17](LEVEL_PACK.md)) | 2 Aircraft bölümü |
-| Instruments | Triangle, Maracas, Tambourine, Drum, Trumpet, Xylophone, Guitar, Violin, Saxophone, Harp, Accordion, Piano (müzik aletleri, rafta; [LEVEL_PACK.md §3.18](LEVEL_PACK.md)) | 2 Land Vehicles bölümü |
+| Instruments | Music Triangle, Maracas, Tambourine, Drum, Trumpet, Xylophone, Guitar, Violin, Saxophone, Harp, Accordion, Piano (müzik aletleri, rafta; [LEVEL_PACK.md §3.18](LEVEL_PACK.md)) | 2 Land Vehicles bölümü |
 | Sports | Dumbbell, Soccer Ball, Basketball, Shuttlecock, Baseball, Tennis, Ping-Pong, Table Tennis, Golf, Tennis Court, Bowling, Soccer Goal, Boxing Glove, Basketball Hoop, Hockey, Roller Skate, Soccer Field, Beach Volleyball, Swimming Pool, Ski Slope (spor aletleri ve sporlar, rafta; [LEVEL_PACK.md §3.19](LEVEL_PACK.md)) | 2 Instruments bölümü |
 | New Year | Bauble, Candy Cane, Gift, Bell, Santa Hat, Stocking, Gingerbread, Snowman, Reindeer, Sleigh, New Year Tree, Fireworks (yılbaşı, rafta; [LEVEL_PACK.md §3.20](LEVEL_PACK.md)) | 2 Sports bölümü |
 | Halloween | Candy, Ghost, Bat, Witch Hat, Jack-o'-Lantern, Spider Web, Candle, Cauldron, Black Cat, Broomstick, Owl, Haunted House (cadılar bayramı, rafta; [LEVEL_PACK.md §3.21](LEVEL_PACK.md)) | 2 New Year bölümü |
@@ -66,7 +66,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Energy | Battery, Solar Panel, Wind Turbine, Oil Pump, Charging Station, Hydro Dam, Nuclear Plant, Geothermal Plant, Wave Energy, Coal Plant, Biogas, Power Grid (enerji türleri, rafta; [LEVEL_PACK.md §3.30](LEVEL_PACK.md)) | 2 Professions bölümü |
 | Buildings | Igloo, Tent, Log Cabin, Lighthouse, Windmill, Skyscraper, Treehouse, Castle, Pagoda, Suspension Bridge, Stadium (binalar, rafta; [LEVEL_PACK.md §3.31](LEVEL_PACK.md)) | 2 Energy bölümü |
 | Retro | Floppy Disk, Cassette Tape, Lava Lamp, Rotary Phone, Film Camera, Retro TV, Joystick, Typewriter, Record Player, Boombox, Arcade Machine, Jukebox (retro eşyalar, rafta; [LEVEL_PACK.md §3.32](LEVEL_PACK.md)) | 2 Buildings bölümü |
-| Spacecraft | Capsule, Lunar Lander, Space Probe, Solar Sail, Escape Pod, Mars Helicopter, Space Plane, Cargo Ship, Starfighter, Asteroid Miner, Launch Pad, Space Dock (uzay araçları, rafta; [LEVEL_PACK.md §3.33](LEVEL_PACK.md)) | 2 Retro bölümü |
+| Spacecraft | Capsule, Lunar Lander, Space Probe, Solar Sail, Escape Pod, Mars Helicopter, Space Plane, Space Freighter, Starfighter, Asteroid Miner, Launch Pad, Space Dock (uzay araçları, rafta; [LEVEL_PACK.md §3.33](LEVEL_PACK.md)) | 2 Retro bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
