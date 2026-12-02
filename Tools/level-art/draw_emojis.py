@@ -1,20 +1,23 @@
 """Draws the Emojis theme's levels (LevelSources/emojis), one pixel per cube.
 
-The Smileys & Emotion emojis of Unicode (Emoji 17.0), all 171 of them in Unicode's order: the faces, the cat and
-monkey faces, the hearts and the other signs of feeling (kiss mark, hundred points, speech balloons, zzz…), each on a
-48 x 36 board of soft lilac. Our own drawings from simple shapes, after what each emoji is (no outside artwork, none
-of any vendor's emoji designs). Ghost and Alien are named Ghost Emoji and Alien Emoji: Halloween and Space have a
-Ghost and an Alien.
+Emojis of Unicode (Emoji 17.0), in Unicode's order, each on a 48 x 36 board of soft lilac: all 171 of the Smileys &
+Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…), the
+39 hand gestures of People & Body (all but the middle finger) and all 224 of the Symbols group (signs, arrows,
+religious and zodiac signs, media buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
+from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
+that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
+Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
+Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
     python3 Tools/level-art/draw_emojis.py LevelSources/emojis
 
-Needs Pillow.
+Needs Pillow and those fonts (fonts-dejavu, fonts-freefont-ttf, fonts-wqy-zenhei on Debian and Ubuntu).
 """
 import itertools, math, os, sys
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 48, 36
 CX, CY, R = 24, 18, 15
@@ -871,6 +874,300 @@ def folded_hands(p):
     for (x, y) in ((10, 6), (38, 6), (8, 14), (40, 14)): p.line([(x, y), (x + (2 if x < 24 else -2), y - 2)], YEL, 2)
 
 
+# ---- symbols ------------------------------------------------------------------------------------------------------
+# Most symbols are a sign on a rounded tile, as emojis show them. Letters, digits and the signs that are characters
+# (arrows, the zodiac, religious signs…) come from fonts on the system, made into pixels at the size that fits:
+# DejaVu Sans, FreeFont and, for the Japanese buttons, WenQuanYi Zen Hei. Pictures (people, suitcases, the media
+# buttons, shapes…) are drawn here.
+
+FONTS = {'bold': '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 'sans': '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+         'free': '/usr/share/fonts/truetype/freefont/FreeSansBold.ttf', 'serif': '/usr/share/fonts/truetype/freefont/FreeSerifBold.ttf',
+         'freer': '/usr/share/fonts/truetype/freefont/FreeSans.ttf', 'dserif': '/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf',
+         'cjk': '/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc'}
+TBLUE, TPURP, TGREY, TRED, TORG, TGREEN, BLACK = '#3a7bd5', '#8e5bd0', '#8d96a8', '#e8283c', '#ff8c2b', '#3fae4a', '#1d1d24'
+GOLD = '#d9a400'
+TILE = (8, 2, 39, 33)
+
+
+def glyph(p, text, c, box=(12, 6, 35, 29), font='bold'):
+    """The text in the font, as large as fits the box, centred in it, in one colour."""
+    x0, y0, x1, y1 = box; bw, bh = x1 - x0 + 1, y1 - y0 + 1
+    for size in range(64, 4, -1):
+        f = ImageFont.truetype(FONTS[font], size)
+        m = Image.new('L', (220, 140), 0); ImageDraw.Draw(m).text((30, 20), text, font=f, fill=255)
+        m = m.point(lambda v: 255 if v >= 128 else 0)
+        bb = m.getbbox()
+        if bb and bb[2] - bb[0] <= bw and bb[3] - bb[1] <= bh: break
+    m = m.crop(bb)
+    p.im.paste(Image.new('RGBA', m.size, rgb(c)), (x0 + (bw - m.width) // 2, y0 + (bh - m.height) // 2), m)
+
+
+def tile(p, c=TBLUE, box=TILE, r=5): p.rrect(box, c, r)
+
+def tiled(text, c=TBLUE, font='bold', fg=WHT, box=(12, 6, 35, 29)):
+    def f(p): tile(p, c); glyph(p, text, fg, box, font)
+    return f
+
+def bare(text, c, font='bold', box=(10, 3, 37, 32)):
+    def f(p): glyph(p, text, c, box, font)
+    return f
+
+
+def person(p, x, y, c=WHT, dress=False):
+    """A restroom-sign person, 22 tall, its head's top at (x, y)."""
+    p.ell((x - 2, y, x + 2, y + 4), c)
+    if dress: p.poly([(x, y + 5), (x - 5, y + 16), (x + 5, y + 16)], c)
+    else: p.rect((x - 3, y + 5, x + 3, y + 14), c)
+    p.rect((x - 3, y + 14, x - 1, y + 22), c); p.rect((x + 1, y + 14, x + 3, y + 22), c)
+
+def suitcase(p, x0, y0, c=WHT, w=14, h=10):
+    p.rect((x0 + w // 2 - 3, y0 - 3, x0 + w // 2 + 3, y0), c); p.rect((x0 + w // 2 - 1, y0 - 2, x0 + w // 2 + 1, y0 - 1), TBLUE)
+    p.rrect((x0, y0, x0 + w, y0 + h), c, 2)
+
+
+def atm_sign(p): tile(p); glyph(p, 'ATM', WHT, (11, 10, 36, 25))
+
+def litter_in_bin_sign(p):
+    tile(p); person(p, 18, 7); p.line([(21, 14), (27, 18)], WHT, 2); p.rect((27, 18, 28, 19), WHT)
+    p.poly([(26, 22), (34, 22), (33, 30), (27, 30)], WHT)
+
+def potable_water(p):
+    tile(p); p.rect((14, 9, 26, 12), WHT); p.rect((24, 12, 26, 16), WHT)   # the tap
+    p.line([(25, 18), (25, 21)], WHT); p.poly([(20, 22), (31, 22), (30, 30), (21, 30)], WHT)  # water into a glass
+
+def men_s_room(p): tile(p); person(p, 24, 6)
+def women_s_room(p): tile(p, '#e85d9a'); person(p, 24, 6, dress=True)
+def restroom(p): tile(p); person(p, 17, 6); p.line([(24, 6), (24, 29)], WHT); person(p, 31, 6, dress=True)
+
+def baby_symbol(p):
+    tile(p, TORG); p.ell((17, 7, 31, 21), WHT); p.ell((21, 12, 23, 14), TORG); p.ell((25, 12, 27, 14), TORG)
+    p.ell((22, 16, 26, 19), TORG); p.rect((19, 21, 29, 29), WHT)
+
+def water_closet(p): tile(p); glyph(p, 'WC', WHT, (12, 9, 35, 26))
+
+def passport_control(p):
+    tile(p); p.rrect((15, 7, 33, 29), WHT, 2); p.d.ellipse((19, 11, 29, 21), outline=rgb(TBLUE), width=2)
+    p.line([(24, 11), (24, 21)], TBLUE); p.line([(19, 16), (29, 16)], TBLUE); p.rect((18, 24, 30, 25), TBLUE)
+
+def customs(p): tile(p); suitcase(p, 14, 13, w=20, h=13); p.line([(20, 19), (23, 22), (29, 15)], TBLUE, 2)
+def baggage_claim(p): tile(p); suitcase(p, 15, 11, w=18, h=11); p.rect((11, 26, 36, 28), WHT); p.ell((12, 28, 15, 31), WHT); p.ell((32, 28, 35, 31), WHT)
+
+def left_luggage(p):
+    tile(p); suitcase(p, 12, 13, w=16, h=13); p.ell((28, 10, 34, 16), WHT); p.ell((30, 12, 32, 14), TBLUE)
+    p.rect((30, 16, 32, 27), WHT); p.rect((32, 22, 34, 23), WHT); p.rect((32, 25, 34, 26), WHT)  # a key
+
+def warning(p):
+    p.poly([(24, 2), (44, 33), (4, 33)], YEL); p.line([(24, 2), (44, 33), (4, 33), (24, 2)], BLACK)
+    glyph(p, '!', BLACK, (19, 12, 29, 30))
+
+def children_crossing(p):
+    p.poly([(24, 1), (44, 33), (4, 33)], YEL)
+    for (x, s) in ((19, 0), (28, 2)):                                    # two children walking
+        p.ell((x - 2, 12 + s, x + 2, 16 + s), BLACK); p.rect((x - 2, 17 + s, x + 2, 24 + s), BLACK)
+        p.line([(x - 1, 24 + s), (x - 3, 30)], BLACK, 2); p.line([(x + 1, 24 + s), (x + 3, 30)], BLACK, 2)
+
+def no_entry(p): p.ell((7, 1, 41, 35), TRED); p.rect((13, 15, 35, 21), WHT)
+
+def prohibit(p):
+    p.d.ellipse((7, 1, 41, 35), outline=rgb(TRED), width=4); p.line([(12, 6), (36, 30)], TRED, 4)
+
+def prohibited(p): prohibit(p)
+
+def bicycle(p, c=BLACK):
+    for x in (15, 33): p.d.ellipse((x - 5, 17, x + 5, 27), outline=rgb(c), width=2)
+    p.line([(15, 22), (21, 13), (30, 13), (33, 22)], c, 2); p.line([(21, 13), (24, 22), (30, 13)], c, 2); p.line([(19, 11), (23, 11)], c, 2)
+
+def no_bicycles(p): bicycle(p); prohibit(p)
+def no_smoking(p): p.rect((11, 18, 33, 22), BLACK); p.rect((33, 18, 37, 22), ORG); p.arc((32, 8, 38, 16), 90, 270, GREY); prohibit(p)
+def no_littering(p): person(p, 20, 7, BLACK); p.line([(23, 14), (29, 18)], BLACK, 2); p.rect((29, 20, 31, 22), BLACK); prohibit(p)
+def non_potable_water(p): p.rect((14, 9, 26, 12), BLACK); p.rect((24, 12, 26, 16), BLACK); p.poly([(20, 22), (31, 22), (30, 30), (21, 30)], BLACK); prohibit(p)
+def no_pedestrians(p): person(p, 24, 6, BLACK); prohibit(p)
+def no_mobile_phones(p): p.rrect((18, 6, 30, 30), BLACK, 2); p.rect((20, 9, 28, 25), WHT); prohibit(p)
+def no_one_under_eighteen(p): glyph(p, '18', BLACK, (13, 9, 35, 27)); prohibit(p)
+
+def radioactive(p): p.ell((7, 1, 41, 35), YEL); glyph(p, '☢', BLACK, (9, 3, 39, 33), 'sans')
+def biohazard(p): p.ell((7, 1, 41, 35), YEL); glyph(p, '☣', BLACK, (10, 4, 38, 32), 'sans')
+
+def turning(p, clockwise):
+    tile(p)
+    for (a0, a1) in ((200, 340), (20, 160)): p.arc((14, 8, 34, 28), a0, a1, WHT, 3)
+    if clockwise: p.poly([(33, 13), (37, 19), (29, 19)], WHT); p.poly([(15, 23), (11, 17), (19, 17)], WHT)
+    else: p.poly([(15, 13), (11, 19), (19, 19)], WHT); p.poly([(33, 23), (37, 17), (29, 17)], WHT)
+
+def clockwise_vertical_arrows(p): turning(p, True)
+def counterclockwise_arrows_button(p): turning(p, False)
+
+def word_arrow(word, arrow):
+    def f(p):
+        glyph(p, arrow, BLACK, (10, 2, 37, 14), 'sans'); glyph(p, word, BLACK, (6, 18, 41, 31))
+    return f
+
+def place_of_worship(p):
+    tile(p, TPURP); p.ell((15, 9, 20, 14), WHT)                          # someone kneeling to pray
+    p.poly([(17, 15), (27, 18), (31, 28), (16, 28)], WHT); p.line([(20, 17), (27, 11)], WHT, 2)
+
+def menorah(p):
+    tile(p, TPURP); p.rect((23, 26, 25, 30), WHT); p.rect((17, 30, 31, 31), WHT)
+    for k in range(-3, 4):
+        x = 24 + 3 * k; p.line([(x, 25), (x, 15 if k else 12)], WHT); p.dot(x, (13 if k else 10), YEL)
+    p.arc((15, 15, 33, 30), 0, 180, WHT, 1)
+
+def dotted_six_pointed_star(p): tile(p, TPURP); glyph(p, '✡', WHT, (12, 5, 35, 30), 'sans'); p.ell((22, 16, 26, 20), YEL)
+
+def khanda(p):
+    tile(p, TPURP); p.d.ellipse((16, 12, 32, 28), outline=rgb(WHT), width=2)
+    p.poly([(24, 4), (26, 8), (25, 30), (23, 30), (22, 8)], WHT)
+    for s in (-1, 1): p.arc((24 + 2 * s - 12, 10, 24 + 2 * s + 12, 34), 180 if s > 0 else 270, 270 if s > 0 else 360, WHT, 2)
+
+def ophiuchus(p):
+    tile(p, TPURP); p.line([(13, 10), (17, 7), (21, 10), (25, 7), (29, 10), (33, 7)], WHT, 2)  # the serpent over…
+    p.arc((14, 12, 34, 34), 180, 360, WHT, 3); p.line([(16, 23), (16, 29)], WHT, 3); p.line([(32, 23), (32, 29)], WHT, 3)
+
+def media(*shapes):
+    """A blue tile with media-button shapes: ('tri', x, dir), ('bar', x), ('dot',), ('sq',)."""
+    def f(p):
+        tile(p)
+        for sh in shapes:
+            k = sh[0]
+            if k == 'tri':
+                x, d = sh[1], sh[2]; o = sh[3] if len(sh) > 3 else 0   # o: how far an up/down triangle is moved
+                if d == 'r': p.poly([(x, 9), (x + 10, 18), (x, 27)], WHT)
+                elif d == 'l': p.poly([(x + 10, 9), (x, 18), (x + 10, 27)], WHT)
+                elif d == 'u': p.poly([(x, 4 + o), (x + 9, 13 + o), (x - 9, 13 + o)], WHT)
+                elif d == 'd': p.poly([(x, 32 - o), (x + 9, 23 - o), (x - 9, 23 - o)], WHT)
+            elif k == 'bar': p.rect((sh[1], 9, sh[1] + 2, 27), WHT)
+            elif k == 'dot': p.ell((15, 9, 33, 27), WHT)
+            elif k == 'sq': p.rect((15, 9, 33, 27), WHT)
+    return f
+
+def looped(p, single=False):
+    tile(p); p.d.rounded_rectangle((13, 11, 35, 25), radius=5, outline=rgb(WHT), width=2)
+    p.poly([(26, 8), (31, 11), (26, 14)], TBLUE); p.poly([(28, 8), (33, 11), (28, 14)], WHT)
+    p.poly([(22, 22), (17, 25), (22, 28)], TBLUE); p.poly([(20, 22), (15, 25), (20, 28)], WHT)
+    if single: glyph(p, '1', WHT, (21, 14, 27, 22))
+
+def shuffle_tracks_button(p):
+    tile(p); p.line([(12, 12), (20, 12), (28, 24), (33, 24)], WHT, 2); p.line([(12, 24), (20, 24), (28, 12), (33, 12)], WHT, 2)
+    p.poly([(33, 9), (37, 12), (33, 15)], WHT); p.poly([(33, 21), (37, 24), (33, 27)], WHT)
+
+def repeat_button(p): looped(p)
+def repeat_single_button(p): looped(p, True)
+
+def eject_button(p): tile(p); p.poly([(24, 8), (34, 20), (14, 20)], WHT); p.rect((14, 23, 34, 26), WHT)
+
+def cinema(p):
+    tile(p); p.rrect((12, 14, 30, 27), WHT, 2); p.poly([(30, 18), (37, 14), (37, 27), (30, 23)], WHT)
+    p.ell((13, 6, 20, 13), WHT); p.ell((21, 6, 28, 13), WHT)
+
+def sun_button(p, rays):
+    tile(p, TORG); p.ell((19, 13, 29, 23), WHT)
+    for k in range(8):
+        a = math.radians(k * 45)
+        p.line([(24 + 7 * math.cos(a), 18 + 7 * math.sin(a)), (24 + (7 + rays) * math.cos(a), 18 + (7 + rays) * math.sin(a))], WHT, 2)
+
+def dim_button(p): sun_button(p, 2)
+def bright_button(p): sun_button(p, 6)
+
+def antenna_bars(p):
+    tile(p)
+    for k in range(4): p.rect((14 + 5 * k, 26 - 5 * k, 17 + 5 * k, 28), WHT)
+
+def wireless(p):
+    tile(p)
+    for r in (12, 8, 4): p.arc((24 - r, 25 - r, 24 + r, 25 + r), 225, 315, WHT, 2)
+    p.ell((22, 24, 26, 28), WHT)
+
+def phone_tile(p, c, extra):
+    tile(p, c); p.rrect((19, 7, 29, 29), WHT, 2); p.rect((21, 10, 27, 24), c); extra(p)
+
+def vibration_mode(p):
+    phone_tile(p, TORG, lambda p: [p.line([(x, 12), (x + 2 * s, 18), (x, 24)], WHT) for (x, s) in ((15, -1), (33, 1))])
+
+def mobile_phone_off(p): phone_tile(p, TORG, lambda p: p.line([(14, 8), (34, 28)], WHT, 2))
+
+def plus_sign(p, c=BLACK): p.rect((21, 6, 27, 30), c); p.rect((12, 15, 36, 21), c)
+def plus(p): plus_sign(p)
+def minus(p): p.rect((12, 15, 36, 21), BLACK)
+def divide(p): p.rect((12, 15, 36, 20), BLACK); p.ell((21, 5, 27, 11), BLACK); p.ell((21, 24, 27, 30), BLACK)
+def multiply(p): p.line([(14, 8), (34, 28)], BLACK, 6); p.line([(14, 28), (34, 8)], BLACK, 6)
+def heavy_equals_sign(p): p.rect((12, 11, 36, 16), BLACK); p.rect((12, 20, 36, 25), BLACK)
+
+def wavy_dash(p): p.line([(6 + k * 3, 18 + round(5 * math.sin(k * 0.9))) for k in range(13)], BLACK, 3)
+
+def currency_exchange(p): glyph(p, '$', TGREEN, (8, 4, 22, 31)); glyph(p, '¥', TGREEN, (26, 6, 40, 30))
+
+def trident_emblem(p):
+    p.rect((23, 10, 25, 33), GOLD); p.rect((14, 14, 34, 16), GOLD)
+    for x in (14, 24, 34): p.poly([(x, 2), (x + 3, 10), (x - 3, 10)], GOLD); p.rect((x - 1, 10, x + 1, 15), GOLD)
+
+def name_badge(p):
+    p.poly([(9, 30), (9, 12), (16, 6), (20, 12), (24, 4), (28, 12), (32, 6), (39, 12), (39, 30)], TORG)
+    p.rect((13, 16, 35, 26), WHT)
+
+def japanese_symbol_for_beginner(p):
+    p.poly([(24, 12), (14, 4), (14, 26), (24, 34)], YEL); p.poly([(24, 12), (34, 4), (34, 26), (24, 34)], TGREEN)
+
+def hollow_red_circle(p): p.d.ellipse((7, 1, 41, 35), outline=rgb(TRED), width=6)
+
+def check_box_with_check(p):
+    p.rrect((9, 3, 39, 33), GREY, 3); p.rect((12, 6, 36, 30), WHT); glyph(p, '✔', BLACK, (13, 7, 35, 29), 'sans')
+
+def cross_mark(p): p.line([(12, 6), (36, 30)], TRED, 7); p.line([(12, 30), (36, 6)], TRED, 7)
+def cross_mark_button(p): tile(p, TGREEN); p.line([(15, 9), (33, 27)], WHT, 4); p.line([(15, 27), (33, 9)], WHT, 4)
+
+def part_alternation_mark(p): p.line([(8, 22), (16, 8), (22, 26), (30, 12), (34, 20), (40, 6)], TORG, 3)
+
+def splatter(p):
+    p.ell((13, 9, 35, 29), TPURP)
+    for (x, y, r) in ((9, 8, 3), (39, 10, 2), (37, 30, 3), (10, 29, 2), (24, 3, 2), (41, 20, 2), (6, 19, 2)): p.ell((x - r, y - r, x + r, y + r), TPURP)
+    for (x, y) in ((13, 14), (34, 24), (26, 29), (17, 26)): p.ell((x - 3, y - 3, x + 3, y + 3), TPURP)
+
+def keycap(text):
+    def f(p):
+        p.rrect(TILE, '#5f6878', 5); p.rrect((10, 3, 37, 30), TGREY, 4); glyph(p, text, WHT, (13, 6, 34, 27))
+    return f
+
+def circled_m(p): p.ell((7, 1, 41, 35), TBLUE); glyph(p, 'M', WHT, (14, 8, 34, 28))
+def o_button(p): tile(p, TRED); glyph(p, 'O', WHT, (13, 7, 34, 28))
+
+JP_RED, JP_ORG, JP_BLUE, JP_GREEN = TRED, TORG, TBLUE, TGREEN
+
+def jp(chars, c, round_=False):
+    def f(p):
+        if round_: p.ell((7, 1, 41, 35), c)
+        else: tile(p, c)
+        glyph(p, chars, WHT, (12, 6, 35, 29) if len(chars) == 1 else (10, 9, 37, 27), 'cjk')
+    return f
+
+def circle_of(c, ring=None):
+    def f(p):
+        p.ell((7, 1, 41, 35), ring or c)
+        if ring: p.ell((9, 3, 39, 33), c)
+    return f
+
+def square_of(c, size, ring=None):
+    def f(p):
+        h = size // 2; box = (24 - h, 18 - h, 24 + h - 1, 18 + h - 1)
+        p.rect(box, ring or c)
+        if ring: p.rect((box[0] + 1, box[1] + 1, box[2] - 1, box[3] - 1), c)
+    return f
+
+def diamond_of(c, r):
+    def f(p): p.poly([(24, 18 - r), (24 + r, 18), (24, 18 + r), (24 - r, 18)], c)
+    return f
+
+def red_triangle_pointed_up(p): p.poly([(24, 6), (36, 28), (12, 28)], TRED)
+def red_triangle_pointed_down(p): p.poly([(24, 30), (36, 8), (12, 8)], TRED)
+
+def diamond_with_a_dot(p):
+    p.poly([(24, 1), (41, 18), (24, 35), (7, 18)], TBLUE); p.poly([(24, 7), (35, 18), (24, 29), (13, 18)], '#7fd0f7')
+    p.ell((21, 15, 27, 21), TBLUE)
+
+def radio_button(p): p.ell((9, 3, 39, 33), TGREY); p.ell((12, 6, 36, 30), WHT); p.ell((17, 11, 31, 25), BLACK)
+def white_square_button(p): p.rect((9, 3, 38, 32), GREY); p.rect((11, 5, 36, 30), WHT); p.rect((14, 8, 33, 27), BLACK)
+def black_square_button(p): p.rect((9, 3, 38, 32), BLACK); p.rect((12, 6, 35, 29), GREY); p.rect((14, 8, 33, 27), BLACK)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -1063,12 +1360,121 @@ SPEC = [
     ('right_facing_fist', right_facing_fist), ('clapping_hands', clapping_hands), ('raising_hands', raising_hands),
     ('heart_hands', heart_hands), ('open_hands', open_hands), ('palms_up_together', palms_up_together),
     ('handshake', handshake), ('folded_hands', folded_hands),
+    # Symbols
+    ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
+    ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
+    ('restroom', restroom), ('baby_symbol', baby_symbol), ('water_closet', water_closet), ('passport_control', passport_control),
+    ('customs', customs), ('baggage_claim', baggage_claim), ('left_luggage', left_luggage), ('warning', warning),
+    ('children_crossing', children_crossing), ('no_entry', no_entry), ('prohibited', prohibited), ('no_bicycles', no_bicycles),
+    ('no_smoking', no_smoking), ('no_littering', no_littering), ('non_potable_water', non_potable_water),
+    ('no_pedestrians', no_pedestrians), ('no_mobile_phones', no_mobile_phones), ('no_one_under_eighteen', no_one_under_eighteen),
+    ('radioactive', radioactive), ('biohazard', biohazard),
+    ('up_arrow', tiled('⬆', font='sans')), ('up_right_arrow', tiled('↗', font='sans')), ('right_arrow', tiled('➡', font='sans')),
+    ('down_right_arrow', tiled('↘', font='sans')), ('down_arrow', tiled('⬇', font='sans')), ('down_left_arrow', tiled('↙', font='sans')),
+    ('left_arrow', tiled('⬅', font='sans')), ('up_left_arrow', tiled('↖', font='sans')), ('up_down_arrow', tiled('↕', font='sans')),
+    ('left_right_arrow', tiled('↔', font='sans')), ('right_arrow_curving_left', tiled('↩', font='sans')),
+    ('left_arrow_curving_right', tiled('↪', font='sans')), ('right_arrow_curving_up', tiled('⤴', font='dserif')),
+    ('right_arrow_curving_down', tiled('⤵', font='dserif')), ('clockwise_vertical_arrows', clockwise_vertical_arrows),
+    ('counterclockwise_arrows_button', counterclockwise_arrows_button), ('back_arrow', word_arrow('BACK', '←')),
+    ('end_arrow', word_arrow('END', '←')), ('on_arrow', word_arrow('ON!', '↔')), ('soon_arrow', word_arrow('SOON', '→')),
+    ('top_arrow', word_arrow('TOP', '↑')), ('place_of_worship', place_of_worship),
+    ('atom_symbol', tiled('⚛', TPURP, 'sans')), ('om', tiled('ॐ', TPURP, 'free')), ('star_of_david', tiled('✡', TPURP, 'sans')),
+    ('wheel_of_dharma', tiled('☸', TPURP, 'sans')), ('yin_yang', tiled('☯', TPURP, 'sans')), ('latin_cross', tiled('✝', TPURP, 'sans')),
+    ('orthodox_cross', tiled('☦', TPURP, 'sans')), ('star_and_crescent', tiled('☪', TPURP, 'sans')),
+    ('peace_symbol', tiled('☮', TPURP, 'sans')), ('menorah', menorah), ('dotted_six_pointed_star', dotted_six_pointed_star),
+    ('khanda', khanda),
+    ('aries', tiled('♈', TPURP, 'sans')), ('taurus', tiled('♉', TPURP, 'sans')), ('gemini', tiled('♊', TPURP, 'sans')),
+    ('cancer', tiled('♋', TPURP, 'sans')), ('leo', tiled('♌', TPURP, 'sans')), ('virgo', tiled('♍', TPURP, 'sans')),
+    ('libra', tiled('♎', TPURP, 'sans')), ('scorpio', tiled('♏', TPURP, 'sans')), ('sagittarius', tiled('♐', TPURP, 'sans')),
+    ('capricorn', tiled('♑', TPURP, 'sans')), ('aquarius', tiled('♒', TPURP, 'sans')), ('pisces', tiled('♓', TPURP, 'sans')),
+    ('ophiuchus', ophiuchus),
+    ('shuffle_tracks_button', shuffle_tracks_button), ('repeat_button', repeat_button), ('repeat_single_button', repeat_single_button),
+    ('play_button', media(('tri', 19, 'r'))), ('fast_forward_button', media(('tri', 13, 'r'), ('tri', 23, 'r'))),
+    ('next_track_button', media(('tri', 11, 'r'), ('tri', 20, 'r'), ('bar', 31))),
+    ('play_or_pause_button', media(('tri', 12, 'r'), ('bar', 26), ('bar', 31))), ('reverse_button', media(('tri', 19, 'l'))),
+    ('fast_reverse_button', media(('tri', 15, 'l'), ('tri', 25, 'l'))), ('last_track_button', media(('bar', 15), ('tri', 18, 'l'), ('tri', 27, 'l'))),
+    ('upwards_button', media(('tri', 24, 'u', 4))), ('fast_up_button', media(('tri', 24, 'u', -1), ('tri', 24, 'u', 8))),
+    ('downwards_button', media(('tri', 24, 'd', 4))), ('fast_down_button', media(('tri', 24, 'd', -1), ('tri', 24, 'd', 8))),
+    ('pause_button', media(('bar', 18), ('bar', 27))), ('stop_button', media(('sq',))), ('record_button', media(('dot',))),
+    ('eject_button', eject_button), ('cinema', cinema), ('dim_button', dim_button), ('bright_button', bright_button),
+    ('antenna_bars', antenna_bars), ('wireless', wireless), ('vibration_mode', vibration_mode), ('mobile_phone_off', mobile_phone_off),
+    ('female_sign', tiled('♀', TPURP, 'sans')), ('male_sign', tiled('♂', TPURP, 'sans')), ('transgender_symbol', tiled('⚧', TPURP, 'sans')),
+    ('multiply', multiply), ('plus', plus), ('minus', minus), ('divide', divide), ('heavy_equals_sign', heavy_equals_sign),
+    ('infinity', bare('∞', BLACK, 'sans', (8, 8, 39, 28))),
+    ('double_exclamation_mark', bare('!!', TRED)), ('exclamation_question_mark', bare('!?', TRED)), ('red_question_mark', bare('?', TRED)),
+    ('white_question_mark', bare('?', WHT)), ('white_exclamation_mark', bare('!', WHT)), ('red_exclamation_mark', bare('!', TRED)),
+    ('wavy_dash', wavy_dash), ('currency_exchange', currency_exchange), ('heavy_dollar_sign', bare('$', TGREEN)),
+    ('medical_symbol', bare('⚕', '#2a9d8f', 'sans')), ('recycling_symbol', bare('♻', TGREEN, 'sans')),
+    ('fleur_de_lis', bare('⚜', GOLD, 'sans')), ('trident_emblem', trident_emblem), ('name_badge', name_badge),
+    ('japanese_symbol_for_beginner', japanese_symbol_for_beginner), ('hollow_red_circle', hollow_red_circle),
+    ('check_mark_button', tiled('✔', TGREEN, 'sans')), ('check_box_with_check', check_box_with_check),
+    ('check_mark', bare('✔', BLACK, 'sans')), ('cross_mark', cross_mark), ('cross_mark_button', cross_mark_button),
+    ('curly_loop', bare('➰', BLACK, 'freer')), ('double_curly_loop', bare('➿', BLACK, 'freer')),
+    ('part_alternation_mark', part_alternation_mark), ('eight_spoked_asterisk', tiled('✳', TGREEN, 'sans')),
+    ('eight_pointed_star', bare('✴', TORG, 'sans')), ('sparkle', tiled('❇', TGREEN, 'sans')),
+    ('copyright', bare('©', BLACK, 'sans')), ('registered', bare('®', BLACK, 'sans')), ('trade_mark', bare('™', BLACK, 'sans', (6, 8, 41, 26))),
+    ('splatter', splatter),
+    ('keycap_number_sign', keycap('#')), ('keycap_asterisk', keycap('*')), ('keycap_0', keycap('0')), ('keycap_1', keycap('1')),
+    ('keycap_2', keycap('2')), ('keycap_3', keycap('3')), ('keycap_4', keycap('4')), ('keycap_5', keycap('5')), ('keycap_6', keycap('6')),
+    ('keycap_7', keycap('7')), ('keycap_8', keycap('8')), ('keycap_9', keycap('9')), ('keycap_10', keycap('10')),
+    ('input_latin_uppercase', tiled('ABCD', box=(10, 10, 37, 25))), ('input_latin_lowercase', tiled('abcd', box=(10, 9, 37, 26))),
+    ('input_numbers', tiled('1234', box=(10, 10, 37, 25))), ('input_symbols', tiled('♪&%', font='sans', box=(10, 9, 37, 26))),
+    ('input_latin_letters', tiled('abc', box=(11, 9, 36, 26))),
+    ('a_button', tiled('A', TRED)), ('ab_button', tiled('AB', TRED, box=(11, 9, 36, 26))), ('b_button', tiled('B', TRED)),
+    ('cl_button', tiled('CL', TRED, box=(11, 9, 36, 26))), ('cool_button', tiled('COOL', box=(10, 11, 37, 24))),
+    ('free_button', tiled('FREE', box=(10, 11, 37, 24))), ('information', tiled('i', box=(18, 6, 29, 29), font='serif')),
+    ('id_button', tiled('ID', TPURP, box=(11, 9, 36, 26))), ('circled_m', circled_m), ('new_button', tiled('NEW', box=(10, 10, 37, 25))),
+    ('ng_button', tiled('NG', box=(11, 9, 36, 26))), ('o_button', o_button), ('ok_button', tiled('OK', box=(11, 9, 36, 26))),
+    ('p_button', tiled('P')), ('sos_button', tiled('SOS', TRED, box=(10, 10, 37, 25))), ('up_button', tiled('UP!', box=(10, 9, 37, 26))),
+    ('vs_button', tiled('VS', TORG, box=(11, 9, 36, 26))),
+    ('japanese_here_button', jp('ココ', JP_BLUE)), ('japanese_service_charge_button', jp('サ', JP_BLUE)),
+    ('japanese_monthly_amount_button', jp('月', JP_ORG)), ('japanese_not_free_of_charge_button', jp('有', JP_ORG)),
+    ('japanese_reserved_button', jp('指', JP_GREEN)), ('japanese_bargain_button', jp('得', JP_RED, True)),
+    ('japanese_discount_button', jp('割', JP_RED)), ('japanese_free_of_charge_button', jp('無', JP_ORG)),
+    ('japanese_prohibited_button', jp('禁', JP_RED)), ('japanese_acceptable_button', jp('可', JP_ORG, True)),
+    ('japanese_application_button', jp('申', JP_ORG)), ('japanese_passing_grade_button', jp('合', JP_RED)),
+    ('japanese_vacancy_button', jp('空', JP_BLUE)), ('japanese_congratulations_button', jp('祝', JP_RED, True)),
+    ('japanese_secret_button', jp('秘', JP_RED, True)), ('japanese_open_for_business_button', jp('営', JP_ORG)),
+    ('japanese_no_vacancy_button', jp('満', JP_RED)),
+    ('red_circle', circle_of(TRED)), ('orange_circle', circle_of(TORG)), ('yellow_circle', circle_of(YEL)), ('green_circle', circle_of(TGREEN)),
+    ('blue_circle', circle_of(TBLUE)), ('purple_circle', circle_of(TPURP)), ('brown_circle', circle_of(BRN)), ('black_circle', circle_of(BLACK)),
+    ('white_circle', circle_of(WHT, GREY)),
+    ('red_square', square_of(TRED, 30)), ('orange_square', square_of(TORG, 30)), ('yellow_square', square_of(YEL, 30)),
+    ('green_square', square_of(TGREEN, 30)), ('blue_square', square_of(TBLUE, 30)), ('purple_square', square_of(TPURP, 30)),
+    ('brown_square', square_of(BRN, 30)), ('black_large_square', square_of(BLACK, 32)), ('white_large_square', square_of(WHT, 32, GREY)),
+    ('black_medium_square', square_of(BLACK, 22)), ('white_medium_square', square_of(WHT, 22, GREY)),
+    ('black_medium_small_square', square_of(BLACK, 16)), ('white_medium_small_square', square_of(WHT, 16, GREY)),
+    ('black_small_square', square_of(BLACK, 10)), ('white_small_square', square_of(WHT, 10, GREY)),
+    ('large_orange_diamond', diamond_of(TORG, 16)), ('large_blue_diamond', diamond_of(TBLUE, 16)),
+    ('small_orange_diamond', diamond_of(TORG, 8)), ('small_blue_diamond', diamond_of(TBLUE, 8)),
+    ('red_triangle_pointed_up', red_triangle_pointed_up), ('red_triangle_pointed_down', red_triangle_pointed_down),
+    ('diamond_with_a_dot', diamond_with_a_dot), ('radio_button', radio_button), ('white_square_button', white_square_button),
+    ('black_square_button', black_square_button),
 ]
 ORDER = [s.replace('_', '-') for s, _ in SPEC]
 SMALL = {'with', 'of', 'a', 'and', 'on', 'in', 'the', 'from', 'over', 'out', 'but', 'under', 'no', 'at'}
 RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Halloween has a Ghost, Space an Alien
            'ok_hand': 'OK Hand', 'love_you_gesture': 'Love-You Gesture',
-           'left_facing_fist': 'Left-Facing Fist', 'right_facing_fist': 'Right-Facing Fist'}
+           'left_facing_fist': 'Left-Facing Fist', 'right_facing_fist': 'Right-Facing Fist',
+           # Symbols: Unicode's spelling, and " Emoji" where another theme has a level of the name (Math's Plus,
+           # Minus, Divide and Infinity, Traffic Signs' No Entry)
+           'atm_sign': 'ATM Sign', 'men_s_room': "Men's Room", 'women_s_room': "Women's Room",
+           'back_arrow': 'BACK Arrow', 'end_arrow': 'END Arrow', 'on_arrow': 'ON! Arrow', 'soon_arrow': 'SOON Arrow',
+           'top_arrow': 'TOP Arrow', 'om': 'Om', 'ab_button': 'AB Button', 'cl_button': 'CL Button',
+           'cool_button': 'COOL Button', 'free_button': 'FREE Button', 'id_button': 'ID Button', 'new_button': 'NEW Button',
+           'ng_button': 'NG Button', 'ok_button': 'OK Button', 'sos_button': 'SOS Button', 'up_button': 'UP! Button',
+           'vs_button': 'VS Button', 'a_button': 'A Button', 'b_button': 'B Button', 'o_button': 'O Button',
+           'p_button': 'P Button', 'circled_m': 'Circled M', 'keycap_number_sign': 'Keycap #', 'keycap_asterisk': 'Keycap *',
+           'trade_mark': 'Trade Mark', 'plus': 'Plus Emoji', 'minus': 'Minus Emoji', 'divide': 'Divide Emoji',
+           'infinity': 'Infinity Emoji', 'no_entry': 'No Entry Emoji',
+           'no_one_under_eighteen': 'No One Under Eighteen', 'non_potable_water': 'Non-Potable Water',
+           'up_right_arrow': 'Up-Right Arrow', 'down_right_arrow': 'Down-Right Arrow', 'down_left_arrow': 'Down-Left Arrow',
+           'up_left_arrow': 'Up-Left Arrow', 'up_down_arrow': 'Up-Down Arrow', 'left_right_arrow': 'Left-Right Arrow',
+           'dotted_six_pointed_star': 'Dotted Six-Pointed Star', 'eight_spoked_asterisk': 'Eight-Spoked Asterisk',
+           'eight_pointed_star': 'Eight-Pointed Star', 'fleur_de_lis': 'Fleur-de-lis', 'play_or_pause_button': 'Play or Pause Button',
+           'japanese_symbol_for_beginner': 'Japanese Symbol for Beginner',
+           'japanese_open_for_business_button': 'Japanese Open for Business Button',
+           'japanese_no_vacancy_button': 'Japanese No Vacancy Button'}
 
 
 def title(slug):
@@ -1083,7 +1489,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 210 and len(set(ORDER)) == 210
+    assert len(SPEC) == 434 and len(set(ORDER)) == 434
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
