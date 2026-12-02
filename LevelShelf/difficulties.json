@@ -533,6 +533,18 @@
     { "level": "building-castle", "tiers": ["building-castle-very-easy", "building-castle-easy", "building-castle-medium", "building-castle-hard", "building-castle-extreme"] },
     { "level": "building-pagoda", "tiers": ["building-pagoda-very-easy", "building-pagoda-easy", "building-pagoda-medium", "building-pagoda-hard", "building-pagoda-extreme"] },
     { "level": "building-suspension-bridge", "tiers": ["building-suspension-bridge-very-easy", "building-suspension-bridge-easy", "building-suspension-bridge-medium", "building-suspension-bridge-hard", "building-suspension-bridge-extreme"] },
-    { "level": "building-stadium", "tiers": ["building-stadium-very-easy", "building-stadium-easy", "building-stadium-medium", "building-stadium-hard", "building-stadium-extreme"] }
+    { "level": "building-stadium", "tiers": ["building-stadium-very-easy", "building-stadium-easy", "building-stadium-medium", "building-stadium-hard", "building-stadium-extreme"] },
+    { "level": "retro-floppy-disk", "tiers": ["retro-floppy-disk-very-easy", "retro-floppy-disk-easy", "retro-floppy-disk-medium", "retro-floppy-disk-hard", "retro-floppy-disk-extreme"] },
+    { "level": "retro-cassette-tape", "tiers": ["retro-cassette-tape-very-easy", "retro-cassette-tape-easy", "retro-cassette-tape-medium", "retro-cassette-tape-hard", "retro-cassette-tape-extreme"] },
+    { "level": "retro-lava-lamp", "tiers": ["retro-lava-lamp-very-easy", "retro-lava-lamp-easy", "retro-lava-lamp-medium", "retro-lava-lamp-hard", "retro-lava-lamp-extreme"] },
+    { "level": "retro-rotary-phone", "tiers": ["retro-rotary-phone-very-easy", "retro-rotary-phone-easy", "retro-rotary-phone-medium", "retro-rotary-phone-hard", "retro-rotary-phone-extreme"] },
+    { "level": "retro-film-camera", "tiers": ["retro-film-camera-very-easy", "retro-film-camera-easy", "retro-film-camera-medium", "retro-film-camera-hard", "retro-film-camera-extreme"] },
+    { "level": "retro-retro-tv", "tiers": ["retro-retro-tv-very-easy", "retro-retro-tv-easy", "retro-retro-tv-medium", "retro-retro-tv-hard", "retro-retro-tv-extreme"] },
+    { "level": "retro-joystick", "tiers": ["retro-joystick-very-easy", "retro-joystick-easy", "retro-joystick-medium", "retro-joystick-hard", "retro-joystick-extreme"] },
+    { "level": "retro-typewriter", "tiers": ["retro-typewriter-very-easy", "retro-typewriter-easy", "retro-typewriter-medium", "retro-typewriter-hard", "retro-typewriter-extreme"] },
+    { "level": "retro-record-player", "tiers": ["retro-record-player-very-easy", "retro-record-player-easy", "retro-record-player-medium", "retro-record-player-hard", "retro-record-player-extreme"] },
+    { "level": "retro-boombox", "tiers": ["retro-boombox-very-easy", "retro-boombox-easy", "retro-boombox-medium", "retro-boombox-hard", "retro-boombox-extreme"] },
+    { "level": "retro-arcade-machine", "tiers": ["retro-arcade-machine-very-easy", "retro-arcade-machine-easy", "retro-arcade-machine-medium", "retro-arcade-machine-hard", "retro-arcade-machine-extreme"] },
+    { "level": "retro-jukebox", "tiers": ["retro-jukebox-very-easy", "retro-jukebox-easy", "retro-jukebox-medium", "retro-jukebox-hard", "retro-jukebox-extreme"] }
   ]
 }
