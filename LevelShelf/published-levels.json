@@ -417,6 +417,18 @@
     { "levelId": "halloween-black-cat", "themeId": "halloween", "sha256": "552b07a1519ed1bfa4d77ce538478a8e3f46481bb1c442e24c0630a43f4225f2" },
     { "levelId": "halloween-broomstick", "themeId": "halloween", "sha256": "1f1f717006b1ad37c2dd3cd70a700f23e4b03a5b9605fa5161032aa3cc8ab362" },
     { "levelId": "halloween-owl", "themeId": "halloween", "sha256": "9955aa7e38faf22604d07d06407c4adaaf1ebed59d645763cd57531b01c08cfe" },
-    { "levelId": "halloween-haunted-house", "themeId": "halloween", "sha256": "bbca804f821575e09c10d0d599fe7a161d8e9839a44ab9424f11bcfe91b5f327" }
+    { "levelId": "halloween-haunted-house", "themeId": "halloween", "sha256": "bbca804f821575e09c10d0d599fe7a161d8e9839a44ab9424f11bcfe91b5f327" },
+    { "levelId": "zoo-flamingo", "themeId": "zoo", "sha256": "507f3cb2560dde217f06b8d91e53bb155d9368206ce0533feb21f04cfdd0ec5c" },
+    { "levelId": "zoo-panda", "themeId": "zoo", "sha256": "9d290cb884ddadc571216bb44d1f4137dbc64f7f0e63db4ab529db8f9928cf26" },
+    { "levelId": "zoo-elephant", "themeId": "zoo", "sha256": "a9d8e6518d07924dc61015bdec0b51c65803a096bb3ea03c9a7fe1a2128100e4" },
+    { "levelId": "zoo-hippo", "themeId": "zoo", "sha256": "08925a3fe902ed002d53a9078205680991306a1d71708d1e418ca762bbc6d5c3" },
+    { "levelId": "zoo-lion", "themeId": "zoo", "sha256": "155bab7f47184b53346329fd82045a82c94928acbd449be70c327240e0f38508" },
+    { "levelId": "zoo-monkey", "themeId": "zoo", "sha256": "bb1f10fee290014722ee4dda981570584fa74de01ef5cc27534fe773d84a2e06" },
+    { "levelId": "zoo-giraffe", "themeId": "zoo", "sha256": "79742b925225c65a1fbe064dd70bf606ab36b35674c31a1d9cd5b61ab884f501" },
+    { "levelId": "zoo-zebra", "themeId": "zoo", "sha256": "cd6ab5b24fc38716284fab571e184cee1b77ed088edcdaf63aad17d3265568e1" },
+    { "levelId": "zoo-koala", "themeId": "zoo", "sha256": "819b94456f7f683185ee02457649480d58aca64d8a42c0312d9568a8aaf0727b" },
+    { "levelId": "zoo-kangaroo", "themeId": "zoo", "sha256": "ee71199e4e9903b5049f23e9dd90c5598223162b7767c2b154ccaacd57961b02" },
+    { "levelId": "zoo-crocodile", "themeId": "zoo", "sha256": "ed81e688b919d2252b32c2a603d5ffffd22ab0cd7d74e21b0b6f758a062a2f52" },
+    { "levelId": "zoo-tiger", "themeId": "zoo", "sha256": "7c8c3c99ab354c13efc6e64d0a2f629bbcb458c5a9b267f5fc2e745f0dfbb294" }
   ]
 }

@@ -29,6 +29,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Sports theme: twelve pieces of sports equipment and eight sports in their places, the dumbbell to the ski slope (Tools/level-art/draw_sports.py).</item>
     /// <item>The New Year theme: twelve New Year sights, the bauble to the fireworks (Tools/level-art/draw_new_year.py).</item>
     /// <item>The Halloween theme: twelve Halloween sights, the candy to the haunted house (Tools/level-art/draw_halloween.py).</item>
+    /// <item>The Zoo theme: twelve zoo animals, the flamingo to the tiger (Tools/level-art/draw_zoo.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -146,13 +147,18 @@ namespace CubeHaul.Tests.EditMode
             new[] { "candy", "ghost", "bat", "witch-hat", "jack-o-lantern", "spider-web", "candle", "cauldron", "black-cat", "broomstick", "owl", "haunted-house" }
                 .Select(s => "halloween-" + s).ToArray();
 
+        /// <summary>The Zoo theme's levels, the plainest first.</summary>
+        public static readonly string[] ZooIds =
+            new[] { "flamingo", "panda", "elephant", "hippo", "lion", "monkey", "giraffe", "zebra", "koala", "kangaroo", "crocodile", "tiger" }
+                .Select(s => "zoo-" + s).ToArray();
+
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
         public static readonly string[] SportSceneIds =
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -198,6 +204,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadNewYear() => LevelPack.Read(File.ReadAllText(Path.Combine(NewYearFolder, "pack.json")));
         public static string HalloweenFolder => ProjectPaths.Of("LevelSources/halloween");
         public static LevelPack ReadHalloween() => LevelPack.Read(File.ReadAllText(Path.Combine(HalloweenFolder, "pack.json")));
+        public static string ZooFolder => ProjectPaths.Of("LevelSources/zoo");
+        public static LevelPack ReadZoo() => LevelPack.Read(File.ReadAllText(Path.Combine(ZooFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -251,7 +259,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadSports().Find(levelId);
             if (e != null) return (e, SportsFolder);
             e = ReadNewYear().Find(levelId);
-            return e != null ? (e, NewYearFolder) : (ReadHalloween().Find(levelId), HalloweenFolder);
+            if (e != null) return (e, NewYearFolder);
+            e = ReadHalloween().Find(levelId);
+            return e != null ? (e, HalloweenFolder) : (ReadZoo().Find(levelId), ZooFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

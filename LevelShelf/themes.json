@@ -127,6 +127,13 @@
       "unlockAfter": 2,
       "levels": ["halloween-candy", "halloween-ghost", "halloween-bat", "halloween-witch-hat", "halloween-jack-o-lantern", "halloween-spider-web", "halloween-candle", "halloween-cauldron", "halloween-black-cat", "halloween-broomstick", "halloween-owl", "halloween-haunted-house"],
       "visual": { "cover": "halloween-jack-o-lantern", "cardColor": "#ff8c1a", "cardShade": "#a8530c", "boardColor": "#efe9f6", "tableTint": "#ece7f2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "zoo",
+      "name": "Zoo",
+      "unlockAfter": 2,
+      "levels": ["zoo-flamingo", "zoo-panda", "zoo-elephant", "zoo-hippo", "zoo-lion", "zoo-monkey", "zoo-giraffe", "zoo-zebra", "zoo-koala", "zoo-kangaroo", "zoo-crocodile", "zoo-tiger"],
+      "visual": { "cover": "zoo-lion", "cardColor": "#e8a23a", "cardShade": "#9c6516", "boardColor": "#eef6e6", "tableTint": "#ecf2e4", "truckVariant": "standard" }
     }
   ]
 }
