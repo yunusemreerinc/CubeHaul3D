@@ -43,13 +43,6 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "retro",
-      "name": "Retro",
-      "unlockAfter": 2,
-      "levels": [],
-      "visual": { "cover": "retro-cassette-tape", "cardColor": "#e07b39", "cardShade": "#9a4d1c", "boardColor": "#eef7f5", "tableTint": "#eaf3f1", "truckVariant": "standard" }
     }
   ]
 }

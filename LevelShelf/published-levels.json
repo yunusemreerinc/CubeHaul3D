@@ -532,6 +532,18 @@
     { "levelId": "building-castle", "themeId": "buildings", "sha256": "4844c270fd21773a012875480f6c48940daf40bcf7d4f9decea923e5e0b66400" },
     { "levelId": "building-pagoda", "themeId": "buildings", "sha256": "3ab2e80a4ccb71356a21d6fb03a435902a8b21d1d295d35f88cf2cf722fcde28" },
     { "levelId": "building-suspension-bridge", "themeId": "buildings", "sha256": "1a5555a2be1d68e1f9c2873b1d9e0de61077cc0b77419242c856acd0794fefd8" },
-    { "levelId": "building-stadium", "themeId": "buildings", "sha256": "1deb380e43eb7c2dcee1087ff11ac8b86e97f14e981994278b6908f95101b433" }
+    { "levelId": "building-stadium", "themeId": "buildings", "sha256": "1deb380e43eb7c2dcee1087ff11ac8b86e97f14e981994278b6908f95101b433" },
+    { "levelId": "retro-floppy-disk", "themeId": "retro", "sha256": "a5faf879192f0ec0dc3527b5fade2b6dc0542e2e33295319b89b3a740f9086d1" },
+    { "levelId": "retro-cassette-tape", "themeId": "retro", "sha256": "3062b2223a65d544c05f928e8955217b21f1581bc100ab23595a16506b905e1e" },
+    { "levelId": "retro-lava-lamp", "themeId": "retro", "sha256": "d08dc0bb44068e08058ba3fa8453332e7724938f47c0cf45606d152a01e984c8" },
+    { "levelId": "retro-rotary-phone", "themeId": "retro", "sha256": "80d4ff771b8a5a7d9075ab8b8c612c6ce9d4543fa1da9415ba503f92597b50c3" },
+    { "levelId": "retro-film-camera", "themeId": "retro", "sha256": "0f224ecd473a09c9dcb3dfe241ec421da9fc210a4bbc9acec5bd70c9d451956f" },
+    { "levelId": "retro-retro-tv", "themeId": "retro", "sha256": "477861bb217bed25415004311edccd0e206a99fa090556fa35861797b4cf963d" },
+    { "levelId": "retro-joystick", "themeId": "retro", "sha256": "78d45a57af6a332d0d1732fc09a220b8be59417246589ade58925e9b5f672b8c" },
+    { "levelId": "retro-typewriter", "themeId": "retro", "sha256": "58aabd63a37d1852061b8914fa055991070eccb3481600a477d6c6d7adc48a70" },
+    { "levelId": "retro-record-player", "themeId": "retro", "sha256": "9592f4bc78a41d2336f99f5e31fb43827f9abd9ea2040186e7f68fc67b7f0726" },
+    { "levelId": "retro-boombox", "themeId": "retro", "sha256": "f796e91fa95eb8b3a7e84c550cde5201f667937cccae9080e5cffec88208ab6d" },
+    { "levelId": "retro-arcade-machine", "themeId": "retro", "sha256": "15aff729aca1e0bdb89c06d569fe3c4625f7adcba463dfb51adaeb260ff36cef" },
+    { "levelId": "retro-jukebox", "themeId": "retro", "sha256": "f713f3af477ea8d50bf56eadda6e7b9de0b2803a4bf937a4016de86dd6313a99" }
   ]
 }

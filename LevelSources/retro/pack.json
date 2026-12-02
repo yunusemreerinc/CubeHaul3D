@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Retro (the floppy disk to the jukebox)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "retro-floppy-disk", "name": "Floppy Disk", "themeId": "retro", "image": "retro-floppy-disk.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "retro-cassette-tape", "name": "Cassette Tape", "themeId": "retro", "image": "retro-cassette-tape.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "retro-lava-lamp", "name": "Lava Lamp", "themeId": "retro", "image": "retro-lava-lamp.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "retro-rotary-phone", "name": "Rotary Phone", "themeId": "retro", "image": "retro-rotary-phone.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.6, "targetWinRate": 0.88},
+    {"levelId": "retro-film-camera", "name": "Film Camera", "themeId": "retro", "image": "retro-film-camera.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "retro-retro-tv", "name": "Retro TV", "themeId": "retro", "image": "retro-retro-tv.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "retro-joystick", "name": "Joystick", "themeId": "retro", "image": "retro-joystick.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "retro-typewriter", "name": "Typewriter", "themeId": "retro", "image": "retro-typewriter.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.67},
+    {"levelId": "retro-record-player", "name": "Record Player", "themeId": "retro", "image": "retro-record-player.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.58},
+    {"levelId": "retro-boombox", "name": "Boombox", "themeId": "retro", "image": "retro-boombox.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "retro-arcade-machine", "name": "Arcade Machine", "themeId": "retro", "image": "retro-arcade-machine.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "retro-jukebox", "name": "Jukebox", "themeId": "retro", "image": "retro-jukebox.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

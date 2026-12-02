@@ -197,6 +197,13 @@
       "unlockAfter": 2,
       "levels": ["building-igloo", "building-tent", "building-log-cabin", "building-lighthouse", "building-windmill", "building-skyscraper", "building-treehouse", "building-castle", "building-pagoda", "building-suspension-bridge", "building-stadium"],
       "visual": { "cover": "building-castle", "cardColor": "#8a6d5a", "cardShade": "#5a4536", "boardColor": "#f3eee8", "tableTint": "#efeae4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "retro",
+      "name": "Retro",
+      "unlockAfter": 2,
+      "levels": ["retro-floppy-disk", "retro-cassette-tape", "retro-lava-lamp", "retro-rotary-phone", "retro-film-camera", "retro-retro-tv", "retro-joystick", "retro-typewriter", "retro-record-player", "retro-boombox", "retro-arcade-machine", "retro-jukebox"],
+      "visual": { "cover": "retro-cassette-tape", "cardColor": "#e07b39", "cardShade": "#9a4d1c", "boardColor": "#eef7f5", "tableTint": "#eaf3f1", "truckVariant": "standard" }
     }
   ]
 }
