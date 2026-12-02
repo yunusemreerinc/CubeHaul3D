@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "New Year (the bauble to the fireworks)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "newyear-bauble", "name": "Bauble", "themeId": "new-year", "image": "newyear-bauble.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "newyear-candy-cane", "name": "Candy Cane", "themeId": "new-year", "image": "newyear-candy-cane.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "newyear-gift", "name": "Gift", "themeId": "new-year", "image": "newyear-gift.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "newyear-bell", "name": "Bell", "themeId": "new-year", "image": "newyear-bell.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.88},
+    {"levelId": "newyear-santa-hat", "name": "Santa Hat", "themeId": "new-year", "image": "newyear-santa-hat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.83},
+    {"levelId": "newyear-stocking", "name": "Stocking", "themeId": "new-year", "image": "newyear-stocking.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "newyear-gingerbread", "name": "Gingerbread", "themeId": "new-year", "image": "newyear-gingerbread.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 2.5, "targetWinRate": 0.75},
+    {"levelId": "newyear-snowman", "name": "Snowman", "themeId": "new-year", "image": "newyear-snowman.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "newyear-reindeer", "name": "Reindeer", "themeId": "new-year", "image": "newyear-reindeer.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 18, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "newyear-sleigh", "name": "Sleigh", "themeId": "new-year", "image": "newyear-sleigh.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "newyear-tree", "name": "New Year Tree", "themeId": "new-year", "image": "newyear-tree.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "newyear-fireworks", "name": "Fireworks", "themeId": "new-year", "image": "newyear-fireworks.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}

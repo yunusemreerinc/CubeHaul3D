@@ -393,6 +393,18 @@
     { "levelId": "sport-soccer-field", "themeId": "sports", "sha256": "6036ea30104c0441f89d7318c06407ac6b1e4fc8d92e716013b7a35e6ec7d5b5" },
     { "levelId": "sport-beach-volleyball", "themeId": "sports", "sha256": "a7df613643d7e684a313c8e207d99d264556a688128c3eae4a521e31dd3d27ac" },
     { "levelId": "sport-swimming-pool", "themeId": "sports", "sha256": "3bb69d7a0e0a011bbc69fe38f0cdf9e64ce9065032f21f735071caec25b724c1" },
-    { "levelId": "sport-ski-slope", "themeId": "sports", "sha256": "94390cd0494896b1cf304ab2f6f816508a5a8689e9912562cf8f38d9a08734a3" }
+    { "levelId": "sport-ski-slope", "themeId": "sports", "sha256": "94390cd0494896b1cf304ab2f6f816508a5a8689e9912562cf8f38d9a08734a3" },
+    { "levelId": "newyear-bauble", "themeId": "new-year", "sha256": "940dcdc58185bbf8cfc2d35a86eaa3d850b4cbee48d7d18d9685f73265b8b98e" },
+    { "levelId": "newyear-candy-cane", "themeId": "new-year", "sha256": "ba33601b2c1a0b5ee56d4bf1f81ad90e24c2d67621b66292403fd477b1dad2c7" },
+    { "levelId": "newyear-gift", "themeId": "new-year", "sha256": "ccd1e78a920b01e08e713f30dc1eb73400c353539c30df784392491feac86f37" },
+    { "levelId": "newyear-bell", "themeId": "new-year", "sha256": "b9291b8142a934c3eac269b42f17bd88a292f052b0f36d389e60c215f06d6636" },
+    { "levelId": "newyear-santa-hat", "themeId": "new-year", "sha256": "4914fea0bfb92a301ac3b8a365d3790124305062ea0ca701d18e90fd454b823d" },
+    { "levelId": "newyear-stocking", "themeId": "new-year", "sha256": "231a7a60d84084bd46ca06dea437fb3880ac4e86bd263e5d58a2a4634aae6ff9" },
+    { "levelId": "newyear-gingerbread", "themeId": "new-year", "sha256": "0bb991170e166f08fc69d76f13c009ebb407ac9ad063673bf27a576eda72bcd0" },
+    { "levelId": "newyear-snowman", "themeId": "new-year", "sha256": "76858a85e8fbf07b016efd51daa1cf384e9d69c2cf9d5f4f1173b13de0270cc4" },
+    { "levelId": "newyear-reindeer", "themeId": "new-year", "sha256": "262c74264ef2a592ef1bae25c8dfd44c3af18259002602ec1f6f79b6bc5ac3e2" },
+    { "levelId": "newyear-sleigh", "themeId": "new-year", "sha256": "eb348a7eb8424e15ca7b481b94f4283af1303547ea6878e4fce2ab3fdd1a51cc" },
+    { "levelId": "newyear-tree", "themeId": "new-year", "sha256": "4f8a78f8b32be666bf685d61e8a7e7173abc15d0c371b84eb3f21ce58a4ea8ac" },
+    { "levelId": "newyear-fireworks", "themeId": "new-year", "sha256": "7dc06efa6ca672eaef43e5d0c6cdf08f5ed71ec7b20ea90bbae1a09168ec7958" }
   ]
 }

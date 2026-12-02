@@ -394,6 +394,18 @@
     { "level": "sport-soccer-field", "tiers": ["sport-soccer-field-very-easy", "sport-soccer-field-easy", "sport-soccer-field-medium", "sport-soccer-field-hard", "sport-soccer-field-extreme"] },
     { "level": "sport-beach-volleyball", "tiers": ["sport-beach-volleyball-very-easy", "sport-beach-volleyball-easy", "sport-beach-volleyball-medium", "sport-beach-volleyball-hard", "sport-beach-volleyball-extreme"] },
     { "level": "sport-swimming-pool", "tiers": ["sport-swimming-pool-very-easy", "sport-swimming-pool-easy", "sport-swimming-pool-medium", "sport-swimming-pool-hard", "sport-swimming-pool-extreme"] },
-    { "level": "sport-ski-slope", "tiers": ["sport-ski-slope-very-easy", "sport-ski-slope-easy", "sport-ski-slope-medium", "sport-ski-slope-hard", "sport-ski-slope-extreme"] }
+    { "level": "sport-ski-slope", "tiers": ["sport-ski-slope-very-easy", "sport-ski-slope-easy", "sport-ski-slope-medium", "sport-ski-slope-hard", "sport-ski-slope-extreme"] },
+    { "level": "newyear-bauble", "tiers": ["newyear-bauble-very-easy", "newyear-bauble-easy", "newyear-bauble-medium", "newyear-bauble-hard", "newyear-bauble-extreme"] },
+    { "level": "newyear-candy-cane", "tiers": ["newyear-candy-cane-very-easy", "newyear-candy-cane-easy", "newyear-candy-cane-medium", "newyear-candy-cane-hard", "newyear-candy-cane-extreme"] },
+    { "level": "newyear-gift", "tiers": ["newyear-gift-very-easy", "newyear-gift-easy", "newyear-gift-medium", "newyear-gift-hard", "newyear-gift-extreme"] },
+    { "level": "newyear-bell", "tiers": ["newyear-bell-very-easy", "newyear-bell-easy", "newyear-bell-medium", "newyear-bell-hard", "newyear-bell-extreme"] },
+    { "level": "newyear-santa-hat", "tiers": ["newyear-santa-hat-very-easy", "newyear-santa-hat-easy", "newyear-santa-hat-medium", "newyear-santa-hat-hard", "newyear-santa-hat-extreme"] },
+    { "level": "newyear-stocking", "tiers": ["newyear-stocking-very-easy", "newyear-stocking-easy", "newyear-stocking-medium", "newyear-stocking-hard", "newyear-stocking-extreme"] },
+    { "level": "newyear-gingerbread", "tiers": ["newyear-gingerbread-very-easy", "newyear-gingerbread-easy", "newyear-gingerbread-medium", "newyear-gingerbread-hard", "newyear-gingerbread-extreme"] },
+    { "level": "newyear-snowman", "tiers": ["newyear-snowman-very-easy", "newyear-snowman-easy", "newyear-snowman-medium", "newyear-snowman-hard", "newyear-snowman-extreme"] },
+    { "level": "newyear-reindeer", "tiers": ["newyear-reindeer-very-easy", "newyear-reindeer-easy", "newyear-reindeer-medium", "newyear-reindeer-hard", "newyear-reindeer-extreme"] },
+    { "level": "newyear-sleigh", "tiers": ["newyear-sleigh-very-easy", "newyear-sleigh-easy", "newyear-sleigh-medium", "newyear-sleigh-hard", "newyear-sleigh-extreme"] },
+    { "level": "newyear-tree", "tiers": ["newyear-tree-very-easy", "newyear-tree-easy", "newyear-tree-medium", "newyear-tree-hard", "newyear-tree-extreme"] },
+    { "level": "newyear-fireworks", "tiers": ["newyear-fireworks-very-easy", "newyear-fireworks-easy", "newyear-fireworks-medium", "newyear-fireworks-hard", "newyear-fireworks-extreme"] }
   ]
 }

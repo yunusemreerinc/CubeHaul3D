@@ -113,6 +113,13 @@
       "unlockAfter": 2,
       "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-table-tennis", "sport-golf", "sport-tennis-court", "sport-bowling", "sport-soccer-goal", "sport-boxing-glove", "sport-basketball-hoop", "sport-hockey", "sport-roller-skate", "sport-soccer-field", "sport-beach-volleyball", "sport-swimming-pool", "sport-ski-slope"],
       "visual": { "cover": "sport-soccer-ball", "cardColor": "#2a9d8f", "cardShade": "#1b6b61", "boardColor": "#eaf2f8", "tableTint": "#e8eff4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "new-year",
+      "name": "New Year",
+      "unlockAfter": 2,
+      "levels": ["newyear-bauble", "newyear-candy-cane", "newyear-gift", "newyear-bell", "newyear-santa-hat", "newyear-stocking", "newyear-gingerbread", "newyear-snowman", "newyear-reindeer", "newyear-sleigh", "newyear-tree", "newyear-fireworks"],
+      "visual": { "cover": "newyear-tree", "cardColor": "#c62f3b", "cardShade": "#7f1d26", "boardColor": "#e9edf8", "tableTint": "#e8ebf4", "truckVariant": "standard" }
     }
   ]
 }
