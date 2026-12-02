@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Yirmi beş tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Yirmi altı tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween ve Zoo rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo ve Sky rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -53,6 +53,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | New Year | Bauble, Candy Cane, Gift, Bell, Santa Hat, Stocking, Gingerbread, Snowman, Reindeer, Sleigh, New Year Tree, Fireworks (yılbaşı, rafta; [LEVEL_PACK.md §3.20](LEVEL_PACK.md)) | 2 Sports bölümü |
 | Halloween | Candy, Ghost, Bat, Witch Hat, Jack-o'-Lantern, Spider Web, Candle, Cauldron, Black Cat, Broomstick, Owl, Haunted House (cadılar bayramı, rafta; [LEVEL_PACK.md §3.21](LEVEL_PACK.md)) | 2 New Year bölümü |
 | Zoo | Flamingo, Panda, Elephant, Hippo, Lion, Monkey, Giraffe, Zebra, Koala, Kangaroo, Crocodile, Tiger (hayvanat bahçesi, rafta; [LEVEL_PACK.md §3.22](LEVEL_PACK.md)) | 2 Halloween bölümü |
+| Sky | Cloud, Raindrop, Snowflake, Crescent Moon, Lightning, Kite, Birds, Umbrella, Tornado, Weather Vane, Constellation, Aurora (gökyüzü, rafta; [LEVEL_PACK.md §3.23](LEVEL_PACK.md)) | 2 Zoo bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

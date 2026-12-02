@@ -430,6 +430,18 @@
     { "level": "zoo-koala", "tiers": ["zoo-koala-very-easy", "zoo-koala-easy", "zoo-koala-medium", "zoo-koala-hard", "zoo-koala-extreme"] },
     { "level": "zoo-kangaroo", "tiers": ["zoo-kangaroo-very-easy", "zoo-kangaroo-easy", "zoo-kangaroo-medium", "zoo-kangaroo-hard", "zoo-kangaroo-extreme"] },
     { "level": "zoo-crocodile", "tiers": ["zoo-crocodile-very-easy", "zoo-crocodile-easy", "zoo-crocodile-medium", "zoo-crocodile-hard", "zoo-crocodile-extreme"] },
-    { "level": "zoo-tiger", "tiers": ["zoo-tiger-very-easy", "zoo-tiger-easy", "zoo-tiger-medium", "zoo-tiger-hard", "zoo-tiger-extreme"] }
+    { "level": "zoo-tiger", "tiers": ["zoo-tiger-very-easy", "zoo-tiger-easy", "zoo-tiger-medium", "zoo-tiger-hard", "zoo-tiger-extreme"] },
+    { "level": "sky-cloud", "tiers": ["sky-cloud-very-easy", "sky-cloud-easy", "sky-cloud-medium", "sky-cloud-hard", "sky-cloud-extreme"] },
+    { "level": "sky-raindrop", "tiers": ["sky-raindrop-very-easy", "sky-raindrop-easy", "sky-raindrop-medium", "sky-raindrop-hard", "sky-raindrop-extreme"] },
+    { "level": "sky-snowflake", "tiers": ["sky-snowflake-very-easy", "sky-snowflake-easy", "sky-snowflake-medium", "sky-snowflake-hard", "sky-snowflake-extreme"] },
+    { "level": "sky-crescent-moon", "tiers": ["sky-crescent-moon-very-easy", "sky-crescent-moon-easy", "sky-crescent-moon-medium", "sky-crescent-moon-hard", "sky-crescent-moon-extreme"] },
+    { "level": "sky-lightning", "tiers": ["sky-lightning-very-easy", "sky-lightning-easy", "sky-lightning-medium", "sky-lightning-hard", "sky-lightning-extreme"] },
+    { "level": "sky-kite", "tiers": ["sky-kite-very-easy", "sky-kite-easy", "sky-kite-medium", "sky-kite-hard", "sky-kite-extreme"] },
+    { "level": "sky-birds", "tiers": ["sky-birds-very-easy", "sky-birds-easy", "sky-birds-medium", "sky-birds-hard", "sky-birds-extreme"] },
+    { "level": "sky-umbrella", "tiers": ["sky-umbrella-very-easy", "sky-umbrella-easy", "sky-umbrella-medium", "sky-umbrella-hard", "sky-umbrella-extreme"] },
+    { "level": "sky-tornado", "tiers": ["sky-tornado-very-easy", "sky-tornado-easy", "sky-tornado-medium", "sky-tornado-hard", "sky-tornado-extreme"] },
+    { "level": "sky-weather-vane", "tiers": ["sky-weather-vane-very-easy", "sky-weather-vane-easy", "sky-weather-vane-medium", "sky-weather-vane-hard", "sky-weather-vane-extreme"] },
+    { "level": "sky-constellation", "tiers": ["sky-constellation-very-easy", "sky-constellation-easy", "sky-constellation-medium", "sky-constellation-hard", "sky-constellation-extreme"] },
+    { "level": "sky-aurora", "tiers": ["sky-aurora-very-easy", "sky-aurora-easy", "sky-aurora-medium", "sky-aurora-hard", "sky-aurora-extreme"] }
   ]
 }

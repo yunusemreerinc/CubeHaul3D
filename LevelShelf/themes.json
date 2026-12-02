@@ -134,6 +134,13 @@
       "unlockAfter": 2,
       "levels": ["zoo-flamingo", "zoo-panda", "zoo-elephant", "zoo-hippo", "zoo-lion", "zoo-monkey", "zoo-giraffe", "zoo-zebra", "zoo-koala", "zoo-kangaroo", "zoo-crocodile", "zoo-tiger"],
       "visual": { "cover": "zoo-lion", "cardColor": "#e8a23a", "cardShade": "#9c6516", "boardColor": "#eef6e6", "tableTint": "#ecf2e4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "sky",
+      "name": "Sky",
+      "unlockAfter": 2,
+      "levels": ["sky-cloud", "sky-raindrop", "sky-snowflake", "sky-crescent-moon", "sky-lightning", "sky-kite", "sky-birds", "sky-umbrella", "sky-tornado", "sky-weather-vane", "sky-constellation", "sky-aurora"],
+      "visual": { "cover": "sky-kite", "cardColor": "#4aa3df", "cardShade": "#256a9c", "boardColor": "#e8f3fb", "tableTint": "#e7eff6", "truckVariant": "standard" }
     }
   ]
 }
