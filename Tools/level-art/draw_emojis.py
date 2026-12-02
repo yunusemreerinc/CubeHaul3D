@@ -1353,7 +1353,7 @@ def n_hamster(p):
 def n_frog(p):
     oval(p, 14, 10, 7, 7, GRN); oval(p, 34, 10, 7, 7, GRN); p.ell((5, 11, 43, 34), GRN)
     for x in (14, 34): oval(p, x, 10, 5, 5, WHT); oval(p, x, 10, 2, 3, BLACK)
-    p.arc((9, 12, 39, 30), 20, 160, DGRN, 2)
+    p.chord((9, 16, 39, 34), 20, 160, LGRN); p.arc((9, 12, 39, 30), 20, 160, DGRN, 2)
     oval(p, 10, 25, 3, 2, PINKA); oval(p, 38, 25, 3, 2, PINKA); dot2(p, 21, 19, DGRN); dot2(p, 26, 19, DGRN)
 
 def n_dragon_face(p):
