@@ -1124,6 +1124,36 @@ Professions teması 12 bölüm: meslekler, en sadeden en kalabalığa (`Tools/le
 | 11 | **Scientist** | `level-583-job-scientist.level.json` | 48×36 | 1728 | 15 | all | 5 | 76 | %42 | Expert |
 | 12 | **Librarian** | `level-584-job-librarian.level.json` | 48×36 | 1728 | 14 | all | 5 | 69 | %38 | Expert |
 
+### 3.30 Energy: enerji türleri (rafta)
+
+Energy teması 12 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da taşıyan şeyler, en sadeden en kalabalığa
+(`Tools/level-art/draw_energy.py`, kaynaklar `LevelSources/energy/`).
+
+- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil tepeler
+  (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde deniz (`#2f6fd1`); 1728 küp, 4–10 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Pil, güneş paneli, rüzgar türbini, petrol pompası, elektrikli araç şarj istasyonu, hidroelektrik barajı,
+  nükleer santral, jeotermal santral, dalga enerjisi, kömür santrali, biyogaz ve enerji şebekesi.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve energy`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı rüzgar türbini.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Battery** | `level-585-energy-battery.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Solar Panel** | `level-586-energy-solar-panel.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %96 | Easy |
+| 3 | **Wind Turbine** | `level-587-energy-wind-turbine.level.json` | 48×36 | 1728 | 4 | bottom | 5 | 69 | %92 | Easy |
+| 4 | **Oil Pump** | `level-588-energy-oil-pump.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %88 | Medium |
+| 5 | **Charging Station** | `level-589-energy-charging-station.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %83 | Medium |
+| 6 | **Hydro Dam** | `level-590-energy-hydro-dam.level.json` | 48×36 | 1728 | 9 | all | 5 | 75 | %79 | Medium |
+| 7 | **Nuclear Plant** | `level-591-energy-nuclear-plant.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %75 | Medium |
+| 8 | **Geothermal Plant** | `level-592-energy-geothermal.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %67 | Medium |
+| 9 | **Wave Energy** | `level-593-energy-wave-energy.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %58 | Hard |
+| 10 | **Coal Plant** | `level-594-energy-coal-plant.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %50 | Hard |
+| 11 | **Biogas** | `level-595-energy-biogas.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %42 | Expert |
+| 12 | **Power Grid** | `level-596-energy-power-grid.level.json` | 48×36 | 1728 | 8 | sides | 5 | 68 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

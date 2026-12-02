@@ -510,6 +510,18 @@
     { "level": "job-pilot", "tiers": ["job-pilot-very-easy", "job-pilot-easy", "job-pilot-medium", "job-pilot-hard", "job-pilot-extreme"] },
     { "level": "job-teacher", "tiers": ["job-teacher-very-easy", "job-teacher-easy", "job-teacher-medium", "job-teacher-hard", "job-teacher-extreme"] },
     { "level": "job-scientist", "tiers": ["job-scientist-very-easy", "job-scientist-easy", "job-scientist-medium", "job-scientist-hard", "job-scientist-extreme"] },
-    { "level": "job-librarian", "tiers": ["job-librarian-very-easy", "job-librarian-easy", "job-librarian-medium", "job-librarian-hard", "job-librarian-extreme"] }
+    { "level": "job-librarian", "tiers": ["job-librarian-very-easy", "job-librarian-easy", "job-librarian-medium", "job-librarian-hard", "job-librarian-extreme"] },
+    { "level": "energy-battery", "tiers": ["energy-battery-very-easy", "energy-battery-easy", "energy-battery-medium", "energy-battery-hard", "energy-battery-extreme"] },
+    { "level": "energy-solar-panel", "tiers": ["energy-solar-panel-very-easy", "energy-solar-panel-easy", "energy-solar-panel-medium", "energy-solar-panel-hard", "energy-solar-panel-extreme"] },
+    { "level": "energy-wind-turbine", "tiers": ["energy-wind-turbine-very-easy", "energy-wind-turbine-easy", "energy-wind-turbine-medium", "energy-wind-turbine-hard", "energy-wind-turbine-extreme"] },
+    { "level": "energy-oil-pump", "tiers": ["energy-oil-pump-very-easy", "energy-oil-pump-easy", "energy-oil-pump-medium", "energy-oil-pump-hard", "energy-oil-pump-extreme"] },
+    { "level": "energy-charging-station", "tiers": ["energy-charging-station-very-easy", "energy-charging-station-easy", "energy-charging-station-medium", "energy-charging-station-hard", "energy-charging-station-extreme"] },
+    { "level": "energy-hydro-dam", "tiers": ["energy-hydro-dam-very-easy", "energy-hydro-dam-easy", "energy-hydro-dam-medium", "energy-hydro-dam-hard", "energy-hydro-dam-extreme"] },
+    { "level": "energy-nuclear-plant", "tiers": ["energy-nuclear-plant-very-easy", "energy-nuclear-plant-easy", "energy-nuclear-plant-medium", "energy-nuclear-plant-hard", "energy-nuclear-plant-extreme"] },
+    { "level": "energy-geothermal", "tiers": ["energy-geothermal-very-easy", "energy-geothermal-easy", "energy-geothermal-medium", "energy-geothermal-hard", "energy-geothermal-extreme"] },
+    { "level": "energy-wave-energy", "tiers": ["energy-wave-energy-very-easy", "energy-wave-energy-easy", "energy-wave-energy-medium", "energy-wave-energy-hard", "energy-wave-energy-extreme"] },
+    { "level": "energy-coal-plant", "tiers": ["energy-coal-plant-very-easy", "energy-coal-plant-easy", "energy-coal-plant-medium", "energy-coal-plant-hard", "energy-coal-plant-extreme"] },
+    { "level": "energy-biogas", "tiers": ["energy-biogas-very-easy", "energy-biogas-easy", "energy-biogas-medium", "energy-biogas-hard", "energy-biogas-extreme"] },
+    { "level": "energy-power-grid", "tiers": ["energy-power-grid-very-easy", "energy-power-grid-easy", "energy-power-grid-medium", "energy-power-grid-hard", "energy-power-grid-extreme"] }
   ]
 }

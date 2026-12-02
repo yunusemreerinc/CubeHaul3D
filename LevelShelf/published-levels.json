@@ -509,6 +509,18 @@
     { "levelId": "job-pilot", "themeId": "professions", "sha256": "edbc8e894b3b6eac6fa698f8103cc99ab2529afe57e4bb5af1b078c5c1918640" },
     { "levelId": "job-teacher", "themeId": "professions", "sha256": "0a22b5b50978feb3a88e847d2726b46f6596c1739c114869804170d48ec0d5f3" },
     { "levelId": "job-scientist", "themeId": "professions", "sha256": "79b5878c20102a12ce34c271579cb7a639b7391c0cc06cac35318a40c3ddb2d9" },
-    { "levelId": "job-librarian", "themeId": "professions", "sha256": "f0da1e82a772db8a56398b558da125bf4cb003e6d5071d5b48b2a388686e632a" }
+    { "levelId": "job-librarian", "themeId": "professions", "sha256": "f0da1e82a772db8a56398b558da125bf4cb003e6d5071d5b48b2a388686e632a" },
+    { "levelId": "energy-battery", "themeId": "energy", "sha256": "bcb43140aadc127b6f275a2bc0b99559b273ad5409b79901b8a76ae499600d35" },
+    { "levelId": "energy-solar-panel", "themeId": "energy", "sha256": "8b4a073143e3bf1bd35eb8c0aab4ff2de91b9760230eceb66b2536adb4aa4c47" },
+    { "levelId": "energy-wind-turbine", "themeId": "energy", "sha256": "c2f242d86a34fc4c37398486c9d43e9daabf6b324a7e9f2fb8f3bd2a3f185f9c" },
+    { "levelId": "energy-oil-pump", "themeId": "energy", "sha256": "656a416ba0837bbe0e1073957cabe4b764b5ae5356794be0da765403ab3e31a3" },
+    { "levelId": "energy-charging-station", "themeId": "energy", "sha256": "d465007d5cad598fcd6b995da3d49f72ad5dd26b309b728a68524a803cf89cb1" },
+    { "levelId": "energy-hydro-dam", "themeId": "energy", "sha256": "8577b5c201856101493dae1ccdebc82ec658e6f5f1247cec0a8794fa13ac59e3" },
+    { "levelId": "energy-nuclear-plant", "themeId": "energy", "sha256": "fea698bdf041b3ae5e422d9bae2495244d5f44c22c76730665f9e90d2eabf220" },
+    { "levelId": "energy-geothermal", "themeId": "energy", "sha256": "dc31dd624d00426b718706970df71c4bd8f1d5b58fb6f22567e55985498ecc75" },
+    { "levelId": "energy-wave-energy", "themeId": "energy", "sha256": "8fec114c081611d28e749fb8d16a940d3fe14b9b726f3921a10fac3da35c7b16" },
+    { "levelId": "energy-coal-plant", "themeId": "energy", "sha256": "a26ad945aade377e547d2f334f9416b0230c2991f92ea2f426771cfbd8a5b234" },
+    { "levelId": "energy-biogas", "themeId": "energy", "sha256": "f8b3d1c74df8b9dadfd6a45af599cfc078bc657797c2acb2d24a8f1d80760ad2" },
+    { "levelId": "energy-power-grid", "themeId": "energy", "sha256": "28ba967b711b4602e32161d171da1a850362e0143c9f89a90e3cdd8849ab658c" }
   ]
 }

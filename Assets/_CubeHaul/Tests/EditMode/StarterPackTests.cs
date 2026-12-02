@@ -857,11 +857,12 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("energy", e.Name)));
-                // 48 x 36, every cell filled: the sky over grass, the oil pump's desert sand or the sea of the waves.
+                // 48 x 36, every cell filled: the sky over grass (the wind turbine's hills cover it all), the oil pump's
+                // desert sand or the sea of the waves.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
-                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" ? "#2f6fd1" : "#5aa64a";
+                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" : "#5aa64a";
                 Assert.That(level.Picture.Palette, Does.Contain(ground), e.LevelId + ": its ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 12));
             }

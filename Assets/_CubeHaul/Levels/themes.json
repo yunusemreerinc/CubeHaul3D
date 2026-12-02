@@ -43,13 +43,6 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "energy",
-      "name": "Energy",
-      "unlockAfter": 2,
-      "levels": [],
-      "visual": { "cover": "energy-wind-turbine", "cardColor": "#2fa36b", "cardShade": "#1b6a43", "boardColor": "#eef7f1", "tableTint": "#eaf3ed", "truckVariant": "standard" }
     }
   ]
 }
