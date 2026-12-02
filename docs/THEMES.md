@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Otuz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Otuz bir tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather ve Continents rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents ve Clocks rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -61,6 +61,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Dinosaurs | Dinosaur Egg, Dinosaur Skull, Ammonite, Stegosaurus, Brachiosaurus, Triceratops, Pteranodon, T. Rex, Ankylosaurus, Hatchling, Volcano, Prehistoric Valley (dinozorlar, rafta; [LEVEL_PACK.md §3.25](LEVEL_PACK.md)) | 2 Robots bölümü |
 | Weather | Sunny Day, Partly Cloudy, Thermometer, Windsock, Rain Boots, Hail, Icicles, Fog, Hurricane, Blizzard, Heat Wave, Weather Map (hava durumu, rafta; [LEVEL_PACK.md §3.26](LEVEL_PACK.md)) | 2 Dinosaurs bölümü |
 | Continents | Australia, Antarctica, Africa, South America, Europe, North America, Asia, World Map (kıtalar ve dünya haritası, rafta; [LEVEL_PACK.md §3.27](LEVEL_PACK.md)) | 2 Weather bölümü |
+| Clocks | Wall Clock, Hourglass, Alarm Clock, Wristwatch, Stopwatch, Digital Clock, Pocket Watch, Sundial, Cuckoo Clock, Grandfather Clock, Clock Tower, Clock Shop (saatler, rafta; [LEVEL_PACK.md §3.28](LEVEL_PACK.md)) | 2 Continents bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
