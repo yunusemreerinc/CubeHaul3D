@@ -477,6 +477,14 @@
     { "levelId": "weather-hurricane", "themeId": "weather", "sha256": "f8f90ab2f0a5a2cb00df7512b54f40bfed53b6a40cb5c3d141e0c1b3be8c5971" },
     { "levelId": "weather-blizzard", "themeId": "weather", "sha256": "bb80023e7112881ac301eb852929ccec12a4a73f21644f40d4b537c40b086ca8" },
     { "levelId": "weather-heat-wave", "themeId": "weather", "sha256": "57d6084fe198caf735004303c4404de154cc69b6dc107c11450be8d018d4b261" },
-    { "levelId": "weather-weather-map", "themeId": "weather", "sha256": "05e2041be7889a6780247c8590a848ca75272fa644ad9e6478c3cf76bfcf3459" }
+    { "levelId": "weather-weather-map", "themeId": "weather", "sha256": "05e2041be7889a6780247c8590a848ca75272fa644ad9e6478c3cf76bfcf3459" },
+    { "levelId": "continent-australia", "themeId": "continents", "sha256": "c30f6436eff3c69f2b74695e1be21a8d61b5ef8e8e7eb072992a0e214094b81f" },
+    { "levelId": "continent-antarctica", "themeId": "continents", "sha256": "e7e5f2d9943b24fa73967ee6cbc097997bbdb2946e2e644d6977e78dff4074b9" },
+    { "levelId": "continent-africa", "themeId": "continents", "sha256": "15ae9f9d3ebd054401ff92927eb4b5a7e4c810e503ad245146674e5602222602" },
+    { "levelId": "continent-south-america", "themeId": "continents", "sha256": "39d5a9700a5eba54e18dd9d1b3332f0538d1efd76cbdea24ca336b1991fd87c1" },
+    { "levelId": "continent-europe", "themeId": "continents", "sha256": "2cddf2eaa3cd9c2fbbf8d0958659a4457379b1ce6a76af499507d32b611a8f6d" },
+    { "levelId": "continent-north-america", "themeId": "continents", "sha256": "f6116fe5b7ac2ee1c5907957df3194211a6dc040fb23d9703dda58478dcba5f2" },
+    { "levelId": "continent-asia", "themeId": "continents", "sha256": "dc9552080365b8fd7b307a27fa176e685cac34f66f7ed2141f48bd549d6b496b" },
+    { "levelId": "continent-world-map", "themeId": "continents", "sha256": "362496981ae000b17341ca1e1eae9e9e47f0741d6d56358d5a9bd391eb7eef82" }
   ]
 }

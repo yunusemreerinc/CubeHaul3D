@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Yirmi dokuz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Otuz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs ve Weather rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather ve Continents rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -60,6 +60,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Robots | Robot Head, Wheel Bot, Vacuum Robot, Wind-Up Robot, Robot Dog, Robot Arm, Spider Bot, Helper Bot, Chef Bot, Jetpack Bot, Mech, Robot Factory (robotlar, rafta; [LEVEL_PACK.md §3.24](LEVEL_PACK.md)) | 2 Sky bölümü |
 | Dinosaurs | Dinosaur Egg, Dinosaur Skull, Ammonite, Stegosaurus, Brachiosaurus, Triceratops, Pteranodon, T. Rex, Ankylosaurus, Hatchling, Volcano, Prehistoric Valley (dinozorlar, rafta; [LEVEL_PACK.md §3.25](LEVEL_PACK.md)) | 2 Robots bölümü |
 | Weather | Sunny Day, Partly Cloudy, Thermometer, Windsock, Rain Boots, Hail, Icicles, Fog, Hurricane, Blizzard, Heat Wave, Weather Map (hava durumu, rafta; [LEVEL_PACK.md §3.26](LEVEL_PACK.md)) | 2 Dinosaurs bölümü |
+| Continents | Australia, Antarctica, Africa, South America, Europe, North America, Asia, World Map (kıtalar ve dünya haritası, rafta; [LEVEL_PACK.md §3.27](LEVEL_PACK.md)) | 2 Weather bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
