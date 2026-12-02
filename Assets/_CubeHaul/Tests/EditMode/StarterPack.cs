@@ -41,6 +41,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Buildings theme: eleven kinds of building, the igloo to the stadium (Tools/level-art/draw_buildings.py).</item>
     /// <item>The Retro theme: twelve things from before smartphones, the floppy disk to the jukebox (Tools/level-art/draw_retro.py).</item>
     /// <item>The Spacecraft theme: twelve spacecraft, the capsule to the space dock (Tools/level-art/draw_spacecraft.py).</item>
+    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -218,13 +219,57 @@ namespace CubeHaul.Tests.EditMode
             new[] { "capsule", "lunar-lander", "space-probe", "solar-sail", "escape-pod", "mars-helicopter", "space-plane", "cargo-ship", "starfighter", "asteroid-miner", "launch-pad", "space-dock" }
                 .Select(s => "craft-" + s).ToArray();
 
+        /// <summary>The Emojis theme's levels in Unicode's order (the theme plays them by difficulty).</summary>
+        public static readonly string[] EmojiIds =
+            new[] {
+            "grinning-face", "grinning-face-with-big-eyes", "grinning-face-with-smiling-eyes",
+            "beaming-face-with-smiling-eyes", "grinning-squinting-face", "grinning-face-with-sweat",
+            "rolling-on-the-floor-laughing", "face-with-tears-of-joy", "slightly-smiling-face",
+            "upside-down-face", "melting-face", "winking-face", "smiling-face-with-smiling-eyes",
+            "smiling-face-with-halo", "smiling-face-with-hearts", "smiling-face-with-heart-eyes",
+            "star-struck", "face-blowing-a-kiss", "kissing-face", "smiling-face",
+            "kissing-face-with-closed-eyes", "kissing-face-with-smiling-eyes", "smiling-face-with-tear",
+            "face-savoring-food", "face-with-tongue", "winking-face-with-tongue", "zany-face",
+            "squinting-face-with-tongue", "money-mouth-face", "smiling-face-with-open-hands",
+            "face-with-hand-over-mouth", "face-with-open-eyes-and-hand-over-mouth", "face-with-peeking-eye",
+            "shushing-face", "thinking-face", "saluting-face", "zipper-mouth-face",
+            "face-with-raised-eyebrow", "neutral-face", "expressionless-face", "face-without-mouth",
+            "dotted-line-face", "face-in-clouds", "smirking-face", "unamused-face", "face-with-rolling-eyes",
+            "grimacing-face", "face-exhaling", "lying-face", "shaking-face", "head-shaking-horizontally",
+            "head-shaking-vertically", "relieved-face", "pensive-face", "sleepy-face", "drooling-face",
+            "sleeping-face", "face-with-bags-under-eyes", "face-with-medical-mask", "face-with-thermometer",
+            "face-with-head-bandage", "nauseated-face", "face-vomiting", "sneezing-face", "hot-face",
+            "cold-face", "woozy-face", "face-with-crossed-out-eyes", "face-with-spiral-eyes",
+            "exploding-head", "cowboy-hat-face", "partying-face", "disguised-face",
+            "smiling-face-with-sunglasses", "nerd-face", "face-with-monocle", "confused-face",
+            "face-with-diagonal-mouth", "worried-face", "slightly-frowning-face", "frowning-face",
+            "face-with-open-mouth", "hushed-face", "astonished-face", "flushed-face", "distorted-face",
+            "pleading-face", "face-holding-back-tears", "frowning-face-with-open-mouth", "anguished-face",
+            "fearful-face", "anxious-face-with-sweat", "sad-but-relieved-face", "crying-face",
+            "loudly-crying-face", "face-screaming-in-fear", "confounded-face", "persevering-face",
+            "disappointed-face", "downcast-face-with-sweat", "weary-face", "tired-face", "yawning-face",
+            "face-with-steam-from-nose", "enraged-face", "angry-face", "face-with-symbols-on-mouth",
+            "smiling-face-with-horns", "angry-face-with-horns", "skull", "skull-and-crossbones",
+            "pile-of-poo", "clown-face", "ogre", "goblin", "ghost", "alien", "alien-monster", "robot",
+            "grinning-cat", "grinning-cat-with-smiling-eyes", "cat-with-tears-of-joy",
+            "smiling-cat-with-heart-eyes", "cat-with-wry-smile", "kissing-cat", "weary-cat", "crying-cat",
+            "pouting-cat", "see-no-evil-monkey", "hear-no-evil-monkey", "speak-no-evil-monkey", "love-letter",
+            "heart-with-arrow", "heart-with-ribbon", "sparkling-heart", "growing-heart", "beating-heart",
+            "revolving-hearts", "two-hearts", "heart-decoration", "heart-exclamation", "broken-heart",
+            "heart-on-fire", "mending-heart", "red-heart", "pink-heart", "orange-heart", "yellow-heart",
+            "green-heart", "blue-heart", "light-blue-heart", "purple-heart", "brown-heart", "black-heart",
+            "grey-heart", "white-heart", "kiss-mark", "hundred-points", "anger-symbol", "fight-cloud",
+            "collision", "dizzy", "sweat-droplets", "dashing-away", "hole", "speech-balloon",
+            "eye-in-speech-bubble", "left-speech-bubble", "right-anger-bubble", "thought-balloon", "zzz"
+            }.Select(s => "emoji-" + s).ToArray();
+
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
         public static readonly string[] SportSceneIds =
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -294,6 +339,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadRetro() => LevelPack.Read(File.ReadAllText(Path.Combine(RetroFolder, "pack.json")));
         public static string SpacecraftFolder => ProjectPaths.Of("LevelSources/spacecraft");
         public static LevelPack ReadSpacecraft() => LevelPack.Read(File.ReadAllText(Path.Combine(SpacecraftFolder, "pack.json")));
+        public static string EmojisFolder => ProjectPaths.Of("LevelSources/emojis");
+        public static LevelPack ReadEmojis() => LevelPack.Read(File.ReadAllText(Path.Combine(EmojisFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -371,7 +418,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadBuildings().Find(levelId);
             if (e != null) return (e, BuildingsFolder);
             e = ReadRetro().Find(levelId);
-            return e != null ? (e, RetroFolder) : (ReadSpacecraft().Find(levelId), SpacecraftFolder);
+            if (e != null) return (e, RetroFolder);
+            e = ReadSpacecraft().Find(levelId);
+            return e != null ? (e, SpacecraftFolder) : (ReadEmojis().Find(levelId), EmojisFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

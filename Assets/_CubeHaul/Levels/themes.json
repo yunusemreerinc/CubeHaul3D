@@ -43,6 +43,13 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "emojis",
+      "name": "Emojis",
+      "unlockAfter": 2,
+      "levels": [],
+      "visual": { "cover": "emoji-grinning-face", "cardColor": "#f5b70a", "cardShade": "#a87a00", "boardColor": "#f3f0fa", "tableTint": "#efecf6", "truckVariant": "standard" }
     }
   ]
 }
