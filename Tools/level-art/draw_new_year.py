@@ -12,7 +12,7 @@ import math, os, sys
 from PIL import Image, ImageDraw
 
 W, H = 48, 36
-NIGHT, SNOW, FLAKE = '#1d2b5a', '#f4f8ff', '#c9d8ff'
+NIGHT, SNOW, FLAKE = '#1d2b5a', '#d6e2f5', '#8fa6e0'
 RED, DRED, GRN, DGRN, GOLD, YEL, WHT, BRN, INK, BLU, PNK = ('#e63946', '#a8202d', '#2e9e4f', '#1f6b35', '#e0a800',
                                                            '#ffd23f', '#ffffff', '#8a5a2b', '#2b2d3a', '#3a86ff',
                                                            '#ff8fc7')
