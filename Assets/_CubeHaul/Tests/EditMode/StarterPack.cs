@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Buildings theme: eleven kinds of building, the igloo to the stadium (Tools/level-art/draw_buildings.py).</item>
     /// <item>The Retro theme: twelve things from before smartphones, the floppy disk to the jukebox (Tools/level-art/draw_retro.py).</item>
     /// <item>The Spacecraft theme: twelve spacecraft, the capsule to the space dock (Tools/level-art/draw_spacecraft.py).</item>
-    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis and the 39 hand gestures, in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
+    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, the 39 hand gestures and all 224 Symbols, in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -219,7 +219,7 @@ namespace CubeHaul.Tests.EditMode
             new[] { "capsule", "lunar-lander", "space-probe", "solar-sail", "escape-pod", "mars-helicopter", "space-plane", "cargo-ship", "starfighter", "asteroid-miner", "launch-pad", "space-dock" }
                 .Select(s => "craft-" + s).ToArray();
 
-        /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group and then the hand gestures (the theme plays them by difficulty).</summary>
+        /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, the hand gestures and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
             new[] {
             "grinning-face", "grinning-face-with-big-eyes", "grinning-face-with-smiling-eyes",
@@ -270,7 +270,54 @@ namespace CubeHaul.Tests.EditMode
             "backhand-index-pointing-right", "backhand-index-pointing-up", "backhand-index-pointing-down",
             "index-pointing-up", "index-pointing-at-the-viewer", "thumbs-up", "thumbs-down", "raised-fist",
             "oncoming-fist", "left-facing-fist", "right-facing-fist", "clapping-hands", "raising-hands",
-            "heart-hands", "open-hands", "palms-up-together", "handshake", "folded-hands"
+            "heart-hands", "open-hands", "palms-up-together", "handshake", "folded-hands",
+            // Symbols
+            "atm-sign", "litter-in-bin-sign", "potable-water", "wheelchair-symbol", "men-s-room",
+            "women-s-room", "restroom", "baby-symbol", "water-closet", "passport-control", "customs",
+            "baggage-claim", "left-luggage", "warning", "children-crossing", "no-entry", "prohibited",
+            "no-bicycles", "no-smoking", "no-littering", "non-potable-water", "no-pedestrians",
+            "no-mobile-phones", "no-one-under-eighteen", "radioactive", "biohazard", "up-arrow",
+            "up-right-arrow", "right-arrow", "down-right-arrow", "down-arrow", "down-left-arrow",
+            "left-arrow", "up-left-arrow", "up-down-arrow", "left-right-arrow", "right-arrow-curving-left",
+            "left-arrow-curving-right", "right-arrow-curving-up", "right-arrow-curving-down",
+            "clockwise-vertical-arrows", "counterclockwise-arrows-button", "back-arrow", "end-arrow",
+            "on-arrow", "soon-arrow", "top-arrow", "place-of-worship", "atom-symbol", "om", "star-of-david",
+            "wheel-of-dharma", "yin-yang", "latin-cross", "orthodox-cross", "star-and-crescent",
+            "peace-symbol", "menorah", "dotted-six-pointed-star", "khanda", "aries", "taurus", "gemini",
+            "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
+            "ophiuchus", "shuffle-tracks-button", "repeat-button", "repeat-single-button", "play-button",
+            "fast-forward-button", "next-track-button", "play-or-pause-button", "reverse-button",
+            "fast-reverse-button", "last-track-button", "upwards-button", "fast-up-button",
+            "downwards-button", "fast-down-button", "pause-button", "stop-button", "record-button",
+            "eject-button", "cinema", "dim-button", "bright-button", "antenna-bars", "wireless",
+            "vibration-mode", "mobile-phone-off", "female-sign", "male-sign", "transgender-symbol",
+            "multiply", "plus", "minus", "divide", "heavy-equals-sign", "infinity", "double-exclamation-mark",
+            "exclamation-question-mark", "red-question-mark", "white-question-mark", "white-exclamation-mark",
+            "red-exclamation-mark", "wavy-dash", "currency-exchange", "heavy-dollar-sign", "medical-symbol",
+            "recycling-symbol", "fleur-de-lis", "trident-emblem", "name-badge",
+            "japanese-symbol-for-beginner", "hollow-red-circle", "check-mark-button", "check-box-with-check",
+            "check-mark", "cross-mark", "cross-mark-button", "curly-loop", "double-curly-loop",
+            "part-alternation-mark", "eight-spoked-asterisk", "eight-pointed-star", "sparkle", "copyright",
+            "registered", "trade-mark", "splatter", "keycap-number-sign", "keycap-asterisk", "keycap-0",
+            "keycap-1", "keycap-2", "keycap-3", "keycap-4", "keycap-5", "keycap-6", "keycap-7", "keycap-8",
+            "keycap-9", "keycap-10", "input-latin-uppercase", "input-latin-lowercase", "input-numbers",
+            "input-symbols", "input-latin-letters", "a-button", "ab-button", "b-button", "cl-button",
+            "cool-button", "free-button", "information", "id-button", "circled-m", "new-button", "ng-button",
+            "o-button", "ok-button", "p-button", "sos-button", "up-button", "vs-button",
+            "japanese-here-button", "japanese-service-charge-button", "japanese-monthly-amount-button",
+            "japanese-not-free-of-charge-button", "japanese-reserved-button", "japanese-bargain-button",
+            "japanese-discount-button", "japanese-free-of-charge-button", "japanese-prohibited-button",
+            "japanese-acceptable-button", "japanese-application-button", "japanese-passing-grade-button",
+            "japanese-vacancy-button", "japanese-congratulations-button", "japanese-secret-button",
+            "japanese-open-for-business-button", "japanese-no-vacancy-button", "red-circle", "orange-circle",
+            "yellow-circle", "green-circle", "blue-circle", "purple-circle", "brown-circle", "black-circle",
+            "white-circle", "red-square", "orange-square", "yellow-square", "green-square", "blue-square",
+            "purple-square", "brown-square", "black-large-square", "white-large-square",
+            "black-medium-square", "white-medium-square", "black-medium-small-square",
+            "white-medium-small-square", "black-small-square", "white-small-square", "large-orange-diamond",
+            "large-blue-diamond", "small-orange-diamond", "small-blue-diamond", "red-triangle-pointed-up",
+            "red-triangle-pointed-down", "diamond-with-a-dot", "radio-button", "white-square-button",
+            "black-square-button"
             }.Select(s => "emoji-" + s).ToArray();
 
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
