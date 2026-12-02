@@ -9,6 +9,9 @@ içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: 
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
 tutuluyor ([PROGRESS.md](PROGRESS.md)).
 
+Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](theme-sheets/README.md)
+(`python3 Tools/level-art/draw_theme_sheets.py` ile yeniden çiziliyor).
+
 ## 1. Parçalar
 
 | Katman | Sınıf | Görev |
