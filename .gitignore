@@ -26,3 +26,7 @@ crashlytics-buildid.txt
 *.aab
 *.unitypackage
 .DS_Store
+
+# Python bytecode (the level-art scripts are run, sometimes imported)
+__pycache__/
+*.pyc
