@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Zoo (the flamingo to the tiger)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "zoo-flamingo", "name": "Flamingo", "themeId": "zoo", "image": "zoo-flamingo.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "zoo-panda", "name": "Panda", "themeId": "zoo", "image": "zoo-panda.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "zoo-elephant", "name": "Elephant", "themeId": "zoo", "image": "zoo-elephant.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "zoo-hippo", "name": "Hippo", "themeId": "zoo", "image": "zoo-hippo.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.88},
+    {"levelId": "zoo-lion", "name": "Lion", "themeId": "zoo", "image": "zoo-lion.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "zoo-monkey", "name": "Monkey", "themeId": "zoo", "image": "zoo-monkey.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "zoo-giraffe", "name": "Giraffe", "themeId": "zoo", "image": "zoo-giraffe.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "zoo-zebra", "name": "Zebra", "themeId": "zoo", "image": "zoo-zebra.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 1.5, "targetWinRate": 0.67},
+    {"levelId": "zoo-koala", "name": "Koala", "themeId": "zoo", "image": "zoo-koala.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "zoo-kangaroo", "name": "Kangaroo", "themeId": "zoo", "image": "zoo-kangaroo.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.5, "targetWinRate": 0.5},
+    {"levelId": "zoo-crocodile", "name": "Crocodile", "themeId": "zoo", "image": "zoo-crocodile.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "zoo-tiger", "name": "Tiger", "themeId": "zoo", "image": "zoo-tiger.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

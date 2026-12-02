@@ -418,6 +418,18 @@
     { "level": "halloween-black-cat", "tiers": ["halloween-black-cat-very-easy", "halloween-black-cat-easy", "halloween-black-cat-medium", "halloween-black-cat-hard", "halloween-black-cat-extreme"] },
     { "level": "halloween-broomstick", "tiers": ["halloween-broomstick-very-easy", "halloween-broomstick-easy", "halloween-broomstick-medium", "halloween-broomstick-hard", "halloween-broomstick-extreme"] },
     { "level": "halloween-owl", "tiers": ["halloween-owl-very-easy", "halloween-owl-easy", "halloween-owl-medium", "halloween-owl-hard", "halloween-owl-extreme"] },
-    { "level": "halloween-haunted-house", "tiers": ["halloween-haunted-house-very-easy", "halloween-haunted-house-easy", "halloween-haunted-house-medium", "halloween-haunted-house-hard", "halloween-haunted-house-extreme"] }
+    { "level": "halloween-haunted-house", "tiers": ["halloween-haunted-house-very-easy", "halloween-haunted-house-easy", "halloween-haunted-house-medium", "halloween-haunted-house-hard", "halloween-haunted-house-extreme"] },
+    { "level": "zoo-flamingo", "tiers": ["zoo-flamingo-very-easy", "zoo-flamingo-easy", "zoo-flamingo-medium", "zoo-flamingo-hard", "zoo-flamingo-extreme"] },
+    { "level": "zoo-panda", "tiers": ["zoo-panda-very-easy", "zoo-panda-easy", "zoo-panda-medium", "zoo-panda-hard", "zoo-panda-extreme"] },
+    { "level": "zoo-elephant", "tiers": ["zoo-elephant-very-easy", "zoo-elephant-easy", "zoo-elephant-medium", "zoo-elephant-hard", "zoo-elephant-extreme"] },
+    { "level": "zoo-hippo", "tiers": ["zoo-hippo-very-easy", "zoo-hippo-easy", "zoo-hippo-medium", "zoo-hippo-hard", "zoo-hippo-extreme"] },
+    { "level": "zoo-lion", "tiers": ["zoo-lion-very-easy", "zoo-lion-easy", "zoo-lion-medium", "zoo-lion-hard", "zoo-lion-extreme"] },
+    { "level": "zoo-monkey", "tiers": ["zoo-monkey-very-easy", "zoo-monkey-easy", "zoo-monkey-medium", "zoo-monkey-hard", "zoo-monkey-extreme"] },
+    { "level": "zoo-giraffe", "tiers": ["zoo-giraffe-very-easy", "zoo-giraffe-easy", "zoo-giraffe-medium", "zoo-giraffe-hard", "zoo-giraffe-extreme"] },
+    { "level": "zoo-zebra", "tiers": ["zoo-zebra-very-easy", "zoo-zebra-easy", "zoo-zebra-medium", "zoo-zebra-hard", "zoo-zebra-extreme"] },
+    { "level": "zoo-koala", "tiers": ["zoo-koala-very-easy", "zoo-koala-easy", "zoo-koala-medium", "zoo-koala-hard", "zoo-koala-extreme"] },
+    { "level": "zoo-kangaroo", "tiers": ["zoo-kangaroo-very-easy", "zoo-kangaroo-easy", "zoo-kangaroo-medium", "zoo-kangaroo-hard", "zoo-kangaroo-extreme"] },
+    { "level": "zoo-crocodile", "tiers": ["zoo-crocodile-very-easy", "zoo-crocodile-easy", "zoo-crocodile-medium", "zoo-crocodile-hard", "zoo-crocodile-extreme"] },
+    { "level": "zoo-tiger", "tiers": ["zoo-tiger-very-easy", "zoo-tiger-easy", "zoo-tiger-medium", "zoo-tiger-hard", "zoo-tiger-extreme"] }
   ]
 }
