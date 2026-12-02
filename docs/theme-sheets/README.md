@@ -1,0 +1,119 @@
+# Tema sayfaları
+
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 75 bölüm, rafta 21 tema / 453 bölüm, toplam 528. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+
+Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
+
+```bash
+python3 Tools/level-art/draw_theme_sheets.py
+```
+
+![Bütün temalar](00-butun-temalar.png)
+
+## 1. Animals (oyunda, 8 bölüm)
+
+![Animals](01-oyun-animals.png)
+
+## 2. Nature (oyunda, 9 bölüm)
+
+![Nature](02-oyun-nature.png)
+
+## 3. Cars (oyunda, 8 bölüm)
+
+![Cars](03-oyun-cars.png)
+
+## 4. Letters (oyunda, 26 bölüm)
+
+![Letters](04-oyun-letters.png)
+
+## 5. Fruits (oyunda, 12 bölüm)
+
+![Fruits](05-oyun-fruits.png)
+
+## 6. Food (oyunda, 12 bölüm)
+
+![Food](06-oyun-food.png)
+
+## 7. Numbers (rafta, 100 bölüm)
+
+![Numbers](07-raf-numbers.png)
+
+## 8. Math (rafta, 12 bölüm)
+
+![Math](08-raf-math.png)
+
+## 9. Geometry (rafta, 12 bölüm)
+
+![Geometry](09-raf-geometry.png)
+
+## 10. Elements (rafta, 118 bölüm)
+
+![Elements](10-raf-elements.png)
+
+## 11. Planets (rafta, 11 bölüm)
+
+![Planets](11-raf-planets.png)
+
+## 12. Traffic Signs (rafta, 12 bölüm)
+
+![Traffic Signs](12-raf-traffic-signs.png)
+
+## 13. Construction (rafta, 12 bölüm)
+
+![Construction](13-raf-construction.png)
+
+## 14. Sea Life (rafta, 12 bölüm)
+
+![Sea Life](14-raf-sea-life.png)
+
+## 15. Space (rafta, 12 bölüm)
+
+![Space](15-raf-space.png)
+
+## 16. Vegetables (rafta, 12 bölüm)
+
+![Vegetables](16-raf-vegetables.png)
+
+## 17. Amusement Park (rafta, 12 bölüm)
+
+![Amusement Park](17-raf-amusement-park.png)
+
+## 18. Boats (rafta, 12 bölüm)
+
+![Boats](18-raf-boats.png)
+
+## 19. Aircraft (rafta, 12 bölüm)
+
+![Aircraft](19-raf-aircraft.png)
+
+## 20. Land Vehicles (rafta, 12 bölüm)
+
+![Land Vehicles](20-raf-land-vehicles.png)
+
+## 21. Instruments (rafta, 12 bölüm)
+
+![Instruments](21-raf-instruments.png)
+
+## 22. Sports (rafta, 20 bölüm)
+
+![Sports](22-raf-sports.png)
+
+## 23. New Year (rafta, 12 bölüm)
+
+![New Year](23-raf-new-year.png)
+
+## 24. Halloween (rafta, 12 bölüm)
+
+![Halloween](24-raf-halloween.png)
+
+## 25. Zoo (rafta, 12 bölüm)
+
+![Zoo](25-raf-zoo.png)
+
+## 26. Sky (rafta, 12 bölüm)
+
+![Sky](26-raf-sky.png)
+
+## 27. Robots (rafta, 12 bölüm)
+
+![Robots](27-raf-robots.png)
