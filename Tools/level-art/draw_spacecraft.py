@@ -26,7 +26,7 @@ ORDER = ['capsule', 'lunar-lander', 'space-probe', 'solar-sail', 'escape-pod', '
          'cargo-ship', 'starfighter', 'asteroid-miner', 'launch-pad', 'space-dock']
 NAMES = {'capsule': 'Capsule', 'lunar-lander': 'Lunar Lander', 'space-probe': 'Space Probe', 'solar-sail': 'Solar Sail',
          'escape-pod': 'Escape Pod', 'mars-helicopter': 'Mars Helicopter', 'space-plane': 'Space Plane',
-         'cargo-ship': 'Cargo Ship', 'starfighter': 'Starfighter', 'asteroid-miner': 'Asteroid Miner',
+         'cargo-ship': 'Space Freighter', 'starfighter': 'Starfighter', 'asteroid-miner': 'Asteroid Miner',
          'launch-pad': 'Launch Pad', 'space-dock': 'Space Dock'}
 GROUND = {'lunar-lander': MOON, 'mars-helicopter': MARS, 'launch-pad': EARTH}
 STARS = ((3, 3), (9, 20), (44, 4), (40, 26), (20, 2), (31, 6), (5, 30), (46, 15), (14, 12), (36, 33))

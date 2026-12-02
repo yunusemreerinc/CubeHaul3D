@@ -18,7 +18,7 @@ WHT, GRY, DGR, RED, ORG, YEL, BLU, GRN, INK = ('#ffffff', '#b8c0d0', '#6b7489', 
 LUNAR, LUNAR_DK = '#9a9aa6', '#74747f'
 ORDER = ['shooting-star', 'comet', 'rocket', 'ufo', 'satellite', 'alien', 'telescope', 'astronaut', 'rover',
          'shuttle', 'station', 'galaxy']
-NAMES = {'shooting-star': 'Shooting Star', 'comet': 'Comet', 'rocket': 'Rocket', 'ufo': 'UFO', 'satellite': 'Satellite',
+NAMES = {'shooting-star': 'Shooting Star', 'comet': 'Comet', 'rocket': 'Space Rocket', 'ufo': 'UFO', 'satellite': 'Satellite',
          'alien': 'Alien', 'telescope': 'Telescope', 'astronaut': 'Astronaut', 'rover': 'Rover',
          'shuttle': 'Space Shuttle', 'station': 'Space Station', 'galaxy': 'Galaxy'}
 STARS = ((3, 3), (11, 30), (44, 3), (40, 31), (2, 18), (45, 19), (30, 1), (16, 2))

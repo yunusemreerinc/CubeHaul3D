@@ -135,6 +135,19 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
+        public void EveryLevelHasANameOfItsOwn()
+        {
+            // In the game and on the shelf, no two levels share a name (whatever the case): a player choosing a level
+            // never meets two of the same name. Where two would have, the newer one says what it is (Space Rocket,
+            // Music Triangle, Mercury (Hg), Space Freighter).
+            LevelRepository repo = Repo();
+            var names = Themes().Themes.SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name).ToList();
+            Assert.That(names, Has.Count.GreaterThan(600));
+            var twice = names.GroupBy(n => n.ToLowerInvariant()).Where(g => g.Count() > 1).Select(g => g.First()).ToList();
+            Assert.That(twice, Is.Empty, "names used more than once");
+        }
+
+        [Test]
         public void TheElementsAreLevelsInAtomicOrder()
         {
             LevelPack pack = StarterPack.ReadElements();
@@ -147,6 +160,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(StarterPack.ElementIds.Length, Is.EqualTo(118));
             Assert.That(pack.Levels.Select(e => e.Name).Take(3), Is.EqualTo(new[] { "Hydrogen", "Helium", "Lithium" }));
             Assert.That((pack.Find("element-fe").Name, pack.Find("element-au").Name, pack.Find("element-og").Name), Is.EqualTo(("Iron", "Gold", "Oganesson")));
+            Assert.That(pack.Find("element-hg").Name, Is.EqualTo("Mercury (Hg)"), "Mercury is also a planet");
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -274,7 +288,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(space.Name, Is.EqualTo("Space"));
             Assert.That(space.LevelIds, Is.EqualTo(StarterPack.SpaceIds), "the theme is the twelve, the shooting star first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "sea-life").Skip(1).First(), Is.EqualTo("space"), "after Sea Life");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Shooting Star", "Comet", "Rocket", "UFO", "Satellite", "Alien",
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Shooting Star", "Comet", "Space Rocket", "UFO", "Satellite", "Alien",
                 "Telescope", "Astronaut", "Rover", "Space Shuttle", "Space Station", "Galaxy" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
@@ -499,7 +513,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(instruments.Name, Is.EqualTo("Instruments"));
             Assert.That(instruments.LevelIds, Is.EqualTo(StarterPack.InstrumentIds), "the theme is the twelve, the triangle first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "land-vehicles").Skip(1).First(), Is.EqualTo("instruments"), "on the shelf, after Land Vehicles");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Triangle", "Maracas", "Tambourine", "Drum", "Trumpet", "Xylophone",
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Music Triangle", "Maracas", "Tambourine", "Drum", "Trumpet", "Xylophone",
                 "Guitar", "Violin", "Saxophone", "Harp", "Accordion", "Piano" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
@@ -941,7 +955,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(spacecraft.LevelIds, Is.EqualTo(StarterPack.SpacecraftIds), "the theme is the twelve, the capsule first");
             Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("spacecraft"), "on the shelf, after Retro");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Capsule", "Lunar Lander", "Space Probe", "Solar Sail",
-                "Escape Pod", "Mars Helicopter", "Space Plane", "Cargo Ship", "Starfighter", "Asteroid Miner", "Launch Pad", "Space Dock" }));
+                "Escape Pod", "Mars Helicopter", "Space Plane", "Space Freighter", "Starfighter", "Asteroid Miner", "Launch Pad", "Space Dock" }));
             // None of them is a level of Space (its rocket, UFO, satellite, rover, shuttle, station and telescope),
             // Planets or Aircraft.
             var others = new[] { "space", "planets", "aircraft" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
