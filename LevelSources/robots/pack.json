@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Robots (the robot head to the robot factory)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "robot-robot-head", "name": "Robot Head", "themeId": "robots", "image": "robot-robot-head.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "robot-wheel-bot", "name": "Wheel Bot", "themeId": "robots", "image": "robot-wheel-bot.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "robot-vacuum-robot", "name": "Vacuum Robot", "themeId": "robots", "image": "robot-vacuum-robot.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 2.0, "targetWinRate": 0.92},
+    {"levelId": "robot-wind-up-robot", "name": "Wind-Up Robot", "themeId": "robots", "image": "robot-wind-up-robot.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "robot-robot-dog", "name": "Robot Dog", "themeId": "robots", "image": "robot-robot-dog.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "robot-robot-arm", "name": "Robot Arm", "themeId": "robots", "image": "robot-robot-arm.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 10, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "robot-spider-bot", "name": "Spider Bot", "themeId": "robots", "image": "robot-spider-bot.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 2.0, "targetWinRate": 0.75},
+    {"levelId": "robot-helper-bot", "name": "Helper Bot", "themeId": "robots", "image": "robot-helper-bot.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "robot-chef-bot", "name": "Chef Bot", "themeId": "robots", "image": "robot-chef-bot.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.58},
+    {"levelId": "robot-jetpack-bot", "name": "Jetpack Bot", "themeId": "robots", "image": "robot-jetpack-bot.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "robot-mech", "name": "Mech", "themeId": "robots", "image": "robot-mech.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "robot-robot-factory", "name": "Robot Factory", "themeId": "robots", "image": "robot-robot-factory.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 19, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}

@@ -441,6 +441,18 @@
     { "levelId": "sky-tornado", "themeId": "sky", "sha256": "b44f063dd449588ef61ea178e1ea173e82e5cc80b53cc5c21992d9703f4e9464" },
     { "levelId": "sky-weather-vane", "themeId": "sky", "sha256": "88a28497dbda961a55263789bd47d3c2372c375953444bcaefc0f586536879f5" },
     { "levelId": "sky-constellation", "themeId": "sky", "sha256": "1ab8805026b294fd58ccba781f6efdea958a6436e8cbc6b8b3800e483f04f13a" },
-    { "levelId": "sky-aurora", "themeId": "sky", "sha256": "cc567be0794d178c459298ba90cfb05ff9cf20964e9d9cc0d05b381b86f3e847" }
+    { "levelId": "sky-aurora", "themeId": "sky", "sha256": "cc567be0794d178c459298ba90cfb05ff9cf20964e9d9cc0d05b381b86f3e847" },
+    { "levelId": "robot-robot-head", "themeId": "robots", "sha256": "253096e397de0a93b7da04bf1c53a321892c52bf2d4f4241664c9f1b0c0351e6" },
+    { "levelId": "robot-wheel-bot", "themeId": "robots", "sha256": "188e9a1eb6dca5e7d222541f4e079d103f9ab7a117a2dfc28eb4e846086dfea8" },
+    { "levelId": "robot-vacuum-robot", "themeId": "robots", "sha256": "a67be98ce0484198fd31eabf09bc81e91b3ea1576ee5955e04ec19eeb3e76d9b" },
+    { "levelId": "robot-wind-up-robot", "themeId": "robots", "sha256": "6c9d29c6d0593e05b2513c567e755af3ed9d0aa35baa373df5d1e05f92a5fc06" },
+    { "levelId": "robot-robot-dog", "themeId": "robots", "sha256": "52aebb507c63d602a9ba3bbd8eb9eb481ddf45e6fa7b345c25eb159c088a71f5" },
+    { "levelId": "robot-robot-arm", "themeId": "robots", "sha256": "481a6c45c7ed648f1a92c8877b3c3fb926fc98dc14a98e163e63fe3f55f8b9ba" },
+    { "levelId": "robot-spider-bot", "themeId": "robots", "sha256": "28980f0ab6f7e174e66874c64b5805bfd0d753b33aaa4490b47378df50f0f2e4" },
+    { "levelId": "robot-helper-bot", "themeId": "robots", "sha256": "68269fac67b9f08589dcd4e54f1aa983c4da50e0551befdc8c2ee1f710b7932d" },
+    { "levelId": "robot-chef-bot", "themeId": "robots", "sha256": "34f5842bc97e448bab948566468e721cd871ab0dff2366d454d1cc56803ad564" },
+    { "levelId": "robot-jetpack-bot", "themeId": "robots", "sha256": "ee403a49239d96562cc57ce237377b6ba6c2321f835b993edb5adffcd6792fe6" },
+    { "levelId": "robot-mech", "themeId": "robots", "sha256": "7287b88fc783575d92101afc47560e0b5703b19bd0036b7126816231f006ded6" },
+    { "levelId": "robot-robot-factory", "themeId": "robots", "sha256": "4283dae694cb0d052c5195118308d6ef2e5519f510956d5d361510fdbf0b7626" }
   ]
 }
