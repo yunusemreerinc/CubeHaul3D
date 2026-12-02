@@ -544,6 +544,18 @@
     { "levelId": "retro-record-player", "themeId": "retro", "sha256": "9592f4bc78a41d2336f99f5e31fb43827f9abd9ea2040186e7f68fc67b7f0726" },
     { "levelId": "retro-boombox", "themeId": "retro", "sha256": "f796e91fa95eb8b3a7e84c550cde5201f667937cccae9080e5cffec88208ab6d" },
     { "levelId": "retro-arcade-machine", "themeId": "retro", "sha256": "15aff729aca1e0bdb89c06d569fe3c4625f7adcba463dfb51adaeb260ff36cef" },
-    { "levelId": "retro-jukebox", "themeId": "retro", "sha256": "f713f3af477ea8d50bf56eadda6e7b9de0b2803a4bf937a4016de86dd6313a99" }
+    { "levelId": "retro-jukebox", "themeId": "retro", "sha256": "f713f3af477ea8d50bf56eadda6e7b9de0b2803a4bf937a4016de86dd6313a99" },
+    { "levelId": "craft-capsule", "themeId": "spacecraft", "sha256": "09dcfd288615e25697580290bfcfcf9f069100e878941b576212c1ae957ce19d" },
+    { "levelId": "craft-lunar-lander", "themeId": "spacecraft", "sha256": "a2b447d20759ebe70df944a9da198bd0b2a4687ad1afe024ea21441b8c75c689" },
+    { "levelId": "craft-space-probe", "themeId": "spacecraft", "sha256": "53882ef509b5cbc04cfa9a82c0624eb390b14489d44d460ffdd8d95bd8cfd92d" },
+    { "levelId": "craft-solar-sail", "themeId": "spacecraft", "sha256": "69c6c50581dab7e8839da1f7e1a2120ea3fbb4f5bdb9a5fa06ea4da5024df726" },
+    { "levelId": "craft-escape-pod", "themeId": "spacecraft", "sha256": "092831a81be614ed7bb91a131fa8bf63e18418f1a6902be77bd4d613e2576938" },
+    { "levelId": "craft-mars-helicopter", "themeId": "spacecraft", "sha256": "23c68b0d41515cb741960ffe44b0029ac10cd227aee77f9522b198576621101b" },
+    { "levelId": "craft-space-plane", "themeId": "spacecraft", "sha256": "8c4eed1ff4a20d7221d8c46e3299591cd94f19dfab643226a8c3137e4f9235b7" },
+    { "levelId": "craft-cargo-ship", "themeId": "spacecraft", "sha256": "38cad682cb15e3a4da46488fed008829550be218d1984783a41f5d66450f4993" },
+    { "levelId": "craft-starfighter", "themeId": "spacecraft", "sha256": "f8cc5cc9738f67bd6607e05921b12e4d76936790759568de1f6a257e72a5b467" },
+    { "levelId": "craft-asteroid-miner", "themeId": "spacecraft", "sha256": "71669e0234b60d9db953a5da36c03db0d7f0ea5b386a8f348b3e069ebcf51f7f" },
+    { "levelId": "craft-launch-pad", "themeId": "spacecraft", "sha256": "cfcce3943d01b08ab746bf9290d58a24d72c39b34184ae92c953a6bf2988a10d" },
+    { "levelId": "craft-space-dock", "themeId": "spacecraft", "sha256": "0aa1571766a7f09db21de74afd62d47e6d8ff88c9fe7a7617cc49fb2502a9bda" }
   ]
 }
