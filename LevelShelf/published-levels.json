@@ -453,6 +453,18 @@
     { "levelId": "robot-chef-bot", "themeId": "robots", "sha256": "34f5842bc97e448bab948566468e721cd871ab0dff2366d454d1cc56803ad564" },
     { "levelId": "robot-jetpack-bot", "themeId": "robots", "sha256": "ee403a49239d96562cc57ce237377b6ba6c2321f835b993edb5adffcd6792fe6" },
     { "levelId": "robot-mech", "themeId": "robots", "sha256": "7287b88fc783575d92101afc47560e0b5703b19bd0036b7126816231f006ded6" },
-    { "levelId": "robot-robot-factory", "themeId": "robots", "sha256": "4283dae694cb0d052c5195118308d6ef2e5519f510956d5d361510fdbf0b7626" }
+    { "levelId": "robot-robot-factory", "themeId": "robots", "sha256": "4283dae694cb0d052c5195118308d6ef2e5519f510956d5d361510fdbf0b7626" },
+    { "levelId": "dino-egg", "themeId": "dinosaurs", "sha256": "786590859c9d94235cc892049bd8c1d02ff67c35f4e58530dad017c75410249b" },
+    { "levelId": "dino-skull", "themeId": "dinosaurs", "sha256": "bb149c099af149b9497578804af7b9f14419106fa377437f5843de824321f477" },
+    { "levelId": "dino-ammonite", "themeId": "dinosaurs", "sha256": "06d53690eae5402ba985d39f2b8b2ddb1e3391e88fa91efbd750d69704c79d4f" },
+    { "levelId": "dino-stegosaurus", "themeId": "dinosaurs", "sha256": "3c5f5a9412c4479316a8b5adda445b8a5731400f079737770c113c5500bde0ac" },
+    { "levelId": "dino-brachiosaurus", "themeId": "dinosaurs", "sha256": "eecf8d5b4e5ac5102efd0c98e08dde061ac6b949494b9f6212d4396ebf85a195" },
+    { "levelId": "dino-triceratops", "themeId": "dinosaurs", "sha256": "8ee43d8138d32cc2ad2fc85d1bef424c320ddfd46516fe56c32927209027697b" },
+    { "levelId": "dino-pteranodon", "themeId": "dinosaurs", "sha256": "9b8d76c76004dcb6914298ef6dc9175cb3b05211befabac199ab86b988042065" },
+    { "levelId": "dino-t-rex", "themeId": "dinosaurs", "sha256": "93c3f7ba96ca13e6b43249fc86127410123ac9a383d6a94d8306ac8b6aad462a" },
+    { "levelId": "dino-ankylosaurus", "themeId": "dinosaurs", "sha256": "24366321857359d1835744c660485f2db94f8964a76bec42c062a0c3e578473b" },
+    { "levelId": "dino-hatchling", "themeId": "dinosaurs", "sha256": "b04086b28f7ca1ce3ec66930ff7e70036a15581c17c2d8b7fc8849d58188c5b7" },
+    { "levelId": "dino-volcano", "themeId": "dinosaurs", "sha256": "d08cc2b43957dc485f2c6d1531ca024af678ab3ba9bc7af9af337800610cb3ea" },
+    { "levelId": "dino-prehistoric-valley", "themeId": "dinosaurs", "sha256": "1ad58bd4bfcc1ec61733d1345b800a82c9a41cadde895895bbea514d9e5dcea6" }
   ]
 }

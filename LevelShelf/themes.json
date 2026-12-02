@@ -148,6 +148,13 @@
       "unlockAfter": 2,
       "levels": ["robot-robot-head", "robot-wheel-bot", "robot-vacuum-robot", "robot-wind-up-robot", "robot-robot-dog", "robot-robot-arm", "robot-spider-bot", "robot-helper-bot", "robot-chef-bot", "robot-jetpack-bot", "robot-mech", "robot-robot-factory"],
       "visual": { "cover": "robot-wheel-bot", "cardColor": "#5b6b86", "cardShade": "#353f52", "boardColor": "#edf0f4", "tableTint": "#eaedf1", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "dinosaurs",
+      "name": "Dinosaurs",
+      "unlockAfter": 2,
+      "levels": ["dino-egg", "dino-skull", "dino-ammonite", "dino-stegosaurus", "dino-brachiosaurus", "dino-triceratops", "dino-pteranodon", "dino-t-rex", "dino-ankylosaurus", "dino-hatchling", "dino-volcano", "dino-prehistoric-valley"],
+      "visual": { "cover": "dino-t-rex", "cardColor": "#6a9a3a", "cardShade": "#3f6122", "boardColor": "#f4eedd", "tableTint": "#efe9d8", "truckVariant": "standard" }
     }
   ]
 }

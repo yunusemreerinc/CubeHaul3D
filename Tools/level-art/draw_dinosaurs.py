@@ -1,7 +1,7 @@
 """Draws the Dinosaurs theme's levels (LevelSources/dinosaurs), one pixel per cube.
 
 Twelve things from the age of the dinosaurs, each on a 48 x 36 board of a pale prehistoric sky over sandy ground:
-dinosaur egg, footprint, ammonite, stegosaurus, brachiosaurus, triceratops, pteranodon, T. rex, ankylosaurus, hatchling,
+dinosaur egg, dinosaur skull, ammonite, stegosaurus, brachiosaurus, triceratops, pteranodon, T. rex, ankylosaurus, hatchling,
 volcano and prehistoric valley, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
@@ -19,9 +19,9 @@ MIN_DISTANCE = 40
 SKY, SAND = '#cdeef2', '#d9b26f'
 GRN, DGRN, ORG, PUR, TEAL, BRN = '#5fae4a', '#2f6b3a', '#f08a3c', '#8a5cc7', '#2fa7a0', '#7a4e2d'
 CRM, INK, WHT, RED, YEL, GRY = '#f6ead0', '#1d2333', '#ffffff', '#e63946', '#ffd23f', '#8d8d95'
-ORDER = ['egg', 'footprint', 'ammonite', 'stegosaurus', 'brachiosaurus', 'triceratops', 'pteranodon', 't-rex',
+ORDER = ['egg', 'skull', 'ammonite', 'stegosaurus', 'brachiosaurus', 'triceratops', 'pteranodon', 't-rex',
          'ankylosaurus', 'hatchling', 'volcano', 'prehistoric-valley']
-NAMES = {'egg': 'Dinosaur Egg', 'footprint': 'Footprint', 'ammonite': 'Ammonite', 'stegosaurus': 'Stegosaurus',
+NAMES = {'egg': 'Dinosaur Egg', 'skull': 'Dinosaur Skull', 'ammonite': 'Ammonite', 'stegosaurus': 'Stegosaurus',
          'brachiosaurus': 'Brachiosaurus', 'triceratops': 'Triceratops', 'pteranodon': 'Pteranodon', 't-rex': 'T. Rex',
          'ankylosaurus': 'Ankylosaurus', 'hatchling': 'Hatchling', 'volcano': 'Volcano',
          'prehistoric-valley': 'Prehistoric Valley'}
@@ -49,14 +49,19 @@ def egg(p):
     for (x, y, r) in ((20, 9, 2), (27, 13, 3), (21, 19, 2), (28, 22, 1)): p.ell((x - r, y - r, x + r, y + r), GRN)  # spots
 
 
-def footprint(p):
-    p.rect((0, 9, W - 1, H - 1), SAND)                                   # a wide beach of sand
-    p.ell((17, 20, 31, 33), BRN)                                         # the heel pad, pressed into it
-    for (tip, base) in (((8, 10), (20, 23)), ((24, 6), (24, 22)), ((40, 10), (28, 23))):  # three toes
-        p.line([base, tip], BRN, 5)
-    for (x, y) in ((7, 9), (24, 5), (41, 9)): p.poly([(x - 2, y + 1), (x, y - 4), (x + 2, y + 1)], INK)  # claws
-    p.ell((3, 28, 9, 32), GRY); p.ell((39, 26, 44, 30), GRY)             # pebbles
-    p.ell((34, 0, 46, 5), WHT)                                           # a cloud
+def skull(p):
+    BONE, HOLE = CRM, '#5a3a21'
+    p.ell((6, 9, 26, 29), BONE)                                          # the back of the skull
+    p.poly([(18, 10), (40, 13), (44, 17), (44, 21), (18, 21)], BONE)     # the long snout
+    p.poly([(12, 25), (43, 25), (42, 28), (16, 30)], BONE)               # the lower jaw, a little open
+    p.rect((22, 22, 44, 24), SKY)                                        # the gap between the jaws
+    for x in range(23, 43, 4): p.rect((x, 22, x + 1, 23), WHT)          # upper teeth
+    for x in range(25, 41, 4): p.rect((x, 23, x + 1, 24), WHT)          # lower teeth
+    p.ell((11, 12, 19, 20), HOLE)                                        # the eye socket
+    p.ell((22, 13, 27, 18), HOLE)                                        # the hole behind the snout
+    p.ell((39, 15, 41, 17), HOLE)                                        # nostril
+    p.rect((30, 30, 40, 31), BONE); p.ell((28, 29, 31, 32), BONE); p.ell((39, 29, 42, 32), BONE)  # a bone beside it
+    p.ell((2, 30, 7, 33), GRY)                                           # a pebble
 
 
 def ammonite(p):

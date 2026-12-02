@@ -167,7 +167,7 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Dinosaurs theme's levels, the plainest first.</summary>
         public static readonly string[] DinosaurIds =
-            new[] { "egg", "footprint", "ammonite", "stegosaurus", "brachiosaurus", "triceratops", "pteranodon", "t-rex", "ankylosaurus", "hatchling", "volcano", "prehistoric-valley" }
+            new[] { "egg", "skull", "ammonite", "stegosaurus", "brachiosaurus", "triceratops", "pteranodon", "t-rex", "ankylosaurus", "hatchling", "volcano", "prehistoric-valley" }
                 .Select(s => "dino-" + s).ToArray();
 
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>

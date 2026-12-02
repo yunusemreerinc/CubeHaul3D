@@ -966,6 +966,36 @@ Robots teması 12 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 | 11 | **Mech** | `level-527-robot-mech.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
 | 12 | **Robot Factory** | `level-528-robot-robot-factory.level.json` | 48×36 | 1728 | 10 | sides | 5 | 74 | %38 | Expert |
 
+### 3.25 Dinosaurs: dinozorlar (rafta)
+
+Dinosaurs teması 12 bölüm: dinozor çağından şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_dinosaurs.py`,
+kaynaklar `LevelSources/dinosaurs/`).
+
+- **Tahta:** 48×36. Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`); 1728 küp,
+  6–13 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Dinozor yumurtası, dinozor kafatası, ammonit fosili, stegosaurus, brachiosaurus, triceratops,
+  pteranodon, T. rex, ankylosaurus, yumurtadan çıkan yavru, yanardağ ve tarih öncesi vadi.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve dinosaurs`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı T. rex.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Dinosaur Egg** | `level-529-dino-egg.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Dinosaur Skull** | `level-530-dino-skull.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
+| 3 | **Ammonite** | `level-531-dino-ammonite.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
+| 4 | **Stegosaurus** | `level-532-dino-stegosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %88 | Medium |
+| 5 | **Brachiosaurus** | `level-533-dino-brachiosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %83 | Medium |
+| 6 | **Triceratops** | `level-534-dino-triceratops.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 64 | %79 | Medium |
+| 7 | **Pteranodon** | `level-535-dino-pteranodon.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %75 | Medium |
+| 8 | **T. Rex** | `level-536-dino-t-rex.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %67 | Medium |
+| 9 | **Ankylosaurus** | `level-537-dino-ankylosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %58 | Hard |
+| 10 | **Hatchling** | `level-538-dino-hatchling.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
+| 11 | **Volcano** | `level-539-dino-volcano.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %42 | Expert |
+| 12 | **Prehistoric Valley** | `level-540-dino-prehistoric-valley.level.json` | 48×36 | 1728 | 13 | all | 5 | 67 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

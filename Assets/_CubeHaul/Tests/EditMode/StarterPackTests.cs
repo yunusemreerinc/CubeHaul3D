@@ -701,7 +701,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(dinosaurs.Name, Is.EqualTo("Dinosaurs"));
             Assert.That(dinosaurs.LevelIds, Is.EqualTo(StarterPack.DinosaurIds), "the theme is the twelve, the dinosaur egg first");
             Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("dinosaurs"), "on the shelf, after Robots");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dinosaur Egg", "Footprint", "Ammonite", "Stegosaurus",
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dinosaur Egg", "Dinosaur Skull", "Ammonite", "Stegosaurus",
                 "Brachiosaurus", "Triceratops", "Pteranodon", "T. Rex", "Ankylosaurus", "Hatchling", "Volcano", "Prehistoric Valley" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)

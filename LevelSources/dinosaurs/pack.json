@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Dinosaurs (the dinosaur egg to the prehistoric valley)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "dino-egg", "name": "Dinosaur Egg", "themeId": "dinosaurs", "image": "dino-egg.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "dino-skull", "name": "Dinosaur Skull", "themeId": "dinosaurs", "image": "dino-skull.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "dino-ammonite", "name": "Ammonite", "themeId": "dinosaurs", "image": "dino-ammonite.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "dino-stegosaurus", "name": "Stegosaurus", "themeId": "dinosaurs", "image": "dino-stegosaurus.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "dino-brachiosaurus", "name": "Brachiosaurus", "themeId": "dinosaurs", "image": "dino-brachiosaurus.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.83},
+    {"levelId": "dino-triceratops", "name": "Triceratops", "themeId": "dinosaurs", "image": "dino-triceratops.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "dino-pteranodon", "name": "Pteranodon", "themeId": "dinosaurs", "image": "dino-pteranodon.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "dino-t-rex", "name": "T. Rex", "themeId": "dinosaurs", "image": "dino-t-rex.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 0.6, "targetWinRate": 0.67},
+    {"levelId": "dino-ankylosaurus", "name": "Ankylosaurus", "themeId": "dinosaurs", "image": "dino-ankylosaurus.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 2.0, "targetWinRate": 0.58},
+    {"levelId": "dino-hatchling", "name": "Hatchling", "themeId": "dinosaurs", "image": "dino-hatchling.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "dino-volcano", "name": "Volcano", "themeId": "dinosaurs", "image": "dino-volcano.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 2.0, "targetWinRate": 0.42},
+    {"levelId": "dino-prehistoric-valley", "name": "Prehistoric Valley", "themeId": "dinosaurs", "image": "dino-prehistoric-valley.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}
