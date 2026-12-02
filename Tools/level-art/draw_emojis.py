@@ -2,12 +2,13 @@
 
 Emojis of Unicode (Emoji 17.0), in Unicode's order, each on a 48 x 36 board of soft lilac: all 171 of the Smileys &
 Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…), the
-39 hand gestures of People & Body (all but the middle finger) and all 224 of the Symbols group (signs, arrows,
+39 hand gestures of People & Body (all but the middle finger), all 160 of the Animals & Nature group (the animal faces
+and animals, birds, reptiles, sea creatures, bugs, flowers and plants) and all 224 of the Symbols group (signs, arrows,
 religious and zodiac signs, media buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
 from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
 that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
 Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Plus Emoji, No Entry Emoji…).
+Emoji, Lion Emoji, Whale Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -1168,6 +1169,1067 @@ def white_square_button(p): p.rect((9, 3, 38, 32), GREY); p.rect((11, 5, 36, 30)
 def black_square_button(p): p.rect((9, 3, 38, 32), BLACK); p.rect((12, 6, 35, 29), GREY); p.rect((14, 8, 33, 27), BLACK)
 
 
+# ---- animals and nature --------------------------------------------------------------------------------------------
+
+FUR, TAN, CREAM, DBRN, DGREY = '#c98a4b', '#e8b87a', '#f6e3bd', '#5a3820', '#5f6878'
+PINKA, PINKD, LGRN, DGRN, SEA = '#ffa3b8', '#e0708c', '#9bd65a', '#2e7d32', '#5fb8e8'
+DORG, PLUM, TEAL = '#c05a1a', '#9a8fb0', '#2a9d8f'
+
+
+def oval(p, cx, cy, rx, ry, c): p.ell((cx - rx, cy - ry, cx + rx, cy + ry), c)
+def dot2(p, x, y, c=BLACK): p.rect((x, y, x + 1, y + 1), c)
+def legs(p, xs, y0, y1, c, w=3):
+    for x in xs: p.rect((x, y0, x + w - 1, y1), c)
+
+def quad(p, c, body, head, xs, y0, y1, lw=3, neck=None, tail=None, tw=2):
+    """A four-legged animal side on, facing left."""
+    if tail: p.line(tail, c, tw)
+    if neck: p.poly(neck, c)
+    legs(p, xs, y0, y1, c, lw); p.ell(body, c); p.ell(head, c)
+
+def leaf(p, x0, y0, x1, y1, w, c):
+    """A pointed leaf from (x0, y0) to (x1, y1), w at its widest."""
+    dx, dy = x1 - x0, y1 - y0; n = math.hypot(dx, dy); nx, ny = -dy / n, dx / n
+    side = [(t / 12, w * math.sin(math.pi * t / 12)) for t in range(13)]
+    p.poly([(x0 + dx * t + nx * s, y0 + dy * t + ny * s) for t, s in side] +
+           [(x0 + dx * t - nx * s, y0 + dy * t - ny * s) for t, s in reversed(side)], c)
+
+def petals(p, cx, cy, n, r, pr, c, a0=-90):
+    for k in range(n):
+        a = math.radians(a0 + k * 360 / n); oval(p, cx + r * math.cos(a), cy + r * math.sin(a), pr, pr, c)
+
+def spiral(p, cx, cy, r, turns, c, w=1, a0=0):
+    p.line([(cx + r * t / (turns * 24) * math.cos(a0 + t * math.pi / 12), cy + r * t / (turns * 24) * math.sin(a0 + t * math.pi / 12))
+            for t in range(turns * 24 + 1)], c, w)
+
+def heart_leaf(p, cx, cy, ang, r, c):
+    """One heart-shaped leaf of a clover, its point at (cx, cy), ang where it points out to."""
+    a = math.radians(ang); ux, uy = math.cos(a), math.sin(a); vx, vy = -uy, ux
+    for s in (-1, 1): oval(p, cx + ux * 1.7 * r + vx * s * 0.75 * r, cy + uy * 1.7 * r + vy * s * 0.75 * r, r, r, c)
+    p.poly([(cx, cy), (cx + ux * 1.9 * r + vx * 1.6 * r, cy + uy * 1.9 * r + vy * 1.6 * r),
+            (cx + ux * 1.9 * r - vx * 1.6 * r, cy + uy * 1.9 * r - vy * 1.6 * r)], c)
+
+
+# the animal faces, front on
+
+def n_monkey_face(p): monkey(p, None)
+
+def n_monkey(p):
+    spiral(p, 38, 14, 8, 1, MONK, 2, 0); p.line([(30, 26), (38, 22)], MONK, 2)
+    p.ell((18, 14, 34, 32), MONK); p.ell((21, 18, 31, 31), MONKFACE)
+    p.line([(20, 18), (12, 26), (14, 30)], MONK, 3); p.line([(30, 20), (34, 28)], MONK, 3)
+    legs(p, (19, 28), 29, 34, MONK, 3)
+    oval(p, 11, 9, 3, 3, MONK); oval(p, 27, 9, 3, 3, MONK); p.ell((11, 1, 27, 18), MONK); p.ell((14, 5, 24, 17), MONKFACE)
+    dot2(p, 16, 9); dot2(p, 21, 9); p.arc((16, 11, 22, 15), 20, 160, INK, 1)
+
+def n_gorilla(p):
+    p.ell((6, 12, 42, 36), BLACK); p.ell((16, 16, 32, 32), DGREY)
+    p.line([(10, 16), (6, 34)], BLACK, 6); p.line([(38, 16), (42, 34)], BLACK, 6)
+    p.ell((14, 1, 34, 22), BLACK); p.ell((17, 7, 31, 21), DGREY)
+    p.rect((18, 8, 30, 10), BLACK); dot2(p, 20, 11, WHT); dot2(p, 27, 11, WHT)
+    oval(p, 22, 15, 1, 1, BLACK); oval(p, 26, 15, 1, 1, BLACK); p.line([(21, 18), (27, 18)], BLACK)
+
+def n_orangutan(p):
+    p.ell((6, 12, 42, 36), DORG); p.line([(10, 16), (4, 34)], DORG, 6); p.line([(38, 16), (44, 34)], DORG, 6)
+    for x in range(8, 41, 4): p.line([(x, 26), (x - 1, 35)], BRN)
+    p.ell((10, 4, 38, 24), TAN); p.ell((14, 1, 34, 22), DORG); p.ell((16, 6, 32, 22), TAN)
+    dot2(p, 20, 10); dot2(p, 27, 10); oval(p, 22, 14, 1, 1, BRN); oval(p, 26, 14, 1, 1, BRN); p.arc((19, 14, 29, 20), 20, 160, BRN, 1)
+
+def n_dog_face(p):
+    p.ell((6, 6, 16, 28), DBRN); p.ell((32, 6, 42, 28), DBRN)           # floppy ears
+    p.ell((11, 4, 37, 32), TAN); p.ell((16, 18, 32, 33), CREAM)        # head and muzzle
+    oval(p, 18, 14, 2, 2, BLACK); oval(p, 30, 14, 2, 2, BLACK)
+    p.ell((26 - 2, 27, 26 + 2, 33), PINKA)                              # the tongue
+    p.ell((20, 17, 28, 22), BLACK); p.line([(24, 22), (24, 25)], BLACK)
+    p.arc((18, 21, 24, 27), 0, 180, BLACK, 1); p.arc((24, 21, 30, 27), 0, 180, BLACK, 1)
+
+def n_cat_face(p):
+    def extra(p):
+        p.poly([(22, 20), (26, 20), (24, 22)], PINKA)
+        p.arc((19, 19, 24, 25), 0, 180, INK, 1); p.arc((24, 19, 29, 25), 0, 180, INK, 1)
+        for x in (21, 24, 27): p.line([(x, 7), (x, 10)], CATRIM)
+    cat(p, 'dot', 'none', extra=extra)
+
+def n_tiger_face(p):
+    for x in (12, 36): oval(p, x, 8, 5, 5, ORG); oval(p, x, 8, 2, 2, BLACK)
+    p.ell((9, 4, 39, 34), ORG); p.ell((13, 19, 24, 32), WHT); p.ell((24, 19, 35, 32), WHT)
+    for (a, b) in (((24, 5), (24, 10)), ((20, 6), (21, 10)), ((28, 6), (27, 10)), ((9, 16), (14, 17)), ((9, 21), (13, 21)),
+                   ((39, 16), (34, 17)), ((39, 21), (35, 21))): p.line([a, b], BLACK, 2)
+    oval(p, 18, 15, 2, 2, BLACK); oval(p, 30, 15, 2, 2, BLACK)
+    p.poly([(21, 20), (27, 20), (24, 24)], PINKA); p.line([(24, 24), (24, 27)], BLACK)
+    p.arc((19, 23, 24, 29), 0, 180, BLACK, 1); p.arc((24, 23, 29, 29), 0, 180, BLACK, 1)
+
+def n_horse_face(p):
+    p.poly([(14, 9), (16, 0), (21, 7)], FUR); p.poly([(34, 9), (32, 0), (27, 7)], FUR)
+    p.ell((14, 3, 34, 24), FUR); p.ell((16, 12, 32, 35), FUR); p.ell((17, 22, 31, 35), TAN)
+    p.ell((18, 1, 30, 10), DBRN)                                        # the forelock
+    p.poly([(22, 11), (26, 11), (24, 20)], WHT)                         # the blaze
+    oval(p, 17, 14, 2, 2, BLACK); oval(p, 31, 14, 2, 2, BLACK)
+    oval(p, 21, 30, 1, 2, DBRN); oval(p, 27, 30, 1, 2, DBRN)
+
+def n_cow_face(p):
+    p.poly([(15, 8), (11, 0), (19, 5)], CREAM); p.poly([(33, 8), (37, 0), (29, 5)], CREAM)
+    p.ell((3, 8, 15, 16), WHT); p.ell((33, 8, 45, 16), WHT); p.ell((5, 10, 12, 14), PINKA); p.ell((36, 10, 43, 14), PINKA)
+    p.ell((12, 3, 36, 30), WHT); p.ell((11, 2, 23, 17), BLACK); p.ell((29, 6, 35, 13), BLACK)
+    oval(p, 18, 13, 2, 2, WHT); oval(p, 18, 13, 1, 1, BLACK); oval(p, 30, 13, 1, 1, BLACK)
+    p.ell((13, 19, 35, 34), PINKA); oval(p, 19, 26, 2, 3, PINKD); oval(p, 29, 26, 2, 3, PINKD)
+
+def n_pig_face(p):
+    p.poly([(11, 11), (9, 1), (19, 6)], PINKD); p.poly([(37, 11), (39, 1), (29, 6)], PINKD)
+    p.ell((9, 3, 39, 33), PINKA); oval(p, 17, 14, 2, 2, BLACK); oval(p, 31, 14, 2, 2, BLACK)
+    p.ell((16, 18, 32, 29), PINKD); oval(p, 21, 23, 1, 2, MOUTH); oval(p, 27, 23, 1, 2, MOUTH)
+
+def n_mouse_face(p):
+    for x in (11, 37): oval(p, x, 10, 9, 9, GREY); oval(p, x, 10, 5, 5, PINKA)
+    p.ell((12, 8, 36, 33), GREY); oval(p, 19, 19, 2, 2, BLACK); oval(p, 29, 19, 2, 2, BLACK)
+    for s in (-1, 1):
+        for dy in (-1, 2): p.line([(24 + 4 * s, 27), (24 + 15 * s, 27 + 2 * dy)], DGREY)
+    oval(p, 24, 26, 2, 2, PINKA)
+
+def n_rabbit_face(p):
+    for x in (18, 30): p.ell((x - 5, 0, x + 4, 21), WHT); p.ell((x - 3, 3, x + 2, 18), PINKA)
+    p.ell((11, 12, 37, 35), WHT); oval(p, 18, 22, 2, 2, BLACK); oval(p, 30, 22, 2, 2, BLACK)
+    p.poly([(22, 26), (26, 26), (24, 28)], PINKD); p.line([(24, 28), (24, 30)], GREY)
+    for s in (-1, 1): p.line([(24 + 5 * s, 28), (24 + 14 * s, 26)], GREY); p.line([(24 + 5 * s, 30), (24 + 14 * s, 31)], GREY)
+
+def pointed_face(p, c, inner, cheek, tip=None):
+    p.poly([(10, 15), (11, 1), (21, 8)], c); p.poly([(38, 15), (37, 1), (27, 8)], c)
+    p.poly([(13, 11), (13, 5), (18, 9)], inner); p.poly([(35, 11), (35, 5), (30, 9)], inner)
+    if tip: p.poly([(11, 1), (10, 6), (14, 4)], tip); p.poly([(37, 1), (38, 6), (34, 4)], tip)
+    p.ell((8, 6, 40, 28), c)
+    p.poly([(8, 17), (24, 20), (40, 17), (31, 32), (17, 32)], cheek)
+    p.poly([(19, 20), (29, 20), (27, 32), (21, 32)], cheek)
+    oval(p, 17, 15, 2, 2, BLACK); oval(p, 31, 15, 2, 2, BLACK); p.ell((21, 27, 27, 32), BLACK)
+
+def n_wolf(p): pointed_face(p, GREY, DGREY, WHT)
+def n_fox(p): pointed_face(p, ORG, BLACK, WHT, BLACK)
+
+def n_raccoon(p):
+    for x in (13, 35): oval(p, x, 8, 6, 6, GREY); oval(p, x, 8, 3, 3, WHT)
+    p.ell((8, 5, 40, 32), GREY); p.ell((13, 12, 35, 33), WHT)
+    p.poly([(9, 14), (39, 14), (37, 23), (28, 20), (20, 20), (11, 23)], BLACK)
+    p.poly([(22, 6), (26, 6), (25, 15), (23, 15)], GREY)
+    oval(p, 18, 17, 1, 1, WHT); oval(p, 30, 17, 1, 1, WHT); p.ell((21, 25, 27, 30), BLACK)
+
+def n_lion(p):
+    for k in range(14):
+        a = math.radians(k * 360 / 14); oval(p, 24 + 15 * math.cos(a), 19 + 14 * math.sin(a), 5, 5, DORG)
+    oval(p, 24, 19, 16, 15, DORG)
+    oval(p, 14, 10, 4, 4, YEL); oval(p, 34, 10, 4, 4, YEL); oval(p, 24, 20, 11, 11, YEL)
+    p.ell((17, 21, 31, 31), CREAM); oval(p, 19, 17, 2, 2, BLACK); oval(p, 29, 17, 2, 2, BLACK)
+    p.poly([(21, 21), (27, 21), (24, 25)], INK); p.arc((19, 23, 24, 28), 0, 180, INK, 1); p.arc((24, 23, 29, 28), 0, 180, INK, 1)
+
+def bear_face(p, c, inner, muzzle, rim=None):
+    for x in (12, 36):
+        if rim: oval(p, x, 8, 7, 7, rim)
+        oval(p, x, 8, 6, 6, c); oval(p, x, 8, 3, 3, inner)
+    if rim: p.ell((7, 4, 41, 34), rim)
+    p.ell((8, 5, 40, 33), c); p.ell((16, 18, 32, 32), muzzle)
+    oval(p, 17, 15, 2, 2, BLACK); oval(p, 31, 15, 2, 2, BLACK)
+    p.ell((20, 19, 28, 24), BLACK); p.line([(24, 24), (24, 27)], BLACK)
+    p.arc((19, 23, 24, 29), 0, 180, BLACK, 1); p.arc((24, 23, 29, 29), 0, 180, BLACK, 1)
+
+def n_bear(p): bear_face(p, BRN, TAN, TAN)
+def n_polar_bear(p): bear_face(p, WHT, GREY, WHT, GREY)
+
+def n_koala(p):
+    for x in (9, 39): oval(p, x, 12, 9, 9, GREY); oval(p, x, 12, 5, 5, WHT)
+    p.ell((10, 5, 38, 33), GREY); oval(p, 17, 15, 2, 2, BLACK); oval(p, 31, 15, 2, 2, BLACK)
+    p.ell((19, 14, 29, 28), BLACK)
+
+def n_panda(p):
+    oval(p, 12, 8, 6, 6, BLACK); oval(p, 36, 8, 6, 6, BLACK); p.ell((8, 5, 40, 33), WHT)
+    for s in (-1, 1):
+        p.poly([(24 + 3 * s, 15), (24 + 11 * s, 11), (24 + 12 * s, 19), (24 + 6 * s, 22)], BLACK)
+        oval(p, 24 + 8 * s, 16, 1, 1, WHT)
+    p.ell((21, 22, 27, 26), BLACK); p.arc((19, 24, 24, 30), 0, 180, BLACK, 1); p.arc((24, 24, 29, 30), 0, 180, BLACK, 1)
+
+def n_hamster(p):
+    oval(p, 12, 9, 5, 5, TAN); oval(p, 36, 9, 5, 5, TAN); oval(p, 12, 9, 2, 2, PINKA); oval(p, 36, 9, 2, 2, PINKA)
+    p.ell((6, 5, 42, 34), TAN); p.ell((6, 17, 22, 34), CREAM); p.ell((26, 17, 42, 34), CREAM); p.ell((17, 22, 31, 34), CREAM)
+    oval(p, 17, 15, 2, 2, BLACK); oval(p, 31, 15, 2, 2, BLACK); oval(p, 24, 21, 2, 1, PINKD)
+    p.arc((20, 20, 24, 25), 0, 180, INK, 1); p.arc((24, 20, 28, 25), 0, 180, INK, 1)
+
+def n_frog(p):
+    oval(p, 14, 10, 7, 7, GRN); oval(p, 34, 10, 7, 7, GRN); p.ell((5, 11, 43, 34), GRN)
+    for x in (14, 34): oval(p, x, 10, 5, 5, WHT); oval(p, x, 10, 2, 3, BLACK)
+    p.arc((9, 12, 39, 30), 20, 160, DGRN, 2)
+    oval(p, 10, 25, 3, 2, PINKA); oval(p, 38, 25, 3, 2, PINKA); dot2(p, 21, 19, DGRN); dot2(p, 26, 19, DGRN)
+
+def n_dragon_face(p):
+    for s in (-1, 1): p.poly([(24 + 8 * s, 8), (24 + 17 * s, 0), (24 + 13 * s, 10)], CREAM)
+    for x in (18, 24, 30): p.poly([(x - 3, 6), (x, 0), (x + 3, 6)], RED)
+    p.ell((10, 4, 38, 26), GRN); p.ell((12, 16, 36, 34), LGRN)
+    for s in (-1, 1): oval(p, 24 + 8 * s, 12, 3, 3, YEL); p.rect((24 + 8 * s, 10, 24 + 8 * s, 14), BLACK)
+    oval(p, 20, 21, 2, 2, DGRN); oval(p, 28, 21, 2, 2, DGRN)
+    p.line([(16, 29), (32, 29)], DGRN, 2)
+    for x in (18, 30): p.poly([(x - 1, 29), (x + 1, 29), (x, 32)], WHT)
+
+def n_unicorn(p):
+    p.poly([(28, 4), (40, 8), (47, 35), (36, 35), (32, 14)], PUR)          # the mane
+    p.poly([(31, 6), (37, 9), (42, 35), (39, 35), (33, 14)], PINKA)
+    p.poly([(22, 14), (33, 10), (38, 35), (22, 35)], WHT)                  # the neck
+    p.ell((13, 5, 33, 22), WHT); p.ell((3, 12, 19, 26), WHT)               # head and muzzle
+    p.poly([(27, 7), (31, 0), (32, 9)], WHT)                               # the ear
+    p.poly([(17, 7), (22, 5), (12, 0)], GOLD); p.line([(15, 4), (18, 3)], WHT); p.line([(17, 6), (20, 4)], WHT)
+    oval(p, 20, 12, 1, 2, BLACK); oval(p, 7, 20, 1, 1, GREY)
+
+def n_moose(p):
+    for s in (-1, 1):
+        cx = 24 + 13 * s
+        oval(p, cx, 7, 9, 4, TAN)
+        for k in range(4): p.poly([(cx - 8 + k * 5, 6), (cx - 7 + k * 5, 0), (cx - 4 + k * 5, 5)], TAN)
+    p.poly([(16, 10), (11, 7), (16, 13)], BRN); p.poly([(32, 10), (37, 7), (32, 13)], BRN)
+    p.ell((16, 6, 32, 22), BRN); p.ell((15, 15, 33, 35), BRN); p.ell((17, 25, 31, 35), DBRN)
+    oval(p, 19, 14, 2, 2, BLACK); oval(p, 29, 14, 2, 2, BLACK); oval(p, 21, 30, 1, 2, BLACK); oval(p, 27, 30, 1, 2, BLACK)
+
+def n_donkey(p):
+    for s in (-1, 1): p.poly([(24 + 4 * s, 9), (24 + 12 * s, 0), (24 + 15 * s, 2), (24 + 9 * s, 12)], GREY)
+    for s in (-1, 1): p.poly([(24 + 6 * s, 9), (24 + 12 * s, 2), (24 + 13 * s, 4), (24 + 9 * s, 10)], DGREY)
+    p.ell((14, 6, 34, 26), GREY); p.ell((16, 16, 32, 35), GREY); p.ell((17, 24, 31, 35), WHT)
+    p.ell((19, 3, 29, 11), DGREY)
+    oval(p, 18, 15, 2, 2, BLACK); oval(p, 30, 15, 2, 2, BLACK); oval(p, 21, 30, 1, 2, DGREY); oval(p, 27, 30, 1, 2, DGREY)
+
+def n_boar(p):
+    p.poly([(11, 12), (9, 1), (19, 7)], DBRN); p.poly([(37, 12), (39, 1), (29, 7)], DBRN)
+    for x in range(16, 33, 3): p.poly([(x - 2, 6), (x, 0), (x + 2, 6)], DBRN)
+    p.ell((8, 4, 40, 33), BRN); oval(p, 17, 14, 2, 2, BLACK); oval(p, 31, 14, 2, 2, BLACK)
+    p.ell((16, 18, 32, 29), TAN); oval(p, 21, 23, 1, 2, BLACK); oval(p, 27, 23, 1, 2, BLACK)
+    p.poly([(15, 27), (17, 26), (13, 19)], WHT); p.poly([(33, 27), (31, 26), (35, 19)], WHT)
+
+def n_pig_nose(p):
+    p.ell((6, 4, 42, 32), PINKD); p.ell((9, 7, 39, 29), PINKA)
+    p.ell((14, 11, 21, 25), MOUTH); p.ell((27, 11, 34, 25), MOUTH)
+
+
+# animals side on, facing left
+
+def dog_body(p, c, ear=DBRN):
+    quad(p, c, (14, 13, 38, 24), (5, 4, 18, 16), (15, 20, 30, 35), 20, 32, neck=[(11, 9), (21, 13), (19, 21), (10, 16)],
+         tail=[(37, 16), (42, 10), (43, 6)])
+    p.ell((1, 9, 11, 16), c); oval(p, 2, 11, 1, 1, BLACK)
+    p.poly([(11, 4), (16, 5), (16, 15), (12, 13)], ear); dot2(p, 8, 8)
+
+def n_dog(p): dog_body(p, FUR)
+
+def n_guide_dog(p):
+    dog_body(p, TAN, FUR)
+    p.line([(20, 13), (20, 23)], RED, 2); p.line([(28, 13), (28, 23)], RED, 2); p.line([(20, 15), (28, 15)], RED, 2)
+    p.line([(24, 14), (28, 4), (34, 4), (36, 8)], BLACK, 2)
+
+def n_service_dog(p):
+    dog_body(p, FUR); p.rrect((19, 12, 33, 22), RED, 2); p.rect((22, 16, 30, 18), WHT); p.rect((25, 13, 27, 21), WHT)
+
+def n_poodle(p):
+    legs(p, (16, 21, 31, 35), 19, 30, GREY, 2)
+    for x in (16, 21, 31, 35): oval(p, x + 1, 31, 2, 2, GREY)
+    p.rect((16, 14, 36, 20), GREY); p.ell((9, 9, 23, 22), GREY); p.ell((29, 10, 41, 21), GREY)
+    p.line([(40, 13), (43, 6)], GREY, 2); oval(p, 44, 5, 3, 3, GREY)
+    p.ell((6, 0, 17, 9), GREY); p.ell((6, 4, 16, 13), GREY); p.ell((1, 7, 10, 12), GREY)
+    p.ell((12, 4, 17, 15), DGREY); dot2(p, 8, 7); oval(p, 2, 9, 1, 1, BLACK)
+
+def cat_body(p, c, mark, eye=BLACK):
+    quad(p, c, (14, 15, 37, 25), (4, 6, 17, 18), (15, 20, 30, 34), 22, 32)
+    p.line([(36, 18), (41, 12), (41, 6), (44, 3)], c, 3)
+    p.poly([(5, 9), (6, 1), (11, 7)], c); p.poly([(10, 7), (15, 1), (16, 10)], c)
+    dot2(p, 8, 10, eye); dot2(p, 13, 10, eye); oval(p, 10, 14, 1, 1, PINKA)
+    for s in (-1, 1): p.line([(7, 15), (1, 15 + 2 * s)], mark); p.line([(13, 15), (19, 15 + 2 * s)], mark)
+
+def n_cat(p):
+    cat_body(p, CAT, CATRIM)
+    for x in (21, 25, 29): p.line([(x, 15), (x + 1, 19)], CATRIM, 2)
+
+def n_black_cat(p): cat_body(p, BLACK, GREY, YEL)
+
+def big_cat(p, c, belly):
+    quad(p, c, (13, 12, 39, 25), (3, 6, 17, 19), (15, 20, 31, 36), 21, 32, tail=[(38, 17), (43, 22), (45, 30), (47, 31)], tw=3)
+    p.ell((16, 19, 36, 25), belly); oval(p, 6, 7, 3, 3, c); oval(p, 13, 7, 3, 3, c)
+    dot2(p, 7, 11); dot2(p, 12, 11); p.ell((5, 13, 14, 19), belly); oval(p, 9, 14, 1, 1, BLACK)
+
+def n_tiger(p):
+    big_cat(p, ORG, WHT)
+    for x in (18, 23, 28, 33): p.line([(x, 12), (x + 2, 19)], BLACK, 2)
+    for x in (16, 32): p.line([(x, 24), (x + 2, 26)], BLACK)
+    p.line([(42, 21), (44, 20)], BLACK, 2); p.line([(45, 27), (47, 27)], BLACK, 2)
+
+def n_leopard(p):
+    big_cat(p, TAN, CREAM)
+    for (x, y) in ((18, 15), (24, 13), (30, 15), (35, 17), (21, 20), (27, 19), (33, 21), (8, 9), (16, 28), (33, 28)):
+        p.rect((x, y, x + 1, y + 1), DBRN)
+
+def hoofed(p, c, body=(14, 10, 38, 23), legs_at=(15, 20, 30, 35), legtop=18, head=(2, 3, 14, 13), neck=None, tail=None,
+           hoof=DBRN, lw=3):
+    quad(p, c, body, head, legs_at, legtop, 33, lw, neck, tail)
+    for x in legs_at: p.rect((x, 32, x + lw - 1, 33), hoof)
+
+def n_horse(p):
+    p.line([(37, 13), (42, 18), (46, 26)], DBRN, 3)
+    p.poly([(15, 12), (6, 16), (3, 13)], FUR); p.poly([(33, 18), (43, 25), (44, 28), (31, 22)], FUR)   # legs flying
+    p.poly([(17, 18), (13, 28), (10, 30), (15, 18)], FUR); p.poly([(31, 18), (27, 28), (24, 31), (29, 18)], FUR)
+    p.ell((13, 9, 39, 22), FUR); p.poly([(12, 13), (8, 3), (14, 0), (21, 11)], FUR); p.ell((1, 1, 13, 9), FUR)
+    p.poly([(10, 1), (14, 0), (21, 11), (17, 12)], DBRN); p.poly([(10, 0), (12, -3), (13, 1)], FUR); dot2(p, 6, 3)
+    for (x, y) in ((3, 15), (10, 30), (24, 31), (44, 27)): p.rect((x - 1, y - 1, x + 1, y), DBRN)
+
+def n_zebra(p):
+    hoofed(p, WHT, neck=[(4, 9), (12, 4), (22, 12), (13, 18)], hoof=BLACK, tail=[(37, 14), (42, 22)])
+    p.line([(11, 3), (20, 11)], BLACK, 2); p.rect((1, 9, 5, 13), BLACK); dot2(p, 7, 6)
+    for x in (18, 22, 26, 30, 34): p.line([(x, 11), (x - 2, 21)], BLACK, 2)
+    for x in (9, 13): p.line([(x, 8), (x + 2, 14)], BLACK, 2)
+    for x in (15, 20, 30, 35): p.line([(x, 25), (x + 2, 25)], BLACK); p.line([(x, 28), (x + 2, 28)], BLACK)
+
+def n_deer(p):
+    hoofed(p, FUR, neck=[(4, 11), (11, 7), (20, 13), (13, 19)], head=(2, 6, 13, 15), tail=[(38, 13), (41, 12)])
+    p.ell((1, 9, 6, 14), FUR); dot2(p, 1, 10, BLACK); dot2(p, 8, 8)
+    for s in (0, 1):
+        x = 6 + s * 5; p.line([(x, 6), (x - 2 + s * 5, 0)], DBRN, 2); p.line([(x - 1 + s * 3, 3), (x - 4 + s * 7, 2)], DBRN)
+    for (x, y) in ((20, 13), (25, 12), (30, 13), (23, 16), (28, 16)): dot2(p, x, y, CREAM)
+    p.poly([(9, 7), (13, 4), (13, 8)], FUR)
+
+def n_bison(p):
+    hoofed(p, DBRN, body=(13, 9, 40, 25), head=(3, 12, 17, 27), legs_at=(15, 20, 31, 36), legtop=22, hoof=BLACK)
+    oval(p, 20, 11, 9, 7, BRN); p.ell((5, 21, 13, 31), BLACK); p.ell((10, 10, 22, 26), BRN)
+    p.line([(8, 13), (5, 9), (7, 7)], CREAM, 2); dot2(p, 8, 16, BLACK); p.line([(40, 15), (43, 22)], DBRN, 2)
+
+def horned_beast(p, c):
+    hoofed(p, c, body=(14, 9, 40, 23), head=(2, 8, 15, 20), neck=[(8, 9), (16, 9), (18, 18), (10, 18)], legs_at=(16, 21, 31, 36),
+           tail=[(39, 13), (42, 21)])
+    oval(p, 5, 16, 4, 3, c); dot2(p, 7, 12)
+
+def n_ox(p):
+    horned_beast(p, FUR); p.ell((1, 13, 9, 20), TAN); oval(p, 3, 16, 1, 1, DBRN)
+    p.line([(6, 8), (2, 4), (1, 0)], CREAM, 2); p.line([(11, 8), (15, 4), (16, 0)], CREAM, 2)
+
+def n_water_buffalo(p):
+    horned_beast(p, DGREY); oval(p, 3, 16, 1, 1, BLACK)
+    p.arc((0, 2, 12, 12), 180, 330, CREAM, 2); p.arc((6, 2, 18, 12), 210, 360, CREAM, 2)
+
+def n_cow(p):
+    horned_beast(p, WHT)
+    for b in ((18, 10, 26, 16), (30, 12, 37, 19), (21, 17, 27, 22), (3, 8, 9, 13)): p.ell(b, BLACK)
+    p.ell((1, 13, 9, 20), PINKA); oval(p, 3, 16, 1, 1, PINKD); p.ell((26, 21, 32, 26), PINKA)
+    p.line([(6, 8), (5, 5)], CREAM, 2); p.line([(11, 8), (12, 5)], CREAM, 2); dot2(p, 7, 12, BLACK)
+
+def n_pig(p):
+    quad(p, PINKA, (12, 9, 40, 27), (3, 9, 17, 23), (16, 21, 31, 35), 24, 32, lw=3)
+    p.ell((1, 13, 7, 20), PINKD); dot2(p, 2, 15, MOUTH); dot2(p, 2, 18, MOUTH)
+    p.poly([(10, 10), (14, 3), (16, 11)], PINKD); dot2(p, 9, 13)
+    spiral(p, 42, 13, 4, 1, PINKD, 2, math.pi)
+
+def woolly(p, c, at):
+    for (x, y) in at: oval(p, x, y, 4, 4, c)
+
+def n_ram(p):
+    legs(p, (16, 21, 31, 36), 20, 33, DGREY)
+    woolly(p, WHT, [(x, y) for x in range(16, 41, 5) for y in (11, 16, 21)]); p.ell((14, 9, 41, 24), WHT)
+    p.ell((2, 9, 14, 21), CREAM); p.ell((0, 14, 8, 21), CREAM); dot2(p, 4, 12); oval(p, 1, 17, 1, 1, DBRN)
+    oval(p, 11, 11, 5, 5, BRN); spiral(p, 11, 11, 4, 2, TAN, 1)
+
+def n_ewe(p):
+    legs(p, (16, 21, 31, 36), 20, 33, BLACK)
+    woolly(p, WHT, [(x, y) for x in range(16, 41, 5) for y in (11, 16, 21)]); p.ell((14, 9, 41, 24), WHT)
+    oval(p, 10, 10, 6, 5, WHT); p.ell((1, 9, 12, 21), BLACK); p.poly([(9, 11), (15, 13), (10, 15)], BLACK)
+    dot2(p, 5, 13, WHT)
+
+def n_goat(p):
+    hoofed(p, WHT, body=(15, 11, 39, 23), head=(3, 5, 14, 15), neck=[(6, 8), (13, 7), (20, 15), (13, 18)], hoof=GREY,
+           tail=[(38, 13), (41, 9)])
+    p.ell((1, 9, 8, 16), WHT); p.poly([(3, 15), (7, 15), (5, 22)], GREY)
+    p.arc((7, 0, 19, 12), 180, 320, GREY, 2); dot2(p, 7, 8); p.poly([(11, 7), (16, 7), (15, 10)], GREY)
+
+def camel(p, humps):
+    legs(p, (16, 21, 31, 36), 20, 33, TAN, 3)
+    p.ell((13, 12, 41, 24), TAN)
+    for x in humps: oval(p, x, 12, 6, 7, TAN)
+    p.line([(15, 17), (8, 13), (7, 6)], TAN, 4); p.ell((1, 3, 11, 10), TAN); dot2(p, 4, 5); oval(p, 9, 3, 1, 1, TAN)
+    p.line([(40, 16), (43, 23)], TAN, 2)
+    for x in (16, 21, 31, 36): p.rect((x, 32, x + 2, 33), FUR)
+
+def n_camel(p): camel(p, (27,))
+def n_two_hump_camel(p): camel(p, (22, 34))
+
+def n_llama(p):
+    legs(p, (16, 21, 31, 36), 20, 33, CREAM, 3); p.ell((14, 13, 41, 25), CREAM); oval(p, 41, 16, 2, 3, CREAM)
+    p.rect((11, 5, 17, 20), CREAM); p.ell((4, 1, 18, 10), CREAM); p.ell((2, 4, 9, 10), CREAM)
+    p.poly([(12, 2), (13, -4), (16, 2)], CREAM); dot2(p, 8, 4); dot2(p, 3, 7, DBRN)
+    p.rect((11, 14, 17, 16), RED); p.rect((11, 17, 17, 18), BLU)
+
+def n_giraffe(p):
+    quad(p, YEL, (18, 18, 40, 27), (4, 1, 15, 9), (19, 24, 33, 37), 24, 35, lw=2, neck=[(9, 5), (15, 4), (26, 21), (19, 22)],
+         tail=[(40, 20), (43, 26)])
+    p.ell((1, 4, 8, 9), YEL); dot2(p, 8, 3)
+    for x in (8, 12): p.line([(x, 1), (x, -2)], BRN, 2)
+    for (x, y) in ((22, 20), (28, 19), (34, 20), (25, 24), (31, 24), (37, 23), (13, 9), (16, 14), (20, 17), (11, 5)): p.ell((x - 1, y - 1, x + 1, y + 1), BRN)
+
+def n_elephant(p):
+    quad(p, GREY, (14, 7, 42, 27), (4, 3, 22, 19), (16, 22, 32, 37), 22, 33, lw=4, tail=[(41, 13), (44, 20)])
+    p.line([(6, 14), (3, 22), (3, 29), (6, 31)], GREY, 4); p.ell((13, 4, 25, 20), DGREY); dot2(p, 9, 9)
+    p.line([(9, 16), (6, 20)], WHT, 2)
+
+def n_mammoth(p):
+    quad(p, BRN, (14, 5, 42, 26), (4, 1, 22, 18), (16, 22, 32, 37), 22, 33, lw=4, tail=[(41, 12), (44, 19)])
+    p.line([(6, 12), (3, 20), (3, 28), (6, 31)], BRN, 4); oval(p, 18, 4, 6, 4, BRN)
+    for x in range(18, 42, 4): p.line([(x, 21), (x - 1, 27)], DBRN)
+    p.arc((5, 10, 21, 26), 60, 200, CREAM, 2); dot2(p, 9, 7)
+
+def n_rhinoceros(p):
+    hoofed(p, GREY, body=(13, 9, 41, 26), head=(2, 10, 18, 23), legs_at=(15, 21, 31, 37), legtop=22, hoof=DGREY, lw=4,
+           tail=[(40, 14), (43, 20)])
+    p.poly([(2, 13), (3, 3), (8, 12)], CREAM); p.poly([(8, 11), (9, 6), (11, 11)], CREAM)
+    p.poly([(13, 10), (15, 5), (17, 11)], GREY); dot2(p, 11, 14); p.line([(16, 12), (18, 24)], DGREY)
+
+def n_hippopotamus(p):
+    quad(p, PLUM, (12, 9, 42, 29), (1, 8, 21, 28), (16, 22, 32, 37), 24, 33, lw=4)
+    oval(p, 15, 8, 2, 2, PLUM); dot2(p, 12, 11); dot2(p, 3, 13, DGREY); p.line([(2, 22), (13, 23)], DGREY)
+    p.rect((4, 22, 5, 24), WHT); p.rect((9, 23, 10, 25), WHT)
+
+def n_mouse(p):
+    p.line([(36, 24), (42, 26), (46, 22)], PINKA, 1); legs(p, (15, 28), 26, 29, PINKA, 2)
+    p.poly([(4, 21), (20, 12), (38, 18), (38, 27), (12, 27)], GREY); oval(p, 26, 20, 12, 8, GREY)
+    oval(p, 15, 12, 4, 4, GREY); oval(p, 15, 12, 2, 2, PINKA); dot2(p, 10, 17); oval(p, 4, 21, 1, 1, PINKA)
+
+def n_rat(p):
+    p.line([(37, 23), (43, 26), (47, 22)], PINKA, 2); legs(p, (13, 30), 25, 30, PINKA, 2)
+    p.poly([(1, 21), (17, 10), (38, 15), (39, 27), (10, 27)], DGREY); oval(p, 27, 19, 12, 9, DGREY)
+    oval(p, 15, 10, 4, 4, DGREY); oval(p, 15, 10, 2, 2, PINKA); dot2(p, 8, 15); oval(p, 1, 21, 1, 1, PINKA)
+
+def n_rabbit(p):
+    p.ell((14, 14, 38, 32), GREY); p.ell((30, 24, 40, 33), GREY); oval(p, 39, 20, 3, 3, WHT)
+    p.ell((6, 8, 21, 21), GREY); p.ell((3, 13, 12, 21), GREY); p.rect((14, 28, 20, 32), GREY)
+    leaf(p, 15, 10, 22, -2, 3, GREY); leaf(p, 16, 9, 21, 1, 1, PINKA)
+    dot2(p, 10, 13); oval(p, 4, 17, 1, 1, PINKA)
+def n_chipmunk(p):
+    p.ell((28, 2, 44, 30), FUR); p.ell((31, 6, 41, 26), TAN)              # the bushy tail
+    p.ell((14, 12, 32, 33), FUR); p.ell((8, 3, 24, 18), FUR); p.ell((4, 9, 14, 17), FUR)
+    p.ell((18, 18, 28, 32), CREAM); oval(p, 20, 4, 3, 3, FUR)
+    for (a, b) in (((10, 8), (21, 10)), ((24, 15), (30, 28))): p.line([a, b], DBRN, 2)
+    p.line([(10, 11), (20, 13)], WHT); dot2(p, 13, 8); oval(p, 4, 13, 1, 1, DBRN)
+    p.ell((13, 18, 19, 24), DBRN); legs(p, (16, 26), 31, 33, FUR, 4)
+
+def n_beaver(p):
+    p.ell((32, 20, 47, 30), DBRN)
+    for x in (36, 40, 44): p.line([(x, 21), (x, 29)], BLACK)
+    p.ell((10, 10, 38, 30), BRN); p.ell((2, 8, 18, 22), BRN); oval(p, 14, 8, 2, 2, BRN)
+    dot2(p, 8, 12); oval(p, 3, 15, 2, 1, BLACK); p.rect((4, 19, 7, 23), WHT)
+    legs(p, (14, 28), 28, 32, DBRN, 5)
+
+def n_hedgehog(p):
+    for k in range(11):
+        a = math.radians(180 + k * 18); x, y = 26 + 19 * math.cos(a), 25 + 17 * math.sin(a)
+        p.poly([(26 + 13 * math.cos(a - 0.2), 25 + 12 * math.sin(a - 0.2)), (x, y), (26 + 13 * math.cos(a + 0.2), 25 + 12 * math.sin(a + 0.2))], DBRN)
+    p.ell((8, 9, 44, 33), DBRN); p.ell((12, 13, 40, 31), BRN)
+    p.ell((3, 18, 18, 32), TAN); p.ell((0, 23, 7, 29), TAN); oval(p, 1, 26, 1, 1, BLACK); dot2(p, 8, 22)
+    legs(p, (12, 30), 31, 33, TAN, 3)
+
+def n_bat(p):
+    for s in (-1, 1):
+        p.poly([(24, 12), (24 + 23 * s, 6), (24 + 21 * s, 17), (24 + 17 * s, 14), (24 + 14 * s, 21), (24 + 9 * s, 17), (24 + 5 * s, 24)], PUR)
+    p.ell((18, 9, 30, 28), PUR); p.poly([(19, 11), (19, 3), (23, 9)], PUR); p.poly([(29, 11), (29, 3), (25, 9)], PUR)
+    oval(p, 21, 14, 1, 1, WHT); oval(p, 27, 14, 1, 1, WHT); p.rect((21, 19, 22, 21), WHT); p.rect((26, 19, 27, 21), WHT)
+
+def n_sloth(p):
+    p.rect((0, 3, 47, 6), BRN)
+    p.line([(17, 18), (13, 6)], TAN, 4); p.line([(31, 18), (35, 6)], TAN, 4)
+    p.ell((12, 13, 36, 34), TAN); p.ell((15, 14, 33, 30), CREAM)
+    for s in (-1, 1): p.poly([(24 + 2 * s, 21), (24 + 8 * s, 18), (24 + 9 * s, 21), (24 + 4 * s, 23)], DBRN)
+    oval(p, 24, 22, 2, 1, BLACK); p.arc((21, 22, 27, 27), 20, 160, BLACK, 1)
+    for x in (11, 13, 15, 33, 35, 37): p.line([(x, 3), (x, 7)], DBRN)
+
+def n_otter(p):
+    p.rect((0, 24, 47, 35), SEA); p.line([(2, 28), (8, 27), (14, 28)], WHT); p.line([(34, 31), (40, 30), (46, 31)], WHT)
+    p.ell((10, 15, 44, 27), BRN); p.ell((1, 9, 17, 24), BRN); p.ell((4, 15, 14, 24), TAN)
+    oval(p, 6, 10, 2, 2, BRN); dot2(p, 5, 14); dot2(p, 11, 14); oval(p, 9, 18, 1, 1, BLACK)
+    oval(p, 21, 15, 4, 3, CREAM); oval(p, 18, 16, 2, 2, BRN); oval(p, 25, 16, 2, 2, BRN)
+
+def n_skunk(p):
+    p.ell((26, 0, 46, 22), BLACK); p.ell((31, 3, 40, 18), WHT); p.ell((33, 6, 38, 16), BLACK)
+    p.ell((8, 14, 38, 31), BLACK); p.poly([(10, 15), (34, 15), (34, 18), (10, 18)], WHT)
+    p.ell((1, 14, 15, 27), BLACK); p.line([(6, 14), (12, 17)], WHT, 2); dot2(p, 5, 19, WHT); oval(p, 1, 22, 1, 1, PINKA)
+    legs(p, (12, 30), 29, 33, BLACK, 3)
+
+def n_kangaroo(p):
+    p.line([(24, 30), (34, 33), (46, 34)], FUR, 4)
+    p.ell((14, 10, 30, 32), FUR); p.ell((18, 16, 27, 29), TAN)
+    p.ell((18, 22, 34, 34), FUR); p.rect((10, 32, 28, 34), FUR)
+    p.ell((8, 0, 22, 12), FUR); p.ell((3, 5, 12, 11), FUR)
+    p.poly([(15, 2), (16, -6), (20, 2)], FUR); p.poly([(18, 3), (21, -5), (23, 3)], FUR)
+    dot2(p, 12, 4); oval(p, 3, 8, 1, 1, BLACK)
+    p.line([(16, 15), (11, 20), (9, 19)], FUR, 2)
+def n_badger(p):
+    quad(p, GREY, (12, 13, 42, 28), (1, 13, 18, 27), (15, 22, 33, 38), 25, 32, lw=4, tail=[(41, 19), (45, 22)])
+    p.ell((1, 13, 18, 27), WHT); p.poly([(4, 15), (16, 15), (16, 21), (6, 19)], BLACK); p.poly([(5, 22), (12, 24), (16, 22), (16, 26), (6, 26)], BLACK)
+    p.line([(3, 19), (17, 17)], WHT); oval(p, 2, 20, 1, 1, BLACK); dot2(p, 10, 18, WHT)
+
+def n_paw_prints(p):
+    for (x, y) in ((14, 24), (32, 12)):
+        p.ell((x - 5, y - 3, x + 5, y + 5), INK)
+        for (dx, dy) in ((-6, -4), (-2, -8), (3, -8), (7, -4)): oval(p, x + dx, y + dy, 2, 2, INK)
+
+
+# birds
+
+def n_turkey(p):
+    for (r, c) in ((18, RED), (15, ORG), (12, YEL), (9, DBRN)): p.chord((26 - r, 18 - r, 26 + r, 18 + r), 180, 360, c)
+    for k in range(7): a = math.radians(190 + k * 26.6); p.line([(26, 18), (26 + 18 * math.cos(a), 18 + 18 * math.sin(a))], DBRN)
+    p.ell((14, 13, 36, 31), BRN); legs(p, (21, 28), 30, 34, ORG, 2)
+    p.line([(17, 17), (12, 8)], GREY, 3); oval(p, 11, 7, 3, 3, GREY); p.poly([(8, 7), (5, 8), (8, 9)], YEL)
+    p.ell((9, 9, 12, 15), RED); dot2(p, 11, 6)
+
+def bird_side(p, body, wing, beak, legc=ORG, tailc=None, head=None):
+    p.poly([(34, 18), (46, 14), (46, 22)], tailc or body)
+    legs(p, (20, 26), 27, 33, legc, 2); p.rect((18, 32, 22, 33), legc); p.rect((24, 32, 28, 33), legc)
+    p.ell((12, 10, 38, 30), body); p.ell((5, 2, 21, 18), head or body)
+    p.poly([(6, 8), (0, 11), (6, 13)], beak); dot2(p, 10, 8)
+    p.ell((20, 14, 36, 25), wing)
+
+def n_chicken(p):
+    for x in (9, 12, 15): oval(p, x, 2, 2, 2, RED)
+    bird_side(p, WHT, GREY, YEL, YEL); p.ell((4, 11, 8, 17), RED)
+
+def n_rooster(p):
+    for (r, c) in ((13, BLACK), (9, GRN)): p.chord((36 - r, 18 - r, 36 + r, 18 + r), 250, 420, c)
+    for x in (8, 11, 14, 17): oval(p, x, 1, 2, 2, RED)
+    bird_side(p, ORG, DORG, YEL, YEL, head=ORG); p.ell((4, 11, 8, 18), RED); p.rect((10, 12, 20, 20), YEL)
+
+def n_hatching_chick(p):
+    p.ell((14, 4, 34, 22), YEL); oval(p, 20, 11, 1, 1, BLACK); oval(p, 28, 11, 1, 1, BLACK); p.poly([(22, 14), (26, 14), (24, 17)], ORG)
+    p.poly([(9, 18), (14, 22), (18, 17), (22, 22), (26, 17), (30, 22), (34, 17), (39, 18), (39, 22), (37, 33), (11, 33), (9, 22)], WHT)
+
+def n_baby_chick(p):
+    legs(p, (22, 27), 28, 33, ORG, 2); p.ell((14, 12, 40, 31), YEL); p.ell((6, 3, 24, 20), YEL)
+    p.poly([(7, 10), (1, 12), (7, 14)], ORG); dot2(p, 11, 9); p.ell((24, 16, 36, 25), GOLD)
+
+def n_front_facing_baby_chick(p):
+    for x in (18, 28): p.rect((x - 1, 30, x + 1, 34), ORG); p.rect((x - 3, 33, x + 3, 34), ORG)
+    p.ell((6, 10, 18, 26), GOLD); p.ell((30, 10, 42, 26), GOLD); p.ell((10, 2, 38, 32), YEL)
+    oval(p, 18, 13, 2, 2, BLACK); oval(p, 30, 13, 2, 2, BLACK); p.poly([(20, 17), (28, 17), (24, 23)], ORG)
+
+def n_bird(p): bird_side(p, SEA, TBLUE, YEL, ORG)
+
+def n_penguin(p):
+    for x in (17, 31): p.ell((x - 5, 30, x + 5, 35), ORG)
+    p.ell((10, 2, 38, 34), BLACK); p.ell((14, 10, 34, 33), WHT); p.ell((6, 12, 13, 28), BLACK); p.ell((35, 12, 42, 28), BLACK)
+    oval(p, 19, 9, 1, 1, WHT); oval(p, 29, 9, 1, 1, WHT); p.poly([(20, 12), (28, 12), (24, 17)], ORG)
+
+def n_dove(p):
+    p.line([(1, 19), (7, 16)], DGRN); leaf(p, 2, 18, 4, 23, 2, GRN); leaf(p, 5, 17, 9, 21, 2, GRN)
+    p.poly([(36, 18), (46, 12), (47, 22)], WHT); p.ell((10, 12, 40, 27), WHT); p.ell((5, 7, 18, 19), WHT)
+    p.poly([(16, 14), (22, 1), (36, 0), (32, 14)], WHT); p.line([(22, 4), (33, 4)], GREY); p.line([(20, 9), (32, 9)], GREY)
+    p.poly([(6, 12), (1, 14), (6, 16)], ORG); dot2(p, 10, 11)
+
+def n_eagle(p):
+    for s in (-1, 1):
+        p.poly([(24, 14), (24 + 23 * s, 6), (24 + 22 * s, 11), (24 + 19 * s, 12), (24 + 18 * s, 16), (24 + 14 * s, 17), (24 + 11 * s, 22)], BRN)
+    p.ell((16, 12, 32, 32), BRN); p.poly([(19, 30), (29, 30), (27, 35), (21, 35)], WHT)
+    p.ell((17, 2, 31, 15), WHT); p.poly([(21, 9), (27, 9), (24, 15)], YEL); dot2(p, 20, 6); dot2(p, 27, 6)
+    for x in (20, 27): p.rect((x, 32, x + 1, 35), YEL)
+
+def n_duck(p):
+    p.poly([(36, 16), (46, 10), (44, 20)], GREY); p.ell((12, 13, 42, 31), GREY); p.ell((10, 15, 28, 31), BRN)
+    p.ell((6, 2, 20, 16), GRN); p.rect((10, 15, 18, 16), WHT)
+    p.poly([(7, 8), (0, 11), (0, 13), (7, 12)], YEL); dot2(p, 12, 6); p.ell((26, 17, 40, 25), DGREY)
+
+def n_swan(p):
+    p.rect((0, 30, 47, 35), SEA)
+    p.ell((12, 16, 44, 32), WHT); p.poly([(34, 18), (47, 12), (44, 24)], WHT)
+    p.line([(15, 20), (10, 12), (10, 6), (14, 3)], WHT, 4); p.ell((9, 1, 18, 8), WHT)
+    p.poly([(9, 3), (4, 6), (9, 6)], ORG); dot2(p, 12, 3, BLACK); p.ell((20, 18, 38, 27), CREAM)
+
+def n_owl(p):
+    p.poly([(10, 2), (14, 9), (8, 9)], BRN); p.poly([(38, 2), (34, 9), (40, 9)], BRN)
+    p.ell((8, 4, 40, 35), BRN); p.ell((14, 18, 34, 34), TAN)
+    for x in (17, 31): oval(p, x, 13, 6, 6, CREAM); oval(p, x, 13, 3, 3, BLACK); dot2(p, x - 1, 12, WHT)
+    p.poly([(22, 17), (26, 17), (24, 22)], ORG)
+    for (x, y) in ((19, 25), (24, 27), (29, 25), (21, 30), (27, 30)): p.line([(x - 1, y), (x, y + 1), (x + 1, y)], BRN)
+
+def n_dodo(p):
+    p.poly([(36, 15), (46, 10), (45, 20)], WHT); legs(p, (21, 28), 28, 34, YEL, 2)
+    p.ell((14, 10, 42, 31), GREY); p.ell((6, 2, 22, 18), GREY); p.ell((22, 13, 34, 23), DGREY)
+    p.poly([(8, 7), (0, 10), (1, 15), (8, 13)], YEL); p.line([(1, 14), (3, 16)], YEL); dot2(p, 11, 7)
+
+def n_feather(p):
+    leaf(p, 8, 32, 42, 2, 9, TBLUE); p.line([(4, 35), (42, 2)], WHT, 1)
+    for k in range(4): x = 16 + k * 6; p.line([(x, 24 - k * 5), (x + 4, 27 - k * 5)], WHT)
+
+def n_flamingo(p):
+    p.line([(26, 26), (26, 35)], PINKD); p.line([(26, 30), (31, 27)], PINKD)
+    p.ell((18, 14, 40, 27), PINKA); p.poly([(36, 17), (47, 14), (44, 22)], PINKA)
+    p.line([(20, 18), (13, 11), (15, 4), (11, 1)], PINKA, 3); oval(p, 10, 3, 3, 3, PINKA)
+    p.poly([(7, 3), (4, 5), (5, 10), (7, 6)], WHT); p.poly([(4, 8), (5, 10), (6, 8)], BLACK); dot2(p, 10, 2)
+
+def n_peacock(p):
+    for k in range(9):
+        a = math.radians(195 + k * 18.75); x, y = 26 + 17 * math.cos(a), 26 + 16 * math.sin(a)
+        p.line([(26, 26), (x, y)], GRN, 4); oval(p, x, y, 3, 3, GRN); oval(p, x, y, 2, 2, BLU); dot2(p, round(x), round(y), YEL)
+    p.ell((18, 16, 32, 34), BLU); p.line([(22, 18), (20, 8)], BLU, 3); oval(p, 20, 7, 3, 3, BLU)
+    p.poly([(17, 7), (14, 8), (17, 9)], YEL); dot2(p, 19, 6, WHT)
+    for x in (19, 21, 23): p.line([(x, 3), (x - 1, 0)], BLU)
+
+def n_parrot(p):
+    p.rect((4, 31, 44, 33), BRN); p.poly([(26, 26), (32, 26), (34, 36), (28, 36)], BLU)
+    p.ell((14, 8, 34, 31), RED); p.ell((12, 2, 28, 16), RED); p.ell((22, 13, 34, 28), YEL); p.ell((24, 16, 34, 29), BLU)
+    p.ell((16, 6, 22, 11), WHT); dot2(p, 18, 8)
+    p.poly([(12, 8), (5, 10), (6, 16), (12, 13)], DGREY)
+    for x in (20, 26): p.rect((x, 30, x + 1, 32), DGREY)
+
+def n_wing(p):
+    for row in range(3):
+        for k in range(6 - row):
+            bx, by = 10 + k * 6 + row * 4, 8 + row * 5 - k
+            tx, ty = bx - 4 - (2 - row) * 3, by + 14 + (2 - row) * 6
+            leaf(p, bx, by, tx, ty, 4, GREY); leaf(p, bx, by, tx, ty, 3, WHT)
+    p.ell((8, 1, 46, 14), GREY); p.ell((9, 2, 45, 13), WHT)
+def n_black_bird(p): bird_side(p, BLACK, DGREY, ORG, ORG)
+
+def n_goose(p):
+    p.poly([(36, 18), (46, 14), (45, 23)], GREY); legs(p, (22, 28), 29, 34, ORG, 2)
+    p.ell((14, 14, 42, 31), WHT); p.ell((22, 17, 40, 27), GREY)
+    p.line([(17, 20), (12, 12), (12, 6)], WHT, 4); p.ell((7, 1, 17, 9), WHT)
+    p.poly([(8, 4), (1, 6), (1, 8), (8, 7)], ORG); dot2(p, 11, 4)
+
+def n_phoenix(p):
+    for (pts, c) in (([(30, 18), (47, 8), (40, 18), (47, 26), (38, 24), (42, 35), (28, 26)], FIRE),
+                     ([(30, 20), (44, 13), (38, 20), (44, 30), (30, 24)], YEL)):
+        p.poly(pts, c)
+    p.poly([(16, 14), (14, 0), (24, 8), (30, 0), (32, 14)], FIRE); p.poly([(20, 13), (19, 4), (25, 10), (29, 5), (29, 13)], YEL)
+    p.ell((12, 10, 36, 28), RED); p.ell((5, 4, 18, 16), RED); p.poly([(6, 9), (0, 11), (6, 13)], YEL); dot2(p, 10, 8, YEL)
+    for x in (8, 11, 14): p.poly([(x - 1, 5), (x, 0), (x + 2, 5)], FIRE)
+
+
+# reptiles and dinosaurs
+
+def n_crocodile(p):
+    legs(p, (12, 34), 22, 28, GRN, 4); legs(p, (14, 36), 27, 29, DGRN, 4)
+    p.poly([(30, 14), (47, 18), (47, 20), (30, 24)], GRN)
+    p.ell((8, 12, 38, 26), GRN); p.poly([(0, 16), (12, 12), (12, 22), (0, 21)], GRN)
+    for x in range(3, 12, 3): p.poly([(x, 21), (x + 1, 23), (x + 2, 21)], WHT)
+    oval(p, 11, 12, 3, 3, GRN); dot2(p, 11, 11, YEL)
+    for x in range(16, 44, 4): p.poly([(x - 1, 13 + (x > 36) * 2), (x + 1, 10 + (x > 36) * 3), (x + 3, 13 + (x > 36) * 2)], DGRN)
+    p.line([(0, 19), (12, 19)], DGRN)
+
+def n_turtle(p):
+    for (x, y) in ((12, 26), (34, 26)): p.ell((x - 4, y - 2, x + 4, y + 6), LGRN)
+    p.ell((1, 13, 13, 24), LGRN); dot2(p, 4, 16); p.poly([(40, 20), (46, 22), (40, 24)], LGRN)
+    p.chord((8, 4, 42, 38), 180, 360, GRN); p.rect((8, 20, 42, 23), DGRN)
+    for (x, y) in ((25, 12), (17, 16), (33, 16)): p.poly([(x - 4, y), (x - 2, y - 4), (x + 2, y - 4), (x + 4, y), (x + 2, y + 3), (x - 2, y + 3)], DGRN)
+
+def n_lizard(p):
+    p.line([(28, 22), (36, 26), (42, 22), (44, 14), (40, 10)], GRN, 3)
+    for (a, b) in (((14, 13), (9, 7)), ((16, 17), (11, 24)), ((25, 16), (30, 10)), ((26, 20), (31, 27))): p.line([a, b], GRN, 2)
+    p.ell((12, 12, 30, 22), GRN); p.ell((2, 10, 16, 20), GRN); dot2(p, 9, 12, BLACK); dot2(p, 9, 17, BLACK)
+    for x in (16, 20, 24): dot2(p, x, 16, LGRN)
+
+def n_snake(p):
+    p.ell((8, 20, 42, 34), GRN); p.ell((14, 23, 36, 31), DGRN); p.ell((12, 14, 36, 28), GRN); p.ell((18, 18, 30, 24), DGRN)
+    p.line([(24, 21), (20, 12), (18, 6)], GRN, 5); p.ell((12, 1, 26, 10), GRN); dot2(p, 16, 4, BLACK)
+    p.line([(13, 6), (8, 6)], RED); p.line([(8, 6), (6, 4)], RED); p.line([(8, 6), (6, 8)], RED)
+    for x in (16, 24, 32): dot2(p, x, 27, LGRN)
+
+def n_dragon(p):
+    p.line([(8, 18), (16, 22), (26, 20), (34, 24), (42, 22), (46, 16)], GRN, 7)
+    for (x, y) in ((14, 18), (20, 17), (26, 16), (32, 19), (38, 18)): p.poly([(x - 2, y), (x, y - 5), (x + 2, y)], RED)
+    p.poly([(44, 14), (47, 10), (47, 18)], RED)
+    for x in (13, 21, 31, 37): p.line([(x, 24), (x - 1, 31)], GRN, 3); p.line([(x - 3, 31), (x + 1, 31)], CREAM)
+    p.ell((0, 9, 14, 21), GRN); p.ell((0, 14, 7, 21), LGRN); p.poly([(8, 11), (12, 2), (12, 11)], CREAM); p.poly([(4, 10), (6, 3), (8, 10)], CREAM)
+    dot2(p, 7, 13, YEL); dot2(p, 1, 16, BLACK)
+def n_sauropod(p):
+    p.line([(36, 22), (44, 26), (47, 32)], TEAL, 4)
+    legs(p, (16, 22, 30, 36), 20, 33, TEAL, 4); p.ell((12, 12, 42, 28), TEAL)
+    p.line([(16, 16), (10, 8), (8, 3)], TEAL, 5); p.ell((1, 0, 13, 7), TEAL); dot2(p, 5, 2)
+    for x in (20, 26, 32): p.ell((x - 2, 16, x + 2, 20), LGRN)
+
+def n_t_rex(p):
+    p.line([(30, 18), (40, 24), (47, 33)], GRN, 5); legs(p, (24, 31), 24, 33, GRN, 4); p.rect((20, 32, 34, 34), GRN)
+    p.ell((18, 10, 38, 28), GRN); p.poly([(18, 14), (16, 6), (24, 8), (24, 16)], GRN)
+    p.ell((4, 0, 24, 13), GRN); p.poly([(4, 8), (18, 8), (18, 13), (6, 14)], GRN); p.line([(4, 9), (16, 9)], DGRN)
+    for x in range(6, 16, 3): p.poly([(x, 9), (x + 1, 11), (x + 2, 9)], WHT)
+    dot2(p, 13, 3, BLACK); p.line([(20, 16), (16, 20), (14, 19)], GRN, 2)
+    for x in (22, 28, 34): p.line([(x, 12), (x + 1, 16)], DGRN)
+
+
+# the sea
+
+def whale_body(p, c, belly):
+    p.poly([(36, 20), (47, 11), (44, 20), (47, 29)], c)
+    p.ell((2, 12, 42, 33), c); p.chord((2, 12, 42, 33), 30, 150, belly)
+    dot2(p, 10, 21, BLACK); p.arc((3, 21, 13, 28), 20, 120, BLACK, 1)
+    p.poly([(16, 28), (24, 28), (18, 34)], c)
+
+def n_spouting_whale(p):
+    whale_body(p, TBLUE, WHT)
+    for (a, b) in (((18, 12), (18, 4)), ((18, 6), (13, 1)), ((18, 6), (23, 1))): p.line([a, b], SEA, 2)
+    oval(p, 12, 2, 2, 2, SEA); oval(p, 24, 2, 2, 2, SEA)
+
+def n_whale(p):
+    p.poly([(34, 18), (47, 10), (44, 18), (47, 27)], TBLUE)
+    p.ell((1, 9, 40, 30), TBLUE); p.ell((3, 20, 36, 32), CREAM); p.ell((1, 9, 40, 25), TBLUE)
+    for x in range(8, 32, 4): p.line([(x, 26), (x + 2, 30)], TBLUE)
+    dot2(p, 9, 18, BLACK); p.poly([(16, 26), (24, 26), (16, 33)], TBLUE)
+
+def n_dolphin(p):
+    p.line([(4, 30), (14, 18), (26, 12), (38, 14), (44, 22)], SEA, 7)
+    p.poly([(42, 20), (47, 18), (46, 26), (40, 27)], SEA); p.poly([(24, 11), (30, 4), (31, 12)], SEA)
+    p.poly([(0, 31), (4, 27), (7, 31)], SEA); p.line([(8, 30), (16, 22), (26, 18)], WHT, 2)
+    dot2(p, 9, 24, BLACK); p.poly([(24, 18), (20, 25), (28, 18)], SEA)
+
+def n_orca(p):
+    p.poly([(36, 20), (47, 12), (44, 20), (47, 29)], BLACK)
+    p.ell((2, 12, 42, 32), BLACK); p.chord((2, 12, 42, 32), 20, 160, WHT); p.ell((10, 15, 18, 19), WHT)
+    p.poly([(20, 13), (24, 0), (28, 13)], BLACK); p.poly([(16, 28), (24, 28), (18, 34)], BLACK); p.ell((26, 13, 36, 18), GREY)
+
+def n_seal(p):
+    p.poly([(34, 26), (47, 22), (46, 32)], GREY)
+    p.ell((8, 14, 40, 32), GREY); p.ell((4, 5, 22, 22), GREY); p.ell((10, 22, 22, 28), DGREY)
+    oval(p, 10, 12, 2, 2, BLACK); oval(p, 17, 12, 2, 2, BLACK); oval(p, 6, 16, 2, 1, BLACK)
+    for dy in (-1, 1): p.line([(5, 17), (0, 17 + 2 * dy)], DGREY)
+
+def fish_body(p, c, fin, eye=BLACK):
+    p.poly([(34, 18), (46, 9), (46, 27)], fin); p.poly([(16, 8), (28, 4), (30, 10)], fin); p.poly([(18, 26), (26, 32), (28, 26)], fin)
+    p.ell((4, 7, 38, 29), c); oval(p, 12, 15, 3, 3, WHT); oval(p, 12, 15, 1, 1, eye); p.arc((16, 9, 24, 27), 300, 60, fin, 1)
+
+def n_fish(p): fish_body(p, SEA, TBLUE)
+
+def n_tropical_fish(p):
+    fish_body(p, YEL, TBLUE)
+    for x in (18, 26): p.rect((x, 9, x + 3, 27), TBLUE)
+    for x in (18, 26): p.line([(x, 9), (x, 27)], BLACK)
+    oval(p, 12, 15, 3, 3, WHT); oval(p, 12, 15, 1, 1, BLACK)
+
+def n_blowfish(p):
+    for k in range(16):
+        a = math.radians(k * 22.5); x, y = 23 + 16 * math.cos(a), 18 + 15 * math.sin(a)
+        p.poly([(23 + 12 * math.cos(a - 0.2), 18 + 12 * math.sin(a - 0.2)), (x, y), (23 + 12 * math.cos(a + 0.2), 18 + 12 * math.sin(a + 0.2))], BRN)
+    p.poly([(36, 18), (45, 12), (45, 24)], ORG); oval(p, 23, 18, 13, 13, YEL); p.chord((10, 5, 36, 31), 20, 160, CREAM)
+    oval(p, 15, 14, 3, 3, WHT); oval(p, 15, 14, 1, 1, BLACK); oval(p, 11, 21, 2, 2, ORG)
+
+def n_shark(p):
+    p.poly([(34, 18), (47, 6), (44, 18), (47, 30)], GREY)
+    p.poly([(1, 20), (10, 12), (30, 11), (40, 18), (30, 27), (10, 27)], GREY); p.poly([(2, 21), (12, 22), (30, 24), (28, 27), (10, 27)], WHT)
+    p.poly([(18, 12), (24, 1), (28, 12)], GREY); p.poly([(18, 25), (24, 32), (26, 25)], GREY)
+    dot2(p, 9, 16, BLACK); p.line([(3, 22), (12, 22)], BLACK)
+    for x in range(4, 12, 2): p.poly([(x, 22), (x + 1, 24), (x + 2, 22)], WHT)
+    for x in (14, 16, 18): p.line([(x, 16), (x - 1, 20)], DGREY)
+
+def n_octopus(p):
+    for k in range(6):
+        x = 9 + k * 6; d = 1 if k % 2 else -1
+        p.line([(x + 1, 18), (x, 26), (x + 3 * d, 30), (x + 1, 34)], PINKD, 3)
+    p.ell((10, 1, 38, 26), PINKD); p.ell((12, 3, 36, 24), PINKA)
+    oval(p, 19, 14, 2, 3, BLACK); oval(p, 29, 14, 2, 3, BLACK); dot2(p, 18, 12, WHT); dot2(p, 28, 12, WHT)
+    p.ell((21, 19, 27, 23), PINKD)
+
+def n_spiral_shell(p):
+    p.poly([(4, 30), (12, 22), (40, 22), (44, 30), (30, 33)], CREAM)
+    p.ell((10, 2, 44, 32), TAN); spiral(p, 28, 16, 15, 3, BRN, 2, 0)
+
+def n_coral(p):
+    c = '#ff6f61'
+    for pts in ([(24, 35), (24, 20), (18, 12), (16, 3)], [(24, 22), (30, 13), (31, 5)], [(20, 16), (12, 12), (10, 5)],
+                [(29, 15), (37, 12), (40, 6)], [(24, 30), (34, 26), (40, 19)], [(24, 28), (12, 24), (7, 18)]):
+        p.line(pts, c, 4)
+    for (x, y) in ((16, 3), (31, 5), (10, 5), (40, 6), (40, 19), (7, 18)): oval(p, x, y, 3, 3, c)
+    for (x, y) in ((18, 12), (30, 13), (23, 24)): dot2(p, x, y, CREAM)
+
+def n_jellyfish(p):
+    for x in range(12, 37, 5): p.line([(x, 18), (x - 2, 24), (x + 1, 29), (x - 1, 35)], PUR, 2)
+    p.chord((8, 1, 40, 33), 180, 360, PINKA); p.chord((12, 6, 36, 30), 180, 360, PUR)
+    for x in range(10, 40, 4): oval(p, x, 17, 2, 2, PINKA)
+    oval(p, 19, 12, 1, 2, BLACK); oval(p, 29, 12, 1, 2, BLACK)
+
+def n_crab(p):
+    for s in (-1, 1):
+        for k in range(3): p.line([(24 + 8 * s, 22 + k * 2), (24 + 18 * s, 26 + k * 3)], RED, 2)
+        p.line([(24 + 9 * s, 15), (24 + 15 * s, 8)], RED, 2); oval(p, 24 + 17 * s, 6, 5, 5, RED)
+        p.poly([(24 + 17 * s, 6), (24 + 22 * s, 0), (24 + 14 * s, 1)], BG)
+        p.line([(24 + 4 * s, 13), (24 + 5 * s, 6)], RED); oval(p, 24 + 5 * s, 5, 2, 2, WHT); dot2(p, 24 + 5 * s, 5, BLACK)
+    p.ell((10, 12, 38, 30), RED); p.arc((16, 16, 32, 28), 20, 160, WHT, 1)
+
+def n_lobster(p):
+    for s in (-1, 1):
+        p.line([(24 + 4 * s, 10), (24 + 12 * s, 6)], RED, 2); oval(p, 24 + 14 * s, 5, 4, 5, RED)
+        p.poly([(24 + 14 * s, 3), (24 + 15 * s, -2), (24 + 11 * s, -1)], BG)
+        p.line([(24 + 2 * s, 6), (24 + 10 * s, 0)], RED)
+        for k in range(3): p.line([(24 + 3 * s, 14 + 3 * k), (24 + 9 * s, 17 + 3 * k)], RED)
+    p.ell((18, 6, 30, 22), RED)
+    for k in range(4): p.ell((19 + k // 2, 20 + k * 3, 29 - k // 2, 25 + k * 3), RED); p.line([(20, 22 + k * 3), (28, 22 + k * 3)], DORG)
+    p.poly([(24, 31), (17, 35), (31, 35)], RED); dot2(p, 21, 8, BLACK); dot2(p, 26, 8, BLACK)
+
+def n_shrimp(p):
+    p.arc((6, 4, 42, 40), 190, 350, ORG, 9)
+    for k in range(6): a = math.radians(200 + k * 25); p.line([(24 + 13 * math.cos(a), 22 + 13 * math.sin(a)), (24 + 19 * math.cos(a), 22 + 19 * math.sin(a))], DORG)
+    p.poly([(40, 18), (47, 28), (40, 27), (36, 32)], ORG); p.ell((2, 15, 12, 25), ORG); dot2(p, 5, 17, BLACK)
+    p.line([(3, 17), (0, 6)], DORG); p.line([(5, 16), (6, 2)], DORG)
+    for x in (12, 18, 24): p.line([(x, 20), (x - 2, 26)], DORG)
+
+def n_squid(p):
+    for x in range(14, 35, 4): p.line([(x, 22), (x + (x - 24) // 3, 30), (x, 35)], PINKD, 2)
+    p.line([(18, 22), (12, 34)], PINKD, 2); p.line([(30, 22), (36, 34)], PINKD, 2)
+    p.ell((14, 2, 34, 26), PINKA); p.poly([(14, 6), (24, 0), (34, 6)], PINKA)
+    p.poly([(14, 8), (8, 14), (15, 15)], PINKA); p.poly([(34, 8), (40, 14), (33, 15)], PINKA)
+    oval(p, 19, 18, 2, 2, BLACK); oval(p, 29, 18, 2, 2, BLACK)
+    for (x, y) in ((22, 7), (26, 10), (20, 12)): dot2(p, x, y, PINKD)
+
+def n_oyster(p):
+    p.ell((6, 4, 42, 22), GREY); p.ell((9, 7, 39, 20), PINKA)
+    for x in range(12, 38, 6): p.line([(x, 5 + abs(24 - x) // 5), (24, 21)], GREY)
+    p.chord((4, 6, 44, 36), 0, 180, GREY); p.chord((7, 9, 41, 33), 0, 180, PINKA)
+    for x in range(12, 38, 6): p.line([(x, 33 - abs(24 - x) // 5), (24, 23)], GREY)
+    oval(p, 24, 24, 5, 5, WHT); dot2(p, 22, 21, GREY)
+
+# bugs
+
+def n_snail(p):
+    p.poly([(2, 31), (6, 24), (14, 24), (14, 6), (17, 6), (17, 24), (40, 26), (44, 32)], TAN)
+    p.line([(8, 25), (5, 18)], TAN); p.line([(11, 25), (12, 18)], TAN); dot2(p, 4, 17, BLACK); dot2(p, 12, 17, BLACK)
+    oval(p, 28, 16, 13, 12, BRN); spiral(p, 28, 16, 11, 2, CREAM, 2, 0)
+    p.rect((14, 6, 17, 24), TAN)
+
+def n_butterfly(p):
+    for s in (-1, 1):
+        oval(p, 24 + 11 * s, 10, 11, 9, BLACK); oval(p, 24 + 11 * s, 10, 9, 7, TBLUE)
+        oval(p, 24 + 9 * s, 25, 8, 7, BLACK); oval(p, 24 + 9 * s, 25, 6, 5, TBLUE)
+        dot2(p, 24 + 15 * s - (s < 0), 8, WHT); dot2(p, 24 + 12 * s - (s < 0), 26, WHT)
+    p.ell((22, 6, 26, 32), BLACK); p.line([(23, 7), (19, 1)], BLACK); p.line([(25, 7), (29, 1)], BLACK)
+
+def n_bug(p):
+    for (k, x) in enumerate((38, 32, 26, 20, 14)):
+        oval(p, x, 22 - (k == 2) * 4 - (k in (1, 3)) * 2, 5, 5, GRN); dot2(p, x, 21 - (k == 2) * 4 - (k in (1, 3)) * 2, YEL)
+        p.line([(x, 26 - (k == 2) * 4 - (k in (1, 3)) * 2), (x, 31)], DGRN)
+    oval(p, 8, 20, 6, 6, LGRN); dot2(p, 5, 18, BLACK); p.line([(6, 15), (3, 9)], DGRN); p.line([(9, 14), (11, 8)], DGRN)
+
+def insect_legs(p, c, xs, y0):
+    for x in xs: p.line([(x, y0), (x - 4, y0 - 6), (x - 7, y0 - 4)], c); p.line([(x, y0), (x - 4, y0 + 6), (x - 7, y0 + 9)], c)
+
+def n_ant(p):
+    for x in (17, 21, 25): p.line([(x, 18), (x - 5, 9), (x - 8, 9)], BLACK); p.line([(x, 18), (x - 4, 28), (x - 7, 30)], BLACK)
+    oval(p, 35, 18, 9, 6, DBRN); oval(p, 22, 18, 5, 3, DBRN); oval(p, 11, 16, 5, 5, DBRN)
+    p.line([(8, 12), (3, 4)], DBRN); p.line([(11, 11), (9, 2)], DBRN); dot2(p, 9, 15, WHT)
+
+def n_honeybee(p):
+    leaf(p, 22, 14, 14, 0, 5, WHT); leaf(p, 26, 14, 34, 0, 5, WHT)
+    p.poly([(38, 22), (46, 22), (40, 25)], BLACK)
+    oval(p, 26, 22, 13, 9, YEL)
+    for x in (22, 28, 34): p.rect((x, 13, x + 2, 31), BLACK)
+    p.ell((4, 15, 16, 28), BLACK); dot2(p, 8, 19, WHT); p.line([(8, 16), (5, 10)], BLACK); p.line([(11, 15), (12, 9)], BLACK)
+
+def beetle(p, shell, head, spots=(), line=True):
+    for y in (12, 18, 24): p.line([(24, y), (6, y - 4)], BLACK); p.line([(24, y), (42, y - 4)], BLACK)
+    p.line([(20, 6), (16, 0)], BLACK); p.line([(28, 6), (32, 0)], BLACK)
+    p.ell((17, 3, 31, 12), head); p.ell((11, 8, 37, 35), shell)
+    if line: p.line([(24, 9), (24, 35)], BLACK)
+    for (x, y) in spots: oval(p, x, y, 2, 2, BLACK)
+
+def n_beetle(p): beetle(p, '#2a8c7a', BLACK); oval(p, 18, 16, 2, 3, '#7fd4c0')
+def n_lady_beetle(p): beetle(p, RED, BLACK, ((18, 16), (30, 16), (17, 26), (31, 26), (20, 31), (28, 31)))
+
+def n_cricket(p):
+    p.line([(30, 20), (38, 8), (46, 30)], GRN, 2); p.line([(26, 22), (32, 12), (38, 32)], GRN, 2)
+    for x in (16, 20): p.line([(x, 22), (x - 2, 30)], GRN)
+    p.ell((12, 14, 42, 24), GRN); p.poly([(18, 14), (44, 16), (40, 20)], LGRN)
+    p.ell((4, 12, 16, 24), GRN); dot2(p, 8, 15, BLACK); p.line([(6, 13), (0, 0)], DGRN); p.line([(8, 12), (14, 0)], DGRN)
+
+def n_cockroach(p):
+    for y in (14, 20, 26): p.line([(24, y), (8, y - 6)], DBRN); p.line([(24, y), (40, y - 6)], DBRN)
+    p.line([(21, 6), (10, 0)], DBRN); p.line([(27, 6), (38, 0)], DBRN)
+    p.ell((18, 4, 30, 12), DBRN); p.ell((13, 9, 35, 35), BRN); p.line([(24, 11), (24, 35)], DBRN); p.ell((19, 9, 29, 13), TAN)
+
+def n_spider(p):
+    for s in (-1, 1):
+        for k, dy in enumerate((-8, -3, 3, 8)): p.line([(24, 18), (24 + 11 * s, 18 + dy - 5), (24 + 20 * s, 18 + dy * 2)], BLACK, 2)
+    oval(p, 24, 22, 8, 8, BLACK); oval(p, 24, 12, 5, 5, BLACK)
+    for x in (22, 26): dot2(p, x - 1 + (x > 24), 11, WHT)
+
+def n_spider_web(p):
+    cx, cy = 24, 18
+    for k in range(8): a = math.radians(k * 45 + 22); p.line([(cx, cy), (cx + 24 * math.cos(a), cy + 22 * math.sin(a))], GREY)
+    for r in (4, 8, 12, 16):
+        p.line([(cx + r * 1.2 * math.cos(math.radians(k * 45 + 22)), cy + r * math.sin(math.radians(k * 45 + 22))) for k in range(9)], GREY)
+
+def n_scorpion(p):
+    p.line([(28, 24), (38, 26), (44, 20), (42, 10), (36, 8)], BRN, 3); p.poly([(36, 8), (32, 10), (36, 12)], DBRN)
+    for x in (16, 20, 24): p.line([(x, 22), (x - 4, 30)], BRN); p.line([(x, 22), (x + 2, 31)], BRN)
+    p.ell((10, 17, 32, 27), BRN); p.ell((5, 17, 14, 25), BRN)
+    for s in (-1, 1): p.line([(7, 21 + 2 * s), (2, 21 + 8 * s)], BRN, 2); oval(p, 2, 21 + 9 * s, 2, 2, BRN)
+    for x in (16, 21, 26): p.line([(x, 18), (x, 26)], DBRN)
+
+def n_mosquito(p):
+    leaf(p, 22, 14, 16, 1, 4, WHT); leaf(p, 26, 14, 34, 1, 4, WHT)
+    for (a, b, c) in (((22, 20), (14, 26), (6, 35)), ((24, 20), (22, 28), (18, 35)), ((28, 20), (34, 28), (40, 35)),
+                      ((26, 20), (30, 12), (40, 6)), ((22, 18), (14, 12), (6, 10))): p.line([a, b, c], DGREY)
+    p.ell((24, 16, 44, 23), DGREY); p.ell((16, 14, 27, 22), DGREY); oval(p, 13, 17, 3, 3, DGREY)
+    p.line([(11, 18), (2, 24)], BLACK); dot2(p, 12, 16, RED)
+
+def n_fly(p):
+    leaf(p, 22, 16, 12, 1, 6, WHT); leaf(p, 26, 16, 36, 1, 6, WHT)
+    for s in (-1, 1):
+        for dy in (0, 5): p.line([(24, 20 + dy), (24 + 9 * s, 24 + dy), (24 + 12 * s, 30 + dy)], BLACK)
+    oval(p, 24, 24, 6, 9, DGREY); oval(p, 24, 12, 6, 4, BLACK); oval(p, 20, 11, 3, 3, RED); oval(p, 28, 11, 3, 3, RED)
+
+def n_worm(p):
+    p.line([(4, 26), (10, 18), (17, 24), (24, 30), (31, 24), (37, 16), (42, 18)], PINKA, 6)
+    oval(p, 42, 17, 3, 3, PINKA); dot2(p, 42, 15, BLACK)
+    for (x, y) in ((10, 19), (24, 29), (34, 20)): p.line([(x - 2, y - 2), (x + 2, y + 2)], PINKD, 2)
+
+def n_microbe(p):
+    for k in range(14):
+        a = math.radians(k * 360 / 14); p.line([(24 + 14 * math.cos(a), 18 + 12 * math.sin(a)), (24 + 19 * math.cos(a), 18 + 16 * math.sin(a))], GRN, 2)
+    p.ell((9, 5, 39, 31), GRN); p.ell((13, 9, 35, 27), LGRN)
+    for (x, y, r) in ((19, 15, 3), (28, 20, 4), (26, 12, 2), (18, 22, 2)): oval(p, x, y, r, r, GRN)
+
+
+# flowers and plants
+
+def stem(p, x0, y0, x1, y1, c=GRN, w=2): p.line([(x0, y0), (x1, y1)], c, w)
+
+def n_bouquet(p):
+    stem(p, 24, 26, 14, 10); stem(p, 24, 26, 34, 10); stem(p, 24, 26, 24, 6)
+    leaf(p, 20, 18, 8, 16, 3, GRN); leaf(p, 28, 18, 40, 16, 3, GRN)
+    for (x, y, c) in ((14, 9, RED), (24, 5, YEL), (34, 9, PUR), (19, 14, PINKA), (29, 14, RED)):
+        petals(p, x, y, 5, 3, 3, c); oval(p, x, y, 1, 1, WHT if c != YEL else ORG)
+    p.poly([(12, 18), (36, 18), (27, 35), (21, 35)], PINKA); p.rect((20, 25, 28, 28), RED); p.poly([(20, 26), (15, 31), (19, 31)], RED); p.poly([(28, 26), (33, 31), (29, 31)], RED)
+def n_cherry_blossom(p):
+    for k in range(5):
+        a = math.radians(-90 + k * 72); cx, cy = 24 + 9 * math.cos(a), 18 + 9 * math.sin(a)
+        oval(p, cx, cy, 7, 7, PINKA); p.poly([(cx + 6 * math.cos(a), cy + 6 * math.sin(a)), (cx + 8 * math.cos(a + 0.4), cy + 8 * math.sin(a + 0.4)),
+                                             (cx + 8 * math.cos(a - 0.4), cy + 8 * math.sin(a - 0.4))], BG)
+    oval(p, 24, 18, 4, 4, PINKD)
+    for k in range(5): a = math.radians(-54 + k * 72); dot2(p, round(24 + 6 * math.cos(a)), round(18 + 6 * math.sin(a)), YEL)
+
+def n_white_flower(p):
+    petals(p, 24, 18, 8, 10, 7, RED); petals(p, 24, 18, 8, 10, 5, WHT); oval(p, 24, 18, 10, 10, WHT)
+    spiral(p, 24, 18, 7, 2, RED, 1)
+
+def n_lotus(p):
+    leaf(p, 24, 32, 24, 4, 7, PINKA)
+    leaf(p, 22, 32, 8, 12, 6, PINKA); leaf(p, 26, 32, 40, 12, 6, PINKA)
+    leaf(p, 21, 33, 2, 24, 5, PINKD); leaf(p, 27, 33, 46, 24, 5, PINKD)
+    p.line([(24, 8), (24, 30)], PINKD); p.ell((10, 31, 38, 35), GRN)
+
+def n_rosette(p):
+    leaf(p, 24, 24, 12, 35, 4, GRN); leaf(p, 24, 24, 36, 35, 4, GRN)
+    petals(p, 24, 16, 10, 11, 5, ORG); petals(p, 24, 16, 8, 7, 4, YEL); oval(p, 24, 16, 5, 5, ORG); oval(p, 24, 16, 2, 2, YEL)
+
+def n_rose(p):
+    stem(p, 24, 18, 24, 35, DGRN, 2); leaf(p, 24, 28, 12, 22, 4, GRN); leaf(p, 24, 32, 36, 26, 4, GRN)
+    p.poly([(14, 4), (19, 9), (24, 3), (29, 9), (34, 4), (33, 14), (24, 22), (15, 14)], RED)
+    p.ell((15, 4, 33, 21), RED); spiral(p, 24, 11, 7, 2, MOUTH, 1)
+    leaf(p, 24, 21, 16, 17, 2, GRN); leaf(p, 24, 21, 32, 17, 2, GRN)
+
+def n_wilted_flower(p):
+    p.line([(30, 35), (30, 16), (26, 8), (18, 8), (14, 14)], '#7a8a3a', 2); leaf(p, 30, 26, 38, 32, 3, '#7a8a3a')
+    p.poly([(8, 14), (20, 13), (18, 24), (14, 28), (10, 24)], DORG); p.line([(12, 16), (13, 26)], MOUTH); p.line([(16, 15), (16, 25)], MOUTH)
+    p.poly([(9, 32), (11, 30), (13, 33)], DORG)
+
+def n_hibiscus(p):
+    petals(p, 24, 18, 5, 9, 9, '#ff4f6d'); oval(p, 24, 18, 5, 5, MOUTH)
+    p.line([(24, 18), (35, 6)], YEL, 2)
+    for (x, y) in ((33, 5), (36, 7), (34, 9)): dot2(p, x, y, ORG)
+
+def n_sunflower(p):
+    stem(p, 24, 24, 24, 35, GRN, 3); leaf(p, 24, 31, 12, 27, 4, GRN); leaf(p, 24, 31, 36, 27, 4, GRN)
+    petals(p, 24, 14, 14, 10, 4, YEL); oval(p, 24, 14, 8, 8, BRN)
+    for (x, y) in ((21, 11), (26, 12), (23, 16), (28, 16), (20, 15)): dot2(p, x, y, DBRN)
+
+def n_blossom(p):
+    petals(p, 24, 18, 10, 10, 5, YEL); oval(p, 24, 18, 6, 6, ORG); dot2(p, 22, 16, YEL)
+
+def n_tulip(p):
+    stem(p, 24, 20, 24, 35, GRN, 2); leaf(p, 24, 34, 13, 18, 4, GRN); leaf(p, 24, 34, 34, 20, 3, GRN)
+    p.ell((15, 4, 33, 23), '#ff4f6d'); p.poly([(15, 12), (15, 1), (21, 8), (24, 0), (27, 8), (33, 1), (33, 12)], '#ff4f6d')
+    p.line([(21, 9), (21, 21)], RED); p.line([(27, 9), (27, 21)], RED)
+
+def n_hyacinth(p):
+    leaf(p, 24, 35, 12, 14, 3, GRN); leaf(p, 24, 35, 36, 14, 3, GRN); stem(p, 24, 20, 24, 35, GRN, 2)
+    for (k, y) in enumerate(range(3, 24, 4)):
+        for x in range(24 - (2 + k // 2) * 3, 25 + (2 + k // 2) * 3, 4): oval(p, x + (k % 2) * 2, y, 2, 2, PUR)
+    for (x, y) in ((22, 7), (26, 15), (20, 19)): dot2(p, x, y, '#c7a3ff')
+
+def n_seedling(p):
+    p.ell((8, 28, 40, 38), BRN); stem(p, 24, 30, 24, 16, GRN, 2)
+    leaf(p, 24, 17, 8, 8, 6, LGRN); leaf(p, 24, 17, 40, 8, 6, LGRN)
+    p.line([(24, 17), (13, 10)], GRN); p.line([(24, 17), (35, 10)], GRN)
+
+def n_potted_plant(p):
+    for (x1, y1) in ((10, 4), (18, 0), (30, 0), (38, 4), (6, 14), (42, 14)): leaf(p, 24, 22, x1, y1, 4, GRN)
+    leaf(p, 24, 22, 24, 2, 4, LGRN)
+    p.poly([(13, 21), (35, 21), (32, 35), (16, 35)], DORG); p.rect((11, 20, 37, 24), DORG); p.rect((11, 24, 37, 25), BRN)
+
+def n_evergreen_tree(p):
+    p.rect((22, 29, 26, 35), BRN)
+    for (y, w) in ((0, 7), (8, 12), (16, 17)): p.poly([(24, y), (24 - w, y + 14), (24 + w, y + 14)], DGRN)
+
+def n_deciduous_tree(p):
+    p.poly([(21, 35), (22, 20), (26, 20), (27, 35)], BRN); p.line([(24, 24), (31, 17)], BRN, 2)
+    for (x, y, r) in ((15, 14, 8), (24, 9, 9), (33, 14, 8), (19, 20, 7), (29, 20, 7)): oval(p, x, y, r, r, GRN)
+    for (x, y) in ((16, 11), (25, 6), (32, 12)): dot2(p, x, y, LGRN)
+
+def n_palm_tree(p):
+    p.line([(26, 35), (25, 24), (22, 14), (21, 10)], BRN, 4)
+    for y in (17, 22, 27, 31): p.line([(22 + (y > 20), y), (27 + (y > 20), y)], DBRN)
+    for (x1, y1) in ((4, 14), (8, 3), (22, 0), (36, 3), (42, 14), (31, 16)): leaf(p, 22, 9, x1, y1, 4, GRN)
+    oval(p, 20, 12, 2, 2, DBRN); oval(p, 24, 12, 2, 2, DBRN)
+
+def n_cactus(p):
+    p.rrect((19, 2, 29, 32), GRN, 5); p.rrect((8, 10, 15, 22), GRN, 3); p.rect((10, 18, 20, 22), GRN)
+    p.rrect((33, 6, 40, 18), GRN, 3); p.rect((28, 14, 38, 18), GRN)
+    for x in (22, 26): p.line([(x, 6), (x, 30)], DGRN)
+    p.rect((12, 30, 36, 35), DORG); p.rect((10, 29, 38, 31), DORG)
+    oval(p, 24, 2, 2, 2, PINKA)
+
+def n_sheaf_of_rice(p):
+    for (x1, y1) in ((6, 12), (12, 4), (24, 1), (36, 4), (42, 12)):
+        p.line([(24, 35), (24, 20), (x1, y1)], GOLD, 1)
+        for k in range(4):
+            t = 0.35 + k * 0.2; x, y = 24 + (x1 - 24) * t, 20 + (y1 - 20) * t
+            oval(p, x - 1, y, 1, 2, YEL); oval(p, x + 2, y + 1, 1, 2, YEL)
+    p.rect((20, 22, 28, 25), BRN)
+def n_herb(p):
+    stem(p, 24, 35, 24, 4, GRN, 2)
+    for (y, s) in ((8, -1), (12, 1), (17, -1), (21, 1), (26, -1), (30, 1)): leaf(p, 24, y, 24 + 13 * s, y - 5, 4, GRN)
+    leaf(p, 24, 6, 24, 0, 2, LGRN)
+
+def clover(p, n, c):
+    p.line([(24, 18), (28, 35)], c, 2)
+    for k in range(n): heart_leaf(p, 24, 18, -90 + k * 360 / n + (45 if n == 4 else 0), 5, c)
+    for k in range(n): a = math.radians(-90 + k * 360 / n + (45 if n == 4 else 0)); p.line([(24, 18), (24 + 12 * math.cos(a), 18 + 12 * math.sin(a))], LGRN)
+
+def n_shamrock(p): clover(p, 3, GRN)
+def n_four_leaf_clover(p): clover(p, 4, GRN)
+
+def n_maple_leaf(p):
+    pts = [(24, 0), (27, 8), (31, 5), (31, 13), (39, 9), (37, 15), (45, 15), (37, 22), (40, 26), (27, 24), (26, 32),
+           (22, 32), (21, 24), (8, 26), (11, 22), (3, 15), (11, 15), (9, 9), (17, 13), (17, 5), (21, 8)]
+    p.poly(pts, RED); p.line([(24, 35), (24, 6)], DORG); p.line([(24, 22), (13, 14)], DORG); p.line([(24, 22), (35, 14)], DORG)
+
+def n_fallen_leaf(p):
+    leaf(p, 6, 30, 40, 4, 10, ORG); p.line([(3, 34), (38, 6)], DORG)
+    for t in (0.3, 0.5, 0.7): x, y = 6 + 34 * t, 30 - 26 * t; p.line([(x, y), (x - 4, y - 7)], DORG); p.line([(x, y), (x + 6, y + 4)], DORG)
+
+def n_leaf_fluttering_in_wind(p):
+    leaf(p, 6, 14, 24, 4, 6, GRN); leaf(p, 22, 30, 42, 18, 6, LGRN); p.line([(6, 14), (24, 4)], DGRN); p.line([(22, 30), (42, 18)], GRN)
+    for (y, x0, x1) in ((22, 2, 18), (26, 6, 16), (10, 30, 46), (6, 34, 44)): p.line([(x0, y), (x1, y - 2)], WHT, 2)
+
+def nest(p):
+    p.chord((4, 6, 44, 36), 0, 180, BRN); p.ell((7, 17, 41, 25), DBRN)
+    for k in range(9): x = 6 + k * 4; p.line([(x, 22), (x + 6, 34)], DBRN); p.line([(x + 4, 22), (x - 2, 32)], TAN)
+    for (a, b) in (((2, 20), (12, 24)), ((36, 24), (46, 19)), ((10, 27), (38, 27))): p.line([a, b], TAN)
+
+def n_empty_nest(p): nest(p)
+
+def n_nest_with_eggs(p):
+    nest(p)
+    for (x, y) in ((17, 16), (24, 14), (31, 16)): p.ell((x - 4, y - 6, x + 4, y + 5), '#8fd0f5'); dot2(p, x - 2, y - 3, WHT)
+
+def n_mushroom(p):
+    p.rrect((18, 18, 30, 34), CREAM, 3); p.chord((4, 2, 44, 40), 180, 360, RED)
+    for (x, y, r) in ((14, 13, 3), (24, 7, 3), (34, 13, 3), (20, 16, 1), (30, 16, 1), (8, 19, 1), (40, 19, 1)): oval(p, x, y, r, r, WHT)
+
+def n_leafless_tree(p):
+    p.poly([(20, 35), (22, 18), (26, 18), (28, 35)], BRN)
+    for pts in ([(24, 20), (14, 10), (8, 8)], [(24, 20), (34, 10), (42, 8)], [(24, 19), (24, 2)], [(14, 10), (12, 2)],
+                [(34, 10), (36, 1)], [(24, 10), (18, 4)], [(24, 8), (30, 2)], [(18, 15), (6, 16)], [(30, 15), (44, 17)]):
+        p.line(pts, BRN, 2)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -1360,6 +2422,46 @@ SPEC = [
     ('right_facing_fist', right_facing_fist), ('clapping_hands', clapping_hands), ('raising_hands', raising_hands),
     ('heart_hands', heart_hands), ('open_hands', open_hands), ('palms_up_together', palms_up_together),
     ('handshake', handshake), ('folded_hands', folded_hands),
+    # Animals & Nature
+    ('monkey_face', n_monkey_face), ('monkey', n_monkey), ('gorilla', n_gorilla), ('orangutan', n_orangutan),
+    ('dog_face', n_dog_face), ('dog', n_dog), ('guide_dog', n_guide_dog), ('service_dog', n_service_dog),
+    ('poodle', n_poodle), ('wolf', n_wolf), ('fox', n_fox), ('raccoon', n_raccoon), ('cat_face', n_cat_face),
+    ('cat', n_cat), ('black_cat', n_black_cat), ('lion', n_lion), ('tiger_face', n_tiger_face), ('tiger', n_tiger),
+    ('leopard', n_leopard), ('horse_face', n_horse_face), ('moose', n_moose), ('donkey', n_donkey),
+    ('horse', n_horse), ('unicorn', n_unicorn), ('zebra', n_zebra), ('deer', n_deer), ('bison', n_bison),
+    ('cow_face', n_cow_face), ('ox', n_ox), ('water_buffalo', n_water_buffalo), ('cow', n_cow),
+    ('pig_face', n_pig_face), ('pig', n_pig), ('boar', n_boar), ('pig_nose', n_pig_nose), ('ram', n_ram),
+    ('ewe', n_ewe), ('goat', n_goat), ('camel', n_camel), ('two_hump_camel', n_two_hump_camel), ('llama', n_llama),
+    ('giraffe', n_giraffe), ('elephant', n_elephant), ('mammoth', n_mammoth), ('rhinoceros', n_rhinoceros),
+    ('hippopotamus', n_hippopotamus), ('mouse_face', n_mouse_face), ('mouse', n_mouse), ('rat', n_rat),
+    ('hamster', n_hamster), ('rabbit_face', n_rabbit_face), ('rabbit', n_rabbit), ('chipmunk', n_chipmunk),
+    ('beaver', n_beaver), ('hedgehog', n_hedgehog), ('bat', n_bat), ('bear', n_bear), ('polar_bear', n_polar_bear),
+    ('koala', n_koala), ('panda', n_panda), ('sloth', n_sloth), ('otter', n_otter), ('skunk', n_skunk),
+    ('kangaroo', n_kangaroo), ('badger', n_badger), ('paw_prints', n_paw_prints), ('turkey', n_turkey),
+    ('chicken', n_chicken), ('rooster', n_rooster), ('hatching_chick', n_hatching_chick),
+    ('baby_chick', n_baby_chick), ('front_facing_baby_chick', n_front_facing_baby_chick), ('bird', n_bird),
+    ('penguin', n_penguin), ('dove', n_dove), ('eagle', n_eagle), ('duck', n_duck), ('swan', n_swan), ('owl', n_owl),
+    ('dodo', n_dodo), ('feather', n_feather), ('flamingo', n_flamingo), ('peacock', n_peacock), ('parrot', n_parrot),
+    ('wing', n_wing), ('black_bird', n_black_bird), ('goose', n_goose), ('phoenix', n_phoenix), ('frog', n_frog),
+    ('crocodile', n_crocodile), ('turtle', n_turtle), ('lizard', n_lizard), ('snake', n_snake),
+    ('dragon_face', n_dragon_face), ('dragon', n_dragon), ('sauropod', n_sauropod), ('t_rex', n_t_rex),
+    ('spouting_whale', n_spouting_whale), ('whale', n_whale), ('dolphin', n_dolphin), ('orca', n_orca),
+    ('seal', n_seal), ('fish', n_fish), ('tropical_fish', n_tropical_fish), ('blowfish', n_blowfish),
+    ('shark', n_shark), ('octopus', n_octopus), ('spiral_shell', n_spiral_shell), ('coral', n_coral),
+    ('jellyfish', n_jellyfish), ('crab', n_crab), ('lobster', n_lobster), ('shrimp', n_shrimp), ('squid', n_squid),
+    ('oyster', n_oyster), ('snail', n_snail), ('butterfly', n_butterfly), ('bug', n_bug), ('ant', n_ant),
+    ('honeybee', n_honeybee), ('beetle', n_beetle), ('lady_beetle', n_lady_beetle), ('cricket', n_cricket),
+    ('cockroach', n_cockroach), ('spider', n_spider), ('spider_web', n_spider_web), ('scorpion', n_scorpion),
+    ('mosquito', n_mosquito), ('fly', n_fly), ('worm', n_worm), ('microbe', n_microbe), ('bouquet', n_bouquet),
+    ('cherry_blossom', n_cherry_blossom), ('white_flower', n_white_flower), ('lotus', n_lotus),
+    ('rosette', n_rosette), ('rose', n_rose), ('wilted_flower', n_wilted_flower), ('hibiscus', n_hibiscus),
+    ('sunflower', n_sunflower), ('blossom', n_blossom), ('tulip', n_tulip), ('hyacinth', n_hyacinth),
+    ('seedling', n_seedling), ('potted_plant', n_potted_plant), ('evergreen_tree', n_evergreen_tree),
+    ('deciduous_tree', n_deciduous_tree), ('palm_tree', n_palm_tree), ('cactus', n_cactus),
+    ('sheaf_of_rice', n_sheaf_of_rice), ('herb', n_herb), ('shamrock', n_shamrock),
+    ('four_leaf_clover', n_four_leaf_clover), ('maple_leaf', n_maple_leaf), ('fallen_leaf', n_fallen_leaf),
+    ('leaf_fluttering_in_wind', n_leaf_fluttering_in_wind), ('empty_nest', n_empty_nest),
+    ('nest_with_eggs', n_nest_with_eggs), ('mushroom', n_mushroom), ('leafless_tree', n_leafless_tree),
     # Symbols
     ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
     ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
@@ -1474,7 +2576,19 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'eight_pointed_star': 'Eight-Pointed Star', 'fleur_de_lis': 'Fleur-de-lis', 'play_or_pause_button': 'Play or Pause Button',
            'japanese_symbol_for_beginner': 'Japanese Symbol for Beginner',
            'japanese_open_for_business_button': 'Japanese Open for Business Button',
-           'japanese_no_vacancy_button': 'Japanese No Vacancy Button'}
+           'japanese_no_vacancy_button': 'Japanese No Vacancy Button',
+           # Animals & Nature: Unicode's spelling, and " Emoji" where another theme has a level of the name (Animals,
+           # Zoo, Sea Life, Halloween, Nature…)
+           'two_hump_camel': 'Two-Hump Camel', 'front_facing_baby_chick': 'Front-Facing Baby Chick', 't_rex': 'T-Rex',
+           'monkey': 'Monkey Emoji', 'fox': 'Fox Emoji', 'cat': 'Cat Emoji', 'black_cat': 'Black Cat Emoji',
+           'lion': 'Lion Emoji', 'tiger': 'Tiger Emoji', 'zebra': 'Zebra Emoji', 'giraffe': 'Giraffe Emoji',
+           'elephant': 'Elephant Emoji', 'bat': 'Bat Emoji', 'koala': 'Koala Emoji', 'panda': 'Panda Emoji',
+           'kangaroo': 'Kangaroo Emoji', 'penguin': 'Penguin Emoji', 'owl': 'Owl Emoji', 'flamingo': 'Flamingo Emoji',
+           'frog': 'Frog Emoji', 'crocodile': 'Crocodile Emoji', 'turtle': 'Turtle Emoji', 'whale': 'Whale Emoji',
+           'dolphin': 'Dolphin Emoji', 'fish': 'Fish Emoji', 'shark': 'Shark Emoji', 'octopus': 'Octopus Emoji',
+           'jellyfish': 'Jellyfish Emoji', 'crab': 'Crab Emoji', 'lobster': 'Lobster Emoji', 'squid': 'Squid Emoji',
+           'spider_web': 'Spider Web Emoji', 'sunflower': 'Sunflower Emoji', 'tulip': 'Tulip Emoji',
+           'cactus': 'Cactus Emoji', 'mushroom': 'Mushroom Emoji'}
 
 
 def title(slug):
@@ -1489,7 +2603,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 434 and len(set(ORDER)) == 434
+    assert len(SPEC) == 594 and len(set(ORDER)) == 594
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
