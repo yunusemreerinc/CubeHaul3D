@@ -1059,6 +1059,37 @@ Continents teması 8 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren d
 | 7 | **Asia** | `level-559-continent-asia.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
 | 8 | **World Map** | `level-560-continent-world-map.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %38 | Expert |
 
+### 3.28 Clocks: saatler (rafta)
+
+Clocks teması 12 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalığa (`Tools/level-art/draw_clocks.py`, kaynaklar
+`LevelSources/clocks/`).
+
+- **Tahta:** 48×36. İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş saati ve saat
+  kulesi dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 1728 küp, 5–12 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Duvar saati (saat üç), kum saati, çalar saat (yedi), kol saati (ona on var), kronometre, dijital saat
+  (07:30), cep saati, güneş saati, guguklu saat (öğlen), sarkaçlı ayaklı saat, saat kulesi ve saatçi dükkanı.
+- **Çizim:** Yalnızca basit şekillerle; yuvarlak kadranlar her seferinde aynı yardımcıyla, saati akrep ve yelkovanla
+  göstererek.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve clocks`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı çalar saat.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Wall Clock** | `level-561-clock-wall-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
+| 2 | **Hourglass** | `level-562-clock-hourglass.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
+| 3 | **Alarm Clock** | `level-563-clock-alarm-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %92 | Easy |
+| 4 | **Wristwatch** | `level-564-clock-wristwatch.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %88 | Medium |
+| 5 | **Stopwatch** | `level-565-clock-stopwatch.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %83 | Medium |
+| 6 | **Digital Clock** | `level-566-clock-digital-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
+| 7 | **Pocket Watch** | `level-567-clock-pocket-watch.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
+| 8 | **Sundial** | `level-568-clock-sundial.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %67 | Medium |
+| 9 | **Cuckoo Clock** | `level-569-clock-cuckoo-clock.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %58 | Hard |
+| 10 | **Grandfather Clock** | `level-570-clock-grandfather-clock.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %50 | Hard |
+| 11 | **Clock Tower** | `level-571-clock-clock-tower.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %42 | Expert |
+| 12 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

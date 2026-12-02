@@ -485,6 +485,18 @@
     { "levelId": "continent-europe", "themeId": "continents", "sha256": "2cddf2eaa3cd9c2fbbf8d0958659a4457379b1ce6a76af499507d32b611a8f6d" },
     { "levelId": "continent-north-america", "themeId": "continents", "sha256": "f6116fe5b7ac2ee1c5907957df3194211a6dc040fb23d9703dda58478dcba5f2" },
     { "levelId": "continent-asia", "themeId": "continents", "sha256": "dc9552080365b8fd7b307a27fa176e685cac34f66f7ed2141f48bd549d6b496b" },
-    { "levelId": "continent-world-map", "themeId": "continents", "sha256": "362496981ae000b17341ca1e1eae9e9e47f0741d6d56358d5a9bd391eb7eef82" }
+    { "levelId": "continent-world-map", "themeId": "continents", "sha256": "362496981ae000b17341ca1e1eae9e9e47f0741d6d56358d5a9bd391eb7eef82" },
+    { "levelId": "clock-wall-clock", "themeId": "clocks", "sha256": "8ce106eca171596575512214023b36150e67fa479d502b5c4844da81eed46a2a" },
+    { "levelId": "clock-hourglass", "themeId": "clocks", "sha256": "9abed088fa92161ec98da879ae9deefd96c0e4ecb657238df653ba1a9a0104d8" },
+    { "levelId": "clock-alarm-clock", "themeId": "clocks", "sha256": "fecd8f678b9fe0b53caaf5ef00b10c225410ba00206f38f0e2c514c2449e09ac" },
+    { "levelId": "clock-wristwatch", "themeId": "clocks", "sha256": "e739dcf975e9c59b9bfeba5385020a0a48714c53843746e0d9c9d4bba643f1f8" },
+    { "levelId": "clock-stopwatch", "themeId": "clocks", "sha256": "c4c1c2c88a95c56720218c1920df10a4f42bdf1abc155d3ab5731392c0b5a6ba" },
+    { "levelId": "clock-digital-clock", "themeId": "clocks", "sha256": "9f88d883924e576772ae16453a61536445c323be43430b000cc752971a8acab0" },
+    { "levelId": "clock-pocket-watch", "themeId": "clocks", "sha256": "155e39e1c8d3249a68f8104deaceb31fff27eaf89ca8591dad2b3bcf125131c9" },
+    { "levelId": "clock-sundial", "themeId": "clocks", "sha256": "18a1489832c4cdb6ca864e9bfc1d88dac857b5ea64a998e32c98b49f946a413c" },
+    { "levelId": "clock-cuckoo-clock", "themeId": "clocks", "sha256": "02ced2565a3e7c84899d636324e136c1961fe86061aabb359c26254d066bc267" },
+    { "levelId": "clock-grandfather-clock", "themeId": "clocks", "sha256": "d68bcb7518e028efaf8b84aff0b940c0da38182b41992e4ebea79093fd113429" },
+    { "levelId": "clock-clock-tower", "themeId": "clocks", "sha256": "8cd43b92ae38d4e03ae2b462b1a9c296574846d0fa85becc56ef54d2471f3106" },
+    { "levelId": "clock-clock-shop", "themeId": "clocks", "sha256": "a64405e9f4ce8fc99dbd9a7b2d2d764d1469e11c3e13dcaea0d0c26e9a0eec40" }
   ]
 }

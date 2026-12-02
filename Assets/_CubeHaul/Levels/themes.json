@@ -43,13 +43,6 @@
       "unlockAfter": 2,
       "levels": ["food-cookie", "food-donut", "food-fries", "food-cupcake", "food-sandwich", "food-hot-dog", "food-burger", "food-pizza", "food-taco", "ice-cream", "food-pancakes", "food-sushi"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
-    },
-    {
-      "themeId": "clocks",
-      "name": "Clocks",
-      "unlockAfter": 2,
-      "levels": [],
-      "visual": { "cover": "clock-alarm-clock", "cardColor": "#c0392b", "cardShade": "#7d2219", "boardColor": "#f7efe0", "tableTint": "#f3ebdc", "truckVariant": "standard" }
     }
   ]
 }
