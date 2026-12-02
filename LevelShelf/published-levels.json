@@ -465,6 +465,18 @@
     { "levelId": "dino-ankylosaurus", "themeId": "dinosaurs", "sha256": "24366321857359d1835744c660485f2db94f8964a76bec42c062a0c3e578473b" },
     { "levelId": "dino-hatchling", "themeId": "dinosaurs", "sha256": "b04086b28f7ca1ce3ec66930ff7e70036a15581c17c2d8b7fc8849d58188c5b7" },
     { "levelId": "dino-volcano", "themeId": "dinosaurs", "sha256": "d08cc2b43957dc485f2c6d1531ca024af678ab3ba9bc7af9af337800610cb3ea" },
-    { "levelId": "dino-prehistoric-valley", "themeId": "dinosaurs", "sha256": "1ad58bd4bfcc1ec61733d1345b800a82c9a41cadde895895bbea514d9e5dcea6" }
+    { "levelId": "dino-prehistoric-valley", "themeId": "dinosaurs", "sha256": "1ad58bd4bfcc1ec61733d1345b800a82c9a41cadde895895bbea514d9e5dcea6" },
+    { "levelId": "weather-sunny-day", "themeId": "weather", "sha256": "6a9fc569a5b7d97906cbaa33c8c43b928a99ea5a9297b4a3911e41cf5930d0bf" },
+    { "levelId": "weather-partly-cloudy", "themeId": "weather", "sha256": "b8dd9a2de53e01c4c6ed17484d1c929f1bfb648b7f1509cc2bf8d0ad2a5692f7" },
+    { "levelId": "weather-thermometer", "themeId": "weather", "sha256": "6c3dcecf253762dfa8ffe63438e8fd5aba0e8abd375baf62a96a891ce09d5ed0" },
+    { "levelId": "weather-windsock", "themeId": "weather", "sha256": "353b6a45d1f5a61c53ede58e17c5c9eb3a1e825ab851cb465a0855eee3680ec6" },
+    { "levelId": "weather-rain-boots", "themeId": "weather", "sha256": "ed851b3417f5347758fefc1ef8d98d0e2b02b2b2c21994d015fce325fd716803" },
+    { "levelId": "weather-hail", "themeId": "weather", "sha256": "00dd98b828a8d998adcd4e87a234581cf0551e0e4b8b7d7a6e18fc81e1681f51" },
+    { "levelId": "weather-icicles", "themeId": "weather", "sha256": "bdda10f8df57411fbf975da9aaa8050e9c002873dd822ba5513bd1c9bc7b4706" },
+    { "levelId": "weather-fog", "themeId": "weather", "sha256": "7533fecc8996d54e97dc18e3d0cb37536c53bc1bbf6441c77069f3c616b3fd34" },
+    { "levelId": "weather-hurricane", "themeId": "weather", "sha256": "f8f90ab2f0a5a2cb00df7512b54f40bfed53b6a40cb5c3d141e0c1b3be8c5971" },
+    { "levelId": "weather-blizzard", "themeId": "weather", "sha256": "bb80023e7112881ac301eb852929ccec12a4a73f21644f40d4b537c40b086ca8" },
+    { "levelId": "weather-heat-wave", "themeId": "weather", "sha256": "57d6084fe198caf735004303c4404de154cc69b6dc107c11450be8d018d4b261" },
+    { "levelId": "weather-weather-map", "themeId": "weather", "sha256": "05e2041be7889a6780247c8590a848ca75272fa644ad9e6478c3cf76bfcf3459" }
   ]
 }

@@ -155,6 +155,13 @@
       "unlockAfter": 2,
       "levels": ["dino-egg", "dino-skull", "dino-ammonite", "dino-stegosaurus", "dino-brachiosaurus", "dino-triceratops", "dino-pteranodon", "dino-t-rex", "dino-ankylosaurus", "dino-hatchling", "dino-volcano", "dino-prehistoric-valley"],
       "visual": { "cover": "dino-t-rex", "cardColor": "#6a9a3a", "cardShade": "#3f6122", "boardColor": "#f4eedd", "tableTint": "#efe9d8", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "weather",
+      "name": "Weather",
+      "unlockAfter": 2,
+      "levels": ["weather-sunny-day", "weather-partly-cloudy", "weather-thermometer", "weather-windsock", "weather-rain-boots", "weather-hail", "weather-icicles", "weather-fog", "weather-hurricane", "weather-blizzard", "weather-heat-wave", "weather-weather-map"],
+      "visual": { "cover": "weather-partly-cloudy", "cardColor": "#f2b134", "cardShade": "#b07a12", "boardColor": "#eef6fb", "tableTint": "#eaf1f6", "truckVariant": "standard" }
     }
   ]
 }
