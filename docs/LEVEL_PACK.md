@@ -25,8 +25,9 @@
 - **Land Vehicles:** 12 kara aracı, kaykaydan buharlı trene, kolaydan uzmana; rafta (§3.17).
 - **Instruments:** 12 müzik aleti, üçgen zilden piyanoya, kolaydan uzmana; rafta (§3.18).
 - **Sports:** 12 spor aleti ve 8 spor sahnesi (tenis kortu, futbol sahası, plaj voleybolu…), kolaydan uzmana; rafta (§3.19).
+- **New Year:** 12 yılbaşı bölümü, yılbaşı süsünden havai fişeklere, kolaydan uzmana; rafta (§3.20).
 
-Toplam 468 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 393'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 480 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 405'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -805,6 +806,36 @@ Sports teması 20 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 | 19 | **Swimming Pool (sahne)** | `level-467-sport-swimming-pool.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %25 | Expert |
 | 20 | **Ski Slope (sahne)** | `level-468-sport-ski-slope.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %21 | Expert |
 
+### 3.20 New Year: yılbaşı (rafta)
+
+New Year teması 12 bölüm: yılbaşından görüntüler, en sadeden en kalabalığa (`Tools/level-art/draw_new_year.py`,
+kaynaklar `LevelSources/new-year/`).
+
+- **Tahta:** 48×36. Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 1728 küp, 5–11 renk.
+  Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge birleşiyordu; açık maviye
+  boyandı, kar taneleri de ondan ayrışıyor.
+- **Bölümler:** Yılbaşı süsü, baston şeker, hediye, çan, Noel Baba şapkası, çorap, zencefilli kurabiye adam, kardan
+  adam, ren geyiği, kızak, yılbaşı ağacı ve havai fişekler.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve new-year`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı yılbaşı ağacı.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Bauble** | `level-469-newyear-bauble.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
+| 2 | **Candy Cane** | `level-470-newyear-candy-cane.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %96 | Easy |
+| 3 | **Gift** | `level-471-newyear-gift.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
+| 4 | **Bell** | `level-472-newyear-bell.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %88 | Medium |
+| 5 | **Santa Hat** | `level-473-newyear-santa-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 76 | %83 | Medium |
+| 6 | **Stocking** | `level-474-newyear-stocking.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %79 | Medium |
+| 7 | **Gingerbread** | `level-475-newyear-gingerbread.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
+| 8 | **Snowman** | `level-476-newyear-snowman.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %67 | Medium |
+| 9 | **Reindeer** | `level-477-newyear-reindeer.level.json` | 48×36 | 1728 | 8 | sides | 5 | 65 | %58 | Hard |
+| 10 | **Sleigh** | `level-478-newyear-sleigh.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
+| 11 | **New Year Tree** | `level-479-newyear-tree.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %42 | Expert |
+| 12 | **Fireworks** | `level-480-newyear-fireworks.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -817,7 +848,7 @@ Sports teması 20 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-468 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+480 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -840,7 +871,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments ve Sports** (393 bölüm, 1965 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports ve New Year** (405 bölüm, 2025 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
