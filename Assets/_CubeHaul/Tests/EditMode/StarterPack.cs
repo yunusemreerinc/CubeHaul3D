@@ -36,6 +36,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Weather theme: twelve kinds of weather, the sunny day to the weather map (Tools/level-art/draw_weather.py).</item>
     /// <item>The Continents theme: the seven continents, Australia to Asia, and the world map (Tools/level-art/draw_continents.py).</item>
     /// <item>The Clocks theme: twelve clocks and ways of telling the time, the wall clock to the clock shop (Tools/level-art/draw_clocks.py).</item>
+    /// <item>The Professions theme: twelve jobs, the chef to the librarian (Tools/level-art/draw_professions.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -188,13 +189,18 @@ namespace CubeHaul.Tests.EditMode
             new[] { "wall-clock", "hourglass", "alarm-clock", "wristwatch", "stopwatch", "digital-clock", "pocket-watch", "sundial", "cuckoo-clock", "grandfather-clock", "clock-tower", "clock-shop" }
                 .Select(s => "clock-" + s).ToArray();
 
+        /// <summary>The Professions theme's levels, the plainest first.</summary>
+        public static readonly string[] ProfessionIds =
+            new[] { "chef", "doctor", "builder", "police-officer", "firefighter", "farmer", "painter", "mail-carrier", "pilot", "teacher", "scientist", "librarian" }
+                .Select(s => "job-" + s).ToArray();
+
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
         public static readonly string[] SportSceneIds =
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -254,6 +260,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadContinents() => LevelPack.Read(File.ReadAllText(Path.Combine(ContinentsFolder, "pack.json")));
         public static string ClocksFolder => ProjectPaths.Of("LevelSources/clocks");
         public static LevelPack ReadClocks() => LevelPack.Read(File.ReadAllText(Path.Combine(ClocksFolder, "pack.json")));
+        public static string ProfessionsFolder => ProjectPaths.Of("LevelSources/professions");
+        public static LevelPack ReadProfessions() => LevelPack.Read(File.ReadAllText(Path.Combine(ProfessionsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -321,7 +329,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadWeather().Find(levelId);
             if (e != null) return (e, WeatherFolder);
             e = ReadContinents().Find(levelId);
-            return e != null ? (e, ContinentsFolder) : (ReadClocks().Find(levelId), ClocksFolder);
+            if (e != null) return (e, ContinentsFolder);
+            e = ReadClocks().Find(levelId);
+            return e != null ? (e, ClocksFolder) : (ReadProfessions().Find(levelId), ProfessionsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));
