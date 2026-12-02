@@ -478,6 +478,14 @@
     { "level": "weather-hurricane", "tiers": ["weather-hurricane-very-easy", "weather-hurricane-easy", "weather-hurricane-medium", "weather-hurricane-hard", "weather-hurricane-extreme"] },
     { "level": "weather-blizzard", "tiers": ["weather-blizzard-very-easy", "weather-blizzard-easy", "weather-blizzard-medium", "weather-blizzard-hard", "weather-blizzard-extreme"] },
     { "level": "weather-heat-wave", "tiers": ["weather-heat-wave-very-easy", "weather-heat-wave-easy", "weather-heat-wave-medium", "weather-heat-wave-hard", "weather-heat-wave-extreme"] },
-    { "level": "weather-weather-map", "tiers": ["weather-weather-map-very-easy", "weather-weather-map-easy", "weather-weather-map-medium", "weather-weather-map-hard", "weather-weather-map-extreme"] }
+    { "level": "weather-weather-map", "tiers": ["weather-weather-map-very-easy", "weather-weather-map-easy", "weather-weather-map-medium", "weather-weather-map-hard", "weather-weather-map-extreme"] },
+    { "level": "continent-australia", "tiers": ["continent-australia-very-easy", "continent-australia-easy", "continent-australia-medium", "continent-australia-hard", "continent-australia-extreme"] },
+    { "level": "continent-antarctica", "tiers": ["continent-antarctica-very-easy", "continent-antarctica-easy", "continent-antarctica-medium", "continent-antarctica-hard", "continent-antarctica-extreme"] },
+    { "level": "continent-africa", "tiers": ["continent-africa-very-easy", "continent-africa-easy", "continent-africa-medium", "continent-africa-hard", "continent-africa-extreme"] },
+    { "level": "continent-south-america", "tiers": ["continent-south-america-very-easy", "continent-south-america-easy", "continent-south-america-medium", "continent-south-america-hard", "continent-south-america-extreme"] },
+    { "level": "continent-europe", "tiers": ["continent-europe-very-easy", "continent-europe-easy", "continent-europe-medium", "continent-europe-hard", "continent-europe-extreme"] },
+    { "level": "continent-north-america", "tiers": ["continent-north-america-very-easy", "continent-north-america-easy", "continent-north-america-medium", "continent-north-america-hard", "continent-north-america-extreme"] },
+    { "level": "continent-asia", "tiers": ["continent-asia-very-easy", "continent-asia-easy", "continent-asia-medium", "continent-asia-hard", "continent-asia-extreme"] },
+    { "level": "continent-world-map", "tiers": ["continent-world-map-very-easy", "continent-world-map-easy", "continent-world-map-medium", "continent-world-map-hard", "continent-world-map-extreme"] }
   ]
 }

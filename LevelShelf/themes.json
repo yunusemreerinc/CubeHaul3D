@@ -162,6 +162,13 @@
       "unlockAfter": 2,
       "levels": ["weather-sunny-day", "weather-partly-cloudy", "weather-thermometer", "weather-windsock", "weather-rain-boots", "weather-hail", "weather-icicles", "weather-fog", "weather-hurricane", "weather-blizzard", "weather-heat-wave", "weather-weather-map"],
       "visual": { "cover": "weather-partly-cloudy", "cardColor": "#f2b134", "cardShade": "#b07a12", "boardColor": "#eef6fb", "tableTint": "#eaf1f6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "continents",
+      "name": "Continents",
+      "unlockAfter": 2,
+      "levels": ["continent-australia", "continent-antarctica", "continent-africa", "continent-south-america", "continent-europe", "continent-north-america", "continent-asia", "continent-world-map"],
+      "visual": { "cover": "continent-world-map", "cardColor": "#2f7fd1", "cardShade": "#1b4f8a", "boardColor": "#e9f1fa", "tableTint": "#e6edf5", "truckVariant": "standard" }
     }
   ]
 }

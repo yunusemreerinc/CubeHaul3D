@@ -1030,6 +1030,34 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 | 11 | **Heat Wave** | `level-551-weather-heat-wave.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
 | 12 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×36 | 1728 | 10 | all | 5 | 76 | %38 | Expert |
 
+### 3.27 Continents: kıtalar (rafta)
+
+Continents teması 8 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren dünya haritası, en sadeden en kalabalığa
+(`Tools/level-art/draw_continents.py`, kaynaklar `LevelSources/continents/`).
+
+- **Tahta:** 48×36. Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`); 1728 küp,
+  5–9 renk.
+- **Çizim:** Kıyılar burada kaba boylam/enlem noktalarından çiziliyor ve tahtaya izdüşürülüyor (Antarktika Güney
+  Kutbu'nun üstünden). Kıtaların içinde çöller, ormanlar, dağlar, buzlar ve büyük nehirler aşağı yukarı yerlerinde:
+  Sahra, Amazon, And Dağları, Alpler, Himalayalar, Nil, Mississippi gibi. Dünya haritasında her kıtanın kendi rengi
+  var.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Avustralya, Antarktika, Afrika, Güney Amerika, Avrupa, Kuzey Amerika, Asya ve dünya haritası.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve continents`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı dünya haritası.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Australia** | `level-553-continent-australia.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Antarctica** | `level-554-continent-antarctica.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %92 | Easy |
+| 3 | **Africa** | `level-555-continent-africa.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %83 | Medium |
+| 4 | **South America** | `level-556-continent-south-america.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 5 | **Europe** | `level-557-continent-europe.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
+| 6 | **North America** | `level-558-continent-north-america.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %58 | Hard |
+| 7 | **Asia** | `level-559-continent-asia.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
+| 8 | **World Map** | `level-560-continent-world-map.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

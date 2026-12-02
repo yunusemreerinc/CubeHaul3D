@@ -1,0 +1,16 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Continents (Australia to the world map)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "continent-australia", "name": "Australia", "themeId": "continents", "image": "continent-australia.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "continent-antarctica", "name": "Antarctica", "themeId": "continents", "image": "continent-antarctica.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "continent-africa", "name": "Africa", "themeId": "continents", "image": "continent-africa.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "continent-south-america", "name": "South America", "themeId": "continents", "image": "continent-south-america.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "continent-europe", "name": "Europe", "themeId": "continents", "image": "continent-europe.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.5, "targetWinRate": 0.67},
+    {"levelId": "continent-north-america", "name": "North America", "themeId": "continents", "image": "continent-north-america.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "continent-asia", "name": "Asia", "themeId": "continents", "image": "continent-asia.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "continent-world-map", "name": "World Map", "themeId": "continents", "image": "continent-world-map.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}
