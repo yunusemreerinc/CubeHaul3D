@@ -521,6 +521,17 @@
     { "levelId": "energy-wave-energy", "themeId": "energy", "sha256": "8fec114c081611d28e749fb8d16a940d3fe14b9b726f3921a10fac3da35c7b16" },
     { "levelId": "energy-coal-plant", "themeId": "energy", "sha256": "a26ad945aade377e547d2f334f9416b0230c2991f92ea2f426771cfbd8a5b234" },
     { "levelId": "energy-biogas", "themeId": "energy", "sha256": "f8b3d1c74df8b9dadfd6a45af599cfc078bc657797c2acb2d24a8f1d80760ad2" },
-    { "levelId": "energy-power-grid", "themeId": "energy", "sha256": "28ba967b711b4602e32161d171da1a850362e0143c9f89a90e3cdd8849ab658c" }
+    { "levelId": "energy-power-grid", "themeId": "energy", "sha256": "28ba967b711b4602e32161d171da1a850362e0143c9f89a90e3cdd8849ab658c" },
+    { "levelId": "building-igloo", "themeId": "buildings", "sha256": "bbba6fa399aa97d54fbe0184bf2d2146945968f75ad62583210783cd2be19ae8" },
+    { "levelId": "building-tent", "themeId": "buildings", "sha256": "18cefdc0d47509f2b470f3ff602bb46b66af52cfa63cdb928e84e8757355ca83" },
+    { "levelId": "building-log-cabin", "themeId": "buildings", "sha256": "3f535f17c89588c860061098e348765926b5977a3b76da4d6b0fa0e1daf9b90d" },
+    { "levelId": "building-lighthouse", "themeId": "buildings", "sha256": "b76c43ea1f4d8fdb5d35a770920ec81d970421e8e41a8160e53c6092da68f7f1" },
+    { "levelId": "building-windmill", "themeId": "buildings", "sha256": "f461c9e81668e7ff63493f3e7390fcac008d8042e6dfb3f0e6f71900b1450006" },
+    { "levelId": "building-skyscraper", "themeId": "buildings", "sha256": "74bc873adc1ad21bccdccadb3cd94d5ef45b72c2afc078a166392e310ea8dde9" },
+    { "levelId": "building-treehouse", "themeId": "buildings", "sha256": "05b19729081843702d07d864c670d85d2ec4901babc89eb8d8eb0dd681910f80" },
+    { "levelId": "building-castle", "themeId": "buildings", "sha256": "4844c270fd21773a012875480f6c48940daf40bcf7d4f9decea923e5e0b66400" },
+    { "levelId": "building-pagoda", "themeId": "buildings", "sha256": "3ab2e80a4ccb71356a21d6fb03a435902a8b21d1d295d35f88cf2cf722fcde28" },
+    { "levelId": "building-suspension-bridge", "themeId": "buildings", "sha256": "1a5555a2be1d68e1f9c2873b1d9e0de61077cc0b77419242c856acd0794fefd8" },
+    { "levelId": "building-stadium", "themeId": "buildings", "sha256": "1deb380e43eb7c2dcee1087ff11ac8b86e97f14e981994278b6908f95101b433" }
   ]
 }

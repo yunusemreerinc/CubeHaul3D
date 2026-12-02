@@ -1,0 +1,19 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Buildings (the igloo to the stadium)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "building-igloo", "name": "Igloo", "themeId": "buildings", "image": "building-igloo.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "building-tent", "name": "Tent", "themeId": "buildings", "image": "building-tent.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.96},
+    {"levelId": "building-log-cabin", "name": "Log Cabin", "themeId": "buildings", "image": "building-log-cabin.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.92},
+    {"levelId": "building-lighthouse", "name": "Lighthouse", "themeId": "buildings", "image": "building-lighthouse.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "building-windmill", "name": "Windmill", "themeId": "buildings", "image": "building-windmill.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "building-skyscraper", "name": "Skyscraper", "themeId": "buildings", "image": "building-skyscraper.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "building-treehouse", "name": "Treehouse", "themeId": "buildings", "image": "building-treehouse.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 3.0, "targetWinRate": 0.67},
+    {"levelId": "building-castle", "name": "Castle", "themeId": "buildings", "image": "building-castle.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 2.5, "targetWinRate": 0.58},
+    {"levelId": "building-pagoda", "name": "Pagoda", "themeId": "buildings", "image": "building-pagoda.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 2.0, "targetWinRate": 0.5},
+    {"levelId": "building-suspension-bridge", "name": "Suspension Bridge", "themeId": "buildings", "image": "building-suspension-bridge.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "building-stadium", "name": "Stadium", "themeId": "buildings", "image": "building-stadium.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.38}
+  ]
+}

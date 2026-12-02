@@ -1155,6 +1155,36 @@ Energy teması 12 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da t
 | 11 | **Biogas** | `level-595-energy-biogas.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %42 | Expert |
 | 12 | **Power Grid** | `level-596-energy-power-grid.level.json` | 48×36 | 1728 | 8 | sides | 5 | 68 | %38 | Expert |
 
+### 3.31 Buildings: binalar (rafta)
+
+Buildings teması 11 bölüm: bina türleri, en sadeden en kalabalığa (`Tools/level-art/draw_buildings.py`, kaynaklar
+`LevelSources/buildings/`). Halloween'in perili evi, Clocks'un saat kulesi, Geometry'nin piramidi ve Amusement Park'ın
+sirk çadırı tekrar edilmedi.
+
+- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`), deniz fenerinde ve
+  asma köprüde deniz (`#2f6fd1`); 1728 küp, 5–9 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** İglo, kamp çadırı, kütük ev, deniz feneri, yel değirmeni, gökdelen, ağaç ev, kale, pagoda, asma köprü ve
+  stadyum. İlk planda olan cami çıkarıldı.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve buildings`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı kale.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Igloo** | `level-597-building-igloo.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
+| 2 | **Tent** | `level-598-building-tent.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %96 | Easy |
+| 3 | **Log Cabin** | `level-599-building-log-cabin.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %92 | Easy |
+| 4 | **Lighthouse** | `level-600-building-lighthouse.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %88 | Medium |
+| 5 | **Windmill** | `level-601-building-windmill.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %83 | Medium |
+| 6 | **Skyscraper** | `level-602-building-skyscraper.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
+| 7 | **Treehouse** | `level-603-building-treehouse.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %67 | Medium |
+| 8 | **Castle** | `level-604-building-castle.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %58 | Hard |
+| 9 | **Pagoda** | `level-605-building-pagoda.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %50 | Hard |
+| 10 | **Suspension Bridge** | `level-606-building-suspension-bridge.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %42 | Expert |
+| 11 | **Stadium** | `level-607-building-stadium.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

@@ -190,6 +190,13 @@
       "unlockAfter": 2,
       "levels": ["energy-battery", "energy-solar-panel", "energy-wind-turbine", "energy-oil-pump", "energy-charging-station", "energy-hydro-dam", "energy-nuclear-plant", "energy-geothermal", "energy-wave-energy", "energy-coal-plant", "energy-biogas", "energy-power-grid"],
       "visual": { "cover": "energy-wind-turbine", "cardColor": "#2fa36b", "cardShade": "#1b6a43", "boardColor": "#eef7f1", "tableTint": "#eaf3ed", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "buildings",
+      "name": "Buildings",
+      "unlockAfter": 2,
+      "levels": ["building-igloo", "building-tent", "building-log-cabin", "building-lighthouse", "building-windmill", "building-skyscraper", "building-treehouse", "building-castle", "building-pagoda", "building-suspension-bridge", "building-stadium"],
+      "visual": { "cover": "building-castle", "cardColor": "#8a6d5a", "cardShade": "#5a4536", "boardColor": "#f3eee8", "tableTint": "#efeae4", "truckVariant": "standard" }
     }
   ]
 }
