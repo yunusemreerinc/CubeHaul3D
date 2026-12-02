@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Otuz dört tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Otuz beş tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy ve Buildings rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings ve Retro rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -65,6 +65,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Professions | Chef, Doctor, Builder, Police Officer, Firefighter, Farmer, Painter, Mail Carrier, Pilot, Teacher, Scientist, Librarian (meslekler, rafta; [LEVEL_PACK.md §3.29](LEVEL_PACK.md)) | 2 Clocks bölümü |
 | Energy | Battery, Solar Panel, Wind Turbine, Oil Pump, Charging Station, Hydro Dam, Nuclear Plant, Geothermal Plant, Wave Energy, Coal Plant, Biogas, Power Grid (enerji türleri, rafta; [LEVEL_PACK.md §3.30](LEVEL_PACK.md)) | 2 Professions bölümü |
 | Buildings | Igloo, Tent, Log Cabin, Lighthouse, Windmill, Skyscraper, Treehouse, Castle, Pagoda, Suspension Bridge, Stadium (binalar, rafta; [LEVEL_PACK.md §3.31](LEVEL_PACK.md)) | 2 Energy bölümü |
+| Retro | Floppy Disk, Cassette Tape, Lava Lamp, Rotary Phone, Film Camera, Retro TV, Joystick, Typewriter, Record Player, Boombox, Arcade Machine, Jukebox (retro eşyalar, rafta; [LEVEL_PACK.md §3.32](LEVEL_PACK.md)) | 2 Buildings bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
