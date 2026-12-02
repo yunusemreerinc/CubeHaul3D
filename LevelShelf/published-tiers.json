@@ -2166,7 +2166,7 @@
     { "levelId": "sky-constellation-hard", "themeId": "sky", "sha256": "323e576afb8ee4a4243f218b7fb094f1c6e4af8b9a823af89cd0d5da9908338d" },
     { "levelId": "sky-constellation-medium", "themeId": "sky", "sha256": "7e973f642828dea123aef5dc111b154b1cbd6e53a3de0eafb20f51e6863fbed8" },
     { "levelId": "sky-constellation-very-easy", "themeId": "sky", "sha256": "474280a95454db4a5ea1e9443212abf31bed12fa5fd8c38020de3f6c9ed1125b" },
-    { "levelId": "sky-crescent-moon-easy", "themeId": "sky", "sha256": "6a5a4c82e0fc53e14f9e8661413f2d8e9dccff90df5b91c359ccd07fc92e6742" },
+    { "levelId": "sky-crescent-moon-easy", "themeId": "sky", "sha256": "5fe660eb00a0ae4484d64aa82d869a0739a1c8e65aec55ad80d93a64f5be0e94" },
     { "levelId": "sky-crescent-moon-extreme", "themeId": "sky", "sha256": "f4315c665bb7e8976bf6280f17deb32d1e030da090da8c18ffcb4e9f016fa391" },
     { "levelId": "sky-crescent-moon-hard", "themeId": "sky", "sha256": "e1308bc514f564a3a82624bdce5485e0238683c6c0c4081ded5a7cd467708b8c" },
     { "levelId": "sky-crescent-moon-medium", "themeId": "sky", "sha256": "55541db434fd7cd79c1847b0228263522437639b1ae3c28d1a5413d64d46556c" },
