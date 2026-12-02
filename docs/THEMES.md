@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Yirmi üç tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Yirmi dört tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports ve New Year rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year ve Halloween rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -51,6 +51,7 @@ tutuluyor ([PROGRESS.md](PROGRESS.md)).
 | Instruments | Triangle, Maracas, Tambourine, Drum, Trumpet, Xylophone, Guitar, Violin, Saxophone, Harp, Accordion, Piano (müzik aletleri, rafta; [LEVEL_PACK.md §3.18](LEVEL_PACK.md)) | 2 Land Vehicles bölümü |
 | Sports | Dumbbell, Soccer Ball, Basketball, Shuttlecock, Baseball, Tennis, Ping-Pong, Table Tennis, Golf, Tennis Court, Bowling, Soccer Goal, Boxing Glove, Basketball Hoop, Hockey, Roller Skate, Soccer Field, Beach Volleyball, Swimming Pool, Ski Slope (spor aletleri ve sporlar, rafta; [LEVEL_PACK.md §3.19](LEVEL_PACK.md)) | 2 Instruments bölümü |
 | New Year | Bauble, Candy Cane, Gift, Bell, Santa Hat, Stocking, Gingerbread, Snowman, Reindeer, Sleigh, New Year Tree, Fireworks (yılbaşı, rafta; [LEVEL_PACK.md §3.20](LEVEL_PACK.md)) | 2 Sports bölümü |
+| Halloween | Candy, Ghost, Bat, Witch Hat, Jack-o'-Lantern, Spider Web, Candle, Cauldron, Black Cat, Broomstick, Owl, Haunted House (cadılar bayramı, rafta; [LEVEL_PACK.md §3.21](LEVEL_PACK.md)) | 2 New Year bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).

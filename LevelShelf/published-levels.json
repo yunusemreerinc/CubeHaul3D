@@ -405,6 +405,18 @@
     { "levelId": "newyear-reindeer", "themeId": "new-year", "sha256": "262c74264ef2a592ef1bae25c8dfd44c3af18259002602ec1f6f79b6bc5ac3e2" },
     { "levelId": "newyear-sleigh", "themeId": "new-year", "sha256": "eb348a7eb8424e15ca7b481b94f4283af1303547ea6878e4fce2ab3fdd1a51cc" },
     { "levelId": "newyear-tree", "themeId": "new-year", "sha256": "4f8a78f8b32be666bf685d61e8a7e7173abc15d0c371b84eb3f21ce58a4ea8ac" },
-    { "levelId": "newyear-fireworks", "themeId": "new-year", "sha256": "7dc06efa6ca672eaef43e5d0c6cdf08f5ed71ec7b20ea90bbae1a09168ec7958" }
+    { "levelId": "newyear-fireworks", "themeId": "new-year", "sha256": "7dc06efa6ca672eaef43e5d0c6cdf08f5ed71ec7b20ea90bbae1a09168ec7958" },
+    { "levelId": "halloween-candy", "themeId": "halloween", "sha256": "68ac72445bf69e1a89edc7780f2aa2167158a0004338249c5a3d10f183f18b36" },
+    { "levelId": "halloween-ghost", "themeId": "halloween", "sha256": "01720602178cbad3567cd12d8c03cc102ca47b50d541f3454b9840b83847befe" },
+    { "levelId": "halloween-bat", "themeId": "halloween", "sha256": "ad43d69794e483af04f0ffaf83aaacf617e0d071394f227de32f744c48beba22" },
+    { "levelId": "halloween-witch-hat", "themeId": "halloween", "sha256": "d9bfa70155a3f1196ca73cefed8ea5cec6fb774a822a6f12f5b0cb66e90c410d" },
+    { "levelId": "halloween-jack-o-lantern", "themeId": "halloween", "sha256": "86ae2385437e8e80c55b6f3ae03ad1d1754cee6414eeddf166c47ae1e805f6f0" },
+    { "levelId": "halloween-spider-web", "themeId": "halloween", "sha256": "726cb968fa558d74c932e02729e60df59cbf170e04cee19f2f22f8e6cbe41593" },
+    { "levelId": "halloween-candle", "themeId": "halloween", "sha256": "97fb060979f9594719733b13146b12a67de9d985d536c3e4911695ef65d8ec5a" },
+    { "levelId": "halloween-cauldron", "themeId": "halloween", "sha256": "8821f9c87ea181cebf702afa8fdad69c76a90c96e8e8597b1d3182b83c9c92e7" },
+    { "levelId": "halloween-black-cat", "themeId": "halloween", "sha256": "552b07a1519ed1bfa4d77ce538478a8e3f46481bb1c442e24c0630a43f4225f2" },
+    { "levelId": "halloween-broomstick", "themeId": "halloween", "sha256": "1f1f717006b1ad37c2dd3cd70a700f23e4b03a5b9605fa5161032aa3cc8ab362" },
+    { "levelId": "halloween-owl", "themeId": "halloween", "sha256": "9955aa7e38faf22604d07d06407c4adaaf1ebed59d645763cd57531b01c08cfe" },
+    { "levelId": "halloween-haunted-house", "themeId": "halloween", "sha256": "bbca804f821575e09c10d0d599fe7a161d8e9839a44ab9424f11bcfe91b5f327" }
   ]
 }

@@ -406,6 +406,18 @@
     { "level": "newyear-reindeer", "tiers": ["newyear-reindeer-very-easy", "newyear-reindeer-easy", "newyear-reindeer-medium", "newyear-reindeer-hard", "newyear-reindeer-extreme"] },
     { "level": "newyear-sleigh", "tiers": ["newyear-sleigh-very-easy", "newyear-sleigh-easy", "newyear-sleigh-medium", "newyear-sleigh-hard", "newyear-sleigh-extreme"] },
     { "level": "newyear-tree", "tiers": ["newyear-tree-very-easy", "newyear-tree-easy", "newyear-tree-medium", "newyear-tree-hard", "newyear-tree-extreme"] },
-    { "level": "newyear-fireworks", "tiers": ["newyear-fireworks-very-easy", "newyear-fireworks-easy", "newyear-fireworks-medium", "newyear-fireworks-hard", "newyear-fireworks-extreme"] }
+    { "level": "newyear-fireworks", "tiers": ["newyear-fireworks-very-easy", "newyear-fireworks-easy", "newyear-fireworks-medium", "newyear-fireworks-hard", "newyear-fireworks-extreme"] },
+    { "level": "halloween-candy", "tiers": ["halloween-candy-very-easy", "halloween-candy-easy", "halloween-candy-medium", "halloween-candy-hard", "halloween-candy-extreme"] },
+    { "level": "halloween-ghost", "tiers": ["halloween-ghost-very-easy", "halloween-ghost-easy", "halloween-ghost-medium", "halloween-ghost-hard", "halloween-ghost-extreme"] },
+    { "level": "halloween-bat", "tiers": ["halloween-bat-very-easy", "halloween-bat-easy", "halloween-bat-medium", "halloween-bat-hard", "halloween-bat-extreme"] },
+    { "level": "halloween-witch-hat", "tiers": ["halloween-witch-hat-very-easy", "halloween-witch-hat-easy", "halloween-witch-hat-medium", "halloween-witch-hat-hard", "halloween-witch-hat-extreme"] },
+    { "level": "halloween-jack-o-lantern", "tiers": ["halloween-jack-o-lantern-very-easy", "halloween-jack-o-lantern-easy", "halloween-jack-o-lantern-medium", "halloween-jack-o-lantern-hard", "halloween-jack-o-lantern-extreme"] },
+    { "level": "halloween-spider-web", "tiers": ["halloween-spider-web-very-easy", "halloween-spider-web-easy", "halloween-spider-web-medium", "halloween-spider-web-hard", "halloween-spider-web-extreme"] },
+    { "level": "halloween-candle", "tiers": ["halloween-candle-very-easy", "halloween-candle-easy", "halloween-candle-medium", "halloween-candle-hard", "halloween-candle-extreme"] },
+    { "level": "halloween-cauldron", "tiers": ["halloween-cauldron-very-easy", "halloween-cauldron-easy", "halloween-cauldron-medium", "halloween-cauldron-hard", "halloween-cauldron-extreme"] },
+    { "level": "halloween-black-cat", "tiers": ["halloween-black-cat-very-easy", "halloween-black-cat-easy", "halloween-black-cat-medium", "halloween-black-cat-hard", "halloween-black-cat-extreme"] },
+    { "level": "halloween-broomstick", "tiers": ["halloween-broomstick-very-easy", "halloween-broomstick-easy", "halloween-broomstick-medium", "halloween-broomstick-hard", "halloween-broomstick-extreme"] },
+    { "level": "halloween-owl", "tiers": ["halloween-owl-very-easy", "halloween-owl-easy", "halloween-owl-medium", "halloween-owl-hard", "halloween-owl-extreme"] },
+    { "level": "halloween-haunted-house", "tiers": ["halloween-haunted-house-very-easy", "halloween-haunted-house-easy", "halloween-haunted-house-medium", "halloween-haunted-house-hard", "halloween-haunted-house-extreme"] }
   ]
 }

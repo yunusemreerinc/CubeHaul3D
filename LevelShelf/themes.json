@@ -120,6 +120,13 @@
       "unlockAfter": 2,
       "levels": ["newyear-bauble", "newyear-candy-cane", "newyear-gift", "newyear-bell", "newyear-santa-hat", "newyear-stocking", "newyear-gingerbread", "newyear-snowman", "newyear-reindeer", "newyear-sleigh", "newyear-tree", "newyear-fireworks"],
       "visual": { "cover": "newyear-tree", "cardColor": "#c62f3b", "cardShade": "#7f1d26", "boardColor": "#e9edf8", "tableTint": "#e8ebf4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "halloween",
+      "name": "Halloween",
+      "unlockAfter": 2,
+      "levels": ["halloween-candy", "halloween-ghost", "halloween-bat", "halloween-witch-hat", "halloween-jack-o-lantern", "halloween-spider-web", "halloween-candle", "halloween-cauldron", "halloween-black-cat", "halloween-broomstick", "halloween-owl", "halloween-haunted-house"],
+      "visual": { "cover": "halloween-jack-o-lantern", "cardColor": "#ff8c1a", "cardShade": "#a8530c", "boardColor": "#efe9f6", "tableTint": "#ece7f2", "truckVariant": "standard" }
     }
   ]
 }
