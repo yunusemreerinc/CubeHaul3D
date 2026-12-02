@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Halloween (the candy to the haunted house)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "halloween-candy", "name": "Candy", "themeId": "halloween", "image": "halloween-candy.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "halloween-ghost", "name": "Ghost", "themeId": "halloween", "image": "halloween-ghost.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "halloween-bat", "name": "Bat", "themeId": "halloween", "image": "halloween-bat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "halloween-witch-hat", "name": "Witch Hat", "themeId": "halloween", "image": "halloween-witch-hat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.88},
+    {"levelId": "halloween-jack-o-lantern", "name": "Jack-o'-Lantern", "themeId": "halloween", "image": "halloween-jack-o-lantern.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "halloween-spider-web", "name": "Spider Web", "themeId": "halloween", "image": "halloween-spider-web.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "halloween-candle", "name": "Candle", "themeId": "halloween", "image": "halloween-candle.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "halloween-cauldron", "name": "Cauldron", "themeId": "halloween", "image": "halloween-cauldron.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.67},
+    {"levelId": "halloween-black-cat", "name": "Black Cat", "themeId": "halloween", "image": "halloween-black-cat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 0.6, "targetWinRate": 0.58},
+    {"levelId": "halloween-broomstick", "name": "Broomstick", "themeId": "halloween", "image": "halloween-broomstick.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "halloween-owl", "name": "Owl", "themeId": "halloween", "image": "halloween-owl.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.42},
+    {"levelId": "halloween-haunted-house", "name": "Haunted House", "themeId": "halloween", "image": "halloween-haunted-house.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.38}
+  ]
+}

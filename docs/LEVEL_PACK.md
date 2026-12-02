@@ -26,8 +26,9 @@
 - **Instruments:** 12 müzik aleti, üçgen zilden piyanoya, kolaydan uzmana; rafta (§3.18).
 - **Sports:** 12 spor aleti ve 8 spor sahnesi (tenis kortu, futbol sahası, plaj voleybolu…), kolaydan uzmana; rafta (§3.19).
 - **New Year:** 12 yılbaşı bölümü, yılbaşı süsünden havai fişeklere, kolaydan uzmana; rafta (§3.20).
+- **Halloween:** 12 cadılar bayramı bölümü, şekerden perili eve, kolaydan uzmana; rafta (§3.21).
 
-Toplam 480 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 405'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 492 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 417'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -836,6 +837,37 @@ kaynaklar `LevelSources/new-year/`).
 | 11 | **New Year Tree** | `level-479-newyear-tree.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %42 | Expert |
 | 12 | **Fireworks** | `level-480-newyear-fireworks.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %38 | Expert |
 
+### 3.21 Halloween: cadılar bayramı (rafta)
+
+Halloween teması 12 bölüm: cadılar bayramından görüntüler, en sadeden en kalabalığa
+(`Tools/level-art/draw_halloween.py`, kaynaklar `LevelSources/halloween/`).
+
+- **Tahta:** 48×36. Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç yıldız;
+  1728 küp, 5–10 renk.
+- **Renkler:** Birbirine çok yakın renk yok (her resimde en yakın iki renk arası RGB'de 48 ve üstü). New Year'da kar ile
+  beyaz gibi birleşen çiftler bu yüzden çıkmıyor.
+- **Bölümler:** Şeker, hayalet, yarasa, cadı şapkası, balkabağı feneri, örümcek ağı, mum, kazan, kara kedi, süpürge,
+  baykuş ve perili ev.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve halloween`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı balkabağı feneri.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Candy** | `level-481-halloween-candy.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Ghost** | `level-482-halloween-ghost.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
+| 3 | **Bat** | `level-483-halloween-bat.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %92 | Easy |
+| 4 | **Witch Hat** | `level-484-halloween-witch-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %88 | Medium |
+| 5 | **Jack-o'-Lantern** | `level-485-halloween-jack-o-lantern.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %83 | Medium |
+| 6 | **Spider Web** | `level-486-halloween-spider-web.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %79 | Medium |
+| 7 | **Candle** | `level-487-halloween-candle.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %75 | Medium |
+| 8 | **Cauldron** | `level-488-halloween-cauldron.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %67 | Medium |
+| 9 | **Black Cat** | `level-489-halloween-black-cat.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %58 | Hard |
+| 10 | **Broomstick** | `level-490-halloween-broomstick.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %50 | Hard |
+| 11 | **Owl** | `level-491-halloween-owl.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %42 | Expert |
+| 12 | **Haunted House** | `level-492-halloween-haunted-house.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -848,7 +880,7 @@ kaynaklar `LevelSources/new-year/`).
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-480 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+492 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -871,7 +903,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports ve New Year** (405 bölüm, 2025 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year ve Halloween** (417 bölüm, 2085 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
