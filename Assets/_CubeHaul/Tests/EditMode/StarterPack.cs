@@ -26,7 +26,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
     /// <item>The Instruments theme: twelve musical instruments, the triangle to the piano (Tools/level-art/draw_instruments.py).</item>
-    /// <item>The Sports theme: twelve pieces of sports equipment, the dumbbell to the roller skate (Tools/level-art/draw_sports.py).</item>
+    /// <item>The Sports theme: twelve pieces of sports equipment and eight sports in their places, the dumbbell to the ski slope (Tools/level-art/draw_sports.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -129,7 +129,14 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Sports theme's levels, the plainest first.</summary>
         public static readonly string[] SportIds =
-            new[] { "dumbbell", "soccer-ball", "basketball", "shuttlecock", "baseball", "tennis", "ping-pong", "golf", "bowling", "boxing-glove", "hockey", "roller-skate" }
+            new[] { "dumbbell", "soccer-ball", "basketball", "shuttlecock", "baseball", "tennis", "ping-pong", "table-tennis", "golf", "tennis-court",
+                    "bowling", "soccer-goal", "boxing-glove", "basketball-hoop", "hockey", "roller-skate", "soccer-field", "beach-volleyball",
+                    "swimming-pool", "ski-slope" }
+                .Select(s => "sport-" + s).ToArray();
+
+        /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
+        public static readonly string[] SportSceneIds =
+            new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports equipment.</summary>

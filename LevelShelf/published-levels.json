@@ -385,6 +385,14 @@
     { "levelId": "sport-bowling", "themeId": "sports", "sha256": "2af5ca801c747186c6e7adf43612b3f239d51afe5b20982a02c0ee4f323613b2" },
     { "levelId": "sport-boxing-glove", "themeId": "sports", "sha256": "2687e0cc08d616814051fe2a6dd6ec09a3863cd168629f5a07f2a0ff700a11c3" },
     { "levelId": "sport-hockey", "themeId": "sports", "sha256": "a5c18e7b0180f2bce2ae537e972c7aa1562e715d2ca04401598e16d0b775171b" },
-    { "levelId": "sport-roller-skate", "themeId": "sports", "sha256": "25f02406aec6aa4fdce31a6110cc866e9069b7e18f657f9e853e9c772ce1f3ba" }
+    { "levelId": "sport-roller-skate", "themeId": "sports", "sha256": "25f02406aec6aa4fdce31a6110cc866e9069b7e18f657f9e853e9c772ce1f3ba" },
+    { "levelId": "sport-table-tennis", "themeId": "sports", "sha256": "8cbcb2118875135b3ab150db827a82a9a0b1e3a2e69f5cdde3c65c66c6889ad0" },
+    { "levelId": "sport-tennis-court", "themeId": "sports", "sha256": "884e976a19eccd14b2fc70d38939e7ec14824c91517519b70c09c9a890f756af" },
+    { "levelId": "sport-soccer-goal", "themeId": "sports", "sha256": "87d9269d80245b4a5c412b5da6841fe92ac95100c7577f859a6fd2503d1988ef" },
+    { "levelId": "sport-basketball-hoop", "themeId": "sports", "sha256": "27a21403e320b9a7ca610f6e832b9ca0c1d48839b9c8543bf7d4d5cde27ceac4" },
+    { "levelId": "sport-soccer-field", "themeId": "sports", "sha256": "6036ea30104c0441f89d7318c06407ac6b1e4fc8d92e716013b7a35e6ec7d5b5" },
+    { "levelId": "sport-beach-volleyball", "themeId": "sports", "sha256": "a7df613643d7e684a313c8e207d99d264556a688128c3eae4a521e31dd3d27ac" },
+    { "levelId": "sport-swimming-pool", "themeId": "sports", "sha256": "3bb69d7a0e0a011bbc69fe38f0cdf9e64ce9065032f21f735071caec25b724c1" },
+    { "levelId": "sport-ski-slope", "themeId": "sports", "sha256": "94390cd0494896b1cf304ab2f6f816508a5a8689e9912562cf8f38d9a08734a3" }
   ]
 }

@@ -111,7 +111,7 @@
       "themeId": "sports",
       "name": "Sports",
       "unlockAfter": 2,
-      "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-golf", "sport-bowling", "sport-boxing-glove", "sport-hockey", "sport-roller-skate"],
+      "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-table-tennis", "sport-golf", "sport-tennis-court", "sport-bowling", "sport-soccer-goal", "sport-boxing-glove", "sport-basketball-hoop", "sport-hockey", "sport-roller-skate", "sport-soccer-field", "sport-beach-volleyball", "sport-swimming-pool", "sport-ski-slope"],
       "visual": { "cover": "sport-soccer-ball", "cardColor": "#2a9d8f", "cardShade": "#1b6b61", "boardColor": "#eaf2f8", "tableTint": "#e8eff4", "truckVariant": "standard" }
     }
   ]

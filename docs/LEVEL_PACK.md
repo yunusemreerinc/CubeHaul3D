@@ -24,9 +24,9 @@
 - **Aircraft:** 12 hava aracı, kâğıt uçaktan yolcu uçağına, kolaydan uzmana; rafta (§3.16).
 - **Land Vehicles:** 12 kara aracı, kaykaydan buharlı trene, kolaydan uzmana; rafta (§3.17).
 - **Instruments:** 12 müzik aleti, üçgen zilden piyanoya, kolaydan uzmana; rafta (§3.18).
-- **Sports:** 12 spor aleti, dambıldan patene, kolaydan uzmana; rafta (§3.19).
+- **Sports:** 12 spor aleti ve 8 spor sahnesi (tenis kortu, futbol sahası, plaj voleybolu…), kolaydan uzmana; rafta (§3.19).
 
-Toplam 460 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 385'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 468 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 393'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -764,17 +764,21 @@ kaynaklar `LevelSources/instruments/`).
 | 11 | **Accordion** | `level-447-music-accordion.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %42 | Expert |
 | 12 | **Piano** | `level-448-music-piano.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %38 | Expert |
 
-### 3.19 Sports: spor aletleri (rafta)
+### 3.19 Sports: spor aletleri ve sporlar (rafta)
 
-Sports teması 12 bölüm: spor aletleri, en sadeden en kalabalığa (`Tools/level-art/draw_sports.py`, kaynaklar
+Sports teması 20 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tools/level-art/draw_sports.py`, kaynaklar
 `LevelSources/sports/`).
 
-- **Tahta:** 48×36. Çizgili ahşap bir sahanın (`#d7a46b`) üstünde açık renkli spor salonu duvarı (`#e6eef6`, palet
-  rengi 0); 1728 küp, 5–9 renk.
-- **Bölümler:** Dambıl, futbol topu, basketbol topu, badminton topu, beyzbol, tenis, masa tenisi, golf, bowling, boks
-  eldiveni, hokey ve paten.
-- **Çizim:** Yalnızca basit şekillerle. Voleybol topu bu ölçekte tanınmadığı için badminton topu kondu.
-- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Aletler (12):** Dambıl, futbol topu, basketbol topu, badminton topu, beyzbol, tenis, masa tenisi, golf, bowling,
+  boks eldiveni, hokey ve paten. 48×36; çizgili ahşap sahanın (`#d7a46b`) üstünde açık renkli spor salonu duvarı
+  (`#e6eef6`, palet rengi 0). Voleybol topu bu ölçekte tanınmadığı için badminton topu kondu.
+- **Sahneler (8):** Masa tenisi masası, tenis kortu, futbol kalesi, basketbol potası, futbol sahası, plaj voleybolu,
+  yüzme havuzu ve kayak pisti. Her biri 48×36'lık kendi yerini çiziyor (kort, saha, kumsal, havuz, pist).
+- **Ekleme:** Sahneler aletlerden sonra eklendi. Alet bölümleri değişmedi (yayın kilidinde). İlk dört sahne aletlerin
+  arasındaki zorluk boşluklarına oturdu (%71, %63, %54, %46), son dördü patenden sonra geliyor (%33, %29, %25, %21).
+  Tema baştan sona her bölümde biraz daha zor.
+- **Renk:** 1728 küp, 5–10 renk.
+- **Zorluk:** Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve sports`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı futbol topu.
 
@@ -787,11 +791,19 @@ Sports teması 12 bölüm: spor aletleri, en sadeden en kalabalığa (`Tools/lev
 | 5 | **Baseball** | `level-453-sport-baseball.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %83 | Medium |
 | 6 | **Tennis** | `level-454-sport-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %79 | Medium |
 | 7 | **Ping-Pong** | `level-455-sport-ping-pong.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %75 | Medium |
-| 8 | **Golf** | `level-456-sport-golf.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 69 | %67 | Medium |
-| 9 | **Bowling** | `level-457-sport-bowling.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 67 | %58 | Hard |
-| 10 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×36 | 1728 | 6 | all | 5 | 77 | %50 | Hard |
-| 11 | **Hockey** | `level-459-sport-hockey.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %42 | Expert |
-| 12 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 8 | **Table Tennis (sahne)** | `level-461-sport-table-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %71 | Medium |
+| 9 | **Golf** | `level-456-sport-golf.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 69 | %67 | Medium |
+| 10 | **Tennis Court (sahne)** | `level-462-sport-tennis-court.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 11 | **Bowling** | `level-457-sport-bowling.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 67 | %58 | Hard |
+| 12 | **Soccer Goal (sahne)** | `level-463-sport-soccer-goal.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
+| 13 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×36 | 1728 | 6 | all | 5 | 77 | %50 | Hard |
+| 14 | **Basketball Hoop (sahne)** | `level-464-sport-basketball-hoop.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %46 | Hard |
+| 15 | **Hockey** | `level-459-sport-hockey.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %42 | Expert |
+| 16 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 17 | **Soccer Field (sahne)** | `level-465-sport-soccer-field.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %33 | Expert |
+| 18 | **Beach Volleyball (sahne)** | `level-466-sport-beach-volleyball.level.json` | 48×36 | 1728 | 10 | all | 5 | 75 | %29 | Expert |
+| 19 | **Swimming Pool (sahne)** | `level-467-sport-swimming-pool.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %25 | Expert |
+| 20 | **Ski Slope (sahne)** | `level-468-sport-ski-slope.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %21 | Expert |
 
 ## 4. Testler
 
@@ -805,7 +817,7 @@ Sports teması 12 bölüm: spor aletleri, en sadeden en kalabalığa (`Tools/lev
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-460 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+468 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -828,7 +840,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments ve Sports** (385 bölüm, 1925 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments ve Sports** (393 bölüm, 1965 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
