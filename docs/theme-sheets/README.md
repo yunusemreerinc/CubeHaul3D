@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 75 bölüm, rafta 31 tema / 727 bölüm, toplam 802. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 75 bölüm, rafta 31 tema / 766 bölüm, toplam 841. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -154,6 +154,6 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Spacecraft](36-raf-spacecraft.png)
 
-## 37. Emojis (rafta, 171 bölüm)
+## 37. Emojis (rafta, 210 bölüm)
 
 ![Emojis](37-raf-emojis.png)

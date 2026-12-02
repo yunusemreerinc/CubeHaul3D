@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Buildings theme: eleven kinds of building, the igloo to the stadium (Tools/level-art/draw_buildings.py).</item>
     /// <item>The Retro theme: twelve things from before smartphones, the floppy disk to the jukebox (Tools/level-art/draw_retro.py).</item>
     /// <item>The Spacecraft theme: twelve spacecraft, the capsule to the space dock (Tools/level-art/draw_spacecraft.py).</item>
-    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
+    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis and the 39 hand gestures, in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -219,7 +219,7 @@ namespace CubeHaul.Tests.EditMode
             new[] { "capsule", "lunar-lander", "space-probe", "solar-sail", "escape-pod", "mars-helicopter", "space-plane", "cargo-ship", "starfighter", "asteroid-miner", "launch-pad", "space-dock" }
                 .Select(s => "craft-" + s).ToArray();
 
-        /// <summary>The Emojis theme's levels in Unicode's order (the theme plays them by difficulty).</summary>
+        /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group and then the hand gestures (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
             new[] {
             "grinning-face", "grinning-face-with-big-eyes", "grinning-face-with-smiling-eyes",
@@ -260,7 +260,17 @@ namespace CubeHaul.Tests.EditMode
             "green-heart", "blue-heart", "light-blue-heart", "purple-heart", "brown-heart", "black-heart",
             "grey-heart", "white-heart", "kiss-mark", "hundred-points", "anger-symbol", "fight-cloud",
             "collision", "dizzy", "sweat-droplets", "dashing-away", "hole", "speech-balloon",
-            "eye-in-speech-bubble", "left-speech-bubble", "right-anger-bubble", "thought-balloon", "zzz"
+            "eye-in-speech-bubble", "left-speech-bubble", "right-anger-bubble", "thought-balloon", "zzz",
+            // People & Body: the hand gestures (all but the middle finger)
+            "waving-hand", "raised-back-of-hand", "hand-with-fingers-splayed", "raised-hand", "vulcan-salute",
+            "rightwards-hand", "leftwards-hand", "palm-down-hand", "palm-up-hand", "leftwards-pushing-hand",
+            "rightwards-pushing-hand", "ok-hand", "pinched-fingers", "pinching-hand", "victory-hand",
+            "crossed-fingers", "hand-with-index-finger-and-thumb-crossed", "love-you-gesture",
+            "sign-of-the-horns", "call-me-hand", "backhand-index-pointing-left",
+            "backhand-index-pointing-right", "backhand-index-pointing-up", "backhand-index-pointing-down",
+            "index-pointing-up", "index-pointing-at-the-viewer", "thumbs-up", "thumbs-down", "raised-fist",
+            "oncoming-fist", "left-facing-fist", "right-facing-fist", "clapping-hands", "raising-hands",
+            "heart-hands", "open-hands", "palms-up-together", "handshake", "folded-hands"
             }.Select(s => "emoji-" + s).ToArray();
 
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>

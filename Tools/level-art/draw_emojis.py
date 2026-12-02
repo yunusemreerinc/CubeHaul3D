@@ -14,7 +14,7 @@ of a picture are nearer than MIN_DISTANCE (RGB).
 Needs Pillow.
 """
 import itertools, math, os, sys
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 W, H = 48, 36
 CX, CY, R = 24, 18, 15
@@ -36,6 +36,8 @@ class Pic:
         self.im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.im)
         self.turn = 0
+        self.mirror = self.flip = False
+        self.after = []                                                  # lines drawn once the layer is turned
     def ell(self, box, c): self.d.ellipse(box, fill=rgb(c))
     def rect(self, box, c): self.d.rectangle(box, fill=rgb(c))
     def poly(self, pts, c): self.d.polygon(pts, fill=rgb(c))
@@ -45,9 +47,13 @@ class Pic:
     def dot(self, x, y, c): self.d.point((x, y), fill=rgb(c))
     def rrect(self, box, c, r=2): self.d.rounded_rectangle(box, radius=r, fill=rgb(c))
     def done(self):
-        layer = self.im.rotate(self.turn, resample=Image.NEAREST) if self.turn else self.im
+        layer = ImageOps.mirror(self.im) if self.mirror else self.im
+        layer = ImageOps.flip(layer) if self.flip else layer
+        layer = layer.rotate(self.turn, resample=Image.NEAREST) if self.turn else layer
         out = Image.new('RGBA', (W, H), rgb(BG))
         out.alpha_composite(layer)
+        d = ImageDraw.Draw(out)
+        for (pts, c, w) in self.after: d.line(pts, fill=rgb(c), width=w)
         return out
 
 
@@ -661,6 +667,210 @@ def zzz(p):
         p.line([(x - s, y - s), (x + s, y - s), (x - s, y + s), (x + s, y + s)], BLU, 3)
 
 
+# ---- hands --------------------------------------------------------------------------------------------------------
+# A hand is a set of parts (round-ended fingers, the palm…), drawn first all a pixel larger in the rim colour, then all
+# in the hand's own colour, so they join into one outlined shape; the lines between fingers and the nails come last.
+
+NAIL = '#ffe9a8'
+TIPS = {'i': (19, 5), 'm': (23, 3), 'r': (27, 5), 'p': (31, 9)}         # where each finger's tip is, straight up
+BASE = 19                                                               # where the fingers leave the palm
+
+
+class Hand:
+    def __init__(self): self.parts, self.marks = [], []
+    def cap(self, a, b, w=3): self.parts.append(('cap', a, b, w)); return self
+    def box(self, box, r=3): self.parts.append(('box', box, r)); return self
+    def oval(self, box): self.parts.append(('oval', box)); return self
+    def mark(self, pts, c=RIM, w=1): self.marks.append((pts, c, w)); return self
+    def nail(self, x, y): self.marks.append(([(x - 1, y), (x + 1, y)], NAIL, 1)); return self
+    def finger(self, f, length=1.0, angle=0):
+        """One of i, m, r, p: straight up (length 1), shorter, or turned by angle degrees (clockwise)."""
+        x, tip = TIPS[f]; l = (BASE - tip) * length; a = math.radians(angle)
+        return self.cap((x, BASE + 1), (x + l * math.sin(a), BASE - l * math.cos(a)))
+    def thumb(self, kind='out'):
+        if kind == 'out': return self.cap((17, 27), (10, 18), 4)
+        if kind == 'up': return self.cap((17, 26), (14, 14), 4)
+        if kind == 'across': return self.cap((16, 25), (27, 22), 4)
+        if kind == 'in': return self.cap((17, 27), (15, 21), 4)
+        return self
+    def palm(self): return self.box((16, 17, 33, 32), 4)
+    def draw(self, p, col=YEL, rim=RIM):
+        for grow, c in ((1, rim), (0, col)):
+            for part in self.parts:
+                if part[0] == 'cap':
+                    _, a, b, w = part; ww = w + 2 * grow; r = (ww - 1) / 2
+                    p.line([a, b], c, ww)
+                    for (x, y) in (a, b): p.ell((x - r, y - r, x + r, y + r), c)
+                elif part[0] == 'box':
+                    _, (x0, y0, x1, y1), r = part; p.rrect((x0 - grow, y0 - grow, x1 + grow, y1 + grow), c, r)
+                else:
+                    _, (x0, y0, x1, y1) = part; p.ell((x0 - grow, y0 - grow, x1 + grow, y1 + grow), c)
+        for pts, c, w in self.marks: p.line(pts, c if c != RIM else rim, w)
+
+
+def open_palm(spread=0, back=False, together=False):
+    h = Hand().palm()
+    for f, a in (('i', -2 * spread), ('m', 0), ('r', spread), ('p', 2 * spread)): h.finger(f, angle=a)
+    h.thumb('out')
+    if back:
+        for f in 'imrp': x, tip = TIPS[f]; h.nail(x, tip + 1 if not spread else tip + 2)
+    else: h.mark([(20, 27), (25, 29), (30, 26)])                          # a crease of the palm
+    return h
+
+
+def motion(p, side, ys=(10, 18, 26), c=GREY):
+    for y in ys: p.line([(24 + 19 * side, y), (24 + 22 * side, y - 2)], c, 2)
+
+
+def waving_hand(p):
+    open_palm(4).draw(p); p.turn = 20
+    for (a, b) in (((4, 10), (7, 4)), ((2, 18), (5, 12)), ((40, 4), (44, 9)), ((42, 12), (46, 17))): p.after.append(([a, b], GREY, 2))
+def raised_back_of_hand(p): open_palm(back=True).draw(p)
+def hand_with_fingers_splayed(p): open_palm(9).draw(p)
+def raised_hand(p): open_palm().draw(p)
+
+def vulcan_salute(p):
+    h = Hand().palm().finger('i', angle=-6).finger('m', angle=-6).finger('r', angle=8).finger('p', angle=8).thumb('out')
+    h.draw(p)
+
+def rightwards_hand(p): open_palm().draw(p); p.turn = -90
+def leftwards_hand(p): open_palm().draw(p); p.mirror = True; p.turn = 90
+def palm_down_hand(p): open_palm(back=True).draw(p); p.turn = -90
+def palm_up_hand(p): open_palm().draw(p); p.flip = True; p.turn = 90
+
+def pushing(p, side):
+    open_palm().draw(p); p.turn = -90 * side
+    if side < 0: p.mirror = True
+    for y in (10, 18, 26): p.after.append(([(1 if side > 0 else 41, y), (6 if side > 0 else 46, y)], GREY, 2))
+
+def leftwards_pushing_hand(p): pushing(p, -1)
+def rightwards_pushing_hand(p): pushing(p, 1)
+
+def curled(h, fingers):
+    for f in fingers: h.finger(f, 0.25)
+    return h
+
+def ok_hand(p):
+    h = Hand().palm().finger('m').finger('r').finger('p')
+    h.cap((19, 20), (13, 12), 3).cap((17, 27), (11, 15), 4)              # index and thumb meet…
+    h.draw(p); p.d.ellipse((10, 10, 17, 19), fill=rgb(BG))               # …round a hole
+    p.d.ellipse((9, 9, 18, 20), outline=rgb(RIM))
+
+def pinched_fingers(p):
+    h = Hand().box((17, 20, 31, 34), 4)
+    for (x0, x1) in ((18, 22), (21, 23), (25, 24), (29, 26)): h.cap((x0, 21), (x1, 4), 3)  # all the tips together
+    h.cap((17, 28), (21, 6), 4).mark([(22, 5), (25, 5)])
+    h.draw(p)
+
+def pinching_hand(p):
+    h = curled(Hand().palm(), 'mrp').cap((19, 20), (12, 9), 3).cap((17, 27), (10, 16), 4)
+    h.draw(p); p.line([(10, 12), (12, 13)], BG)                          # the little gap between them
+
+def victory_hand(p): curled(Hand().palm(), 'rp').finger('i', angle=-14).finger('m', angle=10).thumb('across').draw(p)
+
+def crossed_fingers(p):
+    curled(Hand().palm(), 'rp').finger('m', angle=-12).finger('i', angle=14).thumb('across').draw(p)
+
+def hand_with_index_finger_and_thumb_crossed(p):
+    h = curled(Hand().palm(), 'mrp').cap((19, 20), (16, 9), 3).cap((17, 27), (21, 11), 4)
+    h.draw(p); heart(p, 19, 4, 3, RED)
+
+def love_you_gesture(p): curled(Hand().palm(), 'mr').finger('i').finger('p').thumb('out').draw(p)
+def sign_of_the_horns(p): curled(Hand().palm(), 'mr').finger('i').finger('p').thumb('across').draw(p)
+
+def call_me_hand(p):
+    curled(Hand().palm(), 'imr').finger('p', angle=30).thumb('out').draw(p); p.turn = -30
+
+def fist_side():
+    """A fist seen from the side, its curled fingers stacked on the right, the back of the hand to the left."""
+    h = Hand().box((12, 15, 30, 32), 5)
+    for y in (17, 21, 25, 29): h.cap((24, y), (32, y), 3)
+    for y in (19, 23, 27): h.mark([(26, y), (33, y)])
+    return h
+
+def pointing(p, dirn):
+    h = fist_side().cap((20, 17), (20, 2), 3).nail(20, 4)               # the index straight up, its nail showing
+    h.draw(p); p.turn = {'up': 0, 'left': 90, 'down': 180, 'right': -90}[dirn]
+
+def backhand_index_pointing_left(p): pointing(p, 'left')
+def backhand_index_pointing_right(p): pointing(p, 'right')
+def backhand_index_pointing_up(p): pointing(p, 'up')
+def backhand_index_pointing_down(p): pointing(p, 'down')
+
+def index_pointing_up(p): curled(Hand().palm(), 'mrp').finger('i').thumb('across').draw(p)
+
+def index_pointing_at_the_viewer(p):
+    h = Hand().box((12, 10, 36, 32), 6).oval((17, 12, 31, 26))
+    for y in (27, 30): h.mark([(14, y), (34, y)])
+    h.draw(p); p.ell((21, 16, 27, 22), NAIL)                             # the fingertip, nail and all, coming at you
+
+def thumbs_up(p): fist_side().cap((15, 16), (15, 2), 5).draw(p)
+def thumbs_down(p): fist_side().cap((15, 16), (15, 2), 5).draw(p); p.flip = True
+
+def raised_fist(p):
+    h = Hand().box((14, 14, 34, 33), 5)
+    for x in (17, 22, 27, 31): h.cap((x, 16), (x, 11), 4)               # the knuckles on top
+    h.cap((13, 24), (28, 22), 4)                                         # the thumb across
+    for x in (20, 25, 29): h.mark([(x, 11), (x, 20)])
+    h.draw(p)
+
+def oncoming_fist(p):
+    h = Hand().box((10, 8, 38, 30), 6)
+    for y in (12, 17, 22): h.mark([(13, y), (35, y)])
+    h.cap((9, 27), (30, 27), 5)
+    h.draw(p)
+
+def facing_fist(p, side):
+    h = Hand().box((14, 10, 36, 28), 6)
+    for x in (31, 27, 23): h.mark([(x, 11), (x, 20)])
+    h.cap((16, 24), (32, 24), 4); h.draw(p)
+    for y in (12, 19, 26): p.line([(2, y), (9, y)], GREY, 2)
+    p.mirror = side < 0
+
+def left_facing_fist(p): facing_fist(p, -1)
+def right_facing_fist(p): facing_fist(p, 1)
+
+def small_hand(dx, tilt):
+    h = Hand().box((dx + 2, 17, dx + 14, 31), 4)
+    for k in range(4): x = dx + 3 + k * 3; h.cap((x, 18), (x + tilt, 6 + (2 if k in (0, 3) else 0)), 3)
+    return h.cap((dx + 2, 26), (dx - 3, 19), 3)
+
+def clapping_hands(p):
+    small_hand(8, 3).draw(p); h = small_hand(24, -3); h.draw(p)
+    for (a, b) in (((22, 2), (22, 6)), ((18, 4), (16, 1)), ((26, 4), (28, 1))): p.line([a, b], YEL, 2)
+
+def raising_hands(p):
+    small_hand(2, -2).draw(p); small_hand(30, 2).draw(p)
+    for x in (3, 12, 35, 44): p.line([(x, 3), (x, 0)], YEL, 2)
+
+def heart_hands(p):
+    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], RIM, 7)  # two hands bent into a heart
+    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], YEL, 5)
+    for (x, y) in ((10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)): p.ell((x - 2, y - 2, x + 2, y + 2), YEL)
+    p.line([(24, 13), (24, 30)], RIM)
+
+def open_hands(p):
+    small_hand(2, -3).draw(p); small_hand(30, 3).draw(p)
+
+def palms_up_together(p):
+    for x0 in (6, 24):
+        h = Hand().box((x0, 18, x0 + 17, 30), 6)
+        for x in range(x0 + 2, x0 + 16, 4): h.cap((x, 18), (x, 12), 3)
+        h.mark([(x0 + 3, 24), (x0 + 14, 26)]); h.draw(p)
+
+def handshake(p):
+    h = Hand().box((4, 14, 26, 28), 5).box((22, 12, 44, 26), 5)
+    for y in (16, 20, 24): h.cap((18, y), (30, y), 3)
+    h.cap((14, 14), (26, 10), 4)
+    h.draw(p); p.rect((0, 16, 4, 26), BLU); p.rect((44, 14, 47, 24), RED)  # the two sleeves
+
+def folded_hands(p):
+    h = Hand().cap((24, 4), (24, 26), 9).box((15, 18, 33, 33), 4)
+    h.draw(p); p.line([(24, 2), (24, 33)], RIM)
+    for y in (10, 14): p.line([(20, y), (28, y)], RIM)
+    for (x, y) in ((10, 6), (38, 6), (8, 14), (40, 14)): p.line([(x, y), (x + (2 if x < 24 else -2), y - 2)], YEL, 2)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -835,10 +1045,30 @@ SPEC = [
     ('right_anger_bubble', right_anger_bubble),
     ('thought_balloon', thought_balloon),
     ('zzz', zzz),
+    # People & Body: the hand gestures (all but the middle finger)
+    ('waving_hand', waving_hand), ('raised_back_of_hand', raised_back_of_hand),
+    ('hand_with_fingers_splayed', hand_with_fingers_splayed), ('raised_hand', raised_hand), ('vulcan_salute', vulcan_salute),
+    ('rightwards_hand', rightwards_hand), ('leftwards_hand', leftwards_hand), ('palm_down_hand', palm_down_hand),
+    ('palm_up_hand', palm_up_hand), ('leftwards_pushing_hand', leftwards_pushing_hand),
+    ('rightwards_pushing_hand', rightwards_pushing_hand), ('ok_hand', ok_hand), ('pinched_fingers', pinched_fingers),
+    ('pinching_hand', pinching_hand), ('victory_hand', victory_hand), ('crossed_fingers', crossed_fingers),
+    ('hand_with_index_finger_and_thumb_crossed', hand_with_index_finger_and_thumb_crossed),
+    ('love_you_gesture', love_you_gesture), ('sign_of_the_horns', sign_of_the_horns), ('call_me_hand', call_me_hand),
+    ('backhand_index_pointing_left', backhand_index_pointing_left),
+    ('backhand_index_pointing_right', backhand_index_pointing_right),
+    ('backhand_index_pointing_up', backhand_index_pointing_up),
+    ('backhand_index_pointing_down', backhand_index_pointing_down), ('index_pointing_up', index_pointing_up),
+    ('index_pointing_at_the_viewer', index_pointing_at_the_viewer), ('thumbs_up', thumbs_up), ('thumbs_down', thumbs_down),
+    ('raised_fist', raised_fist), ('oncoming_fist', oncoming_fist), ('left_facing_fist', left_facing_fist),
+    ('right_facing_fist', right_facing_fist), ('clapping_hands', clapping_hands), ('raising_hands', raising_hands),
+    ('heart_hands', heart_hands), ('open_hands', open_hands), ('palms_up_together', palms_up_together),
+    ('handshake', handshake), ('folded_hands', folded_hands),
 ]
 ORDER = [s.replace('_', '-') for s, _ in SPEC]
-SMALL = {'with', 'of', 'a', 'and', 'on', 'in', 'the', 'from', 'over', 'out', 'but', 'under', 'no'}
-RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ'}  # Halloween has a Ghost, Space an Alien
+SMALL = {'with', 'of', 'a', 'and', 'on', 'in', 'the', 'from', 'over', 'out', 'but', 'under', 'no', 'at'}
+RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Halloween has a Ghost, Space an Alien
+           'ok_hand': 'OK Hand', 'love_you_gesture': 'Love-You Gesture',
+           'left_facing_fist': 'Left-Facing Fist', 'right_facing_fist': 'Right-Facing Fist'}
 
 
 def title(slug):
@@ -853,7 +1083,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 171 and len(set(ORDER)) == 171
+    assert len(SPEC) == 210 and len(set(ORDER)) == 210
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
