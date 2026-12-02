@@ -29,8 +29,9 @@
 - **Halloween:** 12 cadılar bayramı bölümü, şekerden perili eve, kolaydan uzmana; rafta (§3.21).
 - **Zoo:** 12 hayvanat bahçesi hayvanı, flamingodan kaplana, kolaydan uzmana; rafta (§3.22).
 - **Sky:** 12 gökyüzü bölümü, buluttan kuzey ışıklarına, kolaydan uzmana; rafta (§3.23).
+- **Robots:** 12 robot, robot kafasından robot fabrikasına, kolaydan uzmana; rafta (§3.24).
 
-Toplam 516 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 441'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 528 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 453'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -934,6 +935,36 @@ bölümler tekrar edilmedi.
 | 11 | **Constellation** | `level-515-sky-constellation.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
 | 12 | **Aurora** | `level-516-sky-aurora.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 66 | %38 | Expert |
 
+### 3.24 Robots: robotlar (rafta)
+
+Robots teması 12 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-art/draw_robots.py`, kaynaklar
+`LevelSources/robots/`). Raftaki drone (Aircraft) ve keşif aracı (Space) tekrar edilmedi.
+
+- **Tahta:** 48×36. Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet rengi 0); 1728
+  küp, 6–10 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Robot kafası, tekerlekli robot, robot süpürge, kurmalı robot, robot köpek, robot kol, örümcek robot,
+  yardımcı robot, şef robot, jetpaketli robot, dev robot (mech) ve robot fabrikası.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve robots`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı tekerlekli robot.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Robot Head** | `level-517-robot-robot-head.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Wheel Bot** | `level-518-robot-wheel-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %96 | Easy |
+| 3 | **Vacuum Robot** | `level-519-robot-vacuum-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
+| 4 | **Wind-Up Robot** | `level-520-robot-wind-up-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %88 | Medium |
+| 5 | **Robot Dog** | `level-521-robot-robot-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
+| 6 | **Robot Arm** | `level-522-robot-robot-arm.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 60 | %79 | Medium |
+| 7 | **Spider Bot** | `level-523-robot-spider-bot.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %75 | Medium |
+| 8 | **Helper Bot** | `level-524-robot-helper-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
+| 9 | **Chef Bot** | `level-525-robot-chef-bot.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %58 | Hard |
+| 10 | **Jetpack Bot** | `level-526-robot-jetpack-bot.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %50 | Hard |
+| 11 | **Mech** | `level-527-robot-mech.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
+| 12 | **Robot Factory** | `level-528-robot-robot-factory.level.json` | 48×36 | 1728 | 10 | sides | 5 | 74 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -946,7 +977,7 @@ bölümler tekrar edilmedi.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-516 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+528 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -969,7 +1000,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo ve Sky** (441 bölüm, 2205 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky ve Robots** (453 bölüm, 2265 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

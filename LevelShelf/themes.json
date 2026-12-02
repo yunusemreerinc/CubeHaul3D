@@ -141,6 +141,13 @@
       "unlockAfter": 2,
       "levels": ["sky-cloud", "sky-raindrop", "sky-snowflake", "sky-crescent-moon", "sky-lightning", "sky-kite", "sky-birds", "sky-umbrella", "sky-tornado", "sky-weather-vane", "sky-constellation", "sky-aurora"],
       "visual": { "cover": "sky-kite", "cardColor": "#4aa3df", "cardShade": "#256a9c", "boardColor": "#e8f3fb", "tableTint": "#e7eff6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "robots",
+      "name": "Robots",
+      "unlockAfter": 2,
+      "levels": ["robot-robot-head", "robot-wheel-bot", "robot-vacuum-robot", "robot-wind-up-robot", "robot-robot-dog", "robot-robot-arm", "robot-spider-bot", "robot-helper-bot", "robot-chef-bot", "robot-jetpack-bot", "robot-mech", "robot-robot-factory"],
+      "visual": { "cover": "robot-wheel-bot", "cardColor": "#5b6b86", "cardShade": "#353f52", "boardColor": "#edf0f4", "tableTint": "#eaedf1", "truckVariant": "standard" }
     }
   ]
 }
