@@ -33,6 +33,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Sky theme: twelve things in the sky, the cloud to the aurora (Tools/level-art/draw_sky.py).</item>
     /// <item>The Robots theme: twelve robots, the robot head to the robot factory (Tools/level-art/draw_robots.py).</item>
     /// <item>The Dinosaurs theme: twelve things from the age of the dinosaurs, the dinosaur egg to the prehistoric valley (Tools/level-art/draw_dinosaurs.py).</item>
+    /// <item>The Weather theme: twelve kinds of weather, the sunny day to the weather map (Tools/level-art/draw_weather.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -170,13 +171,18 @@ namespace CubeHaul.Tests.EditMode
             new[] { "egg", "skull", "ammonite", "stegosaurus", "brachiosaurus", "triceratops", "pteranodon", "t-rex", "ankylosaurus", "hatchling", "volcano", "prehistoric-valley" }
                 .Select(s => "dino-" + s).ToArray();
 
+        /// <summary>The Weather theme's levels, the plainest first.</summary>
+        public static readonly string[] WeatherIds =
+            new[] { "sunny-day", "partly-cloudy", "thermometer", "windsock", "rain-boots", "hail", "icicles", "fog", "hurricane", "blizzard", "heat-wave", "weather-map" }
+                .Select(s => "weather-" + s).ToArray();
+
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
         public static readonly string[] SportSceneIds =
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -230,6 +236,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadRobots() => LevelPack.Read(File.ReadAllText(Path.Combine(RobotsFolder, "pack.json")));
         public static string DinosaursFolder => ProjectPaths.Of("LevelSources/dinosaurs");
         public static LevelPack ReadDinosaurs() => LevelPack.Read(File.ReadAllText(Path.Combine(DinosaursFolder, "pack.json")));
+        public static string WeatherFolder => ProjectPaths.Of("LevelSources/weather");
+        public static LevelPack ReadWeather() => LevelPack.Read(File.ReadAllText(Path.Combine(WeatherFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -291,7 +299,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadSky().Find(levelId);
             if (e != null) return (e, SkyFolder);
             e = ReadRobots().Find(levelId);
-            return e != null ? (e, RobotsFolder) : (ReadDinosaurs().Find(levelId), DinosaursFolder);
+            if (e != null) return (e, RobotsFolder);
+            e = ReadDinosaurs().Find(levelId);
+            return e != null ? (e, DinosaursFolder) : (ReadWeather().Find(levelId), WeatherFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights, the eleven dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots and the twelve dinosaur levels");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights, the eleven dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels and the twelve kinds of weather");
         }
 
         [Test]
@@ -700,7 +700,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition dinosaurs = Themes().Find("dinosaurs");
             Assert.That(dinosaurs.Name, Is.EqualTo("Dinosaurs"));
             Assert.That(dinosaurs.LevelIds, Is.EqualTo(StarterPack.DinosaurIds), "the theme is the twelve, the dinosaur egg first");
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("dinosaurs"), "on the shelf, after Robots");
+            Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "robots").Skip(1).First(), Is.EqualTo("dinosaurs"), "on the shelf, after Robots");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dinosaur Egg", "Dinosaur Skull", "Ammonite", "Stegosaurus",
                 "Brachiosaurus", "Triceratops", "Pteranodon", "T. Rex", "Ankylosaurus", "Hatchling", "Volcano", "Prehistoric Valley" }));
             LevelRepository repo = Repo();
@@ -715,6 +715,39 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.Palette, Does.Contain("#cdeef2"), e.LevelId + ": the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#d9b26f"), e.LevelId + ": the sand");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 13));
+            }
+        }
+
+        [Test]
+        public void TheWeatherIsLevelsFromTheSunnyDayToTheWeatherMap()
+        {
+            LevelPack pack = StarterPack.ReadWeather();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.WeatherIds));
+            ThemeDefinition weather = Themes().Find("weather");
+            Assert.That(weather.Name, Is.EqualTo("Weather"));
+            Assert.That(weather.LevelIds, Is.EqualTo(StarterPack.WeatherIds), "the theme is the twelve, the sunny day first");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("weather"), "on the shelf, after Dinosaurs");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Sunny Day", "Partly Cloudy", "Thermometer", "Windsock",
+                "Rain Boots", "Hail", "Icicles", "Fog", "Hurricane", "Blizzard", "Heat Wave", "Weather Map" }));
+            // None of them is a Sky, Nature, Planets or New Year level.
+            var others = new[] { "sky", "nature", "planets", "new-year" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            // Each sky over its own ground: a clear day over grass, a grey one over dull grass, a storm over dark grass,
+            // a winter sky over snow or a hot one over sand.
+            var skies = new Dictionary<string, string> { ["#7cc6f2"] = "#5aa64a", ["#a7b1c2"] = "#4d7a4a", ["#55617a"] = "#2f4a36", ["#c3d0e6"] = "#f7f9fc", ["#ffc46b"] = "#c98d4f" };
+            LevelRepository repo = Repo();
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("weather", e.Name)));
+                // 48 x 36, every cell filled.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                string sky = skies.Keys.Single(k => level.Picture.Palette.Contains(k));
+                Assert.That(level.Picture.Palette, Does.Contain(skies[sky]), e.LevelId + ": its ground");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
             }
         }
 
@@ -867,7 +900,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 26 letters cannot each be harder (24 random games measure about 16 steps): never easier, and at
                 // most two letters in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" ? 12 : theme.ThemeId == "sports" ? 20 : theme.ThemeId == "new-year" || theme.ThemeId == "halloween" || theme.ThemeId == "zoo" || theme.ThemeId == "sky" || theme.ThemeId == "robots" || theme.ThemeId == "dinosaurs" ? 12 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" ? 12 : theme.ThemeId == "sports" ? 20 : theme.ThemeId == "new-year" || theme.ThemeId == "halloween" || theme.ThemeId == "zoo" || theme.ThemeId == "sky" || theme.ThemeId == "robots" || theme.ThemeId == "dinosaurs" || theme.ThemeId == "weather" ? 12 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for
