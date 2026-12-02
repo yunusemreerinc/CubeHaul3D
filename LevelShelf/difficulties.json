@@ -545,6 +545,18 @@
     { "level": "retro-record-player", "tiers": ["retro-record-player-very-easy", "retro-record-player-easy", "retro-record-player-medium", "retro-record-player-hard", "retro-record-player-extreme"] },
     { "level": "retro-boombox", "tiers": ["retro-boombox-very-easy", "retro-boombox-easy", "retro-boombox-medium", "retro-boombox-hard", "retro-boombox-extreme"] },
     { "level": "retro-arcade-machine", "tiers": ["retro-arcade-machine-very-easy", "retro-arcade-machine-easy", "retro-arcade-machine-medium", "retro-arcade-machine-hard", "retro-arcade-machine-extreme"] },
-    { "level": "retro-jukebox", "tiers": ["retro-jukebox-very-easy", "retro-jukebox-easy", "retro-jukebox-medium", "retro-jukebox-hard", "retro-jukebox-extreme"] }
+    { "level": "retro-jukebox", "tiers": ["retro-jukebox-very-easy", "retro-jukebox-easy", "retro-jukebox-medium", "retro-jukebox-hard", "retro-jukebox-extreme"] },
+    { "level": "craft-capsule", "tiers": ["craft-capsule-very-easy", "craft-capsule-easy", "craft-capsule-medium", "craft-capsule-hard", "craft-capsule-extreme"] },
+    { "level": "craft-lunar-lander", "tiers": ["craft-lunar-lander-very-easy", "craft-lunar-lander-easy", "craft-lunar-lander-medium", "craft-lunar-lander-hard", "craft-lunar-lander-extreme"] },
+    { "level": "craft-space-probe", "tiers": ["craft-space-probe-very-easy", "craft-space-probe-easy", "craft-space-probe-medium", "craft-space-probe-hard", "craft-space-probe-extreme"] },
+    { "level": "craft-solar-sail", "tiers": ["craft-solar-sail-very-easy", "craft-solar-sail-easy", "craft-solar-sail-medium", "craft-solar-sail-hard", "craft-solar-sail-extreme"] },
+    { "level": "craft-escape-pod", "tiers": ["craft-escape-pod-very-easy", "craft-escape-pod-easy", "craft-escape-pod-medium", "craft-escape-pod-hard", "craft-escape-pod-extreme"] },
+    { "level": "craft-mars-helicopter", "tiers": ["craft-mars-helicopter-very-easy", "craft-mars-helicopter-easy", "craft-mars-helicopter-medium", "craft-mars-helicopter-hard", "craft-mars-helicopter-extreme"] },
+    { "level": "craft-space-plane", "tiers": ["craft-space-plane-very-easy", "craft-space-plane-easy", "craft-space-plane-medium", "craft-space-plane-hard", "craft-space-plane-extreme"] },
+    { "level": "craft-cargo-ship", "tiers": ["craft-cargo-ship-very-easy", "craft-cargo-ship-easy", "craft-cargo-ship-medium", "craft-cargo-ship-hard", "craft-cargo-ship-extreme"] },
+    { "level": "craft-starfighter", "tiers": ["craft-starfighter-very-easy", "craft-starfighter-easy", "craft-starfighter-medium", "craft-starfighter-hard", "craft-starfighter-extreme"] },
+    { "level": "craft-asteroid-miner", "tiers": ["craft-asteroid-miner-very-easy", "craft-asteroid-miner-easy", "craft-asteroid-miner-medium", "craft-asteroid-miner-hard", "craft-asteroid-miner-extreme"] },
+    { "level": "craft-launch-pad", "tiers": ["craft-launch-pad-very-easy", "craft-launch-pad-easy", "craft-launch-pad-medium", "craft-launch-pad-hard", "craft-launch-pad-extreme"] },
+    { "level": "craft-space-dock", "tiers": ["craft-space-dock-very-easy", "craft-space-dock-easy", "craft-space-dock-medium", "craft-space-dock-hard", "craft-space-dock-extreme"] }
   ]
 }

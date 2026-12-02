@@ -167,8 +167,8 @@ def launch_pad(p):
 
 
 def space_dock(p):
-    p.rect((0, 14, W - 1, 22), DARK)                                     # the dock's long arm
-    for x in range(2, 46, 6): p.rect((x, 16, x + 3, 19), YEL)            # its lit bays
+    p.rect((3, 14, 44, 22), DARK)                                        # the dock's long arm
+    for x in range(6, 42, 6): p.rect((x, 16, x + 3, 19), YEL)            # its lit bays
     p.panel((4, 2, 18, 10)); p.panel((30, 2, 44, 10))                    # solar panels above
     for x in (11, 37): p.line([(x, 10), (x, 14)], HULL)
     p.ell((18, 24, 30, 34), HULL); p.rect((22, 22, 26, 24), HULL)        # a ship docked below

@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Spacecraft (the capsule to the space dock)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "craft-capsule", "name": "Capsule", "themeId": "spacecraft", "image": "craft-capsule.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "craft-lunar-lander", "name": "Lunar Lander", "themeId": "spacecraft", "image": "craft-lunar-lander.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "craft-space-probe", "name": "Space Probe", "themeId": "spacecraft", "image": "craft-space-probe.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "craft-solar-sail", "name": "Solar Sail", "themeId": "spacecraft", "image": "craft-solar-sail.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "craft-escape-pod", "name": "Escape Pod", "themeId": "spacecraft", "image": "craft-escape-pod.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "craft-mars-helicopter", "name": "Mars Helicopter", "themeId": "spacecraft", "image": "craft-mars-helicopter.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "craft-space-plane", "name": "Space Plane", "themeId": "spacecraft", "image": "craft-space-plane.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "craft-cargo-ship", "name": "Cargo Ship", "themeId": "spacecraft", "image": "craft-cargo-ship.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "craft-starfighter", "name": "Starfighter", "themeId": "spacecraft", "image": "craft-starfighter.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "craft-asteroid-miner", "name": "Asteroid Miner", "themeId": "spacecraft", "image": "craft-asteroid-miner.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "craft-launch-pad", "name": "Launch Pad", "themeId": "spacecraft", "image": "craft-launch-pad.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 2.0, "targetWinRate": 0.42},
+    {"levelId": "craft-space-dock", "name": "Space Dock", "themeId": "spacecraft", "image": "craft-space-dock.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}

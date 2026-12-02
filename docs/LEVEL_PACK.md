@@ -1218,6 +1218,38 @@ edilmedi.
 | 11 | **Arcade Machine** | `level-618-retro-arcade-machine.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %42 | Expert |
 | 12 | **Jukebox** | `level-619-retro-jukebox.level.json` | 48×36 | 1728 | 12 | all | 5 | 72 | %38 | Expert |
 
+### 3.33 Spacecraft: uzay araçları (rafta)
+
+Spacecraft teması 12 bölüm: uzay araçları, en sadeden en kalabalığa (`Tools/level-art/draw_spacecraft.py`, kaynaklar
+`LevelSources/spacecraft/`). Space'in roketi, UFO'su, uydusu, keşif aracı, uzay mekiği, uzay istasyonu ve teleskobu,
+Cars'ın roketi tekrar edilmedi.
+
+- **Tahta:** 48×36. Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın yüzeyi, Mars
+  helikopterinin altında Mars, fırlatma rampasının altında Dünya; 1728 küp, 6–12 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Dönüş kapsülü, Ay iniş aracı, uzay sondası, güneş yelkeni, kaçış kapsülü, Mars helikopteri, uzay
+  uçağı, kargo gemisi, yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
+- **Çizim:** Yalnızca basit şekillerle. Uzay limanının kolu önce tahtanın iki kenarına kadar uzanıyordu; Hard zorluğu
+  %0'a düşüp Extreme yapılamadığı için iki yanda boşluk bırakıldı.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve spacecraft`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı yıldız savaşçısı.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Capsule** | `level-620-craft-capsule.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Lunar Lander** | `level-621-craft-lunar-lander.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %96 | Easy |
+| 3 | **Space Probe** | `level-622-craft-space-probe.level.json` | 48×36 | 1728 | 8 | all | 5 | 53 | %92 | Easy |
+| 4 | **Solar Sail** | `level-623-craft-solar-sail.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %88 | Medium |
+| 5 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %83 | Medium |
+| 6 | **Mars Helicopter** | `level-625-craft-mars-helicopter.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %79 | Medium |
+| 7 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 8 | **Cargo Ship** | `level-627-craft-cargo-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %67 | Medium |
+| 9 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
+| 10 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %50 | Hard |
+| 11 | **Launch Pad** | `level-630-craft-launch-pad.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
+| 12 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×36 | 1728 | 12 | all | 5 | 61 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

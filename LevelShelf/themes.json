@@ -204,6 +204,13 @@
       "unlockAfter": 2,
       "levels": ["retro-floppy-disk", "retro-cassette-tape", "retro-lava-lamp", "retro-rotary-phone", "retro-film-camera", "retro-retro-tv", "retro-joystick", "retro-typewriter", "retro-record-player", "retro-boombox", "retro-arcade-machine", "retro-jukebox"],
       "visual": { "cover": "retro-cassette-tape", "cardColor": "#e07b39", "cardShade": "#9a4d1c", "boardColor": "#eef7f5", "tableTint": "#eaf3f1", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "spacecraft",
+      "name": "Spacecraft",
+      "unlockAfter": 2,
+      "levels": ["craft-capsule", "craft-lunar-lander", "craft-space-probe", "craft-solar-sail", "craft-escape-pod", "craft-mars-helicopter", "craft-space-plane", "craft-cargo-ship", "craft-starfighter", "craft-asteroid-miner", "craft-launch-pad", "craft-space-dock"],
+      "visual": { "cover": "craft-starfighter", "cardColor": "#3b3f8f", "cardShade": "#22255a", "boardColor": "#eceef8", "tableTint": "#e8eaf4", "truckVariant": "standard" }
     }
   ]
 }
