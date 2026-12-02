@@ -183,6 +183,13 @@
       "unlockAfter": 2,
       "levels": ["job-chef", "job-doctor", "job-builder", "job-police-officer", "job-firefighter", "job-farmer", "job-painter", "job-mail-carrier", "job-pilot", "job-teacher", "job-scientist", "job-librarian"],
       "visual": { "cover": "job-firefighter", "cardColor": "#3f6fb5", "cardShade": "#23447a", "boardColor": "#eef2f7", "tableTint": "#eaeef4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "energy",
+      "name": "Energy",
+      "unlockAfter": 2,
+      "levels": ["energy-battery", "energy-solar-panel", "energy-wind-turbine", "energy-oil-pump", "energy-charging-station", "energy-hydro-dam", "energy-nuclear-plant", "energy-geothermal", "energy-wave-energy", "energy-coal-plant", "energy-biogas", "energy-power-grid"],
+      "visual": { "cover": "energy-wind-turbine", "cardColor": "#2fa36b", "cardShade": "#1b6a43", "boardColor": "#eef7f1", "tableTint": "#eaf3ed", "truckVariant": "standard" }
     }
   ]
 }

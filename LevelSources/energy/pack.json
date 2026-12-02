@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Energy (the battery to the power grid)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "energy-battery", "name": "Battery", "themeId": "energy", "image": "energy-battery.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "energy-solar-panel", "name": "Solar Panel", "themeId": "energy", "image": "energy-solar-panel.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.96},
+    {"levelId": "energy-wind-turbine", "name": "Wind Turbine", "themeId": "energy", "image": "energy-wind-turbine.png", "gridSize": 48, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.92},
+    {"levelId": "energy-oil-pump", "name": "Oil Pump", "themeId": "energy", "image": "energy-oil-pump.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.88},
+    {"levelId": "energy-charging-station", "name": "Charging Station", "themeId": "energy", "image": "energy-charging-station.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.83},
+    {"levelId": "energy-hydro-dam", "name": "Hydro Dam", "themeId": "energy", "image": "energy-hydro-dam.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.0, "targetWinRate": 0.79},
+    {"levelId": "energy-nuclear-plant", "name": "Nuclear Plant", "themeId": "energy", "image": "energy-nuclear-plant.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "energy-geothermal", "name": "Geothermal Plant", "themeId": "energy", "image": "energy-geothermal.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "energy-wave-energy", "name": "Wave Energy", "themeId": "energy", "image": "energy-wave-energy.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "energy-coal-plant", "name": "Coal Plant", "themeId": "energy", "image": "energy-coal-plant.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "energy-biogas", "name": "Biogas", "themeId": "energy", "image": "energy-biogas.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "energy-power-grid", "name": "Power Grid", "themeId": "energy", "image": "energy-power-grid.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 19, "shuffle": 2.0, "targetWinRate": 0.38}
+  ]
+}
