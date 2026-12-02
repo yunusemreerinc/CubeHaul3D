@@ -429,6 +429,18 @@
     { "levelId": "zoo-koala", "themeId": "zoo", "sha256": "819b94456f7f683185ee02457649480d58aca64d8a42c0312d9568a8aaf0727b" },
     { "levelId": "zoo-kangaroo", "themeId": "zoo", "sha256": "ee71199e4e9903b5049f23e9dd90c5598223162b7767c2b154ccaacd57961b02" },
     { "levelId": "zoo-crocodile", "themeId": "zoo", "sha256": "ed81e688b919d2252b32c2a603d5ffffd22ab0cd7d74e21b0b6f758a062a2f52" },
-    { "levelId": "zoo-tiger", "themeId": "zoo", "sha256": "7c8c3c99ab354c13efc6e64d0a2f629bbcb458c5a9b267f5fc2e745f0dfbb294" }
+    { "levelId": "zoo-tiger", "themeId": "zoo", "sha256": "7c8c3c99ab354c13efc6e64d0a2f629bbcb458c5a9b267f5fc2e745f0dfbb294" },
+    { "levelId": "sky-cloud", "themeId": "sky", "sha256": "e357792603c4a84b108dccca1648f98ae87bd2faa6f20912e4458fcc823c377c" },
+    { "levelId": "sky-raindrop", "themeId": "sky", "sha256": "4e5e97fe2f475bbd0b8bd88580fbdaf036687d13d55337e8b2c363ed421e29ed" },
+    { "levelId": "sky-snowflake", "themeId": "sky", "sha256": "f82806a1617f0176f4e2d266dfdd38b59c64e1c55e1bdd73576c650a2686c348" },
+    { "levelId": "sky-crescent-moon", "themeId": "sky", "sha256": "4475e8aa62258f36de4a4283083dd9067dcaf9e44034a2f355b97f843683feb5" },
+    { "levelId": "sky-lightning", "themeId": "sky", "sha256": "8954bc943355103cabc98ce97da8db6a274ffdea73ab02c4779b134ca4362f5b" },
+    { "levelId": "sky-kite", "themeId": "sky", "sha256": "1b6a3bd8c778b52fffc7c77ff065bd4c123b226f3511fb88cfd38082b0e23517" },
+    { "levelId": "sky-birds", "themeId": "sky", "sha256": "d36e2cbe8992d99befd65d3243bbb95e15470267da4dddafef0f53ef7aea405e" },
+    { "levelId": "sky-umbrella", "themeId": "sky", "sha256": "6fcdc382fea67321578d789541a472c018342fad6ffb12be2686918d0fac5696" },
+    { "levelId": "sky-tornado", "themeId": "sky", "sha256": "b44f063dd449588ef61ea178e1ea173e82e5cc80b53cc5c21992d9703f4e9464" },
+    { "levelId": "sky-weather-vane", "themeId": "sky", "sha256": "88a28497dbda961a55263789bd47d3c2372c375953444bcaefc0f586536879f5" },
+    { "levelId": "sky-constellation", "themeId": "sky", "sha256": "1ab8805026b294fd58ccba781f6efdea958a6436e8cbc6b8b3800e483f04f13a" },
+    { "levelId": "sky-aurora", "themeId": "sky", "sha256": "cc567be0794d178c459298ba90cfb05ff9cf20964e9d9cc0d05b381b86f3e847" }
   ]
 }

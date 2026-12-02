@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Sky (the cloud to the aurora)",
+  "themeOrder": "pack",
+  "levels": [
+{"levelId": "sky-cloud", "name": "Cloud", "themeId": "sky", "image": "sky-cloud.png", "gridSize": 48, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "sky-raindrop", "name": "Raindrop", "themeId": "sky", "image": "sky-raindrop.png", "gridSize": 48, "maxColors": 5, "edges": "sides", "slotCount": 5, "seed": 9, "shuffle": 1.5, "targetWinRate": 0.96},
+    {"levelId": "sky-snowflake", "name": "Snowflake", "themeId": "sky", "image": "sky-snowflake.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.92},
+    {"levelId": "sky-crescent-moon", "name": "Crescent Moon", "themeId": "sky", "image": "sky-crescent-moon.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 2.0, "targetWinRate": 0.88},
+    {"levelId": "sky-lightning", "name": "Lightning", "themeId": "sky", "image": "sky-lightning.png", "gridSize": 48, "maxColors": 5, "edges": "sides", "slotCount": 5, "seed": 14, "shuffle": 1.0, "targetWinRate": 0.83},
+    {"levelId": "sky-kite", "name": "Kite", "themeId": "sky", "image": "sky-kite.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.79},
+    {"levelId": "sky-birds", "name": "Birds", "themeId": "sky", "image": "sky-birds.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 2.5, "targetWinRate": 0.75},
+    {"levelId": "sky-umbrella", "name": "Umbrella", "themeId": "sky", "image": "sky-umbrella.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.67},
+    {"levelId": "sky-tornado", "name": "Tornado", "themeId": "sky", "image": "sky-tornado.png", "gridSize": 48, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.58},
+    {"levelId": "sky-weather-vane", "name": "Weather Vane", "themeId": "sky", "image": "sky-weather-vane.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2.0, "targetWinRate": 0.5},
+    {"levelId": "sky-constellation", "name": "Constellation", "themeId": "sky", "image": "sky-constellation.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.42},
+    {"levelId": "sky-aurora", "name": "Aurora", "themeId": "sky", "image": "sky-aurora.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.38}
+  ]
+}
