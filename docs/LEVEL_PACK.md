@@ -997,6 +997,38 @@ kaynaklar `LevelSources/dinosaurs/`).
 | 11 | **Volcano** | `level-539-dino-volcano.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %42 | Expert |
 | 12 | **Prehistoric Valley** | `level-540-dino-prehistoric-valley.level.json` | 48×36 | 1728 | 13 | all | 5 | 67 | %38 | Expert |
 
+### 3.26 Weather: hava durumu (rafta)
+
+Weather teması 12 bölüm: hava durumları, en sadeden en kalabalığa (`Tools/level-art/draw_weather.py`, kaynaklar
+`LevelSources/weather/`). Sky'ın bulutu, yağmur damlası, kar tanesi, şimşeği, şemsiyesi, hortumu ve rüzgar gülü,
+Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın kardan adamı tekrar edilmedi.
+
+- **Tahta:** 48×36. Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` / `#5aa64a`), gri
+  gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` / `#2f4a36`), kış
+  gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 1728 küp, 5–10 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Güneşli gün, parçalı bulutlu, termometre, rüzgar hortumu (windsock), yağmur çizmeleri, dolu, buz
+  sarkıtları, sis, kasırga, tipi, sıcak hava dalgası ve hava durumu haritası.
+- **Çizim:** Yalnızca basit şekillerle.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve weather`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı parçalı bulutlu.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Sunny Day** | `level-541-weather-sunny-day.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **Partly Cloudy** | `level-542-weather-partly-cloudy.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
+| 3 | **Thermometer** | `level-543-weather-thermometer.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %92 | Easy |
+| 4 | **Windsock** | `level-544-weather-windsock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
+| 5 | **Rain Boots** | `level-545-weather-rain-boots.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %83 | Medium |
+| 6 | **Hail** | `level-546-weather-hail.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %71 | Medium |
+| 7 | **Icicles** | `level-547-weather-icicles.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %67 | Medium |
+| 8 | **Fog** | `level-548-weather-fog.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %62 | Hard |
+| 9 | **Hurricane** | `level-549-weather-hurricane.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
+| 10 | **Blizzard** | `level-550-weather-blizzard.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 63 | %50 | Hard |
+| 11 | **Heat Wave** | `level-551-weather-heat-wave.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
+| 12 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×36 | 1728 | 10 | all | 5 | 76 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

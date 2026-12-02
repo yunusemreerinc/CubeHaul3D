@@ -466,6 +466,18 @@
     { "level": "dino-ankylosaurus", "tiers": ["dino-ankylosaurus-very-easy", "dino-ankylosaurus-easy", "dino-ankylosaurus-medium", "dino-ankylosaurus-hard", "dino-ankylosaurus-extreme"] },
     { "level": "dino-hatchling", "tiers": ["dino-hatchling-very-easy", "dino-hatchling-easy", "dino-hatchling-medium", "dino-hatchling-hard", "dino-hatchling-extreme"] },
     { "level": "dino-volcano", "tiers": ["dino-volcano-very-easy", "dino-volcano-easy", "dino-volcano-medium", "dino-volcano-hard", "dino-volcano-extreme"] },
-    { "level": "dino-prehistoric-valley", "tiers": ["dino-prehistoric-valley-very-easy", "dino-prehistoric-valley-easy", "dino-prehistoric-valley-medium", "dino-prehistoric-valley-hard", "dino-prehistoric-valley-extreme"] }
+    { "level": "dino-prehistoric-valley", "tiers": ["dino-prehistoric-valley-very-easy", "dino-prehistoric-valley-easy", "dino-prehistoric-valley-medium", "dino-prehistoric-valley-hard", "dino-prehistoric-valley-extreme"] },
+    { "level": "weather-sunny-day", "tiers": ["weather-sunny-day-very-easy", "weather-sunny-day-easy", "weather-sunny-day-medium", "weather-sunny-day-hard", "weather-sunny-day-extreme"] },
+    { "level": "weather-partly-cloudy", "tiers": ["weather-partly-cloudy-very-easy", "weather-partly-cloudy-easy", "weather-partly-cloudy-medium", "weather-partly-cloudy-hard", "weather-partly-cloudy-extreme"] },
+    { "level": "weather-thermometer", "tiers": ["weather-thermometer-very-easy", "weather-thermometer-easy", "weather-thermometer-medium", "weather-thermometer-hard", "weather-thermometer-extreme"] },
+    { "level": "weather-windsock", "tiers": ["weather-windsock-very-easy", "weather-windsock-easy", "weather-windsock-medium", "weather-windsock-hard", "weather-windsock-extreme"] },
+    { "level": "weather-rain-boots", "tiers": ["weather-rain-boots-very-easy", "weather-rain-boots-easy", "weather-rain-boots-medium", "weather-rain-boots-hard", "weather-rain-boots-extreme"] },
+    { "level": "weather-hail", "tiers": ["weather-hail-very-easy", "weather-hail-easy", "weather-hail-medium", "weather-hail-hard", "weather-hail-extreme"] },
+    { "level": "weather-icicles", "tiers": ["weather-icicles-very-easy", "weather-icicles-easy", "weather-icicles-medium", "weather-icicles-hard", "weather-icicles-extreme"] },
+    { "level": "weather-fog", "tiers": ["weather-fog-very-easy", "weather-fog-easy", "weather-fog-medium", "weather-fog-hard", "weather-fog-extreme"] },
+    { "level": "weather-hurricane", "tiers": ["weather-hurricane-very-easy", "weather-hurricane-easy", "weather-hurricane-medium", "weather-hurricane-hard", "weather-hurricane-extreme"] },
+    { "level": "weather-blizzard", "tiers": ["weather-blizzard-very-easy", "weather-blizzard-easy", "weather-blizzard-medium", "weather-blizzard-hard", "weather-blizzard-extreme"] },
+    { "level": "weather-heat-wave", "tiers": ["weather-heat-wave-very-easy", "weather-heat-wave-easy", "weather-heat-wave-medium", "weather-heat-wave-hard", "weather-heat-wave-extreme"] },
+    { "level": "weather-weather-map", "tiers": ["weather-weather-map-very-easy", "weather-weather-map-easy", "weather-weather-map-medium", "weather-weather-map-hard", "weather-weather-map-extreme"] }
   ]
 }
