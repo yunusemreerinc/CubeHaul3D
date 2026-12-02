@@ -370,9 +370,12 @@ namespace CubeHaul.LevelPack
                     PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id);
                     LevelDefinition best = null;
                     double bestScore = double.PositiveInfinity;
+                    // Seeds 1–12 first; only when none of them gives a tray in the band, 13–48 as well (a level whose
+                    // difficulties were made before this second pass keeps them: it found one in the first).
+                    for (int pass = 0; pass < 2 && (pass == 0 || bestScore >= 10); pass++)
                     foreach ((OpenEdges edges, double shuffle, int slots) in TierPresets[k])
                     {
-                        for (int seed = 1; seed <= 12; seed++)
+                        for (int seed = pass == 0 ? 1 : 13; seed <= (pass == 0 ? 12 : 48); seed++)
                         {
                             LevelDraft d = LevelDraft.FromDefinition(new LevelDefinition
                             {

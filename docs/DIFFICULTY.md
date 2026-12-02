@@ -67,6 +67,9 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 - **Hedef kazanma oranları** (24 rastgele oyunda): Very Easy %100 (en az %90), Easy %85, Medium %65, Hard %45,
   Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
+  Bunların hiçbiri zorluğun aralığına düşmezse ayarlar 13–48 seed'le bir daha deneniyor. İlk turda aralıkta bir tepsi
+  bulan bölümlerin sonucu bu yüzden değişmiyor. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  ikinci turla %83 oldu.
 - **Seçim kuralı:** Seçilen tepsi doğrulanmış (`solveGreedy`) ve hedefe en yakın olan oluyor. Ayrıca **dikkatli oyuncu
   onu oyunun gerçek oturumunda, kamyonların zamanlamasıyla ve ek slot kullanmadan kazanmak zorunda**; kazanamıyorsa
   seçilmiyor.
@@ -81,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 584 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–96) > Medium (%63–67) > Hard > Extreme (%0–33). Kalabalık
+**Sonuç:** 584 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–92) > Medium (%63–67) > Hard > Extreme (%0–33). Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
