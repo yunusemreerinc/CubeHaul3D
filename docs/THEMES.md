@@ -67,7 +67,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Buildings | Igloo, Tent, Log Cabin, Lighthouse, Windmill, Skyscraper, Treehouse, Castle, Pagoda, Suspension Bridge, Stadium (binalar, rafta; [LEVEL_PACK.md §3.31](LEVEL_PACK.md)) | 2 Energy bölümü |
 | Retro | Floppy Disk, Cassette Tape, Lava Lamp, Rotary Phone, Film Camera, Retro TV, Joystick, Typewriter, Record Player, Boombox, Arcade Machine, Jukebox (retro eşyalar, rafta; [LEVEL_PACK.md §3.32](LEVEL_PACK.md)) | 2 Buildings bölümü |
 | Spacecraft | Capsule, Lunar Lander, Space Probe, Solar Sail, Escape Pod, Mars Helicopter, Space Plane, Space Freighter, Starfighter, Asteroid Miner, Launch Pad, Space Dock (uzay araçları, rafta; [LEVEL_PACK.md §3.33](LEVEL_PACK.md)) | 2 Retro bölümü |
-| Emojis | Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi (yüzler, kedi ve maymun yüzleri, kalpler, konuşma balonları…) 39 el hareketi, Animals & Nature grubunun 160 hayvan ve bitkisi, Food & Drink grubunun 131 yiyecek ve içeceği ve Symbols grubunun 224 sembolünün hepsi (zorluk sırasıyla, rafta; [LEVEL_PACK.md §3.34](LEVEL_PACK.md)) | 2 Spacecraft bölümü |
+| Emojis | Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi (yüzler, kedi ve maymun yüzleri, kalpler, konuşma balonları…) 39 el hareketi, Animals & Nature grubunun 160 hayvan ve bitkisi, Food & Drink grubunun 131 yiyecek ve içeceği, Travel & Places grubunun 219 yer, taşıt, saat ve gök emojisi ve Symbols grubunun 224 sembolünün hepsi (zorluk sırasıyla, rafta; [LEVEL_PACK.md §3.34](LEVEL_PACK.md)) | 2 Spacecraft bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
