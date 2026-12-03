@@ -84,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 2274 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–92) > Medium (%63–67) > Hard > Extreme (%0–33). Kalabalık
+**Sonuç:** 2274 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–92) > Medium (%58–67) > Hard > Extreme (%0–33). Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
