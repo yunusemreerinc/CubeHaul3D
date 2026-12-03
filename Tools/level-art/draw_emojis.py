@@ -3,12 +3,13 @@
 Emojis of Unicode (Emoji 17.0), in Unicode's order, each on a 48 x 36 board of soft lilac: all 171 of the Smileys &
 Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…), the
 39 hand gestures of People & Body (all but the middle finger), all 160 of the Animals & Nature group (the animal faces
-and animals, birds, reptiles, sea creatures, bugs, flowers and plants) and all 224 of the Symbols group (signs, arrows,
+and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 of the Food & Drink group (fruit,
+vegetables, bread and meals, Asian food, sweets, drinks and the dishes) and all 224 of the Symbols group (signs, arrows,
 religious and zodiac signs, media buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
 from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
 that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
 Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Lion Emoji, Whale Emoji, Plus Emoji, No Entry Emoji…).
+Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -2230,6 +2231,666 @@ def n_leafless_tree(p):
         p.line(pts, BRN, 2)
 
 
+# ---- food and drink ------------------------------------------------------------------------------------------------
+
+PEAR, OLIVE, ICE, BEAN, CRUST = '#c8d84a', '#7a8a3a', '#a8e0f8', '#a0402a', '#a8642a'
+
+
+def stalk(p, x, y, h=5, c=BRN): p.line([(x, y), (x + 1, y - h)], c, 2)
+
+def plate(p, y=30, c=WHT, rim=GREY, x0=2, x1=45):
+    p.ell((x0, y - 5, x1, y + 5), rim); p.ell((x0 + 2, y - 4, x1 - 2, y + 3), c)
+
+def bowl(p, c=WHT, x0=6, x1=42, y=18, depth=16, band=None):
+    p.chord((x0, y - depth, x1, y + depth), 0, 180, c)
+    if band: p.chord((x0 + 2, y - depth + 4, x1 - 2, y + depth - 3), 30, 150, band)
+
+def steam(p, xs, y0=1, y1=9, c=GREY):
+    for x in xs: p.line([(x, y1), (x - 2, y1 - 3), (x, y1 - 5), (x - 2, y0)], c)
+
+def outline(p, pts, c=GREY, w=1): p.line(pts + [pts[0]], c, w)
+
+
+# fruit
+
+def f_grapes(p):
+    p.line([(24, 8), (28, 1)], BRN, 2); leaf(p, 26, 5, 38, 2, 4, GRN)
+    for (x, y) in ((16, 10), (23, 10), (30, 10), (13, 16), (20, 16), (27, 16), (34, 16), (17, 22), (24, 22), (31, 22), (20, 28), (27, 28), (24, 33)):
+        oval(p, x, y, 4, 4, PUR); dot2(p, x - 2, y - 2, '#c7a3ff')
+
+def f_melon(p):
+    oval(p, 24, 19, 17, 15, LGRN)
+    for x in (14, 19, 24, 29, 34): p.line([(x, 5 + abs(24 - x) // 3), (x, 33 - abs(24 - x) // 3)], CREAM)
+    for y in (10, 16, 22, 28): p.line([(9 + abs(19 - y) // 2, y), (39 - abs(19 - y) // 2, y)], CREAM)
+    p.line([(24, 4), (25, 0)], BRN, 2)
+
+def f_watermelon(p):
+    p.chord((2, -18, 46, 34), 0, 180, GRN); p.chord((4, -16, 44, 31), 0, 180, WHT); p.chord((6, -14, 42, 29), 0, 180, RED)
+    for (x, y) in ((14, 20), (20, 24), (24, 18), (28, 24), (34, 20), (17, 14), (31, 14)): p.rect((x, y, x + 1, y + 2), BLACK)
+
+def citrus(p, c, hi, rx=15, ry=14, pointed=False):
+    oval(p, 24, 20, rx, ry, c)
+    if pointed: p.poly([(24 - rx - 4, 20), (24 - rx + 2, 16), (24 - rx + 2, 24)], c); p.poly([(24 + rx + 4, 20), (24 + rx - 2, 16), (24 + rx - 2, 24)], c)
+    oval(p, 17, 14, 3, 2, hi); leaf(p, 24, 6, 36, 1, 3, GRN); stalk(p, 24, 7, 3)
+
+def f_tangerine(p): citrus(p, ORG, YEL)
+def f_lemon(p): citrus(p, YEL, CREAM, 14, 12, True)
+def f_lime(p): citrus(p, GRN, LGRN, 14, 12, True)
+
+def f_banana(p):
+    p.chord((2, -20, 44, 32), 20, 160, YEL); p.chord((6, -22, 42, 24), 20, 160, BG)
+    p.rect((38, 13, 41, 17), BRN); p.rect((4, 13, 7, 17), BRN); p.arc((6, -14, 40, 28), 40, 140, GOLD, 1)
+
+def f_pineapple(p):
+    for (x1, y1) in ((16, 0), (24, 0), (32, 0), (12, 6), (36, 6)): leaf(p, 24, 12, x1, y1, 3, GRN)
+    oval(p, 24, 23, 11, 12, YEL)
+    for y in range(14, 35, 5):
+        for x in range(14 + (y // 5) % 2 * 3, 36, 6):
+            if ((x - 24) / 10) ** 2 + ((y - 23) / 11) ** 2 < 0.85: p.line([(x - 2, y - 2), (x, y), (x + 2, y - 2)], GOLD)
+
+def f_mango(p):
+    p.ell((8, 8, 40, 34), ORG); p.chord((8, 8, 40, 34), 180, 290, RED); oval(p, 30, 26, 4, 3, YEL)
+    leaf(p, 22, 8, 36, 2, 3, GRN); stalk(p, 21, 9, 3)
+
+def apple(p, c, hi):
+    oval(p, 18, 20, 11, 13, c); oval(p, 30, 20, 11, 13, c); p.rect((18, 22, 30, 33), c)
+    stalk(p, 24, 9, 6); leaf(p, 25, 5, 36, 3, 3, GRN); oval(p, 15, 15, 2, 3, hi)
+
+def f_red_apple(p): apple(p, RED, PINKA)
+def f_green_apple(p): apple(p, LGRN, WHT)
+
+def f_pear(p):
+    oval(p, 24, 24, 13, 11, PEAR); oval(p, 24, 13, 8, 9, PEAR); stalk(p, 24, 5, 4); leaf(p, 25, 3, 35, 2, 3, GRN); oval(p, 19, 22, 2, 3, CREAM)
+
+def f_peach(p):
+    oval(p, 24, 21, 15, 13, '#ffb08a'); p.chord((9, 8, 39, 34), 300, 420, PINKD); p.arc((14, 6, 30, 34), 300, 420, PINKD, 1)
+    leaf(p, 24, 8, 36, 2, 4, GRN); leaf(p, 24, 8, 13, 3, 3, GRN)
+
+def f_cherries(p):
+    p.line([(14, 24), (24, 6), (32, 2)], GRN, 2); p.line([(32, 26), (26, 8)], GRN, 2); leaf(p, 26, 5, 38, 4, 3, GRN)
+    for x in (14, 32): oval(p, x, 27, 7, 7, RED); dot2(p, x - 3, 24, PINKA)
+
+def f_strawberry(p):
+    p.poly([(8, 12), (40, 12), (24, 35)], RED); oval(p, 16, 14, 8, 8, RED); oval(p, 32, 14, 8, 8, RED)
+    for (x, y) in ((14, 16), (22, 15), (30, 16), (18, 22), (26, 21), (34, 18), (22, 28), (28, 26)): dot2(p, x, y, YEL)
+    for (x1, y1) in ((12, 6), (20, 2), (28, 2), (36, 6)): leaf(p, 24, 8, x1, y1, 2, GRN)
+
+def f_blueberries(p):
+    for (x, y) in ((15, 14), (30, 12), (22, 25), (35, 25), (10, 26)):
+        oval(p, x, y, 7, 7, BLU); oval(p, x - 2, y - 2, 2, 2, '#a8c8f8'); p.rect((x - 1, y - 1, x + 1, y + 1), '#1b3f8a')
+
+def f_kiwi_fruit(p):
+    oval(p, 24, 18, 18, 16, BRN); oval(p, 24, 18, 16, 14, GRN); oval(p, 24, 18, 6, 5, CREAM)
+    for k in range(12): a = math.radians(k * 30); dot2(p, round(24 + 9 * math.cos(a)), round(18 + 8 * math.sin(a)), BLACK)
+
+
+# vegetables
+
+def f_tomato(p):
+    oval(p, 24, 21, 17, 13, RED); oval(p, 16, 16, 3, 2, PINKA)
+    for a in (-150, -110, -70, -30): r = math.radians(a); leaf(p, 24, 9, 24 + 9 * math.cos(r), 9 + 7 * math.sin(r) + 4, 2, GRN)
+    stalk(p, 24, 9, 4, GRN)
+
+def f_olive(p):
+    p.line([(4, 6), (44, 14)], BRN, 2); leaf(p, 12, 8, 6, 18, 3, DGRN); leaf(p, 34, 12, 42, 2, 3, DGRN); leaf(p, 22, 10, 26, 0, 3, DGRN)
+    for (x, y) in ((18, 20), (31, 24)): p.line([(x, y - 7), (x, y - 10)], BRN); p.ell((x - 6, y - 8, x + 6, y + 8), OLIVE); dot2(p, x - 3, y - 4, PEAR)
+
+def f_coconut(p):
+    p.chord((4, 4, 44, 44), 180, 360, BRN); p.chord((7, 7, 41, 41), 180, 360, WHT); p.rect((4, 24, 44, 26), BRN)
+    p.ell((4, 22, 44, 34), BRN); p.ell((7, 22, 41, 30), WHT); p.ell((12, 24, 36, 28), CREAM)
+
+def f_avocado(p):
+    p.ell((12, 10, 38, 35), DGRN); oval(p, 25, 10, 8, 9, DGRN)
+    p.ell((14, 12, 36, 33), LGRN); oval(p, 25, 11, 6, 7, LGRN); oval(p, 25, 24, 7, 7, BRN); dot2(p, 22, 21, FUR)
+
+def f_eggplant(p):
+    p.line([(10, 28), (20, 22), (30, 12), (36, 8)], PUR, 12); oval(p, 9, 28, 6, 6, PUR); dot2(p, 14, 22, '#c7a3ff'); dot2(p, 20, 17, '#c7a3ff')
+    for (x1, y1) in ((30, 6), (34, 16), (40, 12)): leaf(p, 38, 6, x1, y1, 3, GRN)
+    stalk(p, 39, 6, 5, GRN)
+
+def f_potato(p):
+    p.ell((5, 8, 43, 32), TAN); p.ell((5, 8, 43, 32), TAN)
+    for (x, y) in ((14, 14), (26, 12), (34, 20), (18, 25), (28, 26)): p.line([(x, y), (x + 2, y + 1)], FUR)
+    oval(p, 12, 18, 2, 1, CREAM)
+
+def f_carrot(p):
+    p.poly([(6, 34), (34, 10), (40, 18)], ORG)
+    for (x1, y1) in ((36, 0), (44, 2), (46, 10)): leaf(p, 37, 13, x1, y1, 3, GRN)
+    for t in (0.3, 0.5, 0.7): x, y = 6 + 30 * t, 34 - 22 * t; p.line([(x, y - 2), (x + 3, y + 1)], DORG)
+
+def f_ear_of_corn(p):
+    leaf(p, 6, 34, 38, 0, 6, YEL)
+    for t in range(2, 10):
+        x, y = 6 + 32 * t / 11, 34 - 34 * t / 11
+        for d in (-3, 0, 3): dot2(p, round(x + d * 0.7), round(y + d * 0.65), GOLD)
+    leaf(p, 4, 35, 22, 10, 4, GRN); leaf(p, 4, 35, 30, 26, 4, GRN); leaf(p, 4, 35, 14, 8, 3, LGRN)
+
+def f_hot_pepper(p):
+    p.line([(6, 30), (14, 30), (24, 26), (32, 18), (36, 10)], RED, 7); oval(p, 6, 31, 3, 3, RED)
+    p.poly([(32, 8), (42, 6), (40, 14)], GRN); p.line([(40, 8), (44, 2)], GRN, 2); p.line([(12, 27), (22, 23)], PINKA)
+
+def f_bell_pepper(p):
+    for x in (15, 24, 33): p.ell((x - 9, 8, x + 9, 34), GRN)
+    p.line([(19, 10), (19, 32)], DGRN); p.line([(29, 10), (29, 32)], DGRN); p.rect((20, 4, 28, 9), DGRN); stalk(p, 24, 5, 4, DGRN)
+    oval(p, 12, 16, 2, 4, LGRN)
+
+def f_cucumber(p):
+    p.line([(6, 28), (40, 8)], GRN, 11); oval(p, 6, 28, 5, 5, GRN); oval(p, 40, 8, 5, 5, LGRN); oval(p, 40, 8, 3, 3, CREAM)
+    for t in (0.2, 0.4, 0.6, 0.8): x, y = 6 + 34 * t, 28 - 20 * t; dot2(p, round(x - 2), round(y - 3), DGRN); dot2(p, round(x + 2), round(y + 2), DGRN)
+
+def f_leafy_green(p):
+    for (x1, y1, c) in ((8, 4, GRN), (40, 4, GRN), (24, 0, LGRN), (4, 18, DGRN), (44, 18, DGRN)): leaf(p, 24, 34, x1, y1, 7, c)
+    for (x1, y1) in ((24, 4), (10, 8), (38, 8)): p.line([(24, 34), (x1, y1)], WHT)
+
+def f_broccoli(p):
+    p.poly([(20, 20), (28, 20), (30, 35), (18, 35)], LGRN)
+    for (x, y, r) in ((14, 14, 7), (24, 10, 8), (34, 14, 7), (19, 19, 6), (29, 19, 6)): oval(p, x, y, r, r, GRN)
+    for (x, y) in ((12, 11), (22, 6), (27, 9), (35, 11), (18, 17), (30, 17)): oval(p, x, y, 1, 1, DGRN)
+
+def f_garlic(p):
+    oval(p, 24, 21, 14, 12, WHT); p.poly([(19, 11), (24, 0), (29, 11)], WHT)
+    p.line([(19, 11), (14, 20), (17, 32)], GREY); p.line([(29, 11), (34, 20), (31, 32)], GREY); p.line([(24, 8), (24, 33)], GREY)
+    for x in range(19, 31, 3): p.line([(x, 33), (x - 1, 35)], TAN)
+    oval(p, 15, 23, 2, 4, PINKA)
+
+def f_onion(p):
+    oval(p, 24, 22, 15, 12, FUR); p.poly([(18, 13), (24, 2), (30, 13)], FUR); p.line([(24, 3), (26, 0)], BRN, 2)
+    for x in (16, 32): p.arc((x - 8, 10, x + 8, 34), 270 if x < 24 else 90, 90 if x < 24 else 270, BRN, 1)
+    p.line([(24, 8), (24, 33)], BRN); oval(p, 16, 18, 2, 3, TAN)
+
+def f_peanuts(p):
+    for (cx, cy, s) in ((16, 18, 1), (32, 18, -1)):
+        oval(p, cx, cy - 7, 6, 7, TAN); oval(p, cx, cy + 7, 6, 7, TAN); p.rect((cx - 4, cy - 3, cx + 4, cy + 3), TAN)
+        for dy in (-9, -4, 5, 10): p.line([(cx - 3, cy + dy), (cx + 3, cy + dy)], FUR)
+
+def f_beans(p):
+    for (x, y) in ((14, 12), (32, 14), (22, 26)):
+        p.ell((x - 9, y - 6, x + 9, y + 6), BEAN); p.ell((x - 3, y - 7, x + 3, y - 3), BG); dot2(p, x - 5, y, '#d0705a')
+
+def f_chestnut(p):
+    p.poly([(24, 2), (40, 20), (38, 30), (10, 30), (8, 20)], BRN); p.ell((8, 24, 40, 34), CREAM); oval(p, 24, 4, 2, 2, TAN)
+    oval(p, 18, 14, 3, 5, '#b07a45')
+
+def f_ginger_root(p):
+    for (x, y, rx, ry) in ((12, 22, 8, 7), (24, 18, 9, 8), (36, 22, 8, 7), (20, 10, 5, 6), (33, 11, 4, 5), (28, 28, 6, 5)): oval(p, x, y, rx, ry, TAN)
+    for (x, y) in ((12, 22), (24, 16), (36, 22), (20, 9)): p.line([(x - 2, y), (x + 2, y)], FUR)
+
+def f_pea_pod(p):
+    p.chord((2, -6, 46, 34), 15, 165, GRN); p.chord((6, -4, 42, 28), 15, 165, DGRN)
+    for x in (13, 20, 27, 34): oval(p, x, 22 - abs(24 - x) // 5, 4, 4, LGRN)
+    p.line([(42, 22), (46, 16)], GRN, 2)
+
+def f_brown_mushroom(p):
+    p.rrect((18, 18, 30, 34), CREAM, 3); p.chord((5, 2, 43, 38), 180, 360, BRN); p.chord((5, 2, 43, 38), 180, 240, '#b07a45')
+    for x in range(10, 40, 4): p.line([(x, 20), (24, 23)], TAN)
+
+def f_root_vegetable(p):
+    for (x1, y1) in ((14, 0), (24, 0), (34, 2)): leaf(p, 24, 14, x1, y1, 3, GRN)
+    p.line([(24, 13), (24, 4)], '#c0306a', 2)
+    oval(p, 24, 22, 11, 10, '#a3185a'); p.poly([(16, 26), (32, 26), (24, 35)], '#a3185a'); oval(p, 19, 18, 2, 3, PINKD)
+
+
+# bread and meals
+
+def f_bread(p):
+    p.rrect((5, 14, 43, 32), FUR, 4); oval(p, 13, 15, 9, 8, FUR); oval(p, 24, 13, 10, 9, FUR); oval(p, 35, 15, 9, 8, FUR)
+    for x in (12, 22, 32): p.line([(x, 10), (x + 5, 16)], TAN, 2)
+    p.rect((7, 26, 41, 30), CRUST)
+
+def f_croissant(p):
+    for (x, y, r, c) in ((8, 24, 5, CRUST), (40, 24, 5, CRUST), (14, 19, 7, FUR), (34, 19, 7, FUR), (24, 16, 9, TAN)): oval(p, x, y, r, r, c)
+    for x in (17, 31): p.line([(x, 12), (x + (2 if x > 24 else -2), 25)], CRUST)
+
+def f_baguette_bread(p):
+    p.line([(5, 32), (43, 4)], FUR, 10); oval(p, 5, 32, 5, 5, FUR); oval(p, 43, 4, 5, 4, FUR)
+    for t in (0.25, 0.45, 0.65, 0.85): x, y = 5 + 38 * t, 32 - 28 * t; p.line([(x - 4, y - 1), (x + 1, y + 3)], CREAM, 2)
+
+def f_flatbread(p):
+    p.ell((3, 6, 45, 32), TAN); p.ell((6, 9, 42, 29), CREAM)
+    for (x, y) in ((14, 14), (24, 12), (33, 15), (18, 22), (29, 23), (38, 21), (10, 20)): p.ell((x - 2, y - 1, x + 2, y + 2), FUR)
+
+def f_pretzel(p):
+    p.arc((4, 4, 26, 30), 0, 360, CRUST, 5); p.arc((22, 4, 44, 30), 0, 360, CRUST, 5)
+    p.line([(10, 32), (24, 18), (38, 32)], CRUST, 5)
+    for (x, y) in ((8, 10), (15, 5), (33, 5), (40, 11), (24, 13), (12, 26), (36, 26)): p.rect((x, y, x + 1, y), WHT)
+
+def f_bagel(p):
+    oval(p, 24, 18, 19, 15, FUR); oval(p, 24, 16, 17, 12, TAN); oval(p, 24, 18, 6, 4, BG)
+    for (x, y) in ((14, 10), (22, 7), (31, 9), (36, 16), (12, 19), (30, 25), (18, 25)): p.rect((x, y, x + 1, y), CREAM)
+
+def f_pancakes(p):
+    plate(p, 31)
+    for y in (26, 21, 16, 11): p.ell((8, y - 4, 40, y + 4), CRUST); p.ell((8, y - 5, 40, y + 2), TAN)
+    p.ell((8, 3, 40, 12), DBRN); p.rect((20, 4, 28, 8), YEL); p.line([(34, 9), (34, 18)], DBRN, 2)
+
+def f_waffle(p):
+    p.rrect((7, 3, 41, 33), GOLD, 4); p.rrect((9, 5, 39, 31), TAN, 3)
+    for k in range(1, 5): p.line([(9 + k * 6, 5), (9 + k * 6, 31)], GOLD, 2); p.line([(9, 5 + k * 5 + 1), (39, 5 + k * 5 + 1)], GOLD, 2)
+
+def f_cheese_wedge(p):
+    p.poly([(4, 18), (40, 6), (44, 14), (44, 32), (4, 32)], YEL); p.poly([(4, 18), (40, 6), (44, 14), (8, 20)], '#ffe07a')
+    for (x, y, r) in ((14, 26, 3), (26, 22, 2), (34, 27, 3), (38, 18, 2), (20, 29, 1)): oval(p, x, y, r, r, GOLD)
+
+def f_meat_on_bone(p):
+    p.line([(8, 28), (38, 8)], WHT, 4)
+    for (x, y) in ((6, 30), (40, 6)): oval(p, x - 2, y, 3, 3, WHT); oval(p, x + 2, y, 3, 3, WHT)
+    p.ell((12, 8, 36, 30), BRN); p.ell((14, 10, 30, 22), FUR)
+
+def f_poultry_leg(p):
+    p.line([(28, 22), (40, 32)], WHT, 4); oval(p, 42, 31, 3, 3, WHT); oval(p, 39, 34, 3, 3, WHT)
+    p.ell((4, 2, 32, 28), FUR); oval(p, 13, 10, 5, 4, TAN); dot2(p, 22, 18, CRUST); dot2(p, 10, 20, CRUST)
+
+def f_cut_of_meat(p):
+    p.ell((4, 6, 44, 32), WHT); p.ell((6, 8, 42, 30), RED); oval(p, 30, 15, 5, 4, WHT); oval(p, 30, 15, 2, 2, PINKA)
+    for (a, b) in (((10, 22), (22, 26)), ((14, 14), (22, 18))): p.line([a, b], PINKA)
+
+def f_bacon(p):
+    for y0 in (6, 20):
+        pts = [(4 + k * 4, y0 + round(3 * math.sin(k * 0.9))) for k in range(11)]
+        p.line(pts, RED, 9); p.line([(x, y + 1) for x, y in pts], PINKA, 2); p.line([(x, y - 3) for x, y in pts], WHT, 1)
+
+def f_hamburger(p):
+    p.chord((6, 0, 42, 24), 180, 360, FUR)
+    for (x, y) in ((16, 5), (24, 3), (32, 5), (20, 8), (28, 8)): p.rect((x, y, x + 1, y), CREAM)
+    p.line([(5, 13), (11, 15), (17, 13), (23, 15), (29, 13), (35, 15), (43, 13)], GRN, 3)
+    p.poly([(7, 16), (41, 16), (36, 21), (12, 21)], YEL); p.rrect((5, 19, 43, 25), DBRN, 3); p.rrect((7, 26, 41, 32), FUR, 3)
+
+def f_french_fries(p):
+    for (k, x) in enumerate(range(13, 36, 4)): p.rect((x, 3 + (k % 3) * 3, x + 2, 20), YEL)
+    p.poly([(9, 14), (39, 14), (35, 34), (13, 34)], RED); p.chord((14, 10, 34, 22), 0, 180, YEL)
+    p.ell((20, 20, 28, 27), YEL); p.ell((22, 22, 26, 25), RED)
+
+def f_pizza(p):
+    p.poly([(4, 4), (44, 4), (24, 35)], YEL); p.rect((4, 1, 44, 5), CRUST)
+    for (x, y) in ((16, 10), (30, 10), (24, 20), (23, 27)): oval(p, x, y, 3, 3, RED)
+    for (x, y) in ((22, 11), (31, 17), (17, 16)): dot2(p, x, y, GRN)
+
+def f_hot_dog(p):
+    p.line([(6, 26), (40, 10)], FUR, 12); p.line([(4, 22), (44, 6)], '#b3402a', 5); p.line([(10, 21), (14, 17), (18, 19), (22, 15), (26, 17), (30, 13), (34, 15), (38, 11)], YEL, 2)
+    p.line([(8, 29), (42, 13)], FUR, 4)
+
+def f_sandwich(p):
+    p.poly([(4, 30), (40, 4), (44, 30)], TAN); p.poly([(4, 30), (40, 4), (44, 30)], TAN)
+    p.line([(4, 30), (40, 4)], FUR, 2); p.rect((4, 26, 44, 30), FUR)
+    p.line([(8, 24), (14, 22), (20, 24), (26, 22), (32, 24), (38, 22), (44, 24)], GRN, 2)
+    p.poly([(14, 22), (44, 22), (44, 18), (20, 18)], RED); p.rect((4, 31, 44, 33), FUR)
+
+def f_taco(p):
+    for (x, y, c) in ((14, 12, GRN), (20, 9, RED), (28, 8, GRN), (34, 11, DBRN), (24, 12, YEL), (38, 14, GRN)): oval(p, x, y, 4, 3, c)
+    p.chord((4, 6, 44, 46), 180, 360, GOLD); p.chord((6, 10, 42, 46), 180, 360, YEL)
+    for (x, y) in ((12, 22), (20, 18), (30, 19), (36, 24)): dot2(p, x, y, GOLD)
+
+def f_burrito(p):
+    p.line([(6, 30), (36, 10)], CREAM, 14); oval(p, 6, 30, 7, 7, CREAM)
+    oval(p, 38, 9, 7, 7, TAN); oval(p, 38, 9, 5, 5, DBRN); dot2(p, 36, 7, RED); dot2(p, 39, 10, GRN); dot2(p, 40, 6, YEL)
+    p.poly([(2, 24), (20, 13), (26, 22), (8, 34)], GREY); p.line([(4, 26), (20, 16)], WHT)
+
+def f_tamale(p):
+    p.poly([(4, 20), (16, 8), (32, 8), (44, 20), (32, 32), (16, 32)], '#d8c080')
+    p.ell((14, 13, 34, 27), YEL); p.ell((18, 16, 30, 24), RED)
+    p.line([(16, 8), (16, 32)], '#a89050', 2); p.line([(32, 8), (32, 32)], '#a89050', 2)
+
+def f_stuffed_flatbread(p):
+    p.chord((4, -4, 44, 36), 20, 160, CREAM)
+    for (x, y, c) in ((14, 18, GRN), (20, 15, RED), (27, 16, GRN), (33, 18, BRN), (24, 19, YEL), (17, 21, BRN)): oval(p, x, y, 4, 3, c)
+    p.poly([(6, 22), (42, 22), (36, 32), (12, 32)], TAN); p.line([(6, 22), (42, 22)], FUR)
+
+def f_falafel(p):
+    bowl(p, WHT, 4, 44, 20, 14)
+    for (x, y) in ((16, 15), (32, 15), (24, 10)): oval(p, x, y, 7, 6, BRN); dot2(p, x - 2, y - 2, FUR); dot2(p, x + 2, y + 1, DBRN)
+    leaf(p, 8, 16, 2, 8, 2, GRN)
+
+def f_egg(p): p.ell((13, 2, 35, 34), WHT); p.ell((13, 10, 35, 34), WHT); p.ell((16, 10, 20, 18), CREAM)
+
+def f_cooking(p):
+    p.line([(34, 24), (46, 32)], BLACK, 4); oval(p, 20, 20, 18, 14, BLACK); oval(p, 20, 20, 15, 11, DGREY)
+    p.ell((8, 11, 30, 29), WHT); oval(p, 19, 19, 5, 5, YEL); dot2(p, 17, 17, WHT)
+
+def f_shallow_pan_of_food(p):
+    for x in (2, 44): p.rect((x - 2, 14, x + 2, 20), BLACK)
+    oval(p, 24, 18, 21, 14, BLACK); oval(p, 24, 17, 19, 12, GOLD)
+    for (x, y, c) in ((14, 14, RED), (28, 12, GRN), (34, 20, RED), (20, 22, GRN), (24, 16, '#ff9e7a'), (32, 14, '#ff9e7a'), (12, 20, BLACK)): oval(p, x, y, 2, 2, c)
+
+def f_pot_of_food(p):
+    steam(p, (18, 26, 34), 0, 9)
+    p.rect((4, 14, 44, 17), GREY); p.rrect((8, 15, 40, 34), DGREY, 4); p.rect((2, 18, 8, 21), DGREY); p.rect((40, 18, 46, 21), DGREY)
+    p.ell((8, 11, 40, 19), DORG); oval(p, 16, 14, 2, 2, GRN); oval(p, 28, 15, 2, 2, ORG); oval(p, 33, 13, 2, 2, GRN)
+
+def f_fondue(p):
+    p.line([(28, 18), (40, 0)], GREY, 1); p.rect((38, 0, 44, 5), TAN)
+    p.ell((6, 10, 42, 20), YEL); p.chord((6, 0, 42, 36), 0, 180, RED); p.ell((6, 12, 42, 18), YEL)
+    p.rect((10, 28, 38, 32), BLACK); p.rect((14, 32, 16, 35), BLACK); p.rect((32, 32, 34, 35), BLACK)
+    p.ell((18, 31, 30, 34), ORG)
+
+def f_bowl_with_spoon(p):
+    p.line([(28, 14), (44, 0)], GREY, 2); p.ell((26, 10, 32, 16), GREY)
+    p.ell((6, 12, 42, 20), CREAM)
+    for (x, y) in ((14, 15), (20, 14), (26, 16), (33, 14), (18, 17)): oval(p, x, y, 2, 1, GOLD)
+    bowl(p, TBLUE, 6, 42, 16, 18)
+
+def f_green_salad(p):
+    for (x, y, r, c) in ((14, 14, 7, GRN), (24, 10, 8, LGRN), (34, 14, 7, GRN), (20, 14, 5, DGRN)): oval(p, x, y, r, r, c)
+    oval(p, 30, 12, 3, 3, RED); oval(p, 16, 10, 3, 3, RED)
+    bowl(p, WHT, 4, 44, 16, 18, TBLUE)
+
+def f_popcorn(p):
+    for (x, y) in ((14, 9), (20, 5), (26, 6), (32, 9), (17, 13), (24, 11), (31, 13), (38, 13), (10, 13)): oval(p, x, y, 4, 4, WHT); dot2(p, x, y, CREAM)
+    p.poly([(9, 14), (39, 14), (35, 35), (13, 35)], WHT)
+    for x in (13, 21, 29): p.poly([(x, 14), (x + 4, 14), (x + 3, 35), (x + 1, 35)], RED)
+    p.poly([(37, 14), (39, 14), (35, 35), (34, 35)], RED)
+
+def f_butter(p):
+    plate(p, 28)
+    p.poly([(10, 14), (30, 10), (38, 16), (38, 26), (18, 30), (10, 24)], YEL); p.poly([(10, 14), (30, 10), (38, 16), (18, 20)], '#ffe07a')
+    p.line([(18, 20), (18, 30)], GOLD)
+
+def f_salt(p):
+    p.chord((14, 2, 34, 20), 180, 360, GREY); p.rect((14, 10, 34, 12), GREY)
+    for (x, y) in ((20, 6), (24, 4), (28, 6)): dot2(p, x, y, BLACK)
+    p.poly([(14, 12), (34, 12), (36, 34), (12, 34)], WHT); p.rect((14, 18, 34, 26), TBLUE); glyph(p, 'S', WHT, (19, 18, 29, 26))
+
+def f_canned_food(p):
+    p.rect((10, 6, 38, 32), GREY); p.ell((10, 2, 38, 10), GREY); p.ell((12, 3, 36, 9), WHT); p.ell((10, 28, 38, 35), GREY)
+    p.rect((10, 12, 38, 26), RED); p.ell((18, 14, 30, 24), WHT); oval(p, 24, 19, 3, 3, ORG)
+    p.line([(10, 12), (38, 12)], DGREY); p.line([(10, 26), (38, 26)], DGREY)
+
+def f_bento_box(p):
+    p.rect((3, 4, 45, 33), BLACK); p.rect((5, 6, 25, 31), WHT); p.rect((27, 6, 43, 17), GRN); p.rect((27, 19, 43, 31), ORG)
+    oval(p, 15, 18, 3, 3, RED); p.rect((29, 8, 33, 15), LGRN); p.rect((35, 21, 41, 25), YEL)
+
+def f_rice_cracker(p):
+    oval(p, 24, 18, 18, 16, FUR); oval(p, 24, 18, 16, 14, TAN); p.chord((6, 2, 42, 34), 300, 420, BLACK)
+    for (x, y) in ((14, 12), (20, 24), (26, 10)): dot2(p, x, y, FUR)
+
+def f_rice_ball(p):
+    p.poly([(24, 2), (44, 32), (4, 32)], WHT); oval(p, 24, 6, 4, 4, WHT); p.ell((4, 26, 44, 34), WHT)
+    p.rect((16, 20, 32, 34), BLACK); p.rect((18, 22, 30, 22), DGRN)
+
+def f_cooked_rice(p):
+    for (x, y) in ((14, 14), (20, 10), (27, 10), (33, 14), (24, 14)): oval(p, x, y, 6, 5, WHT)
+    for (x, y) in ((16, 12), (24, 8), (30, 12), (21, 15)): dot2(p, x, y, CREAM)
+    bowl(p, TBLUE, 4, 44, 16, 18, WHT)
+
+def f_curry_rice(p):
+    plate(p, 26, WHT, GREY, 1, 46)
+    p.ell((6, 16, 26, 30), WHT); p.ell((22, 16, 42, 30), '#c47a1a'); oval(p, 30, 22, 3, 2, ORG); oval(p, 36, 24, 2, 2, ORG); oval(p, 28, 26, 2, 2, BRN)
+    p.line([(30, 20), (44, 6)], GREY, 2); p.ell((27, 17, 33, 22), GREY)
+
+def f_steaming_bowl(p):
+    steam(p, (16, 22), 0, 8); p.line([(28, 0), (40, 16)], BRN, 2); p.line([(34, 0), (42, 14)], BRN, 2)
+    p.ell((6, 12, 42, 20), YEL); p.line([(10, 15), (38, 15)], GOLD); oval(p, 30, 15, 3, 2, WHT); oval(p, 30, 15, 1, 1, PINKA); leaf(p, 12, 15, 20, 14, 2, GRN)
+    bowl(p, RED, 6, 42, 16, 18, '#ffcf6a')
+
+def f_spaghetti(p):
+    plate(p, 26, WHT, GREY, 1, 46)
+    for k in range(5): p.arc((8 + k * 2, 14 + k, 40 - k * 2, 32 - k), 0, 360, YEL, 2)
+    p.ell((14, 14, 34, 26), YEL); p.ell((18, 15, 30, 22), RED); oval(p, 24, 17, 3, 3, BRN); leaf(p, 20, 15, 16, 12, 2, GRN)
+
+def f_roasted_sweet_potato(p):
+    p.line([(8, 26), (40, 12)], '#8a2a4a', 13); oval(p, 7, 27, 6, 6, '#8a2a4a'); oval(p, 41, 11, 6, 6, '#8a2a4a')
+    p.poly([(18, 14), (32, 8), (36, 18), (22, 24)], YEL); p.line([(20, 18), (32, 13)], GOLD)
+
+def f_oden(p):
+    p.line([(4, 35), (40, 0)], TAN, 2)
+    p.poly([(10, 20), (20, 20), (15, 30)], GREY); oval(p, 22, 15, 6, 6, YEL); p.rrect((26, 2, 36, 12), CREAM, 2)
+    p.line([(28, 5), (34, 9)], BRN)
+
+def f_sushi(p):
+    p.rrect((6, 18, 42, 32), WHT, 5)
+    p.rrect((4, 8, 44, 22), '#ff8a65', 5)
+    for x in (14, 22, 30, 38): p.line([(x, 9), (x - 4, 21)], '#ffd0b8', 2)
+    p.rect((20, 8, 26, 32), BLACK)
+
+def f_fried_shrimp(p):
+    p.line([(6, 30), (14, 22), (24, 14), (34, 10)], GOLD, 11)
+    for (x, y) in ((10, 25), (16, 20), (22, 16), (28, 12)): dot2(p, x, y, CRUST)
+    p.poly([(34, 8), (46, 0), (44, 8), (46, 14)], RED); oval(p, 6, 30, 5, 5, GOLD)
+
+def f_fish_cake_with_swirl(p):
+    for k in range(20): a = math.radians(k * 18); oval(p, 24 + 16 * math.cos(a), 18 + 15 * math.sin(a), 3, 3, WHT)
+    oval(p, 24, 18, 16, 15, WHT); spiral(p, 24, 18, 11, 2, PINKD, 2)
+
+def f_moon_cake(p):
+    for k in range(12): a = math.radians(k * 30); oval(p, 24 + 15 * math.cos(a), 18 + 14 * math.sin(a), 4, 4, CRUST)
+    oval(p, 24, 18, 15, 14, CRUST); oval(p, 24, 18, 12, 11, GOLD); oval(p, 24, 18, 5, 5, CRUST); star(p, 24, 18, 4, YEL)
+
+def f_dango(p):
+    p.line([(24, 2), (24, 35)], TAN, 2)
+    for (y, c) in ((8, PINKA), (18, WHT), (28, LGRN)): oval(p, 24, y, 7, 5, c)
+
+def f_dumpling(p):
+    p.chord((4, 4, 44, 40), 180, 360, CREAM); p.rect((4, 22, 44, 26), CREAM)
+    for x in range(10, 40, 5): p.line([(x, 6 + abs(24 - x) // 3), (x + 2, 13 + abs(24 - x) // 4)], TAN)
+    p.ell((8, 22, 40, 30), TAN)
+
+def f_fortune_cookie(p):
+    p.ell((3, 8, 45, 34), GOLD); p.poly([(16, 6), (24, 20), (32, 6)], BG); p.line([(24, 20), (24, 32)], CRUST, 2)
+    p.arc((6, 10, 22, 32), 200, 300, CRUST, 1); p.arc((26, 10, 42, 32), 240, 340, CRUST, 1)
+    p.poly([(26, 20), (44, 14), (46, 18), (28, 24)], WHT); p.line([(32, 20), (42, 17)], RED)
+
+def f_takeout_box(p):
+    p.arc((14, 0, 34, 20), 180, 360, RED, 2)
+    p.poly([(10, 10), (38, 10), (34, 34), (14, 34)], WHT); p.poly([(10, 10), (24, 16), (38, 10), (24, 4)], CREAM)
+    p.poly([(16, 18), (32, 18), (30, 28), (18, 28)], RED); glyph(p, '福', WHT, (19, 19, 29, 27), 'cjk')
+
+
+# sweets
+
+def f_soft_ice_cream(p):
+    p.poly([(15, 16), (33, 16), (24, 35)], TAN)
+    for (a, b) in (((18, 18), (27, 30)), ((30, 18), (21, 30))): p.line([a, b], FUR)
+    for (y, w) in ((14, 12), (9, 9), (4, 6)): p.ell((24 - w, y - 4, 24 + w, y + 4), WHT)
+    p.poly([(22, 1), (24, -3), (27, 1)], WHT); p.line([(14, 13), (34, 13)], CREAM); p.line([(17, 8), (31, 8)], CREAM)
+
+def f_shaved_ice(p):
+    p.chord((8, 0, 40, 30), 180, 360, WHT); p.chord((8, 0, 40, 30), 200, 300, RED)
+    p.ell((14, 4, 22, 12), RED)
+    p.line([(28, 6), (36, 2)], GREY, 2)
+    bowl(p, TBLUE, 6, 42, 15, 18, WHT); p.rect((20, 32, 28, 35), TBLUE)
+
+def f_ice_cream(p):
+    for (x, y, c) in ((16, 12, PINKA), (32, 12, BRN), (24, 6, CREAM)): oval(p, x, y, 8, 7, c)
+    oval(p, 24, 0, 2, 2, RED)
+    bowl(p, GREY, 6, 42, 16, 16, WHT); p.rect((20, 31, 28, 35), GREY)
+
+def f_doughnut(p):
+    oval(p, 24, 18, 19, 16, TAN); oval(p, 24, 17, 17, 13, PINKA); oval(p, 24, 18, 6, 5, TAN); oval(p, 24, 18, 4, 3, BG)
+    for (x, y, c) in ((14, 10, BLU), (22, 7, YEL), (32, 9, WHT), (36, 17, GRN), (12, 20, YEL), (30, 25, BLU), (18, 26, WHT), (36, 23, RED)):
+        p.line([(x, y), (x + 2, y + 1)], c, 1)
+
+def f_cookie(p):
+    oval(p, 24, 18, 18, 16, FUR); oval(p, 20, 14, 12, 10, TAN)
+    for (x, y) in ((14, 12), (24, 9), (32, 14), (18, 22), (28, 24), (36, 22), (22, 16)): p.rect((x, y, x + 2, y + 2), DBRN)
+
+def f_birthday_cake(p):
+    for x in (16, 24, 32): p.rect((x - 1, 1, x, 8), WHT); oval(p, x - 0.5, 0, 1, 1, ORG)
+    p.rrect((10, 8, 38, 18), PINKA, 2); p.rrect((4, 18, 44, 33), PINKA, 2)
+    p.line([(10, 10), (14, 13), (18, 10), (22, 13), (26, 10), (30, 13), (34, 10), (38, 13)], WHT, 2)
+    p.line([(4, 20), (9, 24), (14, 20), (19, 24), (24, 20), (29, 24), (34, 20), (39, 24), (44, 20)], WHT, 2)
+    p.rect((2, 32, 46, 34), GREY)
+
+def f_shortcake(p):
+    p.poly([(4, 18), (34, 8), (44, 14), (44, 32), (4, 32)], CREAM)
+    p.rect((4, 22, 44, 24), RED); p.rect((4, 27, 44, 28), PINKA)
+    p.poly([(4, 18), (34, 8), (44, 14), (14, 22)], WHT); p.poly([(30, 4), (36, 4), (33, 12)], RED); oval(p, 33, 6, 3, 3, RED)
+    for (x, y) in ((8, 20), (20, 16), (26, 15)): oval(p, x, y, 2, 2, WHT)
+
+def f_cupcake(p):
+    oval(p, 24, 2, 3, 3, RED)
+    for (y, w) in ((15, 15), (10, 12), (6, 8)): p.ell((24 - w, y - 5, 24 + w, y + 5), PINKA)
+    p.poly([(9, 18), (39, 18), (35, 35), (13, 35)], TBLUE)
+    for x in (15, 21, 27, 33): p.line([(x, 18), (x + (24 - x) // 6, 35)], WHT)
+    for (x, y) in ((16, 12), (24, 9), (31, 13), (20, 5)): p.line([(x, y), (x + 2, y)], WHT)
+
+def f_pie(p):
+    p.poly([(4, 16), (36, 4), (44, 12), (44, 30), (4, 30)], CRUST); p.poly([(6, 18), (36, 8), (42, 13), (42, 22), (6, 22)], RED)
+    p.poly([(4, 16), (36, 4), (44, 12), (12, 20)], TAN)
+    for (a, b) in (((12, 14), (20, 17)), ((22, 10), (30, 13)), ((16, 12), (32, 6))): p.line([a, b], CRUST)
+    p.rect((4, 22, 44, 30), TAN)
+
+def f_chocolate_bar(p):
+    p.poly([(4, 14), (30, 2), (44, 22), (18, 34)], DBRN)
+    for t in (0.33, 0.66): p.line([(4 + 26 * t, 14 - 12 * t), (18 + 26 * t, 34 - 12 * t)], BRN, 1); p.line([(4 + 14 * t, 14 + 20 * t), (30 + 14 * t, 2 + 20 * t)], BRN, 1)
+    p.poly([(17, 34), (11, 25), (37, 13), (44, 22)], RED); p.line([(12, 26), (38, 14)], GOLD, 2)
+
+def f_candy(p):
+    p.poly([(4, 8), (14, 14), (14, 22), (4, 28)], RED); p.poly([(44, 8), (34, 14), (34, 22), (44, 28)], RED)
+    oval(p, 24, 18, 11, 9, RED)
+    for x in (18, 24, 30): p.line([(x - 3, 10), (x + 3, 26)], WHT, 2)
+
+def f_lollipop(p):
+    p.line([(24, 22), (24, 35)], WHT, 2); oval(p, 24, 13, 12, 12, PINKA); spiral(p, 24, 13, 11, 3, RED, 2)
+
+def f_custard(p):
+    plate(p, 29)
+    p.poly([(14, 8), (34, 8), (40, 28), (8, 28)], YEL); p.ell((14, 4, 34, 12), BRN); p.poly([(14, 8), (34, 8), (33, 12), (15, 12)], BRN)
+    p.line([(20, 12), (19, 18)], BRN, 2); p.line([(30, 12), (31, 16)], BRN, 2); oval(p, 24, 4, 2, 2, RED)
+
+def f_honey_pot(p):
+    p.ell((8, 8, 40, 35), ORG); p.rect((14, 4, 34, 10), ORG); p.ell((14, 2, 34, 8), YEL)
+    p.line([(17, 6), (17, 14)], YEL, 3); p.line([(30, 6), (30, 12)], YEL, 3)
+    p.rect((14, 18, 34, 28), CREAM); glyph(p, 'HONEY', BRN, (15, 20, 33, 26))
+
+
+# drinks
+
+def f_baby_bottle(p):
+    p.poly([(21, 1), (27, 1), (28, 7), (20, 7)], TAN); p.rect((17, 7, 31, 11), TBLUE)
+    p.rrect((16, 11, 32, 34), WHT, 3)
+    p.rect((17, 18, 31, 33), CREAM)
+    for y in (16, 22, 28): p.line([(16, y), (20, y)], TBLUE)
+
+def f_glass_of_milk(p):
+    p.poly([(14, 10), (34, 10), (32, 33), (16, 33)], WHT); p.line([(13, 4), (15, 34), (33, 34), (35, 4)], GREY)
+    p.line([(13, 4), (35, 4)], GREY); p.line([(15, 12), (33, 12)], CREAM)
+
+def f_hot_beverage(p):
+    steam(p, (19, 25, 31), 0, 8); plate(p, 31, WHT, GREY, 4, 44)
+    p.arc((32, 14, 44, 26), 270, 450, WHT, 3); p.chord((8, 0, 38, 34), 0, 180, WHT); p.rect((8, 12, 38, 17), WHT)
+    p.ell((10, 10, 36, 16), BRN)
+
+def f_teapot(p):
+    p.line([(36, 14), (42, 8), (46, 6)], GRN, 4); p.arc((2, 12, 14, 26), 90, 270, GRN, 3)
+    p.ell((8, 8, 40, 34), GRN); p.chord((14, 2, 34, 16), 180, 360, LGRN); oval(p, 24, 3, 2, 2, LGRN)
+    p.ell((14, 16, 26, 26), WHT); oval(p, 20, 21, 2, 2, PINKA)
+
+def f_teacup_without_handle(p):
+    steam(p, (20, 28), 0, 8); p.poly([(10, 10), (38, 10), (34, 34), (14, 34)], GRN); p.ell((10, 7, 38, 13), DGRN); p.ell((12, 8, 36, 12), '#d8e8a0')
+    p.rect((10, 18, 38, 20), LGRN)
+
+def f_sake(p):
+    p.poly([(14, 34), (14, 16), (19, 6), (19, 1), (25, 1), (25, 6), (30, 16), (30, 34)], WHT); p.rect((14, 18, 30, 26), TBLUE); oval(p, 22, 22, 3, 3, WHT)
+    p.rect((32, 26, 44, 34), WHT); p.rect((34, 26, 42, 28), CREAM)
+
+def f_bottle_with_popping_cork(p):
+    p.line([(8, 34), (28, 14)], DGRN, 12); p.line([(28, 14), (34, 8)], DGRN, 5); p.line([(14, 30), (22, 22)], GOLD, 5)
+    p.rect((38, 0, 43, 5), TAN)
+    for (x, y) in ((36, 10), (40, 12), (34, 4), (44, 10), (38, 16)): oval(p, x, y, 1, 1, WHT)
+
+def f_wine_glass(p):
+    p.chord((12, -6, 36, 22), 0, 180, RED); p.arc((12, -6, 36, 22), 0, 180, GREY, 1); p.line([(12, 0), (12, 8)], GREY); p.line([(36, 0), (36, 8)], GREY)
+    p.line([(24, 22), (24, 32)], GREY, 2); p.ell((15, 31, 33, 35), GREY)
+
+def f_cocktail_glass(p):
+    p.poly([(8, 4), (40, 4), (24, 20)], ICE); outline(p, [(6, 2), (42, 2), (24, 21)], GREY)
+    p.line([(24, 20), (24, 32)], GREY, 2); p.ell((15, 31, 33, 35), GREY)
+    p.line([(30, 0), (20, 12)], BRN); oval(p, 21, 10, 3, 3, OLIVE); dot2(p, 21, 10, RED)
+
+def f_tropical_drink(p):
+    p.poly([(12, 10), (36, 10), (32, 34), (16, 34)], ORG); p.poly([(14, 22), (34, 22), (32, 34), (16, 34)], RED)
+    outline(p, [(12, 10), (36, 10), (32, 34), (16, 34)], GREY)
+    p.line([(30, 10), (40, 0)], WHT, 2); p.chord((2, 0, 26, 18), 180, 360, PINKA); p.line([(14, 9), (18, 14)], TAN); p.line([(14, 0), (14, 9)], PINKD)
+    oval(p, 36, 10, 3, 3, YEL)
+
+def mug(p, x0, top=8, beer=YEL):
+    p.arc((x0 + 14, top + 6, x0 + 24, top + 18), 270, 450, WHT, 3)
+    p.rect((x0, top + 3, x0 + 17, top + 25), beer); outline(p, [(x0, top), (x0 + 17, top), (x0 + 17, top + 25), (x0, top + 25)], GREY)
+    for k in range(4): oval(p, x0 + 2 + k * 4, top + 1, 3, 3, WHT)
+    for x in (x0 + 5, x0 + 11): p.line([(x, top + 8), (x, top + 22)], GOLD)
+
+def f_beer_mug(p): mug(p, 12, 6)
+
+def f_clinking_beer_mugs(p):
+    mug(p, 2, 8); mug(p, 24, 4)
+    for (a, b) in (((22, 0), (22, 3)), ((19, 1), (17, -1)), ((25, 1), (27, -1))): p.line([a, b], YEL)
+
+def flute(p, x, tilt):
+    p.poly([(x - 4 + tilt, 2), (x + 4 + tilt, 2), (x + 3, 20), (x - 3, 20)], YEL); outline(p, [(x - 4 + tilt, 2), (x + 4 + tilt, 2), (x + 3, 20), (x - 3, 20)], GREY)
+    p.line([(x, 20), (x, 31)], GREY, 2); p.line([(x - 5, 32), (x + 5, 32)], GREY, 2)
+    for (dx, dy) in ((-1, 10), (1, 14), (0, 6)): dot2(p, x + dx, dy, WHT)
+
+def f_clinking_glasses(p):
+    flute(p, 16, 4); flute(p, 32, -4)
+    for (a, b) in (((24, 0), (24, 3)), ((21, 1), (19, -1)), ((27, 1), (29, -1))): p.line([a, b], YEL)
+
+def f_tumbler_glass(p):
+    p.rect((12, 16, 36, 33), GOLD); p.rect((16, 18, 22, 24), ICE); p.rect((25, 17, 31, 23), ICE)
+    outline(p, [(10, 6), (38, 6), (37, 34), (11, 34)], GREY, 2)
+
+def f_pouring_liquid(p):
+    p.poly([(4, 6), (24, 2), (28, 14), (10, 22)], ICE); outline(p, [(2, 4), (24, 0), (30, 16), (8, 24)], GREY, 2)
+    p.line([(28, 6), (34, 14), (36, 24), (36, 32)], SEA, 3); p.ell((26, 30, 46, 35), SEA)
+
+def f_cup_with_straw(p):
+    p.line([(28, 0), (24, 8)], WHT, 2); p.line([(28, 0), (34, 0)], WHT, 2)
+    p.rect((12, 6, 36, 10), WHT); p.poly([(13, 10), (35, 10), (32, 34), (16, 34)], RED); p.rect((15, 18, 33, 22), WHT)
+
+def f_bubble_tea(p):
+    p.line([(26, 0), (22, 30)], PINKA, 3)
+    p.poly([(12, 8), (36, 8), (32, 34), (16, 34)], '#c8905a'); p.ell((12, 4, 36, 12), WHT); p.ell((14, 5, 34, 11), CREAM)
+    for (x, y) in ((18, 30), (24, 31), (30, 30), (21, 25), (27, 26)): oval(p, x, y, 2, 2, BLACK)
+    outline(p, [(12, 8), (36, 8), (32, 34), (16, 34)], GREY)
+
+def f_beverage_box(p):
+    p.line([(30, 6), (34, 0), (40, 0)], WHT, 2)
+    p.poly([(12, 6), (32, 6), (36, 10), (36, 34), (16, 34), (12, 30)], ORG); p.poly([(32, 6), (36, 10), (36, 34), (32, 30)], DORG)
+    p.rect((12, 6, 32, 30), ORG); oval(p, 22, 18, 6, 6, YEL); leaf(p, 22, 12, 28, 9, 2, GRN)
+
+def f_mate(p):
+    p.line([(26, 14), (34, 0)], GREY, 2); p.rect((32, 0, 36, 2), GREY)
+    oval(p, 24, 22, 14, 13, BRN); p.rect((14, 10, 34, 14), DBRN); p.ell((14, 8, 34, 14), GRN)
+    for x in (16, 24, 32): p.line([(x, 14), (x, 33)], DBRN)
+
+def f_ice(p):
+    for (x0, y0) in ((6, 14), (24, 6), (22, 20)):
+        p.poly([(x0, y0 + 4), (x0 + 10, y0), (x0 + 18, y0 + 4), (x0 + 18, y0 + 14), (x0 + 8, y0 + 18), (x0, y0 + 14)], ICE)
+        p.poly([(x0, y0 + 4), (x0 + 10, y0), (x0 + 18, y0 + 4), (x0 + 8, y0 + 8)], WHT); p.line([(x0 + 8, y0 + 8), (x0 + 8, y0 + 18)], SEA)
+
+
+# dishes and tools
+
+def f_chopsticks(p): p.line([(4, 34), (40, 0)], RED, 3); p.line([(10, 35), (46, 6)], BRN, 3); p.line([(32, 8), (40, 0)], CREAM, 3)
+
+def fork(p, x, y0, y1):
+    p.rect((x - 4, y0, x + 4, y0 + 6), GREY); p.rect((x - 1, y0 + 6, x + 1, y1), GREY)
+    for dx in (-3, 0, 3): p.line([(x + dx, y0 - 5), (x + dx, y0)], GREY)
+
+def knife(p, x, y0, y1):
+    p.poly([(x - 2, y0), (x + 2, y0 - 2), (x + 2, y0 + 12), (x - 2, y0 + 12)], GREY); p.rect((x - 1, y0 + 12, x + 1, y1), DGREY)
+
+def f_fork_and_knife_with_plate(p):
+    p.ell((10, 2, 38, 34), WHT); p.ell((13, 5, 35, 31), GREY); p.ell((15, 7, 33, 29), WHT)
+    fork(p, 5, 9, 33); knife(p, 43, 6, 33)
+
+def f_fork_and_knife(p):
+    fork(p, 18, 7, 34); knife(p, 30, 4, 34)
+
+def f_spoon(p): p.ell((17, 1, 31, 16), GREY); p.ell((19, 3, 29, 13), '#b8bfcc'); p.rect((23, 16, 25, 35), GREY)
+
+def f_kitchen_knife(p):
+    p.poly([(2, 8), (30, 8), (30, 18), (14, 18)], GREY); p.line([(4, 9), (29, 9)], WHT); p.rect((30, 9, 46, 17), BRN)
+    for x in (35, 41): dot2(p, x, 12, CREAM)
+
+def f_jar(p):
+    p.rect((14, 2, 34, 8), GREY); p.rrect((10, 8, 38, 34), WHT, 5); p.rrect((12, 10, 36, 32), ICE, 4); p.rect((15, 12, 19, 28), WHT)
+
+def f_amphora(p):
+    p.arc((6, 6, 18, 20), 90, 270, DORG, 3); p.arc((30, 6, 42, 20), 270, 450, DORG, 3)
+    p.rect((19, 1, 29, 4), DORG); p.poly([(20, 4), (28, 4), (30, 10), (18, 10)], DORG)
+    p.ell((10, 8, 38, 30), DORG); p.poly([(18, 28), (30, 28), (26, 34), (22, 34)], DORG); p.rect((19, 33, 29, 35), DORG)
+    p.rect((11, 16, 37, 18), BLACK); p.line([(14, 22), (18, 26), (22, 22), (26, 26), (30, 22), (34, 26)], BLACK)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -2462,6 +3123,46 @@ SPEC = [
     ('four_leaf_clover', n_four_leaf_clover), ('maple_leaf', n_maple_leaf), ('fallen_leaf', n_fallen_leaf),
     ('leaf_fluttering_in_wind', n_leaf_fluttering_in_wind), ('empty_nest', n_empty_nest),
     ('nest_with_eggs', n_nest_with_eggs), ('mushroom', n_mushroom), ('leafless_tree', n_leafless_tree),
+    # Food & Drink
+    ('grapes', f_grapes), ('melon', f_melon), ('watermelon', f_watermelon), ('tangerine', f_tangerine),
+    ('lemon', f_lemon), ('lime', f_lime), ('banana', f_banana), ('pineapple', f_pineapple), ('mango', f_mango),
+    ('red_apple', f_red_apple), ('green_apple', f_green_apple), ('pear', f_pear), ('peach', f_peach),
+    ('cherries', f_cherries), ('strawberry', f_strawberry), ('blueberries', f_blueberries),
+    ('kiwi_fruit', f_kiwi_fruit), ('tomato', f_tomato), ('olive', f_olive), ('coconut', f_coconut),
+    ('avocado', f_avocado), ('eggplant', f_eggplant), ('potato', f_potato), ('carrot', f_carrot),
+    ('ear_of_corn', f_ear_of_corn), ('hot_pepper', f_hot_pepper), ('bell_pepper', f_bell_pepper),
+    ('cucumber', f_cucumber), ('leafy_green', f_leafy_green), ('broccoli', f_broccoli), ('garlic', f_garlic),
+    ('onion', f_onion), ('peanuts', f_peanuts), ('beans', f_beans), ('chestnut', f_chestnut),
+    ('ginger_root', f_ginger_root), ('pea_pod', f_pea_pod), ('brown_mushroom', f_brown_mushroom),
+    ('root_vegetable', f_root_vegetable), ('bread', f_bread), ('croissant', f_croissant),
+    ('baguette_bread', f_baguette_bread), ('flatbread', f_flatbread), ('pretzel', f_pretzel), ('bagel', f_bagel),
+    ('pancakes', f_pancakes), ('waffle', f_waffle), ('cheese_wedge', f_cheese_wedge), ('meat_on_bone', f_meat_on_bone),
+    ('poultry_leg', f_poultry_leg), ('cut_of_meat', f_cut_of_meat), ('bacon', f_bacon), ('hamburger', f_hamburger),
+    ('french_fries', f_french_fries), ('pizza', f_pizza), ('hot_dog', f_hot_dog), ('sandwich', f_sandwich),
+    ('taco', f_taco), ('burrito', f_burrito), ('tamale', f_tamale), ('stuffed_flatbread', f_stuffed_flatbread),
+    ('falafel', f_falafel), ('egg', f_egg), ('cooking', f_cooking), ('shallow_pan_of_food', f_shallow_pan_of_food),
+    ('pot_of_food', f_pot_of_food), ('fondue', f_fondue), ('bowl_with_spoon', f_bowl_with_spoon),
+    ('green_salad', f_green_salad), ('popcorn', f_popcorn), ('butter', f_butter), ('salt', f_salt),
+    ('canned_food', f_canned_food), ('bento_box', f_bento_box), ('rice_cracker', f_rice_cracker),
+    ('rice_ball', f_rice_ball), ('cooked_rice', f_cooked_rice), ('curry_rice', f_curry_rice),
+    ('steaming_bowl', f_steaming_bowl), ('spaghetti', f_spaghetti), ('roasted_sweet_potato', f_roasted_sweet_potato),
+    ('oden', f_oden), ('sushi', f_sushi), ('fried_shrimp', f_fried_shrimp),
+    ('fish_cake_with_swirl', f_fish_cake_with_swirl), ('moon_cake', f_moon_cake), ('dango', f_dango),
+    ('dumpling', f_dumpling), ('fortune_cookie', f_fortune_cookie), ('takeout_box', f_takeout_box),
+    ('soft_ice_cream', f_soft_ice_cream), ('shaved_ice', f_shaved_ice), ('ice_cream', f_ice_cream),
+    ('doughnut', f_doughnut), ('cookie', f_cookie), ('birthday_cake', f_birthday_cake), ('shortcake', f_shortcake),
+    ('cupcake', f_cupcake), ('pie', f_pie), ('chocolate_bar', f_chocolate_bar), ('candy', f_candy),
+    ('lollipop', f_lollipop), ('custard', f_custard), ('honey_pot', f_honey_pot), ('baby_bottle', f_baby_bottle),
+    ('glass_of_milk', f_glass_of_milk), ('hot_beverage', f_hot_beverage), ('teapot', f_teapot),
+    ('teacup_without_handle', f_teacup_without_handle), ('sake', f_sake),
+    ('bottle_with_popping_cork', f_bottle_with_popping_cork), ('wine_glass', f_wine_glass),
+    ('cocktail_glass', f_cocktail_glass), ('tropical_drink', f_tropical_drink), ('beer_mug', f_beer_mug),
+    ('clinking_beer_mugs', f_clinking_beer_mugs), ('clinking_glasses', f_clinking_glasses),
+    ('tumbler_glass', f_tumbler_glass), ('pouring_liquid', f_pouring_liquid), ('cup_with_straw', f_cup_with_straw),
+    ('bubble_tea', f_bubble_tea), ('beverage_box', f_beverage_box), ('mate', f_mate), ('ice', f_ice),
+    ('chopsticks', f_chopsticks), ('fork_and_knife_with_plate', f_fork_and_knife_with_plate),
+    ('fork_and_knife', f_fork_and_knife), ('spoon', f_spoon), ('kitchen_knife', f_kitchen_knife), ('jar', f_jar),
+    ('amphora', f_amphora),
     # Symbols
     ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
     ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
@@ -2588,7 +3289,16 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'dolphin': 'Dolphin Emoji', 'fish': 'Fish Emoji', 'shark': 'Shark Emoji', 'octopus': 'Octopus Emoji',
            'jellyfish': 'Jellyfish Emoji', 'crab': 'Crab Emoji', 'lobster': 'Lobster Emoji', 'squid': 'Squid Emoji',
            'spider_web': 'Spider Web Emoji', 'sunflower': 'Sunflower Emoji', 'tulip': 'Tulip Emoji',
-           'cactus': 'Cactus Emoji', 'mushroom': 'Mushroom Emoji'}
+           'cactus': 'Cactus Emoji', 'mushroom': 'Mushroom Emoji',
+           # Food & Drink: " Emoji" where another level has the name (Fruits, Vegetables, Food, Halloween, the first levels…)
+           'grapes': 'Grapes Emoji', 'watermelon': 'Watermelon Emoji', 'lemon': 'Lemon Emoji',
+           'banana': 'Banana Emoji', 'pineapple': 'Pineapple Emoji', 'pear': 'Pear Emoji', 'peach': 'Peach Emoji',
+           'strawberry': 'Strawberry Emoji', 'tomato': 'Tomato Emoji', 'eggplant': 'Eggplant Emoji',
+           'potato': 'Potato Emoji', 'carrot': 'Carrot Emoji', 'cucumber': 'Cucumber Emoji',
+           'broccoli': 'Broccoli Emoji', 'onion': 'Onion Emoji', 'pancakes': 'Pancakes Emoji', 'pizza': 'Pizza Emoji',
+           'hot_dog': 'Hot Dog Emoji', 'sandwich': 'Sandwich Emoji', 'taco': 'Taco Emoji', 'popcorn': 'Popcorn Emoji',
+           'sushi': 'Sushi Emoji', 'ice_cream': 'Ice Cream Emoji', 'cookie': 'Cookie Emoji',
+           'cupcake': 'Cupcake Emoji', 'candy': 'Candy Emoji'}
 
 
 def title(slug):
@@ -2603,7 +3313,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 594 and len(set(ORDER)) == 594
+    assert len(SPEC) == 725 and len(set(ORDER)) == 725
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
