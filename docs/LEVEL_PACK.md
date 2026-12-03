@@ -39,9 +39,9 @@
 - **Buildings:** 11 bina türü, igludan stadyuma, kolaydan uzmana; rafta (§3.31).
 - **Retro:** akıllı telefonlardan önceki günlerden 12 eşya, disketten müzik kutusuna, kolaydan uzmana; rafta (§3.32).
 - **Spacecraft:** 12 uzay aracı, dönüş kapsülünden uzay limanına, kolaydan uzmana; rafta (§3.33).
-- **Emojis:** Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi, 39 el hareketi, Animals & Nature grubunun 160 emojisi, Food & Drink grubunun 131 emojisi, Travel & Places grubunun 219 emojisi, Activities grubunun 85 emojisi, Objects grubunun 266 emojisi ve Symbols grubunun 224 sembolü, 1295 bölüm, kolaydan uzmana; rafta (§3.34).
+- **Emojis:** Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi, People & Body grubunun 387 emojisi (orta parmak hariç hepsi), Animals & Nature grubunun 160 emojisi, Food & Drink grubunun 131 emojisi, Travel & Places grubunun 219 emojisi, Activities grubunun 85 emojisi, Objects grubunun 266 emojisi ve Symbols grubunun 224 sembolü, 1643 bölüm, kolaydan uzmana; rafta (§3.34).
 
-Toplam 1926 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 1851'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2274 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2199'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -1258,9 +1258,14 @@ Cars'ın roketi tekrar edilmedi.
 ### 3.34 Emojis: emojiler (rafta)
 
 Emojis teması Unicode'un (Emoji 17.0) Smileys & Emotion grubunun 171 emojisinin hepsi: yüz ifadeleri, kafatası ve
-canavarlar, kedi ve maymun yüzleri, kalpler, öpücük izi, "100", konuşma ve düşünce balonları, "ZZZ"; ve People & Body
-grubunun el hareketleri: açık el, parmak işaretleri, işaret eden parmaklar, yumruklar, iki el (alkış, kalp eller, el
-sıkışma, dua eden eller…), 39 tane; Animals & Nature grubunun 160 emojisinin hepsi: hayvan yüzleri, memeliler, kuşlar,
+canavarlar, kedi ve maymun yüzleri, kalpler, öpücük izi, "100", konuşma ve düşünce balonları, "ZZZ"; People & Body
+grubunun orta parmak dışında 387 emojisinin hepsi: el hareketleri (açık el, parmak işaretleri, işaret eden parmaklar,
+yumruklar, iki el: alkış, kalp eller, el sıkışma, dua eden eller…, 39 tane), vücut parçaları, bebek, çocuk, yetişkin ve
+yaşlılar, saç çeşitleri ve sakallar, jestler (selam, eğilme, omuz silkme…), meslekler, taçlılar, gelin ve damat,
+hamileler ve bebek besleyenler, Noel Baba'lar, süper kahramanlar ve masal kişileri (büyücü, peri, vampir, deniz kızı,
+cin, zombi…), masaj ve saç kesimi, yürüyen, koşan, diz çöken, beyaz bastonlu ve tekerlekli sandalyedekiler (sağa
+bakanlarıyla), dansçılar, sporcular, banyo ve yatak, el ele tutuşan, öpüşen ve kalpli çiftler, 30 aile, siluetler,
+ayak izi ve parmak izi; Animals & Nature grubunun 160 emojisinin hepsi: hayvan yüzleri, memeliler, kuşlar,
 sürüngenler ve dinozorlar, deniz canlıları, böcekler, çiçekler, ağaçlar ve bitkiler; Food & Drink grubunun 131
 emojisinin hepsi: meyveler, sebzeler, ekmekler ve yemekler, Asya yemekleri, tatlılar, içecekler, tabak ve çatal bıçak;
 Travel & Places grubunun 219 emojisinin hepsi: küreler ve haritalar, dağlar ve binalar, manzaralar, trenler,
@@ -1274,9 +1279,9 @@ ve Symbols grubunun 224
 sembolünün hepsi: tabelalar ve yasak işaretleri, oklar,
 dini semboller, 13 burç, müzik çalar düğmeleri, ünlem ve soru işaretleri, tuş kapakları, harfli ve Japonca düğmeler,
 renkli daireler, kareler ve elmaslar (`Tools/level-art/draw_emojis.py`, kaynaklar `LevelSources/emojis/`). Middle
-Finger (orta parmak) bilerek konmadı. Toplam 1295 bölüm; tema ileride başka emoji grupları da alacak.
+Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka emoji grupları da alacak.
 
-- **Tahta:** 48×36, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 1728 küp, 2–10 renk (eller 3–5, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler 2–9,
+- **Tahta:** 48×36, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 1728 küp, 2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler 2–9,
   aktiviteler 2–9, nesneler 2–8, semboller 2–6).
 - **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
   Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
@@ -1289,7 +1294,10 @@ Finger (orta parmak) bilerek konmadı. Toplam 1295 bölüm; tema ileride başka 
   kadranı (24 saat emojisi aynı kadranda yalnız akrep ve yelkovanla ayrılıyor). Aktiviteler için: patlama ışınları,
   parıltı, madalya, top ve dikiş, bilet, bebek; iskambil renkleri yazı tipinden. Nesneler için: tişört, ayakkabı,
   hoparlör ve ses dalgası, nota, telefon, disk, kitap, sayfa, banknot, zarf, posta kutusu, klasör, takvim, grafik,
-  kilit, anahtar, ataç, zincir halkası, alev. Sembollerin çoğu, emojilerdeki gibi yuvarlak köşeli bir karonun üstünde bir
+  kilit, anahtar, ataç, zincir halkası, alev. İnsanlar için: baş (saç biçimi, sakal, ifade), omuzlar ve göğüs,
+  kol ve el; tam boy figürler yandan, eklem noktalarıyla (baş, boyun, kalça, dirsek, el, diz, ayak) bir pozdan
+  çiziliyor; sağa bakanlar aynadaki hali. Kadın, erkek ve kişi saç biçimi ve giysi rengiyle ayrılıyor; meslekler ve
+  masal kişileri şapka, giysi ve elde tutulan şeyle. Ten rengi çeşitleri yok; insanlar da sarı. Sembollerin çoğu, emojilerdeki gibi yuvarlak köşeli bir karonun üstünde bir
   işaret. Harfler, rakamlar ve karakter olan işaretler (oklar, burçlar, dini semboller, ©, ™…) sistemdeki yazı
   tiplerinden, sığdıkları en büyük boyutta piksele çevrilerek alınıyor: DejaVu Sans ve Serif, FreeFont, Japonca
   düğmeler için WenQuanYi Zen Hei. Tabelaların resimleri, medya düğmeleri ve şekiller burada çiziliyor. Betik bu yazı
@@ -1311,12 +1319,16 @@ Finger (orta parmak) bilerek konmadı. Toplam 1295 bölüm; tema ileride başka 
   **Ticket Emoji**, **Kite Emoji**, **Joystick Emoji** …; Unicode'daki yazılışıyla **Jack-O-Lantern**, **Yo-Yo**,
   **Piñata**. Objects'in 13 emojisi de: Instruments, New Year, Energy, Retro, Halloween ve Space yüzünden
   **Guitar Emoji**, **Drum Emoji**, **Bell Emoji**, **Battery Emoji**, **Floppy Disk Emoji**, **Candle Emoji**,
-  **Telescope Emoji** …; Unicode'daki yazılışıyla **T-Shirt**, **Woman's Hat**, **DVD**, **X-Ray** …
+  **Telescope Emoji** …; Unicode'daki yazılışıyla **T-Shirt**, **Woman's Hat**, **DVD**, **X-Ray** … People & Body'nin 7 emojisi de:
+  Professions ve Space yüzünden **Teacher Emoji**, **Farmer Emoji**, **Scientist Emoji**, **Pilot Emoji**,
+  **Firefighter Emoji**, **Police Officer Emoji**, **Astronaut Emoji** (Man Teacher, Woman Pilot … eklemesiz);
+  Unicode'daki yazılışıyla **Breast-Feeding**, **Mrs. Claus**; çiftler ve aileler Unicode'daki gibi kişiler iki
+  noktadan sonra: **Kiss: Woman, Man**, **Family: Man, Woman, Girl, Boy**, **Family: Adult, Child** …
 - **Zorluk:** Her emojiye karmaşıklığına (renk sayısı, dolu alan) göre %100'den %36'ya bir hedef verildi; her biri
   açık kenar "all" ve birkaç `shuffle`/seed içinden hedefe en yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle
   kuruldu. Tema bölümleri ölçülen zorluğa göre diziyor (`"themeOrder": "pack"`): %100'den (Dotted Line Face) %33'e
-  (National Park). El hareketleri, semboller, hayvanlar, bitkiler, yiyecek ve içecekler, seyahat ve yerler, aktiviteler, nesneler sonradan aynı yolla ayarlanıp zorluklarına göre aralara girdi; önceki
-  bölümlerin dosyaları ve ayarları değişmedi. 1295 bölüm 24 oyunla ölçülen 16 basamağa sığmadığından, Elements gibi, her
+  (National Park). El hareketleri, semboller, hayvanlar, bitkiler, yiyecek ve içecekler, seyahat ve yerler, aktiviteler, nesneler, insanlar ve vücut sonradan aynı yolla ayarlanıp zorluklarına göre aralara girdi; önceki
+  bölümlerin dosyaları ve ayarları değişmedi. 1643 bölüm 24 oyunla ölçülen 16 basamağa sığmadığından, Elements gibi, her
   bölüm bir öncekinden kesin olarak zor değil ama hiçbiri bir öncekinden kolay değil.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve emojis`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Grinning Face. Bölümlerin tam listesi `LevelSources/emojis/pack.json`'da, resimleri
@@ -1334,7 +1346,7 @@ Finger (orta parmak) bilerek konmadı. Toplam 1295 bölüm; tema ileride başka 
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-1926 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2274 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1357,7 +1369,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft ve Emojis** (1851 bölüm, 9255 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft ve Emojis** (2199 bölüm, 10995 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
