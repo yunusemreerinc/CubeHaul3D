@@ -3302,7 +3302,7 @@ def bus_side(p, body, stripe=WHT, x1=45):
 
 def bus_front(p, body):
     p.rrect((8, 2, 40, 31), body, 5); p.rect((11, 6, 37, 18), SEA); p.rect((14, 3, 34, 5), BLACK)
-    oval(p, 13, 24, 2, 2, YEL); oval(p, 35, 24, 2, 2, YEL); p.rect((19, 23, 29, 26), DGREY)
+    oval(p, 13, 24, 2, 2, YEL); oval(p, 35, 24, 2, 2, YEL); p.rect((19, 23, 29, 26), BLACK)
     p.rect((10, 31, 15, 35), BLACK); p.rect((33, 31, 38, 35), BLACK); p.rect((5, 8, 8, 12), body)
 
 def train_front(p, body, win=SEA, top=None):
