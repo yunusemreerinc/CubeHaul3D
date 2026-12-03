@@ -1369,11 +1369,58 @@ piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kules
 | 11 | **Geodesic Dome** | `level-2285-arch-geodesic-dome.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
 | 12 | **Amphitheater** | `level-2286-arch-amphitheater.level.json` | 48×36 | 1728 | 9 | all | 5 | 62 | %38 | Expert |
 
+### 3.36 Toys: oyuncaklar (rafta)
+
+Toys teması 24 bölüm: oyun odasında oyuncaklar, kolaydan uzmana (`Tools/level-art/draw_toys.py`, kaynaklar
+`LevelSources/toys/`). Temalar 12 bölümle sınırlı değil; bu tema 24 bölüm. Emojilerin oyuncak ayısı, uçurtması, yo-yosu
+ve iç içe bebekleri, Robots'un kurmalı robotu ve Amusement Park'ın atlıkarınca atı tekrar edilmedi; bölüm adları bütün
+temalarda tek.
+
+- **Tahta:** 48×36. Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 1728 küp, 5–14 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Yapı blokları, değnek at, topaç, lastik ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
+  bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
+  zıplayan top, şekil kutusu, oyuncak ksilofon, bebek evi, fırıldak, zekâ küpü, peluş tavşan ve kum kovası.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %29'a. 24 rastgele oyun yaklaşık 16 kademe
+  ölçebildiği için her bölüm bir öncekinden kesin zor olamıyor; Letters'taki kural geçerli: hiçbir bölüm öncekinden
+  kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün
+  beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve toys`; tema oyunun temalarının sonuna eklenir, 2 bölümle açılır,
+  kapağı sallanan at.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
+| 2 | **Hobby Horse** | `level-2288-toy-hobby-horse.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %100 | Easy |
+| 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
+| 4 | **Rubber Duck** | `level-2290-toy-rubber-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
+| 5 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
+| 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %92 | Easy |
+| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %88 | Medium |
+| 8 | **Rocking Horse** | `level-2294-toy-rocking-horse.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %88 | Medium |
+| 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %83 | Medium |
+| 10 | **Jack-in-the-Box** | `level-2296-toy-jack-in-the-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
+| 11 | **Marbles** | `level-2297-toy-marbles.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %79 | Medium |
+| 12 | **Pull-Along Dog** | `level-2298-toy-pull-along-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %75 | Medium |
+| 13 | **Stacking Rings** | `level-2299-toy-stacking-rings.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %75 | Medium |
+| 14 | **Wind-Up Mouse** | `level-2300-toy-wind-up-mouse.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %71 | Medium |
+| 15 | **Kaleidoscope** | `level-2301-toy-kaleidoscope.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %71 | Medium |
+| 16 | **Toy Soldier** | `level-2302-toy-toy-soldier.level.json` | 48×36 | 1728 | 11 | all | 5 | 73 | %67 | Medium |
+| 17 | **Bouncy Ball** | `level-2303-toy-bouncy-ball.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %58 | Hard |
+| 18 | **Shape Sorter** | `level-2304-toy-shape-sorter.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %58 | Hard |
+| 19 | **Toy Xylophone** | `level-2305-toy-toy-xylophone.level.json` | 48×36 | 1728 | 14 | all | 5 | 74 | %54 | Hard |
+| 20 | **Plush Bunny** | `level-2306-toy-plush-bunny.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %50 | Hard |
+| 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
+| 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %46 | Hard |
+| 23 | **Puzzle Cube** | `level-2309-toy-puzzle-cube.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
+| 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %29 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (426) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (427) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
