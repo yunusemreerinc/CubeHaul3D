@@ -2199,6 +2199,18 @@
     { "levelId": "emoji-man-climbing", "themeId": "emojis", "sha256": "b6bd0f48a81ecd56a60dade390f17ace53c2609f88e95765e68387359469fbc3" },
     { "levelId": "emoji-person-climbing", "themeId": "emojis", "sha256": "ba0648104903da9f71199b3df615906432f7cd833b1543723619b4139fc56cd6" },
     { "levelId": "emoji-woman-climbing", "themeId": "emojis", "sha256": "8427cd81d6fc8248ed5b7d802c0b54a7680c4f6772cba53e7414039642c51b6e" },
-    { "levelId": "emoji-woman-mountain-biking", "themeId": "emojis", "sha256": "b4f74011e30fb63925b208808cd719d1cd349c102c5fc64a81180460e6720c39" }
+    { "levelId": "emoji-woman-mountain-biking", "themeId": "emojis", "sha256": "b4f74011e30fb63925b208808cd719d1cd349c102c5fc64a81180460e6720c39" },
+    { "levelId": "arch-obelisk", "themeId": "architecture", "sha256": "955d8f00992615e0b030109435d7bb1897f1f3a113eedd0911591d1fb4fd3d6a" },
+    { "levelId": "arch-stone-circle", "themeId": "architecture", "sha256": "b5e52e72ecd6332bbb797ce44292f9ef367043d196bcdd922bd7bb0d9c9d69de" },
+    { "levelId": "arch-step-pyramid", "themeId": "architecture", "sha256": "3ed16feef3b6a4a680a5ba79dd88cb1705532b9a68d3f005c0c5756f35a85e20" },
+    { "levelId": "arch-triumphal-arch", "themeId": "architecture", "sha256": "54df69766a791b750b80a51db981337472e3b0b1e23754d19483c68dc4b7fe7b" },
+    { "levelId": "arch-aqueduct", "themeId": "architecture", "sha256": "9d78aa972299c32207b2078a7a0f44ad847d104b37f77364b39e4d2e050f6c24" },
+    { "levelId": "arch-greek-temple", "themeId": "architecture", "sha256": "a7539ebd306b4954ad9fb6fea1f892a08993bae6bd862deb294d26c0ae5f3d43" },
+    { "levelId": "arch-bell-tower", "themeId": "architecture", "sha256": "2d30ed3cc64763c0f2c5d1da1e952c3de838344de59ac4f1a331e751cbbdf251" },
+    { "levelId": "arch-ziggurat", "themeId": "architecture", "sha256": "1ab2fd65ded0abe8d8beb54580c48adeefec268fbf2b5fda38b095e33dbd23b0" },
+    { "levelId": "arch-onion-domes", "themeId": "architecture", "sha256": "67643362976119b0da70e74bb34765c05455d31c9951a3cdcfd8f43373807ecf" },
+    { "levelId": "arch-gothic-cathedral", "themeId": "architecture", "sha256": "42569c78bda793b5bd9b159e0a53642377c0b1adf8d175a7089a54900718e87a" },
+    { "levelId": "arch-geodesic-dome", "themeId": "architecture", "sha256": "21e7a090b7b9abf7522d347782770ef745c6a483711eb9a81343cf978ef454ed" },
+    { "levelId": "arch-amphitheater", "themeId": "architecture", "sha256": "a6c9b7a7f9b4c4a7917e292892cf3ac97ca8f5752aaaf1a6a1f8c4d8c8f233d6" }
   ]
 }

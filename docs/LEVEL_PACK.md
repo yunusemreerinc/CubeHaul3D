@@ -40,8 +40,9 @@
 - **Retro:** akıllı telefonlardan önceki günlerden 12 eşya, disketten müzik kutusuna, kolaydan uzmana; rafta (§3.32).
 - **Spacecraft:** 12 uzay aracı, dönüş kapsülünden uzay limanına, kolaydan uzmana; rafta (§3.33).
 - **Emojis:** Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi, People & Body grubunun 387 emojisi (orta parmak hariç hepsi), Animals & Nature grubunun 160 emojisi, Food & Drink grubunun 131 emojisi, Travel & Places grubunun 219 emojisi, Activities grubunun 85 emojisi, Objects grubunun 266 emojisi ve Symbols grubunun 224 sembolü, 1643 bölüm, kolaydan uzmana; rafta (§3.34).
+- **Architecture:** 12 mimari yapı, dikilitaştan amfitiyatroya, kolaydan uzmana; rafta (§3.35).
 
-Toplam 2274 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2199'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2286 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2211'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -1334,11 +1335,44 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
   açılır, kapağı Grinning Face. Bölümlerin tam listesi `LevelSources/emojis/pack.json`'da, resimleri
   `docs/theme-sheets`'te.
 
+### 3.35 Architecture: mimari yapılar (rafta)
+
+Architecture teması 12 bölüm: büyük mimari yapı türleri, en sadeden en kalabalığa (`Tools/level-art/draw_architecture.py`,
+kaynaklar `LevelSources/architecture/`). Tek bir ünlü yapı değil, yapı türleri çizildi. Buildings'in iglosu, çadırı,
+kulübesi, deniz feneri, yel değirmeni, gökdeleni, ağaç evi, kalesi, pagodası, asma köprüsü ve stadyumu, Geometry'nin
+piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kulesi).
+
+- **Tahta:** 48×36. Gündüz gökyüzü (`#a9d8f5`), altında yapının durduğu zemin (kum, çimen, yol ya da nehir), bazılarında
+  güneş ve bulut; 1728 küp, 5–9 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Dikilitaş, taş çember, basamaklı piramit, zafer takı, su kemeri, Yunan tapınağı, çan kulesi, zigurat,
+  soğan kubbeler, Gotik katedral, jeodezik kubbe ve amfitiyatro.
+- **Çizim:** Yalnızca basit şekillerle; yuvarlak ve sivri kemer, kubbe ve gölgeli yan yüz ortak parçalar.
+- **Zorluk:** Her bölüm bir öncekinden kesin olarak daha zor (%100'den %38'e); dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve architecture`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Yunan tapınağı.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Obelisk** | `level-2275-arch-obelisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Stone Circle** | `level-2276-arch-stone-circle.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %96 | Easy |
+| 3 | **Step Pyramid** | `level-2277-arch-step-pyramid.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %88 | Medium |
+| 4 | **Triumphal Arch** | `level-2278-arch-triumphal-arch.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %83 | Medium |
+| 5 | **Aqueduct** | `level-2279-arch-aqueduct.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
+| 6 | **Greek Temple** | `level-2280-arch-greek-temple.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %71 | Medium |
+| 7 | **Bell Tower** | `level-2281-arch-bell-tower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %67 | Medium |
+| 8 | **Ziggurat** | `level-2282-arch-ziggurat.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %62 | Hard |
+| 9 | **Onion Domes** | `level-2283-arch-onion-domes.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %54 | Hard |
+| 10 | **Gothic Cathedral** | `level-2284-arch-gothic-cathedral.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %50 | Hard |
+| 11 | **Geodesic Dome** | `level-2285-arch-geodesic-dome.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
+| 12 | **Amphitheater** | `level-2286-arch-amphitheater.level.json` | 48×36 | 1728 | 9 | all | 5 | 62 | %38 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (425) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (426) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -1346,7 +1380,7 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2274 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2286 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1369,7 +1403,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft ve Emojis** (2199 bölüm, 10995 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis ve Architecture** (2211 bölüm, 11055 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

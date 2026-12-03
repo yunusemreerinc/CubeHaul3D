@@ -1,0 +1,20 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Architecture (the obelisk to the amphitheater)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "arch-obelisk", "name": "Obelisk", "themeId": "architecture", "image": "arch-obelisk.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "arch-stone-circle", "name": "Stone Circle", "themeId": "architecture", "image": "arch-stone-circle.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.94},
+    {"levelId": "arch-step-pyramid", "name": "Step Pyramid", "themeId": "architecture", "image": "arch-step-pyramid.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 2.0, "targetWinRate": 0.89},
+    {"levelId": "arch-triumphal-arch", "name": "Triumphal Arch", "themeId": "architecture", "image": "arch-triumphal-arch.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.6, "targetWinRate": 0.83},
+    {"levelId": "arch-aqueduct", "name": "Aqueduct", "themeId": "architecture", "image": "arch-aqueduct.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 2.0, "targetWinRate": 0.78},
+    {"levelId": "arch-greek-temple", "name": "Greek Temple", "themeId": "architecture", "image": "arch-greek-temple.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.72},
+    {"levelId": "arch-bell-tower", "name": "Bell Tower", "themeId": "architecture", "image": "arch-bell-tower.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 2.0, "targetWinRate": 0.66},
+    {"levelId": "arch-ziggurat", "name": "Ziggurat", "themeId": "architecture", "image": "arch-ziggurat.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.6, "targetWinRate": 0.6},
+    {"levelId": "arch-onion-domes", "name": "Onion Domes", "themeId": "architecture", "image": "arch-onion-domes.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.5, "targetWinRate": 0.55},
+    {"levelId": "arch-gothic-cathedral", "name": "Gothic Cathedral", "themeId": "architecture", "image": "arch-gothic-cathedral.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.49},
+    {"levelId": "arch-geodesic-dome", "name": "Geodesic Dome", "themeId": "architecture", "image": "arch-geodesic-dome.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 2.0, "targetWinRate": 0.44},
+    {"levelId": "arch-amphitheater", "name": "Amphitheater", "themeId": "architecture", "image": "arch-amphitheater.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 2.0, "targetWinRate": 0.38}
+  ]
+}

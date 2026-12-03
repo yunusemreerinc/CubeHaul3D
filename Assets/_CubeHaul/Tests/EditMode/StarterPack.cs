@@ -42,6 +42,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Retro theme: twelve things from before smartphones, the floppy disk to the jukebox (Tools/level-art/draw_retro.py).</item>
     /// <item>The Spacecraft theme: twelve spacecraft, the capsule to the space dock (Tools/level-art/draw_spacecraft.py).</item>
     /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, all of People &amp; Body but the middle finger, all of Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities and Objects, and all 224 Symbols, 1643 emojis in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
+    /// <item>The Architecture theme: twelve kinds of great structure, the obelisk to the amphitheater (Tools/level-art/draw_architecture.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -218,6 +219,11 @@ namespace CubeHaul.Tests.EditMode
         public static readonly string[] SpacecraftIds =
             new[] { "capsule", "lunar-lander", "space-probe", "solar-sail", "escape-pod", "mars-helicopter", "space-plane", "cargo-ship", "starfighter", "asteroid-miner", "launch-pad", "space-dock" }
                 .Select(s => "craft-" + s).ToArray();
+
+        /// <summary>The Architecture theme's levels, the plainest first.</summary>
+        public static readonly string[] ArchitectureIds =
+            new[] { "obelisk", "stone-circle", "step-pyramid", "triumphal-arch", "aqueduct", "greek-temple", "bell-tower", "ziggurat", "onion-domes", "gothic-cathedral", "geodesic-dome", "amphitheater" }
+                .Select(s => "arch-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
@@ -527,8 +533,8 @@ namespace CubeHaul.Tests.EditMode
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -600,6 +606,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadSpacecraft() => LevelPack.Read(File.ReadAllText(Path.Combine(SpacecraftFolder, "pack.json")));
         public static string EmojisFolder => ProjectPaths.Of("LevelSources/emojis");
         public static LevelPack ReadEmojis() => LevelPack.Read(File.ReadAllText(Path.Combine(EmojisFolder, "pack.json")));
+        public static string ArchitectureFolder => ProjectPaths.Of("LevelSources/architecture");
+        public static LevelPack ReadArchitecture() => LevelPack.Read(File.ReadAllText(Path.Combine(ArchitectureFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -679,7 +687,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadRetro().Find(levelId);
             if (e != null) return (e, RetroFolder);
             e = ReadSpacecraft().Find(levelId);
-            return e != null ? (e, SpacecraftFolder) : (ReadEmojis().Find(levelId), EmojisFolder);
+            if (e != null) return (e, SpacecraftFolder);
+            e = ReadEmojis().Find(levelId);
+            return e != null ? (e, EmojisFolder) : (ReadArchitecture().Find(levelId), ArchitectureFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

@@ -2200,6 +2200,18 @@
     { "level": "emoji-person-climbing", "tiers": ["emoji-person-climbing-very-easy", "emoji-person-climbing-easy", "emoji-person-climbing-medium", "emoji-person-climbing-hard", "emoji-person-climbing-extreme"] },
     { "level": "emoji-woman-climbing", "tiers": ["emoji-woman-climbing-very-easy", "emoji-woman-climbing-easy", "emoji-woman-climbing-medium", "emoji-woman-climbing-hard", "emoji-woman-climbing-extreme"] },
     { "level": "emoji-national-park", "tiers": ["emoji-national-park-very-easy", "emoji-national-park-easy", "emoji-national-park-medium", "emoji-national-park-hard", "emoji-national-park-extreme"] },
-    { "level": "emoji-woman-mountain-biking", "tiers": ["emoji-woman-mountain-biking-very-easy", "emoji-woman-mountain-biking-easy", "emoji-woman-mountain-biking-medium", "emoji-woman-mountain-biking-hard", "emoji-woman-mountain-biking-extreme"] }
+    { "level": "emoji-woman-mountain-biking", "tiers": ["emoji-woman-mountain-biking-very-easy", "emoji-woman-mountain-biking-easy", "emoji-woman-mountain-biking-medium", "emoji-woman-mountain-biking-hard", "emoji-woman-mountain-biking-extreme"] },
+    { "level": "arch-obelisk", "tiers": ["arch-obelisk-very-easy", "arch-obelisk-easy", "arch-obelisk-medium", "arch-obelisk-hard", "arch-obelisk-extreme"] },
+    { "level": "arch-stone-circle", "tiers": ["arch-stone-circle-very-easy", "arch-stone-circle-easy", "arch-stone-circle-medium", "arch-stone-circle-hard", "arch-stone-circle-extreme"] },
+    { "level": "arch-step-pyramid", "tiers": ["arch-step-pyramid-very-easy", "arch-step-pyramid-easy", "arch-step-pyramid-medium", "arch-step-pyramid-hard", "arch-step-pyramid-extreme"] },
+    { "level": "arch-triumphal-arch", "tiers": ["arch-triumphal-arch-very-easy", "arch-triumphal-arch-easy", "arch-triumphal-arch-medium", "arch-triumphal-arch-hard", "arch-triumphal-arch-extreme"] },
+    { "level": "arch-aqueduct", "tiers": ["arch-aqueduct-very-easy", "arch-aqueduct-easy", "arch-aqueduct-medium", "arch-aqueduct-hard", "arch-aqueduct-extreme"] },
+    { "level": "arch-greek-temple", "tiers": ["arch-greek-temple-very-easy", "arch-greek-temple-easy", "arch-greek-temple-medium", "arch-greek-temple-hard", "arch-greek-temple-extreme"] },
+    { "level": "arch-bell-tower", "tiers": ["arch-bell-tower-very-easy", "arch-bell-tower-easy", "arch-bell-tower-medium", "arch-bell-tower-hard", "arch-bell-tower-extreme"] },
+    { "level": "arch-ziggurat", "tiers": ["arch-ziggurat-very-easy", "arch-ziggurat-easy", "arch-ziggurat-medium", "arch-ziggurat-hard", "arch-ziggurat-extreme"] },
+    { "level": "arch-onion-domes", "tiers": ["arch-onion-domes-very-easy", "arch-onion-domes-easy", "arch-onion-domes-medium", "arch-onion-domes-hard", "arch-onion-domes-extreme"] },
+    { "level": "arch-gothic-cathedral", "tiers": ["arch-gothic-cathedral-very-easy", "arch-gothic-cathedral-easy", "arch-gothic-cathedral-medium", "arch-gothic-cathedral-hard", "arch-gothic-cathedral-extreme"] },
+    { "level": "arch-geodesic-dome", "tiers": ["arch-geodesic-dome-very-easy", "arch-geodesic-dome-easy", "arch-geodesic-dome-medium", "arch-geodesic-dome-hard", "arch-geodesic-dome-extreme"] },
+    { "level": "arch-amphitheater", "tiers": ["arch-amphitheater-very-easy", "arch-amphitheater-easy", "arch-amphitheater-medium", "arch-amphitheater-hard", "arch-amphitheater-extreme"] }
   ]
 }
