@@ -6,12 +6,13 @@ Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundr
 and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 of the Food & Drink group (fruit,
 vegetables, bread and meals, Asian food, sweets, drinks and the dishes), all 219 of the Travel & Places group (the
 globes and maps, land and buildings, views, trains, cars, boats and aircraft, clocks at every hour and half hour, the
-moon, sun, stars and weather) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
+moon, sun, stars and weather), all 85 of the Activities group (the celebrations, medals, sports, games, cards and the
+arts and crafts) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
 buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
 from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
 that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
 Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Plus Emoji, No Entry Emoji…).
+Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Kite Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -3900,6 +3901,426 @@ def t_water_wave(p):
     for x in (8, 20, 32): p.arc((x, 28, x + 10, 36), 180, 360, WHT, 2)
 
 
+# ---- activities ---------------------------------------------------------------------------------------------------
+
+SILVER, BRONZE, SKIN = '#aab2c0', '#c27a3e', '#ffd2a8'
+
+
+def burst(p, cx, cy, r, c, n=12, w=1, r0=2):
+    for k in range(n):
+        a = math.radians(k * 360 / n); p.line([(cx + r0 * math.cos(a), cy + r0 * math.sin(a)), (cx + r * math.cos(a), cy + r * math.sin(a))], c, w)
+
+def sparkle(p, x, y, r, c):
+    p.poly([(x, y - r), (x + r // 4 + 1, y - r // 4 - 1), (x + r, y), (x + r // 4 + 1, y + r // 4 + 1), (x, y + r),
+            (x - r // 4 - 1, y + r // 4 + 1), (x - r, y), (x - r // 4 - 1, y - r // 4 - 1)], c)
+
+def confetti(p, pts):
+    for k, (x, y) in enumerate(pts): p.rect((x, y, x + 1, y + 1), (RED, YEL, BLU, GRN, PUR, PINKA)[k % 6])
+
+def ribbon_tails(p, x, y, c, l=10):
+    p.poly([(x - 2, y), (x - 8, y + l), (x - 4, y + l - 2), (x - 1, y + l + 1), (x + 1, y)], c)
+    p.poly([(x + 2, y), (x + 8, y + l), (x + 4, y + l - 2), (x + 1, y + l + 1), (x - 1, y)], c)
+
+def medal(p, disc, ribbon, text=None, tc=BLACK):
+    p.poly([(14, 0), (22, 0), (28, 16), (20, 16)], ribbon); p.poly([(34, 0), (26, 0), (20, 16), (28, 16)], ribbon)
+    p.poly([(26, 0), (34, 0), (30, 10)], BLU) if text else None
+    oval(p, 24, 23, 11, 11, disc); ring(p, (16, 15, 32, 31), BRN if disc != SILVER else GREY, 1)
+    if text: glyph(p, text, tc, (19, 17, 29, 29))
+    else: star(p, 24, 23, 7, YEL if disc != GOLD else ORG)
+
+def ball(p, c, r=16): oval(p, 24, 18, r, r, c)
+
+def stick(p, pts, c=BRN, w=3): p.line(pts, c, w)
+
+
+# events and celebrations
+
+def a_jack_o_lantern(p):
+    p.rect((22, 0, 26, 6), DGRN); leaf(p, 26, 3, 34, 1, 2, GRN)
+    for (x, rx) in ((14, 10), (34, 10), (24, 12)): p.ell((x - rx, 5, x + rx, 34), ORG)
+    for x in (16, 32): p.line([(x, 8), (x, 32)], DORG)
+    p.poly([(13, 14), (19, 14), (16, 9)], BLACK); p.poly([(29, 14), (35, 14), (32, 9)], BLACK); p.poly([(22, 18), (26, 18), (24, 15)], BLACK)
+    p.poly([(10, 22), (38, 22), (34, 29), (14, 29)], BLACK); p.rect((18, 22, 21, 25), ORG); p.rect((27, 26, 30, 29), ORG)
+
+def a_christmas_tree(p):
+    p.rect((21, 30, 27, 35), BRN)
+    for (y, w) in ((26, 18), (18, 14), (10, 10)): p.poly([(24, y - 12), (24 - w, y + 5), (24 + w, y + 5)], GRN)
+    star(p, 24, 3, 5, YEL)
+    for (x, y, c) in ((18, 14, RED), (30, 18, BLU), (14, 28, YEL), (26, 26, RED), (36, 29, PUR), (22, 21, YEL)): oval(p, x, y, 1, 1, c)
+
+def a_fireworks(p):
+    for (x, y, r, c) in ((14, 12, 11, RED), (34, 10, 9, YEL), (30, 26, 9, BLU), (12, 28, 6, GRN)):
+        burst(p, x, y, r, c, 12, 1, 3); oval(p, x, y, 1, 1, c)
+
+def a_sparkler(p):
+    p.line([(6, 34), (26, 14)], GREY, 2); burst(p, 30, 10, 12, YEL, 12, 1, 2); burst(p, 30, 10, 6, ORG, 8, 1, 1)
+    oval(p, 30, 10, 2, 2, WHT)
+
+def a_firecracker(p):
+    p.poly([(10, 28), (30, 8), (38, 16), (18, 36)], RED); p.poly([(30, 8), (38, 16), (36, 18), (28, 10)], DORG)
+    p.line([(14, 26), (30, 12)], YEL); p.line([(34, 12), (40, 4)], BRN); burst(p, 41, 3, 5, YEL, 8, 1, 1)
+
+def a_sparkles(p): sparkle(p, 22, 18, 14, YEL); sparkle(p, 38, 8, 7, YEL); sparkle(p, 38, 28, 5, YEL)
+
+def a_balloon(p):
+    p.ell((10, 0, 38, 30), RED); p.poly([(22, 29), (26, 29), (24, 32)], RED); oval(p, 17, 8, 3, 4, PINKA)
+    p.line([(24, 32), (22, 34), (26, 35)], DGREY)
+
+def a_party_popper(p):
+    p.poly([(4, 34), (16, 12), (28, 24)], YEL)
+    for (a, b) in (((7, 28), (20, 21)), ((10, 22), (19, 17))): p.line([a, b], RED, 2)
+    for pts in ([(20, 12), (24, 4), (22, 0)], [(26, 18), (36, 10), (44, 12)], [(24, 14), (34, 2)]): p.line(pts, (BLU, GRN, PUR)[len(pts) % 3], 2)
+    confetti(p, ((30, 6), (40, 4), (38, 20), (44, 24), (28, 2), (34, 16), (42, 16), (18, 4)))
+
+def a_confetti_ball(p):
+    confetti(p, ((6, 28), (10, 22), (40, 26), (36, 32), (14, 34), (30, 30), (44, 20), (4, 18), (22, 32), (8, 34)))
+    p.chord((10, 2, 38, 30), 180, 360, ORG)
+    p.poly([(10, 16), (38, 16), (36, 20), (12, 20)], GOLD)
+    for (x0, x1) in ((14, 22), (26, 34)): p.poly([(x0, 20), (x0 + 2, 34), (x0 + 4, 20)], (RED, BLU)[x0 > 20])
+
+def a_tanabata_tree(p):
+    p.line([(24, 35), (24, 2)], GRN, 3)
+    for (y, d) in ((6, -1), (12, 1), (18, -1), (24, 1)): leaf(p, 24, y, 24 + 14 * d, y - 4, 3, GRN)
+    for (x, y, c) in ((14, 8, RED), (32, 12, YEL), (12, 20, BLU), (34, 24, PINKA), (18, 26, PUR)): p.rect((x, y, x + 3, y + 7), c)
+
+def a_pine_decoration(p):
+    for (x, y) in ((16, 6), (24, 2), (32, 8)): p.rect((x - 3, y, x + 3, 30), GRN); p.poly([(x - 3, y + 3), (x + 3, y), (x + 3, y + 3)], LGRN)
+    for x in (8, 40): pine(p, x, 12, 18)
+    p.rect((8, 26, 40, 35), TAN); p.rect((8, 28, 40, 30), RED)
+
+def doll(p, x, robe, sash, crown=False):
+    p.poly([(x, 12), (x - 10, 34), (x + 10, 34)], robe); p.rect((x - 6, 22, x + 6, 24), sash)
+    oval(p, x, 10, 5, 5, WHT); p.chord((x - 5, 4, x + 5, 14), 180, 360, BLACK); dot2(p, x - 2, 10); dot2(p, x + 2, 10)
+    if crown: p.rect((x - 3, 2, x + 3, 4), GOLD)
+
+def a_japanese_dolls(p): doll(p, 13, BLU, GOLD, True); doll(p, 35, RED, GOLD)
+
+def carp(p, y, c):
+    p.poly([(8, y - 4), (36, y - 3), (42, y - 7), (40, y), (42, y + 7), (36, y + 3), (8, y + 4)], c)
+    oval(p, 12, y - 1, 2, 2, WHT); dot2(p, 12, y - 1, BLACK)
+
+def a_carp_streamer(p):
+    p.line([(4, 0), (4, 35)], BRN, 2); oval(p, 4, 1, 2, 2, GOLD)
+    carp(p, 8, BLACK); carp(p, 18, RED); carp(p, 28, BLU)
+
+def a_wind_chime(p):
+    p.line([(24, 0), (24, 4)], DGREY); p.chord((12, 4, 36, 30), 180, 360, ICE); p.rect((12, 16, 36, 18), ICE)
+    oval(p, 18, 10, 2, 2, RED); oval(p, 28, 12, 2, 2, BLU); p.line([(24, 18), (24, 22)], DGREY); p.rect((20, 22, 28, 35), RED)
+
+def a_moon_viewing_ceremony(p):
+    scene(p, NIGHT); oval(p, 30, 10, 7, 7, MOON)
+    for x in (8, 12, 16, 38): p.line([(x, 35), (x + 2, 18)], GOLD); p.line([(x + 2, 18), (x + 4, 15)], CREAM)
+    p.rect((18, 30, 32, 35), BRN)
+    for (x, y) in ((25, 26), (21, 28), (29, 28)): oval(p, x, y, 3, 3, WHT)
+
+def a_red_envelope(p):
+    p.rrect((10, 2, 38, 34), RED, 2); p.chord((10, -8, 38, 14), 0, 180, '#b81c2c'); oval(p, 24, 13, 4, 4, GOLD)
+    glyph(p, '福', GOLD, (18, 20, 30, 31), 'cjk')
+
+def a_ribbon(p):
+    p.poly([(24, 14), (4, 4), (4, 24)], PINKD); p.poly([(24, 14), (44, 4), (44, 24)], PINKD)
+    p.poly([(24, 14), (8, 8), (8, 20)], PINKA); p.poly([(24, 14), (40, 8), (40, 20)], PINKA)
+    ribbon_tails(p, 24, 16, PINKD, 16); oval(p, 24, 14, 4, 4, PINKD)
+
+def a_wrapped_gift(p):
+    p.rect((6, 14, 42, 34), RED); p.rect((4, 10, 44, 16), RED); p.rect((21, 10, 27, 34), YEL); p.rect((4, 12, 44, 13), '#b81c2c')
+    p.ell((10, 2, 24, 12), YEL); p.ell((24, 2, 38, 12), YEL); p.ell((14, 5, 21, 9), RED); p.ell((27, 5, 34, 9), RED)
+
+def a_reminder_ribbon(p):
+    p.line([(24, 14), (12, 34)], YEL, 6); p.line([(24, 14), (36, 34)], YEL, 6)
+    ring(p, (14, 0, 34, 24), YEL, 6); p.line([(30, 20), (36, 34)], YEL, 6); p.line([(20, 12), (24, 16)], GOLD, 2)
+
+def ticket(p, x0, y0, x1, y1, c, text=None):
+    p.rect((x0, y0, x1, y1), c)
+    for x in (x0, x1): oval(p, x, (y0 + y1) // 2, 3, 3, BG)
+    p.line([(x1 - 8, y0), (x1 - 8, y1)], WHT)
+    if text: glyph(p, text, WHT, (x0 + 5, y0 + 3, x1 - 12, y1 - 3))
+
+def a_admission_tickets(p):
+    ticket(p, 2, 2, 34, 18, ORG); star(p, 15, 10, 5, YEL); ticket(p, 12, 18, 46, 34, RED); star(p, 25, 26, 5, YEL)
+
+def a_ticket(p): ticket(p, 3, 8, 45, 28, PUR); star(p, 18, 18, 7, YEL)
+
+def a_military_medal(p):
+    p.rect((16, 0, 32, 12), BLU); p.rect((22, 0, 26, 12), RED); p.rect((14, 12, 34, 14), GOLD)
+    p.poly([(24, 14), (36, 26), (24, 36), (12, 26)], GOLD); star(p, 24, 25, 7, ORG)
+
+def a_trophy(p):
+    p.arc((4, 4, 20, 20), 90, 270, GOLD, 3); p.arc((28, 4, 44, 20), 270, 90, GOLD, 3)
+    p.chord((10, -10, 38, 24), 0, 180, GOLD); p.rect((10, 1, 38, 6), GOLD)
+    p.rect((21, 23, 27, 28), GOLD); p.rect((14, 28, 34, 35), BRN); p.rect((18, 30, 30, 32), YEL); oval(p, 17, 10, 2, 4, YEL)
+
+def a_sports_medal(p): medal(p, GOLD, RED)
+def a_1st_place_medal(p): medal(p, GOLD, RED, '1')
+def a_2nd_place_medal(p): medal(p, SILVER, RED, '2')
+def a_3rd_place_medal(p): medal(p, BRONZE, RED, '3')
+
+
+# sport
+
+def a_soccer_ball(p):
+    ball(p, WHT); p.poly([(24, 12), (30, 16), (28, 23), (20, 23), (18, 16)], BLACK)
+    for (x, y) in ((24, 3), (37, 13), (33, 30), (15, 30), (11, 13)): oval(p, x, y, 3, 3, BLACK)
+    for (a, b) in (((24, 12), (24, 5)), ((30, 16), (35, 14)), ((28, 23), (32, 28)), ((20, 23), (16, 28)), ((18, 16), (13, 14))): p.line([a, b], BLACK)
+
+def stitches(p, box, a0, a1, c=RED):
+    p.arc(box, a0, a1, c, 1)
+    x0, y0, x1, y1 = box; cx, cy, rx, ry = (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2
+    for a in range(a0 + 8, a1, 16):
+        r = math.radians(a); x, y = cx + rx * math.cos(r), cy + ry * math.sin(r); p.line([(x - 2, y), (x + 2, y)], c)
+
+def a_baseball(p): ball(p, WHT); stitches(p, (-8, 2, 16, 34), -60, 60); stitches(p, (32, 2, 56, 34), 120, 240)
+def a_softball(p): ball(p, YEL); stitches(p, (-8, 2, 16, 34), -60, 60); stitches(p, (32, 2, 56, 34), 120, 240)
+
+def a_basketball(p):
+    ball(p, ORG); p.line([(24, 2), (24, 34)], BLACK); p.line([(8, 18), (40, 18)], BLACK)
+    p.arc((-2, 4, 18, 32), -70, 70, BLACK, 1); p.arc((30, 4, 50, 32), 110, 250, BLACK, 1)
+
+def a_volleyball(p):
+    ball(p, WHT); p.arc((8, 2, 40, 34), 0, 360, GREY, 1)
+    p.arc((-6, -14, 30, 22), 10, 90, BLU, 3); p.arc((22, -2, 58, 34), 120, 210, YEL, 3); p.arc((4, 18, 40, 54), 230, 330, BLU, 3)
+
+def a_american_football(p):
+    p.ell((2, 6, 46, 30), BRN); p.line([(12, 18), (36, 18)], WHT)
+    for x in range(16, 34, 4): p.line([(x, 15), (x, 21)], WHT)
+    p.arc((6, 6, 16, 30), 120, 240, WHT, 2); p.arc((32, 6, 42, 30), 300, 60, WHT, 2)
+
+def a_rugby_football(p):
+    p.ell((2, 6, 46, 30), WHT)
+    for x in (12, 36): p.arc((x - 6, 6, x + 6, 30), 270 if x > 24 else 90, 90 if x > 24 else 270, RED, 3)
+    p.line([(20, 18), (28, 18)], DGREY)
+    for x in range(20, 29, 3): p.line([(x, 16), (x, 20)], DGREY)
+
+def a_tennis(p): ball(p, '#d4e83a'); p.arc((-8, -2, 18, 38), -60, 60, WHT, 2); p.arc((30, -2, 56, 38), 120, 240, WHT, 2)
+
+def a_flying_disc(p):
+    p.ell((2, 8, 46, 30), DBLU); p.ell((6, 10, 42, 24), TBLUE); p.ell((14, 12, 34, 20), SEA)
+    for (x, y) in ((40, 6), (44, 10)): p.line([(x, y), (x + 3, y - 2)], GREY)
+
+def a_bowling(p):
+    p.ell((14, 2, 24, 12), WHT); p.ell((12, 12, 26, 34), WHT); p.rect((15, 10, 23, 14), WHT); p.rect((14, 12, 24, 14), RED); p.rect((14, 16, 24, 17), RED)
+    oval(p, 33, 25, 10, 10, BLU); oval(p, 30, 21, 1, 1, BLACK); oval(p, 35, 20, 1, 1, BLACK); oval(p, 33, 25, 1, 1, BLACK)
+
+def a_cricket_game(p):
+    p.line([(10, 30), (34, 6)], TAN, 7); p.line([(36, 4), (42, -2)], DBRN, 3); p.line([(8, 32), (14, 26)], GOLD, 1)
+    oval(p, 12, 10, 5, 5, RED); p.arc((7, 5, 17, 15), 300, 60, WHT, 1)
+
+def a_field_hockey(p):
+    p.line([(32, 2), (20, 28)], BRN, 3); p.line([(20, 28), (18, 32), (12, 32)], BRN, 3)
+    oval(p, 34, 30, 4, 4, WHT)
+
+def a_ice_hockey(p):
+    p.line([(36, 0), (22, 28)], BRN, 3); p.line([(22, 28), (6, 30)], BRN, 4)
+    p.ell((28, 26, 44, 34), BLACK); p.ell((28, 25, 44, 31), DGREY)
+
+def a_lacrosse(p):
+    p.line([(8, 34), (28, 10)], BRN, 3); p.ell((24, 0, 44, 18), WHT); p.ell((27, 3, 41, 15), BG)
+    for x in (30, 34, 38): p.line([(x, 3), (x - 2, 15)], WHT)
+    oval(p, 14, 12, 4, 4, ORG)
+
+def a_ping_pong(p):
+    oval(p, 18, 16, 13, 13, RED); p.rect((24, 24, 30, 30), BRN); p.line([(28, 28), (36, 35)], BRN, 5)
+    oval(p, 38, 8, 5, 5, WHT)
+
+def a_badminton(p):
+    ring(p, (4, 0, 22, 20), DGREY, 2); p.line([(13, 20), (13, 34)], BLACK, 2)
+    for x in range(8, 20, 3): p.line([(x, 2), (x, 18)], GREY)
+    for y in range(4, 18, 3): p.line([(6, y), (20, y)], GREY)
+    p.poly([(30, 8), (44, 2), (42, 18)], WHT); oval(p, 31, 15, 5, 5, RED)
+
+def a_boxing_glove(p):
+    p.ell((8, 4, 40, 30), RED); oval(p, 12, 18, 7, 9, RED); p.rect((18, 28, 36, 35), WHT); p.line([(18, 31), (36, 31)], GREY)
+    oval(p, 18, 10, 3, 3, PINKA); p.line([(14, 14), (20, 24)], '#b81c2c', 2)
+
+def a_martial_arts_uniform(p):
+    p.poly([(14, 2), (34, 2), (44, 12), (38, 18), (34, 14), (34, 35), (14, 35), (14, 14), (10, 18), (4, 12)], WHT)
+    p.poly([(18, 2), (24, 14), (30, 2)], BG); p.line([(18, 2), (28, 20)], GREY, 2); p.line([(30, 2), (24, 12)], GREY, 2)
+    p.rect((14, 20, 34, 23), BLACK); ribbon_tails(p, 26, 23, BLACK, 8)
+
+def a_goal_net(p):
+    p.rect((4, 6, 44, 35), WHT); p.rect((7, 9, 41, 35), BG)
+    for x in range(9, 41, 4): p.line([(x, 9), (x, 35)], GREY)
+    for y in range(11, 35, 4): p.line([(7, y), (41, y)], GREY)
+    p.rect((4, 6, 44, 8), WHT); p.rect((4, 6, 6, 35), WHT); p.rect((42, 6, 44, 35), WHT)
+
+def a_flag_in_hole(p):
+    p.ell((2, 24, 46, 35), GRN); p.ell((22, 28, 32, 32), BLACK); p.line([(26, 30), (26, 2)], WHT, 2)
+    p.poly([(27, 2), (42, 7), (27, 12)], RED); oval(p, 12, 28, 2, 2, WHT)
+
+def a_ice_skate(p):
+    p.poly([(14, 2), (26, 2), (28, 18), (40, 20), (42, 26), (10, 26)], WHT); p.rect((14, 2, 26, 5), SEA)
+    for y in (9, 13, 17): p.line([(18, y), (26, y)], SEA)
+    p.line([(14, 28), (16, 26)], GREY); p.line([(38, 28), (36, 26)], GREY); p.line([(6, 30), (44, 30)], GREY, 2); p.line([(44, 30), (46, 27)], GREY, 2)
+
+def a_fishing_pole(p):
+    p.line([(4, 34), (36, 2)], BRN, 2); p.rect((10, 26, 14, 30), DGREY); p.line([(36, 2), (40, 16)], GREY)
+    p.poly([(30, 22), (40, 18), (46, 24), (40, 30)], SEA); p.poly([(30, 22), (24, 18), (26, 24), (24, 30)], SEA); dot2(p, 41, 22, BLACK)
+
+def a_diving_mask(p):
+    p.rrect((4, 10, 40, 30), DGREY, 8); p.rrect((7, 13, 21, 26), ICE, 5); p.rrect((23, 13, 37, 26), ICE, 5)
+    p.line([(42, 32), (42, 2), (46, 2)], YEL, 3); p.line([(38, 30), (42, 32)], YEL, 3)
+
+def a_running_shirt(p):
+    p.poly([(12, 2), (18, 2), (24, 8), (30, 2), (36, 2), (36, 12), (40, 18), (40, 35), (8, 35), (8, 18), (12, 12)], SEA)
+    p.poly([(12, 2), (18, 2), (40, 30), (40, 35), (36, 35)], RED)
+
+def a_skis(p):
+    for dx in (0, 10):
+        p.line([(6 + dx, 34), (30 + dx, 6)], RED, 4); p.line([(30 + dx, 6), (34 + dx, 3), (37 + dx, 4)], RED, 3)
+        p.line([(17 + dx, 18), (23 + dx, 24)], BLACK, 3)
+
+def a_sled(p):
+    p.rect((6, 14, 40, 20), RED)
+    for x in (12, 34): p.line([(x, 20), (x, 28)], GREY, 2)
+    p.line([(2, 28), (40, 28)], GREY, 2); p.line([(40, 28), (44, 24), (44, 20)], GREY, 2)
+    p.line([(6, 14), (2, 10)], BRN, 2)
+
+def a_curling_stone(p):
+    p.line([(18, 10), (18, 4), (32, 4)], RED, 4); p.rect((16, 10, 22, 14), RED)
+    p.ell((4, 12, 44, 34), DGREY); p.ell((4, 12, 44, 28), GREY); p.rect((4, 22, 44, 24), RED)
+
+def a_bullseye(p):
+    for k, c in enumerate((RED, WHT, RED, WHT, RED)): oval(p, 22, 20, 15 - k * 3, 15 - k * 3, c)
+    p.line([(22, 20), (42, 2)], BLACK, 2); p.poly([(40, 2), (46, 0), (44, 6)], BLU)
+
+
+# games
+
+def a_yo_yo(p):
+    p.line([(24, 0), (24, 10)], DGREY); p.line([(22, 0), (26, 0)], DGREY)
+    oval(p, 24, 22, 13, 13, BLU); oval(p, 24, 22, 8, 8, SEA); oval(p, 24, 22, 2, 2, DBLU)
+
+def a_kite(p):
+    p.poly([(28, 0), (44, 12), (28, 24), (14, 10)], RED); p.poly([(28, 0), (44, 12), (28, 12)], YEL); p.poly([(14, 10), (28, 12), (28, 24)], BLU)
+    p.line([(28, 24), (20, 30), (24, 32), (14, 36)], DGREY)
+    for (x, y) in ((22, 29), (18, 33)): p.poly([(x - 2, y - 2), (x + 2, y + 2), (x + 2, y - 2), (x - 2, y + 2)], RED)
+
+def a_water_pistol(p):
+    p.rrect((10, 8, 42, 18), GRN, 4); p.rect((4, 10, 12, 14), GRN); p.poly([(28, 16), (38, 16), (42, 32), (32, 32)], GRN)
+    p.rect((24, 4, 34, 9), ORG); p.arc((20, 14, 30, 24), 0, 180, ORG, 2); oval(p, 2, 12, 1, 1, SEA)
+
+def a_pool_8_ball(p): ball(p, BLACK); oval(p, 22, 15, 7, 7, WHT); glyph(p, '8', BLACK, (19, 10, 25, 20))
+
+def a_crystal_ball(p):
+    p.poly([(12, 34), (16, 26), (32, 26), (36, 34)], GOLD); oval(p, 24, 15, 14, 14, PUR); oval(p, 24, 15, 10, 10, '#b48ae8')
+    oval(p, 19, 10, 3, 3, WHT); sparkle(p, 29, 18, 4, WHT)
+
+def a_magic_wand(p):
+    p.line([(6, 34), (28, 12)], BLACK, 3); p.line([(6, 34), (9, 31)], WHT, 3); sparkle(p, 34, 8, 8, YEL)
+    sparkle(p, 20, 6, 3, YEL); sparkle(p, 42, 22, 3, YEL)
+
+def a_video_game(p):
+    p.rrect((4, 10, 44, 28), DGREY, 8); oval(p, 10, 26, 6, 6, DGREY); oval(p, 38, 26, 6, 6, DGREY)
+    p.rect((10, 17, 18, 19), BLACK); p.rect((13, 14, 15, 22), BLACK)
+    for (x, y, c) in ((34, 15, RED), (38, 19, BLU), (30, 19, GRN), (34, 23, YEL)): oval(p, x, y, 2, 2, c)
+
+def a_joystick(p):
+    p.rrect((6, 22, 42, 34), BLACK); p.line([(24, 24), (24, 8)], GREY, 3); oval(p, 24, 7, 6, 6, RED); oval(p, 22, 5, 2, 2, PINKA)
+    oval(p, 36, 24, 3, 2, RED)
+
+def a_slot_machine(p):
+    p.rrect((6, 4, 38, 35), RED, 3); p.rect((10, 10, 34, 22), WHT)
+    for x in (12, 20, 28): glyph(p, '7', RED, (x, 11, x + 5, 21))
+    p.line([(40, 18), (44, 8)], GREY, 2); oval(p, 44, 7, 2, 2, BLACK); p.rect((14, 26, 30, 30), GOLD); p.rect((10, 4, 34, 7), YEL)
+
+def a_game_die(p):
+    p.poly([(4, 10), (24, 2), (44, 10), (24, 18)], WHT); p.poly([(4, 10), (24, 18), (24, 35), (4, 27)], SILVER); p.poly([(44, 10), (24, 18), (24, 35), (44, 27)], GREY)
+    oval(p, 24, 10, 2, 1, RED)
+    for (x, y) in ((9, 16), (14, 21), (19, 26)): oval(p, x, y, 1, 1, BLACK)
+    for (x, y) in ((30, 19), (38, 17), (30, 28), (38, 26)): oval(p, x, y, 1, 1, BLACK)
+
+def a_puzzle_piece(p):
+    p.rect((8, 8, 36, 32), GRN); oval(p, 22, 6, 5, 5, GRN); oval(p, 38, 20, 5, 5, GRN); oval(p, 8, 20, 4, 4, BG)
+
+def a_teddy_bear(p):
+    for x in (14, 34): oval(p, x, 5, 4, 4, FUR); oval(p, x, 5, 2, 2, TAN)
+    oval(p, 24, 24, 11, 11, FUR); oval(p, 24, 11, 10, 9, FUR); oval(p, 24, 14, 4, 3, TAN); dot2(p, 23, 12, BLACK)
+    dot2(p, 20, 8, BLACK); dot2(p, 27, 8, BLACK); oval(p, 24, 26, 6, 6, TAN)
+    for x in (12, 36): oval(p, x, 22, 4, 5, FUR)
+    for x in (16, 32): oval(p, x, 32, 5, 4, FUR)
+
+def a_pinata(p):
+    p.rect((10, 12, 34, 24), PINKA)
+    for (y, c) in ((14, YEL), (17, BLU), (20, GRN)): p.rect((10, y, 34, y + 1), c)
+    p.rect((30, 2, 38, 14), PINKA); p.poly([(30, 2), (32, -2), (34, 2)], YEL); p.rect((36, 8, 42, 13), PINKA); dot2(p, 34, 6, BLACK)
+    for x in (12, 18, 26, 32): p.rect((x, 24, x + 3, 34), PINKA)
+    p.poly([(10, 14), (4, 22), (8, 22)], ORG)
+
+def a_mirror_ball(p):
+    p.line([(24, 0), (24, 4)], DGREY); ball(p, SILVER, 14)
+    for y in range(6, 32, 4): p.line([(10, y), (38, y)], GREY)
+    for x in range(12, 38, 4): p.line([(x, 4), (x, 32)], GREY)
+    for (x, y) in ((18, 10), (22, 14), (30, 22)): p.rect((x, y, x + 2, y + 2), WHT)
+
+def nest_doll(p, x, h, c):
+    w = h // 3; oval(p, x, 35 - h + w, w, w, c); p.rect((x - w, 35 - h + w, x + w, 34), c); p.ell((x - w - 1, 35 - h // 2, x + w + 1, 35), c)
+    oval(p, x, 35 - h + w, w - 2, w - 3, SKIN); dot2(p, x - 2, 35 - h + w - 1, BLACK); dot2(p, x + 1, 35 - h + w - 1, BLACK)
+    oval(p, x, 35 - h // 3, w // 2, w // 2, YEL)
+
+def a_nesting_dolls(p): nest_doll(p, 13, 30, RED); nest_doll(p, 34, 20, BLU)
+
+def suit(text, c): return bare(text, c, 'sans', (8, 1, 39, 34))
+
+a_spade_suit = suit('♠', BLACK)
+a_heart_suit = suit('♥', RED)
+a_diamond_suit = suit('♦', RED)
+a_club_suit = suit('♣', BLACK)
+
+def a_chess_pawn(p):
+    oval(p, 24, 7, 6, 6, BLACK); p.rect((18, 13, 30, 15), BLACK); p.poly([(20, 15), (28, 15), (32, 28), (16, 28)], BLACK)
+    p.rect((12, 28, 36, 34), BLACK); oval(p, 22, 5, 1, 2, DGREY)
+
+def a_joker(p):
+    p.rrect((8, 1, 40, 35), WHT, 3); p.rect((8, 1, 40, 1), GREY)
+    p.poly([(14, 16), (12, 6), (20, 12), (24, 4), (28, 12), (36, 6), (34, 16)], RED)
+    for (x, y, c) in ((12, 6, YEL), (24, 4, YEL), (36, 6, YEL)): oval(p, x, y, 2, 2, c)
+    oval(p, 24, 22, 8, 8, SKIN); dot2(p, 21, 20, BLACK); dot2(p, 26, 20, BLACK); p.arc((19, 18, 29, 28), 30, 150, RED, 1)
+    oval(p, 24, 24, 1, 1, RED); p.rect((14, 30, 34, 34), PUR)
+
+def a_mahjong_red_dragon(p):
+    p.rrect((10, 0, 38, 35), GRN, 4); p.rrect((10, 0, 38, 31), WHT, 4); glyph(p, '中', RED, (13, 4, 35, 27), 'cjk')
+
+def a_flower_playing_cards(p):
+    p.rect((4, 6, 24, 34), BLACK); p.rect((24, 2, 44, 30), WHT); p.rect((26, 4, 42, 28), RED)
+    oval(p, 34, 14, 5, 5, WHT); oval(p, 34, 14, 2, 2, YEL); p.rect((26, 22, 42, 28), DGRN)
+    p.rect((6, 8, 22, 32), RED); oval(p, 14, 18, 5, 5, PINKA)
+
+def a_performing_arts(p):
+    p.chord((2, 2, 26, 34), 180, 360, YEL); p.rect((2, 17, 26, 22), YEL); p.chord((2, 10, 26, 30), 0, 180, YEL)
+    p.chord((22, 6, 46, 38), 180, 360, BLU); p.rect((22, 21, 46, 26), BLU); p.chord((22, 14, 46, 34), 0, 180, BLU)
+    p.poly([(8, 12), (12, 10), (12, 14)], BLACK); p.poly([(20, 12), (16, 10), (16, 14)], BLACK); p.arc((7, 16, 21, 28), 20, 160, BLACK, 2)
+    p.poly([(28, 16), (32, 18), (28, 18)], BLACK); p.poly([(40, 16), (36, 18), (40, 18)], BLACK); p.arc((27, 26, 41, 36), 200, 340, BLACK, 2)
+
+def a_framed_picture(p):
+    p.rect((3, 3, 45, 33), GOLD); p.rect((7, 7, 41, 29), SKY); p.rect((7, 22, 41, 29), GRN)
+    peak(p, 10, 34, 22, 12, PUR, base=24); oval(p, 34, 12, 3, 3, YEL)
+
+def a_artist_palette(p):
+    p.ell((2, 4, 46, 34), TAN); oval(p, 30, 24, 5, 4, BG)
+    for (x, y, c) in ((12, 14, RED), (20, 9, YEL), (30, 9, BLU), (38, 15, GRN), (12, 24, PUR)): oval(p, x, y, 3, 3, c)
+    p.line([(36, 34), (46, 22)], BRN, 2)
+
+def a_thread(p):
+    p.rect((12, 2, 36, 6), TAN); p.rect((12, 30, 36, 34), TAN); p.rect((14, 6, 34, 30), RED)
+    for y in range(8, 30, 3): p.line([(14, y), (34, y + 1)], '#b81c2c')
+    p.line([(34, 18), (44, 26), (40, 34)], RED)
+
+def a_sewing_needle(p):
+    p.line([(6, 34), (40, 4)], SILVER, 3); ring(p, (36, 0, 44, 8), SILVER, 2)
+    p.line([(40, 4), (44, 10), (30, 20), (20, 16), (10, 26)], RED)
+
+def a_yarn(p):
+    ball(p, PUR, 15)
+    for d in (-9, -4, 1, 6, 11):
+        h = (13 * 13 - d * d) ** 0.5; cx, cy = 24 + d * 0.707, 18 + d * 0.707
+        p.line([(cx - h * 0.707, cy + h * 0.707), (cx + h * 0.707, cy - h * 0.707)], '#b48ae8')
+    p.line([(10, 22), (26, 6)], '#b48ae8'); p.line([(24, 32), (30, 35), (46, 33)], PUR, 2)
+
+def a_knot(p):
+    p.line([(2, 20), (14, 14), (24, 22), (34, 14), (46, 20)], ORG, 4); ring(p, (14, 6, 34, 28), ORG, 4)
+    p.line([(18, 24), (30, 12)], DORG, 2)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -4250,6 +4671,35 @@ SPEC = [
     ('high_voltage', t_high_voltage), ('snowflake', t_snowflake), ('snowman', t_snowman),
     ('snowman_without_snow', t_snowman_without_snow), ('comet', t_comet), ('fire', t_fire), ('droplet', t_droplet),
     ('water_wave', t_water_wave),
+    # Activities
+    ('jack_o_lantern', a_jack_o_lantern), ('christmas_tree', a_christmas_tree), ('fireworks', a_fireworks),
+    ('sparkler', a_sparkler), ('firecracker', a_firecracker), ('sparkles', a_sparkles), ('balloon', a_balloon),
+    ('party_popper', a_party_popper), ('confetti_ball', a_confetti_ball), ('tanabata_tree', a_tanabata_tree),
+    ('pine_decoration', a_pine_decoration), ('japanese_dolls', a_japanese_dolls), ('carp_streamer', a_carp_streamer),
+    ('wind_chime', a_wind_chime), ('moon_viewing_ceremony', a_moon_viewing_ceremony),
+    ('red_envelope', a_red_envelope), ('ribbon', a_ribbon), ('wrapped_gift', a_wrapped_gift),
+    ('reminder_ribbon', a_reminder_ribbon), ('admission_tickets', a_admission_tickets), ('ticket', a_ticket),
+    ('military_medal', a_military_medal), ('trophy', a_trophy), ('sports_medal', a_sports_medal),
+    ('1st_place_medal', a_1st_place_medal), ('2nd_place_medal', a_2nd_place_medal),
+    ('3rd_place_medal', a_3rd_place_medal), ('soccer_ball', a_soccer_ball), ('baseball', a_baseball),
+    ('softball', a_softball), ('basketball', a_basketball), ('volleyball', a_volleyball),
+    ('american_football', a_american_football), ('rugby_football', a_rugby_football), ('tennis', a_tennis),
+    ('flying_disc', a_flying_disc), ('bowling', a_bowling), ('cricket_game', a_cricket_game),
+    ('field_hockey', a_field_hockey), ('ice_hockey', a_ice_hockey), ('lacrosse', a_lacrosse),
+    ('ping_pong', a_ping_pong), ('badminton', a_badminton), ('boxing_glove', a_boxing_glove),
+    ('martial_arts_uniform', a_martial_arts_uniform), ('goal_net', a_goal_net), ('flag_in_hole', a_flag_in_hole),
+    ('ice_skate', a_ice_skate), ('fishing_pole', a_fishing_pole), ('diving_mask', a_diving_mask),
+    ('running_shirt', a_running_shirt), ('skis', a_skis), ('sled', a_sled), ('curling_stone', a_curling_stone),
+    ('bullseye', a_bullseye), ('yo_yo', a_yo_yo), ('kite', a_kite), ('water_pistol', a_water_pistol),
+    ('pool_8_ball', a_pool_8_ball), ('crystal_ball', a_crystal_ball), ('magic_wand', a_magic_wand),
+    ('video_game', a_video_game), ('joystick', a_joystick), ('slot_machine', a_slot_machine),
+    ('game_die', a_game_die), ('puzzle_piece', a_puzzle_piece), ('teddy_bear', a_teddy_bear), ('pinata', a_pinata),
+    ('mirror_ball', a_mirror_ball), ('nesting_dolls', a_nesting_dolls), ('spade_suit', a_spade_suit),
+    ('heart_suit', a_heart_suit), ('diamond_suit', a_diamond_suit), ('club_suit', a_club_suit),
+    ('chess_pawn', a_chess_pawn), ('joker', a_joker), ('mahjong_red_dragon', a_mahjong_red_dragon),
+    ('flower_playing_cards', a_flower_playing_cards), ('performing_arts', a_performing_arts),
+    ('framed_picture', a_framed_picture), ('artist_palette', a_artist_palette), ('thread', a_thread),
+    ('sewing_needle', a_sewing_needle), ('yarn', a_yarn), ('knot', a_knot),
     # Symbols
     ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
     ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
@@ -4412,7 +4862,14 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'thermometer': 'Thermometer Emoji', 'sun': 'Sun Emoji', 'ringed_planet': 'Ringed Planet Emoji',
            'star': 'Star Emoji', 'shooting_star': 'Shooting Star Emoji', 'cloud': 'Cloud Emoji',
            'tornado': 'Tornado Emoji', 'fog': 'Fog Emoji', 'rainbow': 'Rainbow Emoji', 'umbrella': 'Umbrella Emoji',
-           'snowflake': 'Snowflake Emoji', 'snowman': 'Snowman Emoji', 'comet': 'Comet Emoji'}
+           'snowflake': 'Snowflake Emoji', 'snowman': 'Snowman Emoji', 'comet': 'Comet Emoji',
+           # Activities: Unicode's spelling, and " Emoji" where another level has the name (New Year, Amusement Park,
+           # Sports, Sky, Retro)
+           'jack_o_lantern': 'Jack-O-Lantern', 'yo_yo': 'Yo-Yo', 'pinata': 'Piñata',
+           'fireworks': 'Fireworks Emoji', 'ticket': 'Ticket Emoji', 'soccer_ball': 'Soccer Ball Emoji',
+           'baseball': 'Baseball Emoji', 'basketball': 'Basketball Emoji', 'tennis': 'Tennis Emoji',
+           'bowling': 'Bowling Emoji', 'boxing_glove': 'Boxing Glove Emoji', 'kite': 'Kite Emoji',
+           'joystick': 'Joystick Emoji'}
 
 
 def title(slug):
@@ -4427,7 +4884,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 944 and len(set(ORDER)) == 944
+    assert len(SPEC) == 1029 and len(set(ORDER)) == 1029
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
