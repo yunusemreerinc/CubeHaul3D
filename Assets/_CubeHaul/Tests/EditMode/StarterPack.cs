@@ -235,7 +235,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Communication theme's levels, the easiest first.</summary>
         public static readonly string[] CommunicationIds =
-            new[] { COMMORDER }
+            new[] { "tin-can-phone", "smoke-signal", "headset", "walkie-talkie", "signal-lamp", "payphone", "telegraph-key", "satellite-dish", "radio-tower", "talking-drum", "wi-fi-router", "message-in-a-bottle",
+                    "cordless-phone", "flip-phone", "answering-machine", "webcam", "ham-radio", "carrier-pigeon", "smartwatch", "signal-flags", "switchboard", "baby-monitor", "intercom", "smartphone" }
                 .Select(s => "comm-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
