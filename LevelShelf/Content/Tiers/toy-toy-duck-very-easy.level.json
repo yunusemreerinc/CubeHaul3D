@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "levelId": "toy-rubber-duck-very-easy",
+  "levelId": "toy-toy-duck-very-easy",
   "themeId": "toys",
-  "name": "Rubber Duck",
+  "name": "Toy Duck",
   "picture": {
     "width": 48,
     "height": 36,

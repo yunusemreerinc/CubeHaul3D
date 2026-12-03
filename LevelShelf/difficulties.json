@@ -2216,7 +2216,7 @@
     { "level": "toy-building-blocks", "tiers": ["toy-building-blocks-very-easy", "toy-building-blocks-easy", "toy-building-blocks-medium", "toy-building-blocks-hard", "toy-building-blocks-extreme"] },
     { "level": "toy-hobby-horse", "tiers": ["toy-hobby-horse-very-easy", "toy-hobby-horse-easy", "toy-hobby-horse-medium", "toy-hobby-horse-hard", "toy-hobby-horse-extreme"] },
     { "level": "toy-spinning-top", "tiers": ["toy-spinning-top-very-easy", "toy-spinning-top-easy", "toy-spinning-top-medium", "toy-spinning-top-hard", "toy-spinning-top-extreme"] },
-    { "level": "toy-rubber-duck", "tiers": ["toy-rubber-duck-very-easy", "toy-rubber-duck-easy", "toy-rubber-duck-medium", "toy-rubber-duck-hard", "toy-rubber-duck-extreme"] },
+    { "level": "toy-toy-duck", "tiers": ["toy-toy-duck-very-easy", "toy-toy-duck-easy", "toy-toy-duck-medium", "toy-toy-duck-hard", "toy-toy-duck-extreme"] },
     { "level": "toy-toy-drum", "tiers": ["toy-toy-drum-very-easy", "toy-toy-drum-easy", "toy-toy-drum-medium", "toy-toy-drum-hard", "toy-toy-drum-extreme"] },
     { "level": "toy-toy-train", "tiers": ["toy-toy-train-very-easy", "toy-toy-train-easy", "toy-toy-train-medium", "toy-toy-train-hard", "toy-toy-train-extreme"] },
     { "level": "toy-toy-sailboat", "tiers": ["toy-toy-sailboat-very-easy", "toy-toy-sailboat-easy", "toy-toy-sailboat-medium", "toy-toy-sailboat-hard", "toy-toy-sailboat-extreme"] },

@@ -2215,7 +2215,7 @@
     { "levelId": "toy-building-blocks", "themeId": "toys", "sha256": "5e3c9594d30615d1697301d1434abd8ac97912a886802e9bdda6939f31a28602" },
     { "levelId": "toy-hobby-horse", "themeId": "toys", "sha256": "980c222207d816e369cb7a4f920b924f0a5e8d4827bd34b61438808949d93930" },
     { "levelId": "toy-spinning-top", "themeId": "toys", "sha256": "0613d2b2542f6e6b5c3fbd8f672cfd6342fbc19500284f5c0cc67849e28f1d89" },
-    { "levelId": "toy-rubber-duck", "themeId": "toys", "sha256": "820b1e6f74f48cf36c83fb27c45c1d6ab6a511662f295ecc66d2aa109f1b7168" },
+    { "levelId": "toy-toy-duck", "themeId": "toys", "sha256": "8f930c97bed2a860c8afea88a619877d85aef914c3efb8478e1f78dd2e459f2d" },
     { "levelId": "toy-toy-drum", "themeId": "toys", "sha256": "aa45ed097e39f65c53493e3d36b4ca91f7ef16abf240c032f833f44b3de63ad4" },
     { "levelId": "toy-toy-train", "themeId": "toys", "sha256": "46028878210e6d233d328a45917840b19b6009576d5ad40416952f5652c2ab02" },
     { "levelId": "toy-toy-sailboat", "themeId": "toys", "sha256": "b104952b8088d0a13b4664be26594fbf86d6194b7b004fb6cbe7b002f27d9b0d" },

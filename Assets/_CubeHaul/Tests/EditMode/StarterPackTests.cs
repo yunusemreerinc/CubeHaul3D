@@ -1016,12 +1016,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(toys.LevelIds, Is.EqualTo(StarterPack.ToyIds), "the theme is the twenty-four, the easiest first");
             Assert.That(toys.LevelIds.Count, Is.GreaterThan(12), "a theme is not held to twelve levels");
             Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("toys"), "on the shelf, after Architecture");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Building Blocks", "Spinning Top", "Rubber Duck", "Toy Drum",
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Building Blocks", "Spinning Top", "Toy Duck", "Toy Drum",
                 "Rocking Horse", "Toy Train", "Jack-in-the-Box", "Rag Doll", "Toy Sailboat", "Pull-Along Dog", "Stacking Rings", "Hobby Horse",
                 "Wind-Up Mouse", "Kaleidoscope", "Marbles", "Bouncy Ball", "Shape Sorter", "Toy Xylophone", "Dollhouse", "Toy Soldier",
                 "Pinwheel", "Puzzle Cube", "Plush Bunny", "Sand Bucket" }));
             // None of them is a level of another theme (the emojis' teddy bear, kite, yo-yo and nesting dolls, Robots'
-            // wind-up robot, Amusement Park's carousel horse…): every level name is its own.
+            // wind-up robot, Amusement Park's carousel horse, the first levels' rubber duck…): every level name is its own.
             LevelRepository repo = Repo();
             var others = Themes().Themes.Where(t => t.ThemeId != "toys").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);

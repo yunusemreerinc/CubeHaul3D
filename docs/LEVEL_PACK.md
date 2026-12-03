@@ -1373,12 +1373,12 @@ piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kules
 
 Toys teması 24 bölüm: oyun odasında oyuncaklar, kolaydan uzmana (`Tools/level-art/draw_toys.py`, kaynaklar
 `LevelSources/toys/`). Temalar 12 bölümle sınırlı değil; bu tema 24 bölüm. Emojilerin oyuncak ayısı, uçurtması, yo-yosu
-ve iç içe bebekleri, Robots'un kurmalı robotu ve Amusement Park'ın atlıkarınca atı tekrar edilmedi; bölüm adları bütün
+ve iç içe bebekleri, Robots'un kurmalı robotu, Amusement Park'ın atlıkarınca atı ve oyundaki lastik ördek (Rubber Duck) tekrar edilmedi; bu yüzden ördeğin adı Toy Duck; bölüm adları bütün
 temalarda tek.
 
 - **Tahta:** 48×36. Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 1728 küp, 5–14 renk.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
-- **Bölümler:** Yapı blokları, değnek at, topaç, lastik ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
+- **Bölümler:** Yapı blokları, değnek at, topaç, oyuncak ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
   bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
   zıplayan top, şekil kutusu, oyuncak ksilofon, bebek evi, fırıldak, zekâ küpü, peluş tavşan ve kum kovası.
 - **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
@@ -1394,7 +1394,7 @@ temalarda tek.
 | 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
 | 2 | **Hobby Horse** | `level-2288-toy-hobby-horse.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %100 | Easy |
 | 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Rubber Duck** | `level-2290-toy-rubber-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
+| 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
 | 5 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
 | 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %92 | Easy |
 | 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %88 | Medium |

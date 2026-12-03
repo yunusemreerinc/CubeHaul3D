@@ -230,7 +230,7 @@
       "themeId": "toys",
       "name": "Toys",
       "unlockAfter": 2,
-      "levels": ["toy-building-blocks", "toy-hobby-horse", "toy-spinning-top", "toy-rubber-duck", "toy-toy-drum", "toy-toy-train", "toy-toy-sailboat", "toy-rocking-horse", "toy-rag-doll", "toy-jack-in-the-box", "toy-marbles", "toy-pull-along-dog", "toy-stacking-rings", "toy-wind-up-mouse", "toy-kaleidoscope", "toy-toy-soldier", "toy-bouncy-ball", "toy-shape-sorter", "toy-toy-xylophone", "toy-plush-bunny", "toy-dollhouse", "toy-pinwheel", "toy-puzzle-cube", "toy-sand-bucket"],
+      "levels": ["toy-building-blocks", "toy-hobby-horse", "toy-spinning-top", "toy-toy-duck", "toy-toy-drum", "toy-toy-train", "toy-toy-sailboat", "toy-rocking-horse", "toy-rag-doll", "toy-jack-in-the-box", "toy-marbles", "toy-pull-along-dog", "toy-stacking-rings", "toy-wind-up-mouse", "toy-kaleidoscope", "toy-toy-soldier", "toy-bouncy-ball", "toy-shape-sorter", "toy-toy-xylophone", "toy-plush-bunny", "toy-dollhouse", "toy-pinwheel", "toy-puzzle-cube", "toy-sand-bucket"],
       "visual": { "cover": "toy-rocking-horse", "cardColor": "#c13dd6", "cardShade": "#7e1f8e", "boardColor": "#fbf3e6", "tableTint": "#f6eedf", "truckVariant": "standard" }
     }
   ]

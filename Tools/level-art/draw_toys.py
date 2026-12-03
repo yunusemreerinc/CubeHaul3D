@@ -1,11 +1,11 @@
 """Draws the Toys theme's levels (LevelSources/toys), one pixel per cube.
 
 Twenty-four toys, each on a 48 x 36 board of a playroom (a cream wall over a wooden floor): building blocks, spinning
-top, rubber duck, toy drum, rocking horse, toy train, jack-in-the-box, rag doll, toy sailboat, pull-along dog,
+top, toy duck, toy drum, rocking horse, toy train, jack-in-the-box, rag doll, toy sailboat, pull-along dog,
 stacking rings, hobby horse, wind-up mouse, kaleidoscope, marbles, bouncy ball, shape sorter, toy xylophone,
 dollhouse, toy soldier, pinwheel, puzzle cube, plush bunny and sand bucket. None of them is a level of another theme
 (the emojis' teddy bear, kite, yo-yo, nesting dolls and puzzle piece, Robots' wind-up robot, Amusement Park's carousel
-horse). Drawn from simple shapes only (no outside artwork); the levels are played by measured difficulty, not in the
+horse, the first levels' rubber duck). Drawn from simple shapes only (no outside artwork); the levels are played by measured difficulty, not in the
 order above.
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
@@ -23,7 +23,7 @@ MIN_DISTANCE = 40
 WALL, FLOOR = '#fbe7c6', '#c98b52'
 RED, BLU, YEL, GRN, ORG, PUR, PINK = '#e63946', '#3a86ff', '#ffd23f', '#43aa5b', '#ff8c2b', '#8e5bd0', '#ff8fb1'
 WHT, INK, GREY, WOOD, DWOOD, SKIN, SKY = '#ffffff', '#2b2b33', '#9aa3b0', '#e0b07a', '#8a5a2b', '#ffcfa0', '#8fd3ff'
-ORDER = ['building-blocks', 'spinning-top', 'rubber-duck', 'toy-drum', 'rocking-horse', 'toy-train', 'jack-in-the-box',
+ORDER = ['building-blocks', 'spinning-top', 'toy-duck', 'toy-drum', 'rocking-horse', 'toy-train', 'jack-in-the-box',
          'rag-doll', 'toy-sailboat', 'pull-along-dog', 'stacking-rings', 'hobby-horse', 'wind-up-mouse', 'kaleidoscope',
          'marbles', 'bouncy-ball', 'shape-sorter', 'toy-xylophone', 'dollhouse', 'toy-soldier', 'pinwheel',
          'puzzle-cube', 'plush-bunny', 'sand-bucket']
@@ -65,7 +65,7 @@ def spinning_top(p):
     for x in (6, 40): p.line([(x, 24), (x + 2, 22)], INK)                  # whirling marks
 
 
-def rubber_duck(p):
+def toy_duck(p):
     p.ell((8, 14, 36, 30), YEL)                                            # the body
     p.circle(30, 11, 7, YEL)                                               # the head
     p.poly([(36, 10), (44, 12), (36, 14)], ORG)                            # the beak

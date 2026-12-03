@@ -228,7 +228,7 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Toys theme's levels, the easiest first.</summary>
         public static readonly string[] ToyIds =
-            new[] { "building-blocks", "hobby-horse", "spinning-top", "rubber-duck", "toy-drum", "toy-train", "toy-sailboat", "rocking-horse", "rag-doll", "jack-in-the-box", "marbles", "pull-along-dog",
+            new[] { "building-blocks", "hobby-horse", "spinning-top", "toy-duck", "toy-drum", "toy-train", "toy-sailboat", "rocking-horse", "rag-doll", "jack-in-the-box", "marbles", "pull-along-dog",
                     "stacking-rings", "wind-up-mouse", "kaleidoscope", "toy-soldier", "bouncy-ball", "shape-sorter", "toy-xylophone", "plush-bunny", "dollhouse", "pinwheel", "puzzle-cube", "sand-bucket" }
                 .Select(s => "toy-" + s).ToArray();
 
