@@ -1295,7 +1295,7 @@ Finger (orta parmak) bilerek konmadı. Toplam 725 bölüm; tema ileride başka e
 - **Zorluk:** Her emojiye karmaşıklığına (renk sayısı, dolu alan) göre %100'den %36'ya bir hedef verildi; her biri
   açık kenar "all" ve birkaç `shuffle`/seed içinden hedefe en yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle
   kuruldu. Tema bölümleri ölçülen zorluğa göre diziyor (`"themeOrder": "pack"`): %100'den (Dotted Line Face) %38'e
-  (Partying Face). El hareketleri, semboller, hayvanlar, bitkiler, yiyecek ve içecekler sonradan aynı yolla ayarlanıp zorluklarına göre aralara girdi; önceki
+  (Steaming Bowl). El hareketleri, semboller, hayvanlar, bitkiler, yiyecek ve içecekler sonradan aynı yolla ayarlanıp zorluklarına göre aralara girdi; önceki
   bölümlerin dosyaları ve ayarları değişmedi. 725 bölüm 24 oyunla ölçülen 16 basamağa sığmadığından, Elements gibi, her
   bölüm bir öncekinden kesin olarak zor değil ama hiçbiri bir öncekinden kolay değil.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve emojis`; tema oyunun temalarının sonuna eklenir, 2 bölümle
