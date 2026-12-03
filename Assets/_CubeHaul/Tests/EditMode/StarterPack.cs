@@ -228,7 +228,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Toys theme's levels, the easiest first.</summary>
         public static readonly string[] ToyIds =
-            new[] { TOYORDER }
+            new[] { "building-blocks", "hobby-horse", "spinning-top", "rubber-duck", "toy-drum", "toy-train", "toy-sailboat", "rocking-horse", "rag-doll", "jack-in-the-box", "marbles", "pull-along-dog",
+                    "stacking-rings", "wind-up-mouse", "kaleidoscope", "toy-soldier", "bouncy-ball", "shape-sorter", "toy-xylophone", "plush-bunny", "dollhouse", "pinwheel", "puzzle-cube", "sand-bucket" }
                 .Select(s => "toy-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
