@@ -4787,6 +4787,7 @@ def o_film_frames(p):
     p.rect((0, 6, 47, 30), BLACK)
     for x in range(2, 47, 5): p.rect((x, 8, x + 2, 10), WHT); p.rect((x, 26, x + 2, 28), WHT)
     for x in (3, 19, 35): p.rect((x, 12, x + 11, 24), SKY)
+    peak(p, 3, 14, 9, 15, GRN, base=24); oval(p, 25, 17, 3, 3, YEL); p.rect((19, 21, 30, 24), SEA); cloud_at(p, 40, 16, 0.4)
 
 def o_film_projector(p):
     oval(p, 14, 8, 7, 7, DGREY); oval(p, 30, 8, 7, 7, DGREY); p.rrect((6, 14, 38, 30), GREY, 3); p.rect((38, 18, 46, 26), DGREY)
