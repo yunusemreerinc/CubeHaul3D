@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Otuz sekiz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Otuz dokuz tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis ve Architecture rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture ve Toys rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -69,6 +69,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Spacecraft | Capsule, Lunar Lander, Space Probe, Solar Sail, Escape Pod, Mars Helicopter, Space Plane, Space Freighter, Starfighter, Asteroid Miner, Launch Pad, Space Dock (uzay araçları, rafta; [LEVEL_PACK.md §3.33](LEVEL_PACK.md)) | 2 Retro bölümü |
 | Emojis | Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi (yüzler, kedi ve maymun yüzleri, kalpler, konuşma balonları…), People & Body grubunun orta parmak dışında 387 emojisi (eller, vücut parçaları, insanlar, meslekler, masal kişileri, sporcular, çiftler ve aileler), Animals & Nature grubunun 160 hayvan ve bitkisi, Food & Drink grubunun 131 yiyecek ve içeceği, Travel & Places grubunun 219 yer, taşıt, saat ve gök emojisi, Activities grubunun 85 kutlama, spor ve oyun emojisi, Objects grubunun 266 nesnesi ve Symbols grubunun 224 sembolünün hepsi (zorluk sırasıyla, rafta; [LEVEL_PACK.md §3.34](LEVEL_PACK.md)) | 2 Spacecraft bölümü |
 | Architecture | Obelisk, Stone Circle, Step Pyramid, Triumphal Arch, Aqueduct, Greek Temple, Bell Tower, Ziggurat, Onion Domes, Gothic Cathedral, Geodesic Dome, Amphitheater (mimari yapılar, rafta; [LEVEL_PACK.md §3.35](LEVEL_PACK.md)) | 2 Emojis bölümü |
+| Toys | Building Blocks, Hobby Horse, Spinning Top, Toy Duck, Toy Drum, Toy Train, Toy Sailboat, Rocking Horse, Rag Doll, Jack-in-the-Box, Marbles, Pull-Along Dog, Stacking Rings, Wind-Up Mouse, Kaleidoscope, Toy Soldier, Bouncy Ball, Shape Sorter, Toy Xylophone, Plush Bunny, Dollhouse, Pinwheel, Puzzle Cube, Sand Bucket (24 oyuncak, rafta; [LEVEL_PACK.md §3.36](LEVEL_PACK.md)) | 2 Architecture bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
