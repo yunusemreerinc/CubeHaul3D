@@ -10,7 +10,7 @@
     {"levelId": "toy-toy-duck", "name": "Toy Duck", "themeId": "toys", "image": "toy-toy-duck.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.958},
     {"levelId": "toy-toy-drum", "name": "Toy Drum", "themeId": "toys", "image": "toy-toy-drum.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
     {"levelId": "toy-toy-train", "name": "Toy Train", "themeId": "toys", "image": "toy-toy-train.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.917},
-    {"levelId": "toy-toy-sailboat", "name": "Toy Sailboat", "themeId": "toys", "image": "toy-toy-sailboat.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 3.0, "targetWinRate": 0.792},
+    {"levelId": "toy-toy-sailboat", "name": "Toy Sailboat", "themeId": "toys", "image": "toy-toy-sailboat.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
     {"levelId": "toy-rocking-horse", "name": "Rocking Horse", "themeId": "toys", "image": "toy-rocking-horse.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 3.0, "targetWinRate": 0.875},
     {"levelId": "toy-rag-doll", "name": "Rag Doll", "themeId": "toys", "image": "toy-rag-doll.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 0.2, "targetWinRate": 0.833},
     {"levelId": "toy-jack-in-the-box", "name": "Jack-in-the-Box", "themeId": "toys", "image": "toy-jack-in-the-box.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.833},
@@ -27,6 +27,6 @@
     {"levelId": "toy-dollhouse", "name": "Dollhouse", "themeId": "toys", "image": "toy-dollhouse.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.5},
     {"levelId": "toy-pinwheel", "name": "Pinwheel", "themeId": "toys", "image": "toy-pinwheel.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 1.0, "targetWinRate": 0.458},
     {"levelId": "toy-puzzle-cube", "name": "Puzzle Cube", "themeId": "toys", "image": "toy-puzzle-cube.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.417},
-    {"levelId": "toy-sand-bucket", "name": "Sand Bucket", "themeId": "toys", "image": "toy-sand-bucket.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 2.0, "targetWinRate": 0.333}
+    {"levelId": "toy-sand-bucket", "name": "Sand Bucket", "themeId": "toys", "image": "toy-sand-bucket.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 3.0, "targetWinRate": 0.333}
   ]
 }

@@ -1382,7 +1382,7 @@ temalarda tek.
   bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
   zıplayan top, şekil kutusu, oyuncak ksilofon, bebek evi, fırıldak, zekâ küpü, peluş tavşan ve kum kovası.
 - **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
-- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %29'a. 24 rastgele oyun yaklaşık 16 kademe
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. 24 rastgele oyun yaklaşık 16 kademe
   ölçebildiği için her bölüm bir öncekinden kesin zor olamıyor; Letters'taki kural geçerli: hiçbir bölüm öncekinden
   kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün
   beş zorluğu kendi aralığında.
@@ -1397,7 +1397,7 @@ temalarda tek.
 | 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
 | 5 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
 | 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %92 | Easy |
-| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %88 | Medium |
+| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %88 | Medium |
 | 8 | **Rocking Horse** | `level-2294-toy-rocking-horse.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %88 | Medium |
 | 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %83 | Medium |
 | 10 | **Jack-in-the-Box** | `level-2296-toy-jack-in-the-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
@@ -1414,7 +1414,7 @@ temalarda tek.
 | 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
 | 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %46 | Hard |
 | 23 | **Puzzle Cube** | `level-2309-toy-puzzle-cube.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
-| 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %29 | Expert |
+| 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %33 | Expert |
 
 ## 4. Testler
 
