@@ -1,19 +1,21 @@
 """Draws the Emojis theme's levels (LevelSources/emojis), one pixel per cube.
 
 Emojis of Unicode (Emoji 17.0), in Unicode's order, each on a 48 x 36 board of soft lilac: all 171 of the Smileys &
-Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…), the
-39 hand gestures of People & Body (all but the middle finger), all 160 of the Animals & Nature group (the animal faces
-and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 of the Food & Drink group (fruit,
-vegetables, bread and meals, Asian food, sweets, drinks and the dishes), all 219 of the Travel & Places group (the
-globes and maps, land and buildings, views, trains, cars, boats and aircraft, clocks at every hour and half hour, the
-moon, sun, stars and weather), all 85 of the Activities group (the celebrations, medals, sports, games, cards and the
-arts and crafts), all 266 of the Objects group (clothing, sound and music, phones and computers, lights, books and
-paper, money, mail, office things, locks, tools, science and medicine, the household and the rest) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
-buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
-from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
-that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
-Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Kite Emoji, Guitar Emoji, Plus Emoji, No Entry Emoji…).
+Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…),
+all of the People & Body group but the middle finger (the 39 hand gestures, the body parts, people, gestures, roles
+and jobs, fantasy people, walking, running and sports, couples and families: 387), all 160 of the Animals & Nature
+group (the animal faces and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 of the Food
+& Drink group (fruit, vegetables, bread and meals, Asian food, sweets, drinks and the dishes), all 219 of the Travel
+& Places group (the globes and maps, land and buildings, views, trains, cars, boats and aircraft, clocks at every
+hour and half hour, the moon, sun, stars and weather), all 85 of the Activities group (the celebrations, medals,
+sports, games, cards and the arts and crafts), all 266 of the Objects group (clothing, sound and music, phones and
+computers, lights, books and paper, money, mail, office things, locks, tools, science and medicine, the household
+and the rest) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media buttons, keycaps,
+letter and Japanese buttons, coloured shapes). Our own drawings from simple shapes, after what each emoji is (none
+of any vendor's emoji designs); letters, digits and the symbols that are characters come from fonts on the system
+(DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the Japanese buttons). Where another theme has a level of
+the same name, the emoji's name says Emoji (Ghost Emoji, Alien Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket
+Emoji, Kite Emoji, Guitar Emoji, Teacher Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -5476,6 +5478,749 @@ def o_identification_card(p):
     for y in (15, 20, 25): p.line([(22, y), (42, y)], GREY)
 
 
+# ---- people and body ----------------------------------------------------------------------------------------------
+
+HAIR, REDHAIR, BLOND, PANTS = DBRN, '#c8502a', '#f7e08a', DBLU
+SHIRT = {'person': TEAL, 'man': TBLUE, 'woman': PUR, 'boy': GRN, 'girl': PINKD, 'child': ORG, 'baby': WHT, 'adult': TEAL}
+STYLE = {'person': 'medium', 'man': 'short', 'woman': 'long', 'boy': 'short', 'girl': 'bunches', 'child': 'medium',
+         'baby': 'tuft', 'adult': 'medium'}
+WHO = ('person', 'man', 'woman')
+
+
+def head(p, cx, cy, r, style='short', hair=HAIR, skin=YEL, face=True, look='smile', beard=None):
+    """A head; the hair's back part comes first, the cap over the forehead after the face."""
+    if style == 'long': p.rrect((cx - r - 2, cy - r - 1, cx + r + 2, cy + r + r // 2 + 2), hair, max(2, r // 2))
+    if style == 'bunches':
+        for s in (-1, 1): oval(p, cx + s * (r + 1), cy + 1, max(2, r // 3 + 1), max(2, r // 3 + 1), hair)
+    oval(p, cx, cy, r, r, skin)
+    if style in ('short', 'medium', 'long', 'bunches', 'curly'):
+        p.chord((cx - r - 1, cy - r - 2, cx + r + 1, cy + r // 2), 180, 360, hair)
+    if style in ('medium', 'long'):
+        for s in (-1, 1): p.rect((cx + s * r - (2 if s > 0 else 0), cy - r // 3, cx + s * r + (0 if s > 0 else 2), cy + r // 2), hair)
+    if style == 'curly':
+        for k in range(7):
+            a = math.radians(180 + k * 30); oval(p, cx + (r + 1) * math.cos(a), cy - 1 + (r + 1) * math.sin(a), max(2, r // 3), max(2, r // 3), hair)
+    if style == 'tuft': p.arc((cx - 2, cy - r - 3, cx + 3, cy - r + 2), 90, 360, hair, 1)
+    if beard: p.chord((cx - r, cy - r // 2, cx + r, cy + r + 1), 0, 180, beard)
+    if face and r >= 4:
+        e = max(1, r // 8); ey = cy + r // 6
+        for s in (-1, 1): p.rect((cx + s * (r // 3) - e // 2, ey - e, cx + s * (r // 3) + (e + 1) // 2, ey + e // 2), BLACK)
+        mx, my = cx, cy + r // 2
+        if look == 'smile': p.arc((cx - r // 3, my - r // 4, cx + r // 3, my + r // 6), 20, 160, BLACK, 1)
+        elif look == 'frown': p.arc((cx - r // 3, my, cx + r // 3, my + r // 3), 200, 340, BLACK, 1)
+        elif look == 'flat': p.line([(cx - r // 4, my), (cx + r // 4, my)], BLACK)
+        elif look == 'pout':
+            p.ell((cx - 1, my - 1, cx + 1, my + 1), BLACK)
+            for s in (-1, 1): p.line([(cx + s * (r // 3) - 2, ey - e - 2), (cx + s * (r // 3) + 2, ey - e - 2 - s)], BLACK)
+        elif look == 'open': p.ell((cx - 2, my - 1, cx + 2, my + 2), BLACK)
+
+def shoulders(p, cx, cy, r, c):
+    p.chord((cx - 2 * r + 2, cy + r - 2, cx + 2 * r - 2, cy + 4 * r), 180, 360, c)
+
+def bust(p, who='person', cx=24, cy=13, r=9, style=None, hair=HAIR, shirt=None, look='smile', beard=None, face=True, skin=YEL):
+    st = style or STYLE.get(who, 'short')
+    if st == 'long': p.rrect((cx - r - 2, cy - r - 1, cx + r + 2, cy + r + r // 2 + 2), hair, max(2, r // 2))
+    shoulders(p, cx, cy, r, shirt or SHIRT.get(who, TEAL))
+    head(p, cx, cy, r, 'long-front' if st == 'long' else st, hair, skin, face, look, beard)
+    if st == 'long':
+        p.chord((cx - r - 1, cy - r - 2, cx + r + 1, cy + r // 2), 180, 360, hair)
+        for s in (-1, 1): p.rect((cx + s * r - (2 if s > 0 else 0), cy - r // 3, cx + s * r + (0 if s > 0 else 2), cy + r + 1), hair)
+
+def hand_at(p, x, y, r=3, c=YEL): oval(p, x, y, r, r, c)
+
+def arm(p, pts, shirt, hand=True, hr=3, w=4):
+    p.line(pts, shirt, w)
+    if hand: hand_at(p, *pts[-1], hr)
+
+
+# body parts
+
+def b_writing_hand(p):
+    diag_line(p, 6, 32, 30, 8, BLACK, 3); p.poly([(4, 34), (6, 30), (8, 33)], BLACK)
+    p.rrect((18, 10, 40, 28), YEL, 6); p.rrect((10, 20, 24, 26), YEL, 3); p.rrect((12, 14, 26, 20), YEL, 3)
+    p.line([(20, 22), (28, 22)], RIM); p.line([(22, 16), (30, 16)], RIM); p.rect((38, 14, 46, 28), TBLUE); p.rect((8, 33, 40, 35), DGREY)
+
+def diag_line(p, x0, y0, x1, y1, c, w): p.line([(x0, y0), (x1, y1)], c, w)
+
+def b_nail_polish(p):
+    for (x, h) in ((8, 20), (16, 26), (24, 24), (32, 18)): p.rrect((x, 34 - h, x + 7, 35), YEL, 3); p.rrect((x + 1, 35 - h, x + 6, 41 - h), RED, 2)
+    p.rect((38, 14, 46, 32), PINKD); p.rect((40, 6, 44, 14), BLACK)
+
+def b_selfie(p):
+    p.rrect((24, 2, 42, 34), BLACK, 3); p.rect((26, 6, 40, 30), SKY); head(p, 33, 18, 5, 'short'); p.rect((28, 25, 38, 30), TBLUE)
+    p.rrect((14, 14, 30, 32), YEL, 5); p.rrect((24, 6, 30, 16), YEL, 3); p.line([(16, 20), (28, 20)], RIM)
+
+def b_flexed_biceps(p):
+    p.poly([(4, 34), (4, 22), (20, 20), (24, 12), (20, 4), (28, 2), (32, 10), (30, 22), (22, 30), (12, 34)], YEL)
+    oval(p, 18, 24, 8, 6, YEL); p.arc((10, 18, 26, 30), 200, 320, RIM, 2); p.line([(26, 6), (28, 10)], RIM)
+
+def b_mechanical_arm(p):
+    p.rect((2, 22, 20, 30), SILVER); oval(p, 20, 26, 4, 4, DGREY); p.line([(20, 26), (32, 12)], SILVER, 7)
+    oval(p, 32, 12, 4, 4, DGREY); p.rrect((32, 2, 42, 14), STEEL, 3)
+    for x in (34, 38): p.rect((x, 0, x + 2, 4), STEEL)
+
+def b_mechanical_leg(p):
+    p.rect((16, 0, 26, 14), SILVER); oval(p, 21, 16, 4, 4, DGREY); p.line([(21, 18), (21, 30)], SILVER, 6); p.rrect((14, 29, 36, 35), STEEL, 2)
+
+def b_leg(p):
+    p.poly([(14, 0), (26, 0), (26, 16), (28, 24), (26, 30), (38, 30), (42, 34), (20, 35), (18, 26), (14, 16)], YEL)
+    p.line([(20, 16), (24, 18)], RIM)
+
+def b_foot(p):
+    p.poly([(14, 0), (26, 0), (28, 18), (40, 24), (44, 30), (40, 34), (14, 34), (12, 22)], YEL)
+    for x in (32, 36, 40): oval(p, x, 31, 2, 2, YEL)
+    p.line([(18, 28), (30, 28)], RIM)
+
+def ear_shape(p):
+    p.ell((12, 2, 36, 34), YEL); p.arc((16, 6, 32, 28), 200, 60, RIM, 3); p.arc((20, 12, 28, 24), 220, 90, RIM, 2); p.rect((12, 22, 18, 30), BG)
+
+def b_ear(p): ear_shape(p)
+def b_ear_with_hearing_aid(p): ear_shape(p); p.rrect((30, 4, 38, 20), GREY, 3); p.line([(30, 16), (24, 20)], GREY, 2)
+
+def b_nose(p):
+    p.poly([(20, 2), (28, 2), (32, 22), (40, 28), (34, 34), (14, 34), (8, 28), (16, 22)], YEL)
+    oval(p, 17, 29, 3, 2, RIM); oval(p, 31, 29, 3, 2, RIM)
+
+def b_brain(p):
+    oval(p, 24, 17, 20, 15, PINKA)
+    for pts in ([(10, 10), (16, 14), (12, 20)], [(22, 4), (24, 12), (20, 18), (26, 24)], [(34, 8), (30, 14), (36, 20)], [(14, 26), (22, 28)], [(30, 26), (38, 24)]):
+        p.line(pts, PINKD, 2)
+
+def b_anatomical_heart(p):
+    oval(p, 22, 21, 14, 13, RED); p.rect((16, 0, 22, 12), '#b81c2c'); p.rect((24, 2, 29, 12), BLU); p.rect((31, 6, 36, 12), '#b81c2c')
+    p.line([(18, 18), (26, 32)], '#b81c2c', 2)
+
+def b_lungs(p):
+    p.line([(24, 0), (24, 12), (16, 18)], STONE, 3); p.line([(24, 12), (32, 18)], STONE, 3)
+    for s in (-1, 1): p.ell((24 + s * 3 if s > 0 else 4, 6, 44 if s > 0 else 24 - 3, 35), PINKA)
+    p.line([(24, 0), (24, 12)], STONE, 3); p.line([(24, 12), (14, 20)], PINKD, 2); p.line([(24, 12), (34, 20)], PINKD, 2)
+
+def b_tooth(p): p.poly([(10, 4), (38, 4), (38, 18), (34, 34), (28, 34), (24, 22), (20, 34), (14, 34), (10, 18)], WHT); p.line([(16, 8), (22, 8)], ICE, 2)
+
+def b_bone(p):
+    p.line([(10, 28), (38, 8)], CREAM, 7)
+    for (x, y) in ((6, 26), (12, 32), (36, 4), (42, 10)): oval(p, x, y, 5, 5, CREAM)
+
+def eye_shape(p, cx, cy, w=10, h=7):
+    p.ell((cx - w, cy - h, cx + w, cy + h), WHT); oval(p, cx, cy, h - 1, h - 1, BRN); oval(p, cx, cy, 2, 2, BLACK); dot2(p, cx + 1, cy - 3, WHT)
+
+def b_eyes(p): eye_shape(p, 13, 18, 10, 12); eye_shape(p, 35, 18, 10, 12)
+def b_eye(p): eye_shape(p, 24, 18, 20, 13); p.arc((2, 0, 46, 32), 200, 340, BLACK, 2)
+
+def b_tongue(p):
+    p.chord((4, -6, 44, 22), 0, 180, MOUTH); p.rrect((14, 8, 34, 34), TONGUE, 9); p.line([(24, 14), (24, 26)], '#b81c2c', 2)
+
+def lips(p, open_=True):
+    p.ell((4, 8, 44, 30), RED)
+    if open_: p.ell((10, 15, 38, 23), MOUTH); p.rect((14, 15, 34, 17), WHT)
+    p.line([(4, 19), (44, 19)], '#b81c2c', 1)
+
+def b_mouth(p): lips(p, True)
+def b_biting_lip(p): lips(p, False); p.rect((14, 13, 34, 19), WHT); p.line([(19, 13), (19, 19)], GREY); p.line([(24, 13), (24, 19)], GREY); p.line([(29, 13), (29, 19)], GREY)
+
+
+# people
+
+def b_baby(p): bust(p, 'baby', r=11, cy=15)
+def b_child(p): bust(p, 'child', r=10, cy=14)
+def b_boy(p): bust(p, 'boy', r=10, cy=14)
+def b_girl(p): bust(p, 'girl', r=10, cy=14)
+
+HAIRS = {'red_hair': ('curlyless', REDHAIR), 'curly_hair': ('curly', HAIR), 'white_hair': (None, WHT), 'bald': ('bald', HAIR),
+         'blond_hair': (None, BLOND)}
+
+def people_fn(who, style=None, hair=HAIR, beard=None, look='smile', extra=None, shirt=None, cy=13, r=9):
+    def f(p):
+        bust(p, who, cy=cy, r=r, style=style, hair=hair, beard=beard, look=look, shirt=shirt)
+        if extra: extra(p, who)
+    return f
+
+for w in WHO: globals()['b_' + w] = people_fn(w)
+b_person_beard = people_fn('person', beard=HAIR)
+b_man_beard = people_fn('man', beard=HAIR)
+b_woman_beard = people_fn('woman', beard=HAIR)
+for kind, (st, hc) in HAIRS.items():
+    for w in WHO:
+        s = None if st in (None, 'curlyless') else st
+        globals()[f'b_{w}_{kind}'] = people_fn(w, s, hc)
+b_person_blond_hair = people_fn('person', None, BLOND)
+
+def wrinkles(p, who): p.line([(18, 7), (21, 7)], RIM); p.line([(27, 7), (30, 7)], RIM)
+b_older_person = people_fn('person', 'medium', WHT, extra=wrinkles)
+b_old_man = people_fn('man', 'bald', WHT, beard=WHT, extra=wrinkles)
+b_old_woman = people_fn('woman', 'long', WHT, extra=wrinkles)
+
+
+# gestures
+
+def g_no(p, who):
+    for (a, b) in (((10, 36), (34, 20)), ((38, 36), (14, 20))): p.line([a, b], YEL, 5)
+    p.line([(10, 36), (34, 20)], RIM, 1)
+
+def g_ok(p, who):
+    s = SHIRT[who]; p.line([(12, 30), (6, 14)], s, 4); p.line([(36, 30), (42, 14)], s, 4); p.arc((5, 1, 43, 30), 190, 350, YEL, 4)
+
+def g_tipping(p, who): arm(p, [(36, 30), (42, 22)], SHIRT[who]); p.poly([(36, 20), (46, 20), (44, 23), (38, 23)], YEL)
+
+def g_raising(p, who): arm(p, [(36, 28), (42, 4)], SHIRT[who], False); p.rrect((38, 0, 46, 8), YEL, 3)
+
+def g_facepalm(p, who): arm(p, [(10, 34), (18, 22)], SHIRT[who], False); p.rrect((15, 8, 30, 20), YEL, 4); p.rect((15, 8, 30, 9), RIM) ; p.line([(16, 12), (28, 12)], RIM)
+
+def g_shrug(p, who):
+    s = SHIRT[who]
+    for sgn in (-1, 1): p.line([(24 + sgn * 12, 30), (24 + sgn * 18, 24), (24 + sgn * 20, 16)], s, 4); p.poly([(24 + sgn * 17, 14), (24 + sgn * 23, 14), (24 + sgn * 22, 17)], YEL)
+
+def g_deaf(p, who): arm(p, [(38, 34), (38, 16)], SHIRT[who], False); p.rrect((34, 6, 40, 16), YEL, 2); p.line([(37, 6), (34, 10)], RIM)
+
+GESTURES = {'frowning': ('frown', None), 'pouting': ('pout', None), 'gesturing_no': ('flat', g_no), 'gesturing_ok': ('smile', g_ok),
+            'tipping_hand': ('smile', g_tipping), 'raising_hand': ('smile', g_raising), 'facepalming': ('flat', g_facepalm),
+            'shrugging': ('flat', g_shrug)}
+for g, (look, ex) in GESTURES.items():
+    for w in WHO: globals()[f'b_{w}_{g}'] = people_fn(w, look=look, extra=ex, cy=18 if g == 'gesturing_ok' else 13, r=8 if g == 'gesturing_ok' else 9)
+for w in WHO: globals()[f'b_deaf_{w}'] = people_fn(w, extra=g_deaf)
+
+def bow_fn(who):
+    def f(p):
+        st = STYLE[who]; sh = SHIRT[who]
+        p.chord((4, 20, 44, 52), 180, 360, sh)
+        if st == 'long': p.rrect((12, 4, 36, 30), HAIR, 6)
+        oval(p, 24, 14, 10, 9, YEL); p.chord((13, 3, 35, 28), 180, 360, HAIR)
+        for x in (10, 38): hand_at(p, x, 32, 4)
+        if who == 'man': p.rect((14, 12, 34, 14), HAIR)
+        p.line([(20, 18), (22, 18)], BLACK); p.line([(26, 18), (28, 18)], BLACK)
+        for x in (8, 40): p.line([(x, 4), (x, 10)], GREY, 2)
+    return f
+for w in WHO: globals()[f'b_{w}_bowing'] = bow_fn(w)
+# roles: a bust with a hat, clothes or a thing in hand
+
+def three(name, fn, person_prefix=''):
+    """Defines b_<name> for the person (or b_person_<name>), b_man_<name> and b_woman_<name>."""
+    for w in WHO: globals()[f"b_{(person_prefix if w == 'person' else w + '_')}{name}"] = fn(w)
+
+def role(back=None, front=None, shirt=None, style=None, hair=None, beard=None, look='smile', skin=YEL, cy=13, r=9):
+    def make(who):
+        def f(p):
+            if back: back(p, who)
+            bust(p, who, cy=cy, r=r, style=style(who) if callable(style) else style, hair=hair or HAIR,
+                 shirt=shirt(who) if callable(shirt) else shirt, beard=beard(who) if callable(beard) else beard, look=look, skin=skin)
+            if front: front(p, who)
+        return f
+    return make
+
+def hard_hat(c, brim=None):
+    def f(p, who): p.chord((12, -3, 36, 19), 180, 360, c); p.rect((10, 6, 38, 8), brim or c); p.rect((23, 0, 25, 6), brim or c)
+    return f
+
+def peaked_cap(c, badge=GOLD, band=None):
+    def f(p, who):
+        p.chord((13, -3, 35, 17), 180, 360, c); p.rect((13, 4, 35, 7), band or c); p.chord((20, 4, 38, 11), 0, 180, BLACK)
+        oval(p, 24, 3, 2, 2, badge)
+    return f
+
+def collar(p, who, c=WHT): p.poly([(18, 21), (24, 28), (30, 21)], c)
+
+def stethoscope(p, who): collar(p, who, SKY); p.arc((14, 20, 34, 36), 0, 180, DGREY, 2); oval(p, 33, 31, 2, 2, SILVER)
+def grad_cap(p, who): p.poly([(24, -1), (42, 4), (24, 9), (6, 4)], BLACK); p.line([(36, 4), (38, 12)], YEL, 1); p.rect((37, 12, 39, 15), YEL)
+def board(p, who): p.rect((0, 0, 14, 18), GRN); p.rect((0, 0, 14, 1), BRN); p.line([(3, 6), (10, 6)], WHT); p.line([(3, 11), (8, 11)], WHT)
+def pointer(p, who): p.line([(36, 34), (46, 18)], BRN, 2)
+def gavel(p, who): p.line([(36, 34), (44, 24)], BRN, 2); p.rrect((38, 18, 48, 24), BRN, 2) ; collar(p, who, WHT)
+def straw_hat(p, who): p.ell((6, 2, 42, 9), TAN); p.chord((14, -6, 34, 12), 180, 360, TAN); p.rect((14, 2, 34, 3), RED)
+def sprig(p, who): p.line([(40, 34), (40, 22)], GRN, 2); leaf(p, 40, 26, 46, 20, 2, LGRN); leaf(p, 40, 28, 34, 22, 2, LGRN)
+def chef_hat(p, who):
+    for x in (17, 24, 31): oval(p, x, 0, 5, 5, WHT)
+    p.rect((15, 0, 33, 6), WHT); p.line([(15, 6), (33, 6)], GREY)
+def pan(p, who): oval(p, 38, 30, 6, 4, BLACK); p.line([(32, 30), (26, 34)], BLACK, 2); oval(p, 38, 29, 2, 2, YEL)
+def wrench_hand(p, who): p.line([(34, 34), (42, 22)], STEEL, 3); oval(p, 42, 21, 3, 3, STEEL); oval(p, 43, 20, 1, 1, BG)
+def welder(p, who):
+    p.rrect((14, 2, 34, 22), GREY, 3); p.rect((17, 9, 31, 13), BLACK)
+    for (x, y) in ((40, 30), (44, 26), (38, 24)): p.line([(x, y), (x + 2, y - 2)], ORG, 1)
+def suit_tie(p, who): p.poly([(18, 21), (24, 27), (30, 21)], WHT); p.poly([(23, 22), (25, 22), (26, 32), (24, 34), (22, 32)], RED)
+def goggles_flask(p, who):
+    for x in (19, 29): oval(p, x, 14, 4, 3, ICE)
+    p.line([(23, 14), (25, 14)], BLACK); p.line([(38, 24), (38, 28)], ICE, 2); p.poly([(35, 28), (41, 28), (44, 35), (32, 35)], GRN)
+def laptop(p, who): p.poly([(8, 24), (40, 24), (44, 35), (4, 35)], GREY); oval(p, 24, 29, 2, 2, WHT)
+def mic_hand(p, who): p.line([(30, 34), (32, 24)], BLACK, 2); oval(p, 32, 22, 3, 3, DGREY); hand_at(p, 31, 30)
+def beret(p, who): p.ell((12, 0, 34, 8), RED); p.rect((22, -1, 24, 1), RED)
+def palette_hand(p, who): p.ell((32, 22, 47, 33), TAN); oval(p, 36, 26, 1, 1, RED); oval(p, 40, 25, 1, 1, ORG); oval(p, 43, 28, 1, 1, GRN)
+def pilot(p, who): peaked_cap(DBLU, GOLD)(p, who); p.poly([(18, 21), (24, 27), (30, 21)], WHT); p.rect((14, 30, 20, 31), GOLD); p.rect((28, 30, 34, 31), GOLD)
+def astro_back(p, who): oval(p, 24, 13, 13, 13, WHT)
+def astro_front(p, who): ring(p, (11, 0, 37, 26), GREY, 2); p.rect((20, 28, 28, 32), RED); p.line([(14, 5), (18, 3)], WHT, 2)
+def fire_helmet(p, who):
+    p.chord((11, -4, 37, 18), 180, 360, RED); p.ell((6, 5, 42, 10), RED); p.rrect((20, 0, 28, 7), GOLD, 1)
+def fire_coat(p, who): p.rect((10, 30, 38, 32), YEL)
+def police(p, who): peaked_cap(DBLU, GOLD, BLACK)(p, who); p.poly([(30, 27), (34, 27), (32, 31)], GOLD)
+def sleuth(p, who):
+    p.ell((8, 2, 40, 9), BRN); p.chord((14, -6, 34, 14), 180, 360, BRN); p.rect((14, 2, 34, 4), DBRN)
+    oval(p, 40, 26, 4, 4, DGREY); oval(p, 40, 26, 2, 2, ICE); p.line([(37, 29), (33, 34)], DGREY, 2)
+def bearskin(p, who): p.rrect((13, -4, 35, 11), BLACK, 8); p.line([(15, 10), (16, 18)], GOLD) ; p.line([(33, 10), (32, 18)], GOLD)
+def red_coat(p, who): p.rect((22, 24, 26, 36), GOLD)
+def builder(p, who): hard_hat(YEL, ORG)(p, who); p.rect((12, 28, 36, 30), YEL)
+
+ROLES = {
+    'health_worker': role(front=stethoscope, shirt=WHT),
+    'student': role(front=grad_cap),
+    'teacher': role(back=board, front=pointer),
+    'judge': role(front=gavel, shirt=BLACK),
+    'farmer': role(front=lambda p, w: (straw_hat(p, w), sprig(p, w))),
+    'cook': role(front=lambda p, w: (chef_hat(p, w), pan(p, w)), shirt=WHT),
+    'mechanic': role(front=lambda p, w: (peaked_cap(DGREY, ORG)(p, w), wrench_hand(p, w)), shirt=DBLU),
+    'factory_worker': role(front=welder, shirt=DGREY),
+    'office_worker': role(front=suit_tie, shirt=DGREY),
+    'scientist': role(front=goggles_flask, shirt=WHT),
+    'technologist': role(front=laptop),
+    'singer': role(front=mic_hand, look='open'),
+    'artist': role(front=lambda p, w: (beret(p, w), palette_hand(p, w))),
+    'pilot': role(front=pilot, shirt=DBLU),
+    'astronaut': role(back=astro_back, front=astro_front, shirt=WHT),
+    'firefighter': role(front=lambda p, w: (fire_helmet(p, w), fire_coat(p, w)), shirt=DORG),
+    'police_officer': role(front=police, shirt=DBLU),
+    'detective': role(front=sleuth, shirt=BRN),
+    'guard': role(front=lambda p, w: (bearskin(p, w), red_coat(p, w)), shirt=RED),
+    'construction_worker': role(front=builder, shirt=ORG),
+}
+for name, mk in ROLES.items(): three(name, mk)
+
+def b_ninja(p):
+    shoulders(p, 24, 13, 9, BLACK); oval(p, 24, 13, 10, 10, BLACK); p.rect((15, 10, 33, 15), YEL)
+    p.rect((18, 12, 20, 13), BLACK); p.rect((28, 12, 30, 13), BLACK); p.line([(33, 6), (42, 2)], BLACK, 2); p.line([(33, 8), (44, 8)], BLACK, 2)
+
+def crown_on(p, cx=24, y=-1, w=9, c=GOLD):
+    p.poly([(cx - w, y + 7), (cx - w, y), (cx - w // 2, y + 4), (cx, y - 1), (cx + w // 2, y + 4), (cx + w, y), (cx + w, y + 7)], c)
+    oval(p, cx, y + 4, 1, 1, RED)
+
+def tiara(p, cx=24, y=3): p.poly([(cx - 8, y + 3), (cx - 4, y), (cx, y - 3), (cx + 4, y), (cx + 8, y + 3)], GOLD); oval(p, cx, y, 1, 1, PINKA)
+
+def b_person_with_crown(p): bust(p, 'person'); crown_on(p)
+def b_prince(p): bust(p, 'man'); crown_on(p); p.rect((10, 30, 38, 32), GOLD)
+def b_princess(p): bust(p, 'woman'); tiara(p); p.rect((10, 30, 38, 32), GOLD)
+
+def turban(p, who):
+    p.chord((12, -6, 36, 16), 180, 360, ORG); p.line([(14, 2), (34, -2)], DORG, 2); p.line([(14, 5), (34, 1)], DORG, 1); oval(p, 24, 3, 2, 2, RED)
+three('wearing_turban', role(front=turban), 'person_')
+
+def b_person_with_skullcap(p): bust(p, 'person'); p.chord((16, 2, 32, 12), 180, 360, BLACK)
+
+def b_woman_with_headscarf(p):
+    p.chord((6, 4, 42, 40), 180, 360, TEAL); oval(p, 24, 13, 12, 12, TEAL); shoulders(p, 24, 13, 9, TEAL)
+    oval(p, 24, 14, 8, 8, YEL); p.rect((20, 14, 22, 15), BLACK); p.rect((26, 14, 28, 15), BLACK); p.arc((20, 15, 28, 20), 20, 160, BLACK, 1)
+
+def tux(p, who):
+    p.poly([(18, 21), (24, 30), (30, 21)], WHT); p.poly([(20, 23), (24, 25), (20, 27)], BLACK); p.poly([(28, 23), (24, 25), (28, 27)], BLACK)
+three('in_tuxedo', role(front=tux, shirt=BLACK), 'person_')
+
+def veil_back(p, who): p.rrect((8, 0, 40, 36), WHT, 8)
+def veil_front(p, who): oval(p, 24, 1, 3, 3, PINKA); p.poly([(18, 22), (24, 30), (30, 22)], WHT)
+three('with_veil', role(back=veil_back, front=veil_front, shirt=WHT), 'person_')
+
+
+# whole bodies, side on, facing left; a pose is where the joints are
+
+def figure(p, who, pose, style=None, hair=HAIR, shirt=None, pants=PANTS, skirt=False, hr=4, belly=False):
+    J = pose; sh = shirt or SHIRT.get(who, TEAL); st = style or STYLE.get(who, 'short')
+    for leg in ('bl', 'fl'):
+        if leg in J: p.line([J['hip']] + J[leg], pants, 4); oval(p, J[leg][-1][0] - 1, J[leg][-1][1], 2, 1, BLACK)
+    if J.get('ba'): arm(p, [J['neck']] + J['ba'], sh, True, 2, 3)
+    p.line([J['neck'], J['hip']], sh, 7)
+    if belly: oval(p, J['hip'][0] - 4, J['hip'][1] - 5, 5, 5, sh)
+    if skirt:
+        hx, hy = J['hip']; p.poly([(hx - 4, hy - 3), (hx + 4, hy - 3), (hx + 6, hy + 6), (hx - 6, hy + 6)], sh)
+    hx, hy = J['head']
+    if st == 'long': p.rrect((hx - 1, hy - hr - 1, hx + hr + 2, hy + hr + 4), hair, 2)
+    oval(p, hx, hy, hr, hr, YEL)
+    if st in ('short', 'medium', 'long', 'curly', 'bunches'): p.chord((hx - hr - 1, hy - hr - 1, hx + hr + 1, hy + hr - 2), 180, 360, hair); p.rect((hx + 1, hy - 2, hx + hr + 1, hy + (2 if st != 'short' else 0)), hair)
+    p.rect((hx - 2, hy - 1, hx - 1, hy), BLACK)
+    if J.get('fa'): arm(p, [J['neck']] + J['fa'], sh, True, 2, 3)
+
+POSES = {
+    'walking': dict(head=(21, 5), neck=(22, 11), hip=(24, 22), fl=[(21, 28), (16, 34)], bl=[(26, 28), (30, 34)], fa=[(19, 16), (18, 21)], ba=[(26, 16), (29, 20)]),
+    'standing': dict(head=(24, 5), neck=(24, 11), hip=(24, 22), fl=[(23, 28), (22, 34)], bl=[(25, 28), (26, 34)], fa=[(22, 16), (22, 22)], ba=None),
+    'kneeling': dict(head=(22, 9), neck=(23, 15), hip=(24, 25), fl=[(17, 26), (17, 34)], bl=[(26, 34), (34, 34)], fa=[(20, 20), (17, 24)], ba=None),
+    'running': dict(head=(17, 6), neck=(20, 11), hip=(26, 20), fl=[(19, 23), (16, 31)], bl=[(30, 27), (38, 30)], fa=[(16, 14), (12, 18)], ba=[(26, 14), (30, 18)]),
+}
+
+def pose_fn(who, pose, mirror=False, extra=None, back=None, **kw):
+    def f(p):
+        if back: back(p, who)
+        figure(p, who, POSES[pose] if isinstance(pose, str) else pose, **kw)
+        if extra: extra(p, who)
+        p.mirror = mirror
+    return f
+
+for act in ('walking', 'standing', 'kneeling', 'running'):
+    for w in WHO: globals()[f'b_{w}_{act}'] = pose_fn(w, act, skirt=(w == 'woman'))
+for act in ('walking', 'kneeling', 'running'):
+    for w in WHO: globals()[f'b_{w}_{act}_facing_right'] = pose_fn(w, act, True, skirt=(w == 'woman'))
+
+def cane(p, who): p.line([(18, 21), (10, 34)], WHT, 2); p.line([(11, 32), (10, 34)], RED, 2)
+for w in WHO:
+    globals()[f'b_{w}_with_white_cane'] = pose_fn(w, 'walking', extra=cane, skirt=(w == 'woman'))
+    globals()[f'b_{w}_with_white_cane_facing_right'] = pose_fn(w, 'walking', True, extra=cane, skirt=(w == 'woman'))
+
+SEATED = dict(head=(20, 6), neck=(21, 12), hip=(24, 22), fl=[(14, 22), (14, 31)], bl=[(14, 22), (14, 31)], fa=[(17, 18), (12, 20)], ba=None)
+def chair_wheels(motor):
+    def f(p, who):
+        ring(p, (16, 16, 36, 35), DGREY, 3); oval(p, 26, 26, 2, 2, GREY); p.line([(28, 8), (30, 22), (16, 22)], GREY, 2)
+        oval(p, 12, 33, 2, 2, BLACK)
+        if motor: p.rect((30, 22, 40, 30), DGREY); p.line([(14, 16), (10, 14)], BLACK, 2)
+    return f
+for motor, kind in ((True, 'motorized'), (False, 'manual')):
+    for w in WHO:
+        globals()[f'b_{w}_in_{kind}_wheelchair'] = pose_fn(w, SEATED, back=chair_wheels(motor))
+        globals()[f'b_{w}_in_{kind}_wheelchair_facing_right'] = pose_fn(w, SEATED, True, back=chair_wheels(motor))
+
+
+# mothers and babies, holidays, fantasy
+
+def preg(who): return pose_fn(who, 'standing', belly=True, skirt=(who == 'woman'))
+b_pregnant_woman, b_pregnant_man, b_pregnant_person = preg('woman'), preg('man'), preg('person')
+
+def baby_in_arms(p, who, bottle=False):
+    oval(p, 30, 28, 8, 5, WHT); head(p, 22, 27, 5, 'tuft'); arm(p, [(36, 34), (38, 28), (34, 24)], SHIRT.get(who, TEAL))
+    if bottle: p.line([(14, 24), (20, 26)], WHT, 3); p.rect((12, 22, 14, 24), ORG)
+
+def feeding(who, bottle):
+    def f(p): bust(p, who, cy=10, r=8); baby_in_arms(p, who, bottle)
+    return f
+b_breast_feeding = feeding('woman', False)
+b_woman_feeding_baby, b_man_feeding_baby, b_person_feeding_baby = feeding('woman', True), feeding('man', True), feeding('person', True)
+
+def b_baby_angel(p):
+    for s in (-1, 1): p.ell((24 + s * 18 - 8, 14, 24 + s * 18 + 8, 30), WHT)
+    bust(p, 'baby', r=10, cy=16, shirt=WHT); ring(p, (16, 0, 32, 5), GOLD, 2)
+
+def santa_hat(p, who): p.poly([(13, 6), (24, -4), (40, 2), (35, 6)], RED); oval(p, 40, 3, 3, 3, WHT); p.rect((12, 4, 36, 8), WHT)
+b_santa_claus = role(front=santa_hat, shirt=RED, beard=lambda w: WHT, hair=WHT)('man')
+b_mrs_claus = role(front=santa_hat, shirt=RED, hair=WHT)('woman')
+b_mx_claus = role(front=santa_hat, shirt=RED, hair=WHT)('person')
+
+def mask(c): return lambda p, w: (p.rect((15, 11, 33, 15), c), p.rect((18, 12, 20, 13), WHT), p.rect((28, 12, 30, 13), WHT))
+def cape(c): return lambda p, w: p.poly([(4, 36), (12, 22), (36, 22), (44, 36)], c)
+def emblem(c): return lambda p, w: star(p, 24, 30, 4, c)
+three('superhero', role(back=cape(RED), front=lambda p, w: (mask(DBLU)(p, w), emblem(YEL)(p, w)), shirt=TBLUE))
+three('supervillain', role(back=cape(BLACK), front=lambda p, w: (mask(BLACK)(p, w), emblem(RED)(p, w)), shirt=PUR, look='frown'))
+
+def wizard_hat(p, who): p.poly([(12, 6), (26, -6), (36, 6)], PUR); p.ell((8, 3, 40, 9), PUR); star(p, 24, 1, 3, YEL)
+three('mage', role(front=lambda p, w: (wizard_hat(p, w), p.line([(40, 36), (44, 14)], BRN, 2)), shirt=PUR, beard=lambda w: WHT if w != 'woman' else None, hair=WHT))
+
+def wings(c):
+    def f(p, who):
+        for s in (-1, 1): p.ell((24 + s * 16 - 8, 14, 24 + s * 16 + 8, 32), c); p.ell((24 + s * 18 - 5, 4, 24 + s * 18 + 5, 18), c)
+    return f
+three('fairy', role(back=wings(ICE), front=lambda p, w: sparkle(p, 40, 30, 4, YEL), shirt=PINKA))
+
+def vamp_collar(p, who):
+    p.poly([(8, 36), (10, 20), (18, 24), (24, 36)], BLACK); p.poly([(40, 36), (38, 20), (30, 24), (24, 36)], BLACK)
+    p.poly([(21, 19), (22, 21), (23, 19)], WHT); p.poly([(25, 19), (26, 21), (27, 19)], WHT)
+three('vampire', role(front=vamp_collar, shirt=RED, hair=BLACK, look='flat'))
+
+def tail(c):
+    def f(p, who): p.poly([(8, 36), (14, 26), (34, 26), (40, 36)], c); p.poly([(38, 30), (46, 24), (46, 36)], c)
+    return f
+b_merperson = role(front=tail(TEAL), shirt=TEAL)('person')
+b_merman = role(front=tail(TEAL), shirt=TEAL)('man')
+b_mermaid = role(front=lambda p, w: (tail(TEAL)(p, w), oval(p, 18, 26, 3, 2, PINKA), oval(p, 30, 26, 3, 2, PINKA)), shirt=TEAL)('woman')
+
+def elf_ears(p, who):
+    for s in (-1, 1): p.poly([(24 + s * 9, 10), (24 + s * 16, 4), (24 + s * 9, 16)], YEL)
+three('elf', role(back=elf_ears, shirt=GRN, hair=BLOND))
+
+def genie_tail(p, who): p.poly([(12, 22), (36, 22), (30, 36), (20, 32)], SEA); oval(p, 24, 3, 2, 2, RED)
+three('genie', role(front=genie_tail, shirt=SEA, style=lambda w: 'bald' if w == 'man' else None))
+
+three('zombie', role(skin=SICK, shirt=DGREY, hair=DGRN, look='frown',
+                     front=lambda p, w: (p.line([(4, 34), (10, 26)], SICK, 4), p.line([(44, 34), (38, 26)], SICK, 4))))
+
+def b_troll(p):
+    bust(p, 'person', skin=LGRN, shirt=BRN, style='bald', look='open')
+    for x in (16, 20, 24, 28, 32): p.line([(x, 4), (x + (x - 24) // 3, -2)], ORG, 2)
+    oval(p, 24, 16, 3, 2, DGRN)
+
+def b_hairy_creature(p):
+    p.ell((8, 2, 40, 36), BRN)
+    for x in range(10, 40, 4): p.line([(x, 4 + abs(24 - x) // 3), (x - 1, 0 + abs(24 - x) // 3)], BRN, 2)
+    p.ell((14, 8, 34, 24), FUR); p.rect((18, 13, 20, 15), BLACK); p.rect((28, 13, 30, 15), BLACK); p.arc((20, 16, 28, 22), 20, 160, BLACK, 1)
+
+def massage(who):
+    def f(p):
+        p.rect((0, 26, 48, 36), WHT); head(p, 24, 20, 9, STYLE[who] if STYLE[who] != 'long' else 'medium', look='flat')
+        for x in (12, 36): p.rrect((x - 5, 6, x + 5, 16), YEL, 4)
+    return f
+for w in WHO: globals()[f'b_{w}_getting_massage'] = massage(w)
+
+def haircut(who):
+    def f(p):
+        bust(p, who, shirt=WHT); p.line([(34, 4), (42, 12)], SILVER, 2); p.line([(34, 12), (42, 4)], SILVER, 2)
+        for y in (2, 14): ring(p, (42, y - 2, 46, y + 2), RED, 1)
+    return f
+for w in WHO: globals()[f'b_{w}_getting_haircut'] = haircut(w)
+# dancing, resting and sport: whole figures in a pose, with a thing or a place around them
+
+WATER = SEA
+
+def fig(who, J, mirror=False, back=None, extra=None, flip=False, **kw):
+    def f(p):
+        if back: back(p, who)
+        figure(p, who, J, **kw)
+        if extra: extra(p, who)
+        p.mirror, p.flip = mirror, flip
+    return f
+
+def each(name, make, prefix='person_'):
+    for w in WHO: globals()[f"b_{prefix if w == 'person' else w + '_'}{name}"] = make(w)
+
+def b_ballet_dancer(p):
+    figure(p, 'person', dict(head=(24, 9), neck=(24, 14), hip=(24, 22), fl=[(24, 28), (24, 34)], bl=[(30, 24), (37, 20)],
+                             fa=[(18, 8), (21, 2)], ba=[(30, 8), (27, 2)]), shirt=PINKA, pants=PINKA)
+    p.ell((14, 18, 34, 23), PINKA)
+
+def b_woman_dancing(p):
+    figure(p, 'woman', dict(head=(22, 6), neck=(23, 12), hip=(25, 21), fl=[(23, 28), (22, 34)], bl=[(30, 26), (37, 30)],
+                            fa=[(18, 8), (14, 2)], ba=[(29, 15), (33, 19)]), shirt=RED, skirt=True)
+    p.poly([(21, 18), (29, 18), (36, 28), (16, 28)], RED)
+
+def b_man_dancing(p):
+    figure(p, 'man', dict(head=(24, 6), neck=(24, 12), hip=(24, 21), fl=[(19, 27), (16, 34)], bl=[(29, 27), (32, 34)],
+                          fa=[(19, 10), (14, 4)], ba=[(29, 15), (31, 20)]), shirt=WHT, pants=BLACK)
+
+def b_person_in_suit_levitating(p):
+    p.ell((14, 31, 34, 35), DGREY)
+    figure(p, 'man', dict(head=(24, 6), neck=(24, 11), hip=(24, 19), fl=[(23, 24), (22, 28)], bl=[(25, 24), (26, 28)],
+                          fa=[(21, 14), (20, 19)]), shirt=BLACK, pants=BLACK)
+    p.rect((18, 1, 30, 2), BLACK); p.rect((20, -2, 28, 1), BLACK)
+
+def bunny(who):
+    def f(p):
+        for cx in (13, 35):
+            for dx in (-3, 3): p.ell((cx + dx - 2, -6, cx + dx + 2, 8), BLACK); p.ell((cx + dx - 1, -4, cx + dx + 1, 6), PINKA)
+            bust(p, who, cx=cx, cy=15, r=7, shirt=BLACK)
+    return f
+b_people_with_bunny_ears, b_men_with_bunny_ears, b_women_with_bunny_ears = bunny('person'), bunny('man'), bunny('woman')
+
+def steamy(p, who):
+    for x in (6, 42):
+        for y in (8, 20): p.arc((x - 3, y - 4, x + 3, y + 4), 90, 270, WHT, 2) if x < 24 else p.arc((x - 3, y - 4, x + 3, y + 4), 270, 450, WHT, 2)
+    p.chord((14, 0, 34, 14), 180, 360, WHT)
+each('in_steamy_room', lambda w: people_fn(w, shirt=YEL, look='flat', extra=steamy), 'person_')
+
+def wall(p, who):
+    p.rect((34, 0, 48, 36), STONE)
+    for (x, y, c) in ((38, 6, RED), (44, 14, GRN), (37, 22, ORG), (43, 30, RED)): oval(p, x, y, 1, 1, c)
+CLIMB = dict(head=(26, 8), neck=(26, 14), hip=(24, 24), fa=[(30, 9), (34, 5)], ba=[(29, 17), (34, 15)],
+             fl=[(30, 26), (33, 31)], bl=[(21, 30), (24, 35)])
+each('climbing', lambda w: fig(w, CLIMB, back=wall, skirt=False), 'person_')
+
+def b_person_fencing(p):
+    figure(p, 'person', dict(head=(28, 7), neck=(27, 13), hip=(28, 22), fl=[(22, 27), (18, 34)], bl=[(33, 28), (38, 34)],
+                             fa=[(22, 15), (16, 14)], ba=[(32, 12), (36, 8)]), shirt=WHT, pants=WHT, hair=DGREY)
+    p.line([(16, 14), (2, 11)], SILVER, 1); p.rect((15, 12, 16, 16), DGREY); oval(p, 26, 7, 4, 4, DGREY)
+
+def b_horse_racing(p):
+    p.ell((10, 14, 36, 26), BRN)
+    for (x0, x1) in ((12, 10), (18, 17), (28, 31), (33, 38)): p.line([(x0, 23), (x1, 34)], BRN, 3)
+    p.poly([(10, 18), (4, 8), (0, 10), (6, 22)], BRN); p.line([(36, 18), (42, 24)], DBRN, 3); p.poly([(5, 8), (11, 12), (9, 16)], DBRN)
+    p.line([(24, 14), (20, 6)], RED, 4); p.line([(24, 15), (22, 20)], WHT, 3); oval(p, 19, 4, 3, 3, YEL); p.chord((15, 0, 23, 6), 180, 360, GRN)
+    p.line([(19, 9), (12, 12)], RED, 2)
+
+def b_skier(p):
+    p.poly([(0, 36), (48, 22), (48, 36)], WHT)
+    figure(p, 'person', dict(head=(20, 8), neck=(22, 13), hip=(28, 20), fl=[(22, 24), (24, 30)], bl=[(30, 25), (31, 29)],
+                             fa=[(18, 18), (14, 20)], ba=None), shirt=RED, pants=DBLU, style='bald')
+    p.chord((15, 3, 25, 11), 180, 360, ORG)
+    p.line([(10, 34), (40, 26)], DGREY, 2); p.line([(14, 20), (10, 30)], BLACK, 1)
+
+def b_snowboarder(p):
+    p.poly([(0, 36), (48, 24), (48, 36)], WHT)
+    figure(p, 'person', dict(head=(24, 6), neck=(24, 12), hip=(25, 21), fl=[(21, 25), (20, 30)], bl=[(29, 25), (31, 28)],
+                             fa=[(18, 14), (12, 14)], ba=[(30, 14), (36, 14)]), shirt=GRN, pants=DGREY, style='bald')
+    p.chord((19, 1, 29, 9), 180, 360, BLACK); p.line([(13, 32), (38, 26)], ORG, 3)
+
+def golf(p, who):
+    p.line([(17, 20), (8, 32)], SILVER, 1); p.rect((6, 32, 10, 33), SILVER); oval(p, 12, 33, 1, 1, WHT)
+    p.rect((0, 34, 48, 36), GRN)
+GOLF = dict(head=(22, 7), neck=(24, 13), hip=(26, 22), fl=[(24, 28), (22, 34)], bl=[(29, 28), (30, 34)], fa=[(20, 17), (17, 20)])
+each('golfing', lambda w: fig(w, GOLF, extra=golf, skirt=(w == 'woman')), 'person_')
+
+def surf(p, who):
+    p.rect((0, 30, 48, 36), WATER); p.chord((26, 10, 60, 50), 180, 270, WATER); p.chord((30, 14, 60, 50), 180, 270, WHT)
+    p.line([(8, 30), (34, 28)], ORG, 3)
+SURF = dict(head=(20, 6), neck=(21, 12), hip=(22, 20), fl=[(17, 24), (16, 28)], bl=[(27, 24), (28, 27)],
+            fa=[(16, 13), (10, 12)], ba=[(26, 13), (31, 10)])
+each('surfing', lambda w: fig(w, SURF, extra=surf), 'person_')
+
+def rowing(who):
+    def f(p):
+        bust(p, who, cx=24, cy=11, r=7)
+        p.line([(6, 12), (40, 36)], BRN, 2); hand_at(p, 18, 21, 2)
+        p.poly([(0, 24), (48, 24), (42, 32), (6, 32)], RED); p.rect((0, 32, 48, 36), WATER)
+    return f
+each('rowing_boat', rowing)
+
+def swim(who):
+    def f(p):
+        p.rect((0, 18, 48, 36), WATER)
+        head(p, 20, 18, 7, STYLE.get(who, 'short') if STYLE.get(who) != 'long' else 'medium', look='flat')
+        p.rect((0, 20, 48, 36), WATER); p.line([(28, 18), (34, 8), (42, 14)], SHIRT.get(who, TEAL), 3); hand_at(p, 42, 15, 2)
+        for x in (4, 30): p.arc((x, 22, x + 10, 28), 200, 340, WHT, 1)
+    return f
+each('swimming', swim)
+
+def bounce(p, who): oval(p, 16, 28, 4, 4, ORG); p.line([(12, 28), (20, 28)], DORG, 1)
+BOUNCE = dict(head=(26, 6), neck=(26, 12), hip=(26, 21), fl=[(23, 27), (22, 34)], bl=[(29, 27), (31, 34)], fa=[(20, 16), (17, 22)])
+each('bouncing_ball', lambda w: fig(w, BOUNCE, extra=bounce, skirt=(w == 'woman')), 'person_')
+
+def lift(who):
+    def f(p):
+        bust(p, who, cy=17, r=8)
+        for s in (-1, 1): arm(p, [(24 + s * 12, 26), (24 + s * 15, 14), (24 + s * 14, 6)], SHIRT.get(who, TEAL), True, 2)
+        p.line([(2, 5), (46, 5)], DGREY, 2)
+        for x in (4, 44): p.rect((x - 2, 0, x + 2, 10), BLACK)
+    return f
+each('lifting_weights', lift)
+
+def bike(mountain):
+    def f(p, who):
+        for x in (10, 38): ring(p, (x - 8, 22, x + 8, 36), BLACK, 2)
+        p.line([(10, 29), (20, 20), (32, 20), (38, 29)], RED, 2); p.line([(24, 29), (20, 20)], RED, 2); p.line([(30, 16), (33, 20)], DGREY, 2)
+        if mountain: p.chord((15, -2, 27, 8), 180, 360, LGRN)
+    return f
+BIKE = dict(head=(20, 6), neck=(23, 11), hip=(30, 16), fl=[(26, 22), (24, 29)], bl=[(30, 24), (24, 29)], fa=[(28, 14), (32, 16)])
+BIKE2 = dict(head=(21, 3), neck=(24, 8), hip=(30, 14), fl=[(26, 20), (24, 28)], bl=[(30, 22), (24, 28)], fa=[(28, 12), (32, 16)])
+each('biking', lambda w: fig(w, BIKE, back=bike(False)), 'person_')
+each('mountain_biking', lambda w: fig(w, BIKE2, extra=bike(True)), 'person_')
+
+CART = dict(head=(24, 7), neck=(24, 13), hip=(24, 22), fl=[(18, 28), (12, 34)], bl=[(30, 28), (36, 34)], fa=[(16, 10), (10, 6)], ba=[(32, 10), (38, 6)])
+each('cartwheeling', lambda w: fig(w, CART, flip=True, style='bald'), 'person_')
+
+def wrestle(a, b):
+    def f(p):
+        figure(p, a, dict(head=(14, 8), neck=(15, 14), hip=(14, 24), fl=[(12, 29), (8, 35)], bl=[(17, 29), (18, 35)], fa=[(22, 14), (26, 18)]), skirt=False)
+        figure(p, b, dict(head=(34, 8), neck=(33, 14), hip=(34, 24), fl=[(36, 29), (40, 35)], bl=[(31, 29), (30, 35)], fa=[(26, 13), (22, 18)]),
+               shirt=ORG if a == b else None, skirt=False)
+        p.mirror = False
+    return f
+b_people_wrestling, b_men_wrestling, b_women_wrestling = wrestle('person', 'person'), wrestle('man', 'man'), wrestle('woman', 'woman')
+
+def polo(who):
+    def f(p):
+        p.rect((0, 20, 48, 36), WATER); head(p, 20, 18, 7, 'bald', look='flat'); p.chord((12, 9, 28, 21), 180, 360, SHIRT.get(who, TEAL))
+        p.rect((0, 21, 48, 36), WATER); p.line([(26, 20), (34, 12), (36, 6)], YEL, 3); oval(p, 38, 4, 4, 4, WHT); p.line([(34, 4), (42, 4)], RED, 1)
+        p.arc((6, 23, 34, 29), 200, 340, WHT, 1)
+    return f
+each('playing_water_polo', polo)
+
+def handball(p, who): oval(p, 37, 4, 3, 3, ORG)
+HAND = dict(head=(22, 8), neck=(23, 14), hip=(22, 23), fl=[(16, 26), (14, 32)], bl=[(26, 28), (28, 33)], fa=[(18, 19), (15, 23)], ba=[(29, 10), (34, 6)])
+each('playing_handball', lambda w: fig(w, HAND, extra=handball, skirt=False))
+
+def juggle(p, who):
+    for (x, y, c) in ((14, 4, RED), (24, 1, GRN), (34, 4, PUR)): oval(p, x, y, 2, 2, c)
+JUGGLE = dict(head=(24, 11), neck=(24, 17), hip=(24, 26), fl=[(22, 31), (20, 36)], bl=[(26, 31), (28, 36)], fa=[(18, 20), (14, 14)], ba=[(30, 20), (34, 14)])
+each('juggling', lambda w: fig(w, JUGGLE, extra=juggle, skirt=(w == 'woman')))
+
+def lotus(who):
+    def f(p):
+        sh = SHIRT.get(who, TEAL)
+        p.ell((8, 26, 40, 34), PANTS)
+        figure(p, who, dict(head=(24, 6), neck=(24, 12), hip=(24, 24)), style=STYLE.get(who) if STYLE.get(who) != 'long' else 'medium')
+        for s in (-1, 1): arm(p, [(24 + s * 3, 14), (24 + s * 9, 20), (24 + s * 12, 27)], sh, True, 2, 3)
+        p.mirror = False
+    return f
+each('in_lotus_position', lotus)
+
+def b_person_taking_bath(p):
+    head(p, 18, 16, 7, 'short', look='flat')
+    for (x, y) in ((26, 16), (32, 12), (40, 15), (10, 20), (36, 20)): oval(p, x, y, 3, 3, WHT)
+    p.rrect((2, 20, 46, 32), WHT, 3); p.rect((2, 20, 46, 22), GREY); p.rect((8, 32, 10, 36), GREY); p.rect((38, 32, 40, 36), GREY)
+    p.rect((42, 6, 44, 20), SILVER); p.rect((38, 6, 44, 8), SILVER)
+
+def b_person_in_bed(p):
+    p.rect((2, 10, 6, 36), BRN); p.rect((42, 18, 46, 36), BRN); p.rect((6, 22, 42, 28), WHT)
+    p.rrect((8, 14, 20, 22), WHT, 3); head(p, 14, 17, 5, 'short', face=False); p.line([(11, 18), (13, 18)], BLACK); p.line([(15, 18), (17, 18)], BLACK)
+    p.rrect((16, 18, 44, 30), TBLUE, 2); p.rect((6, 30, 42, 32), BRN)
+
+
+# couples and families
+
+def holding(a, b):
+    def f(p):
+        figure(p, a, dict(head=(13, 6), neck=(13, 12), hip=(13, 22), fl=[(12, 28), (11, 34)], bl=[(14, 28), (15, 34)], fa=[(17, 18), (22, 22)]),
+               skirt=(a == 'woman'))
+        figure(p, b, dict(head=(35, 6), neck=(35, 12), hip=(35, 22), fl=[(34, 28), (33, 34)], bl=[(36, 28), (37, 34)], fa=[(31, 18), (26, 22)]),
+               skirt=(b == 'woman'), shirt=ORG if a == b else None)
+    return f
+b_people_holding_hands, b_women_holding_hands = holding('person', 'person'), holding('woman', 'woman')
+b_woman_and_man_holding_hands, b_men_holding_hands = holding('woman', 'man'), holding('man', 'man')
+
+def couple(a, b, kiss):
+    def f(p):
+        sa, sb = SHIRT[a], (ORG if a == b else SHIRT[b])
+        if kiss:
+            bust(p, a, cx=13, cy=17, r=8, shirt=sa, face=False); bust(p, b, cx=35, cy=17, r=8, shirt=sb, face=False)
+            for (x, d) in ((17, 1), (31, -1)): p.rect((x - 1, 15, x, 16), BLACK)
+            heart(p, 24, 3, 5, RED); p.ell((21, 18, 27, 22), RED)
+        else:
+            bust(p, a, cx=12, cy=17, r=8, shirt=sa); bust(p, b, cx=36, cy=17, r=8, shirt=sb); heart(p, 24, 4, 6, RED)
+    return f
+b_kiss, b_kiss_woman_man, b_kiss_man_man, b_kiss_woman_woman = (couple('person', 'person', 1), couple('woman', 'man', 1),
+                                                                couple('man', 'man', 1), couple('woman', 'woman', 1))
+b_couple_with_heart, b_couple_with_heart_woman_man, b_couple_with_heart_man_man, b_couple_with_heart_woman_woman = (
+    couple('person', 'person', 0), couple('woman', 'man', 0), couple('man', 'man', 0), couple('woman', 'woman', 0))
+
+ALT = {'man': DBLU, 'woman': PLUM, 'boy': DGRN, 'girl': PINKA, 'adult': DGREY, 'child': GREY}
+
+def family(*members, grey=False):
+    adults = [m for m in members if m in ('man', 'woman', 'adult')]; kids = [m for m in members if m not in adults]
+    def f(p):
+        seen = set()
+        def colour(m):
+            c = ALT[m] if m in seen else SHIRT.get(m, TEAL); seen.add(m); return c
+        ax = [24] if len(adults) == 1 else [13, 35]
+        if len(adults) == 1: ax = [14]
+        kx = {1: [24] if len(adults) == 2 else [36], 2: [16, 32] if len(adults) == 2 else [30, 42]}[len(kids)]
+        greys = [DGREY, GREY], [SILVER, DGREY if len(adults) == 2 else GREY]
+        for i, (m, x) in enumerate(zip(adults, ax)):
+            if grey: silhouette(p, x, 10, 7, greys[0][i])
+            else: bust(p, m, cx=x, cy=10, r=7, shirt=colour(m))
+        for i, (m, x) in enumerate(zip(kids, kx)):
+            if grey: silhouette(p, x, 24, 5, greys[1][i])
+            else: bust(p, m, cx=x, cy=24, r=5, shirt=colour(m))
+    return f
+
+for combo in ('man_woman_boy', 'man_woman_girl', 'man_woman_girl_boy', 'man_woman_boy_boy', 'man_woman_girl_girl',
+              'man_man_boy', 'man_man_girl', 'man_man_girl_boy', 'man_man_boy_boy', 'man_man_girl_girl',
+              'woman_woman_boy', 'woman_woman_girl', 'woman_woman_girl_boy', 'woman_woman_boy_boy', 'woman_woman_girl_girl',
+              'man_boy', 'man_boy_boy', 'man_girl', 'man_girl_boy', 'man_girl_girl',
+              'woman_boy', 'woman_boy_boy', 'woman_girl', 'woman_girl_boy', 'woman_girl_girl'):
+    globals()['b_family_' + combo] = family(*combo.split('_'))
+b_family = family('man', 'woman', 'boy')
+b_family_adult_adult_child = family('adult', 'adult', 'child', grey=True)
+b_family_adult_adult_child_child = family('adult', 'adult', 'child', 'child', grey=True)
+b_family_adult_child = family('adult', 'child', grey=True)
+b_family_adult_child_child = family('adult', 'child', 'child', grey=True)
+
+def silhouette(p, cx, cy, r, c): shoulders(p, cx, cy, r, c); oval(p, cx, cy, r, r, c)
+
+def b_speaking_head(p):
+    p.poly([(22, 36), (22, 26), (16, 22), (18, 16), (16, 12), (20, 4), (30, 0), (40, 4), (42, 14), (40, 24), (42, 36)], DGREY)
+    for r in (4, 8, 12): p.arc((14 - r, 18 - r, 14 + r, 18 + r), 140, 220, BLACK, 2)
+
+def b_bust_in_silhouette(p): silhouette(p, 24, 13, 9, DGREY)
+def b_busts_in_silhouette(p): silhouette(p, 32, 11, 8, GREY); silhouette(p, 18, 15, 8, DGREY)
+
+def b_people_hugging(p):
+    silhouette(p, 31, 12, 7, ORG); silhouette(p, 17, 13, 7, TBLUE)
+    p.line([(20, 25), (34, 22)], TBLUE, 3); p.line([(30, 30), (14, 27)], ORG, 3)
+
+def foot(p, x, y, c):
+    p.ell((x - 4, y, x + 4, y + 14), c)
+    for (dx, dy) in ((-4, -3), (-1, -4), (2, -3), (5, -1)): p.rect((x + dx - 1, y + dy - 1, x + dx + 1, y + dy + 1), c)
+def b_footprints(p): foot(p, 16, 18, BLACK); foot(p, 32, 8, BLACK)
+
+def b_fingerprint(p):
+    for r in (3, 6, 9, 12, 15): p.arc((24 - r, 18 - r, 24 + r, 18 + r + 4), 190, 350 + (0 if r % 2 else 120), PUR, 2)
+    for r in (6, 12): p.arc((24 - r, 18 - r, 24 + r, 18 + r + 4), 20, 160, PUR, 2)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -5668,6 +6413,163 @@ SPEC = [
     ('right_facing_fist', right_facing_fist), ('clapping_hands', clapping_hands), ('raising_hands', raising_hands),
     ('heart_hands', heart_hands), ('open_hands', open_hands), ('palms_up_together', palms_up_together),
     ('handshake', handshake), ('folded_hands', folded_hands),
+    # People & Body: the body parts, people, roles, fantasy people, activities, sports, couples and families
+    ('writing_hand', b_writing_hand), ('nail_polish', b_nail_polish), ('selfie', b_selfie),
+    ('flexed_biceps', b_flexed_biceps), ('mechanical_arm', b_mechanical_arm), ('mechanical_leg', b_mechanical_leg),
+    ('leg', b_leg), ('foot', b_foot), ('ear', b_ear), ('ear_with_hearing_aid', b_ear_with_hearing_aid),
+    ('nose', b_nose), ('brain', b_brain), ('anatomical_heart', b_anatomical_heart), ('lungs', b_lungs),
+    ('tooth', b_tooth), ('bone', b_bone), ('eyes', b_eyes), ('eye', b_eye), ('tongue', b_tongue), ('mouth', b_mouth),
+    ('biting_lip', b_biting_lip), ('baby', b_baby), ('child', b_child), ('boy', b_boy), ('girl', b_girl),
+    ('person', b_person), ('person_blond_hair', b_person_blond_hair), ('man', b_man),
+    ('person_beard', b_person_beard), ('man_beard', b_man_beard), ('woman_beard', b_woman_beard),
+    ('man_red_hair', b_man_red_hair), ('man_curly_hair', b_man_curly_hair), ('man_white_hair', b_man_white_hair),
+    ('man_bald', b_man_bald), ('woman', b_woman), ('woman_red_hair', b_woman_red_hair),
+    ('person_red_hair', b_person_red_hair), ('woman_curly_hair', b_woman_curly_hair),
+    ('person_curly_hair', b_person_curly_hair), ('woman_white_hair', b_woman_white_hair),
+    ('person_white_hair', b_person_white_hair), ('woman_bald', b_woman_bald), ('person_bald', b_person_bald),
+    ('woman_blond_hair', b_woman_blond_hair), ('man_blond_hair', b_man_blond_hair), ('older_person', b_older_person),
+    ('old_man', b_old_man), ('old_woman', b_old_woman), ('person_frowning', b_person_frowning),
+    ('man_frowning', b_man_frowning), ('woman_frowning', b_woman_frowning), ('person_pouting', b_person_pouting),
+    ('man_pouting', b_man_pouting), ('woman_pouting', b_woman_pouting),
+    ('person_gesturing_no', b_person_gesturing_no), ('man_gesturing_no', b_man_gesturing_no),
+    ('woman_gesturing_no', b_woman_gesturing_no), ('person_gesturing_ok', b_person_gesturing_ok),
+    ('man_gesturing_ok', b_man_gesturing_ok), ('woman_gesturing_ok', b_woman_gesturing_ok),
+    ('person_tipping_hand', b_person_tipping_hand), ('man_tipping_hand', b_man_tipping_hand),
+    ('woman_tipping_hand', b_woman_tipping_hand), ('person_raising_hand', b_person_raising_hand),
+    ('man_raising_hand', b_man_raising_hand), ('woman_raising_hand', b_woman_raising_hand),
+    ('deaf_person', b_deaf_person), ('deaf_man', b_deaf_man), ('deaf_woman', b_deaf_woman),
+    ('person_bowing', b_person_bowing), ('man_bowing', b_man_bowing), ('woman_bowing', b_woman_bowing),
+    ('person_facepalming', b_person_facepalming), ('man_facepalming', b_man_facepalming),
+    ('woman_facepalming', b_woman_facepalming), ('person_shrugging', b_person_shrugging),
+    ('man_shrugging', b_man_shrugging), ('woman_shrugging', b_woman_shrugging), ('health_worker', b_health_worker),
+    ('man_health_worker', b_man_health_worker), ('woman_health_worker', b_woman_health_worker),
+    ('student', b_student), ('man_student', b_man_student), ('woman_student', b_woman_student),
+    ('teacher', b_teacher), ('man_teacher', b_man_teacher), ('woman_teacher', b_woman_teacher), ('judge', b_judge),
+    ('man_judge', b_man_judge), ('woman_judge', b_woman_judge), ('farmer', b_farmer), ('man_farmer', b_man_farmer),
+    ('woman_farmer', b_woman_farmer), ('cook', b_cook), ('man_cook', b_man_cook), ('woman_cook', b_woman_cook),
+    ('mechanic', b_mechanic), ('man_mechanic', b_man_mechanic), ('woman_mechanic', b_woman_mechanic),
+    ('factory_worker', b_factory_worker), ('man_factory_worker', b_man_factory_worker),
+    ('woman_factory_worker', b_woman_factory_worker), ('office_worker', b_office_worker),
+    ('man_office_worker', b_man_office_worker), ('woman_office_worker', b_woman_office_worker),
+    ('scientist', b_scientist), ('man_scientist', b_man_scientist), ('woman_scientist', b_woman_scientist),
+    ('technologist', b_technologist), ('man_technologist', b_man_technologist),
+    ('woman_technologist', b_woman_technologist), ('singer', b_singer), ('man_singer', b_man_singer),
+    ('woman_singer', b_woman_singer), ('artist', b_artist), ('man_artist', b_man_artist),
+    ('woman_artist', b_woman_artist), ('pilot', b_pilot), ('man_pilot', b_man_pilot), ('woman_pilot', b_woman_pilot),
+    ('astronaut', b_astronaut), ('man_astronaut', b_man_astronaut), ('woman_astronaut', b_woman_astronaut),
+    ('firefighter', b_firefighter), ('man_firefighter', b_man_firefighter),
+    ('woman_firefighter', b_woman_firefighter), ('police_officer', b_police_officer),
+    ('man_police_officer', b_man_police_officer), ('woman_police_officer', b_woman_police_officer),
+    ('detective', b_detective), ('man_detective', b_man_detective), ('woman_detective', b_woman_detective),
+    ('guard', b_guard), ('man_guard', b_man_guard), ('woman_guard', b_woman_guard), ('ninja', b_ninja),
+    ('construction_worker', b_construction_worker), ('man_construction_worker', b_man_construction_worker),
+    ('woman_construction_worker', b_woman_construction_worker), ('person_with_crown', b_person_with_crown),
+    ('prince', b_prince), ('princess', b_princess), ('person_wearing_turban', b_person_wearing_turban),
+    ('man_wearing_turban', b_man_wearing_turban), ('woman_wearing_turban', b_woman_wearing_turban),
+    ('person_with_skullcap', b_person_with_skullcap), ('woman_with_headscarf', b_woman_with_headscarf),
+    ('person_in_tuxedo', b_person_in_tuxedo), ('man_in_tuxedo', b_man_in_tuxedo),
+    ('woman_in_tuxedo', b_woman_in_tuxedo), ('person_with_veil', b_person_with_veil),
+    ('man_with_veil', b_man_with_veil), ('woman_with_veil', b_woman_with_veil), ('pregnant_woman', b_pregnant_woman),
+    ('pregnant_man', b_pregnant_man), ('pregnant_person', b_pregnant_person), ('breast_feeding', b_breast_feeding),
+    ('woman_feeding_baby', b_woman_feeding_baby), ('man_feeding_baby', b_man_feeding_baby),
+    ('person_feeding_baby', b_person_feeding_baby), ('baby_angel', b_baby_angel), ('santa_claus', b_santa_claus),
+    ('mrs_claus', b_mrs_claus), ('mx_claus', b_mx_claus), ('superhero', b_superhero),
+    ('man_superhero', b_man_superhero), ('woman_superhero', b_woman_superhero), ('supervillain', b_supervillain),
+    ('man_supervillain', b_man_supervillain), ('woman_supervillain', b_woman_supervillain), ('mage', b_mage),
+    ('man_mage', b_man_mage), ('woman_mage', b_woman_mage), ('fairy', b_fairy), ('man_fairy', b_man_fairy),
+    ('woman_fairy', b_woman_fairy), ('vampire', b_vampire), ('man_vampire', b_man_vampire),
+    ('woman_vampire', b_woman_vampire), ('merperson', b_merperson), ('merman', b_merman), ('mermaid', b_mermaid),
+    ('elf', b_elf), ('man_elf', b_man_elf), ('woman_elf', b_woman_elf), ('genie', b_genie),
+    ('man_genie', b_man_genie), ('woman_genie', b_woman_genie), ('zombie', b_zombie), ('man_zombie', b_man_zombie),
+    ('woman_zombie', b_woman_zombie), ('troll', b_troll), ('hairy_creature', b_hairy_creature),
+    ('person_getting_massage', b_person_getting_massage), ('man_getting_massage', b_man_getting_massage),
+    ('woman_getting_massage', b_woman_getting_massage), ('person_getting_haircut', b_person_getting_haircut),
+    ('man_getting_haircut', b_man_getting_haircut), ('woman_getting_haircut', b_woman_getting_haircut),
+    ('person_walking', b_person_walking), ('man_walking', b_man_walking), ('woman_walking', b_woman_walking),
+    ('person_walking_facing_right', b_person_walking_facing_right),
+    ('woman_walking_facing_right', b_woman_walking_facing_right),
+    ('man_walking_facing_right', b_man_walking_facing_right), ('person_standing', b_person_standing),
+    ('man_standing', b_man_standing), ('woman_standing', b_woman_standing), ('person_kneeling', b_person_kneeling),
+    ('man_kneeling', b_man_kneeling), ('woman_kneeling', b_woman_kneeling),
+    ('person_kneeling_facing_right', b_person_kneeling_facing_right),
+    ('woman_kneeling_facing_right', b_woman_kneeling_facing_right),
+    ('man_kneeling_facing_right', b_man_kneeling_facing_right), ('person_with_white_cane', b_person_with_white_cane),
+    ('person_with_white_cane_facing_right', b_person_with_white_cane_facing_right),
+    ('man_with_white_cane', b_man_with_white_cane),
+    ('man_with_white_cane_facing_right', b_man_with_white_cane_facing_right),
+    ('woman_with_white_cane', b_woman_with_white_cane),
+    ('woman_with_white_cane_facing_right', b_woman_with_white_cane_facing_right),
+    ('person_in_motorized_wheelchair', b_person_in_motorized_wheelchair),
+    ('person_in_motorized_wheelchair_facing_right', b_person_in_motorized_wheelchair_facing_right),
+    ('man_in_motorized_wheelchair', b_man_in_motorized_wheelchair),
+    ('man_in_motorized_wheelchair_facing_right', b_man_in_motorized_wheelchair_facing_right),
+    ('woman_in_motorized_wheelchair', b_woman_in_motorized_wheelchair),
+    ('woman_in_motorized_wheelchair_facing_right', b_woman_in_motorized_wheelchair_facing_right),
+    ('person_in_manual_wheelchair', b_person_in_manual_wheelchair),
+    ('person_in_manual_wheelchair_facing_right', b_person_in_manual_wheelchair_facing_right),
+    ('man_in_manual_wheelchair', b_man_in_manual_wheelchair),
+    ('man_in_manual_wheelchair_facing_right', b_man_in_manual_wheelchair_facing_right),
+    ('woman_in_manual_wheelchair', b_woman_in_manual_wheelchair),
+    ('woman_in_manual_wheelchair_facing_right', b_woman_in_manual_wheelchair_facing_right),
+    ('person_running', b_person_running), ('man_running', b_man_running), ('woman_running', b_woman_running),
+    ('person_running_facing_right', b_person_running_facing_right),
+    ('woman_running_facing_right', b_woman_running_facing_right),
+    ('man_running_facing_right', b_man_running_facing_right), ('ballet_dancer', b_ballet_dancer),
+    ('woman_dancing', b_woman_dancing), ('man_dancing', b_man_dancing),
+    ('person_in_suit_levitating', b_person_in_suit_levitating), ('people_with_bunny_ears', b_people_with_bunny_ears),
+    ('men_with_bunny_ears', b_men_with_bunny_ears), ('women_with_bunny_ears', b_women_with_bunny_ears),
+    ('person_in_steamy_room', b_person_in_steamy_room), ('man_in_steamy_room', b_man_in_steamy_room),
+    ('woman_in_steamy_room', b_woman_in_steamy_room), ('person_climbing', b_person_climbing),
+    ('man_climbing', b_man_climbing), ('woman_climbing', b_woman_climbing), ('person_fencing', b_person_fencing),
+    ('horse_racing', b_horse_racing), ('skier', b_skier), ('snowboarder', b_snowboarder),
+    ('person_golfing', b_person_golfing), ('man_golfing', b_man_golfing), ('woman_golfing', b_woman_golfing),
+    ('person_surfing', b_person_surfing), ('man_surfing', b_man_surfing), ('woman_surfing', b_woman_surfing),
+    ('person_rowing_boat', b_person_rowing_boat), ('man_rowing_boat', b_man_rowing_boat),
+    ('woman_rowing_boat', b_woman_rowing_boat), ('person_swimming', b_person_swimming),
+    ('man_swimming', b_man_swimming), ('woman_swimming', b_woman_swimming),
+    ('person_bouncing_ball', b_person_bouncing_ball), ('man_bouncing_ball', b_man_bouncing_ball),
+    ('woman_bouncing_ball', b_woman_bouncing_ball), ('person_lifting_weights', b_person_lifting_weights),
+    ('man_lifting_weights', b_man_lifting_weights), ('woman_lifting_weights', b_woman_lifting_weights),
+    ('person_biking', b_person_biking), ('man_biking', b_man_biking), ('woman_biking', b_woman_biking),
+    ('person_mountain_biking', b_person_mountain_biking), ('man_mountain_biking', b_man_mountain_biking),
+    ('woman_mountain_biking', b_woman_mountain_biking), ('person_cartwheeling', b_person_cartwheeling),
+    ('man_cartwheeling', b_man_cartwheeling), ('woman_cartwheeling', b_woman_cartwheeling),
+    ('people_wrestling', b_people_wrestling), ('men_wrestling', b_men_wrestling),
+    ('women_wrestling', b_women_wrestling), ('person_playing_water_polo', b_person_playing_water_polo),
+    ('man_playing_water_polo', b_man_playing_water_polo), ('woman_playing_water_polo', b_woman_playing_water_polo),
+    ('person_playing_handball', b_person_playing_handball), ('man_playing_handball', b_man_playing_handball),
+    ('woman_playing_handball', b_woman_playing_handball), ('person_juggling', b_person_juggling),
+    ('man_juggling', b_man_juggling), ('woman_juggling', b_woman_juggling),
+    ('person_in_lotus_position', b_person_in_lotus_position), ('man_in_lotus_position', b_man_in_lotus_position),
+    ('woman_in_lotus_position', b_woman_in_lotus_position), ('person_taking_bath', b_person_taking_bath),
+    ('person_in_bed', b_person_in_bed), ('people_holding_hands', b_people_holding_hands),
+    ('women_holding_hands', b_women_holding_hands), ('woman_and_man_holding_hands', b_woman_and_man_holding_hands),
+    ('men_holding_hands', b_men_holding_hands), ('kiss', b_kiss), ('kiss_woman_man', b_kiss_woman_man),
+    ('kiss_man_man', b_kiss_man_man), ('kiss_woman_woman', b_kiss_woman_woman),
+    ('couple_with_heart', b_couple_with_heart), ('couple_with_heart_woman_man', b_couple_with_heart_woman_man),
+    ('couple_with_heart_man_man', b_couple_with_heart_man_man),
+    ('couple_with_heart_woman_woman', b_couple_with_heart_woman_woman),
+    ('family_man_woman_boy', b_family_man_woman_boy), ('family_man_woman_girl', b_family_man_woman_girl),
+    ('family_man_woman_girl_boy', b_family_man_woman_girl_boy),
+    ('family_man_woman_boy_boy', b_family_man_woman_boy_boy),
+    ('family_man_woman_girl_girl', b_family_man_woman_girl_girl), ('family_man_man_boy', b_family_man_man_boy),
+    ('family_man_man_girl', b_family_man_man_girl), ('family_man_man_girl_boy', b_family_man_man_girl_boy),
+    ('family_man_man_boy_boy', b_family_man_man_boy_boy), ('family_man_man_girl_girl', b_family_man_man_girl_girl),
+    ('family_woman_woman_boy', b_family_woman_woman_boy), ('family_woman_woman_girl', b_family_woman_woman_girl),
+    ('family_woman_woman_girl_boy', b_family_woman_woman_girl_boy),
+    ('family_woman_woman_boy_boy', b_family_woman_woman_boy_boy),
+    ('family_woman_woman_girl_girl', b_family_woman_woman_girl_girl), ('family_man_boy', b_family_man_boy),
+    ('family_man_boy_boy', b_family_man_boy_boy), ('family_man_girl', b_family_man_girl),
+    ('family_man_girl_boy', b_family_man_girl_boy), ('family_man_girl_girl', b_family_man_girl_girl),
+    ('family_woman_boy', b_family_woman_boy), ('family_woman_boy_boy', b_family_woman_boy_boy),
+    ('family_woman_girl', b_family_woman_girl), ('family_woman_girl_boy', b_family_woman_girl_boy),
+    ('family_woman_girl_girl', b_family_woman_girl_girl), ('speaking_head', b_speaking_head),
+    ('bust_in_silhouette', b_bust_in_silhouette), ('busts_in_silhouette', b_busts_in_silhouette),
+    ('people_hugging', b_people_hugging), ('family', b_family),
+    ('family_adult_adult_child', b_family_adult_adult_child),
+    ('family_adult_adult_child_child', b_family_adult_adult_child_child),
+    ('family_adult_child', b_family_adult_child), ('family_adult_child_child', b_family_adult_child_child),
+    ('footprints', b_footprints), ('fingerprint', b_fingerprint),
     # Animals & Nature
     ('monkey_face', n_monkey_face), ('monkey', n_monkey), ('gorilla', n_gorilla), ('orangutan', n_orangutan),
     ('dog_face', n_dog_face), ('dog', n_dog), ('guide_dog', n_guide_dog), ('service_dog', n_service_dog),
@@ -6122,7 +7024,39 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'trumpet': 'Trumpet Emoji', 'accordion': 'Accordion Emoji', 'guitar': 'Guitar Emoji',
            'violin': 'Violin Emoji', 'drum': 'Drum Emoji', 'maracas': 'Maracas Emoji', 'harp': 'Harp Emoji',
            'battery': 'Battery Emoji', 'floppy_disk': 'Floppy Disk Emoji', 'candle': 'Candle Emoji',
-           'telescope': 'Telescope Emoji'}
+           'telescope': 'Telescope Emoji',
+           # People & Body: Unicode's spelling and punctuation, and " Emoji" where another level has the name
+           # (Professions, Space)
+           'person_gesturing_no': 'Person Gesturing No', 'man_gesturing_no': 'Man Gesturing No',
+           'woman_gesturing_no': 'Woman Gesturing No', 'teacher': 'Teacher Emoji', 'farmer': 'Farmer Emoji',
+           'scientist': 'Scientist Emoji', 'pilot': 'Pilot Emoji', 'astronaut': 'Astronaut Emoji',
+           'firefighter': 'Firefighter Emoji', 'police_officer': 'Police Officer Emoji',
+           'breast_feeding': 'Breast-Feeding', 'mrs_claus': 'Mrs. Claus', 'kiss_woman_man': 'Kiss: Woman, Man',
+           'kiss_man_man': 'Kiss: Man, Man', 'kiss_woman_woman': 'Kiss: Woman, Woman',
+           'couple_with_heart_woman_man': 'Couple with Heart: Woman, Man',
+           'couple_with_heart_man_man': 'Couple with Heart: Man, Man',
+           'couple_with_heart_woman_woman': 'Couple with Heart: Woman, Woman',
+           'family_man_woman_boy': 'Family: Man, Woman, Boy', 'family_man_woman_girl': 'Family: Man, Woman, Girl',
+           'family_man_woman_girl_boy': 'Family: Man, Woman, Girl, Boy',
+           'family_man_woman_boy_boy': 'Family: Man, Woman, Boy, Boy',
+           'family_man_woman_girl_girl': 'Family: Man, Woman, Girl, Girl',
+           'family_man_man_boy': 'Family: Man, Man, Boy', 'family_man_man_girl': 'Family: Man, Man, Girl',
+           'family_man_man_girl_boy': 'Family: Man, Man, Girl, Boy',
+           'family_man_man_boy_boy': 'Family: Man, Man, Boy, Boy',
+           'family_man_man_girl_girl': 'Family: Man, Man, Girl, Girl',
+           'family_woman_woman_boy': 'Family: Woman, Woman, Boy',
+           'family_woman_woman_girl': 'Family: Woman, Woman, Girl',
+           'family_woman_woman_girl_boy': 'Family: Woman, Woman, Girl, Boy',
+           'family_woman_woman_boy_boy': 'Family: Woman, Woman, Boy, Boy',
+           'family_woman_woman_girl_girl': 'Family: Woman, Woman, Girl, Girl', 'family_man_boy': 'Family: Man, Boy',
+           'family_man_boy_boy': 'Family: Man, Boy, Boy', 'family_man_girl': 'Family: Man, Girl',
+           'family_man_girl_boy': 'Family: Man, Girl, Boy', 'family_man_girl_girl': 'Family: Man, Girl, Girl',
+           'family_woman_boy': 'Family: Woman, Boy', 'family_woman_boy_boy': 'Family: Woman, Boy, Boy',
+           'family_woman_girl': 'Family: Woman, Girl', 'family_woman_girl_boy': 'Family: Woman, Girl, Boy',
+           'family_woman_girl_girl': 'Family: Woman, Girl, Girl',
+           'family_adult_adult_child': 'Family: Adult, Adult, Child',
+           'family_adult_adult_child_child': 'Family: Adult, Adult, Child, Child',
+           'family_adult_child': 'Family: Adult, Child', 'family_adult_child_child': 'Family: Adult, Child, Child'}
 
 
 def title(slug):
@@ -6137,7 +7071,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 1295 and len(set(ORDER)) == 1295
+    assert len(SPEC) == 1643 and len(set(ORDER)) == 1643
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
