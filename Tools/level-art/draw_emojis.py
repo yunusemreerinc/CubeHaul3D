@@ -4,12 +4,14 @@ Emojis of Unicode (Emoji 17.0), in Unicode's order, each on a 48 x 36 board of s
 Emotion group (the faces, the cat and monkey faces, the hearts, kiss mark, hundred points, speech balloons, zzz…), the
 39 hand gestures of People & Body (all but the middle finger), all 160 of the Animals & Nature group (the animal faces
 and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 of the Food & Drink group (fruit,
-vegetables, bread and meals, Asian food, sweets, drinks and the dishes) and all 224 of the Symbols group (signs, arrows,
-religious and zodiac signs, media buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
+vegetables, bread and meals, Asian food, sweets, drinks and the dishes), all 219 of the Travel & Places group (the
+globes and maps, land and buildings, views, trains, cars, boats and aircraft, clocks at every hour and half hour, the
+moon, sun, stars and weather) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
+buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
 from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
 that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
 Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Plus Emoji, No Entry Emoji…).
+Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -2891,6 +2893,1013 @@ def f_amphora(p):
     p.rect((11, 16, 37, 18), BLACK); p.line([(14, 22), (18, 26), (22, 22), (26, 26), (30, 22), (34, 26)], BLACK)
 
 
+# ---- travel and places --------------------------------------------------------------------------------------------
+
+NIGHT, SKY, SAND, STONE, ROAD, DUSK, MOON, DBLU = ('#26305e', '#86c8f0', '#f2d38a', '#c9c2b2', '#454a57', '#f2945a',
+                                                  '#f7e48a', '#1f4a8a')
+
+
+def ring(p, box, c, w=2): p.d.ellipse(box, outline=rgb(c), width=w)
+
+def scene(p, sky, box=(3, 0, 44, 35)): p.rrect(box, sky, 4)
+
+def peak(p, x0, x1, top_x, top_y, c, base=35, snow=None, snow_h=6):
+    p.poly([(x0, base), (top_x, top_y), (x1, base)], c)
+    if snow:
+        k = snow_h / (base - top_y)
+        lx, rx = top_x - (top_x - x0) * k, top_x + (x1 - top_x) * k
+        p.poly([(top_x, top_y), (rx, top_y + snow_h), (top_x + 2, top_y + snow_h - 2), (top_x - 1, top_y + snow_h),
+                (lx + 2, top_y + snow_h - 2), (lx, top_y + snow_h)], snow)
+
+def pine(p, x, y, h, c=DGRN):
+    p.rect((x - 1, y + h - 3, x + 1, y + h), BRN); p.poly([(x, y), (x - h // 3, y + h - 3), (x + h // 3, y + h - 3)], c)
+
+def palm(p, x, y, h):
+    p.line([(x, y + h), (x + 2, y + h // 2), (x, y)], BRN, 3)
+    for (dx, dy) in ((-10, 4), (10, 4), (-8, -4), (8, -5), (0, -7)): leaf(p, x, y, x + dx, y + dy, 2, GRN)
+
+def windows(p, x0, y0, x1, y1, cols, rows, c, w=2, h=2):
+    for i in range(cols):
+        for j in range(rows):
+            x = x0 + (x1 - x0 - w) * i // max(cols - 1, 1); y = y0 + (y1 - y0 - h) * j // max(rows - 1, 1)
+            p.rect((x, y, x + w - 1, y + h - 1), c)
+
+def house_shape(p, x0, y0, x1, y1, wall, roof, door=BRN, win=SEA):
+    p.rect((x0, y0, x1, y1), wall); p.poly([(x0 - 3, y0 + 1), ((x0 + x1) / 2, y0 - (x1 - x0) // 2), (x1 + 3, y0 + 1)], roof)
+    m = (x0 + x1) // 2; p.rect((m - 2, y1 - 7, m + 2, y1), door)
+    if x1 - x0 > 12: p.rect((x0 + 2, y0 + 3, x0 + 5, y0 + 6), win); p.rect((x1 - 5, y0 + 3, x1 - 2, y0 + 6), win)
+
+def block(p, x0, y0, x1, y1, wall, win, cols, rows):
+    p.rect((x0, y0, x1, y1), wall); windows(p, x0 + 2, y0 + 2, x1 - 2, y1 - 3, cols, rows, win)
+
+def sign_building(p, wall, sign, glyph_text=None, glyph_c=WHT, roof=None, win=SEA, font='bold'):
+    p.rect((6, 10, 42, 35), wall); p.rect((4, 8, 44, 11), roof or GREY)
+    windows(p, 9, 21, 39, 25, 5, 1, win, 3, 3); p.rect((21, 28, 27, 35), BRN)
+    p.rect((16, 12, 32, 19), sign)
+    if glyph_text: glyph(p, glyph_text, glyph_c, (17, 13, 31, 18), font)
+
+
+# the earth and the land
+
+def globe_of(blobs):
+    def f(p):
+        oval(p, 24, 18, 16, 16, BLU)
+        for (x, y, rx, ry) in blobs: oval(p, x, y, rx, ry, GRN)
+        p.arc((8, 2, 40, 34), 0, 360, DBLU, 1)
+    return f
+
+t_globe_showing_europe_africa = globe_of([(21, 8, 6, 3), (16, 10, 3, 2), (24, 16, 8, 4), (26, 23, 5, 7), (34, 26, 1, 2)])
+t_globe_showing_americas = globe_of([(19, 9, 8, 5), (26, 7, 3, 2), (23, 15, 2, 3), (27, 23, 5, 7), (25, 30, 2, 2)])
+t_globe_showing_asia_australia = globe_of([(22, 9, 11, 5), (17, 15, 4, 3), (28, 15, 3, 3), (31, 26, 6, 4), (22, 21, 2, 1)])
+
+def t_globe_with_meridians(p):
+    oval(p, 24, 18, 16, 16, BLU)
+    ring(p, (17, 2, 31, 34), WHT, 1); p.line([(24, 2), (24, 34)], WHT); p.line([(8, 18), (40, 18)], WHT)
+    p.line([(11, 10), (37, 10)], WHT); p.line([(11, 26), (37, 26)], WHT); ring(p, (8, 2, 40, 34), DBLU, 1)
+
+def t_world_map(p):
+    p.poly([(2, 6), (16, 3), (32, 7), (46, 3), (46, 31), (32, 35), (16, 31), (2, 35)], SEA)
+    for (x, y, rx, ry) in ((10, 12, 5, 4), (13, 25, 3, 5), (24, 12, 3, 3), (26, 23, 4, 6), (36, 14, 7, 4), (40, 27, 3, 2)): oval(p, x, y, rx, ry, GRN)
+    p.line([(16, 3), (16, 31)], BLU); p.line([(32, 7), (32, 35)], BLU)
+
+def t_map_of_japan(p):
+    p.rrect((3, 1, 44, 35), SEA, 3)
+    p.line([(36, 4), (34, 9)], RED, 4); oval(p, 36, 6, 4, 3, RED)
+    p.line([(33, 12), (30, 18), (24, 23), (16, 26), (10, 27)], RED, 4); oval(p, 13, 31, 3, 2, RED); oval(p, 19, 30, 2, 2, RED)
+
+def t_compass(p):
+    oval(p, 24, 18, 17, 17, GOLD); oval(p, 24, 18, 14, 14, WHT)
+    for a in range(0, 360, 90): r = math.radians(a); p.line([(24 + 11 * math.cos(r), 18 + 11 * math.sin(r)), (24 + 13 * math.cos(r), 18 + 13 * math.sin(r))], BLACK)
+    p.poly([(24, 5), (21, 18), (27, 18)], RED); p.poly([(24, 31), (21, 18), (27, 18)], GREY); oval(p, 24, 18, 2, 2, BLACK)
+
+def t_snow_capped_mountain(p):
+    peak(p, 2, 32, 17, 4, GREY, snow=WHT, snow_h=9); peak(p, 18, 46, 33, 10, DGREY, snow=WHT, snow_h=7)
+
+def t_mountain(p):
+    peak(p, 2, 30, 16, 6, BRN); peak(p, 16, 46, 32, 2, FUR)
+    p.poly([(2, 35), (2, 28), (14, 24), (28, 27), (46, 23), (46, 35)], GRN)
+
+def t_landslide(p):
+    p.poly([(2, 4), (14, 4), (46, 30), (46, 35), (2, 35)], BRN); p.poly([(2, 4), (14, 4), (24, 13), (2, 13)], GRN)
+    for (x, y, r) in ((26, 18, 3), (32, 24, 4), (38, 22, 2), (22, 22, 2), (40, 30, 3)): oval(p, x, y, r, r, GREY)
+    p.poly([(14, 4), (30, 18), (20, 18)], FUR)
+
+def t_volcano(p):
+    for (x, y, r) in ((24, 7, 4), (29, 4, 4), (34, 3, 3)): oval(p, x, y, r, r, GREY)
+    p.poly([(2, 35), (18, 12), (30, 12), (46, 35)], BRN); p.poly([(18, 12), (30, 12), (28, 16), (25, 14), (22, 20), (20, 15)], RED)
+    p.line([(24, 13), (22, 26)], ORG, 2)
+
+def t_mount_fuji(p):
+    scene(p, SKY); oval(p, 35, 8, 4, 4, RED)
+    p.poly([(3, 35), (18, 10), (30, 10), (44, 35)], BLU)
+    p.poly([(18, 10), (30, 10), (34, 17), (29, 15), (26, 19), (23, 15), (19, 19), (14, 17)], WHT)
+
+def t_camping(p):
+    scene(p, NIGHT); oval(p, 36, 7, 3, 3, MOON); dot2(p, 10, 5, WHT); dot2(p, 22, 3, WHT)
+    p.rect((3, 28, 44, 35), DGRN); pine(p, 37, 12, 18, GRN)
+    p.poly([(8, 30), (18, 12), (28, 30)], ORG); p.poly([(16, 30), (18, 20), (20, 30)], DORG)
+
+def t_beach_with_umbrella(p):
+    p.poly([(2, 26), (46, 22), (46, 35), (2, 35)], SAND); p.poly([(2, 18), (46, 14), (46, 22), (2, 26)], SEA)
+    p.line([(26, 33), (20, 8)], GREY, 2)
+    p.chord((6, 2, 34, 26), 180, 360, RED); p.chord((14, 2, 26, 26), 180, 360, WHT)
+    p.rect((30, 28, 40, 30), BLU)
+
+def t_desert(p):
+    oval(p, 37, 7, 5, 5, YEL)
+    p.chord((-10, 18, 30, 50), 180, 360, SAND); p.chord((16, 22, 58, 50), 180, 360, FUR)
+    p.rrect((13, 8, 17, 28), GRN, 2); p.rrect((8, 13, 11, 20), GRN, 1); p.rect((9, 19, 13, 21), GRN); p.rrect((19, 10, 22, 17), GRN, 1); p.rect((17, 16, 21, 18), GRN)
+
+def t_desert_island(p):
+    p.ell((2, 20, 46, 35), SEA); p.ell((8, 22, 40, 32), SAND); palm(p, 24, 6, 20)
+
+def t_national_park(p):
+    scene(p, SKY); peak(p, 3, 30, 15, 6, GREY, snow=WHT); peak(p, 18, 44, 32, 10, DGREY, snow=WHT)
+    p.rect((3, 24, 44, 35), GRN); p.poly([(20, 35), (24, 24), (26, 24), (30, 35)], TEAR)
+    pine(p, 9, 18, 14); pine(p, 38, 18, 14)
+
+def t_stadium(p):
+    p.ell((2, 6, 46, 34), GREY); p.ell((6, 10, 42, 30), DGREY); p.ell((10, 13, 38, 27), GRN)
+    p.line([(24, 13), (24, 27)], WHT); ring(p, (20, 16, 28, 24), WHT, 1)
+    for x in range(6, 43, 6): p.rect((x, 3, x + 1, 6), RED)
+
+def t_classical_building(p):
+    p.poly([(4, 12), (24, 2), (44, 12)], STONE); p.rect((4, 12, 44, 14), STONE); p.rect((2, 31, 46, 35), STONE)
+    for x in range(7, 42, 7): p.rect((x, 15, x + 3, 30), WHT)
+
+def t_building_construction(p):
+    for x in (6, 16, 26): p.rect((x, 12, x + 1, 35), BRN)
+    for y in (12, 20, 28): p.rect((6, y, 27, y + 1), BRN)
+    p.line([(6, 20), (16, 12)], BRN); p.line([(16, 28), (26, 20)], BRN)
+    p.rect((36, 4, 38, 35), YEL); p.rect((14, 3, 46, 5), YEL); p.line([(20, 5), (20, 12)], BLACK); p.rect((18, 12, 22, 14), GREY)
+    p.rect((40, 6, 44, 10), DGREY)
+
+def t_brick(p):
+    p.rect((4, 4, 44, 32), CREAM)
+    for j, y in enumerate(range(5, 30, 5)):
+        for x in range(4 - (j % 2) * 5, 44, 10): p.rect((max(x + 1, 5), y, min(x + 9, 43), y + 3), RED)
+
+def t_rock(p):
+    p.poly([(4, 32), (8, 18), (18, 8), (30, 6), (40, 14), (44, 32)], GREY); p.poly([(30, 6), (40, 14), (44, 32), (30, 32), (28, 18)], DGREY)
+    p.line([(18, 8), (22, 20), (16, 32)], DGREY)
+
+def t_wood(p):
+    for (x, y) in ((14, 26), (34, 26), (24, 12)):
+        oval(p, x, y, 9, 9, BRN); oval(p, x, y, 7, 7, TAN); ring(p, (x - 4, y - 4, x + 4, y + 4), FUR, 1); dot2(p, x, y, FUR)
+
+def t_hut(p):
+    p.rect((10, 20, 38, 34), FUR); p.rect((21, 25, 27, 34), DBRN)
+    p.poly([(4, 22), (24, 2), (44, 22)], TAN)
+    for x in range(8, 42, 5): p.line([(x, 21), (24, 4)], GOLD)
+
+def t_houses(p):
+    house_shape(p, 24, 16, 44, 34, CREAM, RED); house_shape(p, 4, 12, 22, 34, WHT, BLU)
+
+def t_derelict_house(p):
+    house_shape(p, 8, 14, 40, 34, STONE, DGREY, DBRN, BLACK)
+    p.line([(10, 22), (18, 26)], BRN, 2); p.line([(30, 22), (38, 18)], BRN, 2); p.poly([(22, 4), (26, 4), (24, 9)], BG)
+    p.line([(36, 34), (34, 26), (38, 22)], DGRN)
+
+def t_house(p): house_shape(p, 8, 14, 40, 34, CREAM, RED)
+
+def t_house_with_garden(p):
+    p.rect((2, 30, 46, 35), GRN); house_shape(p, 6, 14, 30, 31, CREAM, RED)
+    p.rect((38, 22, 40, 31), BRN); oval(p, 39, 17, 6, 7, DGRN); oval(p, 37, 15, 2, 2, LGRN)
+    for x in (4, 12, 30, 44): oval(p, x, 31, 2, 2, PINKA)
+
+def t_office_building(p):
+    p.rect((12, 2, 36, 35), SEA)
+    for y in range(5, 33, 4): p.rect((14, y, 34, y + 1), DBLU)
+    p.rect((20, 30, 28, 35), DBLU)
+
+def t_japanese_post_office(p):
+    sign_building(p, CREAM, RED, roof=RED)
+    p.rect((19, 13, 29, 13), WHT); p.rect((19, 15, 29, 15), WHT); p.rect((23, 15, 25, 18), WHT)
+
+def t_post_office(p):
+    sign_building(p, CREAM, WHT, roof=TBLUE)
+    p.line([(17, 13), (24, 17), (31, 13)], TBLUE); p.rect((16, 12, 32, 12), TBLUE)
+
+def t_hospital(p):
+    p.rect((6, 8, 42, 35), WHT); p.rect((4, 6, 44, 9), GREY); windows(p, 9, 22, 39, 30, 5, 2, SEA, 3, 3)
+    p.rect((20, 30, 28, 35), SEA); p.rect((21, 10, 27, 20), RED); p.rect((19, 12, 29, 18), RED)
+    p.rect((22, 11, 26, 19), WHT); p.rect((20, 13, 28, 17), WHT); p.rect((23, 12, 25, 18), RED); p.rect((21, 14, 27, 16), RED)
+
+def t_bank(p):
+    p.poly([(4, 10), (24, 1), (44, 10)], GREY); p.rect((4, 10, 44, 12), GREY); p.rect((2, 32, 46, 35), GREY)
+    for x in range(7, 42, 7): p.rect((x, 13, x + 3, 31), WHT)
+    oval(p, 24, 6, 3, 3, GOLD); glyph(p, '$', BLACK, (22, 4, 26, 8))
+
+def t_hotel(p):
+    p.rect((10, 2, 38, 35), PUR); windows(p, 13, 12, 33, 30, 4, 4, YEL, 3, 2); p.rect((20, 30, 28, 35), DBLU)
+    p.rect((14, 3, 34, 10), WHT); glyph(p, 'H', PUR, (16, 4, 32, 9))
+
+def t_love_hotel(p):
+    p.rect((10, 4, 38, 35), PINKA); windows(p, 13, 18, 33, 29, 4, 3, WHT, 3, 2); p.rect((20, 30, 28, 35), PINKD)
+    heart(p, 24, 9, 5, RED)
+
+def t_convenience_store(p):
+    p.rect((4, 13, 44, 35), WHT); p.rect((4, 2, 44, 11), GRN); p.rect((4, 11, 44, 13), ORG)
+    glyph(p, '24', WHT, (16, 3, 32, 10)); p.rect((8, 17, 30, 28), SEA); p.rect((33, 17, 40, 35), SEA); p.rect((4, 29, 30, 35), GREY)
+
+def t_school(p):
+    p.rect((4, 14, 44, 35), CREAM); p.poly([(18, 14), (24, 2), (30, 14)], RED); p.rect((18, 10, 30, 22), CREAM)
+    oval(p, 24, 16, 4, 4, WHT); p.line([(24, 13), (24, 16), (26, 16)], BLACK)
+    windows(p, 7, 18, 15, 26, 2, 2, SEA, 3, 3); windows(p, 33, 18, 41, 26, 2, 2, SEA, 3, 3); p.rect((21, 28, 27, 35), BRN)
+    p.rect((4, 13, 18, 14), RED); p.rect((30, 13, 44, 14), RED)
+
+def t_department_store(p):
+    p.rect((4, 8, 44, 35), CREAM); p.rect((2, 5, 46, 9), RED)
+    for y in (13, 21): windows(p, 7, y, 41, y + 4, 6, 1, SEA, 4, 4)
+    p.rect((18, 28, 30, 35), SEA)
+    for x in range(4, 44, 6): p.chord((x, 26, x + 6, 30), 0, 180, RED)
+
+def t_factory(p):
+    for (x, y, r) in ((14, 3, 3), (19, 2, 2), (34, 6, 3)): oval(p, x, y, r, r, GREY)
+    p.rect((10, 6, 14, 22), RED); p.rect((30, 10, 34, 22), RED)
+    p.poly([(4, 35), (4, 20), (14, 14), (14, 20), (24, 14), (24, 20), (34, 14), (34, 20), (44, 14), (44, 35)], DGREY)
+    windows(p, 8, 25, 40, 28, 5, 1, YEL, 3, 3)
+
+def t_japanese_castle(p):
+    p.poly([(4, 35), (8, 26), (40, 26), (44, 35)], GREY)
+    for (y, w, h) in ((20, 16, 6), (13, 12, 6), (6, 8, 6)):
+        p.rect((24 - w + 3, y, 24 + w - 3, y + h), WHT); p.poly([(24 - w - 2, y + 2), (24 - w + 4, y - 3), (24 + w - 4, y - 3), (24 + w + 2, y + 2)], DGREY)
+    oval(p, 24, 2, 2, 2, GOLD); windows(p, 15, 22, 33, 24, 4, 1, BLACK)
+
+def t_castle(p):
+    p.rect((10, 14, 38, 35), STONE)
+    for x0 in (4, 34): p.rect((x0, 8, x0 + 10, 35), GREY)
+    for x in (4, 8, 12, 34, 38, 42): p.rect((x, 5, x + 2, 8), GREY)
+    for x in (14, 20, 26, 32): p.rect((x, 11, x + 2, 14), STONE)
+    p.chord((19, 22, 29, 34), 180, 360, DBRN); p.rect((19, 28, 29, 35), DBRN)
+    p.line([(9, 8), (9, 0)], BLACK); p.poly([(9, 0), (15, 2), (9, 4)], RED)
+    p.rect((7, 14, 10, 18), BLACK); p.rect((37, 14, 40, 18), BLACK)
+
+def t_wedding(p):
+    p.rect((12, 14, 36, 35), WHT); p.poly([(8, 15), (24, 4), (40, 15)], PINKA); p.rect((22, 0, 26, 6), PINKA)
+    heart(p, 24, 20, 4, RED); p.chord((19, 26, 29, 36), 180, 360, PINKD); p.rect((19, 31, 29, 35), PINKD)
+    oval(p, 24, 3, 1, 1, GOLD)
+
+def t_tokyo_tower(p):
+    p.line([(24, 0), (24, 6)], RED, 2)
+    p.poly([(21, 6), (27, 6), (31, 18), (17, 18)], RED); p.rect((16, 12, 32, 14), WHT)
+    p.poly([(17, 18), (31, 18), (40, 35), (8, 35)], RED); p.poly([(20, 21), (28, 21), (33, 35), (15, 35)], BG)
+    p.rect((12, 23, 36, 26), WHT)
+    for (a, b) in (((20, 21), (30, 30)), ((28, 21), (18, 30))): p.line([a, b], RED)
+
+def t_statue_of_liberty(p):
+    p.rect((16, 30, 32, 35), STONE); p.poly([(18, 30), (20, 14), (28, 14), (30, 30)], TEAL)
+    oval(p, 24, 11, 4, 4, TEAL); p.line([(28, 14), (31, 4)], TEAL, 3); oval(p, 31, 2, 2, 2, YEL)
+    for a in (-60, -90, -120, -30, -150): r = math.radians(a); p.line([(24 + 3 * math.cos(r), 9 + 3 * math.sin(r)), (24 + 6 * math.cos(r), 9 + 6 * math.sin(r))], TEAL)
+    p.rect((17, 18, 21, 22), CREAM); p.line([(22, 16), (24, 28)], DGRN)
+
+def t_church(p):
+    p.rect((14, 14, 34, 35), WHT); p.poly([(10, 16), (24, 6), (38, 16)], RED); p.rect((20, 6, 28, 14), WHT); p.poly([(19, 7), (24, 1), (29, 7)], RED)
+    p.chord((20, 24, 28, 34), 180, 360, BRN); p.rect((20, 29, 28, 35), BRN); oval(p, 24, 19, 2, 2, SEA)
+    p.rect((23, -3, 24, 1), GOLD)
+
+def t_mosque(p):
+    for x in (6, 40): p.rect((x - 2, 6, x + 2, 35), WHT); p.poly([(x - 2, 6), (x, 1), (x + 2, 6)], GRN)
+    p.rect((11, 20, 37, 35), WHT); p.chord((12, 6, 36, 34), 180, 360, GRN)
+    p.line([(24, 6), (24, 3)], GOLD); p.chord((21, 0, 25, 4), 90, 270, GOLD)
+    p.chord((20, 26, 28, 36), 180, 360, DGRN); p.rect((20, 31, 28, 35), DGRN)
+
+def t_hindu_temple(p):
+    for k, (w, y) in enumerate(((18, 28), (15, 22), (12, 16), (9, 10), (6, 5))): p.rect((24 - w, y, 24 + w, y + 6 if k else 35), ORG if k % 2 else DORG)
+    p.rect((22, 1, 26, 5), GOLD); p.chord((20, 26, 28, 36), 180, 360, BRN); p.rect((20, 31, 28, 35), BRN)
+    p.line([(24, 1), (24, -2)], RED)
+
+def t_synagogue(p):
+    p.rect((8, 14, 40, 35), STONE); p.chord((8, 2, 40, 26), 180, 360, BLU)
+    p.poly([(24, 3), (29, 12), (19, 12)], GOLD); p.poly([(24, 15), (19, 6), (29, 6)], GOLD); oval(p, 24, 9, 2, 2, BLU)
+    p.chord((19, 22, 29, 34), 180, 360, BRN); p.rect((19, 28, 29, 35), BRN); windows(p, 11, 20, 37, 24, 2, 1, SEA, 4, 5)
+
+def t_shinto_shrine(p):
+    p.poly([(2, 6), (46, 6), (42, 2), (6, 2)], RED); p.rect((4, 6, 44, 8), BLACK); p.rect((8, 12, 40, 14), RED)
+    for x in (12, 34): p.rect((x, 8, x + 3, 35), RED)
+    p.rect((22, 9, 25, 12), RED)
+
+def t_kaaba(p):
+    p.poly([(4, 12), (24, 6), (44, 12), (44, 32), (24, 35), (4, 32)], BLACK); p.line([(24, 9), (24, 35)], DGREY)
+    p.poly([(4, 15), (24, 10), (44, 15), (44, 18), (24, 14), (4, 18)], GOLD); p.rect((30, 22, 34, 30), GOLD)
+
+def t_fountain(p):
+    p.line([(24, 4), (16, 2), (10, 8)], SEA, 2); p.line([(24, 4), (32, 2), (38, 8)], SEA, 2); p.line([(24, 18), (24, 2)], SEA, 2)
+    p.ell((14, 14, 34, 20), STONE); p.ell((16, 15, 32, 18), SEA); p.rect((22, 19, 26, 28), STONE)
+    p.ell((4, 26, 44, 34), STONE); p.ell((7, 27, 41, 32), SEA)
+    p.line([(10, 8), (8, 26)], SEA); p.line([(38, 8), (40, 26)], SEA)
+
+def t_tent(p):
+    p.poly([(2, 33), (20, 4), (28, 4), (46, 33)], ORG); p.poly([(20, 4), (28, 4), (46, 33), (24, 33)], DORG)
+    p.poly([(14, 33), (21, 14), (24, 33)], BRN); p.rect((0, 33, 47, 34), BRN)
+
+
+# views
+
+def t_foggy(p):
+    scene(p, STONE); p.rect((3, 24, 44, 35), GREY)
+    for x in (12, 34): p.rect((x, 6, x + 2, 26), RED)
+    p.line([(3, 18), (12, 8), (24, 20), (34, 8), (44, 18)], RED); p.rect((3, 20, 44, 22), RED)
+    for y in (10, 16, 28, 32): p.line([(6, y), (16, y), (20, y - 1), (40, y - 1)], WHT, 2)
+
+def t_night_with_stars(p):
+    scene(p, NIGHT)
+    for (x, y, r) in ((10, 6, 2), (20, 10, 3), (34, 5, 2), (38, 14, 3), (14, 16, 1), (28, 3, 1)): star(p, x, y, r + 1, YEL)
+    p.chord((-6, 24, 30, 50), 180, 360, DBLU); p.chord((20, 22, 56, 50), 180, 360, BLACK)
+
+def city(p, c, win, base=35):
+    for (x0, y0, x1) in ((4, 16, 11), (12, 10, 19), (20, 20, 25), (26, 6, 33), (34, 14, 43)):
+        p.rect((x0, y0, x1, base), c); windows(p, x0 + 2, y0 + 3, x1 - 2, base - 3, 2, (base - y0) // 6, win)
+
+def t_cityscape(p): scene(p, SKY); city(p, DGREY, WHT)
+
+def t_sunrise_over_mountains(p):
+    scene(p, DUSK); oval(p, 24, 16, 8, 8, YEL)
+    peak(p, 3, 30, 14, 10, PUR); peak(p, 18, 44, 34, 12, PLUM); p.rect((3, 30, 44, 35), DGRN)
+
+def t_sunrise(p):
+    scene(p, DUSK); p.chord((14, 10, 34, 30), 180, 360, YEL)
+    for a in (-160, -130, -90, -50, -20): r = math.radians(a); p.line([(24 + 13 * math.cos(r), 20 + 13 * math.sin(r)), (24 + 18 * math.cos(r), 20 + 18 * math.sin(r))], YEL, 2)
+    p.rect((3, 20, 44, 35), BLU)
+    for (x, y) in ((10, 24), (30, 27), (18, 31)): p.line([(x, y), (x + 8, y)], SEA, 2)
+
+def t_cityscape_at_dusk(p): scene(p, DUSK); oval(p, 30, 10, 5, 5, YEL); city(p, PUR, YEL)
+
+def t_sunset(p):
+    scene(p, ORG); p.rect((3, 18, 44, 35), RED); oval(p, 24, 18, 8, 8, YEL)
+    city(p, BLACK, ORG)
+
+def t_bridge_at_night(p):
+    scene(p, NIGHT); p.rect((3, 26, 44, 35), DBLU)
+    p.arc((6, 6, 42, 46), 180, 360, YEL, 2); p.rect((3, 22, 44, 24), YEL)
+    for x in (12, 18, 24, 30, 36): p.line([(x, 22), (x, 11 if 18 <= x <= 30 else 15)], YEL)
+    for x in (8, 18, 28, 38): p.line([(x, 28), (x + 3, 28)], YEL)
+    star(p, 38, 5, 2, WHT)
+
+def t_hot_springs(p):
+    p.ell((6, 18, 42, 34), RED); p.ell((12, 21, 36, 30), BG)
+    for x in (16, 24, 32): p.line([(x, 22), (x - 3, 16), (x, 10), (x - 3, 4)], RED, 3)
+
+def t_carousel_horse(p):
+    p.line([(24, 0), (24, 35)], GOLD, 2)
+    p.ell((10, 14, 36, 24), WHT); p.poly([(32, 16), (40, 6), (44, 9), (38, 18)], WHT); oval(p, 42, 8, 3, 3, WHT)
+    p.line([(14, 22), (8, 30)], WHT, 3); p.line([(20, 23), (22, 32)], WHT, 3); p.line([(30, 23), (36, 30)], WHT, 3)
+    p.rect((20, 12, 28, 16), RED); p.line([(10, 16), (4, 22)], PINKD, 3); p.line([(38, 5), (34, 10)], PINKD, 2); dot2(p, 42, 7, BLACK)
+
+def t_playground_slide(p):
+    p.line([(30, 4), (30, 35)], RED, 2); p.line([(40, 4), (40, 35)], RED, 2)
+    for y in range(8, 34, 5): p.line([(30, y), (40, y)], RED)
+    p.rect((26, 4, 42, 6), BLU); p.poly([(28, 6), (30, 10), (4, 33), (0, 33)], YEL); p.line([(1, 30), (28, 6)], ORG)
+
+def t_ferris_wheel(p):
+    ring(p, (8, 1, 40, 33), GREY); p.line([(24, 17), (14, 35)], DGREY, 2); p.line([(24, 17), (34, 35)], DGREY, 2)
+    for k in range(8):
+        a = math.radians(k * 45); x, y = 24 + 16 * math.cos(a), 17 + 16 * math.sin(a)
+        p.line([(24, 17), (x, y)], GREY); p.rrect((x - 3, y, x + 3, y + 4), (RED, YEL, BLU, GRN)[k % 4], 1)
+    oval(p, 24, 17, 2, 2, DGREY)
+
+def t_roller_coaster(p):
+    ring(p, (16, 4, 38, 28), RED, 3); p.line([(0, 30), (16, 26), (27, 28)], RED, 3); p.line([(27, 28), (36, 24), (47, 30)], RED, 3)
+    for x in (8, 27, 42): p.line([(x, 30), (x, 35)], GREY, 2)
+    p.line([(27, 28), (27, 35)], GREY, 2)
+    p.poly([(4, 22), (14, 20), (15, 26), (5, 28)], BLU); oval(p, 9, 21, 2, 2, YEL); oval(p, 13, 20, 2, 2, YEL)
+
+def t_barber_pole(p):
+    p.rrect((18, 0, 30, 5), GREY, 2); p.rrect((18, 31, 30, 35), GREY, 2); p.rect((19, 5, 29, 31), WHT)
+    for k, y in enumerate(range(0, 34, 4)): p.poly([(19, y + 5), (29, y + 1), (29, y + 3), (19, y + 7)], RED if k % 2 else BLU)
+    p.rect((16, 5, 18, 31), BG); p.rect((30, 5, 32, 31), BG)
+
+def t_circus_tent(p):
+    p.line([(24, 1), (24, 6)], BLACK); p.poly([(24, 1), (30, 3), (24, 5)], RED)
+    p.poly([(4, 18), (24, 5), (44, 18)], RED)
+    for x in (10, 18, 26, 34): p.poly([(x, 18), (24, 5), (x + 4, 18)], WHT)
+    p.rect((6, 18, 42, 34), RED)
+    for x in range(6, 42, 8): p.rect((x, 18, x + 3, 34), WHT)
+    p.poly([(18, 34), (24, 22), (30, 34)], NIGHT)
+
+# trains, cars and the road
+
+def tyre(p, x, y, r=4, hub=GREY):
+    oval(p, x, y, r, r, BLACK); oval(p, x, y, r // 2, r // 2, hub)
+
+def car_side(p, body, win=SEA, x0=4, x1=44, y=26, roof=(14, 32), top=12, tall=False):
+    p.rrect((x0, y - 9, x1, y), body, 3)
+    a, b = roof; t = top - (4 if tall else 0)
+    p.poly([(a - 5, y - 8), (a, t), (b, t), (b + 6, y - 8)], body)
+    p.poly([(a - 2, y - 9), (a + 1, t + 2), ((a + b) // 2 - 1, t + 2), ((a + b) // 2 - 1, y - 9)], win)
+    p.poly([((a + b) // 2 + 1, y - 9), ((a + b) // 2 + 1, t + 2), (b - 1, t + 2), (b + 3, y - 9)], win)
+    tyre(p, x0 + 8, y); tyre(p, x1 - 8, y); p.rect((x1 - 2, y - 7, x1, y - 5), YEL)
+
+def car_front(p, body, win=SEA, light=YEL):
+    p.poly([(12, 16), (16, 5), (32, 5), (36, 16)], body); p.poly([(15, 15), (18, 8), (30, 8), (33, 15)], win)
+    p.rrect((6, 14, 42, 28), body, 4); p.rect((4, 16, 8, 18), body); p.rect((40, 16, 44, 18), body)
+    oval(p, 12, 20, 3, 2, light); oval(p, 36, 20, 3, 2, light); p.rect((18, 21, 30, 24), DGREY)
+    p.rect((8, 28, 14, 33), BLACK); p.rect((34, 28, 40, 33), BLACK)
+
+def bus_side(p, body, stripe=WHT, x1=45):
+    p.rrect((2, 6, x1, 28), body, 4); windows(p, 5, 9, x1 - 8, 15, 5, 1, SEA, 5, 6)
+    p.rect((x1 - 6, 9, x1 - 2, 22), SEA); p.rect((2, 19, x1, 21), stripe); tyre(p, 10, 28); tyre(p, x1 - 10, 28)
+
+def bus_front(p, body):
+    p.rrect((8, 2, 40, 31), body, 5); p.rect((11, 6, 37, 18), SEA); p.rect((14, 3, 34, 5), BLACK)
+    oval(p, 13, 24, 2, 2, YEL); oval(p, 35, 24, 2, 2, YEL); p.rect((19, 23, 29, 26), BLACK)
+    p.rect((10, 31, 15, 35), BLACK); p.rect((33, 31, 38, 35), BLACK); p.rect((5, 8, 8, 12), body)
+
+def train_front(p, body, win=SEA, top=None):
+    p.rrect((10, 4, 38, 30), body, 6); p.rect((13, 8, 35, 17), win)
+    oval(p, 15, 23, 2, 2, YEL); oval(p, 33, 23, 2, 2, YEL); p.rect((12, 30, 36, 32), DGREY)
+    p.line([(10, 35), (16, 32)], GREY, 2); p.line([(38, 35), (32, 32)], GREY, 2)
+    if top: top(p)
+
+def pantograph(p, y=4): p.line([(18, y), (24, y - 4), (30, y)], BLACK); p.line([(16, 0), (32, 0)], BLACK)
+
+def carriage(p, body, x0=2, x1=45, y0=8, y1=26, stripe=None):
+    p.rrect((x0, y0, x1, y1), body, 3); windows(p, x0 + 3, y0 + 3, x1 - 3, y0 + 8, 5, 1, SEA, 4, 5)
+    if stripe: p.rect((x0, y1 - 6, x1, y1 - 4), stripe)
+    for x in (x0 + 6, x0 + 12, x1 - 12, x1 - 6): tyre(p, x, y1 + 2, 3)
+    p.rect((0, y1 + 5, 47, y1 + 6), DGREY)
+
+def t_locomotive(p):
+    for (x, y, r) in ((14, 4, 3), (8, 2, 2)): oval(p, x, y, r, r, GREY)
+    p.rect((4, 14, 32, 26), BLACK); p.rect((12, 7, 16, 14), BLACK); p.rect((30, 6, 44, 26), RED); p.rect((28, 4, 46, 7), BLACK)
+    p.rect((34, 10, 40, 15), YEL); p.poly([(2, 30), (6, 26), (6, 30)], GREY)
+    for x in (10, 20): tyre(p, x, 28, 4, RED)
+    tyre(p, 38, 29, 3, RED); p.line([(10, 28), (20, 28)], GREY, 2)
+
+def t_railway_car(p): carriage(p, GRN, stripe=YEL)
+
+def t_high_speed_train(p):
+    p.poly([(2, 10), (30, 10), (46, 22), (46, 26), (2, 26)], WHT); p.poly([(30, 10), (38, 16), (32, 16)], SEA)
+    windows(p, 5, 13, 26, 16, 5, 1, SEA, 3, 3); p.rect((2, 20, 46, 22), BLU)
+    for x in (8, 16, 30): tyre(p, x, 28, 3)
+    p.rect((0, 31, 47, 32), DGREY)
+
+def t_bullet_train(p):
+    p.ell((2, 6, 46, 46), WHT); p.rect((2, 26, 46, 30), WHT); p.ell((10, 10, 38, 22), NIGHT)
+    p.rect((2, 22, 46, 25), BLU); oval(p, 9, 28, 2, 1, YEL); oval(p, 39, 28, 2, 1, YEL); p.rect((0, 31, 47, 35), DGREY)
+
+def t_train(p): train_front(p, GREY, top=lambda p: p.rect((22, 4, 26, 6), RED))
+
+def t_metro(p):
+    train_front(p, BLU)
+    oval(p, 24, 3, 3, 3, WHT); glyph(p, 'M', BLU, (22, 1, 26, 5))
+
+def t_light_rail(p): train_front(p, GRN, top=lambda p: pantograph(p, 4))
+
+def t_station(p):
+    p.poly([(2, 6), (24, 0), (46, 6)], RED); p.rect((4, 6, 44, 8), RED); p.rect((6, 8, 8, 30), GREY); p.rect((40, 8, 42, 30), GREY)
+    p.rrect((14, 11, 34, 31), GRN, 4); p.rect((17, 14, 31, 21), SEA); oval(p, 18, 26, 1, 1, YEL); oval(p, 30, 26, 1, 1, YEL)
+    p.rect((2, 31, 46, 35), STONE)
+
+def t_tram(p): train_front(p, YEL, top=lambda p: pantograph(p, 4))
+
+def t_monorail(p):
+    p.rect((0, 26, 47, 30), GREY); p.rect((22, 30, 26, 35), GREY)
+    p.rrect((2, 10, 46, 26), RED, 6); windows(p, 6, 14, 40, 18, 6, 1, SEA, 4, 4); p.rect((2, 21, 46, 22), WHT)
+
+def t_mountain_railway(p):
+    p.line([(0, 34), (47, 12)], DGREY, 2); p.line([(0, 36), (47, 14)], GREY, 1)
+    p.poly([(6, 28), (40, 12), (42, 4), (8, 20)], RED); p.poly([(12, 21), (36, 10), (37, 7), (13, 18)], SEA)
+    p.line([(20, 15), (22, 8)], BLACK); tyre(p, 14, 29, 3); tyre(p, 34, 20, 3)
+
+def t_tram_car(p):
+    carriage(p, YEL, 4, 43, 8, 26, RED); p.line([(18, 8), (24, 2), (30, 8)], BLACK); p.line([(14, 2), (34, 2)], BLACK)
+
+def t_bus(p): bus_side(p, ORG)
+def t_oncoming_bus(p): bus_front(p, ORG)
+
+def t_trolleybus(p):
+    bus_side(p, BLU, YEL); p.line([(16, 6), (28, 0)], BLACK); p.line([(20, 6), (32, 0)], BLACK)
+
+def t_minibus(p):
+    p.rrect((3, 8, 44, 27), TEAL, 5); p.poly([(36, 8), (44, 16), (44, 27), (36, 27)], TEAL)
+    windows(p, 6, 11, 30, 16, 4, 1, SEA, 5, 6); p.poly([(34, 11), (38, 11), (42, 17), (34, 17)], SEA)
+    p.rect((3, 20, 44, 21), WHT); tyre(p, 12, 27); tyre(p, 36, 27)
+
+def t_ambulance(p):
+    p.rect((2, 6, 30, 27), WHT); p.poly([(30, 12), (40, 12), (46, 20), (46, 27), (30, 27)], WHT); p.poly([(32, 14), (39, 14), (43, 20), (32, 20)], SEA)
+    p.rect((2, 20, 46, 22), RED); p.rect((13, 9, 17, 19), RED); p.rect((10, 12, 20, 16), RED); p.rect((14, 3, 20, 6), RED)
+    tyre(p, 10, 28); tyre(p, 37, 28)
+
+def t_fire_engine(p):
+    p.rect((2, 12, 34, 27), RED); p.poly([(34, 10), (42, 10), (46, 18), (46, 27), (34, 27)], RED); p.poly([(36, 12), (41, 12), (44, 18), (36, 18)], SEA)
+    p.line([(2, 8), (34, 8)], GREY, 2); p.line([(2, 11), (34, 11)], GREY, 2)
+    for x in range(4, 34, 5): p.line([(x, 8), (x, 11)], GREY)
+    p.rect((4, 16, 30, 18), WHT); p.rect((38, 7, 41, 9), BLU); tyre(p, 10, 28); tyre(p, 38, 28)
+
+def t_police_car(p):
+    car_side(p, WHT); p.rect((4, 21, 44, 23), BLU); p.rect((20, 8, 22, 11), RED); p.rect((23, 8, 25, 11), BLU)
+
+def t_oncoming_police_car(p):
+    car_front(p, WHT); p.rect((6, 25, 42, 27), BLU); p.rect((18, 1, 23, 4), RED); p.rect((25, 1, 30, 4), BLU)
+
+def t_taxi(p):
+    car_side(p, YEL); p.rect((19, 7, 27, 11), BLACK); p.rect((4, 21, 44, 22), BLACK)
+    for x in range(6, 44, 4): p.rect((x, 21, x + 1, 22), WHT)
+
+def t_oncoming_taxi(p):
+    car_front(p, YEL, light=WHT); p.rect((19, 1, 29, 4), BLACK)
+    for x in range(8, 41, 4): p.rect((x, 26, x + 1, 27), BLACK)
+
+def t_automobile(p): car_side(p, RED)
+def t_oncoming_automobile(p): car_front(p, RED)
+
+def t_sport_utility_vehicle(p):
+    p.rrect((3, 10, 45, 26), BLU, 3); windows(p, 7, 13, 36, 18, 3, 1, SEA, 8, 6); p.rect((40, 13, 44, 18), SEA)
+    p.rect((8, 7, 36, 9), DGREY); tyre(p, 12, 27, 5); tyre(p, 36, 27, 5)
+
+def t_pickup_truck(p):
+    p.rect((2, 16, 46, 26), ORG); p.poly([(24, 16), (28, 7), (40, 7), (44, 16)], ORG); p.poly([(30, 9), (38, 9), (41, 15), (28, 15)], SEA)
+    p.rect((4, 14, 22, 16), DORG); tyre(p, 11, 27, 5); tyre(p, 37, 27, 5)
+
+def t_delivery_truck(p):
+    p.rect((2, 4, 30, 26), WHT); p.rect((4, 8, 28, 18), RED)
+    p.poly([(31, 10), (40, 10), (46, 18), (46, 26), (31, 26)], RED); p.poly([(33, 12), (39, 12), (43, 18), (33, 18)], SEA)
+    tyre(p, 10, 27); tyre(p, 38, 27)
+
+def t_articulated_lorry(p):
+    p.rect((1, 8, 32, 25), STONE); p.rect((1, 25, 32, 27), DGREY)
+    p.poly([(34, 6), (41, 6), (46, 14), (46, 27), (34, 27)], BLU); p.poly([(36, 8), (40, 8), (43, 14), (36, 14)], SEA)
+    for x in (6, 13, 26): tyre(p, x, 29, 3)
+    tyre(p, 40, 29, 3)
+
+def t_tractor(p):
+    p.rect((14, 14, 40, 24), GRN); p.rect((14, 4, 26, 16), GRN); p.rect((16, 6, 24, 12), SEA); p.rect((34, 8, 36, 14), BLACK)
+    tyre(p, 18, 26, 9, YEL); tyre(p, 38, 29, 5, YEL)
+
+def t_racing_car(p):
+    p.poly([(2, 24), (6, 16), (24, 16), (30, 12), (34, 16), (46, 20), (46, 26), (2, 26)], RED)
+    p.rect((2, 10, 8, 13), RED); p.rect((4, 13, 6, 18), BLACK); oval(p, 30, 14, 3, 3, YEL)
+    oval(p, 18, 20, 4, 4, WHT); glyph(p, '1', BLACK, (16, 17, 20, 23)); tyre(p, 10, 27, 5); tyre(p, 38, 27, 5)
+
+def t_motorcycle(p):
+    for x in (10, 38): ring(p, (x - 7, 18, x + 7, 32), BLACK, 3); oval(p, x, 25, 1, 1, GREY)
+    p.poly([(14, 20), (22, 14), (34, 14), (38, 22), (30, 24), (18, 24)], RED); p.rect((18, 12, 28, 14), BLACK)
+    p.line([(36, 14), (38, 24)], GREY, 2); p.line([(34, 8), (36, 14)], GREY, 2); p.line([(32, 8), (38, 8)], BLACK, 2)
+
+def t_motor_scooter(p):
+    for x in (10, 36): tyre(p, x, 28, 5)
+    p.poly([(4, 26), (6, 18), (20, 16), (24, 22), (32, 22), (36, 10), (40, 10), (40, 26)], SEA); p.rect((8, 14, 20, 17), BLACK)
+    p.line([(34, 6), (42, 6)], BLACK, 2); p.line([(38, 6), (38, 10)], GREY, 2)
+
+def wheelchair(p, motor=False):
+    ring(p, (6, 14, 28, 35), DGREY, 3); oval(p, 17, 24, 2, 2, GREY)
+    p.line([(10, 4), (14, 20), (34, 20), (38, 30)], BLU, 3); p.line([(14, 20), (12, 4)], BLU, 3)
+    oval(p, 38, 32, 3, 3, BLACK)
+    if motor: p.rect((26, 22, 34, 28), DGREY); p.line([(32, 20), (36, 10), (40, 10)], BLU, 2)
+
+def t_manual_wheelchair(p): wheelchair(p)
+def t_motorized_wheelchair(p): wheelchair(p, True)
+
+def t_auto_rickshaw(p):
+    p.chord((6, 2, 40, 30), 180, 360, BLACK); p.rect((6, 16, 40, 28), GRN); p.rect((10, 16, 24, 24), SEA)
+    p.poly([(30, 16), (40, 16), (44, 28), (30, 28)], YEL); p.rect((36, 18, 40, 22), SEA)
+    tyre(p, 12, 30); tyre(p, 40, 30)
+
+def t_bicycle(p):
+    for x in (12, 36): ring(p, (x - 9, 15, x + 9, 33), BLACK, 2); oval(p, x, 24, 1, 1, GREY)
+    p.line([(12, 24), (20, 12), (33, 12), (36, 24)], RED, 2); p.line([(20, 12), (24, 24), (33, 12)], RED, 2)
+    p.rect((17, 9, 23, 11), BLACK); p.line([(31, 8), (34, 8), (33, 12)], GREY, 2)
+
+def t_kick_scooter(p):
+    p.line([(36, 2), (34, 30)], GREY, 2); p.line([(30, 2), (42, 2)], BLACK, 2); p.rect((8, 28, 36, 30), RED)
+    tyre(p, 10, 31, 3); tyre(p, 34, 31, 3)
+
+def t_skateboard(p):
+    p.rrect((2, 16, 46, 22), ORG, 3); p.rect((6, 16, 42, 17), BLACK)
+    for x in (12, 36): tyre(p, x, 26, 4, WHT)
+
+def t_roller_skate(p):
+    p.poly([(10, 4), (24, 4), (26, 18), (40, 20), (42, 26), (8, 26)], PINKA); p.rect((10, 4, 24, 7), WHT)
+    for y in (10, 14, 18): p.line([(16, y), (24, y)], WHT)
+    p.rect((8, 26, 42, 28), GREY)
+    for x in (12, 21, 30, 39): tyre(p, x, 31, 3, YEL)
+
+def t_bus_stop(p):
+    p.rect((23, 14, 25, 35), GREY); p.rect((16, 32, 32, 35), DGREY); p.rrect((12, 0, 36, 16), RED, 4)
+    p.rrect((16, 3, 32, 12), WHT, 2); p.rect((18, 5, 30, 8), SEA); oval(p, 19, 12, 1, 1, BLACK); oval(p, 29, 12, 1, 1, BLACK)
+
+def t_motorway(p):
+    p.poly([(2, 35), (20, 2), (28, 2), (46, 35)], ROAD); p.poly([(2, 35), (20, 2), (0, 2)], GRN); p.poly([(46, 35), (28, 2), (48, 2)], GRN)
+    for (y0, y1) in ((4, 7), (11, 16), (21, 28)): p.line([(24, y0), (24, y1)], WHT, 1 + (y0 > 10))
+    p.line([(4, 35), (21, 3)], WHT); p.line([(44, 35), (27, 3)], WHT)
+
+def t_railway_track(p):
+    for k in range(9): y = 4 + k * k * 0.4 + k * 0.6; w = 6 + k * 3; p.rect((24 - w, y, 24 + w, y + 1 + k // 3), BRN)
+    p.line([(20, 0), (8, 35)], GREY, 2); p.line([(28, 0), (40, 35)], GREY, 2)
+
+def t_oil_drum(p):
+    p.rect((12, 4, 36, 32), BLU); p.ell((12, 1, 36, 7), SEA); p.ell((12, 29, 36, 35), BLU)
+    for y in (12, 22): p.rect((12, y, 36, y + 1), DBLU)
+    oval(p, 30, 4, 2, 1, DGREY)
+
+def t_fuel_pump(p):
+    p.rrect((8, 4, 30, 35), RED, 3); p.rect((11, 8, 27, 16), WHT); p.rect((13, 10, 25, 14), DGREY)
+    p.line([(30, 10), (38, 10), (40, 26), (36, 30)], BLACK, 2); p.rect((34, 6, 40, 10), BLACK); p.rect((4, 33, 34, 35), DGREY)
+
+def t_wheel(p):
+    oval(p, 24, 18, 17, 17, BLACK); oval(p, 24, 18, 10, 10, GREY); oval(p, 24, 18, 3, 3, DGREY)
+    for k in range(5): a = math.radians(k * 72 - 90); p.line([(24, 18), (24 + 9 * math.cos(a), 18 + 9 * math.sin(a))], DGREY, 2)
+
+def t_police_car_light(p):
+    p.rect((8, 26, 40, 33), DGREY); p.chord((12, 8, 36, 40), 180, 360, RED); p.rect((12, 22, 36, 26), RED)
+    oval(p, 20, 15, 2, 3, PINKA)
+    for (a, b) in (((4, 10), (9, 14)), ((44, 10), (39, 14)), ((24, 1), (24, 5)), ((10, 3), (13, 7)), ((38, 3), (35, 7))): p.line([a, b], RED, 2)
+
+def lights(p, horizontal):
+    if horizontal:
+        p.rrect((3, 10, 45, 26), BLACK, 4)
+        for (x, c) in ((12, RED), (24, YEL), (36, GRN)): oval(p, x, 18, 5, 5, c)
+    else:
+        p.rrect((15, 1, 33, 35), BLACK, 4)
+        for (y, c) in ((7, RED), (18, YEL), (29, GRN)): oval(p, 24, y, 5, 5, c)
+
+def t_horizontal_traffic_light(p): lights(p, True)
+def t_vertical_traffic_light(p): lights(p, False)
+
+def t_stop_sign(p):
+    pts = [(24 + 17 * math.cos(math.radians(22.5 + 45 * k)), 18 + 17 * math.sin(math.radians(22.5 + 45 * k))) for k in range(8)]
+    p.poly(pts, RED); glyph(p, 'STOP', WHT, (11, 13, 37, 23))
+
+def t_construction(p):
+    for x in (10, 36): p.rect((x, 20, x + 2, 35), GREY)
+    p.rect((4, 8, 44, 20), WHT)
+    for x in range(-2, 44, 8): p.poly([(max(x, 4), 20), (min(x + 4, 44), 20), (min(x + 16, 44), 8), (min(x + 12, 44), 8)], ORG)
+    p.rect((4, 8, 44, 8), BLACK); oval(p, 8, 5, 3, 3, YEL); oval(p, 40, 5, 3, 3, YEL)
+
+
+# boats
+
+def hull(p, c, x0=4, x1=44, y=24, h=8, bow=6):
+    p.poly([(x0, y), (x1, y), (x1 - bow, y + h), (x0 + 3, y + h)], c)
+
+def t_anchor(p):
+    oval(p, 24, 5, 4, 4, DBLU); oval(p, 24, 5, 2, 2, BG); p.rect((22, 9, 26, 32), DBLU); p.rect((14, 12, 34, 15), DBLU)
+    p.arc((6, 6, 42, 34), 20, 160, DBLU, 4); p.poly([(4, 22), (10, 20), (6, 26)], DBLU); p.poly([(44, 22), (38, 20), (42, 26)], DBLU)
+
+def t_ring_buoy(p):
+    oval(p, 24, 18, 17, 17, WHT); oval(p, 24, 18, 8, 8, BG)
+    for a0 in (0, 180): p.d.pieslice((7, 1, 41, 35), a0 + 20, a0 + 70, fill=rgb(RED)); p.d.pieslice((7, 1, 41, 35), a0 + 110, a0 + 160, fill=rgb(RED))
+    oval(p, 24, 18, 8, 8, BG)
+
+def t_sailboat(p):
+    hull(p, BRN, 6, 44, 26, 7); p.line([(24, 2), (24, 26)], BRN, 2)
+    p.poly([(22, 4), (8, 24), (22, 24)], WHT); p.poly([(26, 2), (42, 24), (26, 24)], RED); p.rect((0, 33, 47, 35), SEA)
+
+def t_canoe(p):
+    p.chord((2, 4, 46, 34), 10, 170, RED)
+    p.line([(4, 20), (44, 20)], DORG, 2); p.line([(30, 2), (16, 34)], BRN, 2); p.ell((12, 28, 18, 35), BRN)
+
+def t_speedboat(p):
+    p.poly([(2, 18), (40, 18), (46, 14), (44, 24), (8, 26)], WHT); p.rect((2, 22, 44, 24), RED)
+    p.poly([(16, 18), (22, 10), (30, 10), (32, 18)], SEA); p.line([(22, 10), (16, 18)], DGREY)
+    for (y, x) in ((28, 4), (31, 12), (34, 2)): p.line([(x, y), (x + 20, y)], SEA, 2)
+
+def t_passenger_ship(p):
+    hull(p, NIGHT, 2, 46, 24, 9, 8); p.rect((6, 16, 42, 24), WHT); p.rect((12, 10, 36, 16), WHT)
+    windows(p, 8, 19, 40, 21, 8, 1, SEA); windows(p, 14, 12, 34, 13, 5, 1, SEA)
+    for x in (18, 28): p.rect((x, 3, x + 4, 10), RED); p.rect((x, 3, x + 4, 4), BLACK)
+
+def t_ferry(p):
+    hull(p, BLU, 2, 46, 22, 9, 6); p.rect((4, 12, 44, 22), WHT); p.rect((8, 16, 40, 20), DGREY)
+    for x in (10, 20, 30): p.rect((x, 17, x + 6, 19), (RED, YEL, GRN)[x // 10 - 1])
+    p.rect((30, 6, 40, 12), WHT); p.rect((32, 8, 38, 10), SEA); p.rect((14, 6, 17, 12), RED)
+
+def t_motor_boat(p):
+    hull(p, WHT, 4, 40, 20, 8, 6); p.rect((4, 18, 40, 20), BLU); p.poly([(18, 20), (24, 10), (32, 10), (34, 20)], WHT); p.rect((24, 12, 31, 17), SEA)
+    p.rect((40, 16, 44, 30), DGREY); p.rect((42, 14, 46, 18), BLACK)
+    for (y, x) in ((31, 6), (34, 14)): p.line([(x, y), (x + 22, y)], SEA, 2)
+
+def t_ship(p):
+    hull(p, BLACK, 2, 46, 20, 10, 8); p.poly([(5, 26), (40, 26), (38, 30), (6, 30)], RED)
+    p.rect((10, 12, 38, 20), WHT); windows(p, 12, 15, 36, 16, 6, 1, NIGHT)
+    for x in (16, 28): p.rect((x, 2, x + 5, 12), ORG); p.rect((x, 2, x + 5, 4), BLACK)
+
+
+# the air
+
+def plane(p, c=GREY, win=SEA):
+    p.line([(4, 18), (44, 18)], c, 6); oval(p, 44, 18, 3, 3, c); p.poly([(20, 16), (30, 16), (22, 2), (18, 2)], c)
+    p.poly([(20, 20), (30, 20), (22, 34), (18, 34)], c); p.poly([(2, 15), (8, 15), (5, 8), (2, 8)], c); p.poly([(2, 21), (8, 21), (5, 28), (2, 28)], c)
+    windows(p, 12, 17, 40, 18, 7, 1, win)
+
+def t_airplane(p): plane(p); p.turn = 30
+
+def t_small_airplane(p):
+    p.ell((8, 12, 40, 22), YEL); p.rect((2, 10, 6, 18), YEL); p.rect((14, 4, 26, 30), RED)
+    p.rect((26, 14, 32, 17), SEA); p.line([(42, 8), (42, 26)], BLACK, 2); oval(p, 41, 17, 2, 2, DGREY)
+
+def plane_at(p, cx, cy, ang, c=GREY):
+    a = math.radians(ang)
+    def tf(pts): return [(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)) for x, y in pts]
+    for pts in ([(-18, -2), (16, -2), (21, 0), (16, 2), (-18, 2)], [(-2, -2), (5, -2), (-4, -14), (-8, -14)], [(-2, 2), (5, 2), (-4, 14), (-8, 14)],
+                [(-18, -2), (-13, -2), (-16, -7), (-19, -7)], [(-18, 2), (-13, 2), (-16, 7), (-19, 7)]):
+        p.poly(tf(pts), c)
+    for x in range(-12, 15, 5): p.dot(*map(round, tf([(x, 0)])[0]), SEA)
+
+def t_airplane_departure(p): p.rect((0, 32, 47, 35), DGREY); plane_at(p, 24, 17, -25)
+
+def t_airplane_arrival(p): p.rect((0, 32, 47, 35), DGREY); plane_at(p, 24, 15, 22)
+
+def t_parachute(p):
+    p.chord((4, 0, 44, 28), 180, 360, RED)
+    for x in (14, 24, 34): p.chord((x - 5, 0, x + 5, 28), 180, 360, WHT if x != 24 else YEL)
+    for x in (5, 14, 24, 34, 43): p.line([(x, 14), (24, 28)], DGREY)
+    oval(p, 24, 28, 2, 2, BLACK); p.rect((22, 30, 26, 35), BLU)
+
+def t_seat(p):
+    p.rrect((12, 2, 30, 26), BLU, 4); p.rrect((10, 22, 40, 30), BLU, 3); p.rect((14, 4, 28, 9), WHT)
+    p.rect((32, 16, 40, 18), DGREY); p.rect((18, 30, 20, 35), DGREY); p.rect((32, 30, 34, 35), DGREY)
+
+def t_helicopter(p):
+    p.line([(4, 3), (44, 3)], BLACK, 2); p.rect((23, 3, 25, 8), BLACK)
+    p.ell((16, 8, 42, 26), RED); p.chord((28, 9, 42, 25), 270, 90, SEA); p.line([(2, 14), (18, 16)], RED, 4)
+    p.line([(2, 8), (2, 20)], BLACK, 2); p.line([(20, 26), (18, 31)], DGREY); p.line([(36, 26), (38, 31)], DGREY); p.line([(14, 31), (42, 31)], DGREY, 2)
+
+def t_suspension_railway(p):
+    p.rect((0, 2, 47, 5), DGREY); p.rect((22, 5, 26, 12), GREY)
+    p.rrect((4, 12, 44, 30), ORG, 6); windows(p, 8, 16, 40, 21, 5, 1, SEA, 5, 5); p.rect((4, 25, 44, 26), WHT)
+
+def cable_car(p, c):
+    p.line([(0, 2), (47, 14)], BLACK, 1); p.line([(24, 8), (24, 14)], DGREY, 2)
+    p.rrect((12, 14, 36, 32), c, 4); p.rect((15, 17, 33, 24), SEA)
+
+def t_mountain_cableway(p):
+    peak(p, 0, 30, 10, 14, GRN); cable_car(p, RED)
+
+def t_aerial_tramway(p):
+    p.line([(0, 6), (47, 0)], BLACK); cable_car(p, YEL)
+
+def t_satellite(p):
+    for (x0, x1) in ((2, 16), (32, 46)):
+        p.rect((x0, 12, x1, 24), BLU)
+        for x in range(x0 + 4, x1, 4): p.line([(x, 12), (x, 24)], DBLU)
+    p.line([(16, 18), (32, 18)], GREY, 2); p.rrect((18, 10, 30, 26), GOLD, 2)
+    p.chord((26, 2, 36, 12), 270, 450, WHT); p.line([(28, 10), (31, 7)], GREY)
+
+def t_rocket(p):
+    p.poly([(14, 22), (10, 32), (18, 28)], RED); p.poly([(34, 22), (38, 32), (30, 28)], RED)
+    p.ell((14, 0, 34, 32), WHT); p.rect((16, 18, 32, 30), WHT); p.chord((14, -2, 34, 18), 180, 360, RED)
+    oval(p, 24, 15, 4, 4, SEA); p.poly([(18, 30), (30, 30), (24, 36)], ORG); p.poly([(21, 30), (27, 30), (24, 34)], YEL)
+    p.rect((22, 22, 26, 31), RED)
+
+def t_flying_saucer(p):
+    for (a, b) in (((14, 26), (8, 35)), ((34, 26), (40, 35))): p.line([a, b], LGRN)
+    p.poly([(16, 26), (32, 26), (42, 35), (6, 35)], LGRN)
+    p.chord((14, 2, 34, 22), 180, 360, SEA); p.ell((2, 10, 46, 26), GREY); p.ell((8, 12, 40, 20), DGREY)
+    for x in (10, 18, 30, 38): oval(p, x, 21, 1, 1, YEL)
+    oval(p, 24, 22, 2, 1, YEL)
+
+
+# luggage and time
+
+def t_bellhop_bell(p):
+    p.rect((4, 30, 44, 34), BRN); p.chord((8, 6, 40, 40), 180, 360, GOLD); p.rect((6, 23, 42, 27), GOLD)
+    p.rect((22, 4, 26, 8), DGREY); oval(p, 24, 3, 3, 2, DGREY); oval(p, 16, 14, 2, 3, YEL)
+
+def t_luggage(p):
+    p.rrect((18, 2, 30, 8), DBRN, 2); p.rect((21, 4, 27, 8), BG)
+    p.rrect((4, 8, 44, 34), BRN, 4); p.rect((12, 8, 15, 34), DBRN); p.rect((33, 8, 36, 34), DBRN)
+    p.rect((4, 19, 44, 21), DBRN); p.rect((22, 17, 26, 23), GOLD); oval(p, 9, 13, 2, 2, YEL)
+
+def hourglass(p, done):
+    p.rect((12, 1, 36, 4), BRN); p.rect((12, 32, 36, 35), BRN)
+    p.poly([(15, 4), (33, 4), (25, 18), (33, 32), (15, 32), (23, 18)], ICE)
+    if done: p.poly([(16, 32), (32, 32), (28, 25), (20, 25)], SAND); p.poly([(20, 25), (28, 25), (24, 21)], SAND)
+    else:
+        p.poly([(17, 6), (31, 6), (25, 16), (23, 16)], SAND); p.line([(24, 17), (24, 31)], SAND)
+        p.poly([(20, 32), (28, 32), (24, 28)], SAND)
+
+def t_hourglass_done(p): hourglass(p, True)
+def t_hourglass_not_done(p): hourglass(p, False)
+
+def hands(p, h, m, cx=24, cy=18, r=13, c=BLACK):
+    a = math.radians(m * 6 - 90); p.line([(cx, cy), (cx + r * 0.9 * math.cos(a), cy + r * 0.9 * math.sin(a))], c, 2)
+    a = math.radians((h % 12) * 30 + m * 0.5 - 90); p.line([(cx, cy), (cx + r * 0.6 * math.cos(a), cy + r * 0.6 * math.sin(a))], c, 3)
+    oval(p, cx, cy, 1, 1, RED)
+
+def dial(p, cx=24, cy=18, r=16, rim=GREY, face_c=WHT):
+    oval(p, cx, cy, r, r, rim); oval(p, cx, cy, r - 2, r - 2, face_c)
+    for k in range(12):
+        a = math.radians(k * 30); p.dot(round(cx + (r - 4) * math.cos(a)), round(cy + (r - 4) * math.sin(a)), DGREY)
+
+def clock_at(h, m):
+    def f(p): dial(p); hands(p, h, m)
+    return f
+
+def t_watch(p):
+    p.rect((18, 0, 30, 35), BRN); dial(p, 24, 18, 10, GOLD); hands(p, 10, 10, 24, 18, 7); p.rect((35, 16, 36, 20), GOLD)
+
+def t_alarm_clock(p):
+    for x in (10, 38): p.chord((x - 7, 0, x + 7, 14), 180, 360, RED)
+    dial(p, 24, 19, 15, RED); hands(p, 8, 0, 24, 19, 11); p.line([(14, 32), (10, 35)], RED, 2); p.line([(34, 32), (38, 35)], RED, 2)
+
+def t_stopwatch(p):
+    p.rect((21, 0, 27, 3), DGREY); p.rect((23, 3, 25, 6), DGREY); p.line([(35, 6), (38, 3)], DGREY, 2)
+    dial(p, 24, 20, 15, DGREY); hands(p, 12, 10, 24, 20, 11)
+
+def t_timer_clock(p):
+    p.rect((20, 0, 28, 3), GOLD); dial(p, 24, 19, 16, GOLD); p.d.pieslice((12, 7, 36, 31), -90, 20, fill=rgb(PINKA)); hands(p, 0, 0, 24, 19, 11)
+    p.line([(24, 19), (35, 23)], BLACK, 2)
+
+def t_mantelpiece_clock(p):
+    p.rect((6, 28, 42, 34), BRN); p.chord((6, 2, 42, 50), 180, 360, BRN); p.rect((6, 22, 42, 28), BRN)
+    dial(p, 24, 18, 10, GOLD); hands(p, 4, 0, 24, 18, 7)
+
+for _k, _w in enumerate(('twelve', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven')):
+    globals()[f't_{_w}_o_clock'] = clock_at(_k, 0); globals()[f't_{_w}_thirty'] = clock_at(_k, 30)
+
+
+# the moon, the sun and the stars
+
+def moon_phase(lit):
+    """lit: how much of the disc is lit, -1 (new) .. 1 (full); waxing lights the right side, waning the left."""
+    def f(p, waxing=True):
+        oval(p, 24, 18, 16, 16, DGREY)
+        if lit == 0: p.chord((8, 2, 40, 34), 270, 90, MOON) if waxing else p.chord((8, 2, 40, 34), 90, 270, MOON)
+        elif lit > 0:
+            p.chord((8, 2, 40, 34), 270, 90, MOON) if waxing else p.chord((8, 2, 40, 34), 90, 270, MOON)
+            oval(p, 24, 18, round(16 * lit), 16, MOON)
+        elif lit > -1:
+            p.chord((8, 2, 40, 34), 270, 90, MOON) if waxing else p.chord((8, 2, 40, 34), 90, 270, MOON)
+            oval(p, 24, 18, round(16 * -lit), 16, DGREY)
+    return f
+
+def phase(lit, waxing):
+    def f(p): moon_phase(lit)(p, waxing)
+    return f
+
+t_new_moon = phase(-1, True)
+t_waxing_crescent_moon = phase(-0.55, True)
+t_first_quarter_moon = phase(0, True)
+t_waxing_gibbous_moon = phase(0.55, True)
+t_waning_gibbous_moon = phase(0.55, False)
+t_last_quarter_moon = phase(0, False)
+t_waning_crescent_moon = phase(-0.55, False)
+
+def t_full_moon(p):
+    oval(p, 24, 18, 16, 16, MOON)
+    for (x, y, r) in ((18, 12, 3), (30, 22, 3), (20, 26, 2), (31, 10, 2)): oval(p, x, y, r, r, GOLD)
+
+def crescent(p, c=MOON, cx=24, r=16, cut=9, cy=18):
+    q_box = (cx - r, cy - r, cx + r, cy + r); p.ell(q_box, c); p.ell((cx - r + cut, cy - r - 2, cx + r + cut, cy + r - 2), BG)
+
+def t_crescent_moon(p): crescent(p, YEL, 22, 16, 10)
+
+def t_new_moon_face(p):
+    oval(p, 24, 18, 16, 16, DGREY); eyes(p, 'dot', c=BLACK); p.arc((17, 18, 31, 28), 25, 155, BLACK, 2)
+
+def moon_face(p, right):
+    s = 1 if right else -1
+    p.chord((8, 2, 40, 34), 270, 90, MOON) if right else p.chord((8, 2, 40, 34), 90, 270, MOON)
+    p.poly([(24, 13), (24 - 4 * s, 18), (24, 20)], MOON)
+    oval(p, 24 + 6 * s, 12, 1, 2, INK); p.line([(24 + 2 * s, 25), (24 + 6 * s, 27), (24 + 9 * s, 25)], INK)
+
+def t_first_quarter_moon_face(p): moon_face(p, True)
+def t_last_quarter_moon_face(p): moon_face(p, False)
+
+def t_thermometer(p):
+    p.rrect((19, 1, 29, 28), WHT, 5); oval(p, 24, 28, 7, 7, WHT); oval(p, 24, 28, 5, 5, RED); p.rect((22, 8, 26, 26), RED)
+    for y in (6, 11, 16, 21): p.line([(30, y), (33, y)], DGREY)
+
+def sun_rays(p, cx, cy, r0, r1, c, n=8, w=3):
+    for k in range(n):
+        a = math.radians(k * 360 / n); p.line([(cx + r0 * math.cos(a), cy + r0 * math.sin(a)), (cx + r1 * math.cos(a), cy + r1 * math.sin(a))], c, w)
+
+def t_sun(p): sun_rays(p, 24, 18, 12, 17, ORG); oval(p, 24, 18, 10, 10, YEL)
+
+def t_full_moon_face(p):
+    oval(p, 24, 18, 16, 16, MOON); oval(p, 33, 10, 3, 2, GOLD); oval(p, 13, 26, 2, 2, GOLD)
+    eyes(p, 'happy'); mouth(p, 'slight')
+
+def t_sun_with_face(p):
+    sun_rays(p, 24, 18, 13, 18, ORG, 12, 2); oval(p, 24, 18, 12, 12, YEL); eyes(p, 'dot', cy=19); mouth(p, 'smile', cy=17)
+    for s in (-1, 1): oval(p, 24 + 8 * s, 22, 2, 1, BLUSH)
+
+def t_ringed_planet(p):
+    oval(p, 24, 18, 13, 13, PUR); p.chord((11, 5, 37, 31), 200, 340, '#b48ae8')
+    p.d.ellipse((1, 12, 47, 26), outline=rgb(ORG), width=3); p.chord((11, 5, 37, 31), 180, 360, PUR)
+
+def t_star(p): star(p, 24, 19, 18, YEL)
+
+def t_glowing_star(p):
+    star(p, 24, 19, 18, ORG); star(p, 24, 19, 13, YEL)
+    for (x, y) in ((6, 6), (42, 8), (8, 30), (40, 30)): p.line([(x - 2, y), (x + 2, y)], YEL); p.line([(x, y - 2), (x, y + 2)], YEL)
+
+def t_shooting_star(p):
+    for (y, c) in ((14, RED), (20, ORG), (26, YEL)): p.line([(2, y - 10), (28, y + 2)], c, 3)
+    star(p, 33, 25, 11, YEL)
+
+def t_milky_way(p):
+    scene(p, NIGHT); p.poly([(3, 30), (3, 22), (44, 4), (44, 14)], PUR); p.poly([(3, 27), (3, 25), (44, 8), (44, 10)], PINKA)
+    for (x, y) in ((8, 6), (14, 30), (30, 26), (38, 22), (20, 4), (26, 14), (12, 20), (36, 9)): dot2(p, x, y, WHT)
+    p.rect((3, 31, 44, 35), BLACK)
+
+
+# clouds and the weather
+
+def cloud_at(p, x, y, s=1.0, c=WHT):
+    for (dx, dy, r) in ((-9, 2, 6), (-2, -3, 8), (8, 0, 7), (13, 3, 5)): oval(p, round(x + dx * s), round(y + dy * s), round(r * s), round(r * s), c)
+    p.rect((round(x - 9 * s), round(y + 2 * s), round(x + 13 * s), round(y + 8 * s)), c)
+
+def sun_at(p, x, y, r=9): sun_rays(p, x, y, r + 1, r + 5, ORG, 8, 2); oval(p, x, y, r, r, YEL)
+
+def bolt(p, x, y, s=1.0, c=YEL):
+    p.poly([(x + 3 * s, y), (x - 4 * s, y + 10 * s), (x, y + 10 * s), (x - 3 * s, y + 19 * s), (x + 6 * s, y + 7 * s), (x + 2 * s, y + 7 * s), (x + 6 * s, y)], c)
+
+def drops(p, xs, y, c=TEAR):
+    for k, x in enumerate(xs): p.line([(x, y + (k % 2) * 3), (x - 2, y + 5 + (k % 2) * 3)], c, 2)
+
+def flakes(p, pts, c=WHT):
+    for (x, y) in pts: p.line([(x - 2, y), (x + 2, y)], c); p.line([(x, y - 2), (x, y + 2)], c); p.line([(x - 1, y - 1), (x + 1, y + 1)], c)
+
+def t_cloud(p): cloud_at(p, 22, 14, 1.4)
+def t_sun_behind_cloud(p): sun_at(p, 30, 12, 9); cloud_at(p, 18, 20, 1.1)
+
+def t_cloud_with_lightning_and_rain(p):
+    cloud_at(p, 22, 8, 1.1, GREY); bolt(p, 22, 16, 0.9); drops(p, (10, 32, 38), 22)
+
+def t_sun_behind_small_cloud(p): sun_at(p, 22, 15, 11); cloud_at(p, 32, 25, 0.7)
+def t_sun_behind_large_cloud(p): sun_at(p, 34, 9, 7); cloud_at(p, 20, 18, 1.3)
+def t_sun_behind_rain_cloud(p): sun_at(p, 32, 9, 7); cloud_at(p, 18, 12, 1.0); drops(p, (12, 19, 26, 33), 24)
+def t_cloud_with_rain(p): cloud_at(p, 22, 8, 1.2); drops(p, (12, 19, 26, 33, 40), 22)
+def t_cloud_with_snow(p): cloud_at(p, 22, 8, 1.2, GREY); flakes(p, ((12, 26), (20, 30), (28, 26), (36, 30)))
+def t_cloud_with_lightning(p): cloud_at(p, 22, 8, 1.2, GREY); bolt(p, 22, 15, 1.0)
+
+def t_tornado(p):
+    for k, y in enumerate(range(2, 34, 5)):
+        w = 20 - k * 2.6; x = 24 + (k % 2) * 2 - k
+        p.line([(x - w, y), (x + w, y)], GREY, 3)
+
+def t_fog(p):
+    for k, y in enumerate(range(6, 33, 6)):
+        p.line([(4 + (k % 2) * 4, y), (14, y - 2), (24, y), (34, y - 2), (44 - (k % 2) * 4, y)], GREY, 3)
+
+def t_wind_face(p):
+    cloud_at(p, 18, 14, 1.3); dot2(p, 14, 12, INK); dot2(p, 22, 12, INK); oval(p, 30, 17, 2, 2, MOUTH)
+    for y in (12, 18, 24): p.line([(34, y), (46, y - 1)], GREY, 2)
+
+def t_cyclone(p): spiral(p, 24, 18, 17, 3, BLU, 3)
+
+def t_rainbow(p):
+    for k, c in enumerate((RED, ORG, YEL, GRN, BLU, PUR)): p.arc((2 + k * 3, 6 + k * 3, 46 - k * 3, 50 - k * 3), 180, 360, c, 3)
+    cloud_at(p, 8, 30, 0.6); cloud_at(p, 38, 30, 0.6)
+
+def umbrella_top(p, x0=4, x1=44, y=4, c=PUR, d=14):
+    p.chord((x0, y, x1, y + 2 * d), 180, 360, c)
+    for x in range(x0, x1, (x1 - x0) // 4): p.chord((x, y + d - 3, x + (x1 - x0) // 4, y + d + 3), 0, 180, BG)
+
+def t_closed_umbrella(p):
+    p.poly([(24, 2), (30, 26), (18, 26)], PUR); p.line([(24, 2), (24, 30)], DGREY, 2); p.arc((24, 26, 32, 35), 0, 180, DGREY, 2)
+    p.rect((22, 26, 26, 27), RED); p.line([(24, 6), (27, 24)], '#b48ae8')
+
+def t_umbrella(p): umbrella_top(p); p.line([(24, 18), (24, 31)], DGREY, 2); p.arc((24, 27, 32, 35), 0, 180, DGREY, 2)
+
+def t_umbrella_with_rain_drops(p):
+    umbrella_top(p, 8, 40, 10, BLU, 11); p.line([(24, 21), (24, 31)], DGREY, 2); p.arc((24, 27, 32, 35), 0, 180, DGREY, 2)
+    drops(p, (8, 18, 30, 40), 0)
+
+def t_umbrella_on_ground(p):
+    p.rect((0, 32, 47, 35), SAND); p.line([(20, 34), (28, 8)], DGREY, 2)
+    q = (6, 2, 44, 26); p.chord(q, 180, 360, ORG); p.chord((16, 2, 34, 26), 180, 360, YEL)
+
+def t_high_voltage(p): bolt(p, 24, 0, 1.8, YEL)
+
+def t_snowflake(p):
+    for k in range(6):
+        a = math.radians(k * 60 - 90); x1, y1 = 24 + 16 * math.cos(a), 18 + 16 * math.sin(a); p.line([(24, 18), (x1, y1)], SEA, 3)
+        for t in (0.55, 0.8):
+            xm, ym = 24 + 16 * t * math.cos(a), 18 + 16 * t * math.sin(a)
+            for s in (-1, 1): b = a + s * 0.8; p.line([(xm, ym), (xm + 4 * math.cos(b), ym + 4 * math.sin(b))], SEA, 2)
+
+def snowman(p):
+    oval(p, 24, 26, 10, 9, WHT); oval(p, 24, 12, 7, 7, WHT); p.rect((17, 4, 31, 6), BLACK); p.rect((19, -2, 29, 5), BLACK)
+    dot2(p, 21, 10, BLACK); dot2(p, 26, 10, BLACK); p.poly([(24, 13), (30, 14), (24, 15)], ORG)
+    p.rect((17, 18, 31, 20), RED); p.rect((27, 20, 30, 25), RED)
+    for y in (24, 28): dot2(p, 24, y, BLACK)
+    p.line([(14, 22), (6, 16)], BRN, 2); p.line([(34, 22), (42, 16)], BRN, 2)
+
+def t_snowman(p): snowman(p); flakes(p, ((6, 4), (40, 6), (4, 30), (44, 28)), SEA)
+def t_snowman_without_snow(p): snowman(p)
+
+def t_comet(p):
+    for (y, c, w) in ((0, SEA, 6), (6, WHT, 4), (-6, BLU, 3)): p.line([(2, 2 + y), (30, 22)], c, w)
+    oval(p, 33, 24, 8, 8, ICE); oval(p, 31, 22, 3, 3, WHT)
+
+def t_fire(p):
+    p.poly([(24, 0), (36, 14), (40, 26), (34, 34), (14, 34), (8, 26), (10, 16), (16, 20), (18, 10)], RED)
+    p.poly([(24, 10), (32, 20), (32, 30), (16, 30), (16, 22), (20, 24)], ORG); p.poly([(24, 20), (28, 26), (26, 31), (21, 31), (20, 26)], YEL)
+
+def t_droplet(p):
+    p.poly([(24, 0), (36, 20), (12, 20)], TEAR); oval(p, 24, 22, 12, 12, TEAR); oval(p, 19, 22, 2, 4, WHT)
+
+def t_water_wave(p):
+    p.rect((2, 26, 46, 34), BLU); p.chord((2, 4, 40, 48), 180, 360, BLU); p.chord((14, 8, 38, 32), 180, 360, BG)
+    p.poly([(14, 20), (38, 20), (38, 26), (14, 26)], BLU)
+    p.ell((26, 8, 40, 20), WHT); p.ell((28, 12, 40, 24), BG)
+    for x in (8, 20, 32): p.arc((x, 28, x + 10, 36), 180, 360, WHT, 2)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -3163,6 +4172,84 @@ SPEC = [
     ('chopsticks', f_chopsticks), ('fork_and_knife_with_plate', f_fork_and_knife_with_plate),
     ('fork_and_knife', f_fork_and_knife), ('spoon', f_spoon), ('kitchen_knife', f_kitchen_knife), ('jar', f_jar),
     ('amphora', f_amphora),
+    # Travel & Places
+    ('globe_showing_europe_africa', t_globe_showing_europe_africa),
+    ('globe_showing_americas', t_globe_showing_americas),
+    ('globe_showing_asia_australia', t_globe_showing_asia_australia), ('globe_with_meridians', t_globe_with_meridians),
+    ('world_map', t_world_map), ('map_of_japan', t_map_of_japan), ('compass', t_compass),
+    ('snow_capped_mountain', t_snow_capped_mountain), ('mountain', t_mountain), ('landslide', t_landslide),
+    ('volcano', t_volcano), ('mount_fuji', t_mount_fuji), ('camping', t_camping),
+    ('beach_with_umbrella', t_beach_with_umbrella), ('desert', t_desert), ('desert_island', t_desert_island),
+    ('national_park', t_national_park), ('stadium', t_stadium), ('classical_building', t_classical_building),
+    ('building_construction', t_building_construction), ('brick', t_brick), ('rock', t_rock), ('wood', t_wood),
+    ('hut', t_hut), ('houses', t_houses), ('derelict_house', t_derelict_house), ('house', t_house),
+    ('house_with_garden', t_house_with_garden), ('office_building', t_office_building),
+    ('japanese_post_office', t_japanese_post_office), ('post_office', t_post_office), ('hospital', t_hospital),
+    ('bank', t_bank), ('hotel', t_hotel), ('love_hotel', t_love_hotel), ('convenience_store', t_convenience_store),
+    ('school', t_school), ('department_store', t_department_store), ('factory', t_factory),
+    ('japanese_castle', t_japanese_castle), ('castle', t_castle), ('wedding', t_wedding),
+    ('tokyo_tower', t_tokyo_tower), ('statue_of_liberty', t_statue_of_liberty), ('church', t_church),
+    ('mosque', t_mosque), ('hindu_temple', t_hindu_temple), ('synagogue', t_synagogue),
+    ('shinto_shrine', t_shinto_shrine), ('kaaba', t_kaaba), ('fountain', t_fountain), ('tent', t_tent),
+    ('foggy', t_foggy), ('night_with_stars', t_night_with_stars), ('cityscape', t_cityscape),
+    ('sunrise_over_mountains', t_sunrise_over_mountains), ('sunrise', t_sunrise),
+    ('cityscape_at_dusk', t_cityscape_at_dusk), ('sunset', t_sunset), ('bridge_at_night', t_bridge_at_night),
+    ('hot_springs', t_hot_springs), ('carousel_horse', t_carousel_horse), ('playground_slide', t_playground_slide),
+    ('ferris_wheel', t_ferris_wheel), ('roller_coaster', t_roller_coaster), ('barber_pole', t_barber_pole),
+    ('circus_tent', t_circus_tent), ('locomotive', t_locomotive), ('railway_car', t_railway_car),
+    ('high_speed_train', t_high_speed_train), ('bullet_train', t_bullet_train), ('train', t_train), ('metro', t_metro),
+    ('light_rail', t_light_rail), ('station', t_station), ('tram', t_tram), ('monorail', t_monorail),
+    ('mountain_railway', t_mountain_railway), ('tram_car', t_tram_car), ('bus', t_bus),
+    ('oncoming_bus', t_oncoming_bus), ('trolleybus', t_trolleybus), ('minibus', t_minibus), ('ambulance', t_ambulance),
+    ('fire_engine', t_fire_engine), ('police_car', t_police_car), ('oncoming_police_car', t_oncoming_police_car),
+    ('taxi', t_taxi), ('oncoming_taxi', t_oncoming_taxi), ('automobile', t_automobile),
+    ('oncoming_automobile', t_oncoming_automobile), ('sport_utility_vehicle', t_sport_utility_vehicle),
+    ('pickup_truck', t_pickup_truck), ('delivery_truck', t_delivery_truck), ('articulated_lorry', t_articulated_lorry),
+    ('tractor', t_tractor), ('racing_car', t_racing_car), ('motorcycle', t_motorcycle),
+    ('motor_scooter', t_motor_scooter), ('manual_wheelchair', t_manual_wheelchair),
+    ('motorized_wheelchair', t_motorized_wheelchair), ('auto_rickshaw', t_auto_rickshaw), ('bicycle', t_bicycle),
+    ('kick_scooter', t_kick_scooter), ('skateboard', t_skateboard), ('roller_skate', t_roller_skate),
+    ('bus_stop', t_bus_stop), ('motorway', t_motorway), ('railway_track', t_railway_track), ('oil_drum', t_oil_drum),
+    ('fuel_pump', t_fuel_pump), ('wheel', t_wheel), ('police_car_light', t_police_car_light),
+    ('horizontal_traffic_light', t_horizontal_traffic_light), ('vertical_traffic_light', t_vertical_traffic_light),
+    ('stop_sign', t_stop_sign), ('construction', t_construction), ('anchor', t_anchor), ('ring_buoy', t_ring_buoy),
+    ('sailboat', t_sailboat), ('canoe', t_canoe), ('speedboat', t_speedboat), ('passenger_ship', t_passenger_ship),
+    ('ferry', t_ferry), ('motor_boat', t_motor_boat), ('ship', t_ship), ('airplane', t_airplane),
+    ('small_airplane', t_small_airplane), ('airplane_departure', t_airplane_departure),
+    ('airplane_arrival', t_airplane_arrival), ('parachute', t_parachute), ('seat', t_seat),
+    ('helicopter', t_helicopter), ('suspension_railway', t_suspension_railway),
+    ('mountain_cableway', t_mountain_cableway), ('aerial_tramway', t_aerial_tramway), ('satellite', t_satellite),
+    ('rocket', t_rocket), ('flying_saucer', t_flying_saucer), ('bellhop_bell', t_bellhop_bell), ('luggage', t_luggage),
+    ('hourglass_done', t_hourglass_done), ('hourglass_not_done', t_hourglass_not_done), ('watch', t_watch),
+    ('alarm_clock', t_alarm_clock), ('stopwatch', t_stopwatch), ('timer_clock', t_timer_clock),
+    ('mantelpiece_clock', t_mantelpiece_clock), ('twelve_o_clock', t_twelve_o_clock),
+    ('twelve_thirty', t_twelve_thirty), ('one_o_clock', t_one_o_clock), ('one_thirty', t_one_thirty),
+    ('two_o_clock', t_two_o_clock), ('two_thirty', t_two_thirty), ('three_o_clock', t_three_o_clock),
+    ('three_thirty', t_three_thirty), ('four_o_clock', t_four_o_clock), ('four_thirty', t_four_thirty),
+    ('five_o_clock', t_five_o_clock), ('five_thirty', t_five_thirty), ('six_o_clock', t_six_o_clock),
+    ('six_thirty', t_six_thirty), ('seven_o_clock', t_seven_o_clock), ('seven_thirty', t_seven_thirty),
+    ('eight_o_clock', t_eight_o_clock), ('eight_thirty', t_eight_thirty), ('nine_o_clock', t_nine_o_clock),
+    ('nine_thirty', t_nine_thirty), ('ten_o_clock', t_ten_o_clock), ('ten_thirty', t_ten_thirty),
+    ('eleven_o_clock', t_eleven_o_clock), ('eleven_thirty', t_eleven_thirty), ('new_moon', t_new_moon),
+    ('waxing_crescent_moon', t_waxing_crescent_moon), ('first_quarter_moon', t_first_quarter_moon),
+    ('waxing_gibbous_moon', t_waxing_gibbous_moon), ('full_moon', t_full_moon),
+    ('waning_gibbous_moon', t_waning_gibbous_moon), ('last_quarter_moon', t_last_quarter_moon),
+    ('waning_crescent_moon', t_waning_crescent_moon), ('crescent_moon', t_crescent_moon),
+    ('new_moon_face', t_new_moon_face), ('first_quarter_moon_face', t_first_quarter_moon_face),
+    ('last_quarter_moon_face', t_last_quarter_moon_face), ('thermometer', t_thermometer), ('sun', t_sun),
+    ('full_moon_face', t_full_moon_face), ('sun_with_face', t_sun_with_face), ('ringed_planet', t_ringed_planet),
+    ('star', t_star), ('glowing_star', t_glowing_star), ('shooting_star', t_shooting_star), ('milky_way', t_milky_way),
+    ('cloud', t_cloud), ('sun_behind_cloud', t_sun_behind_cloud),
+    ('cloud_with_lightning_and_rain', t_cloud_with_lightning_and_rain),
+    ('sun_behind_small_cloud', t_sun_behind_small_cloud), ('sun_behind_large_cloud', t_sun_behind_large_cloud),
+    ('sun_behind_rain_cloud', t_sun_behind_rain_cloud), ('cloud_with_rain', t_cloud_with_rain),
+    ('cloud_with_snow', t_cloud_with_snow), ('cloud_with_lightning', t_cloud_with_lightning), ('tornado', t_tornado),
+    ('fog', t_fog), ('wind_face', t_wind_face), ('cyclone', t_cyclone), ('rainbow', t_rainbow),
+    ('closed_umbrella', t_closed_umbrella), ('umbrella', t_umbrella),
+    ('umbrella_with_rain_drops', t_umbrella_with_rain_drops), ('umbrella_on_ground', t_umbrella_on_ground),
+    ('high_voltage', t_high_voltage), ('snowflake', t_snowflake), ('snowman', t_snowman),
+    ('snowman_without_snow', t_snowman_without_snow), ('comet', t_comet), ('fire', t_fire), ('droplet', t_droplet),
+    ('water_wave', t_water_wave),
     # Symbols
     ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
     ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
@@ -3298,7 +4385,34 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'broccoli': 'Broccoli Emoji', 'onion': 'Onion Emoji', 'pancakes': 'Pancakes Emoji', 'pizza': 'Pizza Emoji',
            'hot_dog': 'Hot Dog Emoji', 'sandwich': 'Sandwich Emoji', 'taco': 'Taco Emoji', 'popcorn': 'Popcorn Emoji',
            'sushi': 'Sushi Emoji', 'ice_cream': 'Ice Cream Emoji', 'cookie': 'Cookie Emoji',
-           'cupcake': 'Cupcake Emoji', 'candy': 'Candy Emoji'}
+           'cupcake': 'Cupcake Emoji', 'candy': 'Candy Emoji',
+           # Travel & Places: Unicode's spelling, and " Emoji" where another level has the name (Continents, Buildings,
+           # Amusement Park, Land Vehicles, Boats, Aircraft, Space, Clocks, Sky, Weather, Nature, the first levels…)
+           'globe_showing_europe_africa': 'Globe Showing Europe-Africa',
+           'globe_showing_asia_australia': 'Globe Showing Asia-Australia',
+           'snow_capped_mountain': 'Snow-Capped Mountain', 'high_speed_train': 'High-Speed Train',
+           'twelve_o_clock': "Twelve O'Clock", 'twelve_thirty': 'Twelve-Thirty', 'one_o_clock': "One O'Clock",
+           'one_thirty': 'One-Thirty', 'two_o_clock': "Two O'Clock", 'two_thirty': 'Two-Thirty',
+           'three_o_clock': "Three O'Clock", 'three_thirty': 'Three-Thirty', 'four_o_clock': "Four O'Clock",
+           'four_thirty': 'Four-Thirty', 'five_o_clock': "Five O'Clock", 'five_thirty': 'Five-Thirty',
+           'six_o_clock': "Six O'Clock", 'six_thirty': 'Six-Thirty', 'seven_o_clock': "Seven O'Clock",
+           'seven_thirty': 'Seven-Thirty', 'eight_o_clock': "Eight O'Clock", 'eight_thirty': 'Eight-Thirty',
+           'nine_o_clock': "Nine O'Clock", 'nine_thirty': 'Nine-Thirty', 'ten_o_clock': "Ten O'Clock",
+           'ten_thirty': 'Ten-Thirty', 'eleven_o_clock': "Eleven O'Clock", 'eleven_thirty': 'Eleven-Thirty',
+           'world_map': 'World Map Emoji', 'volcano': 'Volcano Emoji', 'stadium': 'Stadium Emoji',
+           'castle': 'Castle Emoji', 'tent': 'Tent Emoji', 'sunset': 'Sunset Emoji',
+           'ferris_wheel': 'Ferris Wheel Emoji', 'roller_coaster': 'Roller Coaster Emoji',
+           'circus_tent': 'Circus Tent Emoji', 'tram': 'Tram Emoji', 'bus': 'Bus Emoji',
+           'ambulance': 'Ambulance Emoji', 'police_car': 'Police Car Emoji', 'taxi': 'Taxi Emoji',
+           'tractor': 'Tractor Emoji', 'motorcycle': 'Motorcycle Emoji', 'bicycle': 'Bicycle Emoji',
+           'skateboard': 'Skateboard Emoji', 'roller_skate': 'Roller Skate Emoji', 'sailboat': 'Sailboat Emoji',
+           'canoe': 'Canoe Emoji', 'speedboat': 'Speedboat Emoji', 'ferry': 'Ferry Emoji',
+           'helicopter': 'Helicopter Emoji', 'satellite': 'Satellite Emoji', 'rocket': 'Rocket Emoji',
+           'alarm_clock': 'Alarm Clock Emoji', 'stopwatch': 'Stopwatch Emoji', 'crescent_moon': 'Crescent Moon Emoji',
+           'thermometer': 'Thermometer Emoji', 'sun': 'Sun Emoji', 'ringed_planet': 'Ringed Planet Emoji',
+           'star': 'Star Emoji', 'shooting_star': 'Shooting Star Emoji', 'cloud': 'Cloud Emoji',
+           'tornado': 'Tornado Emoji', 'fog': 'Fog Emoji', 'rainbow': 'Rainbow Emoji', 'umbrella': 'Umbrella Emoji',
+           'snowflake': 'Snowflake Emoji', 'snowman': 'Snowman Emoji', 'comet': 'Comet Emoji'}
 
 
 def title(slug):
@@ -3313,7 +4427,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 725 and len(set(ORDER)) == 725
+    assert len(SPEC) == 944 and len(set(ORDER)) == 944
     for slug, draw in SPEC:
         p = Pic()
         draw(p)
