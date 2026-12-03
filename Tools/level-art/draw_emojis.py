@@ -7,12 +7,13 @@ and animals, birds, reptiles, sea creatures, bugs, flowers and plants), all 131 
 vegetables, bread and meals, Asian food, sweets, drinks and the dishes), all 219 of the Travel & Places group (the
 globes and maps, land and buildings, views, trains, cars, boats and aircraft, clocks at every hour and half hour, the
 moon, sun, stars and weather), all 85 of the Activities group (the celebrations, medals, sports, games, cards and the
-arts and crafts) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
+arts and crafts), all 266 of the Objects group (clothing, sound and music, phones and computers, lights, books and
+paper, money, mail, office things, locks, tools, science and medicine, the household and the rest) and all 224 of the Symbols group (signs, arrows, religious and zodiac signs, media
 buttons, keycaps, letter and Japanese buttons, coloured shapes). Our own drawings
 from simple shapes, after what each emoji is (none of any vendor's emoji designs); letters, digits and the symbols
 that are characters come from fonts on the system (DejaVu Sans and Serif, FreeFont, WenQuanYi Zen Hei for the
 Japanese buttons). Where another theme has a level of the same name, the emoji's name says Emoji (Ghost Emoji, Alien
-Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Kite Emoji, Plus Emoji, No Entry Emoji…).
+Emoji, Lion Emoji, Whale Emoji, Pizza Emoji, Rocket Emoji, Kite Emoji, Guitar Emoji, Plus Emoji, No Entry Emoji…).
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
@@ -4321,6 +4322,1160 @@ def a_knot(p):
     p.line([(18, 24), (30, 12)], DORG, 2)
 
 
+# ---- objects ------------------------------------------------------------------------------------------------------
+
+def pie(p, box, a0, a1, c): p.d.pieslice(box, a0, a1, fill=rgb(c))
+
+
+DENIM, KHAKI, LEATHER = '#4a72b0', '#8a9a5b', '#6b3f1f'
+
+
+def shirt(p, c, x0=6, x1=42, y0=4, y1=34, sleeve=8):
+    m = (x0 + x1) // 2
+    p.poly([(x0 + 8, y0), (m - 5, y0), (m, y0 + 4), (m + 5, y0), (x1 - 8, y0), (x1, y0 + sleeve), (x1 - 5, y0 + sleeve + 5),
+            (x1 - 8, y0 + sleeve + 2), (x1 - 8, y1), (x0 + 8, y1), (x0 + 8, y0 + sleeve + 2), (x0 + 5, y0 + sleeve + 5), (x0, y0 + sleeve)], c)
+
+def lens_pair(p, fill, frame=BLACK, y0=12, y1=26, w=2):
+    for (a, b) in ((4, 21), (27, 44)): p.ell((a, y0, b, y1), fill); ring(p, (a, y0, b, y1), frame, w)
+    p.line([(21, y0 + 4), (27, y0 + 4)], frame, 2)
+
+def o_glasses(p):
+    lens_pair(p, ICE); p.line([(4, 16), (1, 10)], BLACK, 2); p.line([(44, 16), (47, 10)], BLACK, 2)
+
+def o_sunglasses(p):
+    p.rect((2, 11, 46, 13), BLACK)
+    for (a, b) in ((4, 22), (26, 44)): p.chord((a, 2, b, 26), 0, 180, BLACK); p.line([(a + 4, 16), (a + 8, 14)], DGREY, 2)
+
+def o_goggles(p):
+    p.rect((0, 16, 48, 21), ORG); p.rrect((5, 10, 22, 27), SEA, 7); p.rrect((26, 10, 43, 27), SEA, 7)
+    p.rrect((8, 13, 19, 24), ICE, 5); p.rrect((29, 13, 40, 24), ICE, 5)
+
+def o_lab_coat(p):
+    shirt(p, WHT, 4, 44, 2, 35, 10); p.poly([(18, 2), (24, 14), (30, 2)], SEA); p.line([(18, 2), (24, 20), (30, 2)], GREY, 2)
+    p.line([(24, 20), (24, 35)], GREY); p.rect((28, 22, 34, 23), GREY); p.line([(30, 18), (30, 23)], BLU, 2)
+    for y in (24, 30): oval(p, 21, y, 1, 1, GREY)
+
+def o_safety_vest(p):
+    p.poly([(10, 2), (18, 2), (18, 14), (24, 22), (30, 14), (30, 2), (38, 2), (42, 12), (42, 35), (6, 35), (6, 12)], ORG)
+    for y in (22, 28): p.rect((6, y, 42, y + 2), YEL)
+    p.rect((12, 2, 15, 35), YEL); p.rect((33, 2, 36, 35), YEL)
+
+def o_necktie(p):
+    p.poly([(18, 0), (30, 0), (27, 6), (21, 6)], BLU); p.poly([(21, 6), (27, 6), (32, 28), (24, 35), (16, 28)], BLU)
+    for y in (10, 16, 22): p.line([(19, y + 4), (30, y - 1)], YEL, 2)
+
+def o_t_shirt(p): shirt(p, TBLUE); p.ell((19, 2, 29, 8), BG); p.arc((18, 0, 30, 9), 0, 180, DBLU, 2)
+
+def o_jeans(p):
+    p.poly([(12, 0), (36, 0), (40, 35), (28, 35), (24, 12), (20, 35), (8, 35)], DENIM); p.rect((12, 0, 36, 4), DBLU)
+    p.line([(24, 4), (24, 12)], DBLU); p.arc((14, 2, 22, 10), 0, 90, SKY, 1); p.arc((26, 2, 34, 10), 90, 180, SKY, 1)
+    oval(p, 24, 2, 1, 1, GOLD)
+
+def o_scarf(p):
+    p.rrect((4, 4, 44, 14), RED, 4); p.rect((26, 12, 36, 32), RED)
+    for y in (18, 24): p.rect((26, y, 36, y + 2), WHT)
+    for x in range(26, 37, 3): p.line([(x, 32), (x, 35)], RED)
+    for x in (12, 20): p.rect((x, 4, x + 2, 14), WHT)
+
+def glove(p, x, c, cuff, left):
+    p.rrect((x, 10, x + 14, 28), c, 4)
+    for k in range(4): p.rrect((x + k * 4, 2 + abs(k - 1.5) * 2, x + k * 4 + 2, 14), c, 1)
+    p.line([(x + 14, 22), (x + 19, 14)] if left else [(x, 22), (x - 5, 14)], c, 4)
+    p.rect((x, 27, x + 14, 34), cuff)
+
+def o_gloves(p): glove(p, 6, GRN, DGRN, True); glove(p, 30, GRN, DGRN, False)
+
+def o_coat(p):
+    shirt(p, BRN, 4, 44, 2, 35, 10); p.poly([(18, 2), (24, 12), (30, 2)], BG); p.poly([(18, 2), (14, 4), (22, 16), (24, 12)], FUR)
+    p.poly([(30, 2), (34, 4), (26, 16), (24, 12)], FUR); p.line([(24, 12), (24, 35)], DBRN)
+    for y in (18, 24, 30): oval(p, 27, y, 1, 1, BLACK)
+
+def sock(p, x, c, top):
+    p.rect((x, 2, x + 9, 24), c); p.ell((x, 18, x + 9, 28), c); p.ell((x - 8, 22, x + 9, 34), c); p.rect((x, 2, x + 9, 6), top)
+
+def o_socks(p): sock(p, 14, RED, WHT); sock(p, 34, RED, WHT); p.rect((14, 10, 23, 12), WHT); p.rect((34, 10, 43, 12), WHT)
+
+def o_dress(p):
+    p.poly([(18, 0), (30, 0), (32, 14), (42, 35), (6, 35), (16, 14)], SEA); p.rect((16, 13, 32, 16), DBLU)
+    p.line([(18, 0), (18, 4)], SEA, 2); p.chord((19, -4, 29, 6), 0, 180, BG)
+
+def o_kimono(p):
+    shirt(p, PINKA, 2, 46, 2, 35, 14); p.poly([(18, 2), (24, 16), (30, 2)], WHT); p.poly([(21, 2), (24, 12), (27, 2)], PINKD)
+    p.rect((10, 18, 38, 24), RED); p.rect((10, 20, 38, 21), GOLD)
+    for (x, y) in ((14, 30), (32, 10), (36, 30)): oval(p, x, y, 2, 2, WHT)
+
+def o_sari(p):
+    p.poly([(16, 4), (32, 4), (36, 35), (12, 35)], ORG); p.poly([(28, 4), (36, 4), (44, 34), (30, 34), (20, 14)], DORG)
+    for y in (30, 33): p.line([(12, y), (36, y)], GOLD)
+    p.line([(28, 4), (40, 34)], GOLD, 2); oval(p, 24, 3, 4, 2, SKIN)
+
+def o_one_piece_swimsuit(p):
+    p.poly([(14, 0), (18, 0), (24, 10), (30, 0), (34, 0), (34, 22), (28, 34), (20, 34), (14, 22)], SEA)
+    for y in (16, 21): p.line([(15, y), (33, y)], DBLU, 2)
+
+def o_briefs(p):
+    p.poly([(4, 8), (44, 8), (42, 18), (28, 30), (20, 30), (6, 18)], BLU); p.rect((4, 8, 44, 12), WHT); p.line([(24, 14), (24, 24)], DBLU)
+
+def o_shorts(p):
+    p.poly([(8, 4), (40, 4), (44, 32), (28, 32), (24, 18), (20, 32), (4, 32)], TBLUE); p.rect((8, 4, 40, 8), DBLU)
+    for x in (14, 20, 28, 34): p.line([(x, 4), (x, 8)], WHT)
+
+def o_bikini(p):
+    p.line([(4, 2), (44, 2)], PINKD); p.ell((8, 4, 22, 16), PINKD); p.ell((26, 4, 40, 16), PINKD); p.line([(8, 10), (2, 12)], PINKD)
+    p.line([(40, 10), (46, 12)], PINKD); p.poly([(10, 22), (38, 22), (28, 34), (20, 34)], PINKD)
+    for (x, y) in ((14, 10), (32, 10), (24, 26)): oval(p, x, y, 1, 1, WHT)
+
+def o_woman_s_clothes(p):
+    shirt(p, PUR, 4, 44, 4, 35, 8); p.ell((18, 0, 30, 10), BG); p.rect((10, 22, 38, 25), PINKA)
+    for (x, y) in ((16, 15), (32, 15), (24, 30)): oval(p, x, y, 2, 2, PINKA)
+
+def o_folding_hand_fan(p):
+    pie(p, (2, 2, 46, 46), 200, 340, RED)
+    for a in range(205, 340, 15):
+        r = math.radians(a); p.line([(24, 24), (24 + 22 * math.cos(r), 24 + 22 * math.sin(r))], DORG)
+    pie(p, (14, 14, 34, 34), 200, 340, BG); p.line([(24, 24), (24, 34)], BRN, 2); oval(p, 24, 24, 2, 2, GOLD)
+
+def o_purse(p):
+    p.arc((16, 2, 32, 18), 180, 360, GOLD, 2); p.chord((6, 4, 42, 40), 180, 360, PINKD); p.rect((6, 22, 42, 34), PINKD)
+    p.rrect((6, 14, 42, 34), PINKD, 6); p.rect((8, 13, 40, 15), GOLD); oval(p, 22, 12, 2, 2, GOLD); oval(p, 26, 12, 2, 2, GOLD)
+
+def o_handbag(p):
+    p.arc((12, 0, 36, 24), 180, 360, BRN, 3); p.poly([(8, 12), (40, 12), (44, 34), (4, 34)], RED); p.rect((8, 12, 40, 16), '#b81c2c')
+    p.rect((21, 15, 27, 19), GOLD)
+
+def o_clutch_bag(p):
+    p.rrect((4, 10, 44, 32), PUR, 3); p.poly([(4, 10), (44, 10), (24, 24)], '#6a3fa8'); p.rect((22, 21, 26, 25), GOLD)
+
+def o_shopping_bags(p):
+    for (x0, x1, c, h) in ((4, 26, ORG, YEL), (20, 44, TEAL, PINKA)):
+        p.arc((x0 + 5, 2, x1 - 5, 18), 180, 360, DGREY, 2); p.rect((x0, 10, x1, 35), c); p.rect((x0 + 4, 18, x1 - 4, 22), h)
+
+def o_backpack(p):
+    p.arc((18, 0, 30, 10), 180, 360, DGREY, 2); p.rrect((10, 4, 38, 35), RED, 8); p.rrect((14, 20, 34, 33), '#b81c2c', 4)
+    p.rect((14, 23, 34, 24), GOLD)
+
+def o_thong_sandal(p):
+    p.ell((8, 2, 40, 34), YEL); p.ell((11, 5, 37, 31), ORG); p.line([(24, 8), (14, 22)], BLU, 3); p.line([(24, 8), (34, 22)], BLU, 3)
+    oval(p, 24, 8, 2, 2, BLU)
+
+def shoe(p, c, sole, heel=False, toe=None):
+    p.poly([(4, 18), (20, 14), (30, 8), (36, 8), (42, 16), (46, 26), (46, 30), (2, 30), (2, 22)], c)
+    p.rect((2, 30, 46, 33), sole)
+    if toe: p.chord((2, 16, 20, 34), 90, 270, toe)
+
+def o_man_s_shoe(p):
+    shoe(p, LEATHER, BLACK); p.line([(26, 12), (32, 18)], TAN); p.line([(24, 14), (30, 20)], TAN); oval(p, 12, 22, 4, 2, BRN)
+
+def o_running_shoe(p):
+    shoe(p, TBLUE, WHT); p.line([(8, 24), (20, 18), (34, 22)], WHT, 2); p.rect((36, 8, 42, 18), TBLUE)
+    for x in (26, 30): p.line([(x, 11), (x + 3, 15)], WHT)
+
+def o_hiking_boot(p):
+    p.poly([(26, 0), (40, 0), (42, 18), (46, 26), (46, 30), (2, 30), (2, 22), (8, 18), (24, 16)], BRN); p.rect((2, 30, 46, 34), BLACK)
+    for y in (4, 8, 12, 16): p.line([(26, y), (34, y + 2)], RED, 2)
+    p.rect((26, 0, 40, 3), DBRN)
+
+def o_flat_shoe(p):
+    p.ell((2, 10, 46, 32), BLU); p.ell((12, 12, 40, 24), BG); p.rect((2, 28, 46, 32), DBLU); oval(p, 10, 16, 3, 2, YEL)
+
+def o_high_heeled_shoe(p):
+    p.poly([(2, 30), (10, 22), (20, 18), (32, 10), (40, 6), (46, 8), (46, 16), (40, 18), (38, 32), (34, 32), (34, 20), (20, 28), (8, 32)], RED)
+    p.poly([(36, 8), (44, 8), (42, 12)], '#b81c2c')
+
+def o_woman_s_sandal(p):
+    p.poly([(2, 30), (32, 30), (36, 24), (46, 22), (46, 28), (40, 30), (40, 34), (36, 34), (36, 32), (2, 34)], TAN)
+    for x in (10, 18): p.arc((x - 6, 18, x + 6, 34), 180, 360, PINKD, 3)
+    p.arc((32, 14, 46, 30), 180, 360, PINKD, 3); oval(p, 14, 24, 2, 2, YEL)
+
+def o_ballet_shoes(p):
+    for x in (6, 26):
+        p.ell((x, 6, x + 16, 34), PINKA); p.ell((x + 3, 12, x + 13, 26), PINKD)
+    p.line([(14, 12), (8, 0)], PINKD, 2); p.line([(14, 12), (22, 2)], PINKD, 2); p.line([(34, 12), (30, 2)], PINKD, 2); p.line([(34, 12), (42, 0)], PINKD, 2)
+
+def o_woman_s_boot(p):
+    p.poly([(18, 0), (32, 0), (32, 22), (42, 26), (44, 32), (14, 32), (16, 24)], PUR); p.rect((14, 32, 44, 35), BLACK)
+    p.rect((16, 24, 20, 35), BLACK); p.rect((18, 0, 32, 4), PINKA)
+
+def o_hair_pick(p):
+    p.rect((10, 2, 38, 12), BLACK)
+    for x in range(12, 38, 4): p.rect((x, 12, x + 1, 35), BLACK)
+    oval(p, 24, 7, 3, 3, RED)
+
+def o_crown(p):
+    p.poly([(4, 30), (4, 8), (14, 18), (24, 4), (34, 18), (44, 8), (44, 30)], GOLD); p.rect((4, 26, 44, 33), GOLD)
+    p.rect((4, 25, 44, 26), ORG)
+    for (x, c) in ((12, RED), (24, BLU), (36, GRN)): oval(p, x, 29, 2, 2, c)
+    for (x, y) in ((4, 8), (24, 4), (44, 8)): oval(p, x, y, 2, 2, RED)
+
+def o_woman_s_hat(p):
+    p.ell((0, 20, 48, 34), PINKA); p.chord((12, 4, 36, 40), 180, 360, PINKA); p.rect((12, 17, 36, 21), PUR)
+    oval(p, 33, 18, 4, 4, WHT); oval(p, 33, 18, 1, 1, YEL)
+
+def o_top_hat(p): p.rect((12, 2, 36, 28), BLACK); p.rrect((2, 26, 46, 33), BLACK, 3); p.rect((12, 20, 36, 25), RED)
+
+def o_graduation_cap(p):
+    p.chord((10, 6, 38, 34), 0, 180, BLACK); p.poly([(24, 4), (46, 12), (24, 20), (2, 12)], BLACK); p.poly([(24, 6), (40, 12), (24, 18), (8, 12)], DGREY)
+    p.line([(24, 12), (40, 18), (40, 28)], YEL, 1); p.rect((38, 28, 42, 34), YEL)
+
+def o_billed_cap(p):
+    p.chord((6, 4, 38, 36), 180, 360, TBLUE); p.rect((6, 19, 38, 21), TBLUE); p.ell((24, 16, 47, 26), DBLU); oval(p, 22, 5, 2, 2, DBLU)
+    p.line([(22, 6), (22, 20)], DBLU)
+
+def o_military_helmet(p):
+    p.chord((4, 4, 44, 44), 180, 360, OLIVE); p.rrect((0, 22, 48, 28), OLIVE, 3); p.line([(8, 16), (40, 16)], KHAKI, 2)
+    for x in (14, 24, 34): oval(p, x, 10, 1, 1, KHAKI)
+
+def o_rescue_worker_s_helmet(p):
+    p.chord((6, 4, 42, 44), 180, 360, WHT); p.rrect((2, 22, 46, 28), WHT, 3); p.rect((21, 8, 27, 20), RED); p.rect((18, 11, 30, 17), RED)
+    p.line([(2, 25), (46, 25)], GREY)
+
+def o_prayer_beads(p):
+    for k in range(18):
+        a = math.radians(k * 20 - 90); oval(p, 24 + 12 * math.cos(a), 14 + 11 * math.sin(a), 2, 2, BRN)
+    p.line([(24, 25), (24, 29)], RED, 2); p.poly([(21, 29), (27, 29), (29, 35), (19, 35)], RED)
+
+def o_lipstick(p):
+    p.poly([(18, 2), (30, 8), (30, 16), (18, 16)], RED); p.rect((16, 16, 32, 20), GOLD); p.rect((14, 20, 34, 35), BLACK)
+    p.rect((14, 20, 34, 22), GOLD)
+
+def o_ring(p):
+    ring(p, (10, 12, 38, 35), GOLD, 4); p.poly([(18, 6), (30, 6), (33, 10), (24, 18), (15, 10)], ICE); p.poly([(18, 6), (24, 6), (21, 10), (15, 10)], WHT)
+    p.rect((20, 14, 28, 16), GOLD)
+
+def o_gem_stone(p):
+    p.poly([(12, 4), (36, 4), (46, 14), (24, 34), (2, 14)], TBLUE); p.poly([(12, 4), (36, 4), (32, 14), (16, 14)], SEA)
+    p.poly([(2, 14), (16, 14), (24, 34)], DBLU); p.poly([(32, 14), (46, 14), (24, 34)], DBLU)
+
+
+# sound
+
+def speaker(p, c=GREY):
+    p.rect((4, 12, 14, 24), c); p.poly([(14, 12), (24, 3), (24, 33), (14, 24)], c)
+
+def waves(p, n, c=BLACK):
+    for k in range(n): p.arc((16 - k * 5, 8 - k * 5, 32 + k * 5, 28 + k * 5), -45, 45, c, 2)
+
+def o_muted_speaker(p): speaker(p); p.line([(30, 10), (44, 26)], RED, 3); p.line([(44, 10), (30, 26)], RED, 3)
+def o_speaker_low_volume(p): speaker(p); oval(p, 31, 18, 2, 2, BLACK)
+def o_speaker_medium_volume(p): speaker(p); waves(p, 1, BLACK)
+def o_speaker_high_volume(p): speaker(p); waves(p, 3, BLACK)
+
+def o_loudspeaker(p):
+    p.poly([(4, 14), (14, 14), (40, 2), (40, 34), (14, 22), (4, 22)], GREY); p.ell((36, 2, 44, 34), DGREY)
+    p.rect((10, 22, 16, 32), DGREY)
+
+def o_megaphone(p):
+    p.poly([(6, 14), (36, 2), (36, 34), (6, 22)], RED); p.ell((32, 2, 40, 34), '#b81c2c'); p.rect((2, 13, 8, 23), WHT)
+    p.rect((14, 22, 18, 32), DGREY)
+
+def o_postal_horn(p):
+    ring(p, (6, 6, 30, 30), GOLD, 3); p.line([(18, 6), (40, 10)], GOLD, 3); p.poly([(38, 4), (46, 0), (46, 22), (38, 16)], GOLD)
+    p.line([(2, 18), (8, 18)], GOLD, 2)
+
+def bell_shape(p, c=GOLD):
+    oval(p, 24, 3, 2, 2, c); p.chord((10, 4, 38, 40), 180, 360, c); p.poly([(10, 22), (38, 22), (44, 30), (4, 30)], c)
+    oval(p, 24, 32, 3, 3, ORG); oval(p, 17, 12, 2, 4, YEL)
+
+def o_bell(p): bell_shape(p)
+def o_bell_with_slash(p): bell_shape(p); p.line([(6, 2), (42, 34)], RED, 3)
+
+
+# music
+
+def note(p, x, y, c=BLACK, flag=True):
+    p.ell((x - 4, y - 3, x + 2, y + 2), c); p.line([(x + 1, y), (x + 1, y - 14)], c, 2)
+    if flag: p.line([(x + 1, y - 14), (x + 6, y - 9), (x + 5, y - 5)], c, 2)
+
+def o_musical_score(p):
+    p.rect((2, 2, 46, 34), WHT)
+    for y in range(8, 30, 5): p.line([(4, y), (44, y)], GREY)
+    p.line([(10, 4), (10, 30)], BLACK, 2)
+    note(p, 22, 23, BLACK); note(p, 34, 18, BLACK)
+
+o_musical_note = bare('♪', BLACK, 'sans', (12, 2, 36, 34))
+o_musical_notes = bare('♫', BLACK, 'sans', (8, 2, 40, 34))
+
+def o_studio_microphone(p):
+    p.rrect((16, 0, 32, 20), GREY, 8)
+    for y in (5, 9, 13): p.line([(18, y), (30, y)], DGREY)
+    p.arc((10, 4, 38, 26), 0, 180, DGREY, 2); p.line([(24, 26), (24, 32)], DGREY, 2); p.rect((14, 32, 34, 35), DGREY)
+
+def o_level_slider(p):
+    p.rrect((4, 2, 44, 34), DGREY, 3)
+    for (x, y) in ((14, 22), (24, 12), (34, 18)): p.line([(x, 6), (x, 30)], BLACK, 2); p.rect((x - 4, y - 2, x + 4, y + 2), ORG)
+
+def o_control_knobs(p):
+    p.rrect((2, 8, 46, 30), DGREY, 3)
+    for (x, a) in ((10, 30), (24, 150), (38, 270)):
+        oval(p, x, 19, 6, 6, GREY); r = math.radians(a); p.line([(x, 19), (x + 5 * math.cos(r), 19 - 5 * math.sin(r))], ORG, 2)
+
+def o_microphone(p):
+    p.line([(30, 14), (12, 34)], BLACK, 5); oval(p, 33, 10, 9, 9, GREY)
+    p.line([(26, 4), (40, 16)], DGREY)
+
+def o_headphone(p):
+    p.arc((6, 2, 42, 38), 180, 360, BLACK, 4); p.rrect((2, 18, 12, 33), RED, 3); p.rrect((36, 18, 46, 33), RED, 3)
+    p.rect((6, 18, 8, 33), BLACK); p.rect((40, 18, 42, 33), BLACK)
+
+def o_radio(p):
+    p.line([(10, 10), (34, 0)], GREY, 2); p.rrect((2, 10, 46, 34), ORG, 4); oval(p, 15, 22, 8, 8, DGREY)
+    for y in (17, 21, 25): p.line([(9, y), (21, y)], GREY)
+    p.rect((28, 15, 42, 21), CREAM); p.line([(34, 15), (34, 21)], RED); oval(p, 31, 28, 2, 2, BLACK); oval(p, 39, 28, 2, 2, BLACK)
+
+def o_saxophone(p):
+    p.line([(24, 2), (16, 6)], DGREY, 2); p.line([(26, 4), (28, 26)], GOLD, 5); p.arc((16, 18, 34, 34), 0, 180, GOLD, 5)
+    p.poly([(16, 26), (10, 12), (20, 12), (20, 26)], GOLD); p.ell((9, 9, 21, 14), ORG)
+    for y in (10, 16, 22): oval(p, 28, y, 1, 1, ORG)
+
+def o_trumpet(p):
+    p.rect((4, 16, 34, 19), GOLD); p.poly([(32, 17), (46, 6), (46, 30)], GOLD); p.ell((42, 6, 47, 30), ORG)
+    p.arc((10, 14, 30, 26), 0, 180, GOLD, 3)
+    for x in (16, 20, 24): p.rect((x, 10, x + 2, 16), GOLD)
+    p.rect((2, 15, 5, 20), DGREY)
+
+def o_trombone(p):
+    p.rect((2, 12, 34, 14), GOLD); p.rect((2, 22, 34, 24), GOLD); p.arc((-2, 12, 8, 24), 90, 270, GOLD, 2)
+    p.arc((28, 12, 38, 24), 270, 90, GOLD, 2); p.poly([(34, 22), (46, 14), (46, 34)], GOLD); p.ell((43, 14, 47, 34), ORG)
+    p.rect((14, 10, 16, 26), DGREY)
+
+def o_accordion(p):
+    p.rect((2, 6, 12, 32), RED); p.rect((36, 6, 46, 32), RED)
+    for k in range(6): p.poly([(12 + k * 4, 8), (14 + k * 4, 4), (16 + k * 4, 8), (16 + k * 4, 30), (14 + k * 4, 34), (12 + k * 4, 30)], (DGREY, GREY)[k % 2])
+    for y in range(9, 30, 4): p.rect((4, y, 10, y + 1), WHT)
+    for y in range(10, 30, 5): oval(p, 41, y, 1, 1, WHT)
+
+def o_guitar(p):
+    p.line([(26, 18), (44, 0)], BRN, 3); p.rect((42, 0, 47, 4), DBRN); oval(p, 14, 26, 10, 9, ORG); oval(p, 24, 18, 8, 7, ORG)
+    oval(p, 18, 22, 3, 3, DBRN); p.line([(10, 30), (16, 24)], DBRN, 2)
+
+def o_musical_keyboard(p):
+    p.rect((2, 8, 46, 32), WHT); p.rect((2, 6, 46, 10), BLACK)
+    for x in range(8, 46, 6): p.line([(x, 10), (x, 32)], GREY)
+    for x in (6, 12, 24, 30, 36): p.rect((x, 10, x + 3, 22), BLACK)
+
+def o_violin(p):
+    p.line([(28, 14), (42, 0)], DBRN, 3); oval(p, 14, 26, 9, 8, BRN); oval(p, 24, 16, 8, 7, BRN); p.ell((16, 20, 20, 24), DBRN)
+    p.line([(12, 28), (32, 8)], BLACK); p.line([(2, 10), (40, 34)], TAN, 1); p.rect((44, 0, 47, 3), DBRN)
+
+def o_banjo(p):
+    p.line([(24, 20), (44, 0)], BRN, 3); oval(p, 16, 24, 11, 11, GREY); oval(p, 16, 24, 9, 9, CREAM); p.line([(10, 30), (26, 14)], DGREY)
+
+def drum_body(p, c, x0=6, x1=42, y0=10, y1=32):
+    p.rect((x0, y0 + 4, x1, y1), c); p.ell((x0, y1 - 4, x1, y1 + 4), c); p.ell((x0, y0, x1, y0 + 8), CREAM)
+    for k in range(5): x = x0 + 4 + k * (x1 - x0 - 8) // 4; p.line([(x, y0 + 6), (x + 3, y1 + 2)], WHT)
+
+def o_drum(p):
+    drum_body(p, RED); p.line([(26, 12), (40, 0)], BRN, 2); p.line([(22, 12), (8, 0)], BRN, 2); oval(p, 40, 0, 1, 1, TAN); oval(p, 8, 0, 1, 1, TAN)
+
+def o_long_drum(p):
+    p.rect((14, 2, 34, 34), BRN); p.ell((10, 0, 38, 6), CREAM); p.ell((10, 30, 38, 36), CREAM)
+    for y in (4, 31): p.line([(10, y), (38, y)], BLACK)
+    for x in (18, 24, 30): p.line([(x, 4), (x - 2, 31)], TAN)
+
+def o_maracas(p):
+    for (x, a, c) in ((16, 1, RED), (32, -1, YEL)):
+        p.line([(x, 22), (x - a * 6, 35)], BRN, 3); oval(p, x, 12, 8, 11, c)
+        for (dx, dy) in ((-3, 8), (2, 14), (3, 6)): oval(p, x + dx, dy, 1, 1, GRN)
+
+def o_flute(p):
+    p.line([(2, 32), (46, 4)], SILVER, 4)
+    for k in range(5): x = 14 + k * 6; oval(p, x, 32 - (x - 2) * 28 // 44, 1, 1, BLACK)
+
+def o_harp(p):
+    p.line([(10, 34), (10, 4)], BRN, 3); p.line([(10, 4), (24, 2), (40, 10), (40, 34)], GOLD, 3); p.line([(10, 34), (40, 34)], BRN, 3)
+    for x in range(14, 40, 4): p.line([(x, 4 + (x - 10) // 3), (x, 33)], CREAM)
+# phone and computer
+
+SCREEN, PAPER, MONEY = '#2a3a5a', '#f4f0e4', '#8fcf8a'
+
+
+def arrow_to(p, x0, y0, x1, y1, c, w=3, head=5):
+    a = math.atan2(y1 - y0, x1 - x0); p.line([(x0, y0), (x1 - head * math.cos(a), y1 - head * math.sin(a))], c, w)
+    p.poly([(x1, y1), (x1 - head * 2 * math.cos(a) + head * math.sin(a), y1 - head * 2 * math.sin(a) - head * math.cos(a)),
+            (x1 - head * 2 * math.cos(a) - head * math.sin(a), y1 - head * 2 * math.sin(a) + head * math.cos(a))], c)
+
+def phone(p, x0=14, x1=34):
+    p.rrect((x0, 0, x1, 35), BLACK, 4); p.rect((x0 + 2, 4, x1 - 2, 29), SKY); oval(p, (x0 + x1) // 2, 32, 1, 1, DGREY)
+    for k in range(3): p.rect((x0 + 4 + k * 5, 8, x0 + 7 + k * 5, 11), (RED, YEL, GRN)[k])
+
+def o_mobile_phone(p): phone(p)
+def o_mobile_phone_with_arrow(p): phone(p, 22, 42); arrow_to(p, 2, 18, 20, 18, BLU)
+
+def receiver(p, c, x0=6, x1=42, y=4):
+    p.rrect((x0, y, x1, y + 6), c, 3); p.rrect((x0, y, x0 + 8, y + 12), c, 3); p.rrect((x1 - 8, y, x1, y + 12), c, 3)
+
+def o_telephone(p):
+    receiver(p, RED, 4, 44, 2); p.poly([(12, 16), (36, 16), (44, 34), (4, 34)], RED); p.rect((16, 10, 32, 16), RED)
+    oval(p, 24, 25, 6, 6, CREAM); oval(p, 24, 25, 2, 2, RED)
+
+def o_telephone_receiver(p):
+    p.line([(10, 8), (14, 22), (26, 30), (38, 32)], BLACK, 6); p.rrect((4, 2, 14, 12), BLACK, 3); p.rrect((34, 26, 46, 35), BLACK, 3)
+
+def o_pager(p):
+    p.rrect((4, 6, 44, 30), DGREY, 4); p.rect((8, 10, 32, 20), LGRN); p.line([(10, 14), (28, 14)], DGRN); p.line([(10, 17), (22, 17)], DGRN)
+    for x in (12, 20, 28): p.rect((x - 2, 23, x + 2, 26), GREY)
+    p.rect((36, 10, 40, 26), GREY)
+
+def o_fax_machine(p):
+    p.rect((10, 0, 34, 10), WHT); p.line([(14, 4), (30, 4)], GREY); p.line([(14, 7), (26, 7)], GREY)
+    p.rrect((2, 10, 46, 34), GREY, 3); p.rect((6, 14, 22, 24), DGREY); p.rect((6, 15, 22, 18), LGRN)
+    receiver(p, DGREY, 26, 44, 13)
+    for x in (28, 34, 40): p.rect((x, 26, x + 3, 29), WHT)
+
+def battery(p, fill, n):
+    p.rect((44, 12, 47, 24), DGREY); p.rrect((2, 6, 44, 30), DGREY, 3); p.rect((5, 9, 41, 27), WHT)
+    for k in range(n): p.rect((7 + k * 9, 11, 13 + k * 9, 25), fill)
+
+def o_battery(p): battery(p, GRN, 4)
+def o_low_battery(p): battery(p, RED, 1)
+
+def o_electric_plug(p):
+    p.line([(2, 34), (10, 24), (16, 26)], BLACK, 3); p.rrect((14, 12, 32, 34), DGREY, 4); p.rect((18, 6, 30, 14), DGREY)
+    p.rect((20, 0, 22, 6), SILVER); p.rect((26, 0, 28, 6), SILVER)
+
+def o_laptop(p):
+    p.rrect((8, 2, 40, 24), DGREY, 2); p.rect((11, 5, 37, 21), SKY); p.poly([(8, 24), (40, 24), (46, 32), (2, 32)], GREY)
+    p.rect((18, 28, 30, 30), DGREY)
+
+def o_desktop_computer(p):
+    p.rrect((4, 0, 44, 26), DGREY, 2); p.rect((7, 3, 41, 23), SKY); p.rect((20, 26, 28, 31), GREY); p.rect((12, 31, 36, 34), GREY)
+
+def o_printer(p):
+    p.rect((12, 0, 36, 10), WHT); p.rrect((2, 8, 46, 28), GREY, 3); p.rect((10, 22, 38, 35), WHT)
+    for y in (26, 30): p.line([(14, y), (34, y)], GREY)
+    oval(p, 40, 13, 1, 1, GRN)
+
+def o_keyboard(p):
+    p.rrect((0, 8, 47, 30), GREY, 3)
+    for y in (11, 16, 21):
+        for x in range(3, 44, 5): p.rect((x, y, x + 3, y + 3), WHT)
+    p.rect((12, 26, 36, 28), WHT)
+
+def o_computer_mouse(p):
+    p.line([(24, 8), (24, 2), (40, 2)], DGREY, 2); p.rrect((12, 8, 36, 35), WHT, 11); p.line([(24, 8), (24, 20)], GREY)
+    p.line([(12, 20), (36, 20)], GREY); p.rect((23, 12, 25, 16), DGREY)
+
+def o_trackball(p):
+    p.rrect((2, 14, 46, 34), DGREY, 6); oval(p, 24, 16, 13, 13, RED); oval(p, 19, 11, 3, 3, PINKA)
+
+def disk(p, c, label):
+    p.rect((4, 2, 44, 34), c); p.rect((14, 2, 34, 12), SILVER); p.rect((28, 4, 31, 10), c); p.rect((10, 18, 38, 34), label)
+
+def o_computer_disk(p):
+    p.rrect((6, 2, 42, 34), BLACK, 3); oval(p, 24, 18, 6, 6, DGREY); p.rect((22, 26, 26, 34), SILVER); oval(p, 24, 18, 2, 2, SILVER)
+
+def o_floppy_disk(p): disk(p, TBLUE, WHT); p.line([(14, 23), (34, 23)], GREY); p.line([(14, 28), (30, 28)], GREY)
+
+def cd(p, shine):
+    oval(p, 24, 18, 17, 17, SILVER); pie(p, (7, 1, 41, 35), 200, 250, shine); pie(p, (7, 1, 41, 35), 20, 70, shine)
+    oval(p, 24, 18, 5, 5, WHT); oval(p, 24, 18, 2, 2, BG)
+
+def o_optical_disk(p): cd(p, SKY)
+def o_dvd(p): cd(p, GOLD)
+
+def o_abacus(p):
+    p.rect((4, 2, 44, 34), BRN); p.rect((8, 6, 40, 30), BG)
+    for (k, y) in enumerate(range(9, 30, 5)):
+        p.line([(8, y), (40, y)], DBRN)
+        for j in range(4): oval(p, 11 + j * 4 + (k % 3) * 6, y, 2, 2, (RED, YEL, BLU, GRN, PUR)[k])
+
+def o_movie_camera(p):
+    oval(p, 14, 7, 7, 7, DGREY); oval(p, 30, 7, 7, 7, DGREY); oval(p, 14, 7, 2, 2, GREY); oval(p, 30, 7, 2, 2, GREY)
+    p.rrect((6, 14, 34, 32), BLACK, 3); p.poly([(34, 20), (46, 14), (46, 32), (34, 26)], DGREY)
+
+def o_film_frames(p):
+    p.rect((0, 6, 47, 30), BLACK)
+    for x in range(2, 47, 5): p.rect((x, 8, x + 2, 10), WHT); p.rect((x, 26, x + 2, 28), WHT)
+    for x in (3, 19, 35): p.rect((x, 12, x + 11, 24), SKY)
+    peak(p, 3, 14, 9, 15, GRN, base=24); oval(p, 25, 17, 3, 3, YEL); p.rect((19, 21, 30, 24), SEA); cloud_at(p, 40, 16, 0.4)
+
+def o_film_projector(p):
+    oval(p, 14, 8, 7, 7, DGREY); oval(p, 30, 8, 7, 7, DGREY); p.rrect((6, 14, 38, 30), GREY, 3); p.rect((38, 18, 46, 26), DGREY)
+    p.rect((10, 30, 14, 35), DGREY); p.rect((30, 30, 34, 35), DGREY); oval(p, 14, 8, 2, 2, GREY); oval(p, 30, 8, 2, 2, GREY)
+
+def o_clapper_board(p):
+    p.rect((4, 14, 44, 34), BLACK); p.poly([(4, 12), (40, 2), (42, 8), (6, 18)], BLACK)
+    for k in range(4): x = 8 + k * 9; p.poly([(x, 10 - k * 2), (x + 4, 9 - k * 2), (x + 6, 14 - k * 2), (x + 2, 15 - k * 2)], WHT)
+    for y in (20, 26): p.line([(8, y), (40, y)], WHT)
+
+def o_television(p):
+    p.line([(18, 0), (24, 6), (32, 0)], DGREY, 2); p.rrect((2, 6, 46, 32), BRN, 3); p.rect((6, 10, 34, 28), SKY)
+    oval(p, 40, 14, 2, 2, DGREY); oval(p, 40, 21, 2, 2, DGREY); p.rect((8, 32, 12, 35), BRN); p.rect((36, 32, 40, 35), BRN)
+
+def camera_body(p, c=DGREY):
+    p.rect((12, 4, 22, 9), c); p.rrect((2, 8, 46, 32), c, 4); oval(p, 24, 20, 10, 10, BLACK); oval(p, 24, 20, 6, 6, SEA)
+    oval(p, 22, 18, 2, 2, WHT); p.rect((36, 11, 42, 14), GREY)
+
+def o_camera(p): camera_body(p)
+def o_camera_with_flash(p): camera_body(p); burst(p, 9, 3, 8, YEL, 8, 2, 2)
+
+def o_video_camera(p):
+    p.rrect((2, 10, 32, 30), DGREY, 4); p.poly([(32, 16), (46, 10), (46, 30), (32, 24)], DGREY); p.rect((8, 4, 20, 10), DGREY)
+    oval(p, 10, 20, 4, 4, RED)
+
+def o_videocassette(p):
+    p.rect((2, 6, 46, 32), BLACK); p.rect((10, 10, 38, 22), WHT); oval(p, 17, 16, 4, 4, DGREY); oval(p, 31, 16, 4, 4, DGREY)
+    p.rect((14, 26, 34, 32), DGREY)
+
+def magnifier(p, left):
+    x, hx = (18, 40) if left else (30, 8)
+    p.line([(x, 14), (hx, 32)], BLACK, 5); oval(p, x, 14, 12, 12, DGREY); oval(p, x, 14, 9, 9, ICE); oval(p, x - 3, 10, 3, 3, WHT)
+
+def o_magnifying_glass_tilted_left(p): magnifier(p, True)
+def o_magnifying_glass_tilted_right(p): magnifier(p, False)
+
+
+# light and video
+
+def flame(p, x, y, s=1.0):
+    p.ell((x - 4 * s, y - 2 * s, x + 4 * s, y + 6 * s), ORG); p.poly([(x - 4 * s, y + 2 * s), (x, y - 10 * s), (x + 4 * s, y + 2 * s)], ORG)
+    p.ell((x - 2 * s, y + 1 * s, x + 2 * s, y + 5 * s), YEL)
+
+def o_candle(p):
+    flame(p, 24, 8); p.line([(24, 13), (24, 16)], BLACK); p.rect((16, 16, 32, 35), CREAM); p.ell((16, 14, 32, 19), WHT)
+    p.rect((26, 18, 28, 26), WHT)
+
+def o_light_bulb(p):
+    oval(p, 24, 13, 13, 13, YEL); p.rect((18, 22, 30, 28), YEL); p.rect((18, 26, 30, 34), GREY)
+    for y in (28, 31): p.line([(18, y), (30, y)], DGREY)
+    p.line([(20, 20), (22, 12), (26, 12), (28, 20)], ORG); oval(p, 18, 8, 3, 3, WHT)
+
+def o_flashlight(p):
+    p.poly([(26, 14), (46, 2), (46, 34), (26, 22)], '#fff2a8'); p.rect((4, 13, 20, 23), DGREY); p.poly([(20, 10), (28, 10), (28, 26), (20, 26)], GREY)
+    p.rect((10, 15, 14, 17), RED)
+
+def o_red_paper_lantern(p):
+    p.rect((20, 0, 28, 4), BLACK); oval(p, 24, 17, 16, 13, RED); p.rect((20, 29, 28, 33), BLACK); p.line([(24, 33), (24, 35)], GOLD)
+    for x in (16, 24, 32): p.arc((x - 9 + (x - 24) // 2, 4, x + 9 + (x - 24) // 2, 30), 90 if x > 24 else 270, 270 if x > 24 else 90, '#b81c2c', 1) if x != 24 else p.line([(24, 4), (24, 30)], '#b81c2c')
+    glyph(p, '祭', GOLD, (17, 10, 31, 25), 'cjk')
+
+def o_diya_lamp(p):
+    flame(p, 34, 10, 1.2); p.chord((4, 4, 44, 36), 0, 180, ORG); p.poly([(36, 20), (46, 18), (40, 24)], ORG)
+    for x in (12, 20, 28): oval(p, x, 26, 2, 2, YEL)
+    p.line([(4, 20), (44, 20)], DORG, 2)
+
+
+# books and paper
+
+def book(p, cover, pages=PAPER, x0=8, x1=40, y0=2, y1=34):
+    p.rect((x0 + 3, y0 + 2, x1, y1), pages); p.rect((x0, y0, x1 - 3, y1 - 2), cover); p.rect((x0, y0, x0 + 3, y1 - 2), BLACK)
+
+def o_notebook_with_decorative_cover(p):
+    book(p, GOLD); p.rect((14, 6, 34, 28), CREAM); petals(p, 24, 17, 6, 5, 3, PINKD); oval(p, 24, 17, 2, 2, YEL)
+
+def o_closed_book(p): book(p, RED); p.rect((16, 8, 32, 12), GOLD)
+def o_green_book(p): book(p, GRN); p.rect((16, 8, 32, 12), GOLD)
+def o_blue_book(p): book(p, TBLUE); p.rect((16, 8, 32, 12), GOLD)
+def o_orange_book(p): book(p, ORG); p.rect((16, 8, 32, 12), DBRN)
+
+def o_open_book(p):
+    p.poly([(2, 6), (24, 10), (46, 6), (46, 32), (24, 34), (2, 32)], TBLUE); p.poly([(4, 4), (23, 8), (23, 30), (4, 28)], WHT)
+    p.poly([(25, 8), (44, 4), (44, 28), (25, 30)], WHT)
+    for y in (12, 16, 20, 24): p.line([(7, y - 3), (20, y)], GREY); p.line([(28, y), (41, y - 3)], GREY)
+
+def o_books(p):
+    for (y, c, x0) in ((26, RED, 4), (18, GRN, 8), (10, TBLUE, 2), (2, ORG, 6)):
+        p.rect((x0, y, x0 + 38, y + 7), c); p.rect((x0 + 34, y + 1, x0 + 38, y + 6), PAPER)
+
+def o_notebook(p):
+    p.rect((8, 2, 40, 34), YEL)
+    p.rect((12, 2, 40, 34), CREAM)
+    for y in range(8, 32, 5): p.line([(14, y), (38, y)], SKY)
+    for y in range(5, 34, 5): p.rect((6, y, 10, y + 1), DGREY)
+
+def o_ledger(p):
+    p.rect((4, 4, 44, 32), YEL); p.rect((6, 6, 42, 30), WHT)
+    for y in range(10, 30, 5): p.line([(6, y), (42, y)], SKY)
+    p.line([(24, 6), (24, 30)], GREY); p.line([(12, 6), (12, 30)], RED)
+
+def page(p, c=WHT, x0=10, x1=38, curl=True):
+    p.rect((x0, 2, x1, 34), c)
+    if curl: p.poly([(x1 - 8, 34), (x1, 26), (x1, 34)], BG); p.poly([(x1 - 8, 34), (x1, 26), (x1 - 8, 26)], GREY)
+    for y in range(8, 28, 4): p.line([(x0 + 4, y), (x1 - 4, y)], GREY)
+
+def o_page_with_curl(p): page(p)
+def o_page_facing_up(p): page(p, WHT, 10, 38, False); p.poly([(30, 2), (38, 2), (38, 10)], BG); p.poly([(30, 2), (30, 10), (38, 10)], GREY)
+
+def o_scroll(p):
+    p.rect((10, 6, 36, 30), CREAM); p.ell((4, 2, 16, 10), TAN); p.ell((30, 26, 42, 34), TAN); p.rect((10, 2, 38, 6), CREAM)
+    for y in range(11, 26, 4): p.line([(14, y), (32, y)], BRN)
+
+def o_newspaper(p):
+    p.rect((4, 2, 44, 34), WHT); p.rect((8, 5, 40, 9), BLACK); p.rect((8, 12, 22, 24), GREY)
+    for y in range(13, 32, 3): p.line([(26, y), (40, y)], DGREY)
+    for y in (27, 30): p.line([(8, y), (22, y)], DGREY)
+
+def o_rolled_up_newspaper(p):
+    p.poly([(4, 20), (36, 4), (44, 14), (12, 30)], WHT); p.ell((34, 2, 46, 16), GREY); p.ell((37, 5, 43, 13), WHT)
+    for k in range(3): p.line([(8 + k * 8, 22 - k * 4), (14 + k * 8, 26 - k * 4)], DGREY)
+    p.line([(18, 12), (24, 22)], RED, 3)
+
+def o_bookmark_tabs(p):
+    for (x, c) in ((10, RED), (18, YEL), (26, GRN), (34, BLU)): p.rect((x, 2, x + 5, 12), c)
+    p.rect((6, 8, 42, 34), WHT)
+    for y in range(14, 32, 4): p.line([(10, y), (38, y)], GREY)
+
+def o_bookmark(p): p.poly([(16, 0), (32, 0), (32, 34), (24, 26), (16, 34)], RED); oval(p, 24, 8, 3, 3, GOLD)
+
+def o_label(p):
+    p.poly([(2, 18), (14, 6), (44, 6), (44, 30), (14, 30)], GOLD); oval(p, 12, 18, 2, 2, BG); p.line([(0, 6), (12, 18)], BRN)
+
+
+# money
+
+def o_coin(p):
+    oval(p, 24, 18, 16, 16, GOLD); oval(p, 24, 18, 12, 12, YEL); star(p, 24, 18, 7, GOLD)
+
+def o_money_bag(p):
+    p.poly([(16, 2), (32, 2), (28, 8), (20, 8)], TAN); p.rect((18, 8, 30, 11), BRN); p.ell((6, 8, 42, 35), TAN)
+    glyph(p, '$', DGRN, (16, 14, 32, 32))
+
+def o_treasure_chest(p):
+    p.chord((4, 2, 44, 26), 180, 360, BRN); p.rect((4, 14, 44, 34), BRN); p.rect((4, 13, 44, 16), GOLD)
+    for x in (10, 36): p.rect((x, 2, x + 3, 34), GOLD)
+    p.rect((21, 16, 27, 22), GOLD); oval(p, 24, 19, 1, 1, BLACK); p.rect((4, 10, 44, 13), YEL)
+
+def banknote(p, c, sym, ink=DGRN):
+    p.rect((2, 6, 46, 30), c); ring(p, (16, 9, 32, 27), ink, 1)
+    p.rect((2, 6, 46, 7), ink); p.rect((2, 29, 46, 30), ink); glyph(p, sym, ink, (19, 11, 29, 25))
+    for x in (6, 40): oval(p, x + 1, 18, 2, 2, ink)
+
+def o_yen_banknote(p): banknote(p, '#d8c8a0', '¥', BRN)
+def o_dollar_banknote(p): banknote(p, MONEY, '$', DGRN)
+def o_euro_banknote(p): banknote(p, ICE, '€', DBLU)
+def o_pound_banknote(p): banknote(p, PINKA, '£', PUR)
+
+def o_money_with_wings(p):
+    p.rect((14, 12, 34, 26), MONEY); ring(p, (20, 13, 28, 25), DGRN, 1); glyph(p, '$', DGRN, (21, 14, 27, 24))
+    for (x, d) in ((14, -1), (34, 1)):
+        p.poly([(x, 14), (x + d * 12, 4), (x + d * 14, 10), (x + d * 10, 14), (x + d * 13, 18), (x, 20)], WHT)
+
+def o_credit_card(p):
+    p.rrect((2, 6, 46, 32), TBLUE, 3); p.rect((2, 11, 46, 15), BLACK); p.rect((6, 19, 13, 24), GOLD)
+    for x in (6, 16, 26): p.rect((x, 27, x + 7, 28), WHT)
+
+def o_receipt(p):
+    p.poly([(10, 0), (38, 0), (38, 32), (35, 35), (31, 32), (27, 35), (24, 32), (21, 35), (17, 32), (13, 35), (10, 32)], WHT)
+    for y in range(5, 26, 4): p.line([(14, y), (30, y)], GREY); p.line([(32, y), (34, y)], DGREY)
+
+def chart(p, pts, c, bg=WHT):
+    p.rect((4, 2, 44, 34), bg)
+    for x in range(8, 44, 6): p.line([(x, 2), (x, 34)], ICE)
+    for y in range(6, 34, 6): p.line([(4, y), (44, y)], ICE)
+    p.line(pts, c, 3)
+
+def o_chart_increasing_with_yen(p):
+    p.rect((4, 2, 44, 34), WHT); glyph(p, '¥', GRN, (8, 6, 20, 22)); p.line([(10, 30), (20, 26), (28, 28), (40, 8)], RED, 3)
+    p.poly([(36, 8), (42, 4), (42, 12)], RED)
+
+
+# mail
+
+def envelope(p, c=WHT, flap=GREY, x0=4, y0=8, x1=44, y1=32):
+    p.rect((x0, y0, x1, y1), c); p.line([(x0, y0), ((x0 + x1) // 2, (y0 + y1) // 2 + 2), (x1, y0)], flap, 2)
+    p.line([(x0, y1), (x0 + 14, y0 + 10)], flap); p.line([(x1, y1), (x1 - 14, y0 + 10)], flap)
+
+def o_envelope(p): envelope(p)
+def o_e_mail(p): envelope(p, WHT, GREY, 4, 12, 44, 34); glyph(p, 'e', TBLUE, (18, 0, 30, 12))
+
+def o_incoming_envelope(p):
+    p.poly([(6, 20), (40, 6), (46, 22), (12, 36)], WHT); p.line([(6, 20), (28, 22), (40, 6)], GREY, 2)
+    for y in (6, 12, 18): p.line([(0, y), (8, y)], TBLUE, 2)
+
+def o_envelope_with_arrow(p): envelope(p, WHT, GREY, 4, 14, 44, 34); arrow_to(p, 24, 0, 24, 14, RED, 3, 4)
+
+def tray(p, c=GREY):
+    p.poly([(2, 20), (46, 20), (42, 34), (6, 34)], c); p.rect((8, 20, 40, 24), DGREY)
+
+def o_outbox_tray(p): tray(p); p.rect((14, 12, 34, 22), WHT); arrow_to(p, 24, 16, 24, 0, GRN, 4, 5)
+def o_inbox_tray(p): tray(p); p.rect((14, 12, 34, 22), WHT); arrow_to(p, 24, 0, 24, 18, BLU, 4, 5)
+
+def o_package(p):
+    p.poly([(4, 10), (24, 2), (44, 10), (24, 18)], TAN); p.poly([(4, 10), (24, 18), (24, 35), (4, 27)], FUR)
+    p.poly([(44, 10), (24, 18), (24, 35), (44, 27)], BRN); p.line([(14, 6), (34, 14)], CREAM, 3); p.line([(34, 14), (34, 31)], CREAM, 3)
+
+def mailbox(p, open_, flag_up):
+    p.rect((22, 22, 26, 35), BRN); p.chord((6, 4, 42, 24), 180, 360, TBLUE); p.rect((6, 14, 42, 24), TBLUE)
+    if open_:
+        p.chord((4, 4, 12, 24), 90, 270, DBLU); p.rect((8, 8, 12, 22), BLACK); p.poly([(2, 22), (10, 22), (6, 34)], DBLU)
+        p.rect((8, 12, 16, 20), WHT)
+    else: p.chord((4, 4, 12, 24), 90, 270, DBLU)
+    if flag_up: p.rect((34, 2, 36, 14), BLACK); p.rect((36, 2, 44, 7), RED)
+    else: p.rect((36, 16, 46, 18), RED)
+
+def o_closed_mailbox_with_raised_flag(p): mailbox(p, False, True)
+def o_closed_mailbox_with_lowered_flag(p): mailbox(p, False, False)
+def o_open_mailbox_with_raised_flag(p): mailbox(p, True, True)
+def o_open_mailbox_with_lowered_flag(p): mailbox(p, True, False)
+
+def o_postbox(p):
+    p.chord((12, 0, 36, 16), 180, 360, RED); p.rect((12, 8, 36, 32), RED); p.rect((10, 30, 38, 35), '#b81c2c')
+    p.rect((16, 12, 32, 15), BLACK); p.rect((18, 19, 30, 25), GOLD)
+
+def o_ballot_box_with_ballot(p):
+    p.rect((14, 0, 32, 14), WHT); p.line([(18, 6), (22, 10), (28, 2)], RED, 2); p.rect((4, 12, 44, 35), TBLUE)
+    p.rect((12, 12, 36, 15), DBLU)
+# writing and office
+
+WOOD, STEEL = '#c48a52', '#7d8794'
+
+
+def diag(p, x0, y0, x1, y1, c, w):
+    p.line([(x0, y0), (x1, y1)], c, w)
+
+def o_pencil(p):
+    diag(p, 8, 30, 36, 6, YEL, 7); diag(p, 36, 6, 41, 2, PINKA, 7); diag(p, 34, 8, 37, 5, SILVER, 7)
+    p.poly([(4, 34), (6, 26), (12, 32)], TAN); p.poly([(3, 35), (4, 32), (6, 34)], BLACK)
+
+def nib(p, c, x=24, y=4):
+    p.poly([(x, y + 30), (x - 10, y + 12), (x - 6, y), (x + 6, y), (x + 10, y + 12)], c); p.line([(x, y + 14), (x, y + 30)], BG, 1)
+    oval(p, x, y + 13, 2, 2, BG)
+
+def o_black_nib(p): nib(p, BLACK)
+
+def o_fountain_pen(p):
+    diag(p, 20, 18, 42, 0, BLACK, 7); diag(p, 18, 20, 22, 16, GOLD, 7); p.poly([(4, 34), (10, 22), (20, 16), (22, 22), (16, 28)], SILVER)
+    p.line([(6, 32), (16, 22)], DGREY)
+
+def o_pen(p):
+    diag(p, 10, 28, 40, 4, TBLUE, 5); diag(p, 30, 12, 38, 6, DBLU, 6); p.poly([(4, 34), (8, 26), (12, 30)], SILVER); p.line([(34, 4), (42, 0)], SILVER, 2)
+
+def o_paintbrush(p):
+    diag(p, 20, 18, 44, 0, BRN, 4); diag(p, 14, 22, 20, 18, SILVER, 6); p.poly([(2, 34), (8, 22), (16, 26)], RED)
+
+def o_crayon(p):
+    diag(p, 12, 26, 38, 6, RED, 8); p.poly([(4, 34), (8, 24), (14, 30)], RED); diag(p, 18, 21, 22, 18, '#b81c2c', 8)
+    diag(p, 30, 12, 34, 9, '#b81c2c', 8)
+
+def o_memo(p):
+    p.rect((6, 4, 38, 34), WHT)
+    for y in range(10, 32, 5): p.line([(10, y), (34, y)], SKY)
+    diag(p, 22, 24, 42, 4, YEL, 5); p.poly([(18, 30), (20, 22), (25, 27)], TAN); diag(p, 40, 6, 44, 2, PINKA, 5)
+
+def o_briefcase(p):
+    p.rrect((16, 4, 32, 12), BRN, 3); p.rect((19, 7, 29, 12), BG); p.rrect((2, 10, 46, 34), BRN, 3); p.rect((2, 18, 46, 20), DBRN)
+    p.rect((20, 16, 28, 22), GOLD)
+
+def folder(p, c, front, open_=False):
+    p.poly([(4, 4), (18, 4), (22, 8), (44, 8), (44, 34), (4, 34)], c)
+    if open_:
+        p.rect((10, 12, 40, 30), WHT); p.poly([(2, 18), (40, 18), (46, 34), (8, 34)], front)
+    else: p.rect((4, 12, 44, 34), front)
+
+def o_file_folder(p): folder(p, GOLD, YEL)
+def o_open_file_folder(p): folder(p, GOLD, YEL, True)
+
+def o_card_index_dividers(p):
+    for (k, c) in enumerate((RED, BLU, GRN)): p.rect((8 + k * 10, 4 + k * 4, 16 + k * 10, 12 + k * 4), c); p.rect((4, 8 + k * 4, 44, 34), c)
+    p.rect((4, 20, 44, 34), WHT); p.line([(8, 26), (40, 26)], GREY)
+
+def cal_page(p, top=RED, rings=True):
+    p.rect((4, 4, 44, 34), WHT); p.rect((4, 4, 44, 12), top)
+    if rings:
+        for x in (12, 24, 36): p.rect((x - 1, 1, x + 1, 7), DGREY)
+
+def o_calendar(p):
+    cal_page(p)
+    for y in range(16, 33, 5):
+        for x in range(8, 42, 6): p.rect((x, y, x + 3, y + 2), GREY)
+    p.rect((26, 21, 29, 23), RED)
+
+def o_tear_off_calendar(p):
+    cal_page(p, RED, False); glyph(p, '17', BLACK, (14, 15, 34, 32)); p.poly([(36, 34), (44, 26), (44, 34)], BG); p.poly([(36, 34), (44, 26), (36, 26)], GREY)
+
+def spiral_top(p, x0=6, x1=42):
+    for x in range(x0 + 2, x1, 5): p.arc((x - 2, 0, x + 2, 8), 180, 90, DGREY, 1)
+
+def o_spiral_notepad(p):
+    p.rect((6, 4, 42, 34), WHT); spiral_top(p)
+    for y in range(12, 32, 5): p.line([(10, y), (38, y)], SKY)
+
+def o_spiral_calendar(p):
+    cal_page(p, BLU, False); spiral_top(p)
+    for y in range(16, 33, 5):
+        for x in range(8, 42, 6): p.rect((x, y, x + 3, y + 2), GREY)
+
+def o_card_index(p):
+    p.rect((2, 8, 46, 30), WHT); p.rect((2, 8, 46, 12), RED)
+    for y in (16, 20, 24): p.line([(6, y), (42, y)], SKY)
+    oval(p, 6, 26, 2, 2, BG); oval(p, 42, 26, 2, 2, BG)
+
+def o_chart_increasing(p): chart(p, [(6, 30), (16, 24), (24, 26), (34, 14), (42, 6)], RED)
+def o_chart_decreasing(p): chart(p, [(6, 6), (16, 12), (24, 10), (34, 22), (42, 30)], BLU)
+
+def o_bar_chart(p):
+    p.rect((4, 2, 44, 34), WHT)
+    for (x, h, c) in ((8, 14, RED), (18, 24, GRN), (28, 10, BLU), (36, 20, YEL)): p.rect((x, 32 - h, x + 6, 32), c)
+
+def o_clipboard(p):
+    p.rrect((6, 4, 42, 35), BRN, 2); p.rect((10, 8, 38, 33), WHT); p.rect((16, 2, 32, 9), SILVER)
+    for y in range(14, 32, 5): p.line([(14, y), (34, y)], GREY)
+
+def o_pushpin(p):
+    p.line([(20, 20), (8, 34)], GREY, 2); p.poly([(18, 10), (30, 22), (20, 26), (14, 20)], RED); p.poly([(22, 4), (38, 18), (32, 22), (18, 10)], RED)
+    p.line([(18, 10), (32, 22)], '#b81c2c', 2)
+
+def o_round_pushpin(p): p.line([(24, 22), (24, 35)], GREY, 2); oval(p, 24, 12, 11, 11, RED); oval(p, 20, 8, 3, 3, PINKA)
+
+def clip(p, x0, y0, x1, y1, c=SILVER, w=2):
+    p.rrect((x0, y0, x1, y1), c, (x1 - x0) // 2); p.rrect((x0 + w, y0 + w, x1 - w, y1 - w), BG, (x1 - x0) // 2 - w)
+    p.rrect((x0 + 4, y0 + 6, x1 - 4, y1 - 2), c, (x1 - x0) // 2 - 4); p.rrect((x0 + 4 + w, y0 + 6 + w, x1 - 4 - w, y1 - 2 - w), BG, 1)
+
+def o_paperclip(p): clip(p, 14, 0, 34, 35, GREY)
+
+def o_linked_paperclips(p): clip(p, 2, 4, 20, 32, GREY); clip(p, 28, 4, 46, 32, GREY); p.line([(18, 18), (30, 18)], GREY, 2)
+
+def o_straight_ruler(p):
+    diag(p, 4, 32, 40, 4, YEL, 9)
+    for k in range(1, 9): x, y = 4 + k * 4, 32 - k * 3.1; p.line([(x, y), (x - 2, y - 2)], BRN)
+
+def o_triangular_ruler(p):
+    p.poly([(4, 34), (4, 2), (44, 34)], YEL); p.poly([(10, 28), (10, 16), (24, 28)], BG)
+    for y in range(6, 32, 4): p.line([(4, y), (7, y)], BRN)
+
+def o_scissors(p):
+    p.line([(10, 4), (32, 26)], SILVER, 3); p.line([(38, 4), (16, 26)], SILVER, 3)
+    for x in (12, 36): ring(p, (x - 7, 22, x + 7, 35), RED, 3)
+    oval(p, 24, 15, 1, 1, BLACK)
+
+def o_card_file_box(p):
+    p.rect((10, 2, 38, 14), WHT); p.rect((14, 4, 34, 6), SKY); p.poly([(4, 10), (44, 10), (40, 34), (8, 34)], GREY); p.rect((18, 20, 30, 24), DGREY)
+
+def o_file_cabinet(p):
+    p.rect((8, 0, 40, 35), GREY)
+    for y in (2, 13, 24): p.rect((10, y, 38, y + 9), SILVER); p.rect((20, y + 3, 28, y + 5), DGREY)
+
+def o_wastebasket(p):
+    p.poly([(8, 6), (40, 6), (36, 34), (12, 34)], GREY); p.rect((6, 4, 42, 8), DGREY)
+    for x in (16, 24, 32): p.line([(x, 10), (x - (x - 24) // 6, 31)], DGREY)
+
+
+# locks and tools
+
+def lock(p, open_, c=GOLD):
+    p.arc((13, 0, 35, 26), 180, 360, SILVER, 4); p.rect((13, 12, 16, 16), SILVER); p.rect((32, 12, 35, 16), SILVER)
+    p.rrect((8, 14, 40, 35), c, 3); oval(p, 24, 22, 3, 3, BLACK); p.rect((23, 22, 25, 29), BLACK)
+
+def o_locked(p): lock(p, False)
+def o_unlocked(p):
+    p.arc((4, 0, 26, 26), 180, 360, SILVER, 4); p.rect((4, 12, 7, 14), SILVER)
+    p.rrect((14, 14, 44, 35), GOLD, 3); oval(p, 29, 22, 3, 3, BLACK); p.rect((28, 22, 30, 29), BLACK)
+
+def o_locked_with_pen(p):
+    lock(p, False); diag(p, 30, 30, 44, 14, TBLUE, 5); p.poly([(26, 35), (28, 28), (32, 32)], SILVER)
+
+def key_shape(p, x, y, c, ang=0, s=1.0):
+    oval(p, x, y, 7 * s, 7 * s, c); oval(p, x, y, 3 * s, 3 * s, BG)
+    ex, ey = x + 26 * s * math.cos(ang), y + 26 * s * math.sin(ang); p.line([(x + 6 * s * math.cos(ang), y + 6 * s * math.sin(ang)), (ex, ey)], c, 4)
+    for t in (0.75, 0.95):
+        bx, by = x + 26 * s * t * math.cos(ang), y + 26 * s * t * math.sin(ang)
+        p.line([(bx, by), (bx - 5 * s * math.sin(ang), by + 5 * s * math.cos(ang))], c, 3)
+
+def o_locked_with_key(p):
+    p.arc((10, 0, 32, 26), 180, 360, SILVER, 4); p.rect((10, 12, 13, 16), SILVER); p.rect((29, 12, 32, 16), SILVER)
+    p.rrect((6, 14, 36, 35), GOLD, 3); key_shape(p, 38, 8, ORG, math.radians(120), 0.8)
+
+def o_key(p): key_shape(p, 10, 12, GOLD, math.radians(15))
+
+def o_old_key(p):
+    ring(p, (2, 6, 18, 22), BRN, 3); p.line([(17, 14), (44, 14)], BRN, 4); p.rect((36, 14, 39, 24), BRN); p.rect((42, 14, 45, 21), BRN)
+    p.line([(4, 8), (16, 20)], BRN)
+
+def hammer_head(p, x, y, ang, c=STEEL):
+    d = (math.cos(ang), math.sin(ang)); n = (-d[1], d[0])
+    p.poly([(x - 9 * n[0] - 3 * d[0], y - 9 * n[1] - 3 * d[1]), (x + 9 * n[0] - 3 * d[0], y + 9 * n[1] - 3 * d[1]),
+            (x + 9 * n[0] + 3 * d[0], y + 9 * n[1] + 3 * d[1]), (x - 9 * n[0] + 3 * d[0], y - 9 * n[1] + 3 * d[1])], c)
+
+def o_hammer(p):
+    diag(p, 8, 34, 30, 8, BRN, 4); p.poly([(20, 6), (30, -2), (44, 14), (36, 20), (32, 14), (26, 14)], STEEL)
+
+def o_axe(p):
+    diag(p, 10, 34, 32, 4, BRN, 4); p.poly([(24, 6), (32, 0), (44, 6), (44, 22), (36, 18), (28, 12)], STEEL); p.line([(44, 6), (44, 22)], SILVER, 2)
+
+def o_pick(p): diag(p, 10, 34, 30, 8, BRN, 4); p.arc((4, 2, 48, 30), 200, 340, STEEL, 4)
+
+def o_hammer_and_pick(p):
+    diag(p, 8, 34, 34, 6, BRN, 3); p.arc((14, 0, 50, 24), 200, 320, STEEL, 4)
+    diag(p, 40, 34, 14, 8, BRN, 3); p.poly([(8, 2), (20, 0), (22, 12), (10, 14)], STEEL)
+
+def wrench_shape(p, x0, y0, x1, y1, c=STEEL):
+    p.line([(x0, y0), (x1, y1)], c, 4); oval(p, x1, y1, 6, 6, c); oval(p, x1 + 2, y1 - 2, 3, 3, BG); oval(p, x0, y0, 4, 4, c)
+
+def o_hammer_and_wrench(p):
+    wrench_shape(p, 8, 32, 36, 6); diag(p, 40, 34, 14, 8, BRN, 3); p.poly([(4, 8), (12, -2), (22, 8), (14, 16)], STEEL)
+
+def o_dagger(p):
+    p.poly([(10, 30), (36, 4), (40, 2), (38, 6), (12, 32)], SILVER); diag(p, 8, 26, 16, 34, GOLD, 4); diag(p, 2, 35, 12, 30, BRN, 4)
+    p.line([(14, 28), (36, 6)], WHT)
+
+def o_crossed_swords(p):
+    for (a, b) in (((4, 34), (42, 2)), ((44, 34), (6, 2))):
+        p.line([a, b], SILVER, 3)
+    p.line([(6, 24), (14, 32)], GOLD, 3); p.line([(42, 24), (34, 32)], GOLD, 3)
+    oval(p, 4, 34, 2, 2, BRN); oval(p, 44, 34, 2, 2, BRN)
+
+def o_bomb(p):
+    oval(p, 20, 21, 14, 14, BLACK); p.rect((26, 4, 34, 10), DGREY); p.line([(32, 4), (38, 0)], BRN, 2); burst(p, 40, 2, 5, ORG, 8, 1, 1)
+    oval(p, 14, 15, 3, 3, DGREY)
+
+def o_boomerang(p): p.line([(4, 30), (24, 6), (44, 30)], BRN, 7); p.line([(8, 28), (24, 10), (40, 28)], FUR, 2)
+
+def o_bow_and_arrow(p):
+    p.arc((2, -14, 34, 34), 330, 120, BRN, 3); p.line([(30, 2), (10, 32)], WHT); arrow_to(p, 2, 34, 44, 2, DGREY, 2, 4)
+    p.line([(2, 34), (6, 30)], RED, 3)
+
+def o_shield(p):
+    p.poly([(6, 2), (42, 2), (42, 16), (24, 35), (6, 16)], TBLUE); p.poly([(10, 6), (38, 6), (38, 15), (24, 30), (10, 15)], SILVER)
+    p.rect((22, 6, 26, 28), RED); p.rect((12, 12, 36, 16), RED)
+
+def o_carpentry_saw(p):
+    p.poly([(14, 10), (46, 4), (46, 14), (14, 30)], SILVER)
+    for x in range(16, 46, 4): p.poly([(x, 30 - (x - 14) * 16 // 32), (x + 2, 33 - (x - 14) * 16 // 32), (x + 4, 30 - (x - 14) * 16 // 32)], SILVER)
+    p.rrect((2, 8, 16, 30), RED, 4); p.rrect((6, 14, 12, 24), BG, 2)
+
+def o_wrench(p): wrench_shape(p, 8, 32, 36, 6)
+
+def o_screwdriver(p):
+    diag(p, 24, 12, 44, 0, SILVER, 3); diag(p, 4, 32, 22, 14, RED, 8)
+
+def o_nut_and_bolt(p):
+    p.rect((8, 10, 14, 30), SILVER); p.rect((4, 4, 18, 12), STEEL)
+    for y in range(14, 30, 3): p.line([(8, y), (14, y + 1)], STEEL)
+    p.poly([(28, 12), (40, 12), (46, 20), (40, 28), (28, 28), (22, 20)], STEEL); oval(p, 34, 20, 4, 4, BG)
+
+def o_gear(p):
+    for k in range(8):
+        a = math.radians(k * 45); x, y = 24 + 14 * math.cos(a), 18 + 14 * math.sin(a); oval(p, x, y, 4, 4, STEEL)
+    oval(p, 24, 18, 13, 13, STEEL); oval(p, 24, 18, 5, 5, BG)
+
+def o_clamp(p):
+    p.line([(10, 4), (10, 32)], STEEL, 4); p.line([(10, 4), (32, 4)], STEEL, 4); p.line([(10, 32), (32, 32)], STEEL, 4)
+    p.line([(28, 4), (28, 24)], SILVER, 3); p.rect((22, 24, 34, 26), SILVER); p.line([(20, 0), (36, 0)], RED, 3)
+
+def o_balance_scale(p):
+    p.line([(24, 4), (24, 32)], GOLD, 3); p.rect((14, 32, 34, 35), GOLD); p.line([(4, 8), (44, 8)], GOLD, 2)
+    for x in (8, 40): p.line([(x, 8), (x - 6, 20)], GOLD); p.line([(x, 8), (x + 6, 20)], GOLD); p.chord((x - 8, 14, x + 8, 28), 0, 180, GOLD)
+    oval(p, 24, 4, 2, 2, YEL)
+
+def o_white_cane(p): p.line([(36, 2), (12, 34)], WHT, 3); p.arc((30, 0, 42, 10), 180, 360, WHT, 3); p.line([(15, 30), (12, 34)], RED, 3)
+
+def link_piece(p, x0, y0, x1, y1, c, w=3): p.rrect((x0, y0, x1, y1), c, (y1 - y0) // 2); p.rrect((x0 + w, y0 + w, x1 - w, y1 - w), BG, (y1 - y0) // 2 - w)
+
+def o_link(p): link_piece(p, 2, 10, 26, 24, SILVER); link_piece(p, 22, 12, 46, 26, GREY)
+
+def o_broken_chain(p):
+    link_piece(p, 0, 12, 18, 24, GREY); link_piece(p, 30, 12, 48, 24, GREY); p.rect((14, 10, 18, 26), BG); p.rect((30, 10, 34, 26), BG)
+    for (x, y) in ((22, 8), (26, 18), (22, 28)): p.line([(x, y), (x + 3, y - 3)], ORG, 2)
+
+def o_chains(p):
+    for k in range(5):
+        y = k * 7
+        if k % 2: p.rect((21, y - 1, 27, y + 9), GREY); p.rect((23, y + 1, 25, y + 7), BG)
+        else: link_piece(p, 16, y, 32, y + 8, GREY, 2)
+
+def o_hook(p): p.line([(24, 0), (24, 20)], STEEL, 3); p.arc((12, 12, 32, 32), 0, 200, STEEL, 3); p.poly([(10, 20), (14, 16), (16, 22)], STEEL)
+
+def o_toolbox(p):
+    p.arc((16, 2, 32, 16), 180, 360, DGREY, 3); p.rect((2, 10, 46, 34), RED); p.rect((2, 10, 46, 16), '#b81c2c'); p.rect((20, 14, 28, 20), SILVER)
+
+def o_magnet(p):
+    p.arc((8, 2, 40, 34), 180, 360, RED, 9); p.rect((8, 18, 16, 34), RED); p.rect((32, 18, 40, 34), RED)
+    p.rect((8, 28, 16, 34), SILVER); p.rect((32, 28, 40, 34), SILVER)
+
+def o_ladder(p):
+    p.line([(14, 0), (10, 35)], BRN, 3); p.line([(34, 0), (38, 35)], BRN, 3)
+    for y in range(4, 34, 6): p.line([(13 - y // 9, y), (35 + y // 9, y)], FUR, 2)
+
+def o_shovel(p): diag(p, 34, 2, 20, 22, BRN, 3); p.rect((30, 0, 40, 3), BRN); p.poly([(14, 18), (26, 26), (14, 36), (6, 30)], STEEL)
+
+
+# science and medicine
+
+def o_alembic(p):
+    oval(p, 14, 22, 11, 11, ICE); p.rect((12, 4, 16, 12), ICE); p.line([(16, 6), (40, 16), (40, 34)], ICE, 3)
+    p.chord((4, 16, 24, 34), 0, 180, PUR); oval(p, 12, 26, 1, 1, WHT)
+
+def o_test_tube(p):
+    p.rrect((18, 0, 30, 35), ICE, 6); p.rrect((19, 16, 29, 34), RED, 5); p.rect((16, 0, 32, 3), SILVER); p.line([(21, 4), (21, 14)], WHT)
+
+def o_petri_dish(p):
+    p.ell((2, 8, 46, 32), ICE); p.ell((6, 10, 42, 28), SKY)
+    for (x, y, c) in ((16, 16, GRN), (28, 22, PUR), (32, 14, YEL), (20, 22, GRN)): oval(p, x, y, 2, 2, c)
+
+def o_dna(p):
+    for y in range(0, 36, 2):
+        s = math.sin(y / 5.0) * 10
+        if y % 6 == 0: p.line([(24 - s, y), (24 + s, y)], GREY)
+        oval(p, 24 + s, y, 1, 1, BLU); oval(p, 24 - s, y, 1, 1, RED)
+
+def o_microscope(p):
+    diag(p, 16, 4, 26, 22, STEEL, 6); p.rect((12, 0, 20, 4), BLACK); p.arc((16, 8, 44, 36), 270, 90, DGREY, 4)
+    p.rect((18, 24, 34, 26), DGREY); p.rect((8, 31, 40, 35), DGREY)
+
+def o_telescope(p):
+    p.line([(6, 22), (38, 6)], TBLUE, 7); p.line([(36, 7), (44, 3)], DBLU, 9); p.line([(24, 14), (14, 34)], DGREY, 2); p.line([(24, 14), (32, 34)], DGREY, 2)
+
+def o_satellite_antenna(p):
+    p.chord((4, -6, 36, 26), 30, 210, GREY); p.line([(20, 10), (34, 2)], DGREY, 2); oval(p, 34, 2, 2, 2, RED)
+    p.line([(20, 16), (20, 32)], DGREY, 3); p.rect((10, 32, 30, 35), DGREY)
+
+def o_syringe(p):
+    p.line([(4, 34), (12, 26)], SILVER, 1); diag(p, 12, 26, 34, 4, ICE, 8); diag(p, 14, 24, 24, 14, RED, 6)
+    diag(p, 34, 4, 40, -2, STEEL, 3); p.line([(32, 2), (38, 8)], STEEL, 2); p.line([(42, -4), (46, 0)], STEEL, 2)
+
+def o_drop_of_blood(p): p.poly([(24, 0), (36, 18), (12, 18)], RED); oval(p, 24, 22, 12, 12, RED); oval(p, 19, 22, 2, 4, PINKA)
+
+def o_pill(p): diag(p, 12, 26, 24, 14, RED, 14); diag(p, 24, 14, 36, 4, WHT, 14); oval(p, 12, 26, 7, 7, RED); oval(p, 36, 6, 7, 7, WHT)
+
+def o_adhesive_bandage(p):
+    diag(p, 8, 30, 40, 6, TAN, 12); p.poly([(16, 14), (24, 8), (32, 18), (24, 24)], CREAM)
+    for (x, y) in ((22, 14), (26, 17), (24, 12), (28, 15)): oval(p, x, y, 0, 0, FUR)
+
+def o_crutch(p):
+    p.line([(18, 2), (30, 2)], BLACK, 4); p.line([(20, 2), (22, 26)], STEEL, 2); p.line([(28, 2), (26, 26)], STEEL, 2); p.rect((20, 14, 28, 16), BLACK)
+    p.line([(24, 26), (24, 35)], STEEL, 3)
+
+def o_stethoscope(p):
+    p.arc((8, -4, 32, 26), 0, 180, DGREY, 3); p.line([(8, 0), (8, 10)], DGREY, 3); p.line([(32, 0), (32, 10)], DGREY, 3)
+    p.line([(20, 26), (24, 32), (36, 28)], DGREY, 3); oval(p, 38, 26, 6, 6, SILVER); oval(p, 38, 26, 3, 3, DGREY)
+
+def o_x_ray(p):
+    p.rect((4, 0, 44, 35), BLACK); p.line([(24, 4), (24, 31)], WHT, 2)
+    for k in range(4): y = 10 + k * 5; p.arc((10, y - 4, 24, y + 4), 180, 270, WHT, 1); p.arc((24, y - 4, 38, y + 4), 270, 360, WHT, 1)
+
+
+# household
+
+def o_door(p): p.rect((10, 0, 38, 35), BRN); p.rect((14, 4, 34, 16), FUR); p.rect((14, 20, 34, 32), FUR); oval(p, 33, 18, 2, 2, GOLD)
+
+def o_elevator(p):
+    p.rect((4, 0, 44, 35), SILVER); p.rect((8, 8, 23, 35), GREY); p.rect((25, 8, 40, 35), GREY); p.line([(24, 8), (24, 35)], DGREY)
+    p.poly([(20, 6), (24, 2), (28, 6)], ORG); oval(p, 24, 5, 0, 0, ORG)
+
+def o_mirror(p): p.rect((22, 30, 26, 35), BRN); p.ell((10, 0, 38, 34), GOLD); p.ell((13, 3, 35, 31), ICE); p.line([(18, 8), (24, 4)], WHT, 2)
+
+def o_window(p):
+    p.rect((6, 2, 42, 34), WHT); p.rect((9, 5, 22, 17), SKY); p.rect((26, 5, 39, 17), SKY); p.rect((9, 20, 22, 31), SKY); p.rect((26, 20, 39, 31), SKY)
+    cloud_at(p, 15, 10, 0.4); p.rect((2, 32, 46, 35), WHT)
+
+def o_bed(p):
+    p.rect((2, 6, 6, 34), BRN); p.rect((42, 16, 46, 34), BRN); p.rect((6, 18, 42, 28), WHT)
+    p.rrect((7, 12, 17, 19), ICE, 3); p.rect((16, 16, 42, 26), TBLUE)
+
+def o_couch_and_lamp(p):
+    p.rrect((2, 18, 32, 32), RED, 3); p.rect((6, 14, 28, 24), '#b81c2c'); p.rect((4, 32, 6, 35), BRN); p.rect((28, 32, 30, 35), BRN)
+    p.poly([(34, 2), (44, 2), (46, 10), (32, 10)], YEL); p.line([(39, 10), (39, 34)], DGREY, 2); p.rect((35, 33, 43, 35), DGREY)
+
+def o_chair(p):
+    p.rect((14, 0, 34, 18), BRN); p.rect((10, 18, 38, 22), FUR); p.line([(12, 22), (12, 35)], BRN, 3); p.line([(36, 22), (36, 35)], BRN, 3)
+    p.rect((18, 4, 30, 14), FUR)
+
+def o_toilet(p):
+    p.rect((26, 0, 42, 16), WHT); p.rect((26, 2, 42, 3), GREY); p.ell((4, 12, 34, 22), WHT); p.ell((8, 14, 30, 20), ICE)
+    p.poly([(8, 18), (30, 18), (26, 30), (12, 30)], WHT); p.rect((10, 30, 28, 34), WHT); p.line([(10, 30), (28, 30)], GREY)
+
+def o_plunger(p): p.line([(24, 0), (24, 20)], BRN, 3); p.chord((10, 16, 38, 44), 180, 360, RED); p.rect((10, 29, 38, 31), '#b81c2c')
+
+def o_shower(p):
+    p.line([(10, 35), (10, 8), (20, 4), (28, 6)], SILVER, 3); p.poly([(22, 6), (34, 4), (40, 12), (24, 14)], SILVER)
+    for (x, y) in ((26, 18), (32, 20), (38, 18), (28, 26), (36, 28), (42, 24), (32, 33)): p.line([(x, y), (x + 1, y + 3)], TEAR, 2)
+
+def o_bathtub(p):
+    p.line([(8, 16), (8, 4), (16, 4)], SILVER, 2); p.rect((2, 16, 46, 18), WHT); p.chord((2, 2, 46, 34), 0, 180, WHT)
+    p.rect((4, 14, 44, 16), ICE)
+    for (x, y) in ((12, 11), (20, 9), (30, 11), (38, 10)): oval(p, x, y, 4, 4, WHT)
+    p.line([(10, 32), (8, 35)], SILVER, 2); p.line([(38, 32), (40, 35)], SILVER, 2)
+
+def o_mouse_trap(p):
+    p.poly([(2, 24), (34, 16), (46, 22), (14, 32)], WOOD); p.poly([(2, 24), (14, 32), (14, 35), (2, 27)], BRN)
+    p.poly([(14, 32), (46, 22), (46, 25), (14, 35)], BRN); p.line([(10, 22), (30, 16)], SILVER, 2); p.poly([(30, 18), (38, 16), (36, 22)], YEL)
+
+def o_razor(p): diag(p, 8, 34, 22, 14, TBLUE, 4); p.poly([(14, 10), (30, 2), (36, 10), (20, 18)], SILVER); p.line([(15, 12), (32, 4)], WHT)
+
+def o_lotion_bottle(p):
+    p.rect((22, 0, 34, 3), DGREY); p.rect((26, 3, 30, 8), DGREY); p.rrect((14, 8, 34, 35), SEA, 5); p.rect((18, 16, 30, 26), WHT)
+    p.line([(20, 20), (28, 20)], SEA)
+
+def o_safety_pin(p):
+    p.line([(8, 30), (40, 8)], SILVER, 2); p.line([(8, 30), (36, 4)], SILVER, 2); ring(p, (2, 26, 12, 35), SILVER, 2)
+    p.rrect((34, 0, 46, 12), STEEL, 3)
+
+def o_broom(p):
+    diag(p, 40, 0, 22, 20, BRN, 3); p.poly([(18, 16), (28, 24), (16, 36), (2, 30)], YEL)
+    for x in (6, 10, 14): p.line([(x + 4, 24), (x, 34)], GOLD); p.line([(16, 18), (26, 26)], RED, 3)
+
+def o_basket(p):
+    p.arc((6, 0, 42, 32), 180, 360, BRN, 3); p.poly([(4, 14), (44, 14), (40, 34), (8, 34)], WOOD)
+    for y in (19, 25, 30): p.line([(6, y), (42, y)], BRN)
+    for x in range(10, 40, 6): p.line([(x, 14), (x + 1, 34)], BRN)
+
+def o_roll_of_paper(p):
+    p.rect((10, 6, 36, 30), WHT); p.ell((30, 6, 42, 30), WHT); p.ell((33, 13, 39, 23), GREY); p.ell((4, 6, 16, 30), WHT)
+    p.poly([(10, 30), (10, 35), (26, 35), (26, 30)], WHT); p.line([(10, 30), (26, 30)], GREY)
+
+def o_bucket(p): p.arc((10, 0, 38, 24), 180, 360, DGREY, 2); p.poly([(8, 10), (40, 10), (36, 34), (12, 34)], TBLUE); p.ell((8, 8, 40, 14), DBLU)
+
+def o_soap(p):
+    p.rrect((6, 14, 42, 32), PINKA, 6); p.rrect((10, 16, 38, 26), '#ffc4d2', 4)
+    for (x, y, r) in ((14, 8, 4), (24, 6, 3), (34, 9, 4), (20, 12, 2)): ring(p, (x - r, y - r, x + r, y + r), SEA, 1)
+
+def o_bubbles(p):
+    for (x, y, r) in ((16, 22, 11), (34, 12, 8), (36, 30, 5), (8, 6, 4)):
+        ring(p, (x - r, y - r, x + r, y + r), SEA, 2); p.arc((x - r + 3, y - r + 3, x + r - 3, y + r - 3), 200, 250, WHT, 2)
+
+def o_toothbrush(p):
+    p.line([(4, 32), (40, 14)], TBLUE, 4)
+    for k in range(6): x = 26 + k * 3; y = 21 - k * 1.5; p.line([(x, y - 2), (x, y - 10)], WHT, 2)
+    p.line([(26, 11), (42, 3)], SEA, 2)
+
+def o_sponge(p):
+    p.rrect((4, 8, 44, 30), YEL, 3); p.rect((4, 8, 44, 14), GRN)
+    for (x, y) in ((10, 20), (18, 24), (28, 19), (36, 25), (14, 27), (38, 18)): oval(p, x, y, 1, 1, GOLD)
+
+def o_fire_extinguisher(p):
+    p.rrect((14, 10, 32, 35), RED, 6); p.rect((19, 4, 27, 10), BLACK); p.line([(22, 4), (34, 2)], BLACK, 2); p.line([(26, 6), (40, 14), (40, 22)], BLACK, 2)
+    p.rect((16, 18, 30, 24), WHT)
+
+def o_shopping_cart(p):
+    p.line([(0, 4), (8, 4), (14, 26), (40, 26)], DGREY, 2); p.poly([(10, 8), (46, 8), (42, 22), (13, 22)], SILVER)
+    for x in range(16, 44, 6): p.line([(x, 8), (x - 1, 22)], DGREY)
+    oval(p, 18, 31, 3, 3, BLACK); oval(p, 36, 31, 3, 3, BLACK)
+
+def o_cigarette(p):
+    p.rect((4, 22, 34, 28), WHT); p.rect((4, 22, 12, 28), ORG); p.rect((34, 22, 38, 28), GREY); p.rect((37, 22, 39, 28), RED)
+    p.arc((32, 4, 44, 20), 180, 90, GREY, 2); p.arc((30, 0, 40, 10), 0, 180, GREY, 2)
+
+def o_coffin(p): p.poly([(16, 0), (32, 0), (40, 10), (34, 35), (14, 35), (8, 10)], BRN); p.rect((22, 8, 26, 24), GOLD); p.rect((18, 12, 30, 15), GOLD)
+
+def o_headstone(p):
+    p.chord((10, 0, 38, 24), 180, 360, GREY); p.rect((10, 12, 38, 32), GREY); p.rect((4, 32, 44, 35), GRN)
+    for y in (14, 19, 24): p.line([(16, y), (32, y)], DGREY)
+
+def o_funeral_urn(p):
+    p.rect((20, 0, 28, 3), BRN); p.rect((18, 3, 30, 6), WOOD); oval(p, 24, 18, 13, 12, WOOD); p.rect((18, 28, 30, 31), WOOD)
+    p.rect((14, 31, 34, 35), BRN); p.rect((11, 15, 37, 17), BRN); p.arc((6, 6, 16, 18), 90, 270, WOOD, 2); p.arc((32, 6, 42, 18), 270, 90, WOOD, 2)
+
+def o_nazar_amulet(p):
+    oval(p, 24, 18, 17, 17, DBLU); oval(p, 24, 18, 12, 12, WHT); oval(p, 24, 18, 8, 8, SEA); oval(p, 24, 18, 4, 4, BLACK)
+
+def o_hamsa(p):
+    p.rrect((10, 8, 38, 35), TBLUE, 8)
+    for k in range(3): p.rrect((15 + k * 6, 0, 20 + k * 6, 14), TBLUE, 2)
+    p.rrect((4, 10, 12, 26), TBLUE, 3); p.rrect((36, 10, 44, 26), TBLUE, 3)
+    p.ell((16, 18, 32, 28), WHT); oval(p, 24, 23, 4, 4, SEA); oval(p, 24, 23, 1, 1, BLACK)
+
+def o_moai(p):
+    p.poly([(14, 0), (34, 0), (36, 30), (12, 30)], STONE); p.rect((12, 30, 36, 35), GREY); p.rect((14, 8, 34, 12), GREY)
+    p.poly([(23, 12), (26, 12), (30, 22), (22, 22)], GREY); p.rect((18, 25, 30, 27), DGREY)
+
+def o_placard(p): p.rect((22, 22, 26, 35), BRN); p.rect((4, 2, 44, 24), WHT); p.rect((4, 2, 44, 3), GREY); p.rect((4, 23, 44, 24), GREY)
+
+def o_identification_card(p):
+    p.rrect((2, 4, 46, 32), WHT, 3); p.rect((2, 4, 46, 10), TBLUE); p.rect((6, 13, 18, 28), ICE); oval(p, 12, 18, 3, 3, BRN)
+    p.chord((6, 21, 18, 33), 180, 360, BRN)
+    for y in (15, 20, 25): p.line([(22, y), (42, y)], GREY)
+
+
 # ---- the list -------------------------------------------------------------------------------------------------------
 
 SPEC = [
@@ -4700,6 +5855,92 @@ SPEC = [
     ('flower_playing_cards', a_flower_playing_cards), ('performing_arts', a_performing_arts),
     ('framed_picture', a_framed_picture), ('artist_palette', a_artist_palette), ('thread', a_thread),
     ('sewing_needle', a_sewing_needle), ('yarn', a_yarn), ('knot', a_knot),
+    # Objects
+    ('glasses', o_glasses), ('sunglasses', o_sunglasses), ('goggles', o_goggles), ('lab_coat', o_lab_coat),
+    ('safety_vest', o_safety_vest), ('necktie', o_necktie), ('t_shirt', o_t_shirt), ('jeans', o_jeans),
+    ('scarf', o_scarf), ('gloves', o_gloves), ('coat', o_coat), ('socks', o_socks), ('dress', o_dress),
+    ('kimono', o_kimono), ('sari', o_sari), ('one_piece_swimsuit', o_one_piece_swimsuit), ('briefs', o_briefs),
+    ('shorts', o_shorts), ('bikini', o_bikini), ('woman_s_clothes', o_woman_s_clothes),
+    ('folding_hand_fan', o_folding_hand_fan), ('purse', o_purse), ('handbag', o_handbag),
+    ('clutch_bag', o_clutch_bag), ('shopping_bags', o_shopping_bags), ('backpack', o_backpack),
+    ('thong_sandal', o_thong_sandal), ('man_s_shoe', o_man_s_shoe), ('running_shoe', o_running_shoe),
+    ('hiking_boot', o_hiking_boot), ('flat_shoe', o_flat_shoe), ('high_heeled_shoe', o_high_heeled_shoe),
+    ('woman_s_sandal', o_woman_s_sandal), ('ballet_shoes', o_ballet_shoes), ('woman_s_boot', o_woman_s_boot),
+    ('hair_pick', o_hair_pick), ('crown', o_crown), ('woman_s_hat', o_woman_s_hat), ('top_hat', o_top_hat),
+    ('graduation_cap', o_graduation_cap), ('billed_cap', o_billed_cap), ('military_helmet', o_military_helmet),
+    ('rescue_worker_s_helmet', o_rescue_worker_s_helmet), ('prayer_beads', o_prayer_beads), ('lipstick', o_lipstick),
+    ('ring', o_ring), ('gem_stone', o_gem_stone), ('muted_speaker', o_muted_speaker),
+    ('speaker_low_volume', o_speaker_low_volume), ('speaker_medium_volume', o_speaker_medium_volume),
+    ('speaker_high_volume', o_speaker_high_volume), ('loudspeaker', o_loudspeaker), ('megaphone', o_megaphone),
+    ('postal_horn', o_postal_horn), ('bell', o_bell), ('bell_with_slash', o_bell_with_slash),
+    ('musical_score', o_musical_score), ('musical_note', o_musical_note), ('musical_notes', o_musical_notes),
+    ('studio_microphone', o_studio_microphone), ('level_slider', o_level_slider), ('control_knobs', o_control_knobs),
+    ('microphone', o_microphone), ('headphone', o_headphone), ('radio', o_radio), ('saxophone', o_saxophone),
+    ('trumpet', o_trumpet), ('trombone', o_trombone), ('accordion', o_accordion), ('guitar', o_guitar),
+    ('musical_keyboard', o_musical_keyboard), ('violin', o_violin), ('banjo', o_banjo), ('drum', o_drum),
+    ('long_drum', o_long_drum), ('maracas', o_maracas), ('flute', o_flute), ('harp', o_harp),
+    ('mobile_phone', o_mobile_phone), ('mobile_phone_with_arrow', o_mobile_phone_with_arrow),
+    ('telephone', o_telephone), ('telephone_receiver', o_telephone_receiver), ('pager', o_pager),
+    ('fax_machine', o_fax_machine), ('battery', o_battery), ('low_battery', o_low_battery),
+    ('electric_plug', o_electric_plug), ('laptop', o_laptop), ('desktop_computer', o_desktop_computer),
+    ('printer', o_printer), ('keyboard', o_keyboard), ('computer_mouse', o_computer_mouse),
+    ('trackball', o_trackball), ('computer_disk', o_computer_disk), ('floppy_disk', o_floppy_disk),
+    ('optical_disk', o_optical_disk), ('dvd', o_dvd), ('abacus', o_abacus), ('movie_camera', o_movie_camera),
+    ('film_frames', o_film_frames), ('film_projector', o_film_projector), ('clapper_board', o_clapper_board),
+    ('television', o_television), ('camera', o_camera), ('camera_with_flash', o_camera_with_flash),
+    ('video_camera', o_video_camera), ('videocassette', o_videocassette),
+    ('magnifying_glass_tilted_left', o_magnifying_glass_tilted_left),
+    ('magnifying_glass_tilted_right', o_magnifying_glass_tilted_right), ('candle', o_candle),
+    ('light_bulb', o_light_bulb), ('flashlight', o_flashlight), ('red_paper_lantern', o_red_paper_lantern),
+    ('diya_lamp', o_diya_lamp), ('notebook_with_decorative_cover', o_notebook_with_decorative_cover),
+    ('closed_book', o_closed_book), ('open_book', o_open_book), ('green_book', o_green_book),
+    ('blue_book', o_blue_book), ('orange_book', o_orange_book), ('books', o_books), ('notebook', o_notebook),
+    ('ledger', o_ledger), ('page_with_curl', o_page_with_curl), ('scroll', o_scroll),
+    ('page_facing_up', o_page_facing_up), ('newspaper', o_newspaper), ('rolled_up_newspaper', o_rolled_up_newspaper),
+    ('bookmark_tabs', o_bookmark_tabs), ('bookmark', o_bookmark), ('label', o_label), ('coin', o_coin),
+    ('money_bag', o_money_bag), ('treasure_chest', o_treasure_chest), ('yen_banknote', o_yen_banknote),
+    ('dollar_banknote', o_dollar_banknote), ('euro_banknote', o_euro_banknote), ('pound_banknote', o_pound_banknote),
+    ('money_with_wings', o_money_with_wings), ('credit_card', o_credit_card), ('receipt', o_receipt),
+    ('chart_increasing_with_yen', o_chart_increasing_with_yen), ('envelope', o_envelope), ('e_mail', o_e_mail),
+    ('incoming_envelope', o_incoming_envelope), ('envelope_with_arrow', o_envelope_with_arrow),
+    ('outbox_tray', o_outbox_tray), ('inbox_tray', o_inbox_tray), ('package', o_package),
+    ('closed_mailbox_with_raised_flag', o_closed_mailbox_with_raised_flag),
+    ('closed_mailbox_with_lowered_flag', o_closed_mailbox_with_lowered_flag),
+    ('open_mailbox_with_raised_flag', o_open_mailbox_with_raised_flag),
+    ('open_mailbox_with_lowered_flag', o_open_mailbox_with_lowered_flag), ('postbox', o_postbox),
+    ('ballot_box_with_ballot', o_ballot_box_with_ballot), ('pencil', o_pencil), ('black_nib', o_black_nib),
+    ('fountain_pen', o_fountain_pen), ('pen', o_pen), ('paintbrush', o_paintbrush), ('crayon', o_crayon),
+    ('memo', o_memo), ('briefcase', o_briefcase), ('file_folder', o_file_folder),
+    ('open_file_folder', o_open_file_folder), ('card_index_dividers', o_card_index_dividers),
+    ('calendar', o_calendar), ('tear_off_calendar', o_tear_off_calendar), ('spiral_notepad', o_spiral_notepad),
+    ('spiral_calendar', o_spiral_calendar), ('card_index', o_card_index), ('chart_increasing', o_chart_increasing),
+    ('chart_decreasing', o_chart_decreasing), ('bar_chart', o_bar_chart), ('clipboard', o_clipboard),
+    ('pushpin', o_pushpin), ('round_pushpin', o_round_pushpin), ('paperclip', o_paperclip),
+    ('linked_paperclips', o_linked_paperclips), ('straight_ruler', o_straight_ruler),
+    ('triangular_ruler', o_triangular_ruler), ('scissors', o_scissors), ('card_file_box', o_card_file_box),
+    ('file_cabinet', o_file_cabinet), ('wastebasket', o_wastebasket), ('locked', o_locked), ('unlocked', o_unlocked),
+    ('locked_with_pen', o_locked_with_pen), ('locked_with_key', o_locked_with_key), ('key', o_key),
+    ('old_key', o_old_key), ('hammer', o_hammer), ('axe', o_axe), ('pick', o_pick),
+    ('hammer_and_pick', o_hammer_and_pick), ('hammer_and_wrench', o_hammer_and_wrench), ('dagger', o_dagger),
+    ('crossed_swords', o_crossed_swords), ('bomb', o_bomb), ('boomerang', o_boomerang),
+    ('bow_and_arrow', o_bow_and_arrow), ('shield', o_shield), ('carpentry_saw', o_carpentry_saw),
+    ('wrench', o_wrench), ('screwdriver', o_screwdriver), ('nut_and_bolt', o_nut_and_bolt), ('gear', o_gear),
+    ('clamp', o_clamp), ('balance_scale', o_balance_scale), ('white_cane', o_white_cane), ('link', o_link),
+    ('broken_chain', o_broken_chain), ('chains', o_chains), ('hook', o_hook), ('toolbox', o_toolbox),
+    ('magnet', o_magnet), ('ladder', o_ladder), ('shovel', o_shovel), ('alembic', o_alembic),
+    ('test_tube', o_test_tube), ('petri_dish', o_petri_dish), ('dna', o_dna), ('microscope', o_microscope),
+    ('telescope', o_telescope), ('satellite_antenna', o_satellite_antenna), ('syringe', o_syringe),
+    ('drop_of_blood', o_drop_of_blood), ('pill', o_pill), ('adhesive_bandage', o_adhesive_bandage),
+    ('crutch', o_crutch), ('stethoscope', o_stethoscope), ('x_ray', o_x_ray), ('door', o_door),
+    ('elevator', o_elevator), ('mirror', o_mirror), ('window', o_window), ('bed', o_bed),
+    ('couch_and_lamp', o_couch_and_lamp), ('chair', o_chair), ('toilet', o_toilet), ('plunger', o_plunger),
+    ('shower', o_shower), ('bathtub', o_bathtub), ('mouse_trap', o_mouse_trap), ('razor', o_razor),
+    ('lotion_bottle', o_lotion_bottle), ('safety_pin', o_safety_pin), ('broom', o_broom), ('basket', o_basket),
+    ('roll_of_paper', o_roll_of_paper), ('bucket', o_bucket), ('soap', o_soap), ('bubbles', o_bubbles),
+    ('toothbrush', o_toothbrush), ('sponge', o_sponge), ('fire_extinguisher', o_fire_extinguisher),
+    ('shopping_cart', o_shopping_cart), ('cigarette', o_cigarette), ('coffin', o_coffin), ('headstone', o_headstone),
+    ('funeral_urn', o_funeral_urn), ('nazar_amulet', o_nazar_amulet), ('hamsa', o_hamsa), ('moai', o_moai),
+    ('placard', o_placard), ('identification_card', o_identification_card),
     # Symbols
     ('atm_sign', atm_sign), ('litter_in_bin_sign', litter_in_bin_sign), ('potable_water', potable_water),
     ('wheelchair_symbol', tiled('♿', font='sans')), ('men_s_room', men_s_room), ('women_s_room', women_s_room),
@@ -4869,7 +6110,19 @@ RENAMED = {'ghost': 'Ghost Emoji', 'alien': 'Alien Emoji', 'zzz': 'ZZZ',  # Hall
            'fireworks': 'Fireworks Emoji', 'ticket': 'Ticket Emoji', 'soccer_ball': 'Soccer Ball Emoji',
            'baseball': 'Baseball Emoji', 'basketball': 'Basketball Emoji', 'tennis': 'Tennis Emoji',
            'bowling': 'Bowling Emoji', 'boxing_glove': 'Boxing Glove Emoji', 'kite': 'Kite Emoji',
-           'joystick': 'Joystick Emoji'}
+           'joystick': 'Joystick Emoji',
+           # Objects: Unicode's spelling, and " Emoji" where another level has the name (Instruments, New Year, Energy,
+           # Retro, Halloween, Space)
+           't_shirt': 'T-Shirt', 'one_piece_swimsuit': 'One-Piece Swimsuit', 'woman_s_clothes': "Woman's Clothes",
+           'man_s_shoe': "Man's Shoe", 'high_heeled_shoe': 'High-Heeled Shoe', 'woman_s_sandal': "Woman's Sandal",
+           'woman_s_boot': "Woman's Boot", 'woman_s_hat': "Woman's Hat",
+           'rescue_worker_s_helmet': "Rescue Worker's Helmet", 'dvd': 'DVD',
+           'rolled_up_newspaper': 'Rolled-Up Newspaper', 'e_mail': 'E-Mail', 'tear_off_calendar': 'Tear-Off Calendar',
+           'dna': 'DNA', 'x_ray': 'X-Ray', 'bell': 'Bell Emoji', 'saxophone': 'Saxophone Emoji',
+           'trumpet': 'Trumpet Emoji', 'accordion': 'Accordion Emoji', 'guitar': 'Guitar Emoji',
+           'violin': 'Violin Emoji', 'drum': 'Drum Emoji', 'maracas': 'Maracas Emoji', 'harp': 'Harp Emoji',
+           'battery': 'Battery Emoji', 'floppy_disk': 'Floppy Disk Emoji', 'candle': 'Candle Emoji',
+           'telescope': 'Telescope Emoji'}
 
 
 def title(slug):
@@ -4884,7 +6137,7 @@ if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
     worst = []
-    assert len(SPEC) == 1029 and len(set(ORDER)) == 1029
+    assert len(SPEC) == 1295 and len(set(ORDER)) == 1295
     for slug, draw in SPEC:
         p = Pic()
         draw(p)

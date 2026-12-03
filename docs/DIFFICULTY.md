@@ -44,7 +44,7 @@ karışıklaşıyor.
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 375 (rafta 7925 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 8300
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 375 (rafta 9255 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 9630
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
 - **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
@@ -84,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 1660 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–92) > Medium (%63–67) > Hard > Extreme (%0–33). Kalabalık
+**Sonuç:** 1926 bölümün hepsinde (oyundaki 75'i ve raftakiler) Very Easy ≥ %90 > Easy (%79–92) > Medium (%63–67) > Hard > Extreme (%0–33). Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
