@@ -159,6 +159,129 @@ def haunted_house(p):
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
 
+
+# The Halloween sights added later.
+BONE, BANDAGE, STONE, STRAW, TEAL = '#ece6d2', '#d8cfb4', '#8f8aa3', '#e8c35a', '#2ec4b6'
+
+
+def candy_corn(p):
+    p.poly([(24, 4), (36, 30), (12, 30)], WHT)                         # the white tip
+    p.poly([(18.5, 16), (29.5, 16), (34, 26), (14, 26)], ORG)          # the orange middle
+    p.poly([(14, 26), (34, 26), (36, 30), (12, 30)], YEL)              # the yellow base
+    p.d.pieslice((12, 26, 36, 34), 0, 180, fill=rgb(YEL))
+
+
+def tombstone(p):
+    p.d.rounded_rectangle((14, 6, 34, 33), radius=8, fill=rgb(STONE))  # the stone
+    p.rect((20, 12, 28, 13), INK); p.rect((23, 9, 24, 18), INK)        # a cross carved on it
+    for y in (22, 25): p.rect((18, y, 30, y), INK)                     # words
+    p.ell((8, 28, 16, 33), GRN); p.ell((32, 29, 40, 33), GRN)          # grass tufts
+
+
+def magic_potion(p):
+    p.rect((21, 4, 26, 12), PUR); p.rect((20, 2, 27, 4), BRN)          # the neck and cork
+    p.ell((11, 11, 36, 34), PUR)                                       # the round bottle
+    p.d.chord((13, 13, 34, 32), 0, 180, fill=rgb(GRN))                 # the glowing potion
+    for (x, y) in ((18, 25), (26, 27), (22, 22)): p.ell((x, y, x + 2, y + 2), WHT)  # bubbles
+    p.ell((15, 14, 18, 18), WHT)                                       # a shine
+
+
+def treat_bag(p):
+    p.poly([(12, 12), (36, 12), (38, 33), (10, 33)], ORG)              # the bag
+    p.d.arc((16, 2, 32, 20), 180, 360, fill=rgb(BRN), width=2)         # its handle
+    p.poly([(18, 20), (22, 20), (20, 24)], INK); p.poly([(26, 20), (30, 20), (28, 24)], INK)  # a pumpkin face
+    p.poly([(17, 27), (31, 27), (28, 30), (20, 30)], INK)
+    for (x, c) in ((14, RED), (22, YEL), (30, GRN)): p.ell((x, 8, x + 4, 13), c)  # sweets on top
+
+
+def raven(p):
+    p.ell((-6, 2, 18, 26), MOON)                                       # the moon
+    p.rect((4, 27, 44, 28), BRN)                                       # a branch
+    p.ell((16, 10, 34, 26), INK)                                       # the bird
+    p.ell((28, 6, 38, 15), INK)                                        # head
+    p.poly([(37, 10), (44, 12), (37, 13)], STONE)                      # beak
+    p.poly([(16, 18), (8, 24), (18, 24)], INK)                         # tail
+    p.rect((33, 9, 34, 10), YEL)                                       # eye
+    p.rect((22, 26, 23, 27), YEL); p.rect((27, 26, 28, 27), YEL)       # feet
+
+
+def skeleton(p):
+    p.ell((18, 2, 30, 12), BONE)                                       # skull
+    p.rect((20, 6, 22, 8), INK); p.rect((26, 6, 28, 8), INK); p.rect((22, 10, 26, 10), INK)
+    p.rect((23, 12, 24, 22), BONE)                                     # spine
+    for y in (14, 17, 20): p.rect((18, y, 29, y), BONE)                # ribs
+    p.line([(18, 14), (12, 22)], BONE, 2); p.line([(29, 14), (36, 8)], BONE, 2)  # arms, one waving
+    p.rect((19, 22, 28, 24), BONE)                                     # hips
+    p.line([(20, 24), (18, 33)], BONE, 2); p.line([(27, 24), (30, 33)], BONE, 2)  # legs
+
+
+def mummy(p):
+    p.d.rounded_rectangle((15, 4, 33, 33), radius=6, fill=rgb(BANDAGE))
+    for y in range(7, 33, 4): p.line([(15, y), (33, y + 2)], BONE)     # the wrappings
+    p.rect((19, 11, 29, 14), INK)                                      # the eye slit
+    p.rect((20, 12, 21, 13), YEL); p.rect((26, 12, 27, 13), YEL)       # glowing eyes
+    p.line([(15, 16), (6, 14)], BANDAGE, 3); p.line([(33, 16), (42, 14)], BANDAGE, 3)  # arms out
+    p.line([(33, 28), (38, 34)], BONE)                                 # a loose bandage
+
+
+def scarecrow(p):
+    p.rect((23, 8, 24, 33), BRN); p.rect((8, 13, 40, 14), BRN)         # the cross of poles
+    p.rect((16, 12, 32, 24), RED)                                      # the shirt
+    for x in (19, 27): p.rect((x, 12, x, 24), DORG)                    # plaid
+    p.rect((16, 18, 32, 18), DORG)
+    p.ell((18, 3, 29, 13), STRAW)                                      # the sack head
+    p.rect((21, 7, 22, 8), INK); p.rect((25, 7, 26, 8), INK); p.rect((21, 10, 26, 10), INK)
+    p.poly([(15, 4), (32, 4), (28, 0), (19, 0)], BRN)                  # the hat
+    for x in (10, 13, 35, 38): p.rect((x, 15, x, 17), STRAW)           # straw from the sleeves
+    p.rect((17, 25, 30, 27), STRAW)
+
+
+def pumpkin_patch(p):
+    for (x, y, r) in ((4, 24, 5), (16, 22, 7), (32, 23, 6), (42, 26, 4)):  # pumpkins on the hill
+        p.ell((x - r - 2, y - r + 2, x + r + 2, y + r + 2), ORG)
+        p.line([(x, y - r + 3), (x, y + r + 1)], DORG)
+        p.rect((x - 1, y - r, x, y - r + 2), GRN)
+    p.d.arc((20, 6, 40, 22), 200, 330, fill=rgb(GRN), width=1)         # curly vines
+    p.d.arc((0, 8, 14, 22), 220, 340, fill=rgb(GRN), width=1)
+    p.ell((36, 3, 44, 11), MOON)
+
+
+def vampire_cape(p):
+    p.poly([(24, 4), (6, 34), (42, 34)], INK)                          # the black cape
+    p.poly([(24, 8), (13, 33), (35, 33)], RED)                         # its red lining
+    p.poly([(14, 4), (24, 10), (34, 4), (30, 12), (18, 12)], INK)      # the high collar
+    p.ell((21, 9, 27, 13), STONE)                                      # the clasp
+    p.rect((23, 10, 24, 11), YEL)
+
+
+def spell_book(p):
+    p.poly([(6, 10), (24, 14), (24, 34), (6, 30)], PUR)                # the open book
+    p.poly([(42, 10), (24, 14), (24, 34), (42, 30)], PUR)
+    p.poly([(8, 11), (23, 15), (23, 32), (8, 28)], BONE); p.poly([(40, 11), (25, 15), (25, 32), (40, 28)], BONE)  # pages
+    for y in (18, 22, 26): p.line([(10, y - 2), (21, y + 1)], STONE); p.line([(27, y + 1), (38, y - 2)], STONE)  # spells
+    p.poly([(32, 18), (35, 18), (33.5, 15)], GRN)                      # a rune
+    for (x, y) in ((14, 4), (24, 2), (34, 5), (20, 8), (29, 9)): p.rect((x, y, x, y + 1), YEL)  # magic sparks
+    p.rect((23, 14, 25, 34), INK)                                      # the spine
+
+
+def monster_mask(p):
+    p.d.rounded_rectangle((12, 4, 36, 32), radius=5, fill=rgb(GRN))    # the green face
+    p.rect((12, 4, 36, 9), INK)                                        # flat black hair
+    for x in range(13, 36, 4): p.rect((x, 9, x + 1, 11), INK)
+    p.rect((16, 14, 21, 18), WHT); p.rect((27, 14, 32, 18), WHT)       # eyes
+    p.rect((18, 15, 19, 17), INK); p.rect((29, 15, 30, 17), INK)
+    p.rect((17, 25, 31, 26), INK)                                      # the stitched mouth
+    for x in range(18, 31, 3): p.rect((x, 24, x, 27), INK)
+    p.rect((8, 18, 11, 22), STONE); p.rect((37, 18, 40, 22), STONE)    # the bolts
+    p.rect((23, 19, 25, 22), TEAL)                                     # a scar
+
+
+ORDER += ['skeleton', 'mummy', 'tombstone', 'scarecrow', 'candy-corn', 'magic-potion', 'treat-bag', 'raven',
+          'pumpkin-patch', 'vampire-cape', 'spell-book', 'monster-mask']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[12:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)

@@ -104,28 +104,28 @@
       "themeId": "instruments",
       "name": "Instruments",
       "unlockAfter": 2,
-      "levels": ["music-triangle", "music-maracas", "music-tambourine", "music-drum", "music-trumpet", "music-xylophone", "music-guitar", "music-violin", "music-saxophone", "music-harp", "music-accordion", "music-piano"],
+      "levels": ["music-triangle", "music-maracas", "music-harmonica", "music-tambourine", "music-french-horn", "music-drum", "music-cymbals", "music-trumpet", "music-clarinet", "music-xylophone", "music-tuba", "music-guitar", "music-ukulele", "music-oboe", "music-violin", "music-cello", "music-double-bass", "music-bongo-drums", "music-saxophone", "music-bagpipes", "music-harp", "music-pipe-organ", "music-accordion", "music-piano"],
       "visual": { "cover": "music-guitar", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f3eefc", "tableTint": "#f1ecf8", "truckVariant": "standard" }
     },
     {
       "themeId": "sports",
       "name": "Sports",
       "unlockAfter": 2,
-      "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-table-tennis", "sport-golf", "sport-tennis-court", "sport-bowling", "sport-soccer-goal", "sport-boxing-glove", "sport-basketball-hoop", "sport-hockey", "sport-roller-skate", "sport-soccer-field", "sport-beach-volleyball", "sport-swimming-pool", "sport-ski-slope"],
+      "levels": ["sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-rugby-ball", "sport-shuttlecock", "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-table-tennis", "sport-cricket-bat", "sport-golf", "sport-surfboard", "sport-tennis-court", "sport-bowling", "sport-archery-target", "sport-soccer-goal", "sport-boxing-glove", "sport-basketball-hoop", "sport-hockey", "sport-roller-skate", "sport-soccer-field", "sport-beach-volleyball", "sport-swimming-pool", "sport-ski-slope"],
       "visual": { "cover": "sport-soccer-ball", "cardColor": "#2a9d8f", "cardShade": "#1b6b61", "boardColor": "#eaf2f8", "tableTint": "#e8eff4", "truckVariant": "standard" }
     },
     {
       "themeId": "new-year",
       "name": "New Year",
       "unlockAfter": 2,
-      "levels": ["newyear-bauble", "newyear-candy-cane", "newyear-gift", "newyear-bell", "newyear-santa-hat", "newyear-stocking", "newyear-gingerbread", "newyear-snowman", "newyear-reindeer", "newyear-sleigh", "newyear-tree", "newyear-fireworks"],
+      "levels": ["newyear-bauble", "newyear-candy-cane", "newyear-calendar-page", "newyear-gift", "newyear-hot-cocoa", "newyear-bell", "newyear-ice-skates", "newyear-santa-hat", "newyear-mistletoe", "newyear-stocking", "newyear-party-horn", "newyear-gingerbread", "newyear-ice-castle", "newyear-wreath", "newyear-snowman", "newyear-paper-lantern", "newyear-woolly-scarf", "newyear-confetti", "newyear-reindeer", "newyear-countdown-clock", "newyear-sleigh", "newyear-garland", "newyear-tree", "newyear-fireworks"],
       "visual": { "cover": "newyear-tree", "cardColor": "#c62f3b", "cardShade": "#7f1d26", "boardColor": "#e9edf8", "tableTint": "#e8ebf4", "truckVariant": "standard" }
     },
     {
       "themeId": "halloween",
       "name": "Halloween",
       "unlockAfter": 2,
-      "levels": ["halloween-candy", "halloween-ghost", "halloween-bat", "halloween-witch-hat", "halloween-jack-o-lantern", "halloween-spider-web", "halloween-candle", "halloween-cauldron", "halloween-black-cat", "halloween-broomstick", "halloween-owl", "halloween-haunted-house"],
+      "levels": ["halloween-candy", "halloween-ghost", "halloween-skeleton", "halloween-bat", "halloween-candy-corn", "halloween-witch-hat", "halloween-tombstone", "halloween-jack-o-lantern", "halloween-mummy", "halloween-spider-web", "halloween-magic-potion", "halloween-candle", "halloween-pumpkin-patch", "halloween-vampire-cape", "halloween-raven", "halloween-cauldron", "halloween-scarecrow", "halloween-monster-mask", "halloween-black-cat", "halloween-spell-book", "halloween-broomstick", "halloween-treat-bag", "halloween-owl", "halloween-haunted-house"],
       "visual": { "cover": "halloween-jack-o-lantern", "cardColor": "#ff8c1a", "cardShade": "#a8530c", "boardColor": "#efe9f6", "tableTint": "#ece7f2", "truckVariant": "standard" }
     },
     {

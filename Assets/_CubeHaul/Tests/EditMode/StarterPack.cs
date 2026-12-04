@@ -198,24 +198,32 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Instruments theme's levels, the plainest first.</summary>
         public static readonly string[] InstrumentIds =
-            new[] { "triangle", "maracas", "tambourine", "drum", "trumpet", "xylophone", "guitar", "violin", "saxophone", "harp", "accordion", "piano" }
+            new[] { "triangle", "maracas", "harmonica", "tambourine", "french-horn", "drum", "cymbals", "trumpet",
+                    "clarinet", "xylophone", "tuba", "guitar", "ukulele", "oboe", "violin", "cello", "double-bass",
+                    "bongo-drums", "saxophone", "bagpipes", "harp", "pipe-organ", "accordion", "piano" }
                 .Select(s => "music-" + s).ToArray();
 
         /// <summary>The Sports theme's levels, the plainest first.</summary>
         public static readonly string[] SportIds =
-            new[] { "dumbbell", "soccer-ball", "basketball", "shuttlecock", "baseball", "tennis", "ping-pong", "table-tennis", "golf", "tennis-court",
-                    "bowling", "soccer-goal", "boxing-glove", "basketball-hoop", "hockey", "roller-skate", "soccer-field", "beach-volleyball",
-                    "swimming-pool", "ski-slope" }
+            new[] { "dumbbell", "soccer-ball", "basketball", "rugby-ball", "shuttlecock", "baseball", "tennis", "ping-pong",
+                    "table-tennis", "cricket-bat", "golf", "surfboard", "tennis-court", "bowling", "archery-target",
+                    "soccer-goal", "boxing-glove", "basketball-hoop", "hockey", "roller-skate", "soccer-field",
+                    "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>The New Year theme's levels, the plainest first.</summary>
         public static readonly string[] NewYearIds =
-            new[] { "bauble", "candy-cane", "gift", "bell", "santa-hat", "stocking", "gingerbread", "snowman", "reindeer", "sleigh", "tree", "fireworks" }
+            new[] { "bauble", "candy-cane", "calendar-page", "gift", "hot-cocoa", "bell", "ice-skates", "santa-hat",
+                    "mistletoe", "stocking", "party-horn", "gingerbread", "ice-castle", "wreath", "snowman",
+                    "paper-lantern", "woolly-scarf", "confetti", "reindeer", "countdown-clock", "sleigh", "garland", "tree",
+                    "fireworks" }
                 .Select(s => "newyear-" + s).ToArray();
 
         /// <summary>The Halloween theme's levels, the plainest first.</summary>
         public static readonly string[] HalloweenIds =
-            new[] { "candy", "ghost", "bat", "witch-hat", "jack-o-lantern", "spider-web", "candle", "cauldron", "black-cat", "broomstick", "owl", "haunted-house" }
+            new[] { "candy", "ghost", "skeleton", "bat", "candy-corn", "witch-hat", "tombstone", "jack-o-lantern", "mummy",
+                    "spider-web", "magic-potion", "candle", "pumpkin-patch", "vampire-cape", "raven", "cauldron",
+                    "scarecrow", "monster-mask", "black-cat", "spell-book", "broomstick", "treat-bag", "owl", "haunted-house" }
                 .Select(s => "halloween-" + s).ToArray();
 
         /// <summary>The Zoo theme's levels, the plainest first.</summary>
@@ -636,7 +644,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Sports theme's eight scenes (the sports in their places), added after its twelve pieces of equipment.</summary>
         public static readonly string[] SportSceneIds =
-            new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
+            new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope",
+                "surfboard" }
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the added animals, sights of nature and vehicles.</summary>
