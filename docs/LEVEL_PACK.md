@@ -1580,7 +1580,7 @@ süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Watering Can** | `level-2383-gdn-watering-can.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
-| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
+| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %96 | Easy |
 | 3 | **Garden Spade** | `level-2385-gdn-garden-spade.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %96 | Easy |
 | 4 | **Trowel** | `level-2386-gdn-trowel.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %92 | Easy |
 | 5 | **Hand Fork** | `level-2387-gdn-hand-fork.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %92 | Easy |
@@ -1598,7 +1598,7 @@ süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda
 | 17 | **Chainsaw** | `level-2399-gdn-chainsaw.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %58 | Hard |
 | 18 | **Compost Bin** | `level-2400-gdn-compost-bin.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %54 | Hard |
 | 19 | **Pressure Sprayer** | `level-2401-gdn-pressure-sprayer.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %50 | Hard |
-| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %50 | Hard |
+| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %50 | Hard |
 | 21 | **Wheelbarrow** | `level-2403-gdn-wheelbarrow.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %46 | Hard |
 | 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %42 | Expert |
 | 23 | **Seed Packet** | `level-2405-gdn-seed-packet.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |

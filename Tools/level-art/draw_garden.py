@@ -260,7 +260,7 @@ def scythe(p):
 
 
 def dibber(p):
-    p.rect((0, 29, 47, 35), DWOOD)                                         # a seed bed
+    p.rect((0, 29, 47, 32), DWOOD)                                         # a seed bed
     for x in (6, 34, 42): p.ell((x - 2, 30, x + 2, 32), INK)               # holes made already
     for x in (6, 42): p.rect((x, 25, x, 29), GRN); p.dot(x - 1, 26, GRN); p.dot(x + 1, 25, GRN)  # seedlings in two
     p.rect((14, 2, 30, 6), WOOD)                                           # the T-handle
@@ -278,7 +278,7 @@ def garden_kneeler(p):
 
 
 def bulb_planter(p):
-    p.rect((0, 30, 47, 35), DWOOD)                                         # a bed of soil
+    p.rect((0, 29, 47, 32), DWOOD)                                         # a bed of soil
     p.rect((14, 2, 34, 5), RED)                                            # the T-handle
     p.rect((22, 5, 26, 11), RED)
     p.poly([(16, 11), (32, 11), (30, 27), (18, 27)], SILV)                 # the coring tube
