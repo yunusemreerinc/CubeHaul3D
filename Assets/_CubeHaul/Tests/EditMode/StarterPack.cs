@@ -256,7 +256,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Garden Tools theme's levels, the easiest first.</summary>
         public static readonly string[] GardenIds =
-            new[] { GDNORDER }
+            new[] { "watering-can", "dibber", "garden-spade", "trowel", "hand-fork", "pitchfork", "sprinkler", "garden-kneeler", "rake", "scythe", "hoe", "lawn-mower",
+                    "hedge-trimmer", "hedge-shears", "garden-hose", "pruning-shears", "chainsaw", "compost-bin", "pressure-sprayer", "bulb-planter", "wheelbarrow", "leaf-blower", "seed-packet", "loppers" }
                 .Select(s => "gdn-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>

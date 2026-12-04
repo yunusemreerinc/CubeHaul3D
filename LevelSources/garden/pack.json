@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Garden Tools (the watering can to the loppers)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "gdn-watering-can", "name": "Watering Can", "themeId": "garden", "image": "gdn-watering-can.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "gdn-dibber", "name": "Dibber", "themeId": "garden", "image": "gdn-dibber.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "gdn-garden-spade", "name": "Garden Spade", "themeId": "garden", "image": "gdn-garden-spade.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 2.0, "targetWinRate": 0.958},
+    {"levelId": "gdn-trowel", "name": "Trowel", "themeId": "garden", "image": "gdn-trowel.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "gdn-hand-fork", "name": "Hand Fork", "themeId": "garden", "image": "gdn-hand-fork.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "gdn-pitchfork", "name": "Pitchfork", "themeId": "garden", "image": "gdn-pitchfork.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 2.0, "targetWinRate": 0.875},
+    {"levelId": "gdn-sprinkler", "name": "Sprinkler", "themeId": "garden", "image": "gdn-sprinkler.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 2.0, "targetWinRate": 0.875},
+    {"levelId": "gdn-garden-kneeler", "name": "Garden Kneeler", "themeId": "garden", "image": "gdn-garden-kneeler.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "gdn-rake", "name": "Rake", "themeId": "garden", "image": "gdn-rake.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "gdn-scythe", "name": "Scythe", "themeId": "garden", "image": "gdn-scythe.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "gdn-hoe", "name": "Hoe", "themeId": "garden", "image": "gdn-hoe.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "gdn-lawn-mower", "name": "Lawn Mower", "themeId": "garden", "image": "gdn-lawn-mower.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.625},
+    {"levelId": "gdn-hedge-trimmer", "name": "Hedge Trimmer", "themeId": "garden", "image": "gdn-hedge-trimmer.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 3.0, "targetWinRate": 0.625},
+    {"levelId": "gdn-hedge-shears", "name": "Hedge Shears", "themeId": "garden", "image": "gdn-hedge-shears.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "gdn-garden-hose", "name": "Garden Hose", "themeId": "garden", "image": "gdn-garden-hose.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "gdn-pruning-shears", "name": "Pruning Shears", "themeId": "garden", "image": "gdn-pruning-shears.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "gdn-chainsaw", "name": "Chainsaw", "themeId": "garden", "image": "gdn-chainsaw.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "gdn-compost-bin", "name": "Compost Bin", "themeId": "garden", "image": "gdn-compost-bin.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "gdn-pressure-sprayer", "name": "Pressure Sprayer", "themeId": "garden", "image": "gdn-pressure-sprayer.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "gdn-bulb-planter", "name": "Bulb Planter", "themeId": "garden", "image": "gdn-bulb-planter.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "gdn-wheelbarrow", "name": "Wheelbarrow", "themeId": "garden", "image": "gdn-wheelbarrow.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 1.0, "targetWinRate": 0.458},
+    {"levelId": "gdn-leaf-blower", "name": "Leaf Blower", "themeId": "garden", "image": "gdn-leaf-blower.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.5, "targetWinRate": 0.417},
+    {"levelId": "gdn-seed-packet", "name": "Seed Packet", "themeId": "garden", "image": "gdn-seed-packet.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "gdn-loppers", "name": "Loppers", "themeId": "garden", "image": "gdn-loppers.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.0, "targetWinRate": 0.333}
+  ]
+}
