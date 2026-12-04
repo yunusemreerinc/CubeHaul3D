@@ -47,7 +47,7 @@
 - **Kitchenware:** 24 mutfak eşyası, oklavadan baharatlığa, kolaydan uzmana; rafta (§3.39).
 - **Garden Tools:** 24 bahçe aleti, sulama kabından dal makasına, kolaydan uzmana; rafta (§3.40).
 - **Flowers:** 24 çiçek, papatyadan orkideye, kolaydan uzmana; rafta (§3.41).
-- **Plants:** 24 bitki, kolaydan uzmana; rafta (§3.42).
+- **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 
 Toplam 2454 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2379'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
@@ -1650,6 +1650,51 @@ buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün tema
 | 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
 | 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %38 | Expert |
 | 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %33 | Expert |
+
+### 3.42 Plants: bitkiler (rafta)
+
+Plants teması 24 bölüm: çiçek dışındaki bitkiler, kolaydan uzmana (`Tools/level-art/draw_plants.py`, kaynaklar
+`LevelSources/plants/`). Emojilerin kaktüsü, saksı bitkisi, fidesi, otu (Herb), yoncaları, palmiye, çam ve öteki
+ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekrar edilmedi; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Krem arka plan (`#f3e6cf`), altında toprak (`#8c6a48`); 1728 küp, 5–9 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Deve tabanı, aloe vera, bambu, eğrelti otu, çalı topu, pamuk, buğday, ibrik bitkisi, meşe, paşa kılıcı,
+  salkım söğüt, sukulent, fesleğen, sarmaşık, para ağacı, yosun, baobab, papirüs, su kamışı, biberiye, bonsai, kurdele
+  çiçeği, Venüs sinek kapanı ve dev su yosunu (kelp).
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve plants`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı deve tabanı.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Monstera** | `level-2431-plt-monstera.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Aloe Vera** | `level-2432-plt-aloe-vera.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
+| 3 | **Bamboo** | `level-2433-plt-bamboo.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %96 | Easy |
+| 4 | **Fern** | `level-2434-plt-fern.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
+| 5 | **Tumbleweed** | `level-2435-plt-tumbleweed.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
+| 6 | **Cotton Plant** | `level-2436-plt-cotton-plant.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
+| 7 | **Wheat** | `level-2437-plt-wheat.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %83 | Medium |
+| 8 | **Pitcher Plant** | `level-2438-plt-pitcher-plant.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %83 | Medium |
+| 9 | **Oak Tree** | `level-2439-plt-oak-tree.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
+| 10 | **Snake Plant** | `level-2440-plt-snake-plant.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %75 | Medium |
+| 11 | **Weeping Willow** | `level-2441-plt-weeping-willow.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %71 | Medium |
+| 12 | **Succulent** | `level-2442-plt-succulent.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %71 | Medium |
+| 13 | **Basil** | `level-2443-plt-basil.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %67 | Medium |
+| 14 | **Ivy** | `level-2444-plt-ivy.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
+| 15 | **Jade Plant** | `level-2445-plt-jade-plant.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %62 | Hard |
+| 16 | **Moss** | `level-2446-plt-moss.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %58 | Hard |
+| 17 | **Baobab** | `level-2447-plt-baobab.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %58 | Hard |
+| 18 | **Papyrus** | `level-2448-plt-papyrus.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %54 | Hard |
+| 19 | **Cattail** | `level-2449-plt-cattail.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %50 | Hard |
+| 20 | **Rosemary** | `level-2450-plt-rosemary.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %50 | Hard |
+| 21 | **Bonsai** | `level-2451-plt-bonsai.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %46 | Hard |
+| 22 | **Spider Plant** | `level-2452-plt-spider-plant.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
+| 23 | **Venus Flytrap** | `level-2453-plt-venus-flytrap.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %38 | Expert |
+| 24 | **Kelp** | `level-2454-plt-kelp.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %33 | Expert |
 
 ## 4. Testler
 

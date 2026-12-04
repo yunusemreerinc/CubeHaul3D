@@ -1232,7 +1232,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
                 Assert.That(level.Picture.Palette, Does.Contain("#f3e6cf"), e.LevelId + ": the background");
                 Assert.That(level.Picture.Palette, Does.Contain("#8c6a48"), e.LevelId + ": the earth");
-                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
         }
 

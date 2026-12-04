@@ -267,6 +267,13 @@
       "unlockAfter": 2,
       "levels": ["flw-daisy", "flw-carnation", "flw-snowdrop", "flw-calla-lily", "flw-poppy", "flw-lavender", "flw-daffodil", "flw-peony", "flw-magnolia", "flw-bluebell", "flw-morning-glory", "flw-water-lily", "flw-iris", "flw-marigold", "flw-dandelion", "flw-lilac", "flw-bird-of-paradise", "flw-forget-me-not", "flw-pansy", "flw-foxglove", "flw-dahlia", "flw-crocus", "flw-lupin", "flw-orchid"],
       "visual": { "cover": "flw-pansy", "cardColor": "#d63384", "cardShade": "#952257", "boardColor": "#f3f9f4", "tableTint": "#eaf4ec", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "plants",
+      "name": "Plants",
+      "unlockAfter": 2,
+      "levels": ["plt-monstera", "plt-aloe-vera", "plt-bamboo", "plt-fern", "plt-tumbleweed", "plt-cotton-plant", "plt-wheat", "plt-pitcher-plant", "plt-oak-tree", "plt-snake-plant", "plt-weeping-willow", "plt-succulent", "plt-basil", "plt-ivy", "plt-jade-plant", "plt-moss", "plt-baobab", "plt-papyrus", "plt-cattail", "plt-rosemary", "plt-bonsai", "plt-spider-plant", "plt-venus-flytrap", "plt-kelp"],
+      "visual": { "cover": "plt-monstera", "cardColor": "#1f7a4d", "cardShade": "#124a2e", "boardColor": "#fbf5ea", "tableTint": "#f6eedf", "truckVariant": "standard" }
     }
   ]
 }
