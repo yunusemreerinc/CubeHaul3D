@@ -46,7 +46,7 @@
 - **Computers:** 24 bilgisayar ve bilgisayar parçası, delikli karttan hepsi bir arada bilgisayara, kolaydan uzmana; rafta (§3.38).
 - **Kitchenware:** 24 mutfak eşyası, oklavadan baharatlığa, kolaydan uzmana; rafta (§3.39).
 - **Garden Tools:** 24 bahçe aleti, sulama kabından dal makasına, kolaydan uzmana; rafta (§3.40).
-- **Flowers:** 24 çiçek, kolaydan uzmana; rafta (§3.41).
+- **Flowers:** 24 çiçek, papatyadan orkideye, kolaydan uzmana; rafta (§3.41).
 
 Toplam 2430 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2355'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
@@ -1604,6 +1604,51 @@ süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda
 | 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %42 | Expert |
 | 23 | **Seed Packet** | `level-2405-gdn-seed-packet.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
 | 24 | **Loppers** | `level-2406-gdn-loppers.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %33 | Expert |
+
+### 3.41 Flowers: çiçekler (rafta)
+
+Flowers teması 24 bölüm: çiçekler, kolaydan uzmana (`Tools/level-art/draw_flowers.py`, kaynaklar `LevelSources/flowers/`).
+Emojilerin gülü, lalesi, ayçiçeği, nilüferi (Lotus), sümbülü, hibiskusu, çiçek açmış dalı, kiraz çiçeği, beyaz çiçeği,
+buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 1728 küp, 5–9 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Papatya, karanfil, kardelen, gala zambağı, gelincik, lavanta, nergis, şakayık, manolya, çan çiçeği,
+  gündüzsefası, su zambağı, süsen, kadife çiçeği, karahindiba, leylak, cennet kuşu çiçeği, unutmabeni, hercai menekşe,
+  yüksükotu, dalya, çiğdem, acı bakla çiçeği (lupin) ve orkide.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve flowers`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı hercai menekşe.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Daisy** | `level-2407-flw-daisy.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **Carnation** | `level-2408-flw-carnation.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
+| 3 | **Snowdrop** | `level-2409-flw-snowdrop.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %96 | Easy |
+| 4 | **Calla Lily** | `level-2410-flw-calla-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %96 | Easy |
+| 5 | **Poppy** | `level-2411-flw-poppy.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
+| 6 | **Lavender** | `level-2412-flw-lavender.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %92 | Easy |
+| 7 | **Daffodil** | `level-2413-flw-daffodil.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
+| 8 | **Peony** | `level-2414-flw-peony.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %88 | Medium |
+| 9 | **Magnolia** | `level-2415-flw-magnolia.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %83 | Medium |
+| 10 | **Bluebell** | `level-2416-flw-bluebell.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
+| 11 | **Morning Glory** | `level-2417-flw-morning-glory.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
+| 12 | **Water Lily** | `level-2418-flw-water-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %71 | Medium |
+| 13 | **Iris** | `level-2419-flw-iris.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
+| 14 | **Marigold** | `level-2420-flw-marigold.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %67 | Medium |
+| 15 | **Dandelion** | `level-2421-flw-dandelion.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %62 | Hard |
+| 16 | **Lilac** | `level-2422-flw-lilac.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %58 | Hard |
+| 17 | **Bird of Paradise** | `level-2423-flw-bird-of-paradise.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %58 | Hard |
+| 18 | **Forget-Me-Not** | `level-2424-flw-forget-me-not.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %54 | Hard |
+| 19 | **Pansy** | `level-2425-flw-pansy.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
+| 20 | **Foxglove** | `level-2426-flw-foxglove.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %50 | Hard |
+| 21 | **Dahlia** | `level-2427-flw-dahlia.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %46 | Hard |
+| 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
+| 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %38 | Expert |
+| 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %33 | Expert |
 
 ## 4. Testler
 
