@@ -253,6 +253,13 @@
       "unlockAfter": 2,
       "levels": ["kit-rolling-pin", "kit-oven-mitt", "kit-pepper-mill", "kit-kettle", "kit-ladle", "kit-mortar-and-pestle", "kit-whisk", "kit-colander", "kit-spatula", "kit-juicer", "kit-stand-mixer", "kit-frying-pan", "kit-egg-timer", "kit-toaster", "kit-grater", "kit-saucepan", "kit-french-press", "kit-coffee-maker", "kit-waffle-iron", "kit-measuring-cups", "kit-microwave", "kit-blender", "kit-cutting-board", "kit-spice-rack"],
       "visual": { "cover": "kit-kettle", "cardColor": "#ffd166", "cardShade": "#c79a2a", "boardColor": "#eef8f4", "tableTint": "#e6f4ee", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "garden",
+      "name": "Garden Tools",
+      "unlockAfter": 2,
+      "levels": ["gdn-watering-can", "gdn-dibber", "gdn-garden-spade", "gdn-trowel", "gdn-hand-fork", "gdn-pitchfork", "gdn-sprinkler", "gdn-garden-kneeler", "gdn-rake", "gdn-scythe", "gdn-hoe", "gdn-lawn-mower", "gdn-hedge-trimmer", "gdn-hedge-shears", "gdn-garden-hose", "gdn-pruning-shears", "gdn-chainsaw", "gdn-compost-bin", "gdn-pressure-sprayer", "gdn-bulb-planter", "gdn-wheelbarrow", "gdn-leaf-blower", "gdn-seed-packet", "gdn-loppers"],
+      "visual": { "cover": "gdn-watering-can", "cardColor": "#a1c349", "cardShade": "#6b8a2a", "boardColor": "#eef7ec", "tableTint": "#e6f2e3", "truckVariant": "standard" }
     }
   ]
 }

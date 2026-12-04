@@ -47,6 +47,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Communication theme: twenty-four ways of sending a message, old and new, by difficulty (Tools/level-art/draw_communication.py).</item>
     /// <item>The Computers theme: twenty-four computers and the parts inside them, by difficulty (Tools/level-art/draw_computers.py).</item>
     /// <item>The Kitchenware theme: twenty-four kitchen tools and appliances, by difficulty (Tools/level-art/draw_kitchen.py).</item>
+    /// <item>The Garden Tools theme: twenty-four garden tools, by difficulty (Tools/level-art/draw_garden.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -252,6 +253,12 @@ namespace CubeHaul.Tests.EditMode
             new[] { "rolling-pin", "oven-mitt", "pepper-mill", "kettle", "ladle", "mortar-and-pestle", "whisk", "colander", "spatula", "juicer", "stand-mixer", "frying-pan",
                     "egg-timer", "toaster", "grater", "saucepan", "french-press", "coffee-maker", "waffle-iron", "measuring-cups", "microwave", "blender", "cutting-board", "spice-rack" }
                 .Select(s => "kit-" + s).ToArray();
+
+        /// <summary>The Garden Tools theme's levels, the easiest first.</summary>
+        public static readonly string[] GardenIds =
+            new[] { "watering-can", "dibber", "garden-spade", "trowel", "hand-fork", "pitchfork", "sprinkler", "garden-kneeler", "rake", "scythe", "hoe", "lawn-mower",
+                    "hedge-trimmer", "hedge-shears", "garden-hose", "pruning-shears", "chainsaw", "compost-bin", "pressure-sprayer", "bulb-planter", "wheelbarrow", "leaf-blower", "seed-packet", "loppers" }
+                .Select(s => "gdn-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
@@ -561,8 +568,8 @@ namespace CubeHaul.Tests.EditMode
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -644,6 +651,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadComputers() => LevelPack.Read(File.ReadAllText(Path.Combine(ComputersFolder, "pack.json")));
         public static string KitchenFolder => ProjectPaths.Of("LevelSources/kitchen");
         public static LevelPack ReadKitchen() => LevelPack.Read(File.ReadAllText(Path.Combine(KitchenFolder, "pack.json")));
+        public static string GardenFolder => ProjectPaths.Of("LevelSources/garden");
+        public static LevelPack ReadGarden() => LevelPack.Read(File.ReadAllText(Path.Combine(GardenFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -733,7 +742,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadCommunication().Find(levelId);
             if (e != null) return (e, CommunicationFolder);
             e = ReadComputers().Find(levelId);
-            return e != null ? (e, ComputersFolder) : (ReadKitchen().Find(levelId), KitchenFolder);
+            if (e != null) return (e, ComputersFolder);
+            e = ReadKitchen().Find(levelId);
+            return e != null ? (e, KitchenFolder) : (ReadGarden().Find(levelId), GardenFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));
