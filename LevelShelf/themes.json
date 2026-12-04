@@ -274,6 +274,13 @@
       "unlockAfter": 2,
       "levels": ["plt-monstera", "plt-aloe-vera", "plt-bamboo", "plt-fern", "plt-tumbleweed", "plt-cotton-plant", "plt-wheat", "plt-pitcher-plant", "plt-oak-tree", "plt-snake-plant", "plt-weeping-willow", "plt-succulent", "plt-basil", "plt-ivy", "plt-jade-plant", "plt-moss", "plt-baobab", "plt-papyrus", "plt-cattail", "plt-rosemary", "plt-bonsai", "plt-spider-plant", "plt-venus-flytrap", "plt-kelp"],
       "visual": { "cover": "plt-monstera", "cardColor": "#1f7a4d", "cardShade": "#124a2e", "boardColor": "#fbf5ea", "tableTint": "#f6eedf", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "gifts",
+      "name": "Gifts",
+      "unlockAfter": 2,
+      "levels": ["gft-gift-box", "gft-ribbon-bow", "gft-gift-tag", "gft-gift-card", "gft-greeting-card", "gft-locket", "gft-gift-bag", "gft-keychain", "gft-ring-box", "gft-piggy-bank", "gft-christmas-cracker", "gft-mittens", "gft-perfume", "gft-music-box", "gft-advent-calendar", "gft-party-hat", "gft-photo-frame", "gft-wrapping-paper", "gft-jewelry-box", "gft-chocolate-box", "gft-snow-globe", "gft-gift-basket", "gft-pinata", "gft-matryoshka"],
+      "visual": { "cover": "gft-gift-box", "cardColor": "#b5179e", "cardShade": "#760f67", "boardColor": "#fbf6fd", "tableTint": "#f5eef9", "truckVariant": "standard" }
     }
   ]
 }

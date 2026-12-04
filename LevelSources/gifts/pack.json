@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Gifts (the gift box to the matryoshka)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "gft-gift-box", "name": "Gift Box", "themeId": "gifts", "image": "gft-gift-box.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "gft-ribbon-bow", "name": "Ribbon Bow", "themeId": "gifts", "image": "gft-ribbon-bow.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "gft-gift-tag", "name": "Gift Tag", "themeId": "gifts", "image": "gft-gift-tag.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "gft-gift-card", "name": "Gift Card", "themeId": "gifts", "image": "gft-gift-card.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "gft-greeting-card", "name": "Greeting Card", "themeId": "gifts", "image": "gft-greeting-card.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "gft-locket", "name": "Locket", "themeId": "gifts", "image": "gft-locket.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "gft-gift-bag", "name": "Gift Bag", "themeId": "gifts", "image": "gft-gift-bag.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "gft-keychain", "name": "Keychain", "themeId": "gifts", "image": "gft-keychain.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "gft-ring-box", "name": "Ring Box", "themeId": "gifts", "image": "gft-ring-box.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "gft-piggy-bank", "name": "Piggy Bank", "themeId": "gifts", "image": "gft-piggy-bank.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "gft-christmas-cracker", "name": "Christmas Cracker", "themeId": "gifts", "image": "gft-christmas-cracker.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "gft-mittens", "name": "Mittens", "themeId": "gifts", "image": "gft-mittens.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "gft-perfume", "name": "Perfume", "themeId": "gifts", "image": "gft-perfume.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "gft-music-box", "name": "Music Box", "themeId": "gifts", "image": "gft-music-box.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "gft-advent-calendar", "name": "Advent Calendar", "themeId": "gifts", "image": "gft-advent-calendar.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "gft-party-hat", "name": "Party Hat", "themeId": "gifts", "image": "gft-party-hat.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "gft-photo-frame", "name": "Photo Frame", "themeId": "gifts", "image": "gft-photo-frame.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "gft-wrapping-paper", "name": "Wrapping Paper", "themeId": "gifts", "image": "gft-wrapping-paper.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "gft-jewelry-box", "name": "Jewelry Box", "themeId": "gifts", "image": "gft-jewelry-box.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "gft-chocolate-box", "name": "Chocolate Box", "themeId": "gifts", "image": "gft-chocolate-box.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "gft-snow-globe", "name": "Snow Globe", "themeId": "gifts", "image": "gft-snow-globe.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "gft-gift-basket", "name": "Gift Basket", "themeId": "gifts", "image": "gft-gift-basket.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 1.5, "targetWinRate": 0.417},
+    {"levelId": "gft-pinata", "name": "Pinata", "themeId": "gifts", "image": "gft-pinata.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.375},
+    {"levelId": "gft-matryoshka", "name": "Matryoshka", "themeId": "gifts", "image": "gft-matryoshka.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

@@ -48,8 +48,9 @@
 - **Garden Tools:** 24 bahçe aleti, sulama kabından dal makasına, kolaydan uzmana; rafta (§3.40).
 - **Flowers:** 24 çiçek, papatyadan orkideye, kolaydan uzmana; rafta (§3.41).
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
+- **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 
-Toplam 2454 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2379'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2478 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2403'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -1696,11 +1697,57 @@ ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekr
 | 23 | **Venus Flytrap** | `level-2453-plt-venus-flytrap.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %38 | Expert |
 | 24 | **Kelp** | `level-2454-plt-kelp.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %33 | Expert |
 
+### 3.43 Gifts: hediyeler (rafta)
+
+Gifts teması 24 bölüm: hediyeler ve hediye paketleri, kolaydan uzmana (`Tools/level-art/draw_gifts.py`, kaynaklar
+`LevelSources/gifts/`). Emojilerin paketli hediyesi (Wrapped Gift), kurdelesi, balonu, konfeti patlatıcısı, oyuncak
+ayısı ve yüzüğü, New Year temasının hediyesi, yılbaşı topu ve çorabı ile Toys temasının oyuncakları tekrar edilmedi;
+bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 1728 küp, 5–9 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Hediye kutusu, kurdele fiyonk, hediye etiketi, hediye kartı, tebrik kartı, madalyon, hediye çantası,
+  anahtarlık, yüzük kutusu, kumbara, Noel krakeri, eldiven, parfüm, müzik kutusu, advent takvimi, parti şapkası,
+  fotoğraf çerçevesi, ambalaj kâğıdı, mücevher kutusu, çikolata kutusu, kar küresi, hediye sepeti, pinyata ve matruşka.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve gifts`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı hediye kutusu.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Gift Box** | `level-2455-gft-gift-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %100 | Easy |
+| 2 | **Ribbon Bow** | `level-2456-gft-ribbon-bow.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %96 | Easy |
+| 3 | **Gift Tag** | `level-2457-gft-gift-tag.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
+| 4 | **Gift Card** | `level-2458-gft-gift-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
+| 5 | **Greeting Card** | `level-2459-gft-greeting-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
+| 6 | **Locket** | `level-2460-gft-locket.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %88 | Medium |
+| 7 | **Gift Bag** | `level-2461-gft-gift-bag.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
+| 8 | **Keychain** | `level-2462-gft-keychain.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
+| 9 | **Ring Box** | `level-2463-gft-ring-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %79 | Medium |
+| 10 | **Piggy Bank** | `level-2464-gft-piggy-bank.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %75 | Medium |
+| 11 | **Christmas Cracker** | `level-2465-gft-christmas-cracker.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %75 | Medium |
+| 12 | **Mittens** | `level-2466-gft-mittens.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %71 | Medium |
+| 13 | **Perfume** | `level-2467-gft-perfume.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %67 | Medium |
+| 14 | **Music Box** | `level-2468-gft-music-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %67 | Medium |
+| 15 | **Advent Calendar** | `level-2469-gft-advent-calendar.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %62 | Hard |
+| 16 | **Party Hat** | `level-2470-gft-party-hat.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %58 | Hard |
+| 17 | **Photo Frame** | `level-2471-gft-photo-frame.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
+| 18 | **Wrapping Paper** | `level-2472-gft-wrapping-paper.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %54 | Hard |
+| 19 | **Jewelry Box** | `level-2473-gft-jewelry-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
+| 20 | **Chocolate Box** | `level-2474-gft-chocolate-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %50 | Hard |
+| 21 | **Snow Globe** | `level-2475-gft-snow-globe.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %46 | Hard |
+| 22 | **Gift Basket** | `level-2476-gft-gift-basket.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %42 | Expert |
+| 23 | **Pinata** | `level-2477-gft-pinata.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %38 | Expert |
+| 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (433) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (434) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -1708,7 +1755,7 @@ ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekr
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2454 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2478 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1731,7 +1778,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers ve Plants** (2379 bölüm, 11895 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2403 bölüm, 12015 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
