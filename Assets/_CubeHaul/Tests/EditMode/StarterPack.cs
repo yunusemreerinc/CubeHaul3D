@@ -270,7 +270,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Plants theme's levels, the easiest first.</summary>
         public static readonly string[] PlantIds =
-            new[] { PLTORDER }
+            new[] { "monstera", "aloe-vera", "bamboo", "fern", "tumbleweed", "cotton-plant", "wheat", "pitcher-plant", "oak-tree", "snake-plant", "weeping-willow", "succulent",
+                    "basil", "ivy", "jade-plant", "moss", "baobab", "papyrus", "cattail", "rosemary", "bonsai", "spider-plant", "venus-flytrap", "kelp" }
                 .Select(s => "plt-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
