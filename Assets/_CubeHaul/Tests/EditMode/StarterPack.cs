@@ -249,7 +249,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Kitchenware theme's levels, the easiest first.</summary>
         public static readonly string[] KitchenIds =
-            new[] { KITORDER }
+            new[] { "rolling-pin", "oven-mitt", "pepper-mill", "kettle", "ladle", "mortar-and-pestle", "whisk", "colander", "spatula", "juicer", "stand-mixer", "frying-pan",
+                    "egg-timer", "toaster", "grater", "saucepan", "french-press", "coffee-maker", "waffle-iron", "measuring-cups", "microwave", "blender", "cutting-board", "spice-rack" }
                 .Select(s => "kit-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>

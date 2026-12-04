@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Kitchenware (the rolling pin to the spice rack)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "kit-rolling-pin", "name": "Rolling Pin", "themeId": "kitchen", "image": "kit-rolling-pin.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "kit-oven-mitt", "name": "Oven Mitt", "themeId": "kitchen", "image": "kit-oven-mitt.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "kit-pepper-mill", "name": "Pepper Mill", "themeId": "kitchen", "image": "kit-pepper-mill.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "kit-kettle", "name": "Kettle", "themeId": "kitchen", "image": "kit-kettle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.917},
+    {"levelId": "kit-ladle", "name": "Ladle", "themeId": "kitchen", "image": "kit-ladle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.917},
+    {"levelId": "kit-mortar-and-pestle", "name": "Mortar and Pestle", "themeId": "kitchen", "image": "kit-mortar-and-pestle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 2.0, "targetWinRate": 0.875},
+    {"levelId": "kit-whisk", "name": "Whisk", "themeId": "kitchen", "image": "kit-whisk.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "kit-colander", "name": "Colander", "themeId": "kitchen", "image": "kit-colander.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "kit-spatula", "name": "Spatula", "themeId": "kitchen", "image": "kit-spatula.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.0, "targetWinRate": 0.75},
+    {"levelId": "kit-juicer", "name": "Juicer", "themeId": "kitchen", "image": "kit-juicer.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "kit-stand-mixer", "name": "Stand Mixer", "themeId": "kitchen", "image": "kit-stand-mixer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 3.0, "targetWinRate": 0.708},
+    {"levelId": "kit-frying-pan", "name": "Frying Pan", "themeId": "kitchen", "image": "kit-frying-pan.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "kit-egg-timer", "name": "Egg Timer", "themeId": "kitchen", "image": "kit-egg-timer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "kit-toaster", "name": "Toaster", "themeId": "kitchen", "image": "kit-toaster.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "kit-grater", "name": "Grater", "themeId": "kitchen", "image": "kit-grater.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 3.0, "targetWinRate": 0.625},
+    {"levelId": "kit-saucepan", "name": "Saucepan", "themeId": "kitchen", "image": "kit-saucepan.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "kit-french-press", "name": "French Press", "themeId": "kitchen", "image": "kit-french-press.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "kit-coffee-maker", "name": "Coffee Maker", "themeId": "kitchen", "image": "kit-coffee-maker.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "kit-waffle-iron", "name": "Waffle Iron", "themeId": "kitchen", "image": "kit-waffle-iron.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 3.0, "targetWinRate": 0.5},
+    {"levelId": "kit-measuring-cups", "name": "Measuring Cups", "themeId": "kitchen", "image": "kit-measuring-cups.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 2.0, "targetWinRate": 0.5},
+    {"levelId": "kit-microwave", "name": "Microwave", "themeId": "kitchen", "image": "kit-microwave.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.458},
+    {"levelId": "kit-blender", "name": "Blender", "themeId": "kitchen", "image": "kit-blender.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "kit-cutting-board", "name": "Cutting Board", "themeId": "kitchen", "image": "kit-cutting-board.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 3.0, "targetWinRate": 0.375},
+    {"levelId": "kit-spice-rack", "name": "Spice Rack", "themeId": "kitchen", "image": "kit-spice-rack.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}
