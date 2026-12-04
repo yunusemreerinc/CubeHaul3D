@@ -76,28 +76,28 @@
       "themeId": "amusement-park",
       "name": "Amusement Park",
       "unlockAfter": 2,
-      "levels": ["park-balloons", "park-cotton-candy", "park-popcorn", "park-ticket", "park-circus-tent", "park-bumper-car", "park-swing-ride", "park-drop-tower", "park-pirate-ship", "park-carousel", "park-ferris-wheel", "park-roller-coaster"],
+      "levels": ["park-balloons", "park-log-flume", "park-cotton-candy", "park-bounce-house", "park-popcorn", "park-candy-apple", "park-ticket", "park-ring-toss", "park-circus-tent", "park-mini-train", "park-bumper-car", "park-pendulum-ride", "park-swing-ride", "park-hall-of-mirrors", "park-teacup-ride", "park-drop-tower", "park-ticket-booth", "park-water-slide", "park-pirate-ship", "park-hook-a-duck", "park-carousel", "park-sky-ride", "park-ferris-wheel", "park-roller-coaster"],
       "visual": { "cover": "park-ferris-wheel", "cardColor": "#8e5bd6", "cardShade": "#5a3596", "boardColor": "#f1ebfb", "tableTint": "#efeaf7", "truckVariant": "standard" }
     },
     {
       "themeId": "boats",
       "name": "Boats",
       "unlockAfter": 2,
-      "levels": ["boat-canoe", "boat-rowboat", "boat-sailboat", "boat-jet-ski", "boat-speedboat", "boat-fishing-boat", "boat-tugboat", "boat-submarine", "boat-ferry", "boat-yacht", "boat-cargo-ship", "boat-cruise-ship"],
+      "levels": ["boat-canoe", "boat-rowboat", "boat-kayak", "boat-sailboat", "boat-rubber-dinghy", "boat-jet-ski", "boat-catamaran", "boat-speedboat", "boat-icebreaker", "boat-fishing-boat", "boat-lifeboat", "boat-tugboat", "boat-hovercraft", "boat-aircraft-carrier", "boat-gondola", "boat-submarine", "boat-houseboat", "boat-paddle-steamer", "boat-ferry", "boat-viking-longship", "boat-dragon-boat", "boat-yacht", "boat-cargo-ship", "boat-cruise-ship"],
       "visual": { "cover": "boat-sailboat", "cardColor": "#2f7fc1", "cardShade": "#1d4f7a", "boardColor": "#e4f1fb", "tableTint": "#e5eef7", "truckVariant": "standard" }
     },
     {
       "themeId": "aircraft",
       "name": "Aircraft",
       "unlockAfter": 2,
-      "levels": ["air-paper-plane", "air-hot-air-balloon", "air-blimp", "air-glider", "air-biplane", "air-propeller-plane", "air-seaplane", "air-helicopter", "air-drone", "air-fighter-jet", "air-cargo-plane", "air-airliner"],
+      "levels": ["air-paper-plane", "air-hot-air-balloon", "air-supersonic-jet", "air-blimp", "air-business-jet", "air-glider", "air-ambulance", "air-biplane", "air-gyrocopter", "air-propeller-plane", "air-paraglider", "air-seaplane", "air-tiltrotor", "air-hang-glider", "air-crop-duster", "air-helicopter", "air-stunt-plane", "air-water-bomber", "air-drone", "air-control-tower", "air-fighter-jet", "air-airport", "air-cargo-plane", "air-airliner"],
       "visual": { "cover": "air-airliner", "cardColor": "#4a90d9", "cardShade": "#2a5d94", "boardColor": "#e8f3fd", "tableTint": "#e7f0f9", "truckVariant": "standard" }
     },
     {
       "themeId": "land-vehicles",
       "name": "Land Vehicles",
       "unlockAfter": 2,
-      "levels": ["land-skateboard", "land-bicycle", "land-motorcycle", "land-go-kart", "land-delivery-van", "land-ambulance", "land-police-car", "land-camper-van", "land-garbage-truck", "land-monster-truck", "land-tram", "land-steam-train"],
+      "levels": ["land-skateboard", "land-bicycle", "land-minivan", "land-motorcycle", "land-armored-truck", "land-go-kart", "land-unicycle", "land-delivery-van", "land-cable-car", "land-ambulance", "land-tandem-bicycle", "land-police-car", "land-snowplow", "land-horse-carriage", "land-subway-train", "land-camper-van", "land-rickshaw", "land-funicular", "land-garbage-truck", "land-food-truck", "land-freight-train", "land-monster-truck", "land-tram", "land-steam-train"],
       "visual": { "cover": "land-steam-train", "cardColor": "#d64545", "cardShade": "#8f2a2a", "boardColor": "#eef4f9", "tableTint": "#ecf0f4", "truckVariant": "standard" }
     },
     {

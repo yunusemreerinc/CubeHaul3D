@@ -145,7 +145,10 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Amusement Park theme's levels, the plainest first.</summary>
         public static readonly string[] ParkIds =
-            new[] { "balloons", "cotton-candy", "popcorn", "ticket", "circus-tent", "bumper-car", "swing-ride", "drop-tower", "pirate-ship", "carousel", "ferris-wheel", "roller-coaster" }
+            new[] { "balloons", "log-flume", "cotton-candy", "bounce-house", "popcorn", "candy-apple", "ticket",
+                    "ring-toss", "circus-tent", "mini-train", "bumper-car", "pendulum-ride", "swing-ride",
+                    "hall-of-mirrors", "teacup-ride", "drop-tower", "ticket-booth", "water-slide", "pirate-ship",
+                    "hook-a-duck", "carousel", "sky-ride", "ferris-wheel", "roller-coaster" }
                 .Select(s => "park-" + s).ToArray();
 
         /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
@@ -171,17 +174,26 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Boats theme's levels, the plainest first.</summary>
         public static readonly string[] BoatIds =
-            new[] { "canoe", "rowboat", "sailboat", "jet-ski", "speedboat", "fishing-boat", "tugboat", "submarine", "ferry", "yacht", "cargo-ship", "cruise-ship" }
+            new[] { "canoe", "rowboat", "kayak", "sailboat", "rubber-dinghy", "jet-ski", "catamaran", "speedboat",
+                    "icebreaker", "fishing-boat", "lifeboat", "tugboat", "hovercraft", "aircraft-carrier", "gondola",
+                    "submarine", "houseboat", "paddle-steamer", "ferry", "viking-longship", "dragon-boat", "yacht",
+                    "cargo-ship", "cruise-ship" }
                 .Select(s => "boat-" + s).ToArray();
 
         /// <summary>The Aircraft theme's levels, the plainest first.</summary>
         public static readonly string[] AircraftIds =
-            new[] { "paper-plane", "hot-air-balloon", "blimp", "glider", "biplane", "propeller-plane", "seaplane", "helicopter", "drone", "fighter-jet", "cargo-plane", "airliner" }
+            new[] { "paper-plane", "hot-air-balloon", "supersonic-jet", "blimp", "business-jet", "glider", "ambulance",
+                    "biplane", "gyrocopter", "propeller-plane", "paraglider", "seaplane", "tiltrotor", "hang-glider",
+                    "crop-duster", "helicopter", "stunt-plane", "water-bomber", "drone", "control-tower", "fighter-jet",
+                    "airport", "cargo-plane", "airliner" }
                 .Select(s => "air-" + s).ToArray();
 
         /// <summary>The Land Vehicles theme's levels, the plainest first.</summary>
         public static readonly string[] LandIds =
-            new[] { "skateboard", "bicycle", "motorcycle", "go-kart", "delivery-van", "ambulance", "police-car", "camper-van", "garbage-truck", "monster-truck", "tram", "steam-train" }
+            new[] { "skateboard", "bicycle", "minivan", "motorcycle", "armored-truck", "go-kart", "unicycle",
+                    "delivery-van", "cable-car", "ambulance", "tandem-bicycle", "police-car", "snowplow", "horse-carriage",
+                    "subway-train", "camper-van", "rickshaw", "funicular", "garbage-truck", "food-truck", "freight-train",
+                    "monster-truck", "tram", "steam-train" }
                 .Select(s => "land-" + s).ToArray();
 
         /// <summary>The Instruments theme's levels, the plainest first.</summary>

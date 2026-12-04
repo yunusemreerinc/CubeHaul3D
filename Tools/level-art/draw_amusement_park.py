@@ -155,6 +155,131 @@ def roller_coaster(p):
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
 
+
+# The sights added later.
+WATER = '#1f6fd1'
+
+
+def candy_apple(p):
+    p.rect((23, 2, 24, 14), BRN)                                       # the stick
+    p.ell((12, 10, 36, 32), RED)                                       # the apple in red candy
+    p.ell((16, 14, 21, 19), WHT)                                       # a shine
+    p.ell((14, 28, 34, 34), '#b02a35')                                 # the candy pooled at the bottom
+
+
+def ring_toss(p):
+    p.rect((4, 22, 43, 30), RED); p.rect((4, 22, 43, 23), WHT)         # the stall's counter
+    for x in (10, 18, 26, 34): p.rect((x, 12, x + 2, 21), GRN)         # bottles
+    for x in (10, 18, 26, 34): p.rect((x + 1, 9, x + 1, 11), GRN)
+    p.d.ellipse((16, 15, 22, 19), outline=rgb(YEL), width=2)           # a ring landed
+    p.d.ellipse((30, 2, 38, 7), outline=rgb(YEL), width=2)             # one in the air
+
+
+def bounce_house(p):
+    p.rect((6, 14, 41, 31), RED)                                       # the castle
+    for x in (6, 34): p.rect((x, 6, x + 7, 14), BLU)                   # towers
+    for x in (6, 10, 34, 38): p.rect((x, 4, x + 3, 6), YEL)            # their tops
+    p.d.pieslice((17, 16, 30, 40), 180, 360, fill=rgb(YEL))            # the door
+    for x in range(8, 40, 6): p.rect((x, 12, x + 3, 14), BLU)          # battlements
+    p.rect((4, 29, 43, 31), BLU)                                       # the puffy base
+
+
+def teacup_ride(p):
+    p.ell((4, 26, 43, 34), PUR)                                        # the spinning floor
+    for (x, y, c) in ((8, 16, PNK), (20, 12, YEL), (32, 16, BLU)):     # three cups
+        p.d.chord((x, y - 6, x + 11, y + 10), 0, 180, fill=rgb(c))
+        p.rect((x, y + 1, x + 11, y + 2), WHT)
+        p.d.arc((x + 9, y + 2, x + 14, y + 8), 270, 90, fill=rgb(c), width=2)  # handle
+        p.rect((x + 4, y + 10, x + 7, 27), GRY)
+
+
+def hook_a_duck(p):
+    p.rect((2, 22, 45, 31), BLU); p.rect((2, 22, 45, 23), WHT)         # the pool's rim
+    p.rect((3, 24, 44, 30), WATER)
+    for x in (7, 17, 27, 37):                                          # ducks bobbing
+        p.ell((x, 18, x + 7, 25), YEL); p.ell((x + 4, 14, x + 9, 19), YEL)
+        p.rect((x + 9, 16, x + 10, 17), ORG); p.rect((x + 6, 15, x + 6, 15), DGR)
+    p.line([(30, 1), (22, 9)], BRN, 2)                                 # the fishing pole
+    p.line([(22, 9), (22, 15)], DGR); p.rect((21, 15, 23, 16), DGR)    # its hook
+
+
+def ticket_booth(p):
+    p.rect((10, 12, 37, 31), RED)                                      # the booth
+    for x in range(10, 38, 6): p.rect((x, 12, x + 2, 31), WHT)         # stripes
+    p.poly([(6, 12), (23.5, 2), (41, 12)], YEL)                        # the roof
+    p.rect((15, 15, 32, 23), SKY); p.rect((15, 15, 32, 16), DGR)       # the window
+    p.rect((13, 24, 34, 26), BRN)                                      # the counter
+    p.rect((20, 6, 27, 9), WHT); p.rect((22, 7, 25, 8), RED)           # the sign
+    p.ell((26, 18, 29, 21), PNK)                                       # the seller
+
+
+def mini_train(p):
+    p.rect((0, 30, 47, 31), BRN)                                       # the track
+    p.rect((30, 16, 43, 27), RED); p.rect((33, 9, 42, 16), RED)        # the engine
+    p.rect((35, 11, 40, 14), SKY)
+    p.rect((32, 10, 33, 15), DGR); p.rect((30, 8, 34, 9), DGR)         # the funnel
+    for x0, c in ((3, BLU), (16, YEL)):                                # carriages
+        p.rect((x0, 19, x0 + 11, 27), c); p.rect((x0 + 2, 15, x0 + 4, 18), PNK); p.rect((x0 + 7, 15, x0 + 9, 18), PNK)  # riders
+    for x in (6, 12, 19, 25, 33, 40): p.ell((x - 2, 26, x + 2, 30), DGR)
+
+
+def log_flume(p):
+    p.poly([(0, 6), (20, 6), (40, 28), (47, 28), (47, 33), (36, 33), (16, 11), (0, 11)], BRN)  # the flume, going down
+    p.poly([(0, 7), (20, 7), (39, 30), (47, 30), (47, 31), (38, 31), (18, 9), (0, 9)], WATER)
+    p.ell((20, 8, 32, 18), BRN); p.ell((22, 9, 30, 13), '#c08a4f')     # the log boat on its way
+    p.ell((23, 6, 26, 9), PNK); p.ell((27, 6, 30, 9), YEL)              # riders
+    for (x, y) in ((38, 24), (42, 22), (45, 25), (40, 20)): p.rect((x, y, x + 1, y + 1), WHT)  # splash
+
+
+def water_slide(p):
+    p.rect((32, 4, 35, 31), GRY); p.rect((40, 4, 43, 31), GRY)         # the tower
+    p.rect((30, 3, 45, 5), RED)
+    p.line([(32, 6), (8, 12), (30, 18), (6, 26)], YEL, 5)              # the winding slide
+    p.line([(32, 6), (8, 12), (30, 18), (6, 26)], BLU, 1)
+    p.rect((0, 27, 20, 31), WATER)                                     # the pool
+    for (x, y) in ((3, 25), (8, 24), (13, 25)): p.rect((x, y, x, y), WHT)
+
+
+def pendulum_ride(p):
+    p.poly([(10, 31), (23, 4), (25, 4), (14, 31)], GRY); p.poly([(37, 31), (24, 4), (22, 4), (33, 31)], GRY)  # the A-frame
+    p.ell((20, 1, 27, 8), RED)                                         # the pivot
+    p.line([(23.5, 4), (38, 22)], DGR, 3)                              # the swinging arm
+    p.ell((31, 18, 45, 32), PUR)                                       # the ring of seats
+    for k in range(6):
+        a = math.radians(k * 60)
+        p.ell((37 + 5 * math.cos(a), 24 + 5 * math.sin(a), 39 + 5 * math.cos(a), 26 + 5 * math.sin(a)), YEL)
+
+
+def sky_ride(p):
+    p.rect((2, 8, 5, 31), GRY); p.rect((42, 8, 45, 31), GRY)           # the towers
+    p.line([(4, 8), (44, 12)], DGR)                                    # the cable
+    for (x, c) in ((12, RED), (24, BLU), (36, YEL)):                   # chairs hanging from it
+        y = 9 + (x - 4) // 10
+        p.line([(x, y), (x, y + 8)], DGR)
+        p.rect((x - 3, y + 8, x + 3, y + 10), c); p.rect((x - 3, y + 5, x - 2, y + 8), c)
+        p.ell((x - 1, y + 4, x + 2, y + 7), PNK)                       # a rider
+    for x in range(8, 40, 8): p.ell((x, 24, x + 8, 32), GRN)           # tree tops below
+
+
+def hall_of_mirrors(p):
+    p.rect((4, 10, 43, 31), PUR)                                       # the building
+    p.poly([(2, 10), (23.5, 1), (45, 10)], PNK)                        # the roof
+    for x in (8, 19, 30):                                              # the funny mirrors
+        p.rect((x, 14, x + 8, 27), YEL)
+        p.ell((x + 1, 15, x + 7, 26), SKY)
+    p.ell((10, 18, 15, 25), ORG); p.ell((22, 16, 24, 26), ORG); p.ell((31, 20, 38, 24), ORG)  # a stretched, a thin, a squashed reflection
+    for x in range(6, 42, 5): p.rect((x, 9, x + 1, 9), WHT)            # lights
+
+
+ORDER += ['log-flume', 'teacup-ride', 'water-slide', 'hall-of-mirrors', 'ring-toss', 'hook-a-duck', 'mini-train',
+          'bounce-house', 'pendulum-ride', 'sky-ride', 'ticket-booth', 'candy-apple']
+NAMES.update({'log-flume': 'Log Flume', 'teacup-ride': 'Teacup Ride', 'water-slide': 'Water Slide',
+              'hall-of-mirrors': 'Hall of Mirrors', 'ring-toss': 'Ring Toss', 'hook-a-duck': 'Hook-a-Duck',
+              'mini-train': 'Mini Train', 'bounce-house': 'Bounce House', 'pendulum-ride': 'Pendulum Ride',
+              'sky-ride': 'Sky Ride', 'ticket-booth': 'Ticket Booth', 'candy-apple': 'Candy Apple'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)

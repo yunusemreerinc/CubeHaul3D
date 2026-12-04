@@ -8,7 +8,7 @@ from simple shapes only (no outside artwork).
 
 Needs Pillow.
 """
-import os, sys
+import math, os, sys
 from PIL import Image, ImageDraw
 
 W, H = 48, 36
@@ -154,6 +154,138 @@ def cruise_ship(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The boats added later.
+ICE = FOAM
+
+
+def kayak(p):
+    p.poly([(2, 23), (46, 21), (40, 26), (8, 26)], YEL)                # the long thin hull
+    p.ell((20, 20, 28, 24), INK)                                       # the cockpit
+    p.ell((22, 14, 26, 18), ORG); p.rect((22, 18, 26, 21), RED)        # the paddler
+    p.line([(12, 28), (36, 10)], INK, 1)                               # the paddle
+    p.rect((10, 27, 13, 29), RED); p.rect((35, 9, 38, 11), RED)        # its blades
+
+
+def rubber_dinghy(p):
+    p.d.rounded_rectangle((6, 18, 40, 27), radius=4, fill=rgb(ORG))    # the air tube
+    p.rect((10, 20, 36, 23), INK)                                      # inside
+    p.rect((40, 19, 44, 24), INK); p.rect((44, 21, 45, 28), GRY)       # the outboard motor
+    for x in (12, 22, 32): p.rect((x, 18, x, 27), YEL)                 # seams
+    p.ell((17, 12, 21, 16), YEL); p.rect((17, 16, 21, 20), RED)        # someone aboard
+
+
+def catamaran(p):
+    p.hull(4, 38, 22, 25, WHT, 3); p.hull(10, 42, 19, 21, GRY, 3)      # the two hulls, one behind the other
+    p.rect((10, 18, 40, 19), BLU)                                      # the deck between them
+    p.rect((23, 2, 24, 18), INK)                                       # the mast
+    p.poly([(25, 3), (25, 17), (38, 17)], WHT)                         # the sail
+    p.poly([(22, 5), (22, 17), (12, 17)], RED)                         # the jib
+
+
+def houseboat(p):
+    p.hull(3, 41, 21, 26, BRN, 3)
+    p.rect((8, 11, 36, 21), GRN)                                       # the house on it
+    p.poly([(5, 11), (22, 4), (39, 11)], RED)                          # its roof
+    for x in (11, 19, 27): p.rect((x, 14, x + 4, 18), YEL)             # lit windows
+    p.rect((32, 14, 34, 21), WHT)                                      # the door
+    p.rect((14, 3, 15, 7), INK)                                        # the stove pipe
+    for x in (6, 40): p.rect((x, 19, x + 1, 20), ORG)                  # flower pots
+
+
+def gondola(p):
+    p.poly([(3, 15), (8, 22), (40, 22), (46, 12), (42, 20), (40, 25), (9, 25)], INK)  # the long black boat, curled ends
+    p.rect((43, 11, 46, 13), GRY)                                      # the iron at its bow
+    p.rect((20, 19, 30, 21), RED)                                      # the seat
+    p.ell((10, 3, 14, 7), ORG); p.rect((10, 7, 14, 15), WHT)           # the gondolier
+    for y in (9, 12): p.rect((10, y, 14, y), RED)                      # striped shirt
+    p.rect((9, 2, 15, 3), YEL)                                         # straw hat
+    p.line([(6, 28), (16, 5)], BRN, 1)                                 # the oar
+
+
+def lifeboat(p):
+    p.hull(4, 38, 17, 26, ORG, 4)
+    p.rect((10, 10, 34, 17), ORG); p.rect((12, 12, 32, 14), WHT)       # the wheelhouse
+    for x in (14, 20, 26): p.rect((x, 12, x + 3, 14), INK)             # windows
+    p.rect((20, 3, 22, 10), WHT); p.rect((19, 3, 23, 4), BLU)          # the mast and a blue light
+    p.rect((4, 20, 42, 21), BLU)                                       # the stripe
+    p.d.ellipse((5, 11, 9, 15), outline=rgb(RED), width=2)             # a lifebuoy
+
+
+def hovercraft(p):
+    p.d.rounded_rectangle((3, 17, 43, 25), radius=4, fill=rgb(INK))    # the air skirt
+    p.rect((6, 10, 38, 17), WHT)                                       # the cabin
+    for x in range(9, 36, 5): p.rect((x, 12, x + 2, 14), BLU)          # windows
+    for x in (8, 30): p.ell((x, 2, x + 9, 11), GRY); p.ell((x + 3, 5, x + 6, 8), INK)  # the propellers behind
+    p.rect((6, 15, 38, 16), RED)
+    for (x, y) in ((2, 27), (8, 28), (40, 27), (45, 28)): p.rect((x, y, x + 2, y), WHT)  # spray
+
+
+def dragon_boat(p):
+    p.poly([(2, 18), (40, 20), (38, 25), (6, 25)], RED)                # the long hull
+    p.poly([(38, 20), (42, 10), (47, 11), (45, 15), (42, 15), (41, 21)], GRN)  # the dragon's head
+    p.rect((44, 11, 44, 11), YEL)                                      # its eye
+    p.poly([(2, 18), (0, 10), (5, 17)], GRN)                           # its tail
+    for x in range(8, 36, 5):                                          # the paddlers
+        p.ell((x, 13, x + 2, 15), ORG); p.rect((x, 16, x + 2, 18), YEL)
+        p.line([(x + 1, 17), (x - 2, 27)], BRN)
+    p.rect((4, 11, 6, 17), BLU)                                        # the drummer
+    p.rect((3, 21, 38, 21), YEL)                                       # scales
+
+
+def paddle_steamer(p):
+    p.hull(4, 38, 19, 25, WHT, 3)
+    p.rect((6, 13, 36, 19), WHT); p.rect((10, 8, 30, 13), WHT)         # two decks
+    p.rect((6, 13, 36, 14), RED); p.rect((10, 8, 30, 9), RED)
+    for x in range(8, 36, 4): p.rect((x, 15, x + 1, 17), INK)          # windows
+    p.rect((14, 1, 16, 8), INK); p.rect((24, 1, 26, 8), INK)           # tall funnels
+    p.rect((13, 1, 17, 1), YEL); p.rect((23, 1, 27, 1), YEL)
+    p.ell((28, 15, 40, 27), RED); p.ell((31, 18, 37, 24), BRN)         # the big paddle wheel
+    for k in range(4): p.line([(34, 21), (34 + 6 * math.cos(k * 0.8), 21 + 6 * math.sin(k * 0.8))], WHT)
+
+
+def viking_longship(p):
+    p.poly([(4, 18), (40, 18), (36, 25), (8, 25)], BRN)                # the hull
+    p.poly([(40, 18), (44, 6), (47, 7), (44, 10), (42, 19)], BRN)      # the dragon prow
+    p.poly([(4, 18), (1, 9), (6, 17)], BRN)                            # the stern
+    for x in range(8, 38, 5): p.ell((x, 16, x + 4, 20), [RED, YEL][x // 5 % 2])  # the shields along its side
+    p.rect((21, 1, 22, 17), INK)                                       # the mast
+    p.rect((12, 3, 32, 14), WHT)                                       # the striped sail
+    for x in range(12, 32, 6): p.rect((x, 3, x + 2, 14), RED)
+    for x in (10, 18, 26, 34): p.line([(x, 22), (x - 3, 30)], BRN)     # oars
+
+
+def icebreaker(p):
+    p.rect((0, 24, W - 1, 27), ICE)                                    # the sea ice
+    for (x0, x1) in ((0, 10), (26, 34), (40, 47)): p.poly([(x0, 24), (x1, 24), (x1 - 2, 28), (x0 + 1, 28)], ICE)
+    p.hull(6, 38, 17, 26, RED, 6)                                      # the red hull
+    p.rect((6, 17, 44, 18), INK)
+    p.rect((10, 9, 28, 17), WHT); p.rect((14, 5, 24, 9), WHT)          # the superstructure
+    for x in range(12, 27, 4): p.rect((x, 11, x + 2, 13), INK)
+    p.rect((18, 1, 21, 5), ORG)                                        # the funnel
+    for (x, y) in ((40, 25), (44, 23), (37, 22)): p.rect((x, y, x + 2, y + 1), ICE)  # broken floes
+
+
+def aircraft_carrier(p):
+    p.poly([(1, 16), (47, 14), (44, 25), (5, 25)], GRY)                # the hull
+    p.rect((1, 14, 47, 16), INK)                                       # the flight deck
+    for x in range(4, 46, 6): p.rect((x, 15, x + 2, 15), WHT)          # its centre line
+    p.rect((30, 6, 37, 14), GRY); p.rect((32, 2, 34, 6), INK)          # the island and its mast
+    for x in (31, 34): p.rect((x, 8, x + 1, 9), BLU)
+    p.poly([(6, 11), (14, 11), (16, 13), (4, 13)], YEL)                # a plane on deck
+    p.poly([(18, 6), (26, 6), (24, 8), (16, 8)], YEL)                  # one taking off
+    for x in range(8, 42, 8): p.rect((x, 20, x + 1, 20), INK)          # portholes
+
+
+ORDER += ['kayak', 'gondola', 'rubber-dinghy', 'catamaran', 'houseboat', 'hovercraft', 'lifeboat', 'dragon-boat',
+          'paddle-steamer', 'viking-longship', 'icebreaker', 'aircraft-carrier']
+NAMES.update({'kayak': 'Kayak', 'gondola': 'Gondola', 'rubber-dinghy': 'Rubber Dinghy', 'catamaran': 'Catamaran',
+              'houseboat': 'Houseboat', 'hovercraft': 'Hovercraft', 'lifeboat': 'Lifeboat', 'dragon-boat': 'Dragon Boat',
+              'paddle-steamer': 'Paddle Steamer', 'viking-longship': 'Viking Longship', 'icebreaker': 'Icebreaker',
+              'aircraft-carrier': 'Aircraft Carrier'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]
