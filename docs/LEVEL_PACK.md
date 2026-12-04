@@ -42,8 +42,9 @@
 - **Emojis:** Unicode'un Smileys & Emotion grubunun 171 emojisinin hepsi, People & Body grubunun 387 emojisi (orta parmak hariç hepsi), Animals & Nature grubunun 160 emojisi, Food & Drink grubunun 131 emojisi, Travel & Places grubunun 219 emojisi, Activities grubunun 85 emojisi, Objects grubunun 266 emojisi ve Symbols grubunun 224 sembolü, 1643 bölüm, kolaydan uzmana; rafta (§3.34).
 - **Architecture:** 12 mimari yapı, dikilitaştan amfitiyatroya, kolaydan uzmana; rafta (§3.35).
 - **Toys:** oyun odasında 24 oyuncak, kolaydan uzmana; rafta (§3.36).
+- **Communication:** eskiden yeniye 24 iletişim aracı, dumanla haberleşmeden akıllı saate, kolaydan uzmana; rafta (§3.37).
 
-Toplam 2310 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2235'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2334 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2259'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -1416,11 +1417,59 @@ temalarda tek.
 | 23 | **Puzzle Cube** | `level-2309-toy-puzzle-cube.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
 | 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %33 | Expert |
 
+### 3.37 Communication: iletişim araçları (rafta)
+
+Communication teması 24 bölüm: eskiden yeniye haber göndermenin yolları, kolaydan uzmana
+(`Tools/level-art/draw_communication.py`, kaynaklar `LevelSources/communication/`). Emojilerin telefonu, cep telefonu,
+çağrı cihazı, faksı, uydu anteni, radyosu, megafonu ve zarfları, Retro'nun çevirmeli telefonu tekrar edilmedi; bölüm
+adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz, kum ya da kaldırım;
+  1728 küp, 5–13 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Teneke kutu telefon, duman işareti, kulaklık, telsiz, işaret lambası, ankesörlü telefon, telgraf anahtarı,
+  uydu çanağı, radyo kulesi, konuşan davul, Wi-Fi modem, şişedeki mektup, telsiz telefon, kapaklı telefon, telesekreter,
+  web kamerası, amatör telsiz, posta güvercini, akıllı saat, işaret bayrakları, santral, bebek telsizi, diyafon ve akıllı
+  telefon.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve communication`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı telsiz.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Tin Can Phone** | `level-2311-comm-tin-can-phone.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
+| 2 | **Smoke Signal** | `level-2312-comm-smoke-signal.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
+| 3 | **Headset** | `level-2313-comm-headset.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
+| 4 | **Walkie-Talkie** | `level-2314-comm-walkie-talkie.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
+| 5 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %88 | Medium |
+| 6 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
+| 7 | **Telegraph Key** | `level-2317-comm-telegraph-key.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %83 | Medium |
+| 8 | **Satellite Dish** | `level-2318-comm-satellite-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %83 | Medium |
+| 9 | **Radio Tower** | `level-2319-comm-radio-tower.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %79 | Medium |
+| 10 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %79 | Medium |
+| 11 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %75 | Medium |
+| 12 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 13 | **Cordless Phone** | `level-2323-comm-cordless-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %71 | Medium |
+| 14 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
+| 15 | **Answering Machine** | `level-2325-comm-answering-machine.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
+| 16 | **Webcam** | `level-2326-comm-webcam.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %58 | Hard |
+| 17 | **Ham Radio** | `level-2327-comm-ham-radio.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %58 | Hard |
+| 18 | **Carrier Pigeon** | `level-2328-comm-carrier-pigeon.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %54 | Hard |
+| 19 | **Smartwatch** | `level-2329-comm-smartwatch.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
+| 20 | **Signal Flags** | `level-2330-comm-signal-flags.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %50 | Hard |
+| 21 | **Switchboard** | `level-2331-comm-switchboard.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %46 | Hard |
+| 22 | **Baby Monitor** | `level-2332-comm-baby-monitor.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %42 | Expert |
+| 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %38 | Expert |
+| 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×36 | 1728 | 13 | all | 5 | 71 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `StarterPackTests` (427) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
+| `StarterPackTests` (428) | EditMode + `dotnet test` | Başlangıç paketinin 15 bölümü (3 temada beşer), 0–9 rakamları, A–Z harfleri, Math temasının 12 işareti, Geometry temasının 12 şekli, Elements temasının 118 elementi ve Planets temasının 11 gök cismi (Elements: atom sırasıyla, 40×40, 3 renk, hiçbiri öncekinden kolay değil; Math: artıdan türeve, 40×40 kara tahta; Geometry: daireden piramide, 40×40 blueprint, 5 renk; ikisi de 1600 küp; Numbers ve Letters temaları tam olarak 0…9 ve A…Z, cube-hunt'ın 32×40 tasarımı, koyu zemin, alt kenar; harflerde zorluk hiç düşmüyor, en fazla iki komşu aynı kademede), her biri kendi dosyasında ve kendi temasında. **Editör yolu:** her bölüm resminden ve ayarlarından bayt bayt aynı çıkıyor (sabit tepsi); Texture2D sırasıyla da aynı ızgara; her hücre resmin tam rengi. **Izgara doğrulaması:** okuyucu hata ve uyarı vermiyor; her hücre boş ya da paletten; kullanılmayan renk yok; tepsi her renkten tahtadaki küp kadar kamyon taşıyor; kasa kimlikleri tek. **Çözülebilirlik:** `solveGreedy` kazanıyor ve dosyadaki sonuç oyunun sonucuyla aynı. **Örnek oynanış:** oyunun oturumu (yollar, kamyonlar, yükleme, 1× ve 3× hız) dikkatli oyuncuyla ek slot kullanmadan kazanılıyor, her kasaya bir kez dokunuluyor. Zorluk her temada artıyor; eski bölümler temalarında ve sıralarında. Önizlemeler güncel (piksel piksel). PNG okuyucu/yazıcı; bozuk paket dosyası reddediliyor |
 | `StarterPackSceneTests` (5) | **PlayMode** | Her temadan bir bölüm (Fox, Sunflower, Race Car, Letter G, Number 7) oyun sahnesinde başlangıç ekranından "Picture complete!"e kadar oynanıyor. Başlık tema içindeki sırası, tahta bölümün boyutunda ve temanın renginde. Bütün küpler toplanıyor, bütün kamyonlar dönüyor, ek slot gerekmiyor |
 | `ThemeMenuSceneTests`, `ProgressSceneTests`, `GameFlowSceneTests`, `ThemeTests`, `LevelRepositoryTests` (değişti) | PlayMode / EditMode | Yeni tema sıraları ("1/8 · Fish", "2/12 · Leaf", "26/26 · Letter Z"). Letters'ın son bölümü Letter Z sahnede baştan sona oynanıyor. `AThemesLevelsScrollWhenTheyDoNotFit`: Letters'ın 26 karosu başlığın altında kayıyor, Z kaydırılınca görünüyor ve gerçek dokunuşu alıyor; sığan tema (Animals) kaymıyor |
 
@@ -1428,7 +1477,7 @@ temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2310 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2334 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1451,7 +1500,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture ve Toys** (2235 bölüm, 11175 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys ve Communication** (2259 bölüm, 11295 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
