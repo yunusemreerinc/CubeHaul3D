@@ -1,0 +1,23 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Animals (sixteen more animals; the theme's first eight are cube-hunt's and the starter pack's)",
+  "levels": [
+    {"levelId": "animal-armadillo", "name": "Armadillo", "themeId": "animals", "image": "animal-armadillo.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.958},
+    {"levelId": "animal-corgi", "name": "Corgi", "themeId": "animals", "image": "animal-corgi.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 3.0, "targetWinRate": 0.833},
+    {"levelId": "animal-axolotl", "name": "Axolotl", "themeId": "animals", "image": "animal-axolotl.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.917},
+    {"levelId": "animal-meerkat", "name": "Meerkat", "themeId": "animals", "image": "animal-meerkat.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "animal-chameleon", "name": "Chameleon", "themeId": "animals", "image": "animal-chameleon.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "animal-platypus", "name": "Platypus", "themeId": "animals", "image": "animal-platypus.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.0, "targetWinRate": 0.792},
+    {"levelId": "animal-pelican", "name": "Pelican", "themeId": "animals", "image": "animal-pelican.png", "gridSize": 44, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.458},
+    {"levelId": "animal-puffin", "name": "Puffin", "themeId": "animals", "image": "animal-puffin.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "animal-red-panda", "name": "Red Panda", "themeId": "animals", "image": "animal-red-panda.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "animal-lemur", "name": "Lemur", "themeId": "animals", "image": "animal-lemur.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "animal-narwhal", "name": "Narwhal", "themeId": "animals", "image": "animal-narwhal.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "animal-hummingbird", "name": "Hummingbird", "themeId": "animals", "image": "animal-hummingbird.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "animal-woodpecker", "name": "Woodpecker", "themeId": "animals", "image": "animal-woodpecker.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "animal-guinea-pig", "name": "Guinea Pig", "themeId": "animals", "image": "animal-guinea-pig.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 2.0, "targetWinRate": 0.625},
+    {"levelId": "animal-squirrel", "name": "Squirrel", "themeId": "animals", "image": "animal-squirrel.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "animal-toucan", "name": "Toucan", "themeId": "animals", "image": "animal-toucan.png", "gridSize": 44, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 1.0, "targetWinRate": 0.5}
+  ]
+}

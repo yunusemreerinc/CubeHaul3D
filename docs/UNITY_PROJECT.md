@@ -170,7 +170,7 @@ EditMode testleri proje kökünü çalışma dizininden bulur (`ProjectPaths`). 
 
 EditMode testleri Unity'nin ana iş parçacığında koşar; testler sürerken editörün yanıt vermemesi bundandır. Bölümler
 çoğaldıkça (307 bölüm, 1535 zorluk dosyası) bölüm başına testler çok uzadı. En büyük kazanç **raf**: geliştirme
-sırasında oyunda yalnızca altı tema (99 bölüm) var, diğerleri `LevelShelf/`'te ve test edilmiyor
+sırasında oyunda yalnızca altı tema (146 bölüm) var, diğerleri `LevelShelf/`'te ve test edilmiyor
 ([LEVEL_PACK.md §6](LEVEL_PACK.md)); tam `dotnet test` 46 dakikadan 5 dakikaya indi. Ayrıca:
 
 - **Önbellek (`Tests/EditMode/TestLevels.cs`):** Bölümler, zorlukları, temalar ve `difficulties.json` bir test koşusunda

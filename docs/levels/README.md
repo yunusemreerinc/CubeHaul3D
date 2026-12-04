@@ -19,27 +19,91 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Chick](chick.png)
 
-### 3. Frog
+### 3. Armadillo
+
+![Armadillo](animal-armadillo.png)
+
+### 4. Corgi
+
+![Corgi](animal-corgi.png)
+
+### 5. Frog
 
 ![Frog](frog.png)
 
-### 4. Turtle
+### 6. Axolotl
+
+![Axolotl](animal-axolotl.png)
+
+### 7. Meerkat
+
+![Meerkat](animal-meerkat.png)
+
+### 8. Chameleon
+
+![Chameleon](animal-chameleon.png)
+
+### 9. Platypus
+
+![Platypus](animal-platypus.png)
+
+### 10. Pelican
+
+![Pelican](animal-pelican.png)
+
+### 11. Puffin
+
+![Puffin](animal-puffin.png)
+
+### 12. Turtle
 
 ![Turtle](turtle.png)
 
-### 5. Rubber Duck
+### 13. Red Panda
+
+![Red Panda](animal-red-panda.png)
+
+### 14. Rubber Duck
 
 ![Rubber Duck](rubber-duck.png)
 
-### 6. Penguin
+### 15. Lemur
+
+![Lemur](animal-lemur.png)
+
+### 16. Narwhal
+
+![Narwhal](animal-narwhal.png)
+
+### 17. Hummingbird
+
+![Hummingbird](animal-hummingbird.png)
+
+### 18. Woodpecker
+
+![Woodpecker](animal-woodpecker.png)
+
+### 19. Guinea Pig
+
+![Guinea Pig](animal-guinea-pig.png)
+
+### 20. Penguin
 
 ![Penguin](penguin.png)
 
-### 7. Cat
+### 21. Squirrel
+
+![Squirrel](animal-squirrel.png)
+
+### 22. Toucan
+
+![Toucan](animal-toucan.png)
+
+### 23. Cat
 
 ![Cat](cat.png)
 
-### 8. Fox
+### 24. Fox
 
 ![Fox](fox.png)
 
@@ -49,35 +113,95 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Leaf](leaf.png)
 
-### 2. Tulip
+### 2. Geyser
+
+![Geyser](nature-geyser.png)
+
+### 3. Glacier
+
+![Glacier](nature-glacier.png)
+
+### 4. Canyon
+
+![Canyon](nature-canyon.png)
+
+### 5. Waterfall
+
+![Waterfall](nature-waterfall.png)
+
+### 6. Iceberg
+
+![Iceberg](nature-iceberg.png)
+
+### 7. Tulip
 
 ![Tulip](tulip.png)
 
-### 3. Mushroom
+### 8. Cave
+
+![Cave](nature-cave.png)
+
+### 9. Mushroom
 
 ![Mushroom](mushroom.png)
 
-### 4. Cactus
+### 10. Acorn
+
+![Acorn](nature-acorn.png)
+
+### 11. Cactus
 
 ![Cactus](cactus.png)
 
-### 5. Pine Tree
+### 12. Pinecone
+
+![Pinecone](nature-pinecone.png)
+
+### 13. Pine Tree
 
 ![Pine Tree](pine-tree.png)
 
-### 6. Rainbow
+### 14. Cocoon
+
+![Cocoon](nature-cocoon.png)
+
+### 15. Oasis
+
+![Oasis](nature-oasis.png)
+
+### 16. Hot Spring
+
+![Hot Spring](nature-hot-spring.png)
+
+### 17. Tree Stump
+
+![Tree Stump](nature-tree-stump.png)
+
+### 18. Geode
+
+![Geode](nature-geode.png)
+
+### 19. Rainbow
 
 ![Rainbow](rainbow.png)
 
-### 7. Sunset
+### 20. Pebbles
+
+![Pebbles](nature-pebbles.png)
+
+### 21. Sunset
 
 ![Sunset](sunset.png)
 
-### 8. Ringed Planet
+### 22. Ringed Planet
 
 ![Ringed Planet](ringed-planet.png)
 
-### 9. Sunflower
+### 23. Honeycomb
+
+![Honeycomb](nature-honeycomb.png)
+
+### 24. Sunflower
 
 ![Sunflower](sunflower.png)
 
@@ -95,23 +219,87 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Bus](bus.png)
 
-### 4. Taxi
+### 4. Dune Buggy
+
+![Dune Buggy](vehicle-dune-buggy.png)
+
+### 5. Taxi
 
 ![Taxi](taxi.png)
 
-### 5. Tractor
+### 6. Snowmobile
+
+![Snowmobile](vehicle-snowmobile.png)
+
+### 7. Quad Bike
+
+![Quad Bike](vehicle-quad-bike.png)
+
+### 8. Jeep
+
+![Jeep](vehicle-jeep.png)
+
+### 9. Mail Truck
+
+![Mail Truck](vehicle-mail-truck.png)
+
+### 10. School Bus
+
+![School Bus](vehicle-school-bus.png)
+
+### 11. Tractor
 
 ![Tractor](tractor.png)
 
-### 6. Rocket
+### 12. Tanker Truck
+
+![Tanker Truck](vehicle-tanker-truck.png)
+
+### 13. Double-Decker Bus
+
+![Double-Decker Bus](vehicle-double-decker-bus.png)
+
+### 14. Golf Cart
+
+![Golf Cart](vehicle-golf-cart.png)
+
+### 15. Rocket
 
 ![Rocket](rocket.png)
 
-### 7. Fire Truck
+### 16. Vintage Car
+
+![Vintage Car](vehicle-vintage-car.png)
+
+### 17. Street Sweeper
+
+![Street Sweeper](vehicle-street-sweeper.png)
+
+### 18. Limousine
+
+![Limousine](vehicle-limousine.png)
+
+### 19. Ice Cream Truck
+
+![Ice Cream Truck](vehicle-ice-cream-truck.png)
+
+### 20. Fire Truck
 
 ![Fire Truck](fire-truck.png)
 
-### 8. Race Car
+### 21. Tow Truck
+
+![Tow Truck](vehicle-tow-truck.png)
+
+### 22. Convertible
+
+![Convertible](vehicle-convertible.png)
+
+### 23. Car Transporter
+
+![Car Transporter](vehicle-car-transporter.png)
+
+### 24. Race Car
 
 ![Race Car](race-car.png)
 

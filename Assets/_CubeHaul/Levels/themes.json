@@ -6,21 +6,21 @@
       "themeId": "animals",
       "name": "Animals",
       "unlockAfter": 0,
-      "levels": ["fish", "chick", "frog", "turtle", "rubber-duck", "penguin", "cat", "fox"],
+      "levels": ["fish", "chick", "animal-armadillo", "animal-corgi", "frog", "animal-axolotl", "animal-meerkat", "animal-chameleon", "animal-platypus", "animal-pelican", "animal-puffin", "turtle", "animal-red-panda", "rubber-duck", "animal-lemur", "animal-narwhal", "animal-hummingbird", "animal-woodpecker", "animal-guinea-pig", "penguin", "animal-squirrel", "animal-toucan", "cat", "fox"],
       "visual": { "cover": "fish", "cardColor": "#ff9f43", "cardShade": "#c0651d", "boardColor": "#f6e6c8", "tableTint": "#ffffff", "truckVariant": "standard" }
     },
     {
       "themeId": "nature",
       "name": "Nature",
       "unlockAfter": 2,
-      "levels": ["leaf", "tulip", "mushroom", "cactus", "pine-tree", "rainbow", "sunset", "ringed-planet", "sunflower"],
+      "levels": ["leaf", "nature-geyser", "nature-glacier", "nature-canyon", "nature-waterfall", "nature-iceberg", "tulip", "nature-cave", "mushroom", "nature-acorn", "cactus", "nature-pinecone", "pine-tree", "nature-cocoon", "nature-oasis", "nature-hot-spring", "nature-tree-stump", "nature-geode", "rainbow", "nature-pebbles", "sunset", "ringed-planet", "nature-honeycomb", "sunflower"],
       "visual": { "cover": "mushroom", "cardColor": "#4cb963", "cardShade": "#2c7a3e", "boardColor": "#eef3d9", "tableTint": "#f1f7e6", "truckVariant": "standard" }
     },
     {
       "themeId": "cars",
       "name": "Cars",
       "unlockAfter": 2,
-      "levels": ["car", "scooter", "bus", "taxi", "tractor", "rocket", "fire-truck", "race-car"],
+      "levels": ["car", "scooter", "bus", "vehicle-dune-buggy", "taxi", "vehicle-snowmobile", "vehicle-quad-bike", "vehicle-jeep", "vehicle-mail-truck", "vehicle-school-bus", "tractor", "vehicle-tanker-truck", "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car", "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck", "fire-truck", "vehicle-tow-truck", "vehicle-convertible", "vehicle-car-transporter", "race-car"],
       "visual": { "cover": "car", "cardColor": "#e8424f", "cardShade": "#9e2433", "boardColor": "#e9e6e1", "tableTint": "#e6e3df", "truckVariant": "standard" }
     },
     {

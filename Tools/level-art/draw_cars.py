@@ -161,6 +161,10 @@ def snowmobile(p):
     p.poly([(30, 16), (34, 10), (36, 17)], WIN)                          # windshield
     p.rect((12, 13, 24, 16), INK)                                        # seat
     p.line([(36, 22), (36, 26)], DGR); p.line([(28, 27), (44, 27)], DGR, 2); p.line([(44, 27), (46, 24)], DGR, 2)  # a ski
+    p.rect((16, 5, 22, 13), RED); p.circle(19, 3, 2, YEL)                # a rider in a red jacket and a yellow helmet
+    p.line([(22, 8), (30, 12)], RED, 2)                                  # holding the handlebar
+    for x in (3, 42):                                                    # snowy pine trees
+        p.poly([(x - 3, 27), (x, 17), (x + 3, 27)], GRN); p.poly([(x - 1, 20), (x, 17), (x + 1, 20)], WHT)
 
 
 def quad_bike(p):

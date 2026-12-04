@@ -31,9 +31,9 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 
 | Tema | Bölümler (oynanış sırası) | Kilit |
 |---|---|---|
-| Animals | Fish, Chick, Frog, Turtle, Rubber Duck, Penguin, Cat, Fox | Baştan açık |
-| Nature | Leaf, Tulip, Mushroom, Cactus, Pine Tree, Rainbow, Sunset, Ringed Planet, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı) | 2 Animals bölümü |
-| Cars | Car, Scooter, Bus, Taxi, Tractor, Rocket, Fire Truck, Race Car | 2 Nature bölümü |
+| Animals | Fish, Chick, Armadillo, Corgi, Frog, Axolotl, Meerkat, Chameleon, Platypus, Pelican, Puffin, Turtle, Red Panda, Rubber Duck, Lemur, Narwhal, Hummingbird, Woodpecker, Guinea Pig, Penguin, Squirrel, Toucan, Cat, Fox | Baştan açık |
+| Nature | Leaf, Geyser, Glacier, Canyon, Waterfall, Iceberg, Tulip, Cave, Mushroom, Acorn, Cactus, Pinecone, Pine Tree, Cocoon, Oasis, Hot Spring, Tree Stump, Geode, Rainbow, Pebbles, Sunset, Ringed Planet, Honeycomb, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı) | 2 Animals bölümü |
+| Cars | Car, Scooter, Bus, Dune Buggy, Taxi, Snowmobile, Quad Bike, Jeep, Mail Truck, School Bus, Tractor, Tanker Truck, Double-Decker Bus, Golf Cart, Rocket, Vintage Car, Street Sweeper, Limousine, Ice Cream Truck, Fire Truck, Tow Truck, Convertible, Car Transporter, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter Z (cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
 | Fruits | Strawberry, Apple, Pomegranate, Cherry, Lemon, Grapefruit, Orange, Pear, Papaya, Banana, Raspberry, Persimmon, Peach, Dragon Fruit, Blackberry, Kiwi, Lychee, Plum, Grapes, Fig, Passion Fruit, Pineapple, Apricot, Watermelon (meyveler; Strawberry ve Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Food | Cookie, Donut, Cinnamon Roll, Fries, Cupcake, Onion Rings, Sandwich, Hot Dog, Cheesecake, Burger, Brownie, Milkshake, Pizza, Macaron, Muffin, Taco, Nachos, Kebab, Ice Cream, Simit, Lasagna, Pancakes, Sushi, Omelette (yemekler; Ice Cream cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.14](LEVEL_PACK.md)) | 2 Fruits bölümü |

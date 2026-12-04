@@ -256,7 +256,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelCatalog c = Catalog();
             Assert.That(c.Layout.Problems, Is.Empty, string.Join("\n", c.Layout.Problems));
-            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(8), "the theme menu still shows a tile a level");
+            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(24), "the theme menu still shows a tile a level");
             int fish = c.IndexOf("fish-very-easy"), easy = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"),
                 hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
             int chick = c.IndexOf("chick-very-easy");
@@ -285,7 +285,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((c.TierOf(cat), c.TierStart(cat), c.PlayableOf(cat)), Is.EqualTo((-1, catStart, catStart)));
             Assert.That(c.IsUnlocked(catStart), Is.False);
             c.Complete(chick);
-            foreach (string id in new[] { "frog", "turtle", "rubber-duck", "penguin" }) c.Complete(c.IndexOf(id + "-very-easy"));
+            // Every animal between the Chick and the Cat (the Frog, the Armadillo, … the Toucan).
+            foreach (string id in Themes().Find("animals").LevelIds.SkipWhile(i => i != "chick").Skip(1).TakeWhile(i => i != "cat")) c.Complete(c.IndexOf(id + "-very-easy"));
             Assert.That((c.IsUnlocked(catStart), c.IsUnlocked(catExtreme)), Is.EqualTo((true, false)), "Cat opens on its Very Easy; its Extreme waits for its Hard");
             Assert.That(c.NextAfter(c.IndexOf("cat-hard")), Is.EqualTo(catExtreme));
         }

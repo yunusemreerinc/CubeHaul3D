@@ -1,0 +1,22 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Nature (fifteen more sights of nature; the theme's first nine are cube-hunt's and the starter pack's)",
+  "levels": [
+    {"levelId": "nature-geyser", "name": "Geyser", "themeId": "nature", "image": "nature-geyser.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "nature-glacier", "name": "Glacier", "themeId": "nature", "image": "nature-glacier.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 2.0, "targetWinRate": 0.958},
+    {"levelId": "nature-canyon", "name": "Canyon", "themeId": "nature", "image": "nature-canyon.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.667},
+    {"levelId": "nature-waterfall", "name": "Waterfall", "themeId": "nature", "image": "nature-waterfall.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "nature-iceberg", "name": "Iceberg", "themeId": "nature", "image": "nature-iceberg.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.917},
+    {"levelId": "nature-cave", "name": "Cave", "themeId": "nature", "image": "nature-cave.png", "gridSize": 44, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 3.0, "targetWinRate": 0.792},
+    {"levelId": "nature-acorn", "name": "Acorn", "themeId": "nature", "image": "nature-acorn.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "nature-pinecone", "name": "Pinecone", "themeId": "nature", "image": "nature-pinecone.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "nature-cocoon", "name": "Cocoon", "themeId": "nature", "image": "nature-cocoon.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 1.0, "targetWinRate": 0.708},
+    {"levelId": "nature-oasis", "name": "Oasis", "themeId": "nature", "image": "nature-oasis.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "nature-hot-spring", "name": "Hot Spring", "themeId": "nature", "image": "nature-hot-spring.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "nature-tree-stump", "name": "Tree Stump", "themeId": "nature", "image": "nature-tree-stump.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "nature-geode", "name": "Geode", "themeId": "nature", "image": "nature-geode.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "nature-pebbles", "name": "Pebbles", "themeId": "nature", "image": "nature-pebbles.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 3.0, "targetWinRate": 0.458},
+    {"levelId": "nature-honeycomb", "name": "Honeycomb", "themeId": "nature", "image": "nature-honeycomb.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.458}
+  ]
+}

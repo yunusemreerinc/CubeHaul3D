@@ -93,7 +93,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.True, "the game waits under the menu");
             Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Fruits", "Food" }));
             Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true, true }));
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/8 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/24 levels"));
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
             Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
             Assert.That(menu.Cards[0].Cover.texture.width, Is.EqualTo(44), "Fish's picture, a texel per cube");
@@ -115,7 +115,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.False);
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/24 · Fish"));
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("fish"), "the choice is saved");
 
             yield return Win(driver);
@@ -123,7 +123,7 @@ namespace CubeHaul.Tests.PlayMode
 
             // The menu shows the progress: one animal done, the next open.
             menu.ShowThemes();
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/8 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/24 levels"));
             Assert.That(menu.Cards[0].Fill.gameObject.activeSelf, Is.True);
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 1 more Animals level"));
             Assert.That(menu.CloseButton.gameObject.activeSelf, Is.True, "back to the game in progress");
@@ -142,7 +142,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
             Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("chick")));
             scene.Menu.ShowThemes();
-            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/8 levels"));
+            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/24 levels"));
             Assert.That(scene.Menu.CloseButton.gameObject.activeSelf, Is.False, "no game to go back to");
             scene.Menu.Cards[0].Button.onClick.Invoke();
             Assert.That(scene.Menu.Tiles[0].Completed, Is.True);
