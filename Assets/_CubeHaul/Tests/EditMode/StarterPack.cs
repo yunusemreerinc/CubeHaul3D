@@ -110,17 +110,24 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Construction theme's levels, the plainest machine first.</summary>
         public static readonly string[] ConstructionIds =
-            new[] { "dump-truck", "bulldozer", "road-roller", "forklift", "cement-mixer", "wheel-loader", "excavator", "backhoe-loader",
-                    "skid-steer", "asphalt-paver", "mobile-crane", "tower-crane" }.Select(s => "construction-" + s).ToArray();
+            new[] { "dump-truck", "bulldozer", "hard-hat", "road-roller", "jackhammer", "forklift", "scissor-lift",
+                    "cement-mixer", "motor-grader", "wheel-loader", "pile-driver", "excavator", "trencher", "telehandler",
+                    "concrete-pump", "backhoe-loader", "drill-rig", "wrecking-ball", "skid-steer", "cherry-picker",
+                    "asphalt-paver", "scaffolding", "mobile-crane", "tower-crane" }
+                .Select(s => "construction-" + s).ToArray();
 
         /// <summary>The Sea Life theme's levels, the plainest creature first.</summary>
         public static readonly string[] SeaIds =
-            new[] { "starfish", "jellyfish", "crab", "seahorse", "pufferfish", "octopus", "dolphin", "whale", "shark", "stingray", "lobster", "squid" }
+            new[] { "starfish", "jellyfish", "urchin", "crab", "slug", "seahorse", "clam", "pufferfish", "manatee",
+                    "octopus", "walrus", "dolphin", "turtle", "anglerfish", "swordfish", "whale", "otter", "anemone",
+                    "shark", "hermit-crab", "stingray", "moray-eel", "lobster", "squid" }
                 .Select(s => "sea-" + s).ToArray();
 
         /// <summary>The Space theme's levels, the plainest first.</summary>
         public static readonly string[] SpaceIds =
-            new[] { "shooting-star", "comet", "rocket", "ufo", "satellite", "alien", "telescope", "astronaut", "rover", "shuttle", "station", "galaxy" }
+            new[] { "shooting-star", "comet", "asteroid", "rocket", "black-hole", "ufo", "solar-eclipse", "satellite",
+                    "nebula", "alien", "pulsar", "telescope", "supernova", "wormhole", "star-cluster", "astronaut",
+                    "helmet", "radio-telescope", "rover", "exoplanet", "shuttle", "moon-base", "station", "galaxy" }
                 .Select(s => "space-" + s).ToArray();
 
         /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty; Strawberry and Watermelon, cube-hunt's, open and close it).</summary>
@@ -131,7 +138,9 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Vegetables theme's levels, the plainest first.</summary>
         public static readonly string[] VegetableIds =
-            new[] { "tomato", "carrot", "potato", "onion", "radish", "pepper", "cucumber", "eggplant", "corn", "peas", "broccoli", "pumpkin" }
+            new[] { "tomato", "carrot", "asparagus", "potato", "cabbage", "onion", "zucchini", "radish", "beetroot",
+                    "pepper", "lettuce", "cucumber", "cauliflower", "brussels-sprouts", "artichoke", "eggplant", "celery",
+                    "leek", "corn", "green-beans", "peas", "turnip", "broccoli", "pumpkin" }
                 .Select(s => "vegetable-" + s).ToArray();
 
         /// <summary>The Amusement Park theme's levels, the plainest first.</summary>

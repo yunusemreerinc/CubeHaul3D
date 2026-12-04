@@ -48,28 +48,28 @@
       "themeId": "construction",
       "name": "Construction",
       "unlockAfter": 2,
-      "levels": ["construction-dump-truck", "construction-bulldozer", "construction-road-roller", "construction-forklift", "construction-cement-mixer", "construction-wheel-loader", "construction-excavator", "construction-backhoe-loader", "construction-skid-steer", "construction-asphalt-paver", "construction-mobile-crane", "construction-tower-crane"],
+      "levels": ["construction-dump-truck", "construction-bulldozer", "construction-hard-hat", "construction-road-roller", "construction-jackhammer", "construction-forklift", "construction-scissor-lift", "construction-cement-mixer", "construction-motor-grader", "construction-wheel-loader", "construction-pile-driver", "construction-excavator", "construction-trencher", "construction-telehandler", "construction-concrete-pump", "construction-backhoe-loader", "construction-drill-rig", "construction-wrecking-ball", "construction-skid-steer", "construction-cherry-picker", "construction-asphalt-paver", "construction-scaffolding", "construction-mobile-crane", "construction-tower-crane"],
       "visual": { "cover": "construction-excavator", "cardColor": "#e0a100", "cardShade": "#8a6200", "boardColor": "#f6eedc", "tableTint": "#f4ecdd", "truckVariant": "standard" }
     },
     {
       "themeId": "sea-life",
       "name": "Sea Life",
       "unlockAfter": 2,
-      "levels": ["sea-starfish", "sea-jellyfish", "sea-crab", "sea-seahorse", "sea-pufferfish", "sea-octopus", "sea-dolphin", "sea-whale", "sea-shark", "sea-stingray", "sea-lobster", "sea-squid"],
+      "levels": ["sea-starfish", "sea-jellyfish", "sea-urchin", "sea-crab", "sea-slug", "sea-seahorse", "sea-clam", "sea-pufferfish", "sea-manatee", "sea-octopus", "sea-walrus", "sea-dolphin", "sea-turtle", "sea-anglerfish", "sea-swordfish", "sea-whale", "sea-otter", "sea-anemone", "sea-shark", "sea-hermit-crab", "sea-stingray", "sea-moray-eel", "sea-lobster", "sea-squid"],
       "visual": { "cover": "sea-octopus", "cardColor": "#2f8fd1", "cardShade": "#1b5e8f", "boardColor": "#e3f1fb", "tableTint": "#e4eff8", "truckVariant": "standard" }
     },
     {
       "themeId": "space",
       "name": "Space",
       "unlockAfter": 2,
-      "levels": ["space-shooting-star", "space-comet", "space-rocket", "space-ufo", "space-satellite", "space-alien", "space-telescope", "space-astronaut", "space-rover", "space-shuttle", "space-station", "space-galaxy"],
+      "levels": ["space-shooting-star", "space-comet", "space-asteroid", "space-rocket", "space-black-hole", "space-ufo", "space-solar-eclipse", "space-satellite", "space-nebula", "space-alien", "space-pulsar", "space-telescope", "space-supernova", "space-wormhole", "space-star-cluster", "space-astronaut", "space-helmet", "space-radio-telescope", "space-rover", "space-exoplanet", "space-shuttle", "space-moon-base", "space-station", "space-galaxy"],
       "visual": { "cover": "space-rocket", "cardColor": "#2b2f7a", "cardShade": "#161a4a", "boardColor": "#e7e8f6", "tableTint": "#e8e9f4", "truckVariant": "standard" }
     },
     {
       "themeId": "vegetables",
       "name": "Vegetables",
       "unlockAfter": 2,
-      "levels": ["vegetable-tomato", "vegetable-carrot", "vegetable-potato", "vegetable-onion", "vegetable-radish", "vegetable-pepper", "vegetable-cucumber", "vegetable-eggplant", "vegetable-corn", "vegetable-peas", "vegetable-broccoli", "vegetable-pumpkin"],
+      "levels": ["vegetable-tomato", "vegetable-carrot", "vegetable-asparagus", "vegetable-potato", "vegetable-cabbage", "vegetable-onion", "vegetable-zucchini", "vegetable-radish", "vegetable-beetroot", "vegetable-pepper", "vegetable-lettuce", "vegetable-cucumber", "vegetable-cauliflower", "vegetable-brussels-sprouts", "vegetable-artichoke", "vegetable-eggplant", "vegetable-celery", "vegetable-leek", "vegetable-corn", "vegetable-green-beans", "vegetable-peas", "vegetable-turnip", "vegetable-broccoli", "vegetable-pumpkin"],
       "visual": { "cover": "vegetable-carrot", "cardColor": "#43a047", "cardShade": "#2e6b31", "boardColor": "#eef6e0", "tableTint": "#edf3e2", "truckVariant": "standard" }
     },
     {

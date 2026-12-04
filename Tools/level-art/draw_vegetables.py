@@ -135,6 +135,119 @@ def pumpkin(p):
 
 DRAW = {n: globals()[n] for n in ORDER}
 
+
+# The vegetables added later.
+
+def zucchini(p):
+    p.d.rounded_rectangle((3, 13, 31, 23), radius=5, fill=rgb('#2e7d32'))
+    for y in (15, 19): p.line([(7, y), (27, y)], '#558b2f')            # faint stripes
+    p.rect((31, 16, 34, 19), '#8d6e45')                                # stalk
+    p.ell((1, 15, 5, 21), '#fbc02d')                                   # the flower end
+
+
+def cabbage(p):
+    p.ell((4, 7, 32, 33), '#7cb342')                                   # the outer leaves
+    p.ell((9, 9, 27, 29), '#aed581')                                   # the head
+    for x in (13, 18, 23): p.line([(18, 30), (x, 11)], '#7cb342')      # veins
+    p.ell((13, 13, 17, 17), '#d4e157')
+
+
+def lettuce(p):
+    for (x, y, r, c) in ((10, 20, 9, '#689f38'), (26, 20, 9, '#689f38'), (18, 14, 11, '#8bc34a'), (12, 16, 7, '#aed581'),
+                         (24, 16, 7, '#aed581'), (18, 22, 8, '#8bc34a')):
+        p.ell((x - r, y - r, x + r, y + r), c)                         # frilly leaves
+    for x in (10, 18, 26): p.line([(18, 31), (x, 12)], '#d4e157')       # their pale ribs
+
+
+def cauliflower(p):
+    p.poly([(2, 18), (18, 34), (34, 18), (28, 30), (8, 30)], LEAF)     # leaves around it
+    p.poly([(4, 14), (12, 22), (8, 26)], LEAF_DK); p.poly([(32, 14), (24, 22), (28, 26)], LEAF_DK)
+    for (x, y, r) in ((11, 15, 6), (25, 15, 6), (18, 11, 7), (14, 21, 6), (22, 21, 6)):
+        p.ell((x - r, y - r, x + r, y + r), '#fae3a0')                 # the white florets
+    for (x, y) in ((9, 13), (17, 8), (24, 12), (13, 19), (21, 18), (27, 16)): p.ell((x - 1, y - 1, x + 1, y + 1), '#d9c27a')
+
+
+def beetroot(p):
+    p.ell((7, 12, 29, 32), '#8e244d')
+    p.poly([(15, 30), (21, 30), (18, 35)], '#8e244d')                  # the root tail
+    p.ell((10, 15, 14, 20), '#c2185b')                                 # shine
+    for (pts, c) in (([(18, 13), (8, 1), (15, 12)], LEAF), ([(18, 13), (28, 1), (21, 12)], LEAF_DK)):
+        p.poly(pts, c)
+    p.line([(18, 13), (10, 3)], '#c2185b'); p.line([(19, 13), (26, 3)], '#c2185b')  # red stems in the leaves
+
+
+def asparagus(p):
+    for x in (9, 14, 19, 24):                                          # a bunch of spears
+        p.rect((x, 6 + (x % 4), x + 3, 33), '#7cb342')
+        p.poly([(x, 7 + (x % 4)), (x + 1.5, 2 + (x % 4)), (x + 3, 7 + (x % 4))], '#558b2f')  # the tips
+        for y in (14, 21): p.rect((x, y + x % 3, x + 1, y + x % 3), '#558b2f')
+    p.rect((8, 22, 28, 25), '#c62828')                                 # the band around them
+
+
+def leek(p):
+    for k, x in enumerate((6, 14, 22)):                                # a bunch of three leeks
+        p.poly([(x, 15), (x - 4 + 2 * k, 0), (x + 1 + 2 * k, 0), (x + 3, 13)], '#558b2f')  # the dark leaves
+        p.poly([(x + 6, 15), (x + 9 + k, 0), (x + 4 + k, 0), (x + 3, 13)], '#7cb342')
+        p.poly([(x + 2, 15), (x + 2 + k, 2), (x + 4 + k, 2), (x + 4, 15)], '#aed581')
+        p.rect((x, 13, x + 6, 17), '#d4e157')                          # where green turns white
+        p.rect((x, 17, x + 6, 31), '#fdf0a8')                          # the white stem
+        p.rect((x + 1, 32, x + 5, 33), '#a1887f'); p.rect((x, 34, x + 6, 34), '#a1887f')  # roots
+    p.rect((6, 23, 28, 25), '#e53935')                                 # the band tying them
+
+
+def celery(p):
+    for (x, c) in ((10, '#9ccc65'), (16, '#cddc39'), (22, '#9ccc65')):
+        p.d.rounded_rectangle((x, 12, x + 5, 33), radius=2, fill=rgb(c))  # the stalks
+        p.line([(x + 2, 14), (x + 2, 31)], '#7cb342')
+    for (x, y) in ((9, 5), (15, 2), (21, 4), (27, 7), (12, 9), (24, 10)):
+        p.ell((x - 3, y - 3, x + 3, y + 3), LEAF)                      # the leafy tops
+    for (x, y) in ((15, 2), (21, 4)): p.ell((x - 1, y - 1, x + 1, y + 1), LEAF_DK)
+
+
+def artichoke(p):
+    p.rect((16, 28, 20, 34), '#8d6e45')                                # stem
+    p.ell((7, 6, 29, 30), '#5b8c4a')                                   # the round head
+    for (y, x0, x1, c) in ((8, 13, 23, '#7aa86a'), (13, 9, 27, '#5b8c4a'), (18, 6, 30, '#7aa86a'), (23, 8, 28, '#5b8c4a')):
+        for x in range(x0, x1, 5):
+            p.poly([(x, y + 6), (x + 2.5, y), (x + 5, y + 6)], c)      # rows of pointed scales
+    p.poly([(15, 8), (18, 2), (21, 8)], '#8e6aa8')                     # a purple tip
+    p.line([(10, 26), (26, 26)], '#3d6b30')
+
+
+def turnip(p):
+    p.ell((6, 10, 30, 31), '#f4c6e8')                                  # white bottom
+    p.d.chord((6, 10, 30, 31), 180, 360, fill=rgb('#9c4dcc'))          # purple top
+    p.poly([(15, 29), (21, 29), (18, 35)], '#f4c6e8')
+    p.ell((10, 14, 13, 17), '#c58af0')
+    for (pts, c) in (([(18, 11), (9, 0), (15, 10)], LEAF), ([(18, 11), (27, 0), (21, 10)], LEAF_DK),
+                     ([(18, 11), (18, 0), (20, 11)], LEAF_LT)):
+        p.poly(pts, c)
+
+
+def brussels_sprouts(p):
+    p.line([(30, 34), (30, 2)], '#a1887f', 4)                          # the tall stalk
+    for (x, y) in ((25, 6), (35, 10), (25, 14), (35, 18), (25, 22), (35, 26), (25, 30)):
+        p.ell((x - 4, y - 4, x + 4, y + 4), '#558b2f')                 # sprouts on it
+        p.ell((x - 2, y - 3, x + 1, y), '#9ccc65')
+    for (x, y) in ((8, 24), (15, 27), (11, 18)):                       # a few picked
+        p.ell((x - 4, y - 4, x + 4, y + 4), '#7cb342'); p.line([(x, y - 3), (x, y + 3)], '#558b2f')
+
+
+def green_beans(p):
+    for k, c in enumerate(('#43a047', '#66bb6a', '#2e7d32', '#66bb6a', '#43a047')):  # a heap of beans
+        y = 9 + k * 4
+        p.line([(4 + k, y + 6), (12, y), (24, y + 3), (32 - k, y - 2)], c, 3)
+        p.rect((31 - k, y - 3, 32 - k, y - 2), '#8d6e45')              # their tips
+    for (x, y) in ((14, 12), (20, 19), (26, 24)): p.rect((x, y, x + 1, y), '#a5d6a7')
+
+
+ORDER += ['cabbage', 'lettuce', 'cauliflower', 'beetroot', 'asparagus', 'zucchini', 'leek', 'celery', 'artichoke',
+          'turnip', 'brussels-sprouts', 'green-beans']
+NAMES.update({n: n.capitalize() for n in ORDER[12:]})
+NAMES.update({'brussels-sprouts': 'Brussels Sprouts', 'green-beans': 'Green Beans'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)
