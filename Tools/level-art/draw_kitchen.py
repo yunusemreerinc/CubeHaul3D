@@ -271,11 +271,11 @@ def juicer(p):
 def spice_rack(p):
     p.rect((2, 4, 45, 6), DWOOD); p.rect((2, 17, 45, 19), DWOOD); p.rect((2, 29, 45, 29), DWOOD)  # the shelves
     for x in (2, 44): p.rect((x, 4, x + 1, 29), DWOOD)
-    cols = ((RED, ORG, YEL, GRN, PUR), (ORG, GRN, RED, YEL, PUR))
+    cols = ((RED, ORG, YEL, GRN, RED), (YEL, GRN, RED, ORG, YEL))
     for row, y in enumerate((7, 20)):                                      # two rows of jars
         for k in range(5):
             x = 5 + 8 * k
-            p.rect((x, y + 2, x + 5, y + 9), cols[row][k]); p.rect((x, y, x + 5, y + 2), INK if (k + row) % 2 else SILV)
+            p.rect((x, y + 2, x + 5, y + 9), cols[row][k]); p.rect((x, y, x + 5, y + 2), INK)
             p.rect((x + 1, y + 5, x + 4, y + 6), WHT)                      # the labels
 
 

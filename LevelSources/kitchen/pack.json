@@ -27,6 +27,6 @@
     {"levelId": "kit-microwave", "name": "Microwave", "themeId": "kitchen", "image": "kit-microwave.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.458},
     {"levelId": "kit-blender", "name": "Blender", "themeId": "kitchen", "image": "kit-blender.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.417},
     {"levelId": "kit-cutting-board", "name": "Cutting Board", "themeId": "kitchen", "image": "kit-cutting-board.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 3.0, "targetWinRate": 0.375},
-    {"levelId": "kit-spice-rack", "name": "Spice Rack", "themeId": "kitchen", "image": "kit-spice-rack.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+    {"levelId": "kit-spice-rack", "name": "Spice Rack", "themeId": "kitchen", "image": "kit-spice-rack.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.6, "targetWinRate": 0.333}
   ]
 }
