@@ -228,17 +228,25 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Zoo theme's levels, the plainest first.</summary>
         public static readonly string[] ZooIds =
-            new[] { "flamingo", "panda", "elephant", "hippo", "lion", "monkey", "giraffe", "zebra", "koala", "kangaroo", "crocodile", "tiger" }
+            new[] { "flamingo", "cheetah", "panda", "tapir", "elephant", "gazelle", "hippo", "warthog", "lion", "ostrich",
+                    "monkey", "okapi", "giraffe", "komodo-dragon", "hyena", "lynx", "zebra", "pangolin", "koala",
+                    "snow-leopard", "kangaroo", "capybara", "crocodile", "tiger" }
                 .Select(s => "zoo-" + s).ToArray();
 
         /// <summary>The Sky theme's levels, the plainest first.</summary>
         public static readonly string[] SkyIds =
-            new[] { "cloud", "raindrop", "snowflake", "crescent-moon", "lightning", "kite", "birds", "umbrella", "tornado", "weather-vane", "constellation", "aurora" }
+            new[] { "cloud", "thundercloud", "raindrop", "sunbeams", "snowflake", "rain-shower", "crescent-moon",
+                    "mackerel-sky", "lightning", "contrail", "kite", "half-moon", "birds", "moonrise", "night-sky",
+                    "umbrella", "lantern", "sun-halo", "storm-front", "tornado", "weather-vane", "double-rainbow",
+                    "constellation", "aurora" }
                 .Select(s => "sky-" + s).ToArray();
 
         /// <summary>The Robots theme's levels, the plainest first.</summary>
         public static readonly string[] RobotIds =
-            new[] { "robot-head", "wheel-bot", "vacuum-robot", "wind-up-robot", "robot-dog", "robot-arm", "spider-bot", "helper-bot", "chef-bot", "jetpack-bot", "mech", "robot-factory" }
+            new[] { "robot-head", "wheel-bot", "toy-robot", "vacuum-robot", "cat", "wind-up-robot", "drone-bot",
+                    "robot-dog", "butler", "robot-arm", "delivery-bot", "spider-bot", "underwater-robot", "space-robot",
+                    "gardener-bot", "helper-bot", "bird", "giant-robot", "chef-bot", "band", "jetpack-bot", "lab", "mech",
+                    "robot-factory" }
                 .Select(s => "robot-" + s).ToArray();
 
         /// <summary>The Dinosaurs theme's levels, the plainest first.</summary>
@@ -258,27 +266,41 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Clocks theme's levels, the plainest first.</summary>
         public static readonly string[] ClockIds =
-            new[] { "wall-clock", "hourglass", "alarm-clock", "wristwatch", "stopwatch", "digital-clock", "pocket-watch", "sundial", "cuckoo-clock", "grandfather-clock", "clock-tower", "clock-shop" }
+            new[] { "wall-clock", "hourglass", "kitchen-timer", "alarm-clock", "candle-clock", "wristwatch", "metronome",
+                    "stopwatch", "water-clock", "digital-clock", "flip-clock", "pocket-watch", "chess-clock",
+                    "mantel-clock", "radio", "sundial", "station-clock", "calendar-clock", "cuckoo-clock", "atomic-clock",
+                    "grandfather-clock", "astronomical-clock", "clock-tower", "clock-shop" }
                 .Select(s => "clock-" + s).ToArray();
 
         /// <summary>The Professions theme's levels, the plainest first.</summary>
         public static readonly string[] ProfessionIds =
-            new[] { "chef", "doctor", "builder", "police-officer", "firefighter", "farmer", "painter", "mail-carrier", "pilot", "teacher", "scientist", "librarian" }
+            new[] { "chef", "doctor", "dentist", "builder", "baker", "police-officer", "electrician", "firefighter",
+                    "plumber", "farmer", "musician", "painter", "veterinarian", "nurse", "tailor", "mail-carrier",
+                    "photographer", "lifeguard", "pilot", "carpenter", "teacher", "scientist", "gardener", "librarian" }
                 .Select(s => "job-" + s).ToArray();
 
         /// <summary>The Energy theme's levels, the plainest first.</summary>
         public static readonly string[] EnergyIds =
-            new[] { "battery", "solar-panel", "wind-turbine", "oil-pump", "charging-station", "hydro-dam", "nuclear-plant", "geothermal", "wave-energy", "coal-plant", "biogas", "power-grid" }
+            new[] { "battery", "solar-panel", "power-plug", "wind-turbine", "fuel-tank", "oil-pump", "electric-pylon",
+                    "charging-station", "wind-farm", "hydro-dam", "electric-meter", "nuclear-plant", "solar-farm",
+                    "generator", "power-bank", "geothermal", "tidal-turbine", "transformer", "wave-energy", "coal-plant",
+                    "water-wheel", "gas-station", "biogas", "power-grid" }
                 .Select(s => "energy-" + s).ToArray();
 
         /// <summary>The Buildings theme's levels, the plainest first.</summary>
         public static readonly string[] BuildingIds =
-            new[] { "igloo", "tent", "log-cabin", "lighthouse", "windmill", "skyscraper", "treehouse", "castle", "pagoda", "suspension-bridge", "stadium" }
+            new[] { "igloo", "tent", "bungalow", "log-cabin", "barn", "lighthouse", "apartment-block", "windmill", "clinic",
+                    "museum", "greenhouse", "skyscraper", "library", "schoolhouse", "thatched-cottage", "treehouse",
+                    "train-station", "fire-station", "castle", "workshop", "shopping-mall", "pagoda", "suspension-bridge",
+                    "stadium" }
                 .Select(s => "building-" + s).ToArray();
 
         /// <summary>The Retro theme's levels, the plainest first.</summary>
         public static readonly string[] RetroIds =
-            new[] { "floppy-disk", "cassette-tape", "lava-lamp", "rotary-phone", "film-camera", "retro-tv", "joystick", "typewriter", "record-player", "boombox", "arcade-machine", "jukebox" }
+            new[] { "floppy-disk", "cassette-tape", "video-cassette", "lava-lamp", "beeper", "rotary-phone",
+                    "game-cartridge", "film-camera", "virtual-pet", "retro-tv", "disco-ball", "joystick", "roller-disco",
+                    "pocket-calculator", "phone-booth", "typewriter", "instant-camera", "pinball-machine", "record-player",
+                    "overhead-projector", "boombox", "slide-projector", "arcade-machine", "jukebox" }
                 .Select(s => "retro-" + s).ToArray();
 
         /// <summary>The Spacecraft theme's levels, the plainest first.</summary>

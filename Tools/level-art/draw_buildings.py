@@ -169,6 +169,153 @@ def stadium(p):
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
 
+
+# The buildings added later.
+WALL, CREAM, STRAW, GLASS, BRICK, ROAD, STONE = '#f2e3c6', '#fff4d6', '#e3b95a', '#cdeeff', '#b5523b', '#3f4654', '#d7d0c0'
+
+
+def windows(p, x0, y0, cols, rows, dx, dy, c=GLASS, w=2, h=2):
+    for i in range(cols):
+        for j in range(rows): p.rect((x0 + i * dx, y0 + j * dy, x0 + i * dx + w - 1, y0 + j * dy + h - 1), c)
+
+
+def bungalow(p):
+    p.rect((8, 18, 40, 31), CREAM)                                       # a low wide house
+    p.poly([(4, 19), (14, 11), (34, 11), (44, 19)], ROOF)               # its low roof
+    p.rect((21, 23, 26, 31), DBRN)                                       # the door
+    windows(p, 11, 22, 2, 1, 5, 0, GLASS, 3, 3); windows(p, 30, 22, 2, 1, 5, 0, GLASS, 3, 3)
+
+
+def barn(p):
+    p.rect((8, 14, 40, 31), RED)                                         # the red barn
+    p.poly([(6, 15), (14, 5), (34, 5), (42, 15)], DGREY)                 # the roof
+    p.rect((18, 19, 30, 31), WHT); p.rect((19, 20, 29, 31), RED)         # the big doors
+    p.line([(19, 20), (29, 31)], WHT); p.line([(29, 20), (19, 31)], WHT)
+    p.rect((21, 9, 27, 13), WHT); p.rect((22, 10, 26, 12), DBRN)         # the hay loft
+    p.ell((42, 22, 47, 31), YEL)                                         # a hay bale
+
+
+def thatched_cottage(p):
+    p.rect((10, 17, 38, 31), WHT)                                        # whitewashed walls
+    p.ell((6, 5, 42, 23), STRAW)                                         # the thick straw roof
+    p.rect((6, 14, 42, 19), STRAW)
+    for x in range(10, 40, 5): p.line([(x, 8), (x - 2, 18)], '#b88a3a')  # straw lines
+    p.rect((21, 22, 26, 31), DBRN)                                       # the door
+    p.rect((13, 22, 17, 26), GLASS); p.rect((30, 22, 34, 26), GLASS)
+    p.rect((32, 4, 35, 9), BRICK)                                        # the chimney
+    for x in (4, 44): p.ell((x - 3, 26, x + 3, 31), GRN)                 # bushes with roses
+    p.dot(3, 27, RED); p.dot(45, 28, RED)
+
+
+def apartment_block(p):
+    p.rect((10, 3, 38, 31), '#d9a066')                                   # the tall block
+    p.rect((10, 3, 38, 4), DGREY)
+    windows(p, 13, 6, 5, 6, 5, 4, GLASS, 3, 2)                          # rows of windows
+    for j in range(6): p.rect((12, 8 + j * 4, 36, 8 + j * 4), DGREY)    # balconies
+    p.rect((21, 28, 27, 31), INK)                                        # the entrance
+    for x in (3, 44): p.rect((x, 24, x, 31), DBRN); p.ell((x - 3, 18, x + 3, 25), GRN)  # trees
+
+
+def schoolhouse(p):
+    p.rect((8, 14, 40, 31), RED)                                         # the red school
+    p.poly([(6, 15), (24, 5), (42, 15)], DGREY)                          # its roof
+    p.rect((21, 2, 27, 8), WHT); p.poly([(20, 3), (24, 0), (28, 3)], DGREY)  # the bell tower
+    p.rect((23, 4, 25, 6), YEL)                                          # the bell
+    p.rect((21, 22, 27, 31), WHT); p.rect((22, 23, 26, 31), DBRN)         # the door
+    windows(p, 11, 18, 2, 2, 5, 6, GLASS, 3, 3); windows(p, 30, 18, 2, 2, 5, 6, GLASS, 3, 3)
+    p.rect((2, 10, 2, 31), GREY); p.rect((3, 10, 7, 13), BLU_FLAG)       # a flag
+
+
+def clinic(p):
+    p.rect((6, 10, 42, 31), WHT)                                         # the white clinic
+    p.rect((6, 10, 42, 12), '#4aa3df')                                   # a blue band
+    p.rect((20, 2, 28, 10), WHT); p.rect((23, 3, 25, 9), RED); p.rect((21, 5, 27, 7), RED)  # the red cross sign
+    p.rect((19, 22, 29, 31), GLASS); p.line([(24, 22), (24, 31)], DGREY)  # glass doors
+    windows(p, 9, 15, 2, 2, 5, 6, GLASS, 3, 3); windows(p, 32, 15, 2, 2, 5, 6, GLASS, 3, 3)
+    p.d.rounded_rectangle((34, 24, 47, 31), radius=1, fill=rgb(WHT)); p.rect((40, 25, 41, 28), RED)  # an ambulance
+    p.ell((35, 29, 38, 32), INK); p.ell((43, 29, 46, 32), INK)
+
+
+def library(p):
+    p.rect((6, 12, 42, 31), STONE)                                       # the stone library
+    p.poly([(4, 13), (24, 3), (44, 13)], '#8f8a7a')                      # the pediment
+    for x in range(9, 41, 6): p.rect((x, 14, x + 2, 28), WHT)            # columns
+    p.rect((4, 28, 44, 31), '#8f8a7a')                                   # steps
+    p.rect((20, 18, 28, 28), DBRN)                                       # the door
+    for k, c in enumerate((RED, BLU_FLAG, YEL, GRN)): p.rect((21 + k * 2, 19, 21 + k * 2, 23), c)  # books seen inside
+
+
+def museum(p):
+    p.rect((4, 12, 44, 31), WALL)                                        # the museum
+    p.poly([(2, 13), (24, 2), (46, 13)], DGREY)                          # its roof
+    for x in range(7, 43, 5): p.rect((x, 14, x + 1, 27), WHT)            # columns
+    p.rect((2, 27, 46, 31), DGREY)                                       # steps
+    p.rect((18, 6, 30, 10), WALL); p.rect((19, 7, 29, 9), DBRN)          # the name stone
+    p.rect((20, 18, 28, 27), INK); p.ell((22, 19, 26, 23), STRAW)        # the door, a statue inside
+    p.rect((2, 2, 8, 6), RED); p.line([(2, 6), (2, 12)], INK)            # a banner
+
+
+def train_station(p):
+    p.rect((0, 27, W - 1, 31), ROAD)                                     # the platform
+    p.line([(0, 30), (47, 30)], INK)                                     # the rails
+    p.rect((6, 10, 42, 27), BRICK)                                       # the station
+    p.poly([(4, 11), (24, 2), (44, 11)], DGREY)                          # its roof
+    p.ell((20, 4, 28, 10), WHT); p.line([(24, 7), (24, 5)], INK); p.line([(24, 7), (26, 7)], INK)  # the clock
+    p.d.chord((10, 14, 18, 30), 180, 360, fill=rgb(GLASS)); p.d.chord((30, 14, 38, 30), 180, 360, fill=rgb(GLASS))  # arched windows
+    p.rect((20, 16, 28, 27), DBRN)                                       # the doors
+    p.rect((42, 20, 47, 27), GRN); p.rect((43, 21, 46, 23), GLASS)       # a train arriving
+
+
+def fire_station(p):
+    p.rect((4, 8, 44, 31), BRICK)                                        # the fire station
+    p.rect((4, 6, 44, 8), DGREY)
+    for x in (7, 26): p.rect((x, 16, x + 15, 31), '#c9ced8')             # two garage doors
+    p.rect((8, 20, 21, 31), RED)                                         # a fire engine in one
+    p.rect((9, 22, 13, 25), GLASS); p.ell((9, 28, 12, 31), INK); p.ell((17, 28, 20, 31), INK)
+    for y in range(18, 31, 3): p.line([(27, y), (40, y)], GREY)          # the other door shut
+    p.rect((20, 10, 28, 14), WHT); p.rect((22, 11, 26, 13), RED)         # the sign
+    p.rect((42, 0, 46, 8), DGREY); p.rect((43, 1, 45, 3), YEL)           # the tower with its bell
+
+
+def greenhouse(p):
+    p.rect((6, 14, 42, 31), GLASS)                                       # the glass walls
+    p.poly([(4, 15), (24, 4), (44, 15)], GLASS)                          # the glass roof
+    for x in range(6, 43, 6): p.line([(x, 14), (x, 31)], WHT)            # the white frame
+    p.line([(4, 15), (24, 4), (44, 15)], WHT); p.line([(24, 4), (24, 31)], WHT); p.line([(4, 15), (44, 15)], WHT)
+    for (x, c) in ((9, RED), (15, YEL), (27, ORG), (33, RED), (39, YEL)): p.rect((x, 26, x + 2, 31), GRN); p.ell((x - 1, 22, x + 3, 26), c)  # plants inside
+    p.rect((20, 22, 28, 31), '#7a4e2d')                                  # pots on a bench
+
+
+def shopping_mall(p):
+    p.rect((6, 10, 41, 30), '#f2d7a8')                                   # the mall
+    p.rect((6, 10, 41, 13), '#8e5bd6')                                   # its purple band
+    p.rect((16, 5, 31, 10), '#8e5bd6'); p.rect((18, 6, 29, 8), WHT)      # the sign on top
+    windows(p, 8, 16, 4, 1, 9, 0, GLASS, 6, 5)                           # shop windows
+    for (x, c) in ((8, RED), (17, YEL), (26, RED), (35, YEL)): p.rect((x, 14, x + 5, 15), c)  # awnings
+    p.rect((20, 23, 27, 30), GLASS); p.line([(23, 23), (23, 30)], DGREY)  # sliding doors
+    p.rect((2, 31, 7, 34), RED); p.rect((40, 31, 45, 34), YEL)           # cars parked in front
+    p.rect((12, 32, 17, 35), ROAD)
+
+
+def workshop(p):
+    p.rect((6, 12, 42, 31), '#7d8fa8')                                   # the metal shed
+    p.poly([(4, 13), (24, 4), (44, 13)], DGREY)
+    for x in range(8, 42, 3): p.line([(x, 13), (x, 31)], DGREY)          # its ribs
+    p.rect((16, 18, 32, 31), INK)                                        # the open door
+    p.rect((18, 26, 30, 28), BRN); p.rect((19, 28, 20, 31), BRN); p.rect((28, 28, 29, 31), BRN)  # a workbench inside
+    p.rect((20, 21, 22, 25), RED); p.rect((25, 20, 26, 25), GREY); p.ell((27, 22, 30, 25), YEL)  # tools on the wall
+    p.ell((36, 4, 44, 9), WHT)                                           # a cloud
+    p.rect((44, 24, 46, 31), BRN)                                        # a ladder against it
+    for y in (25, 27, 29): p.line([(44, y), (46, y)], DBRN)
+
+
+BLU_FLAG = '#2f6fd1'
+ORDER += ['bungalow', 'barn', 'thatched-cottage', 'apartment-block', 'schoolhouse', 'clinic', 'library', 'museum',
+          'greenhouse', 'train-station', 'fire-station', 'workshop', 'shopping-mall']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[11:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[11:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)

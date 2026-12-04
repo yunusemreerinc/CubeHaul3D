@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights and Halloween sights added to reach 24 (twelve each), with the four sports levels added to reach 24");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources and retro things added to reach 24 (twelve each), with the four sports levels and the thirteen buildings added to reach 24");
         }
 
         [Test]
@@ -758,10 +758,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ZooIds));
             ThemeDefinition zoo = Themes().Find("zoo");
             Assert.That(zoo.Name, Is.EqualTo("Zoo"));
-            Assert.That(zoo.LevelIds, Is.EqualTo(StarterPack.ZooIds), "the theme is the twelve, the flamingo first");
+            Assert.That(zoo.LevelIds, Is.EqualTo(StarterPack.ZooIds), "the theme is the 24, the flamingo first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "halloween").Skip(1).First(), Is.EqualTo("zoo"), "on the shelf, after Halloween");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Flamingo", "Panda", "Elephant", "Hippo", "Lion", "Monkey",
-                "Giraffe", "Zebra", "Koala", "Kangaroo", "Crocodile", "Tiger" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Flamingo", "Cheetah", "Panda", "Tapir", "Elephant",
+                "Gazelle", "Hippo", "Warthog", "Lion", "Ostrich", "Monkey", "Okapi", "Giraffe", "Komodo Dragon", "Hyena",
+                "Lynx", "Zebra", "Pangolin", "Koala", "Snow Leopard", "Kangaroo", "Capybara", "Crocodile", "Tiger" }));
             // None of them is an Animals or Sea Life level.
             var others = Themes().Find("animals").LevelIds.Concat(Themes().Find("sea-life").LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -776,7 +777,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#bfe3f5"), "the sky");
                 Assert.That(level.Picture.Palette.Contains("#6cbf4a") || level.Picture.Palette.Contains("#3f8fd1"), Is.True, e.LevelId + ": grass or water");
-                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10));
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 11));
             }
         }
 
@@ -788,10 +789,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SkyIds));
             ThemeDefinition sky = Themes().Find("sky");
             Assert.That(sky.Name, Is.EqualTo("Sky"));
-            Assert.That(sky.LevelIds, Is.EqualTo(StarterPack.SkyIds), "the theme is the twelve, the cloud first");
+            Assert.That(sky.LevelIds, Is.EqualTo(StarterPack.SkyIds), "the theme is the 24, the cloud first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "zoo").Skip(1).First(), Is.EqualTo("sky"), "on the shelf, after Zoo");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Cloud", "Raindrop", "Snowflake", "Crescent Moon", "Lightning",
-                "Kite", "Birds", "Umbrella", "Tornado", "Weather Vane", "Constellation", "Aurora" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Cloud", "Thundercloud", "Raindrop", "Sunbeams",
+                "Snowflake", "Rain Shower", "Crescent Moon", "Mackerel Sky", "Lightning", "Contrail", "Kite", "Half Moon",
+                "Birds", "Moonrise", "Night Sky", "Umbrella", "Sky Lantern", "Sun Halo", "Storm Front", "Tornado",
+                "Weather Vane", "Double Rainbow", "Constellation", "Aurora" }));
             // None of them is a Space, Planets, Aircraft or Nature level.
             var others = new[] { "space", "planets", "aircraft", "nature" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -803,12 +806,14 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sky", e.Name)));
-                // 48 x 36, every cell filled, the sky the first colour and its own ground under it.
+                // 48 x 36, every cell filled, the sky the first colour (the storm front's wall of cloud before it) and its
+                // own ground under it (the wet hills under the half moon).
+                string own = e.LevelId == "sky-storm-front" ? "#5f6f86" : level.Picture.Palette[0];
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
-                Assert.That(skies.Keys, Does.Contain(level.Picture.Palette[0]), e.LevelId + ": a sky");
-                Assert.That(level.Picture.Palette, Does.Contain(skies[level.Picture.Palette[0]]), e.LevelId + ": its ground");
-                Assert.That(level.Picture.Palette.Length, Is.InRange(3, 10));
+                Assert.That(skies.Keys, Does.Contain(own), e.LevelId + ": a sky");
+                Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "sky-half-moon" ? "#33503a" : skies[own]), e.LevelId + ": its ground");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(3, 11));
             }
         }
 
@@ -820,21 +825,25 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.RobotIds));
             ThemeDefinition robots = Themes().Find("robots");
             Assert.That(robots.Name, Is.EqualTo("Robots"));
-            Assert.That(robots.LevelIds, Is.EqualTo(StarterPack.RobotIds), "the theme is the twelve, the robot head first");
+            Assert.That(robots.LevelIds, Is.EqualTo(StarterPack.RobotIds), "the theme is the 24, the robot head first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "sky").Skip(1).First(), Is.EqualTo("robots"), "on the shelf, after Sky");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Robot Head", "Wheel Bot", "Vacuum Robot", "Wind-Up Robot",
-                "Robot Dog", "Robot Arm", "Spider Bot", "Helper Bot", "Chef Bot", "Jetpack Bot", "Mech", "Robot Factory" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Robot Head", "Wheel Bot", "Toy Robot", "Vacuum Robot",
+                "Robot Cat", "Wind-Up Robot", "Drone Bot", "Robot Dog", "Robot Butler", "Robot Arm", "Delivery Bot",
+                "Spider Bot", "Underwater Robot", "Space Robot", "Gardener Bot", "Helper Bot", "Robot Bird", "Giant Robot",
+                "Chef Bot", "Robot Band", "Jetpack Bot", "Robot Lab", "Mech", "Robot Factory" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("robots", e.Name)));
-                // In the workshop: 48 x 36, a pale wall over a dark floor, every cell filled, the wall the first colour.
+                // In the workshop: 48 x 36, a pale wall over a dark floor, every cell filled, the wall the first colour (the
+                // underwater robot's sea and the space robot's space instead, with no floor in space).
+                bool sea = e.LevelId == "robot-underwater-robot", space = e.LevelId == "robot-space-robot";
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
-                Assert.That(level.Picture.Palette[0], Is.EqualTo("#dfe6ee"), "the wall");
-                Assert.That(level.Picture.Palette, Does.Contain("#4a5263"), "the floor");
+                Assert.That(level.Picture.Palette[0], Is.EqualTo(sea ? "#3f8fd1" : space ? "#1d2333" : "#dfe6ee"), e.LevelId + ": the wall");
+                if (!space) Assert.That(level.Picture.Palette, Does.Contain("#4a5263"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
             }
         }
@@ -934,21 +943,23 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ClockIds));
             ThemeDefinition clocks = Themes().Find("clocks");
             Assert.That(clocks.Name, Is.EqualTo("Clocks"));
-            Assert.That(clocks.LevelIds, Is.EqualTo(StarterPack.ClockIds), "the theme is the twelve, the wall clock first");
+            Assert.That(clocks.LevelIds, Is.EqualTo(StarterPack.ClockIds), "the theme is the 24, the wall clock first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "continents").Skip(1).First(), Is.EqualTo("clocks"), "on the shelf, after Continents");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Wall Clock", "Hourglass", "Alarm Clock", "Wristwatch",
-                "Stopwatch", "Digital Clock", "Pocket Watch", "Sundial", "Cuckoo Clock", "Grandfather Clock", "Clock Tower", "Clock Shop" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Wall Clock", "Hourglass", "Kitchen Timer", "Alarm Clock",
+                "Candle Clock", "Wristwatch", "Metronome", "Stopwatch", "Water Clock", "Digital Clock", "Flip Clock",
+                "Pocket Watch", "Chess Clock", "Mantel Clock", "Clock Radio", "Sundial", "Station Clock", "Calendar Clock",
+                "Cuckoo Clock", "Atomic Clock", "Grandfather Clock", "Astronomical Clock", "Clock Tower", "Clock Shop" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("clocks", e.Name)));
-                // 48 x 36, every cell filled: indoors a warm wall over a wooden floor, the sundial and the clock tower
-                // outdoors under the sky over grass.
+                // 48 x 36, every cell filled: indoors a warm wall over a wooden floor, the sundial, the clock tower and
+                // the station clock outdoors under the sky over grass.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
-                bool outdoors = e.LevelId == "clock-sundial" || e.LevelId == "clock-clock-tower";
+                bool outdoors = e.LevelId == "clock-sundial" || e.LevelId == "clock-clock-tower" || e.LevelId == "clock-station-clock";
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#9fd4f5" : "#f2e3c6"), e.LevelId + ": the sky or the wall");
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#5aa64a" : "#9c6b3e"), e.LevelId + ": the grass or the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
@@ -963,14 +974,16 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ProfessionIds));
             ThemeDefinition professions = Themes().Find("professions");
             Assert.That(professions.Name, Is.EqualTo("Professions"));
-            Assert.That(professions.LevelIds, Is.EqualTo(StarterPack.ProfessionIds), "the theme is the twelve, the chef first");
+            Assert.That(professions.LevelIds, Is.EqualTo(StarterPack.ProfessionIds), "the theme is the 24, the chef first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "clocks").Skip(1).First(), Is.EqualTo("professions"), "on the shelf, after Clocks");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Chef", "Doctor", "Builder", "Police Officer",
-                "Firefighter", "Farmer", "Painter", "Mail Carrier", "Pilot", "Teacher", "Scientist", "Librarian" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Chef", "Doctor", "Dentist", "Builder", "Baker",
+                "Police Officer", "Electrician", "Firefighter", "Plumber", "Farmer", "Musician", "Painter", "Veterinarian",
+                "Nurse", "Tailor", "Mail Carrier", "Photographer", "Lifeguard", "Pilot", "Carpenter", "Teacher",
+                "Scientist", "Gardener", "Librarian" }));
             // None of them is a level of Space (its astronaut).
             var space = Themes().Find("space").LevelIds.Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(space), Is.Empty);
-            // Each a person with one of three skin tones, four people to each.
+            // Each a person with one of three skin tones: seven, seven and ten people.
             var skins = new[] { "#f3cfa6", "#c68642", "#8d5524" };
             var tones = new List<string>();
             LevelRepository repo = Repo();
@@ -984,7 +997,7 @@ namespace CubeHaul.Tests.EditMode
                 tones.Add(skins.Single(level.Picture.Palette.Contains));
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15));
             }
-            Assert.That(tones.GroupBy(t => t).Select(g => g.Count()), Is.EqualTo(new[] { 4, 4, 4 }));
+            Assert.That(tones.GroupBy(t => t).Select(g => g.Count()), Is.EqualTo(new[] { 7, 7, 10 }));
         }
 
         [Test]
@@ -995,10 +1008,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.EnergyIds));
             ThemeDefinition energy = Themes().Find("energy");
             Assert.That(energy.Name, Is.EqualTo("Energy"));
-            Assert.That(energy.LevelIds, Is.EqualTo(StarterPack.EnergyIds), "the theme is the twelve, the battery first");
+            Assert.That(energy.LevelIds, Is.EqualTo(StarterPack.EnergyIds), "the theme is the 24, the battery first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "professions").Skip(1).First(), Is.EqualTo("energy"), "on the shelf, after Professions");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Battery", "Solar Panel", "Wind Turbine", "Oil Pump",
-                "Charging Station", "Hydro Dam", "Nuclear Plant", "Geothermal Plant", "Wave Energy", "Coal Plant", "Biogas", "Power Grid" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Battery", "Solar Panel", "Power Plug", "Wind Turbine",
+                "Fuel Tank", "Oil Pump", "Electric Pylon", "Charging Station", "Wind Farm", "Hydro Dam", "Electric Meter",
+                "Nuclear Plant", "Solar Farm", "Generator", "Power Bank", "Geothermal Plant", "Tidal Turbine",
+                "Transformer", "Wave Energy", "Coal Plant", "Water Wheel", "Gas Station", "Biogas", "Power Grid" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1006,11 +1021,11 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("energy", e.Name)));
                 // 48 x 36, every cell filled: the sky over grass (the wind turbine's hills cover it all), the oil pump's
-                // desert sand or the sea of the waves.
+                // desert sand or the sea of the waves and the tidal turbine.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
-                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" : "#5aa64a";
+                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" || e.LevelId == "energy-tidal-turbine" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" : "#5aa64a";
                 Assert.That(level.Picture.Palette, Does.Contain(ground), e.LevelId + ": its ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 12));
             }
@@ -1024,10 +1039,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.BuildingIds));
             ThemeDefinition buildings = Themes().Find("buildings");
             Assert.That(buildings.Name, Is.EqualTo("Buildings"));
-            Assert.That(buildings.LevelIds, Is.EqualTo(StarterPack.BuildingIds), "the theme is the eleven, the igloo first");
+            Assert.That(buildings.LevelIds, Is.EqualTo(StarterPack.BuildingIds), "the theme is the 24, the igloo first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "energy").Skip(1).First(), Is.EqualTo("buildings"), "on the shelf, after Energy");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Igloo", "Tent", "Log Cabin", "Lighthouse", "Windmill",
-                "Skyscraper", "Treehouse", "Castle", "Pagoda", "Suspension Bridge", "Stadium" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Igloo", "Tent", "Bungalow", "Log Cabin", "Barn",
+                "Lighthouse", "Apartment Block", "Windmill", "Clinic", "Museum", "Greenhouse", "Skyscraper", "Library",
+                "Schoolhouse", "Thatched Cottage", "Treehouse", "Train Station", "Fire Station", "Castle", "Workshop",
+                "Shopping Mall", "Pagoda", "Suspension Bridge", "Stadium" }));
             // None of them is a Halloween, Clocks, Geometry or Amusement Park level (the haunted house, the clock tower,
             // the pyramid, the circus tent).
             var others = new[] { "halloween", "clocks", "geometry", "amusement-park" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
@@ -1044,7 +1061,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
                 string ground = e.LevelId == "building-igloo" ? "#c9d9ee" : e.LevelId == "building-lighthouse" || e.LevelId == "building-suspension-bridge" ? "#2f6fd1" : "#5aa64a";
                 Assert.That(level.Picture.Palette, Does.Contain(ground), e.LevelId + ": its ground");
-                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
             }
         }
 
@@ -1056,10 +1073,13 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.RetroIds));
             ThemeDefinition retro = Themes().Find("retro");
             Assert.That(retro.Name, Is.EqualTo("Retro"));
-            Assert.That(retro.LevelIds, Is.EqualTo(StarterPack.RetroIds), "the theme is the twelve, the floppy disk first");
+            Assert.That(retro.LevelIds, Is.EqualTo(StarterPack.RetroIds), "the theme is the 24, the floppy disk first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "buildings").Skip(1).First(), Is.EqualTo("retro"), "on the shelf, after Buildings");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Floppy Disk", "Cassette Tape", "Lava Lamp", "Rotary Phone",
-                "Film Camera", "Retro TV", "Joystick", "Typewriter", "Record Player", "Boombox", "Arcade Machine", "Jukebox" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Floppy Disk", "Cassette Tape", "Video Cassette",
+                "Lava Lamp", "Beeper", "Rotary Phone", "Game Cartridge", "Film Camera", "Virtual Pet", "Retro TV",
+                "Disco Ball", "Joystick", "Roller Disco", "Pocket Calculator", "Phone Booth", "Typewriter",
+                "Instant Camera", "Pinball Machine", "Record Player", "Overhead Projector", "Boombox", "Slide Projector",
+                "Arcade Machine", "Jukebox" }));
             // None of them is a Land Vehicles or Sports level (the skateboard, the roller skate).
             var others = new[] { "land-vehicles", "sports" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -1069,11 +1089,13 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("retro", e.Name)));
-                // 48 x 36, every cell filled: a teal wall over an orange wooden floor.
+                // 48 x 36, every cell filled: a teal wall (the disco's dark one for the disco ball and the roller disco)
+                // over an orange wooden floor (the phone booth's pavement outside).
+                bool disco = e.LevelId == "retro-disco-ball" || e.LevelId == "retro-roller-disco";
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
-                Assert.That(level.Picture.Palette, Does.Contain("#8fd0c8"), e.LevelId + ": the wall");
-                Assert.That(level.Picture.Palette, Does.Contain("#c9773e"), e.LevelId + ": the floor");
+                Assert.That(level.Picture.Palette, Does.Contain(disco ? "#2b2350" : "#8fd0c8"), e.LevelId + ": the wall");
+                Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "retro-phone-booth" ? "#9aa1ad" : "#c9773e"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 12));
             }
         }
@@ -1619,7 +1641,7 @@ namespace CubeHaul.Tests.EditMode
         {
             "letters", "animals", "nature", "cars", "fruits", "food", "toys", "communication", "computers", "kitchen", "garden", "flowers",
             "plants", "gifts", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
-            "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports",
+            "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports", "zoo", "sky", "robots", "clocks", "professions", "energy", "retro", "buildings",
         };
 
         /// <summary>How many of a theme's levels come from the level packs (the rest are cube-hunt's).</summary>
@@ -1636,7 +1658,6 @@ namespace CubeHaul.Tests.EditMode
                 case "animals": case "cars": return 21;
                 case "nature": return 20;
                 case "continents": return 8;
-                case "buildings": return 11;
                 default: return StepByStep.Contains(themeId) ? 24 : 12;
             }
         }

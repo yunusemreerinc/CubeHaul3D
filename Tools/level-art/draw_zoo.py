@@ -193,6 +193,153 @@ def tiger(p):
 
 DRAW = {n: globals()[n] for n in ORDER}
 
+
+# The animals added later.
+
+def four_legs(p, xs, top, bottom, c):
+    for x in xs: p.rect((x, top, x + 2, bottom), c)
+
+
+def cheetah(p):
+    coat = '#e8b04a'
+    four_legs(p, (14, 19, 34, 39), 20, 31, coat)
+    p.ell((12, 12, 42, 24), coat)                                      # the slim body
+    p.ell((2, 8, 16, 20), coat); p.ell((3, 6, 7, 10), coat); p.ell((11, 6, 15, 10), coat)  # head and ears
+    for (x, y) in ((16, 14), (21, 17), (26, 14), (31, 18), (36, 15), (24, 20), (33, 21), (18, 19)):
+        p.ell((x, y, x + 1, y + 1), INK)                               # spots
+    p.line([(6, 13), (6, 18)], INK); p.line([(12, 13), (12, 18)], INK)  # tear marks
+    p.eye(6, 12); p.eye(12, 12)
+    p.line([(42, 18), (47, 26)], coat, 2); p.rect((46, 25, 47, 27), INK)  # tail
+
+
+def ostrich(p):
+    p.ell((14, 8, 36, 22), INK)                                        # the black feathers
+    p.ell((10, 10, 20, 18), WHT); p.ell((30, 9, 38, 15), WHT)          # white plumes
+    p.line([(32, 10), (36, 0)], '#f2b8a0', 2)                          # the long neck
+    p.ell((34, -2, 40, 3), '#f2b8a0'); p.poly([(40, 0), (45, 1), (40, 2)], '#e09a3a')  # head and beak
+    p.eye(37, 0)
+    p.line([(22, 21), (20, 32)], '#f2b8a0', 2); p.line([(28, 21), (30, 32)], '#f2b8a0', 2)  # legs
+
+
+def tapir(p):
+    p.ell((8, 10, 40, 26), INK)                                        # the dark body
+    p.ell((18, 11, 34, 25), '#d0d0d0')                                 # the pale saddle
+    four_legs(p, (10, 15, 32, 37), 22, 31, INK)
+    p.ell((0, 10, 12, 22), INK); p.poly([(1, 18), (-2, 24), (3, 22)], INK)  # head and short trunk
+    p.ell((6, 8, 9, 11), '#d0d0d0')                                    # ear tip
+    p.eye(5, 14)
+
+
+def snow_leopard(p):
+    coat, spot = '#e6e2d8', '#6b6b78'
+    four_legs(p, (14, 19, 32, 37), 20, 31, coat)
+    p.ell((12, 12, 40, 24), coat)
+    p.ell((2, 8, 16, 21), coat); p.ell((3, 6, 7, 10), coat); p.ell((11, 6, 15, 10), coat)
+    p.d.arc((34, 6, 47, 30), 300, 90, fill=rgb(coat), width=4)         # the thick tail
+    for (x, y) in ((16, 14), (21, 17), (27, 14), (32, 18), (36, 15), (24, 20), (43, 14), (44, 22)):
+        p.d.ellipse((x, y, x + 2, y + 2), outline=rgb(spot))           # ringed spots
+    p.eye(6, 13); p.eye(12, 13); p.rect((8, 16, 10, 17), '#e0607a')
+
+
+def gazelle(p):
+    coat = '#c98a4b'
+    four_legs(p, (16, 20, 32, 36), 20, 31, coat)
+    p.ell((14, 12, 38, 22), coat); p.rect((16, 18, 36, 19), INK)       # body and its dark side stripe
+    p.ell((15, 19, 37, 23), WHT)                                       # white belly
+    p.line([(34, 14), (38, 6)], coat, 3); p.ell((36, 3, 44, 9), coat)  # neck and head
+    p.line([(38, 3), (36, -2)], INK); p.line([(41, 3), (40, -2)], INK)  # horns
+    p.eye(41, 5)
+
+
+def okapi(p):
+    coat = '#5a2e1e'
+    p.ell((10, 10, 34, 22), coat)
+    for x in (12, 16, 28, 32): p.rect((x, 20, x + 2, 31), WHT)         # striped legs
+    for x in (12, 16, 28, 32):
+        for y in (22, 25, 28): p.rect((x, y, x + 2, y), INK)
+    for y in (14, 17): p.rect((10, y, 16, y), WHT)                     # stripes on its back end
+    p.line([(32, 12), (38, 2)], coat, 3)                               # neck
+    p.ell((34, 0, 44, 8), '#d9c2a8'); p.ell((40, 3, 46, 8), coat)      # pale face, dark nose
+    p.eye(38, 3)
+
+
+def warthog(p):
+    coat = '#8a6a5a'
+    p.ell((14, 12, 40, 26), coat)
+    four_legs(p, (16, 22, 32, 37), 22, 31, coat)
+    p.ell((4, 12, 20, 26), coat); p.ell((2, 18, 8, 24), '#c98a7a')     # head and snout
+    p.poly([(6, 18), (2, 12), (8, 17)], WHT); p.poly([(10, 19), (8, 13), (12, 18)], WHT)  # tusks
+    for x in range(18, 34, 3): p.rect((x, 10, x, 13), INK)             # the bristly mane
+    p.eye(12, 16)
+    p.line([(40, 17), (44, 12)], coat); p.rect((44, 10, 45, 12), INK)  # thin tail
+
+
+def capybara(p):
+    coat = '#a0703c'
+    p.rect((0, 26, 47, 30), WATER)                                     # a pond
+    p.ell((10, 10, 38, 28), coat)                                      # the barrel body
+    p.ell((28, 8, 44, 22), coat); p.d.rounded_rectangle((36, 12, 46, 22), radius=3, fill=rgb(coat))  # the blunt head
+    p.ell((31, 7, 35, 11), '#7a5229')                                  # ear
+    p.eye(38, 13); p.rect((44, 15, 45, 16), INK)
+    p.ell((22, 2, 28, 8), '#f2d34a')                                   # a little bird on its back
+    p.rect((28, 4, 29, 5), '#e09a3a')
+
+
+def komodo_dragon(p):
+    skin, scale, belly, rock, dry = '#7a7458', INK, '#b8b088', '#9a9aa6', '#e8c35a'
+    p.ell((30, 4, 46, 12), WHT)                                        # a cloud
+    p.rect((2, 6, 4, 28), BARK); p.ell((-4, 0, 12, 10), LEAF)           # a tree on the island
+    p.ell((32, 22, 47, 32), rock); p.ell((36, 20, 44, 26), rock)        # rocks
+    p.poly([(4, 22), (16, 16), (34, 16), (40, 24), (34, 26), (14, 26)], skin)  # the long low body
+    p.poly([(14, 23), (34, 23), (32, 26), (16, 26)], belly)
+    p.ell((28, 13, 42, 22), skin)                                      # head
+    p.line([(4, 22), (0, 28)], skin, 3)                                # tail
+    for x in (12, 26): p.line([(x, 25), (x - 3, 31)], skin, 3); p.line([(x + 4, 25), (x + 6, 31)], skin, 3)  # legs
+    for x in range(10, 30, 3): p.rect((x, 18, x + 1, 19), scale); p.rect((x + 1, 21, x + 2, 21), scale)  # scales
+    p.eye(36, 16)
+    p.line([(42, 19), (44, 20)], '#e0607a'); p.rect((45, 19, 45, 21), '#e0607a')  # forked tongue
+    for x in (6, 18, 24, 30): p.line([(x, 34), (x + 1, 30)], dry); p.line([(x + 2, 34), (x + 3, 31)], dry)  # dry grass
+
+
+def hyena(p):
+    coat, spot = '#b89a6a', '#4f3d2a'
+    p.poly([(12, 12), (36, 16), (36, 24), (12, 24)], coat)             # sloping back
+    four_legs(p, (13, 18, 30, 34), 22, 31, coat)
+    p.ell((2, 8, 16, 20), coat); p.ell((3, 4, 8, 10), coat); p.ell((10, 4, 15, 10), coat)  # head, round ears
+    p.ell((1, 14, 7, 19), spot)                                        # dark muzzle
+    for (x, y) in ((16, 15), (21, 18), (26, 16), (31, 20), (19, 21), (28, 22)): p.ell((x, y, x + 2, y + 2), spot)
+    for x in range(14, 30, 3): p.rect((x, 11, x, 13), spot)            # the mane
+    p.eye(8, 11)
+
+
+def lynx(p):
+    coat = '#c9a57a'
+    four_legs(p, (14, 19, 30, 35), 20, 31, coat)
+    p.ell((12, 12, 38, 24), coat); p.rect((37, 14, 40, 18), coat); p.rect((40, 14, 41, 16), INK)  # body, stubby tail
+    p.ell((2, 6, 18, 21), coat)                                        # head
+    p.poly([(3, 9), (4, 1), (8, 7)], coat); p.poly([(17, 9), (16, 1), (12, 7)], coat)  # pointed ears
+    p.rect((4, 0, 4, 2), INK); p.rect((16, 0, 16, 2), INK)             # ear tufts
+    p.poly([(2, 16), (0, 22), (5, 19)], WHT); p.poly([(18, 16), (20, 22), (15, 19)], WHT)  # cheek ruffs
+    for (x, y) in ((18, 15), (25, 18), (31, 15)): p.rect((x, y, x + 1, y + 1), '#8a6a4a')
+    p.eye(7, 12); p.eye(13, 12); p.rect((9, 15, 11, 16), '#e0607a')
+
+
+def pangolin(p):
+    scale, dk = '#a8865a', '#6e5536'
+    p.ell((10, 8, 38, 28), scale)                                      # the armoured body
+    for y in range(10, 28, 4):                                         # rows of overlapping scales
+        for x in range(12 + (y // 4 % 2) * 2, 36, 4): p.d.arc((x, y, x + 4, y + 4), 0, 180, fill=rgb(dk))
+    p.poly([(10, 18), (0, 26), (2, 30), (12, 24)], scale)              # tail
+    p.ell((34, 16, 46, 24), '#d9b88a'); p.eye(40, 19)                   # the small head
+    for x in (16, 30): p.rect((x, 27, x + 2, 30), '#d9b88a')           # feet
+
+
+ORDER += ['cheetah', 'ostrich', 'tapir', 'snow-leopard', 'gazelle', 'okapi', 'warthog', 'capybara', 'komodo-dragon',
+          'hyena', 'lynx', 'pangolin']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[12:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)

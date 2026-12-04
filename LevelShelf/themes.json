@@ -132,21 +132,21 @@
       "themeId": "zoo",
       "name": "Zoo",
       "unlockAfter": 2,
-      "levels": ["zoo-flamingo", "zoo-panda", "zoo-elephant", "zoo-hippo", "zoo-lion", "zoo-monkey", "zoo-giraffe", "zoo-zebra", "zoo-koala", "zoo-kangaroo", "zoo-crocodile", "zoo-tiger"],
+      "levels": ["zoo-flamingo", "zoo-cheetah", "zoo-panda", "zoo-tapir", "zoo-elephant", "zoo-gazelle", "zoo-hippo", "zoo-warthog", "zoo-lion", "zoo-ostrich", "zoo-monkey", "zoo-okapi", "zoo-giraffe", "zoo-komodo-dragon", "zoo-hyena", "zoo-lynx", "zoo-zebra", "zoo-pangolin", "zoo-koala", "zoo-snow-leopard", "zoo-kangaroo", "zoo-capybara", "zoo-crocodile", "zoo-tiger"],
       "visual": { "cover": "zoo-lion", "cardColor": "#e8a23a", "cardShade": "#9c6516", "boardColor": "#eef6e6", "tableTint": "#ecf2e4", "truckVariant": "standard" }
     },
     {
       "themeId": "sky",
       "name": "Sky",
       "unlockAfter": 2,
-      "levels": ["sky-cloud", "sky-raindrop", "sky-snowflake", "sky-crescent-moon", "sky-lightning", "sky-kite", "sky-birds", "sky-umbrella", "sky-tornado", "sky-weather-vane", "sky-constellation", "sky-aurora"],
+      "levels": ["sky-cloud", "sky-thundercloud", "sky-raindrop", "sky-sunbeams", "sky-snowflake", "sky-rain-shower", "sky-crescent-moon", "sky-mackerel-sky", "sky-lightning", "sky-contrail", "sky-kite", "sky-half-moon", "sky-birds", "sky-moonrise", "sky-night-sky", "sky-umbrella", "sky-lantern", "sky-sun-halo", "sky-storm-front", "sky-tornado", "sky-weather-vane", "sky-double-rainbow", "sky-constellation", "sky-aurora"],
       "visual": { "cover": "sky-kite", "cardColor": "#4aa3df", "cardShade": "#256a9c", "boardColor": "#e8f3fb", "tableTint": "#e7eff6", "truckVariant": "standard" }
     },
     {
       "themeId": "robots",
       "name": "Robots",
       "unlockAfter": 2,
-      "levels": ["robot-robot-head", "robot-wheel-bot", "robot-vacuum-robot", "robot-wind-up-robot", "robot-robot-dog", "robot-robot-arm", "robot-spider-bot", "robot-helper-bot", "robot-chef-bot", "robot-jetpack-bot", "robot-mech", "robot-robot-factory"],
+      "levels": ["robot-robot-head", "robot-wheel-bot", "robot-toy-robot", "robot-vacuum-robot", "robot-cat", "robot-wind-up-robot", "robot-drone-bot", "robot-robot-dog", "robot-butler", "robot-robot-arm", "robot-delivery-bot", "robot-spider-bot", "robot-underwater-robot", "robot-space-robot", "robot-gardener-bot", "robot-helper-bot", "robot-bird", "robot-giant-robot", "robot-chef-bot", "robot-band", "robot-jetpack-bot", "robot-lab", "robot-mech", "robot-robot-factory"],
       "visual": { "cover": "robot-wheel-bot", "cardColor": "#5b6b86", "cardShade": "#353f52", "boardColor": "#edf0f4", "tableTint": "#eaedf1", "truckVariant": "standard" }
     },
     {
@@ -174,35 +174,35 @@
       "themeId": "clocks",
       "name": "Clocks",
       "unlockAfter": 2,
-      "levels": ["clock-wall-clock", "clock-hourglass", "clock-alarm-clock", "clock-wristwatch", "clock-stopwatch", "clock-digital-clock", "clock-pocket-watch", "clock-sundial", "clock-cuckoo-clock", "clock-grandfather-clock", "clock-clock-tower", "clock-clock-shop"],
+      "levels": ["clock-wall-clock", "clock-hourglass", "clock-kitchen-timer", "clock-alarm-clock", "clock-candle-clock", "clock-wristwatch", "clock-metronome", "clock-stopwatch", "clock-water-clock", "clock-digital-clock", "clock-flip-clock", "clock-pocket-watch", "clock-chess-clock", "clock-mantel-clock", "clock-radio", "clock-sundial", "clock-station-clock", "clock-calendar-clock", "clock-cuckoo-clock", "clock-atomic-clock", "clock-grandfather-clock", "clock-astronomical-clock", "clock-clock-tower", "clock-clock-shop"],
       "visual": { "cover": "clock-alarm-clock", "cardColor": "#c0392b", "cardShade": "#7d2219", "boardColor": "#f7efe0", "tableTint": "#f3ebdc", "truckVariant": "standard" }
     },
     {
       "themeId": "professions",
       "name": "Professions",
       "unlockAfter": 2,
-      "levels": ["job-chef", "job-doctor", "job-builder", "job-police-officer", "job-firefighter", "job-farmer", "job-painter", "job-mail-carrier", "job-pilot", "job-teacher", "job-scientist", "job-librarian"],
+      "levels": ["job-chef", "job-doctor", "job-dentist", "job-builder", "job-baker", "job-police-officer", "job-electrician", "job-firefighter", "job-plumber", "job-farmer", "job-musician", "job-painter", "job-veterinarian", "job-nurse", "job-tailor", "job-mail-carrier", "job-photographer", "job-lifeguard", "job-pilot", "job-carpenter", "job-teacher", "job-scientist", "job-gardener", "job-librarian"],
       "visual": { "cover": "job-firefighter", "cardColor": "#3f6fb5", "cardShade": "#23447a", "boardColor": "#eef2f7", "tableTint": "#eaeef4", "truckVariant": "standard" }
     },
     {
       "themeId": "energy",
       "name": "Energy",
       "unlockAfter": 2,
-      "levels": ["energy-battery", "energy-solar-panel", "energy-wind-turbine", "energy-oil-pump", "energy-charging-station", "energy-hydro-dam", "energy-nuclear-plant", "energy-geothermal", "energy-wave-energy", "energy-coal-plant", "energy-biogas", "energy-power-grid"],
+      "levels": ["energy-battery", "energy-solar-panel", "energy-power-plug", "energy-wind-turbine", "energy-fuel-tank", "energy-oil-pump", "energy-electric-pylon", "energy-charging-station", "energy-wind-farm", "energy-hydro-dam", "energy-electric-meter", "energy-nuclear-plant", "energy-solar-farm", "energy-generator", "energy-power-bank", "energy-geothermal", "energy-tidal-turbine", "energy-transformer", "energy-wave-energy", "energy-coal-plant", "energy-water-wheel", "energy-gas-station", "energy-biogas", "energy-power-grid"],
       "visual": { "cover": "energy-wind-turbine", "cardColor": "#2fa36b", "cardShade": "#1b6a43", "boardColor": "#eef7f1", "tableTint": "#eaf3ed", "truckVariant": "standard" }
     },
     {
       "themeId": "buildings",
       "name": "Buildings",
       "unlockAfter": 2,
-      "levels": ["building-igloo", "building-tent", "building-log-cabin", "building-lighthouse", "building-windmill", "building-skyscraper", "building-treehouse", "building-castle", "building-pagoda", "building-suspension-bridge", "building-stadium"],
+      "levels": ["building-igloo", "building-tent", "building-bungalow", "building-log-cabin", "building-barn", "building-lighthouse", "building-apartment-block", "building-windmill", "building-clinic", "building-museum", "building-greenhouse", "building-skyscraper", "building-library", "building-schoolhouse", "building-thatched-cottage", "building-treehouse", "building-train-station", "building-fire-station", "building-castle", "building-workshop", "building-shopping-mall", "building-pagoda", "building-suspension-bridge", "building-stadium"],
       "visual": { "cover": "building-castle", "cardColor": "#8a6d5a", "cardShade": "#5a4536", "boardColor": "#f3eee8", "tableTint": "#efeae4", "truckVariant": "standard" }
     },
     {
       "themeId": "retro",
       "name": "Retro",
       "unlockAfter": 2,
-      "levels": ["retro-floppy-disk", "retro-cassette-tape", "retro-lava-lamp", "retro-rotary-phone", "retro-film-camera", "retro-retro-tv", "retro-joystick", "retro-typewriter", "retro-record-player", "retro-boombox", "retro-arcade-machine", "retro-jukebox"],
+      "levels": ["retro-floppy-disk", "retro-cassette-tape", "retro-video-cassette", "retro-lava-lamp", "retro-beeper", "retro-rotary-phone", "retro-game-cartridge", "retro-film-camera", "retro-virtual-pet", "retro-retro-tv", "retro-disco-ball", "retro-joystick", "retro-roller-disco", "retro-pocket-calculator", "retro-phone-booth", "retro-typewriter", "retro-instant-camera", "retro-pinball-machine", "retro-record-player", "retro-overhead-projector", "retro-boombox", "retro-slide-projector", "retro-arcade-machine", "retro-jukebox"],
       "visual": { "cover": "retro-cassette-tape", "cardColor": "#e07b39", "cardShade": "#9a4d1c", "boardColor": "#eef7f5", "tableTint": "#eaf3f1", "truckVariant": "standard" }
     },
     {
