@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Kırk tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Kırk bir tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys ve Communication rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication ve Computers rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
