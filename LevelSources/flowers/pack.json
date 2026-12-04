@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Flowers (the daisy to the orchid)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "flw-daisy", "name": "Daisy", "themeId": "flowers", "image": "flw-daisy.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "flw-carnation", "name": "Carnation", "themeId": "flowers", "image": "flw-carnation.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "flw-snowdrop", "name": "Snowdrop", "themeId": "flowers", "image": "flw-snowdrop.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "flw-calla-lily", "name": "Calla Lily", "themeId": "flowers", "image": "flw-calla-lily.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "flw-poppy", "name": "Poppy", "themeId": "flowers", "image": "flw-poppy.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "flw-lavender", "name": "Lavender", "themeId": "flowers", "image": "flw-lavender.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "flw-daffodil", "name": "Daffodil", "themeId": "flowers", "image": "flw-daffodil.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "flw-peony", "name": "Peony", "themeId": "flowers", "image": "flw-peony.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "flw-magnolia", "name": "Magnolia", "themeId": "flowers", "image": "flw-magnolia.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "flw-bluebell", "name": "Bluebell", "themeId": "flowers", "image": "flw-bluebell.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "flw-morning-glory", "name": "Morning Glory", "themeId": "flowers", "image": "flw-morning-glory.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "flw-water-lily", "name": "Water Lily", "themeId": "flowers", "image": "flw-water-lily.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 2.0, "targetWinRate": 0.708},
+    {"levelId": "flw-iris", "name": "Iris", "themeId": "flowers", "image": "flw-iris.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "flw-marigold", "name": "Marigold", "themeId": "flowers", "image": "flw-marigold.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "flw-dandelion", "name": "Dandelion", "themeId": "flowers", "image": "flw-dandelion.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "flw-lilac", "name": "Lilac", "themeId": "flowers", "image": "flw-lilac.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 2.0, "targetWinRate": 0.583},
+    {"levelId": "flw-bird-of-paradise", "name": "Bird of Paradise", "themeId": "flowers", "image": "flw-bird-of-paradise.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "flw-forget-me-not", "name": "Forget-Me-Not", "themeId": "flowers", "image": "flw-forget-me-not.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "flw-pansy", "name": "Pansy", "themeId": "flowers", "image": "flw-pansy.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "flw-foxglove", "name": "Foxglove", "themeId": "flowers", "image": "flw-foxglove.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 3.0, "targetWinRate": 0.5},
+    {"levelId": "flw-dahlia", "name": "Dahlia", "themeId": "flowers", "image": "flw-dahlia.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "flw-crocus", "name": "Crocus", "themeId": "flowers", "image": "flw-crocus.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.5, "targetWinRate": 0.417},
+    {"levelId": "flw-lupin", "name": "Lupin", "themeId": "flowers", "image": "flw-lupin.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 2.0, "targetWinRate": 0.375},
+    {"levelId": "flw-orchid", "name": "Orchid", "themeId": "flowers", "image": "flw-orchid.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.333}
+  ]
+}

@@ -263,7 +263,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Flowers theme's levels, the easiest first.</summary>
         public static readonly string[] FlowerIds =
-            new[] { FLWORDER }
+            new[] { "daisy", "carnation", "snowdrop", "calla-lily", "poppy", "lavender", "daffodil", "peony", "magnolia", "bluebell", "morning-glory", "water-lily",
+                    "iris", "marigold", "dandelion", "lilac", "bird-of-paradise", "forget-me-not", "pansy", "foxglove", "dahlia", "crocus", "lupin", "orchid" }
                 .Select(s => "flw-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
