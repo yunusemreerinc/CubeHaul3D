@@ -15,9 +15,14 @@ from PIL import Image, ImageDraw
 
 W = H = 44
 SKY, STAR = '#0f1530', '#fff6d5'
-ORDER = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto']
+ORDER = ['sun', 'mercury', 'venus', 'earth', 'moon', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto',
+         'ceres', 'eris', 'haumea', 'makemake', 'io', 'europa', 'ganymede', 'callisto', 'titan', 'enceladus', 'triton',
+         'phobos', 'charon']
 NAMES = {'sun': 'Sun', 'mercury': 'Mercury', 'venus': 'Venus', 'earth': 'Earth', 'moon': 'Moon', 'mars': 'Mars',
-         'jupiter': 'Jupiter', 'saturn': 'Saturn', 'uranus': 'Uranus', 'neptune': 'Neptune', 'pluto': 'Pluto'}
+         'jupiter': 'Jupiter', 'saturn': 'Saturn', 'uranus': 'Uranus', 'neptune': 'Neptune', 'pluto': 'Pluto',
+         'ceres': 'Ceres', 'eris': 'Eris', 'haumea': 'Haumea', 'makemake': 'Makemake', 'io': 'Io', 'europa': 'Europa',
+         'ganymede': 'Ganymede', 'callisto': 'Callisto', 'titan': 'Titan', 'enceladus': 'Enceladus', 'triton': 'Triton',
+         'phobos': 'Phobos', 'charon': 'Charon'}
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
@@ -35,13 +40,19 @@ class Pic:
 
     def disc(self, box, colour):
         """The planet's disc; what is drawn on the layer afterwards is kept inside it (see clip)."""
-        self.box = box
+        self.box, self.outline = box, None
         self.d.ellipse(box, fill=rgb(colour))
 
+    def lump(self, pts, colour):
+        """An irregular body (a polygon) in place of the disc; clip keeps the layer inside it."""
+        self.outline = pts
+        self.d.polygon(pts, fill=rgb(colour))
+
     def clip(self):
-        """Pastes the layer, kept inside the disc, onto the sky."""
+        """Pastes the layer, kept inside the disc (or the lump), onto the sky."""
         mask = Image.new('L', (W, H), 0)
-        ImageDraw.Draw(mask).ellipse(self.box, fill=255)
+        if self.outline: ImageDraw.Draw(mask).polygon(self.outline, fill=255)
+        else: ImageDraw.Draw(mask).ellipse(self.box, fill=255)
         self.im.paste(self.layer, (0, 0), mask)
         self.layer = Image.new('RGBA', (W, H), (0, 0, 0, 0))
         self.d = ImageDraw.Draw(self.layer)
@@ -160,8 +171,125 @@ def pluto(p):
     p.clip()
 
 
+# The dwarf planets and the larger moons, added later.
+
+def dots(p, spots, c):
+    for (x, y, r) in spots: p.ell((x - r, y - r, x + r, y + r), c)
+
+
+def ceres(p):
+    cratered(p, '#8d8478', '#5e574e', '#b0a89c', [(15, 27, 4), (28, 15, 3), (29, 30, 4), (12, 16, 2), (34, 22, 2)])
+
+
+def ceres_spots(p):  # the bright salt spots in Occator crater, drawn after the craters
+    d = ImageDraw.Draw(p.im)
+    d.rectangle((20, 20, 21, 21), fill=rgb('#ffffff')); d.point((24, 22), fill=rgb('#ffffff'))
+
+
+def eris(p):
+    p.disc((9, 9, 34, 34), '#dcd8cf')
+    p.ell((17, 6, 44, 40), '#9d998f')  # the night side
+    p.ell((12, 12, 20, 18), '#ffffff')  # a bright frost patch
+    p.clip()
+
+
+def haumea(p):
+    p.disc((3, 13, 40, 30), '#d8d2c6')  # the egg-shaped dwarf planet
+    p.ell((3, 21, 40, 34), '#9f988b')  # shade on its lower side
+    p.ell((24, 16, 31, 21), '#9c3b3b')  # the dark red spot
+    p.clip()
+
+
+def makemake(p):
+    p.disc((7, 7, 36, 36), '#c0805a')
+    p.ell((10, 10, 24, 20), '#e3aa82'); p.ell((22, 25, 33, 32), '#e3aa82')
+    p.ell((24, 12, 31, 18), '#8a4f32'); p.ell((11, 25, 18, 30), '#8a4f32')
+    p.clip()
+
+
+def io(p):
+    p.disc((6, 6, 37, 37), '#e8d34a')
+    p.ell((9, 9, 22, 17), '#f4ec9c')  # pale sulphur frost
+    dots(p, [(14, 25, 3), (27, 14, 2), (30, 28, 3), (21, 33, 2)], '#d9822b')  # lava flows
+    dots(p, [(14, 25, 1), (30, 28, 1), (27, 14, 1)], '#3a2a1a')  # the volcanoes
+    p.clip()
+
+
+def europa(p):
+    p.disc((6, 6, 37, 37), '#e3d2bb')
+    p.ell((20, 18, 36, 34), '#c7b59b')  # a darker plain
+    for pts in (((6, 14), (38, 26)), ((12, 6), (24, 38)), ((6, 28), (34, 8)), ((18, 6), (38, 20))):
+        p.d.line(pts, fill=rgb('#a5653a'), width=1)  # the cracks in the ice
+    p.clip()
+
+
+def ganymede(p):
+    p.disc((5, 5, 38, 38), '#968a7c')
+    p.ell((8, 9, 22, 22), '#6e6257'); p.ell((24, 24, 36, 34), '#6e6257')  # old dark regions
+    for y in (24, 28, 32): p.d.line(((8, y), (22, y - 4)), fill=rgb('#c3b8a8'), width=1)  # bright grooves
+    for y in (10, 14, 18): p.d.line(((24, y), (37, y + 3)), fill=rgb('#c3b8a8'), width=1)
+    p.ell((26, 13, 29, 16), '#ffffff')  # a fresh crater
+    p.clip()
+
+
+def callisto(p):
+    p.disc((5, 5, 38, 38), '#4f463e')
+    p.ell((13, 13, 25, 25), '#7a6f63')  # the great ringed basin
+    p.ell((16, 16, 22, 22), '#c9c0b2')
+    dots(p, [(10, 30, 1), (29, 9, 1), (33, 26, 1), (26, 33, 1), (9, 18, 1), (31, 17, 0), (20, 31, 0), (15, 9, 0),
+             (35, 20, 0), (24, 28, 0)], '#c9c0b2')
+    p.clip()
+
+
+def titan(p):
+    d = ImageDraw.Draw(p.im)
+    d.ellipse((4, 4, 39, 39), fill=rgb('#7d8fb3'))  # the hazy blue edge of its air
+    p.disc((6, 6, 37, 37), '#e0a040')
+    p.rect((0, 6, 43, 11), '#f0c878')  # the bright upper haze
+    p.rect((0, 20, 43, 24), '#b97a2c'); p.ell((14, 26, 24, 30), '#b97a2c')  # dark dune belts
+    p.clip()
+
+
+def enceladus(p):
+    d = ImageDraw.Draw(p.im)
+    d.polygon([(18, 30), (25, 30), (31, 43), (12, 43)], fill=rgb('#7fc3e6'))  # the icy plume from its south pole
+    p.disc((8, 5, 35, 32), '#d2e6f0')
+    p.ell((8, 5, 22, 19), '#ffffff')
+    for y in (24, 27, 30): p.d.line(((12, y), (31, y - 3)), fill=rgb('#5fa3c7'), width=1)  # the tiger stripes
+    dots(p, [(26, 11, 2), (15, 21, 1)], '#b4cdd9')
+    p.clip()
+
+
+def triton(p):
+    p.disc((6, 6, 37, 37), '#c99a88')
+    p.ell((2, 22, 41, 48), '#ffffff')  # the bright southern cap
+    p.ell((6, 8, 37, 20), '#9fb7b0')  # the wrinkled northern ground
+    for x in (14, 20, 26): p.d.line(((x, 25), (x + 2, 30)), fill=rgb('#7d5f55'), width=1)  # dark streaks
+    p.clip()
+
+
+def phobos(p):
+    p.lump([(5, 18), (9, 11), (17, 8), (29, 9), (37, 14), (39, 22), (35, 30), (25, 34), (14, 33), (7, 27)], '#8a7a6a')
+    p.ell((8, 15, 18, 25), '#5c5046')  # Stickney crater
+    p.ell((10, 17, 16, 23), '#8a7a6a')
+    p.ell((18, 10, 33, 16), '#a89887')  # the sunlit top
+    for y in (22, 26, 30): p.d.line(((20, y), (36, y - 3)), fill=rgb('#5c5046'), width=1)  # grooves
+    p.clip()
+
+
+def charon(p):
+    p.disc((7, 7, 36, 36), '#a8a39d')
+    p.ell((7, 1, 36, 15), '#8b4a3a')  # the red north polar patch
+    p.rect((0, 22, 43, 24), '#78736d')  # the canyon belt
+    dots(p, [(15, 29, 2), (28, 30, 1), (30, 18, 1)], '#78736d')
+    p.clip()
+
+
 DRAW = {'sun': sun, 'mercury': mercury, 'venus': venus, 'earth': earth, 'moon': moon, 'mars': mars, 'jupiter': jupiter,
-        'saturn': saturn, 'uranus': uranus, 'neptune': neptune, 'pluto': pluto}
+        'saturn': saturn, 'uranus': uranus, 'neptune': neptune, 'pluto': pluto, 'ceres': ceres, 'eris': eris,
+        'haumea': haumea, 'makemake': makemake, 'io': io, 'europa': europa, 'ganymede': ganymede, 'callisto': callisto,
+        'titan': titan, 'enceladus': enceladus, 'triton': triton, 'phobos': phobos, 'charon': charon}
+AFTER = {'ceres': ceres_spots}  # details drawn on top once the body is pasted
 
 if __name__ == '__main__':
     out = sys.argv[1]
@@ -169,6 +297,7 @@ if __name__ == '__main__':
     for body in ORDER:
         p = Pic(body)
         DRAW[body](p)
+        if body in AFTER: AFTER[body](p)
         p.im.save(os.path.join(out, f'planet-{body}.png'))
         n = len({c for c in p.im.get_flattened_data()})
         print(f'planet-{body}: {NAMES[body]}, {n} colours')

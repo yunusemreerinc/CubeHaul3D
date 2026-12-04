@@ -13,14 +13,14 @@
       "themeId": "math",
       "name": "Math",
       "unlockAfter": 2,
-      "levels": ["math-plus", "math-minus", "math-times", "math-divide", "math-equals", "math-percent", "math-square-root", "math-pi", "math-infinity", "math-sigma", "math-integral", "math-derivative"],
+      "levels": ["math-plus", "math-minus", "math-therefore", "math-times", "math-plus-minus", "math-divide", "math-not-equal", "math-equals", "math-less-than", "math-percent", "math-greater-than", "math-square-root", "math-fraction", "math-parentheses", "math-approximately-equal", "math-pi", "math-exponent", "math-infinity", "math-angle", "math-factorial", "math-sigma", "math-empty-set", "math-integral", "math-derivative"],
       "visual": { "cover": "math-plus", "cardColor": "#2a9d8f", "cardShade": "#1d6b62", "boardColor": "#e4f3ef", "tableTint": "#e6f2ee", "truckVariant": "standard" }
     },
     {
       "themeId": "geometry",
       "name": "Geometry",
       "unlockAfter": 2,
-      "levels": ["geometry-circle", "geometry-square", "geometry-triangle", "geometry-rectangle", "geometry-diamond", "geometry-oval", "geometry-pentagon", "geometry-hexagon", "geometry-octagon", "geometry-star", "geometry-cube", "geometry-pyramid"],
+      "levels": ["geometry-circle", "geometry-square", "geometry-semicircle", "geometry-triangle", "geometry-trapezoid", "geometry-rectangle", "geometry-parallelogram", "geometry-diamond", "geometry-cross-shape", "geometry-oval", "geometry-heptagon", "geometry-pentagon", "geometry-decagon", "geometry-heart-shape", "geometry-sphere", "geometry-hexagon", "geometry-cylinder", "geometry-cone", "geometry-octagon", "geometry-triangular-prism", "geometry-star", "geometry-torus", "geometry-cube", "geometry-pyramid"],
       "visual": { "cover": "geometry-star", "cardColor": "#e76f9a", "cardShade": "#a83d66", "boardColor": "#f7e8ef", "tableTint": "#f6eaf0", "truckVariant": "standard" }
     },
     {
@@ -34,14 +34,14 @@
       "themeId": "planets",
       "name": "Planets",
       "unlockAfter": 2,
-      "levels": ["planet-sun", "planet-mercury", "planet-venus", "planet-earth", "planet-moon", "planet-mars", "planet-jupiter", "planet-saturn", "planet-uranus", "planet-neptune", "planet-pluto"],
+      "levels": ["planet-sun", "planet-mercury", "planet-eris", "planet-venus", "planet-haumea", "planet-earth", "planet-makemake", "planet-moon", "planet-charon", "planet-callisto", "planet-phobos", "planet-mars", "planet-europa", "planet-ceres", "planet-io", "planet-jupiter", "planet-titan", "planet-triton", "planet-saturn", "planet-ganymede", "planet-enceladus", "planet-uranus", "planet-neptune", "planet-pluto"],
       "visual": { "cover": "planet-saturn", "cardColor": "#5c4bc4", "cardShade": "#352a85", "boardColor": "#ebe8fa", "tableTint": "#ece9f7", "truckVariant": "standard" }
     },
     {
       "themeId": "traffic-signs",
       "name": "Traffic Signs",
       "unlockAfter": 2,
-      "levels": ["sign-stop", "sign-yield", "sign-no-entry", "sign-parking", "sign-pedestrian-crossing", "sign-speed-limit-50", "sign-no-left-turn", "sign-no-u-turn", "sign-school-crossing", "sign-slippery-road", "sign-road-works", "sign-traffic-lights"],
+      "levels": ["sign-stop", "sign-yield", "sign-one-way", "sign-no-entry", "sign-dead-end", "sign-parking", "sign-no-parking", "sign-pedestrian-crossing", "sign-narrow-road", "sign-speed-limit-50", "sign-two-way-traffic", "sign-no-left-turn", "sign-roundabout", "sign-steep-hill", "sign-railroad-crossing", "sign-no-u-turn", "sign-bicycle-lane", "sign-no-overtaking", "sign-school-crossing", "sign-falling-rocks", "sign-slippery-road", "sign-deer-crossing", "sign-road-works", "sign-traffic-lights"],
       "visual": { "cover": "sign-stop", "cardColor": "#f4a300", "cardShade": "#b06f00", "boardColor": "#fdf3dc", "tableTint": "#fbf1dd", "truckVariant": "standard" }
     },
     {

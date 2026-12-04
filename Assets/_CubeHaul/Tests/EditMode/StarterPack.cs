@@ -75,12 +75,16 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Math theme's levels, plainest sign first.</summary>
         public static readonly string[] MathIds =
-            new[] { "plus", "minus", "times", "divide", "equals", "percent", "square-root", "pi", "infinity", "sigma", "integral", "derivative" }
+            new[] { "plus", "minus", "therefore", "times", "plus-minus", "divide", "not-equal", "equals", "less-than",
+                    "percent", "greater-than", "square-root", "fraction", "parentheses", "approximately-equal", "pi",
+                    "exponent", "infinity", "angle", "factorial", "sigma", "empty-set", "integral", "derivative" }
                 .Select(s => "math-" + s).ToArray();
 
         /// <summary>The Geometry theme's levels, plainest shape first.</summary>
         public static readonly string[] GeometryIds =
-            new[] { "circle", "square", "triangle", "rectangle", "diamond", "oval", "pentagon", "hexagon", "octagon", "star", "cube", "pyramid" }
+            new[] { "circle", "square", "semicircle", "triangle", "trapezoid", "rectangle", "parallelogram", "diamond",
+                    "cross-shape", "oval", "heptagon", "pentagon", "decagon", "heart-shape", "sphere", "hexagon",
+                    "cylinder", "cone", "octagon", "triangular-prism", "star", "torus", "cube", "pyramid" }
                 .Select(s => "geometry-" + s).ToArray();
 
         /// <summary>The 118 elements' symbols, in atomic order (1 H … 118 Og).</summary>
@@ -91,13 +95,18 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Planets theme's levels, the Sun first.</summary>
         public static readonly string[] PlanetIds =
-            new[] { "sun", "mercury", "venus", "earth", "moon", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto" }
+            new[] { "sun", "mercury", "eris", "venus", "haumea", "earth", "makemake", "moon", "charon", "callisto",
+                    "phobos", "mars", "europa", "ceres", "io", "jupiter", "titan", "triton", "saturn", "ganymede",
+                    "enceladus", "uranus", "neptune", "pluto" }
                 .Select(s => "planet-" + s).ToArray();
 
         /// <summary>The Traffic Signs theme's levels, the plainest sign first.</summary>
         public static readonly string[] SignIds =
-            new[] { "stop", "yield", "no-entry", "parking", "pedestrian-crossing", "speed-limit-50", "no-left-turn", "no-u-turn",
-                    "school-crossing", "slippery-road", "road-works", "traffic-lights" }.Select(s => "sign-" + s).ToArray();
+            new[] { "stop", "yield", "one-way", "no-entry", "dead-end", "parking", "no-parking", "pedestrian-crossing",
+                    "narrow-road", "speed-limit-50", "two-way-traffic", "no-left-turn", "roundabout", "steep-hill",
+                    "railroad-crossing", "no-u-turn", "bicycle-lane", "no-overtaking", "school-crossing", "falling-rocks",
+                    "slippery-road", "deer-crossing", "road-works", "traffic-lights" }
+                .Select(s => "sign-" + s).ToArray();
 
         /// <summary>The Construction theme's levels, the plainest machine first.</summary>
         public static readonly string[] ConstructionIds =
