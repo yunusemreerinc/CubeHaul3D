@@ -50,6 +50,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Garden Tools theme: twenty-four garden tools, by difficulty (Tools/level-art/draw_garden.py).</item>
     /// <item>The Flowers theme: twenty-four flowers, by difficulty (Tools/level-art/draw_flowers.py).</item>
     /// <item>The Plants theme: twenty-four plants, by difficulty (Tools/level-art/draw_plants.py).</item>
+    /// <item>The Gifts theme: twenty-four gifts and gift wrappings, by difficulty (Tools/level-art/draw_gifts.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -273,6 +274,11 @@ namespace CubeHaul.Tests.EditMode
             new[] { "monstera", "aloe-vera", "bamboo", "fern", "tumbleweed", "cotton-plant", "wheat", "pitcher-plant", "oak-tree", "snake-plant", "weeping-willow", "succulent",
                     "basil", "ivy", "jade-plant", "moss", "baobab", "papyrus", "cattail", "rosemary", "bonsai", "spider-plant", "venus-flytrap", "kelp" }
                 .Select(s => "plt-" + s).ToArray();
+
+        /// <summary>The Gifts theme's levels, the easiest first.</summary>
+        public static readonly string[] GiftIds =
+            new[] { GFTORDER }
+                .Select(s => "gft-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
@@ -582,8 +588,8 @@ namespace CubeHaul.Tests.EditMode
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -671,6 +677,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadFlowers() => LevelPack.Read(File.ReadAllText(Path.Combine(FlowersFolder, "pack.json")));
         public static string PlantsFolder => ProjectPaths.Of("LevelSources/plants");
         public static LevelPack ReadPlants() => LevelPack.Read(File.ReadAllText(Path.Combine(PlantsFolder, "pack.json")));
+        public static string GiftsFolder => ProjectPaths.Of("LevelSources/gifts");
+        public static LevelPack ReadGifts() => LevelPack.Read(File.ReadAllText(Path.Combine(GiftsFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -766,7 +774,9 @@ namespace CubeHaul.Tests.EditMode
             e = ReadGarden().Find(levelId);
             if (e != null) return (e, GardenFolder);
             e = ReadFlowers().Find(levelId);
-            return e != null ? (e, FlowersFolder) : (ReadPlants().Find(levelId), PlantsFolder);
+            if (e != null) return (e, FlowersFolder);
+            e = ReadPlants().Find(levelId);
+            return e != null ? (e, PlantsFolder) : (ReadGifts().Find(levelId), GiftsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));
