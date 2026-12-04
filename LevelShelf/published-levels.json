@@ -2737,6 +2737,18 @@
     { "levelId": "craft-ion-drive-probe", "themeId": "spacecraft", "sha256": "7a0a9789ad19a8afdfe1cdcc7b155d24a06054dc655b7eb155362b96657d5897" },
     { "levelId": "craft-space-ark", "themeId": "spacecraft", "sha256": "b19d90e68ccda0c38cc8e6856590e49ae64b9768e7fc5ee2c9dde1175e996a68" },
     { "levelId": "craft-mars-base", "themeId": "spacecraft", "sha256": "d52bb93cad3c40bdf733cd2ae3bcf03fc91649b37d4ed6644168e462792c51ee" },
-    { "levelId": "craft-comet-lander", "themeId": "spacecraft", "sha256": "ae17ef73ab82ecf24da77e14f9ec9abc02a0cf44e4d84aadc3a686ca54da5acc" }
+    { "levelId": "craft-comet-lander", "themeId": "spacecraft", "sha256": "ae17ef73ab82ecf24da77e14f9ec9abc02a0cf44e4d84aadc3a686ca54da5acc" },
+    { "levelId": "arch-spire", "themeId": "architecture", "sha256": "d4ea76c3e75419f414e2cfbaa95f09944c84a30be557746ba1757f69c03e75c5" },
+    { "levelId": "arch-watchtower", "themeId": "architecture", "sha256": "528e0a0c5987189917d507825c739f196cc6a920cb66078c9133e8424683f99a" },
+    { "levelId": "arch-colonnade", "themeId": "architecture", "sha256": "5a3c4067601d58a232707cbc4b9920338728742aba18aa6dad5f3d356bd68429" },
+    { "levelId": "arch-rotunda", "themeId": "architecture", "sha256": "3eb93ca4e8346eae79a587b91473d761a17a41f59e4cd215d27343bb95b9ba5c" },
+    { "levelId": "arch-minaret", "themeId": "architecture", "sha256": "5e1bf7c4a0a3bf0cd793e796eff4e08514b663f5acfc588534e4592e564b68d6" },
+    { "levelId": "arch-stone-bridge", "themeId": "architecture", "sha256": "edf0a713e6936c1b2abdcd2b62e680f94105155f5148fc67a2ca9941a31ff6b1" },
+    { "levelId": "arch-stilt-house", "themeId": "architecture", "sha256": "bc6449bd3bd5a581fcd42475484059a9b5c662be5332c8e8b30f7b437f7d734f" },
+    { "levelId": "arch-drawbridge", "themeId": "architecture", "sha256": "a5d8a717f7a6522d100f3e517831ea9308337cc9769c7d63c236578823a1c7d2" },
+    { "levelId": "arch-castle-keep", "themeId": "architecture", "sha256": "fd4c91a71aa156f5c396a3b208f46eee36741e125b4ebd882aed037b088346da" },
+    { "levelId": "arch-cave-dwelling", "themeId": "architecture", "sha256": "4e69b149402c85f78912854b685cea92b09d5b0cb3df6cca34e5dc2fec0984c3" },
+    { "levelId": "arch-forum-ruins", "themeId": "architecture", "sha256": "fc13aba9389d179556deb60909e820355537949a970444835d5836d61d15743e" },
+    { "levelId": "arch-glass-dome", "themeId": "architecture", "sha256": "2ebbfbae6ed4f7a58c6820f9a83ae61e352c34469e5fa8f6c4236edbeaa3a12a" }
   ]
 }

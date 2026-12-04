@@ -223,7 +223,7 @@
       "themeId": "architecture",
       "name": "Architecture",
       "unlockAfter": 2,
-      "levels": ["arch-obelisk", "arch-stone-circle", "arch-step-pyramid", "arch-triumphal-arch", "arch-aqueduct", "arch-greek-temple", "arch-bell-tower", "arch-ziggurat", "arch-onion-domes", "arch-gothic-cathedral", "arch-geodesic-dome", "arch-amphitheater"],
+      "levels": ["arch-obelisk", "arch-spire", "arch-stone-circle", "arch-watchtower", "arch-colonnade", "arch-rotunda", "arch-step-pyramid", "arch-minaret", "arch-triumphal-arch", "arch-stone-bridge", "arch-aqueduct", "arch-stilt-house", "arch-drawbridge", "arch-greek-temple", "arch-castle-keep", "arch-bell-tower", "arch-ziggurat", "arch-cave-dwelling", "arch-forum-ruins", "arch-onion-domes", "arch-gothic-cathedral", "arch-glass-dome", "arch-geodesic-dome", "arch-amphitheater"],
       "visual": { "cover": "arch-greek-temple", "cardColor": "#b07a3e", "cardShade": "#74501f", "boardColor": "#f6f0e6", "tableTint": "#f2ece2", "truckVariant": "standard" }
     },
     {

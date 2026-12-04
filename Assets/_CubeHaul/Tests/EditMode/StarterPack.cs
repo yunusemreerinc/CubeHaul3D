@@ -321,7 +321,10 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Architecture theme's levels, the plainest first.</summary>
         public static readonly string[] ArchitectureIds =
-            new[] { "obelisk", "stone-circle", "step-pyramid", "triumphal-arch", "aqueduct", "greek-temple", "bell-tower", "ziggurat", "onion-domes", "gothic-cathedral", "geodesic-dome", "amphitheater" }
+            new[] { "obelisk", "spire", "stone-circle", "watchtower", "colonnade", "rotunda", "step-pyramid", "minaret",
+                    "triumphal-arch", "stone-bridge", "aqueduct", "stilt-house", "drawbridge", "greek-temple",
+                    "castle-keep", "bell-tower", "ziggurat", "cave-dwelling", "forum-ruins", "onion-domes",
+                    "gothic-cathedral", "glass-dome", "geodesic-dome", "amphitheater" }
                 .Select(s => "arch-" + s).ToArray();
 
         /// <summary>The Toys theme's levels, the easiest first.</summary>
