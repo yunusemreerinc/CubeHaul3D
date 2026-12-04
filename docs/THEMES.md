@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Kırk tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Kırk bir tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys ve Communication rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication ve Computers rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -71,6 +71,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Architecture | Obelisk, Stone Circle, Step Pyramid, Triumphal Arch, Aqueduct, Greek Temple, Bell Tower, Ziggurat, Onion Domes, Gothic Cathedral, Geodesic Dome, Amphitheater (mimari yapılar, rafta; [LEVEL_PACK.md §3.35](LEVEL_PACK.md)) | 2 Emojis bölümü |
 | Toys | Building Blocks, Hobby Horse, Spinning Top, Toy Duck, Toy Drum, Toy Train, Toy Sailboat, Rocking Horse, Rag Doll, Jack-in-the-Box, Marbles, Pull-Along Dog, Stacking Rings, Wind-Up Mouse, Kaleidoscope, Toy Soldier, Bouncy Ball, Shape Sorter, Toy Xylophone, Plush Bunny, Dollhouse, Pinwheel, Puzzle Cube, Sand Bucket (24 oyuncak, rafta; [LEVEL_PACK.md §3.36](LEVEL_PACK.md)) | 2 Architecture bölümü |
 | Communication | Tin Can Phone, Smoke Signal, Headset, Walkie-Talkie, Signal Lamp, Payphone, Telegraph Key, Satellite Dish, Radio Tower, Talking Drum, Wi-Fi Router, Message in a Bottle, Cordless Phone, Flip Phone, Answering Machine, Webcam, Ham Radio, Carrier Pigeon, Smartwatch, Signal Flags, Switchboard, Baby Monitor, Intercom, Smartphone (24 iletişim aracı, rafta; [LEVEL_PACK.md §3.37](LEVEL_PACK.md)) | 2 Toys bölümü |
+| Computers | Punch Card, USB Stick, Solid State Drive, RAM Stick, CPU Chip, VR Headset, Computer Monitor, E-Reader, Hard Drive, Server Rack, Cooling Fan, Power Supply, Graphics Tablet, Flatbed Scanner, Mechanical Keyboard, Motherboard, Computer Case, Tablet Computer, Mainframe, Graphics Card, Ethernet Cable, 3D Printer, Network Switch, All-in-One PC (24 bilgisayar ve parça, rafta; [LEVEL_PACK.md §3.38](LEVEL_PACK.md)) | 2 Communication bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
