@@ -18,10 +18,10 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
-    /// <item>The Fruits theme's ten new fruits, the apple to the pineapple (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
+    /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
-    /// <item>The Food theme's eleven dishes, the cookie to the sushi (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
+    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
     /// <item>The Boats theme: twelve boats and ships, the canoe to the cruise ship (Tools/level-art/draw_boats.py).</item>
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
@@ -111,9 +111,10 @@ namespace CubeHaul.Tests.EditMode
             new[] { "shooting-star", "comet", "rocket", "ufo", "satellite", "alien", "telescope", "astronaut", "rover", "shuttle", "station", "galaxy" }
                 .Select(s => "space-" + s).ToArray();
 
-        /// <summary>The Fruits theme's own levels, the plainest first (Strawberry and Watermelon, cube-hunt's, open and close the theme).</summary>
+        /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty; Strawberry and Watermelon, cube-hunt's, open and close it).</summary>
         public static readonly string[] FruitIds =
-            new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple" }
+            new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple",
+                "pomegranate", "grapefruit", "papaya", "raspberry", "persimmon", "dragon-fruit", "blackberry", "lychee", "plum", "fig", "passion-fruit", "apricot" }
                 .Select(s => "fruit-" + s).ToArray();
 
         /// <summary>The Vegetables theme's levels, the plainest first.</summary>
@@ -126,9 +127,10 @@ namespace CubeHaul.Tests.EditMode
             new[] { "balloons", "cotton-candy", "popcorn", "ticket", "circus-tent", "bumper-car", "swing-ride", "drop-tower", "pirate-ship", "carousel", "ferris-wheel", "roller-coaster" }
                 .Select(s => "park-" + s).ToArray();
 
-        /// <summary>The Food theme's own levels, the plainest first (cube-hunt's Ice Cream sits among them by its difficulty).</summary>
+        /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
         public static readonly string[] FoodIds =
-            new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco", "pancakes", "sushi" }
+            new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco", "pancakes", "sushi",
+                "cinnamon-roll", "onion-rings", "cheesecake", "brownie", "milkshake", "macaron", "muffin", "nachos", "kebab", "simit", "lasagna", "omelette" }
                 .Select(s => "food-" + s).ToArray();
 
         /// <summary>The Boats theme's levels, the plainest first.</summary>

@@ -16,10 +16,10 @@
 - **Construction:** 12 inşaat makinesi, kolaydan uzmana; rafta (§3.8).
 - **Sea Life:** 12 deniz canlısı, kolaydan uzmana; rafta (§3.9).
 - **Space:** 12 uzay bölümü (roket, astronot, galaksi…), kolaydan uzmana; rafta (§3.10).
-- **Fruits:** 10 yeni meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.11).
+- **Fruits:** 22 meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.11).
 - **Vegetables:** 12 sebze, domatesten balkabağına, kolaydan uzmana; rafta (§3.12).
 - **Amusement Park:** 12 lunapark bölümü, balonlardan hız trenine, kolaydan uzmana; rafta (§3.13).
-- **Food:** 11 yeni yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.14).
+- **Food:** 23 yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.14).
 - **Boats:** 12 deniz aracı, kanodan yolcu gemisine, kolaydan uzmana; rafta (§3.15).
 - **Aircraft:** 12 hava aracı, kâğıt uçaktan yolcu uçağına, kolaydan uzmana; rafta (§3.16).
 - **Land Vehicles:** 12 kara aracı, kaykaydan buharlı trene, kolaydan uzmana; rafta (§3.17).
@@ -50,7 +50,7 @@
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 
-Toplam 2478 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2403'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2502 bölüm var: oyunda 99'u (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2403'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -563,33 +563,48 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
 ### 3.11 Fruits: meyveler (oyunda)
 
-Fruits teması 12 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
+Fruits teması 24 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
 ilk, **Watermelon** son bölüm. İkisi Nature temasından taşındı; dosyaları cube-hunt'ın, değişmedi (`themeId`
-"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 10 yeni meyve var, en sadeden en
-kalabalığa (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
+"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 22 meyve var: önce eklenen 10'u ve
+sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
 
 - **Tahta:** Yeni meyveler 36×36. Krem zemin (`#fff4dc`, palet rengi 0), altında yumuşak bir gölge; 1296 küp, 5–9
   renk.
-- **Meyveler:** Elma, kiraz, limon, portakal, armut, muz, şeftali, kivi, üzüm ve ananas.
+- **Meyveler:** Elma, kiraz, limon, portakal, armut, muz, şeftali, kivi, üzüm ve ananas; sonradan nar, greyfurt,
+  papaya, ahududu, Trabzon hurması, ejder meyvesi, böğürtlen, liçi, erik, incir, çarkıfelek meyvesi ve kayısı.
 - **Çizim:** Yalnızca basit şekillerle.
-- **Zorluk:** Her yeni meyve bir öncekinden kesin olarak daha zor; hepsi Strawberry'den (%100) zor, Watermelon'dan
-  (%33) kolay. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Zorluk:** Sonradan eklenen 12 meyve paketin sonunda ama temada zorluklarına göre ilk 10'un arasında (`build`
+  yeni bölümü kazanma oranına göre yerleştiriyor; eşitlikte eskisinin arkasına). Hiçbir bölüm öncekinden kolay
+  değil, aynı basamakta en çok iki bölüm var; hepsi Strawberry'den (%100) zor değil, Watermelon'dan (%33) kolay.
+  Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **Tema:** 2 Letters bölümüyle açılır, kapağı Strawberry.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
 | 2 | **Apple** | `level-356-fruit-apple.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %96 | Easy |
-| 3 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
-| 4 | **Lemon** | `level-358-fruit-lemon.level.json` | 36×36 | 1296 | 5 | bottom | 5 | 67 | %88 | Medium |
-| 5 | **Orange** | `level-359-fruit-orange.level.json` | 36×36 | 1296 | 8 | all | 5 | 59 | %83 | Medium |
-| 6 | **Pear** | `level-360-fruit-pear.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
-| 7 | **Banana** | `level-361-fruit-banana.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %75 | Medium |
-| 8 | **Peach** | `level-362-fruit-peach.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %67 | Medium |
-| 9 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
-| 10 | **Grapes** | `level-364-fruit-grapes.level.json` | 36×36 | 1296 | 7 | all | 5 | 69 | %50 | Hard |
-| 11 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
-| 12 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
+| 3 | **Pomegranate** | `level-2479-fruit-pomegranate.level.json` | 36×36 | 1296 | 5 | all | 5 | 59 | %96 | Easy |
+| 4 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Lemon** | `level-358-fruit-lemon.level.json` | 36×36 | 1296 | 5 | bottom | 5 | 67 | %88 | Medium |
+| 6 | **Grapefruit** | `level-2480-fruit-grapefruit.level.json` | 36×36 | 1296 | 5 | all | 5 | 60 | %88 | Medium |
+| 7 | **Orange** | `level-359-fruit-orange.level.json` | 36×36 | 1296 | 8 | all | 5 | 59 | %83 | Medium |
+| 8 | **Pear** | `level-360-fruit-pear.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 9 | **Papaya** | `level-2481-fruit-papaya.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %79 | Medium |
+| 10 | **Banana** | `level-361-fruit-banana.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %75 | Medium |
+| 11 | **Raspberry** | `level-2482-fruit-raspberry.level.json` | 36×36 | 1296 | 6 | all | 5 | 58 | %71 | Medium |
+| 12 | **Persimmon** | `level-2483-fruit-persimmon.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 13 | **Peach** | `level-362-fruit-peach.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %67 | Medium |
+| 14 | **Dragon Fruit** | `level-2484-fruit-dragon-fruit.level.json` | 36×36 | 1296 | 6 | all | 5 | 60 | %62 | Hard |
+| 15 | **Blackberry** | `level-2485-fruit-blackberry.level.json` | 36×36 | 1296 | 6 | all | 5 | 55 | %62 | Hard |
+| 16 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 36×36 | 1296 | 8 | all | 5 | 67 | %58 | Hard |
+| 17 | **Lychee** | `level-2486-fruit-lychee.level.json` | 36×36 | 1296 | 6 | all | 5 | 59 | %54 | Hard |
+| 18 | **Plum** | `level-2487-fruit-plum.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %54 | Hard |
+| 19 | **Grapes** | `level-364-fruit-grapes.level.json` | 36×36 | 1296 | 7 | all | 5 | 69 | %50 | Hard |
+| 20 | **Fig** | `level-2488-fruit-fig.level.json` | 36×36 | 1296 | 7 | all | 5 | 64 | %46 | Hard |
+| 21 | **Passion Fruit** | `level-2489-fruit-passion-fruit.level.json` | 36×36 | 1296 | 7 | all | 5 | 70 | %46 | Hard |
+| 22 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
+| 23 | **Apricot** | `level-2490-fruit-apricot.level.json` | 36×36 | 1296 | 8 | all | 5 | 57 | %38 | Expert |
+| 24 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
 
 ### 3.12 Vegetables: sebzeler (rafta)
 
@@ -649,16 +664,19 @@ Amusement Park teması 12 bölüm: lunaparktan görüntüler, en sadeden en kala
 
 ### 3.14 Food: yemekler (oyunda)
 
-Food teması 12 bölüm ve oyunda, Fruits'ten sonra. 11 yeni yemek ve cube-hunt'ın **Ice Cream**'i var. Ice Cream Nature
+Food teması 24 bölüm ve oyunda, Fruits'ten sonra. 23 yemek ve cube-hunt'ın **Ice Cream**'i var. Ice Cream Nature
 temasından taşındı; dosyası cube-hunt'ın, değişmedi (`themeId` "default"; temasını `themes.json` belirliyor, yayın
-kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Taco ile Pancakes arasında
+kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile Simit arasında
 (`Tools/level-art/draw_food.py`, kaynaklar `LevelSources/food/`).
 
 - **Tahta:** Yeni yemekler 36×36. Sıcak şeftali rengi zemin (`#fde8d7`, palet rengi 0), altında yumuşak bir gölge;
-  1296 küp, 5–7 renk.
-- **Yemekler:** Kurabiye, donut, patates kızartması, cupcake, sandviç, sosisli, hamburger, pizza, taco, pankek ve suşi.
+  1296 küp, 5–9 renk.
+- **Yemekler:** Kurabiye, donut, patates kızartması, cupcake, sandviç, sosisli, hamburger, pizza, taco, pankek ve suşi;
+  sonradan tarçınlı çörek, soğan halkası, cheesecake, brownie, milkshake, makaron, muffin, nachos, kebap, simit,
+  lazanya ve omlet.
 - **Çizim:** Yalnızca basit şekillerle.
-- **Zorluk:** Her yeni yemek bir öncekinden kesin olarak daha zor; ilk dokuzu Ice Cream'den kolay, son ikisi zor.
+- **Zorluk:** Sonradan eklenen 12 yemek paketin sonunda ama temada zorluklarına göre ilk 11'in arasında; en zoru
+  Omelette (%33, Expert) temayı kapatıyor. Hiçbir bölüm öncekinden kolay değil, aynı basamakta en çok iki bölüm var.
   Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **Tema:** 2 Fruits bölümüyle açılır, kapağı pizza.
 
@@ -666,16 +684,28 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Taco ile Pa
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Cookie** | `level-390-food-cookie.level.json` | 36×36 | 1296 | 5 | all | 5 | 67 | %100 | Easy |
 | 2 | **Donut** | `level-391-food-donut.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %96 | Easy |
-| 3 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
-| 4 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
-| 5 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
-| 6 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
-| 7 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
-| 8 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
-| 9 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
-| 10 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 11 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
-| 12 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+| 3 | **Cinnamon Roll** | `level-2491-food-cinnamon-roll.level.json` | 36×36 | 1296 | 5 | all | 5 | 62 | %96 | Easy |
+| 4 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
+| 5 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
+| 6 | **Onion Rings** | `level-2492-food-onion-rings.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %88 | Medium |
+| 7 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
+| 8 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 9 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 36×36 | 1296 | 6 | all | 5 | 56 | %79 | Medium |
+| 10 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
+| 11 | **Brownie** | `level-2494-food-brownie.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 12 | **Milkshake** | `level-2495-food-milkshake.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 13 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
+| 14 | **Macaron** | `level-2496-food-macaron.level.json` | 36×36 | 1296 | 7 | all | 5 | 65 | %62 | Hard |
+| 15 | **Muffin** | `level-2497-food-muffin.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %62 | Hard |
+| 16 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
+| 17 | **Nachos** | `level-2498-food-nachos.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %54 | Hard |
+| 18 | **Kebab** | `level-2499-food-kebab.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %54 | Hard |
+| 19 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
+| 20 | **Simit** | `level-2500-food-simit.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %46 | Hard |
+| 21 | **Lasagna** | `level-2501-food-lasagna.level.json` | 36×36 | 1296 | 8 | all | 5 | 64 | %46 | Hard |
+| 22 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
+| 23 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+| 24 | **Omelette** | `level-2502-food-omelette.level.json` | 36×36 | 1296 | 9 | all | 5 | 64 | %33 | Expert |
 
 ### 3.15 Boats: deniz araçları (rafta)
 
@@ -1755,7 +1785,7 @@ bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2478 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2502 bölümün hepsini kazanıyor (testler oyundaki 99'unu sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1777,7 +1807,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (99 bölüm, 495 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2403 bölüm, 12015 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

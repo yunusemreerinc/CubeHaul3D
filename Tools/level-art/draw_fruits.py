@@ -1,8 +1,10 @@
 """Draws the Fruits theme's new levels (LevelSources/fruits), one pixel per cube.
 
-Ten fruits, each on a 36 x 36 board of cream with a soft shadow under it: apple, cherry, lemon, orange, pear, banana,
-peach, kiwi, grapes and pineapple. The theme also plays cube-hunt's Strawberry and Watermelon, moved from Nature (their
-files are cube-hunt's, unchanged; themes.json places them). Drawn from simple shapes only (no outside artwork).
+Twenty-two fruits, each on a 36 x 36 board of cream with a soft shadow under it: apple, cherry, lemon, orange, pear,
+banana, peach, kiwi, grapes and pineapple, then plum, apricot, fig, pomegranate, papaya, dragon fruit, grapefruit,
+raspberry, blackberry, lychee, persimmon and passion fruit (added later; the theme places every fruit by its measured
+difficulty). The theme also plays cube-hunt's Strawberry and Watermelon, moved from Nature (their files are cube-hunt's,
+unchanged; themes.json places them). Drawn from simple shapes only (no outside artwork).
 
     python3 Tools/level-art/draw_fruits.py LevelSources/fruits
 
@@ -14,8 +16,10 @@ from PIL import Image, ImageDraw
 W = H = 36
 BG, SHADOW = '#fff4dc', '#f0dcb4'
 LEAF, LEAF_DK, STEM = '#5cb85c', '#3d8b3d', '#7a4a2a'
-ORDER = ['apple', 'cherry', 'lemon', 'orange', 'pear', 'banana', 'peach', 'kiwi', 'grapes', 'pineapple']
-NAMES = {n: n.capitalize() for n in ORDER}
+ORDER = ['apple', 'cherry', 'lemon', 'orange', 'pear', 'banana', 'peach', 'kiwi', 'grapes', 'pineapple',
+         'plum', 'apricot', 'fig', 'pomegranate', 'papaya', 'dragon-fruit', 'grapefruit', 'raspberry', 'blackberry',
+         'lychee', 'persimmon', 'passion-fruit']
+NAMES = {n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER}
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
@@ -126,7 +130,108 @@ def pineapple(p):
                 if ((x - 18) / 10.5) ** 2 + ((y - 22.5) / 12) ** 2 > 1.0: p.im.putpixel((x, y), rgb(BG))
 
 
-DRAW = {n: globals()[n] for n in ORDER}
+def plum(p):
+    p.ell((6, 8, 30, 32), '#6a2c70')
+    p.line([(17, 9), (14, 20), (16, 31)], '#43184a')                     # the crease
+    p.ell((21, 13, 26, 19), '#a86bb0')                                   # the bloom
+    p.line([(18, 9), (19, 3)], STEM, 2)
+    p.leaf([(20, 5), (28, 2), (26, 8)])
+
+
+def apricot(p):
+    p.ell((5, 8, 31, 32), '#f9a03f')
+    p.ell((5, 14, 20, 32), '#ec6f3b')                                    # the blush
+    p.line([(18, 9), (19, 31)], '#b5541f')                               # the crease
+    p.ell((23, 13, 27, 18), '#ffd08a')
+    p.line([(18, 9), (18, 4)], STEM, 2)
+    p.leaf([(19, 5), (27, 2), (25, 8)])
+
+
+def fig(p):
+    p.ell((2, 10, 18, 31), '#5e3a5e'); p.poly([(7, 13), (10, 3), (13, 13)], '#5e3a5e')  # a whole fig, behind
+    p.line([(10, 3), (10, 1)], STEM)
+    p.ell((15, 12, 34, 33), '#5e3a5e'); p.poly([(21, 15), (24, 6), (28, 15)], '#5e3a5e')  # a fig cut in half
+    p.ell((17, 14, 32, 31), '#c5d86d')                                   # its pale green rind
+    p.ell((19, 16, 30, 29), '#d6336c')                                   # its red flesh
+    for (x, y) in ((22, 19), (26, 18), (24, 22), (21, 25), (27, 25), (24, 27), (28, 21)): p.im.putpixel((x, y), rgb('#ffd166'))  # seeds
+
+
+def pomegranate(p):
+    p.ell((5, 9, 31, 33), '#c1121f')
+    p.poly([(14, 10), (15, 3), (18, 7), (21, 3), (22, 10)], '#8f0d17')  # the crown
+    p.ell((10, 13, 15, 19), '#ff6b6b')                                   # shine
+    p.line([(9, 25), (14, 29)], '#8f0d17')
+
+
+def papaya(p):
+    p.ell((2, 6, 34, 32), '#6a994e')                                     # the skin, halved lengthways
+    p.ell((4, 8, 32, 30), '#ff8c42')                                     # the flesh
+    p.ell((11, 13, 25, 25), '#c45d2a')                                   # the hollow
+    for (x, y) in ((14, 17), (17, 15), (20, 16), (23, 18), (15, 21), (19, 20), (22, 22), (18, 23)):
+        p.ell((x - 1, y - 1, x + 1, y + 1), '#222222')                   # black seeds
+
+
+def dragon_fruit(p):
+    p.ell((7, 6, 29, 33), '#e0218a')
+    for (x, y, d) in ((8, 14, -1), (28, 14, 1), (7, 23, -1), (29, 23, 1), (12, 8, -1), (24, 8, 1), (18, 5, 0)):
+        p.poly([(x, y), (x + 5 * d + (2 if d == 0 else 0), y - 4), (x + 2, y + 2)], '#7cb518')  # green-tipped scales
+    for (x, y) in ((14, 16), (22, 15), (18, 22), (13, 26), (23, 26)):
+        p.poly([(x, y), (x + 3, y - 3), (x + 4, y + 1)], '#ff7ab8')      # pink scales
+    p.ell((11, 12, 14, 17), '#ff9fd0')
+
+
+def grapefruit(p):
+    p.ell((4, 4, 32, 32), '#f7b538')                                     # the peel
+    p.ell((6, 6, 30, 30), '#ffb0a8')                                     # the pith
+    p.ell((8, 8, 28, 28), '#ef6f6c')                                     # the pink flesh
+    for k in range(8):                                                   # segment walls
+        a = k * math.pi / 4
+        p.line([(18, 18), (round(18 + 10 * math.cos(a)), round(18 + 10 * math.sin(a)))], '#ffb0a8')
+    p.ell((16, 16, 20, 20), '#ffb0a8')
+
+
+def berry(p, body, light, calyx):
+    for (x, y) in ((12, 12), (18, 11), (24, 12), (10, 18), (16, 17), (22, 17), (27, 18), (12, 24), (18, 23), (24, 24),
+                   (15, 29), (21, 29)):
+        p.ell((x - 3, y - 3, x + 3, y + 3), body)                        # the little drupelets
+        p.im.putpixel((x - 1, y - 1), rgb(light))
+    p.poly([(13, 8), (18, 3), (23, 8), (18, 6)], calyx); p.poly([(10, 7), (18, 5), (26, 7), (18, 9)], calyx)
+    p.line([(18, 4), (19, 0)], STEM, 2)
+
+
+def raspberry(p): berry(p, '#d62246', '#ff8fa3', LEAF)
+
+
+def blackberry(p): berry(p, '#2d1e3e', '#7d6a9e', LEAF_DK)
+
+
+def lychee(p):
+    p.ell((2, 10, 20, 30), '#c9184a')                                    # a lychee in its rough red shell
+    for (x, y) in ((6, 14), (11, 13), (15, 16), (7, 20), (12, 19), (16, 22), (6, 25), (11, 26)): p.im.putpixel((x, y), rgb('#7a0f2c'))
+    p.ell((16, 12, 34, 30), '#c9184a')                                   # and one peeled
+    p.ell((18, 14, 32, 28), '#d8e2f0')                                   # its white flesh
+    p.line([(10, 10), (12, 4)], STEM, 2)
+
+
+def persimmon(p):
+    p.ell((4, 10, 32, 32), '#f57c00')                                    # a squat round fruit
+    p.ell((9, 15, 15, 20), '#ffb04c')
+    for (pts) in ([(18, 12), (10, 9), (14, 13)], [(18, 12), (26, 9), (22, 13)], [(18, 12), (13, 15), (17, 15)],
+                  [(18, 12), (23, 15), (19, 15)]):
+        p.poly(pts, '#5a7d2a')                                           # the four-leaved cap
+    p.rect((17, 7, 19, 11), STEM)
+
+
+def passion_fruit(p):
+    p.ell((1, 8, 21, 30), '#4a1942')                                     # a wrinkled purple fruit
+    for (x, y) in ((6, 13), (12, 12), (16, 17), (8, 21), (14, 24), (5, 25)): p.im.putpixel((x, y), rgb('#7a3d6f'))
+    p.ell((14, 9, 35, 31), '#4a1942')                                    # and one cut open
+    p.ell((16, 11, 33, 29), '#e8d5f0')                                   # the pith
+    p.ell((18, 13, 31, 27), '#ffc300')                                   # the golden pulp
+    for (x, y) in ((21, 16), (25, 15), (28, 18), (20, 21), (24, 20), (28, 23), (22, 25), (26, 25)): p.im.putpixel((x, y), rgb('#222222'))
+
+
+DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
 
 if __name__ == '__main__':
     out = sys.argv[1]

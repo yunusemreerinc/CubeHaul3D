@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 10 + 12 + 12 + 11 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the ten fruits, the twelve vegetables, the twelve fairground sights, the eleven dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants and the twenty-four gifts");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants and the twenty-four gifts");
         }
 
         [Test]
@@ -310,15 +310,18 @@ namespace CubeHaul.Tests.EditMode
             LevelPack pack = StarterPack.ReadFruits();
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FruitIds));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Apple", "Cherry", "Lemon", "Orange", "Pear", "Banana", "Peach",
-                "Kiwi", "Grapes", "Pineapple" }));
+                "Kiwi", "Grapes", "Pineapple", "Pomegranate", "Grapefruit", "Papaya", "Raspberry", "Persimmon", "Dragon Fruit", "Blackberry",
+                "Lychee", "Plum", "Fig", "Passion Fruit", "Apricot" }));
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
             Assert.That(TestLevels.Themes.Themes.Select(t => t.ThemeId).SkipWhile(t => t != "letters").Skip(1).First(), Is.EqualTo("fruits"), "in the game, after Letters");
             Assert.That(fruits.Visual.Cover, Is.EqualTo("strawberry"));
             // cube-hunt's Strawberry first and its Watermelon last, moved from Nature (their files unchanged: themes.json
-            // places them); the ten new fruits between them, each harder than the one before.
-            Assert.That(fruits.LevelIds, Is.EqualTo(new[] { "strawberry" }.Concat(StarterPack.FruitIds).Concat(new[] { "watermelon" })));
+            // places them); the 22 fruits between them by difficulty, the twelve added later among the first ten (24 in all).
+            Assert.That(fruits.LevelIds, Is.EqualTo(new[] { "strawberry", "apple", "pomegranate", "cherry", "lemon", "grapefruit", "orange",
+                "pear", "papaya", "banana", "raspberry", "persimmon", "peach", "dragon-fruit", "blackberry", "kiwi", "lychee", "plum", "grapes",
+                "fig", "passion-fruit", "pineapple", "apricot", "watermelon" }.Select(s => s == "strawberry" || s == "watermelon" ? s : "fruit-" + s)));
             Assert.That(themes.Find("nature").LevelIds, Does.Not.Contain("strawberry").And.Not.Contain("watermelon"));
             LevelRepository repo = Repo();
             Assert.That(repo.Get("strawberry").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
@@ -390,19 +393,22 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheFoodIsLevelsFromTheCookieToTheSushiWithTheIceCreamAmongThem()
+        public void TheFoodIsLevelsFromTheCookieToTheOmeletteWithTheIceCreamAmongThem()
         {
             LevelPack pack = StarterPack.ReadFood();
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FoodIds));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Cookie", "Donut", "Fries", "Cupcake", "Sandwich", "Hot Dog",
-                "Burger", "Pizza", "Taco", "Pancakes", "Sushi" }));
+                "Burger", "Pizza", "Taco", "Pancakes", "Sushi", "Cinnamon Roll", "Onion Rings", "Cheesecake", "Brownie", "Milkshake", "Macaron",
+                "Muffin", "Nachos", "Kebab", "Simit", "Lasagna", "Omelette" }));
             ThemeDefinition food = TestLevels.Themes.Find("food");
             Assert.That(food.Name, Is.EqualTo("Food"));
             Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("food"), "in the game, after Fruits");
             Assert.That(food.Visual.Cover, Is.EqualTo("food-pizza"));
-            // cube-hunt's Ice Cream, moved from Nature (its file unchanged: themes.json places it), between the Taco and
-            // the Pancakes by its difficulty; the eleven new dishes each harder than the one before.
-            Assert.That(food.LevelIds, Is.EqualTo(StarterPack.FoodIds.Take(9).Concat(new[] { "ice-cream" }).Concat(StarterPack.FoodIds.Skip(9))));
+            // cube-hunt's Ice Cream, moved from Nature (its file unchanged: themes.json places it), among the 23 dishes by
+            // its difficulty; the twelve added later among the first eleven (24 in all), the Omelette last.
+            Assert.That(food.LevelIds, Is.EqualTo(new[] { "cookie", "donut", "cinnamon-roll", "fries", "cupcake", "onion-rings", "sandwich",
+                "hot-dog", "cheesecake", "burger", "brownie", "milkshake", "pizza", "macaron", "muffin", "taco", "nachos", "kebab", "ice-cream",
+                "simit", "lasagna", "pancakes", "sushi", "omelette" }.Select(s => s == "ice-cream" ? s : "food-" + s)));
             Assert.That(TestLevels.Themes.Find("nature").LevelIds, Does.Not.Contain("ice-cream"));
             LevelRepository repo = Repo();
             Assert.That(repo.Get("ice-cream").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
@@ -1490,16 +1496,16 @@ namespace CubeHaul.Tests.EditMode
                 for (int i = 1; i < win.Length; i++)
                     Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {theme.LevelIds[i]} is not easier than {theme.LevelIds[i - 1]}");
                 // A pack's levels (the starter pack's five, the math signs…): each harder than the one before, up to Expert.
-                // The 26 letters and the 24 toys, ways of communicating, computers, kitchen tools, garden tools, flowers, plants and gifts cannot each be harder (24 random games measure about 16 steps): never
+                // The 26 letters, the 24 fruits and dishes and the 24 toys, ways of communicating, computers, kitchen tools, garden tools, flowers, plants and gifts cannot each be harder (24 random games measure about 16 steps): never
                 // easier, and at most two levels in a row on the same step.
                 double[] pack = theme.LevelIds.Where(StarterPack.PackIds.Contains).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
-                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" ? 12 : theme.ThemeId == "sports" ? 20 : theme.ThemeId == "new-year" || theme.ThemeId == "halloween" || theme.ThemeId == "zoo" || theme.ThemeId == "sky" || theme.ThemeId == "robots" || theme.ThemeId == "dinosaurs" || theme.ThemeId == "weather" || theme.ThemeId == "clocks" || theme.ThemeId == "professions" || theme.ThemeId == "energy" || theme.ThemeId == "retro" || theme.ThemeId == "spacecraft" || theme.ThemeId == "architecture" ? 12 : theme.ThemeId == "toys" || theme.ThemeId == "communication" || theme.ThemeId == "computers" || theme.ThemeId == "kitchen" || theme.ThemeId == "garden" || theme.ThemeId == "flowers" || theme.ThemeId == "plants" || theme.ThemeId == "gifts" ? 24 : theme.ThemeId == "emojis" ? 1643 : theme.ThemeId == "continents" ? 8 : theme.ThemeId == "buildings" ? 11 : theme.ThemeId == "fruits" ? 10 : theme.ThemeId == "food" ? 11 : 5));
+                Assert.That(pack.Length, Is.EqualTo(theme.ThemeId == "numbers" ? 100 : theme.ThemeId == "letters" ? 26 : theme.ThemeId == "math" || theme.ThemeId == "geometry" ? 12 : theme.ThemeId == "elements" ? 118 : theme.ThemeId == "planets" ? 11 : theme.ThemeId == "traffic-signs" || theme.ThemeId == "construction" || theme.ThemeId == "sea-life" || theme.ThemeId == "space" || theme.ThemeId == "vegetables" || theme.ThemeId == "amusement-park" || theme.ThemeId == "boats" || theme.ThemeId == "aircraft" || theme.ThemeId == "land-vehicles" || theme.ThemeId == "instruments" ? 12 : theme.ThemeId == "sports" ? 20 : theme.ThemeId == "new-year" || theme.ThemeId == "halloween" || theme.ThemeId == "zoo" || theme.ThemeId == "sky" || theme.ThemeId == "robots" || theme.ThemeId == "dinosaurs" || theme.ThemeId == "weather" || theme.ThemeId == "clocks" || theme.ThemeId == "professions" || theme.ThemeId == "energy" || theme.ThemeId == "retro" || theme.ThemeId == "spacecraft" || theme.ThemeId == "architecture" ? 12 : theme.ThemeId == "toys" || theme.ThemeId == "communication" || theme.ThemeId == "computers" || theme.ThemeId == "kitchen" || theme.ThemeId == "garden" || theme.ThemeId == "flowers" || theme.ThemeId == "plants" || theme.ThemeId == "gifts" ? 24 : theme.ThemeId == "emojis" ? 1643 : theme.ThemeId == "continents" ? 8 : theme.ThemeId == "buildings" ? 11 : theme.ThemeId == "fruits" ? 22 : theme.ThemeId == "food" ? 23 : 5));
                 for (int i = 1; i < pack.Length; i++)
                 {
                     // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for
                     // every theme) is all.
                     if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis") continue;
-                    if (theme.ThemeId != "letters" && theme.ThemeId != "toys" && theme.ThemeId != "communication" && theme.ThemeId != "computers" && theme.ThemeId != "kitchen" && theme.ThemeId != "garden" && theme.ThemeId != "flowers" && theme.ThemeId != "plants" && theme.ThemeId != "gifts") Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
+                    if (theme.ThemeId != "letters" && theme.ThemeId != "fruits" && theme.ThemeId != "food" && theme.ThemeId != "toys" && theme.ThemeId != "communication" && theme.ThemeId != "computers" && theme.ThemeId != "kitchen" && theme.ThemeId != "garden" && theme.ThemeId != "flowers" && theme.ThemeId != "plants" && theme.ThemeId != "gifts") Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
                     else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"{theme.ThemeId}: three in a row on one step at {theme.LevelIds[i]}");
                 }
                 Assert.That(DifficultyLabels.FromWinRate(pack[pack.Length - 1]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");

@@ -231,43 +231,91 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Apple](fruit-apple.png)
 
-### 3. Cherry
+### 3. Pomegranate
+
+![Pomegranate](fruit-pomegranate.png)
+
+### 4. Cherry
 
 ![Cherry](fruit-cherry.png)
 
-### 4. Lemon
+### 5. Lemon
 
 ![Lemon](fruit-lemon.png)
 
-### 5. Orange
+### 6. Grapefruit
+
+![Grapefruit](fruit-grapefruit.png)
+
+### 7. Orange
 
 ![Orange](fruit-orange.png)
 
-### 6. Pear
+### 8. Pear
 
 ![Pear](fruit-pear.png)
 
-### 7. Banana
+### 9. Papaya
+
+![Papaya](fruit-papaya.png)
+
+### 10. Banana
 
 ![Banana](fruit-banana.png)
 
-### 8. Peach
+### 11. Raspberry
+
+![Raspberry](fruit-raspberry.png)
+
+### 12. Persimmon
+
+![Persimmon](fruit-persimmon.png)
+
+### 13. Peach
 
 ![Peach](fruit-peach.png)
 
-### 9. Kiwi
+### 14. Dragon Fruit
+
+![Dragon Fruit](fruit-dragon-fruit.png)
+
+### 15. Blackberry
+
+![Blackberry](fruit-blackberry.png)
+
+### 16. Kiwi
 
 ![Kiwi](fruit-kiwi.png)
 
-### 10. Grapes
+### 17. Lychee
+
+![Lychee](fruit-lychee.png)
+
+### 18. Plum
+
+![Plum](fruit-plum.png)
+
+### 19. Grapes
 
 ![Grapes](fruit-grapes.png)
 
-### 11. Pineapple
+### 20. Fig
+
+![Fig](fruit-fig.png)
+
+### 21. Passion Fruit
+
+![Passion Fruit](fruit-passion-fruit.png)
+
+### 22. Pineapple
 
 ![Pineapple](fruit-pineapple.png)
 
-### 12. Watermelon
+### 23. Apricot
+
+![Apricot](fruit-apricot.png)
+
+### 24. Watermelon
 
 ![Watermelon](watermelon.png)
 
@@ -281,42 +329,90 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Donut](food-donut.png)
 
-### 3. Fries
+### 3. Cinnamon Roll
+
+![Cinnamon Roll](food-cinnamon-roll.png)
+
+### 4. Fries
 
 ![Fries](food-fries.png)
 
-### 4. Cupcake
+### 5. Cupcake
 
 ![Cupcake](food-cupcake.png)
 
-### 5. Sandwich
+### 6. Onion Rings
+
+![Onion Rings](food-onion-rings.png)
+
+### 7. Sandwich
 
 ![Sandwich](food-sandwich.png)
 
-### 6. Hot Dog
+### 8. Hot Dog
 
 ![Hot Dog](food-hot-dog.png)
 
-### 7. Burger
+### 9. Cheesecake
+
+![Cheesecake](food-cheesecake.png)
+
+### 10. Burger
 
 ![Burger](food-burger.png)
 
-### 8. Pizza
+### 11. Brownie
+
+![Brownie](food-brownie.png)
+
+### 12. Milkshake
+
+![Milkshake](food-milkshake.png)
+
+### 13. Pizza
 
 ![Pizza](food-pizza.png)
 
-### 9. Taco
+### 14. Macaron
+
+![Macaron](food-macaron.png)
+
+### 15. Muffin
+
+![Muffin](food-muffin.png)
+
+### 16. Taco
 
 ![Taco](food-taco.png)
 
-### 10. Ice Cream
+### 17. Nachos
+
+![Nachos](food-nachos.png)
+
+### 18. Kebab
+
+![Kebab](food-kebab.png)
+
+### 19. Ice Cream
 
 ![Ice Cream](ice-cream.png)
 
-### 11. Pancakes
+### 20. Simit
+
+![Simit](food-simit.png)
+
+### 21. Lasagna
+
+![Lasagna](food-lasagna.png)
+
+### 22. Pancakes
 
 ![Pancakes](food-pancakes.png)
 
-### 12. Sushi
+### 23. Sushi
 
 ![Sushi](food-sushi.png)
+
+### 24. Omelette
+
+![Omelette](food-omelette.png)
