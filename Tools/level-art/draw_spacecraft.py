@@ -181,6 +181,157 @@ def space_dock(p):
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
 
+
+# The craft added later.
+GRN, PURPLE, BROWN = '#3ddc84', '#9b5de5', '#8a5a3c'
+
+
+def space_tug(p):
+    p.rect((14, 12, 30, 24), YEL)                                        # the stubby tug
+    p.ell((26, 13, 36, 23), HULL); p.ell((29, 15, 34, 20), GLASS)        # its round cabin
+    for y in (12, 22): p.rect((8, y, 14, y + 2), DARK)                   # thrusters
+    p.poly([(2, 12), (8, 12), (8, 14)], ORG); p.poly([(2, 24), (8, 22), (8, 24)], ORG)
+    p.line([(36, 18), (40, 18)], DARK, 2)                                # the tow cable
+    p.rect((40, 12, 46, 24), RED)                                        # the barrel it pulls
+
+
+def cargo_capsule(p):
+    p.poly([(16, 10), (32, 10), (36, 28), (12, 28)], STAR)               # the cargo capsule
+    p.rect((12, 28, 36, 31), DARK)                                       # its heat shield
+    p.rect((20, 4, 28, 10), HULL); p.rect((22, 2, 26, 4), DARK)          # the docking port
+    p.rect((18, 15, 30, 22), BLU); p.rect((20, 17, 28, 20), YEL)         # the cargo hatch
+    for (x0, x1) in ((12, 2), (36, 46)):                                 # its solar wings
+        p.panel((min(x0, x1), 16, max(x0, x1), 22))
+
+
+def space_taxi(p):
+    p.ell((8, 12, 40, 28), YEL)                                          # the yellow taxi
+    p.rect((14, 20, 34, 24), INK)
+    for x in range(15, 34, 4): p.rect((x, 21, x + 1, 22), STAR)          # the chequered stripe
+    p.ell((16, 8, 32, 20), GLASS); p.ell((19, 10, 24, 14), STAR)         # the bubble roof
+    p.rect((21, 5, 27, 8), RED)                                          # the taxi sign
+    for x in (12, 34): p.poly([(x, 28), (x + 4, 28), (x + 2, 33)], ORG)  # jets underneath
+    p.ell((40, 2, 46, 8), '#d9a066')                                     # a planet behind
+
+
+def space_elevator(p):
+    p.ell((-12, 28, 60, 48), BLU)                                        # the Earth's curve
+    for (x0, x1) in ((4, 12), (30, 40)): p.ell((x0, 30, x1, 34), EARTH)  # its land
+    p.line([(24, 0), (24, 30)], HULL, 2)                                 # the long cable
+    p.rect((20, 2, 28, 5), DARK); p.panel((10, 2, 19, 6)); p.panel((29, 2, 38, 6))  # the station at the top
+    p.rect((20, 16, 28, 22), ORG); p.rect((21, 17, 27, 19), GLASS)       # a climber going up
+    p.rect((21, 25, 27, 28), RED)                                        # the base
+    p.rect((22, 9, 26, 12), YEL)                                         # another climber
+
+
+def orbital_hotel(p):
+    p.d.ellipse((4, 6, 44, 30), outline=rgb(HULL), width=4)              # the spinning ring
+    for (x, y) in ((10, 8), (36, 8), (10, 26), (36, 26), (4, 17), (42, 17)):
+        p.rect((x - 1, y - 1, x + 2, y + 1), YEL)                        # lit rooms
+    p.line([(8, 18), (40, 18)], DARK, 2); p.line([(24, 8), (24, 28)], DARK, 2)  # spokes
+    p.ell((18, 12, 30, 24), STAR); p.ell((21, 15, 27, 21), PURPLE)       # the hub with the lobby
+    p.rect((22, 0, 26, 6), RED); p.ell((22, -2, 26, 2), GLASS)           # a shuttle docked on top
+    p.ell((38, 28, 46, 36), '#d9a066')                                   # a moon below
+    for (x, y) in ((14, 31), (30, 32)): p.rect((x, y, x + 2, y + 1), GLASS)  # guests' pods
+
+
+def ion_drive_probe(p):
+    p.rect((20, 12, 30, 24), YEL); p.line([(20, 18), (30, 18)], ORG)     # the gold body
+    p.panel((2, 14, 19, 22)); p.panel((31, 14, 46, 22))                  # long solar wings
+    p.ell((22, 4, 28, 10), HULL); p.line([(25, 10), (25, 12)], DARK)     # its antenna dish
+    p.rect((22, 24, 28, 27), DARK)                                       # the ion engine
+    p.poly([(22, 27), (28, 27), (30, 35), (20, 35)], GLASS)              # the blue glow
+    p.poly([(24, 27), (26, 27), (27, 35), (23, 35)], BLU)
+    p.ell((38, 2, 46, 10), '#7a6a5a'); p.ell((41, 4, 43, 6), '#55493d')  # the asteroid it is heading to
+
+
+def lunar_rover(p):
+    p.ell((36, 2, 46, 12), BLU); p.ell((38, 3, 43, 8), GRN)              # the Earth in the sky
+    p.rect((10, 20, 38, 24), HULL); p.rect((10, 18, 38, 19), DARK)       # the open rover
+    p.rect((18, 12, 22, 20), STAR); p.ell((17, 8, 23, 14), STAR)         # the astronaut
+    p.ell((18, 9, 22, 12), YEL)                                          # the gold visor
+    p.rect((26, 14, 30, 18), ORG)                                        # the seat back
+    p.line([(34, 18), (34, 8)], DARK); p.ell((31, 5, 37, 9), HULL)       # the antenna dish
+    for x in (10, 20, 30): p.ell((x, 23, x + 8, 31), INK); p.ell((x + 3, 26, x + 5, 28), DARK)  # wheels
+    for (x, y) in ((2, 33), (40, 34)): p.ell((x, y, x + 5, y + 2), '#5c5c63')  # craters
+    p.line([(0, 31), (9, 31)], '#5c5c63')                                # its tracks
+
+
+def space_ark(p):
+    p.poly([(38, 10), (47, 18), (38, 26)], HULL)                         # the long ark's nose
+    p.rect((6, 10, 38, 26), DARK)
+    for k in range(3):                                                   # three garden domes
+        x = 10 + k * 10
+        p.ell((x, 4, x + 8, 16), GLASS); p.rect((x, 10, x + 8, 12), GRN)
+        p.rect((x + 3, 7, x + 4, 10), BROWN); p.ell((x + 2, 5, x + 6, 8), GRN)  # a tree in each
+    for x in range(8, 38, 4): p.rect((x, 19, x + 1, 21), YEL)            # cabin windows
+    p.rect((6, 23, 38, 24), RED)
+    p.rect((2, 12, 6, 24), HULL)                                         # engines
+    p.poly([(0, 13), (2, 14), (2, 22), (0, 23)], ORG)
+    p.panel((10, 28, 34, 34))                                            # the solar keel
+
+
+def comet_lander(p):
+    p.poly([(0, 0), (20, 14), (14, 20)], '#a8e6ff')                      # the comet's tail streaming off
+    p.poly([(4, 0), (22, 12), (18, 14)], STAR)
+    p.ell((10, 12, 44, 36), '#6e6458')                                   # the dark icy comet
+    p.ell((18, 16, 30, 24), '#8a8072'); p.ell((32, 26, 40, 32), '#4e463d')
+    for (x, y) in ((14, 26), (36, 18)): p.rect((x, y, x + 2, y + 1), STAR)  # ice patches
+    p.rect((26, 4, 34, 10), YEL); p.ell((28, 5, 32, 9), GLASS)           # the lander touching down
+    p.panel((16, 5, 25, 9)); p.panel((35, 5, 44, 9))
+    for (x0, x1) in ((27, 24), (33, 36)): p.line([(x0, 10), (x1, 15)], DARK)  # legs
+    p.line([(30, 10), (30, 16)], RED)                                    # the harpoon
+
+
+def mars_base(p):
+    p.ell((2, 2, 12, 12), '#e8a87c')                                     # a dusty sky glow
+    p.d.chord((4, 16, 22, 40), 180, 360, fill=rgb(STAR))                 # the big dome
+    p.d.chord((8, 20, 18, 34), 180, 360, fill=rgb(GLASS))
+    p.rect((11, 24, 13, 27), GRN); p.ell((9, 22, 15, 25), GRN)           # a plant inside
+    p.rect((22, 22, 36, 31), HULL); p.rect((24, 24, 27, 27), YEL); p.rect((30, 24, 33, 27), YEL)  # the habitat
+    p.rect((20, 26, 22, 30), DARK)                                       # the tunnel between
+    p.panel((37, 24, 47, 30))                                            # solar panels
+    p.line([(40, 24), (40, 14)], DARK); p.ell((37, 11, 43, 15), HULL)    # the radio mast
+    p.rect((26, 16, 30, 22), RED)                                        # the rocket home
+    p.poly([(26, 16), (28, 12), (30, 16)], RED)
+    for (x, y) in ((4, 33), (34, 33)): p.ell((x, y, x + 5, y + 2), '#7d2f1a')  # rocks
+
+
+def rocket_booster(p):
+    p.rect((18, 2, 30, 26), STAR); p.rect((18, 6, 30, 8), INK)           # the booster coming back
+    p.rect((18, 16, 30, 17), INK)
+    for (x0, x1) in ((18, 12), (30, 36)): p.poly([(x0, 2), (x1, 0), (x1, 3), (x0, 5)], DARK)  # grid fins
+    for (x0, x1) in ((18, 10), (30, 38)): p.line([(x0, 24), (x1, 30)], DARK, 2)  # landing legs
+    p.poly([(20, 26), (28, 26), (26, 30), (22, 30)], ORG)                # the landing burn
+    p.rect((4, 30, 44, 33), '#4a5568'); p.ell((16, 29, 32, 33), YEL)     # the drone ship below
+    for x in (6, 40): p.rect((x, 27, x + 2, 30), RED)
+    p.rect((0, 33, 47, 35), BLU)                                         # the sea
+    p.ell((2, 2, 10, 10), '#f2e6b0')
+
+
+def ground_station(p):
+    p.ell((40, 2, 46, 8), '#f2e6b0')                                     # the Moon
+    p.ell((4, 4, 26, 18), STAR); p.ell((7, 6, 23, 16), HULL)            # the big dish
+    p.line([(15, 11), (15, 4)], DARK)
+    p.poly([(12, 18), (18, 18), (20, 31), (10, 31)], DARK)               # its stand
+    p.ell((30, 12, 40, 18), STAR); p.line([(35, 18), (35, 26)], DARK)    # a smaller dish
+    p.rect((26, 24, 44, 31), '#d8c3a0'); p.rect((28, 26, 31, 28), YEL)  # the control building
+    p.rect((34, 26, 37, 28), YEL); p.rect((40, 27, 42, 31), BROWN)
+    for x in (2, 44): p.ell((x - 2, 26, x + 2, 31), GRN)                 # bushes
+    for (x, y) in ((20, 2), (24, 6), (28, 10)):                          # a signal going out
+        p.dot(x, y, RED); p.dot(x + 1, y + 1, RED)
+
+
+ORDER += ['space-tug', 'cargo-capsule', 'space-taxi', 'space-elevator', 'orbital-hotel', 'ion-drive-probe',
+          'lunar-rover', 'space-ark', 'comet-lander', 'mars-base', 'rocket-booster', 'ground-station']
+NAMES.update({'space-tug': 'Space Tug', 'cargo-capsule': 'Cargo Capsule', 'space-taxi': 'Space Taxi',
+              'space-elevator': 'Space Elevator', 'orbital-hotel': 'Orbital Hotel', 'ion-drive-probe': 'Ion Drive Probe',
+              'lunar-rover': 'Lunar Rover', 'space-ark': 'Space Ark', 'comet-lander': 'Comet Lander',
+              'mars-base': 'Mars Base', 'rocket-booster': 'Rocket Booster', 'ground-station': 'Ground Station'})
+GROUND.update({'lunar-rover': MOON, 'mars-base': MARS, 'ground-station': EARTH})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
+
 if __name__ == '__main__':
     out = sys.argv[1]
     os.makedirs(out, exist_ok=True)

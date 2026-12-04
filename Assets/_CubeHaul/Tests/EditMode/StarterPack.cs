@@ -251,17 +251,25 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Dinosaurs theme's levels, the plainest first.</summary>
         public static readonly string[] DinosaurIds =
-            new[] { "egg", "skull", "ammonite", "stegosaurus", "brachiosaurus", "triceratops", "pteranodon", "t-rex", "ankylosaurus", "hatchling", "volcano", "prehistoric-valley" }
+            new[] { "egg", "skull", "footprint", "ammonite", "nest", "stegosaurus", "iguanodon", "brachiosaurus",
+                    "diplodocus", "triceratops", "velociraptor", "pteranodon", "pachycephalosaurus", "parasaurolophus",
+                    "archaeopteryx", "t-rex", "plesiosaur", "spinosaurus", "ankylosaurus", "hatchling", "mosasaur",
+                    "fossil-dig", "volcano", "prehistoric-valley" }
                 .Select(s => "dino-" + s).ToArray();
 
         /// <summary>The Weather theme's levels, the plainest first.</summary>
         public static readonly string[] WeatherIds =
-            new[] { "sunny-day", "partly-cloudy", "thermometer", "windsock", "rain-boots", "hail", "icicles", "fog", "hurricane", "blizzard", "heat-wave", "weather-map" }
+            new[] { "sunny-day", "partly-cloudy", "overcast", "thermometer", "drizzle", "windsock", "frost", "rain-boots",
+                    "rainbow-after-rain", "sleet", "thunderstorm", "rain-gauge", "balloon", "hail", "dust-storm", "icicles",
+                    "windy-day", "fog", "station", "hurricane", "barometer", "blizzard", "heat-wave", "weather-map" }
                 .Select(s => "weather-" + s).ToArray();
 
         /// <summary>The Continents theme's levels, the plainest first.</summary>
         public static readonly string[] ContinentIds =
-            new[] { "australia", "antarctica", "africa", "south-america", "europe", "north-america", "asia", "world-map" }
+            new[] { "australia", "pacific-ocean", "indian-ocean", "mediterranean-sea", "antarctica", "caribbean-sea",
+                    "atlantic-ocean", "madagascar", "africa", "greenland", "iceland", "south-america", "pacific-islands",
+                    "southern-ocean", "arctic-ocean", "europe", "scandinavia", "iberian-peninsula", "borneo",
+                    "north-america", "arabian-peninsula", "asia", "globe", "world-map" }
                 .Select(s => "continent-" + s).ToArray();
 
         /// <summary>The Clocks theme's levels, the plainest first.</summary>
@@ -305,7 +313,10 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Spacecraft theme's levels, the plainest first.</summary>
         public static readonly string[] SpacecraftIds =
-            new[] { "capsule", "lunar-lander", "space-probe", "solar-sail", "escape-pod", "mars-helicopter", "space-plane", "cargo-ship", "starfighter", "asteroid-miner", "launch-pad", "space-dock" }
+            new[] { "capsule", "lunar-lander", "space-tug", "space-probe", "space-taxi", "solar-sail", "cargo-capsule",
+                    "escape-pod", "orbital-hotel", "mars-helicopter", "rocket-booster", "space-plane", "lunar-rover",
+                    "ground-station", "space-elevator", "cargo-ship", "ion-drive-probe", "space-ark", "starfighter",
+                    "mars-base", "asteroid-miner", "comet-lander", "launch-pad", "space-dock" }
                 .Select(s => "craft-" + s).ToArray();
 
         /// <summary>The Architecture theme's levels, the plainest first.</summary>

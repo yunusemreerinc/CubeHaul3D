@@ -153,21 +153,21 @@
       "themeId": "dinosaurs",
       "name": "Dinosaurs",
       "unlockAfter": 2,
-      "levels": ["dino-egg", "dino-skull", "dino-ammonite", "dino-stegosaurus", "dino-brachiosaurus", "dino-triceratops", "dino-pteranodon", "dino-t-rex", "dino-ankylosaurus", "dino-hatchling", "dino-volcano", "dino-prehistoric-valley"],
+      "levels": ["dino-egg", "dino-skull", "dino-footprint", "dino-ammonite", "dino-nest", "dino-stegosaurus", "dino-iguanodon", "dino-brachiosaurus", "dino-diplodocus", "dino-triceratops", "dino-velociraptor", "dino-pteranodon", "dino-pachycephalosaurus", "dino-parasaurolophus", "dino-archaeopteryx", "dino-t-rex", "dino-plesiosaur", "dino-spinosaurus", "dino-ankylosaurus", "dino-hatchling", "dino-mosasaur", "dino-fossil-dig", "dino-volcano", "dino-prehistoric-valley"],
       "visual": { "cover": "dino-t-rex", "cardColor": "#6a9a3a", "cardShade": "#3f6122", "boardColor": "#f4eedd", "tableTint": "#efe9d8", "truckVariant": "standard" }
     },
     {
       "themeId": "weather",
       "name": "Weather",
       "unlockAfter": 2,
-      "levels": ["weather-sunny-day", "weather-partly-cloudy", "weather-thermometer", "weather-windsock", "weather-rain-boots", "weather-hail", "weather-icicles", "weather-fog", "weather-hurricane", "weather-blizzard", "weather-heat-wave", "weather-weather-map"],
+      "levels": ["weather-sunny-day", "weather-partly-cloudy", "weather-overcast", "weather-thermometer", "weather-drizzle", "weather-windsock", "weather-frost", "weather-rain-boots", "weather-rainbow-after-rain", "weather-sleet", "weather-thunderstorm", "weather-rain-gauge", "weather-balloon", "weather-hail", "weather-dust-storm", "weather-icicles", "weather-windy-day", "weather-fog", "weather-station", "weather-hurricane", "weather-barometer", "weather-blizzard", "weather-heat-wave", "weather-weather-map"],
       "visual": { "cover": "weather-partly-cloudy", "cardColor": "#f2b134", "cardShade": "#b07a12", "boardColor": "#eef6fb", "tableTint": "#eaf1f6", "truckVariant": "standard" }
     },
     {
       "themeId": "continents",
       "name": "Continents",
       "unlockAfter": 2,
-      "levels": ["continent-australia", "continent-antarctica", "continent-africa", "continent-south-america", "continent-europe", "continent-north-america", "continent-asia", "continent-world-map"],
+      "levels": ["continent-australia", "continent-pacific-ocean", "continent-indian-ocean", "continent-mediterranean-sea", "continent-antarctica", "continent-caribbean-sea", "continent-atlantic-ocean", "continent-madagascar", "continent-africa", "continent-greenland", "continent-iceland", "continent-south-america", "continent-pacific-islands", "continent-southern-ocean", "continent-arctic-ocean", "continent-europe", "continent-scandinavia", "continent-iberian-peninsula", "continent-borneo", "continent-north-america", "continent-arabian-peninsula", "continent-asia", "continent-globe", "continent-world-map"],
       "visual": { "cover": "continent-world-map", "cardColor": "#2f7fd1", "cardShade": "#1b4f8a", "boardColor": "#e9f1fa", "tableTint": "#e6edf5", "truckVariant": "standard" }
     },
     {
@@ -209,7 +209,7 @@
       "themeId": "spacecraft",
       "name": "Spacecraft",
       "unlockAfter": 2,
-      "levels": ["craft-capsule", "craft-lunar-lander", "craft-space-probe", "craft-solar-sail", "craft-escape-pod", "craft-mars-helicopter", "craft-space-plane", "craft-cargo-ship", "craft-starfighter", "craft-asteroid-miner", "craft-launch-pad", "craft-space-dock"],
+      "levels": ["craft-capsule", "craft-lunar-lander", "craft-space-tug", "craft-space-probe", "craft-space-taxi", "craft-solar-sail", "craft-cargo-capsule", "craft-escape-pod", "craft-orbital-hotel", "craft-mars-helicopter", "craft-rocket-booster", "craft-space-plane", "craft-lunar-rover", "craft-ground-station", "craft-space-elevator", "craft-cargo-ship", "craft-ion-drive-probe", "craft-space-ark", "craft-starfighter", "craft-mars-base", "craft-asteroid-miner", "craft-comet-lander", "craft-launch-pad", "craft-space-dock"],
       "visual": { "cover": "craft-starfighter", "cardColor": "#3b3f8f", "cardShade": "#22255a", "boardColor": "#eceef8", "tableTint": "#e8eaf4", "truckVariant": "standard" }
     },
     {
