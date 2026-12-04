@@ -260,6 +260,13 @@
       "unlockAfter": 2,
       "levels": ["gdn-watering-can", "gdn-dibber", "gdn-garden-spade", "gdn-trowel", "gdn-hand-fork", "gdn-pitchfork", "gdn-sprinkler", "gdn-garden-kneeler", "gdn-rake", "gdn-scythe", "gdn-hoe", "gdn-lawn-mower", "gdn-hedge-trimmer", "gdn-hedge-shears", "gdn-garden-hose", "gdn-pruning-shears", "gdn-chainsaw", "gdn-compost-bin", "gdn-pressure-sprayer", "gdn-bulb-planter", "gdn-wheelbarrow", "gdn-leaf-blower", "gdn-seed-packet", "gdn-loppers"],
       "visual": { "cover": "gdn-watering-can", "cardColor": "#a1c349", "cardShade": "#6b8a2a", "boardColor": "#eef7ec", "tableTint": "#e6f2e3", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "flowers",
+      "name": "Flowers",
+      "unlockAfter": 2,
+      "levels": ["flw-daisy", "flw-carnation", "flw-snowdrop", "flw-calla-lily", "flw-poppy", "flw-lavender", "flw-daffodil", "flw-peony", "flw-magnolia", "flw-bluebell", "flw-morning-glory", "flw-water-lily", "flw-iris", "flw-marigold", "flw-dandelion", "flw-lilac", "flw-bird-of-paradise", "flw-forget-me-not", "flw-pansy", "flw-foxglove", "flw-dahlia", "flw-crocus", "flw-lupin", "flw-orchid"],
+      "visual": { "cover": "flw-pansy", "cardColor": "#d63384", "cardShade": "#952257", "boardColor": "#f3f9f4", "tableTint": "#eaf4ec", "truckVariant": "standard" }
     }
   ]
 }
