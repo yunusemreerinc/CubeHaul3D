@@ -246,6 +246,13 @@
       "unlockAfter": 2,
       "levels": ["pc-punch-card", "pc-usb-stick", "pc-solid-state-drive", "pc-ram-stick", "pc-cpu-chip", "pc-vr-headset", "pc-computer-monitor", "pc-e-reader", "pc-hard-drive", "pc-server-rack", "pc-cooling-fan", "pc-power-supply", "pc-graphics-tablet", "pc-flatbed-scanner", "pc-mechanical-keyboard", "pc-motherboard", "pc-computer-case", "pc-tablet-computer", "pc-mainframe", "pc-graphics-card", "pc-ethernet-cable", "pc-3d-printer", "pc-network-switch", "pc-all-in-one-pc"],
       "visual": { "cover": "pc-motherboard", "cardColor": "#7cb518", "cardShade": "#4e7410", "boardColor": "#f1eefb", "tableTint": "#ebe7f7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "kitchen",
+      "name": "Kitchenware",
+      "unlockAfter": 2,
+      "levels": ["kit-rolling-pin", "kit-oven-mitt", "kit-pepper-mill", "kit-kettle", "kit-ladle", "kit-mortar-and-pestle", "kit-whisk", "kit-colander", "kit-spatula", "kit-juicer", "kit-stand-mixer", "kit-frying-pan", "kit-egg-timer", "kit-toaster", "kit-grater", "kit-saucepan", "kit-french-press", "kit-coffee-maker", "kit-waffle-iron", "kit-measuring-cups", "kit-microwave", "kit-blender", "kit-cutting-board", "kit-spice-rack"],
+      "visual": { "cover": "kit-kettle", "cardColor": "#ffd166", "cardShade": "#c79a2a", "boardColor": "#eef8f4", "tableTint": "#e6f4ee", "truckVariant": "standard" }
     }
   ]
 }
