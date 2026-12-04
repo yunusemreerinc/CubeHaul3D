@@ -5,6 +5,10 @@ snowflake, crescent moon, lightning, kite, birds, umbrella in the rain, tornado,
 aurora, from the plainest to the busiest. None of them is a level of Space, Planets, Aircraft or Nature (its rainbow and
 sunset). Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Thundercloud, Sunbeams, Rain Shower, Mackerel Sky, Contrail, Half Moon, Moonrise, Night
+Sky, Sky Lantern, Sun Halo, Storm Front and Double Rainbow), placed among the first ones by difficulty, so that the
+theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

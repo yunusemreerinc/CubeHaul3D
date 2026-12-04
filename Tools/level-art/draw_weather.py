@@ -6,6 +6,10 @@ to the busiest. None of them is a level of Sky (its cloud, raindrop, snowflake, 
 vane), Nature (rainbow, sunset), Planets (the Sun) or New Year (the snowman). Drawn from simple shapes only (no outside
 artwork).
 
+Twelve more were added later (Overcast, Drizzle, Frost, Rainbow After Rain, Sleet, Thunderstorm, Rain Gauge, Weather
+Balloon, Dust Storm, Windy Day, Weather Station and Barometer), placed among the first ones by difficulty, so that the
+theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

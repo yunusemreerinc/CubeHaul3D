@@ -4,6 +4,10 @@ Twelve things from the age of the dinosaurs, each on a 48 x 36 board of a pale p
 dinosaur egg, dinosaur skull, ammonite, stegosaurus, brachiosaurus, triceratops, pteranodon, T. rex, ankylosaurus, hatchling,
 volcano and prehistoric valley, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Dinosaur Footprint, Dinosaur Nest, Iguanodon, Diplodocus, Velociraptor,
+Pachycephalosaurus, Parasaurolophus, Archaeopteryx, Plesiosaur, Spinosaurus, Mosasaur and Fossil Dig), placed among the
+first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

@@ -4,6 +4,10 @@ Twelve fairground sights, each on a 48 x 36 board of sky over grass: balloons, c
 tent, bumper car, swing ride, drop tower, pirate ship, carousel, Ferris wheel and roller coaster, from the plainest to
 the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Log Flume, Bounce House, Candy Apple, Ring Toss, Mini Train, Pendulum Ride, Hall of
+Mirrors, Teacup Ride, Ticket Booth, Water Slide, Hook-a-Duck and Sky Ride), placed among the first ones by difficulty,
+so that the theme is 24.
+
     python3 Tools/level-art/draw_amusement_park.py LevelSources/amusement-park
 
 Needs Pillow.

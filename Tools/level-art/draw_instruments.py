@@ -4,6 +4,9 @@ Twelve musical instruments, each on a 48 x 36 board of a lavender wall over a wo
 tambourine, drum, trumpet, xylophone, guitar, violin, saxophone, harp, accordion and piano, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Harmonica, French Horn, Cymbals, Clarinet, Tuba, Ukulele, Oboe, Cello, Double Bass, Bongo
+Drums, Bagpipes and Pipe Organ), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_instruments.py LevelSources/instruments
 
 Needs Pillow.

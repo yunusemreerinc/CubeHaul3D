@@ -6,6 +6,9 @@ the colors stepping round six colors with the level. The solids (cube, pyramid) 
 instead of bands. From the plainest shape to the busiest: circle, square, triangle, rectangle, diamond, oval, pentagon,
 hexagon, octagon, star, cube and pyramid.
 
+Twelve more were added later (Semicircle, Trapezoid, Parallelogram, Cross Shape, Heptagon, Decagon, Heart Shape, Sphere,
+Cylinder, Cone, Triangular Prism and Torus), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_geometry.py LevelSources/geometry
 
 Needs Pillow. Drawn from simple shapes only (no outside artwork).

@@ -4,6 +4,9 @@ Twelve vegetables, each on a 36 x 36 board of pale green with a soft shadow unde
 radish, pepper, cucumber, eggplant, corn, peas, broccoli and pumpkin, from the plainest to the busiest. Drawn from
 simple shapes only (no outside artwork).
 
+Twelve more were added later (Asparagus, Cabbage, Zucchini, Beetroot, Lettuce, Cauliflower, Brussels Sprouts, Artichoke,
+Celery, Leek, Green Beans and Turnip), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_vegetables.py LevelSources/vegetables
 
 Needs Pillow.

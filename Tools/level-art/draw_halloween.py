@@ -5,6 +5,9 @@ jack-o'-lantern, spider web, candle, cauldron, black cat, broomstick, owl and ha
 busiest. Drawn from simple shapes only (no outside artwork). The colours are kept well apart so that none of them
 merges into another when the picture is made into a level.
 
+Twelve more were added later (Skeleton, Candy Corn, Tombstone, Mummy, Magic Potion, Pumpkin Patch, Vampire Cape, Raven,
+Scarecrow, Monster Mask, Spell Book and Treat Bag), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_halloween.py LevelSources/halloween
 
 Needs Pillow.

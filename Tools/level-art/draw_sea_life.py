@@ -4,6 +4,9 @@ Twelve sea creatures under water, each on a 48 x 36 board of sea over a sandy fl
 jellyfish, crab, seahorse, pufferfish, octopus, dolphin, whale, shark, stingray, lobster and squid, from the plainest
 to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Sea Urchin, Sea Slug, Clam, Manatee, Walrus, Sea Turtle, Anglerfish, Swordfish, Sea Otter,
+Sea Anemone, Hermit Crab and Moray Eel), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_sea_life.py LevelSources/sea-life
 
 Needs Pillow.

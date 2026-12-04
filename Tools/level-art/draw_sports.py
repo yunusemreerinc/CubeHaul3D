@@ -6,6 +6,9 @@ the plainest to the busiest; and eight sports in their places, each a whole 48 x
 soccer goal, basketball hoop, soccer field, beach volleyball, swimming pool and ski slope. Drawn from simple shapes only
 (no outside artwork).
 
+Four more were added later (Rugby Ball, Cricket Bat, Surfboard and Archery Target), placed among the first ones by
+difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_sports.py LevelSources/sports
 
 Needs Pillow.

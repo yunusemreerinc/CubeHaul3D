@@ -4,6 +4,10 @@ Twelve New Year sights, each on a 48 x 36 board of a snowy night over snow: baub
 stocking, gingerbread man, snowman, reindeer, sleigh, New Year tree and fireworks, from the plainest to the busiest.
 Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Calendar Page, Hot Cocoa, Ice Skates, Mistletoe, Party Horn, Ice Castle, Wreath, Paper
+Lantern, Woolly Scarf, Confetti, Countdown Clock and Garland), placed among the first ones by difficulty, so that the
+theme is 24.
+
     python3 Tools/level-art/draw_new_year.py LevelSources/new-year
 
 Needs Pillow.

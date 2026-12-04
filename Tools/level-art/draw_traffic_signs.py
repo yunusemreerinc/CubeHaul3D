@@ -5,6 +5,10 @@ pedestrian crossing, speed limit 50, no left turn, no U-turn, school crossing, s
 lights, from the plainest to the busiest. Drawn from simple shapes and the small pixel fonts below only (no outside
 artwork); the designs follow the common Vienna-convention shapes and colours, simplified to the grid.
 
+Twelve more were added later (One Way, Dead End, No Parking, Narrow Road, Two-Way Traffic, Roundabout, Steep Hill,
+Railroad Crossing, Bicycle Lane, No Overtaking, Falling Rocks and Deer Crossing), placed among the first ones by
+difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_traffic_signs.py LevelSources/traffic-signs
 
 Needs Pillow.

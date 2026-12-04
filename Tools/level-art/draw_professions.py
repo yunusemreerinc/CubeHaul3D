@@ -5,6 +5,9 @@ the place they work: chef, doctor, builder, police officer, firefighter, farmer,
 scientist and librarian, from the plainest to the busiest. Four people each have a light, a medium and a dark skin. None of
 them is a level of Space (its astronaut). Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Dentist, Baker, Electrician, Plumber, Musician, Veterinarian, Nurse, Tailor, Photographer,
+Lifeguard, Carpenter and Gardener), placed among the first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

@@ -4,6 +4,10 @@ Twelve kinds of energy and the things that make, store or carry it, each on a 48
 solar panel, wind turbine, oil pump, charging station, hydro dam, nuclear plant, geothermal plant, wave energy, coal
 plant, biogas and power grid, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Power Plug, Fuel Tank, Electric Pylon, Wind Farm, Electric Meter, Solar Farm, Generator,
+Power Bank, Tidal Turbine, Transformer, Water Wheel and Gas Station), placed among the first ones by difficulty, so that
+the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

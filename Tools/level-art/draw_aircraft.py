@@ -4,6 +4,10 @@ Twelve things that fly, each on a 48 x 36 board of sky with a few clouds: paper 
 biplane, propeller plane, seaplane, helicopter, drone, fighter jet, cargo plane and airliner, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Supersonic Jet, Business Jet, Air Ambulance, Gyrocopter, Paraglider, Tiltrotor, Hang
+Glider, Crop Duster, Stunt Plane, Water Bomber, Control Tower and Airport), placed among the first ones by difficulty,
+so that the theme is 24.
+
     python3 Tools/level-art/draw_aircraft.py LevelSources/aircraft
 
 Needs Pillow.

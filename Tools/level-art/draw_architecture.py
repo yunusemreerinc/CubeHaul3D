@@ -7,6 +7,10 @@ landmark, and none of them a level of Buildings (its igloo, tent, log cabin, lig
 treehouse, castle, pagoda, suspension bridge and stadium) or of another theme. Drawn from simple shapes only (no
 outside artwork).
 
+Twelve more were added later (Spire, Watchtower, Colonnade, Rotunda, Minaret, Stone Bridge, Stilt House, Drawbridge,
+Castle Keep, Cave Dwelling, Forum Ruins and Glass Dome), placed among the first ones by difficulty, so that the theme is
+24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

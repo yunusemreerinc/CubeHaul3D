@@ -4,6 +4,10 @@ Twelve construction machines on a building site, each on a 48 x 36 board of sky 
 road roller, forklift, cement mixer, wheel loader, excavator, backhoe loader, skid steer, asphalt paver, mobile crane
 and tower crane, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Hard Hat, Jackhammer, Scissor Lift, Motor Grader, Pile Driver, Trencher, Telehandler,
+Concrete Pump, Drill Rig, Wrecking Ball, Cherry Picker and Scaffolding), placed among the first ones by difficulty, so
+that the theme is 24.
+
     python3 Tools/level-art/draw_construction.py LevelSources/construction
 
 Needs Pillow.

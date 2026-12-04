@@ -6,6 +6,10 @@ map, from the plainest to the busiest. Each continent is filled with its land: d
 where they roughly are. The outlines are drawn here from rough coordinates (longitude, latitude in degrees), one
 point every few hundred kilometres, and projected onto the board (no outside artwork).
 
+Sixteen more were added later (Pacific Ocean, Indian Ocean, Mediterranean Sea, Caribbean Sea, Atlantic Ocean,
+Madagascar, Greenland, Iceland, Pacific Islands, Southern Ocean, Arctic Ocean, Scandinavia, Iberian Peninsula, Borneo,
+Arabian Peninsula and Globe), placed among the first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

@@ -4,6 +4,10 @@ Twelve vehicles on land, each on a 48 x 36 board of sky over a road: skateboard,
 van, ambulance, police car, camper van, garbage truck, monster truck, tram and steam train, from the plainest to the
 busiest. None of them is in the Cars or Construction themes. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Minivan, Armored Truck, Unicycle, Cable Car, Tandem Bicycle, Snowplow, Horse Carriage,
+Subway Train, Rickshaw, Funicular, Food Truck and Freight Train), placed among the first ones by difficulty, so that the
+theme is 24.
+
     python3 Tools/level-art/draw_land_vehicles.py LevelSources/land-vehicles
 
 Needs Pillow.

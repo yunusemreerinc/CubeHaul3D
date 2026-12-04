@@ -6,6 +6,9 @@ the Sun's spots and glow, Mercury's and the Moon's craters, Venus's clouds, the 
 caps, Mars's dark plains and polar cap, Jupiter's belts and Great Red Spot, Saturn's bands and rings, Uranus's pale
 band and upright ring, Neptune's dark spot and white cloud, Pluto's bright heart.
 
+Thirteen more were added later (Eris, Haumea, Makemake, Charon, Callisto, Phobos, Europa, Ceres, Io, Titan, Triton,
+Ganymede and Enceladus), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_planets.py LevelSources/planets
 
 Needs Pillow.

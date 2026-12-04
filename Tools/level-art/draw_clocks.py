@@ -5,6 +5,10 @@ outdoors under the sky over grass: wall clock, hourglass, alarm clock, wristwatc
 watch, sundial, cuckoo clock, grandfather clock, clock tower and clock shop, from the plainest to the busiest. Drawn
 from simple shapes only (no outside artwork).
 
+Twelve more were added later (Kitchen Timer, Candle Clock, Metronome, Water Clock, Flip Clock, Chess Clock, Mantel
+Clock, Clock Radio, Station Clock, Calendar Clock, Atomic Clock and Astronomical Clock), placed among the first ones by
+difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

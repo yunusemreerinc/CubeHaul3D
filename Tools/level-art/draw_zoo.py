@@ -4,6 +4,9 @@ Twelve zoo animals, each on a 48 x 36 board of sky over grass: flamingo, panda, 
 zebra, koala, kangaroo, crocodile and tiger, from the plainest to the busiest. None of them is in the Animals or Sea Life
 themes. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Cheetah, Tapir, Gazelle, Warthog, Ostrich, Okapi, Komodo Dragon, Hyena, Lynx, Pangolin,
+Snow Leopard and Capybara), placed among the first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

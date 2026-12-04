@@ -4,6 +4,10 @@ Twelve robots, each on a 48 x 36 board of a pale workshop wall over a dark floor
 wind-up robot, robot dog, robot arm, spider bot, helper bot, chef bot, jetpack bot, mech and robot factory, from the
 plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Toy Robot, Robot Cat, Drone Bot, Robot Butler, Delivery Bot, Underwater Robot, Space
+Robot, Gardener Bot, Robot Bird, Giant Robot, Robot Band and Robot Lab), placed among the first ones by difficulty, so
+that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

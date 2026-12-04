@@ -4,6 +4,10 @@ Twelve boats and ships, each on a 48 x 36 board of sky over the sea: canoe, rowb
 fishing boat, tugboat, submarine, ferry, yacht, cargo ship and cruise ship, from the plainest to the busiest. Drawn
 from simple shapes only (no outside artwork).
 
+Twelve more were added later (Kayak, Rubber Dinghy, Catamaran, Icebreaker, Lifeboat, Hovercraft, Aircraft Carrier,
+Gondola, Houseboat, Paddle Steamer, Viking Longship and Dragon Boat), placed among the first ones by difficulty, so that
+the theme is 24.
+
     python3 Tools/level-art/draw_boats.py LevelSources/boats
 
 Needs Pillow.

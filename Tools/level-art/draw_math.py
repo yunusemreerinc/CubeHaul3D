@@ -6,6 +6,10 @@ from the top left, in three horizontal color bands (glyph rows 0-4, 5-10, 11-15)
 colors with the level. From the plainest sign to the busiest: plus, minus, times, divide, equals, percent, square
 root, pi, infinity, sigma, integral and the derivative d/dx.
 
+Twelve more were added later (Therefore, Plus-Minus, Not Equal, Less Than, Greater Than, Fraction, Parentheses,
+Approximately Equal, Exponent, Angle, Factorial and Empty Set), placed among the first ones by difficulty, so that the
+theme is 24.
+
     python3 Tools/level-art/draw_math.py LevelSources/math
 
 Needs Pillow. Drawn here from the glyphs below only (no font or outside artwork).

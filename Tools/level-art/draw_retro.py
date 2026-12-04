@@ -5,6 +5,10 @@ floppy disk, cassette tape, lava lamp, rotary phone, film camera, retro TV, joys
 boombox, arcade machine and jukebox, from the plainest to the busiest. None of them is a level of Land Vehicles (its
 skateboard) or Sports (the roller skate). Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Video Cassette, Beeper, Game Cartridge, Virtual Pet, Disco Ball, Roller Disco, Pocket
+Calculator, Phone Booth, Instant Camera, Pinball Machine, Overhead Projector and Slide Projector), placed among the
+first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

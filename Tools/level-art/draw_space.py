@@ -4,6 +4,10 @@ Twelve things out in space, each on a 48 x 36 board of night sky with a few star
 satellite, alien, telescope, astronaut, rover, space shuttle, space station and galaxy, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork). The planets have a theme of their own (Planets).
 
+Twelve more were added later (Asteroid, Black Hole, Solar Eclipse, Nebula, Pulsar, Supernova, Wormhole, Star Cluster,
+Space Helmet, Radio Telescope, Exoplanet and Moon Base), placed among the first ones by difficulty, so that the theme is
+24.
+
     python3 Tools/level-art/draw_space.py LevelSources/space
 
 Needs Pillow.

@@ -5,6 +5,10 @@ skyscraper, treehouse, castle, pagoda, suspension bridge and stadium, from the p
 them is a level of Halloween (its haunted house), Clocks (the clock tower), Geometry (the pyramid) or Amusement Park
 (the circus tent). Drawn from simple shapes only (no outside artwork).
 
+Thirteen more were added later (Bungalow, Barn, Apartment Block, Clinic, Museum, Greenhouse, Library, Schoolhouse,
+Thatched Cottage, Train Station, Fire Station, Workshop and Shopping Mall), placed among the first ones by difficulty,
+so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 

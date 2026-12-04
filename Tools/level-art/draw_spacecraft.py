@@ -6,6 +6,10 @@ cargo ship, starfighter, asteroid miner, launch pad and space dock, from the pla
 level of Space (its rocket, UFO, satellite, rover, space shuttle, space station and telescope) or of Cars (its rocket).
 Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Space Tug, Space Taxi, Cargo Capsule, Orbital Hotel, Rocket Booster, Lunar Rover, Ground
+Station, Space Elevator, Ion Drive Probe, Space Ark, Mars Base and Comet Lander), placed among the first ones by
+difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
