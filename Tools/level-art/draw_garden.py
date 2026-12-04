@@ -59,7 +59,9 @@ def garden_spade(p):
 
 
 def rake(p):
-    for (x, y, c) in ((5, 28, ORG), (10, 30, RED), (14, 28, YEL), (8, 25, YEL), (13, 32, ORG), (4, 32, RED)):
+    p.ell((28, 2, 40, 7), WHT); p.ell((34, 0, 46, 6), WHT)                 # a cloud
+    for (x, y, c) in ((5, 28, ORG), (10, 30, RED), (14, 28, YEL), (8, 25, DWOOD), (13, 32, ORG), (4, 32, RED),
+                      (18, 31, DWOOD), (2, 27, YEL)):
         p.ell((x - 3, y - 2, x + 3, y + 2), c)                             # a pile of fallen leaves
     p.line([(4, 1), (32, 24)], WOOD, 2)                                    # the long handle
     p.rect((22, 23, 46, 25), GREY)                                         # the head
@@ -69,6 +71,9 @@ def rake(p):
 def hoe(p):
     for x in (4, 16): p.ell((x, 29, x + 10, 33), DWOOD)                    # rows of hoed soil
     for x in (9, 21): p.rect((x, 25, x, 29), GRN); p.dot(x - 1, 26, GRN); p.dot(x + 1, 27, GRN)  # seedlings
+    for x in (6, 12, 18, 24): p.rect((x, 32, x + 1, 33), ORG)              # carrots under the soil
+    p.line([(36, 34), (39, 32), (42, 34), (45, 32)], PINK, 2)              # a worm
+    p.ell((2, 2, 10, 10), YEL)                                             # the sun
     p.line([(12, 1), (34, 24)], WOOD, 2)                                   # the handle
     p.line([(34, 24), (36, 28)], DGREY, 2)                                 # the neck
     p.rect((30, 28, 44, 31), SILV)                                         # the blade
@@ -92,6 +97,9 @@ def hand_fork(p):
 
 
 def pitchfork(p):
+    p.rect((30, 0, 47, 16), RED)                                           # the barn behind
+    p.rect((30, 0, 31, 16), WHT); p.rect((36, 6, 44, 16), DWOOD)  # its trim and door
+    p.line([(36, 6), (44, 16)], WHT); p.line([(44, 6), (36, 16)], WHT)
     p.chord((26, 14, 48, 44), 180, 360, YEL)                               # a heap of hay
     for x in (30, 35, 40, 45): p.line([(x, 22), (x - 3, 30)], WOOD)
     p.rect((14, 0, 16, 17), WOOD)                                          # the long handle
@@ -163,6 +171,8 @@ def sprinkler(p):
     for k in range(6):
         a = math.pi * (1.15 + 0.14 * k)
         p.dot(round(24 + 25 * math.cos(a)), round(26 + 25 * math.sin(a)), WHT)
+    for (x, c) in ((3, PINK), (7, PUR), (41, ORG), (45, PINK)):            # flowers being watered
+        p.rect((x, 26, x, 31), GRN); p.circle(x, 25, 1, c)
     p.rect((10, 26, 38, 30), YEL)                                          # the base
     p.rect((14, 22, 34, 23), SILV)                                         # the spray tube
     for x in (14, 33): p.rect((x, 23, x + 1, 26), SILV)
@@ -191,9 +201,12 @@ def leaf_blower(p):
 def hedge_trimmer(p):
     p.rect((0, 20, 47, 29), GRN)                                           # a hedge
     for x in range(2, 48, 6): p.ell((x - 3, 17, x + 3, 23), GRN)
+    for (x, y, c) in ((6, 24, PINK), (18, 26, WHT), (30, 23, PINK), (40, 26, WHT), (12, 28, PINK), (36, 28, WHT)):
+        p.circle(x, y, 1, c)                                               # its flowers
     p.rect((20, 10, 46, 12), SILV)                                         # the long blade
     for x in range(21, 46, 3): p.rect((x, 9, x, 13), DGREY)                # its teeth
     p.rrect((4, 6, 22, 16), BLU, 3)                                        # the body
+    p.rect((8, 14, 11, 16), RED)                                           # the trigger
     p.arc((10, 0, 22, 12), 180, 360, INK, 2)                               # the front handle
     p.rect((0, 10, 4, 12), INK)                                            # the cord
 
@@ -224,7 +237,8 @@ def compost_bin(p):
     for y in (11, 16, 21): p.rect((10, y, 38, y), DGREY)                   # its ribs
     p.rect((16, 23, 32, 29), DWOOD)                                        # the open hatch, full of compost
     p.rect((19, 25, 22, 26), ORG); p.rect((27, 24, 29, 25), YEL)           # peel in it
-    p.rect((42, 26, 46, 29), ORG)                                          # a carrot top waiting
+    p.rect((23, 27, 25, 28), RED); p.line([(28, 28), (31, 27)], PINK)      # an apple core and a worm
+    p.rect((42, 26, 46, 29), ORG); p.rect((43, 23, 45, 25), GRN)          # a carrot top waiting
 
 
 def pressure_sprayer(p):
