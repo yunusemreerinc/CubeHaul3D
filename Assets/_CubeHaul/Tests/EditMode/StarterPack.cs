@@ -277,7 +277,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Gifts theme's levels, the easiest first.</summary>
         public static readonly string[] GiftIds =
-            new[] { GFTORDER }
+            new[] { "gift-box", "ribbon-bow", "gift-tag", "gift-card", "greeting-card", "locket", "gift-bag", "keychain", "ring-box", "piggy-bank", "christmas-cracker", "mittens",
+                "perfume", "music-box", "advent-calendar", "party-hat", "photo-frame", "wrapping-paper", "jewelry-box", "chocolate-box", "snow-globe", "gift-basket", "pinata", "matryoshka" }
                 .Select(s => "gft-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
