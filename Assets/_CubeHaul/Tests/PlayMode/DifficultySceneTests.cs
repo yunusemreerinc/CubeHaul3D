@@ -79,7 +79,7 @@ namespace CubeHaul.Tests.PlayMode
             ThemeMenuView menu = scene.Menu;
             Assert.That(menu.ShowLevels(0), Is.True);
             yield return null;
-            Assert.That(menu.Tiles.Count, Is.EqualTo(8), "a tile a level, not a tile a difficulty");
+            Assert.That(menu.Tiles.Count, Is.EqualTo(24), "a tile a level, not a tile a difficulty");
             Assert.That(menu.Tiles.Select(t => t.TiersDone), Is.All.EqualTo(0));
             Assert.That(menu.Tiles[0].Locked, Is.False);
             Assert.That(menu.Tiles.Skip(1).All(t => t.Locked), Is.True);
@@ -100,7 +100,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish-very-easy"));
             Assert.That(driver.Tier, Is.EqualTo(0));
             yield return null;
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/24 · Fish"));
             Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Very Easy"));
 
             // Won: Next plays the same picture at Easy.
@@ -110,7 +110,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish-easy"));
             Assert.That(driver.Tier, Is.EqualTo(1));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/8 · Fish"), "the same level");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/24 · Fish"), "the same level");
             Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Easy"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width));
             Assert.That(driver.Level.Picture.Palette.Length, Is.GreaterThan(8), "Easy's background is busier than Very Easy's (Fish has eight colours)");

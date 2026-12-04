@@ -18,10 +18,10 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
-    /// <item>The Fruits theme's ten new fruits, the apple to the pineapple (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
+    /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
-    /// <item>The Food theme's eleven dishes, the cookie to the sushi (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
+    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
     /// <item>The Boats theme: twelve boats and ships, the canoe to the cruise ship (Tools/level-art/draw_boats.py).</item>
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
@@ -51,6 +51,9 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Flowers theme: twenty-four flowers, by difficulty (Tools/level-art/draw_flowers.py).</item>
     /// <item>The Plants theme: twenty-four plants, by difficulty (Tools/level-art/draw_plants.py).</item>
     /// <item>The Gifts theme: twenty-four gifts and gift wrappings, by difficulty (Tools/level-art/draw_gifts.py).</item>
+    /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
+    /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
+    /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -111,9 +114,10 @@ namespace CubeHaul.Tests.EditMode
             new[] { "shooting-star", "comet", "rocket", "ufo", "satellite", "alien", "telescope", "astronaut", "rover", "shuttle", "station", "galaxy" }
                 .Select(s => "space-" + s).ToArray();
 
-        /// <summary>The Fruits theme's own levels, the plainest first (Strawberry and Watermelon, cube-hunt's, open and close the theme).</summary>
+        /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty; Strawberry and Watermelon, cube-hunt's, open and close it).</summary>
         public static readonly string[] FruitIds =
-            new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple" }
+            new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple",
+                "pomegranate", "grapefruit", "papaya", "raspberry", "persimmon", "dragon-fruit", "blackberry", "lychee", "plum", "fig", "passion-fruit", "apricot" }
                 .Select(s => "fruit-" + s).ToArray();
 
         /// <summary>The Vegetables theme's levels, the plainest first.</summary>
@@ -126,10 +130,26 @@ namespace CubeHaul.Tests.EditMode
             new[] { "balloons", "cotton-candy", "popcorn", "ticket", "circus-tent", "bumper-car", "swing-ride", "drop-tower", "pirate-ship", "carousel", "ferris-wheel", "roller-coaster" }
                 .Select(s => "park-" + s).ToArray();
 
-        /// <summary>The Food theme's own levels, the plainest first (cube-hunt's Ice Cream sits among them by its difficulty).</summary>
+        /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
         public static readonly string[] FoodIds =
-            new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco", "pancakes", "sushi" }
+            new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco", "pancakes", "sushi",
+                "cinnamon-roll", "onion-rings", "cheesecake", "brownie", "milkshake", "macaron", "muffin", "nachos", "kebab", "simit", "lasagna", "omelette" }
                 .Select(s => "food-" + s).ToArray();
+
+        /// <summary>The Animals theme's sixteen added animals in their pack's order, the plainest first (the theme plays them among its first eight by difficulty).</summary>
+        public static readonly string[] AnimalIds =
+            new[] { "armadillo", "corgi", "axolotl", "meerkat", "chameleon", "platypus", "pelican", "puffin", "red-panda", "lemur", "narwhal", "hummingbird", "woodpecker", "guinea-pig", "squirrel", "toucan" }
+                .Select(s => "animal-" + s).ToArray();
+
+        /// <summary>The Nature theme's fifteen added sights in their pack's order, the plainest first (the theme plays them among its first nine by difficulty).</summary>
+        public static readonly string[] NatureIds =
+            new[] { "geyser", "glacier", "canyon", "waterfall", "iceberg", "cave", "acorn", "pinecone", "cocoon", "oasis", "hot-spring", "tree-stump", "geode", "pebbles", "honeycomb" }
+                .Select(s => "nature-" + s).ToArray();
+
+        /// <summary>The Cars theme's sixteen added vehicles in their pack's order, the plainest first (the theme plays them among its first eight by difficulty).</summary>
+        public static readonly string[] VehicleIds =
+            new[] { "dune-buggy", "snowmobile", "quad-bike", "jeep", "mail-truck", "school-bus", "tanker-truck", "double-decker-bus", "golf-cart", "vintage-car", "street-sweeper", "limousine", "ice-cream-truck", "tow-truck", "convertible", "car-transporter" }
+                .Select(s => "vehicle-" + s).ToArray();
 
         /// <summary>The Boats theme's levels, the plainest first.</summary>
         public static readonly string[] BoatIds =
@@ -589,8 +609,8 @@ namespace CubeHaul.Tests.EditMode
             new[] { "table-tennis", "tennis-court", "soccer-goal", "basketball-hoop", "soccer-field", "beach-volleyball", "swimming-pool", "ski-slope" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the added animals, sights of nature and vehicles.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -620,6 +640,12 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadVegetables() => LevelPack.Read(File.ReadAllText(Path.Combine(VegetablesFolder, "pack.json")));
         public static string ParkFolder => ProjectPaths.Of("LevelSources/amusement-park");
         public static LevelPack ReadPark() => LevelPack.Read(File.ReadAllText(Path.Combine(ParkFolder, "pack.json")));
+        public static string AnimalsFolder => ProjectPaths.Of("LevelSources/animals");
+        public static LevelPack ReadAnimals() => LevelPack.Read(File.ReadAllText(Path.Combine(AnimalsFolder, "pack.json")));
+        public static string NatureFolder => ProjectPaths.Of("LevelSources/nature");
+        public static LevelPack ReadNature() => LevelPack.Read(File.ReadAllText(Path.Combine(NatureFolder, "pack.json")));
+        public static string CarsFolder => ProjectPaths.Of("LevelSources/cars");
+        public static LevelPack ReadCars() => LevelPack.Read(File.ReadAllText(Path.Combine(CarsFolder, "pack.json")));
         public static string FoodFolder => ProjectPaths.Of("LevelSources/food");
         public static LevelPack ReadFood() => LevelPack.Read(File.ReadAllText(Path.Combine(FoodFolder, "pack.json")));
         public static string BoatsFolder => ProjectPaths.Of("LevelSources/boats");
@@ -777,7 +803,13 @@ namespace CubeHaul.Tests.EditMode
             e = ReadFlowers().Find(levelId);
             if (e != null) return (e, FlowersFolder);
             e = ReadPlants().Find(levelId);
-            return e != null ? (e, PlantsFolder) : (ReadGifts().Find(levelId), GiftsFolder);
+            if (e != null) return (e, PlantsFolder);
+            e = ReadGifts().Find(levelId);
+            if (e != null) return (e, GiftsFolder);
+            e = ReadAnimals().Find(levelId);
+            if (e != null) return (e, AnimalsFolder);
+            e = ReadNature().Find(levelId);
+            return e != null ? (e, NatureFolder) : (ReadCars().Find(levelId), CarsFolder);
         }
 
         public static byte[] Picture(LevelPackEntry entry, string folder) => File.ReadAllBytes(Path.Combine(folder, entry.Image));

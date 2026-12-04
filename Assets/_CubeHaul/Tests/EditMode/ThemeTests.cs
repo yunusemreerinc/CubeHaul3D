@@ -110,13 +110,13 @@ namespace CubeHaul.Tests.EditMode
         public void TheTopBarStaysWithinTheTheme()
         {
             LevelCatalog c = Catalog();
-            int fish = Index(c, "fish"), chick = Index(c, "chick"), frog = Index(c, "frog"), fox = Index(c, "fox");
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), armadillo = Index(c, "animal-armadillo"), fox = Index(c, "fox");
             c.Complete(fish);
             Assert.That(c.Browse(fish, +1), Is.EqualTo(chick));
-            Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "Frog is locked: round to Fish");
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "the Armadillo is locked: round to Fish");
             Assert.That(c.Browse(fish, -1), Is.EqualTo(chick));
             c.UnlockAll = true;
-            Assert.That(c.Browse(chick, +1), Is.EqualTo(frog));
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(armadillo));
             Assert.That(c.Browse(fish, -1), Is.EqualTo(fox), "round to the theme's last");
             Assert.That(c.Browse(fox, +1), Is.EqualTo(fish), "not into Nature");
             Assert.That(Enumerable.Range(0, c.Layout.ThemeCount).All(c.IsThemeUnlocked), Is.True);
@@ -134,8 +134,9 @@ namespace CubeHaul.Tests.EditMode
             LevelCatalog c = Catalog(ProgressCodec.Read(ProgressCodec.Write(old)).Progress);
             Assert.That(c.CompletedCount, Is.EqualTo(2), "nothing lost");
             Assert.That(c.IsThemeUnlocked(1), Is.True, "Nature stays open: levels of it were won");
-            Assert.That(c.IsUnlocked(Index(c, "cactus")), Is.True, "the next Nature level");
-            Assert.That(c.IsUnlocked(Index(c, "sunset")), Is.False, "Sunset comes after Cactus in Nature");
+            Assert.That(c.IsUnlocked(Index(c, "nature-acorn")), Is.True, "the next Nature level");
+            Assert.That(c.IsUnlocked(Index(c, "cactus")), Is.False, "Cactus comes after the Acorn in Nature");
+            Assert.That(c.IsUnlocked(Index(c, "sunset")), Is.False, "and Sunset after it");
             Assert.That(c.ResumeIndex, Is.EqualTo(Index(c, "fish")), "an unplayable selection: the first level still to play");
         }
 

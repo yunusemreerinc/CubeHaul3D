@@ -4,6 +4,8 @@
 
 - **Başlangıç paketi (Görev 22):** Animals, Nature ve Cars temalarına beşer özgün bölüm, toplam 15
   (`Levels/Content/level-20-chick.level.json` … `level-34-race-car.level.json`).
+- **Animals, Nature, Cars eklemeleri:** 16 hayvan, 15 doğa manzarası ve 16 araç; üç tema da 24 bölüm, yeni bölümler
+  eskilerin arasında zorluklarına göre; oyunda (§3 Animals, Nature, Cars).
 - **Sayılar 0–99:** cube-hunt'ın sayı bölümlerinin tasarımıyla (`src/levels/numbers.ts`; 10–99 aynı tarzda, 56×40)
   Numbers temasının tamamı, 0'dan 99'a sırayla ve kolaydan uzmana (§3.1, §3.1.1).
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
@@ -16,10 +18,10 @@
 - **Construction:** 12 inşaat makinesi, kolaydan uzmana; rafta (§3.8).
 - **Sea Life:** 12 deniz canlısı, kolaydan uzmana; rafta (§3.9).
 - **Space:** 12 uzay bölümü (roket, astronot, galaksi…), kolaydan uzmana; rafta (§3.10).
-- **Fruits:** 10 yeni meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.11).
+- **Fruits:** 22 meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.11).
 - **Vegetables:** 12 sebze, domatesten balkabağına, kolaydan uzmana; rafta (§3.12).
 - **Amusement Park:** 12 lunapark bölümü, balonlardan hız trenine, kolaydan uzmana; rafta (§3.13).
-- **Food:** 11 yeni yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), kolaydan uzmana; oyunda (§3.14).
+- **Food:** 23 yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.14).
 - **Boats:** 12 deniz aracı, kanodan yolcu gemisine, kolaydan uzmana; rafta (§3.15).
 - **Aircraft:** 12 hava aracı, kâğıt uçaktan yolcu uçağına, kolaydan uzmana; rafta (§3.16).
 - **Land Vehicles:** 12 kara aracı, kaykaydan buharlı trene, kolaydan uzmana; rafta (§3.17).
@@ -50,7 +52,7 @@
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 
-Toplam 2478 bölüm var: oyunda 75'i (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2403'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2549 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2403'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -214,46 +216,124 @@ Numbers teması sonradan 0'dan 99'a 100 bölüme çıktı (`number-10` … `numb
 
 ### Animals
 
+İlk sekiz bölüm (cube-hunt'ın Fish, Rubber Duck ve Cat'i, başlangıç paketinin beşi) değişmedi; aralarına zorluklarına
+göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`, kaynaklar `LevelSources/animals/`).
+
+- **Tahta:** Yeni hayvanlar 44×36: açık mavi gökyüzü (`#cdeefd`, palet rengi 0) ve altta bir şerit çimen; 1584 küp,
+  6–9 renk.
+- **Hayvanlar:** Armadillo, korgi, aksolotl, mirket, bukalemun, ornitorenk, pelikan, deniz papağanı, kızıl panda, lemur,
+  deniz gergedanı, sinek kuşu, ağaçkakan, kobay, sincap ve tukan. Hiçbiri Zoo, Sea Life ya da Emojis temalarında
+  aynı adla yok.
+- **Zorluk:** Hiçbir bölüm öncekinden kolay değil, aynı basamakta en çok iki bölüm var; Fox (%42, Expert) temayı
+  kapatıyor. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Fish | `level-11-fish.level.json` | 44×32 | 1408 | 9 | all | 5 | 70 | %100 | Easy |
 | 2 | **Chick** | `level-20-chick.level.json` | 40×36 | 1440 | 9 | all | 5 | 63 | %100 | Easy |
-| 3 | **Frog** | `level-21-frog.level.json` | 44×34 | 1496 | 8 | all | 4 | 55 | %92 | Easy |
-| 4 | **Turtle** | `level-22-turtle.level.json` | 46×32 | 1472 | 8 | sides | 5 | 64 | %75 | Medium |
-| 5 | Rubber Duck | `level-08-rubber-duck.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 60 | %71 | Medium |
-| 6 | **Penguin** | `level-23-penguin.level.json` | 36×44 | 1584 | 7 | bottom | 5 | 63 | %58 | Hard |
-| 7 | Cat | `level-05-cat.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 64 | %42 | Expert |
-| 8 | **Fox** | `level-24-fox.level.json` | 46×36 | 1656 | 9 | bottom | 5 | 67 | %42 | Expert |
+| 3 | **Armadillo** | `level-2503-animal-armadillo.level.json` | 44×36 | 1584 | 6 | all | 5 | 64 | %96 | Easy |
+| 4 | **Corgi** | `level-2504-animal-corgi.level.json` | 44×36 | 1584 | 7 | all | 5 | 65 | %96 | Easy |
+| 5 | **Frog** | `level-21-frog.level.json` | 44×34 | 1496 | 8 | all | 4 | 55 | %92 | Easy |
+| 6 | **Axolotl** | `level-2505-animal-axolotl.level.json` | 44×36 | 1584 | 6 | all | 5 | 62 | %92 | Easy |
+| 7 | **Meerkat** | `level-2506-animal-meerkat.level.json` | 44×36 | 1584 | 7 | all | 5 | 71 | %88 | Medium |
+| 8 | **Chameleon** | `level-2507-animal-chameleon.level.json` | 44×36 | 1584 | 7 | all | 5 | 70 | %88 | Medium |
+| 9 | **Platypus** | `level-2508-animal-platypus.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %83 | Medium |
+| 10 | **Pelican** | `level-2509-animal-pelican.level.json` | 44×36 | 1584 | 9 | all | 5 | 64 | %83 | Medium |
+| 11 | **Puffin** | `level-2510-animal-puffin.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %79 | Medium |
+| 12 | **Turtle** | `level-22-turtle.level.json` | 46×32 | 1472 | 8 | sides | 5 | 64 | %75 | Medium |
+| 13 | **Red Panda** | `level-2511-animal-red-panda.level.json` | 44×36 | 1584 | 6 | all | 5 | 60 | %75 | Medium |
+| 14 | Rubber Duck | `level-08-rubber-duck.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 60 | %71 | Medium |
+| 15 | **Lemur** | `level-2512-animal-lemur.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %71 | Medium |
+| 16 | **Narwhal** | `level-2513-animal-narwhal.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %67 | Medium |
+| 17 | **Hummingbird** | `level-2514-animal-hummingbird.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %67 | Medium |
+| 18 | **Woodpecker** | `level-2515-animal-woodpecker.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
+| 19 | **Guinea Pig** | `level-2516-animal-guinea-pig.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
+| 20 | **Penguin** | `level-23-penguin.level.json` | 36×44 | 1584 | 7 | bottom | 5 | 63 | %58 | Hard |
+| 21 | **Squirrel** | `level-2517-animal-squirrel.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %54 | Hard |
+| 22 | **Toucan** | `level-2518-animal-toucan.level.json` | 44×36 | 1584 | 9 | all | 5 | 66 | %50 | Hard |
+| 23 | Cat | `level-05-cat.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 64 | %42 | Expert |
+| 24 | **Fox** | `level-24-fox.level.json` | 46×36 | 1656 | 9 | bottom | 5 | 67 | %42 | Expert |
 
 ### Nature
 
-Strawberry ve Watermelon Fruits temasına (§3.11), Ice Cream Food temasına (§3.14) taşındı; Nature artık Leaf ile
-başlıyor.
+Strawberry ve Watermelon Fruits temasına (§3.11), Ice Cream Food temasına (§3.14) taşındı; Nature Leaf ile başlıyor.
+Kalan dokuz bölüm (cube-hunt'ın Mushroom, Sunset ve Ringed Planet'i, Tulip ile başlangıç paketinin beşi) değişmedi;
+aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm (`Tools/level-art/draw_nature.py`, kaynaklar
+`LevelSources/nature/`).
+
+- **Tahta:** Yeni manzaralar 44×36: açık mavi gökyüzü (`#cdeefd`, palet rengi 0), çoğunda altta çimen; 1584 küp, 5–8
+  renk.
+- **Manzaralar:** Gayzer, buzul, kanyon, şelale, buzdağı, mağara, meşe palamudu, çam kozalağı, koza, vaha, kaplıca,
+  ağaç kütüğü, jeot, çakıl taşları ve bal peteği. Hiçbiri Sky, Weather, Plants ya da Emojis temalarında aynı adla yok.
+- **Zorluk:** Hiçbir bölüm öncekinden kolay değil, aynı basamakta en çok iki bölüm var; Sunflower (%42, Expert) temayı
+  kapatıyor. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Leaf** | `level-25-leaf.level.json` | 36×40 | 1440 | 7 | all | 5 | 68 | %100 | Easy |
-| 2 | **Tulip** | `level-26-tulip.level.json` | 34×44 | 1496 | 8 | all | 5 | 65 | %88 | Medium |
-| 3 | Mushroom | `level-02-mushroom.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 61 | %83 | Medium |
-| 4 | Cactus | `level-06-cactus.level.json` | 40×43 | 1720 | 6 | bottom | 5 | 72 | %79 | Medium |
-| 5 | **Pine Tree** | `level-27-pine-tree.level.json` | 40×46 | 1840 | 7 | bottom | 5 | 67 | %75 | Medium |
-| 6 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
-| 7 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
-| 8 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
-| 9 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
+| 2 | **Geyser** | `level-2519-nature-geyser.level.json` | 44×36 | 1584 | 7 | all | 5 | 70 | %100 | Easy |
+| 3 | **Glacier** | `level-2520-nature-glacier.level.json` | 44×36 | 1584 | 5 | all | 5 | 69 | %96 | Easy |
+| 4 | **Canyon** | `level-2521-nature-canyon.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %96 | Easy |
+| 5 | **Waterfall** | `level-2522-nature-waterfall.level.json` | 44×36 | 1584 | 6 | all | 5 | 56 | %92 | Easy |
+| 6 | **Iceberg** | `level-2523-nature-iceberg.level.json` | 44×36 | 1584 | 6 | all | 5 | 56 | %92 | Easy |
+| 7 | **Tulip** | `level-26-tulip.level.json` | 34×44 | 1496 | 8 | all | 5 | 65 | %88 | Medium |
+| 8 | **Cave** | `level-2524-nature-cave.level.json` | 44×36 | 1584 | 5 | all | 5 | 57 | %88 | Medium |
+| 9 | Mushroom | `level-02-mushroom.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 61 | %83 | Medium |
+| 10 | **Acorn** | `level-2525-nature-acorn.level.json` | 44×36 | 1584 | 7 | all | 5 | 59 | %83 | Medium |
+| 11 | Cactus | `level-06-cactus.level.json` | 40×43 | 1720 | 6 | bottom | 5 | 72 | %79 | Medium |
+| 12 | **Pinecone** | `level-2526-nature-pinecone.level.json` | 44×36 | 1584 | 6 | all | 5 | 58 | %79 | Medium |
+| 13 | **Pine Tree** | `level-27-pine-tree.level.json` | 40×46 | 1840 | 7 | bottom | 5 | 67 | %75 | Medium |
+| 14 | **Cocoon** | `level-2527-nature-cocoon.level.json` | 44×36 | 1584 | 7 | all | 5 | 67 | %71 | Medium |
+| 15 | **Oasis** | `level-2528-nature-oasis.level.json` | 44×36 | 1584 | 7 | all | 5 | 66 | %71 | Medium |
+| 16 | **Hot Spring** | `level-2529-nature-hot-spring.level.json` | 44×36 | 1584 | 7 | all | 5 | 65 | %67 | Medium |
+| 17 | **Tree Stump** | `level-2530-nature-tree-stump.level.json` | 44×36 | 1584 | 7 | all | 5 | 67 | %62 | Hard |
+| 18 | **Geode** | `level-2531-nature-geode.level.json` | 44×36 | 1584 | 7 | all | 5 | 65 | %62 | Hard |
+| 19 | **Rainbow** | `level-28-rainbow.level.json` | 48×30 | 1440 | 9 | bottom | 5 | 67 | %58 | Hard |
+| 20 | **Pebbles** | `level-2532-nature-pebbles.level.json` | 44×36 | 1584 | 8 | all | 5 | 71 | %58 | Hard |
+| 21 | Sunset | `level-03-sunset.level.json` | 36×36 | 1296 | 6 | bottom | 5 | 49 | %54 | Hard |
+| 22 | Ringed Planet | `level-04-ringed-planet.level.json` | 46×46 | 2116 | 6 | bottom | 5 | 66 | %50 | Hard |
+| 23 | **Honeycomb** | `level-2533-nature-honeycomb.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %46 | Hard |
+| 24 | **Sunflower** | `level-29-sunflower.level.json` | 36×46 | 1656 | 8 | bottom | 5 | 68 | %42 | Expert |
 
 ### Cars
+
+İlk sekiz bölüm (cube-hunt'ın Car, Bus ve Rocket'ı, başlangıç paketinin beşi) değişmedi; aralarına zorluklarına göre
+16 araç daha eklendi, tema 24 bölüm (`Tools/level-art/draw_cars.py`, kaynaklar `LevelSources/cars/`).
+
+- **Tahta:** Yeni araçlar 48×36: açık mavi gökyüzü (`#cde9fb`, palet rengi 0) ve altta yol (kum tepesinde, karda ya
+  da golf sahasında başka zemin); 1728 küp, 7–11 renk.
+- **Araçlar:** Kum arabası, kar motosikleti, ATV, cip, posta kamyoneti, okul otobüsü, tanker, iki katlı otobüs, golf
+  arabası, klasik otomobil, yol süpürge aracı, limuzin, dondurma kamyoneti, çekici, üstü açık araba ve araç taşıyıcı tır.
+  Hiçbiri Land Vehicles ya da Construction temalarında yok.
+- **Zorluk:** Hiçbir bölüm öncekinden kolay değil, aynı basamakta en çok iki bölüm var; Race Car (%42, Expert) temayı
+  kapatıyor. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Car | `level-12-car.level.json` | 46×28 | 1288 | 11 | all | 5 | 71 | %100 | Easy |
 | 2 | **Scooter** | `level-30-scooter.level.json` | 40×30 | 1200 | 9 | all | 5 | 63 | %100 | Easy |
 | 3 | Bus | `level-13-bus.level.json` | 48×30 | 1440 | 10 | sides | 5 | 62 | %96 | Easy |
-| 4 | **Taxi** | `level-31-taxi.level.json` | 44×28 | 1232 | 8 | all | 5 | 57 | %92 | Easy |
-| 5 | **Tractor** | `level-32-tractor.level.json` | 44×34 | 1496 | 9 | sides | 5 | 70 | %79 | Medium |
-| 6 | Rocket | `level-07-rocket.level.json` | 39×46 | 1794 | 6 | bottom | 5 | 65 | %71 | Medium |
-| 7 | **Fire Truck** | `level-33-fire-truck.level.json` | 50×30 | 1500 | 11 | bottom | 5 | 60 | %58 | Hard |
-| 8 | **Race Car** | `level-34-race-car.level.json` | 50×28 | 1400 | 10 | bottom | 5 | 69 | %42 | Expert |
+| 4 | **Dune Buggy** | `level-2534-vehicle-dune-buggy.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %96 | Easy |
+| 5 | **Taxi** | `level-31-taxi.level.json` | 44×28 | 1232 | 8 | all | 5 | 57 | %92 | Easy |
+| 6 | **Snowmobile** | `level-2535-vehicle-snowmobile.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %92 | Easy |
+| 7 | **Quad Bike** | `level-2536-vehicle-quad-bike.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %88 | Medium |
+| 8 | **Jeep** | `level-2537-vehicle-jeep.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %88 | Medium |
+| 9 | **Mail Truck** | `level-2538-vehicle-mail-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %83 | Medium |
+| 10 | **School Bus** | `level-2539-vehicle-school-bus.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %83 | Medium |
+| 11 | **Tractor** | `level-32-tractor.level.json` | 44×34 | 1496 | 9 | sides | 5 | 70 | %79 | Medium |
+| 12 | **Tanker Truck** | `level-2540-vehicle-tanker-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %79 | Medium |
+| 13 | **Double-Decker Bus** | `level-2541-vehicle-double-decker-bus.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %75 | Medium |
+| 14 | **Golf Cart** | `level-2542-vehicle-golf-cart.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %75 | Medium |
+| 15 | Rocket | `level-07-rocket.level.json` | 39×46 | 1794 | 6 | bottom | 5 | 65 | %71 | Medium |
+| 16 | **Vintage Car** | `level-2543-vehicle-vintage-car.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %71 | Medium |
+| 17 | **Street Sweeper** | `level-2544-vehicle-street-sweeper.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
+| 18 | **Limousine** | `level-2545-vehicle-limousine.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %67 | Medium |
+| 19 | **Ice Cream Truck** | `level-2546-vehicle-ice-cream-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %62 | Hard |
+| 20 | **Fire Truck** | `level-33-fire-truck.level.json` | 50×30 | 1500 | 11 | bottom | 5 | 60 | %58 | Hard |
+| 21 | **Tow Truck** | `level-2547-vehicle-tow-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %58 | Hard |
+| 22 | **Convertible** | `level-2548-vehicle-convertible.level.json` | 48×36 | 1728 | 10 | all | 5 | 68 | %54 | Hard |
+| 23 | **Car Transporter** | `level-2549-vehicle-car-transporter.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %50 | Hard |
+| 24 | **Race Car** | `level-34-race-car.level.json` | 50×28 | 1400 | 10 | bottom | 5 | 69 | %42 | Expert |
 
 ### Letters
 
@@ -563,33 +643,48 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
 ### 3.11 Fruits: meyveler (oyunda)
 
-Fruits teması 12 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
+Fruits teması 24 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
 ilk, **Watermelon** son bölüm. İkisi Nature temasından taşındı; dosyaları cube-hunt'ın, değişmedi (`themeId`
-"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 10 yeni meyve var, en sadeden en
-kalabalığa (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
+"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 22 meyve var: önce eklenen 10'u ve
+sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
 
 - **Tahta:** Yeni meyveler 36×36. Krem zemin (`#fff4dc`, palet rengi 0), altında yumuşak bir gölge; 1296 küp, 5–9
   renk.
-- **Meyveler:** Elma, kiraz, limon, portakal, armut, muz, şeftali, kivi, üzüm ve ananas.
+- **Meyveler:** Elma, kiraz, limon, portakal, armut, muz, şeftali, kivi, üzüm ve ananas; sonradan nar, greyfurt,
+  papaya, ahududu, Trabzon hurması, ejder meyvesi, böğürtlen, liçi, erik, incir, çarkıfelek meyvesi ve kayısı.
 - **Çizim:** Yalnızca basit şekillerle.
-- **Zorluk:** Her yeni meyve bir öncekinden kesin olarak daha zor; hepsi Strawberry'den (%100) zor, Watermelon'dan
-  (%33) kolay. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
+- **Zorluk:** Sonradan eklenen 12 meyve paketin sonunda ama temada zorluklarına göre ilk 10'un arasında (`build`
+  yeni bölümü kazanma oranına göre yerleştiriyor; eşitlikte eskisinin arkasına). Hiçbir bölüm öncekinden kolay
+  değil, aynı basamakta en çok iki bölüm var; hepsi Strawberry'den (%100) zor değil, Watermelon'dan (%33) kolay.
+  Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **Tema:** 2 Letters bölümüyle açılır, kapağı Strawberry.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
 | 2 | **Apple** | `level-356-fruit-apple.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %96 | Easy |
-| 3 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
-| 4 | **Lemon** | `level-358-fruit-lemon.level.json` | 36×36 | 1296 | 5 | bottom | 5 | 67 | %88 | Medium |
-| 5 | **Orange** | `level-359-fruit-orange.level.json` | 36×36 | 1296 | 8 | all | 5 | 59 | %83 | Medium |
-| 6 | **Pear** | `level-360-fruit-pear.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
-| 7 | **Banana** | `level-361-fruit-banana.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %75 | Medium |
-| 8 | **Peach** | `level-362-fruit-peach.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %67 | Medium |
-| 9 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
-| 10 | **Grapes** | `level-364-fruit-grapes.level.json` | 36×36 | 1296 | 7 | all | 5 | 69 | %50 | Hard |
-| 11 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
-| 12 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
+| 3 | **Pomegranate** | `level-2479-fruit-pomegranate.level.json` | 36×36 | 1296 | 5 | all | 5 | 59 | %96 | Easy |
+| 4 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Lemon** | `level-358-fruit-lemon.level.json` | 36×36 | 1296 | 5 | bottom | 5 | 67 | %88 | Medium |
+| 6 | **Grapefruit** | `level-2480-fruit-grapefruit.level.json` | 36×36 | 1296 | 5 | all | 5 | 60 | %88 | Medium |
+| 7 | **Orange** | `level-359-fruit-orange.level.json` | 36×36 | 1296 | 8 | all | 5 | 59 | %83 | Medium |
+| 8 | **Pear** | `level-360-fruit-pear.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 9 | **Papaya** | `level-2481-fruit-papaya.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %79 | Medium |
+| 10 | **Banana** | `level-361-fruit-banana.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %75 | Medium |
+| 11 | **Raspberry** | `level-2482-fruit-raspberry.level.json` | 36×36 | 1296 | 6 | all | 5 | 58 | %71 | Medium |
+| 12 | **Persimmon** | `level-2483-fruit-persimmon.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 13 | **Peach** | `level-362-fruit-peach.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %67 | Medium |
+| 14 | **Dragon Fruit** | `level-2484-fruit-dragon-fruit.level.json` | 36×36 | 1296 | 6 | all | 5 | 60 | %62 | Hard |
+| 15 | **Blackberry** | `level-2485-fruit-blackberry.level.json` | 36×36 | 1296 | 6 | all | 5 | 55 | %62 | Hard |
+| 16 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 36×36 | 1296 | 8 | all | 5 | 67 | %58 | Hard |
+| 17 | **Lychee** | `level-2486-fruit-lychee.level.json` | 36×36 | 1296 | 6 | all | 5 | 59 | %54 | Hard |
+| 18 | **Plum** | `level-2487-fruit-plum.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %54 | Hard |
+| 19 | **Grapes** | `level-364-fruit-grapes.level.json` | 36×36 | 1296 | 7 | all | 5 | 69 | %50 | Hard |
+| 20 | **Fig** | `level-2488-fruit-fig.level.json` | 36×36 | 1296 | 7 | all | 5 | 64 | %46 | Hard |
+| 21 | **Passion Fruit** | `level-2489-fruit-passion-fruit.level.json` | 36×36 | 1296 | 7 | all | 5 | 70 | %46 | Hard |
+| 22 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
+| 23 | **Apricot** | `level-2490-fruit-apricot.level.json` | 36×36 | 1296 | 8 | all | 5 | 57 | %38 | Expert |
+| 24 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
 
 ### 3.12 Vegetables: sebzeler (rafta)
 
@@ -649,16 +744,19 @@ Amusement Park teması 12 bölüm: lunaparktan görüntüler, en sadeden en kala
 
 ### 3.14 Food: yemekler (oyunda)
 
-Food teması 12 bölüm ve oyunda, Fruits'ten sonra. 11 yeni yemek ve cube-hunt'ın **Ice Cream**'i var. Ice Cream Nature
+Food teması 24 bölüm ve oyunda, Fruits'ten sonra. 23 yemek ve cube-hunt'ın **Ice Cream**'i var. Ice Cream Nature
 temasından taşındı; dosyası cube-hunt'ın, değişmedi (`themeId` "default"; temasını `themes.json` belirliyor, yayın
-kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Taco ile Pancakes arasında
+kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile Simit arasında
 (`Tools/level-art/draw_food.py`, kaynaklar `LevelSources/food/`).
 
 - **Tahta:** Yeni yemekler 36×36. Sıcak şeftali rengi zemin (`#fde8d7`, palet rengi 0), altında yumuşak bir gölge;
-  1296 küp, 5–7 renk.
-- **Yemekler:** Kurabiye, donut, patates kızartması, cupcake, sandviç, sosisli, hamburger, pizza, taco, pankek ve suşi.
+  1296 küp, 5–9 renk.
+- **Yemekler:** Kurabiye, donut, patates kızartması, cupcake, sandviç, sosisli, hamburger, pizza, taco, pankek ve suşi;
+  sonradan tarçınlı çörek, soğan halkası, cheesecake, brownie, milkshake, makaron, muffin, nachos, kebap, simit,
+  lazanya ve omlet.
 - **Çizim:** Yalnızca basit şekillerle.
-- **Zorluk:** Her yeni yemek bir öncekinden kesin olarak daha zor; ilk dokuzu Ice Cream'den kolay, son ikisi zor.
+- **Zorluk:** Sonradan eklenen 12 yemek paketin sonunda ama temada zorluklarına göre ilk 11'in arasında; en zoru
+  Omelette (%33, Expert) temayı kapatıyor. Hiçbir bölüm öncekinden kolay değil, aynı basamakta en çok iki bölüm var.
   Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **Tema:** 2 Fruits bölümüyle açılır, kapağı pizza.
 
@@ -666,16 +764,28 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Taco ile Pa
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Cookie** | `level-390-food-cookie.level.json` | 36×36 | 1296 | 5 | all | 5 | 67 | %100 | Easy |
 | 2 | **Donut** | `level-391-food-donut.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %96 | Easy |
-| 3 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
-| 4 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
-| 5 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
-| 6 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
-| 7 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
-| 8 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
-| 9 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
-| 10 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 11 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
-| 12 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+| 3 | **Cinnamon Roll** | `level-2491-food-cinnamon-roll.level.json` | 36×36 | 1296 | 5 | all | 5 | 62 | %96 | Easy |
+| 4 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
+| 5 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
+| 6 | **Onion Rings** | `level-2492-food-onion-rings.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %88 | Medium |
+| 7 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
+| 8 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 9 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 36×36 | 1296 | 6 | all | 5 | 56 | %79 | Medium |
+| 10 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
+| 11 | **Brownie** | `level-2494-food-brownie.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 12 | **Milkshake** | `level-2495-food-milkshake.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 13 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
+| 14 | **Macaron** | `level-2496-food-macaron.level.json` | 36×36 | 1296 | 7 | all | 5 | 65 | %62 | Hard |
+| 15 | **Muffin** | `level-2497-food-muffin.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %62 | Hard |
+| 16 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
+| 17 | **Nachos** | `level-2498-food-nachos.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %54 | Hard |
+| 18 | **Kebab** | `level-2499-food-kebab.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %54 | Hard |
+| 19 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
+| 20 | **Simit** | `level-2500-food-simit.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %46 | Hard |
+| 21 | **Lasagna** | `level-2501-food-lasagna.level.json` | 36×36 | 1296 | 8 | all | 5 | 64 | %46 | Hard |
+| 22 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
+| 23 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+| 24 | **Omelette** | `level-2502-food-omelette.level.json` | 36×36 | 1296 | 9 | all | 5 | 64 | %33 | Expert |
 
 ### 3.15 Boats: deniz araçları (rafta)
 
@@ -1755,7 +1865,7 @@ bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2478 bölümün hepsini kazanıyor (testler oyundaki 75'ini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2549 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -1777,7 +1887,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (75 bölüm, 375 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2403 bölüm, 12015 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
