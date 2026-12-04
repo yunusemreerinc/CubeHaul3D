@@ -1466,6 +1466,52 @@ adları bütün temalarda tek.
 | 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %38 | Expert |
 | 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×36 | 1728 | 13 | all | 5 | 71 | %33 | Expert |
 
+### 3.38 Computers: bilgisayarlar (rafta)
+
+Computers teması 24 bölüm: bilgisayarlar ve içlerindeki parçalar, kolaydan uzmana (`Tools/level-art/draw_computers.py`,
+kaynaklar `LevelSources/computers/`). Hiçbir marka çizilmedi. Emojilerin masaüstü bilgisayarı, dizüstü bilgisayarı,
+klavyesi, faresi, yazıcısı ve diski, Retro'nun disketi, Communication'ın web kamerası ve Wi-Fi modemi tekrar edilmedi;
+bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Lila arka plan (`#ddd6f3`), altında masa (`#a07850`); 1728 küp, 5–10 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Delikli kart, USB bellek, SSD, RAM, işlemci, sanal gerçeklik gözlüğü, monitör, e-kitap okuyucu, sabit
+  disk, sunucu dolabı, soğutma fanı, güç kaynağı, çizim tableti, tarayıcı, mekanik klavye, anakart, kasa, tablet,
+  ana bilgisayar (mainframe), ekran kartı, Ethernet kablosu, 3B yazıcı, ağ anahtarı ve hepsi bir arada bilgisayar.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve computers`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı anakart.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Punch Card** | `level-2335-pc-punch-card.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **USB Stick** | `level-2336-pc-usb-stick.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %96 | Easy |
+| 3 | **Solid State Drive** | `level-2337-pc-solid-state-drive.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %96 | Easy |
+| 4 | **RAM Stick** | `level-2338-pc-ram-stick.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %92 | Easy |
+| 5 | **CPU Chip** | `level-2339-pc-cpu-chip.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %88 | Medium |
+| 6 | **VR Headset** | `level-2340-pc-vr-headset.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %88 | Medium |
+| 7 | **Computer Monitor** | `level-2341-pc-computer-monitor.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %83 | Medium |
+| 8 | **E-Reader** | `level-2342-pc-e-reader.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
+| 9 | **Hard Drive** | `level-2343-pc-hard-drive.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %79 | Medium |
+| 10 | **Server Rack** | `level-2344-pc-server-rack.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %75 | Medium |
+| 11 | **Cooling Fan** | `level-2345-pc-cooling-fan.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %75 | Medium |
+| 12 | **Power Supply** | `level-2346-pc-power-supply.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %71 | Medium |
+| 13 | **Graphics Tablet** | `level-2347-pc-graphics-tablet.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
+| 14 | **Flatbed Scanner** | `level-2348-pc-flatbed-scanner.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %67 | Medium |
+| 15 | **Mechanical Keyboard** | `level-2349-pc-mechanical-keyboard.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
+| 16 | **Motherboard** | `level-2350-pc-motherboard.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %58 | Hard |
+| 17 | **Computer Case** | `level-2351-pc-computer-case.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %58 | Hard |
+| 18 | **Tablet Computer** | `level-2352-pc-tablet-computer.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %54 | Hard |
+| 19 | **Mainframe** | `level-2353-pc-mainframe.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %50 | Hard |
+| 20 | **Graphics Card** | `level-2354-pc-graphics-card.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %50 | Hard |
+| 21 | **Ethernet Cable** | `level-2355-pc-ethernet-cable.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %46 | Hard |
+| 22 | **3D Printer** | `level-2356-pc-3d-printer.level.json` | 48×36 | 1728 | 10 | all | 5 | 57 | %42 | Expert |
+| 23 | **Network Switch** | `level-2357-pc-network-switch.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %38 | Expert |
+| 24 | **All-in-One PC** | `level-2358-pc-all-in-one-pc.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |

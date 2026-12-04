@@ -239,6 +239,13 @@
       "unlockAfter": 2,
       "levels": ["comm-tin-can-phone", "comm-smoke-signal", "comm-headset", "comm-walkie-talkie", "comm-signal-lamp", "comm-payphone", "comm-telegraph-key", "comm-satellite-dish", "comm-radio-tower", "comm-talking-drum", "comm-wi-fi-router", "comm-message-in-a-bottle", "comm-cordless-phone", "comm-flip-phone", "comm-answering-machine", "comm-webcam", "comm-ham-radio", "comm-carrier-pigeon", "comm-smartwatch", "comm-signal-flags", "comm-switchboard", "comm-baby-monitor", "comm-intercom", "comm-smartphone"],
       "visual": { "cover": "comm-walkie-talkie", "cardColor": "#00a6a6", "cardShade": "#006b6b", "boardColor": "#eef4fa", "tableTint": "#e8eff6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "computers",
+      "name": "Computers",
+      "unlockAfter": 2,
+      "levels": ["pc-punch-card", "pc-usb-stick", "pc-solid-state-drive", "pc-ram-stick", "pc-cpu-chip", "pc-vr-headset", "pc-computer-monitor", "pc-e-reader", "pc-hard-drive", "pc-server-rack", "pc-cooling-fan", "pc-power-supply", "pc-graphics-tablet", "pc-flatbed-scanner", "pc-mechanical-keyboard", "pc-motherboard", "pc-computer-case", "pc-tablet-computer", "pc-mainframe", "pc-graphics-card", "pc-ethernet-cable", "pc-3d-printer", "pc-network-switch", "pc-all-in-one-pc"],
+      "visual": { "cover": "pc-motherboard", "cardColor": "#7cb518", "cardShade": "#4e7410", "boardColor": "#f1eefb", "tableTint": "#ebe7f7", "truckVariant": "standard" }
     }
   ]
 }

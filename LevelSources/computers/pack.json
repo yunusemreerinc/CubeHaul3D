@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Computers (the punch card to the all-in-one PC)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "pc-punch-card", "name": "Punch Card", "themeId": "computers", "image": "pc-punch-card.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "pc-usb-stick", "name": "USB Stick", "themeId": "computers", "image": "pc-usb-stick.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "pc-solid-state-drive", "name": "Solid State Drive", "themeId": "computers", "image": "pc-solid-state-drive.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "pc-ram-stick", "name": "RAM Stick", "themeId": "computers", "image": "pc-ram-stick.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "pc-cpu-chip", "name": "CPU Chip", "themeId": "computers", "image": "pc-cpu-chip.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "pc-vr-headset", "name": "VR Headset", "themeId": "computers", "image": "pc-vr-headset.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "pc-computer-monitor", "name": "Computer Monitor", "themeId": "computers", "image": "pc-computer-monitor.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "pc-e-reader", "name": "E-Reader", "themeId": "computers", "image": "pc-e-reader.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "pc-hard-drive", "name": "Hard Drive", "themeId": "computers", "image": "pc-hard-drive.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "pc-server-rack", "name": "Server Rack", "themeId": "computers", "image": "pc-server-rack.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "pc-cooling-fan", "name": "Cooling Fan", "themeId": "computers", "image": "pc-cooling-fan.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "pc-power-supply", "name": "Power Supply", "themeId": "computers", "image": "pc-power-supply.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "pc-graphics-tablet", "name": "Graphics Tablet", "themeId": "computers", "image": "pc-graphics-tablet.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "pc-flatbed-scanner", "name": "Flatbed Scanner", "themeId": "computers", "image": "pc-flatbed-scanner.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "pc-mechanical-keyboard", "name": "Mechanical Keyboard", "themeId": "computers", "image": "pc-mechanical-keyboard.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "pc-motherboard", "name": "Motherboard", "themeId": "computers", "image": "pc-motherboard.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "pc-computer-case", "name": "Computer Case", "themeId": "computers", "image": "pc-computer-case.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "pc-tablet-computer", "name": "Tablet Computer", "themeId": "computers", "image": "pc-tablet-computer.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "pc-mainframe", "name": "Mainframe", "themeId": "computers", "image": "pc-mainframe.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "pc-graphics-card", "name": "Graphics Card", "themeId": "computers", "image": "pc-graphics-card.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "pc-ethernet-cable", "name": "Ethernet Cable", "themeId": "computers", "image": "pc-ethernet-cable.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "pc-3d-printer", "name": "3D Printer", "themeId": "computers", "image": "pc-3d-printer.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.0, "targetWinRate": 0.417},
+    {"levelId": "pc-network-switch", "name": "Network Switch", "themeId": "computers", "image": "pc-network-switch.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "pc-all-in-one-pc", "name": "All-in-One PC", "themeId": "computers", "image": "pc-all-in-one-pc.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

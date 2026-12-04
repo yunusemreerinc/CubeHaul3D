@@ -242,7 +242,8 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Computers theme's levels, the easiest first.</summary>
         public static readonly string[] ComputerIds =
-            new[] { PCORDER }
+            new[] { "punch-card", "usb-stick", "solid-state-drive", "ram-stick", "cpu-chip", "vr-headset", "computer-monitor", "e-reader", "hard-drive", "server-rack", "cooling-fan", "power-supply",
+                    "graphics-tablet", "flatbed-scanner", "mechanical-keyboard", "motherboard", "computer-case", "tablet-computer", "mainframe", "graphics-card", "ethernet-cable", "3d-printer", "network-switch", "all-in-one-pc" }
                 .Select(s => "pc-" + s).ToArray();
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
