@@ -4,6 +4,10 @@ Twelve construction machines on a building site, each on a 48 x 36 board of sky 
 road roller, forklift, cement mixer, wheel loader, excavator, backhoe loader, skid steer, asphalt paver, mobile crane
 and tower crane, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Hard Hat, Jackhammer, Scissor Lift, Motor Grader, Pile Driver, Trencher, Telehandler,
+Concrete Pump, Drill Rig, Wrecking Ball, Cherry Picker and Scaffolding), placed among the first ones by difficulty, so
+that the theme is 24.
+
     python3 Tools/level-art/draw_construction.py LevelSources/construction
 
 Needs Pillow.
@@ -165,6 +169,145 @@ DRAW = {'dump-truck': dump_truck, 'bulldozer': bulldozer, 'road-roller': road_ro
         'cement-mixer': cement_mixer, 'wheel-loader': wheel_loader, 'excavator': excavator,
         'backhoe-loader': backhoe_loader, 'skid-steer': skid_steer, 'asphalt-paver': asphalt_paver,
         'mobile-crane': mobile_crane, 'tower-crane': tower_crane}
+
+
+# The machines and site things added later.
+
+def hard_hat(p):
+    p.ell((10, 8, 37, 40), YEL)                                        # the dome
+    p.rect((10, 24, 37, 29), SKY)                                      # (only its top half)
+    p.rect((5, 24, 42, 28), YDK)                                       # the brim
+    p.rect((21, 8, 26, 24), YDK)                                       # the ridge
+    p.rect((15, 15, 19, 17), WHT)                                      # a shine
+
+
+def jackhammer(p):
+    p.rect((14, 4, 33, 6), BLK); p.rect((14, 4, 16, 10), BLK); p.rect((31, 4, 33, 10), BLK)  # the handles
+    p.rect((18, 7, 29, 20), RED); p.rect((18, 11, 29, 12), BLK)       # the body
+    p.rect((21, 20, 26, 23), GRY)                                      # the chuck
+    p.rect((23, 24, 24, 31), GRY)                                      # the bit
+    p.rect((0, 31, W - 1, H - 1), GRY)                                 # the slab of concrete
+    p.line([(23, 32), (18, 35)], BLK); p.line([(24, 32), (30, 35)], BLK); p.line([(24, 33), (25, 35)], BLK)  # cracks
+    for (x, y) in ((16, 28), (31, 27), (13, 30), (34, 30)): p.rect((x, y, x + 1, y + 1), DIRT)  # flying chips
+
+
+def scissor_lift(p):
+    p.rect((8, 25, 40, 27), YEL)                                       # the base
+    p.wheel(12, 28, 2); p.wheel(36, 28, 2)
+    for y in (13, 19):                                                 # two stages of scissors
+        p.line([(10, y), (38, y + 6)], BLK, 2); p.line([(10, y + 6), (38, y)], BLK, 2)
+    p.rect((6, 10, 42, 12), YEL)                                       # the platform
+    p.rect((6, 4, 7, 10), GRY); p.rect((41, 4, 42, 10), GRY); p.rect((6, 4, 42, 5), GRY)  # its rail
+
+
+def pile_driver(p):
+    p.track(6, 30, 25, 30)
+    p.rect((8, 17, 26, 24), YEL); p.cab(10, 10, 18, 17)
+    p.rect((31, 1, 34, 30), YEL)                                       # the leader
+    for y in range(2, 29, 3): p.line([(31, y), (34, y + 2)], YDK)
+    p.line([(26, 18), (31, 8)], BLK, 2)                                # its brace
+    p.rect((35, 6, 41, 13), RED)                                       # the hammer
+    p.rect((37, 14, 39, 35), GRY)                                      # the pile going in
+
+
+def trencher(p):
+    p.track(6, 26, 25, 30)
+    p.rect((6, 17, 26, 24), ORG); p.cab(9, 8, 19, 17, ORG)
+    p.line([(26, 20), (42, 34)], BLK, 4)                               # the digging chain
+    for k in range(5): p.rect((28 + 3 * k, 21 + 3 * k, 29 + 3 * k, 22 + 3 * k), GRY)  # its teeth
+    p.poly([(36, 30), (44, 22), (47, 30)], EDGE)                       # the spoil heap
+    p.rect((0, 31, 47, 31), BLK)                                       # (the trench line)
+
+
+def motor_grader(p):
+    p.rect((4, 18, 44, 21), YEL)                                       # the long frame
+    p.rect((4, 15, 16, 22), YEL); p.cab(6, 6, 15, 15)
+    p.rect((40, 14, 45, 21), YDK)                                      # the front
+    p.poly([(18, 25), (32, 23), (32, 26), (18, 28)], GRY)              # the blade
+    p.line([(22, 21), (24, 24)], BLK, 2); p.line([(30, 21), (28, 24)], BLK, 2)
+    p.wheel(8, 27, 3); p.wheel(15, 27, 3); p.wheel(41, 27, 3)
+
+
+def telehandler(p):
+    p.rect((8, 19, 34, 25), ORG)
+    p.cab(10, 9, 19, 19, ORG)
+    p.line([(30, 20), (40, 8)], GRY, 3)                                # the telescopic boom
+    p.line([(32, 18), (36, 13)], BLK, 1)
+    p.rect((40, 6, 41, 14), BLK); p.rect((40, 14, 47, 15), BLK)        # the forks
+    p.rect((41, 9, 47, 13), YDK); p.rect((41, 11, 47, 11), DIRT)       # a pallet of bricks
+    p.wheel(13, 27, 3); p.wheel(30, 27, 3)
+
+
+def drill_rig(p):
+    p.track(4, 28, 25, 30)
+    p.rect((6, 17, 24, 24), RED); p.cab(8, 9, 17, 17, RED)
+    p.rect((26, 1, 29, 25), GRY)                                       # the mast
+    for y in range(2, 24, 3): p.line([(26, y), (29, y + 2)], BLK)
+    p.rect((30, 3, 34, 8), YEL)                                        # the drive head
+    p.rect((31, 9, 33, 35), BLK)                                       # the auger
+    for y in range(10, 35, 3): p.line([(30, y), (34, y + 2)], YDK)     # its flight
+    p.poly([(36, 30), (44, 30), (40, 26)], EDGE)
+
+
+def concrete_pump(p):
+    p.cab(36, 13, 46, 24, YEL)
+    p.rect((3, 18, 35, 23), GRY)                                       # the pump body
+    p.rect((3, 23, 46, 25), BLK)
+    p.line([(10, 17), (18, 4)], ORG, 3)                                # the folded boom
+    p.line([(18, 4), (34, 9)], ORG, 3)
+    p.line([(34, 9), (40, 2)], ORG, 2)
+    p.line([(40, 2), (45, 8)], BLK, 1)                                 # the hose
+    p.rect((4, 16, 9, 17), YEL); p.rect((24, 16, 32, 17), YEL)         # outriggers
+    p.wheel(9, 27, 3); p.wheel(18, 27, 3); p.wheel(41, 27, 3)
+
+
+def cherry_picker(p):
+    p.cab(35, 14, 45, 24, RED)
+    p.rect((2, 19, 34, 24), RED); p.rect((2, 24, 45, 25), BLK)
+    p.rect((8, 15, 14, 19), GRY)                                       # the turret
+    p.line([(11, 16), (22, 6)], YEL, 2)                                # the lower arm
+    p.line([(22, 6), (30, 11)], YEL, 2)                                # the upper arm
+    p.rect((27, 3, 34, 9), ORG)                                        # the bucket
+    p.ell((29, 0, 32, 3), YDK)                                         # the worker's hat
+    p.line([(4, 22), (4, 29)], BLK); p.rect((2, 29, 6, 29), BLK)       # an outrigger
+    p.wheel(9, 27, 3); p.wheel(18, 27, 3); p.wheel(40, 27, 3)
+
+
+def wrecking_ball(p):
+    for y in range(8, 30, 4):                                          # a brick wall, half knocked down
+        for x in range(30 + (y // 4 % 2) * 3, 47, 6): p.rect((x, y, x + 4, y + 2), RED)
+    p.poly([(30, 8), (38, 8), (30, 18)], SKY)
+    p.track(2, 22, 25, 30)
+    p.rect((4, 18, 20, 24), YEL); p.cab(6, 11, 14, 18)
+    p.line([(16, 19), (26, 1)], YEL, 2)                                # the boom
+    p.line([(26, 1), (27, 14)], BLK)                                   # the chain
+    p.ell((23, 14, 31, 22), BLK); p.ell((25, 15, 27, 17), GRY)         # the ball
+    for (x, y) in ((33, 26), (37, 28), (41, 27)): p.rect((x, y, x + 2, y + 1), RED)  # loose bricks
+
+
+def scaffolding(p):
+    p.rect((14, 2, 40, 29), DIRT); p.rect((14, 2, 40, 3), EDGE)        # the building going up
+    for (x0, y0) in ((18, 7), (28, 7), (18, 17), (28, 17)): p.rect((x0, y0, x0 + 5, y0 + 5), GLASS)  # windows
+    for x in (6, 22, 38, 46): p.rect((x, 4, x, 29), GRY)               # the poles
+    for y in (10, 20): p.rect((5, y, 46, y + 1), YDK)                  # the planks
+    for y in (6, 16, 26): p.line([(6, y + 4), (22, y)], GRY)           # the braces
+    p.ell((9, 14, 11, 16), YEL); p.rect((9, 17, 11, 19), ORG)          # a worker on the boards
+    p.rect((41, 7, 44, 9), RED)                                        # a bucket
+    p.rect((2, 24, 10, 29), ORG); p.rect((3, 25, 9, 27), BLK)          # a wheelbarrow
+    p.wheel(6, 30, 1)
+
+
+ORDER += ['concrete-pump', 'pile-driver', 'trencher', 'motor-grader', 'telehandler', 'scissor-lift', 'cherry-picker',
+          'wrecking-ball', 'drill-rig', 'scaffolding', 'jackhammer', 'hard-hat']
+NAMES.update({'concrete-pump': 'Concrete Pump', 'pile-driver': 'Pile Driver', 'trencher': 'Trencher',
+              'motor-grader': 'Motor Grader', 'telehandler': 'Telehandler', 'scissor-lift': 'Scissor Lift',
+              'cherry-picker': 'Cherry Picker', 'wrecking-ball': 'Wrecking Ball', 'drill-rig': 'Drill Rig',
+              'scaffolding': 'Scaffolding', 'jackhammer': 'Jackhammer', 'hard-hat': 'Hard Hat'})
+DRAW.update({'concrete-pump': concrete_pump, 'pile-driver': pile_driver, 'trencher': trencher,
+             'motor-grader': motor_grader, 'telehandler': telehandler, 'scissor-lift': scissor_lift,
+             'cherry-picker': cherry_picker, 'wrecking-ball': wrecking_ball, 'drill-rig': drill_rig,
+             'scaffolding': scaffolding, 'jackhammer': jackhammer, 'hard-hat': hard_hat})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

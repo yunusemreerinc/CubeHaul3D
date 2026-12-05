@@ -5,6 +5,9 @@ the place they work: chef, doctor, builder, police officer, firefighter, farmer,
 scientist and librarian, from the plainest to the busiest. Four people each have a light, a medium and a dark skin. None of
 them is a level of Space (its astronaut). Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Dentist, Baker, Electrician, Plumber, Musician, Veterinarian, Nurse, Tailor, Photographer,
+Lifeguard, Carpenter and Gardener), placed among the first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -192,6 +195,124 @@ def librarian(p, skin):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The jobs added later.
+PINK, TEAL, BROWN, WOOD, ORANGE, SKY, SAND = '#ff8fc7', '#2fa7a0', '#7a4e2d', '#c08a5a', '#ff8c2b', '#8ec9f0', '#f0d58c'
+
+
+def nurse(p, skin):
+    p.person(skin, TEAL)                                                 # teal scrubs
+    p.poly([(20, 22), (28, 22), (24, 27)], skin)                         # the V neck
+    p.rect((19, 2, 29, 6), WHT); p.rect((23, 3, 25, 5), RED)             # a cap with a red cross
+    p.rect((29, 26, 32, 31), WHT); p.line([(30, 27), (31, 27)], BLU)     # a pen in the pocket
+    p.rect((36, 20, 44, 34), GREY); p.rect((37, 22, 43, 26), WHT)        # a clipboard
+
+
+def dentist(p, skin):
+    p.person(skin, WHT)
+    p.rect((18, 13, 30, 18), '#9fd9e8')                                  # the mask
+    p.ell((36, 6, 46, 18), WHT); p.rect((38, 16, 40, 22), WHT); p.rect((42, 16, 44, 22), WHT)  # a big tooth
+    p.line([(10, 30), (6, 18)], GREY, 2); p.ell((4, 15, 8, 19), GREY)    # the little mirror
+    p.rect((20, 24, 28, 25), '#9fd9e8')
+
+
+def carpenter(p, skin):
+    p.person(skin, RED)
+    for y in (24, 28, 32): p.line([(12, y), (36, y)], '#a8242f')         # a checked shirt
+    p.rect((14, 26, 34, 36), '#4f6fa8'); p.rect((18, 26, 19, 36), BROWN); p.rect((29, 26, 30, 36), BROWN)  # overalls
+    p.rect((2, 28, 12, 34), WOOD); p.line([(2, 31), (12, 31)], BROWN)    # a plank
+    p.rect((38, 8, 40, 22), BROWN); p.rect((36, 6, 44, 9), GREY)         # a hammer
+    p.rect((17, 4, 31, 7), YEL); p.rect((13, 6, 19, 7), YEL)             # a yellow cap
+
+
+def baker(p, skin):
+    p.person(skin, WHT, hair=None)
+    p.ell((16, 0, 32, 8), WHT)                                           # a round baker's cap
+    p.rect((14, 28, 34, 36), '#c9d6e6')                                  # the apron
+    p.ell((32, 22, 46, 32), '#d9a066'); p.line([(35, 25), (43, 29)], BROWN)  # a loaf of bread
+    p.ell((2, 24, 12, 30), '#d9a066'); p.ell((4, 26, 10, 28), BROWN)     # a bun
+
+
+def gardener(p, skin):
+    p.person(skin, GRN)
+    p.d.chord((12, 0, 36, 12), 180, 360, fill=rgb(SAND)); p.rect((10, 6, 38, 7), SAND)  # a straw hat
+    p.rect((14, 26, 34, 36), '#4f6fa8')                                  # dungarees
+    p.line([(40, 10), (40, 34)], BROWN, 2); p.rect((37, 30, 43, 34), GREY)  # a spade
+    for (x, c) in ((4, PINK), (9, YEL)): p.rect((x + 1, 24, x + 1, 34), GRN); p.ell((x - 1, 20, x + 3, 24), c)  # flowers
+
+
+def plumber(p, skin):
+    p.person(skin, BLU)
+    p.rect((14, 26, 34, 36), NAVY); p.rect((18, 24, 19, 36), NAVY); p.rect((29, 24, 30, 36), NAVY)  # overalls
+    p.d.chord((16, 1, 32, 11), 180, 360, fill=rgb(RED)); p.rect((28, 5, 35, 6), RED)  # a cap
+    p.line([(4, 10), (4, 34)], GREY, 3); p.line([(4, 10), (12, 10)], GREY, 3)  # pipes
+    p.rect((38, 14, 41, 30), GREY); p.rect((36, 10, 43, 14), GREY); p.rect((38, 11, 41, 12), skin)  # a wrench
+
+
+def electrician(p, skin):
+    p.person(skin, ORANGE)
+    p.d.chord((15, 0, 33, 12), 180, 360, fill=rgb(YEL)); p.rect((14, 6, 34, 7), YEL)  # a hard hat
+    for x in (19, 29): p.rect((x, 22, x + 1, 36), YEL)                   # reflective stripes
+    p.rect((36, 4, 46, 18), GREY); p.poly([(42, 6), (39, 11), (42, 11), (39, 16), (44, 10), (41, 10)], YEL)  # a fuse box
+    p.line([(2, 20), (8, 24), (4, 30), (10, 34)], INK, 1)                # a cable
+
+
+def tailor(p, skin):
+    p.person(skin, PINK)
+    p.line([(14, 22), (18, 36)], YEL); p.line([(34, 22), (30, 36)], YEL)  # the tape measure round the neck
+    for y in (25, 29, 33): p.dot(16, y, INK); p.dot(32, y, INK)
+    p.rect((37, 10, 45, 30), BLU); p.rect((40, 6, 42, 10), WOOD); p.rect((40, 30, 42, 34), WOOD)  # a dress form
+    p.line([(2, 14), (10, 20)], GREY); p.line([(2, 20), (10, 14)], GREY)  # scissors
+    p.ell((1, 12, 4, 15), GREY); p.ell((1, 19, 4, 22), GREY)
+
+
+def veterinarian(p, skin):
+    p.person(skin, '#6cb4e8')
+    p.ell((28, 24, 44, 34), ORANGE)                                      # a ginger cat in the arms
+    p.ell((38, 18, 46, 26), ORANGE); p.poly([(39, 19), (40, 15), (42, 19)], ORANGE); p.poly([(42, 19), (44, 15), (45, 19)], ORANGE)
+    p.dot(40, 21, INK); p.dot(44, 21, INK)
+    p.d.arc((17, 18, 31, 32), 0, 180, fill=rgb(INK), width=1); p.ell((22, 30, 26, 34), GREY)  # the stethoscope
+    p.ell((2, 26, 8, 32), BROWN); p.ell((4, 22, 8, 26), BROWN)           # a little dog
+
+
+def musician(p, skin):
+    p.person(skin, INK)
+    p.poly([(21, 22), (27, 22), (24, 26)], WHT)                          # the shirt
+    p.ell((4, 22, 20, 34), WOOD); p.ell((8, 25, 14, 31), BROWN)          # a guitar
+    p.rect((16, 26, 34, 28), BROWN); p.rect((34, 24, 38, 30), BROWN)     # its long neck
+    for (x, y) in ((38, 4), (42, 10), (34, 12)): p.ell((x, y, x + 3, y + 2), PINK); p.line([(x + 3, y + 1), (x + 3, y - 4)], PINK)  # notes
+
+
+def photographer(p, skin):
+    p.person(skin, '#6c757d')
+    p.rect((14, 18, 34, 30), INK)                                        # the camera held up
+    p.ell((19, 19, 29, 29), GREY); p.ell((21, 21, 27, 27), '#3a86ff')    # its lens
+    p.rect((30, 16, 34, 18), INK); p.rect((16, 20, 18, 21), WHT)         # the flash
+    for (x, y) in ((4, 6), (42, 4), (44, 14), (2, 16)): p.line([(x, y), (x + 2, y + 2)], YEL)  # the flash going off
+
+
+def lifeguard(p, skin):
+    p.rect((0, 26, W - 1, H - 1), SAND)                                  # the beach
+    p.person(skin, RED, top=4)
+    p.rect((14, 20, 34, 26), RED)
+    p.rect((14, 24, 34, 26), WHT)                                        # the white stripe
+    p.ell((34, 18, 46, 30), ORANGE); p.ell((37, 21, 43, 27), SAND)       # a rescue ring
+    p.rect((4, 10, 5, 26), WOOD); p.poly([(5, 10), (12, 12), (5, 14)], RED)  # a flag on a pole
+    p.d.chord((16, 1, 32, 9), 180, 360, fill=rgb(YEL))                   # a sun hat
+
+
+SKIN.update({'nurse': MEDIUM, 'dentist': LIGHT, 'carpenter': LIGHT, 'baker': LIGHT, 'gardener': MEDIUM, 'plumber': LIGHT,
+             'electrician': MEDIUM, 'tailor': DARK, 'veterinarian': LIGHT, 'musician': LIGHT, 'photographer': DARK,
+             'lifeguard': DARK})
+BACK.update({'nurse': '#cfe3ee', 'dentist': '#d6f0ee', 'carpenter': '#d6e2c8', 'baker': '#f7e7c9', 'gardener': '#b9e3a8',
+             'plumber': '#d9e4ec', 'electrician': '#cfd8e6', 'tailor': '#f0dcea', 'veterinarian': '#e3efd6',
+             'musician': '#c9b8e8', 'photographer': '#d6e6f7', 'lifeguard': SKY})
+ORDER += ['baker', 'nurse', 'gardener', 'plumber', 'carpenter', 'dentist', 'electrician', 'tailor', 'musician',
+          'lifeguard', 'veterinarian', 'photographer']
+NAMES.update({n: n.capitalize() for n in ORDER[12:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

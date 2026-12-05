@@ -5,6 +5,10 @@ floppy disk, cassette tape, lava lamp, rotary phone, film camera, retro TV, joys
 boombox, arcade machine and jukebox, from the plainest to the busiest. None of them is a level of Land Vehicles (its
 skateboard) or Sports (the roller skate). Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Video Cassette, Beeper, Game Cartridge, Virtual Pet, Disco Ball, Roller Disco, Pocket
+Calculator, Phone Booth, Instant Camera, Pinball Machine, Overhead Projector and Slide Projector), placed among the
+first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -166,6 +170,133 @@ def jukebox(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The retro things added later.
+LCD, DLCD, ORG, GRN, SILVER, LIGHT = '#b8d89a', '#3d5a2e', '#ff8c2b', '#2e9e4f', '#dfe3ea', '#fff3a8'
+
+
+def beeper(p):
+    p.rrect((10, 8, 38, 28), INK, 3)                                     # the little pager
+    p.rect((14, 11, 34, 18), LCD)                                        # its screen
+    for x in range(16, 33, 3): p.rect((x, 13, x + 1, 16), DLCD)          # a number on it
+    p.rect((16, 21, 21, 24), GREY); p.rect((27, 21, 32, 24), GREY)       # buttons
+    p.rect((38, 12, 40, 22), DGREY)                                      # the belt clip
+
+
+def video_cassette(p):
+    p.rrect((4, 6, 44, 28), INK, 2)                                      # the tape
+    p.rect((8, 8, 40, 14), WHT)
+    for y in (10, 12): p.line([(10, y), (38, y)], RED)                   # the label
+    p.rect((12, 17, 36, 25), DGREY)                                      # the window
+    p.ell((14, 18, 20, 24), WHT); p.ell((28, 18, 34, 24), WHT)           # the reels
+    p.ell((16, 20, 18, 22), INK); p.ell((30, 20, 32, 22), INK)
+
+
+def pocket_calculator(p):
+    p.rrect((12, 2, 36, 30), DGREY, 2)                                   # the calculator
+    p.rect((15, 5, 33, 11), LCD); p.rect((24, 7, 31, 9), DLCD)           # the display, 7 lit
+    for j in range(4):
+        for i in range(4):
+            p.rect((15 + i * 5, 14 + j * 4, 17 + i * 5, 16 + j * 4), ORG if i == 3 else WHT)  # the keys
+    p.rect((38, 26, 44, 30), YEL)                                        # a sticky note
+
+
+def game_cartridge(p):
+    p.rrect((10, 4, 38, 30), GREY, 2)                                    # the grey cartridge
+    p.rect((10, 4, 38, 8), DGREY)                                        # its ridges
+    for x in range(12, 37, 3): p.line([(x, 4), (x, 7)], GREY)
+    p.rect((14, 11, 34, 27), RED)                                        # the label
+    p.poly([(18, 24), (24, 14), (30, 24)], YEL); p.ell((22, 18, 26, 22), INK)  # a picture on it
+    for x in range(14, 34, 3): p.rect((x, 28, x + 1, 30), YEL)           # gold contacts
+
+
+def instant_camera(p):
+    p.rrect((8, 6, 40, 28), WHT, 3)                                      # the camera
+    p.rect((8, 18, 40, 20), RED); p.rect((8, 20, 40, 21), ORG); p.rect((8, 21, 40, 22), YEL)  # its rainbow stripe
+    p.ell((18, 9, 30, 21), INK); p.ell((21, 12, 27, 18), BLU)            # the lens
+    p.rect((32, 9, 37, 13), DGREY)                                       # the flash
+    p.rect((14, 28, 30, 34), WHT); p.rect((16, 29, 28, 32), PURP)        # a photo coming out
+
+
+def slide_projector(p):
+    p.rect((0, 0, 20, 14), WHT); p.rect((2, 2, 18, 12), '#ffe3a8')       # the picture on a screen
+    p.poly([(4, 12), (10, 4), (16, 12)], GRN); p.ell((12, 3, 16, 7), YEL)
+    p.poly([(26, 18), (18, 7), (20, 6)], '#fff8d0')                      # the beam of light
+    p.rrect((24, 16, 44, 28), DGREY); p.rect((22, 19, 26, 25), INK)      # the projector and its lens
+    p.ell((28, 8, 40, 20), BRN); p.ell((32, 12, 36, 16), GREY)           # the round slide tray
+    p.rect((26, 28, 42, 30), INK)
+
+
+def disco_ball(p):
+    p.rect((0, 0, W - 1, 29), '#2b2350')                                 # a dark dance hall
+    p.line([(24, 0), (24, 6)], GREY)                                     # the chain
+    p.ell((14, 6, 34, 26), SILVER)                                       # the mirror ball
+    for k in range(8, 26, 3): p.line([(14, k), (34, k)], GREY)           # its tiles
+    for k in range(16, 34, 3): p.line([(k, 6), (k, 26)], GREY)
+    for (x, y, c) in ((4, 8, PINK), (42, 6, YEL), (6, 24, BLU), (40, 22, PINK), (10, 14, YEL)): p.rect((x, y, x + 1, y + 1), c)  # light spots
+
+
+def virtual_pet(p):
+    p.ell((12, 3, 36, 31), PINK)                                         # the egg-shaped toy
+    p.rect((16, 9, 32, 20), LCD)                                         # the screen
+    p.rect((21, 12, 27, 18), DLCD); p.rect((22, 13, 23, 14), LCD); p.rect((25, 13, 26, 14), LCD)  # the pet on it
+    p.rect((18, 10, 19, 11), DLCD); p.rect((29, 17, 30, 18), DLCD)       # its food and a heart
+    for x in (17, 23, 29): p.ell((x, 23, x + 3, 26), YEL)                # three buttons
+    p.line([(24, 3), (24, 0)], INK); p.ell((22, 0, 26, 2), INK)          # the key chain
+
+
+def overhead_projector(p):
+    p.rect((26, 0, 47, 16), WHT)                                         # the screen on the wall
+    for y in (3, 6, 9): p.line([(30, y), (44, y)], BLU)                  # a lesson on it
+    p.poly([(16, 6), (28, 2), (28, 14)], '#fff8d0')                      # the light thrown up
+    p.rect((6, 22, 26, 30), DGREY); p.rect((6, 20, 26, 22), '#cfe9ff')   # the projector's glass top
+    p.rect((14, 4, 16, 20), GREY); p.rect((10, 4, 18, 8), INK)           # its arm and head
+    p.rect((8, 18, 16, 20), WHT); p.line([(9, 19), (15, 19)], RED)       # a sheet with writing
+    p.rrect((30, 22, 44, 30), BRN)                                       # a desk
+
+
+def pinball_machine(p):
+    p.rect((10, 0, 38, 8), INK); p.rect((12, 2, 36, 6), PURP)            # the back glass
+    p.rect((18, 3, 30, 5), YEL)                                          # its score
+    p.poly([(8, 12), (40, 12), (42, 22), (6, 22)], BLU)                  # the table, tilted
+    for (x, y, c) in ((14, 14, RED), (24, 13, YEL), (34, 14, RED), (19, 18, PINK), (29, 18, PINK)): p.ell((x - 2, y - 2, x + 2, y + 2), c)  # bumpers
+    p.ell((23, 17, 26, 20), SILVER)                                      # the ball
+    p.line([(16, 21), (21, 22)], WHT); p.line([(32, 21), (27, 22)], WHT)  # flippers
+    p.rect((8, 22, 40, 26), INK); p.rect((10, 26, 12, 30), INK); p.rect((36, 26, 38, 30), INK)  # the cabinet and legs
+    p.rect((8, 8, 9, 12), INK); p.rect((39, 8, 40, 12), INK)
+
+
+def roller_disco(p):
+    p.rect((0, 0, W - 1, 29), '#2b2350')                                 # the dark rink
+    p.ell((20, 0, 28, 8), SILVER)                                        # the mirror ball
+    for (x, c) in ((4, PINK), (40, YEL)): p.poly([(x, 30), (x + 2, 10), (x + 4, 30)], c)  # beams of light
+    p.rect((12, 9, 20, 24), PINK); p.rect((12, 17, 28, 24), PINK)        # a pink roller skate, the tall boot
+    p.ell((24, 17, 30, 24), PINK)
+    p.rect((12, 24, 29, 25), WHT)                                        # its sole
+    for x in (15, 25): p.ell((x - 2, 25, x + 2, 29), YEL)                # wheels
+    for y in (11, 14, 17): p.rect((20, y, 21, y), WHT)                   # laces
+    for (x, y) in ((34, 6), (30, 12), (38, 18)): p.ell((x, y, x + 2, y + 2), PURP); p.line([(x + 2, y + 1), (x + 2, y - 4)], PURP)  # music notes
+
+
+def phone_booth(p):
+    p.rect((0, 30, W - 1, H - 1), '#9aa1ad')                             # a pavement outside
+    for x in range(0, W, 8): p.line([(x, 30), (x, H - 1)], DGREY)
+    p.rect((14, 2, 34, 30), RED)                                         # the red phone box
+    p.rect((14, 2, 34, 6), '#a8242f'); p.rect((18, 3, 30, 5), WHT)       # its sign
+    for j in range(4):
+        for i in range(3): p.rect((17 + i * 5, 8 + j * 5, 20 + i * 5, 11 + j * 5), '#cfe9ff')  # window panes
+    p.rect((25, 18, 27, 22), INK)                                        # the phone inside
+    p.rect((32, 16, 33, 18), YEL)                                        # the handle
+    p.ell((38, 4, 46, 9), WHT)                                           # a cloud
+
+
+
+ORDER += ['beeper', 'video-cassette', 'pocket-calculator', 'game-cartridge', 'instant-camera', 'virtual-pet',
+          'slide-projector', 'disco-ball', 'overhead-projector', 'phone-booth', 'pinball-machine', 'roller-disco']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[12:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

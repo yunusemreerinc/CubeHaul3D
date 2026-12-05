@@ -4,6 +4,10 @@ Twelve things from the age of the dinosaurs, each on a 48 x 36 board of a pale p
 dinosaur egg, dinosaur skull, ammonite, stegosaurus, brachiosaurus, triceratops, pteranodon, T. rex, ankylosaurus, hatchling,
 volcano and prehistoric valley, from the plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Dinosaur Footprint, Dinosaur Nest, Iguanodon, Diplodocus, Velociraptor,
+Pachycephalosaurus, Parasaurolophus, Archaeopteryx, Plesiosaur, Spinosaurus, Mosasaur and Fossil Dig), placed among the
+first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -188,6 +192,165 @@ def prehistoric_valley(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The dinosaurs added later.
+SEA, DEEP, STONE, DIRT = '#3f8fd1', '#1f4f8a', '#a8a29a', '#a0703a'
+
+
+def footprint(p):
+    p.rect((0, 12, W - 1, H - 1), SAND)                                  # a wide sandy ground
+    p.ell((14, 16, 34, 32), DIRT)                                        # the heel of the print
+    for (x0, y0, x1, y1) in ((8, 6, 17, 22), (19, 1, 29, 19), (31, 6, 40, 22)): p.ell((x0, y0, x1, y1), DIRT)  # three toes
+    p.ell((40, 26, 44, 29), STONE); p.ell((2, 28, 7, 31), STONE)         # pebbles
+
+
+def nest(p):
+    p.ell((4, 20, 44, 35), BRN)                                          # the big nest
+    for x in range(6, 42, 4): p.line([(x, 23), (x + 3, 31)], '#b07a3e')  # twigs
+    for (x, c) in ((10, CRM), (19, WHT), (28, CRM)):                     # three eggs
+        p.ell((x, 12, x + 10, 26), c)
+    p.ell((13, 16, 15, 18), GRN); p.ell((32, 15, 34, 17), GRN)           # spots
+    p.ell((36, 2, 44, 10), YEL)                                          # the sun
+
+
+def diplodocus(p):
+    p.ell((12, 14, 32, 26), GRN)                                         # body
+    p.line([(30, 18), (38, 6)], GRN, 4)                                  # the long neck
+    p.ell((36, 3, 44, 8), GRN); p.dot(41, 5, INK)                        # head
+    p.line([(14, 20), (2, 28)], GRN, 3); p.line([(2, 28), (0, 29)], GRN)  # the long tail
+    for x in (14, 19, 24, 28): p.rect((x, 24, x + 3, 31), DGRN)          # legs
+    p.ell((4, 4, 14, 9), WHT)                                            # a cloud
+
+
+def iguanodon(p):
+    p.ell((14, 10, 30, 24), TEAL)                                        # body, standing up
+    p.poly([(16, 18), (2, 30), (20, 24)], TEAL)                          # tail
+    p.line([(25, 13), (29, 7)], TEAL, 5)                                 # neck
+    p.ell((26, 2, 38, 10), TEAL); p.dot(33, 4, INK)                      # head
+    p.poly([(36, 6), (42, 8), (36, 9)], CRM)                             # the beak
+    p.line([(28, 14), (34, 16)], TEAL, 2); p.poly([(34, 13), (36, 16), (33, 16)], WHT)  # arm and thumb spike
+    p.rect((17, 22, 20, 31), DGRN); p.rect((24, 22, 27, 31), DGRN)       # legs
+    p.poly([(42, 31), (44, 24), (46, 31)], DGRN)                         # a fern
+
+
+def velociraptor(p):
+    p.ell((14, 12, 30, 22), ORG)                                         # body
+    p.poly([(15, 15), (0, 12), (16, 20)], ORG)                           # stiff tail
+    p.line([(27, 15), (31, 10)], ORG, 4)                                 # neck
+    p.ell((28, 6, 40, 13), ORG); p.dot(35, 8, INK)                       # head
+    p.poly([(38, 10), (44, 11), (38, 13)], ORG)                          # snout
+    for x in range(18, 30, 3): p.line([(x, 13), (x - 1, 18)], BRN)       # stripes
+    p.line([(28, 16), (32, 20)], ORG, 2)                                 # arm
+    p.rect((18, 21, 20, 31), BRN); p.rect((25, 21, 27, 31), BRN)         # legs
+    p.poly([(27, 29), (31, 27), (29, 31)], INK)                          # the big claw
+
+
+def pachycephalosaurus(p):
+    p.ell((12, 12, 30, 24), PUR)                                         # body
+    p.poly([(14, 16), (0, 22), (16, 22)], PUR)                           # tail
+    p.line([(26, 16), (31, 12)], PUR, 5)                                 # neck
+    p.ell((27, 8, 39, 18), PUR)                                          # head
+    p.ell((28, 4, 38, 12), CRM)                                          # the thick dome
+    for x in (28, 31, 35, 38): p.dot(x, 11, WHT)                         # bumps round the dome
+    p.dot(35, 14, INK)
+    p.line([(28, 17), (32, 20)], PUR, 2)                                 # arm
+    p.rect((16, 22, 19, 31), INK); p.rect((23, 22, 26, 31), INK)         # legs
+    p.ell((38, 24, 46, 31), GRN)                                         # a bush
+
+
+def parasaurolophus(p):
+    p.ell((12, 14, 32, 26), GRN)                                         # body
+    p.poly([(14, 18), (0, 26), (16, 24)], GRN)                           # tail
+    p.line([(30, 18), (34, 10)], GRN, 3)                                 # neck
+    p.ell((31, 6, 41, 13), GRN); p.dot(36, 8, INK)                       # head
+    p.poly([(40, 10), (45, 12), (40, 13)], CRM)                          # duck bill
+    p.line([(33, 7), (22, 1)], RED, 3)                                   # the long crest
+    for x in range(16, 30, 4): p.ell((x, 15, x + 2, 17), YEL)            # spots
+    for x in (15, 21, 25): p.rect((x, 24, x + 3, 31), DGRN)              # legs
+    p.ell((2, 3, 12, 8), WHT)                                            # a cloud
+
+
+def spinosaurus(p):
+    p.rect((0, 27, W - 1, 31), SEA)                                      # a river
+    p.line([(4, 29), (10, 29)], WHT); p.line([(34, 28), (38, 28)], WHT)  # ripples
+    p.rect((40, 6, 42, 27), BRN); p.ell((34, 0, 48, 8), DGRN)            # a palm-like tree
+    p.ell((0, 16, 8, 27), GRN)                                           # a bush
+    p.poly([(14, 16), (18, 2), (24, 0), (30, 4), (34, 16)], RED)         # the tall sail
+    for x in range(18, 32, 4): p.line([(x, 15), (x + 1, 3)], ORG)       # its spines
+    p.ell((10, 13, 36, 26), TEAL)                                        # body
+    p.poly([(12, 18), (0, 22), (12, 24)], TEAL)                          # tail
+    p.poly([(34, 14), (47, 16), (47, 18), (34, 20)], TEAL)               # the long croc snout
+    p.dot(38, 15, INK)
+    for x in range(14, 32, 4): p.dot(x, 22, CRM)                         # pale spots
+    p.rect((16, 24, 19, 29), DGRN); p.rect((27, 24, 30, 29), DGRN)       # legs in the water
+    p.ell((40, 23, 45, 26), GRY); p.poly([(45, 24), (47, 22), (47, 27)], GRY)  # a fish
+    p.ell((4, 2, 12, 6), WHT)                                            # a cloud
+
+
+def plesiosaur(p):
+    p.rect((0, 0, W - 1, 30), SEA)                                       # under the sea
+    p.rect((0, 0, W - 1, 2), '#7fc8f0')                                  # the bright surface
+    for x in (6, 18, 30): p.poly([(x, 3), (x + 4, 3), (x + 8, 16), (x + 6, 16)], '#5aa8e8')  # rays of light
+    p.ell((8, 14, 28, 24), TEAL)                                         # body
+    p.line([(26, 17), (38, 7)], TEAL, 3)                                 # the long neck
+    p.ell((36, 4, 44, 9), TEAL); p.dot(41, 6, INK)                       # head
+    p.poly([(10, 18), (0, 21), (10, 21)], TEAL)                          # short tail
+    for (x, y, dx) in ((12, 22, -5), (24, 22, 5)): p.poly([(x, y), (x + dx, y + 6), (x + dx // 2, y)], DEEP)  # flippers
+    for (x, y) in ((44, 12), (46, 15), (42, 16)): p.ell((x, y, x + 1, y + 1), WHT)  # bubbles
+    for x in (4, 34): p.poly([(x, 31), (x + 2, 24), (x + 4, 31)], GRN)    # seaweed
+    p.poly([(40, 31), (42, 22), (44, 31)], RED)                          # red seaweed
+    for (x, y) in ((30, 26), (36, 28), (33, 30)): p.ell((x, y, x + 3, y + 1), YEL); p.dot(x + 4, y, YEL)  # a school of fish
+    p.ell((14, 29, 24, 33), STONE); p.ell((18, 31, 20, 32), ORG)         # a rock and a shell
+
+
+def mosasaur(p):
+    p.rect((0, 0, W - 1, 30), DEEP)                                      # the deep sea
+    p.ell((6, 10, 36, 22), GRY)                                          # the long body
+    p.ell((10, 16, 34, 22), CRM)                                         # pale belly
+    p.poly([(8, 14), (0, 8), (2, 16), (0, 24), (8, 18)], GRY)            # the tail fin
+    p.poly([(32, 11), (46, 14), (46, 19), (32, 20)], GRY)                # the long jaws
+    p.line([(36, 17), (46, 17)], INK)                                    # the mouth
+    for x in range(37, 46, 3): p.dot(x, 16, WHT); p.dot(x + 1, 18, WHT)  # teeth
+    p.dot(36, 13, YEL)
+    p.poly([(18, 21), (14, 28), (22, 22)], GRY); p.poly([(28, 21), (26, 27), (31, 22)], GRY)  # flippers
+    for (x, y) in ((40, 4), (44, 6), (12, 4)): p.ell((x, y, x + 2, y + 1), SEA)  # little fish
+
+
+def archaeopteryx(p):
+    p.line([(0, 26), (47, 22)], BRN, 3)                                  # a branch
+    for (x, y) in ((6, 22), (40, 18)): p.ell((x - 3, y - 3, x + 3, y + 3), DGRN)  # leaves
+    p.ell((16, 10, 30, 22), BLUE)                                        # body
+    p.poly([(18, 13), (4, 4), (8, 12), (2, 14), (16, 19)], RED)          # the feathered wing
+    p.poly([(16, 17), (2, 24), (6, 18)], BLUE)                           # the long feathered tail
+    p.ell((26, 4, 36, 13), BLUE); p.dot(32, 7, INK)                      # head
+    p.poly([(35, 8), (42, 9), (35, 11)], YEL)                            # a toothy beak
+    p.dot(37, 9, WHT); p.dot(39, 9, WHT)
+    p.line([(22, 21), (21, 25)], INK); p.line([(26, 21), (27, 24)], INK)  # legs on the branch
+
+
+def fossil_dig(p):
+    p.rect((0, 12, W - 1, H - 1), DIRT)                                  # the dig site
+    p.rect((0, 12, W - 1, 13), GRN)                                      # grass at the top
+    BONE = CRM
+    p.line([(6, 22), (34, 22)], BONE, 2)                                 # a backbone
+    for x in range(10, 32, 4): p.line([(x, 18), (x + 1, 27)], BONE)      # ribs
+    p.ell((34, 18, 42, 26), BONE); p.ell((37, 20, 39, 22), INK)          # the skull
+    p.line([(4, 28), (14, 30)], BONE, 2)                                 # a leg bone
+    p.rect((24, 2, 25, 12), BRN); p.poly([(20, 0), (30, 2), (25, 4)], GRY)  # a pick in the ground
+    p.rect((40, 6, 46, 11), YEL)                                         # a brush box
+    for (x, y) in ((18, 31), (30, 32), (44, 30)): p.ell((x, y, x + 2, y + 2), GRY)  # stones
+
+
+BLUE = '#3f6fd1'
+ORDER += ['footprint', 'nest', 'diplodocus', 'iguanodon', 'velociraptor', 'pachycephalosaurus', 'parasaurolophus',
+          'spinosaurus', 'plesiosaur', 'mosasaur', 'archaeopteryx', 'fossil-dig']
+NAMES.update({'footprint': 'Dinosaur Footprint', 'nest': 'Dinosaur Nest', 'diplodocus': 'Diplodocus', 'iguanodon': 'Iguanodon',
+              'velociraptor': 'Velociraptor', 'pachycephalosaurus': 'Pachycephalosaurus',
+              'parasaurolophus': 'Parasaurolophus', 'spinosaurus': 'Spinosaurus', 'plesiosaur': 'Plesiosaur',
+              'mosasaur': 'Mosasaur', 'archaeopteryx': 'Archaeopteryx', 'fossil-dig': 'Fossil Dig'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

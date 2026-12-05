@@ -4,6 +4,10 @@ Twelve robots, each on a 48 x 36 board of a pale workshop wall over a dark floor
 wind-up robot, robot dog, robot arm, spider bot, helper bot, chef bot, jetpack bot, mech and robot factory, from the
 plainest to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Toy Robot, Robot Cat, Drone Bot, Robot Butler, Delivery Bot, Underwater Robot, Space
+Robot, Gardener Bot, Robot Bird, Giant Robot, Robot Band and Robot Lab), placed among the first ones by difficulty, so
+that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -168,6 +172,147 @@ def robot_factory(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The robots added later.
+WATER, SOIL, LEAF, PUR, PNK = '#3f8fd1', '#8a5a2b', '#2f9e44', '#8e5bd6', '#ff8fc7'
+
+
+def toy_robot(p):
+    p.rect((16, 26, 21, 29), RED); p.rect((27, 26, 32, 29), RED)       # feet
+    p.rect((18, 20, 20, 26), DARK); p.rect((28, 20, 30, 26), DARK)     # legs
+    p.rect((14, 10, 34, 21), RED)                                      # the tin body
+    p.rect((18, 2, 30, 10), RED); p.rect((20, 4, 22, 6), YEL); p.rect((26, 4, 28, 6), YEL)  # head and eyes
+    p.rect((20, 13, 28, 18), YEL)                                      # the chest panel
+    p.rect((10, 11, 13, 19), DARK); p.rect((35, 11, 38, 19), DARK)     # arms
+    p.rect((34, 14, 40, 15), METAL)                                    # a little flag on a pole
+    p.rect((40, 10, 44, 13), YEL)
+
+
+def cat(p):
+    p.rrect((10, 14, 34, 26), METAL, 4)                                # the body
+    for x in (12, 17, 27, 32): p.rect((x, 25, x + 2, 29), DARK)        # legs
+    p.rrect((28, 6, 42, 18), METAL, 3)                                 # head
+    p.poly([(29, 7), (30, 1), (34, 6)], METAL); p.poly([(41, 7), (40, 1), (36, 6)], METAL)  # ears
+    p.rect((31, 10, 33, 12), GRN); p.rect((37, 10, 39, 12), GRN)       # eyes
+    for y in (14, 16): p.line([(42, y), (46, y - 1)], DARK)            # whiskers
+    p.line([(10, 18), (4, 8)], DARK, 2); p.ell((2, 5, 6, 9), ORG)      # the tail with a light
+
+
+def drone_bot(p):
+    p.rrect((14, 14, 34, 22), DARK, 3)                                 # the body
+    for x in (8, 40):
+        p.rect((x - 1, 10, x + 1, 15), INK); p.line([(x - 6, 9), (x + 6, 9)], INK, 2)  # rotors
+    p.line([(9, 14), (14, 17)], INK, 2); p.line([(39, 14), (34, 17)], INK, 2)
+    p.ell((21, 15, 27, 21), CYAN)                                      # the camera eye
+    p.ell((22, 16, 24, 18), WHT)
+    p.rect((20, 22, 21, 26), INK); p.rect((27, 22, 28, 26), INK)       # landing legs
+    p.rect((18, 26, 30, 29), ORG)                                      # a parcel it is carrying
+
+
+def underwater_robot(p):
+    p.rect((0, 0, 47, 29), WATER)                                      # under the sea
+    p.rrect((10, 10, 34, 24), YEL, 4)                                  # the body
+    p.ell((30, 12, 40, 22), INK); p.ell((32, 14, 38, 20), CYAN)        # the round window
+    p.rect((4, 14, 9, 19), DARK); p.line([(3, 12), (3, 21)], METAL, 2)  # propeller
+    p.line([(20, 24), (24, 30)], DARK, 2); p.line([(24, 30), (28, 30)], DARK, 2)  # a grabber arm
+    for (x, y) in ((42, 6), (44, 2), (40, 10)): p.ell((x, y, x + 2, y + 2), WHT)  # bubbles
+
+
+def space_robot(p):
+    p.rect((0, 0, 47, 29), INK)                                        # the night sky
+    for (x, y) in ((4, 3), (40, 5), (10, 20), (44, 22), (30, 2)): p.rect((x, y, x, y), WHT)
+    p.rect((0, 30, 47, 35), '#9a9aa6')                                 # the grey ground
+    p.rrect((16, 10, 32, 24), WHT, 3)                                  # the body
+    p.ell((18, 2, 30, 12), WHT); p.ell((20, 4, 28, 10), CYAN)          # the glass dome head
+    for x in (14, 34): p.ell((x - 4, 22, x + 4, 30), DARK)             # rover wheels
+    p.rect((20, 14, 28, 18), RED)                                      # a panel
+    p.rect((33, 12, 42, 14), BLU); p.rect((6, 12, 15, 14), BLU)        # solar wings
+
+
+def gardener_bot(p):
+    p.rect((0, 26, 47, 29), SOIL)                                      # a flower bed
+    for x in (4, 10, 40, 45): p.rect((x, 22, x, 26), LEAF); p.ell((x - 2, 19, x + 2, 23), (PNK, YEL)[x % 2])  # flowers
+    p.rrect((16, 10, 30, 24), GRN, 3)                                  # the body
+    p.rrect((18, 2, 28, 10), GRN, 2); p.rect((20, 5, 22, 7), INK); p.rect((24, 5, 26, 7), INK)  # head
+    p.rect((14, 24, 32, 26), DARK)                                     # tracks
+    p.line([(30, 14), (38, 10)], DARK, 2)                              # the arm with a watering can
+    p.rect((36, 8, 42, 14), BLU); p.line([(42, 10), (46, 6)], BLU)
+    for (x, y) in ((44, 12), (45, 16), (43, 19)): p.rect((x, y, x, y + 1), CYAN)  # water drops
+
+
+def delivery_bot(p):
+    p.rrect((10, 12, 38, 26), WHT, 3)                                  # the box on wheels
+    p.rect((10, 16, 38, 17), ORG)                                      # its stripe
+    for x in (14, 24, 34): p.ell((x - 3, 24, x + 3, 30), INK)          # six wheels (three seen)
+    p.rect((14, 8, 34, 12), DARK)                                      # the lid
+    p.line([(36, 8), (40, 0)], DARK); p.rect((39, 0, 42, 2), ORG)      # its flag
+    p.rect((30, 19, 36, 22), INK); p.rect((31, 20, 32, 21), CYAN); p.rect((34, 20, 35, 21), CYAN)  # face
+
+
+def butler(p):
+    p.rect((18, 24, 20, 30), DARK); p.rect((26, 24, 28, 30), DARK)     # legs
+    p.rrect((15, 10, 31, 25), INK, 2)                                  # the black suit
+    p.poly([(21, 10), (25, 10), (23, 18)], WHT)                        # the shirt
+    p.rect((22, 10, 24, 11), RED)                                      # bow tie
+    p.rrect((17, 1, 29, 10), METAL, 2); p.rect((19, 4, 21, 6), CYAN); p.rect((25, 4, 27, 6), CYAN)  # head
+    p.line([(31, 13), (38, 13)], METAL, 2)                             # the arm holding a tray
+    p.rect((34, 11, 44, 12), METAL)
+    p.rect((36, 7, 38, 11), ORG); p.rect((40, 8, 42, 11), WHT)         # a cup and a glass
+
+
+def bird(p):
+    p.line([(0, 28), (47, 26)], SOIL, 2)                               # a branch
+    p.ell((14, 12, 32, 26), METAL)                                     # body
+    p.ell((26, 6, 38, 16), METAL)                                      # head
+    p.poly([(37, 10), (45, 12), (37, 13)], ORG)                        # beak
+    p.ell((31, 9, 34, 12), CYAN)                                       # eye
+    p.poly([(14, 16), (2, 10), (6, 20)], BLU)                          # the tail fan
+    p.poly([(18, 16), (26, 16), (22, 22)], BLU)                        # wing
+    for x in (20, 26): p.rect((x, 25, x, 27), DARK)                    # legs
+    p.rect((28, 4, 29, 6), DARK); p.ell((27, 1, 30, 4), RED)           # a little antenna
+
+
+def band(p):
+    for (x, c) in ((4, RED), (19, BLU), (34, GRN)):                    # three bots
+        p.rrect((x, 14, x + 10, 26), c, 2); p.rrect((x + 1, 6, x + 9, 14), METAL, 2)
+        p.rect((x + 3, 9, x + 4, 10), INK); p.rect((x + 6, 9, x + 7, 10), INK)
+        p.rect((x + 2, 26, x + 3, 30), DARK); p.rect((x + 7, 26, x + 8, 30), DARK)
+    p.ell((14, 18, 18, 26), YEL); p.line([(16, 18), (12, 10)], YEL)    # a guitar
+    p.ell((26, 22, 34, 30), WHT); p.rect((26, 22, 34, 23), RED)        # a drum
+    p.rect((44, 10, 45, 30), DARK); p.ell((42, 6, 46, 10), DARK)       # a microphone
+    for (x, y) in ((10, 2), (24, 1), (38, 3)): p.ell((x, y, x + 2, y + 2), PUR); p.line([(x + 2, y + 1), (x + 2, y - 3)], PUR)  # notes
+
+
+def giant_robot(p):
+    for x in range(2, 48, 9): p.rect((x, 20, x + 6, 29), DARK); p.rect((x + 1, 22, x + 2, 24), YEL)  # a little city
+    p.rect((16, 18, 21, 29), BLU); p.rect((27, 18, 32, 29), BLU)       # the huge legs
+    p.rect((12, 4, 36, 19), BLU)                                       # the body
+    p.rect((18, 0, 30, 4), METAL); p.rect((20, 1, 28, 2), RED)         # the head, visor glowing
+    p.rect((20, 8, 28, 14), YEL)                                       # chest light
+    p.rect((6, 4, 11, 16), BLU); p.rect((37, 4, 42, 16), BLU)          # arms
+    p.ell((5, 15, 12, 20), METAL); p.ell((36, 15, 43, 20), METAL)      # fists
+
+
+def lab(p):
+    p.rect((0, 22, 47, 23), METAL); p.rect((2, 23, 4, 29), DARK); p.rect((43, 23, 45, 29), DARK)  # a workbench
+    p.rrect((18, 6, 30, 22), METAL, 2)                                 # a robot being built
+    p.rect((20, 9, 22, 11), CYAN); p.rect((26, 9, 28, 11), CYAN)
+    p.rect((20, 15, 28, 17), INK)
+    p.line([(30, 10), (40, 4)], DARK, 2); p.rect((38, 2, 42, 5), YEL)  # a tool arm welding
+    for (x, y) in ((36, 7), (35, 9), (37, 10)): p.rect((x, y, x, y), ORG)  # sparks
+    p.rect((4, 4, 14, 12), INK); p.line([(5, 9), (8, 6), (10, 10), (13, 5)], GRN)  # a screen with a graph
+    p.ell((6, 16, 10, 22), PUR); p.rect((7, 13, 9, 16), PUR)           # a flask
+    p.rect((34, 16, 40, 22), RED); p.rect((34, 18, 40, 18), INK)       # a toolbox
+
+
+ORDER += ['cat', 'drone-bot', 'underwater-robot', 'gardener-bot', 'butler', 'toy-robot', 'space-robot',
+          'delivery-bot', 'band', 'bird', 'giant-robot', 'lab']
+NAMES.update({'cat': 'Robot Cat', 'drone-bot': 'Drone Bot', 'underwater-robot': 'Underwater Robot', 'gardener-bot': 'Gardener Bot',
+              'butler': 'Robot Butler', 'toy-robot': 'Toy Robot', 'space-robot': 'Space Robot', 'delivery-bot': 'Delivery Bot',
+              'band': 'Robot Band', 'bird': 'Robot Bird', 'giant-robot': 'Giant Robot', 'lab': 'Robot Lab'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

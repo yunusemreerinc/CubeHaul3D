@@ -6,6 +6,9 @@ the plainest to the busiest; and eight sports in their places, each a whole 48 x
 soccer goal, basketball hoop, soccer field, beach volleyball, swimming pool and ski slope. Drawn from simple shapes only
 (no outside artwork).
 
+Four more were added later (Rugby Ball, Cricket Bat, Surfboard and Archery Target), placed among the first ones by
+difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_sports.py LevelSources/sports
 
 Needs Pillow.
@@ -250,6 +253,51 @@ def ski_slope(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The sports things added later.
+
+def rugby_ball(p):
+    p.ell((8, 9, 40, 27), BRN)                                         # the oval ball
+    p.ell((13, 11, 22, 15), '#b07a45')                                 # a shine
+    p.rect((16, 17, 32, 18), LINE)                                     # the seam
+    for x in range(18, 31, 3): p.rect((x, 16, x, 19), LINE)            # its laces
+
+
+def cricket_bat(p):
+    p.poly([(10, 26), (30, 6), (35, 11), (15, 31)], '#e8c48a')         # the flat willow blade
+    p.poly([(10, 26), (30, 6), (31, 7), (11, 27)], '#a8743a')          # its edge
+    p.line([(33, 8), (42, 0)], INK, 3)                                 # the handle grip
+    p.line([(31, 9), (33, 7)], RED, 3)
+    p.ell((36, 22, 42, 28), RED); p.line([(37, 25), (41, 25)], LINE)   # a red ball
+    for (x, y) in ((4, 20), (4, 23), (6, 20)): p.rect((x, y, x, y + 7), '#e8c48a')  # the stumps
+    p.rect((3, 19, 7, 19), BRN)
+
+
+def archery_target(p):
+    p.line([(14, 30), (20, 18)], BRN, 2); p.line([(34, 30), (28, 18)], BRN, 2)  # the stand
+    for k, c in enumerate((LINE, INK, BLU, RED, YEL)):                 # the rings
+        p.ell((10 + 3 * k, 3 + 3 * k, 38 - 3 * k, 31 - 3 * k), c)
+    p.line([(26, 15), (40, 5)], BRN, 1)                                # an arrow in the gold
+    p.poly([(40, 5), (44, 3), (42, 7)], GRN); p.poly([(39, 3), (43, 1), (42, 4)], GRN)  # its feathers
+
+
+def surfboard(p):
+    p.rect((0, 22, W - 1, H - 1), SEA)                                 # the sea
+    p.d.chord((10, 6, 48, 32), 90, 230, fill=rgb(SEA))                 # a curling wave
+    p.d.arc((12, 8, 46, 30), 140, 230, fill=rgb(LINE), width=2)        # its foam
+    p.poly([(6, 23), (26, 16), (42, 16), (24, 24)], YEL)               # the board, riding it
+    p.line([(10, 22), (40, 16)], RED, 1)                               # its stripe
+    p.ell((22, 6, 26, 10), '#f2c09b'); p.rect((22, 10, 26, 15), ORG)   # the surfer
+    p.line([(22, 11), (16, 9)], ORG); p.line([(26, 11), (32, 8)], ORG)
+    p.rect((22, 15, 23, 18), BLU); p.rect((25, 15, 26, 17), BLU)
+
+
+ORDER += ['rugby-ball', 'archery-target', 'cricket-bat', 'surfboard']
+NAMES.update({'rugby-ball': 'Rugby Ball', 'archery-target': 'Archery Target', 'cricket-bat': 'Cricket Bat',
+              'surfboard': 'Surfboard'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[20:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

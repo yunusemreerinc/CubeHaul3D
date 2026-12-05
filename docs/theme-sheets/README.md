@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 40 tema / 2403 bölüm, toplam 2549. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 40 tema / 2749 bölüm, toplam 2895. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -38,11 +38,11 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Numbers](07-raf-numbers.png)
 
-## 8. Math (rafta, 12 bölüm)
+## 8. Math (rafta, 24 bölüm)
 
 ![Math](08-raf-math.png)
 
-## 9. Geometry (rafta, 12 bölüm)
+## 9. Geometry (rafta, 24 bölüm)
 
 ![Geometry](09-raf-geometry.png)
 
@@ -50,107 +50,107 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Elements](10-raf-elements.png)
 
-## 11. Planets (rafta, 11 bölüm)
+## 11. Planets (rafta, 24 bölüm)
 
 ![Planets](11-raf-planets.png)
 
-## 12. Traffic Signs (rafta, 12 bölüm)
+## 12. Traffic Signs (rafta, 24 bölüm)
 
 ![Traffic Signs](12-raf-traffic-signs.png)
 
-## 13. Construction (rafta, 12 bölüm)
+## 13. Construction (rafta, 24 bölüm)
 
 ![Construction](13-raf-construction.png)
 
-## 14. Sea Life (rafta, 12 bölüm)
+## 14. Sea Life (rafta, 24 bölüm)
 
 ![Sea Life](14-raf-sea-life.png)
 
-## 15. Space (rafta, 12 bölüm)
+## 15. Space (rafta, 24 bölüm)
 
 ![Space](15-raf-space.png)
 
-## 16. Vegetables (rafta, 12 bölüm)
+## 16. Vegetables (rafta, 24 bölüm)
 
 ![Vegetables](16-raf-vegetables.png)
 
-## 17. Amusement Park (rafta, 12 bölüm)
+## 17. Amusement Park (rafta, 24 bölüm)
 
 ![Amusement Park](17-raf-amusement-park.png)
 
-## 18. Boats (rafta, 12 bölüm)
+## 18. Boats (rafta, 24 bölüm)
 
 ![Boats](18-raf-boats.png)
 
-## 19. Aircraft (rafta, 12 bölüm)
+## 19. Aircraft (rafta, 24 bölüm)
 
 ![Aircraft](19-raf-aircraft.png)
 
-## 20. Land Vehicles (rafta, 12 bölüm)
+## 20. Land Vehicles (rafta, 24 bölüm)
 
 ![Land Vehicles](20-raf-land-vehicles.png)
 
-## 21. Instruments (rafta, 12 bölüm)
+## 21. Instruments (rafta, 24 bölüm)
 
 ![Instruments](21-raf-instruments.png)
 
-## 22. Sports (rafta, 20 bölüm)
+## 22. Sports (rafta, 24 bölüm)
 
 ![Sports](22-raf-sports.png)
 
-## 23. New Year (rafta, 12 bölüm)
+## 23. New Year (rafta, 24 bölüm)
 
 ![New Year](23-raf-new-year.png)
 
-## 24. Halloween (rafta, 12 bölüm)
+## 24. Halloween (rafta, 24 bölüm)
 
 ![Halloween](24-raf-halloween.png)
 
-## 25. Zoo (rafta, 12 bölüm)
+## 25. Zoo (rafta, 24 bölüm)
 
 ![Zoo](25-raf-zoo.png)
 
-## 26. Sky (rafta, 12 bölüm)
+## 26. Sky (rafta, 24 bölüm)
 
 ![Sky](26-raf-sky.png)
 
-## 27. Robots (rafta, 12 bölüm)
+## 27. Robots (rafta, 24 bölüm)
 
 ![Robots](27-raf-robots.png)
 
-## 28. Dinosaurs (rafta, 12 bölüm)
+## 28. Dinosaurs (rafta, 24 bölüm)
 
 ![Dinosaurs](28-raf-dinosaurs.png)
 
-## 29. Weather (rafta, 12 bölüm)
+## 29. Weather (rafta, 24 bölüm)
 
 ![Weather](29-raf-weather.png)
 
-## 30. Continents (rafta, 8 bölüm)
+## 30. Continents (rafta, 24 bölüm)
 
 ![Continents](30-raf-continents.png)
 
-## 31. Clocks (rafta, 12 bölüm)
+## 31. Clocks (rafta, 24 bölüm)
 
 ![Clocks](31-raf-clocks.png)
 
-## 32. Professions (rafta, 12 bölüm)
+## 32. Professions (rafta, 24 bölüm)
 
 ![Professions](32-raf-professions.png)
 
-## 33. Energy (rafta, 12 bölüm)
+## 33. Energy (rafta, 24 bölüm)
 
 ![Energy](33-raf-energy.png)
 
-## 34. Buildings (rafta, 11 bölüm)
+## 34. Buildings (rafta, 24 bölüm)
 
 ![Buildings](34-raf-buildings.png)
 
-## 35. Retro (rafta, 12 bölüm)
+## 35. Retro (rafta, 24 bölüm)
 
 ![Retro](35-raf-retro.png)
 
-## 36. Spacecraft (rafta, 12 bölüm)
+## 36. Spacecraft (rafta, 24 bölüm)
 
 ![Spacecraft](36-raf-spacecraft.png)
 
@@ -158,7 +158,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Emojis](37-raf-emojis.png)
 
-## 38. Architecture (rafta, 12 bölüm)
+## 38. Architecture (rafta, 24 bölüm)
 
 ![Architecture](38-raf-architecture.png)
 

@@ -4,6 +4,9 @@ Twelve sea creatures under water, each on a 48 x 36 board of sea over a sandy fl
 jellyfish, crab, seahorse, pufferfish, octopus, dolphin, whale, shark, stingray, lobster and squid, from the plainest
 to the busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Sea Urchin, Sea Slug, Clam, Manatee, Walrus, Sea Turtle, Anglerfish, Swordfish, Sea Otter,
+Sea Anemone, Hermit Crab and Moray Eel), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_sea_life.py LevelSources/sea-life
 
 Needs Pillow.
@@ -156,6 +159,137 @@ def squid(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The creatures added later.
+
+def urchin(p):
+    for k in range(18):                                                # spines
+        a = math.radians(180 + k * 10.6)
+        p.line([(23.5, 25), (23.5 + 16 * math.cos(a), 25 + 15 * math.sin(a))], '#7b4fa8', 1)
+    p.ell((13, 16, 34, 34), '#4a2c6a')
+    p.ell((17, 19, 23, 23), '#7b4fa8')                                 # a shine
+
+
+def clam(p):
+    p.d.pieslice((8, 6, 40, 38), 200, 340, fill=rgb('#d9a6c7'))        # the upper shell, open
+    p.d.pieslice((8, 14, 40, 46), 180, 360, fill=rgb('#b07a9c'))       # the lower shell
+    for x in (14, 19, 24, 29, 34): p.line([(24, 30), (x, 17)], '#b07a9c')  # ribs
+    p.ell((20, 24, 27, 30), WHT)                                       # the pearl
+    p.rect((8, 30, 40, 31), '#8a5a7c')
+
+
+def manatee(p):
+    p.ell((6, 10, 38, 28), '#8e8e8e')                                  # body
+    p.ell((30, 11, 44, 24), '#8e8e8e')                                 # head
+    p.ell((38, 16, 46, 24), '#6e6e6e')                                 # snout
+    p.ell((-2, 12, 10, 26), '#6e6e6e')                                 # round paddle tail
+    p.poly([(28, 24), (25, 31), (32, 25)], '#6e6e6e')                  # flipper
+    for (x, y) in ((42, 19), (44, 21)): p.rect((x, y, x, y), INK)      # whiskers
+    p.eye(37, 15)
+
+
+def slug(p):
+    p.ell((6, 18, 42, 30), '#7e3ff2')                                  # body
+    p.rect((6, 26, 42, 30), SEA); p.ell((4, 24, 44, 31), '#ffe066')    # its yellow frill
+    p.ell((6, 18, 42, 29), '#7e3ff2')
+    for x in range(10, 38, 4): p.ell((x, 13, x + 3, 20), '#ff9f1c')    # gills along its back
+    p.line([(37, 19), (40, 12)], '#ff9f1c', 2); p.line([(40, 20), (44, 13)], '#ff9f1c', 2)  # horns
+
+
+def otter(p):
+    p.rect((0, 0, W - 1, 4), BUBBLE)                                   # the surface
+    p.ell((6, 4, 38, 14), '#7b4a2a')                                   # floating on its back
+    p.ell((14, 6, 30, 12), '#d9b38c')                                  # pale belly
+    p.ell((34, 1, 45, 11), '#d9b38c')                                  # head
+    p.ell((42, 5, 44, 7), INK)                                         # nose
+    p.eye(38, 5)
+    p.ell((22, 2, 27, 7), '#e2725b')                                   # a shell on its belly
+    p.poly([(6, 9), (0, 6), (0, 13)], '#7b4a2a')                       # tail
+    p.ell((14, 12, 18, 17), '#5a341c'); p.ell((26, 12, 30, 17), '#5a341c')  # paws under water
+
+
+def walrus(p):
+    p.ell((4, 12, 34, 32), '#b07a62')                                  # body on the sand
+    p.ell((24, 6, 42, 24), '#b07a62')                                  # head
+    p.ell((30, 15, 44, 23), '#d9a48c')                                 # muzzle
+    p.rect((33, 22, 34, 31), WHT); p.rect((39, 22, 40, 31), WHT)       # tusks
+    for y in (17, 19): p.line([(36, y), (44, y + 1)], '#8a5a45')       # whiskers
+    p.poly([(14, 28), (8, 33), (20, 33)], '#8a5a45')                   # flipper
+    p.eye(31, 12)
+
+
+def turtle(p):
+    p.ell((9, 7, 21, 16), '#9ccc65'); p.ell((9, 22, 21, 31), '#9ccc65')    # back flippers
+    p.ell((25, 2, 41, 12), '#9ccc65'); p.ell((25, 23, 41, 33), '#9ccc65')  # front flippers
+    p.ell((37, 13, 46, 21), '#9ccc65')                                 # head
+    p.ell((8, 9, 40, 27), '#2e7d32')                                   # shell
+    for (x, y) in ((16, 13), (24, 12), (32, 13), (16, 19), (24, 20), (32, 19)):
+        p.ell((x - 3, y - 2, x + 3, y + 2), '#81c784')                 # its plates
+    p.eye(42, 16)
+
+
+def swordfish(p):
+    p.line([(36, 17), (47, 15)], '#5c6b7a', 2)                         # the sword
+    p.ell((8, 12, 38, 23), '#1f4e79')                                  # body
+    p.ell((14, 18, 36, 23), '#9fb3c8')                                 # belly
+    p.poly([(16, 13), (19, 3), (25, 13)], '#3b6fa0')                   # dorsal sail
+    p.poly([(9, 17), (1, 8), (4, 17), (1, 27)], '#3b6fa0')             # tail
+    p.poly([(26, 21), (23, 27), (30, 22)], '#3b6fa0')                  # fin
+    p.eye(33, 16)
+
+
+def anemone(p):
+    p.ell((8, 26, 40, 36), '#7d7d8c')                                  # its rock
+    p.rect((17, 16, 30, 28), '#e85d75')                                # column
+    for k in range(9):                                                 # tentacles
+        x = 13 + k * 2.6
+        p.line([(23.5, 17), (x, 5 + abs(k - 4))], '#ff9eb0', 2)
+    p.ell((33, 9, 44, 15), '#ff8c1a')                                  # a clownfish at home
+    p.rect((36, 9, 37, 15), WHT); p.rect((40, 9, 41, 15), WHT)
+    p.poly([(44, 12), (47, 9), (47, 15)], '#ff8c1a')
+    p.eye(35, 11)
+
+
+def hermit_crab(p):
+    p.ell((16, 10, 40, 32), '#e0b07a')                                 # the borrowed shell
+    p.d.arc((21, 14, 35, 28), 0, 300, fill=rgb('#b5804a'), width=2)    # its spiral
+    p.d.arc((25, 18, 31, 24), 60, 360, fill=rgb('#b5804a'), width=2)
+    p.ell((8, 22, 20, 31), '#e8424f')                                  # the crab peeping out
+    p.ell((3, 19, 10, 26), '#e8424f')                                  # big claw
+    for x in (11, 15, 19): p.line([(x, 29), (x - 2, 33)], '#e8424f', 2)  # legs
+    p.line([(13, 22), (12, 17)], '#b0263a'); p.line([(17, 22), (17, 17)], '#b0263a')
+    p.eye(12, 16); p.eye(17, 16)
+
+
+def moray_eel(p):
+    p.ell((-6, 6, 22, 34), '#5d5d6e'); p.ell((0, 12, 12, 28), INK)    # the rock and its cave
+    p.line([(8, 22), (16, 16), (24, 22), (32, 15)], '#6b8e23', 6)      # the eel's long body
+    p.ell((30, 9, 44, 20), '#6b8e23')                                  # head
+    p.poly([(36, 16), (46, 15), (44, 20), (36, 19)], '#c9a227')        # open mouth
+    p.rect((38, 16, 44, 17), INK)
+    for (x, y) in ((14, 18), (20, 19), (26, 18), (33, 13)): p.rect((x, y, x + 1, y + 1), '#3d5214')  # spots
+    p.eye(36, 12)
+
+
+def anglerfish(p):
+    p.ell((6, 10, 36, 32), '#46345c')                                  # round dark body
+    p.poly([(7, 20), (0, 13), (0, 28)], '#46345c')                     # tail
+    p.poly([(22, 22), (38, 18), (38, 30), (22, 29)], '#1d2333')        # the huge mouth
+    for x in range(24, 38, 3):                                          # teeth
+        p.poly([(x, 19), (x + 2, 19), (x + 1, 23)], WHT); p.poly([(x, 29), (x + 2, 29), (x + 1, 25)], WHT)
+    p.line([(26, 11), (32, 2), (40, 6)], '#8e7aa8', 1)                 # the rod
+    p.ell((38, 5, 43, 10), '#fff176')                                  # its glowing lure
+    p.ell((14, 13, 18, 17), '#fff176'); p.rect((16, 15, 16, 15), INK)  # eye
+
+
+ORDER += ['turtle', 'urchin', 'otter', 'walrus', 'manatee', 'anemone', 'clam', 'swordfish', 'moray-eel',
+          'hermit-crab', 'anglerfish', 'slug']
+NAMES.update({'turtle': 'Sea Turtle', 'urchin': 'Sea Urchin', 'otter': 'Sea Otter', 'walrus': 'Walrus',
+              'manatee': 'Manatee', 'anemone': 'Sea Anemone', 'clam': 'Clam', 'swordfish': 'Swordfish',
+              'moray-eel': 'Moray Eel', 'hermit-crab': 'Hermit Crab', 'anglerfish': 'Anglerfish', 'slug': 'Sea Slug'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

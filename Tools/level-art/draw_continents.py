@@ -6,6 +6,10 @@ map, from the plainest to the busiest. Each continent is filled with its land: d
 where they roughly are. The outlines are drawn here from rough coordinates (longitude, latitude in degrees), one
 point every few hundred kilometres, and projected onto the board (no outside artwork).
 
+Sixteen more were added later (Pacific Ocean, Indian Ocean, Mediterranean Sea, Caribbean Sea, Atlantic Ocean,
+Madagascar, Greenland, Iceland, Pacific Islands, Southern Ocean, Arctic Ocean, Scandinavia, Iberian Peninsula, Borneo,
+Arabian Peninsula and Globe), placed among the first ones by difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -206,6 +210,248 @@ def world_map():
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The oceans, seas, islands and peninsulas added later, and a globe.
+SHALLOW, RED, WOOD, WALL = '#3fc9c9', '#e63946', '#8d5524', '#f3e3c3'
+MADAGASCAR_COAST = [(49.3, -12), (50.4, -15.5), (49.8, -17), (48.8, -20), (47.6, -24), (47.1, -25), (45.2, -25.6), (44, -24.8),
+                    (43.6, -23.3), (43.3, -21.5), (44.4, -19.8), (44.2, -17.8), (44.4, -16.2), (46.3, -15.7), (47.9, -14), (49, -12.2)]
+ICELAND_COAST = [(-22.6, 63.9), (-21, 63.8), (-18.5, 63.4), (-16, 64), (-14.5, 64.4), (-13.6, 65.1), (-14.6, 66.2), (-16, 66.5),
+                 (-17.6, 66.1), (-19.5, 65.8), (-21, 65.9), (-22.4, 66.4), (-23.8, 66), (-24, 65.5), (-22, 65.3), (-24, 64.9),
+                 (-22.5, 64.6), (-21.8, 64.2)]
+BORNEO_COAST = [(109, 1.8), (110, 1.7), (111, 2.6), (113, 3.2), (114, 4.6), (115.5, 5.2), (116.8, 6.9), (117.5, 6.5), (118.5, 5.6),
+                (119.2, 5.2), (118, 4.3), (117.7, 3.1), (118, 1), (117.5, 0), (116.6, -1.5), (116.3, -3.5), (114.6, -4), (113, -3.2),
+                (111.8, -3.5), (110.3, -2.9), (110, -1.5), (109.1, -0.5), (109, 0.8)]
+SULAWESI = [(119.5, -0.5), (120.5, 1), (124.5, 1.5), (121, 0.5), (122.5, -1), (121.5, -2), (123, -5.5), (120.5, -3), (119.5, -5.5)]
+CUBA = [(-85, 21.9), (-84, 22.7), (-81, 23.2), (-77.5, 22.2), (-74.2, 20.2), (-77.5, 19.8), (-78, 21), (-81, 21.8), (-84.5, 21.7)]
+HISPANIOLA = [(-74.4, 19.8), (-72, 19.9), (-69.5, 19.6), (-68.4, 18.5), (-71, 17.6), (-74.4, 18.4)]
+JAMAICA = [(-78.4, 18.5), (-76.2, 18.3), (-76.6, 17.7), (-78.4, 18.1)]
+PUERTO_RICO = [(-67.3, 18.6), (-65.5, 18.5), (-65.5, 17.9), (-67.3, 17.9)]
+SARDINIA = [(8.2, 41), (9.6, 41), (9.6, 39), (8.4, 38.9)]
+CORSICA = [(8.6, 42.9), (9.5, 43), (9.4, 41.4), (8.7, 41.6)]
+CRETE = [(23.5, 35.6), (26.3, 35.3), (26, 34.9), (23.6, 35.2)]
+CYPRUS = [(32.3, 35.1), (34.6, 35.7), (33.9, 34.6), (32.6, 34.6)]
+
+
+def shift(pts, d=360): return [(lon + d, lat) for lon, lat in pts]
+
+
+def polar(m, north, f):
+    """Seen from above a pole: the latitude makes the distance from the middle of the board."""
+    def xy(lon, lat):
+        r = (90 - lat if north else 90 + lat) * f
+        a = math.radians(lon)
+        return (W / 2 + r * math.sin(a), H / 2 + (r * math.cos(a) if north else -r * math.cos(a)))
+    m.xy = xy
+
+
+def ring(m, r, c=GRID):
+    m.d.ellipse((W / 2 - r, H / 2 - r, W / 2 + r, H / 2 + r), outline=rgb(c))
+
+
+def pacific_ocean():
+    m = Map(100, 295, -58, 66, stretch=0.62)
+    m.grid(lats=(0,))
+    for pts in (ASIA, JAPAN, PHILIPPINES, BORNEO, SUMATRA, JAVA, NEW_GUINEA, AUSTRALIA, NEW_ZEALAND): m.land(pts, GREEN)
+    for pts in (NORTH_AMERICA, SOUTH_AMERICA): m.land(shift(pts), GREEN)
+    for (lon, lat) in ((205, 20), (210, -17), (190, -14), (178, -18), (166, -21), (172, 2), (160, 7), (220, -10)):
+        x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(SAND))     # the islands far out in the ocean
+    return m
+
+
+def atlantic_ocean():
+    m = Map(-100, 30, -56, 72, stretch=0.7)
+    m.grid(lats=(0,))
+    for pts in (NORTH_AMERICA, SOUTH_AMERICA, BAFFIN, EUROPE, ITALY, SCANDINAVIA, BRITAIN, IRELAND, ICELAND, AFRICA): m.land(pts, GREEN)
+    m.land(GREENLAND, ICE)
+    m.path([(-30, 60), (-28, 45), (-38, 30), (-30, 15), (-18, 0), (-14, -20), (-15, -40), (-10, -52)], SHALLOW)  # the ridge down the middle of the ocean floor
+    m.land([(-16, 30), (10, 32), (30, 30), (30, 18), (12, 14), (-16, 18)], SAND)  # the Sahara
+    m.land([(-74, 2), (-52, 2), (-44, -4), (-56, -10), (-72, -10)], FOREST)  # the Amazon
+    m.land([(-95, 60), (-75, 60), (-65, 50), (-85, 48), (-100, 52)], FOREST)  # the northern forests
+    for (lon, lat) in ((-25, 38), (-17, 28), (-24, 15), (-14, -8)): x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(SAND))  # islands
+    for (lon, lat) in ((-50, 40), (-30, 22)):                            # ships crossing
+        x, y = m.xy(lon, lat); m.d.rectangle((x - 1, y, x + 1, y), fill=rgb(RED))
+    return m
+
+
+def indian_ocean():
+    m = Map(22, 125, -48, 30)
+    m.grid(lats=(0,))
+    for pts in (AFRICA, MADAGASCAR, ASIA, SRI_LANKA, SUMATRA, JAVA, BORNEO, AUSTRALIA): m.land(pts, GREEN)
+    m.land([(36, 30), (48, 28), (56, 18), (45, 15), (40, 21)], SAND)     # Arabia
+    for (lon, lat) in ((55.5, -4.6), (57.5, -20.3), (73.5, 3.5), (72.5, -7)): x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(SAND))  # small islands
+    return m
+
+
+def arctic_ocean():
+    m = Map(-1, 1, -1, 1, margin=1, stretch=1)
+    polar(m, True, 0.42)
+    for r in (8, 17): ring(m, r)
+    for pts in (NORTH_AMERICA, BAFFIN, EUROPE, SCANDINAVIA, ICELAND, ASIA): m.land(pts, GREEN)
+    m.land(GREENLAND, SNOWCAP)
+    m.d.ellipse((W / 2 - 6, H / 2 - 5, W / 2 + 6, H / 2 + 5), fill=rgb(ICE))  # the sea ice round the North Pole
+    m.d.point((W / 2, H / 2), fill=rgb(RED))
+    return m
+
+
+def southern_ocean():
+    m = Map(-1, 1, -1, 1, margin=1, stretch=1)
+    polar(m, False, 0.36)
+    for r in (12, 17): ring(m, r)
+    for pts in (SOUTH_AMERICA, AFRICA, AUSTRALIA, TASMANIA, NEW_ZEALAND, MADAGASCAR): m.land(pts, GREEN)
+    m.land(ANTARCTICA, ICE)
+    for (lon, lat) in ((-30, -58), (60, -55), (140, -60), (-120, -62)):  # icebergs drifting
+        x, y = m.xy(lon, lat); m.d.rectangle((x, y, x + 1, y), fill=rgb(SNOWCAP))
+    return m
+
+
+def greenland():
+    m = Map(-75, -10, 58, 84)
+    m.grid(lats=(66.6,))                                                 # the Arctic Circle
+    m.land(GREENLAND, ROCK); m.land(BAFFIN, GREEN); m.land(ICELAND, GREEN)
+    cx, cy = -42, 73
+    m.land([(cx + (lon - cx) * 0.8, cy + (lat - cy) * 0.82) for lon, lat in GREENLAND], ICE)  # the ice sheet
+    m.land([(-50, 64), (-52, 66), (-50, 68), (-48, 66)], GREEN)          # green along the west coast
+    return m
+
+
+def madagascar():
+    m = Map(38, 56, -27, -10)
+    m.land([(41, -10), (40, -16), (35, -24), (33, -27), (30, -27), (30, -10)], GREEN)  # Africa's coast
+    m.land(MADAGASCAR_COAST, SAND)
+    m.land([(49.3, -12.5), (50.2, -15.5), (49, -20), (47.6, -24), (46.8, -23), (48.2, -18), (49, -14)], FOREST)  # the eastern rainforest
+    m.land([(45, -17), (47.5, -16), (47.5, -20), (46, -22), (45, -20)], GREEN)  # the highlands
+    m.path([(47, -18), (47.2, -19.5)], ROCK, 2)
+    m.land([(44.2, -18), (45, -17), (45, -22), (44, -23)], DESERT)       # the dry west
+    m.path([(44.3, -16), (46.5, -18.5)], RIVER); m.path([(44.2, -21.5), (46, -21.5)], RIVER)  # rivers
+    m.path([(43.5, -15), (43.4, -20), (43.6, -24)], SHALLOW)             # the reef along the west coast
+    for (lon, lat) in ((43.3, -11.7), (44.4, -12.2), (45.2, -12.8), (55.5, -21), (50, -11.5)):  # the Comoros, Réunion and others
+        x, y = m.xy(lon, lat); m.d.rectangle((x, y, x + 1, y + 1), fill=rgb(SAND))
+    x, y = m.xy(47.5, -18.9); m.d.rectangle((x, y, x + 1, y + 1), fill=rgb(RED))  # the capital
+    return m
+
+
+def iceland():
+    m = Map(-25, -13, 63, 67)
+    m.land(ICELAND_COAST, GREEN)
+    m.land([(-20, 65.3), (-16.5, 65.2), (-15, 64.7), (-17, 64.2), (-20, 64.4)], ROCK)  # the highlands
+    m.land([(-18, 64.6), (-15.5, 64.6), (-15.3, 64.2), (-17, 64.1)], ICE)  # the great glacier
+    m.land([(-20.5, 64.8), (-19.5, 64.85), (-19.6, 64.5)], ICE)
+    m.land([(-19.8, 63.95), (-19.5, 64.05), (-19.2, 63.9)], RED)         # a volcano
+    return m
+
+
+def arabian_peninsula():
+    m = Map(30, 62, 10, 34)
+    m.land(AFRICA, GREEN); m.land(ASIA, SAND)
+    m.land([(44, 22), (52, 23), (55, 20), (50, 17.5), (45, 18)], DESERT)  # the Empty Quarter
+    m.land([(39, 28), (42, 29), (44, 27), (41, 26)], DESERT)
+    m.land([(43, 13.5), (45, 13.5), (44, 16)], ROCK); m.land([(56, 23), (58, 22.5), (59, 23)], ROCK)  # mountains
+    m.path([(46, 33), (48, 30.5)], RIVER)                                # the rivers of the north
+    m.path([(43, 34), (47, 31), (48, 30.5)], RIVER); m.path([(31, 10), (32.5, 20), (31, 26), (31.2, 31)], RIVER)  # the Euphrates and the Nile
+    m.land([(30.5, 31.5), (32, 30), (31.5, 29), (30, 30.5)], FOREST)     # the Nile delta
+    m.land([(35, 31), (36.5, 33.5), (35.8, 34.5), (34.8, 32)], FOREST)   # the green coast of the Levant
+    m.path([(48.5, 29.8), (50.5, 27), (52, 24.8), (55, 24.5)], SHALLOW)  # the shallow Gulf shore
+    m.path([(37.5, 26), (40, 21), (42.5, 15.5)], ROCK)                   # the western mountains
+    for (lon, lat) in ((50.5, 26.1), (54, 24.3), (39.8, 21.4), (46.7, 24.7), (58.4, 23.6)):  # cities
+        x, y = m.xy(lon, lat); m.d.rectangle((x, y, x + 1, y + 1), fill=rgb(RED))
+    for (lon, lat) in ((44, 25.5), (49.5, 25.4), (40.5, 24)):            # oases
+        x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(GREEN))
+    return m
+
+
+def scandinavia():
+    m = Map(3, 33, 54, 72)
+    m.grid(lats=(66.6,))
+    for pts in (EUROPE, SCANDINAVIA): m.land(pts, GREEN)
+    m.land([(12, 60), (17, 62), (22, 66), (26, 66), (28, 62), (29, 60), (24, 60.5), (20, 63), (16, 60)], FOREST)  # forests
+    m.land([(5.5, 59), (8, 62), (14, 67), (19, 69.5), (16, 68), (11, 63), (7, 60)], ROCK)  # the mountains
+    m.land([(7, 60.5), (8, 61.3), (9, 61)], ICE)
+    for (lon, lat) in ((25, 61.5), (27, 62.5), (14.5, 59), (13.5, 58.5)): x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(SEA))  # lakes
+    return m
+
+
+def iberian_peninsula():
+    m = Map(-11, 5, 34.5, 45)
+    m.land(EUROPE, GREEN); m.land(AFRICA, SAND)
+    m.land([(-5, 39), (-2, 39), (-1.5, 40.8), (-3, 41.5), (-5, 41)], SAND)  # the dry plateau in the middle
+    m.path([(-1.8, 43.1), (1, 42.6), (3, 42.4)], ROCK, 2)                # the Pyrenees
+    m.land([(-4, 37.1), (-2.8, 37.2), (-3.2, 36.9)], SNOWCAP)
+    m.land([(2.4, 39.6), (3.4, 39.9), (3.3, 39.3)], GREEN)               # the Balearic Islands
+    m.path([(-8.6, 41.1), (-4, 41.5), (-2, 41.8)], RIVER)                # a river
+    return m
+
+
+def caribbean_sea():
+    m = Map(-90, -58, 7, 26)
+    m.d.rectangle((0, 0, W - 1, H - 1), fill=rgb(SHALLOW))               # the warm shallow sea
+    m.land(NORTH_AMERICA, GREEN); m.land(SOUTH_AMERICA, GREEN)
+    for pts in (CUBA, HISPANIOLA, JAMAICA, PUERTO_RICO): m.land(pts, FOREST)
+    for (lon, lat) in ((-61.7, 17), (-61.3, 15.4), (-61, 14), (-61.5, 12.1), (-61, 10.6), (-62.8, 17.3)):
+        x, y = m.xy(lon, lat); m.d.point((x, y), fill=rgb(SAND))     # the small islands
+    m.d.rectangle((m.xy(-79, 24.5)[0], m.xy(-79, 24.5)[1], m.xy(-76, 23.5)[0], m.xy(-76, 23.5)[1]), fill=rgb(SAND))  # sandbanks
+    return m
+
+
+def mediterranean_sea():
+    m = Map(-8, 38, 29, 47)
+    for pts in (EUROPE, ITALY, SICILY, SARDINIA, CORSICA, CRETE, CYPRUS): m.land(pts, GREEN)
+    m.land(AFRICA, SAND); m.land(ASIA, SAND)
+    m.land([(6, 45.5), (10, 47.5), (14, 47), (11, 46), (7, 44.5)], SNOWCAP)  # the Alps
+    m.path([(31, 29), (31.2, 31)], RIVER)                                # the Nile reaching the sea
+    return m
+
+
+def borneo():
+    m = Map(107, 121, -5, 8)
+    m.grid(lats=(0,))
+    m.land(BORNEO_COAST, GREEN); m.land(SULAWESI, GREEN); m.land(JAVA, GREEN)
+    m.land([(110.5, 1.2), (113.5, 2.5), (116, 4.5), (117.5, 2.5), (116, -1), (114, -2.5), (111, -1.5)], FOREST)  # the rainforest
+    m.land([(116.2, 6.3), (116.8, 6.3), (116.5, 5.6)], ROCK)             # the high mountain
+    m.path([(110.4, -0.5), (112, 0), (113.5, 0.8)], RIVER); m.path([(114.3, -3.3), (114.6, -1), (115, 0.5)], RIVER)
+    return m
+
+
+def pacific_islands():
+    m = Map(150, 215, -26, 24, stretch=1)
+    m.grid(lats=(0,))
+    for (lon, lat, r) in ((178, -18, 2), (168, -16, 1.5), (166, -21.5, 1.5), (186, -13.8, 1), (188, -14.3, 1), (210, -17.6, 1.2),
+                          (204, 20, 1.5), (201, 21.4, 1), (173, 1.4, 1), (171, 7, 1), (160, 6.9, 1), (192, -21, 1), (200, -21.2, 1)):
+        x, y = m.xy(lon, lat); r *= 1.4
+        m.d.ellipse((x - r - 1, y - r - 1, x + r + 1, y + r + 1), fill=rgb(SHALLOW))  # the reef
+        m.d.ellipse((x - r, y - r, x + r, y + r), fill=rgb(SAND))       # the beach
+        m.d.ellipse((x - r + 1, y - r + 1, x + r - 1, y + r - 1), fill=rgb(GREEN))  # the island
+    return m
+
+
+def globe():
+    m = Map(-1, 1, -1, 1, margin=1, stretch=1)
+    m.d.rectangle((0, 0, W - 1, H - 1), fill=rgb(WALL))                  # a desk globe in a room
+    lon0, lat0, R, cx, cy = math.radians(-20), math.radians(20), 14, W / 2, 15
+    def xy(lon, lat):
+        lo, la = math.radians(lon) - lon0, math.radians(lat)
+        x = math.cos(la) * math.sin(lo)
+        y = math.cos(lat0) * math.sin(la) - math.sin(lat0) * math.cos(la) * math.cos(lo)
+        z = math.sin(lat0) * math.sin(la) + math.cos(lat0) * math.cos(la) * math.cos(lo)
+        if z < 0: n = math.hypot(x, y) or 1; x, y = x / n, y / n         # the far side: onto the rim
+        return (cx + R * x, cy - R * y)
+    m.d.rectangle((cx - 6, 32, cx + 6, 34), fill=rgb(WOOD)); m.d.rectangle((cx - 1, 29, cx, 32), fill=rgb(WOOD))  # the stand
+    m.d.arc((cx - R - 2, cy - R - 2, cx + R + 2, cy + R + 2), 90, 300, fill=rgb(WOOD), width=1)  # the meridian ring
+    m.d.ellipse((cx - R, cy - R, cx + R, cy + R), fill=rgb(SEA))
+    m.xy = xy
+    for lat in (-30, 0, 30): m.path([(lon, lat) for lon in range(-110, 71, 5)], GRID)
+    for pts in (NORTH_AMERICA, SOUTH_AMERICA, EUROPE, AFRICA, BRITAIN, SCANDINAVIA, ITALY): m.land(pts, GREEN)
+    m.land(GREENLAND, ICE)
+    m.land([(-15, 18), (-12, 28), (-6, 32), (10, 31), (20, 30), (31, 30), (34, 24), (36, 18), (20, 16), (5, 15), (-15, 15)], SAND)
+    return m
+
+
+ORDER += ['madagascar', 'iceland', 'greenland', 'borneo', 'iberian-peninsula', 'arabian-peninsula', 'scandinavia',
+          'pacific-islands', 'caribbean-sea', 'mediterranean-sea', 'southern-ocean', 'arctic-ocean', 'indian-ocean',
+          'atlantic-ocean', 'pacific-ocean', 'globe']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[8:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[8:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

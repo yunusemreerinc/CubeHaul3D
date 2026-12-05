@@ -4,6 +4,10 @@ Twelve things out in space, each on a 48 x 36 board of night sky with a few star
 satellite, alien, telescope, astronaut, rover, space shuttle, space station and galaxy, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork). The planets have a theme of their own (Planets).
 
+Twelve more were added later (Asteroid, Black Hole, Solar Eclipse, Nebula, Pulsar, Supernova, Wormhole, Star Cluster,
+Space Helmet, Radio Telescope, Exoplanet and Moon Base), placed among the first ones by difficulty, so that the theme is
+24.
+
     python3 Tools/level-art/draw_space.py LevelSources/space
 
 Needs Pillow.
@@ -169,6 +173,122 @@ def galaxy(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The things added later.
+BLACK, PINK, PURPLE = '#000000', '#ff9ecf', '#9b5de5'
+
+
+def asteroid(p):
+    p.poly([(8, 16), (14, 7), (26, 5), (37, 9), (41, 19), (36, 29), (22, 31), (11, 27)], LUNAR)
+    p.poly([(14, 7), (26, 5), (37, 9), (30, 12), (18, 12)], GRY)       # its sunlit top
+    for (x, y, r) in ((18, 18, 3), (30, 21, 4), (24, 26, 2), (35, 14, 2)):
+        p.ell((x - r, y - r, x + r, y + r), LUNAR_DK)                  # craters
+
+
+def black_hole(p):
+    p.ell((4, 11, 43, 25), ORG)                                        # the glowing disc
+    p.ell((9, 13, 38, 23), YEL)
+    p.ell((15, 8, 32, 28), BLACK)                                      # the hole
+    p.rect((9, 17, 38, 19), ORG)                                       # the disc in front
+    p.rect((15, 18, 32, 18), YEL)
+
+
+def solar_eclipse(p):
+    p.ell((9, 3, 38, 32), '#a8e6ff')                                   # the corona
+    p.ell((12, 6, 35, 29), YEL)
+    p.ell((13, 7, 34, 28), BLACK)                                      # the Moon in front of the Sun
+    p.ell((28, 6, 34, 12), WHT)                                        # the diamond ring
+
+
+def pulsar(p):
+    p.poly([(23.5, 18), (8, 0), (17, 0)], BLU); p.poly([(23.5, 18), (39, 35), (30, 35)], BLU)  # its two beams
+    p.d.ellipse((13, 11, 34, 25), outline=rgb(PURPLE), width=2)        # the field around it
+    p.ell((19, 14, 28, 22), WHT)                                       # the spinning star
+    p.ell((21, 16, 26, 20), PINK)
+
+
+def helmet(p):
+    p.rect((12, 29, 35, 35), GRY); p.rect((12, 29, 35, 30), DGR)       # the neck ring
+    p.ell((8, 2, 39, 33), WHT)                                         # the helmet
+    p.ell((12, 8, 35, 27), ORG)                                        # the gold visor
+    p.ell((14, 10, 24, 18), YEL)                                       # its shine
+    p.rect((37, 13, 40, 19), RED)                                      # a lamp
+
+
+def wormhole(p):
+    for k, c in enumerate((PURPLE, BLU, PINK, PURPLE, BLU)):           # the tunnel, ring after ring
+        p.ell((4 + 4 * k, 2 + 3 * k, 43 - 4 * k, 33 - 3 * k), c)
+        p.ell((5 + 4 * k, 3 + 3 * k, 42 - 4 * k, 32 - 3 * k), SKY)
+    p.ell((22, 16, 25, 19), WHT)                                       # light at the far end
+
+
+def supernova(p):
+    for k in range(16):                                                # the blast
+        a = math.radians(k * 22.5)
+        r = 17 if k % 2 else 12
+        p.line([(23.5, 17.5), (23.5 + r * math.cos(a), 17.5 + r * 0.9 * math.sin(a))], RED if k % 2 else ORG, 2)
+    p.d.ellipse((11, 6, 36, 29), outline=rgb(ORG), width=1)            # the shell of gas
+    p.poly(star(23.5, 17.5, 8, 3.5, 4, -90), YEL)
+    p.ell((21, 15, 26, 20), WHT)
+
+
+def nebula(p):
+    for (box, c) in (((2, 6, 26, 26), PURPLE), ((18, 2, 44, 22), PINK), ((14, 16, 40, 34), BLU), ((10, 10, 30, 26), PINK),
+                     ((24, 10, 36, 24), PURPLE)):
+        p.ell(box, c)                                                  # clouds of glowing gas
+    for (x, y) in ((12, 14), (30, 8), (22, 26), (34, 18), (18, 20)):
+        p.rect((x, y, x, y), WHT)                                      # young stars inside
+    p.ell((20, 15, 23, 18), WHT)
+
+
+def exoplanet(p):
+    p.ell((-10, -10, 12, 12), RED); p.ell((-6, -6, 8, 8), ORG)        # its red star
+    p.d.arc((4, 4, 46, 34), 20, 160, fill=rgb(DGR))                    # its orbit
+    p.ell((18, 10, 38, 30), GRN)                                       # the planet
+    p.ell((21, 14, 28, 20), BLU); p.ell((29, 21, 35, 26), BLU)         # seas
+    p.ell((22, 11, 33, 15), WHT)                                       # clouds
+    p.line([(12, 22), (44, 17)], YEL, 2)                               # a thin ring
+
+
+def star_cluster(p):
+    p.ell((6, 3, 42, 33), '#2c3570')                                   # the glow of a thousand stars
+    p.ell((14, 9, 34, 27), '#3d4a8f')
+    for k in range(40):                                                # the stars, thicker in the middle
+        a, r = k * 2.4, 3 + (k * 7) % 15
+        x, y = 23.5 + r * math.cos(a), 18 + r * 0.8 * math.sin(a)
+        p.rect((x, y, x, y), (WHT, YEL, BLU, STAR)[k % 4])
+    p.ell((21, 15, 26, 20), WHT)
+
+
+def radio_telescope(p):
+    p.rect((0, 29, W - 1, H - 1), GRN)                                 # a field on Earth
+    p.rect((18, 22, 29, 30), DGR); p.poly([(20, 22), (27, 22), (25, 14), (22, 14)], GRY)  # the mount
+    p.d.chord((6, -2, 40, 30), 120, 300, fill=rgb(WHT))                # the dish, tilted to the sky
+    p.line([(11, 23), (35, 3)], GRY, 2)
+    p.line([(23, 13), (30, 6)], DGR); p.rect((29, 4, 31, 6), RED)      # the receiver
+    for k in range(3): p.d.arc((32 + 3 * k, -8 + 3 * k, 46, 6), 120, 200, fill=rgb(YEL))  # signals coming in
+
+
+def moon_base(p):
+    p.ground(26)
+    p.ell((36, 2, 45, 11), BLU); p.ell((38, 4, 42, 8), GRN)            # the Earth in the sky
+    p.d.pieslice((3, 14, 21, 38), 180, 360, fill=rgb(WHT))             # domes
+    p.d.pieslice((26, 18, 38, 34), 180, 360, fill=rgb(WHT))
+    p.rect((20, 23, 27, 25), GRY)                                      # the tunnel between them
+    for (x, y) in ((8, 20), (14, 20), (31, 22)): p.rect((x, y, x + 2, y + 1), BLU)  # windows
+    p.rect((41, 13, 41, 26), WHT); p.rect((40, 12, 42, 12), RED)      # an antenna
+    p.d.pieslice((6, 5, 14, 13), 0, 180, fill=rgb(GRY)); p.rect((10, 9, 10, 14), GRY)  # a dish on the roof
+
+
+ORDER += ['black-hole', 'nebula', 'asteroid', 'supernova', 'pulsar', 'wormhole', 'star-cluster', 'exoplanet',
+          'radio-telescope', 'helmet', 'moon-base', 'solar-eclipse']
+NAMES.update({'black-hole': 'Black Hole', 'nebula': 'Nebula', 'asteroid': 'Asteroid', 'supernova': 'Supernova',
+              'pulsar': 'Pulsar', 'wormhole': 'Wormhole', 'star-cluster': 'Star Cluster', 'exoplanet': 'Exoplanet',
+              'radio-telescope': 'Radio Telescope', 'helmet': 'Space Helmet', 'moon-base': 'Moon Base',
+              'solar-eclipse': 'Solar Eclipse'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

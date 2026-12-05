@@ -5,6 +5,10 @@ outdoors under the sky over grass: wall clock, hourglass, alarm clock, wristwatc
 watch, sundial, cuckoo clock, grandfather clock, clock tower and clock shop, from the plainest to the busiest. Drawn
 from simple shapes only (no outside artwork).
 
+Twelve more were added later (Kitchen Timer, Candle Clock, Metronome, Water Clock, Flip Clock, Chess Clock, Mantel
+Clock, Clock Radio, Station Clock, Calendar Clock, Atomic Clock and Astronomical Clock), placed among the first ones by
+difficulty, so that the theme is 24.
+
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
 
@@ -187,6 +191,147 @@ def clock_shop(p):
 
 ORANGE = '#ff8c2b'
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The clocks added later.
+CREAM, WAX, FLAME, WATER, SILVER = FACE, '#fff59d', '#ff8c2b', '#5ab4e6', '#c9ced8'
+
+
+FONT = {'0': ('111', '101', '101', '101', '111'), '1': ('010', '110', '010', '010', '111'), '2': ('111', '001', '111', '100', '111'),
+        '3': ('111', '001', '111', '001', '111'), '6': ('111', '100', '111', '101', '111'), ':': ('0', '1', '0', '1', '0')}
+
+
+def digits(p, x, y, text, c, sy=2):
+    """Small digits three wide and five rows high, each row sy tall."""
+    for ch in text:
+        for r, row in enumerate(FONT[ch]):
+            for k, bit in enumerate(row):
+                if bit == '1': p.rect((x + k, y + r * sy, x + k, y + r * sy + sy - 1), c)
+        x += len(FONT[ch][0]) + 1
+
+
+def kitchen_timer(p):
+    p.rect((4, 27, 44, 31), SILVER)                                      # the kitchen counter
+    p.ell((12, 6, 36, 30), RED)                                          # a round tomato-red timer
+    p.ell((15, 13, 33, 29), FACE)                                        # the white dial
+    for k in range(12):
+        a = math.radians(k * 30); p.dot(round(24 + 7 * math.sin(a)), round(21 - 7 * math.cos(a)), INK)
+    p.poly([(24, 14), (23, 21), (25, 21)], INK)                          # the pointer
+    p.poly([(20, 7), (24, 2), (28, 7)], GRN)                             # the green leaves on top
+
+
+def metronome(p):
+    p.poly([(14, 31), (20, 3), (28, 3), (34, 31)], WOOD)                 # the wooden pyramid
+    p.poly([(18, 27), (22, 7), (26, 7), (30, 27)], CREAM)                # its open front
+    for y in range(9, 26, 3): p.line([(23, y), (25, y)], INK)            # the scale
+    p.line([(24, 26), (32, 6)], INK, 1)                                  # the arm, ticking to one side
+    p.rect((28, 12, 31, 15), GOLD)                                       # the sliding weight
+    p.rect((12, 30, 36, 31), DWOOD)
+
+
+def water_clock(p):
+    p.rect((14, 3, 34, 12), GREY); p.rect((16, 4, 32, 10), WATER)       # the upper bowl, full
+    p.line([(24, 12), (24, 18)], WATER)                                  # water dripping down
+    p.rect((12, 18, 36, 30), FACE); p.rect((12, 18, 13, 30), GREY); p.rect((35, 18, 36, 30), GREY)  # the glass jar
+    p.rect((14, 24, 34, 29), WATER)                                      # the water rising in it
+    for y in (20, 23, 26, 29): p.line([(36, y), (39, y)], INK)           # the hour marks
+    p.rect((10, 30, 38, 31), WOOD)
+
+
+def candle_clock(p):
+    p.rect((12, 29, 36, 31), GOLD); p.ell((14, 27, 34, 31), GOLD)        # the brass dish
+    p.rect((19, 10, 29, 28), WAX)                                        # the tall candle
+    for y in range(12, 28, 4): p.line([(19, y), (29, y)], RED)           # the hour bands
+    p.line([(24, 6), (24, 9)], INK)                                      # the wick
+    p.ell((22, 1, 26, 8), FLAME); p.ell((23, 4, 25, 7), GOLD)            # the flame
+    p.rect((29, 14, 30, 19), WAX)                                        # wax running down
+
+
+def mantel_clock(p):
+    p.rect((0, 24, W - 1, 27), DWOOD)                                    # the mantelpiece
+    p.rect((4, 27, 8, 31), DWOOD); p.rect((40, 27, 44, 31), DWOOD)
+    p.d.chord((10, 2, 38, 30), 180, 360, fill=rgb(WOOD))                 # the arched clock
+    p.rect((10, 15, 38, 23), WOOD)
+    p.dial(24, 14, 7, 10, 10, rim=GOLD, rim_w=1)
+    p.rect((8, 22, 40, 23), GOLD)                                        # its brass foot
+    p.rect((3, 16, 5, 23), WAX); p.rect((43, 16, 45, 23), WAX)           # candles at each end
+
+
+def radio(p):
+    p.d.rounded_rectangle((4, 8, 44, 30), radius=4, fill=rgb(GREY))      # the clock radio
+    p.rect((6, 9, 26, 22), INK)                                          # the time
+    digits(p, 8, 11, '06:30', '#3ddc84')
+    for y in range(11, 27, 2): p.line([(28, y), (41, y)], INK)           # the speaker grille
+    for x in (8, 13, 18): p.rect((x, 24, x + 3, 26), RED)                # buttons
+    p.line([(40, 8), (46, 0)], SILVER)                                   # the aerial
+
+
+def chess_clock(p):
+    p.rect((0, 26, W - 1, 30), FACE); p.rect((0, 26, 7, 30), INK); p.rect((16, 26, 23, 30), INK); p.rect((32, 26, 39, 30), INK)  # a chessboard edge
+    p.poly([(4, 24), (44, 24), (40, 8), (8, 8)], WOOD)                   # the double case
+    p.dial(15, 16, 6, 10, 5, rim=INK, rim_w=1, ticks=False)              # two faces
+    p.dial(33, 16, 6, 11, 55, rim=INK, rim_w=1, ticks=False)
+    p.rect((12, 5, 18, 8), RED); p.rect((30, 7, 36, 8), RED)             # the buttons, one pressed
+
+
+def atomic_clock(p):
+    p.rect((4, 2, 44, 30), SILVER)                                       # the lab machine
+    p.rect((7, 5, 41, 13), INK)
+    digits(p, 9, 6, '12:00:00', '#3ddc84', 1)                            # the time to the second
+    p.ell((8, 16, 20, 28), BLU); p.ell((12, 20, 16, 24), FACE)           # an atom on it
+    p.ell((6, 20, 22, 24), '#7fc8f0'); p.ell((12, 14, 16, 30), '#7fc8f0')
+    p.ell((12, 20, 16, 24), RED)
+    for y in (17, 21, 25): p.rect((26, y, 40, y + 1), GREY)              # dials and slots
+    p.rect((26, 27, 30, 29), GRN); p.rect((34, 27, 38, 29), RED)
+
+
+def astronomical_clock(p):
+    p.rect((8, 0, 40, 31), '#c9b48e')                                    # the old tower wall
+    p.ell((10, 2, 38, 30), GOLD)                                         # the great dial
+    p.ell((12, 4, 36, 28), BLU)                                          # the sky
+    p.d.chord((12, 4, 36, 28), 20, 160, fill=rgb(DWOOD))                 # the earth below
+    p.ell((17, 9, 31, 23), '#7fc8f0')
+    for k in range(12):
+        a = math.radians(k * 30); p.dot(round(24 + 11 * math.sin(a)), round(16 - 11 * math.cos(a)), FACE)
+    p.line([(24, 16), (31, 8)], GOLD); p.ell((29, 6, 33, 10), GOLD)     # the sun hand
+    p.line([(24, 16), (17, 21)], FACE); p.ell((15, 19, 18, 22), FACE)    # the moon hand
+    p.ell((22, 14, 26, 18), GOLD)
+
+
+def flip_clock(p):
+    p.rect((0, 28, W - 1, 30), DWOOD)                                    # a shelf
+    p.d.rounded_rectangle((4, 6, 44, 28), radius=3, fill=rgb(INK))       # the case
+    for x in (7, 16, 26, 35):                                            # four flip cards
+        p.rect((x, 9, x + 7, 24), '#3a4152'); p.line([(x, 16), (x + 7, 16)], INK)
+    for (x, c) in ((9, FACE), (18, FACE), (28, FACE), (37, FACE)): p.rect((x + 1, 11, x + 3, 22), c)  # 1 1 1 1
+    p.rect((24, 13, 24, 14), RED); p.rect((24, 18, 24, 19), RED)
+
+
+def station_clock(p):
+    p.rect((0, 26, W - 1, 30), GREY); p.rect((0, 26, W - 1, 27), GOLD)  # the platform, its yellow line
+    p.rect((22, 12, 26, 26), INK)                                        # the post
+    p.dial(24, 11, 9, 8, 12, rim=INK, rim_w=2)                           # the big round clock
+    p.line([(24, 11), (24 + 7, 11 + 3)], RED)                            # the red seconds hand
+    p.ell((30, 12, 32, 14), RED)
+    for x in (2, 40): p.rect((x, 16, x + 6, 26), '#c08a5a'); p.rect((x + 1, 18, x + 5, 21), '#d7ecf5')  # a train's ends
+
+
+def calendar_clock(p):
+    p.rect((10, 2, 38, 31), WOOD)                                        # the tall case
+    p.dial(24, 10, 7, 3, 15, rim=GOLD, rim_w=1)                          # the clock on top
+    p.dial(24, 23, 5, 6, 0, rim=GOLD, rim_w=1, ticks=False, hand=RED)    # the calendar dial below
+    p.rect((12, 21, 17, 25), FACE); p.rect((13, 22, 16, 24), INK)        # the day
+    p.rect((31, 21, 36, 25), FACE); p.rect((32, 22, 35, 24), INK)        # the month
+    p.rect((8, 29, 40, 31), DWOOD)
+
+
+OUTDOORS.add('station-clock')
+ORDER += ['kitchen-timer', 'metronome', 'candle-clock', 'water-clock', 'mantel-clock', 'radio', 'flip-clock',
+          'chess-clock', 'station-clock', 'calendar-clock', 'atomic-clock', 'astronomical-clock']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[12:]})
+NAMES['radio'] = 'Clock Radio'
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

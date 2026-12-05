@@ -4,6 +4,10 @@ Twelve things that fly, each on a 48 x 36 board of sky with a few clouds: paper 
 biplane, propeller plane, seaplane, helicopter, drone, fighter jet, cargo plane and airliner, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Supersonic Jet, Business Jet, Air Ambulance, Gyrocopter, Paraglider, Tiltrotor, Hang
+Glider, Crop Duster, Stunt Plane, Water Bomber, Control Tower and Airport), placed among the first ones by difficulty,
+so that the theme is 24.
+
     python3 Tools/level-art/draw_aircraft.py LevelSources/aircraft
 
 Needs Pillow.
@@ -155,6 +159,143 @@ def airliner(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The aircraft added later.
+FIELD, ROAD = '#7cc95a', '#4a5266'
+
+
+def paraglider(p):
+    p.d.chord((6, 2, 42, 18), 180, 360, fill=rgb(ORG))                 # the canopy
+    for x in range(10, 40, 8): p.rect((x, 2, x + 3, 9), YEL)           # its cells
+    p.d.chord((6, 6, 42, 14), 180, 360, fill=rgb(SKY))                 # (a thin arc)
+    for x in (8, 16, 32, 40): p.line([(x, 8), (24, 26)], INK)          # the lines
+    p.ell((22, 23, 26, 27), YEL); p.rect((21, 27, 27, 31), RED)        # the pilot
+
+
+def hang_glider(p):
+    p.poly([(4, 16), (24, 6), (44, 16), (24, 12)], RED)                # the wing
+    p.poly([(24, 6), (44, 16), (24, 12)], YEL)
+    p.line([(24, 12), (18, 24)], INK); p.line([(24, 12), (30, 24)], INK)  # the frame
+    p.line([(16, 24), (32, 24)], INK)                                  # the bar
+    p.ell((22, 18, 25, 21), ORG); p.rect((25, 20, 34, 22), BLU)        # the pilot, lying flat
+
+
+def gyrocopter(p):
+    p.line([(4, 6), (44, 9)], INK, 1)                                  # the free-spinning rotor
+    p.rect((23, 7, 24, 15), DGR)                                       # its mast
+    p.ell((14, 14, 32, 24), YEL); p.poly([(30, 15), (38, 18), (30, 22)], YEL)  # the open body
+    p.ell((17, 12, 21, 16), RED)                                       # the pilot's helmet
+    p.rect((10, 13, 12, 24), DGR)                                      # the pusher propeller
+    p.line([(14, 20), (4, 18)], DGR); p.rect((2, 14, 4, 20), RED)      # the tail
+    p.ell((18, 25, 21, 28), INK); p.ell((28, 25, 31, 28), INK)         # wheels
+
+
+def crop_duster(p):
+    p.rect((0, 28, W - 1, H - 1), FIELD)                               # the field
+    for x in range(2, 48, 6): p.rect((x, 30, x + 3, 30), GRN)          # rows of crops
+    p.ell((18, 8, 42, 16), YEL); p.poly([(40, 10), (45, 12), (40, 14)], YEL)  # the plane
+    p.rect((14, 13, 36, 15), YEL); p.rect((20, 6, 23, 9), INK)         # wing and cockpit
+    p.poly([(18, 12), (12, 5), (16, 12)], YEL)                         # tail
+    p.rect((45, 9, 45, 15), INK)                                       # propeller
+    for k in range(5): p.line([(16 + 4 * k, 16), (10 + 4 * k, 26)], GRY)  # the spray
+
+
+def stunt_plane(p):
+    p.d.ellipse((4, 4, 26, 26), outline=rgb(GRY), width=3)             # the smoke loop
+    p.line([(26, 15), (32, 15)], GRY, 3)
+    p.ell((30, 12, 46, 18), RED); p.rect((34, 9, 38, 21), RED)         # the plane
+    for x in (35, 37): p.rect((x, 10, x, 20), YEL)                     # stripes on the wing
+    p.ell((38, 11, 41, 14), WIN)                                       # canopy
+    p.poly([(31, 12), (29, 8), (32, 12)], RED)                         # tail
+    p.rect((46, 13, 46, 17), INK)
+
+
+def water_bomber(p):
+    p.rect((0, 30, W - 1, H - 1), WATER)
+    p.ell((6, 6, 40, 15), YEL); p.ell((8, 11, 40, 16), RED)            # the boat-shaped body
+    p.rect((14, 4, 32, 6), YEL)                                        # high wing
+    for x in (17, 27): p.ell((x, 1, x + 4, 9), DGR)                    # engines
+    p.poly([(8, 9), (2, 2), (6, 10)], YEL)                             # tail
+    for x in range(14, 32, 3): p.rect((x, 9, x + 1, 10), WIN)          # windows
+    for (x, y) in ((16, 19), (20, 22), (24, 20), (18, 25), (22, 27), (26, 24), (21, 17)):
+        p.ell((x, y, x + 2, y + 2), BLU)                               # the water falling
+
+
+def business_jet(p):
+    p.ell((6, 14, 44, 21), CLOUD); p.poly([(42, 15), (47, 18), (42, 20)], CLOUD)  # the sleek body
+    p.rect((8, 18, 42, 18), NAVY)                                      # its stripe
+    for x in range(18, 38, 4): p.rect((x, 16, x + 1, 16), WIN)         # round windows
+    p.poly([(20, 19), (14, 28), (18, 28), (28, 19)], GRY)              # the swept wing
+    p.poly([(8, 15), (3, 6), (6, 6), (12, 15)], NAVY)                  # the T-tail
+    p.rect((2, 5, 8, 6), NAVY)
+    p.ell((9, 13, 16, 17), GRY)                                        # an engine at the back
+
+
+def tiltrotor(p):
+    p.ell((8, 16, 40, 24), DGR); p.poly([(38, 17), (45, 20), (38, 23)], DGR)  # the body
+    p.poly([(10, 18), (4, 9), (8, 9), (14, 18)], DGR)                  # tail
+    p.rect((14, 15, 34, 16), GRY)                                      # the wing
+    for x in (13, 33):                                                 # the tilting engines, pointing up
+        p.rect((x, 8, x + 3, 16), GRY)
+        p.line([(x - 6, 7), (x + 9, 7)], INK, 2)                       # their big rotors
+    for x in range(22, 36, 4): p.rect((x, 18, x + 1, 19), WIN)
+    p.rect((38, 18, 41, 19), WIN)
+
+
+def supersonic_jet(p):
+    p.poly([(4, 15), (40, 15), (47, 19), (40, 21), (4, 20)], CLOUD)    # the long needle body
+    p.poly([(12, 18), (30, 17), (12, 27)], GRY)                        # the delta wing
+    p.poly([(6, 18), (3, 9), (8, 9), (12, 18)], CLOUD)                 # tail fin
+    p.rect((16, 21, 26, 22), DGR)                                      # engines
+    p.rect((14, 17, 38, 17), NAVY)                                     # a stripe
+    p.rect((40, 17, 42, 18), WIN)                                      # cockpit
+    for x in (6, 10, 14): p.rect((x, 26 + x // 6, x + 2, 26 + x // 6), WIN)  # its shock-cone haze
+
+
+def ambulance(p):
+    p.line([(4, 6), (42, 6)], INK, 2); p.rect((22, 6, 24, 11), INK)    # rotor and mast
+    p.ell((14, 10, 38, 26), RED)                                       # the body
+    p.ell((28, 12, 37, 20), WIN)                                       # the windscreen
+    p.poly([(16, 16), (2, 15), (2, 19), (16, 21)], RED)                # the tail boom
+    p.rect((0, 11, 3, 19), RED); p.line([(0, 13), (6, 13)], INK)       # tail rotor
+    p.rect((18, 15, 26, 21), CLOUD); p.rect((21, 14, 23, 22), CLOUD)   # white cross panel
+    p.rect((21, 17, 23, 19), RED); p.rect((19, 18, 25, 18), RED); p.rect((22, 16, 22, 20), RED)
+    p.line([(14, 28), (36, 28)], INK); p.line([(18, 25), (18, 28)], INK); p.line([(32, 25), (32, 28)], INK)  # skids
+
+
+def control_tower(p):
+    p.rect((0, 30, W - 1, H - 1), FIELD); p.rect((0, 32, W - 1, 34), ROAD)  # the runway
+    for x in range(2, 48, 6): p.rect((x, 33, x + 2, 33), CLOUD)
+    p.poly([(18, 30), (30, 30), (28, 12), (20, 12)], GRY)              # the tower
+    p.poly([(14, 6), (34, 6), (32, 12), (16, 12)], WIN)                # its glass cab
+    for x in (19, 24, 29): p.rect((x, 6, x, 12), INK)
+    p.rect((14, 4, 34, 6), DGR)                                        # the roof
+    p.rect((23, 0, 24, 4), INK); p.rect((22, 0, 25, 0), RED)           # antenna and light
+    p.rect((34, 18, 44, 30), CLOUD); p.rect((36, 20, 42, 23), WIN)     # a building at its foot
+    p.poly([(36, 26), (44, 25), (42, 27)], YEL)                        # a windsock
+
+
+def airport(p):
+    p.rect((0, 26, W - 1, H - 1), FIELD); p.rect((0, 30, W - 1, 34), ROAD)  # the runway
+    for x in range(2, 48, 6): p.rect((x, 32, x + 2, 32), CLOUD)
+    p.rect((2, 16, 30, 26), GRY); p.rect((2, 16, 30, 17), DGR)         # the terminal
+    for x in range(4, 30, 4): p.rect((x, 19, x + 2, 23), WIN)
+    p.rect((6, 7, 9, 16), GRY); p.rect((4, 4, 11, 7), WIN); p.rect((4, 3, 11, 3), DGR)  # its tower
+    p.ell((30, 17, 46, 22), CLOUD); p.poly([(32, 18), (29, 12), (32, 12), (35, 18)], RED)  # a plane waiting
+    p.rect((36, 21, 40, 24), GRY); p.rect((38, 18, 42, 18), WIN)
+    p.poly([(16, 10), (26, 9), (28, 10), (18, 11)], NAVY)              # one landing
+    p.rect((30, 25, 32, 29), YEL); p.rect((35, 26, 38, 29), ORG)       # little trucks
+
+
+ORDER += ['paraglider', 'gyrocopter', 'hang-glider', 'crop-duster', 'stunt-plane', 'water-bomber', 'business-jet',
+          'tiltrotor', 'supersonic-jet', 'ambulance', 'control-tower', 'airport']
+NAMES.update({'paraglider': 'Paraglider', 'gyrocopter': 'Gyrocopter', 'hang-glider': 'Hang Glider',
+              'crop-duster': 'Crop Duster', 'stunt-plane': 'Stunt Plane', 'water-bomber': 'Water Bomber',
+              'business-jet': 'Business Jet', 'tiltrotor': 'Tiltrotor', 'supersonic-jet': 'Supersonic Jet',
+              'ambulance': 'Air Ambulance', 'control-tower': 'Control Tower', 'airport': 'Airport'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

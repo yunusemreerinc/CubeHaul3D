@@ -4,6 +4,10 @@ Twelve vehicles on land, each on a 48 x 36 board of sky over a road: skateboard,
 van, ambulance, police car, camper van, garbage truck, monster truck, tram and steam train, from the plainest to the
 busiest. None of them is in the Cars or Construction themes. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Minivan, Armored Truck, Unicycle, Cable Car, Tandem Bicycle, Snowplow, Horse Carriage,
+Subway Train, Rickshaw, Funicular, Food Truck and Freight Train), placed among the first ones by difficulty, so that the
+theme is 24.
+
     python3 Tools/level-art/draw_land_vehicles.py LevelSources/land-vehicles
 
 Needs Pillow.
@@ -160,6 +164,143 @@ def steam_train(p):
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
+
+
+# The vehicles added later.
+SKIN, HILL, RAIL = '#f2c09b', '#6fbf73', '#5a3d2b'
+
+
+def unicycle(p):
+    p.wheel(24, 25, 5)
+    p.rect((23, 16, 24, 20), DGR); p.rect((20, 15, 27, 16), INK)       # post and saddle
+    p.line([(22, 16), (20, 23)], BLU, 2); p.line([(26, 16), (28, 23)], BLU, 2)  # the rider's legs
+    p.rect((20, 8, 27, 14), RED)                                       # body
+    p.ell((21, 2, 26, 7), SKIN)                                        # head
+    p.line([(20, 9), (13, 5)], RED, 2); p.line([(27, 9), (34, 5)], RED, 2)  # arms out for balance
+
+
+def tandem_bicycle(p):
+    p.wheel(9, 25, 5); p.wheel(38, 25, 5)
+    p.line([(9, 25), (16, 16), (31, 16), (38, 25)], RED, 2)            # the long frame
+    p.line([(16, 16), (20, 25), (28, 16)], RED, 2)
+    for (x, c) in ((15, BLU), (29, ORG)):                              # two riders
+        p.rect((x - 1, 8, x + 3, 14), c); p.ell((x, 3, x + 3, 7), SKIN)
+        p.line([(x + 1, 14), (x + 4, 21)], INK, 2)
+    p.line([(34, 9), (38, 12)], INK, 2)                                # handlebars
+
+
+def rickshaw(p):
+    p.wheel(10, 26, 4); p.wheel(30, 24, 6)
+    p.rect((18, 15, 36, 21), RED)                                      # the seat box
+    p.rect((20, 4, 36, 6), YEL); p.rect((20, 6, 21, 15), YEL); p.rect((35, 6, 36, 15), YEL)  # the canopy
+    p.rect((20, 12, 34, 14), BRN)                                      # the seat
+    p.line([(10, 26), (18, 18)], DGR, 2)                               # the front frame
+    p.rect((7, 12, 11, 18), GRN); p.ell((7, 7, 11, 11), SKIN)          # the rider pedalling
+    p.line([(9, 18), (11, 24)], INK, 2); p.line([(10, 12), (14, 13)], INK)
+
+
+def horse_carriage(p):
+    p.ell((2, 12, 16, 21), BRN)                                        # the horse
+    p.poly([(2, 15), (0, 6), (5, 5), (6, 13)], BRN); p.rect((0, 6, 1, 8), INK)  # neck and head
+    for x in (3, 6, 11, 14): p.rect((x, 21, x + 1, 29), BRN)           # legs
+    p.rect((4, 11, 8, 12), INK)                                        # mane
+    p.line([(16, 17), (24, 19)], INK)                                  # the shafts
+    p.d.rounded_rectangle((22, 8, 42, 22), radius=3, fill=rgb(BLU))    # the carriage
+    p.rect((26, 11, 32, 16), WIN); p.rect((34, 11, 38, 16), WIN)
+    p.rect((22, 6, 42, 7), YEL)
+    p.wheel(26, 25, 4); p.wheel(39, 24, 5)
+
+
+def food_truck(p):
+    p.rect((4, 8, 36, 26), ORG); p.rect((36, 13, 44, 26), ORG)         # the van and its cab
+    p.rect((37, 15, 42, 19), WIN)
+    p.rect((10, 13, 30, 20), INK)                                      # the serving window
+    for x in range(8, 34, 4): p.poly([(x, 9), (x + 4, 9), (x + 4, 12), (x, 12)], (RED, YEL)[x // 4 % 2])  # striped awning
+    p.ell((14, 14, 18, 18), SKIN); p.rect((13, 18, 19, 20), RED)       # the cook
+    p.rect((22, 15, 28, 17), YEL)                                      # a menu
+    p.rect((10, 21, 30, 22), BRN)                                      # the counter
+    p.wheel(11, 27, 3); p.wheel(38, 27, 3)
+
+
+def armored_truck(p):
+    p.rect((4, 8, 32, 26), DGR)                                        # the strong box
+    p.rect((32, 12, 43, 26), DGR); p.rect((34, 14, 40, 17), WIN)       # the cab with a small window
+    for (x, y) in ((6, 10), (30, 10), (6, 24), (30, 24)): p.rect((x, y, x, y), GRY)  # rivets
+    p.rect((14, 14, 22, 20), GRY); p.ell((17, 16, 19, 18), YEL)        # the safe door and its lock
+    p.rect((4, 22, 43, 23), GRN)
+    p.wheel(10, 27, 3); p.wheel(26, 27, 3); p.wheel(38, 27, 3)
+
+
+def snowplow(p):
+    for (x0, x1) in ((0, 10), (34, 47)): p.ell((x0, 25, x1, 35), LINE)   # snow piled up
+    p.rect((12, 12, 34, 26), ORG); p.rect((24, 6, 34, 16), ORG)        # the truck
+    p.rect((26, 8, 32, 12), WIN)
+    p.rect((28, 3, 30, 5), YEL)                                        # its flashing light
+    p.poly([(36, 18), (44, 14), (44, 29), (36, 27)], YEL)              # the plough blade
+    p.rect((34, 21, 36, 23), INK)
+    p.wheel(16, 27, 3); p.wheel(29, 27, 3)
+    for (x, y) in ((42, 10), (46, 12), (39, 9)): p.rect((x, y, x + 1, y + 1), LINE)  # flying snow
+
+
+def minivan(p):
+    p.d.rounded_rectangle((4, 12, 42, 26), radius=4, fill=rgb(BLU))    # the body
+    p.poly([(12, 12), (16, 6), (38, 6), (42, 14)], BLU)                # the tall roof
+    for x0 in (16, 24, 32): p.rect((x0, 8, x0 + 6, 13), WIN)           # windows
+    p.rect((4, 19, 42, 19), DGR); p.rect((22, 14, 22, 25), DGR)        # sliding door
+    p.rect((41, 18, 43, 20), YEL)                                      # headlight
+    p.rect((14, 3, 36, 4), INK)                                        # roof rack
+    p.wheel(12, 27, 3); p.wheel(35, 27, 3)
+
+
+def cable_car(p):
+    p.poly([(0, 30), (14, 10), (26, 30)], HILL); p.poly([(20, 30), (36, 6), (47, 22), (47, 30)], HILL)  # mountains
+    p.poly([(36, 6), (40, 12), (32, 12)], LINE)                        # snowy peak
+    p.line([(0, 4), (47, 14)], INK)                                    # the cable
+    p.rect((22, 9, 23, 14), INK)                                       # the hanger
+    p.d.rounded_rectangle((15, 14, 31, 26), radius=2, fill=rgb(RED))   # the cabin
+    p.rect((17, 16, 29, 20), WIN); p.rect((22, 16, 23, 20), RED)
+    p.rect((15, 23, 31, 23), YEL)
+
+
+def subway_train(p):
+    p.rect((0, 0, W - 1, 6), DGR)                                      # the tunnel roof
+    p.rect((0, 27, W - 1, 29), BRN)                                    # the platform edge
+    p.d.rounded_rectangle((2, 9, 46, 27), radius=3, fill=rgb(GRY))     # the silver train
+    p.rect((2, 20, 46, 21), BLU)                                       # its stripe
+    for x in range(6, 44, 9): p.rect((x, 11, x + 5, 17), WIN)          # windows
+    for x in (14, 32): p.rect((x, 11, x + 2, 26), DGR)                 # doors
+    p.rect((42, 23, 44, 24), YEL)                                      # headlight
+    p.rect((0, 31, W - 1, 31), INK)                                    # the rail
+
+
+def freight_train(p):
+    p.rect((0, 29, W - 1, 30), RAIL)                                   # the track
+    p.rect((34, 14, 46, 26), RED); p.rect((36, 9, 44, 14), RED); p.rect((38, 10, 42, 13), WIN)  # the engine
+    for (x0, c) in ((1, BLU), (12, ORG), (23, GRN)):                   # containers
+        p.rect((x0, 15, x0 + 9, 26), c)
+        for x in range(x0 + 1, x0 + 9, 2): p.rect((x, 16, x, 25), DGR)
+    p.rect((0, 26, 46, 27), INK)
+    for x in (3, 9, 14, 20, 25, 31, 37, 43): p.ell((x - 2, 26, x + 2, 30), INK)
+
+
+def funicular(p):
+    p.poly([(0, 30), (47, 2), (47, 30)], HILL)                         # the steep hill
+    p.line([(0, 31), (47, 3)], RAIL, 2)                                # the track up it
+    for k in range(6): p.rect((4 + 8 * k, 27 - 5 * k, 5 + 8 * k, 29 - 5 * k), INK)  # sleepers
+    p.poly([(14, 17), (30, 8), (30, 18), (14, 26)], RED)               # the sloping car
+    p.poly([(17, 17), (21, 15), (21, 20), (17, 22)], WIN); p.poly([(23, 14), (27, 12), (27, 17), (23, 19)], WIN)
+    p.rect((44, 0, 47, 4), DGR); p.rect((38, 2, 44, 3), BRN)           # the station at the top
+    p.ell((6, 6, 12, 12), YEL)                                         # the sun
+
+
+ORDER += ['unicycle', 'tandem-bicycle', 'rickshaw', 'horse-carriage', 'food-truck', 'armored-truck', 'snowplow',
+          'minivan', 'cable-car', 'subway-train', 'freight-train', 'funicular']
+NAMES.update({'unicycle': 'Unicycle', 'tandem-bicycle': 'Tandem Bicycle', 'rickshaw': 'Rickshaw',
+              'horse-carriage': 'Horse Carriage', 'food-truck': 'Food Truck', 'armored-truck': 'Armored Truck',
+              'snowplow': 'Snowplow', 'minivan': 'Minivan', 'cable-car': 'Cable Car', 'subway-train': 'Subway Train',
+              'freight-train': 'Freight Train', 'funicular': 'Funicular'})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]

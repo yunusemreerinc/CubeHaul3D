@@ -4,6 +4,9 @@ Twelve musical instruments, each on a 48 x 36 board of a lavender wall over a wo
 tambourine, drum, trumpet, xylophone, guitar, violin, saxophone, harp, accordion and piano, from the plainest to the
 busiest. Drawn from simple shapes only (no outside artwork).
 
+Twelve more were added later (Harmonica, French Horn, Cymbals, Clarinet, Tuba, Ukulele, Oboe, Cello, Double Bass, Bongo
+Drums, Bagpipes and Pipe Organ), placed among the first ones by difficulty, so that the theme is 24.
+
     python3 Tools/level-art/draw_instruments.py LevelSources/instruments
 
 Needs Pillow.
@@ -158,6 +161,132 @@ def piano(p):
 
 
 DRAW = {n: globals()[n] for n in ORDER}
+
+
+# The instruments added later.
+SILVER, BLACK = '#8f99ab', '#1a1a22'
+
+
+def harmonica(p):
+    p.rect((6, 13, 41, 22), SILVER); p.rect((6, 13, 41, 14), GRY); p.rect((6, 21, 41, 22), GRY)  # the metal covers
+    for x in range(8, 40, 3): p.rect((x, 16, x + 1, 19), INK)          # the holes
+    p.note(10, 6); p.note(32, 4)
+
+
+def cymbals(p):
+    p.rect((23, 12, 24, 31), INK); p.line([(23, 31), (15, 31)], INK); p.line([(24, 31), (32, 31)], INK)  # the stand
+    p.ell((8, 6, 39, 14), GOLD); p.ell((21, 7, 26, 11), YEL)           # the top cymbal
+    p.ell((8, 15, 39, 22), GOLD); p.ell((21, 16, 26, 20), YEL)         # the lower one
+    p.line([(36, 2), (30, 8)], BRN, 2)                                 # a stick
+
+
+def ukulele(p):
+    p.ell((8, 14, 22, 28), ORG); p.ell((16, 12, 28, 24), ORG)          # the small body
+    p.ell((14, 17, 19, 22), INK)                                       # sound hole
+    p.line([(26, 16), (42, 4)], BRN, 3)                                # the neck
+    p.rect((41, 1, 45, 5), BRN)                                        # the head
+    p.line([(12, 25), (18, 23)], BRN, 2)                               # the bridge
+    for k in range(2): p.line([(16 + k, 20 + k), (42 + k, 3 + k)], GRY)  # strings
+
+
+def clarinet(p):
+    p.line([(37, 15), (37, 30)], GRY); p.line([(33, 31), (37, 27), (41, 31)], GRY)  # a music stand
+    p.rect((29, 3, 45, 15), WHT)                                       # the sheet music on it
+    for y in (5, 7, 9, 11, 13): p.line([(30, y), (44, y)], INK)
+    for (x, y) in ((32, 8), (35, 6), (38, 10), (42, 7)): p.rect((x, y, x + 1, y + 1), RED)
+    p.line([(9, 26), (21, 4)], BLACK, 4)                               # the long black body, leaning
+    p.poly([(6, 25), (13, 27), (12, 31), (4, 30)], BLACK)              # the bell
+    p.line([(21, 4), (23, 0)], GRY, 2)                                 # the mouthpiece
+    for k in range(5): p.rect((11 + k * 2, 21 - k * 4, 12 + k * 2, 21 - k * 4), SILVER)  # keys
+    p.note(2, 8); p.note(24, 18)
+
+
+def oboe(p):
+    p.rect((22, 3, 25, 27), BRN)                                       # the wooden body
+    p.poly([(22, 27), (25, 27), (27, 31), (20, 31)], BRN)
+    p.rect((23, 0, 24, 3), ORG)                                        # the reed
+    for y in range(7, 25, 3): p.rect((21, y, 26, y), SILVER)           # rings of keys
+    for y in (9, 15, 21): p.rect((26, y, 27, y + 1), GRY)
+    p.note(9, 12, RED); p.note(34, 18, RED)
+
+
+def french_horn(p):
+    p.d.ellipse((10, 6, 34, 30), outline=rgb(GOLD), width=4)           # the coiled tube
+    p.d.ellipse((16, 12, 28, 24), outline=rgb(GOLD), width=2)
+    p.poly([(30, 22), (44, 26), (44, 34), (36, 32)], GOLD)             # the wide bell
+    p.ell((38, 26, 44, 34), BRN)                                       # inside it
+    p.line([(14, 10), (6, 4)], GOLD, 2); p.rect((4, 2, 6, 4), SILVER)  # the mouthpiece
+    for x in (19, 22, 25): p.rect((x, 4, x + 1, 7), SILVER)            # valves
+
+
+def tuba(p):
+    p.ell((12, 10, 34, 30), GOLD)                                      # the big body
+    p.ell((17, 15, 29, 25), YEL)
+    p.poly([(22, 10), (16, 0), (38, 0), (30, 10)], GOLD)               # the bell, upward
+    p.ell((18, -2, 36, 3), BRN)
+    p.rect((32, 14, 38, 16), GOLD); p.rect((38, 12, 40, 16), SILVER)   # the mouthpiece pipe
+    for x in (20, 23, 26): p.rect((x, 6, x + 1, 10), SILVER)           # valves
+    p.rect((14, 28, 32, 30), STAGE_DK)
+
+
+def bongo_drums(p):
+    for (x0, x1, top) in ((6, 22, 12), (24, 42, 10)):                  # two drums joined
+        p.rect((x0, top + 2, x1, 30), RED)
+        for x in range(x0 + 2, x1, 4): p.rect((x, top + 3, x, 29), YEL)  # stripes
+        p.ell((x0, top, x1, top + 4), '#f4d9a8')                       # the skins
+        p.rect((x0, top + 6, x1, top + 6), SILVER); p.rect((x0, 27, x1, 27), SILVER)  # rims
+    p.rect((22, 18, 24, 22), BRN)                                      # the bar between them
+
+
+def cello(p):
+    p.rect((23, 28, 24, 31), INK)                                      # the endpin
+    p.ell((13, 14, 34, 30), BRN); p.ell((15, 6, 32, 20), BRN)          # the body
+    p.rect((13, 17, 15, 20), WALL); p.rect((32, 17, 34, 20), WALL)     # the waist
+    p.rect((22, 0, 25, 12), INK)                                       # the neck
+    p.rect((19, 11, 20, 18), INK); p.rect((27, 11, 28, 18), INK)       # f-holes
+    p.rect((20, 22, 27, 23), ORG)                                      # the bridge
+    p.line([(23, 1), (23, 27)], GRY); p.line([(24, 1), (24, 27)], GRY)  # strings
+    p.line([(4, 26), (44, 16)], BRN, 1); p.line([(4, 27), (44, 17)], GRY)  # the bow
+
+
+def double_bass(p):
+    p.rect((26, 30, 27, 31), INK)
+    p.ell((14, 15, 40, 31), ORG); p.ell((17, 5, 37, 21), ORG)          # the tall body
+    p.rect((14, 18, 17, 21), WALL); p.rect((37, 18, 40, 21), WALL)
+    p.rect((25, 0, 29, 10), INK); p.d.arc((26, -2, 32, 4), 270, 90, fill=rgb(INK))  # neck and scroll
+    p.rect((21, 12, 22, 19), INK); p.rect((32, 12, 33, 19), INK)
+    p.rect((22, 23, 32, 24), BRN)
+    for x in (25, 26, 28, 29): p.line([(x, 1), (x, 28)], GRY)
+    p.rect((4, 6, 8, 31), STAGE_DK); p.ell((2, 2, 10, 8), INK)         # a player's stool and cap
+
+
+def bagpipes(p):
+    p.ell((10, 12, 34, 30), RED)                                       # the bag
+    for (x, y) in ((14, 16), (22, 18), (28, 22), (18, 24)): p.rect((x, y, x + 3, y), GRN)  # tartan lines
+    for (x, y) in ((16, 13), (24, 15)): p.rect((x, y, x, y + 12), GRN)
+    for (x0, top) in ((14, 0), (20, 2), (26, 4)): p.rect((x0, top, x0 + 1, 13), BLACK); p.rect((x0 - 1, top, x0 + 2, top + 1), SILVER)  # the drones
+    p.line([(32, 16), (42, 8)], BLACK, 2)                              # the blowpipe
+    p.rect((20, 30, 23, 31), BLACK); p.line([(21, 29), (21, 33)], BLACK, 2)  # the chanter
+    p.note(38, 22)
+
+
+def pipe_organ(p):
+    p.rect((4, 20, 43, 31), BRN)                                       # the case
+    for k, x in enumerate(range(6, 42, 4)):                            # the pipes, tall in the middle
+        top = 2 + abs(k - 4) * 3
+        p.rect((x, top, x + 2, 20), SILVER); p.rect((x, top, x + 2, top), GRY)
+        p.rect((x + 1, 16, x + 1, 17), INK)                            # their mouths
+    p.rect((10, 22, 37, 24), '#f4d9a8')                                # keys
+    for x in range(11, 37, 3): p.rect((x, 22, x + 1, 22), INK)
+    p.rect((14, 26, 33, 29), STAGE_DK)                                 # the bench
+    p.rect((4, 19, 43, 19), GOLD)
+
+
+ORDER += ['clarinet', 'oboe', 'french-horn', 'tuba', 'cello', 'ukulele', 'harmonica', 'bagpipes', 'cymbals',
+          'bongo-drums', 'double-bass', 'pipe-organ']
+NAMES.update({n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER[12:]})
+DRAW.update({n: globals()[n.replace('-', '_')] for n in ORDER[12:]})
+
 
 if __name__ == '__main__':
     out = sys.argv[1]
