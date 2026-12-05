@@ -14,7 +14,7 @@
 - **Geometry:** daireden piramide 24 geometrik şekil (12 yeni), mavi teknik çizim üzerinde, kolaydan uzmana (§3.4).
 - **Elements:** periyodik tablonun 118 elementi, atom numarası sırasıyla, kolaydan uzmana (§3.5).
 - **Planets:** Güneş, gezegenler, Ay, Plüton, cüce gezegenler ve uydular, 24 gök cismi (13 yeni), gece gökyüzünde, kolaydan uzmana (§3.6).
-- **Traffic Signs:** 24 bilinen trafik işareti (12 yeni), kolaydan uzmana; rafta (§3.7).
+- **Traffic Signs:** 97 trafik levhası (73 yeni), kolaydan uzmana; rafta (§3.7).
 - **Construction:** 24 inşaat makinesi (12 yeni), kolaydan uzmana; rafta (§3.8).
 - **Sea Life:** 24 deniz canlısı (12 yeni), kolaydan uzmana; rafta (§3.9).
 - **Space:** 24 uzay bölümü (12 yeni; roket, astronot, galaksi…), kolaydan uzmana; rafta (§3.10).
@@ -52,7 +52,7 @@
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 
-Toplam 2895 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2749'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2968 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2822'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -585,7 +585,7 @@ için kartları yaklaşık 79 piksele indiriyor.
 
 ### 3.7 Traffic Signs: trafik işaretleri (rafta)
 
-Traffic Signs teması 24 bölüm: bilinen trafik işaretleri, en sadeden en kalabalığa
+Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kalabalığa
 (`Tools/level-art/draw_traffic_signs.py`, kaynaklar `LevelSources/traffic-signs/`).
 
 - **Tahta:** 40×40; gökyüzü zemin (`#bfe3f5`, palet rengi 0), ortada direği üzerinde işaret; 1600 küp, 4–7 renk.
@@ -596,38 +596,127 @@ Traffic Signs teması 24 bölüm: bilinen trafik işaretleri, en sadeden en kala
 - **Eklenenler:** Sonradan eklenen 12 bölüm (One Way, Dead End, No Parking, Narrow Road, Two-Way Traffic, Roundabout,
   Steep Hill, Railroad Crossing, Bicycle Lane, No Overtaking, Falling Rocks ve Deer Crossing), eskilerin arasına
   zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi.
-- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, kazanma oranı %100 ile %38 arasında. Hiçbir bölüm
-  öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
-  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Son eklenenler:** En son eklenen 73 bölüm (No Vehicles, Priority Road, General Danger, Crossroads, Hospital Sign,
+  Straight Ahead Only, T-Junction, Side Road, No Stopping, First Aid, Tourist Information, Keep Right, End of Priority
+  Road, Minimum Speed, Speed Limit 30, Turn Right Only, Ahead or Right, Dangerous Bend, Road Narrows Right, Crossing
+  Countdown, Speed Bump, Give Way to Oncoming, Priority over Oncoming, Pass Either Side, No Right Turn, Width Limit,
+  Height Limit, Weight Limit, Double Bend, Motorway Start, End of Motorway, Campsite, Gated Crossing, Tunnel, Low-Flying
+  Aircraft, End of Restrictions, No Motor Vehicles, No Buses, Length Limit, Axle Weight Limit, Restaurant, Telephone
+  Sign, Icy Road, Crosswind, Hotel Sign, Caravan Site, Bus Stop Sign, No Trucks, No Handcarts, Disabled Parking,
+  Pedestrian Path, No Horns, Repair Shop, Filling Station, Cafeteria, Tram Stop, End of Speed Limit, Opening Bridge,
+  Tram Crossing, Snow Chains, No Pedestrian Access, No Overtaking for Trucks, Taxi Stand, No Motorcycles, Cattle
+  Crossing, No Tractors, No Dangerous Goods, Loose Gravel, Soft Verge, No Cycling, Bridleway, Quayside ve Cycle
+  Crossing), yine eskilerin arasına zorluklarına göre yerleştirildi. Gerçek trafik levhalarından bu ızgarada
+  okunabilenlerin geri kalanı: uyarı üçgenleri, öncelik levhaları, yasak ve sınırlama levhaları, mecburi yön levhaları,
+  duraklama ve engelli parkı, mavi hizmet levhaları. Yeni levhaların sol yönlü eşleri (sola dönüş, soldan git, sola
+  viraj…) ve yazılı yön levhaları alınmadı. Emojis temasında aynı adla bulunan dokuzu ayrı adla geldi (Hospital Sign,
+  Tourist Information, Motorway Start, Campsite, Telephone Sign, Hotel Sign, Bus Stop Sign, No Pedestrian Access, No
+  Cycling).
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, kazanma oranı %100 ile %17 arasında. Hiçbir bölüm öncekinden
+  kolay değil; 97 bölüm 24 oyunluk ölçümün kademelerine sığmadığından (Emojis gibi) aynı kademede ikiden çok bölüm yan
+  yana gelebiliyor. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve traffic-signs`; Planets'tan sonra geliyor, 2 bölümle açılıyor,
   kapağı Stop.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Stop** | `level-308-sign-stop.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %100 | Easy |
-| 2 | **Yield** | `level-309-sign-yield.level.json` | 40×40 | 1600 | 4 | all | 5 | 58 | %96 | Easy |
-| 3 | **One Way** | `level-2587-sign-one-way.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %96 | Easy |
-| 4 | **No Entry** | `level-310-sign-no-entry.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %92 | Easy |
-| 5 | **Dead End** | `level-2588-sign-dead-end.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %92 | Easy |
-| 6 | **Parking** | `level-311-sign-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %88 | Medium |
-| 7 | **No Parking** | `level-2589-sign-no-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %88 | Medium |
-| 8 | **Pedestrian Crossing** | `level-312-sign-pedestrian-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %83 | Medium |
-| 9 | **Narrow Road** | `level-2590-sign-narrow-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %83 | Medium |
-| 10 | **Speed Limit 50** | `level-313-sign-speed-limit-50.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %79 | Medium |
-| 11 | **Two-Way Traffic** | `level-2591-sign-two-way-traffic.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %79 | Medium |
-| 12 | **No Left Turn** | `level-314-sign-no-left-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %75 | Medium |
-| 13 | **Roundabout** | `level-2592-sign-roundabout.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %75 | Medium |
-| 14 | **Steep Hill** | `level-2593-sign-steep-hill.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %71 | Medium |
-| 15 | **Railroad Crossing** | `level-2594-sign-railroad-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 55 | %71 | Medium |
-| 16 | **No U-Turn** | `level-315-sign-no-u-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %67 | Medium |
-| 17 | **Bicycle Lane** | `level-2595-sign-bicycle-lane.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %62 | Hard |
-| 18 | **No Overtaking** | `level-2596-sign-no-overtaking.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %62 | Hard |
-| 19 | **School Crossing** | `level-316-sign-school-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 58 | %58 | Hard |
-| 20 | **Falling Rocks** | `level-2597-sign-falling-rocks.level.json` | 40×40 | 1600 | 5 | all | 5 | 55 | %54 | Hard |
-| 21 | **Slippery Road** | `level-317-sign-slippery-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %50 | Hard |
-| 22 | **Deer Crossing** | `level-2598-sign-deer-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %46 | Hard |
-| 23 | **Road Works** | `level-318-sign-road-works.level.json` | 40×40 | 1600 | 5 | all | 5 | 59 | %42 | Expert |
-| 24 | **Traffic Lights** | `level-319-sign-traffic-lights.level.json` | 40×40 | 1600 | 7 | all | 5 | 67 | %38 | Expert |
+| 2 | **No Vehicles** | `level-2896-sign-no-vehicles.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %100 | Easy |
+| 3 | **Priority Road** | `level-2897-sign-priority-road.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %100 | Easy |
+| 4 | **General Danger** | `level-2898-sign-general-danger.level.json` | 40×40 | 1600 | 5 | all | 5 | 67 | %100 | Easy |
+| 5 | **Crossroads** | `level-2899-sign-crossroads.level.json` | 40×40 | 1600 | 5 | all | 5 | 71 | %100 | Easy |
+| 6 | **Yield** | `level-309-sign-yield.level.json` | 40×40 | 1600 | 4 | all | 5 | 58 | %96 | Easy |
+| 7 | **One Way** | `level-2587-sign-one-way.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %96 | Easy |
+| 8 | **Hospital Sign** | `level-2900-sign-hospital.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %96 | Easy |
+| 9 | **Straight Ahead Only** | `level-2901-sign-straight-ahead-only.level.json` | 40×40 | 1600 | 4 | all | 5 | 68 | %96 | Easy |
+| 10 | **T-Junction** | `level-2902-sign-t-junction.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %96 | Easy |
+| 11 | **No Entry** | `level-310-sign-no-entry.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %92 | Easy |
+| 12 | **Dead End** | `level-2588-sign-dead-end.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %92 | Easy |
+| 13 | **Side Road** | `level-2903-sign-side-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %92 | Easy |
+| 14 | **No Stopping** | `level-2904-sign-no-stopping.level.json` | 40×40 | 1600 | 4 | all | 5 | 65 | %92 | Easy |
+| 15 | **First Aid** | `level-2905-sign-first-aid.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %92 | Easy |
+| 16 | **Parking** | `level-311-sign-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 69 | %88 | Medium |
+| 17 | **No Parking** | `level-2589-sign-no-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %88 | Medium |
+| 18 | **Tourist Information** | `level-2906-sign-information.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %88 | Medium |
+| 19 | **Keep Right** | `level-2907-sign-keep-right.level.json` | 40×40 | 1600 | 4 | all | 5 | 65 | %88 | Medium |
+| 20 | **End of Priority Road** | `level-2908-sign-end-of-priority-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 70 | %88 | Medium |
+| 21 | **Pedestrian Crossing** | `level-312-sign-pedestrian-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %83 | Medium |
+| 22 | **Narrow Road** | `level-2590-sign-narrow-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %83 | Medium |
+| 23 | **Minimum Speed** | `level-2909-sign-minimum-speed.level.json` | 40×40 | 1600 | 4 | all | 5 | 64 | %83 | Medium |
+| 24 | **Speed Limit 30** | `level-2910-sign-speed-limit-30.level.json` | 40×40 | 1600 | 5 | all | 5 | 53 | %83 | Medium |
+| 25 | **Turn Right Only** | `level-2911-sign-turn-right-only.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %83 | Medium |
+| 26 | **Speed Limit 50** | `level-313-sign-speed-limit-50.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %79 | Medium |
+| 27 | **Two-Way Traffic** | `level-2591-sign-two-way-traffic.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %79 | Medium |
+| 28 | **Ahead or Right** | `level-2912-sign-ahead-or-right.level.json` | 40×40 | 1600 | 4 | all | 5 | 66 | %79 | Medium |
+| 29 | **Dangerous Bend** | `level-2913-sign-dangerous-bend.level.json` | 40×40 | 1600 | 5 | all | 5 | 59 | %79 | Medium |
+| 30 | **Road Narrows Right** | `level-2914-sign-road-narrows-right.level.json` | 40×40 | 1600 | 5 | all | 5 | 74 | %79 | Medium |
+| 31 | **No Left Turn** | `level-314-sign-no-left-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %75 | Medium |
+| 32 | **Roundabout** | `level-2592-sign-roundabout.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %75 | Medium |
+| 33 | **Crossing Countdown** | `level-2915-sign-crossing-countdown.level.json` | 40×40 | 1600 | 4 | all | 5 | 66 | %75 | Medium |
+| 34 | **Speed Bump** | `level-2916-sign-speed-bump.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %75 | Medium |
+| 35 | **Give Way to Oncoming** | `level-2917-sign-give-way-to-oncoming.level.json` | 40×40 | 1600 | 5 | all | 5 | 56 | %75 | Medium |
+| 36 | **Steep Hill** | `level-2593-sign-steep-hill.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %71 | Medium |
+| 37 | **Railroad Crossing** | `level-2594-sign-railroad-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 55 | %71 | Medium |
+| 38 | **Priority over Oncoming** | `level-2918-sign-priority-over-oncoming.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %71 | Medium |
+| 39 | **Pass Either Side** | `level-2919-sign-pass-either-side.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %71 | Medium |
+| 40 | **No Right Turn** | `level-2920-sign-no-right-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %71 | Medium |
+| 41 | **No U-Turn** | `level-315-sign-no-u-turn.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %67 | Medium |
+| 42 | **Width Limit** | `level-2921-sign-width-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %67 | Medium |
+| 43 | **Height Limit** | `level-2922-sign-height-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %67 | Medium |
+| 44 | **Weight Limit** | `level-2923-sign-weight-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %67 | Medium |
+| 45 | **Double Bend** | `level-2924-sign-double-bend.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %67 | Medium |
+| 46 | **Bicycle Lane** | `level-2595-sign-bicycle-lane.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %62 | Hard |
+| 47 | **No Overtaking** | `level-2596-sign-no-overtaking.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %62 | Hard |
+| 48 | **Motorway Start** | `level-2925-sign-motorway.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %62 | Hard |
+| 49 | **End of Motorway** | `level-2926-sign-end-of-motorway.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %62 | Hard |
+| 50 | **Campsite** | `level-2927-sign-camping.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %62 | Hard |
+| 51 | **School Crossing** | `level-316-sign-school-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 58 | %58 | Hard |
+| 52 | **Gated Crossing** | `level-2928-sign-gated-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 62 | %58 | Hard |
+| 53 | **Tunnel** | `level-2929-sign-tunnel.level.json` | 40×40 | 1600 | 5 | all | 5 | 57 | %58 | Hard |
+| 54 | **Low-Flying Aircraft** | `level-2930-sign-low-flying-aircraft.level.json` | 40×40 | 1600 | 5 | all | 5 | 55 | %58 | Hard |
+| 55 | **End of Restrictions** | `level-2931-sign-end-of-restrictions.level.json` | 40×40 | 1600 | 4 | all | 5 | 63 | %58 | Hard |
+| 56 | **Falling Rocks** | `level-2597-sign-falling-rocks.level.json` | 40×40 | 1600 | 5 | all | 5 | 55 | %54 | Hard |
+| 57 | **No Motor Vehicles** | `level-2932-sign-no-motor-vehicles.level.json` | 40×40 | 1600 | 5 | all | 5 | 63 | %54 | Hard |
+| 58 | **No Buses** | `level-2933-sign-no-buses.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %54 | Hard |
+| 59 | **Length Limit** | `level-2934-sign-length-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 56 | %54 | Hard |
+| 60 | **Axle Weight Limit** | `level-2935-sign-axle-weight-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %54 | Hard |
+| 61 | **Slippery Road** | `level-317-sign-slippery-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %50 | Hard |
+| 62 | **Restaurant** | `level-2936-sign-restaurant.level.json` | 40×40 | 1600 | 5 | all | 5 | 63 | %50 | Hard |
+| 63 | **Telephone Sign** | `level-2937-sign-telephone.level.json` | 40×40 | 1600 | 5 | all | 5 | 70 | %50 | Hard |
+| 64 | **Icy Road** | `level-2938-sign-icy-road.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %50 | Hard |
+| 65 | **Crosswind** | `level-2939-sign-crosswind.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %50 | Hard |
+| 66 | **Deer Crossing** | `level-2598-sign-deer-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %46 | Hard |
+| 67 | **Hotel Sign** | `level-2940-sign-hotel.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %46 | Hard |
+| 68 | **Caravan Site** | `level-2941-sign-caravan-site.level.json` | 40×40 | 1600 | 5 | all | 5 | 71 | %46 | Hard |
+| 69 | **Bus Stop Sign** | `level-2942-sign-bus-stop.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %46 | Hard |
+| 70 | **No Trucks** | `level-2943-sign-no-trucks.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %46 | Hard |
+| 71 | **Road Works** | `level-318-sign-road-works.level.json` | 40×40 | 1600 | 5 | all | 5 | 59 | %42 | Expert |
+| 72 | **No Handcarts** | `level-2944-sign-no-handcarts.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %42 | Expert |
+| 73 | **Disabled Parking** | `level-2945-sign-disabled-parking.level.json` | 40×40 | 1600 | 4 | all | 5 | 65 | %42 | Expert |
+| 74 | **Pedestrian Path** | `level-2946-sign-pedestrian-path.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %42 | Expert |
+| 75 | **No Horns** | `level-2947-sign-no-horns.level.json` | 40×40 | 1600 | 5 | all | 5 | 67 | %42 | Expert |
+| 76 | **Traffic Lights** | `level-319-sign-traffic-lights.level.json` | 40×40 | 1600 | 7 | all | 5 | 67 | %38 | Expert |
+| 77 | **Repair Shop** | `level-2948-sign-repair-shop.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %38 | Expert |
+| 78 | **Filling Station** | `level-2949-sign-filling-station.level.json` | 40×40 | 1600 | 5 | all | 5 | 58 | %38 | Expert |
+| 79 | **Cafeteria** | `level-2950-sign-cafeteria.level.json` | 40×40 | 1600 | 5 | all | 5 | 67 | %38 | Expert |
+| 80 | **Tram Stop** | `level-2951-sign-tram-stop.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %38 | Expert |
+| 81 | **End of Speed Limit** | `level-2952-sign-end-of-speed-limit.level.json` | 40×40 | 1600 | 4 | all | 5 | 70 | %33 | Expert |
+| 82 | **Opening Bridge** | `level-2953-sign-opening-bridge.level.json` | 40×40 | 1600 | 5 | all | 5 | 59 | %33 | Expert |
+| 83 | **Tram Crossing** | `level-2954-sign-tram-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 68 | %33 | Expert |
+| 84 | **Snow Chains** | `level-2955-sign-snow-chains.level.json` | 40×40 | 1600 | 4 | all | 5 | 58 | %33 | Expert |
+| 85 | **No Pedestrian Access** | `level-2956-sign-no-pedestrians.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %29 | Expert |
+| 86 | **No Overtaking for Trucks** | `level-2957-sign-no-overtaking-trucks.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %29 | Expert |
+| 87 | **Taxi Stand** | `level-2958-sign-taxi-stand.level.json` | 40×40 | 1600 | 6 | all | 5 | 65 | %29 | Expert |
+| 88 | **No Motorcycles** | `level-2959-sign-no-motorcycles.level.json` | 40×40 | 1600 | 5 | all | 5 | 61 | %29 | Expert |
+| 89 | **Cattle Crossing** | `level-2960-sign-cattle-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %29 | Expert |
+| 90 | **No Tractors** | `level-2961-sign-no-tractors.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %25 | Expert |
+| 91 | **No Dangerous Goods** | `level-2962-sign-no-dangerous-goods.level.json` | 40×40 | 1600 | 6 | all | 5 | 61 | %25 | Expert |
+| 92 | **Loose Gravel** | `level-2963-sign-loose-gravel.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %25 | Expert |
+| 93 | **Soft Verge** | `level-2964-sign-soft-verge.level.json` | 40×40 | 1600 | 5 | all | 5 | 66 | %25 | Expert |
+| 94 | **No Cycling** | `level-2965-sign-no-bicycles.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %21 | Expert |
+| 95 | **Bridleway** | `level-2966-sign-bridleway.level.json` | 40×40 | 1600 | 4 | all | 5 | 55 | %21 | Expert |
+| 96 | **Quayside** | `level-2967-sign-quayside.level.json` | 40×40 | 1600 | 5 | all | 5 | 60 | %17 | Expert |
+| 97 | **Cycle Crossing** | `level-2968-sign-cycle-crossing.level.json` | 40×40 | 1600 | 5 | all | 5 | 69 | %17 | Expert |
 
 ### 3.8 Construction: inşaat makineleri (rafta)
 
@@ -2365,7 +2454,7 @@ bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2895 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2968 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2388,7 +2477,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2749 bölüm, 13745 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2822 bölüm, 14110 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
