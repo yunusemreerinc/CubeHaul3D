@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last");
         }
 
         [Test]
@@ -209,20 +209,32 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheTrafficSignsAreLevelsFromStopToTheTrafficLights()
+        public void TheTrafficSignsAreLevelsFromStopToTheCycleCrossing()
         {
             LevelPack pack = StarterPack.ReadSigns();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SignIds));
             ThemeDefinition signs = Themes().Find("traffic-signs");
             Assert.That(signs.Name, Is.EqualTo("Traffic Signs"));
-            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 24 signs, stop first");
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 97 signs, stop first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "planets").Skip(1).First(), Is.EqualTo("traffic-signs"), "after Planets");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Stop", "Yield", "One Way", "No Entry", "Dead End",
-                "Parking", "No Parking", "Pedestrian Crossing", "Narrow Road", "Speed Limit 50", "Two-Way Traffic",
-                "No Left Turn", "Roundabout", "Steep Hill", "Railroad Crossing", "No U-Turn", "Bicycle Lane",
-                "No Overtaking", "School Crossing", "Falling Rocks", "Slippery Road", "Deer Crossing", "Road Works",
-                "Traffic Lights" }));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Stop", "No Vehicles", "Priority Road", "General Danger",
+                "Crossroads", "Yield", "One Way", "Hospital Sign", "Straight Ahead Only", "T-Junction", "No Entry",
+                "Dead End", "Side Road", "No Stopping", "First Aid", "Parking", "No Parking", "Tourist Information",
+                "Keep Right", "End of Priority Road", "Pedestrian Crossing", "Narrow Road", "Minimum Speed",
+                "Speed Limit 30", "Turn Right Only", "Speed Limit 50", "Two-Way Traffic", "Ahead or Right",
+                "Dangerous Bend", "Road Narrows Right", "No Left Turn", "Roundabout", "Crossing Countdown", "Speed Bump",
+                "Give Way to Oncoming", "Steep Hill", "Railroad Crossing", "Priority over Oncoming", "Pass Either Side",
+                "No Right Turn", "No U-Turn", "Width Limit", "Height Limit", "Weight Limit", "Double Bend", "Bicycle Lane",
+                "No Overtaking", "Motorway Start", "End of Motorway", "Campsite", "School Crossing", "Gated Crossing",
+                "Tunnel", "Low-Flying Aircraft", "End of Restrictions", "Falling Rocks", "No Motor Vehicles", "No Buses",
+                "Length Limit", "Axle Weight Limit", "Slippery Road", "Restaurant", "Telephone Sign", "Icy Road",
+                "Crosswind", "Deer Crossing", "Hotel Sign", "Caravan Site", "Bus Stop Sign", "No Trucks", "Road Works",
+                "No Handcarts", "Disabled Parking", "Pedestrian Path", "No Horns", "Traffic Lights", "Repair Shop",
+                "Filling Station", "Cafeteria", "Tram Stop", "End of Speed Limit", "Opening Bridge", "Tram Crossing",
+                "Snow Chains", "No Pedestrian Access", "No Overtaking for Trucks", "Taxi Stand", "No Motorcycles",
+                "Cattle Crossing", "No Tractors", "No Dangerous Goods", "Loose Gravel", "Soft Verge", "No Cycling",
+                "Bridleway", "Quayside", "Cycle Crossing" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1674,6 +1686,7 @@ namespace CubeHaul.Tests.EditMode
                 case "food": return 23;
                 case "animals": case "cars": return 21;
                 case "nature": return 20;
+                case "traffic-signs": return 97;
                 default: return StepByStep.Contains(themeId) ? 24 : 12;
             }
         }
@@ -1694,9 +1707,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {
-                    // The 118 elements and the 100 numbers cannot each be harder either: never easier (checked above for
-                    // every theme) is all.
-                    if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis") continue;
+                    // The 118 elements, the 100 numbers, the emojis and the 97 road signs cannot each be harder either (nor
+                    // two to a step): never easier (checked above for every theme) is all.
+                    if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis" || theme.ThemeId == "traffic-signs") continue;
                     if (!StepByStep.Contains(theme.ThemeId)) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
                     else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"{theme.ThemeId}: three in a row on one step at {theme.LevelIds[i]}");
                 }

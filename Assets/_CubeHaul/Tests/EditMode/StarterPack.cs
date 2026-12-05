@@ -14,7 +14,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
     /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
     /// <item>The Planets theme: the Sun out to Pluto, with the Moon after the Earth (Tools/level-art/draw_planets.py).</item>
-    /// <item>The Traffic Signs theme: twelve road signs, stop to the traffic lights (Tools/level-art/draw_traffic_signs.py).</item>
+    /// <item>The Traffic Signs theme: 97 road signs, stop to the cycle crossing (Tools/level-art/draw_traffic_signs.py).</item>
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
@@ -102,10 +102,23 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Traffic Signs theme's levels, the plainest sign first.</summary>
         public static readonly string[] SignIds =
-            new[] { "stop", "yield", "one-way", "no-entry", "dead-end", "parking", "no-parking", "pedestrian-crossing",
-                    "narrow-road", "speed-limit-50", "two-way-traffic", "no-left-turn", "roundabout", "steep-hill",
-                    "railroad-crossing", "no-u-turn", "bicycle-lane", "no-overtaking", "school-crossing", "falling-rocks",
-                    "slippery-road", "deer-crossing", "road-works", "traffic-lights" }
+            new[] { "stop", "no-vehicles", "priority-road", "general-danger", "crossroads", "yield", "one-way", "hospital",
+                    "straight-ahead-only", "t-junction", "no-entry", "dead-end", "side-road", "no-stopping", "first-aid",
+                    "parking", "no-parking", "information", "keep-right", "end-of-priority-road", "pedestrian-crossing",
+                    "narrow-road", "minimum-speed", "speed-limit-30", "turn-right-only", "speed-limit-50",
+                    "two-way-traffic", "ahead-or-right", "dangerous-bend", "road-narrows-right", "no-left-turn",
+                    "roundabout", "crossing-countdown", "speed-bump", "give-way-to-oncoming", "steep-hill",
+                    "railroad-crossing", "priority-over-oncoming", "pass-either-side", "no-right-turn", "no-u-turn",
+                    "width-limit", "height-limit", "weight-limit", "double-bend", "bicycle-lane", "no-overtaking",
+                    "motorway", "end-of-motorway", "camping", "school-crossing", "gated-crossing", "tunnel",
+                    "low-flying-aircraft", "end-of-restrictions", "falling-rocks", "no-motor-vehicles", "no-buses",
+                    "length-limit", "axle-weight-limit", "slippery-road", "restaurant", "telephone", "icy-road",
+                    "crosswind", "deer-crossing", "hotel", "caravan-site", "bus-stop", "no-trucks", "road-works",
+                    "no-handcarts", "disabled-parking", "pedestrian-path", "no-horns", "traffic-lights", "repair-shop",
+                    "filling-station", "cafeteria", "tram-stop", "end-of-speed-limit", "opening-bridge", "tram-crossing",
+                    "snow-chains", "no-pedestrians", "no-overtaking-trucks", "taxi-stand", "no-motorcycles",
+                    "cattle-crossing", "no-tractors", "no-dangerous-goods", "loose-gravel", "soft-verge", "no-bicycles",
+                    "bridleway", "quayside", "cycle-crossing" }
                 .Select(s => "sign-" + s).ToArray();
 
         /// <summary>The Construction theme's levels, the plainest machine first.</summary>
