@@ -230,9 +230,9 @@ def root_hair_cell(p):
 def stem_cell(p):
     p.ell((17, 10, 30, 25), MEM); p.ell((18, 11, 29, 24), CYTO); p.ell((21, 14, 26, 21), NUC)  # the stem cell
     for (a, b) in (((17, 13), (11, 8)), ((30, 13), (36, 8)), ((23, 25), (23, 30))):
-        p.line([a, b], INK)                                                # what it can become:
-    p.ell((3, 2, 12, 9), RED); p.ell((6, 4, 9, 7), PINKRED)               # a red blood cell,
-    p.ell((36, 2, 44, 9), ORG); p.line([(44, 5), (46, 5)], ORG); p.line([(38, 2), (37, 0)], ORG); p.circle(40, 5, 1, NUC)  # a nerve cell
+        p.line([a, b], MEM)                                                # what it can become:
+    p.ell((3, 2, 12, 9), RED); p.ell((6, 4, 9, 7), CYTO)                  # a red blood cell,
+    p.ell((36, 2, 44, 9), NUC); p.line([(44, 5), (46, 5)], NUC); p.line([(38, 2), (37, 0)], NUC); p.circle(40, 5, 1, CYTO)  # a nerve cell
     p.poly([(14, 31), (18, 29), (30, 29), (34, 31), (30, 33), (18, 33)], RED); p.ell((21, 30, 25, 32), NUC)  # and a muscle cell
 
 

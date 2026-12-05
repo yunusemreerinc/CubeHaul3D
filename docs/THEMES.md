@@ -1,9 +1,9 @@
 # Temalar ve tema seçim ekranı (Görev 20)
 
-Kırk altı tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
+Kırk yedi tema var: **Animals, Nature, Cars, Letters, Fruits, Food, Numbers, Math, Geometry, Elements, Planets,
 Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments,
-Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
-Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
+Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells**. Geliştirme sırasında oyunda yalnızca ilk altısı var; Numbers, Math, Geometry,
+Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts ve Cells rafta ([LEVEL_PACK.md §6](LEVEL_PACK.md))
 ve tek komutla oyuna dönüyor. Oyuncu bir tema kartı seçiyor, sonra temanın
 içindeki bölümlerden birini. Temalar yalnızca görünüşü değiştiriyor: her temanın bölümleri sıradan bölüm
 dosyaları ve hepsi aynı C# `GameEngine` ile oynanıyor. Seçimler ve ilerleme Görev 19'un kayıt sistemiyle
@@ -77,6 +77,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Flowers | Daisy, Carnation, Snowdrop, Calla Lily, Poppy, Lavender, Daffodil, Peony, Magnolia, Bluebell, Morning Glory, Water Lily, Iris, Marigold, Dandelion, Lilac, Bird of Paradise, Forget-Me-Not, Pansy, Foxglove, Dahlia, Crocus, Lupin, Orchid (24 çiçek, rafta; [LEVEL_PACK.md §3.41](LEVEL_PACK.md)) | 2 Garden Tools bölümü |
 | Plants | Monstera, Aloe Vera, Bamboo, Fern, Tumbleweed, Cotton Plant, Wheat, Pitcher Plant, Oak Tree, Snake Plant, Weeping Willow, Succulent, Basil, Ivy, Jade Plant, Moss, Baobab, Papyrus, Cattail, Rosemary, Bonsai, Spider Plant, Venus Flytrap, Kelp (24 bitki, rafta; [LEVEL_PACK.md §3.42](LEVEL_PACK.md)) | 2 Flowers bölümü |
 | Gifts | Gift Box, Ribbon Bow, Gift Tag, Gift Card, Greeting Card, Locket, Gift Bag, Keychain, Ring Box, Piggy Bank, Christmas Cracker, Mittens, Perfume, Music Box, Advent Calendar, Party Hat, Photo Frame, Wrapping Paper, Jewelry Box, Chocolate Box, Snow Globe, Gift Basket, Pinata, Matryoshka (24 hediye, rafta; [LEVEL_PACK.md §3.43](LEVEL_PACK.md)) | 2 Plants bölümü |
+| Cells | Red Blood Cell, Muscle Cell, Fat Cell, Mitochondrion, Cell Division, Bone Cell, Diatom, Bacterium, Ciliated Cell, Chloroplast, Animal Cell, Egg Cell, Yeast Cell, Neuron, Skin Cells, Guard Cells, Platelets, Euglena, Amoeba, Plant Cell, Root Hair Cell, White Blood Cell, Paramecium, Stem Cell (24 hücre, rafta; [LEVEL_PACK.md §3.44](LEVEL_PACK.md)) | 2 Gifts bölümü |
 
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
