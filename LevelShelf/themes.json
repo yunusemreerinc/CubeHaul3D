@@ -281,6 +281,13 @@
       "unlockAfter": 2,
       "levels": ["gft-gift-box", "gft-ribbon-bow", "gft-gift-tag", "gft-gift-card", "gft-greeting-card", "gft-locket", "gft-gift-bag", "gft-keychain", "gft-ring-box", "gft-piggy-bank", "gft-christmas-cracker", "gft-mittens", "gft-perfume", "gft-music-box", "gft-advent-calendar", "gft-party-hat", "gft-photo-frame", "gft-wrapping-paper", "gft-jewelry-box", "gft-chocolate-box", "gft-snow-globe", "gft-gift-basket", "gft-pinata", "gft-matryoshka"],
       "visual": { "cover": "gft-gift-box", "cardColor": "#b5179e", "cardShade": "#760f67", "boardColor": "#fbf6fd", "tableTint": "#f5eef9", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "cells",
+      "name": "Cells",
+      "unlockAfter": 2,
+      "levels": ["cell-red-blood-cell", "cell-muscle-cell", "cell-fat-cell", "cell-mitochondrion", "cell-cell-division", "cell-bone-cell", "cell-diatom", "cell-bacterium", "cell-ciliated-cell", "cell-chloroplast", "cell-animal-cell", "cell-egg-cell", "cell-yeast-cell", "cell-neuron", "cell-skin-cells", "cell-guard-cells", "cell-platelets", "cell-euglena", "cell-amoeba", "cell-plant-cell", "cell-root-hair-cell", "cell-white-blood-cell", "cell-paramecium", "cell-stem-cell"],
+      "visual": { "cover": "cell-red-blood-cell", "cardColor": "#ff7b9c", "cardShade": "#b8445f", "boardColor": "#fdf3f6", "tableTint": "#f8e9ee", "truckVariant": "standard" }
     }
   ]
 }

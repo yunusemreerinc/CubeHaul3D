@@ -51,8 +51,9 @@
 - **Flowers:** 24 çiçek, papatyadan orkideye, kolaydan uzmana; rafta (§3.41).
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
+- **Cells:** 24 hücre ve hücre parçası, mikroskop altında, kolaydan uzmana; rafta (§3.44).
 
-Toplam 2968 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2822'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 2992 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2846'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2442,6 +2443,52 @@ bölüm adları bütün temalarda tek.
 | 23 | **Pinata** | `level-2477-gft-pinata.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %38 | Expert |
 | 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %33 | Expert |
 
+### 3.44 Cells: hücreler (rafta)
+
+Cells teması 24 bölüm: mikroskop altında canlı hücreler ve hücre parçaları, kolaydan uzmana
+(`Tools/level-art/draw_cells.py`, kaynaklar `LevelSources/cells/`). Emojilerin mikrobu (Microbe), DNA'sı ve kan damlası
+tekrar edilmedi; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle bir hücre;
+  1728 küp, 4–7 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Hayvan hücresi, bitki hücresi, bakteri, alyuvar, akyuvar, kan pulcukları, sinir hücresi, kas hücresi,
+  yağ hücresi, kemik hücresi, deri hücreleri, yumurta hücresi, silli hücre, maya hücresi, amip, paramesyum, öglena,
+  diatom, stoma (bekçi hücreleri), kök tüyü hücresi, kök hücre, hücre bölünmesi, mitokondri ve kloroplast.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve cells`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Red Blood Cell.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Red Blood Cell** | `level-2969-cell-red-blood-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
+| 2 | **Muscle Cell** | `level-2970-cell-muscle-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
+| 3 | **Fat Cell** | `level-2971-cell-fat-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %96 | Easy |
+| 4 | **Mitochondrion** | `level-2972-cell-mitochondrion.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %92 | Easy |
+| 5 | **Cell Division** | `level-2973-cell-cell-division.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 6 | **Bone Cell** | `level-2974-cell-bone-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
+| 7 | **Diatom** | `level-2975-cell-diatom.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %83 | Medium |
+| 8 | **Bacterium** | `level-2976-cell-bacterium.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
+| 9 | **Ciliated Cell** | `level-2977-cell-ciliated-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
+| 10 | **Chloroplast** | `level-2978-cell-chloroplast.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %75 | Medium |
+| 11 | **Animal Cell** | `level-2979-cell-animal-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %71 | Medium |
+| 12 | **Egg Cell** | `level-2980-cell-egg-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 55 | %71 | Medium |
+| 13 | **Yeast Cell** | `level-2981-cell-yeast-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
+| 14 | **Neuron** | `level-2982-cell-neuron.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
+| 15 | **Skin Cells** | `level-2983-cell-skin-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %62 | Hard |
+| 16 | **Guard Cells** | `level-2984-cell-guard-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %62 | Hard |
+| 17 | **Platelets** | `level-2985-cell-platelets.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %58 | Hard |
+| 18 | **Euglena** | `level-2986-cell-euglena.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
+| 19 | **Amoeba** | `level-2987-cell-amoeba.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %50 | Hard |
+| 20 | **Plant Cell** | `level-2988-cell-plant-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %46 | Hard |
+| 21 | **Root Hair Cell** | `level-2989-cell-root-hair-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 22 | **White Blood Cell** | `level-2990-cell-white-blood-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %42 | Expert |
+| 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
+| 24 | **Stem Cell** | `level-2992-cell-stem-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2454,7 +2501,7 @@ bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2968 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+2992 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2477,7 +2524,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants ve Gifts** (2822 bölüm, 14110 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts ve Cells** (2846 bölüm, 14230 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
