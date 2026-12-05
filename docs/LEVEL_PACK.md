@@ -52,8 +52,9 @@
 - **Plants:** 24 bitki, deve tabanından dev su yosununa, kolaydan uzmana; rafta (§3.42).
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 - **Cells:** 24 hücre ve hücre parçası, mikroskop altında, kolaydan uzmana; rafta (§3.44).
+- **Organs:** insan vücudunun 24 organı, anatomi şemasındaki gibi, kolaydan uzmana; rafta (§3.45).
 
-Toplam 2992 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2846'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3016 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2870'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2489,6 +2490,52 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 | 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
 | 24 | **Stem Cell** | `level-2992-cell-stem-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %33 | Expert |
 
+### 3.45 Organs: organlar (rafta)
+
+Organs teması 24 bölüm: insan vücudunun organları, bir okul anatomi şemasındaki gibi, kolaydan uzmana
+(`Tools/level-art/draw_organs.py`, kaynaklar `LevelSources/organs/`). Emojilerin beyni (Brain), akciğerleri (Lungs), gözü
+(Eye) ve dişi (Tooth) tekrar edilmedi; burada Human Brain, Lungs and Windpipe, Human Eye ve Molar var, bölüm adları
+bütün temalarda tek.
+
+- **Tahta:** 48×36. Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Kalp, beyin, akciğerler ve soluk borusu, karaciğer, mide, böbrekler, ince bağırsak, kalın bağırsak,
+  pankreas, dalak, safra kesesi, mesane, göz, iç kulak, azı dişi, deri, pazı kası, tiroit, yemek borusu, apandis,
+  diyafram, omurilik, gırtlak ve bademcikler.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve organs`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Heart.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Heart** | `level-2993-organ-heart.level.json` | 48×36 | 1728 | 4 | all | 5 | 71 | %100 | Easy |
+| 2 | **Oesophagus** | `level-2994-organ-oesophagus.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
+| 3 | **Human Brain** | `level-2995-organ-brain.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
+| 4 | **Stomach** | `level-2996-organ-stomach.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %96 | Easy |
+| 5 | **Small Intestine** | `level-2997-organ-small-intestine.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %92 | Easy |
+| 6 | **Skin** | `level-2998-organ-skin.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
+| 7 | **Large Intestine** | `level-2999-organ-large-intestine.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
+| 8 | **Gallbladder** | `level-3000-organ-gallbladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 53 | %88 | Medium |
+| 9 | **Bladder** | `level-3001-organ-bladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %83 | Medium |
+| 10 | **Inner Ear** | `level-3002-organ-inner-ear.level.json` | 48×36 | 1728 | 4 | all | 5 | 64 | %79 | Medium |
+| 11 | **Appendix** | `level-3003-organ-appendix.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %75 | Medium |
+| 12 | **Spinal Cord** | `level-3004-organ-spinal-cord.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %71 | Medium |
+| 13 | **Lungs and Windpipe** | `level-3005-organ-lungs.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
+| 14 | **Kidneys** | `level-3006-organ-kidneys.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
+| 15 | **Spleen** | `level-3007-organ-spleen.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
+| 16 | **Biceps** | `level-3008-organ-biceps.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %62 | Hard |
+| 17 | **Thyroid** | `level-3009-organ-thyroid.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
+| 18 | **Diaphragm** | `level-3010-organ-diaphragm.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
+| 19 | **Voice Box** | `level-3011-organ-voice-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
+| 20 | **Liver** | `level-3012-organ-liver.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
+| 21 | **Pancreas** | `level-3013-organ-pancreas.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %46 | Hard |
+| 22 | **Molar** | `level-3014-organ-molar.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
+| 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
+| 24 | **Tonsils** | `level-3016-organ-tonsils.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2501,7 +2548,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-2992 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3016 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2524,7 +2571,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts ve Cells** (2846 bölüm, 14230 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells ve Organs** (2870 bölüm, 14350 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

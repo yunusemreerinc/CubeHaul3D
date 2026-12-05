@@ -288,6 +288,13 @@
       "unlockAfter": 2,
       "levels": ["cell-red-blood-cell", "cell-muscle-cell", "cell-fat-cell", "cell-mitochondrion", "cell-cell-division", "cell-bone-cell", "cell-diatom", "cell-bacterium", "cell-ciliated-cell", "cell-chloroplast", "cell-animal-cell", "cell-egg-cell", "cell-yeast-cell", "cell-neuron", "cell-skin-cells", "cell-guard-cells", "cell-platelets", "cell-euglena", "cell-amoeba", "cell-plant-cell", "cell-root-hair-cell", "cell-white-blood-cell", "cell-paramecium", "cell-stem-cell"],
       "visual": { "cover": "cell-red-blood-cell", "cardColor": "#ff7b9c", "cardShade": "#b8445f", "boardColor": "#fdf3f6", "tableTint": "#f8e9ee", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "organs",
+      "name": "Organs",
+      "unlockAfter": 2,
+      "levels": ["organ-heart", "organ-oesophagus", "organ-brain", "organ-stomach", "organ-small-intestine", "organ-skin", "organ-large-intestine", "organ-gallbladder", "organ-bladder", "organ-inner-ear", "organ-appendix", "organ-spinal-cord", "organ-lungs", "organ-kidneys", "organ-spleen", "organ-biceps", "organ-thyroid", "organ-diaphragm", "organ-voice-box", "organ-liver", "organ-pancreas", "organ-molar", "organ-eye", "organ-tonsils"],
+      "visual": { "cover": "organ-heart", "cardColor": "#8c2f5a", "cardShade": "#5a1c3a", "boardColor": "#fbf0f2", "tableTint": "#f5e9ec", "truckVariant": "standard" }
     }
   ]
 }
