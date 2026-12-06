@@ -100,7 +100,7 @@
     { "level": "letter-x", "tiers": ["letter-x-very-easy", "letter-x-easy", "letter-x-medium", "letter-x-hard", "letter-x-extreme"] },
     { "level": "letter-y", "tiers": ["letter-y-very-easy", "letter-y-easy", "letter-y-medium", "letter-y-hard", "letter-y-extreme"] },
     { "level": "letter-z", "tiers": ["letter-z-very-easy", "letter-z-easy", "letter-z-medium", "letter-z-hard", "letter-z-extreme"] },
-    { "level": "strawberry", "tiers": ["strawberry-very-easy", "strawberry-easy", "strawberry-medium", "strawberry-hard", "strawberry-extreme"] },
+    { "level": "fruit-strawberry", "tiers": ["fruit-strawberry-very-easy", "fruit-strawberry-easy", "fruit-strawberry-medium", "fruit-strawberry-hard", "fruit-strawberry-extreme"] },
     { "level": "fruit-apple", "tiers": ["fruit-apple-very-easy", "fruit-apple-easy", "fruit-apple-medium", "fruit-apple-hard", "fruit-apple-extreme"] },
     { "level": "fruit-pomegranate", "tiers": ["fruit-pomegranate-very-easy", "fruit-pomegranate-easy", "fruit-pomegranate-medium", "fruit-pomegranate-hard", "fruit-pomegranate-extreme"] },
     { "level": "fruit-cherry", "tiers": ["fruit-cherry-very-easy", "fruit-cherry-easy", "fruit-cherry-medium", "fruit-cherry-hard", "fruit-cherry-extreme"] },
@@ -147,6 +147,7 @@
     { "level": "food-lasagna", "tiers": ["food-lasagna-very-easy", "food-lasagna-easy", "food-lasagna-medium", "food-lasagna-hard", "food-lasagna-extreme"] },
     { "level": "food-pancakes", "tiers": ["food-pancakes-very-easy", "food-pancakes-easy", "food-pancakes-medium", "food-pancakes-hard", "food-pancakes-extreme"] },
     { "level": "food-sushi", "tiers": ["food-sushi-very-easy", "food-sushi-easy", "food-sushi-medium", "food-sushi-hard", "food-sushi-extreme"] },
-    { "level": "food-omelette", "tiers": ["food-omelette-very-easy", "food-omelette-easy", "food-omelette-medium", "food-omelette-hard", "food-omelette-extreme"] }
+    { "level": "food-omelette", "tiers": ["food-omelette-very-easy", "food-omelette-easy", "food-omelette-medium", "food-omelette-hard", "food-omelette-extreme"] },
+    { "level": "strawberry", "tiers": ["strawberry-very-easy", "strawberry-easy", "strawberry-medium", "strawberry-hard", "strawberry-extreme"] }
   ]
 }

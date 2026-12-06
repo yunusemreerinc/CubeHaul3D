@@ -11,7 +11,9 @@ namespace CubeHaul.Gameplay.Themes
     /// <item>a theme listing a level that does not exist: the id is skipped;</item>
     /// <item>a level listed by two themes: it stays in the first;</item>
     /// <item>a level whose file names another theme than the one listing it: the list wins ("default" names none);</item>
-    /// <item>a level no theme lists: it joins the end of the theme its file names, else it is left out (never playable).</item>
+    /// <item>a level no theme lists: it joins the end of the theme its file names, else it is left out (never playable);</item>
+    /// <item>a retired level (<see cref="ThemeSet.Retired"/>) is left out on purpose, with its difficulties: not a problem,
+    /// unless a theme lists it (then it is played there) or it does not exist.</item>
     /// </list>
     /// Each is reported in <see cref="Problems"/>. Engine-free.
     /// </summary>
@@ -79,6 +81,9 @@ namespace CubeHaul.Gameplay.Themes
                     }
                     tierLevels[b] = four;
                 }
+            var retired = new HashSet<string>(set.Retired, StringComparer.Ordinal);
+            foreach (string id in set.Retired)
+                if (!index.ContainsKey(id)) problems.Add($"retired level \"{id}\" does not exist");
             var lists = new List<int>[themes.Length];
             for (int t = 0; t < themes.Length; t++)
             {
@@ -100,6 +105,7 @@ namespace CubeHaul.Gameplay.Themes
                         problems.Add($"level \"{id}\" is listed by \"{themes[themeOf[i]].ThemeId}\" and \"{themes[t].ThemeId}\"; it stays in \"{themes[themeOf[i]].ThemeId}\"");
                         continue;
                     }
+                    if (retired.Contains(id)) problems.Add($"theme \"{themes[t].ThemeId}\" lists \"{id}\", a retired level; it is played there");
                     string declared = levelThemeIds != null && i < levelThemeIds.Count ? levelThemeIds[i] : null;
                     if (declared != null && declared != UnassignedTheme && !string.Equals(declared, themes[t].ThemeId, StringComparison.Ordinal))
                         problems.Add($"level \"{id}\" names theme \"{declared}\" but is listed by \"{themes[t].ThemeId}\"; the list wins");
@@ -110,7 +116,7 @@ namespace CubeHaul.Gameplay.Themes
             // Levels no theme lists: to the end of the theme their file names, else left out.
             for (int i = 0; i < themeOf.Length; i++)
             {
-                if (themeOf[i] >= 0 || variant[i]) continue;
+                if (themeOf[i] >= 0 || variant[i] || retired.Contains(levelIds[i])) continue;
                 string declared = levelThemeIds != null && i < levelThemeIds.Count ? levelThemeIds[i] : null;
                 int t = Array.FindIndex(themes, d => string.Equals(d.ThemeId, declared, StringComparison.Ordinal));
                 if (t >= 0)

@@ -146,6 +146,7 @@
     { "levelId": "vehicle-ice-cream-truck", "themeId": "cars", "sha256": "08e4ec52d90bd162dd10a3e480c7ba4ed21853911e41a3ba411a6cdeb7c15ce6" },
     { "levelId": "vehicle-tow-truck", "themeId": "cars", "sha256": "3ca5b4e4b456164f22bf7fe2d62a8627a026eb86a6b74c1a225e0282a0723c4a" },
     { "levelId": "vehicle-convertible", "themeId": "cars", "sha256": "6f6269d658debda7693439589f3459db8056bc0e40198af55c80cc11ac4d2d93" },
-    { "levelId": "vehicle-car-transporter", "themeId": "cars", "sha256": "c8d881968f4835f89790ad1fdc7e5e06211b132481bcd71d7a9672ecfd3e1e7b" }
+    { "levelId": "vehicle-car-transporter", "themeId": "cars", "sha256": "c8d881968f4835f89790ad1fdc7e5e06211b132481bcd71d7a9672ecfd3e1e7b" },
+    { "levelId": "fruit-strawberry", "themeId": "fruits", "sha256": "9182734e792431c678530ffca07a06c55f8c57c4e362459198048fc099794c4e" }
   ]
 }

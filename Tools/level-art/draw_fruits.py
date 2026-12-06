@@ -3,8 +3,9 @@
 Twenty-two fruits, each on a 36 x 36 board of cream with a soft shadow under it: apple, cherry, lemon, orange, pear,
 banana, peach, kiwi, grapes and pineapple, then plum, apricot, fig, pomegranate, papaya, dragon fruit, grapefruit,
 raspberry, blackberry, lychee, persimmon and passion fruit (added later; the theme places every fruit by its measured
-difficulty). The theme also plays cube-hunt's Strawberry and Watermelon, moved from Nature (their files are cube-hunt's,
-unchanged; themes.json places them). Drawn from simple shapes only (no outside artwork).
+difficulty), and a strawberry: the theme's first level, in place of cube-hunt's 29 x 29 Strawberry (527 cubes, retired:
+its file stays, unchanged, but no theme plays it). The theme also plays cube-hunt's Watermelon, moved from Nature (its
+file is cube-hunt's, unchanged; themes.json places it). Drawn from simple shapes only (no outside artwork).
 
     python3 Tools/level-art/draw_fruits.py LevelSources/fruits
 
@@ -18,7 +19,7 @@ BG, SHADOW = '#fff4dc', '#f0dcb4'
 LEAF, LEAF_DK, STEM = '#5cb85c', '#3d8b3d', '#7a4a2a'
 ORDER = ['apple', 'cherry', 'lemon', 'orange', 'pear', 'banana', 'peach', 'kiwi', 'grapes', 'pineapple',
          'plum', 'apricot', 'fig', 'pomegranate', 'papaya', 'dragon-fruit', 'grapefruit', 'raspberry', 'blackberry',
-         'lychee', 'persimmon', 'passion-fruit']
+         'lychee', 'persimmon', 'passion-fruit', 'strawberry']
 NAMES = {n: ' '.join(w.capitalize() for w in n.split('-')) for n in ORDER}
 
 
@@ -229,6 +230,19 @@ def passion_fruit(p):
     p.ell((16, 11, 33, 29), '#e8d5f0')                                   # the pith
     p.ell((18, 13, 31, 27), '#ffc300')                                   # the golden pulp
     for (x, y) in ((21, 16), (25, 15), (28, 18), (20, 21), (24, 20), (28, 23), (22, 25), (26, 25)): p.im.putpixel((x, y), rgb('#222222'))
+
+
+def strawberry(p):
+    p.ell((6, 9, 30, 25), '#e63950')                                     # the wide shoulders
+    p.poly([(7, 19), (29, 19), (20, 32), (16, 32)], '#e63950')           # narrowing to the tip
+    p.ell((14, 27, 22, 33), '#e63950')
+    for (x, y) in ((9, 18), (15, 18), (21, 18), (26, 18), (12, 22), (18, 22), (24, 22), (15, 26), (21, 26), (18, 29)):
+        p.rect((x, y, x + 1, y + 1), '#ffe27a')                          # the seeds
+    for pts in ([(17, 9), (6, 12), (12, 15), (16, 13)], [(19, 9), (30, 12), (24, 15), (20, 13)],
+                [(16, 10), (12, 16), (18, 13)], [(20, 10), (24, 16), (18, 13)], [(17, 10), (18, 16), (19, 10)]):
+        p.poly(pts, LEAF)                                                # the green calyx
+    p.ell((14, 7, 22, 12), LEAF)
+    p.line([(18, 8), (19, 2)], LEAF_DK, 2)                               # the stalk
 
 
 DRAW = {n: globals()[n.replace('-', '_')] for n in ORDER}
