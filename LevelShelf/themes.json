@@ -316,6 +316,13 @@
       "unlockAfter": 2,
       "levels": ["uni-thesis", "uni-graduation-gown", "uni-laurel-wreath", "uni-diploma", "uni-lecture-hall", "uni-erlenmeyer-flask", "uni-bike-rack", "uni-university-crest", "uni-campus-gate", "uni-college-pennant", "uni-pipette", "uni-lanyard", "uni-lectern", "uni-dormitory", "uni-bunsen-burner", "uni-student-id-card", "uni-molecule-model", "uni-projector-screen", "uni-desk-lamp", "uni-scientific-calculator", "uni-whiteboard", "uni-campus-map", "uni-periodic-table", "uni-noticeboard"],
       "visual": { "cover": "uni-university-crest", "cardColor": "#5a189a", "cardShade": "#380f60", "boardColor": "#f6f2fb", "tableTint": "#efeaf6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "factory",
+      "name": "Factory",
+      "unlockAfter": 2,
+      "levels": ["fac-conveyor-belt", "fac-pallet-jack", "fac-oil-can", "fac-cardboard-box", "fac-welding-mask", "fac-steel-coil", "fac-ear-defenders", "fac-bottling-line", "fac-smokestack", "fac-pulley", "fac-lathe", "fac-drill-press", "fac-anvil", "fac-cooling-tower", "fac-pressure-gauge", "fac-control-panel", "fac-time-clock", "fac-overhead-crane", "fac-crucible", "fac-storage-tank", "fac-shipping-container", "fac-loading-dock", "fac-sewing-machine", "fac-pipe-valve"],
+      "visual": { "cover": "fac-smokestack", "cardColor": "#2e3a46", "cardShade": "#1a2129", "boardColor": "#f3f2ef", "tableTint": "#ecebe6", "truckVariant": "standard" }
     }
   ]
 }
