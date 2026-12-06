@@ -188,7 +188,7 @@ namespace CubeHaul.LevelPack
                 defs.Add(new ThemeDefinition { ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = ordered, Visual = t.Visual });
                 Console.WriteLine($"{t.ThemeId}: {string.Join(", ", ordered.Select(id => $"{id} {repo.Get(id)?.DifficultyMetadata?.WinRate:0.00}"))}");
             }
-            File.WriteAllText(ThemesPath, ThemeSet.Write(ThemeSet.Of(defs.ToArray())));
+            File.WriteAllText(ThemesPath, ThemeSet.Write(ThemeSet.Of(defs.ToArray()).WithRetired(themes.Retired)));
 
             // 3. The published-levels lock: new levels appended, published ones never rewritten.
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(LockPath));
@@ -338,7 +338,9 @@ namespace CubeHaul.LevelPack
                 foreach (string key in DifficultyTiers.Keys)
                     foreach (string f in new[] { id + "-" + key + LevelFiles.Extension, id + "-" + key + LevelFiles.Extension + ".meta" })
                         if (File.Exists(Path.Combine(TiersDir, f))) File.Delete(Path.Combine(TiersDir, f));
-            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).ToList();
+            // The retired levels keep their difficulties (they are never made again: their files stay as published).
+            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id)))
+                .Concat(themes.Retired.Select(id => (theme: ThemeLayout.UnassignedTheme, id))).ToList();
             var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
             var log = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
             int failures = 0;
@@ -533,15 +535,15 @@ namespace CubeHaul.LevelPack
             }
 
             // Themes: out of one list, onto the end of the other.
-            ThemeSet Without(ThemeSet set) => ThemeSet.Of(set.Themes.Where(t => !moving.Any(m => m.ThemeId == t.ThemeId)).ToArray());
-            ThemeSet With(ThemeSet set) => ThemeSet.Of(set.Themes.Concat(moving).ToArray());
+            ThemeSet Without(ThemeSet set) => ThemeSet.Of(set.Themes.Where(t => !moving.Any(m => m.ThemeId == t.ThemeId)).ToArray()).WithRetired(set.Retired);
+            ThemeSet With(ThemeSet set) => ThemeSet.Of(set.Themes.Concat(moving).ToArray()).WithRetired(set.Retired);
             ThemeSet newFrom = Without(from), newTo = With(to);
             File.WriteAllText(toShelf ? ThemesPath : ShelfThemes, ThemeSet.Write(newFrom));
             File.WriteAllText(toShelf ? ShelfThemes : ThemesPath, ThemeSet.Write(newTo));
 
             // Difficulties: each file lists its own themes' levels, in their themes' order.
             var all = gameTiers.Levels.Concat(shelfTiers.Levels).Distinct().ToDictionary(id => id, id => (gameTiers.TiersOf(id) ?? shelfTiers.TiersOf(id)).ToArray());
-            DifficultyTiers For(ThemeSet set) => DifficultyTiers.Of(set.Themes.SelectMany(t => t.LevelIds).Where(all.ContainsKey).Select(id => new KeyValuePair<string, string[]>(id, all[id])));
+            DifficultyTiers For(ThemeSet set) => DifficultyTiers.Of(set.Themes.SelectMany(t => t.LevelIds).Concat(set.Retired).Where(all.ContainsKey).Select(id => new KeyValuePair<string, string[]>(id, all[id])));
             ThemeSet newGame = toShelf ? newFrom : newTo, newShelf = toShelf ? newTo : newFrom;
             File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(For(newGame)));
             File.WriteAllText(ShelfDifficulties, DifficultyTiers.Write(For(newShelf)));

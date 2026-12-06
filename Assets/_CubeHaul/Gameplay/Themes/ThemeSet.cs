@@ -58,6 +58,12 @@ namespace CubeHaul.Gameplay.Themes
         readonly List<string> problems = new List<string>();
 
         public IReadOnlyList<ThemeDefinition> Themes => themes;
+        /// <summary>
+        /// Levels kept but no longer played (the file's "retired" list): their files, locks and difficulties stay as they
+        /// were published, no theme lists them and the game never opens them. cube-hunt's 29 x 29 Strawberry, whose place
+        /// a 36 x 36 strawberry took (docs/THEMES.md). Empty when the file has none.
+        /// </summary>
+        public IReadOnlyList<string> Retired { get; private set; } = new string[0];
         /// <summary>What was wrong with the file (empty when it is right).</summary>
         public IReadOnlyList<string> Problems => problems;
         public int Count => themes.Count;
@@ -85,6 +91,15 @@ namespace CubeHaul.Gameplay.Themes
             return set;
         }
 
+        /// <summary>The same themes with <paramref name="levelIds"/> as the retired levels (tools carry them over).</summary>
+        public ThemeSet WithRetired(IEnumerable<string> levelIds)
+        {
+            var copy = Of(themes.ToArray());
+            copy.problems.AddRange(problems);
+            copy.Retired = (levelIds ?? Enumerable.Empty<string>()).ToList();
+            return copy;
+        }
+
         /// <summary>
         /// The same themes with <paramref name="levelId"/> played last in theme <paramref name="themeId"/> (taken out of any
         /// other theme first). The level editor's "add to catalog" (Task 21). Unchanged if the theme does not exist.
@@ -99,6 +114,7 @@ namespace CubeHaul.Gameplay.Themes
                 if (t.ThemeId == themeId) ids.Add(levelId);
                 copy.themes.Add(new ThemeDefinition { ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = ids, Visual = t.Visual });
             }
+            copy.Retired = Retired.Where(id => id != levelId).ToList();
             return Find(themeId) != null ? copy : this;
         }
 
@@ -145,7 +161,18 @@ namespace CubeHaul.Gameplay.Themes
                 JsonWriter.WriteString(sb, v.TruckVariant ?? ThemeVisual.StandardTruck);
                 sb.Append(" }\n    }");
             }
-            sb.Append("\n  ]\n}\n");
+            sb.Append("\n  ]");
+            if (set.Retired.Count > 0)
+            {
+                sb.Append(",\n  \"retired\": [");
+                for (int k = 0; k < set.Retired.Count; k++)
+                {
+                    if (k > 0) sb.Append(", ");
+                    JsonWriter.WriteString(sb, set.Retired[k]);
+                }
+                sb.Append("]");
+            }
+            sb.Append("\n}\n");
             return sb.ToString();
         }
 
@@ -216,6 +243,19 @@ namespace CubeHaul.Gameplay.Themes
                 def.LevelIds = ids;
                 def.Visual = ReadVisual(t.Get("visual"), where, set.problems);
                 set.themes.Add(def);
+            }
+            JsonValue retired = root.Get("retired");
+            if (retired != null)
+            {
+                var ids = new List<string>();
+                if (retired.IsArray)
+                    foreach (JsonValue l in retired.Items)
+                    {
+                        if (l.Kind == JsonKind.String && l.String.Length > 0 && !ids.Contains(l.String)) ids.Add(l.String);
+                        else set.problems.Add("retired: a level id is not a non-empty string, or appears twice; left out");
+                    }
+                else set.problems.Add("retired is not a list of level ids");
+                set.Retired = ids;
             }
             return set;
         }

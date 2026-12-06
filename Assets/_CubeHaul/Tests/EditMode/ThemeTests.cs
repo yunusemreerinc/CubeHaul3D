@@ -45,7 +45,15 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(theme.UnlockAfter, Is.EqualTo(t == 0 ? 0 : 2));
                 Assert.That(theme.Visual.TruckVariant, Is.EqualTo(ThemeVisual.StandardTruck));
             }
-            Assert.That(seen.Count, Is.EqualTo(catalog.Count), "every level is played in a theme");
+            // Every level is played in a theme, but the retired: cube-hunt's Strawberry, kept and never opened.
+            Assert.That(themes.Retired, Is.EqualTo(new[] { "strawberry" }));
+            Assert.That(seen.Count, Is.EqualTo(catalog.Count - themes.Retired.Count), "every level is played in a theme");
+            foreach (string id in themes.Retired)
+            {
+                int r = catalog.IndexOf(id);
+                Assert.That(r, Is.GreaterThanOrEqualTo(0), id + " is kept");
+                Assert.That((layout.ThemeOf(r), catalog.IsUnlocked(r)), Is.EqualTo((-1, false)), id + " is not played");
+            }
             // The first level of each theme is an easy one.
             LevelRepository repo = Repo();
             for (int t = 0; t < layout.ThemeCount; t++)
@@ -53,7 +61,8 @@ namespace CubeHaul.Tests.EditMode
             // CubeHaul's own levels name their theme; cube-hunt's ten say "default" and are placed by themes.json.
             Assert.That(repo.Get("letter-a").ThemeId, Is.EqualTo("letters"));
             Assert.That(repo.Get("strawberry").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
-            Assert.That(catalog[Index(catalog, "strawberry")].ThemeId, Is.EqualTo("fruits"));
+            Assert.That(catalog[Index(catalog, "strawberry")].ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme), "retired: no theme plays it");
+            Assert.That(catalog[Index(catalog, "fruit-strawberry")].ThemeId, Is.EqualTo("fruits"));
             Assert.That(catalog[Index(catalog, "watermelon")].ThemeId, Is.EqualTo("fruits"));
             Assert.That(catalog[Index(catalog, "ice-cream")].ThemeId, Is.EqualTo("food"));
         }
@@ -172,6 +181,34 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(catalog.IsThemeUnlocked(7), Is.False, "an unknown theme");
             Assert.That(layout.IndexOfTheme("nope"), Is.EqualTo(-1));
             Assert.That(layout.IndexOfTheme(null), Is.EqualTo(-1));
+        }
+
+        [Test]
+        public void ARetiredLevelIsKeptButNeverPlayedAndTheFileSaysSo()
+        {
+            string text = ThemeSet.Write(ThemeSet.Of(Theme("a", 0, "one", "two")).WithRetired(new[] { "old" }));
+            StringAssert.EndsWith("\n  ],\n  \"retired\": [\"old\"]\n}\n", text);
+            ThemeSet set = ThemeSet.Read(text);
+            Assert.That((set.Problems.Count, set.Retired), Is.EqualTo((0, new[] { "old" })));
+            Assert.That(ThemeSet.Write(set), Is.EqualTo(text), "read then written: the same file");
+            Assert.That(ThemeSet.Write(ThemeSet.Of(Theme("a", 0, "one"))), Does.Not.Contain("retired"), "no list when none is retired");
+            // Its file names the theme, its difficulties are given: still not played, and not a problem.
+            var tiers = DifficultyTiers.Of(new[] { new KeyValuePair<string, string[]>("old", DifficultyTiers.Keys.Select(k => "old-" + k).ToArray()) });
+            string[] ids = new[] { "one", "two", "old" }.Concat(DifficultyTiers.Keys.Select(k => "old-" + k)).ToArray();
+            var layout = new ThemeLayout(set, ids, ids.Select(_ => "a").ToArray(), tiers);
+            Assert.That(layout.Problems, Is.Empty, string.Join("\n", layout.Problems));
+            Assert.That(layout.LevelsOf(0), Is.EqualTo(new[] { 0, 1 }));
+            Assert.That(Enumerable.Range(2, 6).Select(layout.ThemeOf), Is.All.EqualTo(-1), "nor its difficulties");
+            var catalog = new LevelCatalog(ids.Select(i => new LevelInfo(i, "a", i)).ToList(), new PlayerProgress { SelectedLevelId = "old" }, layout);
+            Assert.That(catalog.IsUnlocked(2), Is.False);
+            Assert.That(catalog.ResumeIndex, Is.EqualTo(0), "a save on the retired level opens on the first level to play");
+            // A theme that lists it plays it, and a retired id must exist: both reported.
+            var listed = new ThemeLayout(ThemeSet.Of(Theme("a", 0, "one", "old")).WithRetired(new[] { "old", "gone" }), ids.Take(3).ToArray());
+            string problems = string.Join("\n", listed.Problems);
+            StringAssert.Contains("lists \"old\", a retired level; it is played there", problems);
+            StringAssert.Contains("retired level \"gone\" does not exist", problems);
+            Assert.That(listed.ThemeOf(2), Is.EqualTo(0));
+            StringAssert.Contains("retired", string.Join("\n", ThemeSet.Read(text.Replace("[\"old\"]", "\"old\"")).Problems));
         }
 
         [TestCase("not json", "not JSON")]

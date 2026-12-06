@@ -16,7 +16,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 
 | Katman | Sınıf | Görev |
 |---|---|---|
-| Veri | `Levels/themes.json` | Temaların sırası, adı, kilit kuralı (`unlockAfter`), tema içi bölüm sırası (`levels`) ve görünüşü (`visual`) |
+| Veri | `Levels/themes.json` | Temaların sırası, adı, kilit kuralı (`unlockAfter`), tema içi bölüm sırası (`levels`) ve görünüşü (`visual`); bir de saklanıp oynanmayan emekli bölümler (`retired`, isteğe bağlı) |
 | Gameplay (motordan bağımsız) | `ThemeSet` | `themes.json`'ı okuyor. Kullanılamayan girdileri (kimliği olmayan, iki kez geçen tema, bozuk renk, geçersiz `unlockAfter`) atlıyor ya da varsayılan değer veriyor ve `Problems`'a yazıyor; istisna fırlatmıyor |
 | Gameplay | `ThemeVisual` | Görünüş: kart rengi ve gölgesi, kapak resmi (temanın bir bölümü), tahta rengi, masa tonu, kamyon varyantı |
 | Gameplay | `ThemeLayout` | Temaları bölüm listesine yerleştiriyor. Geçersiz kimlikler aşağıdaki kurallarla ele alınıyor ve `Problems`'a yazılıyor |
@@ -32,10 +32,10 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Tema | Bölümler (oynanış sırası) | Kilit |
 |---|---|---|
 | Animals | Fish, Chick, Armadillo, Corgi, Frog, Axolotl, Meerkat, Chameleon, Platypus, Pelican, Puffin, Turtle, Red Panda, Rubber Duck, Lemur, Narwhal, Hummingbird, Woodpecker, Guinea Pig, Penguin, Squirrel, Toucan, Cat, Fox | Baştan açık |
-| Nature | Leaf, Geyser, Glacier, Canyon, Waterfall, Iceberg, Tulip, Cave, Mushroom, Acorn, Cactus, Pinecone, Pine Tree, Cocoon, Oasis, Hot Spring, Tree Stump, Geode, Rainbow, Pebbles, Sunset, Ringed Planet, Honeycomb, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı) | 2 Animals bölümü |
+| Nature | Leaf, Geyser, Glacier, Canyon, Waterfall, Iceberg, Tulip, Cave, Mushroom, Acorn, Cactus, Pinecone, Pine Tree, Cocoon, Oasis, Hot Spring, Tree Stump, Geode, Rainbow, Pebbles, Sunset, Ringed Planet, Honeycomb, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı; Strawberry sonradan emekliye ayrıldı) | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Dune Buggy, Taxi, Snowmobile, Quad Bike, Jeep, Mail Truck, School Bus, Tractor, Tanker Truck, Double-Decker Bus, Golf Cart, Rocket, Vintage Car, Street Sweeper, Limousine, Ice Cream Truck, Fire Truck, Tow Truck, Convertible, Car Transporter, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter Z (cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
-| Fruits | Strawberry, Apple, Pomegranate, Cherry, Lemon, Grapefruit, Orange, Pear, Papaya, Banana, Raspberry, Persimmon, Peach, Dragon Fruit, Blackberry, Kiwi, Lychee, Plum, Grapes, Fig, Passion Fruit, Pineapple, Apricot, Watermelon (meyveler; Strawberry ve Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
+| Fruits | Strawberry, Apple, Pomegranate, Cherry, Lemon, Grapefruit, Orange, Pear, Papaya, Banana, Raspberry, Persimmon, Peach, Dragon Fruit, Blackberry, Kiwi, Lychee, Plum, Grapes, Fig, Passion Fruit, Pineapple, Apricot, Watermelon (meyveler; Strawberry 36×36, cube-hunt'ın 29×29 Strawberry'sinin yerine; Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Food | Cookie, Donut, Cinnamon Roll, Fries, Cupcake, Onion Rings, Sandwich, Hot Dog, Cheesecake, Burger, Brownie, Milkshake, Pizza, Macaron, Muffin, Taco, Nachos, Kebab, Ice Cream, Simit, Lasagna, Pancakes, Sushi, Omelette (yemekler; Ice Cream cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.14](LEVEL_PACK.md)) | 2 Fruits bölümü |
 | Numbers | Number 0 … Number 99 (cube-hunt'ın sayı tasarımı, 10–99 aynı tarzda; [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Math | Plus, Minus, Therefore, Times, Plus-Minus, Divide, Not Equal, Equals, Less Than, Percent, Greater Than, Square Root, Fraction, Parentheses, Approximately Equal, Pi, Exponent, Infinity, Angle, Factorial, Sigma, Empty Set, Integral, Derivative (kara tahtada matematik işaretleri, [LEVEL_PACK.md §3.3](LEVEL_PACK.md)) | 2 Numbers bölümü |
@@ -119,6 +119,7 @@ bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
 | Bir bölüm iki temada listeleniyor | İlk temada kalıyor |
 | Bir bölümün dosyası başka bir tema yazıyor | `themes.json`'daki liste geçerli (`"default"` "tema belirtilmemiş" demek) |
 | Hiçbir temanın listelemediği bölüm | Dosyasında yazan temanın sonuna ekleniyor. O tema yoksa dışarıda kalıyor ve hiç oynanamıyor; Unlock All ile bile |
+| Emekli bölüm (`themes.json`'daki `retired` listesi) | Bilerek dışarıda: dosyası, kilit girdisi ve zorlukları duruyor ama hiç oynanmıyor, Unlock All ile bile. Sorun sayılmıyor; bir tema onu listelerse orada oynanıyor ve sorun yazılıyor, olmayan bir kimlik de sorun. Şu an tek emekli cube-hunt'ın 29×29 Strawberry'si ([LEVEL_PACK.md §3.11.1](LEVEL_PACK.md)) |
 | Bölümü olmayan tema | Kartta "Coming soon" yazıyor, açılmıyor |
 | `OpenLevel("ghost")`, `OpenTheme("space")`, sınır dışı sıra numarası | `false` dönüyor, Console'a uyarı düşüyor, hiçbir şey değişmiyor |
 | Kilitli bölüm ya da tema (kod veya dokunuşla) | Açılmıyor |

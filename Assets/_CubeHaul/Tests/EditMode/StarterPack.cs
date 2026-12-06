@@ -150,10 +150,11 @@ namespace CubeHaul.Tests.EditMode
                     "helmet", "radio-telescope", "rover", "exoplanet", "shuttle", "moon-base", "station", "galaxy" }
                 .Select(s => "space-" + s).ToArray();
 
-        /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first (the theme plays all of them by difficulty; Strawberry and Watermelon, cube-hunt's, open and close it).</summary>
+        /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first, then the strawberry that took the place of cube-hunt's (the theme plays all of them by difficulty, the strawberry first; Watermelon, cube-hunt's, closes it).</summary>
         public static readonly string[] FruitIds =
             new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes", "pineapple",
-                "pomegranate", "grapefruit", "papaya", "raspberry", "persimmon", "dragon-fruit", "blackberry", "lychee", "plum", "fig", "passion-fruit", "apricot" }
+                "pomegranate", "grapefruit", "papaya", "raspberry", "persimmon", "dragon-fruit", "blackberry", "lychee", "plum", "fig", "passion-fruit", "apricot",
+                "strawberry" }
                 .Select(s => "fruit-" + s).ToArray();
 
         /// <summary>The Vegetables theme's levels, the plainest first.</summary>

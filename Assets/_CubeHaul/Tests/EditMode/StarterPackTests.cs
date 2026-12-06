@@ -58,7 +58,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the strawberry in the place of cube-hunt's");
         }
 
         [Test]
@@ -342,18 +342,21 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FruitIds));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Apple", "Cherry", "Lemon", "Orange", "Pear", "Banana", "Peach",
                 "Kiwi", "Grapes", "Pineapple", "Pomegranate", "Grapefruit", "Papaya", "Raspberry", "Persimmon", "Dragon Fruit", "Blackberry",
-                "Lychee", "Plum", "Fig", "Passion Fruit", "Apricot" }));
+                "Lychee", "Plum", "Fig", "Passion Fruit", "Apricot", "Strawberry" }));
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
             Assert.That(TestLevels.Themes.Themes.Select(t => t.ThemeId).SkipWhile(t => t != "letters").Skip(1).First(), Is.EqualTo("fruits"), "in the game, after Letters");
-            Assert.That(fruits.Visual.Cover, Is.EqualTo("strawberry"));
-            // cube-hunt's Strawberry first and its Watermelon last, moved from Nature (their files unchanged: themes.json
-            // places them); the 22 fruits between them by difficulty, the twelve added later among the first ten (24 in all).
+            Assert.That(fruits.Visual.Cover, Is.EqualTo("fruit-strawberry"));
+            // A 36 x 36 strawberry first, in the place of cube-hunt's 29 x 29 one (retired: its file stays, no theme plays it),
+            // and cube-hunt's Watermelon last, moved from Nature (its file unchanged: themes.json places it); the 22 fruits
+            // between them by difficulty, the twelve added later among the first ten (24 in all).
             Assert.That(fruits.LevelIds, Is.EqualTo(new[] { "strawberry", "apple", "pomegranate", "cherry", "lemon", "grapefruit", "orange",
                 "pear", "papaya", "banana", "raspberry", "persimmon", "peach", "dragon-fruit", "blackberry", "kiwi", "lychee", "plum", "grapes",
-                "fig", "passion-fruit", "pineapple", "apricot", "watermelon" }.Select(s => s == "strawberry" || s == "watermelon" ? s : "fruit-" + s)));
-            Assert.That(themes.Find("nature").LevelIds, Does.Not.Contain("strawberry").And.Not.Contain("watermelon"));
+                "fig", "passion-fruit", "pineapple", "apricot", "watermelon" }.Select(s => s == "watermelon" ? s : "fruit-" + s)));
+            Assert.That(themes.Retired, Is.EqualTo(new[] { "strawberry" }), "cube-hunt's Strawberry is kept, not played");
+            Assert.That(themes.Themes.SelectMany(t => t.LevelIds), Does.Not.Contain("strawberry"));
+            Assert.That(themes.Find("nature").LevelIds, Does.Not.Contain("watermelon"));
             LevelRepository repo = Repo();
             Assert.That(repo.Get("strawberry").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
             Assert.That(repo.Get("watermelon").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
@@ -366,6 +369,7 @@ namespace CubeHaul.Tests.EditMode
                 // A fruit on a cream board with a soft shadow: 36 x 36, every cell filled, the cream the first colour.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
+                Assert.That(level.Picture.CubeCount, Is.GreaterThan(repo.Get("strawberry").Picture.CubeCount), "more cubes than cube-hunt's 527");
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#fff4dc"), "the cream board");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
@@ -1906,7 +1910,7 @@ namespace CubeHaul.Tests.EditMode
                 case "letters": return 26;
                 case "elements": return 118;
                 case "emojis": return 1643;
-                case "fruits": return 22;
+                case "fruits": return 23;
                 case "food": return 23;
                 case "animals": case "cars": return 21;
                 case "nature": return 20;
@@ -1955,7 +1959,7 @@ namespace CubeHaul.Tests.EditMode
             {
                 ["animals"] = new[] { "fish", "rubber-duck", "cat" },
                 ["nature"] = new[] { "mushroom", "cactus", "sunset", "ringed-planet" },
-                ["fruits"] = new[] { "strawberry", "watermelon" },
+                ["fruits"] = new[] { "watermelon" },
                 ["food"] = new[] { "ice-cream" },
                 ["cars"] = new[] { "car", "bus", "rocket" },
                 ["letters"] = new[] { "letter-a", "letter-b", "letter-c" },
@@ -1966,11 +1970,14 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(t.Value.All(id => repo.Get(id) != null), Is.True, t.Key);
                 // Still in their theme and in the same order among themselves; the first level of each theme stays first
                 // (Numbers now opens on 0: its digits were remade after cube-hunt's and number-0 put before them; Nature on
-                // Leaf: Strawberry and Watermelon moved to Fruits, which Strawberry opens and Watermelon closes, and Ice
-                // Cream to Food, which opens on the Cookie).
+                // Leaf: Strawberry and Watermelon moved to Fruits, which Watermelon closes, and Ice Cream to Food, which opens
+                // on the Cookie; Fruits opens on a 36 x 36 strawberry, in the place of cube-hunt's, now retired).
                 Assert.That(themes.Find(t.Key).LevelIds.Where(t.Value.Contains), Is.EqualTo(t.Value), t.Key);
-                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Key == "numbers" ? "number-0" : t.Key == "nature" ? "leaf" : t.Key == "food" ? "food-cookie" : t.Value[0]));
+                Assert.That(themes.Find(t.Key).LevelIds[0], Is.EqualTo(t.Key == "numbers" ? "number-0" : t.Key == "nature" ? "leaf" : t.Key == "food" ? "food-cookie" : t.Key == "fruits" ? "fruit-strawberry" : t.Value[0]));
             }
+            // cube-hunt's Strawberry is kept (its file, its lock entry, its difficulties) but no theme plays it.
+            Assert.That(repo.Get("strawberry"), Is.Not.Null);
+            Assert.That(themes.Retired, Does.Contain("strawberry"));
             Assert.That(CubeHuntLevels.Ids.All(id => repo.Get(id) != null), Is.True, "cube-hunt's ten");
         }
 

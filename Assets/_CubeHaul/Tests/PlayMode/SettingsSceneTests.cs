@@ -90,7 +90,7 @@ namespace CubeHaul.Tests.PlayMode
         public IEnumerator ThePanelChangesEverySettingAndTheyAreKept()
         {
             GameSessionDriver driver = Launch();
-            Assert.That(driver.OpenLevel("strawberry", showStart: false), Is.True);
+            Assert.That(driver.OpenLevel("fruit-strawberry", showStart: false), Is.True);
             yield return null;
             SettingsView panel = scene.SettingsPanel;
             Assert.That(panel.IsOpen, Is.False);
@@ -140,7 +140,7 @@ namespace CubeHaul.Tests.PlayMode
         {
             var haptics = new RecordingHaptics();
             GameSessionDriver driver = Launch(haptics);
-            Assert.That(driver.OpenLevel("strawberry", showStart: false), Is.True);
+            Assert.That(driver.OpenLevel("fruit-strawberry", showStart: false), Is.True);
             yield return null;
             GameFeedback feedback = scene.Feedback;
             Assert.That(feedback.MusicPlaying, Is.True, "music on by default");
@@ -247,7 +247,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = Launch();
             int start = QualitySettings.GetQualityLevel();
             int low = Array.FindIndex(QualitySettings.names, n => string.Equals(n, "Low", StringComparison.OrdinalIgnoreCase));
-            Assert.That(driver.OpenLevel("strawberry", showStart: false), Is.True);
+            Assert.That(driver.OpenLevel("fruit-strawberry", showStart: false), Is.True);
             yield return null;
 
             scene.Settings.Change(s =>

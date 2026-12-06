@@ -245,7 +245,8 @@ namespace CubeHaul.Tests.EditMode
         [TestCaseSource(nameof(LevelIds))]
         public void BakingTheGenerationSettingsGivesTheLevelFileByteForByte(string levelId)
         {
-            string path = Directory.GetFiles(ProjectPaths.Of(Content), "*-" + levelId + ".level.json").Single();
+            string path = Directory.GetFiles(ProjectPaths.Of(Content), "*-" + levelId + ".level.json")
+                .Single(f => Path.GetFileName(f) == $"level-{Path.GetFileName(f).Split('-')[1]}-{levelId}.level.json"); // not "level-3137-fruit-strawberry" for "strawberry"
             string text = File.ReadAllText(path, Encoding.UTF8);
             LevelDefinition level = LevelDefinitionReader.Read(text).Level;
             LevelDefinition stripped = level.DeepCopy();
