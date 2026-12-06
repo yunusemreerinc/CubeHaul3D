@@ -50,7 +50,8 @@ namespace CubeHaul.Tests.EditMode.Parity
         [TestCaseSource(nameof(LevelIds))]
         public void LevelPassesTheGoldenAcceptance(string levelId)
         {
-            string path = Directory.GetFiles(ProjectPaths.Of(Content), "*-" + levelId + ".level.json").Single();
+            string path = Directory.GetFiles(ProjectPaths.Of(Content), "*-" + levelId + ".level.json")
+                .Single(f => Path.GetFileName(f) == $"level-{Path.GetFileName(f).Split('-')[1]}-{levelId}.level.json"); // not "level-3137-fruit-strawberry" for "strawberry"
             string levelFile = Content + "/" + Path.GetFileName(path);
             var problems = new List<string>();
 

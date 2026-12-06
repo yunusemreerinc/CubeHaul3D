@@ -46,8 +46,9 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(DifficultyTiers.Write(tiers), Is.EqualTo(DifficultiesText.Replace("\r\n", "\n")), "read then written: the same file");
             ThemeSet themes = Themes();
             LevelRepository levels = Levels(), files = TierFiles();
-            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).ToArray();
-            Assert.That(tiers.Levels, Is.EquivalentTo(themed), "every level of the themes, and only those");
+            // The retired levels keep theirs (cube-hunt's Strawberry: its files stay as they were published).
+            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).Concat(themes.Retired).ToArray();
+            Assert.That(tiers.Levels, Is.EquivalentTo(themed), "every level of the themes and the retired ones, and only those");
             Assert.That(files.Count, Is.EqualTo(themed.Length * DifficultyTiers.Count), "five files a level");
             foreach (ThemeDefinition theme in themes.Themes)
                 foreach (string id in theme.LevelIds)

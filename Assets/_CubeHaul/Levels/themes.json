@@ -34,8 +34,8 @@
       "themeId": "fruits",
       "name": "Fruits",
       "unlockAfter": 2,
-      "levels": ["strawberry", "fruit-apple", "fruit-pomegranate", "fruit-cherry", "fruit-lemon", "fruit-grapefruit", "fruit-orange", "fruit-pear", "fruit-papaya", "fruit-banana", "fruit-raspberry", "fruit-persimmon", "fruit-peach", "fruit-dragon-fruit", "fruit-blackberry", "fruit-kiwi", "fruit-lychee", "fruit-plum", "fruit-grapes", "fruit-fig", "fruit-passion-fruit", "fruit-pineapple", "fruit-apricot", "watermelon"],
-      "visual": { "cover": "strawberry", "cardColor": "#f25c54", "cardShade": "#a8322c", "boardColor": "#fdf0e6", "tableTint": "#fbefe6", "truckVariant": "standard" }
+      "levels": ["fruit-strawberry", "fruit-apple", "fruit-pomegranate", "fruit-cherry", "fruit-lemon", "fruit-grapefruit", "fruit-orange", "fruit-pear", "fruit-papaya", "fruit-banana", "fruit-raspberry", "fruit-persimmon", "fruit-peach", "fruit-dragon-fruit", "fruit-blackberry", "fruit-kiwi", "fruit-lychee", "fruit-plum", "fruit-grapes", "fruit-fig", "fruit-passion-fruit", "fruit-pineapple", "fruit-apricot", "watermelon"],
+      "visual": { "cover": "fruit-strawberry", "cardColor": "#f25c54", "cardShade": "#a8322c", "boardColor": "#fdf0e6", "tableTint": "#fbefe6", "truckVariant": "standard" }
     },
     {
       "themeId": "food",
@@ -44,5 +44,6 @@
       "levels": ["food-cookie", "food-donut", "food-cinnamon-roll", "food-fries", "food-cupcake", "food-onion-rings", "food-sandwich", "food-hot-dog", "food-cheesecake", "food-burger", "food-brownie", "food-milkshake", "food-pizza", "food-macaron", "food-muffin", "food-taco", "food-nachos", "food-kebab", "ice-cream", "food-simit", "food-lasagna", "food-pancakes", "food-sushi", "food-omelette"],
       "visual": { "cover": "food-pizza", "cardColor": "#e07a3c", "cardShade": "#9c4d1f", "boardColor": "#fdf1e6", "tableTint": "#fbefe4", "truckVariant": "standard" }
     }
-  ]
+  ],
+  "retired": ["strawberry"]
 }

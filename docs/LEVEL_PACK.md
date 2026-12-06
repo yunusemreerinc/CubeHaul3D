@@ -18,7 +18,7 @@
 - **Construction:** 24 inşaat makinesi (12 yeni), kolaydan uzmana; rafta (§3.8).
 - **Sea Life:** 24 deniz canlısı (12 yeni), kolaydan uzmana; rafta (§3.9).
 - **Space:** 24 uzay bölümü (12 yeni; roket, astronot, galaksi…), kolaydan uzmana; rafta (§3.10).
-- **Fruits:** 22 meyve ve cube-hunt'ın Strawberry ile Watermelon'ı (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.11).
+- **Fruits:** 23 meyve (ilki 36×36 bir çilek) ve cube-hunt'ın Watermelon'ı (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.11).
 - **Vegetables:** 24 sebze (12 yeni), domatesten balkabağına, kolaydan uzmana; rafta (§3.12).
 - **Amusement Park:** 24 lunapark bölümü (12 yeni), balonlardan hız trenine, kolaydan uzmana; rafta (§3.13).
 - **Food:** 23 yemek ve cube-hunt'ın Ice Cream'i (Nature'dan taşındı), 24 bölüm, kolaydan uzmana; oyunda (§3.14).
@@ -59,7 +59,7 @@
 - **Factory:** fabrikadan 24 şey, yürüyen banttan boru vanasına, kolaydan uzmana; rafta (§3.49).
 - **Airport:** havaalanından 24 şey, biniş kartından can yeleğine, kolaydan uzmana; rafta (§3.50).
 
-Toplam 3136 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2990'ı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3137 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 2990'ı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -105,7 +105,7 @@ python3 Tools/level-art/draw_bigger_levels.py LevelSources/starter-pack <fish-ve
 - **Fish ve Car:** Paket dışındalar; aynı ayarlarla, aynı çizimden üretilip kendi dosyalarına yazıldı.
 - **Zorluklar:** `tiers --redo <id,…>` bu bölümlerin beş zorluğunu yeniden üretti; kilit girdileri yerinde kaldı.
 - **Strawberry** (527 küp) cube-hunt'ın 10 bölümünden biri olduğu ve golden testlerle bayt bayt sabit olduğu için
-  değişmedi.
+  değişmedi. Sonradan emekliye ayrıldı: Fruits'te yerini 36×36 bir çilek aldı (§3.11.1).
 
 Kaynaklar `LevelSources/starter-pack/<tema>/<id>.png`'de, ızgara çözünürlüğünde: bir piksel bir küp. Saydam
 pikseller boş hücre oluyor. İlk sürümü `Tools/level-art/draw_starter_pack.py` çizdi (Pillow gerekir). Betiği
@@ -263,7 +263,7 @@ göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`
 
 ### Nature
 
-Strawberry ve Watermelon Fruits temasına (§3.11), Ice Cream Food temasına (§3.14) taşındı; Nature Leaf ile başlıyor.
+Strawberry ve Watermelon Fruits temasına (§3.11; Strawberry sonradan emekliye ayrıldı), Ice Cream Food temasına (§3.14) taşındı; Nature Leaf ile başlıyor.
 Kalan dokuz bölüm (cube-hunt'ın Mushroom, Sunset ve Ringed Planet'i, Tulip ile başlangıç paketinin beşi) değişmedi;
 aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm (`Tools/level-art/draw_nature.py`, kaynaklar
 `LevelSources/nature/`).
@@ -864,9 +864,9 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
 ### 3.11 Fruits: meyveler (oyunda)
 
-Fruits teması 24 bölüm ve oyunda, Letters'tan sonra. Açılır ve kapanır cube-hunt'ın iki meyvesiyle: **Strawberry**
-ilk, **Watermelon** son bölüm. İkisi Nature temasından taşındı; dosyaları cube-hunt'ın, değişmedi (`themeId`
-"default"; temalarını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 22 meyve var: önce eklenen 10'u ve
+Fruits teması 24 bölüm ve oyunda, Letters'tan sonra. 36×36 bir **Strawberry** ile açılır (§3.11.1), cube-hunt'ın
+**Watermelon**'ıyla kapanır. Watermelon Nature temasından taşındı; dosyası cube-hunt'ın, değişmedi (`themeId`
+"default"; temasını `themes.json` belirliyor, yayın kilidi aynı). Aralarında 22 meyve var: önce eklenen 10'u ve
 sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_fruits.py`, kaynaklar `LevelSources/fruits/`).
 
 - **Tahta:** Yeni meyveler 36×36. Krem zemin (`#fff4dc`, palet rengi 0), altında yumuşak bir gölge; 1296 küp, 5–9
@@ -878,11 +878,11 @@ sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_frui
   yeni bölümü kazanma oranına göre yerleştiriyor; eşitlikte eskisinin arkasına). Hiçbir bölüm öncekinden kolay
   değil, aynı basamakta en çok iki bölüm var; hepsi Strawberry'den (%100) zor değil, Watermelon'dan (%33) kolay.
   Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
-- **Tema:** 2 Letters bölümüyle açılır, kapağı Strawberry.
+- **Tema:** 2 Letters bölümüyle açılır, kapağı yeni Strawberry.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | Strawberry | `level-01-strawberry.level.json` | 29×29 | 527 | 4 | all | 5 | 45 | %100 | Easy |
+| 1 | **Strawberry** | `level-3137-fruit-strawberry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %100 | Easy |
 | 2 | **Apple** | `level-356-fruit-apple.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %96 | Easy |
 | 3 | **Pomegranate** | `level-2479-fruit-pomegranate.level.json` | 36×36 | 1296 | 5 | all | 5 | 59 | %96 | Easy |
 | 4 | **Cherry** | `level-357-fruit-cherry.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %92 | Easy |
@@ -906,6 +906,22 @@ sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_frui
 | 22 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 36×36 | 1296 | 6 | all | 5 | 67 | %42 | Expert |
 | 23 | **Apricot** | `level-2490-fruit-apricot.level.json` | 36×36 | 1296 | 8 | all | 5 | 57 | %38 | Expert |
 | 24 | Watermelon | `level-10-watermelon.level.json` | 46×35 | 1610 | 5 | bottom | 5 | 62 | %33 | Expert |
+
+#### 3.11.1 Çilek: cube-hunt'ınki emekli, yerinde 36×36 bir çilek
+
+cube-hunt'ın Strawberry'si 29×29'du ve 314 hücresi boştu: 527 küp. Bu, Fruits'teki öteki meyvelerin (1296 küp) yarısından
+azdı. Ayrıca zor seviyelerde boş arka plan desenle doldurulduğu için küp sayısı Very Easy'den Easy'ye 527'den 841'e
+sıçrıyordu. Bunun yerine Fruits'i artık öteki meyveler gibi çizilmiş bir çilek açıyor:
+
+- **Yeni bölüm:** `fruit-strawberry` ("Strawberry"), `draw_fruits.py`'de krem zemin ve yumuşak gölge üzerinde kırmızı
+  bir çilek, sarı tohumlar ve yeşil çanak: 36×36, 1296 küp, 6 renk. Dikkatli oyuncu ek slotsuz kazanıyor, kazanma
+  oranı %100 (Easy). Beş zorluğu: Very Easy %100, Easy %83, Medium %67, Hard %38, Extreme %21.
+- **Eski bölüm emekli:** `strawberry` (`level-01-strawberry.level.json`) cube-hunt'ın 10 bölümünden biri; golden testler,
+  TS eşdeğerlik testleri ve sahne testleri onu kullanıyor, yayın kilidi de onu bayt bayt koruyor. Bu yüzden dosyası,
+  kilit girdisi ve beş zorluğu yerinde kaldı. `themes.json`'daki yeni `retired` listesinde duruyor: hiçbir tema onu
+  listelemiyor ve oyun onu hiç açmıyor; Unlock All ile bile açmıyor ([THEMES.md §4](THEMES.md)).
+- **Eski kayıtlar:** Eski çileği bitirmiş bir oyuncunun kaydı okunuyor. Fruits'in ilk bölümü artık yeni çilek ve
+  bitirilmemiş sayılıyor. Seçili bölüm eski çilekse oyun, oynanacak ilk bölümde açılıyor.
 
 ### 3.12 Vegetables: sebzeler (rafta)
 
@@ -2794,7 +2810,7 @@ arma hiçbir ülkenin değil.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3136 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3137 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2816,7 +2832,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory ve Airport** (2990 bölüm, 14950 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

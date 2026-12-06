@@ -83,8 +83,9 @@ namespace CubeHaul.Tests.EditMode
             }
         }
 
-        /// <summary>The game's themes, then the shelved ones.</summary>
-        public static ThemeSet AllThemes => allThemes ?? (allThemes = ThemeSet.Of(Themes.Themes.Concat(ShelfThemes.Themes).ToArray()));
+        /// <summary>The game's themes, then the shelved ones (and the retired levels of both).</summary>
+        public static ThemeSet AllThemes => allThemes ?? (allThemes = ThemeSet.Of(Themes.Themes.Concat(ShelfThemes.Themes).ToArray())
+            .WithRetired(Themes.Retired.Concat(ShelfThemes.Retired)));
 
         /// <summary>Whether a level is in the game (not shelved).</summary>
         public static bool InGame(string levelId) => Content.IndexOf(levelId) >= 0;

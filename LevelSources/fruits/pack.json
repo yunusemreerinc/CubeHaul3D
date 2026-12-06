@@ -1,7 +1,7 @@
 {
   "format": "cubehaul.level-pack",
   "schemaVersion": 1,
-  "name": "Fruits (the apple to the pineapple; Strawberry and Watermelon are cube-hunt's)",
+  "name": "Fruits (the strawberry, the apple to the pineapple; Watermelon is cube-hunt's)",
   "levels": [
 {"levelId": "fruit-apple", "name": "Apple", "themeId": "fruits", "image": "fruit-apple.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.96},
     {"levelId": "fruit-cherry", "name": "Cherry", "themeId": "fruits", "image": "fruit-cherry.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.92},
@@ -24,6 +24,7 @@
     {"levelId": "fruit-plum", "name": "Plum", "themeId": "fruits", "image": "fruit-plum.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.542},
     {"levelId": "fruit-fig", "name": "Fig", "themeId": "fruits", "image": "fruit-fig.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.6, "targetWinRate": 0.458},
     {"levelId": "fruit-passion-fruit", "name": "Passion Fruit", "themeId": "fruits", "image": "fruit-passion-fruit.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.0, "targetWinRate": 0.458},
-    {"levelId": "fruit-apricot", "name": "Apricot", "themeId": "fruits", "image": "fruit-apricot.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.375}
+    {"levelId": "fruit-apricot", "name": "Apricot", "themeId": "fruits", "image": "fruit-apricot.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "fruit-strawberry", "name": "Strawberry", "themeId": "fruits", "image": "fruit-strawberry.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97}
   ]
 }

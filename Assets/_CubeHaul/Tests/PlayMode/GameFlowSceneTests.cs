@@ -40,7 +40,8 @@ namespace CubeHaul.Tests.PlayMode
             driver.enabled = false;
             scene.Trucks.AutoStep = false;
             driver.UseLevels(Levels());
-            // Theme by theme, as in the game (Task 20): Strawberry is Fruits' first level.
+            // Theme by theme, as in the game (Task 20): the strawberry is Fruits' first level (the 36 x 36 one; cube-hunt's,
+            // at library index 0, is retired).
             driver.UseThemes(Themes());
             return driver;
         }
@@ -62,7 +63,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = Compose();
             driver.AutoPlay = true;
             driver.SetSpeed(3);
-            Assert.That(driver.LoadLevel(0, showStart: true), Is.True);
+            Assert.That(driver.LoadLevel(driver.Catalog.IndexOf("fruit-strawberry"), showStart: true), Is.True);
             yield return null;
             GameFlowView flow = scene.Flow;
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
@@ -70,7 +71,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(flow.StartTitle.text, Is.EqualTo("1/24 · Strawberry"));
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/24 · Strawberry"));
             for (int k = 0; k < 30; k++) driver.Frame(Dt);
-            Assert.That(driver.Session.Game.State.TrayCount(), Is.EqualTo(45), "nothing moves before Play");
+            Assert.That(driver.Session.Game.State.TrayCount(), Is.EqualTo(66), "nothing moves before Play");
             flow.PlayButton.onClick.Invoke();
             yield return null;
             Assert.That(flow.StartPanel.activeSelf || flow.Blocker.activeSelf, Is.False);
@@ -173,7 +174,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = Compose();
             // Every level open (Task 19 locks levels until the one before is won; ProgressSceneTests covers that).
             driver.UnlockAllLevels = true;
-            driver.LoadLevel(0);
+            driver.LoadLevel(driver.Catalog.IndexOf("fruit-strawberry"));
             yield return null;
             SessionControls bar = scene.SessionControls;
             bar.PreviousButton.onClick.Invoke();

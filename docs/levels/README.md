@@ -413,7 +413,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ### 1. Strawberry
 
-![Strawberry](strawberry.png)
+![Strawberry](fruit-strawberry.png)
 
 ### 2. Apple
 
