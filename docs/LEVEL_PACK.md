@@ -54,8 +54,9 @@
 - **Cells:** 24 hücre ve hücre parçası, mikroskop altında, kolaydan uzmana; rafta (§3.44).
 - **Organs:** insan vücudunun 24 organı, anatomi şemasındaki gibi, kolaydan uzmana; rafta (§3.45).
 - **Hospital:** hastaneden 24 şey, yataktan helikopter pistine, kolaydan uzmana; rafta (§3.46).
+- **School:** okuldan 24 şey, kara tahtadan seksek oyununa, kolaydan uzmana; rafta (§3.47).
 
-Toplam 3040 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2894'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3064 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2918'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2584,6 +2585,54 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 | 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
 | 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %33 | Expert |
 
+### 3.47 School: okul (rafta)
+
+School teması 24 bölüm: bir okulun eşyaları, kara tahtadan seksek oyununa, kolaydan uzmana
+(`Tools/level-art/draw_school.py`, kaynaklar `LevelSources/school/`). Emojilerin kalemi (Pencil), boya kalemi (Crayon),
+sırt çantası (Backpack), defteri (Notebook), kitapları (Books), abaküsü (Abacus), makası (Scissors) ve kebi (Graduation
+Cap), Continents'ın küresi (Globe), Cars'ın okul otobüsü (School Bus), Buildings'in okul binası (Schoolhouse) ve
+Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün temalarda tek. Bayrak direğindeki bayrak hiçbir
+ülkenin bayrağı değil.
+
+- **Tahta:** 48×36. Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Kara tahta, sıra, okul zili, kalem kutusu, silgi, kalemtıraş, cetvel, iletki, gönye, yapıştırıcı,
+  beslenme çantası, dolap, su matarası, alıştırma defteri, klasör, zımba, boya paleti, şövale, kitaplık, karne,
+  altın yıldız, bayrak direği, seksek ve beher.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve school`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Ruler.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Ruler** | `level-3041-school-ruler.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
+| 2 | **Protractor** | `level-3042-school-protractor.level.json` | 48×36 | 1728 | 4 | all | 5 | 55 | %96 | Easy |
+| 3 | **Set Square** | `level-3043-school-set-square.level.json` | 48×36 | 1728 | 4 | all | 5 | 57 | %96 | Easy |
+| 4 | **Glue Stick** | `level-3044-school-glue-stick.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %92 | Easy |
+| 5 | **Gold Star** | `level-3045-school-gold-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %88 | Medium |
+| 6 | **Chalkboard** | `level-3046-school-chalkboard.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
+| 7 | **School Bell** | `level-3047-school-school-bell.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
+| 8 | **Eraser** | `level-3048-school-eraser.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
+| 9 | **Lunch Box** | `level-3049-school-lunch-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
+| 10 | **Water Bottle** | `level-3050-school-water-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %75 | Medium |
+| 11 | **Ring Binder** | `level-3051-school-ring-binder.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %71 | Medium |
+| 12 | **Stapler** | `level-3052-school-stapler.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
+| 13 | **Hopscotch** | `level-3053-school-hopscotch.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
+| 14 | **Beaker** | `level-3054-school-beaker.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %62 | Hard |
+| 15 | **School Desk** | `level-3055-school-school-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %62 | Hard |
+| 16 | **Pencil Case** | `level-3056-school-pencil-case.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 17 | **Pencil Sharpener** | `level-3057-school-pencil-sharpener.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
+| 18 | **Locker** | `level-3058-school-locker.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %54 | Hard |
+| 19 | **Exercise Book** | `level-3059-school-exercise-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
+| 20 | **Paint Palette** | `level-3060-school-paint-palette.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 21 | **Easel** | `level-3061-school-easel.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
+| 22 | **Bookcase** | `level-3062-school-bookcase.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
+| 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 24 | **Flagpole** | `level-3064-school-flagpole.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2596,7 +2645,7 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3040 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3064 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2619,7 +2668,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs ve Hospital** (2894 bölüm, 14470 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital ve School** (2918 bölüm, 14590 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
