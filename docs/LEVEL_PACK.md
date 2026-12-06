@@ -55,8 +55,9 @@
 - **Organs:** insan vücudunun 24 organı, anatomi şemasındaki gibi, kolaydan uzmana; rafta (§3.45).
 - **Hospital:** hastaneden 24 şey, yataktan helikopter pistine, kolaydan uzmana; rafta (§3.46).
 - **School:** okuldan 24 şey, kara tahtadan seksek oyununa, kolaydan uzmana; rafta (§3.47).
+- **University:** üniversiteden 24 şey, diplomadan periyodik tabloya, kolaydan uzmana; rafta (§3.48).
 
-Toplam 3064 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2918'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3088 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2942'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2556,7 +2557,7 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
   bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
   kazanıyor. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve hospital`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Wheelchair.
+  açılır, kapağı First Aid Kit.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2604,7 +2605,7 @@ Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün t
   bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
   kazanıyor. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve school`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Ruler.
+  açılır, kapağı Chalkboard.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2633,6 +2634,55 @@ Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün t
 | 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
 | 24 | **Flagpole** | `level-3064-school-flagpole.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
+### 3.48 University: üniversite (rafta)
+
+University teması 24 bölüm: bir üniversitenin şeyleri, diplomadan periyodik tabloya, kolaydan uzmana
+(`Tools/level-art/draw_university.py`, kaynaklar `LevelSources/university/`). Emojilerin kebi (Graduation Cap),
+mikroskobu (Microscope), laboratuvar önlüğü (Lab Coat), petri kabı (Petri Dish) ve gözlüğü (Goggles), Space'in teleskobu
+(Telescope), Clocks'un saat kulesi (Clock Tower) ve kum saati (Hourglass), kütüphane (Library) ve School'un şövalesi
+(Easel) tekrar edilmedi; bölüm adları bütün temalarda tek. Arma ve flama hiçbir gerçek üniversitenin adı, arması ya
+da renkleri değil.
+
+- **Tahta:** 48×36. Açık lavanta (`#e2def0`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Diploma, amfi, kürsü, mezuniyet cübbesi, kampüs kapısı, yurt, öğrenci kartı, tez, erlenmeyer,
+  bunsen beki, molekül modeli, projeksiyon perdesi, defne çelengi, üniversite arması, masa lambası, bilimsel hesap
+  makinesi, beyaz tahta, kampüs haritası, bisiklet park yeri, pipet, periyodik tablo, boyun askısı, duyuru panosu ve
+  okul flaması.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve university`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı University Crest.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Thesis** | `level-3065-uni-thesis.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
+| 2 | **Graduation Gown** | `level-3066-uni-graduation-gown.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
+| 3 | **Laurel Wreath** | `level-3067-uni-laurel-wreath.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %96 | Easy |
+| 4 | **Diploma** | `level-3068-uni-diploma.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %96 | Easy |
+| 5 | **Lecture Hall** | `level-3069-uni-lecture-hall.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %92 | Easy |
+| 6 | **Erlenmeyer Flask** | `level-3070-uni-erlenmeyer-flask.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %88 | Medium |
+| 7 | **Bike Rack** | `level-3071-uni-bike-rack.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %88 | Medium |
+| 8 | **University Crest** | `level-3072-uni-university-crest.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %83 | Medium |
+| 9 | **Campus Gate** | `level-3073-uni-campus-gate.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %79 | Medium |
+| 10 | **College Pennant** | `level-3074-uni-college-pennant.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %75 | Medium |
+| 11 | **Pipette** | `level-3075-uni-pipette.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
+| 12 | **Lanyard** | `level-3076-uni-lanyard.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
+| 13 | **Lectern** | `level-3077-uni-lectern.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %71 | Medium |
+| 14 | **Dormitory** | `level-3078-uni-dormitory.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %67 | Medium |
+| 15 | **Bunsen Burner** | `level-3079-uni-bunsen-burner.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %67 | Medium |
+| 16 | **Student ID Card** | `level-3080-uni-student-id-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
+| 17 | **Molecule Model** | `level-3081-uni-molecule-model.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
+| 18 | **Projector Screen** | `level-3082-uni-projector-screen.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
+| 19 | **Desk Lamp** | `level-3083-uni-desk-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %54 | Hard |
+| 20 | **Scientific Calculator** | `level-3084-uni-scientific-calculator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
+| 21 | **Whiteboard** | `level-3085-uni-whiteboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
+| 22 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %46 | Hard |
+| 23 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %38 | Expert |
+| 24 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2645,7 +2695,7 @@ Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün t
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3064 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3088 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2668,7 +2718,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital ve School** (2918 bölüm, 14590 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School ve University** (2942 bölüm, 14710 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

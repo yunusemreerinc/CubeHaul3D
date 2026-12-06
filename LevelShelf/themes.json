@@ -309,6 +309,13 @@
       "unlockAfter": 2,
       "levels": ["school-ruler", "school-protractor", "school-set-square", "school-glue-stick", "school-gold-star", "school-chalkboard", "school-school-bell", "school-eraser", "school-lunch-box", "school-water-bottle", "school-ring-binder", "school-stapler", "school-hopscotch", "school-beaker", "school-school-desk", "school-pencil-case", "school-pencil-sharpener", "school-locker", "school-exercise-book", "school-paint-palette", "school-easel", "school-bookcase", "school-report-card", "school-flagpole"],
       "visual": { "cover": "school-chalkboard", "cardColor": "#e8590c", "cardShade": "#a33d06", "boardColor": "#fdf4ea", "tableTint": "#f8eee2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "university",
+      "name": "University",
+      "unlockAfter": 2,
+      "levels": ["uni-thesis", "uni-graduation-gown", "uni-laurel-wreath", "uni-diploma", "uni-lecture-hall", "uni-erlenmeyer-flask", "uni-bike-rack", "uni-university-crest", "uni-campus-gate", "uni-college-pennant", "uni-pipette", "uni-lanyard", "uni-lectern", "uni-dormitory", "uni-bunsen-burner", "uni-student-id-card", "uni-molecule-model", "uni-projector-screen", "uni-desk-lamp", "uni-scientific-calculator", "uni-whiteboard", "uni-campus-map", "uni-periodic-table", "uni-noticeboard"],
+      "visual": { "cover": "uni-university-crest", "cardColor": "#5a189a", "cardShade": "#380f60", "boardColor": "#f6f2fb", "tableTint": "#efeaf6", "truckVariant": "standard" }
     }
   ]
 }
