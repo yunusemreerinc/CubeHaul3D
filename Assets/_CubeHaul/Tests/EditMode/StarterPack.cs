@@ -58,6 +58,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The University theme: twenty-four things of a university, by difficulty (Tools/level-art/draw_university.py).</item>
     /// <item>The Factory theme: twenty-four things of a factory, by difficulty (Tools/level-art/draw_factory.py).</item>
     /// <item>The Airport theme: twenty-four things of an airport, by difficulty (Tools/level-art/draw_airport.py).</item>
+    /// <item>The Library theme: twenty-four things of a library, by difficulty (Tools/level-art/draw_library.py).</item>
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
@@ -451,6 +452,14 @@ namespace CubeHaul.Tests.EditMode
                 "jet-engine", "seat-belt-sign", "drinks-trolley", "inflight-meal", "oxygen-mask", "life-vest" }
                 .Select(s => "apt-" + s).ToArray();
 
+        /// <summary>The Library theme's levels, the easiest first.</summary>
+        public static readonly string[] LibraryIds =
+            new[] { "library-card", "atlas", "date-stamp", "reading-chair", "study-carrel", "quiet-sign", "bookworm",
+                "bean-bag", "card-catalog", "bookshelf", "bookends", "book-drop", "quill-and-inkwell", "book-cart",
+                "dictionary", "comic-book", "circulation-desk", "barcode-scanner", "magazine-rack", "microfilm-reader",
+                "pop-up-book", "rare-book", "illuminated-manuscript", "self-checkout" }
+                .Select(s => "lib-" + s).ToArray();
+
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
             new[] {
@@ -760,8 +769,8 @@ namespace CubeHaul.Tests.EditMode
                 "surfboard" }
                 .Select(s => "sport-" + s).ToArray();
 
-        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the added animals, sights of nature and vehicles.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
+        /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the library things, the added animals, sights of nature and vehicles.</summary>
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -871,6 +880,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadFactory() => LevelPack.Read(File.ReadAllText(Path.Combine(FactoryFolder, "pack.json")));
         public static string AirportFolder => ProjectPaths.Of("LevelSources/airport");
         public static LevelPack ReadAirport() => LevelPack.Read(File.ReadAllText(Path.Combine(AirportFolder, "pack.json")));
+        public static string LibraryFolder => ProjectPaths.Of("LevelSources/library");
+        public static LevelPack ReadLibrary() => LevelPack.Read(File.ReadAllText(Path.Combine(LibraryFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -985,6 +996,8 @@ namespace CubeHaul.Tests.EditMode
             if (e != null) return (e, FactoryFolder);
             e = ReadAirport().Find(levelId);
             if (e != null) return (e, AirportFolder);
+            e = ReadLibrary().Find(levelId);
+            if (e != null) return (e, LibraryFolder);
             e = ReadAnimals().Find(levelId);
             if (e != null) return (e, AnimalsFolder);
             e = ReadNature().Find(levelId);

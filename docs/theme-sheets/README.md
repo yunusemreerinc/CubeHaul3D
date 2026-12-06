@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 47 tema / 2990 bölüm, toplam 3136. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 48 tema / 3014 bölüm, toplam 3160. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -221,3 +221,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 53. Airport (rafta, 24 bölüm)
 
 ![Airport](53-raf-airport.png)
+
+## 54. Library (rafta, 24 bölüm)
+
+![Library](54-raf-library.png)

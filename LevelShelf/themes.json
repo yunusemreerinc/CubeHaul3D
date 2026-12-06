@@ -330,6 +330,13 @@
       "unlockAfter": 2,
       "levels": ["apt-marshalling-wands", "apt-runway", "apt-neck-pillow", "apt-luggage-tag", "apt-boarding-pass", "apt-passport", "apt-radar-screen", "apt-boarding-stairs", "apt-airplane-window", "apt-departure-board", "apt-pushback-tug", "apt-x-ray-scanner", "apt-metal-detector", "apt-jet-bridge", "apt-baggage-tractor", "apt-luggage-trolley", "apt-check-in-desk", "apt-hangar", "apt-jet-engine", "apt-seat-belt-sign", "apt-drinks-trolley", "apt-inflight-meal", "apt-oxygen-mask", "apt-life-vest"],
       "visual": { "cover": "apt-boarding-pass", "cardColor": "#0077b6", "cardShade": "#004a72", "boardColor": "#eef5fb", "tableTint": "#e6eff7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "library",
+      "name": "Library",
+      "unlockAfter": 2,
+      "levels": ["lib-library-card", "lib-atlas", "lib-date-stamp", "lib-reading-chair", "lib-study-carrel", "lib-quiet-sign", "lib-bookworm", "lib-bean-bag", "lib-card-catalog", "lib-bookshelf", "lib-bookends", "lib-book-drop", "lib-quill-and-inkwell", "lib-book-cart", "lib-dictionary", "lib-comic-book", "lib-circulation-desk", "lib-barcode-scanner", "lib-magazine-rack", "lib-microfilm-reader", "lib-pop-up-book", "lib-rare-book", "lib-illuminated-manuscript", "lib-self-checkout"],
+      "visual": { "cover": "lib-bookshelf", "cardColor": "#2d6a4f", "cardShade": "#1b4332", "boardColor": "#f3f7f1", "tableTint": "#edf2ea", "truckVariant": "standard" }
     }
   ]
 }
