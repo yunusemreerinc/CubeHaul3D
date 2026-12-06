@@ -53,8 +53,9 @@
 - **Gifts:** 24 hediye, hediye kutusundan matruşkaya, kolaydan uzmana; rafta (§3.43).
 - **Cells:** 24 hücre ve hücre parçası, mikroskop altında, kolaydan uzmana; rafta (§3.44).
 - **Organs:** insan vücudunun 24 organı, anatomi şemasındaki gibi, kolaydan uzmana; rafta (§3.45).
+- **Hospital:** hastaneden 24 şey, yataktan helikopter pistine, kolaydan uzmana; rafta (§3.46).
 
-Toplam 3016 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2870'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3040 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2894'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2536,6 +2537,53 @@ bütün temalarda tek.
 | 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
 | 24 | **Tonsils** | `level-3016-organ-tonsils.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
+### 3.46 Hospital: hastane (rafta)
+
+Hospital teması 24 bölüm: bir hastanenin eşyaları, yataktan helikopter pistine, kolaydan uzmana
+(`Tools/level-art/draw_hospital.py`, kaynaklar `LevelSources/hospital/`). Emojilerin stetoskopu (Stethoscope), şırıngası
+(Syringe), hapı (Pill), röntgeni (X-Ray), koltuk değneği (Crutch), mikroskobu ve hastanesi (Hospital), Land Vehicles'ın
+ambulansı, Professions'ın hemşiresi ve doktoru tekrar edilmedi; bölüm adları bütün temalarda tek. Kızıl haç kullanılmadı:
+ilk yardım çantasında yeşil üstüne beyaz haç var.
+
+- **Tahta:** 48×36. Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Hasta yatağı, tekerlekli sandalye, sedye, serum askısı, kalp monitörü, ilk yardım çantası, ilaç şişesi,
+  neşter, cerrahi maske, eldivenler, ameliyat lambası, kan torbası, alçı, kol askısı, defibrilatör, oksijen tüpü, göz
+  tablosu, refleks çekici, tansiyon aleti, yürüteç, kuvöz, MR cihazı, helikopter pisti ve hasta önlüğü.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve hospital`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Wheelchair.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Wheelchair** | `level-3017-hosp-wheelchair.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %100 | Easy |
+| 2 | **Hospital Gown** | `level-3018-hosp-hospital-gown.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
+| 3 | **Medical Gloves** | `level-3019-hosp-medical-gloves.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
+| 4 | **Eye Chart** | `level-3020-hosp-eye-chart.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
+| 5 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %92 | Easy |
+| 6 | **Helipad** | `level-3022-hosp-helipad.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %88 | Medium |
+| 7 | **First Aid Kit** | `level-3023-hosp-first-aid-kit.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %83 | Medium |
+| 8 | **Medicine Bottle** | `level-3024-hosp-medicine-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %79 | Medium |
+| 9 | **Surgical Mask** | `level-3025-hosp-surgical-mask.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
+| 10 | **Operating Lamp** | `level-3026-hosp-operating-lamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %75 | Medium |
+| 11 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %71 | Medium |
+| 12 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %71 | Medium |
+| 13 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %67 | Medium |
+| 14 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 15 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 16 | **Drip Stand** | `level-3032-hosp-drip-stand.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %58 | Hard |
+| 17 | **Heart Monitor** | `level-3033-hosp-heart-monitor.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
+| 18 | **Scalpel** | `level-3034-hosp-scalpel.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
+| 19 | **Plaster Cast** | `level-3035-hosp-plaster-cast.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %50 | Hard |
+| 20 | **Arm Sling** | `level-3036-hosp-arm-sling.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
+| 21 | **Oxygen Tank** | `level-3037-hosp-oxygen-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %46 | Hard |
+| 22 | **Defibrillator** | `level-3038-hosp-defibrillator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
+| 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
+| 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2548,7 +2596,7 @@ bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3016 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3040 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2571,7 +2619,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells ve Organs** (2870 bölüm, 14350 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs ve Hospital** (2894 bölüm, 14470 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

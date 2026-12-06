@@ -295,6 +295,13 @@
       "unlockAfter": 2,
       "levels": ["organ-heart", "organ-oesophagus", "organ-brain", "organ-stomach", "organ-small-intestine", "organ-skin", "organ-large-intestine", "organ-gallbladder", "organ-bladder", "organ-inner-ear", "organ-appendix", "organ-spinal-cord", "organ-lungs", "organ-kidneys", "organ-spleen", "organ-biceps", "organ-thyroid", "organ-diaphragm", "organ-voice-box", "organ-liver", "organ-pancreas", "organ-molar", "organ-eye", "organ-tonsils"],
       "visual": { "cover": "organ-heart", "cardColor": "#8c2f5a", "cardShade": "#5a1c3a", "boardColor": "#fbf0f2", "tableTint": "#f5e9ec", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "hospital",
+      "name": "Hospital",
+      "unlockAfter": 2,
+      "levels": ["hosp-wheelchair", "hosp-hospital-gown", "hosp-medical-gloves", "hosp-eye-chart", "hosp-walking-frame", "hosp-helipad", "hosp-first-aid-kit", "hosp-medicine-bottle", "hosp-surgical-mask", "hosp-operating-lamp", "hosp-blood-bag", "hosp-reflex-hammer", "hosp-blood-pressure-cuff", "hosp-hospital-bed", "hosp-stretcher", "hosp-drip-stand", "hosp-heart-monitor", "hosp-scalpel", "hosp-plaster-cast", "hosp-arm-sling", "hosp-oxygen-tank", "hosp-defibrillator", "hosp-baby-incubator", "hosp-mri-scanner"],
+      "visual": { "cover": "hosp-first-aid-kit", "cardColor": "#48c9b0", "cardShade": "#2a8a78", "boardColor": "#eef8f5", "tableTint": "#e8f3ef", "truckVariant": "standard" }
     }
   ]
 }

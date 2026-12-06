@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Hospital (the wheelchair to the MRI scanner)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "hosp-wheelchair", "name": "Wheelchair", "themeId": "hospital", "image": "hosp-wheelchair.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "hosp-hospital-gown", "name": "Hospital Gown", "themeId": "hospital", "image": "hosp-hospital-gown.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "hosp-medical-gloves", "name": "Medical Gloves", "themeId": "hospital", "image": "hosp-medical-gloves.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "hosp-eye-chart", "name": "Eye Chart", "themeId": "hospital", "image": "hosp-eye-chart.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "hosp-walking-frame", "name": "Walking Frame", "themeId": "hospital", "image": "hosp-walking-frame.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "hosp-helipad", "name": "Helipad", "themeId": "hospital", "image": "hosp-helipad.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "hosp-first-aid-kit", "name": "First Aid Kit", "themeId": "hospital", "image": "hosp-first-aid-kit.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "hosp-medicine-bottle", "name": "Medicine Bottle", "themeId": "hospital", "image": "hosp-medicine-bottle.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "hosp-surgical-mask", "name": "Surgical Mask", "themeId": "hospital", "image": "hosp-surgical-mask.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "hosp-operating-lamp", "name": "Operating Lamp", "themeId": "hospital", "image": "hosp-operating-lamp.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "hosp-blood-bag", "name": "Blood Bag", "themeId": "hospital", "image": "hosp-blood-bag.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "hosp-reflex-hammer", "name": "Reflex Hammer", "themeId": "hospital", "image": "hosp-reflex-hammer.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "hosp-blood-pressure-cuff", "name": "Blood Pressure Cuff", "themeId": "hospital", "image": "hosp-blood-pressure-cuff.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "hosp-hospital-bed", "name": "Hospital Bed", "themeId": "hospital", "image": "hosp-hospital-bed.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "hosp-stretcher", "name": "Stretcher", "themeId": "hospital", "image": "hosp-stretcher.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "hosp-drip-stand", "name": "Drip Stand", "themeId": "hospital", "image": "hosp-drip-stand.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 2.0, "targetWinRate": 0.583},
+    {"levelId": "hosp-heart-monitor", "name": "Heart Monitor", "themeId": "hospital", "image": "hosp-heart-monitor.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "hosp-scalpel", "name": "Scalpel", "themeId": "hospital", "image": "hosp-scalpel.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "hosp-plaster-cast", "name": "Plaster Cast", "themeId": "hospital", "image": "hosp-plaster-cast.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "hosp-arm-sling", "name": "Arm Sling", "themeId": "hospital", "image": "hosp-arm-sling.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.458},
+    {"levelId": "hosp-oxygen-tank", "name": "Oxygen Tank", "themeId": "hospital", "image": "hosp-oxygen-tank.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 2.0, "targetWinRate": 0.417},
+    {"levelId": "hosp-defibrillator", "name": "Defibrillator", "themeId": "hospital", "image": "hosp-defibrillator.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "hosp-baby-incubator", "name": "Baby Incubator", "themeId": "hospital", "image": "hosp-baby-incubator.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "hosp-mri-scanner", "name": "MRI Scanner", "themeId": "hospital", "image": "hosp-mri-scanner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.333}
+  ]
+}
