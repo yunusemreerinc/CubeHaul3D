@@ -189,7 +189,9 @@ namespace CubeHaul.Tests.EditMode
             string text = ThemeSet.Write(ThemeSet.Of(Theme("a", 0, "one", "two")).WithRetired(new[] { "old" }));
             StringAssert.EndsWith("\n  ],\n  \"retired\": [\"old\"]\n}\n", text);
             ThemeSet set = ThemeSet.Read(text);
-            Assert.That((set.Problems.Count, set.Retired), Is.EqualTo((0, new[] { "old" })));
+            // Apart: Unity's NUnit compares a tuple's list by reference.
+            Assert.That(set.Problems, Is.Empty);
+            Assert.That(set.Retired, Is.EqualTo(new[] { "old" }));
             Assert.That(ThemeSet.Write(set), Is.EqualTo(text), "read then written: the same file");
             Assert.That(ThemeSet.Write(ThemeSet.Of(Theme("a", 0, "one"))), Does.Not.Contain("retired"), "no list when none is retired");
             // Its file names the theme, its difficulties are given: still not played, and not a problem.
