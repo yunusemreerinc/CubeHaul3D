@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "University (the thesis to the noticeboard)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "uni-thesis", "name": "Thesis", "themeId": "university", "image": "uni-thesis.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "uni-graduation-gown", "name": "Graduation Gown", "themeId": "university", "image": "uni-graduation-gown.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "uni-laurel-wreath", "name": "Laurel Wreath", "themeId": "university", "image": "uni-laurel-wreath.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "uni-diploma", "name": "Diploma", "themeId": "university", "image": "uni-diploma.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "uni-lecture-hall", "name": "Lecture Hall", "themeId": "university", "image": "uni-lecture-hall.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "uni-erlenmeyer-flask", "name": "Erlenmeyer Flask", "themeId": "university", "image": "uni-erlenmeyer-flask.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "uni-bike-rack", "name": "Bike Rack", "themeId": "university", "image": "uni-bike-rack.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 14, "shuffle": 3.0, "targetWinRate": 0.792},
+    {"levelId": "uni-university-crest", "name": "University Crest", "themeId": "university", "image": "uni-university-crest.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "uni-campus-gate", "name": "Campus Gate", "themeId": "university", "image": "uni-campus-gate.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "uni-college-pennant", "name": "College Pennant", "themeId": "university", "image": "uni-college-pennant.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "uni-pipette", "name": "Pipette", "themeId": "university", "image": "uni-pipette.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 3.0, "targetWinRate": 0.417},
+    {"levelId": "uni-lanyard", "name": "Lanyard", "themeId": "university", "image": "uni-lanyard.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 3.0, "targetWinRate": 0.792},
+    {"levelId": "uni-lectern", "name": "Lectern", "themeId": "university", "image": "uni-lectern.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "uni-dormitory", "name": "Dormitory", "themeId": "university", "image": "uni-dormitory.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "uni-bunsen-burner", "name": "Bunsen Burner", "themeId": "university", "image": "uni-bunsen-burner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "uni-student-id-card", "name": "Student ID Card", "themeId": "university", "image": "uni-student-id-card.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "uni-molecule-model", "name": "Molecule Model", "themeId": "university", "image": "uni-molecule-model.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "uni-projector-screen", "name": "Projector Screen", "themeId": "university", "image": "uni-projector-screen.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "uni-desk-lamp", "name": "Desk Lamp", "themeId": "university", "image": "uni-desk-lamp.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 3.0, "targetWinRate": 0.542},
+    {"levelId": "uni-scientific-calculator", "name": "Scientific Calculator", "themeId": "university", "image": "uni-scientific-calculator.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "uni-whiteboard", "name": "Whiteboard", "themeId": "university", "image": "uni-whiteboard.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "uni-campus-map", "name": "Campus Map", "themeId": "university", "image": "uni-campus-map.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.458},
+    {"levelId": "uni-periodic-table", "name": "Periodic Table", "themeId": "university", "image": "uni-periodic-table.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "uni-noticeboard", "name": "Noticeboard", "themeId": "university", "image": "uni-noticeboard.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}
