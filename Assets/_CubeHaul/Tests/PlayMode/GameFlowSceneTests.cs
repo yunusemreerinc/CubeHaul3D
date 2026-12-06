@@ -67,8 +67,8 @@ namespace CubeHaul.Tests.PlayMode
             GameFlowView flow = scene.Flow;
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
             Assert.That(flow.StartPanel.activeSelf && flow.Blocker.activeSelf, Is.True, "the start screen, over a dimmed game");
-            Assert.That(flow.StartTitle.text, Is.EqualTo("1/12 · Strawberry"));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/12 · Strawberry"));
+            Assert.That(flow.StartTitle.text, Is.EqualTo("1/24 · Strawberry"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/24 · Strawberry"));
             for (int k = 0; k < 30; k++) driver.Frame(Dt);
             Assert.That(driver.Session.Game.State.TrayCount(), Is.EqualTo(45), "nothing moves before Play");
             flow.PlayButton.onClick.Invoke();
@@ -76,7 +76,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(flow.StartPanel.activeSelf || flow.Blocker.activeSelf, Is.False);
 
             // Fruits' first three levels, one after another.
-            string[] titles = { "1/12 · Strawberry", "2/12 · Apple", "3/12 · Cherry" };
+            string[] titles = { "1/24 · Strawberry", "2/24 · Apple", "3/24 · Pomegranate" };
             for (int level = 0; level < 3; level++)
             {
                 Assert.That(scene.SessionControls.Title.text, Is.EqualTo(titles[level]));
@@ -104,8 +104,8 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(flow.WonPanel.activeSelf, Is.False);
                 Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Playing), "the next level starts at once");
             }
-            Assert.That(driver.Level.LevelId, Is.EqualTo("fruit-lemon"));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("4/12 · Lemon"));
+            Assert.That(driver.Level.LevelId, Is.EqualTo("fruit-cherry"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("4/24 · Cherry"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width), "the board shows the new level");
         }
 
@@ -177,20 +177,20 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             SessionControls bar = scene.SessionControls;
             bar.PreviousButton.onClick.Invoke();
-            Assert.That(bar.Title.text, Is.EqualTo("12/12 · Watermelon"), "before the theme's first, its last");
+            Assert.That(bar.Title.text, Is.EqualTo("24/24 · Watermelon"), "before the theme's first, its last");
             Assert.That(driver.IsLastLevel, Is.True);
             bar.NextButton.onClick.Invoke();
-            Assert.That(bar.Title.text, Is.EqualTo("1/12 · Strawberry"), "after its last, its first");
+            Assert.That(bar.Title.text, Is.EqualTo("1/24 · Strawberry"), "after its last, its first");
             Assert.That(bar.DifficultyLabel.text, Is.EqualTo(DifficultyLabels.ToJson(driver.Level.DifficultyMetadata.Label)));
             bar.NextButton.onClick.Invoke();
-            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Apple"));
+            Assert.That(bar.Title.text, Is.EqualTo("2/24 · Apple"));
             // Restart mid-level: the same level from the beginning.
             driver.AutoPlay = true;
             for (int k = 0; k < 300; k++) driver.Frame(Dt);
             Assert.That(driver.Session.Game.Board.Remaining, Is.LessThan(driver.Level.Picture.CubeCount));
             bar.RestartButton.onClick.Invoke();
             Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(driver.Level.Picture.CubeCount));
-            Assert.That(bar.Title.text, Is.EqualTo("2/12 · Apple"));
+            Assert.That(bar.Title.text, Is.EqualTo("2/24 · Apple"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Playing));
         }
     }

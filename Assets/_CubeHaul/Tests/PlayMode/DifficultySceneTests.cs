@@ -132,7 +132,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             GameSessionDriver driver = Launch();
             // Every Animal before Cat done (their Very Easy): Cat's tile opens its page on Very Easy, the others locked.
-            foreach (string id in new[] { "fish", "chick", "frog", "turtle", "rubber-duck", "penguin" })
+            foreach (string id in ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json")).Find("animals").LevelIds.TakeWhile(id => id != "cat"))
                 driver.Catalog.Complete(driver.Catalog.IndexOf(id + "-very-easy"));
             ThemeMenuView menu = scene.Menu;
             menu.ShowLevels(0);
