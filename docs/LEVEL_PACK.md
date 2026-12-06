@@ -57,8 +57,9 @@
 - **School:** okuldan 24 şey, kara tahtadan seksek oyununa, kolaydan uzmana; rafta (§3.47).
 - **University:** üniversiteden 24 şey, diplomadan periyodik tabloya, kolaydan uzmana; rafta (§3.48).
 - **Factory:** fabrikadan 24 şey, yürüyen banttan boru vanasına, kolaydan uzmana; rafta (§3.49).
+- **Airport:** havaalanından 24 şey, biniş kartından can yeleğine, kolaydan uzmana; rafta (§3.50).
 
-Toplam 3112 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2966'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3136 bölüm var: oyunda 146'sı (Animals, Nature, Cars, Letters, Fruits, Food), rafta 2990'ı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2731,6 +2732,56 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | 23 | **Sewing Machine** | `level-3111-fac-sewing-machine.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
 | 24 | **Pipe Valve** | `level-3112-fac-pipe-valve.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %33 | Expert |
 
+### 3.50 Airport: havaalanı (rafta)
+
+Airport teması 24 bölüm: bir havaalanının şeyleri, biniş kartından can yeleğine, kolaydan uzmana
+(`Tools/level-art/draw_airport.py`, kaynaklar `LevelSources/airport/`). Emojilerin bavulu (Luggage), bagaj alımı
+(Baggage Claim), pasaport kontrolü (Passport Control), gümrüğü (Customs) ve uçağı (Airplane), Aircraft'ın kontrol
+kulesi (Control Tower), yolcu uçağı (Airliner) ve helikopteri (Helicopter) ve Weather'ın rüzgâr tulumu (Windsock)
+tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde havayolu adı, logosu ya da boyası yok; pasaporttaki
+arma hiçbir ülkenin değil.
+
+- **Tahta:** 48×36. Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün tahtayı
+  kaplıyor); 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Biniş kartı, kalkış panosu, pasaport, X-ışını tarayıcı, metal dedektörü, yolcu köprüsü, pist, bagaj
+  traktörü, bagaj arabası, uçak çekici, yönlendirme çubukları, radar ekranı, check-in bankosu, boyun yastığı, bavul
+  etiketi, uçak merdiveni, hangar, jet motoru, emniyet kemeri işareti, ikram arabası, uçak yemeği, oksijen maskesi, uçak
+  penceresi ve can yeleği.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve airport`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Boarding Pass.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Marshalling Wands** | `level-3113-apt-marshalling-wands.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
+| 2 | **Runway** | `level-3114-apt-runway.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 3 | **Neck Pillow** | `level-3115-apt-neck-pillow.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %96 | Easy |
+| 4 | **Luggage Tag** | `level-3116-apt-luggage-tag.level.json` | 48×36 | 1728 | 4 | all | 5 | 59 | %96 | Easy |
+| 5 | **Boarding Pass** | `level-3117-apt-boarding-pass.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %92 | Easy |
+| 6 | **Passport** | `level-3118-apt-passport.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
+| 7 | **Radar Screen** | `level-3119-apt-radar-screen.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
+| 8 | **Boarding Stairs** | `level-3120-apt-boarding-stairs.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %79 | Medium |
+| 9 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
+| 10 | **Departure Board** | `level-3122-apt-departure-board.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %75 | Medium |
+| 11 | **Pushback Tug** | `level-3123-apt-pushback-tug.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
+| 12 | **X-Ray Scanner** | `level-3124-apt-x-ray-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %71 | Medium |
+| 13 | **Metal Detector** | `level-3125-apt-metal-detector.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %71 | Medium |
+| 14 | **Jet Bridge** | `level-3126-apt-jet-bridge.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
+| 15 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
+| 16 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
+| 17 | **Check-in Desk** | `level-3129-apt-check-in-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
+| 18 | **Hangar** | `level-3130-apt-hangar.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
+| 19 | **Jet Engine** | `level-3131-apt-jet-engine.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %50 | Hard |
+| 20 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 21 | **Drinks Trolley** | `level-3133-apt-drinks-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
+| 22 | **In-Flight Meal** | `level-3134-apt-inflight-meal.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
+| 23 | **Oxygen Mask** | `level-3135-apt-oxygen-mask.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
+| 24 | **Life Vest** | `level-3136-apt-life-vest.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2743,7 +2794,7 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3112 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3136 bölümün hepsini kazanıyor (testler oyundaki 146'sını sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2766,7 +2817,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm, 730 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University ve Factory** (2966 bölüm, 14830 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory ve Airport** (2990 bölüm, 14950 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

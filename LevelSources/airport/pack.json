@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Airport (the marshalling wands to the life vest)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "apt-marshalling-wands", "name": "Marshalling Wands", "themeId": "airport", "image": "apt-marshalling-wands.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "apt-runway", "name": "Runway", "themeId": "airport", "image": "apt-runway.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "apt-neck-pillow", "name": "Neck Pillow", "themeId": "airport", "image": "apt-neck-pillow.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "apt-luggage-tag", "name": "Luggage Tag", "themeId": "airport", "image": "apt-luggage-tag.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "apt-boarding-pass", "name": "Boarding Pass", "themeId": "airport", "image": "apt-boarding-pass.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "apt-passport", "name": "Passport", "themeId": "airport", "image": "apt-passport.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "apt-radar-screen", "name": "Radar Screen", "themeId": "airport", "image": "apt-radar-screen.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "apt-boarding-stairs", "name": "Boarding Stairs", "themeId": "airport", "image": "apt-boarding-stairs.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 2.0, "targetWinRate": 0.792},
+    {"levelId": "apt-airplane-window", "name": "Airplane Window", "themeId": "airport", "image": "apt-airplane-window.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "apt-departure-board", "name": "Departure Board", "themeId": "airport", "image": "apt-departure-board.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "apt-pushback-tug", "name": "Pushback Tug", "themeId": "airport", "image": "apt-pushback-tug.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 3.0, "targetWinRate": 0.583},
+    {"levelId": "apt-x-ray-scanner", "name": "X-Ray Scanner", "themeId": "airport", "image": "apt-x-ray-scanner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "apt-metal-detector", "name": "Metal Detector", "themeId": "airport", "image": "apt-metal-detector.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "apt-jet-bridge", "name": "Jet Bridge", "themeId": "airport", "image": "apt-jet-bridge.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "apt-baggage-tractor", "name": "Baggage Tractor", "themeId": "airport", "image": "apt-baggage-tractor.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "apt-luggage-trolley", "name": "Luggage Trolley", "themeId": "airport", "image": "apt-luggage-trolley.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "apt-check-in-desk", "name": "Check-in Desk", "themeId": "airport", "image": "apt-check-in-desk.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "apt-hangar", "name": "Hangar", "themeId": "airport", "image": "apt-hangar.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "apt-jet-engine", "name": "Jet Engine", "themeId": "airport", "image": "apt-jet-engine.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "apt-seat-belt-sign", "name": "Seat Belt Sign", "themeId": "airport", "image": "apt-seat-belt-sign.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "apt-drinks-trolley", "name": "Drinks Trolley", "themeId": "airport", "image": "apt-drinks-trolley.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "apt-inflight-meal", "name": "In-Flight Meal", "themeId": "airport", "image": "apt-inflight-meal.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "apt-oxygen-mask", "name": "Oxygen Mask", "themeId": "airport", "image": "apt-oxygen-mask.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 3.0, "targetWinRate": 0.375},
+    {"levelId": "apt-life-vest", "name": "Life Vest", "themeId": "airport", "image": "apt-life-vest.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.0, "targetWinRate": 0.333}
+  ]
+}

@@ -323,6 +323,13 @@
       "unlockAfter": 2,
       "levels": ["fac-conveyor-belt", "fac-pallet-jack", "fac-oil-can", "fac-cardboard-box", "fac-welding-mask", "fac-steel-coil", "fac-ear-defenders", "fac-bottling-line", "fac-smokestack", "fac-pulley", "fac-lathe", "fac-drill-press", "fac-anvil", "fac-cooling-tower", "fac-pressure-gauge", "fac-control-panel", "fac-time-clock", "fac-overhead-crane", "fac-crucible", "fac-storage-tank", "fac-shipping-container", "fac-loading-dock", "fac-sewing-machine", "fac-pipe-valve"],
       "visual": { "cover": "fac-smokestack", "cardColor": "#2e3a46", "cardShade": "#1a2129", "boardColor": "#f3f2ef", "tableTint": "#ecebe6", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "airport",
+      "name": "Airport",
+      "unlockAfter": 2,
+      "levels": ["apt-marshalling-wands", "apt-runway", "apt-neck-pillow", "apt-luggage-tag", "apt-boarding-pass", "apt-passport", "apt-radar-screen", "apt-boarding-stairs", "apt-airplane-window", "apt-departure-board", "apt-pushback-tug", "apt-x-ray-scanner", "apt-metal-detector", "apt-jet-bridge", "apt-baggage-tractor", "apt-luggage-trolley", "apt-check-in-desk", "apt-hangar", "apt-jet-engine", "apt-seat-belt-sign", "apt-drinks-trolley", "apt-inflight-meal", "apt-oxygen-mask", "apt-life-vest"],
+      "visual": { "cover": "apt-boarding-pass", "cardColor": "#0077b6", "cardShade": "#004a72", "boardColor": "#eef5fb", "tableTint": "#e6eff7", "truckVariant": "standard" }
     }
   ]
 }
