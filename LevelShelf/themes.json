@@ -302,6 +302,13 @@
       "unlockAfter": 2,
       "levels": ["hosp-wheelchair", "hosp-hospital-gown", "hosp-medical-gloves", "hosp-eye-chart", "hosp-walking-frame", "hosp-helipad", "hosp-first-aid-kit", "hosp-medicine-bottle", "hosp-surgical-mask", "hosp-operating-lamp", "hosp-blood-bag", "hosp-reflex-hammer", "hosp-blood-pressure-cuff", "hosp-hospital-bed", "hosp-stretcher", "hosp-drip-stand", "hosp-heart-monitor", "hosp-scalpel", "hosp-plaster-cast", "hosp-arm-sling", "hosp-oxygen-tank", "hosp-defibrillator", "hosp-baby-incubator", "hosp-mri-scanner"],
       "visual": { "cover": "hosp-first-aid-kit", "cardColor": "#48c9b0", "cardShade": "#2a8a78", "boardColor": "#eef8f5", "tableTint": "#e8f3ef", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "school",
+      "name": "School",
+      "unlockAfter": 2,
+      "levels": ["school-ruler", "school-protractor", "school-set-square", "school-glue-stick", "school-gold-star", "school-chalkboard", "school-school-bell", "school-eraser", "school-lunch-box", "school-water-bottle", "school-ring-binder", "school-stapler", "school-hopscotch", "school-beaker", "school-school-desk", "school-pencil-case", "school-pencil-sharpener", "school-locker", "school-exercise-book", "school-paint-palette", "school-easel", "school-bookcase", "school-report-card", "school-flagpole"],
+      "visual": { "cover": "school-chalkboard", "cardColor": "#e8590c", "cardShade": "#a33d06", "boardColor": "#fdf4ea", "tableTint": "#f8eee2", "truckVariant": "standard" }
     }
   ]
 }
