@@ -59,8 +59,9 @@
 - **Factory:** fabrikadan 24 şey, yürüyen banttan boru vanasına, kolaydan uzmana; rafta (§3.49).
 - **Airport:** havaalanından 24 şey, biniş kartından can yeleğine, kolaydan uzmana; rafta (§3.50).
 - **Library:** kütüphaneden 24 şey, kütüphane kartından self-servis ödünç makinesine, kolaydan uzmana; rafta (§3.51).
+- **Museum:** müzeden 24 şey, çivi yazılı tabletten gramofona, kolaydan uzmana; rafta (§3.52).
 
-Toplam 3161 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3014'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3185 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3038'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2848,6 +2849,56 @@ yok.
 | 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %38 | Expert |
 | 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %33 | Expert |
 
+### 3.52 Museum: müze (rafta)
+
+Museum teması 24 bölüm: bir müzenin şeyleri, çivi yazılı tabletten gramofona, kolaydan uzmana
+(`Tools/level-art/draw_museum.py`, kaynaklar `LevelSources/museum/`). Emojilerin amforası (Amphora), giriş biletleri
+(Admission Tickets), çerçeveli resmi (Framed Picture), hazine sandığı (Treasure Chest) ve aynası (Mirror), Halloween'in
+mumyası (Mummy) ve iskeleti (Skeleton), Dinosaurs'un ammoniti (Ammonite), Architecture'ın Yunan tapınağı (Greek Temple)
+ve zafer takı (Triumphal Arch), Buildings'in müzesi (Museum), Clocks'un cep saati (Pocket Watch), Gifts'in müzik kutusu
+(Music Box), School'un şövalesi (Easel), Land Vehicles'ın bisikleti (Bicycle) ve Amusement Park'ın sarkaç salıncağı
+(Pendulum Ride) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde müze adı, logosu ya da amblemi yok;
+hiçbiri gerçek bir sanat eserinin kopyası değil.
+
+- **Tahta:** 48×36. Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Çivi yazılı tablet, armiller küre, kadife bariyer ipi, zırh takımı, lahit, sesli rehber, asılı mobil,
+  duvar halısı, mağara resmi, İon sütunu, skarabe muska, hiyeroglifler, trilobit, usturlap, Foucault sarkacı, çıkrık,
+  mozaik, göktaşı, böcek koleksiyonu, dokuma tezgâhı, sekstant, Tesla bobini, galeri bankı ve gramofon.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %29'a. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve museum`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Suit of Armor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Cuneiform Tablet** | `level-3162-mus-cuneiform-tablet.level.json` | 48×36 | 1728 | 4 | all | 5 | 71 | %100 | Easy |
+| 2 | **Armillary Sphere** | `level-3163-mus-armillary-sphere.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %96 | Easy |
+| 3 | **Velvet Rope** | `level-3164-mus-velvet-rope.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %96 | Easy |
+| 4 | **Suit of Armor** | `level-3165-mus-suit-of-armor.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %92 | Easy |
+| 5 | **Sarcophagus** | `level-3166-mus-sarcophagus.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %92 | Easy |
+| 6 | **Audio Guide** | `level-3167-mus-audio-guide.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 7 | **Hanging Mobile** | `level-3168-mus-hanging-mobile.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 8 | **Tapestry** | `level-3169-mus-tapestry.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
+| 9 | **Cave Painting** | `level-3170-mus-cave-painting.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %79 | Medium |
+| 10 | **Ionic Column** | `level-3171-mus-ionic-column.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %75 | Medium |
+| 11 | **Scarab Amulet** | `level-3172-mus-scarab-amulet.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
+| 12 | **Hieroglyphs** | `level-3173-mus-hieroglyphs.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %71 | Medium |
+| 13 | **Trilobite** | `level-3174-mus-trilobite.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
+| 14 | **Astrolabe** | `level-3175-mus-astrolabe.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
+| 15 | **Foucault Pendulum** | `level-3176-mus-foucault-pendulum.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
+| 16 | **Spinning Wheel** | `level-3177-mus-spinning-wheel.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %58 | Hard |
+| 17 | **Mosaic** | `level-3178-mus-mosaic.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
+| 18 | **Meteorite** | `level-3179-mus-meteorite.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
+| 19 | **Insect Collection** | `level-3180-mus-insect-collection.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
+| 20 | **Weaving Loom** | `level-3181-mus-weaving-loom.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 21 | **Sextant** | `level-3182-mus-sextant.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 22 | **Tesla Coil** | `level-3183-mus-tesla-coil.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %42 | Expert |
+| 23 | **Gallery Bench** | `level-3184-mus-gallery-bench.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 24 | **Gramophone** | `level-3185-mus-gramophone.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %29 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2860,7 +2911,7 @@ yok.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3161 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3185 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2883,7 +2934,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport ve Library** (3014 bölüm, 15070 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library ve Museum** (3038 bölüm, 15190 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
