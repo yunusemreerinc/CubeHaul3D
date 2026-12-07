@@ -58,8 +58,9 @@
 - **University:** üniversiteden 24 şey, diplomadan periyodik tabloya, kolaydan uzmana; rafta (§3.48).
 - **Factory:** fabrikadan 24 şey, yürüyen banttan boru vanasına, kolaydan uzmana; rafta (§3.49).
 - **Airport:** havaalanından 24 şey, biniş kartından can yeleğine, kolaydan uzmana; rafta (§3.50).
+- **Library:** kütüphaneden 24 şey, kütüphane kartından self-servis ödünç makinesine, kolaydan uzmana; rafta (§3.51).
 
-Toplam 3137 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 2990'ı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3161 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3014'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2798,6 +2799,55 @@ arma hiçbir ülkenin değil.
 | 23 | **Oxygen Mask** | `level-3135-apt-oxygen-mask.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
 | 24 | **Life Vest** | `level-3136-apt-life-vest.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %33 | Expert |
 
+### 3.51 Library: kütüphane (rafta)
+
+Library teması 24 bölüm: bir kütüphanenin şeyleri, kütüphane kartından self-servis ödünç makinesine, kolaydan uzmana
+(`Tools/level-art/draw_library.py`, kaynaklar `LevelSources/library/`). Emojilerin kitapları (Books), açık kitabı
+(Open Book), kitap ayracı (Bookmark), parşömeni (Scroll), gözlüğü (Glasses), gazetesi (Newspaper) ve kart dizini (Card
+Index), Buildings'in kütüphanesi (Library), University'nin masa lambası (Desk Lamp) ve Retro'nun daktilosu (Typewriter)
+tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde yayınevi ya da kütüphane adı, logosu ya da amblemi
+yok.
+
+- **Tahta:** 48×36. Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 1728 küp, 5–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Kütüphane kartı, atlas, tarih damgası, okuma koltuğu, çalışma bölmesi, sessizlik levhası, kitap kurdu,
+  armut koltuk, kart katalog dolabı, kitaplık, kitap desteği, kitap iade kutusu, tüy kalem ve hokka, kitap arabası,
+  sözlük, çizgi roman, ödünç verme bankosu, barkod okuyucu, dergilik, mikrofilm okuyucu, pop-up kitap, nadir kitap,
+  tezhipli el yazması ve self-servis ödünç makinesi.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve library`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Bookshelf.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Library Card** | `level-3138-lib-library-card.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
+| 2 | **Atlas** | `level-3139-lib-atlas.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
+| 3 | **Date Stamp** | `level-3140-lib-date-stamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
+| 4 | **Reading Chair** | `level-3141-lib-reading-chair.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %92 | Easy |
+| 5 | **Study Carrel** | `level-3142-lib-study-carrel.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 6 | **Quiet Sign** | `level-3143-lib-quiet-sign.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %88 | Medium |
+| 7 | **Bookworm** | `level-3144-lib-bookworm.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 8 | **Bean Bag** | `level-3145-lib-bean-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
+| 9 | **Card Catalog** | `level-3146-lib-card-catalog.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %79 | Medium |
+| 10 | **Bookshelf** | `level-3147-lib-bookshelf.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
+| 11 | **Bookends** | `level-3148-lib-bookends.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %71 | Medium |
+| 12 | **Book Drop** | `level-3149-lib-book-drop.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
+| 13 | **Quill and Inkwell** | `level-3150-lib-quill-and-inkwell.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %67 | Medium |
+| 14 | **Book Cart** | `level-3151-lib-book-cart.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %62 | Hard |
+| 15 | **Dictionary** | `level-3152-lib-dictionary.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %62 | Hard |
+| 16 | **Comic Book** | `level-3153-lib-comic-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 17 | **Circulation Desk** | `level-3154-lib-circulation-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
+| 18 | **Barcode Scanner** | `level-3155-lib-barcode-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
+| 19 | **Magazine Rack** | `level-3156-lib-magazine-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
+| 20 | **Microfilm Reader** | `level-3157-lib-microfilm-reader.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
+| 21 | **Pop-Up Book** | `level-3158-lib-pop-up-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
+| 22 | **Rare Book** | `level-3159-lib-rare-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
+| 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %38 | Expert |
+| 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2810,7 +2860,7 @@ arma hiçbir ülkenin değil.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3137 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3161 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2833,7 +2883,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory ve Airport** (2990 bölüm, 14950 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport ve Library** (3014 bölüm, 15070 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

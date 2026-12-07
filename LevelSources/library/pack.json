@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Library (the library card to the self-checkout)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "lib-library-card", "name": "Library Card", "themeId": "library", "image": "lib-library-card.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "lib-atlas", "name": "Atlas", "themeId": "library", "image": "lib-atlas.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "lib-date-stamp", "name": "Date Stamp", "themeId": "library", "image": "lib-date-stamp.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "lib-reading-chair", "name": "Reading Chair", "themeId": "library", "image": "lib-reading-chair.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.917},
+    {"levelId": "lib-study-carrel", "name": "Study Carrel", "themeId": "library", "image": "lib-study-carrel.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "lib-quiet-sign", "name": "Quiet Sign", "themeId": "library", "image": "lib-quiet-sign.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "lib-bookworm", "name": "Bookworm", "themeId": "library", "image": "lib-bookworm.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "lib-bean-bag", "name": "Bean Bag", "themeId": "library", "image": "lib-bean-bag.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "lib-card-catalog", "name": "Card Catalog", "themeId": "library", "image": "lib-card-catalog.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "lib-bookshelf", "name": "Bookshelf", "themeId": "library", "image": "lib-bookshelf.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "lib-bookends", "name": "Bookends", "themeId": "library", "image": "lib-bookends.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 2.0, "targetWinRate": 0.708},
+    {"levelId": "lib-book-drop", "name": "Book Drop", "themeId": "library", "image": "lib-book-drop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "lib-quill-and-inkwell", "name": "Quill and Inkwell", "themeId": "library", "image": "lib-quill-and-inkwell.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "lib-book-cart", "name": "Book Cart", "themeId": "library", "image": "lib-book-cart.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "lib-dictionary", "name": "Dictionary", "themeId": "library", "image": "lib-dictionary.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "lib-comic-book", "name": "Comic Book", "themeId": "library", "image": "lib-comic-book.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "lib-circulation-desk", "name": "Circulation Desk", "themeId": "library", "image": "lib-circulation-desk.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 2.0, "targetWinRate": 0.542},
+    {"levelId": "lib-barcode-scanner", "name": "Barcode Scanner", "themeId": "library", "image": "lib-barcode-scanner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "lib-magazine-rack", "name": "Magazine Rack", "themeId": "library", "image": "lib-magazine-rack.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "lib-microfilm-reader", "name": "Microfilm Reader", "themeId": "library", "image": "lib-microfilm-reader.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "lib-pop-up-book", "name": "Pop-Up Book", "themeId": "library", "image": "lib-pop-up-book.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 2.0, "targetWinRate": 0.458},
+    {"levelId": "lib-rare-book", "name": "Rare Book", "themeId": "library", "image": "lib-rare-book.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "lib-illuminated-manuscript", "name": "Illuminated Manuscript", "themeId": "library", "image": "lib-illuminated-manuscript.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "lib-self-checkout", "name": "Self-Checkout", "themeId": "library", "image": "lib-self-checkout.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}
