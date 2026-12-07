@@ -5,9 +5,11 @@ velvet rope, audio guide, mosaic, tapestry, cave painting, meteorite, insect col
 mobile, Ionic column, cuneiform tablet, scarab amulet, hieroglyphs, trilobite, astrolabe, armillary sphere, spinning
 wheel, weaving loom, sextant, Tesla coil, gallery bench and gramophone. Drawn from simple shapes only (no outside
 artwork, no museum's name, logo or emblem, no copy of a real work of art); the levels are played by measured
-difficulty, not in this order. The mummy, the skeleton, the amphora, the admission tickets, the framed picture, the
-easel, the pocket watch, the music box and the treasure chest are levels already, the ammonite a dinosaur thing, the
-Greek temple and the triumphal arch buildings of the past, the bicycle and the mirror emojis: level names stay unique.
+difficulty, not in this order. The amphora, the admission tickets, the framed picture, the treasure chest and the
+mirror are emojis already, the mummy and the skeleton Halloween sights, the ammonite a dinosaur thing, the Greek temple
+and the triumphal arch structures of architecture, the museum a building, the pocket watch a clock, the music box a
+gift, the easel a school thing, the bicycle a land vehicle and the pendulum ride a fairground sight: level names stay
+unique.
 
 Colours too close together merge into one when a picture is made into a level, so the script stops if any two colours
 of a picture are nearer than MIN_DISTANCE (RGB).
