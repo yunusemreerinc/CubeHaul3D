@@ -344,6 +344,13 @@
       "unlockAfter": 2,
       "levels": ["mus-cuneiform-tablet", "mus-armillary-sphere", "mus-velvet-rope", "mus-suit-of-armor", "mus-sarcophagus", "mus-audio-guide", "mus-hanging-mobile", "mus-tapestry", "mus-cave-painting", "mus-ionic-column", "mus-scarab-amulet", "mus-hieroglyphs", "mus-trilobite", "mus-astrolabe", "mus-foucault-pendulum", "mus-spinning-wheel", "mus-mosaic", "mus-meteorite", "mus-insect-collection", "mus-weaving-loom", "mus-sextant", "mus-tesla-coil", "mus-gallery-bench", "mus-gramophone"],
       "visual": { "cover": "mus-suit-of-armor", "cardColor": "#8c2f39", "cardShade": "#5a1a22", "boardColor": "#f6f0f4", "tableTint": "#f0e9ef", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "hotel",
+      "name": "Hotel",
+      "unlockAfter": 2,
+      "levels": ["htl-room-number", "htl-revolving-door", "htl-bathrobe", "htl-slippers", "htl-rolled-towels", "htl-sun-lounger", "htl-pillow-mint", "htl-room-service-tray", "htl-hair-dryer", "htl-ironing-board", "htl-chandelier", "htl-clothes-hanger", "htl-hot-tub", "htl-key-card-lock", "htl-do-not-disturb-sign", "htl-key-rack", "htl-minibar", "htl-toiletries", "htl-ice-bucket", "htl-room-safe", "htl-luggage-rack", "htl-nightstand", "htl-chafing-dish", "htl-trouser-press"],
+      "visual": { "cover": "htl-do-not-disturb-sign", "cardColor": "#1d7874", "cardShade": "#0f4c4a", "boardColor": "#f8f0e9", "tableTint": "#f3ebe4", "truckVariant": "standard" }
     }
   ]
 }
