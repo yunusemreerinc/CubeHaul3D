@@ -351,6 +351,13 @@
       "unlockAfter": 2,
       "levels": ["htl-room-number", "htl-revolving-door", "htl-bathrobe", "htl-slippers", "htl-rolled-towels", "htl-sun-lounger", "htl-pillow-mint", "htl-room-service-tray", "htl-hair-dryer", "htl-ironing-board", "htl-chandelier", "htl-clothes-hanger", "htl-hot-tub", "htl-key-card-lock", "htl-do-not-disturb-sign", "htl-key-rack", "htl-minibar", "htl-toiletries", "htl-ice-bucket", "htl-room-safe", "htl-luggage-rack", "htl-nightstand", "htl-chafing-dish", "htl-trouser-press"],
       "visual": { "cover": "htl-do-not-disturb-sign", "cardColor": "#1d7874", "cardShade": "#0f4c4a", "boardColor": "#f8f0e9", "tableTint": "#f3ebe4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "puzzles",
+      "name": "Puzzles",
+      "unlockAfter": 2,
+      "levels": ["pzl-crossword", "pzl-nonogram", "pzl-matchstick-puzzle", "pzl-coin-triangle", "pzl-bridges-puzzle", "pzl-sudoku", "pzl-maze", "pzl-sliding-tile-puzzle", "pzl-pentomino", "pzl-peg-solitaire", "pzl-wire-puzzle", "pzl-burr-puzzle", "pzl-jigsaw-box", "pzl-pipe-puzzle", "pzl-secret-box", "pzl-riddle-scroll", "pzl-knights-tour", "pzl-tangram", "pzl-tower-of-hanoi", "pzl-word-search", "pzl-connect-the-dots", "pzl-spot-the-difference", "pzl-water-sort-puzzle", "pzl-number-pyramid"],
+      "visual": { "cover": "pzl-jigsaw-box", "cardColor": "#6c3fc4", "cardShade": "#4a2a8a", "boardColor": "#fbf1f5", "tableTint": "#f7eef2", "truckVariant": "standard" }
     }
   ]
 }
