@@ -61,8 +61,9 @@
 - **Library:** kütüphaneden 24 şey, kütüphane kartından self-servis ödünç makinesine, kolaydan uzmana; rafta (§3.51).
 - **Museum:** müzeden 24 şey, çivi yazılı tabletten gramofona, kolaydan uzmana; rafta (§3.52).
 - **Hotel:** otelden 24 şey, oda numarasından pantolon presine, kolaydan uzmana; rafta (§3.53).
+- **Puzzles:** 24 bulmaca, çengel bulmacadan sayı piramidine, kolaydan uzmana; rafta (§3.54).
 
-Toplam 3209 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3062'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3233 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3086'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2949,6 +2950,55 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 23 | **Chafing Dish** | `level-3208-htl-chafing-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
 | 24 | **Trouser Press** | `level-3209-htl-trouser-press.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %33 | Expert |
 
+### 3.54 Puzzles: bulmacalar (rafta)
+
+Puzzles teması 24 bölüm: bulmacalar, çengel bulmacadan sayı piramidine, kolaydan uzmana
+(`Tools/level-art/draw_puzzles.py`, kaynaklar `LevelSources/puzzles/`). Emojilerin yapboz parçası (Puzzle Piece) ve soru
+işaretleri, Toys'un zeka küpü (Puzzle Cube) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde marka,
+logo ya da bir kitaptan veya oyundan alınmış bulmaca yok: ızgaralar, harfler ve rakamlar betiğin kendi küçük yazı
+tipiyle çizildi.
+
+- **Tahta:** 48×36. Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını kaplıyor);
+  1728 küp, 4–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Çengel bulmaca, nonogram, kibrit çöpü bulmacası, para üçgeni, köprü bulmacası, sudoku, labirent,
+  kaydırmalı sayı bulmacası, pentomino, tek taş, tel bulmaca, geçmeli tahta bulmaca, yapboz kutusu, boru bulmacası,
+  sırlı kutu, bilmece tomarı, at turu, tangram, Hanoi kulesi, kelime avı, noktaları birleştirme, farkı bulma, su
+  sıralama bulmacası ve sayı piramidi.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve puzzles`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Jigsaw Box.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Crossword** | `level-3210-pzl-crossword.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %100 | Easy |
+| 2 | **Nonogram** | `level-3211-pzl-nonogram.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
+| 3 | **Matchstick Puzzle** | `level-3212-pzl-matchstick-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
+| 4 | **Coin Triangle** | `level-3213-pzl-coin-triangle.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %92 | Easy |
+| 5 | **Bridges Puzzle** | `level-3214-pzl-bridges-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 6 | **Sudoku** | `level-3215-pzl-sudoku.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %88 | Medium |
+| 7 | **Maze** | `level-3216-pzl-maze.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 8 | **Sliding Tile Puzzle** | `level-3217-pzl-sliding-tile-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
+| 9 | **Pentomino** | `level-3218-pzl-pentomino.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
+| 10 | **Peg Solitaire** | `level-3219-pzl-peg-solitaire.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %75 | Medium |
+| 11 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
+| 12 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %71 | Medium |
+| 13 | **Jigsaw Box** | `level-3222-pzl-jigsaw-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %67 | Medium |
+| 14 | **Pipe Puzzle** | `level-3223-pzl-pipe-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %62 | Hard |
+| 15 | **Secret Box** | `level-3224-pzl-secret-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %62 | Hard |
+| 16 | **Riddle Scroll** | `level-3225-pzl-riddle-scroll.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %58 | Hard |
+| 17 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %54 | Hard |
+| 18 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
+| 19 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %50 | Hard |
+| 20 | **Word Search** | `level-3229-pzl-word-search.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
+| 21 | **Connect the Dots** | `level-3230-pzl-connect-the-dots.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
+| 22 | **Spot the Difference** | `level-3231-pzl-spot-the-difference.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
+| 23 | **Water Sort Puzzle** | `level-3232-pzl-water-sort-puzzle.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %38 | Expert |
+| 24 | **Number Pyramid** | `level-3233-pzl-number-pyramid.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -2961,7 +3011,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3209 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3233 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -2984,7 +3034,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum ve Hotel** (3062 bölüm, 15310 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel ve Puzzles** (3086 bölüm, 15430 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
