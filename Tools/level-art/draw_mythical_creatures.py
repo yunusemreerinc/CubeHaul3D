@@ -355,7 +355,7 @@ def satyr(p):
     p.circle(22, 4, 4, SKIN)                                               # the head
     p.ell((18, 6, 26, 12), DWOOD); p.ell((19, 4, 25, 9), SKIN)             # the beard
     p.line([(19, 0), (16, 0), (15, 3)], LWOOD); p.line([(25, 0), (28, 0), (29, 3)], LWOOD)   # little horns
-    p.dot(21, 4, INK); p.dot(24, 4, INK)
+    p.dot(21, 4, DWOOD); p.dot(24, 4, DWOOD)
     for k, n in enumerate((9, 8, 7, 6, 5)): p.rect((30 + k * 2, 2, 30 + k * 2, 2 + n), GOLD)   # the reed pipes
 
 
