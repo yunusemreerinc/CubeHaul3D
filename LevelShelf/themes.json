@@ -358,6 +358,13 @@
       "unlockAfter": 2,
       "levels": ["pzl-crossword", "pzl-nonogram", "pzl-matchstick-puzzle", "pzl-coin-triangle", "pzl-bridges-puzzle", "pzl-sudoku", "pzl-maze", "pzl-sliding-tile-puzzle", "pzl-pentomino", "pzl-peg-solitaire", "pzl-wire-puzzle", "pzl-burr-puzzle", "pzl-jigsaw-box", "pzl-pipe-puzzle", "pzl-secret-box", "pzl-riddle-scroll", "pzl-knights-tour", "pzl-tangram", "pzl-tower-of-hanoi", "pzl-word-search", "pzl-connect-the-dots", "pzl-spot-the-difference", "pzl-water-sort-puzzle", "pzl-number-pyramid"],
       "visual": { "cover": "pzl-jigsaw-box", "cardColor": "#6c3fc4", "cardShade": "#4a2a8a", "boardColor": "#fbf1f5", "tableTint": "#f7eef2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "mythical-creatures",
+      "name": "Mythical Creatures",
+      "unlockAfter": 2,
+      "levels": ["myt-hydra", "myt-basilisk", "myt-pegasus", "myt-centaur", "myt-cerberus", "myt-yeti", "myt-kitsune", "myt-kraken", "myt-roc", "myt-golem", "myt-griffin", "myt-minotaur", "myt-sea-serpent", "myt-cyclops", "myt-medusa", "myt-sphinx", "myt-chimera", "myt-harpy", "myt-shahmaran", "myt-qilin", "myt-baku", "myt-kappa", "myt-satyr", "myt-werewolf"],
+      "visual": { "cover": "myt-griffin", "cardColor": "#2c5f6f", "cardShade": "#1a3c47", "boardColor": "#f4f5e8", "tableTint": "#eef0de", "truckVariant": "standard" }
     }
   ]
 }
