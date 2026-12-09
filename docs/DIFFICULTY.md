@@ -44,7 +44,7 @@ karışıklaşıyor.
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 735 (emekli Strawberry'ninkiler dahil; rafta 15550 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 16285
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 735 (emekli Strawberry'ninkiler dahil; rafta 15670 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 16405
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
 - **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
@@ -84,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 3257 bölümün hepsinde (oyundaki 147'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Very Easy iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
+**Sonuç:** 3281 bölümün hepsinde (oyundaki 147'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Very Easy iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
