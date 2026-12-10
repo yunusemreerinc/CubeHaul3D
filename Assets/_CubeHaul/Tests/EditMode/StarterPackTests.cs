@@ -576,9 +576,12 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("boats", e.Name)));
-                // A boat on the water: 48 x 36, sky over the sea, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // A boat on the water: sky over the sea, every cell filled, the sky the first colour. 48 x 48: the 48 x 36
+                // picture with six more rows of sky above and six of sea below (Tools/level-art/pad_to_48x48.py), but
+                // the Tugboat, whose smoke reaches the top edge, stays 48 x 36.
+                int height = e.LevelId == "boat-tugboat" ? 36 : 48;
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, height)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * height));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cfeaff"), "the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#2f7fc1"), "the sea");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));

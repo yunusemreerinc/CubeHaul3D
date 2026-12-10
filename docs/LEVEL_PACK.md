@@ -123,6 +123,26 @@ editörüyle düzenlenebilir.
 `LevelSources/` Unity'nin `Assets/` klasörünün dışında. Resimler oyuna doku olarak girmiyor, yalnızca bölüm
 yapımında kullanılıyor.
 
+### 1.2 48×48'e genişletilen resimler
+
+48×36 çizilen bazı resimler yeniden çizilmeden 48×48'e genişletildi: üst satırı tek renk (gökyüzü, uzay, duvar…) ve alt
+satırı tek renk (deniz, yol, zemin…) olan bir resmin üst satırı üste 6 kez, alt satırı alta 6 kez eklendi. Sahne
+kenarlara doğru sürüyor, resim aynı kalıyor ve yeni renk eklenmiyor; tahtada 1728 yerine 2304 küp var.
+
+```bash
+python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
+```
+
+- **Hangileri:** Araç bir resmi yalnızca iki kenarı da tek renkse genişletiyor; kenarında çizim olanları (ör. Tugboat'ın
+  dumanı) olduğu gibi bırakıp listeliyor. Zaten 48×48 olanı atlıyor, yeniden çalıştırmak bir şey değiştirmiyor.
+  Çizim betikleri resimleri 48×36 çiziyor; yeniden çizilirse araç ardından yeniden çalıştırılmalı.
+- **Ayarlar:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
+  temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
+  Submarine de %67). Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
+- **Paket:** `build --replace` bölümleri aynı dosya adları ve kimliklerle yeniden yazdı, yayın kilidindeki yerleri
+  korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
+- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15).
+
 ## 2. Bölümler nasıl yapıldı
 
 `LevelSources/starter-pack/pack.json` (`cubehaul.level-pack`) her bölüm için Level Editor'e verilen ayarları
@@ -1071,8 +1091,11 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
 Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tools/level-art/draw_boats.py`, kaynaklar
 `LevelSources/boats/`).
 
-- **Tahta:** 48×36. Denizin üstünde gökyüzü (`#cfeaff`, palet rengi 0; deniz `#2f7fc1`) ve küçük dalgalar; 1728 küp,
-  7–11 renk.
+- **Tahta:** 48×48 (Tugboat 48×36). Denizin üstünde gökyüzü (`#cfeaff`, palet rengi 0; deniz `#2f7fc1`) ve küçük
+  dalgalar; 2304 küp (Tugboat 1728), 7–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı tek renk gökyüzü, alt satırı tek renk deniz olan 23'üne
+  `Tools/level-art/pad_to_48x48.py` üste 6 satır gökyüzü, alta 6 satır deniz ekledi (§1.2). Tugboat'ın dumanı üst
+  kenara değdiği için 48×36 kaldı.
 - **Bölümler:** Kano, sandal, yelkenli, jet ski, sürat teknesi, balıkçı teknesi, römorkör, denizaltı, feribot, yat,
   yük gemisi ve yolcu gemisi.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1087,30 +1110,30 @@ Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tool
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Canoe** | `level-401-boat-canoe.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %100 | Easy |
-| 2 | **Rowboat** | `level-402-boat-rowboat.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %96 | Easy |
-| 3 | **Kayak** | `level-2647-boat-kayak.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %96 | Easy |
-| 4 | **Sailboat** | `level-403-boat-sailboat.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %92 | Easy |
-| 5 | **Rubber Dinghy** | `level-2648-boat-rubber-dinghy.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %92 | Easy |
-| 6 | **Jet Ski** | `level-404-boat-jet-ski.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %88 | Medium |
-| 7 | **Catamaran** | `level-2649-boat-catamaran.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %88 | Medium |
-| 8 | **Speedboat** | `level-405-boat-speedboat.level.json` | 48×36 | 1728 | 7 | sides | 5 | 62 | %83 | Medium |
-| 9 | **Icebreaker** | `level-2650-boat-icebreaker.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
-| 10 | **Fishing Boat** | `level-406-boat-fishing-boat.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %79 | Medium |
-| 11 | **Lifeboat** | `level-2651-boat-lifeboat.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %79 | Medium |
+| 1 | **Canoe** | `level-401-boat-canoe.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %100 | Easy |
+| 2 | **Rowboat** | `level-402-boat-rowboat.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %96 | Easy |
+| 3 | **Kayak** | `level-2647-boat-kayak.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %96 | Easy |
+| 4 | **Sailboat** | `level-403-boat-sailboat.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
+| 5 | **Rubber Dinghy** | `level-2648-boat-rubber-dinghy.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %92 | Easy |
+| 6 | **Jet Ski** | `level-404-boat-jet-ski.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %88 | Medium |
+| 7 | **Catamaran** | `level-2649-boat-catamaran.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %88 | Medium |
+| 8 | **Speedboat** | `level-405-boat-speedboat.level.json` | 48×48 | 2304 | 7 | sides | 5 | 65 | %83 | Medium |
+| 9 | **Icebreaker** | `level-2650-boat-icebreaker.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %83 | Medium |
+| 10 | **Fishing Boat** | `level-406-boat-fishing-boat.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %79 | Medium |
+| 11 | **Lifeboat** | `level-2651-boat-lifeboat.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %79 | Medium |
 | 12 | **Tugboat** | `level-407-boat-tugboat.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %75 | Medium |
-| 13 | **Hovercraft** | `level-2652-boat-hovercraft.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
-| 14 | **Aircraft Carrier** | `level-2653-boat-aircraft-carrier.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %71 | Medium |
-| 15 | **Gondola** | `level-2654-boat-gondola.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %71 | Medium |
-| 16 | **Submarine** | `level-408-boat-submarine.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
-| 17 | **Houseboat** | `level-2655-boat-houseboat.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %62 | Hard |
-| 18 | **Paddle Steamer** | `level-2656-boat-paddle-steamer.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
-| 19 | **Ferry** | `level-409-boat-ferry.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %58 | Hard |
-| 20 | **Viking Longship** | `level-2657-boat-viking-longship.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %54 | Hard |
-| 21 | **Dragon Boat** | `level-2658-boat-dragon-boat.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %54 | Hard |
-| 22 | **Yacht** | `level-410-boat-yacht.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %50 | Hard |
-| 23 | **Cargo Ship** | `level-411-boat-cargo-ship.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
-| 24 | **Cruise Ship** | `level-412-boat-cruise-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 73 | %38 | Expert |
+| 13 | **Hovercraft** | `level-2652-boat-hovercraft.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %75 | Medium |
+| 14 | **Aircraft Carrier** | `level-2653-boat-aircraft-carrier.level.json` | 48×48 | 2304 | 8 | sides | 5 | 68 | %71 | Medium |
+| 15 | **Gondola** | `level-2654-boat-gondola.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %67 | Medium |
+| 16 | **Submarine** | `level-408-boat-submarine.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %67 | Medium |
+| 17 | **Houseboat** | `level-2655-boat-houseboat.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %62 | Hard |
+| 18 | **Paddle Steamer** | `level-2656-boat-paddle-steamer.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 19 | **Ferry** | `level-409-boat-ferry.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %58 | Hard |
+| 20 | **Viking Longship** | `level-2657-boat-viking-longship.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %54 | Hard |
+| 21 | **Dragon Boat** | `level-2658-boat-dragon-boat.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %54 | Hard |
+| 22 | **Yacht** | `level-410-boat-yacht.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %50 | Hard |
+| 23 | **Cargo Ship** | `level-411-boat-cargo-ship.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %42 | Expert |
+| 24 | **Cruise Ship** | `level-412-boat-cruise-ship.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %38 | Expert |
 
 ### 3.16 Aircraft: hava araçları (rafta)
 

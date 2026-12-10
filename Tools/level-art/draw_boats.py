@@ -8,6 +8,9 @@ Twelve more were added later (Kayak, Rubber Dinghy, Catamaran, Icebreaker, Lifeb
 Gondola, Houseboat, Paddle Steamer, Viking Longship and Dragon Boat), placed among the first ones by difficulty, so that
 the theme is 24.
 
+The pictures are drawn 48 x 36. All but the Tugboat (its smoke reaches the top edge) were then made 48 x 48 by
+Tools/level-art/pad_to_48x48.py, six rows of sky above and six of sea below: run it again after drawing them.
+
     python3 Tools/level-art/draw_boats.py LevelSources/boats
 
 Needs Pillow.
