@@ -313,6 +313,20 @@ namespace CubeHaul.LevelPack
         };
 
         /// <summary>
+        /// Settings tried only when none of <see cref="TierPresets"/> gives a tray in the band, with seeds 1–48: busier
+        /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground). Levels
+        /// whose difficulties were made before these keep them: they found one in the band without them.
+        /// </summary>
+        static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
+        {
+            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 2.0, 5), (OpenEdges.Bottom, 1.0, 5) },
+            new (OpenEdges, double, int)[0],
+            new (OpenEdges, double, int)[0],
+            new (OpenEdges, double, int)[0],
+        };
+
+        /// <summary>
         /// Every level of the themes in five difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
         /// Very Easy is the level's picture, Easy to Extreme the picture with a busier background
         /// (<see cref="TierPictures"/>). Each tray is the closest to its difficulty's target win rate among the settings
@@ -374,10 +388,11 @@ namespace CubeHaul.LevelPack
                     double bestScore = double.PositiveInfinity;
                     // Seeds 1–12 first; only when none of them gives a tray in the band, 13–48 as well (a level whose
                     // difficulties were made before this second pass keeps them: it found one in the first).
-                    for (int pass = 0; pass < 2 && (pass == 0 || bestScore >= 10); pass++)
-                    foreach ((OpenEdges edges, double shuffle, int slots) in TierPresets[k])
+                    // Then, only when still none is in the band, the fallback settings with seeds 1–48.
+                    for (int pass = 0; pass < 3 && (pass == 0 || bestScore >= 10); pass++)
+                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : TierFallback[k])
                     {
-                        for (int seed = pass == 0 ? 1 : 13; seed <= (pass == 0 ? 12 : 48); seed++)
+                        for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
                         {
                             LevelDraft d = LevelDraft.FromDefinition(new LevelDefinition
                             {
