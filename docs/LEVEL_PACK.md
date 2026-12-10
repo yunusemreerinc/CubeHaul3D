@@ -810,8 +810,12 @@ Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden e
 Sea Life teması 24 bölüm: su altında deniz canlıları, en sadeden en kalabalığa (`Tools/level-art/draw_sea_life.py`,
 kaynaklar `LevelSources/sea-life/`).
 
-- **Tahta:** 48×36. Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz samuru
-  yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz
+  samuru yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 2304 küp (48×36 olanlarda 1728),
+  5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Sea
+  Anemone, Stingray.
 - **Canlılar:** Deniz yıldızı, denizanası, yengeç, denizatı, balon balığı, ahtapot, yunus, balina, köpekbalığı,
   vatoz, ıstakoz ve kalamar.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -826,30 +830,30 @@ kaynaklar `LevelSources/sea-life/`).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Starfish** | `level-332-sea-starfish.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 2 | **Jellyfish** | `level-333-sea-jellyfish.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %96 | Easy |
-| 3 | **Sea Urchin** | `level-2611-sea-urchin.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
-| 4 | **Crab** | `level-334-sea-crab.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Sea Slug** | `level-2612-sea-slug.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
-| 6 | **Seahorse** | `level-335-sea-seahorse.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %88 | Medium |
-| 7 | **Clam** | `level-2613-sea-clam.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %88 | Medium |
-| 8 | **Pufferfish** | `level-336-sea-pufferfish.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
-| 9 | **Manatee** | `level-2614-sea-manatee.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %83 | Medium |
-| 10 | **Octopus** | `level-337-sea-octopus.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 67 | %79 | Medium |
-| 11 | **Walrus** | `level-2615-sea-walrus.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %79 | Medium |
-| 12 | **Dolphin** | `level-338-sea-dolphin.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %75 | Medium |
-| 13 | **Sea Turtle** | `level-2616-sea-turtle.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %75 | Medium |
-| 14 | **Anglerfish** | `level-2617-sea-anglerfish.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %71 | Medium |
-| 15 | **Swordfish** | `level-2618-sea-swordfish.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %71 | Medium |
-| 16 | **Whale** | `level-339-sea-whale.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 69 | %67 | Medium |
-| 17 | **Sea Otter** | `level-2619-sea-otter.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %67 | Medium |
+| 1 | **Starfish** | `level-332-sea-starfish.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
+| 2 | **Jellyfish** | `level-333-sea-jellyfish.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 3 | **Sea Urchin** | `level-2611-sea-urchin.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %96 | Easy |
+| 4 | **Crab** | `level-334-sea-crab.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %96 | Easy |
+| 5 | **Sea Slug** | `level-2612-sea-slug.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 6 | **Seahorse** | `level-335-sea-seahorse.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
+| 7 | **Clam** | `level-2613-sea-clam.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %88 | Medium |
+| 8 | **Pufferfish** | `level-336-sea-pufferfish.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %83 | Medium |
+| 9 | **Manatee** | `level-2614-sea-manatee.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %83 | Medium |
+| 10 | **Octopus** | `level-337-sea-octopus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 59 | %79 | Medium |
+| 11 | **Walrus** | `level-2615-sea-walrus.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %79 | Medium |
+| 12 | **Dolphin** | `level-338-sea-dolphin.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %75 | Medium |
+| 13 | **Sea Turtle** | `level-2616-sea-turtle.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %75 | Medium |
+| 14 | **Anglerfish** | `level-2617-sea-anglerfish.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %71 | Medium |
+| 15 | **Swordfish** | `level-2618-sea-swordfish.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %71 | Medium |
+| 16 | **Whale** | `level-339-sea-whale.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 63 | %67 | Medium |
+| 17 | **Sea Otter** | `level-2619-sea-otter.level.json` | 48×48 | 2304 | 9 | sides | 5 | 67 | %67 | Medium |
 | 18 | **Sea Anemone** | `level-2620-sea-anemone.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %62 | Hard |
-| 19 | **Shark** | `level-340-sea-shark.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %58 | Hard |
-| 20 | **Hermit Crab** | `level-2621-sea-hermit-crab.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %58 | Hard |
+| 19 | **Shark** | `level-340-sea-shark.level.json` | 48×48 | 2304 | 8 | sides | 5 | 73 | %58 | Hard |
+| 20 | **Hermit Crab** | `level-2621-sea-hermit-crab.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %58 | Hard |
 | 21 | **Stingray** | `level-341-sea-stingray.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
-| 22 | **Moray Eel** | `level-2622-sea-moray-eel.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %50 | Hard |
-| 23 | **Lobster** | `level-342-sea-lobster.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %42 | Expert |
-| 24 | **Squid** | `level-343-sea-squid.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %38 | Expert |
+| 22 | **Moray Eel** | `level-2622-sea-moray-eel.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %50 | Hard |
+| 23 | **Lobster** | `level-342-sea-lobster.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %42 | Expert |
+| 24 | **Squid** | `level-343-sea-squid.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 78 | %38 | Expert |
 
 ### 3.10 Space: uzay (rafta)
 
