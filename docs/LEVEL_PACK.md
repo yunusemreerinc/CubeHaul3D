@@ -63,8 +63,10 @@
 - **Hotel:** otelden 24 şey, oda numarasından pantolon presine, kolaydan uzmana; rafta (§3.53).
 - **Puzzles:** 24 bulmaca, çengel bulmacadan sayı piramidine, kolaydan uzmana; rafta (§3.54).
 - **Mythical Creatures:** mitoloji ve halk masallarından 24 yaratık, hidradan kurt adama, kolaydan uzmana; rafta (§3.55).
+- **Element Monsters:** altı elementten 24 uydurma canavar, lav yengecinden buz sarkıtı yarasasına, kolaydan uzmana;
+  rafta (§3.56).
 
-Toplam 3257 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3110'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3281 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3134'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3048,6 +3050,57 @@ vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Gobli
 | 23 | **Satyr** | `level-3256-myt-satyr.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %38 | Expert |
 | 24 | **Werewolf** | `level-3257-myt-werewolf.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %33 | Expert |
 
+### 3.56 Element Monsters: element canavarları (rafta)
+
+Element Monsters teması 24 bölüm: altı elementin (ateş, su, toprak, hava, yıldırım, buz) dörder uydurma canavarı,
+lav yengecinden buz sarkıtı yarasasına, kolaydan uzmana (`Tools/level-art/draw_element_monsters.py`, kaynaklar
+`LevelSources/element-monsters/`).
+Canavarların hepsi bu projenin kendi tasarımı: hiçbiri bir oyunun, çizgi filmin ya da filmin yaratığına göre
+çizilmedi; bilinen tasarımlardan (elektrikli fare, kuyruğu yanan kertenkele, sırtında bitki soğanı taşıyan kurbağa gibi)
+bilerek uzak duruldu. Başka temalardaki sade yengeç, salyangoz, fok, midye, böcek, su aygırı, kirpi, baykuş, balina,
+yılanbalığı, kertenkele, yarasa, mors ve kar tanesi bölümleriyle karışmasın diye her canavarın adı elementini söylüyor;
+bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Lav yengeci, dalga vatozu, bulut balina, kıvılcım küresi, yıldırım kertenkelesi, kar tanesi perisi, kor
+  cini, alev güvesi, magma salyangozu, kabarcık denizanası, fırtına şahini, midye bekçisi, çakıl böceği, fıskiye foku,
+  çamur su aygırı, kristal kirpi, taş baykuş, kasırga ruhu, karahindiba ponponu, buzul morsu, volt yılanbalığı, şimşek
+  ateşböceği, kırağı yakı ve buz sarkıtı yarasası.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve element-monsters`; tema oyunun temalarının sonuna
+  eklenir, 2 bölümle açılır, kapağı Ember Imp.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Lava Crab** | `level-3258-elm-lava-crab.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **Wave Ray** | `level-3259-elm-wave-ray.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
+| 3 | **Cloud Whale** | `level-3260-elm-cloud-whale.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %96 | Easy |
+| 4 | **Spark Orb** | `level-3261-elm-spark-orb.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %92 | Easy |
+| 5 | **Lightning Lizard** | `level-3262-elm-lightning-lizard.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
+| 6 | **Snowflake Sprite** | `level-3263-elm-snowflake-sprite.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
+| 7 | **Ember Imp** | `level-3264-elm-ember-imp.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %83 | Medium |
+| 8 | **Flame Moth** | `level-3265-elm-flame-moth.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %79 | Medium |
+| 9 | **Magma Snail** | `level-3266-elm-magma-snail.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %79 | Medium |
+| 10 | **Bubble Jelly** | `level-3267-elm-bubble-jelly.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
+| 11 | **Gale Hawk** | `level-3268-elm-gale-hawk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
+| 12 | **Clam Guard** | `level-3269-elm-clam-guard.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
+| 13 | **Pebble Beetle** | `level-3270-elm-pebble-beetle.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %67 | Medium |
+| 14 | **Fountain Seal** | `level-3271-elm-fountain-seal.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 15 | **Mud Hippo** | `level-3272-elm-mud-hippo.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %62 | Hard |
+| 16 | **Crystal Hedgehog** | `level-3273-elm-crystal-hedgehog.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %58 | Hard |
+| 17 | **Stone Owl** | `level-3274-elm-stone-owl.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
+| 18 | **Whirlwind Spirit** | `level-3275-elm-whirlwind-spirit.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
+| 19 | **Dandelion Puff** | `level-3276-elm-dandelion-puff.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %50 | Hard |
+| 20 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %50 | Hard |
+| 21 | **Volt Eel** | `level-3278-elm-volt-eel.level.json` | 48×36 | 1728 | 6 | all | 5 | 73 | %46 | Hard |
+| 22 | **Zap Firefly** | `level-3279-elm-zap-firefly.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
+| 23 | **Frost Yak** | `level-3280-elm-frost-yak.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %42 | Expert |
+| 24 | **Icicle Bat** | `level-3281-elm-icicle-bat.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -3060,7 +3113,7 @@ vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Gobli
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3257 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3281 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -3083,7 +3136,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles ve Mythical Creatures** (3110 bölüm, 15550 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures ve Element Monsters** (3134 bölüm, 15670 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

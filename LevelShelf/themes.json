@@ -365,6 +365,13 @@
       "unlockAfter": 2,
       "levels": ["myt-hydra", "myt-basilisk", "myt-pegasus", "myt-centaur", "myt-cerberus", "myt-yeti", "myt-kitsune", "myt-kraken", "myt-roc", "myt-golem", "myt-griffin", "myt-minotaur", "myt-sea-serpent", "myt-cyclops", "myt-medusa", "myt-sphinx", "myt-chimera", "myt-harpy", "myt-shahmaran", "myt-qilin", "myt-baku", "myt-kappa", "myt-satyr", "myt-werewolf"],
       "visual": { "cover": "myt-griffin", "cardColor": "#2c5f6f", "cardShade": "#1a3c47", "boardColor": "#f4f5e8", "tableTint": "#eef0de", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "element-monsters",
+      "name": "Element Monsters",
+      "unlockAfter": 2,
+      "levels": ["elm-lava-crab", "elm-wave-ray", "elm-cloud-whale", "elm-spark-orb", "elm-lightning-lizard", "elm-snowflake-sprite", "elm-ember-imp", "elm-flame-moth", "elm-magma-snail", "elm-bubble-jelly", "elm-gale-hawk", "elm-clam-guard", "elm-pebble-beetle", "elm-fountain-seal", "elm-mud-hippo", "elm-crystal-hedgehog", "elm-stone-owl", "elm-whirlwind-spirit", "elm-dandelion-puff", "elm-glacier-walrus", "elm-volt-eel", "elm-zap-firefly", "elm-frost-yak", "elm-icicle-bat"],
+      "visual": { "cover": "elm-ember-imp", "cardColor": "#3d5a80", "cardShade": "#263b55", "boardColor": "#f6f2e8", "tableTint": "#f0ebde", "truckVariant": "standard" }
     }
   ]
 }
