@@ -761,7 +761,11 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden en kalabalığa
 (`Tools/level-art/draw_construction.py`, kaynaklar `LevelSources/construction/`).
 
-- **Tahta:** 48×36; toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 1728 küp, 6–10 renk.
+- **Tahta:** 48×48 (6 resim 48×36); toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 2304 küp (48×36 olanlarda 1728),
+  6–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı: Hard
+  Hat, Jackhammer, Pile Driver, Trencher, Drill Rig, Cherry Picker.
 - **Makineler:** Damperli kamyon, buldozer, silindir, forklift, beton mikseri, lastikli yükleyici, ekskavatör, kazıcı
   yükleyici, mini yükleyici, asfalt serici, mobil vinç ve kule vinç.
 - **Çizim:** Yalnızca basit şekiller kullanıldı.
@@ -776,30 +780,30 @@ Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden e
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dump Truck** | `level-320-construction-dump-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %100 | Easy |
-| 2 | **Bulldozer** | `level-321-construction-bulldozer.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
+| 1 | **Dump Truck** | `level-320-construction-dump-truck.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 2 | **Bulldozer** | `level-321-construction-bulldozer.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
 | 3 | **Hard Hat** | `level-2599-construction-hard-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %96 | Easy |
-| 4 | **Road Roller** | `level-322-construction-road-roller.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %92 | Easy |
+| 4 | **Road Roller** | `level-322-construction-road-roller.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
 | 5 | **Jackhammer** | `level-2600-construction-jackhammer.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %92 | Easy |
-| 6 | **Forklift** | `level-323-construction-forklift.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %88 | Medium |
-| 7 | **Scissor Lift** | `level-2601-construction-scissor-lift.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %88 | Medium |
-| 8 | **Cement Mixer** | `level-324-construction-cement-mixer.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
-| 9 | **Motor Grader** | `level-2602-construction-motor-grader.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %83 | Medium |
-| 10 | **Wheel Loader** | `level-325-construction-wheel-loader.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %79 | Medium |
+| 6 | **Forklift** | `level-323-construction-forklift.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %88 | Medium |
+| 7 | **Scissor Lift** | `level-2601-construction-scissor-lift.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %88 | Medium |
+| 8 | **Cement Mixer** | `level-324-construction-cement-mixer.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %83 | Medium |
+| 9 | **Motor Grader** | `level-2602-construction-motor-grader.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %83 | Medium |
+| 10 | **Wheel Loader** | `level-325-construction-wheel-loader.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %79 | Medium |
 | 11 | **Pile Driver** | `level-2603-construction-pile-driver.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %79 | Medium |
-| 12 | **Excavator** | `level-326-construction-excavator.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %75 | Medium |
+| 12 | **Excavator** | `level-326-construction-excavator.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %75 | Medium |
 | 13 | **Trencher** | `level-2604-construction-trencher.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %75 | Medium |
-| 14 | **Telehandler** | `level-2605-construction-telehandler.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %71 | Medium |
-| 15 | **Concrete Pump** | `level-2606-construction-concrete-pump.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %71 | Medium |
-| 16 | **Backhoe Loader** | `level-327-construction-backhoe-loader.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %67 | Medium |
+| 14 | **Telehandler** | `level-2605-construction-telehandler.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %71 | Medium |
+| 15 | **Concrete Pump** | `level-2606-construction-concrete-pump.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %71 | Medium |
+| 16 | **Backhoe Loader** | `level-327-construction-backhoe-loader.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
 | 17 | **Drill Rig** | `level-2607-construction-drill-rig.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %62 | Hard |
-| 18 | **Wrecking Ball** | `level-2608-construction-wrecking-ball.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %62 | Hard |
-| 19 | **Skid Steer** | `level-328-construction-skid-steer.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 72 | %58 | Hard |
+| 18 | **Wrecking Ball** | `level-2608-construction-wrecking-ball.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %62 | Hard |
+| 19 | **Skid Steer** | `level-328-construction-skid-steer.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 64 | %58 | Hard |
 | 20 | **Cherry Picker** | `level-2609-construction-cherry-picker.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %54 | Hard |
-| 21 | **Asphalt Paver** | `level-329-construction-asphalt-paver.level.json` | 48×36 | 1728 | 8 | sides | 5 | 63 | %50 | Hard |
-| 22 | **Scaffolding** | `level-2610-construction-scaffolding.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %46 | Hard |
-| 23 | **Mobile Crane** | `level-330-construction-mobile-crane.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 60 | %42 | Expert |
-| 24 | **Tower Crane** | `level-331-construction-tower-crane.level.json` | 48×36 | 1728 | 9 | all | 5 | 76 | %38 | Expert |
+| 21 | **Asphalt Paver** | `level-329-construction-asphalt-paver.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 69 | %50 | Hard |
+| 22 | **Scaffolding** | `level-2610-construction-scaffolding.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 23 | **Mobile Crane** | `level-330-construction-mobile-crane.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %42 | Expert |
+| 24 | **Tower Crane** | `level-331-construction-tower-crane.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
 
 ### 3.9 Sea Life: deniz canlıları (rafta)
 

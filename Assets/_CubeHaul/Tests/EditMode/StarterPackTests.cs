@@ -29,6 +29,24 @@ namespace CubeHaul.Tests.EditMode
         static LevelRepository Repo() => TestLevels.Everything;
         static ThemeSet Themes() => TestLevels.AllThemes;
 
+        /// <summary>
+        /// A picture drawn 48 x 36 and given to Tools/level-art/pad_to_48x48.py: 48 x 48 when its top row and its bottom
+        /// row are each one colour (the top row six more times above, the bottom row six more times below), else left
+        /// 48 x 36 (a drawing on its top or bottom edge). Every cell filled either way.
+        /// </summary>
+        static void AssertDrawn48x36OrPadded(LevelDefinition level)
+        {
+            PictureDefinition p = level.Picture;
+            bool OneColour(int y, int rows) => Enumerable.Range(y * 48, rows * 48).All(i => p.Cells[i] == p.Cells[y * 48]);
+            Assert.That(p.Width, Is.EqualTo(48), level.LevelId);
+            Assert.That(p.Height, Is.EqualTo(48).Or.EqualTo(36), level.LevelId);
+            Assert.That(p.CubeCount, Is.EqualTo(48 * p.Height), level.LevelId);
+            if (p.Height == 48)
+                Assert.That(OneColour(0, 7) && OneColour(41, 7), Is.True, level.LevelId + ": padded with its one-colour top and bottom rows");
+            else
+                Assert.That(OneColour(0, 1) && OneColour(35, 1), Is.False, level.LevelId + ": both edges one colour, so it should be 48 x 48");
+        }
+
         static string FileText(string levelId)
         {
             string file = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "level-*-" + levelId + ".level.json").Single();
@@ -269,9 +287,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("construction", e.Name)));
-                // A machine on a building site: 48 x 36, sky over dirt, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // A machine on a building site: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over
+                // dirt, every cell filled, the sky the first colour.
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cdeefd"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 10));
             }
