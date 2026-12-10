@@ -1159,7 +1159,11 @@ Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tool
 Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_aircraft.py`, kaynaklar
 `LevelSources/aircraft/`).
 
-- **Tahta:** 48×36. Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 2304
+  küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Hot
+  Air Balloon, Control Tower.
 - **Bölümler:** Kâğıt uçak, sıcak hava balonu, zeplin, planör, çift kanatlı uçak, pervaneli uçak, deniz uçağı,
   helikopter, drone, savaş uçağı, kargo uçağı ve yolcu uçağı.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1174,30 +1178,30 @@ Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/l
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Paper Plane** | `level-413-air-paper-plane.level.json` | 48×36 | 1728 | 4 | all | 5 | 72 | %100 | Easy |
+| 1 | **Paper Plane** | `level-413-air-paper-plane.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
 | 2 | **Hot Air Balloon** | `level-414-air-hot-air-balloon.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %96 | Easy |
-| 3 | **Supersonic Jet** | `level-2659-air-supersonic-jet.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Blimp** | `level-415-air-blimp.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Business Jet** | `level-2660-air-business-jet.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
-| 6 | **Glider** | `level-416-air-glider.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 7 | **Air Ambulance** | `level-2661-air-ambulance.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 8 | **Biplane** | `level-417-air-biplane.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %83 | Medium |
-| 9 | **Gyrocopter** | `level-2662-air-gyrocopter.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
-| 10 | **Propeller Plane** | `level-418-air-propeller-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %79 | Medium |
-| 11 | **Paraglider** | `level-2663-air-paraglider.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
-| 12 | **Seaplane** | `level-419-air-seaplane.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %75 | Medium |
-| 13 | **Tiltrotor** | `level-2664-air-tiltrotor.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %75 | Medium |
-| 14 | **Hang Glider** | `level-2665-air-hang-glider.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %71 | Medium |
-| 15 | **Crop Duster** | `level-2666-air-crop-duster.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 16 | **Helicopter** | `level-420-air-helicopter.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %67 | Medium |
-| 17 | **Stunt Plane** | `level-2667-air-stunt-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %62 | Hard |
-| 18 | **Water Bomber** | `level-2668-air-water-bomber.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %62 | Hard |
-| 19 | **Drone** | `level-421-air-drone.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %58 | Hard |
+| 3 | **Supersonic Jet** | `level-2659-air-supersonic-jet.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %96 | Easy |
+| 4 | **Blimp** | `level-415-air-blimp.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %92 | Easy |
+| 5 | **Business Jet** | `level-2660-air-business-jet.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 6 | **Glider** | `level-416-air-glider.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %88 | Medium |
+| 7 | **Air Ambulance** | `level-2661-air-ambulance.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %88 | Medium |
+| 8 | **Biplane** | `level-417-air-biplane.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %83 | Medium |
+| 9 | **Gyrocopter** | `level-2662-air-gyrocopter.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 10 | **Propeller Plane** | `level-418-air-propeller-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 11 | **Paraglider** | `level-2663-air-paraglider.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
+| 12 | **Seaplane** | `level-419-air-seaplane.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %75 | Medium |
+| 13 | **Tiltrotor** | `level-2664-air-tiltrotor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 14 | **Hang Glider** | `level-2665-air-hang-glider.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %71 | Medium |
+| 15 | **Crop Duster** | `level-2666-air-crop-duster.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %71 | Medium |
+| 16 | **Helicopter** | `level-420-air-helicopter.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %67 | Medium |
+| 17 | **Stunt Plane** | `level-2667-air-stunt-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %62 | Hard |
+| 18 | **Water Bomber** | `level-2668-air-water-bomber.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %62 | Hard |
+| 19 | **Drone** | `level-421-air-drone.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %58 | Hard |
 | 20 | **Control Tower** | `level-2669-air-control-tower.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %54 | Hard |
-| 21 | **Fighter Jet** | `level-422-air-fighter-jet.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %50 | Hard |
-| 22 | **Airport** | `level-2670-air-airport.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %46 | Hard |
-| 23 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
-| 24 | **Airliner** | `level-424-air-airliner.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %38 | Expert |
+| 21 | **Fighter Jet** | `level-422-air-fighter-jet.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %50 | Hard |
+| 22 | **Airport** | `level-2670-air-airport.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %46 | Hard |
+| 23 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 24 | **Airliner** | `level-424-air-airliner.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
 
 ### 3.17 Land Vehicles: kara araçları (rafta)
 
