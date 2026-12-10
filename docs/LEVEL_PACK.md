@@ -1209,8 +1209,11 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 (`Tools/level-art/draw_land_vehicles.py`, kaynaklar `LevelSources/land-vehicles/`). Cars (oyunda) ve Construction
 (rafta) temalarındaki araçlar tekrar edilmedi.
 
-- **Tahta:** 48×36. Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro treni çoğu
-  karanlık tünelinde (gökyüzü ilk renk değil); 1728 küp, 6–11 renk.
+- **Tahta:** 48×48 (3 resim 48×36). Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro
+  treni çoğu karanlık tünelinde (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
+  Snowplow, Funicular, Steam Train.
 - **Bölümler:** Kaykay, bisiklet, motosiklet, go-kart, kargo minibüsü, ambulans, polis arabası, karavan, çöp kamyonu,
   canavar kamyon, tramvay ve buharlı tren.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1225,29 +1228,29 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Skateboard** | `level-425-land-skateboard.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %100 | Easy |
-| 2 | **Bicycle** | `level-426-land-bicycle.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %96 | Easy |
-| 3 | **Minivan** | `level-2671-land-minivan.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %96 | Easy |
-| 4 | **Motorcycle** | `level-427-land-motorcycle.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %92 | Easy |
-| 5 | **Armored Truck** | `level-2672-land-armored-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %92 | Easy |
-| 6 | **Go-Kart** | `level-428-land-go-kart.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %88 | Medium |
-| 7 | **Unicycle** | `level-2673-land-unicycle.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %88 | Medium |
-| 8 | **Delivery Van** | `level-429-land-delivery-van.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %83 | Medium |
-| 9 | **Cable Car** | `level-2674-land-cable-car.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
-| 10 | **Ambulance** | `level-430-land-ambulance.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %79 | Medium |
-| 11 | **Tandem Bicycle** | `level-2675-land-tandem-bicycle.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %79 | Medium |
-| 12 | **Police Car** | `level-431-land-police-car.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %75 | Medium |
+| 1 | **Skateboard** | `level-425-land-skateboard.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Bicycle** | `level-426-land-bicycle.level.json` | 48×48 | 2304 | 6 | all | 5 | 58 | %96 | Easy |
+| 3 | **Minivan** | `level-2671-land-minivan.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %96 | Easy |
+| 4 | **Motorcycle** | `level-427-land-motorcycle.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %92 | Easy |
+| 5 | **Armored Truck** | `level-2672-land-armored-truck.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %92 | Easy |
+| 6 | **Go-Kart** | `level-428-land-go-kart.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %88 | Medium |
+| 7 | **Unicycle** | `level-2673-land-unicycle.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 8 | **Delivery Van** | `level-429-land-delivery-van.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %83 | Medium |
+| 9 | **Cable Car** | `level-2674-land-cable-car.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %83 | Medium |
+| 10 | **Ambulance** | `level-430-land-ambulance.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %79 | Medium |
+| 11 | **Tandem Bicycle** | `level-2675-land-tandem-bicycle.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %79 | Medium |
+| 12 | **Police Car** | `level-431-land-police-car.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
 | 13 | **Snowplow** | `level-2676-land-snowplow.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %75 | Medium |
-| 14 | **Horse Carriage** | `level-2677-land-horse-carriage.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %71 | Medium |
-| 15 | **Subway Train** | `level-2678-land-subway-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %71 | Medium |
-| 16 | **Camper Van** | `level-432-land-camper-van.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %67 | Medium |
-| 17 | **Rickshaw** | `level-2679-land-rickshaw.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %62 | Hard |
+| 14 | **Horse Carriage** | `level-2677-land-horse-carriage.level.json` | 48×48 | 2304 | 9 | all | 5 | 78 | %71 | Medium |
+| 15 | **Subway Train** | `level-2678-land-subway-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %71 | Medium |
+| 16 | **Camper Van** | `level-432-land-camper-van.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %67 | Medium |
+| 17 | **Rickshaw** | `level-2679-land-rickshaw.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %62 | Hard |
 | 18 | **Funicular** | `level-2680-land-funicular.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %62 | Hard |
-| 19 | **Garbage Truck** | `level-433-land-garbage-truck.level.json` | 48×36 | 1728 | 11 | all | 5 | 71 | %58 | Hard |
-| 20 | **Food Truck** | `level-2681-land-food-truck.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %54 | Hard |
-| 21 | **Freight Train** | `level-2682-land-freight-train.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %54 | Hard |
-| 22 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
-| 23 | **Tram** | `level-435-land-tram.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %42 | Expert |
+| 19 | **Garbage Truck** | `level-433-land-garbage-truck.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %58 | Hard |
+| 20 | **Food Truck** | `level-2681-land-food-truck.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %54 | Hard |
+| 21 | **Freight Train** | `level-2682-land-freight-train.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %54 | Hard |
+| 22 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %50 | Hard |
+| 23 | **Tram** | `level-435-land-tram.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %42 | Expert |
 | 24 | **Steam Train** | `level-436-land-steam-train.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %38 | Expert |
 
 ### 3.18 Instruments: müzik aletleri (rafta)

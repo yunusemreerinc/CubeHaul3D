@@ -658,10 +658,10 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("land-vehicles", e.Name)));
-                // On the road: 48 x 36, sky over a road, every cell filled, the sky in every picture (the first colour of all but
-                // the Subway Train, mostly its dark tunnel).
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // On the road: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over a road, every
+                // cell filled, the sky in every picture (the first colour of all but the Subway Train, mostly its dark
+                // tunnel).
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cde9fb"), "the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#7d8597"), "the road");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
