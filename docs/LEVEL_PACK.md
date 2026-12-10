@@ -860,8 +860,11 @@ kaynaklar `LevelSources/sea-life/`).
 Space teması 24 bölüm: uzayda gezegen dışındaki şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_space.py`,
 kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
-- **Tahta:** 48×36. Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay yüzeyinde;
-  ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 1728 küp, 4–10 renk.
+- **Tahta:** 48×48 (7 resim 48×36). Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay
+  yüzeyinde; ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 4–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Space
+  Rocket, Alien, Pulsar, Telescope, Space Helmet, Radio Telescope, Exoplanet.
 - **Bölümler:** Kayan yıldız, kuyruklu yıldız, roket, UFO, uydu, uzaylı, teleskop, astronot, keşif aracı, uzay mekiği,
   uzay istasyonu ve galaksi.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -876,30 +879,30 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
-| 2 | **Comet** | `level-345-space-comet.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %96 | Easy |
-| 3 | **Asteroid** | `level-2623-space-asteroid.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
+| 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
+| 2 | **Comet** | `level-345-space-comet.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
+| 3 | **Asteroid** | `level-2623-space-asteroid.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %96 | Easy |
 | 4 | **Space Rocket** | `level-346-space-rocket.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %92 | Easy |
-| 5 | **Black Hole** | `level-2624-space-black-hole.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %92 | Easy |
-| 6 | **UFO** | `level-347-space-ufo.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %88 | Medium |
-| 7 | **Solar Eclipse** | `level-2625-space-solar-eclipse.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %88 | Medium |
-| 8 | **Satellite** | `level-348-space-satellite.level.json` | 48×36 | 1728 | 9 | all | 5 | 59 | %83 | Medium |
-| 9 | **Nebula** | `level-2626-space-nebula.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
+| 5 | **Black Hole** | `level-2624-space-black-hole.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **UFO** | `level-347-space-ufo.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %88 | Medium |
+| 7 | **Solar Eclipse** | `level-2625-space-solar-eclipse.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %88 | Medium |
+| 8 | **Satellite** | `level-348-space-satellite.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %83 | Medium |
+| 9 | **Nebula** | `level-2626-space-nebula.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Alien** | `level-349-space-alien.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %79 | Medium |
 | 11 | **Pulsar** | `level-2627-space-pulsar.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %79 | Medium |
 | 12 | **Telescope** | `level-350-space-telescope.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %75 | Medium |
-| 13 | **Supernova** | `level-2628-space-supernova.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
-| 14 | **Wormhole** | `level-2629-space-wormhole.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %71 | Medium |
-| 15 | **Star Cluster** | `level-2630-space-star-cluster.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %71 | Medium |
-| 16 | **Astronaut** | `level-351-space-astronaut.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %67 | Medium |
+| 13 | **Supernova** | `level-2628-space-supernova.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %75 | Medium |
+| 14 | **Wormhole** | `level-2629-space-wormhole.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
+| 15 | **Star Cluster** | `level-2630-space-star-cluster.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %71 | Medium |
+| 16 | **Astronaut** | `level-351-space-astronaut.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %67 | Medium |
 | 17 | **Space Helmet** | `level-2631-space-helmet.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
 | 18 | **Radio Telescope** | `level-2632-space-radio-telescope.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %62 | Hard |
-| 19 | **Rover** | `level-352-space-rover.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %58 | Hard |
+| 19 | **Rover** | `level-352-space-rover.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %58 | Hard |
 | 20 | **Exoplanet** | `level-2633-space-exoplanet.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %54 | Hard |
-| 21 | **Space Shuttle** | `level-353-space-shuttle.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %50 | Hard |
-| 22 | **Moon Base** | `level-2634-space-moon-base.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %46 | Hard |
-| 23 | **Space Station** | `level-354-space-station.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %42 | Expert |
-| 24 | **Galaxy** | `level-355-space-galaxy.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %38 | Expert |
+| 21 | **Space Shuttle** | `level-353-space-shuttle.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
+| 22 | **Moon Base** | `level-2634-space-moon-base.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %46 | Hard |
+| 23 | **Space Station** | `level-354-space-station.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 24 | **Galaxy** | `level-355-space-galaxy.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %38 | Expert |
 
 ### 3.11 Fruits: meyveler (oyunda)
 
