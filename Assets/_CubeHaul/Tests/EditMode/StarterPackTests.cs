@@ -548,9 +548,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That(TestLevels.InGame(e.LevelId), Is.True, e.LevelId + " is in the game");
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cars", e.Name)));
-                // A vehicle under a pale sky on a road (or sand, snow or grass): 48 x 36, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // A vehicle under a pale sky on a road (or sand, snow or grass): 48 x 48 (drawn 48 x 36, then six more rows of
+                // sky above and six of road below by Tools/level-art/pad_to_48x48.py), every cell filled, the sky the first colour.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)));
+                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 48));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cde9fb"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(7, 11));
             }

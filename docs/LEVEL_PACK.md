@@ -138,10 +138,11 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
   Çizim betikleri resimleri 48×36 çiziyor; yeniden çizilirse araç ardından yeniden çalıştırılmalı.
 - **Ayarlar:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
-  Submarine de %67). Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
+  Submarine de %67). Cars'ın 16 aracının hepsi eski oranını tuttu (Tanker Truck `sides`, Street Sweeper ve Convertible
+  `bottom` açık kenarla). Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
 - **Paket:** `build --replace` bölümleri aynı dosya adları ve kimliklerle yeniden yazdı, yayın kilidindeki yerleri
   korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
-- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15).
+- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15) ve oyundaki Cars temasının 16 aracı (§3, Cars).
 
 ## 2. Bölümler nasıl yapıldı
 
@@ -335,8 +336,10 @@ aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm
 İlk sekiz bölüm (cube-hunt'ın Car, Bus ve Rocket'ı, başlangıç paketinin beşi) değişmedi; aralarına zorluklarına göre
 16 araç daha eklendi, tema 24 bölüm (`Tools/level-art/draw_cars.py`, kaynaklar `LevelSources/cars/`).
 
-- **Tahta:** Yeni araçlar 48×36: açık mavi gökyüzü (`#cde9fb`, palet rengi 0) ve altta yol (kum tepesinde, karda ya
-  da golf sahasında başka zemin); 1728 küp, 7–11 renk.
+- **Tahta:** Yeni araçlar 48×48: açık mavi gökyüzü (`#cde9fb`, palet rengi 0) ve altta yol (kum tepesinde, karda ya
+  da golf sahasında başka zemin); 2304 küp, 7–11 renk.
+- **48×48:** Resimler 48×36 çizildi; `Tools/level-art/pad_to_48x48.py` 16'sının da üstüne 6 satır gökyüzü, altına 6
+  satır yol ekledi (§1.2).
 - **Araçlar:** Kum arabası, kar motosikleti, ATV, cip, posta kamyoneti, okul otobüsü, tanker, iki katlı otobüs, golf
   arabası, klasik otomobil, yol süpürge aracı, limuzin, dondurma kamyoneti, çekici, üstü açık araba ve araç taşıyıcı tır.
   Hiçbiri Land Vehicles ya da Construction temalarında yok.
@@ -348,26 +351,26 @@ aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm
 | 1 | Car | `level-12-car.level.json` | 46×28 | 1288 | 11 | all | 5 | 71 | %100 | Easy |
 | 2 | **Scooter** | `level-30-scooter.level.json` | 40×30 | 1200 | 9 | all | 5 | 63 | %100 | Easy |
 | 3 | Bus | `level-13-bus.level.json` | 48×30 | 1440 | 10 | sides | 5 | 62 | %96 | Easy |
-| 4 | **Dune Buggy** | `level-2534-vehicle-dune-buggy.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %96 | Easy |
+| 4 | **Dune Buggy** | `level-2534-vehicle-dune-buggy.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %96 | Easy |
 | 5 | **Taxi** | `level-31-taxi.level.json` | 44×28 | 1232 | 8 | all | 5 | 57 | %92 | Easy |
-| 6 | **Snowmobile** | `level-2535-vehicle-snowmobile.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %92 | Easy |
-| 7 | **Quad Bike** | `level-2536-vehicle-quad-bike.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %88 | Medium |
-| 8 | **Jeep** | `level-2537-vehicle-jeep.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %88 | Medium |
-| 9 | **Mail Truck** | `level-2538-vehicle-mail-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %83 | Medium |
-| 10 | **School Bus** | `level-2539-vehicle-school-bus.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %83 | Medium |
+| 6 | **Snowmobile** | `level-2535-vehicle-snowmobile.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %92 | Easy |
+| 7 | **Quad Bike** | `level-2536-vehicle-quad-bike.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 8 | **Jeep** | `level-2537-vehicle-jeep.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %88 | Medium |
+| 9 | **Mail Truck** | `level-2538-vehicle-mail-truck.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
+| 10 | **School Bus** | `level-2539-vehicle-school-bus.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
 | 11 | **Tractor** | `level-32-tractor.level.json` | 44×34 | 1496 | 9 | sides | 5 | 70 | %79 | Medium |
-| 12 | **Tanker Truck** | `level-2540-vehicle-tanker-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %79 | Medium |
-| 13 | **Double-Decker Bus** | `level-2541-vehicle-double-decker-bus.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %75 | Medium |
-| 14 | **Golf Cart** | `level-2542-vehicle-golf-cart.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %75 | Medium |
+| 12 | **Tanker Truck** | `level-2540-vehicle-tanker-truck.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %79 | Medium |
+| 13 | **Double-Decker Bus** | `level-2541-vehicle-double-decker-bus.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %75 | Medium |
+| 14 | **Golf Cart** | `level-2542-vehicle-golf-cart.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %75 | Medium |
 | 15 | Rocket | `level-07-rocket.level.json` | 39×46 | 1794 | 6 | bottom | 5 | 65 | %71 | Medium |
-| 16 | **Vintage Car** | `level-2543-vehicle-vintage-car.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %71 | Medium |
-| 17 | **Street Sweeper** | `level-2544-vehicle-street-sweeper.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
-| 18 | **Limousine** | `level-2545-vehicle-limousine.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %67 | Medium |
-| 19 | **Ice Cream Truck** | `level-2546-vehicle-ice-cream-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %62 | Hard |
+| 16 | **Vintage Car** | `level-2543-vehicle-vintage-car.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %71 | Medium |
+| 17 | **Street Sweeper** | `level-2544-vehicle-street-sweeper.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %67 | Medium |
+| 18 | **Limousine** | `level-2545-vehicle-limousine.level.json` | 48×48 | 2304 | 9 | all | 5 | 77 | %67 | Medium |
+| 19 | **Ice Cream Truck** | `level-2546-vehicle-ice-cream-truck.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %62 | Hard |
 | 20 | **Fire Truck** | `level-33-fire-truck.level.json` | 50×30 | 1500 | 11 | bottom | 5 | 60 | %58 | Hard |
-| 21 | **Tow Truck** | `level-2547-vehicle-tow-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %58 | Hard |
-| 22 | **Convertible** | `level-2548-vehicle-convertible.level.json` | 48×36 | 1728 | 10 | all | 5 | 68 | %54 | Hard |
-| 23 | **Car Transporter** | `level-2549-vehicle-car-transporter.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %50 | Hard |
+| 21 | **Tow Truck** | `level-2547-vehicle-tow-truck.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %58 | Hard |
+| 22 | **Convertible** | `level-2548-vehicle-convertible.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 63 | %54 | Hard |
+| 23 | **Car Transporter** | `level-2549-vehicle-car-transporter.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %50 | Hard |
 | 24 | **Race Car** | `level-34-race-car.level.json` | 50×28 | 1400 | 10 | bottom | 5 | 69 | %42 | Expert |
 
 ### Letters
