@@ -65,8 +65,9 @@
 - **Mythical Creatures:** mitoloji ve halk masallarından 24 yaratık, hidradan kurt adama, kolaydan uzmana; rafta (§3.55).
 - **Element Monsters:** altı elementten 24 uydurma canavar, lav yengecinden buz sarkıtı yarasasına, kolaydan uzmana;
   rafta (§3.56).
+- **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
 
-Toplam 3281 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3134'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3305 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3158'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3101,6 +3102,55 @@ bölüm adları bütün temalarda tek.
 | 23 | **Frost Yak** | `level-3280-elm-frost-yak.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %42 | Expert |
 | 24 | **Icicle Bat** | `level-3281-elm-icicle-bat.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %33 | Expert |
 
+### 3.57 Cute Monsters: sevimli canavarlar (rafta)
+
+Cute Monsters teması 24 bölüm: dost canlısı, uydurma canavarlar, tüylü canavardan yamalı canavara, kolaydan uzmana
+(`Tools/level-art/draw_cute_monsters.py`, kaynaklar `LevelSources/cute-monsters/`). Canavarların hepsi bu projenin kendi
+tasarımı: hiçbiri bir oyunun, çizgi filmin, filmin ya da oyuncağın canavarına göre çizilmedi; bilinen tasarımlardan
+(tek gözlü yeşil top, kurabiye yiyen mavi tüylü canavar, mavi benekli iri canavar, testere ağızlı kutu, yapraktan
+şemsiyeli gri orman ruhu gibi) bilerek uzak duruldu. Emojilerdeki uzaylı canavar ve Halloween'deki canavar maskesiyle
+karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×36. Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
+- **Bölümler:** Tüylü canavar, sırık canavar, dişlek canavar, üç gözlü canavar, küçük boynuzlu canavar, çizgili canavar,
+  puantiyeli canavar, erişte kollu canavar, ponponlu canavar, minik kanatlı canavar, çorap canavarı, su birikintisi
+  canavarı, huysuz canavar, uykucu canavar, balon sakız canavarı, utangaç canavar, dikenli canavar, jöle şeker canavarı,
+  antenli canavar, yatak altı canavarı, dolap canavarı, kalbe sarılan canavar, çiçek taçlı canavar ve yamalı canavar.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Dikkatli oyuncu her tepsiyi ek slotsuz
+  kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve cute-monsters`; tema oyunun temalarının sonuna
+  eklenir, 2 bölümle açılır, kapağı Fuzzy Monster.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Fuzzy Monster** | `level-3282-cmo-fuzzy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %100 | Easy |
+| 2 | **Lanky Monster** | `level-3283-cmo-lanky-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 3 | **Buck-Toothed Monster** | `level-3284-cmo-buck-toothed-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %96 | Easy |
+| 4 | **Three-Eyed Monster** | `level-3285-cmo-three-eyed-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
+| 5 | **Little Horned Monster** | `level-3286-cmo-little-horned-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 53 | %92 | Easy |
+| 6 | **Striped Monster** | `level-3287-cmo-striped-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %88 | Medium |
+| 7 | **Polka-Dot Monster** | `level-3288-cmo-polka-dot-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
+| 8 | **Noodle-Armed Monster** | `level-3289-cmo-noodle-armed-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
+| 9 | **Pom-Pom Monster** | `level-3290-cmo-pom-pom-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %79 | Medium |
+| 10 | **Tiny-Winged Monster** | `level-3291-cmo-tiny-winged-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
+| 11 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %75 | Medium |
+| 12 | **Puddle Monster** | `level-3293-cmo-puddle-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %71 | Medium |
+| 13 | **Grumpy Monster** | `level-3294-cmo-grumpy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
+| 14 | **Sleepy Monster** | `level-3295-cmo-sleepy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 74 | %62 | Hard |
+| 15 | **Bubblegum Monster** | `level-3296-cmo-bubblegum-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %62 | Hard |
+| 16 | **Shy Monster** | `level-3297-cmo-shy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %58 | Hard |
+| 17 | **Spiky Monster** | `level-3298-cmo-spiky-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
+| 18 | **Gumdrop Monster** | `level-3299-cmo-gumdrop-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
+| 19 | **Antenna Monster** | `level-3300-cmo-antenna-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %50 | Hard |
+| 20 | **Under-the-Bed Monster** | `level-3301-cmo-under-the-bed-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 21 | **Closet Monster** | `level-3302-cmo-closet-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %42 | Expert |
+| 22 | **Heart-Hugging Monster** | `level-3303-cmo-heart-hugging-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
+| 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
+| 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -3113,7 +3163,7 @@ bölüm adları bütün temalarda tek.
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3281 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3305 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -3136,7 +3186,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures ve Element Monsters** (3134 bölüm, 15670 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters ve Cute Monsters** (3158 bölüm, 15790 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

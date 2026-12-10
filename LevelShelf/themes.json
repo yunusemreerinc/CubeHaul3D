@@ -372,6 +372,13 @@
       "unlockAfter": 2,
       "levels": ["elm-lava-crab", "elm-wave-ray", "elm-cloud-whale", "elm-spark-orb", "elm-lightning-lizard", "elm-snowflake-sprite", "elm-ember-imp", "elm-flame-moth", "elm-magma-snail", "elm-bubble-jelly", "elm-gale-hawk", "elm-clam-guard", "elm-pebble-beetle", "elm-fountain-seal", "elm-mud-hippo", "elm-crystal-hedgehog", "elm-stone-owl", "elm-whirlwind-spirit", "elm-dandelion-puff", "elm-glacier-walrus", "elm-volt-eel", "elm-zap-firefly", "elm-frost-yak", "elm-icicle-bat"],
       "visual": { "cover": "elm-ember-imp", "cardColor": "#3d5a80", "cardShade": "#263b55", "boardColor": "#f6f2e8", "tableTint": "#f0ebde", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "cute-monsters",
+      "name": "Cute Monsters",
+      "unlockAfter": 2,
+      "levels": ["cmo-fuzzy-monster", "cmo-lanky-monster", "cmo-buck-toothed-monster", "cmo-three-eyed-monster", "cmo-little-horned-monster", "cmo-striped-monster", "cmo-polka-dot-monster", "cmo-noodle-armed-monster", "cmo-pom-pom-monster", "cmo-tiny-winged-monster", "cmo-sock-monster", "cmo-puddle-monster", "cmo-grumpy-monster", "cmo-sleepy-monster", "cmo-bubblegum-monster", "cmo-shy-monster", "cmo-spiky-monster", "cmo-gumdrop-monster", "cmo-antenna-monster", "cmo-under-the-bed-monster", "cmo-closet-monster", "cmo-heart-hugging-monster", "cmo-flower-crown-monster", "cmo-patchwork-monster"],
+      "visual": { "cover": "cmo-fuzzy-monster", "cardColor": "#a64ca6", "cardShade": "#723372", "boardColor": "#f8fbea", "tableTint": "#f1f6dc", "truckVariant": "standard" }
     }
   ]
 }

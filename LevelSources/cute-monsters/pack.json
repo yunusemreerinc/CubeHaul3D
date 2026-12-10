@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Cute Monsters (the fuzzy monster to the patchwork monster)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "cmo-fuzzy-monster", "name": "Fuzzy Monster", "themeId": "cute-monsters", "image": "cmo-fuzzy-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "cmo-lanky-monster", "name": "Lanky Monster", "themeId": "cute-monsters", "image": "cmo-lanky-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "cmo-buck-toothed-monster", "name": "Buck-Toothed Monster", "themeId": "cute-monsters", "image": "cmo-buck-toothed-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "cmo-three-eyed-monster", "name": "Three-Eyed Monster", "themeId": "cute-monsters", "image": "cmo-three-eyed-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "cmo-little-horned-monster", "name": "Little Horned Monster", "themeId": "cute-monsters", "image": "cmo-little-horned-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "cmo-striped-monster", "name": "Striped Monster", "themeId": "cute-monsters", "image": "cmo-striped-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.875},
+    {"levelId": "cmo-polka-dot-monster", "name": "Polka-Dot Monster", "themeId": "cute-monsters", "image": "cmo-polka-dot-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "cmo-noodle-armed-monster", "name": "Noodle-Armed Monster", "themeId": "cute-monsters", "image": "cmo-noodle-armed-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "cmo-pom-pom-monster", "name": "Pom-Pom Monster", "themeId": "cute-monsters", "image": "cmo-pom-pom-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "cmo-tiny-winged-monster", "name": "Tiny-Winged Monster", "themeId": "cute-monsters", "image": "cmo-tiny-winged-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "cmo-sock-monster", "name": "Sock Monster", "themeId": "cute-monsters", "image": "cmo-sock-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "cmo-puddle-monster", "name": "Puddle Monster", "themeId": "cute-monsters", "image": "cmo-puddle-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.708},
+    {"levelId": "cmo-grumpy-monster", "name": "Grumpy Monster", "themeId": "cute-monsters", "image": "cmo-grumpy-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 3.0, "targetWinRate": 0.667},
+    {"levelId": "cmo-sleepy-monster", "name": "Sleepy Monster", "themeId": "cute-monsters", "image": "cmo-sleepy-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "cmo-bubblegum-monster", "name": "Bubblegum Monster", "themeId": "cute-monsters", "image": "cmo-bubblegum-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "cmo-shy-monster", "name": "Shy Monster", "themeId": "cute-monsters", "image": "cmo-shy-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "cmo-spiky-monster", "name": "Spiky Monster", "themeId": "cute-monsters", "image": "cmo-spiky-monster.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "cmo-gumdrop-monster", "name": "Gumdrop Monster", "themeId": "cute-monsters", "image": "cmo-gumdrop-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 2.0, "targetWinRate": 0.542},
+    {"levelId": "cmo-antenna-monster", "name": "Antenna Monster", "themeId": "cute-monsters", "image": "cmo-antenna-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "cmo-under-the-bed-monster", "name": "Under-the-Bed Monster", "themeId": "cute-monsters", "image": "cmo-under-the-bed-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "cmo-closet-monster", "name": "Closet Monster", "themeId": "cute-monsters", "image": "cmo-closet-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.458},
+    {"levelId": "cmo-heart-hugging-monster", "name": "Heart-Hugging Monster", "themeId": "cute-monsters", "image": "cmo-heart-hugging-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 2.0, "targetWinRate": 0.417},
+    {"levelId": "cmo-flower-crown-monster", "name": "Flower-Crown Monster", "themeId": "cute-monsters", "image": "cmo-flower-crown-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "cmo-patchwork-monster", "name": "Patchwork Monster", "themeId": "cute-monsters", "image": "cmo-patchwork-monster.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.333}
+  ]
+}
