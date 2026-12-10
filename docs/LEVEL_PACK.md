@@ -1015,7 +1015,12 @@ Vegetables teması 24 bölüm: sebzeler, en sadeden en kalabalığa (`Tools/leve
 Amusement Park teması 24 bölüm: lunaparktan görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_amusement_park.py`, kaynaklar `LevelSources/amusement-park/`).
 
-- **Tahta:** 48×36. Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 2304 küp (48×36 olanlarda 1728),
+  5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Balloons, Cotton Candy, Popcorn, Circus Tent, Bumper Car, Drop Tower, Pirate Ship, Hook-a-Duck, Carousel, Roller
+  Coaster.
 - **Bölümler:** Balonlar, pamuk şeker, patlamış mısır, bilet, sirk çadırı, çarpışan araba, salıncak, serbest düşüş
   kulesi, salıncak gemi, atlıkarınca, dönme dolap ve hız treni.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1031,28 +1036,28 @@ Amusement Park teması 24 bölüm: lunaparktan görüntüler, en sadeden en kala
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Balloons** | `level-378-park-balloons.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Log Flume** | `level-2683-park-log-flume.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
+| 2 | **Log Flume** | `level-2683-park-log-flume.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
 | 3 | **Cotton Candy** | `level-379-park-cotton-candy.level.json` | 48×36 | 1728 | 6 | sides | 5 | 62 | %96 | Easy |
-| 4 | **Bounce House** | `level-2684-park-bounce-house.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %96 | Easy |
+| 4 | **Bounce House** | `level-2684-park-bounce-house.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
 | 5 | **Popcorn** | `level-380-park-popcorn.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %92 | Easy |
-| 6 | **Candy Apple** | `level-2685-park-candy-apple.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 7 | **Ticket** | `level-381-park-ticket.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 8 | **Ring Toss** | `level-2686-park-ring-toss.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %88 | Medium |
+| 6 | **Candy Apple** | `level-2685-park-candy-apple.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %92 | Easy |
+| 7 | **Ticket** | `level-381-park-ticket.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %88 | Medium |
+| 8 | **Ring Toss** | `level-2686-park-ring-toss.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
 | 9 | **Circus Tent** | `level-382-park-circus-tent.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %83 | Medium |
-| 10 | **Mini Train** | `level-2687-park-mini-train.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
+| 10 | **Mini Train** | `level-2687-park-mini-train.level.json` | 48×48 | 2304 | 8 | sides | 5 | 65 | %83 | Medium |
 | 11 | **Bumper Car** | `level-383-park-bumper-car.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 12 | **Pendulum Ride** | `level-2688-park-pendulum-ride.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 13 | **Swing Ride** | `level-384-park-swing-ride.level.json` | 48×36 | 1728 | 9 | sides | 5 | 64 | %75 | Medium |
-| 14 | **Hall of Mirrors** | `level-2689-park-hall-of-mirrors.level.json` | 48×36 | 1728 | 7 | all | 5 | 57 | %75 | Medium |
-| 15 | **Teacup Ride** | `level-2690-park-teacup-ride.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %71 | Medium |
+| 12 | **Pendulum Ride** | `level-2688-park-pendulum-ride.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 64 | %79 | Medium |
+| 13 | **Swing Ride** | `level-384-park-swing-ride.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %75 | Medium |
+| 14 | **Hall of Mirrors** | `level-2689-park-hall-of-mirrors.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %75 | Medium |
+| 15 | **Teacup Ride** | `level-2690-park-teacup-ride.level.json` | 48×48 | 2304 | 8 | sides | 5 | 67 | %71 | Medium |
 | 16 | **Drop Tower** | `level-385-park-drop-tower.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %67 | Medium |
-| 17 | **Ticket Booth** | `level-2691-park-ticket-booth.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
-| 18 | **Water Slide** | `level-2692-park-water-slide.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
+| 17 | **Ticket Booth** | `level-2691-park-ticket-booth.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 18 | **Water Slide** | `level-2692-park-water-slide.level.json` | 48×48 | 2304 | 8 | sides | 5 | 70 | %62 | Hard |
 | 19 | **Pirate Ship** | `level-386-park-pirate-ship.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %58 | Hard |
 | 20 | **Hook-a-Duck** | `level-2693-park-hook-a-duck.level.json` | 48×36 | 1728 | 9 | all | 5 | 59 | %54 | Hard |
 | 21 | **Carousel** | `level-387-park-carousel.level.json` | 48×36 | 1728 | 7 | sides | 5 | 64 | %50 | Hard |
-| 22 | **Sky Ride** | `level-2694-park-sky-ride.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %46 | Hard |
-| 23 | **Ferris Wheel** | `level-388-park-ferris-wheel.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %42 | Expert |
+| 22 | **Sky Ride** | `level-2694-park-sky-ride.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %46 | Hard |
+| 23 | **Ferris Wheel** | `level-388-park-ferris-wheel.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %42 | Expert |
 | 24 | **Roller Coaster** | `level-389-park-roller-coaster.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %38 | Expert |
 
 ### 3.14 Food: yemekler (oyunda)
