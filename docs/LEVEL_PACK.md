@@ -2802,7 +2802,12 @@ mikroskobu (Microscope), laboratuvar önlüğü (Lab Coat), petri kabı (Petri D
 (Easel) tekrar edilmedi; bölüm adları bütün temalarda tek. Arma ve flama hiçbir gerçek üniversitenin adı, arması ya
 da renkleri değil.
 
-- **Tahta:** 48×36. Açık lavanta (`#e2def0`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Açık lavanta (`#e2def0`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 4–6
+  renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Graduation Gown, Laurel Wreath, College Pennant, Pipette, Lanyard, Lectern, Dormitory, Bunsen Burner, Projector
+  Screen, Scientific Calculator.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Diploma, amfi, kürsü, mezuniyet cübbesi, kampüs kapısı, yurt, öğrenci kartı, tez, erlenmeyer,
   bunsen beki, molekül modeli, projeksiyon perdesi, defne çelengi, üniversite arması, masa lambası, bilimsel hesap
@@ -2817,30 +2822,30 @@ da renkleri değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Thesis** | `level-3065-uni-thesis.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
+| 1 | **Thesis** | `level-3065-uni-thesis.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
 | 2 | **Graduation Gown** | `level-3066-uni-graduation-gown.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
 | 3 | **Laurel Wreath** | `level-3067-uni-laurel-wreath.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %96 | Easy |
-| 4 | **Diploma** | `level-3068-uni-diploma.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %96 | Easy |
-| 5 | **Lecture Hall** | `level-3069-uni-lecture-hall.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %92 | Easy |
-| 6 | **Erlenmeyer Flask** | `level-3070-uni-erlenmeyer-flask.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %88 | Medium |
-| 7 | **Bike Rack** | `level-3071-uni-bike-rack.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %88 | Medium |
-| 8 | **University Crest** | `level-3072-uni-university-crest.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %83 | Medium |
-| 9 | **Campus Gate** | `level-3073-uni-campus-gate.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %79 | Medium |
+| 4 | **Diploma** | `level-3068-uni-diploma.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 5 | **Lecture Hall** | `level-3069-uni-lecture-hall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **Erlenmeyer Flask** | `level-3070-uni-erlenmeyer-flask.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
+| 7 | **Bike Rack** | `level-3071-uni-bike-rack.level.json` | 48×48 | 2304 | 5 | all | 5 | 57 | %88 | Medium |
+| 8 | **University Crest** | `level-3072-uni-university-crest.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %83 | Medium |
+| 9 | **Campus Gate** | `level-3073-uni-campus-gate.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %79 | Medium |
 | 10 | **College Pennant** | `level-3074-uni-college-pennant.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %75 | Medium |
 | 11 | **Pipette** | `level-3075-uni-pipette.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
 | 12 | **Lanyard** | `level-3076-uni-lanyard.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
 | 13 | **Lectern** | `level-3077-uni-lectern.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %71 | Medium |
 | 14 | **Dormitory** | `level-3078-uni-dormitory.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %67 | Medium |
 | 15 | **Bunsen Burner** | `level-3079-uni-bunsen-burner.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %67 | Medium |
-| 16 | **Student ID Card** | `level-3080-uni-student-id-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
-| 17 | **Molecule Model** | `level-3081-uni-molecule-model.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
+| 16 | **Student ID Card** | `level-3080-uni-student-id-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %62 | Hard |
+| 17 | **Molecule Model** | `level-3081-uni-molecule-model.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %58 | Hard |
 | 18 | **Projector Screen** | `level-3082-uni-projector-screen.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
-| 19 | **Desk Lamp** | `level-3083-uni-desk-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %54 | Hard |
+| 19 | **Desk Lamp** | `level-3083-uni-desk-lamp.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 71 | %54 | Hard |
 | 20 | **Scientific Calculator** | `level-3084-uni-scientific-calculator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
-| 21 | **Whiteboard** | `level-3085-uni-whiteboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
-| 22 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %46 | Hard |
-| 23 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %38 | Expert |
-| 24 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+| 21 | **Whiteboard** | `level-3085-uni-whiteboard.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
+| 22 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 23 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
+| 24 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
 
 ### 3.49 Factory: fabrika (rafta)
 
