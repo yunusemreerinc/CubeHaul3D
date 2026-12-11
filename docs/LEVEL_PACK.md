@@ -1610,8 +1610,13 @@ Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 Dinosaurs teması 24 bölüm: dinozor çağından şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_dinosaurs.py`,
 kaynaklar `LevelSources/dinosaurs/`).
 
-- **Tahta:** 48×36. Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`); plesiozor mavi
-  gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 1728 küp, 4–13 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`);
+  plesiozor mavi gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 2304 küp
+  (48×36 olanlarda 1728), 4–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Ammonite, Dinosaur Nest, Brachiosaurus, Parasaurolophus, Spinosaurus, Hatchling, Fossil Dig, Volcano, Prehistoric
+  Valley.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dinozor yumurtası, dinozor kafatası, ammonit fosili, stegosaurus, brachiosaurus, triceratops,
   pteranodon, T. rex, ankylosaurus, yumurtadan çıkan yavru, yanardağ ve tarih öncesi vadi.
@@ -1627,27 +1632,27 @@ kaynaklar `LevelSources/dinosaurs/`).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dinosaur Egg** | `level-529-dino-egg.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Dinosaur Skull** | `level-530-dino-skull.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 3 | **Dinosaur Footprint** | `level-2832-dino-footprint.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
+| 1 | **Dinosaur Egg** | `level-529-dino-egg.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Dinosaur Skull** | `level-530-dino-skull.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 3 | **Dinosaur Footprint** | `level-2832-dino-footprint.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %96 | Easy |
 | 4 | **Ammonite** | `level-531-dino-ammonite.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
 | 5 | **Dinosaur Nest** | `level-2833-dino-nest.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %92 | Easy |
-| 6 | **Stegosaurus** | `level-532-dino-stegosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %88 | Medium |
-| 7 | **Iguanodon** | `level-2834-dino-iguanodon.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %88 | Medium |
+| 6 | **Stegosaurus** | `level-532-dino-stegosaurus.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
+| 7 | **Iguanodon** | `level-2834-dino-iguanodon.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %88 | Medium |
 | 8 | **Brachiosaurus** | `level-533-dino-brachiosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %83 | Medium |
-| 9 | **Diplodocus** | `level-2835-dino-diplodocus.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %83 | Medium |
-| 10 | **Triceratops** | `level-534-dino-triceratops.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 64 | %79 | Medium |
-| 11 | **Velociraptor** | `level-2836-dino-velociraptor.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
-| 12 | **Pteranodon** | `level-535-dino-pteranodon.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %75 | Medium |
-| 13 | **Pachycephalosaurus** | `level-2837-dino-pachycephalosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 75 | %75 | Medium |
+| 9 | **Diplodocus** | `level-2835-dino-diplodocus.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 10 | **Triceratops** | `level-534-dino-triceratops.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 63 | %79 | Medium |
+| 11 | **Velociraptor** | `level-2836-dino-velociraptor.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %79 | Medium |
+| 12 | **Pteranodon** | `level-535-dino-pteranodon.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %75 | Medium |
+| 13 | **Pachycephalosaurus** | `level-2837-dino-pachycephalosaurus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 68 | %75 | Medium |
 | 14 | **Parasaurolophus** | `level-2838-dino-parasaurolophus.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %71 | Medium |
-| 15 | **Archaeopteryx** | `level-2839-dino-archaeopteryx.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %71 | Medium |
-| 16 | **T. Rex** | `level-536-dino-t-rex.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %67 | Medium |
-| 17 | **Plesiosaur** | `level-2840-dino-plesiosaur.level.json` | 48×36 | 1728 | 13 | all | 5 | 58 | %67 | Medium |
+| 15 | **Archaeopteryx** | `level-2839-dino-archaeopteryx.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %71 | Medium |
+| 16 | **T. Rex** | `level-536-dino-t-rex.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %67 | Medium |
+| 17 | **Plesiosaur** | `level-2840-dino-plesiosaur.level.json` | 48×48 | 2304 | 13 | sides | 5 | 66 | %67 | Medium |
 | 18 | **Spinosaurus** | `level-2841-dino-spinosaurus.level.json` | 48×36 | 1728 | 13 | all | 5 | 75 | %62 | Hard |
-| 19 | **Ankylosaurus** | `level-537-dino-ankylosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %58 | Hard |
+| 19 | **Ankylosaurus** | `level-537-dino-ankylosaurus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %58 | Hard |
 | 20 | **Hatchling** | `level-538-dino-hatchling.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
-| 21 | **Mosasaur** | `level-2842-dino-mosasaur.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %50 | Hard |
+| 21 | **Mosasaur** | `level-2842-dino-mosasaur.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 74 | %50 | Hard |
 | 22 | **Fossil Dig** | `level-2843-dino-fossil-dig.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %46 | Hard |
 | 23 | **Volcano** | `level-539-dino-volcano.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %42 | Expert |
 | 24 | **Prehistoric Valley** | `level-540-dino-prehistoric-valley.level.json` | 48×36 | 1728 | 13 | all | 5 | 67 | %38 | Expert |
