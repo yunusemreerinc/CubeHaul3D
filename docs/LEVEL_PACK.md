@@ -3222,7 +3222,10 @@ bilerek uzak duruldu. Başka temalardaki sade yengeç, salyangoz, fok, midye, b�
 yılanbalığı, kertenkele, yarasa, mors ve kar tanesi bölümleriyle karışmasın diye her canavarın adı elementini söylüyor;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (17 resim 48×36). Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 2304 küp (48×36 olanlarda 1728),
+  5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Lav yengeci, dalga vatozu, bulut balina, kıvılcım küresi, yıldırım kertenkelesi, kar tanesi perisi, kor
   cini, alev güvesi, magma salyangozu, kabarcık denizanası, fırtına şahini, midye bekçisi, çakıl böceği, fıskiye foku,
@@ -3237,26 +3240,26 @@ bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Lava Crab** | `level-3258-elm-lava-crab.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 1 | **Lava Crab** | `level-3258-elm-lava-crab.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
 | 2 | **Wave Ray** | `level-3259-elm-wave-ray.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
 | 3 | **Cloud Whale** | `level-3260-elm-cloud-whale.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %96 | Easy |
-| 4 | **Spark Orb** | `level-3261-elm-spark-orb.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %92 | Easy |
-| 5 | **Lightning Lizard** | `level-3262-elm-lightning-lizard.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
+| 4 | **Spark Orb** | `level-3261-elm-spark-orb.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 5 | **Lightning Lizard** | `level-3262-elm-lightning-lizard.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %88 | Medium |
 | 6 | **Snowflake Sprite** | `level-3263-elm-snowflake-sprite.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
 | 7 | **Ember Imp** | `level-3264-elm-ember-imp.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %83 | Medium |
-| 8 | **Flame Moth** | `level-3265-elm-flame-moth.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %79 | Medium |
+| 8 | **Flame Moth** | `level-3265-elm-flame-moth.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
 | 9 | **Magma Snail** | `level-3266-elm-magma-snail.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %79 | Medium |
-| 10 | **Bubble Jelly** | `level-3267-elm-bubble-jelly.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
+| 10 | **Bubble Jelly** | `level-3267-elm-bubble-jelly.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
 | 11 | **Gale Hawk** | `level-3268-elm-gale-hawk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
 | 12 | **Clam Guard** | `level-3269-elm-clam-guard.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
-| 13 | **Pebble Beetle** | `level-3270-elm-pebble-beetle.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %67 | Medium |
+| 13 | **Pebble Beetle** | `level-3270-elm-pebble-beetle.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
 | 14 | **Fountain Seal** | `level-3271-elm-fountain-seal.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
 | 15 | **Mud Hippo** | `level-3272-elm-mud-hippo.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Crystal Hedgehog** | `level-3273-elm-crystal-hedgehog.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %58 | Hard |
 | 17 | **Stone Owl** | `level-3274-elm-stone-owl.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
 | 18 | **Whirlwind Spirit** | `level-3275-elm-whirlwind-spirit.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
 | 19 | **Dandelion Puff** | `level-3276-elm-dandelion-puff.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %50 | Hard |
-| 20 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %50 | Hard |
+| 20 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 21 | **Volt Eel** | `level-3278-elm-volt-eel.level.json` | 48×36 | 1728 | 6 | all | 5 | 73 | %46 | Hard |
 | 22 | **Zap Firefly** | `level-3279-elm-zap-firefly.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
 | 23 | **Frost Yak** | `level-3280-elm-frost-yak.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %42 | Expert |
