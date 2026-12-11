@@ -1560,8 +1560,11 @@ bölümler tekrar edilmedi.
 Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-art/draw_robots.py`, kaynaklar
 `LevelSources/robots/`). Raftaki drone (Aircraft) ve keşif aracı (Space) tekrar edilmedi.
 
-- **Tahta:** 48×36. Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet rengi 0); su altı
-  robotu denizde (`#3f8fd1`), uzay robotu uzayda; 1728 küp, 6–11 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet
+  rengi 0); su altı robotu denizde (`#3f8fd1`), uzay robotu uzayda; 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Robot
+  Head, Wheel Bot, Robot Dog, Delivery Bot, Giant Robot, Chef Bot, Robot Band, Mech, Robot Factory.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Robot kafası, tekerlekli robot, robot süpürge, kurmalı robot, robot köpek, robot kol, örümcek robot,
   yardımcı robot, şef robot, jetpaketli robot, dev robot (mech) ve robot fabrikası.
@@ -1579,26 +1582,26 @@ Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Robot Head** | `level-517-robot-robot-head.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
 | 2 | **Wheel Bot** | `level-518-robot-wheel-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %96 | Easy |
-| 3 | **Toy Robot** | `level-2759-robot-toy-robot.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Vacuum Robot** | `level-519-robot-vacuum-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
-| 5 | **Robot Cat** | `level-2760-robot-cat.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %92 | Easy |
-| 6 | **Wind-Up Robot** | `level-520-robot-wind-up-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %88 | Medium |
-| 7 | **Drone Bot** | `level-2761-robot-drone-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %88 | Medium |
+| 3 | **Toy Robot** | `level-2759-robot-toy-robot.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 4 | **Vacuum Robot** | `level-519-robot-vacuum-robot.level.json` | 48×48 | 2304 | 7 | sides | 5 | 63 | %92 | Easy |
+| 5 | **Robot Cat** | `level-2760-robot-cat.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %92 | Easy |
+| 6 | **Wind-Up Robot** | `level-520-robot-wind-up-robot.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %88 | Medium |
+| 7 | **Drone Bot** | `level-2761-robot-drone-bot.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
 | 8 | **Robot Dog** | `level-521-robot-robot-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
-| 9 | **Robot Butler** | `level-2762-robot-butler.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %83 | Medium |
-| 10 | **Robot Arm** | `level-522-robot-robot-arm.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 60 | %79 | Medium |
+| 9 | **Robot Butler** | `level-2762-robot-butler.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %83 | Medium |
+| 10 | **Robot Arm** | `level-522-robot-robot-arm.level.json` | 48×48 | 2304 | 6 | sides | 5 | 75 | %79 | Medium |
 | 11 | **Delivery Bot** | `level-2763-robot-delivery-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %79 | Medium |
-| 12 | **Spider Bot** | `level-523-robot-spider-bot.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %75 | Medium |
-| 13 | **Underwater Robot** | `level-2764-robot-underwater-robot.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
-| 14 | **Space Robot** | `level-2765-robot-space-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 15 | **Gardener Bot** | `level-2766-robot-gardener-bot.level.json` | 48×36 | 1728 | 11 | all | 5 | 71 | %71 | Medium |
-| 16 | **Helper Bot** | `level-524-robot-helper-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
-| 17 | **Robot Bird** | `level-2767-robot-bird.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %62 | Hard |
+| 12 | **Spider Bot** | `level-523-robot-spider-bot.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
+| 13 | **Underwater Robot** | `level-2764-robot-underwater-robot.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %75 | Medium |
+| 14 | **Space Robot** | `level-2765-robot-space-robot.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %71 | Medium |
+| 15 | **Gardener Bot** | `level-2766-robot-gardener-bot.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %71 | Medium |
+| 16 | **Helper Bot** | `level-524-robot-helper-bot.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %67 | Medium |
+| 17 | **Robot Bird** | `level-2767-robot-bird.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %62 | Hard |
 | 18 | **Giant Robot** | `level-2768-robot-giant-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %62 | Hard |
 | 19 | **Chef Bot** | `level-525-robot-chef-bot.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %58 | Hard |
 | 20 | **Robot Band** | `level-2769-robot-band.level.json` | 48×36 | 1728 | 11 | all | 5 | 73 | %54 | Hard |
-| 21 | **Jetpack Bot** | `level-526-robot-jetpack-bot.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %50 | Hard |
-| 22 | **Robot Lab** | `level-2770-robot-lab.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %46 | Hard |
+| 21 | **Jetpack Bot** | `level-526-robot-jetpack-bot.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %50 | Hard |
+| 22 | **Robot Lab** | `level-2770-robot-lab.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %46 | Hard |
 | 23 | **Mech** | `level-527-robot-mech.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
 | 24 | **Robot Factory** | `level-528-robot-robot-factory.level.json` | 48×36 | 1728 | 10 | sides | 5 | 74 | %38 | Expert |
 

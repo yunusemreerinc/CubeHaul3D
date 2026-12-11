@@ -875,11 +875,11 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("robots", e.Name)));
-                // In the workshop: 48 x 36, a pale wall over a dark floor, every cell filled, the wall the first colour (the
-                // underwater robot's sea and the space robot's space instead, with no floor in space).
+                // In the workshop: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), a pale wall over a
+                // dark floor, every cell filled, the wall the first colour (the underwater robot's sea and the space
+                // robot's space instead, with no floor in space).
                 bool sea = e.LevelId == "robot-underwater-robot", space = e.LevelId == "robot-space-robot";
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo(sea ? "#3f8fd1" : space ? "#1d2333" : "#dfe6ee"), e.LevelId + ": the wall");
                 if (!space) Assert.That(level.Picture.Palette, Does.Contain("#4a5263"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
