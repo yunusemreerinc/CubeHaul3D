@@ -1456,8 +1456,11 @@ Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en
 Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığa (`Tools/level-art/draw_zoo.py`, kaynaklar
 `LevelSources/zoo/`). Animals (oyunda) ve Sea Life (rafta) temalarındaki hayvanlar tekrar edilmedi.
 
-- **Tahta:** 48×36. Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah suda; 1728 küp,
-  4–11 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah
+  suda; 2304 küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Panda, Gazelle, Ostrich, Monkey, Okapi, Giraffe, Komodo Dragon, Lynx, Koala, Kangaroo.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur; birleşen renk çıkmasın diye.
 - **Hayvanlar:** Flamingo, panda, fil, suaygırı, aslan, maymun, zürafa, zebra, koala, kanguru, timsah ve kaplan.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1472,30 +1475,30 @@ Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığ
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Flamingo** | `level-493-zoo-flamingo.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
-| 2 | **Cheetah** | `level-2735-zoo-cheetah.level.json` | 48×36 | 1728 | 5 | all | 5 | 75 | %100 | Easy |
+| 1 | **Flamingo** | `level-493-zoo-flamingo.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Cheetah** | `level-2735-zoo-cheetah.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
 | 3 | **Panda** | `level-494-zoo-panda.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
-| 4 | **Tapir** | `level-2736-zoo-tapir.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %96 | Easy |
-| 5 | **Elephant** | `level-495-zoo-elephant.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
+| 4 | **Tapir** | `level-2736-zoo-tapir.level.json` | 48×48 | 2304 | 5 | all | 5 | 57 | %96 | Easy |
+| 5 | **Elephant** | `level-495-zoo-elephant.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
 | 6 | **Gazelle** | `level-2737-zoo-gazelle.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %92 | Easy |
-| 7 | **Hippo** | `level-496-zoo-hippo.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %88 | Medium |
-| 8 | **Warthog** | `level-2738-zoo-warthog.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %88 | Medium |
-| 9 | **Lion** | `level-497-zoo-lion.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %83 | Medium |
+| 7 | **Hippo** | `level-496-zoo-hippo.level.json` | 48×48 | 2304 | 6 | all | 5 | 78 | %88 | Medium |
+| 8 | **Warthog** | `level-2738-zoo-warthog.level.json` | 48×48 | 2304 | 6 | sides | 5 | 65 | %88 | Medium |
+| 9 | **Lion** | `level-497-zoo-lion.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Ostrich** | `level-2739-zoo-ostrich.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %83 | Medium |
 | 11 | **Monkey** | `level-498-zoo-monkey.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %79 | Medium |
 | 12 | **Okapi** | `level-2740-zoo-okapi.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %79 | Medium |
 | 13 | **Giraffe** | `level-499-zoo-giraffe.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
 | 14 | **Komodo Dragon** | `level-2741-zoo-komodo-dragon.level.json` | 48×36 | 1728 | 11 | all | 5 | 63 | %75 | Medium |
-| 15 | **Hyena** | `level-2742-zoo-hyena.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %71 | Medium |
+| 15 | **Hyena** | `level-2742-zoo-hyena.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %71 | Medium |
 | 16 | **Lynx** | `level-2743-zoo-lynx.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %71 | Medium |
-| 17 | **Zebra** | `level-500-zoo-zebra.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %67 | Medium |
-| 18 | **Pangolin** | `level-2744-zoo-pangolin.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %62 | Hard |
+| 17 | **Zebra** | `level-500-zoo-zebra.level.json` | 48×48 | 2304 | 4 | bottom | 5 | 66 | %67 | Medium |
+| 18 | **Pangolin** | `level-2744-zoo-pangolin.level.json` | 48×48 | 2304 | 7 | all | 5 | 75 | %62 | Hard |
 | 19 | **Koala** | `level-501-zoo-koala.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %58 | Hard |
-| 20 | **Snow Leopard** | `level-2745-zoo-snow-leopard.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %54 | Hard |
+| 20 | **Snow Leopard** | `level-2745-zoo-snow-leopard.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %54 | Hard |
 | 21 | **Kangaroo** | `level-502-zoo-kangaroo.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %50 | Hard |
-| 22 | **Capybara** | `level-2746-zoo-capybara.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %46 | Hard |
-| 23 | **Crocodile** | `level-503-zoo-crocodile.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 63 | %42 | Expert |
-| 24 | **Tiger** | `level-504-zoo-tiger.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
+| 22 | **Capybara** | `level-2746-zoo-capybara.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %46 | Hard |
+| 23 | **Crocodile** | `level-503-zoo-crocodile.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 58 | %42 | Expert |
+| 24 | **Tiger** | `level-504-zoo-tiger.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %38 | Expert |
 
 ### 3.23 Sky: gökyüzü (rafta)
 
