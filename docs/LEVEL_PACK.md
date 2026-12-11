@@ -3115,8 +3115,12 @@ işaretleri, Toys'un zeka küpü (Puzzle Cube) tekrar edilmedi; bölüm adları 
 logo ya da bir kitaptan veya oyundan alınmış bulmaca yok: ızgaralar, harfler ve rakamlar betiğin kendi küçük yazı
 tipiyle çizildi.
 
-- **Tahta:** 48×36. Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını kaplıyor);
-  1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını
+  kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Crossword, Nonogram, Sudoku, Sliding Tile Puzzle, Peg Solitaire, Jigsaw Box, Secret Box, Word Search, Connect the
+  Dots.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çengel bulmaca, nonogram, kibrit çöpü bulmacası, para üçgeni, köprü bulmacası, sudoku, labirent,
   kaydırmalı sayı bulmacası, pentomino, tek taş, tel bulmaca, geçmeli tahta bulmaca, yapboz kutusu, boru bulmacası,
@@ -3133,28 +3137,28 @@ tipiyle çizildi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Crossword** | `level-3210-pzl-crossword.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %100 | Easy |
 | 2 | **Nonogram** | `level-3211-pzl-nonogram.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
-| 3 | **Matchstick Puzzle** | `level-3212-pzl-matchstick-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
-| 4 | **Coin Triangle** | `level-3213-pzl-coin-triangle.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %92 | Easy |
-| 5 | **Bridges Puzzle** | `level-3214-pzl-bridges-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 3 | **Matchstick Puzzle** | `level-3212-pzl-matchstick-puzzle.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %96 | Easy |
+| 4 | **Coin Triangle** | `level-3213-pzl-coin-triangle.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %92 | Easy |
+| 5 | **Bridges Puzzle** | `level-3214-pzl-bridges-puzzle.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %88 | Medium |
 | 6 | **Sudoku** | `level-3215-pzl-sudoku.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %88 | Medium |
-| 7 | **Maze** | `level-3216-pzl-maze.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 7 | **Maze** | `level-3216-pzl-maze.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Sliding Tile Puzzle** | `level-3217-pzl-sliding-tile-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
-| 9 | **Pentomino** | `level-3218-pzl-pentomino.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
+| 9 | **Pentomino** | `level-3218-pzl-pentomino.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
 | 10 | **Peg Solitaire** | `level-3219-pzl-peg-solitaire.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %75 | Medium |
-| 11 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
-| 12 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %71 | Medium |
+| 11 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 12 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %71 | Medium |
 | 13 | **Jigsaw Box** | `level-3222-pzl-jigsaw-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %67 | Medium |
-| 14 | **Pipe Puzzle** | `level-3223-pzl-pipe-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %62 | Hard |
+| 14 | **Pipe Puzzle** | `level-3223-pzl-pipe-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %62 | Hard |
 | 15 | **Secret Box** | `level-3224-pzl-secret-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %62 | Hard |
-| 16 | **Riddle Scroll** | `level-3225-pzl-riddle-scroll.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %58 | Hard |
-| 17 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %54 | Hard |
-| 18 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
-| 19 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %50 | Hard |
+| 16 | **Riddle Scroll** | `level-3225-pzl-riddle-scroll.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %58 | Hard |
+| 17 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
+| 18 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %50 | Hard |
 | 20 | **Word Search** | `level-3229-pzl-word-search.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
 | 21 | **Connect the Dots** | `level-3230-pzl-connect-the-dots.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
-| 22 | **Spot the Difference** | `level-3231-pzl-spot-the-difference.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
-| 23 | **Water Sort Puzzle** | `level-3232-pzl-water-sort-puzzle.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %38 | Expert |
-| 24 | **Number Pyramid** | `level-3233-pzl-number-pyramid.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+| 22 | **Spot the Difference** | `level-3231-pzl-spot-the-difference.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 23 | **Water Sort Puzzle** | `level-3232-pzl-water-sort-puzzle.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %38 | Expert |
+| 24 | **Number Pyramid** | `level-3233-pzl-number-pyramid.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %33 | Expert |
 
 ### 3.55 Mythical Creatures: mitolojik yaratıklar (rafta)
 
