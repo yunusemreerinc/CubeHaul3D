@@ -3169,7 +3169,10 @@ ejderhası (Dragon), tek boynuzlu atı (Unicorn), denizkızı (Mermaid), anka ku
 vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Goblin) ve elfi (Elf), Halloween'in hayaleti
 (Ghost) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (17 resim 48×36). Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 2304 küp (48×36 olanlarda
+  1728), 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hidra, basilisk, pegasus, kentaur, kerberos, yeti, dokuz kuyruklu tilki (kitsune), kraken, rok kuşu,
   golem, grifon, minotor, deniz yılanı, kiklop, medusa, sfenks, kimera, harpi, şahmeran, qilin, baku, kappa, satir ve
@@ -3185,25 +3188,25 @@ vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Gobli
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Hydra** | `level-3234-myt-hydra.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
 | 2 | **Basilisk** | `level-3235-myt-basilisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 3 | **Pegasus** | `level-3236-myt-pegasus.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Pegasus** | `level-3236-myt-pegasus.level.json` | 48×48 | 2304 | 5 | all | 5 | 59 | %96 | Easy |
 | 4 | **Centaur** | `level-3237-myt-centaur.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %96 | Easy |
 | 5 | **Cerberus** | `level-3238-myt-cerberus.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
 | 6 | **Yeti** | `level-3239-myt-yeti.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
 | 7 | **Kitsune** | `level-3240-myt-kitsune.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 8 | **Kraken** | `level-3241-myt-kraken.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %88 | Medium |
+| 8 | **Kraken** | `level-3241-myt-kraken.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
 | 9 | **Roc** | `level-3242-myt-roc.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %83 | Medium |
 | 10 | **Golem** | `level-3243-myt-golem.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %83 | Medium |
-| 11 | **Griffin** | `level-3244-myt-griffin.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
+| 11 | **Griffin** | `level-3244-myt-griffin.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %79 | Medium |
 | 12 | **Minotaur** | `level-3245-myt-minotaur.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %79 | Medium |
 | 13 | **Sea Serpent** | `level-3246-myt-sea-serpent.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
 | 14 | **Cyclops** | `level-3247-myt-cyclops.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %71 | Medium |
 | 15 | **Medusa** | `level-3248-myt-medusa.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %67 | Medium |
-| 16 | **Sphinx** | `level-3249-myt-sphinx.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %62 | Hard |
-| 17 | **Chimera** | `level-3250-myt-chimera.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %62 | Hard |
-| 18 | **Harpy** | `level-3251-myt-harpy.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
+| 16 | **Sphinx** | `level-3249-myt-sphinx.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %62 | Hard |
+| 17 | **Chimera** | `level-3250-myt-chimera.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 18 | **Harpy** | `level-3251-myt-harpy.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %54 | Hard |
 | 19 | **Shahmaran** | `level-3252-myt-shahmaran.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %50 | Hard |
 | 20 | **Qilin** | `level-3253-myt-qilin.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %46 | Hard |
-| 21 | **Baku** | `level-3254-myt-baku.level.json` | 48×36 | 1728 | 6 | all | 5 | 73 | %42 | Expert |
+| 21 | **Baku** | `level-3254-myt-baku.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
 | 22 | **Kappa** | `level-3255-myt-kappa.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %38 | Expert |
 | 23 | **Satyr** | `level-3256-myt-satyr.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %38 | Expert |
 | 24 | **Werewolf** | `level-3257-myt-werewolf.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %33 | Expert |
