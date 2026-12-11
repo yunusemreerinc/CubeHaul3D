@@ -2549,7 +2549,11 @@ Gifts teması 24 bölüm: hediyeler ve hediye paketleri, kolaydan uzmana (`Tools
 ayısı ve yüzüğü, New Year temasının hediyesi, yılbaşı topu ve çorabı ile Toys temasının oyuncakları tekrar edilmedi;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (3 resim 48×36). Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
+  Locket, Mittens, Pinata.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hediye kutusu, kurdele fiyonk, hediye etiketi, hediye kartı, tebrik kartı, madalyon, hediye çantası,
   anahtarlık, yüzük kutusu, kumbara, Noel krakeri, eldiven, parfüm, müzik kutusu, advent takvimi, parti şapkası,
@@ -2563,30 +2567,30 @@ bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Gift Box** | `level-2455-gft-gift-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %100 | Easy |
-| 2 | **Ribbon Bow** | `level-2456-gft-ribbon-bow.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %96 | Easy |
-| 3 | **Gift Tag** | `level-2457-gft-gift-tag.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 4 | **Gift Card** | `level-2458-gft-gift-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
-| 5 | **Greeting Card** | `level-2459-gft-greeting-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
+| 1 | **Gift Box** | `level-2455-gft-gift-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %100 | Easy |
+| 2 | **Ribbon Bow** | `level-2456-gft-ribbon-bow.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %96 | Easy |
+| 3 | **Gift Tag** | `level-2457-gft-gift-tag.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 4 | **Gift Card** | `level-2458-gft-gift-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 5 | **Greeting Card** | `level-2459-gft-greeting-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
 | 6 | **Locket** | `level-2460-gft-locket.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %88 | Medium |
-| 7 | **Gift Bag** | `level-2461-gft-gift-bag.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
-| 8 | **Keychain** | `level-2462-gft-keychain.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 9 | **Ring Box** | `level-2463-gft-ring-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %79 | Medium |
-| 10 | **Piggy Bank** | `level-2464-gft-piggy-bank.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %75 | Medium |
-| 11 | **Christmas Cracker** | `level-2465-gft-christmas-cracker.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %75 | Medium |
+| 7 | **Gift Bag** | `level-2461-gft-gift-bag.level.json` | 48×48 | 2304 | 7 | all | 5 | 76 | %83 | Medium |
+| 8 | **Keychain** | `level-2462-gft-keychain.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 9 | **Ring Box** | `level-2463-gft-ring-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %79 | Medium |
+| 10 | **Piggy Bank** | `level-2464-gft-piggy-bank.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %75 | Medium |
+| 11 | **Christmas Cracker** | `level-2465-gft-christmas-cracker.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %75 | Medium |
 | 12 | **Mittens** | `level-2466-gft-mittens.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %71 | Medium |
-| 13 | **Perfume** | `level-2467-gft-perfume.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %67 | Medium |
-| 14 | **Music Box** | `level-2468-gft-music-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %67 | Medium |
-| 15 | **Advent Calendar** | `level-2469-gft-advent-calendar.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %62 | Hard |
-| 16 | **Party Hat** | `level-2470-gft-party-hat.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %58 | Hard |
-| 17 | **Photo Frame** | `level-2471-gft-photo-frame.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
-| 18 | **Wrapping Paper** | `level-2472-gft-wrapping-paper.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %54 | Hard |
-| 19 | **Jewelry Box** | `level-2473-gft-jewelry-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
-| 20 | **Chocolate Box** | `level-2474-gft-chocolate-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %50 | Hard |
-| 21 | **Snow Globe** | `level-2475-gft-snow-globe.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %46 | Hard |
-| 22 | **Gift Basket** | `level-2476-gft-gift-basket.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %42 | Expert |
+| 13 | **Perfume** | `level-2467-gft-perfume.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
+| 14 | **Music Box** | `level-2468-gft-music-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %67 | Medium |
+| 15 | **Advent Calendar** | `level-2469-gft-advent-calendar.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %62 | Hard |
+| 16 | **Party Hat** | `level-2470-gft-party-hat.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %58 | Hard |
+| 17 | **Photo Frame** | `level-2471-gft-photo-frame.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 18 | **Wrapping Paper** | `level-2472-gft-wrapping-paper.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %54 | Hard |
+| 19 | **Jewelry Box** | `level-2473-gft-jewelry-box.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %50 | Hard |
+| 20 | **Chocolate Box** | `level-2474-gft-chocolate-box.level.json` | 48×48 | 2304 | 8 | all | 5 | 75 | %50 | Hard |
+| 21 | **Snow Globe** | `level-2475-gft-snow-globe.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %46 | Hard |
+| 22 | **Gift Basket** | `level-2476-gft-gift-basket.level.json` | 48×48 | 2304 | 8 | sides | 5 | 73 | %42 | Expert |
 | 23 | **Pinata** | `level-2477-gft-pinata.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %38 | Expert |
-| 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %33 | Expert |
+| 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %33 | Expert |
 
 ### 3.44 Cells: hücreler (rafta)
 
