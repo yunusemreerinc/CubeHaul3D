@@ -2750,7 +2750,11 @@ Cap), Continents'ın küresi (Globe), Cars'ın okul otobüsü (School Bus), Buil
 Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün temalarda tek. Bayrak direğindeki bayrak hiçbir
 ülkenin bayrağı değil.
 
-- **Tahta:** 48×36. Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (4 resim 48×36). Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
+  1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Pencil
+  Sharpener, Locker, Bookcase, Flagpole.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kara tahta, sıra, okul zili, kalem kutusu, silgi, kalemtıraş, cetvel, iletki, gönye, yapıştırıcı,
   beslenme çantası, dolap, su matarası, alıştırma defteri, klasör, zımba, boya paleti, şövale, kitaplık, karne,
@@ -2764,29 +2768,29 @@ Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün t
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Ruler** | `level-3041-school-ruler.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
-| 2 | **Protractor** | `level-3042-school-protractor.level.json` | 48×36 | 1728 | 4 | all | 5 | 55 | %96 | Easy |
-| 3 | **Set Square** | `level-3043-school-set-square.level.json` | 48×36 | 1728 | 4 | all | 5 | 57 | %96 | Easy |
-| 4 | **Glue Stick** | `level-3044-school-glue-stick.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %92 | Easy |
-| 5 | **Gold Star** | `level-3045-school-gold-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %88 | Medium |
-| 6 | **Chalkboard** | `level-3046-school-chalkboard.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 7 | **School Bell** | `level-3047-school-school-bell.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
-| 8 | **Eraser** | `level-3048-school-eraser.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
-| 9 | **Lunch Box** | `level-3049-school-lunch-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
-| 10 | **Water Bottle** | `level-3050-school-water-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %75 | Medium |
-| 11 | **Ring Binder** | `level-3051-school-ring-binder.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %71 | Medium |
-| 12 | **Stapler** | `level-3052-school-stapler.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
-| 13 | **Hopscotch** | `level-3053-school-hopscotch.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
-| 14 | **Beaker** | `level-3054-school-beaker.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %62 | Hard |
-| 15 | **School Desk** | `level-3055-school-school-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %62 | Hard |
-| 16 | **Pencil Case** | `level-3056-school-pencil-case.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 1 | **Ruler** | `level-3041-school-ruler.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %100 | Easy |
+| 2 | **Protractor** | `level-3042-school-protractor.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %96 | Easy |
+| 3 | **Set Square** | `level-3043-school-set-square.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %96 | Easy |
+| 4 | **Glue Stick** | `level-3044-school-glue-stick.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %92 | Easy |
+| 5 | **Gold Star** | `level-3045-school-gold-star.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %88 | Medium |
+| 6 | **Chalkboard** | `level-3046-school-chalkboard.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %88 | Medium |
+| 7 | **School Bell** | `level-3047-school-school-bell.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %83 | Medium |
+| 8 | **Eraser** | `level-3048-school-eraser.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
+| 9 | **Lunch Box** | `level-3049-school-lunch-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %79 | Medium |
+| 10 | **Water Bottle** | `level-3050-school-water-bottle.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %75 | Medium |
+| 11 | **Ring Binder** | `level-3051-school-ring-binder.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %71 | Medium |
+| 12 | **Stapler** | `level-3052-school-stapler.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %71 | Medium |
+| 13 | **Hopscotch** | `level-3053-school-hopscotch.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %67 | Medium |
+| 14 | **Beaker** | `level-3054-school-beaker.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %62 | Hard |
+| 15 | **School Desk** | `level-3055-school-school-desk.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %62 | Hard |
+| 16 | **Pencil Case** | `level-3056-school-pencil-case.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %58 | Hard |
 | 17 | **Pencil Sharpener** | `level-3057-school-pencil-sharpener.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
 | 18 | **Locker** | `level-3058-school-locker.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %54 | Hard |
-| 19 | **Exercise Book** | `level-3059-school-exercise-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
-| 20 | **Paint Palette** | `level-3060-school-paint-palette.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
-| 21 | **Easel** | `level-3061-school-easel.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
+| 19 | **Exercise Book** | `level-3059-school-exercise-book.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
+| 20 | **Paint Palette** | `level-3060-school-paint-palette.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
+| 21 | **Easel** | `level-3061-school-easel.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
 | 22 | **Bookcase** | `level-3062-school-bookcase.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
-| 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
 | 24 | **Flagpole** | `level-3064-school-flagpole.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
 ### 3.48 University: üniversite (rafta)
