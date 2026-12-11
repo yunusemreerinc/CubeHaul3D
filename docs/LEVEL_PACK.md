@@ -2354,7 +2354,11 @@ Kitchenware teması 24 bölüm: mutfak aletleri ve mutfak cihazları, kolaydan u
 kaynaklar `LevelSources/kitchen/`). Hiçbir marka çizilmedi. Emojilerin çaydanlığı (teapot), mutfak bıçağı, kaşığı,
 çatal bıçağı, kâsesi, kavanozu ve tavası (cooking) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (7 resim 48×36). Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Oven
+  Mitt, Kettle, Ladle, Mortar and Pestle, Grater, French Press, Waffle Iron.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oklava, fırın eldiveni, biber değirmeni, çaydanlık, kepçe, havan, çırpma teli, süzgeç, spatula,
   narenciye sıkacağı, stand mikser, tava, yumurta zamanlayıcısı, ekmek kızartma makinesi, rende, sos tenceresi, French
@@ -2368,30 +2372,30 @@ kaynaklar `LevelSources/kitchen/`). Hiçbir marka çizilmedi. Emojilerin çaydan
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Rolling Pin** | `level-2359-kit-rolling-pin.level.json` | 48×36 | 1728 | 5 | all | 5 | 74 | %100 | Easy |
+| 1 | **Rolling Pin** | `level-2359-kit-rolling-pin.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %100 | Easy |
 | 2 | **Oven Mitt** | `level-2360-kit-oven-mitt.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 3 | **Pepper Mill** | `level-2361-kit-pepper-mill.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %96 | Easy |
+| 3 | **Pepper Mill** | `level-2361-kit-pepper-mill.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
 | 4 | **Kettle** | `level-2362-kit-kettle.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
 | 5 | **Ladle** | `level-2363-kit-ladle.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %92 | Easy |
 | 6 | **Mortar and Pestle** | `level-2364-kit-mortar-and-pestle.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
-| 7 | **Whisk** | `level-2365-kit-whisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 8 | **Colander** | `level-2366-kit-colander.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %83 | Medium |
-| 9 | **Spatula** | `level-2367-kit-spatula.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %83 | Medium |
-| 10 | **Juicer** | `level-2368-kit-juicer.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %79 | Medium |
-| 11 | **Stand Mixer** | `level-2369-kit-stand-mixer.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %79 | Medium |
-| 12 | **Frying Pan** | `level-2370-kit-frying-pan.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
-| 13 | **Egg Timer** | `level-2371-kit-egg-timer.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %67 | Medium |
-| 14 | **Toaster** | `level-2372-kit-toaster.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
+| 7 | **Whisk** | `level-2365-kit-whisk.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %88 | Medium |
+| 8 | **Colander** | `level-2366-kit-colander.level.json` | 48×48 | 2304 | 5 | sides | 5 | 65 | %83 | Medium |
+| 9 | **Spatula** | `level-2367-kit-spatula.level.json` | 48×48 | 2304 | 6 | sides | 5 | 72 | %83 | Medium |
+| 10 | **Juicer** | `level-2368-kit-juicer.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
+| 11 | **Stand Mixer** | `level-2369-kit-stand-mixer.level.json` | 48×48 | 2304 | 6 | sides | 5 | 66 | %79 | Medium |
+| 12 | **Frying Pan** | `level-2370-kit-frying-pan.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 13 | **Egg Timer** | `level-2371-kit-egg-timer.level.json` | 48×48 | 2304 | 6 | sides | 5 | 64 | %67 | Medium |
+| 14 | **Toaster** | `level-2372-kit-toaster.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
 | 15 | **Grater** | `level-2373-kit-grater.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %62 | Hard |
-| 16 | **Saucepan** | `level-2374-kit-saucepan.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %58 | Hard |
+| 16 | **Saucepan** | `level-2374-kit-saucepan.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %58 | Hard |
 | 17 | **French Press** | `level-2375-kit-french-press.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %58 | Hard |
-| 18 | **Coffee Maker** | `level-2376-kit-coffee-maker.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %54 | Hard |
+| 18 | **Coffee Maker** | `level-2376-kit-coffee-maker.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %54 | Hard |
 | 19 | **Waffle Iron** | `level-2377-kit-waffle-iron.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %50 | Hard |
-| 20 | **Measuring Cups** | `level-2378-kit-measuring-cups.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %50 | Hard |
-| 21 | **Microwave** | `level-2379-kit-microwave.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %46 | Hard |
-| 22 | **Blender** | `level-2380-kit-blender.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %42 | Expert |
-| 23 | **Cutting Board** | `level-2381-kit-cutting-board.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %42 | Expert |
-| 24 | **Spice Rack** | `level-2382-kit-spice-rack.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %33 | Expert |
+| 20 | **Measuring Cups** | `level-2378-kit-measuring-cups.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 61 | %50 | Hard |
+| 21 | **Microwave** | `level-2379-kit-microwave.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %46 | Hard |
+| 22 | **Blender** | `level-2380-kit-blender.level.json` | 48×48 | 2304 | 8 | all | 5 | 75 | %42 | Expert |
+| 23 | **Cutting Board** | `level-2381-kit-cutting-board.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 75 | %42 | Expert |
+| 24 | **Spice Rack** | `level-2382-kit-spice-rack.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %33 | Expert |
 
 ### 3.40 Garden Tools: bahçe aletleri (rafta)
 
