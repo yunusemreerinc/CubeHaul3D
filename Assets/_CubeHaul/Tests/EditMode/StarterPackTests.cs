@@ -1437,9 +1437,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("plants", e.Name)));
-                // 48 x 36, every cell filled: a plant against a warm cream background, on brown earth.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a plant against a
+                // warm cream background, on brown earth.
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f3e6cf"), e.LevelId + ": the background");
                 Assert.That(level.Picture.Palette, Does.Contain("#8c6a48"), e.LevelId + ": the earth");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
