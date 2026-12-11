@@ -844,11 +844,11 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sky", e.Name)));
-                // 48 x 36, every cell filled, the sky the first colour (the storm front's wall of cloud before it) and its
-                // own ground under it (the wet hills under the half moon).
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled, the sky the first
+                // colour (the storm front's wall of cloud before it) and its own ground under it (the wet hills under
+                // the half moon).
                 string own = e.LevelId == "sky-storm-front" ? "#5f6f86" : level.Picture.Palette[0];
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(skies.Keys, Does.Contain(own), e.LevelId + ": a sky");
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "sky-half-moon" ? "#33503a" : skies[own]), e.LevelId + ": its ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(3, 11));

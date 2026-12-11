@@ -1506,12 +1506,15 @@ Sky teması 24 bölüm: gökyüzündeki şeyler ve olaylar, en sadeden en kalaba
 `LevelSources/sky/`). Space, Planets, Aircraft (rafta) ve Nature (oyunda; gökkuşağı, gün batımı) temalarındaki
 bölümler tekrar edilmedi.
 
-- **Tahta:** 48×36. Üç gökyüzü var:
+- **Tahta:** 48×48 (9 resim 48×36). Üç gökyüzü var:
   - gündüz (`#8ecdf2`), çimenin üstünde;
   - fırtına (`#5f6f86`), ıslak toprağın üstünde;
   - gece (`#16204a`), koyu bir tepenin üstünde (yarım ayda ıslak tepelerin üstünde).
 
-  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 1728 küp, 3–11 renk.
+  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 2304 küp (48×36 olanlarda 1728), 3–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Thundercloud, Sunbeams, Rain Shower, Lightning, Contrail, Half Moon, Sun Halo, Tornado, Constellation.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Bulut, yağmur damlası, kar tanesi, hilal, şimşek, uçurtma, kuşlar, yağmurda şemsiye, hortum, rüzgâr
   gülü, takımyıldız ve kuzey ışıkları.
@@ -1527,30 +1530,30 @@ bölümler tekrar edilmedi.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Cloud** | `level-505-sky-cloud.level.json` | 48×36 | 1728 | 3 | all | 5 | 68 | %100 | Easy |
+| 1 | **Cloud** | `level-505-sky-cloud.level.json` | 48×48 | 2304 | 3 | all | 5 | 69 | %100 | Easy |
 | 2 | **Thundercloud** | `level-2747-sky-thundercloud.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %100 | Easy |
-| 3 | **Raindrop** | `level-506-sky-raindrop.level.json` | 48×36 | 1728 | 5 | sides | 5 | 65 | %96 | Easy |
+| 3 | **Raindrop** | `level-506-sky-raindrop.level.json` | 48×48 | 2304 | 5 | sides | 5 | 76 | %96 | Easy |
 | 4 | **Sunbeams** | `level-2748-sky-sunbeams.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
-| 5 | **Snowflake** | `level-507-sky-snowflake.level.json` | 48×36 | 1728 | 4 | all | 5 | 72 | %92 | Easy |
+| 5 | **Snowflake** | `level-507-sky-snowflake.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %92 | Easy |
 | 6 | **Rain Shower** | `level-2749-sky-rain-shower.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %92 | Easy |
-| 7 | **Crescent Moon** | `level-508-sky-crescent-moon.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %88 | Medium |
-| 8 | **Mackerel Sky** | `level-2750-sky-mackerel-sky.level.json` | 48×36 | 1728 | 4 | all | 5 | 57 | %88 | Medium |
+| 7 | **Crescent Moon** | `level-508-sky-crescent-moon.level.json` | 48×48 | 2304 | 5 | sides | 5 | 74 | %88 | Medium |
+| 8 | **Mackerel Sky** | `level-2750-sky-mackerel-sky.level.json` | 48×48 | 2304 | 4 | all | 5 | 73 | %88 | Medium |
 | 9 | **Lightning** | `level-509-sky-lightning.level.json` | 48×36 | 1728 | 5 | sides | 5 | 61 | %83 | Medium |
 | 10 | **Contrail** | `level-2751-sky-contrail.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %83 | Medium |
-| 11 | **Kite** | `level-510-sky-kite.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %79 | Medium |
+| 11 | **Kite** | `level-510-sky-kite.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %79 | Medium |
 | 12 | **Half Moon** | `level-2752-sky-half-moon.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %79 | Medium |
-| 13 | **Birds** | `level-511-sky-birds.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %75 | Medium |
-| 14 | **Moonrise** | `level-2753-sky-moonrise.level.json` | 48×36 | 1728 | 5 | all | 5 | 73 | %75 | Medium |
-| 15 | **Night Sky** | `level-2754-sky-night-sky.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %71 | Medium |
-| 16 | **Umbrella** | `level-512-sky-umbrella.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %67 | Medium |
-| 17 | **Sky Lantern** | `level-2755-sky-lantern.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %67 | Medium |
+| 13 | **Birds** | `level-511-sky-birds.level.json` | 48×48 | 2304 | 5 | sides | 5 | 69 | %75 | Medium |
+| 14 | **Moonrise** | `level-2753-sky-moonrise.level.json` | 48×48 | 2304 | 5 | sides | 5 | 73 | %75 | Medium |
+| 15 | **Night Sky** | `level-2754-sky-night-sky.level.json` | 48×48 | 2304 | 5 | sides | 5 | 68 | %71 | Medium |
+| 16 | **Umbrella** | `level-512-sky-umbrella.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 17 | **Sky Lantern** | `level-2755-sky-lantern.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
 | 18 | **Sun Halo** | `level-2756-sky-sun-halo.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %62 | Hard |
-| 19 | **Storm Front** | `level-2757-sky-storm-front.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
+| 19 | **Storm Front** | `level-2757-sky-storm-front.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 61 | %58 | Hard |
 | 20 | **Tornado** | `level-513-sky-tornado.level.json` | 48×36 | 1728 | 6 | sides | 5 | 64 | %58 | Hard |
-| 21 | **Weather Vane** | `level-514-sky-weather-vane.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %50 | Hard |
-| 22 | **Double Rainbow** | `level-2758-sky-double-rainbow.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %46 | Hard |
+| 21 | **Weather Vane** | `level-514-sky-weather-vane.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %50 | Hard |
+| 22 | **Double Rainbow** | `level-2758-sky-double-rainbow.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %46 | Hard |
 | 23 | **Constellation** | `level-515-sky-constellation.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
-| 24 | **Aurora** | `level-516-sky-aurora.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 66 | %38 | Expert |
+| 24 | **Aurora** | `level-516-sky-aurora.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 62 | %38 | Expert |
 
 ### 3.24 Robots: robotlar (rafta)
 
