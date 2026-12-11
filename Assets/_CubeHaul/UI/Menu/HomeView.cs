@@ -1,0 +1,197 @@
+using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Hud;
+using CubeHaul.Gameplay.Progress;
+using CubeHaul.Presentation.Session;
+using CubeHaul.UI.Hud;
+using UnityEngine;
+using UnityEngine.UI;
+using static CubeHaul.UI.Menu.MenuWidgets;
+
+namespace CubeHaul.UI.Menu
+{
+    /// <summary>
+    /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
+    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes and the settings.
+    /// Nothing that is not built yet (a garage, a gallery) has a button. Built at run time over the game, which waits
+    /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
+    /// opens, so it always shows the saved progress.
+    /// </summary>
+    [RequireComponent(typeof(RectTransform))]
+    public sealed class HomeView : MonoBehaviour
+    {
+        static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#3f5a7a"));
+        static readonly Rgba BackgroundBottom = Rgba.Of(PaletteColor.Parse("#1f3149"));
+        static readonly Color Green = new Color32(0x5c, 0xc4, 0x64, 0xff);
+        static readonly Color Purple = new Color32(0x8f, 0x7c, 0xf0, 0xff);
+        static readonly Color Blue = new Color32(0x3f, 0xb6, 0xf2, 0xff);
+        static readonly Color Soft = new Color(1, 1, 1, 0.8f);
+
+        [SerializeField] GameSessionDriver driver;
+        [SerializeField] ThemeMenuView menu;
+        [SerializeField] SettingsView settings;
+        [SerializeField, Tooltip("Open on Home when the game starts (the game scene). Off: closed (tests, tools).")]
+        bool showOnStart;
+
+        RectTransform root;
+        Text title, progressLine, continueDetail;
+        Button playButton, themesButton, settingsButton;
+        Image progressFill;
+
+        public bool IsOpen { get; private set; }
+        /// <summary>What Home showed when it last opened.</summary>
+        public HomeSummary Summary { get; private set; } = HomeSummary.For(null);
+        public Button PlayButton => playButton;
+        public Text PlayLabel => playButton != null ? LabelOf(playButton) : null;
+        public Text ProgressLine => progressLine;
+        public Text ContinueDetail => continueDetail;
+        public Button ThemesButton => themesButton;
+        public Button SettingsButton => settingsButton;
+        public Text Title => title;
+        public GameSessionDriver Driver => driver;
+        public ThemeMenuView Menu => menu;
+
+        public bool ShowOnStart
+        {
+            get => showOnStart;
+            set => showOnStart = value;
+        }
+
+        public void Configure(GameSessionDriver gameDriver, ThemeMenuView themeMenu, SettingsView settingsView)
+        {
+            driver = gameDriver;
+            menu = themeMenu;
+            settings = settingsView;
+        }
+
+        void Awake()
+        {
+            root = (RectTransform)transform;
+            Build();
+            SetVisible(false);
+        }
+
+        void Start()
+        {
+            // Not over a level sent from the level editor (Task 21): that one plays at once.
+            bool testing = driver != null && driver.IsTestLevel;
+            if (showOnStart && !testing) Show();
+        }
+
+        /// <summary>Opens Home on the progress as saved now. The game under it waits.</summary>
+        public void Show()
+        {
+            if (root == null) return;
+            Refresh();
+            SetVisible(true);
+        }
+
+        /// <summary>Closes Home (the screen it leads to opens after).</summary>
+        public void Hide()
+        {
+            if (IsOpen) SetVisible(false);
+        }
+
+        /// <summary>Reads the progress again (Home open or not).</summary>
+        public void Refresh()
+        {
+            LevelCatalog catalog = driver != null ? driver.Catalog : null;
+            Summary = HomeSummary.For(catalog);
+            if (title == null) return;
+            progressLine.text = Summary.TotalLevels > 0 ? Summary.ProgressLine : "";
+            progressFill.rectTransform.anchorMax = new Vector2(Summary.TotalLevels > 0 ? Mathf.Clamp01((float)Summary.CompletedLevels / Summary.TotalLevels) : 0, 1);
+            progressFill.gameObject.SetActive(Summary.CompletedLevels > 0);
+            LabelOf(playButton).text = Summary.PlayLabel;
+            continueDetail.text = Summary.ContinueTitle;
+            playButton.interactable = Summary.ContinueIndex >= 0 || (driver != null && driver.Session != null);
+            // Themes only where there are themes (one list of levels has none).
+            themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
+            settingsButton.gameObject.SetActive(settings != null);
+        }
+
+        /// <summary>
+        /// Play / Continue: the level the player was on (the last open one), on its start screen. The level already
+        /// under Home goes on as it was (nothing is lost); another one opens. False, nothing changing, when Home is not
+        /// open (a second tap of a double tap) or there is nothing to play.
+        /// </summary>
+        public bool Continue()
+        {
+            if (!IsOpen || driver == null) return false;
+            Refresh();
+            int target = Summary.ContinueIndex;
+            if (target < 0)
+            {
+                if (driver.Session == null) return false;
+                Hide();
+                return true;
+            }
+            Hide();
+            if (driver.Session != null && driver.PlayingIndex == target) return true;
+            if (driver.OpenLevel(target, true)) return true;
+            Show(); // cannot happen for the resume level (always open); Home stays rather than an empty screen
+            return false;
+        }
+
+        /// <summary>Themes: the theme cards. False when Home is not open or there are no themes.</summary>
+        public bool OpenThemes()
+        {
+            if (!IsOpen || menu == null) return false;
+            Hide();
+            if (menu.ShowThemes()) return true;
+            Show();
+            return false;
+        }
+
+        /// <summary>Settings, over Home.</summary>
+        public bool OpenSettings()
+        {
+            if (!IsOpen || settings == null || settings.IsOpen) return false;
+            settings.Open();
+            return true;
+        }
+
+        void SetVisible(bool visible)
+        {
+            IsOpen = visible;
+            // The root stays active (its Start must run); its children carry the screen.
+            foreach (Transform child in root)
+                if (child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
+            if (driver != null) driver.Paused = visible;
+        }
+
+        void Build()
+        {
+            RectTransform bg = Child("Background", root);
+            Stretch(bg);
+            var image = bg.gameObject.AddComponent<Image>();
+            image.color = Color.white;
+            bg.gameObject.AddComponent<UiGradient>().Set(0, BackgroundTop, 1, BackgroundBottom);
+            image.raycastTarget = true; // the game under Home takes no touches
+
+            RectTransform safe = Child("Safe", root);
+            Stretch(safe);
+            safe.gameObject.AddComponent<SafeAreaFitter>();
+
+            title = Label(safe, "Title", "CubeHaul", 52, Color.white, new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(380, 70));
+            title.gameObject.AddComponent<CountLabelEffect>().Style(PaletteColor.Parse("#5cc464"), 52, false);
+            progressLine = Label(safe, "Progress", "", 18, Soft, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(380, 26));
+            Image track = Rounded(safe, "Track", new Color(0, 0, 0, 0.25f), 6);
+            Place(track.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -262), new Vector2(260, 12));
+            track.raycastTarget = false;
+            progressFill = Rounded(track.rectTransform, "Fill", Green, 6);
+            progressFill.rectTransform.anchorMin = Vector2.zero;
+            progressFill.rectTransform.anchorMax = new Vector2(0, 1);
+            progressFill.rectTransform.offsetMin = progressFill.rectTransform.offsetMax = Vector2.zero;
+            progressFill.raycastTarget = false;
+
+            var middle = new Vector2(0.5f, 0.5f);
+            playButton = Pill(safe, "Play", "Play", middle, new Vector2(0, 40), new Vector2(300, 84), Green, 34);
+            playButton.onClick.AddListener(() => Continue());
+            continueDetail = Label(safe, "Continue Detail", "", 16, Soft, middle, new Vector2(0, -20), new Vector2(360, 24));
+            themesButton = Pill(safe, "Themes", "Themes", middle, new Vector2(0, -86), new Vector2(300, 64), Purple, 26);
+            themesButton.onClick.AddListener(() => OpenThemes());
+            settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -166), new Vector2(300, 64), Blue, 26);
+            settingsButton.onClick.AddListener(() => OpenSettings());
+        }
+    }
+}

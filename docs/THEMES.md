@@ -25,7 +25,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Presentation | `ThemeVisualApplier` | Oynanan bölümün temasına göre tahta rengini, masa tonunu ve kamyon modelini (varyant → prefab) uyguluyor. Kurallara dokunmuyor |
 | UI | `ThemeMenuView` | Tema kartları ve tema içi bölüm ekranı; her açılışta katalogdan (kayıttan) yeniden kuruluyor |
 | UI | `GameFlowView` (genişletildi) | Kazanma panelinde, temanın son bölümünden sonra "All themes" |
-| Editor | `GameSceneBuilder` | Kütüphaneye `themes.json`'ı bağlıyor; oyun sahnesinde menü açılışta gösteriliyor |
+| Editor | `GameSceneBuilder` | Kütüphaneye `themes.json`'ı bağlıyor; oyun sahnesi Görev 30'dan beri Home'da açılıyor ([NAVIGATION.md](NAVIGATION.md)) |
 
 ## 2. Temalar ve bölümler
 
@@ -159,6 +159,8 @@ bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
   bölümde kilit simgesi. ‹ ile temalara dönülüyor.
 - **Bölüm seçince:** Bölüm başlangıç ekranında açılıyor, menü kapanıyor.
 - **Alt çubuk:** "Themes" düğmesi menüyü açıyor. Oyun sürüyorsa × ile oyuna dönülüyor. Menü açıkken oyun duraklıyor.
+- **Home (Görev 30):** Tema kartlarında ‹ Home'a götürüyor, ayarlar düğmesi sağa (× 'in soluna) kayıyor. Ayrıntılar
+  [NAVIGATION.md](NAVIGATION.md).
 
 ## 7. Testler
 

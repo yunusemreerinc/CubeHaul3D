@@ -121,9 +121,13 @@ namespace CubeHaul.UI
             if (go != null && go.activeSelf != visible) go.SetActive(visible);
         }
 
+        // Each button acts only on its own panel (Task 30, docs/NAVIGATION.md): a second tap of a double tap, coming
+        // after the panel changed, does nothing, so one tap never skips a level or starts one twice.
+        bool On(FlowScreen screen) => driver != null && driver.Session != null && driver.Screen == screen;
+
         void OnPlay()
         {
-            if (driver != null) driver.StartPlaying();
+            if (On(FlowScreen.Start)) driver.StartPlaying();
             Refresh();
         }
 
@@ -132,19 +136,20 @@ namespace CubeHaul.UI
 
         void OnNext()
         {
-            if (driver != null && driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
-            else if (driver != null) driver.NextLevel();
+            if (!On(FlowScreen.Won) || (menu != null && menu.IsOpen)) return;
+            if (driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
+            else driver.NextLevel();
             Refresh();
         }
 
         void OnAddSlot()
         {
-            if (driver != null) driver.AddSlot();
+            if (On(FlowScreen.Stuck)) driver.AddSlot();
         }
 
         void OnRetry()
         {
-            if (driver != null) driver.Retry();
+            if (On(FlowScreen.Stuck)) driver.Retry();
             Refresh();
         }
     }

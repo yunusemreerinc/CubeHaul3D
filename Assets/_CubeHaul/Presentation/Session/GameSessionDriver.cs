@@ -456,6 +456,18 @@ namespace CubeHaul.Presentation.Session
 
         public bool Retry() => Restart();
 
+        /// <summary>
+        /// Leaving the level for the menus (Task 30, docs/NAVIGATION.md): the same level back on its start screen, so
+        /// nothing moves under the menus and the play left behind is not kept. The progress does not change (a level is
+        /// saved when it is won). False with no level.
+        /// </summary>
+        public bool Leave()
+        {
+            if (level == null) return false;
+            Begin(level, playing, true);
+            return true;
+        }
+
         /// <summary>1x → 2x → 3x → 1x; returns the new speed.</summary>
         public int CycleSpeed()
         {

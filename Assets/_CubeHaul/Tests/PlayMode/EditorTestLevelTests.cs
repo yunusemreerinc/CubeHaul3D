@@ -35,7 +35,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = scene.Session;
             driver.UseLevels(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors());
             driver.UseThemes(Gameplay.Themes.ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json")));
-            scene.Menu.ShowOnStart = true; // as in the game scene
+            scene.Home.ShowOnStart = true; // as in the game scene (Task 30)
             return driver;
         }
 
@@ -60,6 +60,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start), "on the start screen");
             Assert.That(scene.SessionControls.Title.text, Is.EqualTo("Editor Test"));
             Assert.That(scene.Menu.IsOpen, Is.False, "the theme menu stays closed");
+            Assert.That(scene.Home.IsOpen, Is.False, "Home too: the level plays at once");
             Assert.That(EditorTestLevel.IsPending, Is.False, "taken once");
             Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(draft.CubeCount));
         }
@@ -76,7 +77,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(driver.IsTestLevel, Is.False);
             Assert.That(EditorTestLevel.IsPending, Is.False);
-            Assert.That(scene.Menu.IsOpen, Is.True, "the game starts as usual, on the theme cards");
+            Assert.That(scene.Home.IsOpen, Is.True, "the game starts as usual, on Home");
         }
     }
 }
