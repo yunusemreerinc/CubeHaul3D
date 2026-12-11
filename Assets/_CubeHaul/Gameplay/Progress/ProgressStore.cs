@@ -13,13 +13,19 @@ namespace CubeHaul.Gameplay.Progress
         FromBackup,
         /// <summary>Neither could be read: a fresh start (the unreadable save is kept aside).</summary>
         Reset,
+        /// <summary>
+        /// The save was missing or could not be read, but a write that stopped just before taking its place was complete:
+        /// that newest save is used (Task 29, docs/SAVE_RELIABILITY.md).
+        /// </summary>
+        FromUnfinishedWrite,
     }
 
     /// <summary>
-    /// Loads and saves the player's progress (Task 19, docs/PROGRESS.md) with a safe fallback: the save, else the one
-    /// before it, else a fresh start. A save that cannot be used (cut short, edited, from a newer game) is kept aside
-    /// before anything is written over it. Never throws on a bad save; a failing write is reported, not thrown, so the
-    /// game goes on. Engine-free.
+    /// Loads and saves the player's progress (Task 19, docs/PROGRESS.md; Task 29, docs/SAVE_RELIABILITY.md) with a safe
+    /// fallback: the save, else a complete write cut before it took the save's place, else the last good save before it,
+    /// else a fresh start. A save that cannot be used (cut short, edited, from a newer game) is kept aside and never
+    /// becomes the backup. Never throws on a bad save; a failing write is reported, not thrown, so the game goes on.
+    /// Engine-free.
     /// </summary>
     public sealed class ProgressStore
     {
@@ -37,54 +43,28 @@ namespace CubeHaul.Gameplay.Progress
 
         public PlayerProgress Load()
         {
-            LastProblem = null;
-            string main = storage.ReadMain();
-            string backup = storage.ReadBackup();
-            if (main == null && backup == null)
-            {
-                LastOutcome = ProgressLoadOutcome.New;
-                return new PlayerProgress();
-            }
-            if (main != null)
-            {
-                ProgressReadResult r = ProgressCodec.Read(main);
-                if (r.Ok)
-                {
-                    LastOutcome = ProgressLoadOutcome.Loaded;
-                    return r.Progress;
-                }
-                LastProblem = "save: " + r.Problem;
-                storage.KeepAside(main);
-            }
-            if (backup != null)
-            {
-                ProgressReadResult b = ProgressCodec.Read(backup);
-                if (b.Ok)
-                {
-                    LastOutcome = ProgressLoadOutcome.FromBackup;
-                    return b.Progress;
-                }
-                LastProblem = (LastProblem == null ? "" : LastProblem + "; ") + "backup: " + b.Problem;
-                if (main == null) storage.KeepAside(backup);
-            }
-            LastOutcome = ProgressLoadOutcome.Reset;
-            return new PlayerProgress();
+            PlayerProgress p = SaveLoader.Load(storage, Read, () => new PlayerProgress(), "save", out ProgressLoadOutcome outcome, out string problem);
+            LastOutcome = outcome;
+            LastProblem = problem;
+            return p;
         }
 
         /// <summary>Writes the progress; false (and <see cref="LastProblem"/>) if the storage failed.</summary>
         public bool Save(PlayerProgress progress)
         {
             if (progress == null) throw new ArgumentNullException(nameof(progress));
-            try
-            {
-                storage.Write(ProgressCodec.Write(progress));
-                return true;
-            }
-            catch (Exception e) when (e is System.IO.IOException || e is UnauthorizedAccessException || e is NotSupportedException)
-            {
-                LastProblem = "could not save: " + e.Message;
-                return false;
-            }
+            if (SaveLoader.TrySave(storage, ProgressCodec.Write(progress), IsUsable, out string problem)) return true;
+            LastProblem = problem;
+            return false;
+        }
+
+        /// <summary>Whether a save's text can be used by this game (read in full, checksum right, not from a newer game).</summary>
+        public static bool IsUsable(string text) => ProgressCodec.Read(text).Ok;
+
+        static SaveRead<PlayerProgress> Read(string text)
+        {
+            ProgressReadResult r = ProgressCodec.Read(text);
+            return new SaveRead<PlayerProgress>(r.Ok, r.Progress, r.Problem);
         }
     }
 }

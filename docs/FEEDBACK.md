@@ -30,9 +30,10 @@ Bir testin oynadığı aynı bölüm, sesli ve sessiz olarak kare kare aynı son
 - **Açma:** Panel alt çubuğun sağındaki **Settings** düğmesinden ve tema menüsünün sol üstündeki düğmeden (üç çizgi)
   açılıyor. Panel açıkken oyun bekliyor.
 - **Kayıt:** Her değişiklik hemen kaydediliyor: `persistentDataPath/settings.json`, ilerleme kaydından ayrı.
-- **Dosya biçimi:** İlerleme kaydıyla aynı güvenli düzen (Görev 19): sürümlü JSON ve sağlama toplamı; geçici dosya,
-  yedek, sonra değiştirme. Bozuk bir dosyada yedek kullanılıyor; o da bozuksa varsayılanlar kullanılıyor ve bozuk
-  metin `.unreadable` olarak saklanıyor.
+- **Dosya biçimi:** İlerleme kaydıyla aynı güvenli düzen (Görev 19, Görev 29: [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):
+  sürümlü JSON ve sağlama toplamı; geri okunan geçici dosya, yalnızca geçerli kayıttan yedek, sonra yeniden
+  adlandırma. Bozuk bir dosyada yarım kalmış tam bir yazma ya da yedek kullanılıyor; o da yoksa varsayılanlar
+  kullanılıyor ve bozuk metin `.unreadable` olarak saklanıyor.
 - **Eski cihazlar:** İlk açılışta efektler cihaza göre kısılıyor:
   - 2 GB'tan az bellek ya da en çok 2 çekirdek: **Off**,
   - 3 GB'tan az ya da en çok 4 çekirdek: **Low**.

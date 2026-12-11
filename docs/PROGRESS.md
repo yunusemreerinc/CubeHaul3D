@@ -79,15 +79,16 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm ve tamamlananlar üzerinden FNV-1a (32 bit). Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
-- **Güvenli yazma:**
-  1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor.
-  2. Mevcut kayıt `progress.json.bak` oluyor.
-  3. Yeni metin `progress.json`'ın yerine geçiyor.
+- **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
+  1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.
+  2. Mevcut kayıt geçerliyse `progress.json.bak` oluyor; geçersizse `.unreadable` oluyor ve yedek değişmiyor.
+  3. Yeni metin yeniden adlandırmayla `progress.json`'ın yerine geçiyor.
 
-  Yazma hangi anda kesilirse kesilsin okunabilir bir kayıt kalıyor.
+  Yazma hangi anda kesilirse kesilsin son geçerli kayıt (ya da yeni kayıt) okunabiliyor.
 - **Güvenli okuma (`ProgressStore.Load`):**
-  1. Önce `progress.json` deneniyor, olmazsa bir önceki kayıt (`.bak`).
-  2. İkisi de okunamazsa temiz başlangıç yapılıyor.
+  1. Önce `progress.json` deneniyor, olmazsa tamamı yazılmış ama yerine geçememiş bir `.tmp`, olmazsa bir önceki
+     kayıt (`.bak`).
+  2. Hiçbiri okunamazsa temiz başlangıç yapılıyor.
   3. Kullanılamayan kayıt üstüne yazılmadan önce `progress.json.unreadable` olarak saklanıyor.
 
   Oyun hiçbir durumda durmuyor; Console'a bir uyarı düşüyor.
@@ -111,6 +112,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 | Test | Nerede | Ne sınar |
 |---|---|---|
 | `ProgressTests` (22) | EditMode + `dotnet test` | Kaydın metni sürümü ve checksum'ıyla gidip geliyor (tırnaklı ve Türkçe karakterli kimlikler dahil). 10 bozuk kayıt türü tanınıyor; elle değiştirilen ya da her uzunlukta kesilmiş kayıt okunmuyor; yeni sürümün kaydı kullanılmıyor. Kayıt yoksa yeni oyuncu. Bozuk kayıtta önceki kayıt kullanılıyor ve bozuk dosya kenara alınıyor; ikisi de okunamazsa temiz başlangıç. Gerçek dosyalarla: iki bölüm oynanıp kaydediliyor, yeni bir depo ile açılınca 3. bölümde; yarıda kalan yazma yok sayılıyor; bozuk kayıtta yedekten bir bölüm geri. Katalog: tema, kimlik, numara, kilit, tamamlanma ve sonraki bölüm. Yeni oyuncuda yalnızca 1. bölüm açık, kazanınca sonraki açılıyor. Üst çubuk yalnızca açık bölümlerde geziyor. Açılış kuralları. **Kabul:** sona iki bölüm eklenince, araya bir bölüm girince ve bir bölüm çıkarılınca eski kayıt bozulmuyor |
+| `SaveReliabilityTests` (12) | EditMode + `dotnet test` | Görev 29: yazmanın her adımında kesinti, disk dolu, izin hatası, sürüm 1 kayıtları, tek yazıcı ([SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)) |
 | `PublishedLevelsTests` (3) | EditMode + `dotnet test` | Bölümler bake edilmiş; iki kez okununca aynı içerik ve aynı tepsi. Tepsisi olmayan bölüm oynanmıyor. Yayın kilidi tutuyor; yer değiştiren, değişen, kaybolan, araya giren bölüm ve tema değişikliği yakalanıyor |
 | `ProgressSceneTests` (3) | **PlayMode** | **Kabul:** sahnede 1. bölüm kazanılınca kayıt yazılıyor. Sahne aynı kayıt dosyasıyla yeniden kurulunca ("kapanıp açılınca") oyun kendiliğinden 2. bölümde, başlangıç ekranında açılıyor; 1. bölüm tamamlanmış, 3. bölüm kilitli. Geri dönülen bölüm hatırlanıyor. Üst çubuk kilitli bölüme gitmiyor, Unlock All ile gidiyor. Bozuk kayıtla oyun 1. bölümden başlıyor, bozuk dosya kenarda, yerine sağlam kayıt yazılıyor |
 | `GameFlowSceneTests.TheTopBarGoesRoundTheLevels` (değişti) | **PlayMode** | Unlock All açık; üst çubuk temanın bölümlerini sarıyor (Görev 20: temalar, [THEMES.md](THEMES.md)) |
