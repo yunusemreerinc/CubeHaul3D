@@ -2698,7 +2698,11 @@ Hospital teması 24 bölüm: bir hastanenin eşyaları, yataktan helikopter pist
 ambulansı, Professions'ın hemşiresi ve doktoru tekrar edilmedi; bölüm adları bütün temalarda tek. Kızıl haç kullanılmadı:
 ilk yardım çantasında yeşil üstüne beyaz haç var.
 
-- **Tahta:** 48×36. Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (8 resim 48×36). Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
+  1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı:
+  Hospital Gown, Helipad, Medicine Bottle, Operating Lamp, Drip Stand, Heart Monitor, Arm Sling, Oxygen Tank.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hasta yatağı, tekerlekli sandalye, sedye, serum askısı, kalp monitörü, ilk yardım çantası, ilaç şişesi,
   neşter, cerrahi maske, eldivenler, ameliyat lambası, kan torbası, alçı, kol askısı, defibrilatör, oksijen tüpü, göz
@@ -2712,30 +2716,30 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Wheelchair** | `level-3017-hosp-wheelchair.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %100 | Easy |
+| 1 | **Wheelchair** | `level-3017-hosp-wheelchair.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
 | 2 | **Hospital Gown** | `level-3018-hosp-hospital-gown.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
-| 3 | **Medical Gloves** | `level-3019-hosp-medical-gloves.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
-| 4 | **Eye Chart** | `level-3020-hosp-eye-chart.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
-| 5 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %92 | Easy |
+| 3 | **Medical Gloves** | `level-3019-hosp-medical-gloves.level.json` | 48×48 | 2304 | 4 | all | 5 | 75 | %96 | Easy |
+| 4 | **Eye Chart** | `level-3020-hosp-eye-chart.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %96 | Easy |
+| 5 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×48 | 2304 | 4 | all | 5 | 63 | %92 | Easy |
 | 6 | **Helipad** | `level-3022-hosp-helipad.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %88 | Medium |
-| 7 | **First Aid Kit** | `level-3023-hosp-first-aid-kit.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %83 | Medium |
+| 7 | **First Aid Kit** | `level-3023-hosp-first-aid-kit.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Medicine Bottle** | `level-3024-hosp-medicine-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %79 | Medium |
-| 9 | **Surgical Mask** | `level-3025-hosp-surgical-mask.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
+| 9 | **Surgical Mask** | `level-3025-hosp-surgical-mask.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %79 | Medium |
 | 10 | **Operating Lamp** | `level-3026-hosp-operating-lamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %75 | Medium |
-| 11 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %71 | Medium |
-| 12 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %71 | Medium |
-| 13 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %67 | Medium |
-| 14 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
-| 15 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 11 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 12 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 13 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
+| 14 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 15 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Drip Stand** | `level-3032-hosp-drip-stand.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %58 | Hard |
 | 17 | **Heart Monitor** | `level-3033-hosp-heart-monitor.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
-| 18 | **Scalpel** | `level-3034-hosp-scalpel.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 19 | **Plaster Cast** | `level-3035-hosp-plaster-cast.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %50 | Hard |
+| 18 | **Scalpel** | `level-3034-hosp-scalpel.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
+| 19 | **Plaster Cast** | `level-3035-hosp-plaster-cast.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
 | 20 | **Arm Sling** | `level-3036-hosp-arm-sling.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
 | 21 | **Oxygen Tank** | `level-3037-hosp-oxygen-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %46 | Hard |
-| 22 | **Defibrillator** | `level-3038-hosp-defibrillator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %33 | Expert |
+| 22 | **Defibrillator** | `level-3038-hosp-defibrillator.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
+| 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×48 | 2304 | 6 | all | 5 | 58 | %33 | Expert |
 
 ### 3.47 School: okul (rafta)
 
