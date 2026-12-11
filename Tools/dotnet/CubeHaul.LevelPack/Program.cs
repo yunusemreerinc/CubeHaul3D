@@ -327,6 +327,20 @@ namespace CubeHaul.LevelPack
         };
 
         /// <summary>
+        /// A last pass, only when <see cref="TierFallback"/> still gives no tray in the band (seeds 1–48): busier still,
+        /// and a slot fewer. Difficulties made before it keep theirs: they found one in the band without it.
+        /// </summary>
+        static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback2 =
+        {
+            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 2.5, 5), (OpenEdges.Sides, 2.5, 5), (OpenEdges.All, 3.0, 5), (OpenEdges.Sides, 3.0, 5), (OpenEdges.Bottom, 1.5, 5),
+                    (OpenEdges.Bottom, 2.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Sides, 1.0, 4) },
+            new (OpenEdges, double, int)[0],
+            new (OpenEdges, double, int)[0],
+            new (OpenEdges, double, int)[0],
+        };
+
+        /// <summary>
         /// Every level of the themes in five difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
         /// Very Easy is the level's picture, Easy to Extreme the picture with a busier background
         /// (<see cref="TierPictures"/>). Each tray is the closest to its difficulty's target win rate among the settings
@@ -388,9 +402,9 @@ namespace CubeHaul.LevelPack
                     double bestScore = double.PositiveInfinity;
                     // Seeds 1–12 first; only when none of them gives a tray in the band, 13–48 as well (a level whose
                     // difficulties were made before this second pass keeps them: it found one in the first).
-                    // Then, only when still none is in the band, the fallback settings with seeds 1–48.
-                    for (int pass = 0; pass < 3 && (pass == 0 || bestScore >= 10); pass++)
-                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : TierFallback[k])
+                    // Then, only when still none is in the band, the fallback settings with seeds 1–48, and then the last ones.
+                    for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 10); pass++)
+                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : pass == 2 ? TierFallback[k] : TierFallback2[k])
                     {
                         for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
                         {
