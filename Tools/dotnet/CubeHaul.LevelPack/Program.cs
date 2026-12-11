@@ -314,15 +314,18 @@ namespace CubeHaul.LevelPack
 
         /// <summary>
         /// Settings tried only when none of <see cref="TierPresets"/> gives a tray in the band, with seeds 1–48: busier
-        /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground). Levels
-        /// whose difficulties were made before these keep them: they found one in the band without them.
+        /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground), and
+        /// gentler ones for a Hard that the presets leave out of reach (a picture of many colours no one wins from the
+        /// bottom edge alone, which would leave no Extreme below it). Levels whose difficulties were made before these
+        /// keep them: they found one in the band without them.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
         {
             new (OpenEdges, double, int)[0],
             new[] { (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 2.0, 5), (OpenEdges.Bottom, 1.0, 5) },
             new (OpenEdges, double, int)[0],
-            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
+                    (OpenEdges.Sides, 2.0, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5) },
             new (OpenEdges, double, int)[0],
         };
 
