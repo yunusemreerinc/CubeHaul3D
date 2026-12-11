@@ -2204,7 +2204,10 @@ Toys teması 24 bölüm: oyun odasında oyuncaklar, kolaydan uzmana (`Tools/leve
 ve iç içe bebekleri, Robots'un kurmalı robotu, Amusement Park'ın atlıkarınca atı ve oyundaki lastik ördek (Rubber Duck) tekrar edilmedi; bu yüzden ördeğin adı Toy Duck; bölüm adları bütün
 temalarda tek.
 
-- **Tahta:** 48×36. Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 1728 küp, 5–14 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 2304 küp (48×36
+  olanlarda 1728), 5–14 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yapı blokları, değnek at, topaç, oyuncak ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
   bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
@@ -2219,28 +2222,28 @@ temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
+| 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
 | 2 | **Hobby Horse** | `level-2288-toy-hobby-horse.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %100 | Easy |
-| 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
+| 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %96 | Easy |
+| 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
 | 5 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
-| 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %92 | Easy |
-| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %88 | Medium |
+| 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %88 | Medium |
 | 8 | **Rocking Horse** | `level-2294-toy-rocking-horse.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %88 | Medium |
-| 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %83 | Medium |
+| 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %83 | Medium |
 | 10 | **Jack-in-the-Box** | `level-2296-toy-jack-in-the-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
-| 11 | **Marbles** | `level-2297-toy-marbles.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %79 | Medium |
-| 12 | **Pull-Along Dog** | `level-2298-toy-pull-along-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %75 | Medium |
+| 11 | **Marbles** | `level-2297-toy-marbles.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 69 | %79 | Medium |
+| 12 | **Pull-Along Dog** | `level-2298-toy-pull-along-dog.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Stacking Rings** | `level-2299-toy-stacking-rings.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %75 | Medium |
-| 14 | **Wind-Up Mouse** | `level-2300-toy-wind-up-mouse.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %71 | Medium |
-| 15 | **Kaleidoscope** | `level-2301-toy-kaleidoscope.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %71 | Medium |
+| 14 | **Wind-Up Mouse** | `level-2300-toy-wind-up-mouse.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %71 | Medium |
+| 15 | **Kaleidoscope** | `level-2301-toy-kaleidoscope.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %71 | Medium |
 | 16 | **Toy Soldier** | `level-2302-toy-toy-soldier.level.json` | 48×36 | 1728 | 11 | all | 5 | 73 | %67 | Medium |
-| 17 | **Bouncy Ball** | `level-2303-toy-bouncy-ball.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %58 | Hard |
+| 17 | **Bouncy Ball** | `level-2303-toy-bouncy-ball.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
 | 18 | **Shape Sorter** | `level-2304-toy-shape-sorter.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %58 | Hard |
 | 19 | **Toy Xylophone** | `level-2305-toy-toy-xylophone.level.json` | 48×36 | 1728 | 14 | all | 5 | 74 | %54 | Hard |
 | 20 | **Plush Bunny** | `level-2306-toy-plush-bunny.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %50 | Hard |
-| 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
-| 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %46 | Hard |
+| 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %50 | Hard |
+| 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 72 | %46 | Hard |
 | 23 | **Puzzle Cube** | `level-2309-toy-puzzle-cube.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
 | 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %33 | Expert |
 
