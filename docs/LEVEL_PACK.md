@@ -1663,9 +1663,12 @@ Weather teması 24 bölüm: hava durumları, en sadeden en kalabalığa (`Tools/
 `LevelSources/weather/`). Sky'ın bulutu, yağmur damlası, kar tanesi, şimşeği, şemsiyesi, hortumu ve rüzgar gülü,
 Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın kardan adamı tekrar edilmedi.
 
-- **Tahta:** 48×36. Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` / `#5aa64a`), gri
-  gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` / `#2f4a36`), kış
-  gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (14 resim 48×36). Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` /
+  `#5aa64a`), gri gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` /
+  `#2f4a36`), kış gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 2304
+  küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (10 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 14 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Güneşli gün, parçalı bulutlu, termometre, rüzgar hortumu (windsock), yağmur çizmeleri, dolu, buz
   sarkıtları, sis, kasırga, tipi, sıcak hava dalgası ve hava durumu haritası.
@@ -1686,25 +1689,25 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 | 3 | **Overcast** | `level-2844-weather-overcast.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %96 | Easy |
 | 4 | **Thermometer** | `level-543-weather-thermometer.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %92 | Easy |
 | 5 | **Drizzle** | `level-2845-weather-drizzle.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %92 | Easy |
-| 6 | **Windsock** | `level-544-weather-windsock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
-| 7 | **Frost** | `level-2846-weather-frost.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 6 | **Windsock** | `level-544-weather-windsock.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 7 | **Frost** | `level-2846-weather-frost.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %88 | Medium |
 | 8 | **Rain Boots** | `level-545-weather-rain-boots.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %83 | Medium |
 | 9 | **Rainbow After Rain** | `level-2847-weather-rainbow-after-rain.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %83 | Medium |
 | 10 | **Sleet** | `level-2848-weather-sleet.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %79 | Medium |
-| 11 | **Thunderstorm** | `level-2849-weather-thunderstorm.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %79 | Medium |
+| 11 | **Thunderstorm** | `level-2849-weather-thunderstorm.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %79 | Medium |
 | 12 | **Rain Gauge** | `level-2850-weather-rain-gauge.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Weather Balloon** | `level-2851-weather-balloon.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %75 | Medium |
 | 14 | **Hail** | `level-546-weather-hail.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %71 | Medium |
 | 15 | **Dust Storm** | `level-2852-weather-dust-storm.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %71 | Medium |
-| 16 | **Icicles** | `level-547-weather-icicles.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %67 | Medium |
+| 16 | **Icicles** | `level-547-weather-icicles.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %67 | Medium |
 | 17 | **Windy Day** | `level-2853-weather-windy-day.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %67 | Medium |
-| 18 | **Fog** | `level-548-weather-fog.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %62 | Hard |
-| 19 | **Weather Station** | `level-2854-weather-station.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %62 | Hard |
-| 20 | **Hurricane** | `level-549-weather-hurricane.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
-| 21 | **Barometer** | `level-2855-weather-barometer.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %54 | Hard |
-| 22 | **Blizzard** | `level-550-weather-blizzard.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 63 | %50 | Hard |
+| 18 | **Fog** | `level-548-weather-fog.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 58 | %62 | Hard |
+| 19 | **Weather Station** | `level-2854-weather-station.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 64 | %62 | Hard |
+| 20 | **Hurricane** | `level-549-weather-hurricane.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %58 | Hard |
+| 21 | **Barometer** | `level-2855-weather-barometer.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %54 | Hard |
+| 22 | **Blizzard** | `level-550-weather-blizzard.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 69 | %50 | Hard |
 | 23 | **Heat Wave** | `level-551-weather-heat-wave.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
-| 24 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×36 | 1728 | 10 | all | 5 | 76 | %38 | Expert |
+| 24 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %38 | Expert |
 
 ### 3.27 Continents: kıtalar (rafta)
 

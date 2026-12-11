@@ -944,9 +944,8 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("weather", e.Name)));
-                // 48 x 36, every cell filled.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled.
+                AssertDrawn48x36OrPadded(level);
                 // (A storm can gather over a grey day, a weather station's clouds can be grey: some sky has its own ground.)
                 Assert.That(skies.Keys.Any(k => level.Picture.Palette.Contains(k) && level.Picture.Palette.Contains(skies[k])), Is.True, e.LevelId + ": a sky over its own ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 11));
