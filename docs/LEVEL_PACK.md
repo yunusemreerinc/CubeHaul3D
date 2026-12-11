@@ -2958,7 +2958,11 @@ Index), Buildings'in kütüphanesi (Library), University'nin masa lambası (Desk
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde yayınevi ya da kütüphane adı, logosu ya da amblemi
 yok.
 
-- **Tahta:** 48×36. Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+  5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Quiet
+  Sign, Bean Bag, Card Catalog, Bookshelf, Quill and Inkwell, Book Cart, Circulation Desk, Pop-Up Book, Rare Book.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kütüphane kartı, atlas, tarih damgası, okuma koltuğu, çalışma bölmesi, sessizlik levhası, kitap kurdu,
   armut koltuk, kart katalog dolabı, kitaplık, kitap desteği, kitap iade kutusu, tüy kalem ve hokka, kitap arabası,
@@ -2973,30 +2977,30 @@ yok.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Library Card** | `level-3138-lib-library-card.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
-| 2 | **Atlas** | `level-3139-lib-atlas.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 3 | **Date Stamp** | `level-3140-lib-date-stamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 4 | **Reading Chair** | `level-3141-lib-reading-chair.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %92 | Easy |
-| 5 | **Study Carrel** | `level-3142-lib-study-carrel.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 1 | **Library Card** | `level-3138-lib-library-card.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Atlas** | `level-3139-lib-atlas.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Date Stamp** | `level-3140-lib-date-stamp.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %96 | Easy |
+| 4 | **Reading Chair** | `level-3141-lib-reading-chair.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %92 | Easy |
+| 5 | **Study Carrel** | `level-3142-lib-study-carrel.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %88 | Medium |
 | 6 | **Quiet Sign** | `level-3143-lib-quiet-sign.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %88 | Medium |
-| 7 | **Bookworm** | `level-3144-lib-bookworm.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 7 | **Bookworm** | `level-3144-lib-bookworm.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Bean Bag** | `level-3145-lib-bean-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
 | 9 | **Card Catalog** | `level-3146-lib-card-catalog.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %79 | Medium |
 | 10 | **Bookshelf** | `level-3147-lib-bookshelf.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
-| 11 | **Bookends** | `level-3148-lib-bookends.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %71 | Medium |
-| 12 | **Book Drop** | `level-3149-lib-book-drop.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
+| 11 | **Bookends** | `level-3148-lib-bookends.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 12 | **Book Drop** | `level-3149-lib-book-drop.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
 | 13 | **Quill and Inkwell** | `level-3150-lib-quill-and-inkwell.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %67 | Medium |
 | 14 | **Book Cart** | `level-3151-lib-book-cart.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %62 | Hard |
-| 15 | **Dictionary** | `level-3152-lib-dictionary.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %62 | Hard |
-| 16 | **Comic Book** | `level-3153-lib-comic-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 15 | **Dictionary** | `level-3152-lib-dictionary.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %62 | Hard |
+| 16 | **Comic Book** | `level-3153-lib-comic-book.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %58 | Hard |
 | 17 | **Circulation Desk** | `level-3154-lib-circulation-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
-| 18 | **Barcode Scanner** | `level-3155-lib-barcode-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
-| 19 | **Magazine Rack** | `level-3156-lib-magazine-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
-| 20 | **Microfilm Reader** | `level-3157-lib-microfilm-reader.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
+| 18 | **Barcode Scanner** | `level-3155-lib-barcode-scanner.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Magazine Rack** | `level-3156-lib-magazine-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 20 | **Microfilm Reader** | `level-3157-lib-microfilm-reader.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %46 | Hard |
 | 21 | **Pop-Up Book** | `level-3158-lib-pop-up-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
 | 22 | **Rare Book** | `level-3159-lib-rare-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %38 | Expert |
-| 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %33 | Expert |
+| 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
+| 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
 
 ### 3.52 Museum: müze (rafta)
 
