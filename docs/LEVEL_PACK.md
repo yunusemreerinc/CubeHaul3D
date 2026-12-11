@@ -2021,9 +2021,11 @@ Spacecraft teması 24 bölüm: uzay araçları, en sadeden en kalabalığa (`Too
 `LevelSources/spacecraft/`). Space'in roketi, UFO'su, uydusu, keşif aracı, uzay mekiği, uzay istasyonu ve teleskobu,
 Cars'ın roketi tekrar edilmedi.
 
-- **Tahta:** 48×36. Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın yüzeyi, Mars
-  helikopterinin altında Mars, fırlatma rampasının altında Dünya (sonradan eklenen ay arabası,
-  Mars üssü ve yer istasyonu da öyle); 1728 küp, 6–13 renk.
+- **Tahta:** 48×48 (12 resim 48×36). Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın
+  yüzeyi, Mars helikopterinin altında Mars, fırlatma rampasının altında Dünya (sonradan eklenen ay arabası, Mars üssü ve
+  yer istasyonu da öyle); 2304 küp (48×36 olanlarda 1728), 6–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dönüş kapsülü, Ay iniş aracı, uzay sondası, güneş yelkeni, kaçış kapsülü, Mars helikopteri, uzay
   uçağı, kargo gemisi (Space Freighter), yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
@@ -2042,28 +2044,28 @@ Cars'ın roketi tekrar edilmedi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Capsule** | `level-620-craft-capsule.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
 | 2 | **Lunar Lander** | `level-621-craft-lunar-lander.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %96 | Easy |
-| 3 | **Space Tug** | `level-2872-craft-space-tug.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
+| 3 | **Space Tug** | `level-2872-craft-space-tug.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %96 | Easy |
 | 4 | **Space Probe** | `level-622-craft-space-probe.level.json` | 48×36 | 1728 | 8 | all | 5 | 53 | %92 | Easy |
-| 5 | **Space Taxi** | `level-2873-craft-space-taxi.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %92 | Easy |
-| 6 | **Solar Sail** | `level-623-craft-solar-sail.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %88 | Medium |
-| 7 | **Cargo Capsule** | `level-2874-craft-cargo-capsule.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %88 | Medium |
-| 8 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %83 | Medium |
+| 5 | **Space Taxi** | `level-2873-craft-space-taxi.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %92 | Easy |
+| 6 | **Solar Sail** | `level-623-craft-solar-sail.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 7 | **Cargo Capsule** | `level-2874-craft-cargo-capsule.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
+| 8 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %83 | Medium |
 | 9 | **Orbital Hotel** | `level-2875-craft-orbital-hotel.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %83 | Medium |
 | 10 | **Mars Helicopter** | `level-625-craft-mars-helicopter.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %79 | Medium |
 | 11 | **Rocket Booster** | `level-2876-craft-rocket-booster.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %79 | Medium |
-| 12 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 12 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Lunar Rover** | `level-2877-craft-lunar-rover.level.json` | 48×36 | 1728 | 11 | all | 5 | 75 | %75 | Medium |
-| 14 | **Ground Station** | `level-2878-craft-ground-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 59 | %71 | Medium |
+| 14 | **Ground Station** | `level-2878-craft-ground-station.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %71 | Medium |
 | 15 | **Space Elevator** | `level-2879-craft-space-elevator.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %71 | Medium |
-| 16 | **Space Freighter** | `level-627-craft-cargo-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %67 | Medium |
+| 16 | **Space Freighter** | `level-627-craft-cargo-ship.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %67 | Medium |
 | 17 | **Ion Drive Probe** | `level-2880-craft-ion-drive-probe.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %62 | Hard |
-| 18 | **Space Ark** | `level-2881-craft-space-ark.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %62 | Hard |
-| 19 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
+| 18 | **Space Ark** | `level-2881-craft-space-ark.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %62 | Hard |
+| 19 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %58 | Hard |
 | 20 | **Mars Base** | `level-2882-craft-mars-base.level.json` | 48×36 | 1728 | 13 | all | 5 | 68 | %54 | Hard |
-| 21 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %50 | Hard |
+| 21 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %50 | Hard |
 | 22 | **Comet Lander** | `level-2883-craft-comet-lander.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %46 | Hard |
 | 23 | **Launch Pad** | `level-630-craft-launch-pad.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
-| 24 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×36 | 1728 | 12 | all | 5 | 61 | %38 | Expert |
+| 24 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %38 | Expert |
 
 ### 3.34 Emojis: emojiler (rafta)
 

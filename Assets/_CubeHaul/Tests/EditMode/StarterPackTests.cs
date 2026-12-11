@@ -1174,9 +1174,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("spacecraft", e.Name)));
-                // 48 x 36, every cell filled: starry space, over the Moon, Mars or the Earth where a craft lands or lifts off.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: starry space, over
+                // the Moon, Mars or the Earth where a craft lands or lifts off.
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#0f1640"), e.LevelId + ": space");
                 Assert.That(level.Picture.Palette, Does.Contain("#ffffff"), e.LevelId + ": the stars");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 13));
