@@ -13,6 +13,9 @@ of a picture are nearer than MIN_DISTANCE (RGB).
 
     python3 Tools/level-art/draw_communication.py LevelSources/communication
 
+The pictures are drawn 48 x 36; those whose top row and bottom row are each one colour were then made 48 x 48
+by Tools/level-art/pad_to_48x48.py (six rows more above and below): run it again after drawing them.
+
 Needs Pillow.
 """
 import itertools, math, os, sys

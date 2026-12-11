@@ -2254,8 +2254,11 @@ Communication teması 24 bölüm: eskiden yeniye haber göndermenin yolları, ko
 çağrı cihazı, faksı, uydu anteni, radyosu, megafonu ve zarfları, Retro'nun çevirmeli telefonu tekrar edilmedi; bölüm
 adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz, kum ya da kaldırım;
-  1728 küp, 5–13 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz,
+  kum ya da kaldırım; 2304 küp (48×36 olanlarda 1728), 5–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
+  Cordless Phone, Smartwatch.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Teneke kutu telefon, duman işareti, kulaklık, telsiz, işaret lambası, ankesörlü telefon, telgraf anahtarı,
   uydu çanağı, radyo kulesi, konuşan davul, Wi-Fi modem, şişedeki mektup, telsiz telefon, kapaklı telefon, telesekreter,
@@ -2270,30 +2273,30 @@ adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Tin Can Phone** | `level-2311-comm-tin-can-phone.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Smoke Signal** | `level-2312-comm-smoke-signal.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 3 | **Headset** | `level-2313-comm-headset.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 4 | **Walkie-Talkie** | `level-2314-comm-walkie-talkie.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %88 | Medium |
-| 6 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
-| 7 | **Telegraph Key** | `level-2317-comm-telegraph-key.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %83 | Medium |
-| 8 | **Satellite Dish** | `level-2318-comm-satellite-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %83 | Medium |
-| 9 | **Radio Tower** | `level-2319-comm-radio-tower.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %79 | Medium |
-| 10 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %79 | Medium |
-| 11 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %75 | Medium |
-| 12 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 1 | **Tin Can Phone** | `level-2311-comm-tin-can-phone.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Smoke Signal** | `level-2312-comm-smoke-signal.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %96 | Easy |
+| 3 | **Headset** | `level-2313-comm-headset.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %96 | Easy |
+| 4 | **Walkie-Talkie** | `level-2314-comm-walkie-talkie.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %92 | Easy |
+| 5 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
+| 6 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %88 | Medium |
+| 7 | **Telegraph Key** | `level-2317-comm-telegraph-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %83 | Medium |
+| 8 | **Satellite Dish** | `level-2318-comm-satellite-dish.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 9 | **Radio Tower** | `level-2319-comm-radio-tower.level.json` | 48×48 | 2304 | 7 | all | 5 | 76 | %79 | Medium |
+| 10 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %79 | Medium |
+| 11 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %75 | Medium |
+| 12 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %75 | Medium |
 | 13 | **Cordless Phone** | `level-2323-comm-cordless-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %71 | Medium |
-| 14 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
-| 15 | **Answering Machine** | `level-2325-comm-answering-machine.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
-| 16 | **Webcam** | `level-2326-comm-webcam.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %58 | Hard |
-| 17 | **Ham Radio** | `level-2327-comm-ham-radio.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %58 | Hard |
-| 18 | **Carrier Pigeon** | `level-2328-comm-carrier-pigeon.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %54 | Hard |
+| 14 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
+| 15 | **Answering Machine** | `level-2325-comm-answering-machine.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 16 | **Webcam** | `level-2326-comm-webcam.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %58 | Hard |
+| 17 | **Ham Radio** | `level-2327-comm-ham-radio.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %58 | Hard |
+| 18 | **Carrier Pigeon** | `level-2328-comm-carrier-pigeon.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %54 | Hard |
 | 19 | **Smartwatch** | `level-2329-comm-smartwatch.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
-| 20 | **Signal Flags** | `level-2330-comm-signal-flags.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %50 | Hard |
-| 21 | **Switchboard** | `level-2331-comm-switchboard.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %46 | Hard |
-| 22 | **Baby Monitor** | `level-2332-comm-baby-monitor.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %42 | Expert |
-| 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %38 | Expert |
-| 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×36 | 1728 | 13 | all | 5 | 71 | %33 | Expert |
+| 20 | **Signal Flags** | `level-2330-comm-signal-flags.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %50 | Hard |
+| 21 | **Switchboard** | `level-2331-comm-switchboard.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %46 | Hard |
+| 22 | **Baby Monitor** | `level-2332-comm-baby-monitor.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %42 | Expert |
+| 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %38 | Expert |
+| 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %33 | Expert |
 
 ### 3.38 Computers: bilgisayarlar (rafta)
 
