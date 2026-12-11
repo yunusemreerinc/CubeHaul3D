@@ -1920,9 +1920,12 @@ Buildings teması 24 bölüm: bina türleri, en sadeden en kalabalığa (`Tools/
 `LevelSources/buildings/`). Halloween'in perili evi, Clocks'un saat kulesi, Geometry'nin piramidi ve Amusement Park'ın
 sirk çadırı tekrar edilmedi.
 
-- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`), deniz fenerinde ve
-  asma köprüde deniz (`#2f6fd1`); 1728 küp, 5–11 renk. Alışveriş merkezi otoparksız, çimenin
-  üstünde: tam genişlikte bir yapı en zor zorluğunun yapılmasına izin vermedi.
+- **Tahta:** 48×48 (10 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`),
+  deniz fenerinde ve asma köprüde deniz (`#2f6fd1`); 2304 küp (48×36 olanlarda 1728), 5–11 renk. Alışveriş merkezi
+  otoparksız, çimenin üstünde: tam genişlikte bir yapı en zor zorluğunun yapılmasına izin vermedi.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Lighthouse, Windmill, Skyscraper, Schoolhouse, Treehouse, Fire Station, Castle, Shopping Mall, Pagoda, Stadium.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** İglo, kamp çadırı, kütük ev, deniz feneri, yel değirmeni, gökdelen, ağaç ev, kale, pagoda, asma köprü ve
   stadyum. İlk planda olan cami çıkarıldı.
@@ -1938,29 +1941,29 @@ sirk çadırı tekrar edilmedi.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Igloo** | `level-597-building-igloo.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
-| 2 | **Tent** | `level-598-building-tent.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %96 | Easy |
-| 3 | **Bungalow** | `level-2819-building-bungalow.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %96 | Easy |
-| 4 | **Log Cabin** | `level-599-building-log-cabin.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %92 | Easy |
-| 5 | **Barn** | `level-2820-building-barn.level.json` | 48×36 | 1728 | 7 | all | 5 | 57 | %92 | Easy |
+| 1 | **Igloo** | `level-597-building-igloo.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Tent** | `level-598-building-tent.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %96 | Easy |
+| 3 | **Bungalow** | `level-2819-building-bungalow.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %96 | Easy |
+| 4 | **Log Cabin** | `level-599-building-log-cabin.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %92 | Easy |
+| 5 | **Barn** | `level-2820-building-barn.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %92 | Easy |
 | 6 | **Lighthouse** | `level-600-building-lighthouse.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %88 | Medium |
-| 7 | **Apartment Block** | `level-2821-building-apartment-block.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %88 | Medium |
+| 7 | **Apartment Block** | `level-2821-building-apartment-block.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %88 | Medium |
 | 8 | **Windmill** | `level-601-building-windmill.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %83 | Medium |
-| 9 | **Clinic** | `level-2822-building-clinic.level.json` | 48×36 | 1728 | 8 | all | 5 | 55 | %83 | Medium |
-| 10 | **Museum** | `level-2823-building-museum.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %79 | Medium |
-| 11 | **Greenhouse** | `level-2824-building-greenhouse.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %79 | Medium |
+| 9 | **Clinic** | `level-2822-building-clinic.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
+| 10 | **Museum** | `level-2823-building-museum.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %79 | Medium |
+| 11 | **Greenhouse** | `level-2824-building-greenhouse.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %79 | Medium |
 | 12 | **Skyscraper** | `level-602-building-skyscraper.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
-| 13 | **Library** | `level-2825-building-library.level.json` | 48×36 | 1728 | 10 | all | 5 | 57 | %75 | Medium |
+| 13 | **Library** | `level-2825-building-library.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %75 | Medium |
 | 14 | **Schoolhouse** | `level-2826-building-schoolhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %71 | Medium |
-| 15 | **Thatched Cottage** | `level-2827-building-thatched-cottage.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %71 | Medium |
+| 15 | **Thatched Cottage** | `level-2827-building-thatched-cottage.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %71 | Medium |
 | 16 | **Treehouse** | `level-603-building-treehouse.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %67 | Medium |
-| 17 | **Train Station** | `level-2828-building-train-station.level.json` | 48×36 | 1728 | 10 | all | 5 | 73 | %62 | Hard |
+| 17 | **Train Station** | `level-2828-building-train-station.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %62 | Hard |
 | 18 | **Fire Station** | `level-2829-building-fire-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %62 | Hard |
 | 19 | **Castle** | `level-604-building-castle.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %58 | Hard |
-| 20 | **Workshop** | `level-2830-building-workshop.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %54 | Hard |
+| 20 | **Workshop** | `level-2830-building-workshop.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %54 | Hard |
 | 21 | **Shopping Mall** | `level-2831-building-shopping-mall.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %54 | Hard |
 | 22 | **Pagoda** | `level-605-building-pagoda.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %50 | Hard |
-| 23 | **Suspension Bridge** | `level-606-building-suspension-bridge.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %42 | Expert |
+| 23 | **Suspension Bridge** | `level-606-building-suspension-bridge.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %42 | Expert |
 | 24 | **Stadium** | `level-607-building-stadium.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
 
 ### 3.32 Retro: retro eşyalar (rafta)
