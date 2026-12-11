@@ -2093,8 +2093,11 @@ dini semboller, 13 burç, müzik çalar düğmeleri, ünlem ve soru işaretleri,
 renkli daireler, kareler ve elmaslar (`Tools/level-art/draw_emojis.py`, kaynaklar `LevelSources/emojis/`). Middle
 Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka emoji grupları da alacak.
 
-- **Tahta:** 48×36, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 1728 küp, 2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler 2–9,
-  aktiviteler 2–9, nesneler 2–8, semboller 2–6).
+- **Tahta:** 48×48 (761 resim 48×36), yumuşak lila zemin (`#d6cdea`) üstünde emoji; 2304 küp (48×36 olanlarda 1728),
+  2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler
+  2–9, aktiviteler 2–9, nesneler 2–8, semboller 2–6).
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (882 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 761 resim 48×36 kaldı.
 - **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
   Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
   Face aynı yüzün döndürülmüşü. Eller parçalardan (avuç, yuvarlak uçlu parmaklar, başparmak) kuruluyor: parçalar önce

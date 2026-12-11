@@ -2000,9 +2000,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("emojis", e.Name)));
-                // 48 x 36, every cell filled: the emoji on soft lilac.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the emoji on soft
+                // lilac.
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d6cdea"), e.LevelId + ": the lilac background");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(2, 10));
                 // By difficulty: never easier than the one before.
