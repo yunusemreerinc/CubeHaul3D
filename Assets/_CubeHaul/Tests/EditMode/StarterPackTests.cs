@@ -1533,9 +1533,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("organs", e.Name)));
-                // 48 x 36, every cell filled: an organ as in an anatomy chart, on a pale clinic blue.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: an organ as in an
+                // anatomy chart, on a pale clinic blue.
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d8ecf2"), e.LevelId + ": the chart's blue");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }

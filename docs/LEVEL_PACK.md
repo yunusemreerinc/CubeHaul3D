@@ -2648,7 +2648,10 @@ Organs teması 24 bölüm: insan vücudunun organları, bir okul anatomi şemas�
 (Eye) ve dişi (Tooth) tekrar edilmedi; burada Human Brain, Lungs and Windpipe, Human Eye ve Molar var, bölüm adları
 bütün temalarda tek.
 
-- **Tahta:** 48×36. Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (16 resim 48×36). Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 2304 küp (48×36
+  olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kalp, beyin, akciğerler ve soluk borusu, karaciğer, mide, böbrekler, ince bağırsak, kalın bağırsak,
   pankreas, dalak, safra kesesi, mesane, göz, iç kulak, azı dişi, deri, pazı kası, tiroit, yemek borusu, apandis,
@@ -2671,20 +2674,20 @@ bütün temalarda tek.
 | 7 | **Large Intestine** | `level-2999-organ-large-intestine.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
 | 8 | **Gallbladder** | `level-3000-organ-gallbladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 53 | %88 | Medium |
 | 9 | **Bladder** | `level-3001-organ-bladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %83 | Medium |
-| 10 | **Inner Ear** | `level-3002-organ-inner-ear.level.json` | 48×36 | 1728 | 4 | all | 5 | 64 | %79 | Medium |
+| 10 | **Inner Ear** | `level-3002-organ-inner-ear.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %79 | Medium |
 | 11 | **Appendix** | `level-3003-organ-appendix.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %75 | Medium |
 | 12 | **Spinal Cord** | `level-3004-organ-spinal-cord.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %71 | Medium |
 | 13 | **Lungs and Windpipe** | `level-3005-organ-lungs.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
 | 14 | **Kidneys** | `level-3006-organ-kidneys.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
-| 15 | **Spleen** | `level-3007-organ-spleen.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
-| 16 | **Biceps** | `level-3008-organ-biceps.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %62 | Hard |
+| 15 | **Spleen** | `level-3007-organ-spleen.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %62 | Hard |
+| 16 | **Biceps** | `level-3008-organ-biceps.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %62 | Hard |
 | 17 | **Thyroid** | `level-3009-organ-thyroid.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
 | 18 | **Diaphragm** | `level-3010-organ-diaphragm.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
-| 19 | **Voice Box** | `level-3011-organ-voice-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
-| 20 | **Liver** | `level-3012-organ-liver.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
-| 21 | **Pancreas** | `level-3013-organ-pancreas.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %46 | Hard |
-| 22 | **Molar** | `level-3014-organ-molar.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
-| 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
+| 19 | **Voice Box** | `level-3011-organ-voice-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %54 | Hard |
+| 20 | **Liver** | `level-3012-organ-liver.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %50 | Hard |
+| 21 | **Pancreas** | `level-3013-organ-pancreas.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
+| 22 | **Molar** | `level-3014-organ-molar.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 65 | %46 | Hard |
+| 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %42 | Expert |
 | 24 | **Tonsils** | `level-3016-organ-tonsils.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
 ### 3.46 Hospital: hastane (rafta)
