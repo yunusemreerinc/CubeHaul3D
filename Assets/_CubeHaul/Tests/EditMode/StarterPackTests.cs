@@ -1004,10 +1004,10 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("clocks", e.Name)));
-                // 48 x 36, every cell filled: indoors a warm wall over a wooden floor, the sundial, the clock tower and
-                // the station clock outdoors under the sky over grass.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: indoors a warm wall
+                // over a wooden floor, the sundial, the clock tower and the station clock outdoors under the sky over
+                // grass.
+                AssertDrawn48x36OrPadded(level);
                 bool outdoors = e.LevelId == "clock-sundial" || e.LevelId == "clock-clock-tower" || e.LevelId == "clock-station-clock";
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#9fd4f5" : "#f2e3c6"), e.LevelId + ": the sky or the wall");
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#5aa64a" : "#9c6b3e"), e.LevelId + ": the grass or the floor");

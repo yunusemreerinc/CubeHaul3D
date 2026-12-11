@@ -1767,8 +1767,12 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalığa (`Tools/level-art/draw_clocks.py`, kaynaklar
 `LevelSources/clocks/`).
 
-- **Tahta:** 48×36. İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş saati, saat
-  kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 1728 küp, 5–12 renk.
+- **Tahta:** 48×48 (6 resim 48×36). İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş
+  saati, saat kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 2304 küp (48×36
+  olanlarda 1728), 5–12 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı:
+  Wristwatch, Clock Radio, Cuckoo Clock, Grandfather Clock, Astronomical Clock, Clock Tower.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Duvar saati (saat üç), kum saati, çalar saat (yedi), kol saati (ona on var), kronometre, dijital saat
   (07:30), cep saati, güneş saati, guguklu saat (öğlen), sarkaçlı ayaklı saat, saat kulesi ve saatçi dükkanı.
@@ -1785,30 +1789,30 @@ Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalı�
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Wall Clock** | `level-561-clock-wall-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 2 | **Hourglass** | `level-562-clock-hourglass.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
-| 3 | **Kitchen Timer** | `level-2771-clock-kitchen-timer.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %96 | Easy |
-| 4 | **Alarm Clock** | `level-563-clock-alarm-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %92 | Easy |
-| 5 | **Candle Clock** | `level-2772-clock-candle-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %92 | Easy |
+| 1 | **Wall Clock** | `level-561-clock-wall-clock.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %100 | Easy |
+| 2 | **Hourglass** | `level-562-clock-hourglass.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
+| 3 | **Kitchen Timer** | `level-2771-clock-kitchen-timer.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 4 | **Alarm Clock** | `level-563-clock-alarm-clock.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 5 | **Candle Clock** | `level-2772-clock-candle-clock.level.json` | 48×48 | 2304 | 7 | sides | 5 | 62 | %92 | Easy |
 | 6 | **Wristwatch** | `level-564-clock-wristwatch.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %88 | Medium |
-| 7 | **Metronome** | `level-2773-clock-metronome.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %88 | Medium |
-| 8 | **Stopwatch** | `level-565-clock-stopwatch.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %83 | Medium |
-| 9 | **Water Clock** | `level-2774-clock-water-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 56 | %83 | Medium |
-| 10 | **Digital Clock** | `level-566-clock-digital-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
-| 11 | **Flip Clock** | `level-2775-clock-flip-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %79 | Medium |
-| 12 | **Pocket Watch** | `level-567-clock-pocket-watch.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
-| 13 | **Chess Clock** | `level-2776-clock-chess-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %75 | Medium |
-| 14 | **Mantel Clock** | `level-2777-clock-mantel-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %71 | Medium |
+| 7 | **Metronome** | `level-2773-clock-metronome.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %88 | Medium |
+| 8 | **Stopwatch** | `level-565-clock-stopwatch.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %83 | Medium |
+| 9 | **Water Clock** | `level-2774-clock-water-clock.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %83 | Medium |
+| 10 | **Digital Clock** | `level-566-clock-digital-clock.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %79 | Medium |
+| 11 | **Flip Clock** | `level-2775-clock-flip-clock.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 12 | **Pocket Watch** | `level-567-clock-pocket-watch.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 13 | **Chess Clock** | `level-2776-clock-chess-clock.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %75 | Medium |
+| 14 | **Mantel Clock** | `level-2777-clock-mantel-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %71 | Medium |
 | 15 | **Clock Radio** | `level-2778-clock-radio.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 16 | **Sundial** | `level-568-clock-sundial.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %67 | Medium |
-| 17 | **Station Clock** | `level-2779-clock-station-clock.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %62 | Hard |
-| 18 | **Calendar Clock** | `level-2780-clock-calendar-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %62 | Hard |
+| 16 | **Sundial** | `level-568-clock-sundial.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %67 | Medium |
+| 17 | **Station Clock** | `level-2779-clock-station-clock.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %62 | Hard |
+| 18 | **Calendar Clock** | `level-2780-clock-calendar-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %62 | Hard |
 | 19 | **Cuckoo Clock** | `level-569-clock-cuckoo-clock.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %58 | Hard |
-| 20 | **Atomic Clock** | `level-2781-clock-atomic-clock.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %54 | Hard |
+| 20 | **Atomic Clock** | `level-2781-clock-atomic-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %54 | Hard |
 | 21 | **Grandfather Clock** | `level-570-clock-grandfather-clock.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %50 | Hard |
 | 22 | **Astronomical Clock** | `level-2782-clock-astronomical-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %46 | Hard |
 | 23 | **Clock Tower** | `level-571-clock-clock-tower.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %42 | Expert |
-| 24 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %38 | Expert |
+| 24 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %38 | Expert |
 
 ### 3.29 Professions: meslekler (rafta)
 
