@@ -2906,8 +2906,10 @@ kulesi (Control Tower), yolcu uçağı (Airliner) ve helikopteri (Helicopter) ve
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde havayolu adı, logosu ya da boyası yok; pasaporttaki
 arma hiçbir ülkenin değil.
 
-- **Tahta:** 48×36. Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün tahtayı
-  kaplıyor); 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün
+  tahtayı kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Biniş kartı, kalkış panosu, pasaport, X-ışını tarayıcı, metal dedektörü, yolcu köprüsü, pist, bagaj
   traktörü, bagaj arabası, uçak çekici, yönlendirme çubukları, radar ekranı, check-in bankosu, boyun yastığı, bavul
@@ -2922,28 +2924,28 @@ arma hiçbir ülkenin değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Marshalling Wands** | `level-3113-apt-marshalling-wands.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
+| 1 | **Marshalling Wands** | `level-3113-apt-marshalling-wands.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
 | 2 | **Runway** | `level-3114-apt-runway.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
-| 3 | **Neck Pillow** | `level-3115-apt-neck-pillow.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %96 | Easy |
-| 4 | **Luggage Tag** | `level-3116-apt-luggage-tag.level.json` | 48×36 | 1728 | 4 | all | 5 | 59 | %96 | Easy |
-| 5 | **Boarding Pass** | `level-3117-apt-boarding-pass.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %92 | Easy |
-| 6 | **Passport** | `level-3118-apt-passport.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
+| 3 | **Neck Pillow** | `level-3115-apt-neck-pillow.level.json` | 48×48 | 2304 | 4 | all | 5 | 61 | %96 | Easy |
+| 4 | **Luggage Tag** | `level-3116-apt-luggage-tag.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %96 | Easy |
+| 5 | **Boarding Pass** | `level-3117-apt-boarding-pass.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %92 | Easy |
+| 6 | **Passport** | `level-3118-apt-passport.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
 | 7 | **Radar Screen** | `level-3119-apt-radar-screen.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
 | 8 | **Boarding Stairs** | `level-3120-apt-boarding-stairs.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %79 | Medium |
-| 9 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
-| 10 | **Departure Board** | `level-3122-apt-departure-board.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %75 | Medium |
+| 9 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %79 | Medium |
+| 10 | **Departure Board** | `level-3122-apt-departure-board.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
 | 11 | **Pushback Tug** | `level-3123-apt-pushback-tug.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
 | 12 | **X-Ray Scanner** | `level-3124-apt-x-ray-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %71 | Medium |
-| 13 | **Metal Detector** | `level-3125-apt-metal-detector.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %71 | Medium |
-| 14 | **Jet Bridge** | `level-3126-apt-jet-bridge.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
-| 15 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
-| 16 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
+| 13 | **Metal Detector** | `level-3125-apt-metal-detector.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 14 | **Jet Bridge** | `level-3126-apt-jet-bridge.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %67 | Medium |
+| 15 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %67 | Medium |
+| 16 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
 | 17 | **Check-in Desk** | `level-3129-apt-check-in-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
 | 18 | **Hangar** | `level-3130-apt-hangar.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
 | 19 | **Jet Engine** | `level-3131-apt-jet-engine.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %50 | Hard |
-| 20 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 20 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %46 | Hard |
 | 21 | **Drinks Trolley** | `level-3133-apt-drinks-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
-| 22 | **In-Flight Meal** | `level-3134-apt-inflight-meal.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
+| 22 | **In-Flight Meal** | `level-3134-apt-inflight-meal.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
 | 23 | **Oxygen Mask** | `level-3135-apt-oxygen-mask.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
 | 24 | **Life Vest** | `level-3136-apt-life-vest.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %33 | Expert |
 
