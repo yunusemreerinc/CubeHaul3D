@@ -2451,7 +2451,11 @@ Flowers teması 24 bölüm: çiçekler, kolaydan uzmana (`Tools/level-art/draw_f
 Emojilerin gülü, lalesi, ayçiçeği, nilüferi (Lotus), sümbülü, hibiskusu, çiçek açmış dalı, kiraz çiçeği, beyaz çiçeği,
 buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Carnation, Calla Lily, Magnolia, Morning Glory, Marigold, Dandelion, Bird of Paradise, Forget-Me-Not, Dahlia.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Papatya, karanfil, kardelen, gala zambağı, gelincik, lavanta, nergis, şakayık, manolya, çan çiçeği,
   gündüzsefası, su zambağı, süsen, kadife çiçeği, karahindiba, leylak, cennet kuşu çiçeği, unutmabeni, hercai menekşe,
@@ -2465,30 +2469,30 @@ buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün tema
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Daisy** | `level-2407-flw-daisy.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 1 | **Daisy** | `level-2407-flw-daisy.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
 | 2 | **Carnation** | `level-2408-flw-carnation.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
-| 3 | **Snowdrop** | `level-2409-flw-snowdrop.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %96 | Easy |
+| 3 | **Snowdrop** | `level-2409-flw-snowdrop.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
 | 4 | **Calla Lily** | `level-2410-flw-calla-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %96 | Easy |
-| 5 | **Poppy** | `level-2411-flw-poppy.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
-| 6 | **Lavender** | `level-2412-flw-lavender.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %92 | Easy |
-| 7 | **Daffodil** | `level-2413-flw-daffodil.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 8 | **Peony** | `level-2414-flw-peony.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %88 | Medium |
+| 5 | **Poppy** | `level-2411-flw-poppy.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **Lavender** | `level-2412-flw-lavender.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %92 | Easy |
+| 7 | **Daffodil** | `level-2413-flw-daffodil.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
+| 8 | **Peony** | `level-2414-flw-peony.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
 | 9 | **Magnolia** | `level-2415-flw-magnolia.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %83 | Medium |
-| 10 | **Bluebell** | `level-2416-flw-bluebell.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
+| 10 | **Bluebell** | `level-2416-flw-bluebell.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %79 | Medium |
 | 11 | **Morning Glory** | `level-2417-flw-morning-glory.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
-| 12 | **Water Lily** | `level-2418-flw-water-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %71 | Medium |
-| 13 | **Iris** | `level-2419-flw-iris.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
+| 12 | **Water Lily** | `level-2418-flw-water-lily.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %71 | Medium |
+| 13 | **Iris** | `level-2419-flw-iris.level.json` | 48×48 | 2304 | 7 | all | 5 | 77 | %67 | Medium |
 | 14 | **Marigold** | `level-2420-flw-marigold.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %67 | Medium |
 | 15 | **Dandelion** | `level-2421-flw-dandelion.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %62 | Hard |
-| 16 | **Lilac** | `level-2422-flw-lilac.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %58 | Hard |
+| 16 | **Lilac** | `level-2422-flw-lilac.level.json` | 48×48 | 2304 | 7 | sides | 5 | 66 | %58 | Hard |
 | 17 | **Bird of Paradise** | `level-2423-flw-bird-of-paradise.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %58 | Hard |
 | 18 | **Forget-Me-Not** | `level-2424-flw-forget-me-not.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %54 | Hard |
-| 19 | **Pansy** | `level-2425-flw-pansy.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
-| 20 | **Foxglove** | `level-2426-flw-foxglove.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %50 | Hard |
+| 19 | **Pansy** | `level-2425-flw-pansy.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %50 | Hard |
+| 20 | **Foxglove** | `level-2426-flw-foxglove.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %50 | Hard |
 | 21 | **Dahlia** | `level-2427-flw-dahlia.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %46 | Hard |
-| 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
-| 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %38 | Expert |
-| 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %33 | Expert |
+| 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %38 | Expert |
+| 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %33 | Expert |
 
 ### 3.42 Plants: bitkiler (rafta)
 
