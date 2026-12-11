@@ -2855,7 +2855,10 @@ Factory teması 24 bölüm: bir fabrikanın şeyleri, yürüyen banttan boru van
 Construction'ın forklifti (Forklift) ve baretı (Hard Hat), Robots'un robot kolu (Robot Arm) ve Computers'ın delikli
 kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde marka ya da şirket logosu yok.
 
-- **Tahta:** 48×36. Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (12 resim 48×36). Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 5–6
+  renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yürüyen bant, şişeleme hattı, fabrika bacası, makara, transpalet, yağdanlık, karton koli, torna,
   matkap tezgâhı, örs, kaynak maskesi, basınç göstergesi, kontrol paneli, mesai saati, tavan vinci, pota, çelik
@@ -2870,12 +2873,12 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Conveyor Belt** | `level-3089-fac-conveyor-belt.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
-| 2 | **Pallet Jack** | `level-3090-fac-pallet-jack.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %96 | Easy |
-| 3 | **Oil Can** | `level-3091-fac-oil-can.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %96 | Easy |
-| 4 | **Cardboard Box** | `level-3092-fac-cardboard-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %92 | Easy |
-| 5 | **Welding Mask** | `level-3093-fac-welding-mask.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 6 | **Steel Coil** | `level-3094-fac-steel-coil.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %88 | Medium |
-| 7 | **Ear Defenders** | `level-3095-fac-ear-defenders.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
+| 2 | **Pallet Jack** | `level-3090-fac-pallet-jack.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Oil Can** | `level-3091-fac-oil-can.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %96 | Easy |
+| 4 | **Cardboard Box** | `level-3092-fac-cardboard-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 5 | **Welding Mask** | `level-3093-fac-welding-mask.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %88 | Medium |
+| 6 | **Steel Coil** | `level-3094-fac-steel-coil.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %88 | Medium |
+| 7 | **Ear Defenders** | `level-3095-fac-ear-defenders.level.json` | 48×48 | 2304 | 5 | all | 5 | 77 | %83 | Medium |
 | 8 | **Bottling Line** | `level-3096-fac-bottling-line.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
 | 9 | **Smokestack** | `level-3097-fac-smokestack.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
 | 10 | **Pulley** | `level-3098-fac-pulley.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
@@ -2886,13 +2889,13 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | 15 | **Pressure Gauge** | `level-3103-fac-pressure-gauge.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Control Panel** | `level-3104-fac-control-panel.level.json` | 48×36 | 1728 | 6 | all | 5 | 53 | %62 | Hard |
 | 17 | **Time Clock** | `level-3105-fac-time-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %58 | Hard |
-| 18 | **Overhead Crane** | `level-3106-fac-overhead-crane.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
-| 19 | **Crucible** | `level-3107-fac-crucible.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 20 | **Storage Tank** | `level-3108-fac-storage-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %50 | Hard |
-| 21 | **Shipping Container** | `level-3109-fac-shipping-container.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %46 | Hard |
-| 22 | **Loading Dock** | `level-3110-fac-loading-dock.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %42 | Expert |
+| 18 | **Overhead Crane** | `level-3106-fac-overhead-crane.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 68 | %54 | Hard |
+| 19 | **Crucible** | `level-3107-fac-crucible.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %54 | Hard |
+| 20 | **Storage Tank** | `level-3108-fac-storage-tank.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %50 | Hard |
+| 21 | **Shipping Container** | `level-3109-fac-shipping-container.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %46 | Hard |
+| 22 | **Loading Dock** | `level-3110-fac-loading-dock.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %42 | Expert |
 | 23 | **Sewing Machine** | `level-3111-fac-sewing-machine.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **Pipe Valve** | `level-3112-fac-pipe-valve.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %33 | Expert |
+| 24 | **Pipe Valve** | `level-3112-fac-pipe-valve.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %33 | Expert |
 
 ### 3.50 Airport: havaalanı (rafta)
 
