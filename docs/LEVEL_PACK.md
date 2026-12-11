@@ -1405,8 +1405,11 @@ kaynaklar `LevelSources/new-year/`).
 Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_halloween.py`, kaynaklar `LevelSources/halloween/`).
 
-- **Tahta:** 48×36. Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç yıldız;
-  1728 küp, 5–10 renk.
+- **Tahta:** 48×48 (4 resim 48×36). Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç
+  yıldız; 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Spider
+  Web, Cauldron, Scarecrow, Broomstick.
 - **Renkler:** Birbirine çok yakın renk yok (her resimde en yakın iki renk arası RGB'de 48 ve üstü). New Year'da kar ile
   beyaz gibi birleşen çiftler bu yüzden çıkmıyor.
 - **Bölümler:** Şeker, hayalet, yarasa, cadı şapkası, balkabağı feneri, örümcek ağı, mum, kazan, kara kedi, süpürge,
@@ -1423,30 +1426,30 @@ Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Candy** | `level-481-halloween-candy.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
-| 2 | **Ghost** | `level-482-halloween-ghost.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
-| 3 | **Skeleton** | `level-2723-halloween-skeleton.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
-| 4 | **Bat** | `level-483-halloween-bat.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %92 | Easy |
-| 5 | **Candy Corn** | `level-2724-halloween-candy-corn.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %92 | Easy |
-| 6 | **Witch Hat** | `level-484-halloween-witch-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %88 | Medium |
-| 7 | **Tombstone** | `level-2725-halloween-tombstone.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %88 | Medium |
-| 8 | **Jack-o'-Lantern** | `level-485-halloween-jack-o-lantern.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %83 | Medium |
-| 9 | **Mummy** | `level-2726-halloween-mummy.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %83 | Medium |
+| 1 | **Candy** | `level-481-halloween-candy.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Ghost** | `level-482-halloween-ghost.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 72 | %96 | Easy |
+| 3 | **Skeleton** | `level-2723-halloween-skeleton.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 68 | %96 | Easy |
+| 4 | **Bat** | `level-483-halloween-bat.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %92 | Easy |
+| 5 | **Candy Corn** | `level-2724-halloween-candy-corn.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %92 | Easy |
+| 6 | **Witch Hat** | `level-484-halloween-witch-hat.level.json` | 48×48 | 2304 | 6 | sides | 5 | 69 | %88 | Medium |
+| 7 | **Tombstone** | `level-2725-halloween-tombstone.level.json` | 48×48 | 2304 | 6 | sides | 5 | 65 | %88 | Medium |
+| 8 | **Jack-o'-Lantern** | `level-485-halloween-jack-o-lantern.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %83 | Medium |
+| 9 | **Mummy** | `level-2726-halloween-mummy.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %83 | Medium |
 | 10 | **Spider Web** | `level-486-halloween-spider-web.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %79 | Medium |
-| 11 | **Magic Potion** | `level-2727-halloween-magic-potion.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 12 | **Candle** | `level-487-halloween-candle.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %75 | Medium |
-| 13 | **Pumpkin Patch** | `level-2728-halloween-pumpkin-patch.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %75 | Medium |
-| 14 | **Vampire Cape** | `level-2729-halloween-vampire-cape.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %71 | Medium |
-| 15 | **Raven** | `level-2730-halloween-raven.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %71 | Medium |
+| 11 | **Magic Potion** | `level-2727-halloween-magic-potion.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %79 | Medium |
+| 12 | **Candle** | `level-487-halloween-candle.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
+| 13 | **Pumpkin Patch** | `level-2728-halloween-pumpkin-patch.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %75 | Medium |
+| 14 | **Vampire Cape** | `level-2729-halloween-vampire-cape.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %71 | Medium |
+| 15 | **Raven** | `level-2730-halloween-raven.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %71 | Medium |
 | 16 | **Cauldron** | `level-488-halloween-cauldron.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %67 | Medium |
 | 17 | **Scarecrow** | `level-2731-halloween-scarecrow.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %62 | Hard |
-| 18 | **Monster Mask** | `level-2732-halloween-monster-mask.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %62 | Hard |
-| 19 | **Black Cat** | `level-489-halloween-black-cat.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %58 | Hard |
-| 20 | **Spell Book** | `level-2733-halloween-spell-book.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %54 | Hard |
+| 18 | **Monster Mask** | `level-2732-halloween-monster-mask.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %62 | Hard |
+| 19 | **Black Cat** | `level-489-halloween-black-cat.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %58 | Hard |
+| 20 | **Spell Book** | `level-2733-halloween-spell-book.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %54 | Hard |
 | 21 | **Broomstick** | `level-490-halloween-broomstick.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %50 | Hard |
-| 22 | **Treat Bag** | `level-2734-halloween-treat-bag.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %46 | Hard |
-| 23 | **Owl** | `level-491-halloween-owl.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %42 | Expert |
-| 24 | **Haunted House** | `level-492-halloween-haunted-house.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 22 | **Treat Bag** | `level-2734-halloween-treat-bag.level.json` | 48×48 | 2304 | 9 | sides | 5 | 68 | %46 | Hard |
+| 23 | **Owl** | `level-491-halloween-owl.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %42 | Expert |
+| 24 | **Haunted House** | `level-492-halloween-haunted-house.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %38 | Expert |
 
 ### 3.22 Zoo: hayvanat bahçesi (rafta)
 
