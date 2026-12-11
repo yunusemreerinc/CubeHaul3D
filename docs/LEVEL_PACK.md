@@ -3064,7 +3064,10 @@ Bell), yatağı (Bed), kapısı (Door), anahtarı (Key), asansörü (Elevator), 
 bankosu (Check-in Desk), Library'nin ödünç verme bankosu (Circulation Desk) ve Kitchenware'in su ısıtıcısı (Kettle)
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel adı, logosu ya da amblemi yok.
 
-- **Tahta:** 48×36. Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (16 resim 48×36). Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+  4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oda numarası, döner kapı, bornoz, terlikler, rulo havlular, şezlong, yastık şekeri, oda servisi tepsisi,
   saç kurutma makinesi, ütü masası, avize, elbise askısı, jakuzi, kartlı kapı kilidi, rahatsız etmeyin kartı, anahtar
@@ -3082,11 +3085,11 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 1 | **Room Number** | `level-3186-htl-room-number.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
 | 2 | **Revolving Door** | `level-3187-htl-revolving-door.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
 | 3 | **Bathrobe** | `level-3188-htl-bathrobe.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
-| 4 | **Slippers** | `level-3189-htl-slippers.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %92 | Easy |
+| 4 | **Slippers** | `level-3189-htl-slippers.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %92 | Easy |
 | 5 | **Rolled Towels** | `level-3190-htl-rolled-towels.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
-| 6 | **Sun Lounger** | `level-3191-htl-sun-lounger.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 7 | **Pillow Mint** | `level-3192-htl-pillow-mint.level.json` | 48×36 | 1728 | 5 | all | 5 | 53 | %83 | Medium |
-| 8 | **Room Service Tray** | `level-3193-htl-room-service-tray.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %83 | Medium |
+| 6 | **Sun Lounger** | `level-3191-htl-sun-lounger.level.json` | 48×48 | 2304 | 6 | sides | 5 | 63 | %88 | Medium |
+| 7 | **Pillow Mint** | `level-3192-htl-pillow-mint.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %83 | Medium |
+| 8 | **Room Service Tray** | `level-3193-htl-room-service-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %83 | Medium |
 | 9 | **Hair Dryer** | `level-3194-htl-hair-dryer.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
 | 10 | **Ironing Board** | `level-3195-htl-ironing-board.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
 | 11 | **Chandelier** | `level-3196-htl-chandelier.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %75 | Medium |
@@ -3094,11 +3097,11 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 13 | **Hot Tub** | `level-3198-htl-hot-tub.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %71 | Medium |
 | 14 | **Key Card Lock** | `level-3199-htl-key-card-lock.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %67 | Medium |
 | 15 | **Do Not Disturb Sign** | `level-3200-htl-do-not-disturb-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %62 | Hard |
-| 16 | **Key Rack** | `level-3201-htl-key-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
-| 17 | **Minibar** | `level-3202-htl-minibar.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %58 | Hard |
-| 18 | **Toiletries** | `level-3203-htl-toiletries.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %54 | Hard |
+| 16 | **Key Rack** | `level-3201-htl-key-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 17 | **Minibar** | `level-3202-htl-minibar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %58 | Hard |
+| 18 | **Toiletries** | `level-3203-htl-toiletries.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
 | 19 | **Ice Bucket** | `level-3204-htl-ice-bucket.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %54 | Hard |
-| 20 | **Room Safe** | `level-3205-htl-room-safe.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %50 | Hard |
+| 20 | **Room Safe** | `level-3205-htl-room-safe.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 21 | **Luggage Rack** | `level-3206-htl-luggage-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %46 | Hard |
 | 22 | **Nightstand** | `level-3207-htl-nightstand.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
 | 23 | **Chafing Dish** | `level-3208-htl-chafing-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
