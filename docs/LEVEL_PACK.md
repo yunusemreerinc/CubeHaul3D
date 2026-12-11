@@ -3013,7 +3013,10 @@ ve zafer takı (Triumphal Arch), Buildings'in müzesi (Museum), Clocks'un cep sa
 (Pendulum Ride) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde müze adı, logosu ya da amblemi yok;
 hiçbiri gerçek bir sanat eserinin kopyası değil.
 
-- **Tahta:** 48×36. Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (13 resim 48×36). Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 2304 küp (48×36
+  olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (11 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 13 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çivi yazılı tablet, armiller küre, kadife bariyer ipi, zırh takımı, lahit, sesli rehber, asılı mobil,
   duvar halısı, mağara resmi, İon sütunu, skarabe muska, hiyeroglifler, trilobit, usturlap, Foucault sarkacı, çıkrık,
@@ -3027,29 +3030,29 @@ hiçbiri gerçek bir sanat eserinin kopyası değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Cuneiform Tablet** | `level-3162-mus-cuneiform-tablet.level.json` | 48×36 | 1728 | 4 | all | 5 | 71 | %100 | Easy |
+| 1 | **Cuneiform Tablet** | `level-3162-mus-cuneiform-tablet.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %100 | Easy |
 | 2 | **Armillary Sphere** | `level-3163-mus-armillary-sphere.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %96 | Easy |
 | 3 | **Velvet Rope** | `level-3164-mus-velvet-rope.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %96 | Easy |
 | 4 | **Suit of Armor** | `level-3165-mus-suit-of-armor.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %92 | Easy |
-| 5 | **Sarcophagus** | `level-3166-mus-sarcophagus.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %92 | Easy |
-| 6 | **Audio Guide** | `level-3167-mus-audio-guide.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 5 | **Sarcophagus** | `level-3166-mus-sarcophagus.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 6 | **Audio Guide** | `level-3167-mus-audio-guide.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
 | 7 | **Hanging Mobile** | `level-3168-mus-hanging-mobile.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
-| 8 | **Tapestry** | `level-3169-mus-tapestry.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
-| 9 | **Cave Painting** | `level-3170-mus-cave-painting.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %79 | Medium |
+| 8 | **Tapestry** | `level-3169-mus-tapestry.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %83 | Medium |
+| 9 | **Cave Painting** | `level-3170-mus-cave-painting.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %79 | Medium |
 | 10 | **Ionic Column** | `level-3171-mus-ionic-column.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %75 | Medium |
-| 11 | **Scarab Amulet** | `level-3172-mus-scarab-amulet.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
-| 12 | **Hieroglyphs** | `level-3173-mus-hieroglyphs.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %71 | Medium |
-| 13 | **Trilobite** | `level-3174-mus-trilobite.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
+| 11 | **Scarab Amulet** | `level-3172-mus-scarab-amulet.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %71 | Medium |
+| 12 | **Hieroglyphs** | `level-3173-mus-hieroglyphs.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %71 | Medium |
+| 13 | **Trilobite** | `level-3174-mus-trilobite.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
 | 14 | **Astrolabe** | `level-3175-mus-astrolabe.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
 | 15 | **Foucault Pendulum** | `level-3176-mus-foucault-pendulum.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
-| 16 | **Spinning Wheel** | `level-3177-mus-spinning-wheel.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %58 | Hard |
+| 16 | **Spinning Wheel** | `level-3177-mus-spinning-wheel.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
 | 17 | **Mosaic** | `level-3178-mus-mosaic.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
 | 18 | **Meteorite** | `level-3179-mus-meteorite.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
-| 19 | **Insect Collection** | `level-3180-mus-insect-collection.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
+| 19 | **Insect Collection** | `level-3180-mus-insect-collection.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
 | 20 | **Weaving Loom** | `level-3181-mus-weaving-loom.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
 | 21 | **Sextant** | `level-3182-mus-sextant.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
 | 22 | **Tesla Coil** | `level-3183-mus-tesla-coil.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %42 | Expert |
-| 23 | **Gallery Bench** | `level-3184-mus-gallery-bench.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 23 | **Gallery Bench** | `level-3184-mus-gallery-bench.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 70 | %38 | Expert |
 | 24 | **Gramophone** | `level-3185-mus-gramophone.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %29 | Expert |
 
 ### 3.53 Hotel: otel (rafta)
