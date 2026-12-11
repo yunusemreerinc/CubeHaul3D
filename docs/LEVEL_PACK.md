@@ -1312,7 +1312,10 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 - **Ekleme:** Sahneler aletlerden sonra eklendi. Alet bölümleri değişmedi (yayın kilidinde). İlk dört sahne aletlerin
   arasındaki zorluk boşluklarına oturdu (%71, %63, %54, %46), son dördü patenden sonra geliyor (%33, %29, %25, %21).
   Tema baştan sona her bölümde biraz daha zor.
-- **Renk:** 1728 küp, 5–10 renk.
+- **Renk:** 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
+  Cricket Bat, Soccer Field.
 - **Eklenenler:** Sonradan eklenen 4 bölüm (Rugby Ball, Cricket Bat, Surfboard ve Archery Target), eskilerin arasına
   zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, kazanma oranı %100 ile %21 arasında. Hiçbir bölüm
@@ -1323,30 +1326,30 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dumbbell** | `level-449-sport-dumbbell.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Soccer Ball** | `level-450-sport-soccer-ball.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %96 | Easy |
-| 3 | **Basketball** | `level-451-sport-basketball.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 4 | **Rugby Ball** | `level-2707-sport-rugby-ball.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %92 | Easy |
-| 5 | **Shuttlecock** | `level-452-sport-shuttlecock.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %88 | Medium |
-| 6 | **Baseball** | `level-453-sport-baseball.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %83 | Medium |
-| 7 | **Tennis** | `level-454-sport-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %79 | Medium |
-| 8 | **Ping-Pong** | `level-455-sport-ping-pong.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %75 | Medium |
-| 9 | **Table Tennis** | `level-461-sport-table-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %71 | Medium |
+| 1 | **Dumbbell** | `level-449-sport-dumbbell.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Soccer Ball** | `level-450-sport-soccer-ball.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
+| 3 | **Basketball** | `level-451-sport-basketball.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 4 | **Rugby Ball** | `level-2707-sport-rugby-ball.level.json` | 48×48 | 2304 | 5 | sides | 5 | 66 | %92 | Easy |
+| 5 | **Shuttlecock** | `level-452-sport-shuttlecock.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %88 | Medium |
+| 6 | **Baseball** | `level-453-sport-baseball.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %83 | Medium |
+| 7 | **Tennis** | `level-454-sport-tennis.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %79 | Medium |
+| 8 | **Ping-Pong** | `level-455-sport-ping-pong.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %75 | Medium |
+| 9 | **Table Tennis** | `level-461-sport-table-tennis.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %71 | Medium |
 | 10 | **Cricket Bat** | `level-2708-sport-cricket-bat.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %71 | Medium |
-| 11 | **Golf** | `level-456-sport-golf.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 69 | %67 | Medium |
-| 12 | **Surfboard** | `level-2709-sport-surfboard.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %67 | Medium |
-| 13 | **Tennis Court** | `level-462-sport-tennis-court.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
-| 14 | **Bowling** | `level-457-sport-bowling.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 67 | %58 | Hard |
-| 15 | **Archery Target** | `level-2710-sport-archery-target.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %58 | Hard |
-| 16 | **Soccer Goal** | `level-463-sport-soccer-goal.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
-| 17 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×36 | 1728 | 6 | all | 5 | 77 | %50 | Hard |
-| 18 | **Basketball Hoop** | `level-464-sport-basketball-hoop.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %46 | Hard |
-| 19 | **Hockey** | `level-459-sport-hockey.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %42 | Expert |
-| 20 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 11 | **Golf** | `level-456-sport-golf.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %67 | Medium |
+| 12 | **Surfboard** | `level-2709-sport-surfboard.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 70 | %67 | Medium |
+| 13 | **Tennis Court** | `level-462-sport-tennis-court.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 14 | **Bowling** | `level-457-sport-bowling.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 76 | %58 | Hard |
+| 15 | **Archery Target** | `level-2710-sport-archery-target.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %58 | Hard |
+| 16 | **Soccer Goal** | `level-463-sport-soccer-goal.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 17 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %50 | Hard |
+| 18 | **Basketball Hoop** | `level-464-sport-basketball-hoop.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %46 | Hard |
+| 19 | **Hockey** | `level-459-sport-hockey.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 67 | %42 | Expert |
+| 20 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 68 | %38 | Expert |
 | 21 | **Soccer Field** | `level-465-sport-soccer-field.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %33 | Expert |
-| 22 | **Beach Volleyball** | `level-466-sport-beach-volleyball.level.json` | 48×36 | 1728 | 10 | all | 5 | 75 | %29 | Expert |
-| 23 | **Swimming Pool** | `level-467-sport-swimming-pool.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %25 | Expert |
-| 24 | **Ski Slope** | `level-468-sport-ski-slope.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %21 | Expert |
+| 22 | **Beach Volleyball** | `level-466-sport-beach-volleyball.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %29 | Expert |
+| 23 | **Swimming Pool** | `level-467-sport-swimming-pool.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %25 | Expert |
+| 24 | **Ski Slope** | `level-468-sport-ski-slope.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %21 | Expert |
 
 ### 3.20 New Year: yılbaşı (rafta)
 

@@ -717,10 +717,10 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sports", e.Name)));
-                // 48 x 36, every cell filled. The equipment is in the gym (a pale wall over a wooden court, the wall the first
-                // colour); each scene paints its own place: a court, a pitch, a beach, a pool, a slope, a wave.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled. The equipment is in
+                // the gym (a pale wall over a wooden court, the wall the first colour); each scene paints its own
+                // place: a court, a pitch, a beach, a pool, a slope, a wave.
+                AssertDrawn48x36OrPadded(level);
                 if (!StarterPack.SportSceneIds.Contains(e.LevelId))
                 {
                     Assert.That(level.Picture.Palette[0], Is.EqualTo("#e6eef6"), "the wall");
