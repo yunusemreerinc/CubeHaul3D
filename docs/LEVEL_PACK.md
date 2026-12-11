@@ -2598,8 +2598,11 @@ Cells teması 24 bölüm: mikroskop altında canlı hücreler ve hücre parçala
 (`Tools/level-art/draw_cells.py`, kaynaklar `LevelSources/cells/`). Emojilerin mikrobu (Microbe), DNA'sı ve kan damlası
 tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle bir hücre;
-  1728 küp, 4–7 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle
+  bir hücre; 2304 küp (48×36 olanlarda 1728), 4–7 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Egg
+  Cell, Stem Cell.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hayvan hücresi, bitki hücresi, bakteri, alyuvar, akyuvar, kan pulcukları, sinir hücresi, kas hücresi,
   yağ hücresi, kemik hücresi, deri hücreleri, yumurta hücresi, silli hücre, maya hücresi, amip, paramesyum, öglena,
@@ -2613,29 +2616,29 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Red Blood Cell** | `level-2969-cell-red-blood-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
-| 2 | **Muscle Cell** | `level-2970-cell-muscle-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
-| 3 | **Fat Cell** | `level-2971-cell-fat-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %96 | Easy |
-| 4 | **Mitochondrion** | `level-2972-cell-mitochondrion.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %92 | Easy |
-| 5 | **Cell Division** | `level-2973-cell-cell-division.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
-| 6 | **Bone Cell** | `level-2974-cell-bone-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
-| 7 | **Diatom** | `level-2975-cell-diatom.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %83 | Medium |
-| 8 | **Bacterium** | `level-2976-cell-bacterium.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
-| 9 | **Ciliated Cell** | `level-2977-cell-ciliated-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
-| 10 | **Chloroplast** | `level-2978-cell-chloroplast.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %75 | Medium |
-| 11 | **Animal Cell** | `level-2979-cell-animal-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %71 | Medium |
+| 1 | **Red Blood Cell** | `level-2969-cell-red-blood-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
+| 2 | **Muscle Cell** | `level-2970-cell-muscle-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %96 | Easy |
+| 3 | **Fat Cell** | `level-2971-cell-fat-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 62 | %96 | Easy |
+| 4 | **Mitochondrion** | `level-2972-cell-mitochondrion.level.json` | 48×48 | 2304 | 4 | all | 5 | 64 | %92 | Easy |
+| 5 | **Cell Division** | `level-2973-cell-cell-division.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %88 | Medium |
+| 6 | **Bone Cell** | `level-2974-cell-bone-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %88 | Medium |
+| 7 | **Diatom** | `level-2975-cell-diatom.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %83 | Medium |
+| 8 | **Bacterium** | `level-2976-cell-bacterium.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 9 | **Ciliated Cell** | `level-2977-cell-ciliated-cell.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 10 | **Chloroplast** | `level-2978-cell-chloroplast.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
+| 11 | **Animal Cell** | `level-2979-cell-animal-cell.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %71 | Medium |
 | 12 | **Egg Cell** | `level-2980-cell-egg-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 55 | %71 | Medium |
-| 13 | **Yeast Cell** | `level-2981-cell-yeast-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
-| 14 | **Neuron** | `level-2982-cell-neuron.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
-| 15 | **Skin Cells** | `level-2983-cell-skin-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %62 | Hard |
-| 16 | **Guard Cells** | `level-2984-cell-guard-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %62 | Hard |
-| 17 | **Platelets** | `level-2985-cell-platelets.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %58 | Hard |
-| 18 | **Euglena** | `level-2986-cell-euglena.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 19 | **Amoeba** | `level-2987-cell-amoeba.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %50 | Hard |
-| 20 | **Plant Cell** | `level-2988-cell-plant-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %46 | Hard |
-| 21 | **Root Hair Cell** | `level-2989-cell-root-hair-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
-| 22 | **White Blood Cell** | `level-2990-cell-white-blood-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %42 | Expert |
-| 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
+| 13 | **Yeast Cell** | `level-2981-cell-yeast-cell.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
+| 14 | **Neuron** | `level-2982-cell-neuron.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %67 | Medium |
+| 15 | **Skin Cells** | `level-2983-cell-skin-cells.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %62 | Hard |
+| 16 | **Guard Cells** | `level-2984-cell-guard-cells.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %62 | Hard |
+| 17 | **Platelets** | `level-2985-cell-platelets.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
+| 18 | **Euglena** | `level-2986-cell-euglena.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 19 | **Amoeba** | `level-2987-cell-amoeba.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 20 | **Plant Cell** | `level-2988-cell-plant-cell.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %46 | Hard |
+| 21 | **Root Hair Cell** | `level-2989-cell-root-hair-cell.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
+| 22 | **White Blood Cell** | `level-2990-cell-white-blood-cell.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %42 | Expert |
+| 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %38 | Expert |
 | 24 | **Stem Cell** | `level-2992-cell-stem-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %33 | Expert |
 
 ### 3.45 Organs: organlar (rafta)
