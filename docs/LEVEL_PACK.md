@@ -139,10 +139,16 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
 - **Ayarlar:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
   Submarine de %67). Cars'ın 16 aracının hepsi eski oranını tuttu (Tanker Truck `sides`, Street Sweeper ve Convertible
-  `bottom` açık kenarla). Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
+  `bottom` açık kenarla). Raftaki 1500 bölümden 1497'si eski oranını birebir tuttu; Sea Life'ta Crab %92'den %96'ya
+  çıktı (önündeki Jellyfish de %96'dan %100'e), Sky'da Storm Front %62,5'ten %58'e indi. Emojis'te iki bölüm eski
+  oranına yalnızca başka bir slot sayısıyla döndü: White Small Square 4 slotla (%96), Military Helmet 6 slotla (%83).
+  Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
 - **Paket:** `build --replace` bölümleri aynı dosya adları ve kimliklerle yeniden yazdı, yayın kilidindeki yerleri
   korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
-- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15) ve oyundaki Cars temasının 16 aracı (§3, Cars).
+- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15), oyundaki Cars temasının 16 aracı (§3, Cars) ve raftaki 43 temanın
+  1500 bölümü (Emojis'in 882'si dahil; her temanın kendi bölümünde). Bu 43 temanın testi, iki kenarı da tek renk
+  olan 48×36 resim kalmadığını `AssertDrawn48x36OrPadded` ile denetliyor. Instruments, Professions ve Retro'da
+  genişletilecek resim yoktu.
 
 ## 2. Bölümler nasıl yapıldı
 
