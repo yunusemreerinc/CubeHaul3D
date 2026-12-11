@@ -3274,7 +3274,10 @@ tasarımı: hiçbiri bir oyunun, çizgi filmin, filmin ya da oyuncağın canavar
 şemsiyeli gri orman ruhu gibi) bilerek uzak duruldu. Emojilerdeki uzaylı canavar ve Halloween'deki canavar maskesiyle
 karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (19 resim 48×36). Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 2304 küp (48×36 olanlarda
+  1728), 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (5 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 19 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Tüylü canavar, sırık canavar, dişlek canavar, üç gözlü canavar, küçük boynuzlu canavar, çizgili canavar,
   puantiyeli canavar, erişte kollu canavar, ponponlu canavar, minik kanatlı canavar, çorap canavarı, su birikintisi
@@ -3298,8 +3301,8 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 7 | **Polka-Dot Monster** | `level-3288-cmo-polka-dot-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
 | 8 | **Noodle-Armed Monster** | `level-3289-cmo-noodle-armed-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
 | 9 | **Pom-Pom Monster** | `level-3290-cmo-pom-pom-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %79 | Medium |
-| 10 | **Tiny-Winged Monster** | `level-3291-cmo-tiny-winged-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
-| 11 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %75 | Medium |
+| 10 | **Tiny-Winged Monster** | `level-3291-cmo-tiny-winged-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %79 | Medium |
+| 11 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %75 | Medium |
 | 12 | **Puddle Monster** | `level-3293-cmo-puddle-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %71 | Medium |
 | 13 | **Grumpy Monster** | `level-3294-cmo-grumpy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
 | 14 | **Sleepy Monster** | `level-3295-cmo-sleepy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 74 | %62 | Hard |
@@ -3308,11 +3311,11 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 17 | **Spiky Monster** | `level-3298-cmo-spiky-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
 | 18 | **Gumdrop Monster** | `level-3299-cmo-gumdrop-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
 | 19 | **Antenna Monster** | `level-3300-cmo-antenna-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %50 | Hard |
-| 20 | **Under-the-Bed Monster** | `level-3301-cmo-under-the-bed-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 20 | **Under-the-Bed Monster** | `level-3301-cmo-under-the-bed-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
 | 21 | **Closet Monster** | `level-3302-cmo-closet-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %42 | Expert |
 | 22 | **Heart-Hugging Monster** | `level-3303-cmo-heart-hugging-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %33 | Expert |
+| 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %38 | Expert |
+| 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
 
 ## 4. Testler
 

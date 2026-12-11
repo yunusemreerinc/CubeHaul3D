@@ -3144,8 +3144,8 @@
     { "levelId": "cmo-polka-dot-monster", "themeId": "cute-monsters", "sha256": "114c82669965cff000e92ca547e7a15523be33c31ec86a8d3429b66eec2a82cc" },
     { "levelId": "cmo-noodle-armed-monster", "themeId": "cute-monsters", "sha256": "03f373e3aa1d576223bf70438f30eba0ce567112515399b475cae7e2ced0d378" },
     { "levelId": "cmo-pom-pom-monster", "themeId": "cute-monsters", "sha256": "a3bbdfe645c8a5c2e1601165560f7a5938532aff94f6258f8c6fc683be2c91f5" },
-    { "levelId": "cmo-tiny-winged-monster", "themeId": "cute-monsters", "sha256": "80f653e2029e56976cda66d28731aa127305bc68a0afc1169869456bc5acf5d7" },
-    { "levelId": "cmo-sock-monster", "themeId": "cute-monsters", "sha256": "331d196f073af011b344a83f99788c81f76ca19963d47ee2e510be6666589cee" },
+    { "levelId": "cmo-tiny-winged-monster", "themeId": "cute-monsters", "sha256": "775cee6fdebc417ee5eb44cb191164a4f09bcadde08591d6aa6e1422d2ee1770" },
+    { "levelId": "cmo-sock-monster", "themeId": "cute-monsters", "sha256": "735028a66d0dc123eba781a7dfd45e7fa49bdd4978bb0ae06bfc8297bd168a62" },
     { "levelId": "cmo-puddle-monster", "themeId": "cute-monsters", "sha256": "47843779ff6375b158cc357343c4bbf552deea32c181f1afb80776eb3109e37d" },
     { "levelId": "cmo-grumpy-monster", "themeId": "cute-monsters", "sha256": "4024f40c40717b3f4f87f2d83c7f2e91dd7bc4b5ed0a49cc9772028fadc97f34" },
     { "levelId": "cmo-sleepy-monster", "themeId": "cute-monsters", "sha256": "b91030cf938463c2cd053385dd015842aa7184108715d60caff5ec61227a47c2" },
@@ -3154,10 +3154,10 @@
     { "levelId": "cmo-spiky-monster", "themeId": "cute-monsters", "sha256": "7ec8c4c013abcb669e740dc4b7b5ffab1a8619c15df0df9fe7559bd77fcf844b" },
     { "levelId": "cmo-gumdrop-monster", "themeId": "cute-monsters", "sha256": "ad961643632ca1d369a280e4428ce87aae30f605e80a3849f7bbc8ef17b1034c" },
     { "levelId": "cmo-antenna-monster", "themeId": "cute-monsters", "sha256": "bf7f2da3299756770498bf4c165a1cd228ca48a1b57e294a8f9e535f301eac56" },
-    { "levelId": "cmo-under-the-bed-monster", "themeId": "cute-monsters", "sha256": "6d9e160d9dfe59fb829c43ca58038ceafaf1112f673dc4fa04f6cf3c6a7a68b8" },
+    { "levelId": "cmo-under-the-bed-monster", "themeId": "cute-monsters", "sha256": "aa34c06f5ad2cfe99138021834e1e7895e0384c5ae1762a016e566f0f934b515" },
     { "levelId": "cmo-closet-monster", "themeId": "cute-monsters", "sha256": "0b3e076bf441fa1e45262fa2b399a356ac0f91df67824451cd2452511410f137" },
     { "levelId": "cmo-heart-hugging-monster", "themeId": "cute-monsters", "sha256": "06a8e31f65615e0e541d87af786f4ba88a200d382f2ff9e48a2030882e43de04" },
-    { "levelId": "cmo-flower-crown-monster", "themeId": "cute-monsters", "sha256": "69b0c803ed7c44a55e5f6b2cfc13d0d310c8d1ba6f042cf93f6c2d8f43a44ea9" },
-    { "levelId": "cmo-patchwork-monster", "themeId": "cute-monsters", "sha256": "8be5a45790ae7e1d101770909e4d0b719b70e8fed70d162f874caae071933770" }
+    { "levelId": "cmo-flower-crown-monster", "themeId": "cute-monsters", "sha256": "f9307d86ae36c1a1fef4e4ac40b48a4058765f4b6b3bcd1095bf9537a4fddc86" },
+    { "levelId": "cmo-patchwork-monster", "themeId": "cute-monsters", "sha256": "97295b07df063aad162ef0aa309a2a0c4250968313e1c94feb3c1dbec2c767d8" }
   ]
 }
