@@ -2403,7 +2403,10 @@ Garden Tools teması 24 bölüm: bahçe aletleri, kolaydan uzmana (`Tools/level-
 `LevelSources/garden/`). Hiçbir marka çizilmedi. Emojilerin küreği, eldiveni, baltası, merdiveni, kovası, kazması,
 süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 1728 küp, 5–10 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 2304 küp (48×36 olanlarda
+  1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Sulama kabı, dikim çubuğu, bahçe beli, el küreği, el çatalı, yaba, fıskiye, bahçe dizlik taburesi,
   tırmık, tırpan, çapa, çim biçme makinesi, çit kesme makinesi, çit makası, bahçe hortumu, budama makası, motorlu
@@ -2417,28 +2420,28 @@ süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Watering Can** | `level-2383-gdn-watering-can.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
-| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %96 | Easy |
+| 1 | **Watering Can** | `level-2383-gdn-watering-can.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
+| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
 | 3 | **Garden Spade** | `level-2385-gdn-garden-spade.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %96 | Easy |
-| 4 | **Trowel** | `level-2386-gdn-trowel.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %92 | Easy |
+| 4 | **Trowel** | `level-2386-gdn-trowel.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
 | 5 | **Hand Fork** | `level-2387-gdn-hand-fork.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %92 | Easy |
 | 6 | **Pitchfork** | `level-2388-gdn-pitchfork.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %88 | Medium |
-| 7 | **Sprinkler** | `level-2389-gdn-sprinkler.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %88 | Medium |
-| 8 | **Garden Kneeler** | `level-2390-gdn-garden-kneeler.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %83 | Medium |
+| 7 | **Sprinkler** | `level-2389-gdn-sprinkler.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %88 | Medium |
+| 8 | **Garden Kneeler** | `level-2390-gdn-garden-kneeler.level.json` | 48×48 | 2304 | 6 | sides | 5 | 63 | %83 | Medium |
 | 9 | **Rake** | `level-2391-gdn-rake.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %83 | Medium |
-| 10 | **Scythe** | `level-2392-gdn-scythe.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %79 | Medium |
+| 10 | **Scythe** | `level-2392-gdn-scythe.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
 | 11 | **Hoe** | `level-2393-gdn-hoe.level.json` | 48×36 | 1728 | 10 | all | 5 | 75 | %75 | Medium |
 | 12 | **Lawn Mower** | `level-2394-gdn-lawn-mower.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %71 | Medium |
 | 13 | **Hedge Trimmer** | `level-2395-gdn-hedge-trimmer.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %71 | Medium |
-| 14 | **Hedge Shears** | `level-2396-gdn-hedge-shears.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
-| 15 | **Garden Hose** | `level-2397-gdn-garden-hose.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %67 | Medium |
+| 14 | **Hedge Shears** | `level-2396-gdn-hedge-shears.level.json` | 48×48 | 2304 | 7 | sides | 5 | 65 | %67 | Medium |
+| 15 | **Garden Hose** | `level-2397-gdn-garden-hose.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %67 | Medium |
 | 16 | **Pruning Shears** | `level-2398-gdn-pruning-shears.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %62 | Hard |
-| 17 | **Chainsaw** | `level-2399-gdn-chainsaw.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %58 | Hard |
+| 17 | **Chainsaw** | `level-2399-gdn-chainsaw.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %58 | Hard |
 | 18 | **Compost Bin** | `level-2400-gdn-compost-bin.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %54 | Hard |
-| 19 | **Pressure Sprayer** | `level-2401-gdn-pressure-sprayer.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %50 | Hard |
-| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %50 | Hard |
-| 21 | **Wheelbarrow** | `level-2403-gdn-wheelbarrow.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %46 | Hard |
-| 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %42 | Expert |
+| 19 | **Pressure Sprayer** | `level-2401-gdn-pressure-sprayer.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 63 | %50 | Hard |
+| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×48 | 2304 | 8 | sides | 5 | 76 | %50 | Hard |
+| 21 | **Wheelbarrow** | `level-2403-gdn-wheelbarrow.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %46 | Hard |
+| 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %42 | Expert |
 | 23 | **Seed Packet** | `level-2405-gdn-seed-packet.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
 | 24 | **Loppers** | `level-2406-gdn-loppers.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %33 | Expert |
 
