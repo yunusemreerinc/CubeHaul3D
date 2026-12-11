@@ -1714,9 +1714,11 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren dünya haritası, en sadeden en kalabalığa
 (`Tools/level-art/draw_continents.py`, kaynaklar `LevelSources/continents/`).
 
-- **Tahta:** 48×36. Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`); bir denizi
-  ya da adayı yakından gösteren haritalarda çizgi yok, Karayip Denizi'nde sığ ve ılık deniz (`#3fc9c9`) her yeri
-  dolduruyor; 1728 küp, 4–9 renk.
+- **Tahta:** 48×48 (15 resim 48×36). Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`);
+  bir denizi ya da adayı yakından gösteren haritalarda çizgi yok, Karayip Denizi'nde sığ ve ılık deniz (`#3fc9c9`) her
+  yeri dolduruyor; 2304 küp (48×36 olanlarda 1728), 4–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (9 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 15 resim 48×36 kaldı.
 - **Çizim:** Kıyılar burada kaba boylam/enlem noktalarından çiziliyor ve tahtaya izdüşürülüyor (Antarktika Güney
   Kutbu'nun üstünden). Kıtaların içinde çöller, ormanlar, dağlar, buzlar ve büyük nehirler aşağı yukarı yerlerinde:
   Sahra, Amazon, And Dağları, Alpler, Himalayalar, Nil, Mississippi gibi. Dünya haritasında her kıtanın kendi rengi
@@ -1735,18 +1737,18 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Australia** | `level-553-continent-australia.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %100 | Easy |
+| 1 | **Australia** | `level-553-continent-australia.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %100 | Easy |
 | 2 | **Pacific Ocean** | `level-2856-continent-pacific-ocean.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
 | 3 | **Indian Ocean** | `level-2857-continent-indian-ocean.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
 | 4 | **Mediterranean Sea** | `level-2858-continent-mediterranean-sea.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %96 | Easy |
-| 5 | **Antarctica** | `level-554-continent-antarctica.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %92 | Easy |
+| 5 | **Antarctica** | `level-554-continent-antarctica.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %92 | Easy |
 | 6 | **Caribbean Sea** | `level-2859-continent-caribbean-sea.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %92 | Easy |
 | 7 | **Atlantic Ocean** | `level-2860-continent-atlantic-ocean.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %88 | Medium |
-| 8 | **Madagascar** | `level-2861-continent-madagascar.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %88 | Medium |
-| 9 | **Africa** | `level-555-continent-africa.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %83 | Medium |
-| 10 | **Greenland** | `level-2862-continent-greenland.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
-| 11 | **Iceland** | `level-2863-continent-iceland.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
-| 12 | **South America** | `level-556-continent-south-america.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 8 | **Madagascar** | `level-2861-continent-madagascar.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 9 | **Africa** | `level-555-continent-africa.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 10 | **Greenland** | `level-2862-continent-greenland.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %83 | Medium |
+| 11 | **Iceland** | `level-2863-continent-iceland.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
+| 12 | **South America** | `level-556-continent-south-america.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %75 | Medium |
 | 13 | **Pacific Islands** | `level-2864-continent-pacific-islands.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %75 | Medium |
 | 14 | **Southern Ocean** | `level-2865-continent-southern-ocean.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %71 | Medium |
 | 15 | **Arctic Ocean** | `level-2866-continent-arctic-ocean.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %71 | Medium |
@@ -1754,9 +1756,9 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 | 17 | **Scandinavia** | `level-2867-continent-scandinavia.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
 | 18 | **Iberian Peninsula** | `level-2868-continent-iberian-peninsula.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %62 | Hard |
 | 19 | **Borneo** | `level-2869-continent-borneo.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %62 | Hard |
-| 20 | **North America** | `level-558-continent-north-america.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %58 | Hard |
+| 20 | **North America** | `level-558-continent-north-america.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %58 | Hard |
 | 21 | **Arabian Peninsula** | `level-2870-continent-arabian-peninsula.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %54 | Hard |
-| 22 | **Asia** | `level-559-continent-asia.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
+| 22 | **Asia** | `level-559-continent-asia.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %50 | Hard |
 | 23 | **Globe** | `level-2871-continent-globe.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %46 | Hard |
 | 24 | **World Map** | `level-560-continent-world-map.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %38 | Expert |
 

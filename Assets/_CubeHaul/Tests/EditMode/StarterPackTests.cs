@@ -972,12 +972,12 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("continents", e.Name)));
-                // 48 x 36, every cell filled: the blue sea with lines of latitude or longitude (none on the close-up
-                // maps of a sea or an island; the Caribbean's warm shallow sea fills its map).
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the blue sea with
+                // lines of latitude or longitude (none on the close-up maps of a sea or an island; the Caribbean's warm
+                // shallow sea fills its map).
                 bool closeUp = new[] { "continent-mediterranean-sea", "continent-caribbean-sea", "continent-madagascar",
                     "continent-iceland", "continent-iberian-peninsula", "continent-arabian-peninsula" }.Contains(e.LevelId);
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "continent-caribbean-sea" ? "#3fc9c9" : "#2f7fd1"), e.LevelId + ": the sea");
                 if (!closeUp) Assert.That(level.Picture.Palette, Does.Contain("#5aa0e6"), e.LevelId + ": the grid lines");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10));
