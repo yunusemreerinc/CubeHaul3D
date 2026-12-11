@@ -1356,9 +1356,11 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 New Year teması 24 bölüm: yılbaşından görüntüler, en sadeden en kalabalığa (`Tools/level-art/draw_new_year.py`,
 kaynaklar `LevelSources/new-year/`).
 
-- **Tahta:** 48×36. Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 1728 küp, 5–11 renk.
-  Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge birleşiyordu; açık maviye
-  boyandı, kar taneleri de ondan ayrışıyor.
+- **Tahta:** 48×48 (11 resim 48×36). Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 2304 küp (48×36
+  olanlarda 1728), 5–11 renk. Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge
+  birleşiyordu; açık maviye boyandı, kar taneleri de ondan ayrışıyor.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Bölümler:** Yılbaşı süsü, baston şeker, hediye, çan, Noel Baba şapkası, çorap, zencefilli kurabiye adam, kardan
   adam, ren geyiği, kızak, yılbaşı ağacı ve havai fişekler.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1374,27 +1376,27 @@ kaynaklar `LevelSources/new-year/`).
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Bauble** | `level-469-newyear-bauble.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Candy Cane** | `level-470-newyear-candy-cane.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %96 | Easy |
-| 3 | **Calendar Page** | `level-2711-newyear-calendar-page.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %96 | Easy |
-| 4 | **Gift** | `level-471-newyear-gift.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 5 | **Hot Cocoa** | `level-2712-newyear-hot-cocoa.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %92 | Easy |
+| 2 | **Candy Cane** | `level-470-newyear-candy-cane.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %96 | Easy |
+| 3 | **Calendar Page** | `level-2711-newyear-calendar-page.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %96 | Easy |
+| 4 | **Gift** | `level-471-newyear-gift.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Hot Cocoa** | `level-2712-newyear-hot-cocoa.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
 | 6 | **Bell** | `level-472-newyear-bell.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %88 | Medium |
-| 7 | **Ice Skates** | `level-2713-newyear-ice-skates.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %88 | Medium |
-| 8 | **Santa Hat** | `level-473-newyear-santa-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 76 | %83 | Medium |
+| 7 | **Ice Skates** | `level-2713-newyear-ice-skates.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 8 | **Santa Hat** | `level-473-newyear-santa-hat.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
 | 9 | **Mistletoe** | `level-2714-newyear-mistletoe.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %83 | Medium |
 | 10 | **Stocking** | `level-474-newyear-stocking.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %79 | Medium |
-| 11 | **Party Horn** | `level-2715-newyear-party-horn.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %79 | Medium |
-| 12 | **Gingerbread** | `level-475-newyear-gingerbread.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
+| 11 | **Party Horn** | `level-2715-newyear-party-horn.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %79 | Medium |
+| 12 | **Gingerbread** | `level-475-newyear-gingerbread.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 58 | %75 | Medium |
 | 13 | **Ice Castle** | `level-2716-newyear-ice-castle.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %75 | Medium |
-| 14 | **Wreath** | `level-2717-newyear-wreath.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %71 | Medium |
+| 14 | **Wreath** | `level-2717-newyear-wreath.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
 | 15 | **Snowman** | `level-476-newyear-snowman.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %67 | Medium |
 | 16 | **Paper Lantern** | `level-2718-newyear-paper-lantern.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %67 | Medium |
 | 17 | **Woolly Scarf** | `level-2719-newyear-woolly-scarf.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %62 | Hard |
-| 18 | **Confetti** | `level-2720-newyear-confetti.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %62 | Hard |
+| 18 | **Confetti** | `level-2720-newyear-confetti.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %62 | Hard |
 | 19 | **Reindeer** | `level-477-newyear-reindeer.level.json` | 48×36 | 1728 | 8 | sides | 5 | 65 | %58 | Hard |
-| 20 | **Countdown Clock** | `level-2721-newyear-countdown-clock.level.json` | 48×36 | 1728 | 11 | all | 5 | 63 | %54 | Hard |
-| 21 | **Sleigh** | `level-478-newyear-sleigh.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
-| 22 | **Garland** | `level-2722-newyear-garland.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %46 | Hard |
+| 20 | **Countdown Clock** | `level-2721-newyear-countdown-clock.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %54 | Hard |
+| 21 | **Sleigh** | `level-478-newyear-sleigh.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 69 | %50 | Hard |
+| 22 | **Garland** | `level-2722-newyear-garland.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %46 | Hard |
 | 23 | **New Year Tree** | `level-479-newyear-tree.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %42 | Expert |
 | 24 | **Fireworks** | `level-480-newyear-fireworks.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %38 | Expert |
 
