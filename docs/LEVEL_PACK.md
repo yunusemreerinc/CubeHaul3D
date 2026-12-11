@@ -1868,8 +1868,12 @@ Professions teması 24 bölüm: meslekler, en sadeden en kalabalığa (`Tools/le
 Energy teması 24 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da taşıyan şeyler, en sadeden en kalabalığa
 (`Tools/level-art/draw_energy.py`, kaynaklar `LevelSources/energy/`).
 
-- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil tepeler
-  (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde ve gelgit türbininde deniz (`#2f6fd1`); 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (8 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil
+  tepeler (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde ve gelgit türbininde deniz (`#2f6fd1`);
+  2304 küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı: Wind
+  Turbine, Wind Farm, Hydro Dam, Geothermal Plant, Coal Plant, Water Wheel, Biogas, Power Grid.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Pil, güneş paneli, rüzgar türbini, petrol pompası, elektrikli araç şarj istasyonu, hidroelektrik barajı,
   nükleer santral, jeotermal santral, dalga enerjisi, kömür santrali, biyogaz ve enerji şebekesi.
@@ -1885,28 +1889,28 @@ Energy teması 24 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da t
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Battery** | `level-585-energy-battery.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Solar Panel** | `level-586-energy-solar-panel.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %96 | Easy |
-| 3 | **Power Plug** | `level-2795-energy-power-plug.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %96 | Easy |
+| 1 | **Battery** | `level-585-energy-battery.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %100 | Easy |
+| 2 | **Solar Panel** | `level-586-energy-solar-panel.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %96 | Easy |
+| 3 | **Power Plug** | `level-2795-energy-power-plug.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
 | 4 | **Wind Turbine** | `level-587-energy-wind-turbine.level.json` | 48×36 | 1728 | 4 | bottom | 5 | 69 | %92 | Easy |
-| 5 | **Fuel Tank** | `level-2796-energy-fuel-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
-| 6 | **Oil Pump** | `level-588-energy-oil-pump.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %88 | Medium |
-| 7 | **Electric Pylon** | `level-2797-energy-electric-pylon.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %88 | Medium |
-| 8 | **Charging Station** | `level-589-energy-charging-station.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %83 | Medium |
+| 5 | **Fuel Tank** | `level-2796-energy-fuel-tank.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 6 | **Oil Pump** | `level-588-energy-oil-pump.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 7 | **Electric Pylon** | `level-2797-energy-electric-pylon.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %88 | Medium |
+| 8 | **Charging Station** | `level-589-energy-charging-station.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %83 | Medium |
 | 9 | **Wind Farm** | `level-2798-energy-wind-farm.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Hydro Dam** | `level-590-energy-hydro-dam.level.json` | 48×36 | 1728 | 9 | all | 5 | 75 | %79 | Medium |
-| 11 | **Electric Meter** | `level-2799-energy-electric-meter.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %79 | Medium |
-| 12 | **Nuclear Plant** | `level-591-energy-nuclear-plant.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %75 | Medium |
-| 13 | **Solar Farm** | `level-2800-energy-solar-farm.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %75 | Medium |
-| 14 | **Generator** | `level-2801-energy-generator.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %71 | Medium |
-| 15 | **Power Bank** | `level-2802-energy-power-bank.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %71 | Medium |
+| 11 | **Electric Meter** | `level-2799-energy-electric-meter.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %79 | Medium |
+| 12 | **Nuclear Plant** | `level-591-energy-nuclear-plant.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %75 | Medium |
+| 13 | **Solar Farm** | `level-2800-energy-solar-farm.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %75 | Medium |
+| 14 | **Generator** | `level-2801-energy-generator.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %71 | Medium |
+| 15 | **Power Bank** | `level-2802-energy-power-bank.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %71 | Medium |
 | 16 | **Geothermal Plant** | `level-592-energy-geothermal.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %67 | Medium |
-| 17 | **Tidal Turbine** | `level-2803-energy-tidal-turbine.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
-| 18 | **Transformer** | `level-2804-energy-transformer.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %62 | Hard |
-| 19 | **Wave Energy** | `level-593-energy-wave-energy.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %58 | Hard |
+| 17 | **Tidal Turbine** | `level-2803-energy-tidal-turbine.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 18 | **Transformer** | `level-2804-energy-transformer.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %62 | Hard |
+| 19 | **Wave Energy** | `level-593-energy-wave-energy.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %58 | Hard |
 | 20 | **Coal Plant** | `level-594-energy-coal-plant.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %50 | Hard |
 | 21 | **Water Wheel** | `level-2805-energy-water-wheel.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %50 | Hard |
-| 22 | **Gas Station** | `level-2806-energy-gas-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %46 | Hard |
+| 22 | **Gas Station** | `level-2806-energy-gas-station.level.json` | 48×48 | 2304 | 11 | all | 5 | 79 | %46 | Hard |
 | 23 | **Biogas** | `level-595-energy-biogas.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %42 | Expert |
 | 24 | **Power Grid** | `level-596-energy-power-grid.level.json` | 48×36 | 1728 | 8 | sides | 5 | 68 | %38 | Expert |
 
