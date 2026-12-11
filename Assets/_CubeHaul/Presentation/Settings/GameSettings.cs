@@ -86,8 +86,10 @@ namespace CubeHaul.Presentation.Settings
             }
             store = new SettingsStore(storage);
             current = store.Load(defaults);
-            if (store.LastOutcome == ProgressLoadOutcome.Reset || store.LastOutcome == ProgressLoadOutcome.FromBackup)
-                Debug.LogWarning($"CubeHaul: the saved settings could not be read ({store.LastProblem}); {(store.LastOutcome == ProgressLoadOutcome.FromBackup ? "the backup is used" : "the defaults are used")}.", this);
+            ProgressLoadOutcome o = store.LastOutcome;
+            if (o == ProgressLoadOutcome.Reset || o == ProgressLoadOutcome.FromBackup || o == ProgressLoadOutcome.FromUnfinishedWrite)
+                Debug.LogWarning($"CubeHaul: the saved settings could not be read ({store.LastProblem ?? "missing"}); " +
+                                 (o == ProgressLoadOutcome.FromBackup ? "the backup is used." : o == ProgressLoadOutcome.FromUnfinishedWrite ? "the file that was being written is used." : "the defaults are used."), this);
             return current;
         }
     }

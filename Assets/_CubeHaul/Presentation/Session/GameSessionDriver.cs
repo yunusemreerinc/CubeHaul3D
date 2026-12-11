@@ -144,9 +144,11 @@ namespace CubeHaul.Presentation.Session
                 {
                     ProgressStore s = ProgressStore;
                     PlayerProgress progress = s.Load();
-                    if (s.LastOutcome == ProgressLoadOutcome.FromBackup || s.LastOutcome == ProgressLoadOutcome.Reset)
-                        Debug.LogWarning($"GameSessionDriver: the saved progress could not be read ({s.LastProblem}); " +
-                                         (s.LastOutcome == ProgressLoadOutcome.FromBackup ? "the save before it is used." : "starting fresh. The unreadable save is kept aside."), this);
+                    if (s.LastOutcome == ProgressLoadOutcome.FromBackup || s.LastOutcome == ProgressLoadOutcome.Reset || s.LastOutcome == ProgressLoadOutcome.FromUnfinishedWrite)
+                        Debug.LogWarning($"GameSessionDriver: the saved progress could not be read ({s.LastProblem ?? "missing"}); " +
+                                         (s.LastOutcome == ProgressLoadOutcome.FromBackup ? "the save before it is used."
+                                             : s.LastOutcome == ProgressLoadOutcome.FromUnfinishedWrite ? "the save that was being written is used."
+                                             : "starting fresh. The unreadable save is kept aside."), this);
                     ThemeSet set = Themes;
                     if (set != null && set.Problems.Count > 0)
                         Debug.LogWarning("GameSessionDriver: the themes file has problems:\n" + string.Join("\n", set.Problems), this);
