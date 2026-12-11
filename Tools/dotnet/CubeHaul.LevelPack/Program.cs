@@ -314,13 +314,32 @@ namespace CubeHaul.LevelPack
 
         /// <summary>
         /// Settings tried only when none of <see cref="TierPresets"/> gives a tray in the band, with seeds 1–48: busier
-        /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground). Levels
-        /// whose difficulties were made before these keep them: they found one in the band without them.
+        /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground), and an
+        /// extra slot or none of the shuffle for a Very Easy that the presets leave below its band (a picture of many
+        /// colours, padded to 48 x 48), and gentler ones for a Hard that the presets leave out of reach (a picture of
+        /// many colours no one wins from the bottom edge alone, which would leave no Extreme below it). Levels whose
+        /// difficulties were made before these keep them: they found one in the band without them.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
         {
-            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.Sides, 0.0, 5), (OpenEdges.All, 0.0, 6), (OpenEdges.Sides, 0.2, 6), (OpenEdges.Sides, 0.0, 6), (OpenEdges.All, 0.2, 7),
+                    (OpenEdges.All, 0.0, 7) },
             new[] { (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 2.0, 5), (OpenEdges.Bottom, 1.0, 5) },
+            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
+                    (OpenEdges.Sides, 2.0, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5) },
+            new (OpenEdges, double, int)[0],
+        };
+
+        /// <summary>
+        /// A last pass, only when <see cref="TierFallback"/> still gives no tray in the band (seeds 1–48): busier still,
+        /// and a slot fewer. Difficulties made before it keep theirs: they found one in the band without it.
+        /// </summary>
+        static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback2 =
+        {
+            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 2.5, 5), (OpenEdges.Sides, 2.5, 5), (OpenEdges.All, 3.0, 5), (OpenEdges.Sides, 3.0, 5), (OpenEdges.Bottom, 1.5, 5),
+                    (OpenEdges.Bottom, 2.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Sides, 1.0, 4) },
             new (OpenEdges, double, int)[0],
             new (OpenEdges, double, int)[0],
             new (OpenEdges, double, int)[0],
@@ -388,9 +407,9 @@ namespace CubeHaul.LevelPack
                     double bestScore = double.PositiveInfinity;
                     // Seeds 1–12 first; only when none of them gives a tray in the band, 13–48 as well (a level whose
                     // difficulties were made before this second pass keeps them: it found one in the first).
-                    // Then, only when still none is in the band, the fallback settings with seeds 1–48.
-                    for (int pass = 0; pass < 3 && (pass == 0 || bestScore >= 10); pass++)
-                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : TierFallback[k])
+                    // Then, only when still none is in the band, the fallback settings with seeds 1–48, and then the last ones.
+                    for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 10); pass++)
+                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : pass == 2 ? TierFallback[k] : TierFallback2[k])
                     {
                         for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
                         {

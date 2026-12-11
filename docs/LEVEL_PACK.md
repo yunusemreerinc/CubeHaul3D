@@ -139,10 +139,16 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
 - **Ayarlar:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
   Submarine de %67). Cars'ın 16 aracının hepsi eski oranını tuttu (Tanker Truck `sides`, Street Sweeper ve Convertible
-  `bottom` açık kenarla). Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
+  `bottom` açık kenarla). Raftaki 1500 bölümden 1497'si eski oranını birebir tuttu; Sea Life'ta Crab %92'den %96'ya
+  çıktı (önündeki Jellyfish de %96'dan %100'e), Sky'da Storm Front %62,5'ten %58'e indi. Emojis'te iki bölüm eski
+  oranına yalnızca başka bir slot sayısıyla döndü: White Small Square 4 slotla (%96), Military Helmet 6 slotla (%83).
+  Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
 - **Paket:** `build --replace` bölümleri aynı dosya adları ve kimliklerle yeniden yazdı, yayın kilidindeki yerleri
   korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
-- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15) ve oyundaki Cars temasının 16 aracı (§3, Cars).
+- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15), oyundaki Cars temasının 16 aracı (§3, Cars) ve raftaki 43 temanın
+  1500 bölümü (Emojis'in 882'si dahil; her temanın kendi bölümünde). Bu 43 temanın testi, iki kenarı da tek renk
+  olan 48×36 resim kalmadığını `AssertDrawn48x36OrPadded` ile denetliyor. Instruments, Professions ve Retro'da
+  genişletilecek resim yoktu.
 
 ## 2. Bölümler nasıl yapıldı
 
@@ -761,7 +767,11 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden en kalabalığa
 (`Tools/level-art/draw_construction.py`, kaynaklar `LevelSources/construction/`).
 
-- **Tahta:** 48×36; toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 1728 küp, 6–10 renk.
+- **Tahta:** 48×48 (6 resim 48×36); toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 2304 küp (48×36 olanlarda 1728),
+  6–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı: Hard
+  Hat, Jackhammer, Pile Driver, Trencher, Drill Rig, Cherry Picker.
 - **Makineler:** Damperli kamyon, buldozer, silindir, forklift, beton mikseri, lastikli yükleyici, ekskavatör, kazıcı
   yükleyici, mini yükleyici, asfalt serici, mobil vinç ve kule vinç.
 - **Çizim:** Yalnızca basit şekiller kullanıldı.
@@ -776,38 +786,42 @@ Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden e
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dump Truck** | `level-320-construction-dump-truck.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %100 | Easy |
-| 2 | **Bulldozer** | `level-321-construction-bulldozer.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
+| 1 | **Dump Truck** | `level-320-construction-dump-truck.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 2 | **Bulldozer** | `level-321-construction-bulldozer.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
 | 3 | **Hard Hat** | `level-2599-construction-hard-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %96 | Easy |
-| 4 | **Road Roller** | `level-322-construction-road-roller.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %92 | Easy |
+| 4 | **Road Roller** | `level-322-construction-road-roller.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
 | 5 | **Jackhammer** | `level-2600-construction-jackhammer.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %92 | Easy |
-| 6 | **Forklift** | `level-323-construction-forklift.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %88 | Medium |
-| 7 | **Scissor Lift** | `level-2601-construction-scissor-lift.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %88 | Medium |
-| 8 | **Cement Mixer** | `level-324-construction-cement-mixer.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
-| 9 | **Motor Grader** | `level-2602-construction-motor-grader.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %83 | Medium |
-| 10 | **Wheel Loader** | `level-325-construction-wheel-loader.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %79 | Medium |
+| 6 | **Forklift** | `level-323-construction-forklift.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %88 | Medium |
+| 7 | **Scissor Lift** | `level-2601-construction-scissor-lift.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %88 | Medium |
+| 8 | **Cement Mixer** | `level-324-construction-cement-mixer.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %83 | Medium |
+| 9 | **Motor Grader** | `level-2602-construction-motor-grader.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %83 | Medium |
+| 10 | **Wheel Loader** | `level-325-construction-wheel-loader.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %79 | Medium |
 | 11 | **Pile Driver** | `level-2603-construction-pile-driver.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %79 | Medium |
-| 12 | **Excavator** | `level-326-construction-excavator.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %75 | Medium |
+| 12 | **Excavator** | `level-326-construction-excavator.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %75 | Medium |
 | 13 | **Trencher** | `level-2604-construction-trencher.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %75 | Medium |
-| 14 | **Telehandler** | `level-2605-construction-telehandler.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %71 | Medium |
-| 15 | **Concrete Pump** | `level-2606-construction-concrete-pump.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %71 | Medium |
-| 16 | **Backhoe Loader** | `level-327-construction-backhoe-loader.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %67 | Medium |
+| 14 | **Telehandler** | `level-2605-construction-telehandler.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %71 | Medium |
+| 15 | **Concrete Pump** | `level-2606-construction-concrete-pump.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %71 | Medium |
+| 16 | **Backhoe Loader** | `level-327-construction-backhoe-loader.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
 | 17 | **Drill Rig** | `level-2607-construction-drill-rig.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %62 | Hard |
-| 18 | **Wrecking Ball** | `level-2608-construction-wrecking-ball.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %62 | Hard |
-| 19 | **Skid Steer** | `level-328-construction-skid-steer.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 72 | %58 | Hard |
+| 18 | **Wrecking Ball** | `level-2608-construction-wrecking-ball.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %62 | Hard |
+| 19 | **Skid Steer** | `level-328-construction-skid-steer.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 64 | %58 | Hard |
 | 20 | **Cherry Picker** | `level-2609-construction-cherry-picker.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %54 | Hard |
-| 21 | **Asphalt Paver** | `level-329-construction-asphalt-paver.level.json` | 48×36 | 1728 | 8 | sides | 5 | 63 | %50 | Hard |
-| 22 | **Scaffolding** | `level-2610-construction-scaffolding.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %46 | Hard |
-| 23 | **Mobile Crane** | `level-330-construction-mobile-crane.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 60 | %42 | Expert |
-| 24 | **Tower Crane** | `level-331-construction-tower-crane.level.json` | 48×36 | 1728 | 9 | all | 5 | 76 | %38 | Expert |
+| 21 | **Asphalt Paver** | `level-329-construction-asphalt-paver.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 69 | %50 | Hard |
+| 22 | **Scaffolding** | `level-2610-construction-scaffolding.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 23 | **Mobile Crane** | `level-330-construction-mobile-crane.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %42 | Expert |
+| 24 | **Tower Crane** | `level-331-construction-tower-crane.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
 
 ### 3.9 Sea Life: deniz canlıları (rafta)
 
 Sea Life teması 24 bölüm: su altında deniz canlıları, en sadeden en kalabalığa (`Tools/level-art/draw_sea_life.py`,
 kaynaklar `LevelSources/sea-life/`).
 
-- **Tahta:** 48×36. Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz samuru
-  yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz
+  samuru yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 2304 küp (48×36 olanlarda 1728),
+  5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Sea
+  Anemone, Stingray.
 - **Canlılar:** Deniz yıldızı, denizanası, yengeç, denizatı, balon balığı, ahtapot, yunus, balina, köpekbalığı,
   vatoz, ıstakoz ve kalamar.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -822,38 +836,41 @@ kaynaklar `LevelSources/sea-life/`).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Starfish** | `level-332-sea-starfish.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 2 | **Jellyfish** | `level-333-sea-jellyfish.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %96 | Easy |
-| 3 | **Sea Urchin** | `level-2611-sea-urchin.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
-| 4 | **Crab** | `level-334-sea-crab.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Sea Slug** | `level-2612-sea-slug.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
-| 6 | **Seahorse** | `level-335-sea-seahorse.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %88 | Medium |
-| 7 | **Clam** | `level-2613-sea-clam.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %88 | Medium |
-| 8 | **Pufferfish** | `level-336-sea-pufferfish.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
-| 9 | **Manatee** | `level-2614-sea-manatee.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %83 | Medium |
-| 10 | **Octopus** | `level-337-sea-octopus.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 67 | %79 | Medium |
-| 11 | **Walrus** | `level-2615-sea-walrus.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %79 | Medium |
-| 12 | **Dolphin** | `level-338-sea-dolphin.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %75 | Medium |
-| 13 | **Sea Turtle** | `level-2616-sea-turtle.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %75 | Medium |
-| 14 | **Anglerfish** | `level-2617-sea-anglerfish.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %71 | Medium |
-| 15 | **Swordfish** | `level-2618-sea-swordfish.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %71 | Medium |
-| 16 | **Whale** | `level-339-sea-whale.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 69 | %67 | Medium |
-| 17 | **Sea Otter** | `level-2619-sea-otter.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %67 | Medium |
+| 1 | **Starfish** | `level-332-sea-starfish.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
+| 2 | **Jellyfish** | `level-333-sea-jellyfish.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 3 | **Sea Urchin** | `level-2611-sea-urchin.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %96 | Easy |
+| 4 | **Crab** | `level-334-sea-crab.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %96 | Easy |
+| 5 | **Sea Slug** | `level-2612-sea-slug.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 6 | **Seahorse** | `level-335-sea-seahorse.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
+| 7 | **Clam** | `level-2613-sea-clam.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %88 | Medium |
+| 8 | **Pufferfish** | `level-336-sea-pufferfish.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %83 | Medium |
+| 9 | **Manatee** | `level-2614-sea-manatee.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %83 | Medium |
+| 10 | **Octopus** | `level-337-sea-octopus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 59 | %79 | Medium |
+| 11 | **Walrus** | `level-2615-sea-walrus.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %79 | Medium |
+| 12 | **Dolphin** | `level-338-sea-dolphin.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %75 | Medium |
+| 13 | **Sea Turtle** | `level-2616-sea-turtle.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %75 | Medium |
+| 14 | **Anglerfish** | `level-2617-sea-anglerfish.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %71 | Medium |
+| 15 | **Swordfish** | `level-2618-sea-swordfish.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %71 | Medium |
+| 16 | **Whale** | `level-339-sea-whale.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 63 | %67 | Medium |
+| 17 | **Sea Otter** | `level-2619-sea-otter.level.json` | 48×48 | 2304 | 9 | sides | 5 | 67 | %67 | Medium |
 | 18 | **Sea Anemone** | `level-2620-sea-anemone.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %62 | Hard |
-| 19 | **Shark** | `level-340-sea-shark.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %58 | Hard |
-| 20 | **Hermit Crab** | `level-2621-sea-hermit-crab.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %58 | Hard |
+| 19 | **Shark** | `level-340-sea-shark.level.json` | 48×48 | 2304 | 8 | sides | 5 | 73 | %58 | Hard |
+| 20 | **Hermit Crab** | `level-2621-sea-hermit-crab.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %58 | Hard |
 | 21 | **Stingray** | `level-341-sea-stingray.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
-| 22 | **Moray Eel** | `level-2622-sea-moray-eel.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %50 | Hard |
-| 23 | **Lobster** | `level-342-sea-lobster.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %42 | Expert |
-| 24 | **Squid** | `level-343-sea-squid.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %38 | Expert |
+| 22 | **Moray Eel** | `level-2622-sea-moray-eel.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %50 | Hard |
+| 23 | **Lobster** | `level-342-sea-lobster.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %42 | Expert |
+| 24 | **Squid** | `level-343-sea-squid.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 78 | %38 | Expert |
 
 ### 3.10 Space: uzay (rafta)
 
 Space teması 24 bölüm: uzayda gezegen dışındaki şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_space.py`,
 kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
-- **Tahta:** 48×36. Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay yüzeyinde;
-  ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 1728 küp, 4–10 renk.
+- **Tahta:** 48×48 (7 resim 48×36). Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay
+  yüzeyinde; ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 4–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Space
+  Rocket, Alien, Pulsar, Telescope, Space Helmet, Radio Telescope, Exoplanet.
 - **Bölümler:** Kayan yıldız, kuyruklu yıldız, roket, UFO, uydu, uzaylı, teleskop, astronot, keşif aracı, uzay mekiği,
   uzay istasyonu ve galaksi.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -868,30 +885,30 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
-| 2 | **Comet** | `level-345-space-comet.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %96 | Easy |
-| 3 | **Asteroid** | `level-2623-space-asteroid.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
+| 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
+| 2 | **Comet** | `level-345-space-comet.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
+| 3 | **Asteroid** | `level-2623-space-asteroid.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %96 | Easy |
 | 4 | **Space Rocket** | `level-346-space-rocket.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %92 | Easy |
-| 5 | **Black Hole** | `level-2624-space-black-hole.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %92 | Easy |
-| 6 | **UFO** | `level-347-space-ufo.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %88 | Medium |
-| 7 | **Solar Eclipse** | `level-2625-space-solar-eclipse.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %88 | Medium |
-| 8 | **Satellite** | `level-348-space-satellite.level.json` | 48×36 | 1728 | 9 | all | 5 | 59 | %83 | Medium |
-| 9 | **Nebula** | `level-2626-space-nebula.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
+| 5 | **Black Hole** | `level-2624-space-black-hole.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **UFO** | `level-347-space-ufo.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %88 | Medium |
+| 7 | **Solar Eclipse** | `level-2625-space-solar-eclipse.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %88 | Medium |
+| 8 | **Satellite** | `level-348-space-satellite.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %83 | Medium |
+| 9 | **Nebula** | `level-2626-space-nebula.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Alien** | `level-349-space-alien.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %79 | Medium |
 | 11 | **Pulsar** | `level-2627-space-pulsar.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %79 | Medium |
 | 12 | **Telescope** | `level-350-space-telescope.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %75 | Medium |
-| 13 | **Supernova** | `level-2628-space-supernova.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
-| 14 | **Wormhole** | `level-2629-space-wormhole.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %71 | Medium |
-| 15 | **Star Cluster** | `level-2630-space-star-cluster.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %71 | Medium |
-| 16 | **Astronaut** | `level-351-space-astronaut.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %67 | Medium |
+| 13 | **Supernova** | `level-2628-space-supernova.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %75 | Medium |
+| 14 | **Wormhole** | `level-2629-space-wormhole.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
+| 15 | **Star Cluster** | `level-2630-space-star-cluster.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %71 | Medium |
+| 16 | **Astronaut** | `level-351-space-astronaut.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %67 | Medium |
 | 17 | **Space Helmet** | `level-2631-space-helmet.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
 | 18 | **Radio Telescope** | `level-2632-space-radio-telescope.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %62 | Hard |
-| 19 | **Rover** | `level-352-space-rover.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %58 | Hard |
+| 19 | **Rover** | `level-352-space-rover.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %58 | Hard |
 | 20 | **Exoplanet** | `level-2633-space-exoplanet.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %54 | Hard |
-| 21 | **Space Shuttle** | `level-353-space-shuttle.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %50 | Hard |
-| 22 | **Moon Base** | `level-2634-space-moon-base.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %46 | Hard |
-| 23 | **Space Station** | `level-354-space-station.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %42 | Expert |
-| 24 | **Galaxy** | `level-355-space-galaxy.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %38 | Expert |
+| 21 | **Space Shuttle** | `level-353-space-shuttle.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
+| 22 | **Moon Base** | `level-2634-space-moon-base.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %46 | Hard |
+| 23 | **Space Station** | `level-354-space-station.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 24 | **Galaxy** | `level-355-space-galaxy.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %38 | Expert |
 
 ### 3.11 Fruits: meyveler (oyunda)
 
@@ -1004,7 +1021,12 @@ Vegetables teması 24 bölüm: sebzeler, en sadeden en kalabalığa (`Tools/leve
 Amusement Park teması 24 bölüm: lunaparktan görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_amusement_park.py`, kaynaklar `LevelSources/amusement-park/`).
 
-- **Tahta:** 48×36. Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 2304 küp (48×36 olanlarda 1728),
+  5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Balloons, Cotton Candy, Popcorn, Circus Tent, Bumper Car, Drop Tower, Pirate Ship, Hook-a-Duck, Carousel, Roller
+  Coaster.
 - **Bölümler:** Balonlar, pamuk şeker, patlamış mısır, bilet, sirk çadırı, çarpışan araba, salıncak, serbest düşüş
   kulesi, salıncak gemi, atlıkarınca, dönme dolap ve hız treni.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1020,28 +1042,28 @@ Amusement Park teması 24 bölüm: lunaparktan görüntüler, en sadeden en kala
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Balloons** | `level-378-park-balloons.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Log Flume** | `level-2683-park-log-flume.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
+| 2 | **Log Flume** | `level-2683-park-log-flume.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
 | 3 | **Cotton Candy** | `level-379-park-cotton-candy.level.json` | 48×36 | 1728 | 6 | sides | 5 | 62 | %96 | Easy |
-| 4 | **Bounce House** | `level-2684-park-bounce-house.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %96 | Easy |
+| 4 | **Bounce House** | `level-2684-park-bounce-house.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
 | 5 | **Popcorn** | `level-380-park-popcorn.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %92 | Easy |
-| 6 | **Candy Apple** | `level-2685-park-candy-apple.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 7 | **Ticket** | `level-381-park-ticket.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 8 | **Ring Toss** | `level-2686-park-ring-toss.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %88 | Medium |
+| 6 | **Candy Apple** | `level-2685-park-candy-apple.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %92 | Easy |
+| 7 | **Ticket** | `level-381-park-ticket.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %88 | Medium |
+| 8 | **Ring Toss** | `level-2686-park-ring-toss.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
 | 9 | **Circus Tent** | `level-382-park-circus-tent.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %83 | Medium |
-| 10 | **Mini Train** | `level-2687-park-mini-train.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
+| 10 | **Mini Train** | `level-2687-park-mini-train.level.json` | 48×48 | 2304 | 8 | sides | 5 | 65 | %83 | Medium |
 | 11 | **Bumper Car** | `level-383-park-bumper-car.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 12 | **Pendulum Ride** | `level-2688-park-pendulum-ride.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 13 | **Swing Ride** | `level-384-park-swing-ride.level.json` | 48×36 | 1728 | 9 | sides | 5 | 64 | %75 | Medium |
-| 14 | **Hall of Mirrors** | `level-2689-park-hall-of-mirrors.level.json` | 48×36 | 1728 | 7 | all | 5 | 57 | %75 | Medium |
-| 15 | **Teacup Ride** | `level-2690-park-teacup-ride.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %71 | Medium |
+| 12 | **Pendulum Ride** | `level-2688-park-pendulum-ride.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 64 | %79 | Medium |
+| 13 | **Swing Ride** | `level-384-park-swing-ride.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %75 | Medium |
+| 14 | **Hall of Mirrors** | `level-2689-park-hall-of-mirrors.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %75 | Medium |
+| 15 | **Teacup Ride** | `level-2690-park-teacup-ride.level.json` | 48×48 | 2304 | 8 | sides | 5 | 67 | %71 | Medium |
 | 16 | **Drop Tower** | `level-385-park-drop-tower.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %67 | Medium |
-| 17 | **Ticket Booth** | `level-2691-park-ticket-booth.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
-| 18 | **Water Slide** | `level-2692-park-water-slide.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
+| 17 | **Ticket Booth** | `level-2691-park-ticket-booth.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 18 | **Water Slide** | `level-2692-park-water-slide.level.json` | 48×48 | 2304 | 8 | sides | 5 | 70 | %62 | Hard |
 | 19 | **Pirate Ship** | `level-386-park-pirate-ship.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %58 | Hard |
 | 20 | **Hook-a-Duck** | `level-2693-park-hook-a-duck.level.json` | 48×36 | 1728 | 9 | all | 5 | 59 | %54 | Hard |
 | 21 | **Carousel** | `level-387-park-carousel.level.json` | 48×36 | 1728 | 7 | sides | 5 | 64 | %50 | Hard |
-| 22 | **Sky Ride** | `level-2694-park-sky-ride.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %46 | Hard |
-| 23 | **Ferris Wheel** | `level-388-park-ferris-wheel.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %42 | Expert |
+| 22 | **Sky Ride** | `level-2694-park-sky-ride.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %46 | Hard |
+| 23 | **Ferris Wheel** | `level-388-park-ferris-wheel.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %42 | Expert |
 | 24 | **Roller Coaster** | `level-389-park-roller-coaster.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %38 | Expert |
 
 ### 3.14 Food: yemekler (oyunda)
@@ -1143,7 +1165,11 @@ Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tool
 Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_aircraft.py`, kaynaklar
 `LevelSources/aircraft/`).
 
-- **Tahta:** 48×36. Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 2304
+  küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Hot
+  Air Balloon, Control Tower.
 - **Bölümler:** Kâğıt uçak, sıcak hava balonu, zeplin, planör, çift kanatlı uçak, pervaneli uçak, deniz uçağı,
   helikopter, drone, savaş uçağı, kargo uçağı ve yolcu uçağı.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1158,30 +1184,30 @@ Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/l
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Paper Plane** | `level-413-air-paper-plane.level.json` | 48×36 | 1728 | 4 | all | 5 | 72 | %100 | Easy |
+| 1 | **Paper Plane** | `level-413-air-paper-plane.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
 | 2 | **Hot Air Balloon** | `level-414-air-hot-air-balloon.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %96 | Easy |
-| 3 | **Supersonic Jet** | `level-2659-air-supersonic-jet.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Blimp** | `level-415-air-blimp.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Business Jet** | `level-2660-air-business-jet.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
-| 6 | **Glider** | `level-416-air-glider.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 7 | **Air Ambulance** | `level-2661-air-ambulance.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 8 | **Biplane** | `level-417-air-biplane.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %83 | Medium |
-| 9 | **Gyrocopter** | `level-2662-air-gyrocopter.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
-| 10 | **Propeller Plane** | `level-418-air-propeller-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %79 | Medium |
-| 11 | **Paraglider** | `level-2663-air-paraglider.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
-| 12 | **Seaplane** | `level-419-air-seaplane.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %75 | Medium |
-| 13 | **Tiltrotor** | `level-2664-air-tiltrotor.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %75 | Medium |
-| 14 | **Hang Glider** | `level-2665-air-hang-glider.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %71 | Medium |
-| 15 | **Crop Duster** | `level-2666-air-crop-duster.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 16 | **Helicopter** | `level-420-air-helicopter.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %67 | Medium |
-| 17 | **Stunt Plane** | `level-2667-air-stunt-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %62 | Hard |
-| 18 | **Water Bomber** | `level-2668-air-water-bomber.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %62 | Hard |
-| 19 | **Drone** | `level-421-air-drone.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %58 | Hard |
+| 3 | **Supersonic Jet** | `level-2659-air-supersonic-jet.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %96 | Easy |
+| 4 | **Blimp** | `level-415-air-blimp.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %92 | Easy |
+| 5 | **Business Jet** | `level-2660-air-business-jet.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 6 | **Glider** | `level-416-air-glider.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %88 | Medium |
+| 7 | **Air Ambulance** | `level-2661-air-ambulance.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %88 | Medium |
+| 8 | **Biplane** | `level-417-air-biplane.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %83 | Medium |
+| 9 | **Gyrocopter** | `level-2662-air-gyrocopter.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 10 | **Propeller Plane** | `level-418-air-propeller-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 11 | **Paraglider** | `level-2663-air-paraglider.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
+| 12 | **Seaplane** | `level-419-air-seaplane.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %75 | Medium |
+| 13 | **Tiltrotor** | `level-2664-air-tiltrotor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 14 | **Hang Glider** | `level-2665-air-hang-glider.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %71 | Medium |
+| 15 | **Crop Duster** | `level-2666-air-crop-duster.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %71 | Medium |
+| 16 | **Helicopter** | `level-420-air-helicopter.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %67 | Medium |
+| 17 | **Stunt Plane** | `level-2667-air-stunt-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %62 | Hard |
+| 18 | **Water Bomber** | `level-2668-air-water-bomber.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %62 | Hard |
+| 19 | **Drone** | `level-421-air-drone.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %58 | Hard |
 | 20 | **Control Tower** | `level-2669-air-control-tower.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %54 | Hard |
-| 21 | **Fighter Jet** | `level-422-air-fighter-jet.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %50 | Hard |
-| 22 | **Airport** | `level-2670-air-airport.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %46 | Hard |
-| 23 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
-| 24 | **Airliner** | `level-424-air-airliner.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %38 | Expert |
+| 21 | **Fighter Jet** | `level-422-air-fighter-jet.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %50 | Hard |
+| 22 | **Airport** | `level-2670-air-airport.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %46 | Hard |
+| 23 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 24 | **Airliner** | `level-424-air-airliner.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
 
 ### 3.17 Land Vehicles: kara araçları (rafta)
 
@@ -1189,8 +1215,11 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 (`Tools/level-art/draw_land_vehicles.py`, kaynaklar `LevelSources/land-vehicles/`). Cars (oyunda) ve Construction
 (rafta) temalarındaki araçlar tekrar edilmedi.
 
-- **Tahta:** 48×36. Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro treni çoğu
-  karanlık tünelinde (gökyüzü ilk renk değil); 1728 küp, 6–11 renk.
+- **Tahta:** 48×48 (3 resim 48×36). Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro
+  treni çoğu karanlık tünelinde (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
+  Snowplow, Funicular, Steam Train.
 - **Bölümler:** Kaykay, bisiklet, motosiklet, go-kart, kargo minibüsü, ambulans, polis arabası, karavan, çöp kamyonu,
   canavar kamyon, tramvay ve buharlı tren.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1205,29 +1234,29 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Skateboard** | `level-425-land-skateboard.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %100 | Easy |
-| 2 | **Bicycle** | `level-426-land-bicycle.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %96 | Easy |
-| 3 | **Minivan** | `level-2671-land-minivan.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %96 | Easy |
-| 4 | **Motorcycle** | `level-427-land-motorcycle.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %92 | Easy |
-| 5 | **Armored Truck** | `level-2672-land-armored-truck.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %92 | Easy |
-| 6 | **Go-Kart** | `level-428-land-go-kart.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %88 | Medium |
-| 7 | **Unicycle** | `level-2673-land-unicycle.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %88 | Medium |
-| 8 | **Delivery Van** | `level-429-land-delivery-van.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %83 | Medium |
-| 9 | **Cable Car** | `level-2674-land-cable-car.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
-| 10 | **Ambulance** | `level-430-land-ambulance.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %79 | Medium |
-| 11 | **Tandem Bicycle** | `level-2675-land-tandem-bicycle.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %79 | Medium |
-| 12 | **Police Car** | `level-431-land-police-car.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %75 | Medium |
+| 1 | **Skateboard** | `level-425-land-skateboard.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Bicycle** | `level-426-land-bicycle.level.json` | 48×48 | 2304 | 6 | all | 5 | 58 | %96 | Easy |
+| 3 | **Minivan** | `level-2671-land-minivan.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %96 | Easy |
+| 4 | **Motorcycle** | `level-427-land-motorcycle.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %92 | Easy |
+| 5 | **Armored Truck** | `level-2672-land-armored-truck.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %92 | Easy |
+| 6 | **Go-Kart** | `level-428-land-go-kart.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %88 | Medium |
+| 7 | **Unicycle** | `level-2673-land-unicycle.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 8 | **Delivery Van** | `level-429-land-delivery-van.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %83 | Medium |
+| 9 | **Cable Car** | `level-2674-land-cable-car.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %83 | Medium |
+| 10 | **Ambulance** | `level-430-land-ambulance.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %79 | Medium |
+| 11 | **Tandem Bicycle** | `level-2675-land-tandem-bicycle.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %79 | Medium |
+| 12 | **Police Car** | `level-431-land-police-car.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
 | 13 | **Snowplow** | `level-2676-land-snowplow.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %75 | Medium |
-| 14 | **Horse Carriage** | `level-2677-land-horse-carriage.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %71 | Medium |
-| 15 | **Subway Train** | `level-2678-land-subway-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %71 | Medium |
-| 16 | **Camper Van** | `level-432-land-camper-van.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %67 | Medium |
-| 17 | **Rickshaw** | `level-2679-land-rickshaw.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %62 | Hard |
+| 14 | **Horse Carriage** | `level-2677-land-horse-carriage.level.json` | 48×48 | 2304 | 9 | all | 5 | 78 | %71 | Medium |
+| 15 | **Subway Train** | `level-2678-land-subway-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %71 | Medium |
+| 16 | **Camper Van** | `level-432-land-camper-van.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %67 | Medium |
+| 17 | **Rickshaw** | `level-2679-land-rickshaw.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %62 | Hard |
 | 18 | **Funicular** | `level-2680-land-funicular.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %62 | Hard |
-| 19 | **Garbage Truck** | `level-433-land-garbage-truck.level.json` | 48×36 | 1728 | 11 | all | 5 | 71 | %58 | Hard |
-| 20 | **Food Truck** | `level-2681-land-food-truck.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %54 | Hard |
-| 21 | **Freight Train** | `level-2682-land-freight-train.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %54 | Hard |
-| 22 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
-| 23 | **Tram** | `level-435-land-tram.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %42 | Expert |
+| 19 | **Garbage Truck** | `level-433-land-garbage-truck.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %58 | Hard |
+| 20 | **Food Truck** | `level-2681-land-food-truck.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %54 | Hard |
+| 21 | **Freight Train** | `level-2682-land-freight-train.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %54 | Hard |
+| 22 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %50 | Hard |
+| 23 | **Tram** | `level-435-land-tram.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %42 | Expert |
 | 24 | **Steam Train** | `level-436-land-steam-train.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %38 | Expert |
 
 ### 3.18 Instruments: müzik aletleri (rafta)
@@ -1289,7 +1318,10 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 - **Ekleme:** Sahneler aletlerden sonra eklendi. Alet bölümleri değişmedi (yayın kilidinde). İlk dört sahne aletlerin
   arasındaki zorluk boşluklarına oturdu (%71, %63, %54, %46), son dördü patenden sonra geliyor (%33, %29, %25, %21).
   Tema baştan sona her bölümde biraz daha zor.
-- **Renk:** 1728 küp, 5–10 renk.
+- **Renk:** 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
+  Cricket Bat, Soccer Field.
 - **Eklenenler:** Sonradan eklenen 4 bölüm (Rugby Ball, Cricket Bat, Surfboard ve Archery Target), eskilerin arasına
   zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, kazanma oranı %100 ile %21 arasında. Hiçbir bölüm
@@ -1300,39 +1332,41 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dumbbell** | `level-449-sport-dumbbell.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Soccer Ball** | `level-450-sport-soccer-ball.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %96 | Easy |
-| 3 | **Basketball** | `level-451-sport-basketball.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 4 | **Rugby Ball** | `level-2707-sport-rugby-ball.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %92 | Easy |
-| 5 | **Shuttlecock** | `level-452-sport-shuttlecock.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %88 | Medium |
-| 6 | **Baseball** | `level-453-sport-baseball.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %83 | Medium |
-| 7 | **Tennis** | `level-454-sport-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %79 | Medium |
-| 8 | **Ping-Pong** | `level-455-sport-ping-pong.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %75 | Medium |
-| 9 | **Table Tennis** | `level-461-sport-table-tennis.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %71 | Medium |
+| 1 | **Dumbbell** | `level-449-sport-dumbbell.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Soccer Ball** | `level-450-sport-soccer-ball.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
+| 3 | **Basketball** | `level-451-sport-basketball.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 4 | **Rugby Ball** | `level-2707-sport-rugby-ball.level.json` | 48×48 | 2304 | 5 | sides | 5 | 66 | %92 | Easy |
+| 5 | **Shuttlecock** | `level-452-sport-shuttlecock.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %88 | Medium |
+| 6 | **Baseball** | `level-453-sport-baseball.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %83 | Medium |
+| 7 | **Tennis** | `level-454-sport-tennis.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %79 | Medium |
+| 8 | **Ping-Pong** | `level-455-sport-ping-pong.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %75 | Medium |
+| 9 | **Table Tennis** | `level-461-sport-table-tennis.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %71 | Medium |
 | 10 | **Cricket Bat** | `level-2708-sport-cricket-bat.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %71 | Medium |
-| 11 | **Golf** | `level-456-sport-golf.level.json` | 48×36 | 1728 | 8 | bottom | 5 | 69 | %67 | Medium |
-| 12 | **Surfboard** | `level-2709-sport-surfboard.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %67 | Medium |
-| 13 | **Tennis Court** | `level-462-sport-tennis-court.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
-| 14 | **Bowling** | `level-457-sport-bowling.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 67 | %58 | Hard |
-| 15 | **Archery Target** | `level-2710-sport-archery-target.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %58 | Hard |
-| 16 | **Soccer Goal** | `level-463-sport-soccer-goal.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
-| 17 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×36 | 1728 | 6 | all | 5 | 77 | %50 | Hard |
-| 18 | **Basketball Hoop** | `level-464-sport-basketball-hoop.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %46 | Hard |
-| 19 | **Hockey** | `level-459-sport-hockey.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %42 | Expert |
-| 20 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 11 | **Golf** | `level-456-sport-golf.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %67 | Medium |
+| 12 | **Surfboard** | `level-2709-sport-surfboard.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 70 | %67 | Medium |
+| 13 | **Tennis Court** | `level-462-sport-tennis-court.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 14 | **Bowling** | `level-457-sport-bowling.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 76 | %58 | Hard |
+| 15 | **Archery Target** | `level-2710-sport-archery-target.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %58 | Hard |
+| 16 | **Soccer Goal** | `level-463-sport-soccer-goal.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 17 | **Boxing Glove** | `level-458-sport-boxing-glove.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %50 | Hard |
+| 18 | **Basketball Hoop** | `level-464-sport-basketball-hoop.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %46 | Hard |
+| 19 | **Hockey** | `level-459-sport-hockey.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 67 | %42 | Expert |
+| 20 | **Roller Skate** | `level-460-sport-roller-skate.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 68 | %38 | Expert |
 | 21 | **Soccer Field** | `level-465-sport-soccer-field.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %33 | Expert |
-| 22 | **Beach Volleyball** | `level-466-sport-beach-volleyball.level.json` | 48×36 | 1728 | 10 | all | 5 | 75 | %29 | Expert |
-| 23 | **Swimming Pool** | `level-467-sport-swimming-pool.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %25 | Expert |
-| 24 | **Ski Slope** | `level-468-sport-ski-slope.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %21 | Expert |
+| 22 | **Beach Volleyball** | `level-466-sport-beach-volleyball.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %29 | Expert |
+| 23 | **Swimming Pool** | `level-467-sport-swimming-pool.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %25 | Expert |
+| 24 | **Ski Slope** | `level-468-sport-ski-slope.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %21 | Expert |
 
 ### 3.20 New Year: yılbaşı (rafta)
 
 New Year teması 24 bölüm: yılbaşından görüntüler, en sadeden en kalabalığa (`Tools/level-art/draw_new_year.py`,
 kaynaklar `LevelSources/new-year/`).
 
-- **Tahta:** 48×36. Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 1728 küp, 5–11 renk.
-  Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge birleşiyordu; açık maviye
-  boyandı, kar taneleri de ondan ayrışıyor.
+- **Tahta:** 48×48 (11 resim 48×36). Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 2304 küp (48×36
+  olanlarda 1728), 5–11 renk. Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge
+  birleşiyordu; açık maviye boyandı, kar taneleri de ondan ayrışıyor.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Bölümler:** Yılbaşı süsü, baston şeker, hediye, çan, Noel Baba şapkası, çorap, zencefilli kurabiye adam, kardan
   adam, ren geyiği, kızak, yılbaşı ağacı ve havai fişekler.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1348,27 +1382,27 @@ kaynaklar `LevelSources/new-year/`).
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Bauble** | `level-469-newyear-bauble.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Candy Cane** | `level-470-newyear-candy-cane.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %96 | Easy |
-| 3 | **Calendar Page** | `level-2711-newyear-calendar-page.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %96 | Easy |
-| 4 | **Gift** | `level-471-newyear-gift.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %92 | Easy |
-| 5 | **Hot Cocoa** | `level-2712-newyear-hot-cocoa.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %92 | Easy |
+| 2 | **Candy Cane** | `level-470-newyear-candy-cane.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %96 | Easy |
+| 3 | **Calendar Page** | `level-2711-newyear-calendar-page.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %96 | Easy |
+| 4 | **Gift** | `level-471-newyear-gift.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Hot Cocoa** | `level-2712-newyear-hot-cocoa.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
 | 6 | **Bell** | `level-472-newyear-bell.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %88 | Medium |
-| 7 | **Ice Skates** | `level-2713-newyear-ice-skates.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %88 | Medium |
-| 8 | **Santa Hat** | `level-473-newyear-santa-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 76 | %83 | Medium |
+| 7 | **Ice Skates** | `level-2713-newyear-ice-skates.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 8 | **Santa Hat** | `level-473-newyear-santa-hat.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
 | 9 | **Mistletoe** | `level-2714-newyear-mistletoe.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %83 | Medium |
 | 10 | **Stocking** | `level-474-newyear-stocking.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %79 | Medium |
-| 11 | **Party Horn** | `level-2715-newyear-party-horn.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %79 | Medium |
-| 12 | **Gingerbread** | `level-475-newyear-gingerbread.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
+| 11 | **Party Horn** | `level-2715-newyear-party-horn.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %79 | Medium |
+| 12 | **Gingerbread** | `level-475-newyear-gingerbread.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 58 | %75 | Medium |
 | 13 | **Ice Castle** | `level-2716-newyear-ice-castle.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %75 | Medium |
-| 14 | **Wreath** | `level-2717-newyear-wreath.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %71 | Medium |
+| 14 | **Wreath** | `level-2717-newyear-wreath.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
 | 15 | **Snowman** | `level-476-newyear-snowman.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %67 | Medium |
 | 16 | **Paper Lantern** | `level-2718-newyear-paper-lantern.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %67 | Medium |
 | 17 | **Woolly Scarf** | `level-2719-newyear-woolly-scarf.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %62 | Hard |
-| 18 | **Confetti** | `level-2720-newyear-confetti.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %62 | Hard |
+| 18 | **Confetti** | `level-2720-newyear-confetti.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %62 | Hard |
 | 19 | **Reindeer** | `level-477-newyear-reindeer.level.json` | 48×36 | 1728 | 8 | sides | 5 | 65 | %58 | Hard |
-| 20 | **Countdown Clock** | `level-2721-newyear-countdown-clock.level.json` | 48×36 | 1728 | 11 | all | 5 | 63 | %54 | Hard |
-| 21 | **Sleigh** | `level-478-newyear-sleigh.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
-| 22 | **Garland** | `level-2722-newyear-garland.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %46 | Hard |
+| 20 | **Countdown Clock** | `level-2721-newyear-countdown-clock.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %54 | Hard |
+| 21 | **Sleigh** | `level-478-newyear-sleigh.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 69 | %50 | Hard |
+| 22 | **Garland** | `level-2722-newyear-garland.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %46 | Hard |
 | 23 | **New Year Tree** | `level-479-newyear-tree.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %42 | Expert |
 | 24 | **Fireworks** | `level-480-newyear-fireworks.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %38 | Expert |
 
@@ -1377,8 +1411,11 @@ kaynaklar `LevelSources/new-year/`).
 Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_halloween.py`, kaynaklar `LevelSources/halloween/`).
 
-- **Tahta:** 48×36. Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç yıldız;
-  1728 küp, 5–10 renk.
+- **Tahta:** 48×48 (4 resim 48×36). Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç
+  yıldız; 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Spider
+  Web, Cauldron, Scarecrow, Broomstick.
 - **Renkler:** Birbirine çok yakın renk yok (her resimde en yakın iki renk arası RGB'de 48 ve üstü). New Year'da kar ile
   beyaz gibi birleşen çiftler bu yüzden çıkmıyor.
 - **Bölümler:** Şeker, hayalet, yarasa, cadı şapkası, balkabağı feneri, örümcek ağı, mum, kazan, kara kedi, süpürge,
@@ -1395,38 +1432,41 @@ Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Candy** | `level-481-halloween-candy.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
-| 2 | **Ghost** | `level-482-halloween-ghost.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
-| 3 | **Skeleton** | `level-2723-halloween-skeleton.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
-| 4 | **Bat** | `level-483-halloween-bat.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %92 | Easy |
-| 5 | **Candy Corn** | `level-2724-halloween-candy-corn.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %92 | Easy |
-| 6 | **Witch Hat** | `level-484-halloween-witch-hat.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %88 | Medium |
-| 7 | **Tombstone** | `level-2725-halloween-tombstone.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %88 | Medium |
-| 8 | **Jack-o'-Lantern** | `level-485-halloween-jack-o-lantern.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %83 | Medium |
-| 9 | **Mummy** | `level-2726-halloween-mummy.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %83 | Medium |
+| 1 | **Candy** | `level-481-halloween-candy.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Ghost** | `level-482-halloween-ghost.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 72 | %96 | Easy |
+| 3 | **Skeleton** | `level-2723-halloween-skeleton.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 68 | %96 | Easy |
+| 4 | **Bat** | `level-483-halloween-bat.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %92 | Easy |
+| 5 | **Candy Corn** | `level-2724-halloween-candy-corn.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %92 | Easy |
+| 6 | **Witch Hat** | `level-484-halloween-witch-hat.level.json` | 48×48 | 2304 | 6 | sides | 5 | 69 | %88 | Medium |
+| 7 | **Tombstone** | `level-2725-halloween-tombstone.level.json` | 48×48 | 2304 | 6 | sides | 5 | 65 | %88 | Medium |
+| 8 | **Jack-o'-Lantern** | `level-485-halloween-jack-o-lantern.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %83 | Medium |
+| 9 | **Mummy** | `level-2726-halloween-mummy.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %83 | Medium |
 | 10 | **Spider Web** | `level-486-halloween-spider-web.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %79 | Medium |
-| 11 | **Magic Potion** | `level-2727-halloween-magic-potion.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 12 | **Candle** | `level-487-halloween-candle.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %75 | Medium |
-| 13 | **Pumpkin Patch** | `level-2728-halloween-pumpkin-patch.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %75 | Medium |
-| 14 | **Vampire Cape** | `level-2729-halloween-vampire-cape.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %71 | Medium |
-| 15 | **Raven** | `level-2730-halloween-raven.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %71 | Medium |
+| 11 | **Magic Potion** | `level-2727-halloween-magic-potion.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %79 | Medium |
+| 12 | **Candle** | `level-487-halloween-candle.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
+| 13 | **Pumpkin Patch** | `level-2728-halloween-pumpkin-patch.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %75 | Medium |
+| 14 | **Vampire Cape** | `level-2729-halloween-vampire-cape.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %71 | Medium |
+| 15 | **Raven** | `level-2730-halloween-raven.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %71 | Medium |
 | 16 | **Cauldron** | `level-488-halloween-cauldron.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %67 | Medium |
 | 17 | **Scarecrow** | `level-2731-halloween-scarecrow.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %62 | Hard |
-| 18 | **Monster Mask** | `level-2732-halloween-monster-mask.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %62 | Hard |
-| 19 | **Black Cat** | `level-489-halloween-black-cat.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %58 | Hard |
-| 20 | **Spell Book** | `level-2733-halloween-spell-book.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %54 | Hard |
+| 18 | **Monster Mask** | `level-2732-halloween-monster-mask.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %62 | Hard |
+| 19 | **Black Cat** | `level-489-halloween-black-cat.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %58 | Hard |
+| 20 | **Spell Book** | `level-2733-halloween-spell-book.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %54 | Hard |
 | 21 | **Broomstick** | `level-490-halloween-broomstick.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %50 | Hard |
-| 22 | **Treat Bag** | `level-2734-halloween-treat-bag.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %46 | Hard |
-| 23 | **Owl** | `level-491-halloween-owl.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %42 | Expert |
-| 24 | **Haunted House** | `level-492-halloween-haunted-house.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %38 | Expert |
+| 22 | **Treat Bag** | `level-2734-halloween-treat-bag.level.json` | 48×48 | 2304 | 9 | sides | 5 | 68 | %46 | Hard |
+| 23 | **Owl** | `level-491-halloween-owl.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %42 | Expert |
+| 24 | **Haunted House** | `level-492-halloween-haunted-house.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %38 | Expert |
 
 ### 3.22 Zoo: hayvanat bahçesi (rafta)
 
 Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığa (`Tools/level-art/draw_zoo.py`, kaynaklar
 `LevelSources/zoo/`). Animals (oyunda) ve Sea Life (rafta) temalarındaki hayvanlar tekrar edilmedi.
 
-- **Tahta:** 48×36. Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah suda; 1728 küp,
-  4–11 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah
+  suda; 2304 küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Panda, Gazelle, Ostrich, Monkey, Okapi, Giraffe, Komodo Dragon, Lynx, Koala, Kangaroo.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur; birleşen renk çıkmasın diye.
 - **Hayvanlar:** Flamingo, panda, fil, suaygırı, aslan, maymun, zürafa, zebra, koala, kanguru, timsah ve kaplan.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -1441,30 +1481,30 @@ Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığ
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Flamingo** | `level-493-zoo-flamingo.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
-| 2 | **Cheetah** | `level-2735-zoo-cheetah.level.json` | 48×36 | 1728 | 5 | all | 5 | 75 | %100 | Easy |
+| 1 | **Flamingo** | `level-493-zoo-flamingo.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Cheetah** | `level-2735-zoo-cheetah.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
 | 3 | **Panda** | `level-494-zoo-panda.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
-| 4 | **Tapir** | `level-2736-zoo-tapir.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %96 | Easy |
-| 5 | **Elephant** | `level-495-zoo-elephant.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
+| 4 | **Tapir** | `level-2736-zoo-tapir.level.json` | 48×48 | 2304 | 5 | all | 5 | 57 | %96 | Easy |
+| 5 | **Elephant** | `level-495-zoo-elephant.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
 | 6 | **Gazelle** | `level-2737-zoo-gazelle.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %92 | Easy |
-| 7 | **Hippo** | `level-496-zoo-hippo.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %88 | Medium |
-| 8 | **Warthog** | `level-2738-zoo-warthog.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %88 | Medium |
-| 9 | **Lion** | `level-497-zoo-lion.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %83 | Medium |
+| 7 | **Hippo** | `level-496-zoo-hippo.level.json` | 48×48 | 2304 | 6 | all | 5 | 78 | %88 | Medium |
+| 8 | **Warthog** | `level-2738-zoo-warthog.level.json` | 48×48 | 2304 | 6 | sides | 5 | 65 | %88 | Medium |
+| 9 | **Lion** | `level-497-zoo-lion.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Ostrich** | `level-2739-zoo-ostrich.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %83 | Medium |
 | 11 | **Monkey** | `level-498-zoo-monkey.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %79 | Medium |
 | 12 | **Okapi** | `level-2740-zoo-okapi.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %79 | Medium |
 | 13 | **Giraffe** | `level-499-zoo-giraffe.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
 | 14 | **Komodo Dragon** | `level-2741-zoo-komodo-dragon.level.json` | 48×36 | 1728 | 11 | all | 5 | 63 | %75 | Medium |
-| 15 | **Hyena** | `level-2742-zoo-hyena.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %71 | Medium |
+| 15 | **Hyena** | `level-2742-zoo-hyena.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %71 | Medium |
 | 16 | **Lynx** | `level-2743-zoo-lynx.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %71 | Medium |
-| 17 | **Zebra** | `level-500-zoo-zebra.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %67 | Medium |
-| 18 | **Pangolin** | `level-2744-zoo-pangolin.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %62 | Hard |
+| 17 | **Zebra** | `level-500-zoo-zebra.level.json` | 48×48 | 2304 | 4 | bottom | 5 | 66 | %67 | Medium |
+| 18 | **Pangolin** | `level-2744-zoo-pangolin.level.json` | 48×48 | 2304 | 7 | all | 5 | 75 | %62 | Hard |
 | 19 | **Koala** | `level-501-zoo-koala.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %58 | Hard |
-| 20 | **Snow Leopard** | `level-2745-zoo-snow-leopard.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %54 | Hard |
+| 20 | **Snow Leopard** | `level-2745-zoo-snow-leopard.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %54 | Hard |
 | 21 | **Kangaroo** | `level-502-zoo-kangaroo.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %50 | Hard |
-| 22 | **Capybara** | `level-2746-zoo-capybara.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %46 | Hard |
-| 23 | **Crocodile** | `level-503-zoo-crocodile.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 63 | %42 | Expert |
-| 24 | **Tiger** | `level-504-zoo-tiger.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
+| 22 | **Capybara** | `level-2746-zoo-capybara.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %46 | Hard |
+| 23 | **Crocodile** | `level-503-zoo-crocodile.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 58 | %42 | Expert |
+| 24 | **Tiger** | `level-504-zoo-tiger.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %38 | Expert |
 
 ### 3.23 Sky: gökyüzü (rafta)
 
@@ -1472,12 +1512,15 @@ Sky teması 24 bölüm: gökyüzündeki şeyler ve olaylar, en sadeden en kalaba
 `LevelSources/sky/`). Space, Planets, Aircraft (rafta) ve Nature (oyunda; gökkuşağı, gün batımı) temalarındaki
 bölümler tekrar edilmedi.
 
-- **Tahta:** 48×36. Üç gökyüzü var:
+- **Tahta:** 48×48 (9 resim 48×36). Üç gökyüzü var:
   - gündüz (`#8ecdf2`), çimenin üstünde;
   - fırtına (`#5f6f86`), ıslak toprağın üstünde;
   - gece (`#16204a`), koyu bir tepenin üstünde (yarım ayda ıslak tepelerin üstünde).
 
-  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 1728 küp, 3–11 renk.
+  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 2304 küp (48×36 olanlarda 1728), 3–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Thundercloud, Sunbeams, Rain Shower, Lightning, Contrail, Half Moon, Sun Halo, Tornado, Constellation.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Bulut, yağmur damlası, kar tanesi, hilal, şimşek, uçurtma, kuşlar, yağmurda şemsiye, hortum, rüzgâr
   gülü, takımyıldız ve kuzey ışıkları.
@@ -1493,38 +1536,41 @@ bölümler tekrar edilmedi.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Cloud** | `level-505-sky-cloud.level.json` | 48×36 | 1728 | 3 | all | 5 | 68 | %100 | Easy |
+| 1 | **Cloud** | `level-505-sky-cloud.level.json` | 48×48 | 2304 | 3 | all | 5 | 69 | %100 | Easy |
 | 2 | **Thundercloud** | `level-2747-sky-thundercloud.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %100 | Easy |
-| 3 | **Raindrop** | `level-506-sky-raindrop.level.json` | 48×36 | 1728 | 5 | sides | 5 | 65 | %96 | Easy |
+| 3 | **Raindrop** | `level-506-sky-raindrop.level.json` | 48×48 | 2304 | 5 | sides | 5 | 76 | %96 | Easy |
 | 4 | **Sunbeams** | `level-2748-sky-sunbeams.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
-| 5 | **Snowflake** | `level-507-sky-snowflake.level.json` | 48×36 | 1728 | 4 | all | 5 | 72 | %92 | Easy |
+| 5 | **Snowflake** | `level-507-sky-snowflake.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %92 | Easy |
 | 6 | **Rain Shower** | `level-2749-sky-rain-shower.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %92 | Easy |
-| 7 | **Crescent Moon** | `level-508-sky-crescent-moon.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %88 | Medium |
-| 8 | **Mackerel Sky** | `level-2750-sky-mackerel-sky.level.json` | 48×36 | 1728 | 4 | all | 5 | 57 | %88 | Medium |
+| 7 | **Crescent Moon** | `level-508-sky-crescent-moon.level.json` | 48×48 | 2304 | 5 | sides | 5 | 74 | %88 | Medium |
+| 8 | **Mackerel Sky** | `level-2750-sky-mackerel-sky.level.json` | 48×48 | 2304 | 4 | all | 5 | 73 | %88 | Medium |
 | 9 | **Lightning** | `level-509-sky-lightning.level.json` | 48×36 | 1728 | 5 | sides | 5 | 61 | %83 | Medium |
 | 10 | **Contrail** | `level-2751-sky-contrail.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %83 | Medium |
-| 11 | **Kite** | `level-510-sky-kite.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %79 | Medium |
+| 11 | **Kite** | `level-510-sky-kite.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %79 | Medium |
 | 12 | **Half Moon** | `level-2752-sky-half-moon.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %79 | Medium |
-| 13 | **Birds** | `level-511-sky-birds.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %75 | Medium |
-| 14 | **Moonrise** | `level-2753-sky-moonrise.level.json` | 48×36 | 1728 | 5 | all | 5 | 73 | %75 | Medium |
-| 15 | **Night Sky** | `level-2754-sky-night-sky.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %71 | Medium |
-| 16 | **Umbrella** | `level-512-sky-umbrella.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %67 | Medium |
-| 17 | **Sky Lantern** | `level-2755-sky-lantern.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %67 | Medium |
+| 13 | **Birds** | `level-511-sky-birds.level.json` | 48×48 | 2304 | 5 | sides | 5 | 69 | %75 | Medium |
+| 14 | **Moonrise** | `level-2753-sky-moonrise.level.json` | 48×48 | 2304 | 5 | sides | 5 | 73 | %75 | Medium |
+| 15 | **Night Sky** | `level-2754-sky-night-sky.level.json` | 48×48 | 2304 | 5 | sides | 5 | 68 | %71 | Medium |
+| 16 | **Umbrella** | `level-512-sky-umbrella.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 17 | **Sky Lantern** | `level-2755-sky-lantern.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
 | 18 | **Sun Halo** | `level-2756-sky-sun-halo.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %62 | Hard |
-| 19 | **Storm Front** | `level-2757-sky-storm-front.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
+| 19 | **Storm Front** | `level-2757-sky-storm-front.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 61 | %58 | Hard |
 | 20 | **Tornado** | `level-513-sky-tornado.level.json` | 48×36 | 1728 | 6 | sides | 5 | 64 | %58 | Hard |
-| 21 | **Weather Vane** | `level-514-sky-weather-vane.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %50 | Hard |
-| 22 | **Double Rainbow** | `level-2758-sky-double-rainbow.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %46 | Hard |
+| 21 | **Weather Vane** | `level-514-sky-weather-vane.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %50 | Hard |
+| 22 | **Double Rainbow** | `level-2758-sky-double-rainbow.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %46 | Hard |
 | 23 | **Constellation** | `level-515-sky-constellation.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
-| 24 | **Aurora** | `level-516-sky-aurora.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 66 | %38 | Expert |
+| 24 | **Aurora** | `level-516-sky-aurora.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 62 | %38 | Expert |
 
 ### 3.24 Robots: robotlar (rafta)
 
 Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-art/draw_robots.py`, kaynaklar
 `LevelSources/robots/`). Raftaki drone (Aircraft) ve keşif aracı (Space) tekrar edilmedi.
 
-- **Tahta:** 48×36. Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet rengi 0); su altı
-  robotu denizde (`#3f8fd1`), uzay robotu uzayda; 1728 küp, 6–11 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet
+  rengi 0); su altı robotu denizde (`#3f8fd1`), uzay robotu uzayda; 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Robot
+  Head, Wheel Bot, Robot Dog, Delivery Bot, Giant Robot, Chef Bot, Robot Band, Mech, Robot Factory.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Robot kafası, tekerlekli robot, robot süpürge, kurmalı robot, robot köpek, robot kol, örümcek robot,
   yardımcı robot, şef robot, jetpaketli robot, dev robot (mech) ve robot fabrikası.
@@ -1542,26 +1588,26 @@ Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Robot Head** | `level-517-robot-robot-head.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
 | 2 | **Wheel Bot** | `level-518-robot-wheel-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %96 | Easy |
-| 3 | **Toy Robot** | `level-2759-robot-toy-robot.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Vacuum Robot** | `level-519-robot-vacuum-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
-| 5 | **Robot Cat** | `level-2760-robot-cat.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %92 | Easy |
-| 6 | **Wind-Up Robot** | `level-520-robot-wind-up-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %88 | Medium |
-| 7 | **Drone Bot** | `level-2761-robot-drone-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %88 | Medium |
+| 3 | **Toy Robot** | `level-2759-robot-toy-robot.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 4 | **Vacuum Robot** | `level-519-robot-vacuum-robot.level.json` | 48×48 | 2304 | 7 | sides | 5 | 63 | %92 | Easy |
+| 5 | **Robot Cat** | `level-2760-robot-cat.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %92 | Easy |
+| 6 | **Wind-Up Robot** | `level-520-robot-wind-up-robot.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %88 | Medium |
+| 7 | **Drone Bot** | `level-2761-robot-drone-bot.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
 | 8 | **Robot Dog** | `level-521-robot-robot-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
-| 9 | **Robot Butler** | `level-2762-robot-butler.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %83 | Medium |
-| 10 | **Robot Arm** | `level-522-robot-robot-arm.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 60 | %79 | Medium |
+| 9 | **Robot Butler** | `level-2762-robot-butler.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %83 | Medium |
+| 10 | **Robot Arm** | `level-522-robot-robot-arm.level.json` | 48×48 | 2304 | 6 | sides | 5 | 75 | %79 | Medium |
 | 11 | **Delivery Bot** | `level-2763-robot-delivery-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %79 | Medium |
-| 12 | **Spider Bot** | `level-523-robot-spider-bot.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %75 | Medium |
-| 13 | **Underwater Robot** | `level-2764-robot-underwater-robot.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
-| 14 | **Space Robot** | `level-2765-robot-space-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 15 | **Gardener Bot** | `level-2766-robot-gardener-bot.level.json` | 48×36 | 1728 | 11 | all | 5 | 71 | %71 | Medium |
-| 16 | **Helper Bot** | `level-524-robot-helper-bot.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
-| 17 | **Robot Bird** | `level-2767-robot-bird.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %62 | Hard |
+| 12 | **Spider Bot** | `level-523-robot-spider-bot.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
+| 13 | **Underwater Robot** | `level-2764-robot-underwater-robot.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %75 | Medium |
+| 14 | **Space Robot** | `level-2765-robot-space-robot.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %71 | Medium |
+| 15 | **Gardener Bot** | `level-2766-robot-gardener-bot.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %71 | Medium |
+| 16 | **Helper Bot** | `level-524-robot-helper-bot.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %67 | Medium |
+| 17 | **Robot Bird** | `level-2767-robot-bird.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %62 | Hard |
 | 18 | **Giant Robot** | `level-2768-robot-giant-robot.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %62 | Hard |
 | 19 | **Chef Bot** | `level-525-robot-chef-bot.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %58 | Hard |
 | 20 | **Robot Band** | `level-2769-robot-band.level.json` | 48×36 | 1728 | 11 | all | 5 | 73 | %54 | Hard |
-| 21 | **Jetpack Bot** | `level-526-robot-jetpack-bot.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %50 | Hard |
-| 22 | **Robot Lab** | `level-2770-robot-lab.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %46 | Hard |
+| 21 | **Jetpack Bot** | `level-526-robot-jetpack-bot.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %50 | Hard |
+| 22 | **Robot Lab** | `level-2770-robot-lab.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %46 | Hard |
 | 23 | **Mech** | `level-527-robot-mech.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
 | 24 | **Robot Factory** | `level-528-robot-robot-factory.level.json` | 48×36 | 1728 | 10 | sides | 5 | 74 | %38 | Expert |
 
@@ -1570,8 +1616,13 @@ Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 Dinosaurs teması 24 bölüm: dinozor çağından şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_dinosaurs.py`,
 kaynaklar `LevelSources/dinosaurs/`).
 
-- **Tahta:** 48×36. Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`); plesiozor mavi
-  gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 1728 küp, 4–13 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`);
+  plesiozor mavi gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 2304 küp
+  (48×36 olanlarda 1728), 4–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Ammonite, Dinosaur Nest, Brachiosaurus, Parasaurolophus, Spinosaurus, Hatchling, Fossil Dig, Volcano, Prehistoric
+  Valley.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dinozor yumurtası, dinozor kafatası, ammonit fosili, stegosaurus, brachiosaurus, triceratops,
   pteranodon, T. rex, ankylosaurus, yumurtadan çıkan yavru, yanardağ ve tarih öncesi vadi.
@@ -1587,27 +1638,27 @@ kaynaklar `LevelSources/dinosaurs/`).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Dinosaur Egg** | `level-529-dino-egg.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Dinosaur Skull** | `level-530-dino-skull.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 3 | **Dinosaur Footprint** | `level-2832-dino-footprint.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
+| 1 | **Dinosaur Egg** | `level-529-dino-egg.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Dinosaur Skull** | `level-530-dino-skull.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 3 | **Dinosaur Footprint** | `level-2832-dino-footprint.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %96 | Easy |
 | 4 | **Ammonite** | `level-531-dino-ammonite.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
 | 5 | **Dinosaur Nest** | `level-2833-dino-nest.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %92 | Easy |
-| 6 | **Stegosaurus** | `level-532-dino-stegosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %88 | Medium |
-| 7 | **Iguanodon** | `level-2834-dino-iguanodon.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %88 | Medium |
+| 6 | **Stegosaurus** | `level-532-dino-stegosaurus.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %88 | Medium |
+| 7 | **Iguanodon** | `level-2834-dino-iguanodon.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %88 | Medium |
 | 8 | **Brachiosaurus** | `level-533-dino-brachiosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %83 | Medium |
-| 9 | **Diplodocus** | `level-2835-dino-diplodocus.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %83 | Medium |
-| 10 | **Triceratops** | `level-534-dino-triceratops.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 64 | %79 | Medium |
-| 11 | **Velociraptor** | `level-2836-dino-velociraptor.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
-| 12 | **Pteranodon** | `level-535-dino-pteranodon.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %75 | Medium |
-| 13 | **Pachycephalosaurus** | `level-2837-dino-pachycephalosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 75 | %75 | Medium |
+| 9 | **Diplodocus** | `level-2835-dino-diplodocus.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 10 | **Triceratops** | `level-534-dino-triceratops.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 63 | %79 | Medium |
+| 11 | **Velociraptor** | `level-2836-dino-velociraptor.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %79 | Medium |
+| 12 | **Pteranodon** | `level-535-dino-pteranodon.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %75 | Medium |
+| 13 | **Pachycephalosaurus** | `level-2837-dino-pachycephalosaurus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 68 | %75 | Medium |
 | 14 | **Parasaurolophus** | `level-2838-dino-parasaurolophus.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %71 | Medium |
-| 15 | **Archaeopteryx** | `level-2839-dino-archaeopteryx.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %71 | Medium |
-| 16 | **T. Rex** | `level-536-dino-t-rex.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %67 | Medium |
-| 17 | **Plesiosaur** | `level-2840-dino-plesiosaur.level.json` | 48×36 | 1728 | 13 | all | 5 | 58 | %67 | Medium |
+| 15 | **Archaeopteryx** | `level-2839-dino-archaeopteryx.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %71 | Medium |
+| 16 | **T. Rex** | `level-536-dino-t-rex.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %67 | Medium |
+| 17 | **Plesiosaur** | `level-2840-dino-plesiosaur.level.json` | 48×48 | 2304 | 13 | sides | 5 | 66 | %67 | Medium |
 | 18 | **Spinosaurus** | `level-2841-dino-spinosaurus.level.json` | 48×36 | 1728 | 13 | all | 5 | 75 | %62 | Hard |
-| 19 | **Ankylosaurus** | `level-537-dino-ankylosaurus.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %58 | Hard |
+| 19 | **Ankylosaurus** | `level-537-dino-ankylosaurus.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %58 | Hard |
 | 20 | **Hatchling** | `level-538-dino-hatchling.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
-| 21 | **Mosasaur** | `level-2842-dino-mosasaur.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %50 | Hard |
+| 21 | **Mosasaur** | `level-2842-dino-mosasaur.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 74 | %50 | Hard |
 | 22 | **Fossil Dig** | `level-2843-dino-fossil-dig.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %46 | Hard |
 | 23 | **Volcano** | `level-539-dino-volcano.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %42 | Expert |
 | 24 | **Prehistoric Valley** | `level-540-dino-prehistoric-valley.level.json` | 48×36 | 1728 | 13 | all | 5 | 67 | %38 | Expert |
@@ -1618,9 +1669,12 @@ Weather teması 24 bölüm: hava durumları, en sadeden en kalabalığa (`Tools/
 `LevelSources/weather/`). Sky'ın bulutu, yağmur damlası, kar tanesi, şimşeği, şemsiyesi, hortumu ve rüzgar gülü,
 Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın kardan adamı tekrar edilmedi.
 
-- **Tahta:** 48×36. Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` / `#5aa64a`), gri
-  gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` / `#2f4a36`), kış
-  gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (14 resim 48×36). Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` /
+  `#5aa64a`), gri gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` /
+  `#2f4a36`), kış gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 2304
+  küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (10 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 14 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Güneşli gün, parçalı bulutlu, termometre, rüzgar hortumu (windsock), yağmur çizmeleri, dolu, buz
   sarkıtları, sis, kasırga, tipi, sıcak hava dalgası ve hava durumu haritası.
@@ -1641,34 +1695,36 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 | 3 | **Overcast** | `level-2844-weather-overcast.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %96 | Easy |
 | 4 | **Thermometer** | `level-543-weather-thermometer.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %92 | Easy |
 | 5 | **Drizzle** | `level-2845-weather-drizzle.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %92 | Easy |
-| 6 | **Windsock** | `level-544-weather-windsock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
-| 7 | **Frost** | `level-2846-weather-frost.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 6 | **Windsock** | `level-544-weather-windsock.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 7 | **Frost** | `level-2846-weather-frost.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %88 | Medium |
 | 8 | **Rain Boots** | `level-545-weather-rain-boots.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %83 | Medium |
 | 9 | **Rainbow After Rain** | `level-2847-weather-rainbow-after-rain.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %83 | Medium |
 | 10 | **Sleet** | `level-2848-weather-sleet.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %79 | Medium |
-| 11 | **Thunderstorm** | `level-2849-weather-thunderstorm.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %79 | Medium |
+| 11 | **Thunderstorm** | `level-2849-weather-thunderstorm.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %79 | Medium |
 | 12 | **Rain Gauge** | `level-2850-weather-rain-gauge.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Weather Balloon** | `level-2851-weather-balloon.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %75 | Medium |
 | 14 | **Hail** | `level-546-weather-hail.level.json` | 48×36 | 1728 | 6 | bottom | 5 | 57 | %71 | Medium |
 | 15 | **Dust Storm** | `level-2852-weather-dust-storm.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %71 | Medium |
-| 16 | **Icicles** | `level-547-weather-icicles.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %67 | Medium |
+| 16 | **Icicles** | `level-547-weather-icicles.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %67 | Medium |
 | 17 | **Windy Day** | `level-2853-weather-windy-day.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %67 | Medium |
-| 18 | **Fog** | `level-548-weather-fog.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %62 | Hard |
-| 19 | **Weather Station** | `level-2854-weather-station.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %62 | Hard |
-| 20 | **Hurricane** | `level-549-weather-hurricane.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
-| 21 | **Barometer** | `level-2855-weather-barometer.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %54 | Hard |
-| 22 | **Blizzard** | `level-550-weather-blizzard.level.json` | 48×36 | 1728 | 7 | bottom | 5 | 63 | %50 | Hard |
+| 18 | **Fog** | `level-548-weather-fog.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 58 | %62 | Hard |
+| 19 | **Weather Station** | `level-2854-weather-station.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 64 | %62 | Hard |
+| 20 | **Hurricane** | `level-549-weather-hurricane.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %58 | Hard |
+| 21 | **Barometer** | `level-2855-weather-barometer.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %54 | Hard |
+| 22 | **Blizzard** | `level-550-weather-blizzard.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 69 | %50 | Hard |
 | 23 | **Heat Wave** | `level-551-weather-heat-wave.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %42 | Expert |
-| 24 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×36 | 1728 | 10 | all | 5 | 76 | %38 | Expert |
+| 24 | **Weather Map** | `level-552-weather-weather-map.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %38 | Expert |
 
 ### 3.27 Continents: kıtalar (rafta)
 
 Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren dünya haritası, en sadeden en kalabalığa
 (`Tools/level-art/draw_continents.py`, kaynaklar `LevelSources/continents/`).
 
-- **Tahta:** 48×36. Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`); bir denizi
-  ya da adayı yakından gösteren haritalarda çizgi yok, Karayip Denizi'nde sığ ve ılık deniz (`#3fc9c9`) her yeri
-  dolduruyor; 1728 küp, 4–9 renk.
+- **Tahta:** 48×48 (15 resim 48×36). Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`);
+  bir denizi ya da adayı yakından gösteren haritalarda çizgi yok, Karayip Denizi'nde sığ ve ılık deniz (`#3fc9c9`) her
+  yeri dolduruyor; 2304 küp (48×36 olanlarda 1728), 4–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (9 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 15 resim 48×36 kaldı.
 - **Çizim:** Kıyılar burada kaba boylam/enlem noktalarından çiziliyor ve tahtaya izdüşürülüyor (Antarktika Güney
   Kutbu'nun üstünden). Kıtaların içinde çöller, ormanlar, dağlar, buzlar ve büyük nehirler aşağı yukarı yerlerinde:
   Sahra, Amazon, And Dağları, Alpler, Himalayalar, Nil, Mississippi gibi. Dünya haritasında her kıtanın kendi rengi
@@ -1687,18 +1743,18 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Australia** | `level-553-continent-australia.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %100 | Easy |
+| 1 | **Australia** | `level-553-continent-australia.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %100 | Easy |
 | 2 | **Pacific Ocean** | `level-2856-continent-pacific-ocean.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
 | 3 | **Indian Ocean** | `level-2857-continent-indian-ocean.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
 | 4 | **Mediterranean Sea** | `level-2858-continent-mediterranean-sea.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %96 | Easy |
-| 5 | **Antarctica** | `level-554-continent-antarctica.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %92 | Easy |
+| 5 | **Antarctica** | `level-554-continent-antarctica.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %92 | Easy |
 | 6 | **Caribbean Sea** | `level-2859-continent-caribbean-sea.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %92 | Easy |
 | 7 | **Atlantic Ocean** | `level-2860-continent-atlantic-ocean.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %88 | Medium |
-| 8 | **Madagascar** | `level-2861-continent-madagascar.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %88 | Medium |
-| 9 | **Africa** | `level-555-continent-africa.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %83 | Medium |
-| 10 | **Greenland** | `level-2862-continent-greenland.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
-| 11 | **Iceland** | `level-2863-continent-iceland.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
-| 12 | **South America** | `level-556-continent-south-america.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 8 | **Madagascar** | `level-2861-continent-madagascar.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 9 | **Africa** | `level-555-continent-africa.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 10 | **Greenland** | `level-2862-continent-greenland.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %83 | Medium |
+| 11 | **Iceland** | `level-2863-continent-iceland.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
+| 12 | **South America** | `level-556-continent-south-america.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %75 | Medium |
 | 13 | **Pacific Islands** | `level-2864-continent-pacific-islands.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %75 | Medium |
 | 14 | **Southern Ocean** | `level-2865-continent-southern-ocean.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %71 | Medium |
 | 15 | **Arctic Ocean** | `level-2866-continent-arctic-ocean.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %71 | Medium |
@@ -1706,9 +1762,9 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 | 17 | **Scandinavia** | `level-2867-continent-scandinavia.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
 | 18 | **Iberian Peninsula** | `level-2868-continent-iberian-peninsula.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %62 | Hard |
 | 19 | **Borneo** | `level-2869-continent-borneo.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %62 | Hard |
-| 20 | **North America** | `level-558-continent-north-america.level.json` | 48×36 | 1728 | 8 | all | 5 | 62 | %58 | Hard |
+| 20 | **North America** | `level-558-continent-north-america.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %58 | Hard |
 | 21 | **Arabian Peninsula** | `level-2870-continent-arabian-peninsula.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %54 | Hard |
-| 22 | **Asia** | `level-559-continent-asia.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
+| 22 | **Asia** | `level-559-continent-asia.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %50 | Hard |
 | 23 | **Globe** | `level-2871-continent-globe.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %46 | Hard |
 | 24 | **World Map** | `level-560-continent-world-map.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %38 | Expert |
 
@@ -1717,8 +1773,12 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalığa (`Tools/level-art/draw_clocks.py`, kaynaklar
 `LevelSources/clocks/`).
 
-- **Tahta:** 48×36. İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş saati, saat
-  kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 1728 küp, 5–12 renk.
+- **Tahta:** 48×48 (6 resim 48×36). İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş
+  saati, saat kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 2304 küp (48×36
+  olanlarda 1728), 5–12 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı:
+  Wristwatch, Clock Radio, Cuckoo Clock, Grandfather Clock, Astronomical Clock, Clock Tower.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Duvar saati (saat üç), kum saati, çalar saat (yedi), kol saati (ona on var), kronometre, dijital saat
   (07:30), cep saati, güneş saati, guguklu saat (öğlen), sarkaçlı ayaklı saat, saat kulesi ve saatçi dükkanı.
@@ -1735,30 +1795,30 @@ Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalı�
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Wall Clock** | `level-561-clock-wall-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 2 | **Hourglass** | `level-562-clock-hourglass.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %96 | Easy |
-| 3 | **Kitchen Timer** | `level-2771-clock-kitchen-timer.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %96 | Easy |
-| 4 | **Alarm Clock** | `level-563-clock-alarm-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %92 | Easy |
-| 5 | **Candle Clock** | `level-2772-clock-candle-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %92 | Easy |
+| 1 | **Wall Clock** | `level-561-clock-wall-clock.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %100 | Easy |
+| 2 | **Hourglass** | `level-562-clock-hourglass.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
+| 3 | **Kitchen Timer** | `level-2771-clock-kitchen-timer.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 4 | **Alarm Clock** | `level-563-clock-alarm-clock.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 5 | **Candle Clock** | `level-2772-clock-candle-clock.level.json` | 48×48 | 2304 | 7 | sides | 5 | 62 | %92 | Easy |
 | 6 | **Wristwatch** | `level-564-clock-wristwatch.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %88 | Medium |
-| 7 | **Metronome** | `level-2773-clock-metronome.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %88 | Medium |
-| 8 | **Stopwatch** | `level-565-clock-stopwatch.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %83 | Medium |
-| 9 | **Water Clock** | `level-2774-clock-water-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 56 | %83 | Medium |
-| 10 | **Digital Clock** | `level-566-clock-digital-clock.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
-| 11 | **Flip Clock** | `level-2775-clock-flip-clock.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %79 | Medium |
-| 12 | **Pocket Watch** | `level-567-clock-pocket-watch.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
-| 13 | **Chess Clock** | `level-2776-clock-chess-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %75 | Medium |
-| 14 | **Mantel Clock** | `level-2777-clock-mantel-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %71 | Medium |
+| 7 | **Metronome** | `level-2773-clock-metronome.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %88 | Medium |
+| 8 | **Stopwatch** | `level-565-clock-stopwatch.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %83 | Medium |
+| 9 | **Water Clock** | `level-2774-clock-water-clock.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %83 | Medium |
+| 10 | **Digital Clock** | `level-566-clock-digital-clock.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %79 | Medium |
+| 11 | **Flip Clock** | `level-2775-clock-flip-clock.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 12 | **Pocket Watch** | `level-567-clock-pocket-watch.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 13 | **Chess Clock** | `level-2776-clock-chess-clock.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %75 | Medium |
+| 14 | **Mantel Clock** | `level-2777-clock-mantel-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %71 | Medium |
 | 15 | **Clock Radio** | `level-2778-clock-radio.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %71 | Medium |
-| 16 | **Sundial** | `level-568-clock-sundial.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %67 | Medium |
-| 17 | **Station Clock** | `level-2779-clock-station-clock.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %62 | Hard |
-| 18 | **Calendar Clock** | `level-2780-clock-calendar-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %62 | Hard |
+| 16 | **Sundial** | `level-568-clock-sundial.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %67 | Medium |
+| 17 | **Station Clock** | `level-2779-clock-station-clock.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %62 | Hard |
+| 18 | **Calendar Clock** | `level-2780-clock-calendar-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %62 | Hard |
 | 19 | **Cuckoo Clock** | `level-569-clock-cuckoo-clock.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %58 | Hard |
-| 20 | **Atomic Clock** | `level-2781-clock-atomic-clock.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %54 | Hard |
+| 20 | **Atomic Clock** | `level-2781-clock-atomic-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %54 | Hard |
 | 21 | **Grandfather Clock** | `level-570-clock-grandfather-clock.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %50 | Hard |
 | 22 | **Astronomical Clock** | `level-2782-clock-astronomical-clock.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %46 | Hard |
 | 23 | **Clock Tower** | `level-571-clock-clock-tower.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %42 | Expert |
-| 24 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %38 | Expert |
+| 24 | **Clock Shop** | `level-572-clock-clock-shop.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %38 | Expert |
 
 ### 3.29 Professions: meslekler (rafta)
 
@@ -1814,8 +1874,12 @@ Professions teması 24 bölüm: meslekler, en sadeden en kalabalığa (`Tools/le
 Energy teması 24 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da taşıyan şeyler, en sadeden en kalabalığa
 (`Tools/level-art/draw_energy.py`, kaynaklar `LevelSources/energy/`).
 
-- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil tepeler
-  (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde ve gelgit türbininde deniz (`#2f6fd1`); 1728 küp, 4–11 renk.
+- **Tahta:** 48×48 (8 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil
+  tepeler (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde ve gelgit türbininde deniz (`#2f6fd1`);
+  2304 küp (48×36 olanlarda 1728), 4–11 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı: Wind
+  Turbine, Wind Farm, Hydro Dam, Geothermal Plant, Coal Plant, Water Wheel, Biogas, Power Grid.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Pil, güneş paneli, rüzgar türbini, petrol pompası, elektrikli araç şarj istasyonu, hidroelektrik barajı,
   nükleer santral, jeotermal santral, dalga enerjisi, kömür santrali, biyogaz ve enerji şebekesi.
@@ -1831,28 +1895,28 @@ Energy teması 24 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da t
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Battery** | `level-585-energy-battery.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Solar Panel** | `level-586-energy-solar-panel.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %96 | Easy |
-| 3 | **Power Plug** | `level-2795-energy-power-plug.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %96 | Easy |
+| 1 | **Battery** | `level-585-energy-battery.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %100 | Easy |
+| 2 | **Solar Panel** | `level-586-energy-solar-panel.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %96 | Easy |
+| 3 | **Power Plug** | `level-2795-energy-power-plug.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
 | 4 | **Wind Turbine** | `level-587-energy-wind-turbine.level.json` | 48×36 | 1728 | 4 | bottom | 5 | 69 | %92 | Easy |
-| 5 | **Fuel Tank** | `level-2796-energy-fuel-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
-| 6 | **Oil Pump** | `level-588-energy-oil-pump.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %88 | Medium |
-| 7 | **Electric Pylon** | `level-2797-energy-electric-pylon.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %88 | Medium |
-| 8 | **Charging Station** | `level-589-energy-charging-station.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %83 | Medium |
+| 5 | **Fuel Tank** | `level-2796-energy-fuel-tank.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 6 | **Oil Pump** | `level-588-energy-oil-pump.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 7 | **Electric Pylon** | `level-2797-energy-electric-pylon.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %88 | Medium |
+| 8 | **Charging Station** | `level-589-energy-charging-station.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %83 | Medium |
 | 9 | **Wind Farm** | `level-2798-energy-wind-farm.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Hydro Dam** | `level-590-energy-hydro-dam.level.json` | 48×36 | 1728 | 9 | all | 5 | 75 | %79 | Medium |
-| 11 | **Electric Meter** | `level-2799-energy-electric-meter.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %79 | Medium |
-| 12 | **Nuclear Plant** | `level-591-energy-nuclear-plant.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %75 | Medium |
-| 13 | **Solar Farm** | `level-2800-energy-solar-farm.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %75 | Medium |
-| 14 | **Generator** | `level-2801-energy-generator.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %71 | Medium |
-| 15 | **Power Bank** | `level-2802-energy-power-bank.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %71 | Medium |
+| 11 | **Electric Meter** | `level-2799-energy-electric-meter.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %79 | Medium |
+| 12 | **Nuclear Plant** | `level-591-energy-nuclear-plant.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %75 | Medium |
+| 13 | **Solar Farm** | `level-2800-energy-solar-farm.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %75 | Medium |
+| 14 | **Generator** | `level-2801-energy-generator.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %71 | Medium |
+| 15 | **Power Bank** | `level-2802-energy-power-bank.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %71 | Medium |
 | 16 | **Geothermal Plant** | `level-592-energy-geothermal.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %67 | Medium |
-| 17 | **Tidal Turbine** | `level-2803-energy-tidal-turbine.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %62 | Hard |
-| 18 | **Transformer** | `level-2804-energy-transformer.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %62 | Hard |
-| 19 | **Wave Energy** | `level-593-energy-wave-energy.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %58 | Hard |
+| 17 | **Tidal Turbine** | `level-2803-energy-tidal-turbine.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 18 | **Transformer** | `level-2804-energy-transformer.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %62 | Hard |
+| 19 | **Wave Energy** | `level-593-energy-wave-energy.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %58 | Hard |
 | 20 | **Coal Plant** | `level-594-energy-coal-plant.level.json` | 48×36 | 1728 | 10 | sides | 5 | 69 | %50 | Hard |
 | 21 | **Water Wheel** | `level-2805-energy-water-wheel.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %50 | Hard |
-| 22 | **Gas Station** | `level-2806-energy-gas-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %46 | Hard |
+| 22 | **Gas Station** | `level-2806-energy-gas-station.level.json` | 48×48 | 2304 | 11 | all | 5 | 79 | %46 | Hard |
 | 23 | **Biogas** | `level-595-energy-biogas.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %42 | Expert |
 | 24 | **Power Grid** | `level-596-energy-power-grid.level.json` | 48×36 | 1728 | 8 | sides | 5 | 68 | %38 | Expert |
 
@@ -1862,9 +1926,12 @@ Buildings teması 24 bölüm: bina türleri, en sadeden en kalabalığa (`Tools/
 `LevelSources/buildings/`). Halloween'in perili evi, Clocks'un saat kulesi, Geometry'nin piramidi ve Amusement Park'ın
 sirk çadırı tekrar edilmedi.
 
-- **Tahta:** 48×36. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`), deniz fenerinde ve
-  asma köprüde deniz (`#2f6fd1`); 1728 küp, 5–11 renk. Alışveriş merkezi otoparksız, çimenin
-  üstünde: tam genişlikte bir yapı en zor zorluğunun yapılmasına izin vermedi.
+- **Tahta:** 48×48 (10 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`),
+  deniz fenerinde ve asma köprüde deniz (`#2f6fd1`); 2304 küp (48×36 olanlarda 1728), 5–11 renk. Alışveriş merkezi
+  otoparksız, çimenin üstünde: tam genişlikte bir yapı en zor zorluğunun yapılmasına izin vermedi.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Lighthouse, Windmill, Skyscraper, Schoolhouse, Treehouse, Fire Station, Castle, Shopping Mall, Pagoda, Stadium.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** İglo, kamp çadırı, kütük ev, deniz feneri, yel değirmeni, gökdelen, ağaç ev, kale, pagoda, asma köprü ve
   stadyum. İlk planda olan cami çıkarıldı.
@@ -1880,29 +1947,29 @@ sirk çadırı tekrar edilmedi.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Igloo** | `level-597-building-igloo.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
-| 2 | **Tent** | `level-598-building-tent.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %96 | Easy |
-| 3 | **Bungalow** | `level-2819-building-bungalow.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %96 | Easy |
-| 4 | **Log Cabin** | `level-599-building-log-cabin.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %92 | Easy |
-| 5 | **Barn** | `level-2820-building-barn.level.json` | 48×36 | 1728 | 7 | all | 5 | 57 | %92 | Easy |
+| 1 | **Igloo** | `level-597-building-igloo.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Tent** | `level-598-building-tent.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %96 | Easy |
+| 3 | **Bungalow** | `level-2819-building-bungalow.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %96 | Easy |
+| 4 | **Log Cabin** | `level-599-building-log-cabin.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %92 | Easy |
+| 5 | **Barn** | `level-2820-building-barn.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %92 | Easy |
 | 6 | **Lighthouse** | `level-600-building-lighthouse.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %88 | Medium |
-| 7 | **Apartment Block** | `level-2821-building-apartment-block.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %88 | Medium |
+| 7 | **Apartment Block** | `level-2821-building-apartment-block.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %88 | Medium |
 | 8 | **Windmill** | `level-601-building-windmill.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %83 | Medium |
-| 9 | **Clinic** | `level-2822-building-clinic.level.json` | 48×36 | 1728 | 8 | all | 5 | 55 | %83 | Medium |
-| 10 | **Museum** | `level-2823-building-museum.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %79 | Medium |
-| 11 | **Greenhouse** | `level-2824-building-greenhouse.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %79 | Medium |
+| 9 | **Clinic** | `level-2822-building-clinic.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
+| 10 | **Museum** | `level-2823-building-museum.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %79 | Medium |
+| 11 | **Greenhouse** | `level-2824-building-greenhouse.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %79 | Medium |
 | 12 | **Skyscraper** | `level-602-building-skyscraper.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %75 | Medium |
-| 13 | **Library** | `level-2825-building-library.level.json` | 48×36 | 1728 | 10 | all | 5 | 57 | %75 | Medium |
+| 13 | **Library** | `level-2825-building-library.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %75 | Medium |
 | 14 | **Schoolhouse** | `level-2826-building-schoolhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %71 | Medium |
-| 15 | **Thatched Cottage** | `level-2827-building-thatched-cottage.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %71 | Medium |
+| 15 | **Thatched Cottage** | `level-2827-building-thatched-cottage.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %71 | Medium |
 | 16 | **Treehouse** | `level-603-building-treehouse.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %67 | Medium |
-| 17 | **Train Station** | `level-2828-building-train-station.level.json` | 48×36 | 1728 | 10 | all | 5 | 73 | %62 | Hard |
+| 17 | **Train Station** | `level-2828-building-train-station.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %62 | Hard |
 | 18 | **Fire Station** | `level-2829-building-fire-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %62 | Hard |
 | 19 | **Castle** | `level-604-building-castle.level.json` | 48×36 | 1728 | 8 | all | 5 | 57 | %58 | Hard |
-| 20 | **Workshop** | `level-2830-building-workshop.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %54 | Hard |
+| 20 | **Workshop** | `level-2830-building-workshop.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %54 | Hard |
 | 21 | **Shopping Mall** | `level-2831-building-shopping-mall.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %54 | Hard |
 | 22 | **Pagoda** | `level-605-building-pagoda.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %50 | Hard |
-| 23 | **Suspension Bridge** | `level-606-building-suspension-bridge.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %42 | Expert |
+| 23 | **Suspension Bridge** | `level-606-building-suspension-bridge.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 72 | %42 | Expert |
 | 24 | **Stadium** | `level-607-building-stadium.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
 
 ### 3.32 Retro: retro eşyalar (rafta)
@@ -1960,9 +2027,11 @@ Spacecraft teması 24 bölüm: uzay araçları, en sadeden en kalabalığa (`Too
 `LevelSources/spacecraft/`). Space'in roketi, UFO'su, uydusu, keşif aracı, uzay mekiği, uzay istasyonu ve teleskobu,
 Cars'ın roketi tekrar edilmedi.
 
-- **Tahta:** 48×36. Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın yüzeyi, Mars
-  helikopterinin altında Mars, fırlatma rampasının altında Dünya (sonradan eklenen ay arabası,
-  Mars üssü ve yer istasyonu da öyle); 1728 küp, 6–13 renk.
+- **Tahta:** 48×48 (12 resim 48×36). Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın
+  yüzeyi, Mars helikopterinin altında Mars, fırlatma rampasının altında Dünya (sonradan eklenen ay arabası, Mars üssü ve
+  yer istasyonu da öyle); 2304 küp (48×36 olanlarda 1728), 6–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dönüş kapsülü, Ay iniş aracı, uzay sondası, güneş yelkeni, kaçış kapsülü, Mars helikopteri, uzay
   uçağı, kargo gemisi (Space Freighter), yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
@@ -1981,28 +2050,28 @@ Cars'ın roketi tekrar edilmedi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Capsule** | `level-620-craft-capsule.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
 | 2 | **Lunar Lander** | `level-621-craft-lunar-lander.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %96 | Easy |
-| 3 | **Space Tug** | `level-2872-craft-space-tug.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
+| 3 | **Space Tug** | `level-2872-craft-space-tug.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %96 | Easy |
 | 4 | **Space Probe** | `level-622-craft-space-probe.level.json` | 48×36 | 1728 | 8 | all | 5 | 53 | %92 | Easy |
-| 5 | **Space Taxi** | `level-2873-craft-space-taxi.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %92 | Easy |
-| 6 | **Solar Sail** | `level-623-craft-solar-sail.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %88 | Medium |
-| 7 | **Cargo Capsule** | `level-2874-craft-cargo-capsule.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %88 | Medium |
-| 8 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %83 | Medium |
+| 5 | **Space Taxi** | `level-2873-craft-space-taxi.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %92 | Easy |
+| 6 | **Solar Sail** | `level-623-craft-solar-sail.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 7 | **Cargo Capsule** | `level-2874-craft-cargo-capsule.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
+| 8 | **Escape Pod** | `level-624-craft-escape-pod.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %83 | Medium |
 | 9 | **Orbital Hotel** | `level-2875-craft-orbital-hotel.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %83 | Medium |
 | 10 | **Mars Helicopter** | `level-625-craft-mars-helicopter.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %79 | Medium |
 | 11 | **Rocket Booster** | `level-2876-craft-rocket-booster.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %79 | Medium |
-| 12 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 12 | **Space Plane** | `level-626-craft-space-plane.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Lunar Rover** | `level-2877-craft-lunar-rover.level.json` | 48×36 | 1728 | 11 | all | 5 | 75 | %75 | Medium |
-| 14 | **Ground Station** | `level-2878-craft-ground-station.level.json` | 48×36 | 1728 | 11 | all | 5 | 59 | %71 | Medium |
+| 14 | **Ground Station** | `level-2878-craft-ground-station.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %71 | Medium |
 | 15 | **Space Elevator** | `level-2879-craft-space-elevator.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %71 | Medium |
-| 16 | **Space Freighter** | `level-627-craft-cargo-ship.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %67 | Medium |
+| 16 | **Space Freighter** | `level-627-craft-cargo-ship.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %67 | Medium |
 | 17 | **Ion Drive Probe** | `level-2880-craft-ion-drive-probe.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %62 | Hard |
-| 18 | **Space Ark** | `level-2881-craft-space-ark.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %62 | Hard |
-| 19 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
+| 18 | **Space Ark** | `level-2881-craft-space-ark.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %62 | Hard |
+| 19 | **Starfighter** | `level-628-craft-starfighter.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %58 | Hard |
 | 20 | **Mars Base** | `level-2882-craft-mars-base.level.json` | 48×36 | 1728 | 13 | all | 5 | 68 | %54 | Hard |
-| 21 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×36 | 1728 | 11 | all | 5 | 62 | %50 | Hard |
+| 21 | **Asteroid Miner** | `level-629-craft-asteroid-miner.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %50 | Hard |
 | 22 | **Comet Lander** | `level-2883-craft-comet-lander.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %46 | Hard |
 | 23 | **Launch Pad** | `level-630-craft-launch-pad.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %42 | Expert |
-| 24 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×36 | 1728 | 12 | all | 5 | 61 | %38 | Expert |
+| 24 | **Space Dock** | `level-631-craft-space-dock.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %38 | Expert |
 
 ### 3.34 Emojis: emojiler (rafta)
 
@@ -2030,8 +2099,11 @@ dini semboller, 13 burç, müzik çalar düğmeleri, ünlem ve soru işaretleri,
 renkli daireler, kareler ve elmaslar (`Tools/level-art/draw_emojis.py`, kaynaklar `LevelSources/emojis/`). Middle
 Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka emoji grupları da alacak.
 
-- **Tahta:** 48×36, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 1728 küp, 2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler 2–9,
-  aktiviteler 2–9, nesneler 2–8, semboller 2–6).
+- **Tahta:** 48×48 (761 resim 48×36), yumuşak lila zemin (`#d6cdea`) üstünde emoji; 2304 küp (48×36 olanlarda 1728),
+  2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler
+  2–9, aktiviteler 2–9, nesneler 2–8, semboller 2–6).
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (882 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 761 resim 48×36 kaldı.
 - **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
   Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
   Face aynı yüzün döndürülmüşü. Eller parçalardan (avuç, yuvarlak uçlu parmaklar, başparmak) kuruluyor: parçalar önce
@@ -2090,8 +2162,10 @@ kaynaklar `LevelSources/architecture/`). Tek bir ünlü yapı değil, yapı tür
 kulübesi, deniz feneri, yel değirmeni, gökdeleni, ağaç evi, kalesi, pagodası, asma köprüsü ve stadyumu, Geometry'nin
 piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kulesi).
 
-- **Tahta:** 48×36. Gündüz gökyüzü (`#a9d8f5`), altında yapının durduğu zemin (kum, çimen, yol ya da nehir), bazılarında
-  güneş ve bulut; 1728 küp, 5–12 renk.
+- **Tahta:** 48×48 (18 resim 48×36). Gündüz gökyüzü (`#a9d8f5`), altında yapının durduğu zemin (kum, çimen, yol ya da
+  nehir), bazılarında güneş ve bulut; 2304 küp (48×36 olanlarda 1728), 5–12 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (6 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 18 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dikilitaş, taş çember, basamaklı piramit, zafer takı, su kemeri, Yunan tapınağı, çan kulesi, zigurat,
   soğan kubbeler, Gotik katedral, jeodezik kubbe ve amfitiyatro.
@@ -2107,23 +2181,23 @@ piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kules
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Obelisk** | `level-2275-arch-obelisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
+| 1 | **Obelisk** | `level-2275-arch-obelisk.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %100 | Easy |
 | 2 | **Spire** | `level-2884-arch-spire.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
 | 3 | **Stone Circle** | `level-2276-arch-stone-circle.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %96 | Easy |
 | 4 | **Watchtower** | `level-2885-arch-watchtower.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %96 | Easy |
-| 5 | **Colonnade** | `level-2886-arch-colonnade.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %92 | Easy |
+| 5 | **Colonnade** | `level-2886-arch-colonnade.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %92 | Easy |
 | 6 | **Rotunda** | `level-2887-arch-rotunda.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %92 | Easy |
-| 7 | **Step Pyramid** | `level-2277-arch-step-pyramid.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %88 | Medium |
+| 7 | **Step Pyramid** | `level-2277-arch-step-pyramid.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
 | 8 | **Minaret** | `level-2888-arch-minaret.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %88 | Medium |
 | 9 | **Triumphal Arch** | `level-2278-arch-triumphal-arch.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %83 | Medium |
 | 10 | **Stone Bridge** | `level-2889-arch-stone-bridge.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %83 | Medium |
-| 11 | **Aqueduct** | `level-2279-arch-aqueduct.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
-| 12 | **Stilt House** | `level-2890-arch-stilt-house.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %75 | Medium |
+| 11 | **Aqueduct** | `level-2279-arch-aqueduct.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %79 | Medium |
+| 12 | **Stilt House** | `level-2890-arch-stilt-house.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
 | 13 | **Drawbridge** | `level-2891-arch-drawbridge.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %75 | Medium |
 | 14 | **Greek Temple** | `level-2280-arch-greek-temple.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %71 | Medium |
 | 15 | **Castle Keep** | `level-2892-arch-castle-keep.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %71 | Medium |
 | 16 | **Bell Tower** | `level-2281-arch-bell-tower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %67 | Medium |
-| 17 | **Ziggurat** | `level-2282-arch-ziggurat.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %62 | Hard |
+| 17 | **Ziggurat** | `level-2282-arch-ziggurat.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %62 | Hard |
 | 18 | **Cave Dwelling** | `level-2893-arch-cave-dwelling.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %58 | Hard |
 | 19 | **Forum Ruins** | `level-2894-arch-forum-ruins.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %58 | Hard |
 | 20 | **Onion Domes** | `level-2283-arch-onion-domes.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %54 | Hard |
@@ -2139,7 +2213,10 @@ Toys teması 24 bölüm: oyun odasında oyuncaklar, kolaydan uzmana (`Tools/leve
 ve iç içe bebekleri, Robots'un kurmalı robotu, Amusement Park'ın atlıkarınca atı ve oyundaki lastik ördek (Rubber Duck) tekrar edilmedi; bu yüzden ördeğin adı Toy Duck; bölüm adları bütün
 temalarda tek.
 
-- **Tahta:** 48×36. Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 1728 küp, 5–14 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 2304 küp (48×36
+  olanlarda 1728), 5–14 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yapı blokları, değnek at, topaç, oyuncak ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
   bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
@@ -2154,28 +2231,28 @@ temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %100 | Easy |
+| 1 | **Building Blocks** | `level-2287-toy-building-blocks.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
 | 2 | **Hobby Horse** | `level-2288-toy-hobby-horse.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %100 | Easy |
-| 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %96 | Easy |
-| 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %96 | Easy |
+| 3 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %96 | Easy |
+| 4 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
 | 5 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %92 | Easy |
-| 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %92 | Easy |
-| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %88 | Medium |
+| 6 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 7 | **Toy Sailboat** | `level-2293-toy-toy-sailboat.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %88 | Medium |
 | 8 | **Rocking Horse** | `level-2294-toy-rocking-horse.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %88 | Medium |
-| 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %83 | Medium |
+| 9 | **Rag Doll** | `level-2295-toy-rag-doll.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %83 | Medium |
 | 10 | **Jack-in-the-Box** | `level-2296-toy-jack-in-the-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %83 | Medium |
-| 11 | **Marbles** | `level-2297-toy-marbles.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %79 | Medium |
-| 12 | **Pull-Along Dog** | `level-2298-toy-pull-along-dog.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %75 | Medium |
+| 11 | **Marbles** | `level-2297-toy-marbles.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 69 | %79 | Medium |
+| 12 | **Pull-Along Dog** | `level-2298-toy-pull-along-dog.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %75 | Medium |
 | 13 | **Stacking Rings** | `level-2299-toy-stacking-rings.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %75 | Medium |
-| 14 | **Wind-Up Mouse** | `level-2300-toy-wind-up-mouse.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %71 | Medium |
-| 15 | **Kaleidoscope** | `level-2301-toy-kaleidoscope.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %71 | Medium |
+| 14 | **Wind-Up Mouse** | `level-2300-toy-wind-up-mouse.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %71 | Medium |
+| 15 | **Kaleidoscope** | `level-2301-toy-kaleidoscope.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %71 | Medium |
 | 16 | **Toy Soldier** | `level-2302-toy-toy-soldier.level.json` | 48×36 | 1728 | 11 | all | 5 | 73 | %67 | Medium |
-| 17 | **Bouncy Ball** | `level-2303-toy-bouncy-ball.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %58 | Hard |
+| 17 | **Bouncy Ball** | `level-2303-toy-bouncy-ball.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
 | 18 | **Shape Sorter** | `level-2304-toy-shape-sorter.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %58 | Hard |
 | 19 | **Toy Xylophone** | `level-2305-toy-toy-xylophone.level.json` | 48×36 | 1728 | 14 | all | 5 | 74 | %54 | Hard |
 | 20 | **Plush Bunny** | `level-2306-toy-plush-bunny.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %50 | Hard |
-| 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %50 | Hard |
-| 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %46 | Hard |
+| 21 | **Dollhouse** | `level-2307-toy-dollhouse.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %50 | Hard |
+| 22 | **Pinwheel** | `level-2308-toy-pinwheel.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 72 | %46 | Hard |
 | 23 | **Puzzle Cube** | `level-2309-toy-puzzle-cube.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
 | 24 | **Sand Bucket** | `level-2310-toy-sand-bucket.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %33 | Expert |
 
@@ -2186,8 +2263,11 @@ Communication teması 24 bölüm: eskiden yeniye haber göndermenin yolları, ko
 çağrı cihazı, faksı, uydu anteni, radyosu, megafonu ve zarfları, Retro'nun çevirmeli telefonu tekrar edilmedi; bölüm
 adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz, kum ya da kaldırım;
-  1728 küp, 5–13 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz,
+  kum ya da kaldırım; 2304 küp (48×36 olanlarda 1728), 5–13 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
+  Cordless Phone, Smartwatch.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Teneke kutu telefon, duman işareti, kulaklık, telsiz, işaret lambası, ankesörlü telefon, telgraf anahtarı,
   uydu çanağı, radyo kulesi, konuşan davul, Wi-Fi modem, şişedeki mektup, telsiz telefon, kapaklı telefon, telesekreter,
@@ -2202,30 +2282,30 @@ adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Tin Can Phone** | `level-2311-comm-tin-can-phone.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Smoke Signal** | `level-2312-comm-smoke-signal.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 3 | **Headset** | `level-2313-comm-headset.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 4 | **Walkie-Talkie** | `level-2314-comm-walkie-talkie.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %92 | Easy |
-| 5 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %88 | Medium |
-| 6 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
-| 7 | **Telegraph Key** | `level-2317-comm-telegraph-key.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %83 | Medium |
-| 8 | **Satellite Dish** | `level-2318-comm-satellite-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %83 | Medium |
-| 9 | **Radio Tower** | `level-2319-comm-radio-tower.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %79 | Medium |
-| 10 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %79 | Medium |
-| 11 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %75 | Medium |
-| 12 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %75 | Medium |
+| 1 | **Tin Can Phone** | `level-2311-comm-tin-can-phone.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 2 | **Smoke Signal** | `level-2312-comm-smoke-signal.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %96 | Easy |
+| 3 | **Headset** | `level-2313-comm-headset.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %96 | Easy |
+| 4 | **Walkie-Talkie** | `level-2314-comm-walkie-talkie.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %92 | Easy |
+| 5 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
+| 6 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %88 | Medium |
+| 7 | **Telegraph Key** | `level-2317-comm-telegraph-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %83 | Medium |
+| 8 | **Satellite Dish** | `level-2318-comm-satellite-dish.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 9 | **Radio Tower** | `level-2319-comm-radio-tower.level.json` | 48×48 | 2304 | 7 | all | 5 | 76 | %79 | Medium |
+| 10 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %79 | Medium |
+| 11 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %75 | Medium |
+| 12 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %75 | Medium |
 | 13 | **Cordless Phone** | `level-2323-comm-cordless-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %71 | Medium |
-| 14 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
-| 15 | **Answering Machine** | `level-2325-comm-answering-machine.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
-| 16 | **Webcam** | `level-2326-comm-webcam.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %58 | Hard |
-| 17 | **Ham Radio** | `level-2327-comm-ham-radio.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %58 | Hard |
-| 18 | **Carrier Pigeon** | `level-2328-comm-carrier-pigeon.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %54 | Hard |
+| 14 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
+| 15 | **Answering Machine** | `level-2325-comm-answering-machine.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %62 | Hard |
+| 16 | **Webcam** | `level-2326-comm-webcam.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %58 | Hard |
+| 17 | **Ham Radio** | `level-2327-comm-ham-radio.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %58 | Hard |
+| 18 | **Carrier Pigeon** | `level-2328-comm-carrier-pigeon.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %54 | Hard |
 | 19 | **Smartwatch** | `level-2329-comm-smartwatch.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %50 | Hard |
-| 20 | **Signal Flags** | `level-2330-comm-signal-flags.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %50 | Hard |
-| 21 | **Switchboard** | `level-2331-comm-switchboard.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %46 | Hard |
-| 22 | **Baby Monitor** | `level-2332-comm-baby-monitor.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %42 | Expert |
-| 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×36 | 1728 | 12 | all | 5 | 62 | %38 | Expert |
-| 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×36 | 1728 | 13 | all | 5 | 71 | %33 | Expert |
+| 20 | **Signal Flags** | `level-2330-comm-signal-flags.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %50 | Hard |
+| 21 | **Switchboard** | `level-2331-comm-switchboard.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %46 | Hard |
+| 22 | **Baby Monitor** | `level-2332-comm-baby-monitor.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %42 | Expert |
+| 23 | **Intercom** | `level-2333-comm-intercom.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %38 | Expert |
+| 24 | **Smartphone** | `level-2334-comm-smartphone.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %33 | Expert |
 
 ### 3.38 Computers: bilgisayarlar (rafta)
 
@@ -2234,7 +2314,11 @@ kaynaklar `LevelSources/computers/`). Hiçbir marka çizilmedi. Emojilerin masa�
 klavyesi, faresi, yazıcısı ve diski, Retro'nun disketi, Communication'ın web kamerası ve Wi-Fi modemi tekrar edilmedi;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Lila arka plan (`#ddd6f3`), altında masa (`#a07850`); 1728 küp, 5–10 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Lila arka plan (`#ddd6f3`), altında masa (`#a07850`); 2304 küp (48×36 olanlarda
+  1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Server
+  Rack, All-in-One PC.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Delikli kart, USB bellek, SSD, RAM, işlemci, sanal gerçeklik gözlüğü, monitör, e-kitap okuyucu, sabit
   disk, sunucu dolabı, soğutma fanı, güç kaynağı, çizim tableti, tarayıcı, mekanik klavye, anakart, kasa, tablet,
@@ -2248,29 +2332,29 @@ bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Punch Card** | `level-2335-pc-punch-card.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
-| 2 | **USB Stick** | `level-2336-pc-usb-stick.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %96 | Easy |
-| 3 | **Solid State Drive** | `level-2337-pc-solid-state-drive.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %96 | Easy |
-| 4 | **RAM Stick** | `level-2338-pc-ram-stick.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %92 | Easy |
-| 5 | **CPU Chip** | `level-2339-pc-cpu-chip.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %88 | Medium |
-| 6 | **VR Headset** | `level-2340-pc-vr-headset.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %88 | Medium |
-| 7 | **Computer Monitor** | `level-2341-pc-computer-monitor.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %83 | Medium |
-| 8 | **E-Reader** | `level-2342-pc-e-reader.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %83 | Medium |
-| 9 | **Hard Drive** | `level-2343-pc-hard-drive.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %79 | Medium |
+| 1 | **Punch Card** | `level-2335-pc-punch-card.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **USB Stick** | `level-2336-pc-usb-stick.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %96 | Easy |
+| 3 | **Solid State Drive** | `level-2337-pc-solid-state-drive.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %96 | Easy |
+| 4 | **RAM Stick** | `level-2338-pc-ram-stick.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 5 | **CPU Chip** | `level-2339-pc-cpu-chip.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
+| 6 | **VR Headset** | `level-2340-pc-vr-headset.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %88 | Medium |
+| 7 | **Computer Monitor** | `level-2341-pc-computer-monitor.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %83 | Medium |
+| 8 | **E-Reader** | `level-2342-pc-e-reader.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
+| 9 | **Hard Drive** | `level-2343-pc-hard-drive.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %79 | Medium |
 | 10 | **Server Rack** | `level-2344-pc-server-rack.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %75 | Medium |
-| 11 | **Cooling Fan** | `level-2345-pc-cooling-fan.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %75 | Medium |
-| 12 | **Power Supply** | `level-2346-pc-power-supply.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %71 | Medium |
-| 13 | **Graphics Tablet** | `level-2347-pc-graphics-tablet.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
-| 14 | **Flatbed Scanner** | `level-2348-pc-flatbed-scanner.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %67 | Medium |
-| 15 | **Mechanical Keyboard** | `level-2349-pc-mechanical-keyboard.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %62 | Hard |
-| 16 | **Motherboard** | `level-2350-pc-motherboard.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %58 | Hard |
-| 17 | **Computer Case** | `level-2351-pc-computer-case.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %58 | Hard |
-| 18 | **Tablet Computer** | `level-2352-pc-tablet-computer.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %54 | Hard |
-| 19 | **Mainframe** | `level-2353-pc-mainframe.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %50 | Hard |
-| 20 | **Graphics Card** | `level-2354-pc-graphics-card.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %50 | Hard |
-| 21 | **Ethernet Cable** | `level-2355-pc-ethernet-cable.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %46 | Hard |
-| 22 | **3D Printer** | `level-2356-pc-3d-printer.level.json` | 48×36 | 1728 | 10 | all | 5 | 57 | %42 | Expert |
-| 23 | **Network Switch** | `level-2357-pc-network-switch.level.json` | 48×36 | 1728 | 10 | all | 5 | 64 | %38 | Expert |
+| 11 | **Cooling Fan** | `level-2345-pc-cooling-fan.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %75 | Medium |
+| 12 | **Power Supply** | `level-2346-pc-power-supply.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %71 | Medium |
+| 13 | **Graphics Tablet** | `level-2347-pc-graphics-tablet.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %67 | Medium |
+| 14 | **Flatbed Scanner** | `level-2348-pc-flatbed-scanner.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %67 | Medium |
+| 15 | **Mechanical Keyboard** | `level-2349-pc-mechanical-keyboard.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %62 | Hard |
+| 16 | **Motherboard** | `level-2350-pc-motherboard.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %58 | Hard |
+| 17 | **Computer Case** | `level-2351-pc-computer-case.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %58 | Hard |
+| 18 | **Tablet Computer** | `level-2352-pc-tablet-computer.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %54 | Hard |
+| 19 | **Mainframe** | `level-2353-pc-mainframe.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %50 | Hard |
+| 20 | **Graphics Card** | `level-2354-pc-graphics-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %50 | Hard |
+| 21 | **Ethernet Cable** | `level-2355-pc-ethernet-cable.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 22 | **3D Printer** | `level-2356-pc-3d-printer.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %42 | Expert |
+| 23 | **Network Switch** | `level-2357-pc-network-switch.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %38 | Expert |
 | 24 | **All-in-One PC** | `level-2358-pc-all-in-one-pc.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %33 | Expert |
 
 ### 3.39 Kitchenware: mutfak eşyaları (rafta)
@@ -2279,7 +2363,11 @@ Kitchenware teması 24 bölüm: mutfak aletleri ve mutfak cihazları, kolaydan u
 kaynaklar `LevelSources/kitchen/`). Hiçbir marka çizilmedi. Emojilerin çaydanlığı (teapot), mutfak bıçağı, kaşığı,
 çatal bıçağı, kâsesi, kavanozu ve tavası (cooking) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (7 resim 48×36). Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Oven
+  Mitt, Kettle, Ladle, Mortar and Pestle, Grater, French Press, Waffle Iron.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oklava, fırın eldiveni, biber değirmeni, çaydanlık, kepçe, havan, çırpma teli, süzgeç, spatula,
   narenciye sıkacağı, stand mikser, tava, yumurta zamanlayıcısı, ekmek kızartma makinesi, rende, sos tenceresi, French
@@ -2293,30 +2381,30 @@ kaynaklar `LevelSources/kitchen/`). Hiçbir marka çizilmedi. Emojilerin çaydan
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Rolling Pin** | `level-2359-kit-rolling-pin.level.json` | 48×36 | 1728 | 5 | all | 5 | 74 | %100 | Easy |
+| 1 | **Rolling Pin** | `level-2359-kit-rolling-pin.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %100 | Easy |
 | 2 | **Oven Mitt** | `level-2360-kit-oven-mitt.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
-| 3 | **Pepper Mill** | `level-2361-kit-pepper-mill.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %96 | Easy |
+| 3 | **Pepper Mill** | `level-2361-kit-pepper-mill.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
 | 4 | **Kettle** | `level-2362-kit-kettle.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
 | 5 | **Ladle** | `level-2363-kit-ladle.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %92 | Easy |
 | 6 | **Mortar and Pestle** | `level-2364-kit-mortar-and-pestle.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
-| 7 | **Whisk** | `level-2365-kit-whisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 8 | **Colander** | `level-2366-kit-colander.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %83 | Medium |
-| 9 | **Spatula** | `level-2367-kit-spatula.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %83 | Medium |
-| 10 | **Juicer** | `level-2368-kit-juicer.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %79 | Medium |
-| 11 | **Stand Mixer** | `level-2369-kit-stand-mixer.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %79 | Medium |
-| 12 | **Frying Pan** | `level-2370-kit-frying-pan.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
-| 13 | **Egg Timer** | `level-2371-kit-egg-timer.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %67 | Medium |
-| 14 | **Toaster** | `level-2372-kit-toaster.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
+| 7 | **Whisk** | `level-2365-kit-whisk.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %88 | Medium |
+| 8 | **Colander** | `level-2366-kit-colander.level.json` | 48×48 | 2304 | 5 | sides | 5 | 65 | %83 | Medium |
+| 9 | **Spatula** | `level-2367-kit-spatula.level.json` | 48×48 | 2304 | 6 | sides | 5 | 72 | %83 | Medium |
+| 10 | **Juicer** | `level-2368-kit-juicer.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
+| 11 | **Stand Mixer** | `level-2369-kit-stand-mixer.level.json` | 48×48 | 2304 | 6 | sides | 5 | 66 | %79 | Medium |
+| 12 | **Frying Pan** | `level-2370-kit-frying-pan.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 13 | **Egg Timer** | `level-2371-kit-egg-timer.level.json` | 48×48 | 2304 | 6 | sides | 5 | 64 | %67 | Medium |
+| 14 | **Toaster** | `level-2372-kit-toaster.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
 | 15 | **Grater** | `level-2373-kit-grater.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %62 | Hard |
-| 16 | **Saucepan** | `level-2374-kit-saucepan.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %58 | Hard |
+| 16 | **Saucepan** | `level-2374-kit-saucepan.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %58 | Hard |
 | 17 | **French Press** | `level-2375-kit-french-press.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %58 | Hard |
-| 18 | **Coffee Maker** | `level-2376-kit-coffee-maker.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %54 | Hard |
+| 18 | **Coffee Maker** | `level-2376-kit-coffee-maker.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %54 | Hard |
 | 19 | **Waffle Iron** | `level-2377-kit-waffle-iron.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %50 | Hard |
-| 20 | **Measuring Cups** | `level-2378-kit-measuring-cups.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %50 | Hard |
-| 21 | **Microwave** | `level-2379-kit-microwave.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %46 | Hard |
-| 22 | **Blender** | `level-2380-kit-blender.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %42 | Expert |
-| 23 | **Cutting Board** | `level-2381-kit-cutting-board.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %42 | Expert |
-| 24 | **Spice Rack** | `level-2382-kit-spice-rack.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %33 | Expert |
+| 20 | **Measuring Cups** | `level-2378-kit-measuring-cups.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 61 | %50 | Hard |
+| 21 | **Microwave** | `level-2379-kit-microwave.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %46 | Hard |
+| 22 | **Blender** | `level-2380-kit-blender.level.json` | 48×48 | 2304 | 8 | all | 5 | 75 | %42 | Expert |
+| 23 | **Cutting Board** | `level-2381-kit-cutting-board.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 75 | %42 | Expert |
+| 24 | **Spice Rack** | `level-2382-kit-spice-rack.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %33 | Expert |
 
 ### 3.40 Garden Tools: bahçe aletleri (rafta)
 
@@ -2324,7 +2412,10 @@ Garden Tools teması 24 bölüm: bahçe aletleri, kolaydan uzmana (`Tools/level-
 `LevelSources/garden/`). Hiçbir marka çizilmedi. Emojilerin küreği, eldiveni, baltası, merdiveni, kovası, kazması,
 süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 1728 küp, 5–10 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 2304 küp (48×36 olanlarda
+  1728), 5–10 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Sulama kabı, dikim çubuğu, bahçe beli, el küreği, el çatalı, yaba, fıskiye, bahçe dizlik taburesi,
   tırmık, tırpan, çapa, çim biçme makinesi, çit kesme makinesi, çit makası, bahçe hortumu, budama makası, motorlu
@@ -2338,28 +2429,28 @@ süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Watering Can** | `level-2383-gdn-watering-can.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %100 | Easy |
-| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %96 | Easy |
+| 1 | **Watering Can** | `level-2383-gdn-watering-can.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
+| 2 | **Dibber** | `level-2384-gdn-dibber.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
 | 3 | **Garden Spade** | `level-2385-gdn-garden-spade.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %96 | Easy |
-| 4 | **Trowel** | `level-2386-gdn-trowel.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %92 | Easy |
+| 4 | **Trowel** | `level-2386-gdn-trowel.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
 | 5 | **Hand Fork** | `level-2387-gdn-hand-fork.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %92 | Easy |
 | 6 | **Pitchfork** | `level-2388-gdn-pitchfork.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %88 | Medium |
-| 7 | **Sprinkler** | `level-2389-gdn-sprinkler.level.json` | 48×36 | 1728 | 10 | all | 5 | 74 | %88 | Medium |
-| 8 | **Garden Kneeler** | `level-2390-gdn-garden-kneeler.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %83 | Medium |
+| 7 | **Sprinkler** | `level-2389-gdn-sprinkler.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %88 | Medium |
+| 8 | **Garden Kneeler** | `level-2390-gdn-garden-kneeler.level.json` | 48×48 | 2304 | 6 | sides | 5 | 63 | %83 | Medium |
 | 9 | **Rake** | `level-2391-gdn-rake.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %83 | Medium |
-| 10 | **Scythe** | `level-2392-gdn-scythe.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %79 | Medium |
+| 10 | **Scythe** | `level-2392-gdn-scythe.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
 | 11 | **Hoe** | `level-2393-gdn-hoe.level.json` | 48×36 | 1728 | 10 | all | 5 | 75 | %75 | Medium |
 | 12 | **Lawn Mower** | `level-2394-gdn-lawn-mower.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %71 | Medium |
 | 13 | **Hedge Trimmer** | `level-2395-gdn-hedge-trimmer.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %71 | Medium |
-| 14 | **Hedge Shears** | `level-2396-gdn-hedge-shears.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %67 | Medium |
-| 15 | **Garden Hose** | `level-2397-gdn-garden-hose.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %67 | Medium |
+| 14 | **Hedge Shears** | `level-2396-gdn-hedge-shears.level.json` | 48×48 | 2304 | 7 | sides | 5 | 65 | %67 | Medium |
+| 15 | **Garden Hose** | `level-2397-gdn-garden-hose.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %67 | Medium |
 | 16 | **Pruning Shears** | `level-2398-gdn-pruning-shears.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %62 | Hard |
-| 17 | **Chainsaw** | `level-2399-gdn-chainsaw.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %58 | Hard |
+| 17 | **Chainsaw** | `level-2399-gdn-chainsaw.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %58 | Hard |
 | 18 | **Compost Bin** | `level-2400-gdn-compost-bin.level.json` | 48×36 | 1728 | 9 | all | 5 | 66 | %54 | Hard |
-| 19 | **Pressure Sprayer** | `level-2401-gdn-pressure-sprayer.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %50 | Hard |
-| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×36 | 1728 | 8 | all | 5 | 74 | %50 | Hard |
-| 21 | **Wheelbarrow** | `level-2403-gdn-wheelbarrow.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %46 | Hard |
-| 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %42 | Expert |
+| 19 | **Pressure Sprayer** | `level-2401-gdn-pressure-sprayer.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 63 | %50 | Hard |
+| 20 | **Bulb Planter** | `level-2402-gdn-bulb-planter.level.json` | 48×48 | 2304 | 8 | sides | 5 | 76 | %50 | Hard |
+| 21 | **Wheelbarrow** | `level-2403-gdn-wheelbarrow.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %46 | Hard |
+| 22 | **Leaf Blower** | `level-2404-gdn-leaf-blower.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %42 | Expert |
 | 23 | **Seed Packet** | `level-2405-gdn-seed-packet.level.json` | 48×36 | 1728 | 8 | all | 5 | 68 | %38 | Expert |
 | 24 | **Loppers** | `level-2406-gdn-loppers.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %33 | Expert |
 
@@ -2369,7 +2460,11 @@ Flowers teması 24 bölüm: çiçekler, kolaydan uzmana (`Tools/level-art/draw_f
 Emojilerin gülü, lalesi, ayçiçeği, nilüferi (Lotus), sümbülü, hibiskusu, çiçek açmış dalı, kiraz çiçeği, beyaz çiçeği,
 buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Carnation, Calla Lily, Magnolia, Morning Glory, Marigold, Dandelion, Bird of Paradise, Forget-Me-Not, Dahlia.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Papatya, karanfil, kardelen, gala zambağı, gelincik, lavanta, nergis, şakayık, manolya, çan çiçeği,
   gündüzsefası, su zambağı, süsen, kadife çiçeği, karahindiba, leylak, cennet kuşu çiçeği, unutmabeni, hercai menekşe,
@@ -2383,30 +2478,30 @@ buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün tema
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Daisy** | `level-2407-flw-daisy.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 1 | **Daisy** | `level-2407-flw-daisy.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
 | 2 | **Carnation** | `level-2408-flw-carnation.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %100 | Easy |
-| 3 | **Snowdrop** | `level-2409-flw-snowdrop.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %96 | Easy |
+| 3 | **Snowdrop** | `level-2409-flw-snowdrop.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
 | 4 | **Calla Lily** | `level-2410-flw-calla-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 66 | %96 | Easy |
-| 5 | **Poppy** | `level-2411-flw-poppy.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
-| 6 | **Lavender** | `level-2412-flw-lavender.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %92 | Easy |
-| 7 | **Daffodil** | `level-2413-flw-daffodil.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 8 | **Peony** | `level-2414-flw-peony.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %88 | Medium |
+| 5 | **Poppy** | `level-2411-flw-poppy.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **Lavender** | `level-2412-flw-lavender.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %92 | Easy |
+| 7 | **Daffodil** | `level-2413-flw-daffodil.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
+| 8 | **Peony** | `level-2414-flw-peony.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
 | 9 | **Magnolia** | `level-2415-flw-magnolia.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %83 | Medium |
-| 10 | **Bluebell** | `level-2416-flw-bluebell.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
+| 10 | **Bluebell** | `level-2416-flw-bluebell.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %79 | Medium |
 | 11 | **Morning Glory** | `level-2417-flw-morning-glory.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %75 | Medium |
-| 12 | **Water Lily** | `level-2418-flw-water-lily.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %71 | Medium |
-| 13 | **Iris** | `level-2419-flw-iris.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %67 | Medium |
+| 12 | **Water Lily** | `level-2418-flw-water-lily.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %71 | Medium |
+| 13 | **Iris** | `level-2419-flw-iris.level.json` | 48×48 | 2304 | 7 | all | 5 | 77 | %67 | Medium |
 | 14 | **Marigold** | `level-2420-flw-marigold.level.json` | 48×36 | 1728 | 7 | all | 5 | 74 | %67 | Medium |
 | 15 | **Dandelion** | `level-2421-flw-dandelion.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %62 | Hard |
-| 16 | **Lilac** | `level-2422-flw-lilac.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %58 | Hard |
+| 16 | **Lilac** | `level-2422-flw-lilac.level.json` | 48×48 | 2304 | 7 | sides | 5 | 66 | %58 | Hard |
 | 17 | **Bird of Paradise** | `level-2423-flw-bird-of-paradise.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %58 | Hard |
 | 18 | **Forget-Me-Not** | `level-2424-flw-forget-me-not.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %54 | Hard |
-| 19 | **Pansy** | `level-2425-flw-pansy.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %50 | Hard |
-| 20 | **Foxglove** | `level-2426-flw-foxglove.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %50 | Hard |
+| 19 | **Pansy** | `level-2425-flw-pansy.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %50 | Hard |
+| 20 | **Foxglove** | `level-2426-flw-foxglove.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %50 | Hard |
 | 21 | **Dahlia** | `level-2427-flw-dahlia.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %46 | Hard |
-| 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %42 | Expert |
-| 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×36 | 1728 | 9 | all | 5 | 68 | %38 | Expert |
-| 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %33 | Expert |
+| 22 | **Crocus** | `level-2428-flw-crocus.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 23 | **Lupin** | `level-2429-flw-lupin.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %38 | Expert |
+| 24 | **Orchid** | `level-2430-flw-orchid.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %33 | Expert |
 
 ### 3.42 Plants: bitkiler (rafta)
 
@@ -2414,7 +2509,10 @@ Plants teması 24 bölüm: çiçek dışındaki bitkiler, kolaydan uzmana (`Tool
 `LevelSources/plants/`). Emojilerin kaktüsü, saksı bitkisi, fidesi, otu (Herb), yoncaları, palmiye, çam ve öteki
 ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Krem arka plan (`#f3e6cf`), altında toprak (`#8c6a48`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (15 resim 48×36). Krem arka plan (`#f3e6cf`), altında toprak (`#8c6a48`); 2304 küp (48×36 olanlarda
+  1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (9 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 15 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Deve tabanı, aloe vera, bambu, eğrelti otu, çalı topu, pamuk, buğday, ibrik bitkisi, meşe, paşa kılıcı,
   salkım söğüt, sukulent, fesleğen, sarmaşık, para ağacı, yosun, baobab, papirüs, su kamışı, biberiye, bonsai, kurdele
@@ -2432,26 +2530,26 @@ ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekr
 | 2 | **Aloe Vera** | `level-2432-plt-aloe-vera.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %100 | Easy |
 | 3 | **Bamboo** | `level-2433-plt-bamboo.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %96 | Easy |
 | 4 | **Fern** | `level-2434-plt-fern.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
-| 5 | **Tumbleweed** | `level-2435-plt-tumbleweed.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 6 | **Cotton Plant** | `level-2436-plt-cotton-plant.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
+| 5 | **Tumbleweed** | `level-2435-plt-tumbleweed.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %88 | Medium |
+| 6 | **Cotton Plant** | `level-2436-plt-cotton-plant.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
 | 7 | **Wheat** | `level-2437-plt-wheat.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %83 | Medium |
 | 8 | **Pitcher Plant** | `level-2438-plt-pitcher-plant.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %83 | Medium |
 | 9 | **Oak Tree** | `level-2439-plt-oak-tree.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
 | 10 | **Snake Plant** | `level-2440-plt-snake-plant.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %75 | Medium |
 | 11 | **Weeping Willow** | `level-2441-plt-weeping-willow.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %71 | Medium |
-| 12 | **Succulent** | `level-2442-plt-succulent.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %71 | Medium |
-| 13 | **Basil** | `level-2443-plt-basil.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %67 | Medium |
+| 12 | **Succulent** | `level-2442-plt-succulent.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 13 | **Basil** | `level-2443-plt-basil.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %67 | Medium |
 | 14 | **Ivy** | `level-2444-plt-ivy.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
-| 15 | **Jade Plant** | `level-2445-plt-jade-plant.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %62 | Hard |
-| 16 | **Moss** | `level-2446-plt-moss.level.json` | 48×36 | 1728 | 7 | all | 5 | 62 | %58 | Hard |
+| 15 | **Jade Plant** | `level-2445-plt-jade-plant.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 16 | **Moss** | `level-2446-plt-moss.level.json` | 48×48 | 2304 | 7 | sides | 5 | 65 | %58 | Hard |
 | 17 | **Baobab** | `level-2447-plt-baobab.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %58 | Hard |
 | 18 | **Papyrus** | `level-2448-plt-papyrus.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %54 | Hard |
-| 19 | **Cattail** | `level-2449-plt-cattail.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %50 | Hard |
+| 19 | **Cattail** | `level-2449-plt-cattail.level.json` | 48×48 | 2304 | 7 | sides | 5 | 68 | %50 | Hard |
 | 20 | **Rosemary** | `level-2450-plt-rosemary.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %50 | Hard |
-| 21 | **Bonsai** | `level-2451-plt-bonsai.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %46 | Hard |
+| 21 | **Bonsai** | `level-2451-plt-bonsai.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %46 | Hard |
 | 22 | **Spider Plant** | `level-2452-plt-spider-plant.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %42 | Expert |
 | 23 | **Venus Flytrap** | `level-2453-plt-venus-flytrap.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %38 | Expert |
-| 24 | **Kelp** | `level-2454-plt-kelp.level.json` | 48×36 | 1728 | 9 | all | 5 | 74 | %33 | Expert |
+| 24 | **Kelp** | `level-2454-plt-kelp.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %33 | Expert |
 
 ### 3.43 Gifts: hediyeler (rafta)
 
@@ -2460,7 +2558,11 @@ Gifts teması 24 bölüm: hediyeler ve hediye paketleri, kolaydan uzmana (`Tools
 ayısı ve yüzüğü, New Year temasının hediyesi, yılbaşı topu ve çorabı ile Toys temasının oyuncakları tekrar edilmedi;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 1728 küp, 5–9 renk.
+- **Tahta:** 48×48 (3 resim 48×36). Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 2304 küp (48×36
+  olanlarda 1728), 5–9 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
+  Locket, Mittens, Pinata.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hediye kutusu, kurdele fiyonk, hediye etiketi, hediye kartı, tebrik kartı, madalyon, hediye çantası,
   anahtarlık, yüzük kutusu, kumbara, Noel krakeri, eldiven, parfüm, müzik kutusu, advent takvimi, parti şapkası,
@@ -2474,30 +2576,30 @@ bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Gift Box** | `level-2455-gft-gift-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %100 | Easy |
-| 2 | **Ribbon Bow** | `level-2456-gft-ribbon-bow.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %96 | Easy |
-| 3 | **Gift Tag** | `level-2457-gft-gift-tag.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %96 | Easy |
-| 4 | **Gift Card** | `level-2458-gft-gift-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %92 | Easy |
-| 5 | **Greeting Card** | `level-2459-gft-greeting-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %88 | Medium |
+| 1 | **Gift Box** | `level-2455-gft-gift-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %100 | Easy |
+| 2 | **Ribbon Bow** | `level-2456-gft-ribbon-bow.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %96 | Easy |
+| 3 | **Gift Tag** | `level-2457-gft-gift-tag.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %96 | Easy |
+| 4 | **Gift Card** | `level-2458-gft-gift-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 5 | **Greeting Card** | `level-2459-gft-greeting-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
 | 6 | **Locket** | `level-2460-gft-locket.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %88 | Medium |
-| 7 | **Gift Bag** | `level-2461-gft-gift-bag.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %83 | Medium |
-| 8 | **Keychain** | `level-2462-gft-keychain.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %79 | Medium |
-| 9 | **Ring Box** | `level-2463-gft-ring-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 59 | %79 | Medium |
-| 10 | **Piggy Bank** | `level-2464-gft-piggy-bank.level.json` | 48×36 | 1728 | 7 | all | 5 | 64 | %75 | Medium |
-| 11 | **Christmas Cracker** | `level-2465-gft-christmas-cracker.level.json` | 48×36 | 1728 | 7 | all | 5 | 67 | %75 | Medium |
+| 7 | **Gift Bag** | `level-2461-gft-gift-bag.level.json` | 48×48 | 2304 | 7 | all | 5 | 76 | %83 | Medium |
+| 8 | **Keychain** | `level-2462-gft-keychain.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %79 | Medium |
+| 9 | **Ring Box** | `level-2463-gft-ring-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %79 | Medium |
+| 10 | **Piggy Bank** | `level-2464-gft-piggy-bank.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %75 | Medium |
+| 11 | **Christmas Cracker** | `level-2465-gft-christmas-cracker.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %75 | Medium |
 | 12 | **Mittens** | `level-2466-gft-mittens.level.json` | 48×36 | 1728 | 7 | all | 5 | 65 | %71 | Medium |
-| 13 | **Perfume** | `level-2467-gft-perfume.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %67 | Medium |
-| 14 | **Music Box** | `level-2468-gft-music-box.level.json` | 48×36 | 1728 | 7 | all | 5 | 71 | %67 | Medium |
-| 15 | **Advent Calendar** | `level-2469-gft-advent-calendar.level.json` | 48×36 | 1728 | 7 | all | 5 | 73 | %62 | Hard |
-| 16 | **Party Hat** | `level-2470-gft-party-hat.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %58 | Hard |
-| 17 | **Photo Frame** | `level-2471-gft-photo-frame.level.json` | 48×36 | 1728 | 8 | all | 5 | 63 | %58 | Hard |
-| 18 | **Wrapping Paper** | `level-2472-gft-wrapping-paper.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %54 | Hard |
-| 19 | **Jewelry Box** | `level-2473-gft-jewelry-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %50 | Hard |
-| 20 | **Chocolate Box** | `level-2474-gft-chocolate-box.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %50 | Hard |
-| 21 | **Snow Globe** | `level-2475-gft-snow-globe.level.json` | 48×36 | 1728 | 8 | all | 5 | 65 | %46 | Hard |
-| 22 | **Gift Basket** | `level-2476-gft-gift-basket.level.json` | 48×36 | 1728 | 8 | all | 5 | 70 | %42 | Expert |
+| 13 | **Perfume** | `level-2467-gft-perfume.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
+| 14 | **Music Box** | `level-2468-gft-music-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %67 | Medium |
+| 15 | **Advent Calendar** | `level-2469-gft-advent-calendar.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %62 | Hard |
+| 16 | **Party Hat** | `level-2470-gft-party-hat.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %58 | Hard |
+| 17 | **Photo Frame** | `level-2471-gft-photo-frame.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 18 | **Wrapping Paper** | `level-2472-gft-wrapping-paper.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %54 | Hard |
+| 19 | **Jewelry Box** | `level-2473-gft-jewelry-box.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %50 | Hard |
+| 20 | **Chocolate Box** | `level-2474-gft-chocolate-box.level.json` | 48×48 | 2304 | 8 | all | 5 | 75 | %50 | Hard |
+| 21 | **Snow Globe** | `level-2475-gft-snow-globe.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %46 | Hard |
+| 22 | **Gift Basket** | `level-2476-gft-gift-basket.level.json` | 48×48 | 2304 | 8 | sides | 5 | 73 | %42 | Expert |
 | 23 | **Pinata** | `level-2477-gft-pinata.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %38 | Expert |
-| 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %33 | Expert |
+| 24 | **Matryoshka** | `level-2478-gft-matryoshka.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %33 | Expert |
 
 ### 3.44 Cells: hücreler (rafta)
 
@@ -2505,8 +2607,11 @@ Cells teması 24 bölüm: mikroskop altında canlı hücreler ve hücre parçala
 (`Tools/level-art/draw_cells.py`, kaynaklar `LevelSources/cells/`). Emojilerin mikrobu (Microbe), DNA'sı ve kan damlası
 tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle bir hücre;
-  1728 küp, 4–7 renk.
+- **Tahta:** 48×48 (2 resim 48×36). Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle
+  bir hücre; 2304 küp (48×36 olanlarda 1728), 4–7 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Egg
+  Cell, Stem Cell.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hayvan hücresi, bitki hücresi, bakteri, alyuvar, akyuvar, kan pulcukları, sinir hücresi, kas hücresi,
   yağ hücresi, kemik hücresi, deri hücreleri, yumurta hücresi, silli hücre, maya hücresi, amip, paramesyum, öglena,
@@ -2520,29 +2625,29 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Red Blood Cell** | `level-2969-cell-red-blood-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
-| 2 | **Muscle Cell** | `level-2970-cell-muscle-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
-| 3 | **Fat Cell** | `level-2971-cell-fat-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %96 | Easy |
-| 4 | **Mitochondrion** | `level-2972-cell-mitochondrion.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %92 | Easy |
-| 5 | **Cell Division** | `level-2973-cell-cell-division.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
-| 6 | **Bone Cell** | `level-2974-cell-bone-cell.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
-| 7 | **Diatom** | `level-2975-cell-diatom.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %83 | Medium |
-| 8 | **Bacterium** | `level-2976-cell-bacterium.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
-| 9 | **Ciliated Cell** | `level-2977-cell-ciliated-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
-| 10 | **Chloroplast** | `level-2978-cell-chloroplast.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %75 | Medium |
-| 11 | **Animal Cell** | `level-2979-cell-animal-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %71 | Medium |
+| 1 | **Red Blood Cell** | `level-2969-cell-red-blood-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
+| 2 | **Muscle Cell** | `level-2970-cell-muscle-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %96 | Easy |
+| 3 | **Fat Cell** | `level-2971-cell-fat-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 62 | %96 | Easy |
+| 4 | **Mitochondrion** | `level-2972-cell-mitochondrion.level.json` | 48×48 | 2304 | 4 | all | 5 | 64 | %92 | Easy |
+| 5 | **Cell Division** | `level-2973-cell-cell-division.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %88 | Medium |
+| 6 | **Bone Cell** | `level-2974-cell-bone-cell.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %88 | Medium |
+| 7 | **Diatom** | `level-2975-cell-diatom.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %83 | Medium |
+| 8 | **Bacterium** | `level-2976-cell-bacterium.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 9 | **Ciliated Cell** | `level-2977-cell-ciliated-cell.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 10 | **Chloroplast** | `level-2978-cell-chloroplast.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
+| 11 | **Animal Cell** | `level-2979-cell-animal-cell.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %71 | Medium |
 | 12 | **Egg Cell** | `level-2980-cell-egg-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 55 | %71 | Medium |
-| 13 | **Yeast Cell** | `level-2981-cell-yeast-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
-| 14 | **Neuron** | `level-2982-cell-neuron.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
-| 15 | **Skin Cells** | `level-2983-cell-skin-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %62 | Hard |
-| 16 | **Guard Cells** | `level-2984-cell-guard-cells.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %62 | Hard |
-| 17 | **Platelets** | `level-2985-cell-platelets.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %58 | Hard |
-| 18 | **Euglena** | `level-2986-cell-euglena.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 19 | **Amoeba** | `level-2987-cell-amoeba.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %50 | Hard |
-| 20 | **Plant Cell** | `level-2988-cell-plant-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %46 | Hard |
-| 21 | **Root Hair Cell** | `level-2989-cell-root-hair-cell.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
-| 22 | **White Blood Cell** | `level-2990-cell-white-blood-cell.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %42 | Expert |
-| 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %38 | Expert |
+| 13 | **Yeast Cell** | `level-2981-cell-yeast-cell.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
+| 14 | **Neuron** | `level-2982-cell-neuron.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %67 | Medium |
+| 15 | **Skin Cells** | `level-2983-cell-skin-cells.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %62 | Hard |
+| 16 | **Guard Cells** | `level-2984-cell-guard-cells.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %62 | Hard |
+| 17 | **Platelets** | `level-2985-cell-platelets.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
+| 18 | **Euglena** | `level-2986-cell-euglena.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 19 | **Amoeba** | `level-2987-cell-amoeba.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 20 | **Plant Cell** | `level-2988-cell-plant-cell.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %46 | Hard |
+| 21 | **Root Hair Cell** | `level-2989-cell-root-hair-cell.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
+| 22 | **White Blood Cell** | `level-2990-cell-white-blood-cell.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %42 | Expert |
+| 23 | **Paramecium** | `level-2991-cell-paramecium.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %38 | Expert |
 | 24 | **Stem Cell** | `level-2992-cell-stem-cell.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %33 | Expert |
 
 ### 3.45 Organs: organlar (rafta)
@@ -2552,7 +2657,10 @@ Organs teması 24 bölüm: insan vücudunun organları, bir okul anatomi şemas�
 (Eye) ve dişi (Tooth) tekrar edilmedi; burada Human Brain, Lungs and Windpipe, Human Eye ve Molar var, bölüm adları
 bütün temalarda tek.
 
-- **Tahta:** 48×36. Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (16 resim 48×36). Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 2304 küp (48×36
+  olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kalp, beyin, akciğerler ve soluk borusu, karaciğer, mide, böbrekler, ince bağırsak, kalın bağırsak,
   pankreas, dalak, safra kesesi, mesane, göz, iç kulak, azı dişi, deri, pazı kası, tiroit, yemek borusu, apandis,
@@ -2575,20 +2683,20 @@ bütün temalarda tek.
 | 7 | **Large Intestine** | `level-2999-organ-large-intestine.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %88 | Medium |
 | 8 | **Gallbladder** | `level-3000-organ-gallbladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 53 | %88 | Medium |
 | 9 | **Bladder** | `level-3001-organ-bladder.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %83 | Medium |
-| 10 | **Inner Ear** | `level-3002-organ-inner-ear.level.json` | 48×36 | 1728 | 4 | all | 5 | 64 | %79 | Medium |
+| 10 | **Inner Ear** | `level-3002-organ-inner-ear.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %79 | Medium |
 | 11 | **Appendix** | `level-3003-organ-appendix.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %75 | Medium |
 | 12 | **Spinal Cord** | `level-3004-organ-spinal-cord.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %71 | Medium |
 | 13 | **Lungs and Windpipe** | `level-3005-organ-lungs.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
 | 14 | **Kidneys** | `level-3006-organ-kidneys.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
-| 15 | **Spleen** | `level-3007-organ-spleen.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
-| 16 | **Biceps** | `level-3008-organ-biceps.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %62 | Hard |
+| 15 | **Spleen** | `level-3007-organ-spleen.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %62 | Hard |
+| 16 | **Biceps** | `level-3008-organ-biceps.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %62 | Hard |
 | 17 | **Thyroid** | `level-3009-organ-thyroid.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
 | 18 | **Diaphragm** | `level-3010-organ-diaphragm.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
-| 19 | **Voice Box** | `level-3011-organ-voice-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %54 | Hard |
-| 20 | **Liver** | `level-3012-organ-liver.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
-| 21 | **Pancreas** | `level-3013-organ-pancreas.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %46 | Hard |
-| 22 | **Molar** | `level-3014-organ-molar.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
-| 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
+| 19 | **Voice Box** | `level-3011-organ-voice-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %54 | Hard |
+| 20 | **Liver** | `level-3012-organ-liver.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %50 | Hard |
+| 21 | **Pancreas** | `level-3013-organ-pancreas.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
+| 22 | **Molar** | `level-3014-organ-molar.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 65 | %46 | Hard |
+| 23 | **Human Eye** | `level-3015-organ-eye.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %42 | Expert |
 | 24 | **Tonsils** | `level-3016-organ-tonsils.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
 ### 3.46 Hospital: hastane (rafta)
@@ -2599,7 +2707,11 @@ Hospital teması 24 bölüm: bir hastanenin eşyaları, yataktan helikopter pist
 ambulansı, Professions'ın hemşiresi ve doktoru tekrar edilmedi; bölüm adları bütün temalarda tek. Kızıl haç kullanılmadı:
 ilk yardım çantasında yeşil üstüne beyaz haç var.
 
-- **Tahta:** 48×36. Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (8 resim 48×36). Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
+  1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı:
+  Hospital Gown, Helipad, Medicine Bottle, Operating Lamp, Drip Stand, Heart Monitor, Arm Sling, Oxygen Tank.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hasta yatağı, tekerlekli sandalye, sedye, serum askısı, kalp monitörü, ilk yardım çantası, ilaç şişesi,
   neşter, cerrahi maske, eldivenler, ameliyat lambası, kan torbası, alçı, kol askısı, defibrilatör, oksijen tüpü, göz
@@ -2613,30 +2725,30 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Wheelchair** | `level-3017-hosp-wheelchair.level.json` | 48×36 | 1728 | 4 | all | 5 | 69 | %100 | Easy |
+| 1 | **Wheelchair** | `level-3017-hosp-wheelchair.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
 | 2 | **Hospital Gown** | `level-3018-hosp-hospital-gown.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
-| 3 | **Medical Gloves** | `level-3019-hosp-medical-gloves.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
-| 4 | **Eye Chart** | `level-3020-hosp-eye-chart.level.json` | 48×36 | 1728 | 4 | all | 5 | 66 | %96 | Easy |
-| 5 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %92 | Easy |
+| 3 | **Medical Gloves** | `level-3019-hosp-medical-gloves.level.json` | 48×48 | 2304 | 4 | all | 5 | 75 | %96 | Easy |
+| 4 | **Eye Chart** | `level-3020-hosp-eye-chart.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %96 | Easy |
+| 5 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×48 | 2304 | 4 | all | 5 | 63 | %92 | Easy |
 | 6 | **Helipad** | `level-3022-hosp-helipad.level.json` | 48×36 | 1728 | 4 | all | 5 | 56 | %88 | Medium |
-| 7 | **First Aid Kit** | `level-3023-hosp-first-aid-kit.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %83 | Medium |
+| 7 | **First Aid Kit** | `level-3023-hosp-first-aid-kit.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Medicine Bottle** | `level-3024-hosp-medicine-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %79 | Medium |
-| 9 | **Surgical Mask** | `level-3025-hosp-surgical-mask.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
+| 9 | **Surgical Mask** | `level-3025-hosp-surgical-mask.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %79 | Medium |
 | 10 | **Operating Lamp** | `level-3026-hosp-operating-lamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %75 | Medium |
-| 11 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %71 | Medium |
-| 12 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %71 | Medium |
-| 13 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %67 | Medium |
-| 14 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
-| 15 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
+| 11 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 12 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 13 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
+| 14 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 15 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Drip Stand** | `level-3032-hosp-drip-stand.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %58 | Hard |
 | 17 | **Heart Monitor** | `level-3033-hosp-heart-monitor.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
-| 18 | **Scalpel** | `level-3034-hosp-scalpel.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 19 | **Plaster Cast** | `level-3035-hosp-plaster-cast.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %50 | Hard |
+| 18 | **Scalpel** | `level-3034-hosp-scalpel.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
+| 19 | **Plaster Cast** | `level-3035-hosp-plaster-cast.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
 | 20 | **Arm Sling** | `level-3036-hosp-arm-sling.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
 | 21 | **Oxygen Tank** | `level-3037-hosp-oxygen-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %46 | Hard |
-| 22 | **Defibrillator** | `level-3038-hosp-defibrillator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %33 | Expert |
+| 22 | **Defibrillator** | `level-3038-hosp-defibrillator.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 23 | **Baby Incubator** | `level-3039-hosp-baby-incubator.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
+| 24 | **MRI Scanner** | `level-3040-hosp-mri-scanner.level.json` | 48×48 | 2304 | 6 | all | 5 | 58 | %33 | Expert |
 
 ### 3.47 School: okul (rafta)
 
@@ -2647,7 +2759,11 @@ Cap), Continents'ın küresi (Globe), Cars'ın okul otobüsü (School Bus), Buil
 Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün temalarda tek. Bayrak direğindeki bayrak hiçbir
 ülkenin bayrağı değil.
 
-- **Tahta:** 48×36. Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (4 resim 48×36). Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
+  1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Pencil
+  Sharpener, Locker, Bookcase, Flagpole.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kara tahta, sıra, okul zili, kalem kutusu, silgi, kalemtıraş, cetvel, iletki, gönye, yapıştırıcı,
   beslenme çantası, dolap, su matarası, alıştırma defteri, klasör, zımba, boya paleti, şövale, kitaplık, karne,
@@ -2661,29 +2777,29 @@ Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün t
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Ruler** | `level-3041-school-ruler.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %100 | Easy |
-| 2 | **Protractor** | `level-3042-school-protractor.level.json` | 48×36 | 1728 | 4 | all | 5 | 55 | %96 | Easy |
-| 3 | **Set Square** | `level-3043-school-set-square.level.json` | 48×36 | 1728 | 4 | all | 5 | 57 | %96 | Easy |
-| 4 | **Glue Stick** | `level-3044-school-glue-stick.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %92 | Easy |
-| 5 | **Gold Star** | `level-3045-school-gold-star.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %88 | Medium |
-| 6 | **Chalkboard** | `level-3046-school-chalkboard.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 7 | **School Bell** | `level-3047-school-school-bell.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
-| 8 | **Eraser** | `level-3048-school-eraser.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %79 | Medium |
-| 9 | **Lunch Box** | `level-3049-school-lunch-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %79 | Medium |
-| 10 | **Water Bottle** | `level-3050-school-water-bottle.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %75 | Medium |
-| 11 | **Ring Binder** | `level-3051-school-ring-binder.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %71 | Medium |
-| 12 | **Stapler** | `level-3052-school-stapler.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
-| 13 | **Hopscotch** | `level-3053-school-hopscotch.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %67 | Medium |
-| 14 | **Beaker** | `level-3054-school-beaker.level.json` | 48×36 | 1728 | 5 | all | 5 | 55 | %62 | Hard |
-| 15 | **School Desk** | `level-3055-school-school-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %62 | Hard |
-| 16 | **Pencil Case** | `level-3056-school-pencil-case.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 1 | **Ruler** | `level-3041-school-ruler.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %100 | Easy |
+| 2 | **Protractor** | `level-3042-school-protractor.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %96 | Easy |
+| 3 | **Set Square** | `level-3043-school-set-square.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %96 | Easy |
+| 4 | **Glue Stick** | `level-3044-school-glue-stick.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %92 | Easy |
+| 5 | **Gold Star** | `level-3045-school-gold-star.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %88 | Medium |
+| 6 | **Chalkboard** | `level-3046-school-chalkboard.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %88 | Medium |
+| 7 | **School Bell** | `level-3047-school-school-bell.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %83 | Medium |
+| 8 | **Eraser** | `level-3048-school-eraser.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
+| 9 | **Lunch Box** | `level-3049-school-lunch-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %79 | Medium |
+| 10 | **Water Bottle** | `level-3050-school-water-bottle.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %75 | Medium |
+| 11 | **Ring Binder** | `level-3051-school-ring-binder.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %71 | Medium |
+| 12 | **Stapler** | `level-3052-school-stapler.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %71 | Medium |
+| 13 | **Hopscotch** | `level-3053-school-hopscotch.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %67 | Medium |
+| 14 | **Beaker** | `level-3054-school-beaker.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %62 | Hard |
+| 15 | **School Desk** | `level-3055-school-school-desk.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %62 | Hard |
+| 16 | **Pencil Case** | `level-3056-school-pencil-case.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %58 | Hard |
 | 17 | **Pencil Sharpener** | `level-3057-school-pencil-sharpener.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
 | 18 | **Locker** | `level-3058-school-locker.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %54 | Hard |
-| 19 | **Exercise Book** | `level-3059-school-exercise-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
-| 20 | **Paint Palette** | `level-3060-school-paint-palette.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
-| 21 | **Easel** | `level-3061-school-easel.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
+| 19 | **Exercise Book** | `level-3059-school-exercise-book.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
+| 20 | **Paint Palette** | `level-3060-school-paint-palette.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
+| 21 | **Easel** | `level-3061-school-easel.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %46 | Hard |
 | 22 | **Bookcase** | `level-3062-school-bookcase.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
-| 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 23 | **Report Card** | `level-3063-school-report-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
 | 24 | **Flagpole** | `level-3064-school-flagpole.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %33 | Expert |
 
 ### 3.48 University: üniversite (rafta)
@@ -2695,7 +2811,12 @@ mikroskobu (Microscope), laboratuvar önlüğü (Lab Coat), petri kabı (Petri D
 (Easel) tekrar edilmedi; bölüm adları bütün temalarda tek. Arma ve flama hiçbir gerçek üniversitenin adı, arması ya
 da renkleri değil.
 
-- **Tahta:** 48×36. Açık lavanta (`#e2def0`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (10 resim 48×36). Açık lavanta (`#e2def0`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 4–6
+  renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
+  Graduation Gown, Laurel Wreath, College Pennant, Pipette, Lanyard, Lectern, Dormitory, Bunsen Burner, Projector
+  Screen, Scientific Calculator.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Diploma, amfi, kürsü, mezuniyet cübbesi, kampüs kapısı, yurt, öğrenci kartı, tez, erlenmeyer,
   bunsen beki, molekül modeli, projeksiyon perdesi, defne çelengi, üniversite arması, masa lambası, bilimsel hesap
@@ -2710,30 +2831,30 @@ da renkleri değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Thesis** | `level-3065-uni-thesis.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
+| 1 | **Thesis** | `level-3065-uni-thesis.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
 | 2 | **Graduation Gown** | `level-3066-uni-graduation-gown.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
 | 3 | **Laurel Wreath** | `level-3067-uni-laurel-wreath.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %96 | Easy |
-| 4 | **Diploma** | `level-3068-uni-diploma.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %96 | Easy |
-| 5 | **Lecture Hall** | `level-3069-uni-lecture-hall.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %92 | Easy |
-| 6 | **Erlenmeyer Flask** | `level-3070-uni-erlenmeyer-flask.level.json` | 48×36 | 1728 | 5 | all | 5 | 65 | %88 | Medium |
-| 7 | **Bike Rack** | `level-3071-uni-bike-rack.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %88 | Medium |
-| 8 | **University Crest** | `level-3072-uni-university-crest.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %83 | Medium |
-| 9 | **Campus Gate** | `level-3073-uni-campus-gate.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %79 | Medium |
+| 4 | **Diploma** | `level-3068-uni-diploma.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 5 | **Lecture Hall** | `level-3069-uni-lecture-hall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %92 | Easy |
+| 6 | **Erlenmeyer Flask** | `level-3070-uni-erlenmeyer-flask.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
+| 7 | **Bike Rack** | `level-3071-uni-bike-rack.level.json` | 48×48 | 2304 | 5 | all | 5 | 57 | %88 | Medium |
+| 8 | **University Crest** | `level-3072-uni-university-crest.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %83 | Medium |
+| 9 | **Campus Gate** | `level-3073-uni-campus-gate.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %79 | Medium |
 | 10 | **College Pennant** | `level-3074-uni-college-pennant.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %75 | Medium |
 | 11 | **Pipette** | `level-3075-uni-pipette.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
 | 12 | **Lanyard** | `level-3076-uni-lanyard.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
 | 13 | **Lectern** | `level-3077-uni-lectern.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %71 | Medium |
 | 14 | **Dormitory** | `level-3078-uni-dormitory.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %67 | Medium |
 | 15 | **Bunsen Burner** | `level-3079-uni-bunsen-burner.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %67 | Medium |
-| 16 | **Student ID Card** | `level-3080-uni-student-id-card.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
-| 17 | **Molecule Model** | `level-3081-uni-molecule-model.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
+| 16 | **Student ID Card** | `level-3080-uni-student-id-card.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %62 | Hard |
+| 17 | **Molecule Model** | `level-3081-uni-molecule-model.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %58 | Hard |
 | 18 | **Projector Screen** | `level-3082-uni-projector-screen.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
-| 19 | **Desk Lamp** | `level-3083-uni-desk-lamp.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %54 | Hard |
+| 19 | **Desk Lamp** | `level-3083-uni-desk-lamp.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 71 | %54 | Hard |
 | 20 | **Scientific Calculator** | `level-3084-uni-scientific-calculator.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %50 | Hard |
-| 21 | **Whiteboard** | `level-3085-uni-whiteboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %46 | Hard |
-| 22 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×36 | 1728 | 6 | all | 5 | 54 | %46 | Hard |
-| 23 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %38 | Expert |
-| 24 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+| 21 | **Whiteboard** | `level-3085-uni-whiteboard.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
+| 22 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 23 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
+| 24 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
 
 ### 3.49 Factory: fabrika (rafta)
 
@@ -2743,7 +2864,10 @@ Factory teması 24 bölüm: bir fabrikanın şeyleri, yürüyen banttan boru van
 Construction'ın forklifti (Forklift) ve baretı (Hard Hat), Robots'un robot kolu (Robot Arm) ve Computers'ın delikli
 kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde marka ya da şirket logosu yok.
 
-- **Tahta:** 48×36. Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (12 resim 48×36). Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 5–6
+  renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yürüyen bant, şişeleme hattı, fabrika bacası, makara, transpalet, yağdanlık, karton koli, torna,
   matkap tezgâhı, örs, kaynak maskesi, basınç göstergesi, kontrol paneli, mesai saati, tavan vinci, pota, çelik
@@ -2758,12 +2882,12 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Conveyor Belt** | `level-3089-fac-conveyor-belt.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
-| 2 | **Pallet Jack** | `level-3090-fac-pallet-jack.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %96 | Easy |
-| 3 | **Oil Can** | `level-3091-fac-oil-can.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %96 | Easy |
-| 4 | **Cardboard Box** | `level-3092-fac-cardboard-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %92 | Easy |
-| 5 | **Welding Mask** | `level-3093-fac-welding-mask.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %88 | Medium |
-| 6 | **Steel Coil** | `level-3094-fac-steel-coil.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %88 | Medium |
-| 7 | **Ear Defenders** | `level-3095-fac-ear-defenders.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
+| 2 | **Pallet Jack** | `level-3090-fac-pallet-jack.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Oil Can** | `level-3091-fac-oil-can.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %96 | Easy |
+| 4 | **Cardboard Box** | `level-3092-fac-cardboard-box.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 5 | **Welding Mask** | `level-3093-fac-welding-mask.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %88 | Medium |
+| 6 | **Steel Coil** | `level-3094-fac-steel-coil.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %88 | Medium |
+| 7 | **Ear Defenders** | `level-3095-fac-ear-defenders.level.json` | 48×48 | 2304 | 5 | all | 5 | 77 | %83 | Medium |
 | 8 | **Bottling Line** | `level-3096-fac-bottling-line.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
 | 9 | **Smokestack** | `level-3097-fac-smokestack.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %79 | Medium |
 | 10 | **Pulley** | `level-3098-fac-pulley.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
@@ -2774,13 +2898,13 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | 15 | **Pressure Gauge** | `level-3103-fac-pressure-gauge.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Control Panel** | `level-3104-fac-control-panel.level.json` | 48×36 | 1728 | 6 | all | 5 | 53 | %62 | Hard |
 | 17 | **Time Clock** | `level-3105-fac-time-clock.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %58 | Hard |
-| 18 | **Overhead Crane** | `level-3106-fac-overhead-crane.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %54 | Hard |
-| 19 | **Crucible** | `level-3107-fac-crucible.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %54 | Hard |
-| 20 | **Storage Tank** | `level-3108-fac-storage-tank.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %50 | Hard |
-| 21 | **Shipping Container** | `level-3109-fac-shipping-container.level.json` | 48×36 | 1728 | 6 | all | 5 | 57 | %46 | Hard |
-| 22 | **Loading Dock** | `level-3110-fac-loading-dock.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %42 | Expert |
+| 18 | **Overhead Crane** | `level-3106-fac-overhead-crane.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 68 | %54 | Hard |
+| 19 | **Crucible** | `level-3107-fac-crucible.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %54 | Hard |
+| 20 | **Storage Tank** | `level-3108-fac-storage-tank.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %50 | Hard |
+| 21 | **Shipping Container** | `level-3109-fac-shipping-container.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %46 | Hard |
+| 22 | **Loading Dock** | `level-3110-fac-loading-dock.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %42 | Expert |
 | 23 | **Sewing Machine** | `level-3111-fac-sewing-machine.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **Pipe Valve** | `level-3112-fac-pipe-valve.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %33 | Expert |
+| 24 | **Pipe Valve** | `level-3112-fac-pipe-valve.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %33 | Expert |
 
 ### 3.50 Airport: havaalanı (rafta)
 
@@ -2791,8 +2915,10 @@ kulesi (Control Tower), yolcu uçağı (Airliner) ve helikopteri (Helicopter) ve
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde havayolu adı, logosu ya da boyası yok; pasaporttaki
 arma hiçbir ülkenin değil.
 
-- **Tahta:** 48×36. Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün tahtayı
-  kaplıyor); 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (11 resim 48×36). Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün
+  tahtayı kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Biniş kartı, kalkış panosu, pasaport, X-ışını tarayıcı, metal dedektörü, yolcu köprüsü, pist, bagaj
   traktörü, bagaj arabası, uçak çekici, yönlendirme çubukları, radar ekranı, check-in bankosu, boyun yastığı, bavul
@@ -2807,28 +2933,28 @@ arma hiçbir ülkenin değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Marshalling Wands** | `level-3113-apt-marshalling-wands.level.json` | 48×36 | 1728 | 4 | all | 5 | 70 | %100 | Easy |
+| 1 | **Marshalling Wands** | `level-3113-apt-marshalling-wands.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
 | 2 | **Runway** | `level-3114-apt-runway.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
-| 3 | **Neck Pillow** | `level-3115-apt-neck-pillow.level.json` | 48×36 | 1728 | 4 | all | 5 | 60 | %96 | Easy |
-| 4 | **Luggage Tag** | `level-3116-apt-luggage-tag.level.json` | 48×36 | 1728 | 4 | all | 5 | 59 | %96 | Easy |
-| 5 | **Boarding Pass** | `level-3117-apt-boarding-pass.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %92 | Easy |
-| 6 | **Passport** | `level-3118-apt-passport.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %88 | Medium |
+| 3 | **Neck Pillow** | `level-3115-apt-neck-pillow.level.json` | 48×48 | 2304 | 4 | all | 5 | 61 | %96 | Easy |
+| 4 | **Luggage Tag** | `level-3116-apt-luggage-tag.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %96 | Easy |
+| 5 | **Boarding Pass** | `level-3117-apt-boarding-pass.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %92 | Easy |
+| 6 | **Passport** | `level-3118-apt-passport.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
 | 7 | **Radar Screen** | `level-3119-apt-radar-screen.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
 | 8 | **Boarding Stairs** | `level-3120-apt-boarding-stairs.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %79 | Medium |
-| 9 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
-| 10 | **Departure Board** | `level-3122-apt-departure-board.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %75 | Medium |
+| 9 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %79 | Medium |
+| 10 | **Departure Board** | `level-3122-apt-departure-board.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
 | 11 | **Pushback Tug** | `level-3123-apt-pushback-tug.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
 | 12 | **X-Ray Scanner** | `level-3124-apt-x-ray-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %71 | Medium |
-| 13 | **Metal Detector** | `level-3125-apt-metal-detector.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %71 | Medium |
-| 14 | **Jet Bridge** | `level-3126-apt-jet-bridge.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
-| 15 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %67 | Medium |
-| 16 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
+| 13 | **Metal Detector** | `level-3125-apt-metal-detector.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 14 | **Jet Bridge** | `level-3126-apt-jet-bridge.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %67 | Medium |
+| 15 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %67 | Medium |
+| 16 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
 | 17 | **Check-in Desk** | `level-3129-apt-check-in-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
 | 18 | **Hangar** | `level-3130-apt-hangar.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
 | 19 | **Jet Engine** | `level-3131-apt-jet-engine.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %50 | Hard |
-| 20 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 20 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %46 | Hard |
 | 21 | **Drinks Trolley** | `level-3133-apt-drinks-trolley.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
-| 22 | **In-Flight Meal** | `level-3134-apt-inflight-meal.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
+| 22 | **In-Flight Meal** | `level-3134-apt-inflight-meal.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
 | 23 | **Oxygen Mask** | `level-3135-apt-oxygen-mask.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
 | 24 | **Life Vest** | `level-3136-apt-life-vest.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %33 | Expert |
 
@@ -2841,7 +2967,11 @@ Index), Buildings'in kütüphanesi (Library), University'nin masa lambası (Desk
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde yayınevi ya da kütüphane adı, logosu ya da amblemi
 yok.
 
-- **Tahta:** 48×36. Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+  5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Quiet
+  Sign, Bean Bag, Card Catalog, Bookshelf, Quill and Inkwell, Book Cart, Circulation Desk, Pop-Up Book, Rare Book.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kütüphane kartı, atlas, tarih damgası, okuma koltuğu, çalışma bölmesi, sessizlik levhası, kitap kurdu,
   armut koltuk, kart katalog dolabı, kitaplık, kitap desteği, kitap iade kutusu, tüy kalem ve hokka, kitap arabası,
@@ -2856,30 +2986,30 @@ yok.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Library Card** | `level-3138-lib-library-card.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %100 | Easy |
-| 2 | **Atlas** | `level-3139-lib-atlas.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 3 | **Date Stamp** | `level-3140-lib-date-stamp.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %96 | Easy |
-| 4 | **Reading Chair** | `level-3141-lib-reading-chair.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %92 | Easy |
-| 5 | **Study Carrel** | `level-3142-lib-study-carrel.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 1 | **Library Card** | `level-3138-lib-library-card.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
+| 2 | **Atlas** | `level-3139-lib-atlas.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Date Stamp** | `level-3140-lib-date-stamp.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %96 | Easy |
+| 4 | **Reading Chair** | `level-3141-lib-reading-chair.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %92 | Easy |
+| 5 | **Study Carrel** | `level-3142-lib-study-carrel.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %88 | Medium |
 | 6 | **Quiet Sign** | `level-3143-lib-quiet-sign.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %88 | Medium |
-| 7 | **Bookworm** | `level-3144-lib-bookworm.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 7 | **Bookworm** | `level-3144-lib-bookworm.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Bean Bag** | `level-3145-lib-bean-bag.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %79 | Medium |
 | 9 | **Card Catalog** | `level-3146-lib-card-catalog.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %79 | Medium |
 | 10 | **Bookshelf** | `level-3147-lib-bookshelf.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
-| 11 | **Bookends** | `level-3148-lib-bookends.level.json` | 48×36 | 1728 | 6 | all | 5 | 75 | %71 | Medium |
-| 12 | **Book Drop** | `level-3149-lib-book-drop.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
+| 11 | **Bookends** | `level-3148-lib-bookends.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 12 | **Book Drop** | `level-3149-lib-book-drop.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
 | 13 | **Quill and Inkwell** | `level-3150-lib-quill-and-inkwell.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %67 | Medium |
 | 14 | **Book Cart** | `level-3151-lib-book-cart.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %62 | Hard |
-| 15 | **Dictionary** | `level-3152-lib-dictionary.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %62 | Hard |
-| 16 | **Comic Book** | `level-3153-lib-comic-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %58 | Hard |
+| 15 | **Dictionary** | `level-3152-lib-dictionary.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %62 | Hard |
+| 16 | **Comic Book** | `level-3153-lib-comic-book.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %58 | Hard |
 | 17 | **Circulation Desk** | `level-3154-lib-circulation-desk.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
-| 18 | **Barcode Scanner** | `level-3155-lib-barcode-scanner.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
-| 19 | **Magazine Rack** | `level-3156-lib-magazine-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %50 | Hard |
-| 20 | **Microfilm Reader** | `level-3157-lib-microfilm-reader.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %46 | Hard |
+| 18 | **Barcode Scanner** | `level-3155-lib-barcode-scanner.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Magazine Rack** | `level-3156-lib-magazine-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 20 | **Microfilm Reader** | `level-3157-lib-microfilm-reader.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %46 | Hard |
 | 21 | **Pop-Up Book** | `level-3158-lib-pop-up-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %42 | Expert |
 | 22 | **Rare Book** | `level-3159-lib-rare-book.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %38 | Expert |
-| 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %33 | Expert |
+| 23 | **Illuminated Manuscript** | `level-3160-lib-illuminated-manuscript.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
+| 24 | **Self-Checkout** | `level-3161-lib-self-checkout.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
 
 ### 3.52 Museum: müze (rafta)
 
@@ -2892,7 +3022,10 @@ ve zafer takı (Triumphal Arch), Buildings'in müzesi (Museum), Clocks'un cep sa
 (Pendulum Ride) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde müze adı, logosu ya da amblemi yok;
 hiçbiri gerçek bir sanat eserinin kopyası değil.
 
-- **Tahta:** 48×36. Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (13 resim 48×36). Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 2304 küp (48×36
+  olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (11 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 13 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çivi yazılı tablet, armiller küre, kadife bariyer ipi, zırh takımı, lahit, sesli rehber, asılı mobil,
   duvar halısı, mağara resmi, İon sütunu, skarabe muska, hiyeroglifler, trilobit, usturlap, Foucault sarkacı, çıkrık,
@@ -2906,29 +3039,29 @@ hiçbiri gerçek bir sanat eserinin kopyası değil.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Cuneiform Tablet** | `level-3162-mus-cuneiform-tablet.level.json` | 48×36 | 1728 | 4 | all | 5 | 71 | %100 | Easy |
+| 1 | **Cuneiform Tablet** | `level-3162-mus-cuneiform-tablet.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %100 | Easy |
 | 2 | **Armillary Sphere** | `level-3163-mus-armillary-sphere.level.json` | 48×36 | 1728 | 4 | all | 5 | 68 | %96 | Easy |
 | 3 | **Velvet Rope** | `level-3164-mus-velvet-rope.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %96 | Easy |
 | 4 | **Suit of Armor** | `level-3165-mus-suit-of-armor.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %92 | Easy |
-| 5 | **Sarcophagus** | `level-3166-mus-sarcophagus.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %92 | Easy |
-| 6 | **Audio Guide** | `level-3167-mus-audio-guide.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
+| 5 | **Sarcophagus** | `level-3166-mus-sarcophagus.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 6 | **Audio Guide** | `level-3167-mus-audio-guide.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
 | 7 | **Hanging Mobile** | `level-3168-mus-hanging-mobile.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %88 | Medium |
-| 8 | **Tapestry** | `level-3169-mus-tapestry.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %83 | Medium |
-| 9 | **Cave Painting** | `level-3170-mus-cave-painting.level.json` | 48×36 | 1728 | 5 | all | 5 | 56 | %79 | Medium |
+| 8 | **Tapestry** | `level-3169-mus-tapestry.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %83 | Medium |
+| 9 | **Cave Painting** | `level-3170-mus-cave-painting.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %79 | Medium |
 | 10 | **Ionic Column** | `level-3171-mus-ionic-column.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %75 | Medium |
-| 11 | **Scarab Amulet** | `level-3172-mus-scarab-amulet.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %71 | Medium |
-| 12 | **Hieroglyphs** | `level-3173-mus-hieroglyphs.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %71 | Medium |
-| 13 | **Trilobite** | `level-3174-mus-trilobite.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %67 | Medium |
+| 11 | **Scarab Amulet** | `level-3172-mus-scarab-amulet.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %71 | Medium |
+| 12 | **Hieroglyphs** | `level-3173-mus-hieroglyphs.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %71 | Medium |
+| 13 | **Trilobite** | `level-3174-mus-trilobite.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
 | 14 | **Astrolabe** | `level-3175-mus-astrolabe.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %62 | Hard |
 | 15 | **Foucault Pendulum** | `level-3176-mus-foucault-pendulum.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %62 | Hard |
-| 16 | **Spinning Wheel** | `level-3177-mus-spinning-wheel.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %58 | Hard |
+| 16 | **Spinning Wheel** | `level-3177-mus-spinning-wheel.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
 | 17 | **Mosaic** | `level-3178-mus-mosaic.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %58 | Hard |
 | 18 | **Meteorite** | `level-3179-mus-meteorite.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %54 | Hard |
-| 19 | **Insect Collection** | `level-3180-mus-insect-collection.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %54 | Hard |
+| 19 | **Insect Collection** | `level-3180-mus-insect-collection.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
 | 20 | **Weaving Loom** | `level-3181-mus-weaving-loom.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
 | 21 | **Sextant** | `level-3182-mus-sextant.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
 | 22 | **Tesla Coil** | `level-3183-mus-tesla-coil.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %42 | Expert |
-| 23 | **Gallery Bench** | `level-3184-mus-gallery-bench.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
+| 23 | **Gallery Bench** | `level-3184-mus-gallery-bench.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 70 | %38 | Expert |
 | 24 | **Gramophone** | `level-3185-mus-gramophone.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %29 | Expert |
 
 ### 3.53 Hotel: otel (rafta)
@@ -2940,7 +3073,10 @@ Bell), yatağı (Bed), kapısı (Door), anahtarı (Key), asansörü (Elevator), 
 bankosu (Check-in Desk), Library'nin ödünç verme bankosu (Circulation Desk) ve Kitchenware'in su ısıtıcısı (Kettle)
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel adı, logosu ya da amblemi yok.
 
-- **Tahta:** 48×36. Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (16 resim 48×36). Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+  4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oda numarası, döner kapı, bornoz, terlikler, rulo havlular, şezlong, yastık şekeri, oda servisi tepsisi,
   saç kurutma makinesi, ütü masası, avize, elbise askısı, jakuzi, kartlı kapı kilidi, rahatsız etmeyin kartı, anahtar
@@ -2958,11 +3094,11 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 1 | **Room Number** | `level-3186-htl-room-number.level.json` | 48×36 | 1728 | 4 | all | 5 | 67 | %100 | Easy |
 | 2 | **Revolving Door** | `level-3187-htl-revolving-door.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
 | 3 | **Bathrobe** | `level-3188-htl-bathrobe.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %96 | Easy |
-| 4 | **Slippers** | `level-3189-htl-slippers.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %92 | Easy |
+| 4 | **Slippers** | `level-3189-htl-slippers.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %92 | Easy |
 | 5 | **Rolled Towels** | `level-3190-htl-rolled-towels.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
-| 6 | **Sun Lounger** | `level-3191-htl-sun-lounger.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %88 | Medium |
-| 7 | **Pillow Mint** | `level-3192-htl-pillow-mint.level.json` | 48×36 | 1728 | 5 | all | 5 | 53 | %83 | Medium |
-| 8 | **Room Service Tray** | `level-3193-htl-room-service-tray.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %83 | Medium |
+| 6 | **Sun Lounger** | `level-3191-htl-sun-lounger.level.json` | 48×48 | 2304 | 6 | sides | 5 | 63 | %88 | Medium |
+| 7 | **Pillow Mint** | `level-3192-htl-pillow-mint.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %83 | Medium |
+| 8 | **Room Service Tray** | `level-3193-htl-room-service-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %83 | Medium |
 | 9 | **Hair Dryer** | `level-3194-htl-hair-dryer.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
 | 10 | **Ironing Board** | `level-3195-htl-ironing-board.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %79 | Medium |
 | 11 | **Chandelier** | `level-3196-htl-chandelier.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %75 | Medium |
@@ -2970,11 +3106,11 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 13 | **Hot Tub** | `level-3198-htl-hot-tub.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %71 | Medium |
 | 14 | **Key Card Lock** | `level-3199-htl-key-card-lock.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %67 | Medium |
 | 15 | **Do Not Disturb Sign** | `level-3200-htl-do-not-disturb-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %62 | Hard |
-| 16 | **Key Rack** | `level-3201-htl-key-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %62 | Hard |
-| 17 | **Minibar** | `level-3202-htl-minibar.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %58 | Hard |
-| 18 | **Toiletries** | `level-3203-htl-toiletries.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %54 | Hard |
+| 16 | **Key Rack** | `level-3201-htl-key-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 17 | **Minibar** | `level-3202-htl-minibar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %58 | Hard |
+| 18 | **Toiletries** | `level-3203-htl-toiletries.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
 | 19 | **Ice Bucket** | `level-3204-htl-ice-bucket.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %54 | Hard |
-| 20 | **Room Safe** | `level-3205-htl-room-safe.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %50 | Hard |
+| 20 | **Room Safe** | `level-3205-htl-room-safe.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 21 | **Luggage Rack** | `level-3206-htl-luggage-rack.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %46 | Hard |
 | 22 | **Nightstand** | `level-3207-htl-nightstand.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %42 | Expert |
 | 23 | **Chafing Dish** | `level-3208-htl-chafing-dish.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %38 | Expert |
@@ -2988,8 +3124,12 @@ işaretleri, Toys'un zeka küpü (Puzzle Cube) tekrar edilmedi; bölüm adları 
 logo ya da bir kitaptan veya oyundan alınmış bulmaca yok: ızgaralar, harfler ve rakamlar betiğin kendi küçük yazı
 tipiyle çizildi.
 
-- **Tahta:** 48×36. Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını kaplıyor);
-  1728 küp, 4–6 renk.
+- **Tahta:** 48×48 (9 resim 48×36). Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını
+  kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
+  Crossword, Nonogram, Sudoku, Sliding Tile Puzzle, Peg Solitaire, Jigsaw Box, Secret Box, Word Search, Connect the
+  Dots.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çengel bulmaca, nonogram, kibrit çöpü bulmacası, para üçgeni, köprü bulmacası, sudoku, labirent,
   kaydırmalı sayı bulmacası, pentomino, tek taş, tel bulmaca, geçmeli tahta bulmaca, yapboz kutusu, boru bulmacası,
@@ -3006,28 +3146,28 @@ tipiyle çizildi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Crossword** | `level-3210-pzl-crossword.level.json` | 48×36 | 1728 | 4 | all | 5 | 63 | %100 | Easy |
 | 2 | **Nonogram** | `level-3211-pzl-nonogram.level.json` | 48×36 | 1728 | 4 | all | 5 | 62 | %96 | Easy |
-| 3 | **Matchstick Puzzle** | `level-3212-pzl-matchstick-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 58 | %96 | Easy |
-| 4 | **Coin Triangle** | `level-3213-pzl-coin-triangle.level.json` | 48×36 | 1728 | 4 | all | 5 | 61 | %92 | Easy |
-| 5 | **Bridges Puzzle** | `level-3214-pzl-bridges-puzzle.level.json` | 48×36 | 1728 | 4 | all | 5 | 65 | %88 | Medium |
+| 3 | **Matchstick Puzzle** | `level-3212-pzl-matchstick-puzzle.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %96 | Easy |
+| 4 | **Coin Triangle** | `level-3213-pzl-coin-triangle.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %92 | Easy |
+| 5 | **Bridges Puzzle** | `level-3214-pzl-bridges-puzzle.level.json` | 48×48 | 2304 | 4 | all | 5 | 66 | %88 | Medium |
 | 6 | **Sudoku** | `level-3215-pzl-sudoku.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %88 | Medium |
-| 7 | **Maze** | `level-3216-pzl-maze.level.json` | 48×36 | 1728 | 5 | all | 5 | 61 | %83 | Medium |
+| 7 | **Maze** | `level-3216-pzl-maze.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 8 | **Sliding Tile Puzzle** | `level-3217-pzl-sliding-tile-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %79 | Medium |
-| 9 | **Pentomino** | `level-3218-pzl-pentomino.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
+| 9 | **Pentomino** | `level-3218-pzl-pentomino.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %79 | Medium |
 | 10 | **Peg Solitaire** | `level-3219-pzl-peg-solitaire.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %75 | Medium |
-| 11 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %71 | Medium |
-| 12 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 72 | %71 | Medium |
+| 11 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
+| 12 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %71 | Medium |
 | 13 | **Jigsaw Box** | `level-3222-pzl-jigsaw-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %67 | Medium |
-| 14 | **Pipe Puzzle** | `level-3223-pzl-pipe-puzzle.level.json` | 48×36 | 1728 | 5 | all | 5 | 60 | %62 | Hard |
+| 14 | **Pipe Puzzle** | `level-3223-pzl-pipe-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %62 | Hard |
 | 15 | **Secret Box** | `level-3224-pzl-secret-box.level.json` | 48×36 | 1728 | 5 | all | 5 | 64 | %62 | Hard |
-| 16 | **Riddle Scroll** | `level-3225-pzl-riddle-scroll.level.json` | 48×36 | 1728 | 5 | all | 5 | 59 | %58 | Hard |
-| 17 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %54 | Hard |
-| 18 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %54 | Hard |
-| 19 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %50 | Hard |
+| 16 | **Riddle Scroll** | `level-3225-pzl-riddle-scroll.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %58 | Hard |
+| 17 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
+| 18 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %50 | Hard |
 | 20 | **Word Search** | `level-3229-pzl-word-search.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %46 | Hard |
 | 21 | **Connect the Dots** | `level-3230-pzl-connect-the-dots.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %42 | Expert |
-| 22 | **Spot the Difference** | `level-3231-pzl-spot-the-difference.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %42 | Expert |
-| 23 | **Water Sort Puzzle** | `level-3232-pzl-water-sort-puzzle.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %38 | Expert |
-| 24 | **Number Pyramid** | `level-3233-pzl-number-pyramid.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %33 | Expert |
+| 22 | **Spot the Difference** | `level-3231-pzl-spot-the-difference.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 23 | **Water Sort Puzzle** | `level-3232-pzl-water-sort-puzzle.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %38 | Expert |
+| 24 | **Number Pyramid** | `level-3233-pzl-number-pyramid.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %33 | Expert |
 
 ### 3.55 Mythical Creatures: mitolojik yaratıklar (rafta)
 
@@ -3038,7 +3178,10 @@ ejderhası (Dragon), tek boynuzlu atı (Unicorn), denizkızı (Mermaid), anka ku
 vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Goblin) ve elfi (Elf), Halloween'in hayaleti
 (Ghost) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (17 resim 48×36). Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 2304 küp (48×36 olanlarda
+  1728), 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hidra, basilisk, pegasus, kentaur, kerberos, yeti, dokuz kuyruklu tilki (kitsune), kraken, rok kuşu,
   golem, grifon, minotor, deniz yılanı, kiklop, medusa, sfenks, kimera, harpi, şahmeran, qilin, baku, kappa, satir ve
@@ -3054,25 +3197,25 @@ vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Gobli
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Hydra** | `level-3234-myt-hydra.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
 | 2 | **Basilisk** | `level-3235-myt-basilisk.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
-| 3 | **Pegasus** | `level-3236-myt-pegasus.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
+| 3 | **Pegasus** | `level-3236-myt-pegasus.level.json` | 48×48 | 2304 | 5 | all | 5 | 59 | %96 | Easy |
 | 4 | **Centaur** | `level-3237-myt-centaur.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %96 | Easy |
 | 5 | **Cerberus** | `level-3238-myt-cerberus.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
 | 6 | **Yeti** | `level-3239-myt-yeti.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %92 | Easy |
 | 7 | **Kitsune** | `level-3240-myt-kitsune.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %88 | Medium |
-| 8 | **Kraken** | `level-3241-myt-kraken.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %88 | Medium |
+| 8 | **Kraken** | `level-3241-myt-kraken.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
 | 9 | **Roc** | `level-3242-myt-roc.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %83 | Medium |
 | 10 | **Golem** | `level-3243-myt-golem.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %83 | Medium |
-| 11 | **Griffin** | `level-3244-myt-griffin.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %79 | Medium |
+| 11 | **Griffin** | `level-3244-myt-griffin.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %79 | Medium |
 | 12 | **Minotaur** | `level-3245-myt-minotaur.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %79 | Medium |
 | 13 | **Sea Serpent** | `level-3246-myt-sea-serpent.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %75 | Medium |
 | 14 | **Cyclops** | `level-3247-myt-cyclops.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %71 | Medium |
 | 15 | **Medusa** | `level-3248-myt-medusa.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %67 | Medium |
-| 16 | **Sphinx** | `level-3249-myt-sphinx.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %62 | Hard |
-| 17 | **Chimera** | `level-3250-myt-chimera.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %62 | Hard |
-| 18 | **Harpy** | `level-3251-myt-harpy.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
+| 16 | **Sphinx** | `level-3249-myt-sphinx.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %62 | Hard |
+| 17 | **Chimera** | `level-3250-myt-chimera.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 18 | **Harpy** | `level-3251-myt-harpy.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %54 | Hard |
 | 19 | **Shahmaran** | `level-3252-myt-shahmaran.level.json` | 48×36 | 1728 | 6 | all | 5 | 58 | %50 | Hard |
 | 20 | **Qilin** | `level-3253-myt-qilin.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %46 | Hard |
-| 21 | **Baku** | `level-3254-myt-baku.level.json` | 48×36 | 1728 | 6 | all | 5 | 73 | %42 | Expert |
+| 21 | **Baku** | `level-3254-myt-baku.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
 | 22 | **Kappa** | `level-3255-myt-kappa.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %38 | Expert |
 | 23 | **Satyr** | `level-3256-myt-satyr.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %38 | Expert |
 | 24 | **Werewolf** | `level-3257-myt-werewolf.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %33 | Expert |
@@ -3088,7 +3231,10 @@ bilerek uzak duruldu. Başka temalardaki sade yengeç, salyangoz, fok, midye, b�
 yılanbalığı, kertenkele, yarasa, mors ve kar tanesi bölümleriyle karışmasın diye her canavarın adı elementini söylüyor;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (17 resim 48×36). Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 2304 küp (48×36 olanlarda 1728),
+  5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Lav yengeci, dalga vatozu, bulut balina, kıvılcım küresi, yıldırım kertenkelesi, kar tanesi perisi, kor
   cini, alev güvesi, magma salyangozu, kabarcık denizanası, fırtına şahini, midye bekçisi, çakıl böceği, fıskiye foku,
@@ -3103,26 +3249,26 @@ bölüm adları bütün temalarda tek.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | **Lava Crab** | `level-3258-elm-lava-crab.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 1 | **Lava Crab** | `level-3258-elm-lava-crab.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %100 | Easy |
 | 2 | **Wave Ray** | `level-3259-elm-wave-ray.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
 | 3 | **Cloud Whale** | `level-3260-elm-cloud-whale.level.json` | 48×36 | 1728 | 5 | all | 5 | 58 | %96 | Easy |
-| 4 | **Spark Orb** | `level-3261-elm-spark-orb.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %92 | Easy |
-| 5 | **Lightning Lizard** | `level-3262-elm-lightning-lizard.level.json` | 48×36 | 1728 | 5 | all | 5 | 66 | %88 | Medium |
+| 4 | **Spark Orb** | `level-3261-elm-spark-orb.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 5 | **Lightning Lizard** | `level-3262-elm-lightning-lizard.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %88 | Medium |
 | 6 | **Snowflake Sprite** | `level-3263-elm-snowflake-sprite.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
 | 7 | **Ember Imp** | `level-3264-elm-ember-imp.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %83 | Medium |
-| 8 | **Flame Moth** | `level-3265-elm-flame-moth.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %79 | Medium |
+| 8 | **Flame Moth** | `level-3265-elm-flame-moth.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
 | 9 | **Magma Snail** | `level-3266-elm-magma-snail.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %79 | Medium |
-| 10 | **Bubble Jelly** | `level-3267-elm-bubble-jelly.level.json` | 48×36 | 1728 | 6 | all | 5 | 62 | %75 | Medium |
+| 10 | **Bubble Jelly** | `level-3267-elm-bubble-jelly.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
 | 11 | **Gale Hawk** | `level-3268-elm-gale-hawk.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %75 | Medium |
 | 12 | **Clam Guard** | `level-3269-elm-clam-guard.level.json` | 48×36 | 1728 | 6 | all | 5 | 59 | %71 | Medium |
-| 13 | **Pebble Beetle** | `level-3270-elm-pebble-beetle.level.json` | 48×36 | 1728 | 6 | all | 5 | 72 | %67 | Medium |
+| 13 | **Pebble Beetle** | `level-3270-elm-pebble-beetle.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
 | 14 | **Fountain Seal** | `level-3271-elm-fountain-seal.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %62 | Hard |
 | 15 | **Mud Hippo** | `level-3272-elm-mud-hippo.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %62 | Hard |
 | 16 | **Crystal Hedgehog** | `level-3273-elm-crystal-hedgehog.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %58 | Hard |
 | 17 | **Stone Owl** | `level-3274-elm-stone-owl.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %58 | Hard |
 | 18 | **Whirlwind Spirit** | `level-3275-elm-whirlwind-spirit.level.json` | 48×36 | 1728 | 6 | all | 5 | 65 | %54 | Hard |
 | 19 | **Dandelion Puff** | `level-3276-elm-dandelion-puff.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %50 | Hard |
-| 20 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %50 | Hard |
+| 20 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 21 | **Volt Eel** | `level-3278-elm-volt-eel.level.json` | 48×36 | 1728 | 6 | all | 5 | 73 | %46 | Hard |
 | 22 | **Zap Firefly** | `level-3279-elm-zap-firefly.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %46 | Hard |
 | 23 | **Frost Yak** | `level-3280-elm-frost-yak.level.json` | 48×36 | 1728 | 6 | all | 5 | 68 | %42 | Expert |
@@ -3137,7 +3283,10 @@ tasarımı: hiçbiri bir oyunun, çizgi filmin, filmin ya da oyuncağın canavar
 şemsiyeli gri orman ruhu gibi) bilerek uzak duruldu. Emojilerdeki uzaylı canavar ve Halloween'deki canavar maskesiyle
 karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×36. Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 1728 küp, 5–6 renk.
+- **Tahta:** 48×48 (19 resim 48×36). Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 2304 küp (48×36 olanlarda
+  1728), 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (5 bölüm)
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 19 resim 48×36 kaldı.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Tüylü canavar, sırık canavar, dişlek canavar, üç gözlü canavar, küçük boynuzlu canavar, çizgili canavar,
   puantiyeli canavar, erişte kollu canavar, ponponlu canavar, minik kanatlı canavar, çorap canavarı, su birikintisi
@@ -3161,8 +3310,8 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 7 | **Polka-Dot Monster** | `level-3288-cmo-polka-dot-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %88 | Medium |
 | 8 | **Noodle-Armed Monster** | `level-3289-cmo-noodle-armed-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 63 | %83 | Medium |
 | 9 | **Pom-Pom Monster** | `level-3290-cmo-pom-pom-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 71 | %79 | Medium |
-| 10 | **Tiny-Winged Monster** | `level-3291-cmo-tiny-winged-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %79 | Medium |
-| 11 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 54 | %75 | Medium |
+| 10 | **Tiny-Winged Monster** | `level-3291-cmo-tiny-winged-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %79 | Medium |
+| 11 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %75 | Medium |
 | 12 | **Puddle Monster** | `level-3293-cmo-puddle-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 62 | %71 | Medium |
 | 13 | **Grumpy Monster** | `level-3294-cmo-grumpy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 70 | %67 | Medium |
 | 14 | **Sleepy Monster** | `level-3295-cmo-sleepy-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 74 | %62 | Hard |
@@ -3171,11 +3320,11 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 17 | **Spiky Monster** | `level-3298-cmo-spiky-monster.level.json` | 48×36 | 1728 | 5 | all | 5 | 67 | %58 | Hard |
 | 18 | **Gumdrop Monster** | `level-3299-cmo-gumdrop-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %54 | Hard |
 | 19 | **Antenna Monster** | `level-3300-cmo-antenna-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 67 | %50 | Hard |
-| 20 | **Under-the-Bed Monster** | `level-3301-cmo-under-the-bed-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 66 | %46 | Hard |
+| 20 | **Under-the-Bed Monster** | `level-3301-cmo-under-the-bed-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
 | 21 | **Closet Monster** | `level-3302-cmo-closet-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 56 | %42 | Expert |
 | 22 | **Heart-Hugging Monster** | `level-3303-cmo-heart-hugging-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 64 | %42 | Expert |
-| 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×36 | 1728 | 6 | all | 5 | 63 | %33 | Expert |
+| 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %38 | Expert |
+| 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
 
 ## 4. Testler
 

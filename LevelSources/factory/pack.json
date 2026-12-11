@@ -5,12 +5,12 @@
   "themeOrder": "pack",
   "levels": [
     {"levelId": "fac-conveyor-belt", "name": "Conveyor Belt", "themeId": "factory", "image": "fac-conveyor-belt.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
-    {"levelId": "fac-pallet-jack", "name": "Pallet Jack", "themeId": "factory", "image": "fac-pallet-jack.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.958},
-    {"levelId": "fac-oil-can", "name": "Oil Can", "themeId": "factory", "image": "fac-oil-can.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fac-pallet-jack", "name": "Pallet Jack", "themeId": "factory", "image": "fac-pallet-jack.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fac-oil-can", "name": "Oil Can", "themeId": "factory", "image": "fac-oil-can.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.958},
     {"levelId": "fac-cardboard-box", "name": "Cardboard Box", "themeId": "factory", "image": "fac-cardboard-box.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.917},
-    {"levelId": "fac-welding-mask", "name": "Welding Mask", "themeId": "factory", "image": "fac-welding-mask.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.875},
-    {"levelId": "fac-steel-coil", "name": "Steel Coil", "themeId": "factory", "image": "fac-steel-coil.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.2, "targetWinRate": 0.875},
-    {"levelId": "fac-ear-defenders", "name": "Ear Defenders", "themeId": "factory", "image": "fac-ear-defenders.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "fac-welding-mask", "name": "Welding Mask", "themeId": "factory", "image": "fac-welding-mask.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "fac-steel-coil", "name": "Steel Coil", "themeId": "factory", "image": "fac-steel-coil.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "fac-ear-defenders", "name": "Ear Defenders", "themeId": "factory", "image": "fac-ear-defenders.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.833},
     {"levelId": "fac-bottling-line", "name": "Bottling Line", "themeId": "factory", "image": "fac-bottling-line.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.792},
     {"levelId": "fac-smokestack", "name": "Smokestack", "themeId": "factory", "image": "fac-smokestack.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.792},
     {"levelId": "fac-pulley", "name": "Pulley", "themeId": "factory", "image": "fac-pulley.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
@@ -21,12 +21,12 @@
     {"levelId": "fac-pressure-gauge", "name": "Pressure Gauge", "themeId": "factory", "image": "fac-pressure-gauge.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
     {"levelId": "fac-control-panel", "name": "Control Panel", "themeId": "factory", "image": "fac-control-panel.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 13, "shuffle": 0.6, "targetWinRate": 0.625},
     {"levelId": "fac-time-clock", "name": "Time Clock", "themeId": "factory", "image": "fac-time-clock.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.583},
-    {"levelId": "fac-overhead-crane", "name": "Overhead Crane", "themeId": "factory", "image": "fac-overhead-crane.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.542},
-    {"levelId": "fac-crucible", "name": "Crucible", "themeId": "factory", "image": "fac-crucible.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.542},
-    {"levelId": "fac-storage-tank", "name": "Storage Tank", "themeId": "factory", "image": "fac-storage-tank.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.5},
-    {"levelId": "fac-shipping-container", "name": "Shipping Container", "themeId": "factory", "image": "fac-shipping-container.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.458},
-    {"levelId": "fac-loading-dock", "name": "Loading Dock", "themeId": "factory", "image": "fac-loading-dock.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 3.0, "targetWinRate": 0.417},
+    {"levelId": "fac-overhead-crane", "name": "Overhead Crane", "themeId": "factory", "image": "fac-overhead-crane.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "fac-crucible", "name": "Crucible", "themeId": "factory", "image": "fac-crucible.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "fac-storage-tank", "name": "Storage Tank", "themeId": "factory", "image": "fac-storage-tank.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 2.0, "targetWinRate": 0.5},
+    {"levelId": "fac-shipping-container", "name": "Shipping Container", "themeId": "factory", "image": "fac-shipping-container.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "fac-loading-dock", "name": "Loading Dock", "themeId": "factory", "image": "fac-loading-dock.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 2.0, "targetWinRate": 0.417},
     {"levelId": "fac-sewing-machine", "name": "Sewing Machine", "themeId": "factory", "image": "fac-sewing-machine.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.375},
-    {"levelId": "fac-pipe-valve", "name": "Pipe Valve", "themeId": "factory", "image": "fac-pipe-valve.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.333}
+    {"levelId": "fac-pipe-valve", "name": "Pipe Valve", "themeId": "factory", "image": "fac-pipe-valve.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.333}
   ]
 }
