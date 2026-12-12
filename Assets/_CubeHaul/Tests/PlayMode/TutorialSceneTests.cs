@@ -129,7 +129,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(File.Exists(SavePath), Is.False, "nothing saved yet");
 
             yield return PlayThrough(driver);
-            Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won));
+            // The card comes with the last cube; the flow's own win screen follows once the trucks are home.
+            Assert.That(driver.Session.Game.Status, Is.EqualTo(CubeHaul.Domain.GameStatus.Won));
             Assert.That(Tutorial.Completed, Is.True);
             Assert.That(Tutorial.DoneTitle.text, Is.EqualTo(TutorialTexts.Get(TutorialTexts.DoneTitle)));
             // Saved at once: the tutorial, and no level and nothing else.
@@ -137,6 +138,13 @@ namespace CubeHaul.Tests.PlayMode
             StringAssert.Contains("\"tutorialVersion\": 1", saved);
             StringAssert.Contains("\"completedLevelIds\": []", saved);
             Assert.That(driver.Progress.CompletedCount, Is.Zero, "no level completed");
+            // The flow reaching its win screen under the card completes nothing either (the tutorial is not a level).
+            for (int f = 0; f < 20_000 && driver.Screen != FlowScreen.Won; f++) driver.Frame(Dt);
+            Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won));
+            yield return null;
+            Assert.That(driver.Progress.CompletedCount, Is.Zero, "no level completed at the win screen");
+            Assert.That(File.ReadAllText(SavePath), Is.EqualTo(saved), "nothing more written");
+            Assert.That(Tutorial.DoneShowing, Is.True, "the card stays over the win screen");
             Assert.That(Pressed((RectTransform)Tutorial.ContinueButton.transform), Is.SameAs(Tutorial.ContinueButton));
 
             Tutorial.ContinueButton.onClick.Invoke();
