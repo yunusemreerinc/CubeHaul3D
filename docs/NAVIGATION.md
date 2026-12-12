@@ -34,6 +34,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
 | **Themes** | Tema kartları. Temasız oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
+| **How to play** | Öğretici, baştan (Görev 31, [TUTORIAL.md](TUTORIAL.md)). Yeni oyuncuda öğretici Home'dan önce kendiliğinden açılıyor |
 
 Özet `HomeSummary.For(catalog)` ile, Home her açıldığında katalogdan yeniden okunuyor.
 

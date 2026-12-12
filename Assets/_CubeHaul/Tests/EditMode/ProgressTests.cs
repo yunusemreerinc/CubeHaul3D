@@ -35,7 +35,8 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = Progress("sunset", "strawberry", "mushroom");
             string text = ProgressCodec.Write(p);
             StringAssert.Contains("\"format\": \"cubehaul.progress\"", text);
-            StringAssert.Contains("\"schemaVersion\": 1", text);
+            StringAssert.Contains("\"schemaVersion\": 2", text);
+            StringAssert.Contains("\"tutorialVersion\": 0", text);
             StringAssert.Contains("\"checksum\": ", text);
             ProgressReadResult r = ProgressCodec.Read(text);
             Assert.That(r.Status, Is.EqualTo(ProgressReadStatus.Ok), r.Problem);
@@ -82,10 +83,11 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ASaveFromANewerGameIsNotUsed()
         {
-            string text = ProgressCodec.Write(Progress("cat", "strawberry")).Replace("\"schemaVersion\": 1", "\"schemaVersion\": 2");
+            int next = PlayerProgress.CurrentSchemaVersion + 1;
+            string text = ProgressCodec.Write(Progress("cat", "strawberry")).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": " + next);
             ProgressReadResult r = ProgressCodec.Read(text);
             Assert.That(r.Status, Is.EqualTo(ProgressReadStatus.NewerVersion));
-            Assert.That(r.SchemaVersion, Is.EqualTo(2));
+            Assert.That(r.SchemaVersion, Is.EqualTo(next));
             Assert.That(r.Progress, Is.Null);
         }
 
@@ -129,7 +131,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(storage.Aside, Has.Member("garbage"));
 
             // A newer game's save is kept aside too before this game writes its own.
-            var newer = new MemoryProgressStorage { Main = ProgressCodec.Write(Progress("cat")).Replace("\"schemaVersion\": 1", "\"schemaVersion\": 7") };
+            var newer = new MemoryProgressStorage { Main = ProgressCodec.Write(Progress("cat")).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 7") };
             var s2 = new ProgressStore(newer);
             s2.Load();
             Assert.That(s2.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Reset));

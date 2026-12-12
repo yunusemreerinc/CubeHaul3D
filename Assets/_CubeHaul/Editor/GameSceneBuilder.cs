@@ -82,6 +82,8 @@ namespace CubeHaul.EditorTools
             built.Settings.SaveSettings = true;
             // And opens on Home (Task 30; before it, the theme cards of Task 20); composed elsewhere Home stays closed.
             built.Home.ShowOnStart = true;
+            // And shows a new player the tutorial first (Task 31); composed elsewhere it starts only when asked.
+            built.Tutorial.AutoStart = true;
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!openAfterwards)
             {

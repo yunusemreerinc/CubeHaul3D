@@ -79,7 +79,7 @@ namespace CubeHaul.Tests.EditMode
 
         static Kind KindOf(string name) => name == "progress" ? ProgressKind : SettingsKind;
         static string Cut(string text) => text.Substring(0, text.Length / 2);
-        static string Newer(string text) => text.Replace("\"schemaVersion\": 1", "\"schemaVersion\": 9");
+        static string Newer(string text) => System.Text.RegularExpressions.Regex.Replace(text, "\"schemaVersion\": [0-9]+", "\"schemaVersion\": 9");
 
         // ---- The states a write can start from: the files there are (by suffix) and the last good value ----
 
@@ -374,8 +374,13 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = store.Load();
             Assert.That(store.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
             Assert.That((p.SelectedLevelId, p.IsCompleted("strawberry"), p.IsCompleted("fish"), p.CompletedCount), Is.EqualTo(("mushroom", true, true, 2)));
+            Assert.That(p.TutorialVersion, Is.Zero, "schema 1 had no tutorial");
             Assert.That(storage.Main, Is.EqualTo(ProgressV1), "loading does not touch the file");
-            Assert.That(ProgressCodec.Write(p), Is.EqualTo(ProgressV1), "and it is written back the same");
+            // The next save writes it as schema 2 (Task 31), with the same content.
+            string v2 = ProgressCodec.Write(p);
+            StringAssert.Contains("\"schemaVersion\": 2", v2);
+            StringAssert.Contains("\"tutorialVersion\": 0", v2);
+            Assert.That(ProgressCodec.Read(v2).Progress.ContentEquals(p), Is.True);
 
             var settingsFile = new MemoryProgressStorage { Main = SettingsV1 };
             var settings = new SettingsStore(settingsFile);
@@ -385,6 +390,31 @@ namespace CubeHaul.Tests.EditMode
                 Is.EqualTo((false, true, true, true, false, EffectsLevel.Low)));
             Assert.That(settingsFile.Main, Is.EqualTo(SettingsV1));
             Assert.That(SettingsCodec.Write(s), Is.EqualTo(SettingsV1));
+        }
+
+        // ---- The tutorial (Task 31) ----
+
+        [Test]
+        public void ATutorialWhoseSaveFailedOrWasCutShowsAgainConsistently()
+        {
+            // A new player's save, then the tutorial finished: a full disk keeps the save before it (not finished, so the
+            // tutorial starts again next time); a write stopped at any change reads as finished or not, never broken.
+            var start = new MemorySaveFileSystem();
+            Assert.That(new ProgressStore(new FileProgressStorage(P, start)).Save(new PlayerProgress()), Is.True);
+            for (int stop = 0; stop <= 12; stop++)
+            {
+                var faulty = new FaultySaveFileSystem(Copy(start)) { FailAt = stop, FailWrites = stop == 0, Torn = true };
+                var done = new PlayerProgress();
+                done.MarkTutorialDone(1);
+                bool saved = new ProgressStore(new FileProgressStorage(P, faulty)).Save(done);
+                var store = new ProgressStore(new FileProgressStorage(P, faulty.Inner));
+                PlayerProgress after = store.Load();
+                Assert.That(store.LastOutcome, Is.Not.EqualTo(ProgressLoadOutcome.Reset), $"stop {stop}");
+                Assert.That(after.TutorialVersion, Is.InRange(0, 1), $"stop {stop}");
+                if (!saved && stop == 0) Assert.That(after.TutorialVersion, Is.Zero, "a full disk keeps the save before");
+                if (saved) Assert.That(after.TutorialVersion, Is.EqualTo(1));
+                Assert.That(CubeHaul.Gameplay.Tutorial.TutorialPolicy.ShouldStartOnLaunch(after), Is.EqualTo(after.TutorialVersion == 0), $"stop {stop}");
+            }
         }
 
         // ---- One writer at a time ----

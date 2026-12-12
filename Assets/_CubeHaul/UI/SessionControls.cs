@@ -63,6 +63,23 @@ namespace CubeHaul.UI
         public Text Title => title;
         public Text DifficultyLabel => difficultyLabel;
 
+        /// <summary>
+        /// The bars are held (the tutorial, Task 31): restart, previous, next and +1 Slot are off and do nothing, so the
+        /// tutorial's board stays the one it explains. Speed still works.
+        /// </summary>
+        public bool Locked
+        {
+            get => locked;
+            set
+            {
+                locked = value;
+                if (restartButton != null) restartButton.interactable = !value;
+                Update();
+            }
+        }
+
+        bool locked;
+
         void OnEnable()
         {
             if (speedButton != null) speedButton.onClick.AddListener(OnSpeed);
@@ -99,17 +116,17 @@ namespace CubeHaul.UI
             // Previous / next go only to open levels (Task 19); with nowhere to go they are off.
             if (previousButton != null)
             {
-                bool back = driver.PlayingIndex < 0 || driver.CanBrowse(-1);
+                bool back = !locked && (driver.PlayingIndex < 0 || driver.CanBrowse(-1));
                 if (previousButton.interactable != back) previousButton.interactable = back;
             }
             if (nextButton != null)
             {
-                bool forward = driver.PlayingIndex < 0 || driver.CanBrowse(+1);
+                bool forward = !locked && (driver.PlayingIndex < 0 || driver.CanBrowse(+1));
                 if (nextButton.interactable != forward) nextButton.interactable = forward;
             }
             if (addSlotButton == null) return;
             // Spent: used this level, six slots, or won. On the start screen nothing can be pressed yet.
-            bool can = driver.CanAddSlot && driver.Screen != FlowScreen.Start;
+            bool can = !locked && driver.CanAddSlot && driver.Screen != FlowScreen.Start;
             if (addSlotButton.interactable != can) addSlotButton.interactable = can;
             if (addSlotButton.targetGraphic != null)
             {
@@ -125,22 +142,22 @@ namespace CubeHaul.UI
 
         void OnRestart()
         {
-            if (driver != null) driver.Restart();
+            if (driver != null && !locked) driver.Restart();
         }
 
         void OnAddSlot()
         {
-            if (driver != null) driver.AddSlot();
+            if (driver != null && !locked) driver.AddSlot();
         }
 
         void OnPrevious()
         {
-            if (driver != null) driver.BrowseLevel(-1);
+            if (driver != null && !locked) driver.BrowseLevel(-1);
         }
 
         void OnNext()
         {
-            if (driver != null) driver.BrowseLevel(+1);
+            if (driver != null && !locked) driver.BrowseLevel(+1);
         }
 
         void ShowSpeed(int speed)
