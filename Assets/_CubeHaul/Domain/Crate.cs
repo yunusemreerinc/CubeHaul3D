@@ -32,6 +32,13 @@ namespace CubeHaul.Domain
             Count = spec.Count;
         }
 
+        internal Crate(Crate from)
+        {
+            Id = from.Id;
+            Color = from.Color;
+            Count = from.Count;
+        }
+
         public override string ToString() => $"crate {Id}: color {Color} x {Count}";
     }
 

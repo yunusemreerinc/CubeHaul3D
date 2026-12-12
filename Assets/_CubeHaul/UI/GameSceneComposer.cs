@@ -11,6 +11,7 @@ using CubeHaul.Presentation.Session;
 using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Hints;
 using CubeHaul.UI.Menu;
 using CubeHaul.UI.Tutorial;
 using CubeHaul.Presentation.Trucks;
@@ -56,6 +57,7 @@ namespace CubeHaul.UI
             /// <summary>The screen flow (Task 30): the back key, the leave dialog.</summary>
             public NavigationController Navigation;
             public TutorialController Tutorial;
+            public HintController Hints;
             public GameSettings Settings;
             public GameFeedback Feedback;
             public SettingsView SettingsPanel;
@@ -238,15 +240,18 @@ namespace CubeHaul.UI
             Object.DestroyImmediate(chip.GetComponent<Button>());
             c.Controls.Add(chip);
 
-            // Bottom bar: "+1 Slot" (main.ts drawBottomBar). Without "Your image" (not in v1) it is centered.
+            // Bottom bar: "+1 Slot" (main.ts drawBottomBar; without "Your image", not in v1) and, beside it, Hint (Task 32),
+            // between Themes and Settings. +1 Slot is narrower than main.ts's 176 to make room.
             c.Footer = Rect("Bottom Bar", safe);
             c.Footer.anchorMin = new Vector2(0, 0);
             c.Footer.anchorMax = new Vector2(1, 0);
             c.Footer.pivot = new Vector2(0.5f, 0);
             c.Footer.sizeDelta = new Vector2(0, (float)DesignLayout.FooterHeight);
             c.Footer.anchoredPosition = Vector2.zero;
-            RectTransform slot = Button(c.Footer, "Add Slot", "+1 Slot", new Vector2(0.5f, 0), new Vector2(0, 6 + 27), new Vector2(176, 54), ButtonGreen, 20);
+            RectTransform slot = Button(c.Footer, "Add Slot", "+1 Slot", new Vector2(0.5f, 0), new Vector2(-44, 6 + 27), new Vector2(108, 54), ButtonGreen, 20);
             c.Controls.Add(slot);
+            RectTransform hint = Button(c.Footer, "Hint", "Hint", new Vector2(0.5f, 0), new Vector2(56, 6 + 27), new Vector2(72, 54), HintOrange, 18);
+            c.Controls.Add(hint);
             // Task 20: the theme menu, at the left of the bottom bar.
             RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(60, 6 + 27), new Vector2(92, 44), Purple, 17);
             c.Controls.Add(themes);
@@ -259,6 +264,12 @@ namespace CubeHaul.UI
                 c.Header.Find("Restart").GetComponent<Button>(), slot.GetComponent<Button>());
             c.SessionControls.ConfigureLevels(c.Header.Find("Previous").GetComponent<Button>(), c.Header.Find("Next").GetComponent<Button>(),
                 titleRect.GetComponent<Text>(), chip.GetComponent<Image>(), chip.Find("Label").GetComponent<Text>());
+
+            // The hint's ring and text over the play area, under the end panels (Task 32, docs/HINTS.md).
+            RectTransform hints = Rect("Hints", canvasGo.transform);
+            Stretch(hints);
+            c.Hints = hints.gameObject.AddComponent<HintController>();
+            c.Hints.Configure(c.Session, c.PlayArea, hint.GetComponent<Button>(), c.Settings);
 
             BuildOverlay(c, canvasGo.transform);
 
@@ -301,6 +312,7 @@ namespace CubeHaul.UI
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);
         static readonly Color PanelBody = new Color32(0x8a, 0x64, 0x40, 0xff);
         static readonly Color Purple = new Color32(0x8f, 0x7c, 0xf0, 0xff);
+        static readonly Color HintOrange = new Color32(0xf2, 0x9a, 0x3a, 0xff);
         static readonly Color Red = new Color32(0xe8, 0x42, 0x4f, 0xff);
 
         /// <summary>
