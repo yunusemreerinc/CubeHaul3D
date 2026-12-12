@@ -491,7 +491,40 @@ namespace CubeHaul.Presentation.Session
         /// GameSession.Tap → GameEngine.Tap. Returns the slot, or -1 (empty column, game over, or every slot full; the
         /// last is reported by GameSession.TapRefused).
         /// </summary>
-        public int Tap(int column) => loop != null ? loop.Session.Tap(column) : -1;
+        public int Tap(int column)
+        {
+            if (loop == null) return -1;
+            if (TapFilter != null && !TapFilter(column))
+            {
+                TapFiltered?.Invoke(column);
+                return -1;
+            }
+            return loop.Session.Tap(column);
+        }
+
+        /// <summary>
+        /// An input filter over <see cref="Tap"/> (the tutorial's, Task 31): a column it says no to is not tapped, and
+        /// <see cref="TapFiltered"/> says so. Null: every tap goes to the game.
+        /// </summary>
+        public Func<int, bool> TapFilter { get; set; }
+
+        /// <summary>A tap <see cref="TapFilter"/> refused (the column).</summary>
+        public event Action<int> TapFiltered;
+
+        /// <summary>The player's progress (loaded from the save on first use), or null without levels.</summary>
+        public PlayerProgress Progress => Catalog?.Progress;
+
+        /// <summary>
+        /// The tutorial was finished or skipped at this version (Task 31, docs/TUTORIAL.md): kept in the save at once. It
+        /// completes no level and gives nothing. False if the save had it already (nothing is written) or there is none.
+        /// </summary>
+        public bool CompleteTutorial(int version)
+        {
+            PlayerProgress progress = Progress;
+            if (progress == null || !progress.MarkTutorialDone(version)) return false;
+            Save();
+            return true;
+        }
 
         /// <summary>
         /// The +1 Slot booster: GameEngine.AddSlot through the session, once per level, up to six slots, not after a win.

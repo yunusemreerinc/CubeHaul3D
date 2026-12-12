@@ -2,8 +2,10 @@ using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
 using CubeHaul.Gameplay.Progress;
+using CubeHaul.Gameplay.Tutorial;
 using CubeHaul.Presentation.Session;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Tutorial;
 using UnityEngine;
 using UnityEngine.UI;
 using static CubeHaul.UI.Menu.MenuWidgets;
@@ -12,7 +14,8 @@ namespace CubeHaul.UI.Menu
 {
     /// <summary>
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
-    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes and the settings.
+    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes, the settings and
+    /// How to play (the tutorial again, Task 31).
     /// Nothing that is not built yet (a garage, a gallery) has a button. Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
     /// opens, so it always shows the saved progress.
@@ -30,12 +33,13 @@ namespace CubeHaul.UI.Menu
         [SerializeField] GameSessionDriver driver;
         [SerializeField] ThemeMenuView menu;
         [SerializeField] SettingsView settings;
+        [SerializeField] TutorialController tutorial;
         [SerializeField, Tooltip("Open on Home when the game starts (the game scene). Off: closed (tests, tools).")]
         bool showOnStart;
 
         RectTransform root;
         Text title, progressLine, continueDetail;
-        Button playButton, themesButton, settingsButton;
+        Button playButton, themesButton, settingsButton, tutorialButton;
         Image progressFill;
 
         public bool IsOpen { get; private set; }
@@ -47,6 +51,16 @@ namespace CubeHaul.UI.Menu
         public Text ContinueDetail => continueDetail;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
+        public Button TutorialButton => tutorialButton;
+        public TutorialController Tutorial
+        {
+            get => tutorial;
+            set
+            {
+                tutorial = value;
+                if (tutorialButton != null) tutorialButton.gameObject.SetActive(IsOpen && tutorial != null);
+            }
+        }
         public Text Title => title;
         public GameSessionDriver Driver => driver;
         public ThemeMenuView Menu => menu;
@@ -107,6 +121,7 @@ namespace CubeHaul.UI.Menu
             // Themes only where there are themes (one list of levels has none).
             themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
             settingsButton.gameObject.SetActive(settings != null);
+            tutorialButton.gameObject.SetActive(tutorial != null);
         }
 
         /// <summary>
@@ -148,6 +163,13 @@ namespace CubeHaul.UI.Menu
             if (!IsOpen || settings == null || settings.IsOpen) return false;
             settings.Open();
             return true;
+        }
+
+        /// <summary>How to play: the tutorial from its first step (Home closes). False when Home is not open or there is none.</summary>
+        public bool PlayTutorial()
+        {
+            if (!IsOpen || tutorial == null) return false;
+            return tutorial.Begin();
         }
 
         void SetVisible(bool visible)
@@ -192,6 +214,8 @@ namespace CubeHaul.UI.Menu
             themesButton.onClick.AddListener(() => OpenThemes());
             settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -166), new Vector2(300, 64), Blue, 26);
             settingsButton.onClick.AddListener(() => OpenSettings());
+            tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -240), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
+            tutorialButton.onClick.AddListener(() => PlayTutorial());
         }
     }
 }

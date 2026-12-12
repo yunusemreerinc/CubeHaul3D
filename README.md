@@ -13,6 +13,20 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Navig
 
 Sahnedeki akış PlayMode testlerinde (`NavigationSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Etkileşimli öğretici
+
+İlk kez açan oyuncu kısa bir öğreticiyle başlıyor: kendi küçük bölümü, klasik kurallar, 5 adım (aynı renk kasa, kamyonun
+küpe gitmesi, toplanan küpün yol açması, slot tıkanması, kalanı bitirmek). Geçerli kasada halka ve ok var. Yanlış
+dokunuş reddediliyor ve kısa bir ipucu çıkıyor. **Skip** ile atlanıyor, Home'daki **How to play** ile tekrar
+oynanıyor. Bitirmek ya da atlamak kayda `tutorialVersion` olarak yazılıyor (kayıt şeması 2); hiçbir bölümü
+tamamlamıyor, ödül vermiyor. Ayrıntılar: [docs/TUTORIAL.md](docs/TUTORIAL.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~TutorialTests"
+```
+
+Sahnedeki öğretici PlayMode testlerinde (`TutorialSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

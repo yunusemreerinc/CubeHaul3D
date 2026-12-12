@@ -12,6 +12,7 @@ using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Menu;
+using CubeHaul.UI.Tutorial;
 using CubeHaul.Presentation.Trucks;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -54,6 +55,7 @@ namespace CubeHaul.UI
             public HomeView Home;
             /// <summary>The screen flow (Task 30): the back key, the leave dialog.</summary>
             public NavigationController Navigation;
+            public TutorialController Tutorial;
             public GameSettings Settings;
             public GameFeedback Feedback;
             public SettingsView SettingsPanel;
@@ -260,6 +262,11 @@ namespace CubeHaul.UI
 
             BuildOverlay(c, canvasGo.transform);
 
+            // The tutorial over the game and its panels, under the menus (Task 31, docs/TUTORIAL.md).
+            RectTransform tutorial = Rect("Tutorial", canvasGo.transform);
+            Stretch(tutorial);
+            c.Tutorial = tutorial.gameObject.AddComponent<TutorialController>();
+
             // The theme menu over everything (Task 20). It builds its pages at run time from the level catalog.
             RectTransform menu = Rect("Theme Menu", canvasGo.transform);
             Stretch(menu);
@@ -281,6 +288,8 @@ namespace CubeHaul.UI
             c.SettingsApplier = canvasGo.AddComponent<SettingsApplier>();
             c.SettingsApplier.Configure(c.Settings, c.Grid, c.PlayArea, c.Trucks, c.Quality);
             c.Home.Configure(c.Session, c.Menu, c.SettingsPanel);
+            c.Tutorial.Configure(c.Session, c.PlayArea, c.SessionControls, c.Home, c.Menu, c.Settings);
+            c.Home.Tutorial = c.Tutorial;
 
             // The screen flow over everything: the back key and the leave dialog (Task 30).
             RectTransform navigation = Rect("Navigation", canvasGo.transform);

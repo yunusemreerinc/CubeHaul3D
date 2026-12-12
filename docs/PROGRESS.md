@@ -67,17 +67,21 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
-  "checksum": "1f0c55ab"
+  "tutorialVersion": 1,
+  "checksum": "…"
 }
 ```
 
 - **Sürüm:** `schemaVersion`.
-  - Daha eski bir sürüm okunurken yeni biçime taşınıyor (göç). İlk sürüm 1 olduğu için şimdilik göç yok.
+  - Daha eski bir sürüm okunurken yeni biçime taşınıyor (göç). Şema 2 (Görev 31) `tutorialVersion`'ı ekledi:
+    öğreticinin bitirildiği ya da atlandığı sürüm, 0 = henüz değil ([TUTORIAL.md](TUTORIAL.md)). Şema 1 kayıt
+    `tutorialVersion = 0` olarak okunuyor; bir sonraki kayıt şema 2 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
-- **Sağlama toplamı:** Şema sürümü, seçili bölüm ve tamamlananlar üzerinden FNV-1a (32 bit). Yarım kalmış ya da
+- **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar ve (şema 2'den itibaren) öğretici sürümü üzerinden
+  FNV-1a (32 bit). Şema 1'in sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
   1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.
