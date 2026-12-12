@@ -108,6 +108,25 @@ namespace CubeHaul.Gameplay.Hud
             session.TruckSent += OnTruckSent;
         }
 
+        /// <summary>
+        /// The tray and slots of a session put back by undo (Task 33), carried on from the model of the session it
+        /// replaced: each docked crate's starting count (its bar) and where each crate still flying left from. A flight
+        /// the earlier model does not know starts at its slot.
+        /// </summary>
+        public HudModel(GameSession session, HudModel carry) : this(session)
+        {
+            if (carry == null) return;
+            foreach (KeyValuePair<int, int> kv in carry.startCounts) startCounts[kv.Key] = kv.Value;
+            for (int k = 0; k < flights.Length; k++)
+            {
+                Crate crate = State.SlotAt(k);
+                if (!session.Scheduler.IsFlying(k)) continue;
+                flights[k] = crate != null && carry.flights[k].color == crate.Color && carry.flights[k].count == crate.Count
+                    ? carry.flights[k]
+                    : (0, 0, -1, 0, 0);
+            }
+        }
+
         public GameSession Session => session;
         GameState State => session.Game.State;
 
@@ -365,6 +384,16 @@ namespace CubeHaul.Gameplay.Hud
             (double fromX, double fromY, int col, int color, int count) = flights[slot];
             double ft = session.Scheduler.FlightOf(slot);
             RectD r = DesignLayout.SlotRect(slot, Math.Max(1, State.SlotCount));
+            if (count == 0 && State.SlotAt(slot) is Crate known)
+            {
+                // A flight this model did not see start (a session put back by undo): it lands from where it is.
+                double bw0 = DesignLayout.BlockWidth, bh0 = DesignLayout.BlockHeight;
+                fromX = r.X + r.Width / 2 - bw0 / 2;
+                fromY = r.Y + r.Height / 2 - bh0 / 2;
+                col = -1;
+                color = known.Color;
+                count = known.Count;
+            }
             double t = 1 - Math.Pow(1 - ft, 3);
             double lift = ReducedMotion ? 0 : Math.Sin(Math.PI * ft);
             double grow = 1 + 0.12 * lift;

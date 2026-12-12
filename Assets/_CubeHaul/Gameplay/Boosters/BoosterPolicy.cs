@@ -10,6 +10,8 @@ namespace CubeHaul.Gameplay.Boosters
     public enum BoosterKind
     {
         Hint = 0,
+        /// <summary>Undo the last move (Task 33, docs/UNDO.md).</summary>
+        Undo = 1,
     }
 
     /// <summary>

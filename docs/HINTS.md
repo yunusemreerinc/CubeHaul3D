@@ -64,8 +64,8 @@ can reach a cube now", "This crate is the best bet, but it may block a slot".
 
 ## 4. Arayüz
 
-- **Hint** düğmesi alt çubukta, **+1 Slot**'un sağında (turuncu, 72 × 54). +1 Slot 176'dan 108'e daraldı ve sola
-  kaydı (bkz. `SCENE_LAYOUT.md`).
+- **Hint** düğmesi alt çubukta, **+1 Slot** ile **Undo** arasında (turuncu, 64 × 54; Görev 33'te 72'den daraldı).
+  Ölçüler: `SCENE_LAYOUT.md`.
 - Basınca üstte "Thinking…" çıkıyor. Sonra:
   - `Tap`: kasanın çevresinde kalın turuncu bir halka (5 birim, iki yanında ince beyaz çizgi; açık ahşapta, krem ve
     mavi kasalarda seçilsin diye) ve üstte nedeni. Ok yok: o öğreticinin dili, oyun içinde halka yeterli. Halka nabız

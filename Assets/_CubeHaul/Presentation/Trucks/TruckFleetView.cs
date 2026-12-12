@@ -164,6 +164,37 @@ namespace CubeHaul.Presentation.Trucks
 
         void OnSent(TruckMotion motion) => Track(motion, ColorOf(motion.Color), owned: false);
 
+        /// <summary>
+        /// Shows the trucks the bound session has already (a session put back by undo, Task 33): those waiting in the
+        /// ramp, on the road, loading and driving home, each where it is. A truck part way through loading takes its cube
+        /// from the grid again (call it after the grid shows the picture, before it binds the board); a cube already in a
+        /// bed is not landed again (no second puff).
+        /// </summary>
+        public void Adopt()
+        {
+            if (session == null) return;
+            TruckFleet fleet = session.Fleet;
+            for (int lane = 0; lane < RoadLayout.LaneCount; lane++)
+            {
+                Queue<TruckMotion>.Enumerator queued = fleet.Queue(lane);
+                while (queued.MoveNext()) Track(queued.Current, ColorOf(queued.Current.Color), owned: false, landed: false);
+            }
+            foreach (TruckMotion motion in fleet.OnRoad)
+            {
+                if (byMotion.ContainsKey(motion)) continue;
+                Track(motion, ColorOf(motion.Color), owned: false, landed: motion.CargoVisible);
+                if (motion.State == TruckState.Load && !motion.CargoVisible && grid != null)
+                {
+                    Active a = byMotion[motion];
+                    GameObject cube = grid.TakeCube(motion.Cell);
+                    if (cube == null) continue;
+                    a.LoadCube = cube;
+                    a.LoadFrom = cube.transform.position;
+                    a.LoadFromScale = cube.transform.lossyScale;
+                }
+            }
+        }
+
         void OnCollected(TruckMotion motion)
         {
             if (grid == null || !byMotion.TryGetValue(motion, out Active a)) return;
@@ -191,7 +222,7 @@ namespace CubeHaul.Presentation.Trucks
             return motion;
         }
 
-        void Track(TruckMotion motion, PaletteColor color, bool owned)
+        void Track(TruckMotion motion, PaletteColor color, bool owned, bool landed = false)
         {
             TruckVisual visual = Pool.Get();
             (Material paint, Material trim, Material accent) = MaterialsFor(color);
@@ -202,7 +233,7 @@ namespace CubeHaul.Presentation.Trucks
             visual.SetCargoSettle(1);
             visual.SetBlobShadow(blobShadows);
             visual.ResetWheels();
-            var a = new Active { Motion = motion, Visual = visual, Owned = owned };
+            var a = new Active { Motion = motion, Visual = visual, Owned = owned, Landed = landed };
             active.Add(a);
             byMotion[motion] = a;
             Place(a, 1f);

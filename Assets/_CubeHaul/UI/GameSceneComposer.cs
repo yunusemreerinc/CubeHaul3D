@@ -12,6 +12,7 @@ using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Hints;
+using CubeHaul.UI.Undo;
 using CubeHaul.UI.Menu;
 using CubeHaul.UI.Tutorial;
 using CubeHaul.Presentation.Trucks;
@@ -58,6 +59,7 @@ namespace CubeHaul.UI
             public NavigationController Navigation;
             public TutorialController Tutorial;
             public HintController Hints;
+            public UndoController Undo;
             public GameSettings Settings;
             public GameFeedback Feedback;
             public SettingsView SettingsPanel;
@@ -240,23 +242,25 @@ namespace CubeHaul.UI
             Object.DestroyImmediate(chip.GetComponent<Button>());
             c.Controls.Add(chip);
 
-            // Bottom bar: "+1 Slot" (main.ts drawBottomBar; without "Your image", not in v1) and, beside it, Hint (Task 32),
-            // between Themes and Settings. +1 Slot is narrower than main.ts's 176 to make room.
+            // Bottom bar: "+1 Slot" (main.ts drawBottomBar; without "Your image", not in v1) and, beside it, Hint (Task 32)
+            // and Undo (Task 33), between Themes and Settings. +1 Slot is narrower than main.ts's 176 to make room.
             c.Footer = Rect("Bottom Bar", safe);
             c.Footer.anchorMin = new Vector2(0, 0);
             c.Footer.anchorMax = new Vector2(1, 0);
             c.Footer.pivot = new Vector2(0.5f, 0);
             c.Footer.sizeDelta = new Vector2(0, (float)DesignLayout.FooterHeight);
             c.Footer.anchoredPosition = Vector2.zero;
-            RectTransform slot = Button(c.Footer, "Add Slot", "+1 Slot", new Vector2(0.5f, 0), new Vector2(-44, 6 + 27), new Vector2(108, 54), ButtonGreen, 20);
+            RectTransform slot = Button(c.Footer, "Add Slot", "+1 Slot", new Vector2(0.5f, 0), new Vector2(-68, 6 + 27), new Vector2(84, 54), ButtonGreen, 18);
             c.Controls.Add(slot);
-            RectTransform hint = Button(c.Footer, "Hint", "Hint", new Vector2(0.5f, 0), new Vector2(56, 6 + 27), new Vector2(72, 54), HintOrange, 18);
+            RectTransform hint = Button(c.Footer, "Hint", "Hint", new Vector2(0.5f, 0), new Vector2(10, 6 + 27), new Vector2(64, 54), HintOrange, 17);
             c.Controls.Add(hint);
+            RectTransform undoButton = Button(c.Footer, "Undo", "Undo", new Vector2(0.5f, 0), new Vector2(78, 6 + 27), new Vector2(64, 54), UndoController.Ready, 17);
+            c.Controls.Add(undoButton);
             // Task 20: the theme menu, at the left of the bottom bar.
-            RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(60, 6 + 27), new Vector2(92, 44), Purple, 17);
+            RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(54, 6 + 27), new Vector2(80, 44), Purple, 16);
             c.Controls.Add(themes);
             // Task 23: the settings, at the right of the bottom bar.
-            RectTransform options = Button(c.Footer, "Settings", "Settings", new Vector2(1, 0), new Vector2(-60, 6 + 27), new Vector2(92, 44), Purple, 16);
+            RectTransform options = Button(c.Footer, "Settings", "Settings", new Vector2(1, 0), new Vector2(-54, 6 + 27), new Vector2(80, 44), Purple, 15);
             c.Controls.Add(options);
 
             c.SessionControls = c.Canvas.gameObject.AddComponent<SessionControls>();
@@ -272,6 +276,12 @@ namespace CubeHaul.UI
             c.Hints.Configure(c.Session, c.PlayArea, hint.GetComponent<Button>(), c.Settings);
 
             BuildOverlay(c, canvasGo.transform);
+
+            // Undo's reason card, over the end panels (its stuck panel button is one of them), Task 33, docs/UNDO.md.
+            RectTransform undoLayer = Rect("Undo", canvasGo.transform);
+            Stretch(undoLayer);
+            c.Undo = undoLayer.gameObject.AddComponent<UndoController>();
+            c.Undo.Configure(c.Session, undoButton.GetComponent<Button>(), c.Flow.UndoButton);
 
             // The tutorial over the game and its panels, under the menus (Task 31, docs/TUTORIAL.md).
             RectTransform tutorial = Rect("Tutorial", canvasGo.transform);
@@ -336,12 +346,15 @@ namespace CubeHaul.UI
             RectTransform stuck = Panel(overlay, "Stuck Panel", "Out of moves", "Every slot is waiting for a color that can't be reached.", Red, out _);
             RectTransform addSlot = PanelButton(stuck, "Add Slot", "+1 Slot", ButtonGreen, -73, 130);
             RectTransform retry = PanelButton(stuck, "Retry", "Retry", Purple, 73, 130);
+            // Task 33: undo the move that got the game stuck; shown and laid out by GameFlowView when it can be undone.
+            RectTransform undo = PanelButton(stuck, "Undo", "Undo", UndoController.Ready, -98, 92);
 
             c.Flow = overlay.gameObject.AddComponent<GameFlowView>();
             c.Flow.Configure(c.Session, dim.gameObject, start.gameObject, won.gameObject, stuck.gameObject, startTitle,
                 play.GetComponent<Button>(), next.GetComponent<Button>(), next.Find("Label").GetComponent<Text>(),
                 addSlot.GetComponent<Button>(), retry.GetComponent<Button>());
             // Hidden until the game asks for them (GameFlowView shows the one for the current screen).
+            c.Flow.ConfigureUndo(undo.GetComponent<Button>());
             foreach (RectTransform panel in new[] { start, won, stuck }) panel.gameObject.SetActive(false);
             dim.gameObject.SetActive(false);
         }

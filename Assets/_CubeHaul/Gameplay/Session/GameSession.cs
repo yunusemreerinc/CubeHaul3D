@@ -36,6 +36,33 @@ namespace CubeHaul.Gameplay.Session
             Fleet = new TruckFleet(Roads);
         }
 
+        /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
+        GameSession(GameSession from)
+        {
+            Game = from.Game.Copy();
+            Roads = RoadPathPlanner.ForBoard(Game.Board);
+            Scheduler = from.Scheduler.Copy();
+            Fleet = new TruckFleet(from.Fleet, Roads);
+            Speed = from.Speed;
+            RealTime = from.RealTime;
+            SimTime = from.SimTime;
+            Frames = from.Frames;
+            SlotBoostUsed = from.SlotBoostUsed;
+            OverlayDelay = from.OverlayDelay;
+        }
+
+        /// <summary>
+        /// An independent copy of the whole session as it is now (Task 33, docs/UNDO.md): the game (board, claims, tray,
+        /// slots), the slot cooldowns and the crates still flying, every truck where it is (ramp queues, the road, loading),
+        /// the speed, the clocks and the +1 Slot flag. Nothing is shared but the level's fixed data; the copy sends no
+        /// event to anyone listening to this one. The rules have no randomness, so nothing else is needed for the copy to
+        /// play exactly as this one would.
+        /// </summary>
+        public GameSession Copy() => new GameSession(this);
+
+        /// <summary>This session was made by undoing a move (a copy of a checkpoint), not by starting the level.</summary>
+        public bool IsRestored { get; internal set; }
+
         /// <summary>A fresh game of this level.</summary>
         public static GameSession For(LevelDefinition level) => new GameSession(level.CreateGame());
 

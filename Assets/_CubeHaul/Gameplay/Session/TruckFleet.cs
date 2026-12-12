@@ -32,6 +32,20 @@ namespace CubeHaul.Gameplay.Session
             LaneSpacing = SimConstants.ConvoyGap * CarScale / SimConstants.CarSpeed;
         }
 
+        /// <summary>
+        /// A copy of another fleet as it is now, on <paramref name="roadsOf"/> (the planner of the copied game's board):
+        /// every truck copied where it is, each ramp lane's queue in order, the lanes' timers, the road in update order.
+        /// </summary>
+        internal TruckFleet(TruckFleet from, RoadPathPlanner roadsOf) : this(roadsOf)
+        {
+            for (int k = 0; k < ramp.Length; k++)
+            {
+                foreach (TruckMotion t in from.ramp[k]) ramp[k].Enqueue(t.Copy());
+                rampTimer[k] = from.rampTimer[k];
+            }
+            foreach (TruckMotion t in from.cars) cars.Add(t.Copy());
+        }
+
         public RoadPathPlanner Roads => roads;
         public double CarScale { get; }
         /// <summary>Simulation seconds between two trucks leaving the same ramp lane.</summary>
