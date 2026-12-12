@@ -38,7 +38,7 @@ namespace CubeHaul.UI.Hints
         [SerializeField, Tooltip("Hints per level; -1: unlimited (free, until the economy).")]
         int usesPerLevel = BoosterPolicy.Unlimited;
 
-        RectTransform root, card, arrow;
+        RectTransform root, card;
         Image ring;
         Text text;
         BoosterPolicy policy;
@@ -54,8 +54,6 @@ namespace CubeHaul.UI.Hints
         public Text Text => text;
         public bool RingShowing => ring != null && ring.gameObject.activeSelf;
         public RectTransform RingRect => ring != null ? ring.rectTransform : null;
-        /// <summary>The arrow over the crate pointed at (it shows with the ring).</summary>
-        public RectTransform Arrow => arrow;
 
         public BoosterPolicy Policy
         {
@@ -136,7 +134,6 @@ namespace CubeHaul.UI.Hints
             hideAt = -1;
             if (card != null) card.gameObject.SetActive(false);
             if (ring != null) ring.gameObject.SetActive(false);
-            if (arrow != null) arrow.gameObject.SetActive(false);
         }
 
         void Update()
@@ -186,7 +183,6 @@ namespace CubeHaul.UI.Hints
             bool on = Showing != null && Showing.Kind == HintKind.Tap && playArea != null && playArea.TargetOf(Showing.Column) != null &&
                       playArea.TargetOf(Showing.Column).gameObject.activeInHierarchy;
             if (ring.gameObject.activeSelf != on) ring.gameObject.SetActive(on);
-            if (arrow.gameObject.activeSelf != on) arrow.gameObject.SetActive(on);
             if (!on) return;
             var target = (RectTransform)playArea.TargetOf(Showing.Column).transform;
             // 0..1, about once a second; still with reduced motion.
@@ -199,9 +195,6 @@ namespace CubeHaul.UI.Hints
             Color c = Ring;
             c.a = 0.8f + 0.2f * beat;
             ring.color = c;
-            // The arrow bobs above the crate, pointing down at it.
-            arrow.position = center;
-            arrow.anchoredPosition += new Vector2(0, size.y / 2 + 34 + beat * 8);
         }
 
         void Build()
@@ -216,14 +209,6 @@ namespace CubeHaul.UI.Hints
             Edged(rt, "Outer Edge", 1.5f);
             Edged(rt, "Inner Edge", -4.8f);
             ring.gameObject.SetActive(false);
-
-            arrow = Child("Hint Arrow", root);
-            Place(arrow, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40, 48));
-            ArrowPart(arrow, "Stem Edge", Edge, new Vector2(0, 9), new Vector2(18, 32), 0);
-            ArrowPart(arrow, "Head Edge", Edge, new Vector2(0, -6), new Vector2(31, 31), 45);
-            ArrowPart(arrow, "Stem", Ring, new Vector2(0, 9), new Vector2(12, 26), 0);
-            ArrowPart(arrow, "Head", Ring, new Vector2(0, -6), new Vector2(24, 24), 45);
-            arrow.gameObject.SetActive(false);
 
             RectTransform safe = Child("Safe", root);
             Stretch(safe);
@@ -249,14 +234,6 @@ namespace CubeHaul.UI.Hints
             rt.anchorMax = Vector2.one;
             rt.offsetMin = -Vector2.one * grow;
             rt.offsetMax = Vector2.one * grow;
-        }
-
-        static void ArrowPart(RectTransform arrowRect, string name, Color color, Vector2 at, Vector2 size, float angle)
-        {
-            Image part = Rounded(arrowRect, name, color, 4);
-            Place(part.rectTransform, new Vector2(0.5f, 0.5f), at, size);
-            part.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
-            part.raycastTarget = false;
         }
     }
 }

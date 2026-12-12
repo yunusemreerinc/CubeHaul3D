@@ -68,10 +68,10 @@ can reach a cube now", "This crate is the best bet, but it may block a slot".
   kaydı (bkz. `SCENE_LAYOUT.md`).
 - Basınca üstte "Thinking…" çıkıyor. Sonra:
   - `Tap`: kasanın çevresinde kalın turuncu bir halka (5 birim, iki yanında ince beyaz çizgi; açık ahşapta, krem ve
-    mavi kasalarda seçilsin diye), üstünde aşağıyı gösteren zıplayan bir ok ve üstte nedeni. Halka nabız gibi büyüyüp
-    küçülüyor; azaltılmış hareket ayarında halka ve ok duruyor;
+    mavi kasalarda seçilsin diye) ve üstte nedeni. Ok yok: o öğreticinin dili, oyun içinde halka yeterli. Halka nabız
+    gibi büyüyüp küçülüyor; azaltılmış hareket ayarında duruyor;
   - `Wait` / `NoMove` / `Over`: yalnızca metin.
-- Halka, ok ve kart dokunuş almıyor: halkanın altındaki kasaya dokunulabiliyor. İpucu asla kendisi dokunmuyor.
+- Halka ve kart dokunuş almıyor: halkanın altındaki kasaya dokunulabiliyor. İpucu asla kendisi dokunmuyor.
 - Düğme kapalı: başlangıç ve sonuç ekranlarında, menü açıkken, duraklatılmışken, **öğretici sürerken** (sürücüde bir
   giriş süzgeci varken) ve bölümdeki kullanım bittiğinde.
 
