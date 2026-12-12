@@ -27,6 +27,20 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Tutor
 
 Sahnedeki öğretici PlayMode testlerinde (`TutorialSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## İpucu
+
+Oyun sırasında alt çubuktaki **Hint** düğmesi, o anki oyunun bir kopyası üzerinde bir sonraki iyi dokunuşu arıyor ve o
+kasayı halkayla gösteriyor. Üstte kısa bir neden yazıyor. Uygun kasa yoksa "bekle" ya da "hamle yok" diyor. Kendisi asla
+dokunmuyor. Kuralları, kamyon sırasını ve kaydı değiştirmiyor. Oyun ilerleyince ipucu kalkıyor, geride kalan arama
+atılıyor. Öğreticide kapalı. Şimdilik ücretsiz ve sınırsız; ortak bir kullanım kuralı (`BoosterPolicy`) bölüm başına
+sınır koyabiliyor. Ayrıntılar: [docs/HINTS.md](docs/HINTS.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~HintTests"
+```
+
+Sahnedeki ipucu PlayMode testlerinde (`HintSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

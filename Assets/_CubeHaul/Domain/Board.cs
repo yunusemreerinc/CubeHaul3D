@@ -130,6 +130,40 @@ namespace CubeHaul.Domain
             }
         }
 
+        /// <summary>A copy of another board as it is now (<see cref="Copy"/>): every cell, claim and reachable set.</summary>
+        Board(Board from)
+        {
+            width = from.width;
+            height = from.height;
+            colorCount = from.colorCount;
+            edges = from.edges;
+            cells = (int[])from.cells.Clone();
+            open = (byte[])from.open.Clone();
+            claimed = (byte[])from.claimed.Clone();
+            depth = (int[])from.depth.Clone();
+            road = (float[])from.road.Clone();
+            reachItems = new int[colorCount][];
+            for (int c = 0; c < colorCount; c++) reachItems[c] = (int[])from.reachItems[c].Clone();
+            reachCount = (int[])from.reachCount.Clone();
+            reachPos = (int[])from.reachPos.Clone();
+            remainingByColor = (int[])from.remainingByColor.Clone();
+            claimedItems = (int[])from.claimedItems.Clone();
+            claimedPos = (int[])from.claimedPos.Clone();
+            remaining = from.remaining;
+            pending = from.pending;
+            int n = cells.Length;
+            stack = new int[n];
+            opened = new int[n];
+            queue = new List<int>(4 * n);
+            seen = new int[n];
+        }
+
+        /// <summary>
+        /// An independent copy of the board as it is now, claims included (hints, Task 32, look ahead on it). Changing
+        /// either one never changes the other. Not part of cube-hunt; it changes no rule.
+        /// </summary>
+        public Board Copy() => new Board(this);
+
         public int Width => width;
         public int Height => height;
         public int CellCount => cells.Length;

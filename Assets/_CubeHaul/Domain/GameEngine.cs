@@ -42,6 +42,29 @@ namespace CubeHaul.Domain
             State = new GameState(board, cols, slotCount);
         }
 
+        /// <summary>A copy of another game as it is now (<see cref="Copy"/>).</summary>
+        GameEngine(GameEngine from)
+        {
+            GameState s = from.State;
+            var cols = new List<List<Crate>>(s.columns.Count);
+            foreach (List<Crate> column in s.columns)
+            {
+                var col = new List<Crate>(column.Count);
+                foreach (Crate crate in column) col.Add(new Crate(crate));
+                cols.Add(col);
+            }
+            State = new GameState(s.Board.Copy(), cols, 0);
+            foreach (Crate crate in s.slots) State.slots.Add(crate != null ? new Crate(crate) : null);
+            State.Status = s.Status;
+        }
+
+        /// <summary>
+        /// An independent copy of the game as it is now: the board (claims included), the tray, the slots with the trucks
+        /// left in each crate, the status. For looking ahead (hints, Task 32): playing the copy never changes this game,
+        /// and the other way round. Not part of cube-hunt; it changes no rule.
+        /// </summary>
+        public GameEngine Copy() => new GameEngine(this);
+
         public GameState State { get; }
         public Board Board => State.Board;
         public GameStatus Status => State.Status;
