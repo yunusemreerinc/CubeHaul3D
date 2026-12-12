@@ -20,13 +20,16 @@ namespace CubeHaul.UI.Hud
         public const int SoftBlur = 24;
         const int SoftSize = (Radius + SoftBlur) * 2 + 4;
 
-        static Sprite rounded, outline, stripes, soft;
+        static Sprite rounded, outline, thickOutline, stripes, soft;
 
         /// <summary>A filled rounded rectangle (Image.Type.Sliced).</summary>
         public static Sprite Rounded => rounded != null ? rounded : (rounded = MakeRounded(fill: true));
 
         /// <summary>A rounded rectangle's 3-pixel outline (Image.Type.Sliced).</summary>
         public static Sprite Outline => outline != null ? outline : (outline = MakeRounded(fill: false));
+
+        /// <summary>A rounded rectangle's 10-pixel outline (Image.Type.Sliced): a mark that has to stand out.</summary>
+        public static Sprite ThickOutline => thickOutline != null ? thickOutline : (thickOutline = MakeRounded(fill: false, stroke: 10));
 
         /// <summary>
         /// A rounded rectangle blurred like a canvas soft shadow (Image.Type.Sliced). Its shape lies
@@ -47,9 +50,10 @@ namespace CubeHaul.UI.Hud
         /// </summary>
         public static float RadiusMultiplier(float radius) => Radius / Mathf.Max(0.5f, radius);
 
-        static Sprite MakeRounded(bool fill)
+        static Sprite MakeRounded(bool fill, float stroke = 3)
         {
-            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { name = fill ? "Rounded" : "Rounded Outline", hideFlags = HideFlags.DontSave };
+            string name = fill ? "Rounded" : stroke > 3 ? "Rounded Thick Outline" : "Rounded Outline";
+            var tex = new Texture2D(Size, Size, TextureFormat.RGBA32, false) { name = name, hideFlags = HideFlags.DontSave };
             tex.wrapMode = TextureWrapMode.Clamp;
             tex.filterMode = FilterMode.Bilinear;
             var pixels = new Color32[Size * Size];
@@ -63,7 +67,7 @@ namespace CubeHaul.UI.Hud
                     float qx = Mathf.Max(px - inner, 0), qy = Mathf.Max(py - inner, 0);
                     float d = Mathf.Sqrt(qx * qx + qy * qy) - Radius;
                     float a = Mathf.Clamp01(0.5f - d);
-                    if (!fill) a *= Mathf.Clamp01(d + 3.5f);
+                    if (!fill) a *= Mathf.Clamp01(d + stroke + 0.5f);
                     pixels[y * Size + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(a * 255));
                 }
             tex.SetPixels32(pixels);

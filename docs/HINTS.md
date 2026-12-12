@@ -67,9 +67,11 @@ can reach a cube now", "This crate is the best bet, but it may block a slot".
 - **Hint** düğmesi alt çubukta, **+1 Slot**'un sağında (turuncu, 72 × 54). +1 Slot 176'dan 108'e daraldı ve sola
   kaydı (bkz. `SCENE_LAYOUT.md`).
 - Basınca üstte "Thinking…" çıkıyor. Sonra:
-  - `Tap`: halka kasanın çevresinde (azaltılmış hareket ayarında nabız yok) ve üstte nedeni;
+  - `Tap`: kasanın çevresinde kalın turuncu bir halka (5 birim, iki yanında ince beyaz çizgi; açık ahşapta, krem ve
+    mavi kasalarda seçilsin diye), üstünde aşağıyı gösteren zıplayan bir ok ve üstte nedeni. Halka nabız gibi büyüyüp
+    küçülüyor; azaltılmış hareket ayarında halka ve ok duruyor;
   - `Wait` / `NoMove` / `Over`: yalnızca metin.
-- Halka ve kart dokunuş almıyor: halkanın altındaki kasaya dokunulabiliyor. İpucu asla kendisi dokunmuyor.
+- Halka, ok ve kart dokunuş almıyor: halkanın altındaki kasaya dokunulabiliyor. İpucu asla kendisi dokunmuyor.
 - Düğme kapalı: başlangıç ve sonuç ekranlarında, menü açıkken, duraklatılmışken, **öğretici sürerken** (sürücüde bir
   giriş süzgeci varken) ve bölümdeki kullanım bittiğinde.
 

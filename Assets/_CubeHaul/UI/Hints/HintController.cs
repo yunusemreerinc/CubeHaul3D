@@ -25,7 +25,9 @@ namespace CubeHaul.UI.Hints
     {
         public const float ShowSeconds = 4f;
 
-        static readonly Color Ring = new Color32(0xff, 0xd8, 0x3a, 0xff);
+        // A strong orange with a white edge: it has to stand out on light wood, cream crates and blue ones alike.
+        static readonly Color Ring = new Color32(0xff, 0x6a, 0x00, 0xff);
+        static readonly Color Edge = new Color32(0xff, 0xff, 0xff, 0xff);
         static readonly Color Card = new Color32(0xfb, 0xf4, 0xe8, 0xf2);
         static readonly Color Ink = new Color32(0x4a, 0x36, 0x24, 0xff);
 
@@ -36,7 +38,7 @@ namespace CubeHaul.UI.Hints
         [SerializeField, Tooltip("Hints per level; -1: unlimited (free, until the economy).")]
         int usesPerLevel = BoosterPolicy.Unlimited;
 
-        RectTransform root, card;
+        RectTransform root, card, arrow;
         Image ring;
         Text text;
         BoosterPolicy policy;
@@ -52,6 +54,8 @@ namespace CubeHaul.UI.Hints
         public Text Text => text;
         public bool RingShowing => ring != null && ring.gameObject.activeSelf;
         public RectTransform RingRect => ring != null ? ring.rectTransform : null;
+        /// <summary>The arrow over the crate pointed at (it shows with the ring).</summary>
+        public RectTransform Arrow => arrow;
 
         public BoosterPolicy Policy
         {
@@ -132,6 +136,7 @@ namespace CubeHaul.UI.Hints
             hideAt = -1;
             if (card != null) card.gameObject.SetActive(false);
             if (ring != null) ring.gameObject.SetActive(false);
+            if (arrow != null) arrow.gameObject.SetActive(false);
         }
 
         void Update()
@@ -181,24 +186,44 @@ namespace CubeHaul.UI.Hints
             bool on = Showing != null && Showing.Kind == HintKind.Tap && playArea != null && playArea.TargetOf(Showing.Column) != null &&
                       playArea.TargetOf(Showing.Column).gameObject.activeInHierarchy;
             if (ring.gameObject.activeSelf != on) ring.gameObject.SetActive(on);
+            if (arrow.gameObject.activeSelf != on) arrow.gameObject.SetActive(on);
             if (!on) return;
             var target = (RectTransform)playArea.TargetOf(Showing.Column).transform;
-            float pulse = reducedMotion ? 0 : (Mathf.Sin(Time.unscaledTime * 6f) + 1) * 3f;
+            // 0..1, about once a second; still with reduced motion.
+            float beat = reducedMotion ? 0.5f : (Mathf.Sin(Time.unscaledTime * 6f) + 1) / 2;
             Vector3 center = target.TransformPoint(target.rect.center);
             float scale = root.lossyScale.x > 0 ? target.lossyScale.x / root.lossyScale.x : 1;
+            Vector2 size = target.rect.size * scale;
             ring.rectTransform.position = center;
-            ring.rectTransform.sizeDelta = target.rect.size * scale + Vector2.one * (16 + pulse * 2);
+            ring.rectTransform.sizeDelta = size + Vector2.one * (14 + beat * 10);
+            Color c = Ring;
+            c.a = 0.8f + 0.2f * beat;
+            ring.color = c;
+            // The arrow bobs above the crate, pointing down at it.
+            arrow.position = center;
+            arrow.anchoredPosition += new Vector2(0, size.y / 2 + 34 + beat * 8);
         }
 
         void Build()
         {
             // Nothing here takes a touch: the crate under the ring is tapped through it.
-            ring = CrateWidget.ImageOf(root, "Hint Ring", UiShapes.Outline, out RectTransform rt);
+            // A thick orange ring (5 units) with a thin white line on each side.
+            ring = CrateWidget.ImageOf(root, "Hint Ring", UiShapes.ThickOutline, out RectTransform rt);
             ring.color = Ring;
-            ring.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(14);
+            ring.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(16);
             ring.raycastTarget = false;
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+            Edged(rt, "Outer Edge", 1.5f);
+            Edged(rt, "Inner Edge", -4.8f);
             ring.gameObject.SetActive(false);
+
+            arrow = Child("Hint Arrow", root);
+            Place(arrow, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40, 48));
+            ArrowPart(arrow, "Stem Edge", Edge, new Vector2(0, 9), new Vector2(18, 32), 0);
+            ArrowPart(arrow, "Head Edge", Edge, new Vector2(0, -6), new Vector2(31, 31), 45);
+            ArrowPart(arrow, "Stem", Ring, new Vector2(0, 9), new Vector2(12, 26), 0);
+            ArrowPart(arrow, "Head", Ring, new Vector2(0, -6), new Vector2(24, 24), 45);
+            arrow.gameObject.SetActive(false);
 
             RectTransform safe = Child("Safe", root);
             Stretch(safe);
@@ -211,6 +236,27 @@ namespace CubeHaul.UI.Hints
             text = Label(card, "Text", "", 15, Ink, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(320, 50));
             text.raycastTarget = false;
             card.gameObject.SetActive(false);
+        }
+
+        /// <summary>A thin white outline <paramref name="grow"/> units outside the ring's box (inside when negative).</summary>
+        static void Edged(RectTransform ringRect, string name, float grow)
+        {
+            Image edge = CrateWidget.ImageOf(ringRect, name, UiShapes.Outline, out RectTransform rt);
+            edge.color = Edge;
+            edge.pixelsPerUnitMultiplier = UiShapes.RadiusMultiplier(16 + grow);
+            edge.raycastTarget = false;
+            rt.anchorMin = Vector2.zero;
+            rt.anchorMax = Vector2.one;
+            rt.offsetMin = -Vector2.one * grow;
+            rt.offsetMax = Vector2.one * grow;
+        }
+
+        static void ArrowPart(RectTransform arrowRect, string name, Color color, Vector2 at, Vector2 size, float angle)
+        {
+            Image part = Rounded(arrowRect, name, color, 4);
+            Place(part.rectTransform, new Vector2(0.5f, 0.5f), at, size);
+            part.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
+            part.raycastTarget = false;
         }
     }
 }
