@@ -239,10 +239,13 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(home.Continue(), Is.False, "Home is closed: a late tap does nothing");
             Assert.That(home.OpenThemes(), Is.False);
 
-            // A level tile twice: one level, the menu closed.
+            // The same tile tapped twice: one level, the menu closed. The first tap closes the menu (its tile list is
+            // emptied, the tile itself destroyed at the end of the frame); the second reaches the same button and does nothing.
             menu.ShowLevels(0);
-            menu.Tiles[0].Button.onClick.Invoke();
-            menu.Tiles[0].Button.onClick.Invoke();
+            Button tile = menu.Tiles[0].Button;
+            tile.onClick.Invoke();
+            Assert.That(menu.Tiles, Is.Empty, "the menu closed");
+            tile.onClick.Invoke();
             Assert.That(started, Is.EqualTo(2));
             Assert.That(menu.ChooseLevel(0), Is.False, "the menu is closed");
 
