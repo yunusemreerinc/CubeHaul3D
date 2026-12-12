@@ -14,6 +14,9 @@ zaman açılacağına ise `GameFlow` karar veriyor: oyuncunun izlediği her şey
 | **Stuck** | Tıkandı ve her şey yerine oturdu | "Out of moves" / "Every slot is waiting for a color that can't be reached." / **+1 Slot** (hakkı varsa) ve **Retry** |
 
 - **Arka plan:** Paneller açıkken oyunun üstünü karartan katman bütün dokunuşları alır; tepsi oynanamaz (main.ts: tam ekran boş düğme).
+- **Çift dokunuş (Görev 30):** Panel düğmeleri yalnızca kendi ekranlarında çalışır: Play yalnızca Start'ta, Next yalnızca
+  Won'da, Retry ve +1 Slot yalnızca Stuck'ta. Next'e hızlıca iki kez basmak tek bölüm ilerletir. Ekranlar arası akış
+  ve geri tuşu için [NAVIGATION.md](NAVIGATION.md).
 - **Üst çubuk:**
   - **R** bölümü baştan başlatır.
   - **‹ ›** önceki ve sonraki bölüme geçer. Sondan sonra ilk, ilkten önce son bölüm gelir (B-37).

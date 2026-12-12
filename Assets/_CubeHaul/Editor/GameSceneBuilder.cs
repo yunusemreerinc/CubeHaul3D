@@ -80,8 +80,8 @@ namespace CubeHaul.EditorTools
             built.Session.SaveProgress = true;
             // And the settings in theirs (Task 23).
             built.Settings.SaveSettings = true;
-            // And opens on the theme cards (Task 20); composed elsewhere the menu stays closed.
-            built.Menu.ShowOnStart = true;
+            // And opens on Home (Task 30; before it, the theme cards of Task 20); composed elsewhere Home stays closed.
+            built.Home.ShowOnStart = true;
             EditorSceneManager.SaveScene(scene, ScenePath);
             if (!openAfterwards)
             {

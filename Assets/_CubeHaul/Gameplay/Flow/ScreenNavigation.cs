@@ -1,0 +1,183 @@
+using System;
+using System.Collections.Generic;
+using CubeHaul.Gameplay.Progress;
+
+namespace CubeHaul.Gameplay.Flow
+{
+    /// <summary>
+    /// The game's screens (Task 30, docs/NAVIGATION.md): Home → Themes → Levels (→ a level's Difficulties) → Gameplay,
+    /// whose result is the won or stuck panel (<see cref="FlowScreen"/>). Settings opens over any of them. Garage and
+    /// Gallery have their place in the routes but are not built yet, so nothing leads to them.
+    /// </summary>
+    public enum ScreenRoute
+    {
+        Home,
+        Themes,
+        Levels,
+        Difficulties,
+        Gameplay,
+        Settings,
+        Garage,
+        Gallery,
+    }
+
+    /// <summary>What the back key (Escape, Android's back) does, decided by <see cref="ScreenNavigation.OnBack"/>.</summary>
+    public enum BackAction
+    {
+        /// <summary>Nothing (Home has nowhere to go back to).</summary>
+        None,
+        /// <summary>The leave dialog closes: the player stays in the level.</summary>
+        CloseLeaveDialog,
+        /// <summary>The settings close.</summary>
+        CloseSettings,
+        /// <summary>The menu goes one page back: a level's difficulties → its theme's levels → the themes.</summary>
+        MenuBack,
+        /// <summary>From the theme cards to Home.</summary>
+        MenuToHome,
+        /// <summary>From the theme cards back to the level under them (a scene without Home).</summary>
+        MenuToGame,
+        /// <summary>Leaving a level being played: ask first ("Leave this level?").</summary>
+        AskLeave,
+        /// <summary>Leaving a level not being played (its start screen, a result panel): to its theme's levels, or Home.</summary>
+        LeaveLevel,
+    }
+
+    /// <summary>What is showing, for <see cref="ScreenNavigation.OnBack"/>.</summary>
+    public readonly struct NavigationState
+    {
+        public NavigationState(ScreenRoute screen, FlowScreen flow, bool settingsOpen = false, bool leaveDialogOpen = false,
+            bool hasHome = true, bool hasGame = true)
+        {
+            Screen = screen;
+            Flow = flow;
+            SettingsOpen = settingsOpen;
+            LeaveDialogOpen = leaveDialogOpen;
+            HasHome = hasHome;
+            HasGame = hasGame;
+        }
+
+        /// <summary>The page showing (Home, Themes, Levels, Difficulties) or Gameplay when no menu is over the game.</summary>
+        public ScreenRoute Screen { get; }
+        /// <summary>The level's own screen under the menus: start, playing, won, stuck.</summary>
+        public FlowScreen Flow { get; }
+        public bool SettingsOpen { get; }
+        public bool LeaveDialogOpen { get; }
+        /// <summary>The scene has a Home screen (the game scene; tests compose scenes without one).</summary>
+        public bool HasHome { get; }
+        /// <summary>A level is loaded under the menus.</summary>
+        public bool HasGame { get; }
+    }
+
+    /// <summary>
+    /// The navigation rules (Task 30, docs/NAVIGATION.md), engine-free: where each screen goes back to, which routes
+    /// exist yet, and when leaving a level needs the player's yes. The UI (ScreenFlowController) does what these say.
+    /// </summary>
+    public static class ScreenNavigation
+    {
+        /// <summary>Whether a route is built: Garage and Gallery are not yet, and nothing may lead to them.</summary>
+        public static bool IsAvailable(ScreenRoute route) => route != ScreenRoute.Garage && route != ScreenRoute.Gallery;
+
+        /// <summary>The screen a route goes back to; Home for Home and for the routes not built yet.</summary>
+        public static ScreenRoute Parent(ScreenRoute route)
+        {
+            switch (route)
+            {
+                case ScreenRoute.Levels: return ScreenRoute.Themes;
+                case ScreenRoute.Difficulties: return ScreenRoute.Levels;
+                case ScreenRoute.Gameplay: return ScreenRoute.Levels;
+                default: return ScreenRoute.Home;
+            }
+        }
+
+        /// <summary>
+        /// Leaving needs a yes only in a level being played: the start screen has nothing to lose and a result panel is
+        /// already saved.
+        /// </summary>
+        public static bool NeedsLeaveConfirm(FlowScreen flow) => flow == FlowScreen.Playing;
+
+        /// <summary>
+        /// The back key, topmost first: the leave dialog, then the settings, then the menu page, then the level. Home does
+        /// nothing (the game does not close itself).
+        /// </summary>
+        public static BackAction OnBack(NavigationState s)
+        {
+            if (s.LeaveDialogOpen) return BackAction.CloseLeaveDialog;
+            if (s.SettingsOpen) return BackAction.CloseSettings;
+            switch (s.Screen)
+            {
+                case ScreenRoute.Difficulties:
+                case ScreenRoute.Levels:
+                    return BackAction.MenuBack;
+                case ScreenRoute.Themes:
+                    return s.HasHome ? BackAction.MenuToHome : s.HasGame ? BackAction.MenuToGame : BackAction.None;
+                case ScreenRoute.Gameplay:
+                    if (!s.HasGame) return BackAction.None;
+                    return NeedsLeaveConfirm(s.Flow) ? BackAction.AskLeave : BackAction.LeaveLevel;
+                default:
+                    return BackAction.None;
+            }
+        }
+    }
+
+    /// <summary>
+    /// What Home shows (Task 30): the progress (levels won, themes open) and what Play / Continue opens: the level the
+    /// game would resume on (<see cref="LevelCatalog.ResumeIndex"/>, the last open level the player was on). Engine-free.
+    /// </summary>
+    public sealed class HomeSummary
+    {
+        HomeSummary() { }
+
+        public int CompletedLevels { get; private set; }
+        public int TotalLevels { get; private set; }
+        /// <summary>Themes open and themes with levels; 0 and 0 without themes.</summary>
+        public int OpenThemes { get; private set; }
+        public int ThemeCount { get; private set; }
+        /// <summary>The level Play / Continue opens, or -1 with no levels.</summary>
+        public int ContinueIndex { get; private set; } = -1;
+        /// <summary>No level won and none chosen yet: the button says Play.</summary>
+        public bool IsNewPlayer { get; private set; }
+        /// <summary>"Animals · 3/24 · Frog" (theme, place in it, name), or the level's name without themes.</summary>
+        public string ContinueTitle { get; private set; } = "";
+
+        public string PlayLabel => IsNewPlayer ? "Play" : "Continue";
+
+        /// <summary>"12/146 levels · 3/6 themes open", or "12/146 levels" without themes.</summary>
+        public string ProgressLine =>
+            ThemeCount > 0 ? $"{CompletedLevels}/{TotalLevels} levels · {OpenThemes}/{ThemeCount} themes open" : $"{CompletedLevels}/{TotalLevels} levels";
+
+        public static HomeSummary For(LevelCatalog catalog)
+        {
+            var s = new HomeSummary();
+            if (catalog == null || catalog.Count == 0) return s;
+            var layout = catalog.Layout;
+            if (layout != null)
+            {
+                for (int t = 0; t < layout.ThemeCount; t++)
+                {
+                    IReadOnlyList<int> levels = layout.LevelsOf(t);
+                    if (levels.Count == 0) continue;
+                    s.ThemeCount++;
+                    s.TotalLevels += levels.Count;
+                    s.CompletedLevels += catalog.CompletedIn(t);
+                    if (catalog.IsThemeUnlocked(t)) s.OpenThemes++;
+                }
+            }
+            else
+            {
+                s.TotalLevels = catalog.Count;
+                s.CompletedLevels = catalog.CompletedCount;
+            }
+            s.ContinueIndex = catalog.ResumeIndex;
+            s.IsNewPlayer = s.CompletedLevels == 0 && string.IsNullOrEmpty(catalog.Progress.SelectedLevelId);
+            if (s.ContinueIndex >= 0)
+            {
+                LevelCatalogEntry entry = catalog[s.ContinueIndex];
+                int theme = catalog.ThemeOf(s.ContinueIndex);
+                s.ContinueTitle = theme >= 0
+                    ? $"{layout.Theme(theme).Name} · {layout.PositionOf(s.ContinueIndex) + 1}/{layout.LevelsOf(theme).Count} · {entry.Name}"
+                    : entry.Name;
+            }
+            return s;
+        }
+    }
+}

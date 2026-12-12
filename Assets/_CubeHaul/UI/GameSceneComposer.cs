@@ -50,6 +50,10 @@ namespace CubeHaul.UI
             public GameFlowView Flow;
             /// <summary>Task 20: the theme cards and a theme's levels, over everything; and the themes' look in the scene.</summary>
             public ThemeMenuView Menu;
+            /// <summary>The main menu (Task 30): where the game opens.</summary>
+            public HomeView Home;
+            /// <summary>The screen flow (Task 30): the back key, the leave dialog.</summary>
+            public NavigationController Navigation;
             public GameSettings Settings;
             public GameFeedback Feedback;
             public SettingsView SettingsPanel;
@@ -263,6 +267,12 @@ namespace CubeHaul.UI
             c.Menu.Configure(c.Session, themes.GetComponent<Button>());
             c.Flow.Menu = c.Menu;
 
+            // Home over the game and the menu (Task 30, docs/NAVIGATION.md); the settings open over it.
+            RectTransform home = Rect("Home", canvasGo.transform);
+            Stretch(home);
+            c.Home = home.gameObject.AddComponent<HomeView>();
+            c.Menu.Home = c.Home;
+
             // The settings panel over everything (Task 23), and what puts the settings to work.
             RectTransform panel = Rect("Settings Panel", canvasGo.transform);
             Stretch(panel);
@@ -270,6 +280,13 @@ namespace CubeHaul.UI
             c.SettingsPanel.Configure(c.Settings, c.Feedback, c.Session, options.GetComponent<Button>(), c.Menu);
             c.SettingsApplier = canvasGo.AddComponent<SettingsApplier>();
             c.SettingsApplier.Configure(c.Settings, c.Grid, c.PlayArea, c.Trucks, c.Quality);
+            c.Home.Configure(c.Session, c.Menu, c.SettingsPanel);
+
+            // The screen flow over everything: the back key and the leave dialog (Task 30).
+            RectTransform navigation = Rect("Navigation", canvasGo.transform);
+            Stretch(navigation);
+            c.Navigation = navigation.gameObject.AddComponent<NavigationController>();
+            c.Navigation.Configure(c.Session, c.Home, c.Menu, c.SettingsPanel);
         }
 
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);

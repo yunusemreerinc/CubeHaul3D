@@ -1,5 +1,18 @@
 # CubeHaul3D
 
+## Ana menü ve ekran akışı
+
+Oyun **Home** ekranında açılıyor: ilerleme özeti, **Play / Continue** (kalınan son açık bölüm), **Themes** ve
+**Settings**. Akış Home → Temalar → Bölümler → Oyun → Sonuç. Geri tuşu (ESC / Android geri) en üstteki katmanı
+kapatıyor. Aktif oyunda çıkmadan önce "Leave this level?" soruluyor. Hızlı çift dokunuş tek bölüm açıyor.
+Ayrıntılar: [docs/NAVIGATION.md](docs/NAVIGATION.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~NavigationTests"
+```
+
+Sahnedeki akış PlayMode testlerinde (`NavigationSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

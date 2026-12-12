@@ -72,6 +72,8 @@ namespace CubeHaul.UI.Menu
         bool showOnStart;
         [SerializeField, Tooltip("The bottom bar's Themes button: opens the theme cards.")]
         Button openButton;
+        [SerializeField, Tooltip("The main menu (Task 30): the theme cards' back button leads to it. None: no back button there.")]
+        HomeView home;
 
         // A slate blue, deeper towards the bottom, so the bright cards stand out; white lettering on it.
         static readonly Rgba BackgroundTop = Rgba.Of(PaletteColor.Parse("#3f5a7a"));
@@ -115,6 +117,13 @@ namespace CubeHaul.UI.Menu
         }
 
         public Button OpenButton => openButton;
+
+        /// <summary>The main menu the theme cards go back to (Task 30, docs/NAVIGATION.md); null in a scene without one.</summary>
+        public HomeView Home
+        {
+            get => home;
+            set => home = value;
+        }
 
         public void Configure(GameSessionDriver gameDriver, Button open = null)
         {
@@ -166,9 +175,14 @@ namespace CubeHaul.UI.Menu
             Page = MenuPage.Themes;
             ShownTheme = -1;
             title.text = "Themes";
-            back.gameObject.SetActive(false);
+            // With Home (Task 30) the back button leads there and the settings button moves to the right, before ×.
+            bool toHome = home != null;
+            back.gameObject.SetActive(toHome);
             settingsButton.gameObject.SetActive(true);
             close.gameObject.SetActive(driver.Session != null);
+            var gear = (RectTransform)settingsButton.transform;
+            gear.anchorMin = gear.anchorMax = toHome ? new Vector2(1, 1) : new Vector2(0, 1);
+            gear.anchoredPosition = toHome ? new Vector2(close.gameObject.activeSelf ? -88 : -36, -40) : new Vector2(36, -40);
             ThemeLayout layout = catalog.Layout;
             // Up to five cards as they were; more of them (Math, Geometry, Elements, Planets) lower, so all of them fit the 900-high page.
             const float w = 376, top = 84, room = 900 - top - 16;
@@ -209,16 +223,31 @@ namespace CubeHaul.UI.Menu
             return true;
         }
 
-        /// <summary>The back button: from a level's difficulties to its theme's levels, from those to the themes.</summary>
+        /// <summary>
+        /// The back button: from a level's difficulties to its theme's levels, from those to the themes, from the themes to
+        /// Home (when there is one). Nothing while the menu is closed.
+        /// </summary>
         public void Back()
         {
+            if (Page == MenuPage.Closed) return;
             if (Page == MenuPage.Difficulties && ShownTheme >= 0) ShowLevels(ShownTheme);
+            else if (Page == MenuPage.Themes) GoHome();
             else ShowThemes();
+        }
+
+        /// <summary>The menu closes and Home opens; false (nothing changes) without Home.</summary>
+        public bool GoHome()
+        {
+            if (home == null) return false;
+            Close();
+            home.Show();
+            return true;
         }
 
         /// <summary>A level tile's tap: its difficulties when it has them (and is open), else plays it.</summary>
         public bool ChooseTile(int levelIndex)
         {
+            if (Page != MenuPage.Levels) return false;
             LevelCatalog catalog = driver != null ? driver.Catalog : null;
             if (catalog?.Layout != null && catalog.Layout.HasTiers(levelIndex)) return ShowTiers(levelIndex);
             return ChooseLevel(levelIndex);
@@ -284,7 +313,8 @@ namespace CubeHaul.UI.Menu
         /// <summary>A level tile's tap: plays it (start screen) if it is open, and closes the menu; false otherwise.</summary>
         public bool ChooseLevel(int levelIndex)
         {
-            if (driver == null || !driver.OpenLevel(levelIndex, true)) return false;
+            // Only from an open menu: a second tap of a double tap, after the menu closed, opens nothing (Task 30).
+            if (Page == MenuPage.Closed || driver == null || !driver.OpenLevel(levelIndex, true)) return false;
             Close();
             return true;
         }
