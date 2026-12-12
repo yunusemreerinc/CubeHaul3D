@@ -110,6 +110,10 @@ namespace CubeHaul.Tests.PlayMode
             Vector3 middle = target.TransformPoint(target.rect.center);
             Assert.That(RectTransformUtility.RectangleContainsScreenPoint(Hints.RingRect, RectTransformUtility.WorldToScreenPoint(null, middle)), Is.True);
             Assert.That(Hit(target).GetComponent<ColumnTapTarget>(), Is.Not.Null);
+            // An arrow over it points down at it.
+            Assert.That(Hints.Arrow.gameObject.activeSelf, Is.True);
+            Assert.That(Hints.Arrow.position.x, Is.EqualTo(middle.x).Within(0.5f));
+            Assert.That(Hints.Arrow.position.y, Is.GreaterThan(middle.y));
             Assert.That(Hints.Text.raycastTarget || Hints.RingRect.GetComponent<Image>().raycastTarget, Is.False, "the hint takes no touch");
         }
 
@@ -135,7 +139,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             yield return null;
             Assert.That(Hints.Showing, Is.Null);
-            Assert.That(Hints.RingShowing, Is.False);
+            Assert.That((Hints.RingShowing, Hints.Arrow.gameObject.activeSelf), Is.EqualTo((false, false)));
 
             // Another level: whatever was under way goes too.
             Assert.That(Hints.Request(), Is.True);
