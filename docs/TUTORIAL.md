@@ -57,7 +57,8 @@ değişmiyor.
 
 - **Kendiliğinden:** oyun ilk açıldığında `TutorialPolicy.ShouldStartOnLaunch`: kayıtta `tutorialVersion == 0` ve hiç
   kazanılmış bölüm yok. Öğreticiden önceki oyuncular (şema 1 kayıt, kazanılmış bölümler) zorlanmıyor. Editor'den
-  gönderilen test bölümünde açılmıyor.
+  gönderilen test bölümünde açılmıyor. İlk karede, sahnedeki bütün `Start`'lardan sonra başlıyor; bu yüzden Home'un ve
+  sürücünün açtığı şeyin üstüne, hangi sırayla çalışmış olurlarsa olsunlar, geliyor (Home bir kare bile görünmüyor).
 - **How to play (Home):** her zaman baştan, temiz tahtayla.
 - **Bitirince:** sürüm hemen kaydediliyor ve "Well done!" kartı açılıyor. **Continue** normal oyuna geçiyor: oynanacak
   bölüm (`ResumeIndex`), başlangıç ekranında.

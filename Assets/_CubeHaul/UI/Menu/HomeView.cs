@@ -87,9 +87,11 @@ namespace CubeHaul.UI.Menu
 
         void Start()
         {
-            // Not over a level sent from the level editor (Task 21): that one plays at once.
+            // Not over a level sent from the level editor (Task 21): that one plays at once, nor over a tutorial already
+            // running (Task 31; the one a new player starts with begins on the first Update and hides Home).
             bool testing = driver != null && driver.IsTestLevel;
-            if (showOnStart && !testing) Show();
+            bool tutorialRunning = tutorial != null && tutorial.IsRunning;
+            if (showOnStart && !testing && !tutorialRunning) Show();
         }
 
         /// <summary>Opens Home on the progress as saved now. The game under it waits.</summary>

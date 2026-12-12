@@ -23,7 +23,6 @@ namespace CubeHaul.UI.Tutorial
     /// and the next start shows it again. It starts by itself for a new player (<see cref="TutorialPolicy"/>); Home's
     /// How to play replays it.
     /// </summary>
-    [DefaultExecutionOrder(50)] // its Start after the driver's and Home's: it may take over the screen Home opened
     [RequireComponent(typeof(RectTransform))]
     public sealed class TutorialController : MonoBehaviour
     {
@@ -55,7 +54,7 @@ namespace CubeHaul.UI.Tutorial
         Button skipButton, continueButton;
         GameSession session;
         float hintUntil = -1;
-        bool reducedMotion, openWasInteractable;
+        bool reducedMotion, openWasInteractable, startPending;
 
         /// <summary>The run showing, or null.</summary>
         public TutorialRun Run { get; private set; }
@@ -122,10 +121,16 @@ namespace CubeHaul.UI.Tutorial
             if (settings != null) settings.Changed -= OnSettings;
         }
 
-        void Start()
+        void Start() => startPending = autoStart;
+
+        void Update()
         {
+            // The first frame, after every Start (the driver's level, Home), whatever order they ran in: the tutorial
+            // goes on top of what they opened. Before anything is drawn, so Home does not flash.
+            if (!startPending) return;
+            startPending = false;
             // Not over a level sent from the level editor (Task 21): that one plays at once.
-            if (!autoStart || driver == null || driver.IsTestLevel) return;
+            if (driver == null || driver.IsTestLevel || IsRunning) return;
             if (TutorialPolicy.ShouldStartOnLaunch(driver.Progress)) Begin();
         }
 
