@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Garage;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Progress
@@ -42,15 +43,17 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 4, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 5, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
     ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
     ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
+    ///   "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
     ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
     /// tutorial version, (from schema 3) the best stars and the result count and (from schema 4, Task 37,
-    /// docs/ECONOMY.md) the wallet. Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
+    /// docs/ECONOMY.md) the wallet and (from schema 5, Task 38, docs/TRUCK_SKINS.md) the garage: the truck skins
+    /// unlocked and the one chosen. Schema 1 to 4 have no garage: none unlocked, none chosen (the default skin). Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
     /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
     /// no stars, so their completed levels read as won before stars were measured (shown as 1 star, never 3) and the
@@ -103,9 +106,20 @@ namespace CubeHaul.Gameplay.Progress
                 sb.Append(": ").Append(rewarded[i].Value.ToString(CultureInfo.InvariantCulture));
             }
             sb.Append(rewarded.Count > 0 ? " } }" : "} }");
+            GarageState g = progress.Garage;
+            sb.Append(",\n  \"garage\": { \"ownedSkinIds\": [");
+            for (int i = 0; i < g.OwnedSkinIds.Count; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                JsonWriter.WriteString(sb, g.OwnedSkinIds[i]);
+            }
+            sb.Append("], \"selectedSkinId\": ");
+            if (g.SelectedSkinId == null) sb.Append("null");
+            else JsonWriter.WriteString(sb, g.SelectedSkinId);
+            sb.Append(" }");
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence, w));
+                stars, progress.ResultSequence, w, g));
             sb.Append("\n}\n");
             return sb.ToString();
         }
@@ -179,12 +193,19 @@ namespace CubeHaul.Gameplay.Progress
                 string problem = ReadWallet(root.Get("wallet"), ids, stars, out wallet);
                 if (problem != null) return Corrupt(problem, v);
             }
+            // Version 5 adds the garage (Task 38); older saves read with none unlocked and none chosen.
+            GarageState garage = new GarageState();
+            if (v >= 5)
+            {
+                string problem = ReadGarage(root.Get("garage"), out garage);
+                if (problem != null) return Corrupt(problem, v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
@@ -226,13 +247,45 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         /// <summary>
+        /// The garage of a schema 5 save: the skin ids unlocked (non-empty, each once) and the one chosen (a non-empty id or
+        /// null). Ids the catalog does not know are kept (GarageService shows the default for them). Null when it is
+        /// right, else the problem.
+        /// </summary>
+        static string ReadGarage(JsonValue g, out GarageState garage)
+        {
+            garage = null;
+            if (g == null || !g.IsObject) return "no garage object";
+            JsonValue owned = g.Get("ownedSkinIds");
+            if (owned == null || !owned.IsArray) return "no garage ownedSkinIds list";
+            var ids = new List<string>();
+            var seen = new HashSet<string>(StringComparer.Ordinal);
+            foreach (JsonValue item in owned.Items)
+            {
+                if (item.Kind != JsonKind.String || item.String.Length == 0) return "a garage skin id is not a non-empty string";
+                if (!seen.Add(item.String)) return $"garage skin \"{item.String}\" is listed twice";
+                ids.Add(item.String);
+            }
+            JsonValue selected = g.Get("selectedSkinId");
+            string selectedId = null;
+            if (selected != null && selected.Kind == JsonKind.String)
+            {
+                if (selected.String.Length == 0) return "the garage selectedSkinId is empty";
+                selectedId = selected.String;
+            }
+            else if (selected == null || selected.Kind != JsonKind.Null) return "no valid garage selectedSkinId";
+            garage = GarageState.Restore(ids, selectedId);
+            return null;
+        }
+
+        /// <summary>
         /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
         /// (schema 2), "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3) or that and
-        /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on), as 8 lower-case hex digits. The stars and
-        /// result count do not count before schema 3, the wallet not before schema 4.
+        /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on) and "|skin,skin,…|selected" (schema 5 on), as
+        /// 8 lower-case hex digits. The stars and result count do not count before schema 3, the wallet not before schema 4,
+        /// the garage not before schema 5.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
-            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null)
+            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -290,6 +343,18 @@ namespace CubeHaul.Gameplay.Progress
                     Mix(":");
                     Mix(r.Value.ToString(CultureInfo.InvariantCulture));
                 }
+            }
+            if (schemaVersion >= 5)
+            {
+                GarageState g = garage ?? new GarageState();
+                Mix("|");
+                for (int i = 0; i < g.OwnedSkinIds.Count; i++)
+                {
+                    if (i > 0) Mix(",");
+                    Mix(g.OwnedSkinIds[i]);
+                }
+                Mix("|");
+                Mix(g.SelectedSkinId ?? "");
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

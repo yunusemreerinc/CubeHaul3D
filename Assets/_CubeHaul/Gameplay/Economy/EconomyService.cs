@@ -12,6 +12,10 @@ namespace CubeHaul.Gameplay.Economy
         UnknownProduct,
         /// <summary>The balance (less the coins held by purchases under way) is below the price.</summary>
         NotEnoughCoins,
+        /// <summary>The economy is off: coins cannot be spent (Task 38: a skin for coins cannot be bought).</summary>
+        EconomyOff,
+        /// <summary>A negative amount.</summary>
+        InvalidAmount,
     }
 
     public enum PurchaseState
@@ -187,6 +191,26 @@ namespace CubeHaul.Gameplay.Economy
         {
             purchase = Begin(productId);
             return purchase.Commit();
+        }
+
+        /// <summary>
+        /// Spends coins at once on something that is not a booster (a truck skin, Task 38, docs/TRUCK_SKINS.md): the
+        /// coins free to spend (less those held) must cover it. Refused, nothing paid, with the economy off, for a
+        /// negative amount or not enough coins. The caller saves the progress, so the coins and what they bought are
+        /// written in the same snapshot.
+        /// </summary>
+        public PurchaseRefusal TrySpend(int amount, string subject, out CoinTransaction transaction)
+        {
+            transaction = null;
+            if (!Enabled) return PurchaseRefusal.EconomyOff;
+            if (amount < 0 || string.IsNullOrEmpty(subject)) return PurchaseRefusal.InvalidAmount;
+            if (amount > Available) return PurchaseRefusal.NotEnoughCoins;
+            if (amount == 0) return PurchaseRefusal.None;
+            WalletRefusal r = Wallet.TryDebit(amount, subject, out transaction);
+            if (r != WalletRefusal.None) return PurchaseRefusal.NotEnoughCoins;
+            journal.Add(transaction);
+            Changed?.Invoke(this);
+            return PurchaseRefusal.None;
         }
 
         internal CoinTransaction Settle(CoinPurchase purchase, bool pay)

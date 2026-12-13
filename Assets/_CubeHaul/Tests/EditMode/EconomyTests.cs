@@ -384,7 +384,7 @@ namespace CubeHaul.Tests.EditMode
             e.Reward("a");
             e.TryBuy(EconomyProducts.Hint, out _);
             string text = ProgressCodec.Write(catalog.Progress);
-            StringAssert.Contains("\"schemaVersion\": 4", text);
+            StringAssert.Contains("\"schemaVersion\": 5", text); // the garage since Task 38
             StringAssert.Contains("\"wallet\": { \"balance\": 120, \"transactionSequence\": 3, \"starterGranted\": true, \"rewardedStars\": { \"a\": 2 } }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -456,9 +456,9 @@ namespace CubeHaul.Tests.EditMode
             catalog.Complete(2, Win("c", 2));
             Assert.That(e.Reward("c").Coins, Is.EqualTo(20));
 
-            // Written as schema 4 and read back the same.
+            // Written as the current schema (5 since Task 38) and read back the same.
             string v4 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 4", v4);
+            StringAssert.Contains("\"schemaVersion\": 5", v4);
             Assert.That(ProgressCodec.Read(v4).Progress.ContentEquals(p), Is.True);
             // Schema 1 and 2 saves read with an empty wallet too.
             string v1 = "{ \"format\": \"cubehaul.progress\", \"schemaVersion\": 1, \"selectedLevelId\": null, \"completedLevelIds\": [\"a\"], \"checksum\": \"" +
@@ -470,7 +470,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ASaveFromANewerGameIsNotUsed()
         {
-            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 4", "\"schemaVersion\": 5");
+            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 5", "\"schemaVersion\": 6");
             Assert.That(ProgressCodec.Read(text).Status, Is.EqualTo(ProgressReadStatus.NewerVersion));
         }
 

@@ -230,9 +230,9 @@ namespace CubeHaul.Tests.EditMode
                     Assert.That((p.BestStars(id), p.MeasuredStars(id), p.IsLegacyCompletion(id)), Is.EqualTo((1, 0, true)), id + ": never 3, never 0");
                 Assert.That((p.BestStars("cat"), p.IsLegacyCompletion("cat")), Is.EqualTo((0, false)), "not won");
 
-                // The next save writes the current schema (4 since Task 37) with the same levels; nothing is invented.
+                // The next save writes the current schema (5 since Task 38) with the same levels; nothing is invented.
                 string v3 = ProgressCodec.Write(p);
-                StringAssert.Contains("\"schemaVersion\": 4", v3);
+                StringAssert.Contains("\"schemaVersion\": 5", v3);
                 StringAssert.Contains("\"bestStars\": {}", v3);
                 StringAssert.Contains("\"resultSequence\": 0", v3);
                 PlayerProgress again = ProgressCodec.Read(v3).Progress;
@@ -269,7 +269,7 @@ namespace CubeHaul.Tests.EditMode
             c.Complete(2, Win("c"));
             c.Complete(0, Win("a"));
             string text = ProgressCodec.Write(c.Progress);
-            StringAssert.Contains("\"schemaVersion\": 4", text); // the wallet since Task 37
+            StringAssert.Contains("\"schemaVersion\": 5", text); // the wallet since Task 37, the garage since Task 38
             StringAssert.Contains("\"bestStars\": { \"a\": 3, \"c\": 3 }", text);
             StringAssert.Contains("\"resultSequence\": 3", text);
             ProgressReadResult r = ProgressCodec.Read(text);
@@ -296,7 +296,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ASaveFromANewerGameIsStillNotUsed()
         {
-            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 4", "\"schemaVersion\": 5");
+            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 5", "\"schemaVersion\": 6");
             Assert.That(ProgressCodec.Read(text).Status, Is.EqualTo(ProgressReadStatus.NewerVersion));
         }
 

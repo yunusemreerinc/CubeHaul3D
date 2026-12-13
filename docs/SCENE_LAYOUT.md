@@ -68,7 +68,7 @@ Game
 │  ├─ Table           TableView: tahtanın altındaki ahşap zemin (Görev 18, VISUALS.md)
 │  ├─ Layout Preview  LayoutPreview: tahta (yer tutucu kutu; slotları ve tepsiyi UI, rampayı RoadView çizer)
 │  ├─ Grid            GridPresenter: bölümün 3D küpleri (Görev 12, GRID_VIEW.md)
-│  ├─ Trucks          TruckFleetView: havuzlanmış kamyonlar (Görev 14, TRUCKS.md)
+│  ├─ Trucks          TruckFleetView: havuzlanmış kamyonlar (Görev 14, TRUCKS.md); TruckSkinLibrary: skin modelleri (Görev 38, TRUCK_SKINS.md)
 │  ├─ Road            RoadView: yol, şerit çizgileri, duvarlar, rampa kapısı (Görev 18, VISUALS.md)
 │  ├─ Effects         ParticleFx + VisualQualityApplier: partiküller, kalite seviyesinin efektleri (Görev 18)
 │  └─ Road Debug      RoadDebugGizmos: kamyon rotaları gizmo olarak (Görev 13, ROADS.md)

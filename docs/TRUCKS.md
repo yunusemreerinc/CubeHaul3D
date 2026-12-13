@@ -26,6 +26,8 @@ model Unity'nin yerleşik küp ve silindir mesh'lerinden kuruluyor ve sonradan d
   3. Bunu `World ▸ Trucks › Prefab`'a ata.
 
   Oyun kodu modelin içine bakmıyor.
+- **Görev 38 (skinler):** Aynı çatıda altı model var: classic, mini, retro, offroad, electric, hauler. Oyuncu
+  bunları açıp seçebiliyor. Ayrıntılar [TRUCK_SKINS.md](TRUCK_SKINS.md).
 
 ## 2. Renk ve havuz
 

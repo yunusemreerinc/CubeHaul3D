@@ -24,6 +24,7 @@ namespace CubeHaul.EditorTools
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
         const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
         const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
+        const string SkinsPath = "Assets/_CubeHaul/Gameplay/Garage/skins.json";
         const string AutoKey = "CubeHaul.GameSceneBuilder.AutoChecked";
 
         static GameSceneBuilder()
@@ -81,6 +82,10 @@ namespace CubeHaul.EditorTools
             built.Session.SaveProgress = true;
             // The economy's prices and rewards (Task 37); the economy itself stays off (classic play) until turned on.
             built.Session.EconomyConfigAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(EconomyPath);
+            // The truck skins (Task 38): the catalog, and a prefab per model (made if missing; the classic one is Truck.prefab).
+            built.Session.SkinCatalogAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(SkinsPath);
+            foreach (var model in TruckPrefabBuilder.EnsureSkinPrefabs())
+                if (model.Key != CubeHaul.Gameplay.Garage.TruckModels.Classic) built.TruckSkins.SetModel(model.Key, model.Value);
             // And the settings in theirs (Task 23).
             built.Settings.SaveSettings = true;
             // And opens on Home (Task 30; before it, the theme cards of Task 20); composed elsewhere Home stays closed.
@@ -99,7 +104,7 @@ namespace CubeHaul.EditorTools
             AssetDatabase.SaveAssets();
             if (EditorBuildSettings.scenes.Length == 0 || EditorBuildSettings.scenes[0].path != ScenePath)
                 Debug.LogWarning("CubeHaul: could not put " + ScenePath + " first in Build Settings; add it in File > Build Profiles > Scene List.");
-            Debug.Log("CubeHaul: " + ScenePath + " created. Commit it with its .meta, ProjectSettings/EditorBuildSettings.asset, " + LibraryPath + ", " + CubeMaterialPath + ", " + ParticleMaterialPath + " and " + TruckPrefabBuilder.PrefabPath + " (with its materials).");
+            Debug.Log("CubeHaul: " + ScenePath + " created. Commit it with its .meta, ProjectSettings/EditorBuildSettings.asset, " + LibraryPath + ", " + CubeMaterialPath + ", " + ParticleMaterialPath + ", " + TruckPrefabBuilder.PrefabPath + " and " + TruckPrefabBuilder.SkinPrefabFolder + " (with their materials).");
         }
 
         /// <summary>The cubes' base material: URP Lit, GPU instancing on. The grid makes one copy per palette color.</summary>

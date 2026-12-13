@@ -32,6 +32,8 @@ namespace CubeHaul.Presentation.Trucks
         Renderer blobShadow;
         [SerializeField, Tooltip("Which TruckModelBuilder design made it (the scene builder rebuilds an older prefab).")]
         int modelVersion;
+        [SerializeField, Tooltip("The truck model (Task 38, TruckModels: classic, mini, retro, offroad, electric, hauler). Empty: classic.")]
+        string model;
 
         enum Role : byte { Paint, Trim, Accent, Fixed }
 
@@ -52,6 +54,8 @@ namespace CubeHaul.Presentation.Trucks
         public Renderer[] Accent => accent;
         public Renderer BlobShadow => blobShadow;
         public int ModelVersion => modelVersion;
+        /// <summary>The truck model it is (Task 38, docs/TRUCK_SKINS.md); "classic" for a prefab made before skins.</summary>
+        public string Model => string.IsNullOrEmpty(model) ? Gameplay.Garage.TruckModels.Classic : model;
 
         /// <summary>The merged body (Play mode, once painted), or null.</summary>
         public MeshRenderer MergedBody => merged;
@@ -76,6 +80,9 @@ namespace CubeHaul.Presentation.Trucks
             blobShadow = shadow;
             modelVersion = version;
         }
+
+        /// <summary>Names the truck model it is (used by the model builder).</summary>
+        public void ConfigureModel(string modelId) => model = modelId;
 
         /// <summary>Colors the truck: shared materials per color, so trucks of one color batch together.</summary>
         public void SetPaint(Material paintMaterial, Material trimMaterial, Material accentMaterial = null)

@@ -138,7 +138,7 @@ Açıkken:
 - Ücret yalnızca eylem gerçekleşince alınıyor. Reddedilen ya da iptal edilen eylem hiçbir şey harcamıyor. Undo ve
   Restart iade yapmıyor.
 - Bakiye asla negatif olmuyor ve taşmıyor.
-- Coin'ler ilerlemeyle aynı kayıtta tutuluyor (kayıt şeması 4), yani kazanma ve ödülü birbirinden ayrılamıyor.
+- Coin'ler ilerlemeyle aynı kayıtta tutuluyor (kayıt şeması 4'ten beri), yani kazanma ve ödülü birbirinden ayrılamıyor.
 - Eski kayıtlar korunuyor; daha önce kazanılan bölümler geriye dönük coin vermiyor.
 
 Ayrıntılar: [docs/ECONOMY.md](docs/ECONOMY.md).
@@ -148,6 +148,33 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Econo
 ```
 
 Sahnedeki ekonomi testleri PlayMode'da (`EconomySceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
+## Kamyon skinleri
+
+Altı özgün low-poly kamyon modeli var: classic, mini, retro, offroad, electric ve hauler. Hepsi kodla, Unity
+primitive'lerinden kuruluyor; dış asset kullanılmıyor.
+
+- **Yalnızca görünüş:** Skin kapasite, hız, rota ya da hitbox avantajı vermiyor.
+- **Ortak çatı:** Her model aynı pivotta, aynı tekerlek göbeklerinde ve aynı kasa ankrajında. Bu yüzden aynı bölüm
+  her skinde aynı oynanıyor ve küp kasanın aynı noktasına oturuyor.
+- **Katalog:** `Gameplay/Garage/skins.json`.
+- **Açılma:**
+  - Varsayılan (`classic`) ücretsiz ve her zaman sahip olunan skin.
+  - Diğerleri coin ile (ekonomi açıkken), bölüm sayısıyla, yıldız toplamıyla ya da 3 yıldızlı bölüm sayısıyla
+    açılıyor.
+- **Kayıt:** Sahiplik ve seçim skin id'siyle kaydediliyor (kayıt şeması 5). Bilinmeyen ya da sahip olunmayan bir
+  id varsayılana dönüyor.
+- **Garaj:** Garaj ekranı Görev 41'de geliyor. API: `GarageService`, `GameSessionDriver.TryUnlockSkin` ve
+  `TryEquipSkin`.
+- **Prefab'lar:** **CubeHaul ▸ Setup ▸ Create Truck Skin Prefabs** ile üretiliyor.
+
+Ayrıntılar: [docs/TRUCK_SKINS.md](docs/TRUCK_SKINS.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~GarageTests"
+```
+
+Sahnedeki skin testleri PlayMode'da (`TruckSkinTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
 ## Kayıt güvenliği
 
