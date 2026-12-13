@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
@@ -69,7 +70,17 @@ namespace CubeHaul.Tests.PlayMode
             return driver;
         }
 
-        /// <summary>The real levels and themes (the menu's tiles), saving to the test's file.</summary>
+        /// <summary>The levels and their other difficulties, as the level library gives them.</summary>
+        static LevelRepository LevelsWithTiers()
+        {
+            var sources = new List<LevelSource>();
+            foreach (string folder in new[] { "Assets/_CubeHaul/Levels/Content", "Assets/_CubeHaul/Levels/Content/Tiers" })
+                foreach (string f in Directory.GetFiles(folder, "*.level.json").OrderBy(Path.GetFileName, LevelFileOrder.Instance))
+                    sources.Add(new LevelSource(Path.GetFileName(f), File.ReadAllText(f)));
+            return LevelRepository.Load(sources).ThrowIfErrors();
+        }
+
+        /// <summary>The real levels, difficulties and themes (the menu's tiles), saving to the test's file.</summary>
         GameSessionDriver LaunchGame()
         {
             if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
@@ -78,7 +89,8 @@ namespace CubeHaul.Tests.PlayMode
             driver.PlayOnStart = false;
             driver.enabled = false;
             scene.Trucks.AutoStep = false;
-            driver.UseLevels(LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors());
+            driver.UseLevels(LevelsWithTiers());
+            driver.UseTiers(DifficultyTiers.Read(File.ReadAllText("Assets/_CubeHaul/Levels/difficulties.json")));
             driver.UseThemes(ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json")));
             driver.UseProgressFile(SavePath);
             scene.Navigation.ReadBackKey = false;
