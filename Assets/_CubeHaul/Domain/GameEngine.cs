@@ -200,6 +200,37 @@ namespace CubeHaul.Domain
             return true;
         }
 
+        /// <summary>
+        /// The tray crates in a new order (Shuffle, Task 35, docs/SHUFFLE.md). The tray's places are numbered column by
+        /// column, each front first: place k of the new tray takes the crate now in place <paramref name="order"/>[k]. Every
+        /// column keeps its length, so the crates (id, color, trucks left), their number and the columns stay the same;
+        /// only who stands where changes. The board, the claims and the slots are not touched. Refused (false, nothing
+        /// changed) unless the game is Playing and <paramref name="order"/> lists each place exactly once. Not part of
+        /// cube-hunt: a classic game never calls it.
+        /// </summary>
+        public bool RearrangeTray(IReadOnlyList<int> order)
+        {
+            if (order == null) throw new ArgumentNullException(nameof(order));
+            if (State.Status != GameStatus.Playing) return false;
+            int n = State.TrayCount();
+            if (order.Count != n) return false;
+            var seen = new bool[n];
+            for (int k = 0; k < n; k++)
+            {
+                int from = order[k];
+                if (from < 0 || from >= n || seen[from]) return false;
+                seen[from] = true;
+            }
+            var flat = new List<Crate>(n);
+            foreach (List<Crate> col in State.columns) flat.AddRange(col);
+            int at = 0;
+            foreach (List<Crate> col in State.columns)
+                for (int r = 0; r < col.Count; r++)
+                    col[r] = flat[order[at++]];
+            UpdateStatus();
+            return true;
+        }
+
         /// <summary>A truck has picked up its claimed cube: it leaves the board and opens the space behind it.</summary>
         public void Collect(int cell)
         {

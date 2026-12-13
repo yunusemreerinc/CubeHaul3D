@@ -5,6 +5,7 @@ using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
+using CubeHaul.Gameplay.Shuffle;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Gameplay.Undo;
@@ -60,11 +61,14 @@ namespace CubeHaul.Presentation.Session
         bool unlockAllLevels;
         [SerializeField, Tooltip("The Wild Truck booster (Task 34): send a truck for any cube you pick. Off: classic play, as cube-hunt.")]
         bool wildTruck;
+        [SerializeField, Tooltip("The Shuffle booster (Task 35): put the tray's crates in a new order. Off: classic play, as cube-hunt.")]
+        bool shuffle;
 
         readonly GameFlow flow = new GameFlow();
         readonly SessionUndo undo = new SessionUndo();
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
+        BoosterPolicy shufflePolicy;
         LevelRepository levels;
         LevelDefinition level;
         SessionLoop loop;
@@ -443,8 +447,11 @@ namespace CubeHaul.Presentation.Session
             undo.Clear();
             UndoPolicy.NewLevel();
             WildPolicy.NewLevel();
+            ShufflePolicy.NewLevel();
             level = definition;
             var session = GameSession.For(level);
+            // The Shuffle's numbers (Task 35): the same level gives the same orders on every device and every start.
+            session.Seed = TrayShuffle.SeedFor(level.LevelId);
             session.SetSpeed(Mathf.Clamp(speed, 1, 3));
             session.SpeedChanged += OnSpeedChanged;
             loop = new SessionLoop(session) { AutoPlay = autoPlay };
@@ -627,6 +634,73 @@ namespace CubeHaul.Presentation.Session
             WildPolicy.Spend(BoosterKind.WildTruck);
             WildTruckSent?.Invoke(truck);
             return truck;
+        }
+
+        /// <summary>
+        /// The Shuffle booster is on (Task 35, docs/SHUFFLE.md): a mode, off by default, so classic play and the classic
+        /// levels stay exactly as cube-hunt. Turned on in the Inspector or by code; nothing about it is saved.
+        /// </summary>
+        public bool ShuffleEnabled
+        {
+            get => shuffle;
+            set => shuffle = value;
+        }
+
+        /// <summary>
+        /// How Shuffles may be used (Task 35): free and unlimited by default; a limit per level can be set. A use is
+        /// recorded only for a shuffle that changed the tray. Not saved; a new level starts the count again.
+        /// </summary>
+        public BoosterPolicy ShufflePolicy
+        {
+            get => shufflePolicy ?? (shufflePolicy = BoosterPolicy.Free());
+            set => shufflePolicy = value ?? BoosterPolicy.Free();
+        }
+
+        /// <summary>
+        /// Why the tray cannot be shuffled now as far as the scene goes (None: the game decides): the mode off, not playing
+        /// (the start screen, a menu, paused), the tutorial, the level won or stuck, or none left this level.
+        /// </summary>
+        public ShuffleBlock ShuffleBlocker
+        {
+            get
+            {
+                if (!shuffle) return ShuffleBlock.Disabled;
+                if (loop == null) return ShuffleBlock.NotPlaying;
+                if (TapFilter != null) return ShuffleBlock.Locked;
+                GameStatus status = loop.Session.Game.Status;
+                if (status == GameStatus.Won) return ShuffleBlock.Won;
+                if (Paused || flow.Screen == FlowScreen.Start) return ShuffleBlock.NotPlaying;
+                if (status == GameStatus.Stuck) return ShuffleBlock.Stuck;
+                return ShufflePolicy.CanUse(BoosterKind.Shuffle) ? ShuffleBlock.None : ShuffleBlock.NoneLeft;
+            }
+        }
+
+        /// <summary>
+        /// What a Shuffle would do now (Task 35): the plan, or why there is none. A preview: nothing changes, no random
+        /// number is drawn and no use is recorded.
+        /// </summary>
+        public ShufflePlan PreviewShuffle()
+        {
+            ShuffleBlock b = ShuffleBlocker;
+            return b != ShuffleBlock.None ? ShufflePlan.Refused(b) : loop.Session.PlanShuffle();
+        }
+
+        /// <summary>The tray was shuffled (Task 35): the plan applied.</summary>
+        public event Action<ShufflePlan> TrayShuffled;
+
+        /// <summary>
+        /// Shuffles the tray (Task 35, docs/SHUFFLE.md): GameSession.Shuffle, then one use is recorded. The plan says what
+        /// happened; when it is not <see cref="ShufflePlan.Ok"/> nothing changed and no use was recorded.
+        /// </summary>
+        public ShufflePlan Shuffle()
+        {
+            ShuffleBlock b = ShuffleBlocker;
+            if (b != ShuffleBlock.None) return ShufflePlan.Refused(b);
+            ShufflePlan plan = loop.Session.Shuffle();
+            if (!plan.Ok) return plan;
+            ShufflePolicy.Spend(BoosterKind.Shuffle);
+            TrayShuffled?.Invoke(plan);
+            return plan;
         }
 
         /// <summary>Plays <paramref name="session"/> (a restored one) instead of the current one, the level and screen kept.</summary>

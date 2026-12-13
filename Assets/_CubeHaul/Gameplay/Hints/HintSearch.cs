@@ -271,15 +271,22 @@ namespace CubeHaul.Gameplay.Hints
         {
             GameEngine g = snapshot.Copy();
             if (g.Tap(col) < 0) return false;
-            if (PlayOut(g)) return true;
-            // A second, plainer player (cube-hunt's greedy one) on another copy.
-            GameEngine h = snapshot.Copy();
-            h.Tap(col);
-            return GreedySolver.Solve(h, maxTicks).Solved;
+            return PlaysToWin(g, maxTicks);
+        }
+
+        /// <summary>
+        /// Played on from <paramref name="start"/> (not changed: each player gets its own copy), every truck picking up at
+        /// once: is the picture cleared? First a careful player, then a plainer one (cube-hunt's greedy). Also used by the
+        /// Shuffle (Task 35) to look ahead from a tray in a new order.
+        /// </summary>
+        internal static bool PlaysToWin(GameEngine start, int maxTicks)
+        {
+            if (PlayOut(start.Copy(), maxTicks)) return true;
+            return GreedySolver.Solve(start.Copy(), maxTicks).Solved;
         }
 
         /// <summary>A careful player on a copy: only crates all of whose trucks can go, else the greedy forced choice.</summary>
-        bool PlayOut(GameEngine g)
+        static bool PlayOut(GameEngine g, int maxTicks)
         {
             for (int ticks = 0; g.Status == GameStatus.Playing && ticks < maxTicks; ticks++)
             {

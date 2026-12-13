@@ -107,6 +107,7 @@ namespace CubeHaul.Gameplay.Hud
             session.CrateEmptied += OnEmptied;
             session.TruckSent += OnTruckSent;
             session.WildTruckSent += OnWild;
+            session.TrayShuffled += OnShuffled;
         }
 
         /// <summary>
@@ -153,6 +154,7 @@ namespace CubeHaul.Gameplay.Hud
             session.CrateEmptied -= OnEmptied;
             session.TruckSent -= OnTruckSent;
             session.WildTruckSent -= OnWild;
+            session.TrayShuffled -= OnShuffled;
         }
 
         void OnTapped(int col, int slot)
@@ -192,6 +194,13 @@ namespace CubeHaul.Gameplay.Hud
         void OnWild(Trucks.TruckMotion t, Domain.WildSource source)
         {
             if (!source.InSlot && source.Emptied && source.Column >= 0 && source.Column < trayRise.Length) trayRise[source.Column] = 0;
+        }
+
+        /// <summary>The tray was shuffled (Task 35): every column's crates rise into place again.</summary>
+        void OnShuffled(Shuffle.ShufflePlan plan)
+        {
+            for (int c = 0; c < trayRise.Length; c++)
+                if (State.ColumnLength(c) > 0) trayRise[c] = 0;
         }
 
         void OnEmptied(int slot, int color)

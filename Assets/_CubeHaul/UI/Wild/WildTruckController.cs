@@ -12,10 +12,10 @@ namespace CubeHaul.UI.Wild
     /// <summary>
     /// The Wild Truck button (Task 34, docs/WILD_TRUCK.md). It shows only when the driver's Wild Truck mode is on (off
     /// by default: classic play has no such button and its bottom bar is unchanged); then the bar's middle buttons close
-    /// up to make room for it. A press starts picking: the card at the top asks for a cube, and the next tap on the
-    /// picture chooses it. A cube a truck can go for gets a Wild Truck at once; one that cannot (no road to it yet, a truck
-    /// already on its way) says why and picking goes on; a tap off the picture, or the button again, cancels (it costs
-    /// nothing). Picking also stops by itself when the game stops being played (won, stuck, paused, a menu, another
+    /// up to make room for it (<see cref="BoosterBar"/> lays the bar out). A press starts picking: the card at the top
+    /// asks for a cube, and the next tap on the picture chooses it. A cube a truck can go for gets a Wild Truck at once;
+    /// one that cannot (no road to it yet, a truck already on its way) says why and picking goes on; a tap off the
+    /// picture, or the button again, cancels (it costs nothing). Picking also stops by itself when the game stops being played (won, stuck, paused, a menu, another
     /// level, an undo). When no Wild Truck can be sent at all the button looks spent and a press says why.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
@@ -29,23 +29,20 @@ namespace CubeHaul.UI.Wild
         static readonly Color Ink = new Color32(0x4a, 0x36, 0x24, 0xff);
 
         /// <summary>The bottom bar's middle buttons, classic (center x, width, font size): +1 Slot, Hint, Undo.</summary>
-        public static readonly (float x, float width, int font)[] ClassicBar = { (-68, 84, 18), (10, 64, 17), (78, 64, 17) };
-        /// <summary>With the Wild Truck: +1 Slot, Hint, Undo, Wild, 4 apart, between Themes and Settings.</summary>
-        public static readonly (float x, float width, int font)[] WildBar = { (-81, 62, 15), (-22, 48, 15), (31, 50, 15), (86, 52, 15) };
+        public static (float x, float width, int font)[] ClassicBar => BoosterBar.Classic;
+        /// <summary>With the Wild Truck: +1 Slot, Hint, Undo, Wild (<see cref="BoosterBar.WithWild"/>).</summary>
+        public static (float x, float width, int font)[] WildBar => BoosterBar.WithWild;
 
         [SerializeField] GameSessionDriver driver;
         [SerializeField] GridPresenter grid;
         [SerializeField] Camera view;
         [SerializeField] Button button;
-        [SerializeField] RectTransform[] bar = new RectTransform[0];
 
         RectTransform root, card;
         Image catcher;
         Text text;
         Text label;
         float hideAt = -1;
-        bool laidOutWild;
-        bool laidOut;
 
         public Button Button => button;
         public Text Text => text;
@@ -57,8 +54,7 @@ namespace CubeHaul.UI.Wild
         /// <summary>The full-screen catcher of the pick tap (on only while picking).</summary>
         public Image Catcher => catcher;
 
-        /// <param name="barButtons">The bar's +1 Slot, Hint and Undo buttons, moved over when the Wild button shows.</param>
-        public void Configure(GameSessionDriver gameDriver, GridPresenter cubes, Camera camera, Button wildButton, params RectTransform[] barButtons)
+        public void Configure(GameSessionDriver gameDriver, GridPresenter cubes, Camera camera, Button wildButton)
         {
             bool live = isActiveAndEnabled;
             if (live) OnDisable();
@@ -66,8 +62,6 @@ namespace CubeHaul.UI.Wild
             grid = cubes;
             view = camera;
             button = wildButton;
-            bar = barButtons ?? new RectTransform[0];
-            laidOut = false;
             if (live) OnEnable();
         }
 
@@ -210,9 +204,8 @@ namespace CubeHaul.UI.Wild
 
         void Update()
         {
-            bool on = driver != null && driver.WildTruckEnabled;
-            if (!laidOut || laidOutWild != on) LayOutBar(on);
             if (driver == null || button == null) return;
+            bool on = driver.WildTruckEnabled;
             WildBlock why = driver.WildBlocker;
             // Picking ends by itself when the game stops being played.
             if (Picking && why != WildBlock.None) StopPicking();
@@ -227,26 +220,6 @@ namespace CubeHaul.UI.Wild
                 if (Picking) Show(WildTexts.Get(WildTexts.Pick), false);
                 else Hide();
             }
-        }
-
-        /// <summary>The bar with or without the Wild button (the button hidden without it).</summary>
-        void LayOutBar(bool wild)
-        {
-            laidOut = true;
-            laidOutWild = wild;
-            if (button != null && button.gameObject.activeSelf != wild) button.gameObject.SetActive(wild);
-            (float x, float width, int font)[] spots = wild ? WildBar : ClassicBar;
-            for (int k = 0; k < bar.Length && k < spots.Length; k++) Spot(bar[k], spots[k]);
-            if (wild && button != null) Spot((RectTransform)button.transform, WildBar[3]);
-        }
-
-        static void Spot(RectTransform rt, (float x, float width, int font) spot)
-        {
-            if (rt == null) return;
-            rt.anchoredPosition = new Vector2(spot.x, rt.anchoredPosition.y);
-            rt.sizeDelta = new Vector2(spot.width, rt.sizeDelta.y);
-            Text caption = rt.Find("Label") != null ? rt.Find("Label").GetComponent<Text>() : null;
-            if (caption != null) caption.fontSize = spot.font;
         }
 
         void Build()

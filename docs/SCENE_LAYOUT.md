@@ -19,7 +19,9 @@ cube-hunt'ın 420 × 900 tasarım ekranı (`src/main.ts`) yukarıdan aşağıya 
 "Your image" v1'de yok. Alt çubukta solda Themes (80 × 44), ortada "+1 Slot" (84 × 54, merkezden −68), **Hint**
 (64 × 54, merkezden +10, Görev 32, `HINTS.md`) ve **Undo** (64 × 54, merkezden +78, Görev 33, `UNDO.md`), sağda
 Settings (80 × 44) var. Joker kamyon modu açıkken (Görev 34, `WILD_TRUCK.md`) ortadaki düğmeler sıkışıyor: +1 Slot
-62 (−81), Hint 48 (−22), Undo 50 (+31), **Wild** 52 (+86). Mod kapalıyken Wild gizli ve düzen yukarıdaki gibi. +1 Slot önceden 176 genişliğinde tek başına ortadaydı; Themes ve Settings 92 genişliğindeydi. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
+62 (−81), Hint 48 (−22), Undo 50 (+31), **Wild** 52 (+86). Shuffle modu açıkken (Görev 35, `SHUFFLE.md`) **Shuffle**
+da ekleniyor; iki mod birlikte açıkken beş düğme yan yana diziliyor (tablo: `SHUFFLE.md` §7). Düzeni `BoosterBar`
+yapıyor. Modlar kapalıyken Wild ve Shuffle gizli ve düzen yukarıdaki gibi. +1 Slot önceden 176 genişliğinde tek başına ortadaydı; Themes ve Settings 92 genişliğindeydi. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
 `(x, y) → (x · 0,025; 0; −y · 0,025)` dünya birimi. Böylece 420 birimlik genişlik 10,5 dünya birimi olur.
 
 ## 2. Kamera
@@ -75,10 +77,11 @@ Game
 │  ├─ Play Area       PlayAreaView: dokunmatik tepsi ve slotlar (Görev 16, TRAY_UI.md)
 │  ├─ Safe Area       SafeAreaFitter
 │  │  ├─ Top Bar      Restart, Previous, Next, Speed, Title, Difficulty
-│  │  └─ Bottom Bar   Themes, Add Slot, Hint, Undo, Wild (gizli; Görev 34), Settings
+│  │  └─ Bottom Bar   BoosterBar: Themes, Add Slot, Hint, Undo, Wild ve Shuffle (gizli; Görev 34, 35), Settings
 │  ├─ Hints           HintController: ipucu halkası ve kartı (Görev 32, HINTS.md)
 │  ├─ Undo            UndoController: geri alma nedeni kartı (Görev 33, UNDO.md)
 │  ├─ Wild Truck      WildTruckController: küp seçme yakalayıcısı ve kartı (Görev 34, WILD_TRUCK.md)
+│  ├─ Shuffle         ShuffleController: karıştırma sonucu ve nedeni kartı (Görev 35, SHUFFLE.md)
 │  └─ Overlay         GameFlowView: başlangıç, kazanma ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
 └─ EventSystem        EventSystem, InputSystemUIInputModule
 ```
