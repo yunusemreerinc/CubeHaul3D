@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Garage;
 
 namespace CubeHaul.Gameplay.Progress
 {
@@ -10,12 +11,13 @@ namespace CubeHaul.Gameplay.Progress
     /// levels in a later version never shifts anyone's progress onto other levels. Ids of levels this version does not
     /// know are kept as they are (a level taken out and put back keeps its completion). From schema 3 (Task 36,
     /// docs/STARS.md) it also keeps each level's best stars and the count of results recorded; from schema 4 (Task 37,
-    /// docs/ECONOMY.md) the coin <see cref="Wallet"/>, so coins and progress are always saved together. Engine-free.
+    /// docs/ECONOMY.md) the coin <see cref="Wallet"/>, so coins and progress are always saved together; from schema 5
+    /// (Task 38, docs/TRUCK_SKINS.md) the truck skins unlocked and chosen (<see cref="Garage"/>). Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 4;
+        public const int CurrentSchemaVersion = 5;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -128,9 +130,24 @@ namespace CubeHaul.Gameplay.Progress
             set => wallet = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        // ---- Truck skins (schema 5, Task 38) ----
+
+        GarageState garage = new GarageState();
+
+        /// <summary>
+        /// The truck skins unlocked and the one chosen, by skin id (Task 38, docs/TRUCK_SKINS.md). Kept in this save with
+        /// the wallet, so the coins paid for a skin and the skin are written in the same snapshot. A save from before
+        /// schema 5 reads with none unlocked and none chosen (the default skin).
+        /// </summary>
+        public GarageState Garage
+        {
+            get => garage;
+            set => garage = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone() };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone() };
             foreach (string id in completed) copy.MarkCompleted(id);
             foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
@@ -140,7 +157,7 @@ namespace CubeHaul.Gameplay.Progress
         {
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
                 TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count ||
-                !wallet.ContentEquals(other.wallet)) return false;
+                !wallet.ContentEquals(other.wallet) || !garage.ContentEquals(other.garage)) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
             for (int i = 0; i < starred.Count; i++)
@@ -149,6 +166,6 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         public override string ToString() =>
-            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}";
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}";
     }
 }

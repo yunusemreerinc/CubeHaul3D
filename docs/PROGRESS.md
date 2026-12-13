@@ -67,13 +67,14 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
   "bestStars": { "strawberry": 3 },
   "resultSequence": 1,
   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
+  "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
   "checksum": "…"
 }
 ```
@@ -87,10 +88,13 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     oldukları için 1 yıldızlık açık legacy durumunda görünüyorlar (asla 3 değil).
   - Şema 4 (Görev 37) coin cüzdanını (`wallet`: bakiye, işlem sayacı, başlangıç coin'i verildi mi, ödenmiş yıldızlar)
     ekledi ([ECONOMY.md](ECONOMY.md)). Coin ve ilerleme aynı snapshot'ta yazılıyor. Şema 1–3 kayıtlar boş cüzdanla
-    okunuyor; önceden kazanılan bölümler sonradan coin üretmiyor. Bir sonraki kayıt şema 4 yazıyor.
+    okunuyor; önceden kazanılan bölümler sonradan coin üretmiyor.
+  - Şema 5 (Görev 38) kamyon skinlerini (`garage`: açılan skin id'leri ve seçili skin) ekledi
+    ([TRUCK_SKINS.md](TRUCK_SKINS.md)). Coin ile alınan skin ve ödenen coin aynı snapshot'ta yazılıyor. Şema 1–4 kayıtlar
+    boş garajla (varsayılan kamyon) okunuyor. Bir sonraki kayıt şema 5 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
-  itibaren) en iyi yıldızlar ile sonuç sayısı ve (şema 4'ten itibaren) cüzdan üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
+  itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan ve (şema 5'ten itibaren) garaj üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
   1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.

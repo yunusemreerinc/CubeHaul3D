@@ -3,6 +3,7 @@ using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Garage;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
@@ -33,6 +34,9 @@ namespace CubeHaul.Presentation.Session
     /// The coin economy (Task 37, docs/ECONOMY.md): off by default (classic play, cube-hunt parity: everything free, the
     /// wallet untouched). On, Hint, Undo, Wild Truck, Shuffle and +1 Slot cost coins, paid only once the action has
     /// happened, and a level's new star milestones pay coins, saved with the win in the same snapshot.
+    ///
+    /// Truck skins (Task 38, docs/TRUCK_SKINS.md): <see cref="Garage"/> over the progress and the economy; a skin is
+    /// unlocked (coins once, or a progress condition) and chosen by its id, saved with the progress. Only the look.
     ///
     /// Progress (Task 19, docs/PROGRESS.md): the levels are listed by a <see cref="LevelCatalog"/> with the player's
     /// <see cref="PlayerProgress"/>. The game opens on the level the player is on, a won level is completed and opens
@@ -72,6 +76,8 @@ namespace CubeHaul.Presentation.Session
         bool economy;
         [SerializeField, Tooltip("The economy's prices and rewards (economy.json). None: the draft defaults (EconomyConfig.Default).")]
         TextAsset economyConfig;
+        [SerializeField, Tooltip("The truck skins (skins.json, Task 38). None: the built-in catalog (SkinCatalog.Builtin).")]
+        TextAsset skinCatalog;
 
         readonly GameFlow flow = new GameFlow();
         readonly SessionUndo undo = new SessionUndo();
@@ -93,6 +99,8 @@ namespace CubeHaul.Presentation.Session
         bool tiersRead;
         EconomyConfig economyValues;
         EconomyService economyService;
+        SkinCatalog skinValues;
+        GarageService garageService;
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
@@ -107,6 +115,8 @@ namespace CubeHaul.Presentation.Session
         public event Action<LevelReward> RewardPaid;
         /// <summary>A purchase was refused for want of coins (Task 37): the product.</summary>
         public event Action<string> PurchaseRefused;
+        /// <summary>A truck skin was unlocked or chosen (Task 38), and saved.</summary>
+        public event Action<GarageService> SkinChanged;
         /// <summary>The speed changed (1, 2 or 3).</summary>
         public event Action<int> SpeedChanged;
         /// <summary>The start screen, playing, or an end panel (GameFlow.ScreenChanged).</summary>
@@ -1012,6 +1022,96 @@ namespace CubeHaul.Presentation.Session
         {
             if (purchase == null || !purchase.Commit()) return;
             if (purchase.Transaction != null) Save();
+        }
+
+        // ---- Truck skins (Task 38, docs/TRUCK_SKINS.md) ----
+
+        /// <summary>The truck skins: <see cref="UseSkinCatalog"/>'s, else skins.json's, else the built-in catalog.</summary>
+        public SkinCatalog SkinCatalog
+        {
+            get
+            {
+                if (skinValues != null) return skinValues;
+                if (skinCatalog != null)
+                {
+                    skinValues = SkinCatalog.Read(skinCatalog.text, out var problems);
+                    if (skinValues == null)
+                        Debug.LogWarning("GameSessionDriver: the truck skin catalog has problems; the built-in one is used:\n" + string.Join("\n", problems), this);
+                }
+                return skinValues ?? (skinValues = SkinCatalog.Builtin);
+            }
+        }
+
+        /// <summary>Uses this skin catalog (tests, tuning); null: back to skins.json or the built-in one.</summary>
+        public void UseSkinCatalog(SkinCatalog catalog)
+        {
+            skinValues = catalog;
+            garageService = null;
+        }
+
+        /// <summary>The skin catalog file (the game scene sets skins.json).</summary>
+        public TextAsset SkinCatalogAsset
+        {
+            get => skinCatalog;
+            set
+            {
+                skinCatalog = value;
+                skinValues = null;
+                garageService = null;
+            }
+        }
+
+        /// <summary>
+        /// The player's trucks (Task 38): the skins owned and chosen, unlocking and choosing, over the progress loaded and
+        /// the economy (a skin for coins needs the economy on). Null without levels. The garage (Task 41) is built on it;
+        /// use <see cref="TryUnlockSkin"/> and <see cref="TryEquipSkin"/> so each change is saved.
+        /// </summary>
+        public GarageService Garage
+        {
+            get
+            {
+                PlayerProgress progress = Progress;
+                if (progress == null) return null;
+                EconomyService e = Economy;
+                if (garageService == null || garageService.Progress != progress || garageService.Economy != e || garageService.Catalog != SkinCatalog)
+                    garageService = new GarageService(progress, SkinCatalog, e);
+                return garageService;
+            }
+        }
+
+        /// <summary>The skin the trucks are drawn with (the default without levels or with nothing chosen).</summary>
+        public TruckSkinDefinition EquippedSkin => Garage?.Equipped ?? SkinCatalog.Default;
+
+        /// <summary>
+        /// Unlocks a skin (coins once, or a progress or achievement condition met) and saves the coins and the skin in one
+        /// snapshot. Refused: nothing paid, nothing saved.
+        /// </summary>
+        public SkinUnlock TryUnlockSkin(string skinId)
+        {
+            GarageService g = Garage;
+            if (g == null) return new SkinUnlock(skinId, null, SkinRefusal.UnknownSkin, null);
+            SkinUnlock result = g.Unlock(skinId);
+            if (result.Ok)
+            {
+                Save();
+                SkinChanged?.Invoke(g);
+            }
+            return result;
+        }
+
+        /// <summary>Chooses an owned skin for the trucks and saves it; the trucks change at the next level (or at once when none is out).</summary>
+        public SkinRefusal TryEquipSkin(string skinId)
+        {
+            GarageService g = Garage;
+            if (g == null) return SkinRefusal.UnknownSkin;
+            string before = g.State.SelectedSkinId;
+            SkinRefusal r = g.Equip(skinId);
+            if (r == SkinRefusal.None && !string.Equals(before, g.State.SelectedSkinId, StringComparison.Ordinal))
+            {
+                Save();
+                SkinChanged?.Invoke(g);
+            }
+            return r;
         }
 
         void OnSpeedChanged(int value)

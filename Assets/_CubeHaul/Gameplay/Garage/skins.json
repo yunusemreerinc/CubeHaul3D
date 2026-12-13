@@ -1,0 +1,13 @@
+{
+  "format": "cubehaul.truck-skins",
+  "schemaVersion": 1,
+  "defaultSkinId": "classic",
+  "skins": [
+    { "id": "classic", "name": "Classic Pickup", "model": "classic", "unlock": { "kind": "free" } },
+    { "id": "mini", "name": "City Mini", "model": "mini", "unlock": { "kind": "coins", "amount": 150 } },
+    { "id": "retro", "name": "Retro Pickup", "model": "retro", "unlock": { "kind": "levels", "amount": 10 } },
+    { "id": "offroad", "name": "Trail Runner", "model": "offroad", "unlock": { "kind": "stars", "amount": 45 } },
+    { "id": "electric", "name": "Volt", "model": "electric", "unlock": { "kind": "coins", "amount": 400 } },
+    { "id": "hauler", "name": "Stake Hauler", "model": "hauler", "unlock": { "kind": "perfect-levels", "amount": 15 } }
+  ]
+}

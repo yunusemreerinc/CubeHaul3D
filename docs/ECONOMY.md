@@ -151,7 +151,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 4,
+  "schemaVersion": 5,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -184,8 +184,12 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 - Sağlama toplamı şema 4'ten itibaren `|balance|transactionSequence|starter|id:paid,…` kısmını da kapsıyor. Elle
   bakiye artırmak kaydı geçersiz kılıyor: yedek ya da tamamı yazılmış `.tmp` kullanılıyor (Görev 29).
 - Şema 1–3 kayıtlar kayıpsız okunuyor; cüzdan boş geliyor (0 coin, başlangıç verilmedi, ödenmiş yıldız yok). Bir
-  sonraki kayıt şema 4 yazıyor. Eski sağlama toplamları değişmedi.
-- Daha yeni bir oyunun kaydı (şema 5+) kullanılmıyor.
+  sonraki kayıt güncel şemayı yazıyor (Görev 38'den beri 5: kamyon skinleri, [TRUCK_SKINS.md](TRUCK_SKINS.md)). Eski
+  sağlama toplamları değişmedi.
+- Daha yeni bir oyunun kaydı (şema 6+) kullanılmıyor.
+- Görev 38: `EconomyService.TrySpend(amount, subject)` booster olmayan bir şeye (bir kamyon skinine) coin harcıyor.
+  Yalnızca ekonomi açıkken ve tutulan coin'ler dışında yeterli coin varsa çalışıyor; reddedilirse hiçbir şey
+  ödenmiyor (`EconomyOff`, `NotEnoughCoins`, `InvalidAmount`).
 
 ## 6. Ekranda
 

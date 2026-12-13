@@ -75,6 +75,8 @@ namespace CubeHaul.UI
             public ThemeVisualApplier ThemeVisuals;
             public RoadDebugGizmos Roads;
             public TruckFleetView Trucks;
+            /// <summary>The truck skins' models (Task 38), on the trucks' object: prefabs, else built at run time.</summary>
+            public TruckSkinLibrary TruckSkins;
             /// <summary>Task 18: the 3D road, the particles, the quality level's effects.</summary>
             public RoadView Road;
             public ParticleFx Fx;
@@ -148,6 +150,7 @@ namespace CubeHaul.UI
             trucksGo.transform.SetParent(world.transform, false);
             c.Trucks = trucksGo.AddComponent<TruckFleetView>();
             c.Trucks.Prefab = truckPrefab;
+            c.TruckSkins = trucksGo.AddComponent<TruckSkinLibrary>();
 
             gridGo.SetActive(true);
 
@@ -160,7 +163,7 @@ namespace CubeHaul.UI
             c.Feedback = sessionGo.AddComponent<GameFeedback>();
             c.Feedback.Configure(c.Session, c.Settings);
             c.ThemeVisuals = sessionGo.AddComponent<ThemeVisualApplier>();
-            c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks);
+            c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks, c.TruckSkins);
 
             var roadGo = new GameObject("Road");
             roadGo.transform.SetParent(world.transform, false);
