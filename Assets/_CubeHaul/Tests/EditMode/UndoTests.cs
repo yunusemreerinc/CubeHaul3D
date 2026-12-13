@@ -446,7 +446,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((one.CanUse(BoosterKind.Undo), one.CanUse(BoosterKind.Hint)), Is.EqualTo((false, true)), "kept apart from hints");
             foreach (UndoBlock b in Enum.GetValues(typeof(UndoBlock)))
                 Assert.That(UndoTexts.Get(UndoTexts.KeyOf(b)), Does.Not.StartWith("undo."), b.ToString());
-            Assert.That(UndoTexts.Keys.Count(), Is.EqualTo(9));
+            // Nine of Task 33, and the Wild Truck's reason of Task 34 (undo.block.wild_truck).
+            Assert.That(UndoTexts.Keys.Count(), Is.EqualTo(10));
             Assert.That(UndoTexts.Get(UndoTexts.Button), Is.EqualTo("Undo"));
         }
     }

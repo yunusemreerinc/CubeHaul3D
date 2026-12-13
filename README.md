@@ -54,6 +54,27 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~UndoT
 
 Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Joker kamyon (Wild Truck)
+
+İsteğe bağlı bir güçlendirici ve varsayılan olarak **kapalı**: klasik oyun ve klasik bölümler değişmedi. Inspector'da
+`GameSessionDriver` → **Wild Truck** ile açılınca alt çubukta **Wild** görünüyor.
+
+- Oyuncu, yolu olan ve henüz kimsenin almadığı herhangi bir renkten bir küpe dokunuyor. Joker kamyon o küpü alıp
+  getiriyor.
+- Aynı renkteki bir kasanın kamyonlarından birinin yerine geçiyor; kasa belirli bir kuralla seçiliyor. Fazladan küp ya
+  da kapasite yaratmıyor.
+- Kabininin üstünde altın renkli bir elmas var.
+- Tıkanmış ya da kazanılmış oyunda ve öğreticide yok. Resmin dışına dokunmak seçmeyi iptal ediyor; iptal bir şey
+  harcamıyor.
+
+Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~WildTruckTests"
+```
+
+Sahnedeki joker kamyon PlayMode testlerinde (`WildTruckSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

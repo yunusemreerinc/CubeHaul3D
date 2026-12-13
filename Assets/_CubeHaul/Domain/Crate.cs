@@ -58,4 +58,39 @@ namespace CubeHaul.Domain
 
         public override string ToString() => $"slot {Slot} -> cell {Cell} (color {Color})";
     }
+
+    /// <summary>
+    /// Where a Wild Truck's haul was taken from (Task 34, docs/WILD_TRUCK.md): one truck of a crate of the cube's color,
+    /// in a slot or still in the tray. <see cref="Emptied"/>: that was the crate's last truck, so it left (a slot is free
+    /// again, or the crates behind it in its column moved up a row).
+    /// </summary>
+    public readonly struct WildSource
+    {
+        public bool InSlot { get; }
+        /// <summary>The slot of the crate, or -1 for a tray crate.</summary>
+        public int Slot { get; }
+        /// <summary>The tray column and depth (0 = front) of the crate, or -1 for a slot crate.</summary>
+        public int Column { get; }
+        public int Row { get; }
+        public int CrateId { get; }
+        public int Color { get; }
+        /// <summary>Trucks left in the crate after this one.</summary>
+        public int CountLeft { get; }
+        public bool Emptied => CountLeft == 0;
+
+        internal WildSource(bool inSlot, int slot, int column, int row, Crate crate)
+        {
+            InSlot = inSlot;
+            Slot = slot;
+            Column = column;
+            Row = row;
+            CrateId = crate.Id;
+            Color = crate.Color;
+            CountLeft = crate.Count;
+        }
+
+        public override string ToString() => InSlot
+            ? $"slot {Slot} crate {CrateId} (color {Color}, {CountLeft} left)"
+            : $"tray {Column}:{Row} crate {CrateId} (color {Color}, {CountLeft} left)";
+    }
 }

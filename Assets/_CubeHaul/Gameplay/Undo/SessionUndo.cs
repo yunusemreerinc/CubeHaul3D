@@ -23,6 +23,8 @@ namespace CubeHaul.Gameplay.Undo
         Locked,
         /// <summary>Every undo of this level is used (a limit set on the booster policy).</summary>
         NoneLeft,
+        /// <summary>A Wild Truck was sent after the move (Task 34): undoing the move would give it back.</summary>
+        WildTruckSince,
     }
 
     /// <summary>
@@ -84,6 +86,7 @@ namespace CubeHaul.Gameplay.Undo
         SessionCheckpoint checkpoint;
         UndoBlock gone = UndoBlock.NothingToUndo;
         Action onSlotAdded;
+        Action<Trucks.TruckMotion, WildSource> onWild;
 
         /// <summary>The checkpoint of the last move, or null.</summary>
         public SessionCheckpoint Checkpoint => checkpoint;
@@ -149,10 +152,20 @@ namespace CubeHaul.Gameplay.Undo
         {
             if (owner == session) return;
             if (owner != null && onSlotAdded != null) owner.SlotAdded -= onSlotAdded;
+            if (owner != null && onWild != null) owner.WildTruckSent -= onWild;
             owner = session;
             if (owner == null) return;
             onSlotAdded = OnSlotAdded;
             owner.SlotAdded += onSlotAdded;
+            onWild = OnWild;
+            owner.WildTruckSent += onWild;
+        }
+
+        void OnWild(Trucks.TruckMotion truck, WildSource source)
+        {
+            if (checkpoint == null) return;
+            checkpoint = null;
+            gone = UndoBlock.WildTruckSince;
         }
 
         void OnSlotAdded()
@@ -175,6 +188,7 @@ namespace CubeHaul.Gameplay.Undo
         public const string NotPlaying = "undo.block.not_playing";
         public const string Locked = "undo.block.locked";
         public const string NoneLeft = "undo.block.none_left";
+        public const string WildTruckSince = "undo.block.wild_truck";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -187,6 +201,7 @@ namespace CubeHaul.Gameplay.Undo
             [NotPlaying] = "Undo works while you play.",
             [Locked] = "No undo in the tutorial.",
             [NoneLeft] = "No undos left for this level.",
+            [WildTruckSince] = "A Wild Truck was sent after that move, so it can't be undone.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -205,6 +220,7 @@ namespace CubeHaul.Gameplay.Undo
                 case UndoBlock.Won: return Won;
                 case UndoBlock.NotPlaying: return NotPlaying;
                 case UndoBlock.Locked: return Locked;
+                case UndoBlock.WildTruckSince: return WildTruckSince;
                 default: return NoneLeft;
             }
         }

@@ -106,6 +106,7 @@ namespace CubeHaul.Gameplay.Hud
             session.CrateLanded += OnLanded;
             session.CrateEmptied += OnEmptied;
             session.TruckSent += OnTruckSent;
+            session.WildTruckSent += OnWild;
         }
 
         /// <summary>
@@ -151,6 +152,7 @@ namespace CubeHaul.Gameplay.Hud
             session.CrateLanded -= OnLanded;
             session.CrateEmptied -= OnEmptied;
             session.TruckSent -= OnTruckSent;
+            session.WildTruckSent -= OnWild;
         }
 
         void OnTapped(int col, int slot)
@@ -184,6 +186,12 @@ namespace CubeHaul.Gameplay.Hud
         void OnTruckSent(Trucks.TruckMotion t)
         {
             if (t.Slot >= 0 && t.Slot < slotBump.Length) slotBump[t.Slot] = 1;
+        }
+
+        /// <summary>A Wild Truck took the last truck of a tray crate (Task 34): the crates behind it move up a row.</summary>
+        void OnWild(Trucks.TruckMotion t, Domain.WildSource source)
+        {
+            if (!source.InSlot && source.Emptied && source.Column >= 0 && source.Column < trayRise.Length) trayRise[source.Column] = 0;
         }
 
         void OnEmptied(int slot, int color)

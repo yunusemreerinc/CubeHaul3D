@@ -52,6 +52,7 @@ dokunuştan sonra hız değiştirildiyse geri alma eski hızı da geri getiriyor
 - **Tıkanmış** oyun geri alınabiliyor: kayıt yok, tıkanma panelinde de bir **Undo** var.
 - **Kazanılmış** oyun (son küp toplandı) geri alınamıyor: bölüm tamamlanmış olarak kaydediliyor.
 - Hamleden sonra **+1 Slot** kullanıldıysa geri alınamıyor: geri almak güçlendiriciyi geri verirdi.
+- Hamleden sonra bir **joker kamyon** gönderildiyse de geri alınamıyor (Görev 34, `WILD_TRUCK.md`), aynı nedenle.
 - Yeniden başlatma, başka bölüm, Leave: geri alınacak bir şey yok.
 - Başlangıç ekranında, menü açıkken, duraklatılmışken ve **öğreticide** yok.
 

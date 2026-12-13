@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Roads;
 using CubeHaul.Gameplay.Trucks;
+using CubeHaul.Gameplay.Wild;
 using CubeHaul.Levels;
 
 namespace CubeHaul.Gameplay.Session
@@ -27,6 +28,7 @@ namespace CubeHaul.Gameplay.Session
     {
         readonly List<Dispatch> sent = new List<Dispatch>(SimConstants.MaxSlots);
         readonly List<int> landed = new List<int>(SimConstants.MaxSlots);
+        readonly Func<int, bool> docked;
 
         public GameSession(GameEngine game)
         {
@@ -34,6 +36,7 @@ namespace CubeHaul.Gameplay.Session
             Roads = RoadPathPlanner.ForBoard(game.Board);
             Scheduler = new DispatchScheduler();
             Fleet = new TruckFleet(Roads);
+            docked = IsDocked;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -48,8 +51,13 @@ namespace CubeHaul.Gameplay.Session
             SimTime = from.SimTime;
             Frames = from.Frames;
             SlotBoostUsed = from.SlotBoostUsed;
+            WildTrucksSent = from.WildTrucksSent;
             OverlayDelay = from.OverlayDelay;
+            docked = IsDocked;
         }
+
+        /// <summary>The crate in this slot has landed (none is flying there).</summary>
+        bool IsDocked(int slot) => !Scheduler.IsFlying(slot);
 
         /// <summary>
         /// An independent copy of the whole session as it is now (Task 33, docs/UNDO.md): the game (board, claims, tray,
@@ -80,6 +88,8 @@ namespace CubeHaul.Gameplay.Session
         public long Frames { get; private set; }
         /// <summary>The +1 Slot booster was used (once per level, B-30).</summary>
         public bool SlotBoostUsed { get; private set; }
+        /// <summary>Wild Trucks sent this game (Task 34).</summary>
+        public int WildTrucksSent { get; private set; }
         /// <summary>Real seconds since the game ended and the last truck came home (main.ts overlayDelay, B-36).</summary>
         public double OverlayDelay { get; private set; }
 
@@ -106,6 +116,11 @@ namespace CubeHaul.Gameplay.Session
         /// <summary>A truck was sent for a claimed cube; it waits in its ramp lane.</summary>
         public event Action<TruckMotion> TruckSent;
         public event Action SlotAdded;
+        /// <summary>
+        /// A Wild Truck was sent (Task 34): the truck (also reported by <see cref="TruckSent"/>) and the crate whose truck it
+        /// stands in for. A slot crate emptied by it is also reported by <see cref="CrateEmptied"/>.
+        /// </summary>
+        public event Action<TruckMotion, WildSource> WildTruckSent;
         public event Action<int> SpeedChanged;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
@@ -176,6 +191,43 @@ namespace CubeHaul.Gameplay.Session
             OverlayDelay = 0;
             SlotAdded?.Invoke();
             return true;
+        }
+
+        /// <summary>Why a Wild Truck cannot go for the cube in <paramref name="cell"/> now; None when it can (Task 34).</summary>
+        public WildBlock WildBlockerFor(int cell)
+        {
+            switch (Game.Status)
+            {
+                case GameStatus.Won: return WildBlock.Won;
+                case GameStatus.Stuck: return WildBlock.Stuck;
+            }
+            Board board = Game.Board;
+            if (cell < 0 || cell >= board.CellCount || board.Cell(cell) == Cells.Empty) return WildBlock.NoCube;
+            if (board.IsClaimed(cell)) return WildBlock.Claimed;
+            if (!board.IsReachable(cell)) return WildBlock.Unreachable;
+            if (!Game.FindWildSource(board.Cell(cell), docked, out _, out _, out _, out _)) return WildBlock.NoTruckLeft;
+            return WildBlock.None;
+        }
+
+        /// <summary>
+        /// A Wild Truck (Task 34, docs/WILD_TRUCK.md) for the cube in <paramref name="cell"/>: one step of the game
+        /// (GameEngine.WildDispatch: the cube claimed, one truck of a crate of its color taken) and the truck queued in
+        /// its ramp lane like any other, on the roads the rules allow. It then collects its cube and drives home as every
+        /// truck does. Slots and their cooldowns are untouched; a crate emptied while still flying to its slot never
+        /// lands. Returns the truck, or null (nothing changed) when <see cref="WildBlockerFor"/> says no.
+        /// </summary>
+        public TruckMotion SendWildTruck(int cell)
+        {
+            if (WildBlockerFor(cell) != WildBlock.None) return null;
+            if (!Game.WildDispatch(cell, docked, out Dispatch d, out WildSource source)) return null;
+            if (source.InSlot && source.Emptied) Scheduler.CancelFlight(source.Slot);
+            TruckMotion truck = Fleet.Send(d);
+            truck.Wild = true;
+            WildTrucksSent++;
+            TruckSent?.Invoke(truck);
+            WildTruckSent?.Invoke(truck, source);
+            if (source.InSlot && source.Emptied) CrateEmptied?.Invoke(source.Slot, source.Color);
+            return truck;
         }
 
         /// <summary>One frame of main.ts update(<paramref name="realSeconds"/>); see the class notes for the order.</summary>

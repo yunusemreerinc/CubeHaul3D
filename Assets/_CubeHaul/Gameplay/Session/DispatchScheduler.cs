@@ -59,6 +59,21 @@ namespace CubeHaul.Gameplay.Session
         /// <summary>A crate was tapped into this slot: it starts flying.</summary>
         public void CrateTapped(int slot) => flights.Add((slot, 0));
 
+        /// <summary>
+        /// The crate flying to this slot is gone before it landed (a Wild Truck took its last truck, Task 34): its flight
+        /// ends, nothing lands. False when nothing was flying there.
+        /// </summary>
+        public bool CancelFlight(int slot)
+        {
+            for (int k = 0; k < flights.Count; k++)
+                if (flights[k].slot == slot)
+                {
+                    flights.RemoveAt(k);
+                    return true;
+                }
+            return false;
+        }
+
         /// <summary>This slot just sent a truck: it waits POP_INTERVAL.</summary>
         public void TruckSent(int slot)
         {

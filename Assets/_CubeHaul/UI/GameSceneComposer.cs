@@ -13,6 +13,7 @@ using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Hints;
 using CubeHaul.UI.Undo;
+using CubeHaul.UI.Wild;
 using CubeHaul.UI.Menu;
 using CubeHaul.UI.Tutorial;
 using CubeHaul.Presentation.Trucks;
@@ -60,6 +61,7 @@ namespace CubeHaul.UI
             public TutorialController Tutorial;
             public HintController Hints;
             public UndoController Undo;
+            public WildTruckController Wild;
             public GameSettings Settings;
             public GameFeedback Feedback;
             public SettingsView SettingsPanel;
@@ -256,6 +258,9 @@ namespace CubeHaul.UI
             c.Controls.Add(hint);
             RectTransform undoButton = Button(c.Footer, "Undo", "Undo", new Vector2(0.5f, 0), new Vector2(78, 6 + 27), new Vector2(64, 54), UndoController.Ready, 17);
             c.Controls.Add(undoButton);
+            // Task 34: the Wild Truck, hidden unless its mode is on (WildTruckController lays the bar out for it then).
+            RectTransform wildButton = Button(c.Footer, "Wild", "Wild", new Vector2(0.5f, 0), new Vector2(86, 6 + 27), new Vector2(52, 54), WildTruckController.Ready, 15);
+            wildButton.gameObject.SetActive(false);
             // Task 20: the theme menu, at the left of the bottom bar.
             RectTransform themes = Button(c.Footer, "Themes", "Themes", new Vector2(0, 0), new Vector2(54, 6 + 27), new Vector2(80, 44), Purple, 16);
             c.Controls.Add(themes);
@@ -282,6 +287,12 @@ namespace CubeHaul.UI
             Stretch(undoLayer);
             c.Undo = undoLayer.gameObject.AddComponent<UndoController>();
             c.Undo.Configure(c.Session, undoButton.GetComponent<Button>(), c.Flow.UndoButton);
+
+            // The Wild Truck's pick catcher and card (Task 34, docs/WILD_TRUCK.md), over the game, under the tutorial.
+            RectTransform wildLayer = Rect("Wild Truck", canvasGo.transform);
+            Stretch(wildLayer);
+            c.Wild = wildLayer.gameObject.AddComponent<WildTruckController>();
+            c.Wild.Configure(c.Session, c.Grid, c.Camera, wildButton.GetComponent<Button>(), slot, hint, undoButton);
 
             // The tutorial over the game and its panels, under the menus (Task 31, docs/TUTORIAL.md).
             RectTransform tutorial = Rect("Tutorial", canvasGo.transform);

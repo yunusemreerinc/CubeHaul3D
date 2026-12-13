@@ -12,6 +12,8 @@ namespace CubeHaul.Gameplay.Boosters
         Hint = 0,
         /// <summary>Undo the last move (Task 33, docs/UNDO.md).</summary>
         Undo = 1,
+        /// <summary>A Wild Truck for a cube the player picks (Task 34, docs/WILD_TRUCK.md); off unless a mode turns it on.</summary>
+        WildTruck = 2,
     }
 
     /// <summary>

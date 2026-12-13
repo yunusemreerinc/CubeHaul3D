@@ -18,7 +18,8 @@ cube-hunt'ın 420 × 900 tasarım ekranı (`src/main.ts`) yukarıdan aşağıya 
 
 "Your image" v1'de yok. Alt çubukta solda Themes (80 × 44), ortada "+1 Slot" (84 × 54, merkezden −68), **Hint**
 (64 × 54, merkezden +10, Görev 32, `HINTS.md`) ve **Undo** (64 × 54, merkezden +78, Görev 33, `UNDO.md`), sağda
-Settings (80 × 44) var. +1 Slot önceden 176 genişliğinde tek başına ortadaydı; Themes ve Settings 92 genişliğindeydi. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
+Settings (80 × 44) var. Joker kamyon modu açıkken (Görev 34, `WILD_TRUCK.md`) ortadaki düğmeler sıkışıyor: +1 Slot
+62 (−81), Hint 48 (−22), Undo 50 (+31), **Wild** 52 (+86). Mod kapalıyken Wild gizli ve düzen yukarıdaki gibi. +1 Slot önceden 176 genişliğinde tek başına ortadaydı; Themes ve Settings 92 genişliğindeydi. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
 `(x, y) → (x · 0,025; 0; −y · 0,025)` dünya birimi. Böylece 420 birimlik genişlik 10,5 dünya birimi olur.
 
 ## 2. Kamera
@@ -74,9 +75,10 @@ Game
 │  ├─ Play Area       PlayAreaView: dokunmatik tepsi ve slotlar (Görev 16, TRAY_UI.md)
 │  ├─ Safe Area       SafeAreaFitter
 │  │  ├─ Top Bar      Restart, Previous, Next, Speed, Title, Difficulty
-│  │  └─ Bottom Bar   Themes, Add Slot, Hint, Undo, Settings
+│  │  └─ Bottom Bar   Themes, Add Slot, Hint, Undo, Wild (gizli; Görev 34), Settings
 │  ├─ Hints           HintController: ipucu halkası ve kartı (Görev 32, HINTS.md)
 │  ├─ Undo            UndoController: geri alma nedeni kartı (Görev 33, UNDO.md)
+│  ├─ Wild Truck      WildTruckController: küp seçme yakalayıcısı ve kartı (Görev 34, WILD_TRUCK.md)
 │  └─ Overlay         GameFlowView: başlangıç, kazanma ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
 └─ EventSystem        EventSystem, InputSystemUIInputModule
 ```
