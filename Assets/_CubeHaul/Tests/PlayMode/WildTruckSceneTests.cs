@@ -162,8 +162,9 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That((Wild.Picking, Wild.Catcher.gameObject.activeSelf, Wild.Text.text), Is.EqualTo((true, true, WildTexts.Get(WildTexts.Pick))));
             int cell = ReachableCube(board);
             Vector2 at = Wild.ScreenPointOf(cell);
-            Assert.That(Hit(at), Is.SameAs(Wild.Catcher.gameObject), "the pick tap goes to the catcher");
+            // A graphic just switched on takes touches once its canvas has drawn it: the next frame (a finger comes later).
             yield return null;
+            Assert.That(Hit(at), Is.SameAs(Wild.Catcher.gameObject), "the pick tap goes to the catcher");
             Assert.That(Wild.Text.text, Is.EqualTo(WildTexts.Get(WildTexts.Pick)), "the request stays up while picking");
 
             var sent = new List<TruckMotion>();

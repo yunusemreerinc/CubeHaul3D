@@ -255,7 +255,8 @@ namespace CubeHaul.UI.Wild
             var catcherRt = Child("Pick Catcher", root);
             Stretch(catcherRt);
             catcher = catcherRt.gameObject.AddComponent<Image>();
-            catcher.color = new Color(0, 0, 0, 0);
+            // Not fully clear: a canvas renderer that culls transparent meshes would leave it out, and with it its touches.
+            catcher.color = new Color(0, 0, 0, 1 / 255f);
             catcher.raycastTarget = true;
             catcherRt.gameObject.AddComponent<WildPickCatcher>().Owner = this;
             catcherRt.gameObject.SetActive(false);
