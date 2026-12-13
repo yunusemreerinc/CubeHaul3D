@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Wild;
 using CubeHaul.Presentation;
@@ -115,7 +116,7 @@ namespace CubeHaul.UI.Wild
             LastAnswer = why;
             if (why != WildBlock.None)
             {
-                Show(WildTexts.Get(WildTexts.KeyOf(why)), true);
+                Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck) : WildTexts.Get(WildTexts.KeyOf(why)), true);
                 return false;
             }
             Picking = true;
@@ -164,7 +165,7 @@ namespace CubeHaul.UI.Wild
             bool aboutTheCube = why == WildBlock.NoCube || why == WildBlock.Claimed || why == WildBlock.Unreachable || why == WildBlock.NoTruckLeft;
             if (!aboutTheCube) StopPicking();
             // The reason stays up while picking goes on (the player tries another cube), then the request comes back.
-            Show(WildTexts.Get(WildTexts.KeyOf(why)), true);
+            Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck) : WildTexts.Get(WildTexts.KeyOf(why)), true);
             return why;
         }
 

@@ -19,7 +19,7 @@ namespace CubeHaul.Gameplay.Boosters
     }
 
     /// <summary>
-    /// The shared booster contract until the economy comes (Task 32, docs/HINTS.md): may this booster be used now, and
+    /// The shared booster contract (Task 32, docs/HINTS.md; coins are the economy's, Task 37): may this booster be used now, and
     /// record a use once its action has worked. A use is recorded only after the action took effect (a hint that pointed
     /// at a crate); one that did nothing, was cancelled or was thrown away costs nothing. Uses are counted per level
     /// (<see cref="NewLevel"/>). The default policy is free and unlimited, for testing; a limit per level can be set.
@@ -33,7 +33,7 @@ namespace CubeHaul.Gameplay.Boosters
         readonly Dictionary<BoosterKind, int> limits = new Dictionary<BoosterKind, int>();
         readonly Dictionary<BoosterKind, int> used = new Dictionary<BoosterKind, int>();
 
-        /// <summary>Every booster free and unlimited (the default until the economy, Task 36).</summary>
+        /// <summary>Every booster unlimited (the default; what it costs is the economy's, Task 37).</summary>
         public static BoosterPolicy Free() => new BoosterPolicy();
 
         /// <summary>Uses allowed per level (<see cref="Unlimited"/> or 0 and more).</summary>

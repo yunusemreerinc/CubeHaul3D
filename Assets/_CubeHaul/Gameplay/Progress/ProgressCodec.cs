@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Progress
@@ -41,12 +42,16 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 3, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 4, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
-    ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1, "checksum": "1f0c55ab" }
+    ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
+    ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
+    ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
-    /// tutorial version and (from schema 3) the best stars and the result count. A save with a lower schema version is
+    /// tutorial version, (from schema 3) the best stars and the result count and (from schema 4, Task 37,
+    /// docs/ECONOMY.md) the wallet. Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
+    /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
     /// no stars, so their completed levels read as won before stars were measured (shown as 1 star, never 3) and the
     /// result count starts at 0. Each checksum is checked as its version wrote it. One with a higher version comes from
@@ -85,9 +90,22 @@ namespace CubeHaul.Gameplay.Progress
             }
             sb.Append(stars.Count > 0 ? " }" : "}");
             sb.Append(",\n  \"resultSequence\": ").Append(progress.ResultSequence.ToString(CultureInfo.InvariantCulture));
+            Wallet w = progress.Wallet;
+            sb.Append(",\n  \"wallet\": { \"balance\": ").Append(w.Balance.ToString(CultureInfo.InvariantCulture));
+            sb.Append(", \"transactionSequence\": ").Append(w.TransactionSequence.ToString(CultureInfo.InvariantCulture));
+            sb.Append(", \"starterGranted\": ").Append(w.StarterGranted ? "true" : "false");
+            sb.Append(", \"rewardedStars\": {");
+            var rewarded = new List<KeyValuePair<string, int>>(w.Pairs());
+            for (int i = 0; i < rewarded.Count; i++)
+            {
+                sb.Append(i > 0 ? ", " : " ");
+                JsonWriter.WriteString(sb, rewarded[i].Key);
+                sb.Append(": ").Append(rewarded[i].Value.ToString(CultureInfo.InvariantCulture));
+            }
+            sb.Append(rewarded.Count > 0 ? " } }" : "} }");
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence));
+                stars, progress.ResultSequence, w));
             sb.Append("\n}\n");
             return sb.ToString();
         }
@@ -154,24 +172,67 @@ namespace CubeHaul.Gameplay.Progress
                 sequence = (int)seq.Number;
                 if (sequence < stars.Count) return Corrupt("resultSequence is lower than the levels with stars", v);
             }
+            // Version 4 adds the wallet (Task 37); older saves read with an empty one.
+            Wallet wallet = new Wallet();
+            if (v >= 4)
+            {
+                string problem = ReadWallet(root.Get("wallet"), ids, stars, out wallet);
+                if (problem != null) return Corrupt(problem, v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
         }
 
         /// <summary>
+        /// The wallet of a schema 4 save: a balance and transaction count of 0 or more, whether the starting coins were
+        /// given, and the stars paid for per level (1 to 3, never more than the level's best stars: no level is paid for
+        /// stars it does not have). Null when it is right, else the problem.
+        /// </summary>
+        static string ReadWallet(JsonValue w, IReadOnlyList<string> completed, IReadOnlyList<KeyValuePair<string, int>> stars, out Wallet wallet)
+        {
+            wallet = null;
+            if (w == null || !w.IsObject) return "no wallet object";
+            JsonValue balance = w.Get("balance");
+            if (balance == null || !balance.IsInteger || balance.Number < 0 || balance.Number > int.MaxValue) return "wallet balance is not 0 or more";
+            JsonValue seq = w.Get("transactionSequence");
+            if (seq == null || !seq.IsInteger || seq.Number < 0 || seq.Number > int.MaxValue) return "no valid wallet transactionSequence";
+            JsonValue starter = w.Get("starterGranted");
+            if (starter == null || starter.Kind != JsonKind.Boolean) return "no valid wallet starterGranted";
+            JsonValue rewarded = w.Get("rewardedStars");
+            if (rewarded == null || !rewarded.IsObject) return "no wallet rewardedStars object";
+            var completedIds = new HashSet<string>(completed, StringComparer.Ordinal);
+            var best = new Dictionary<string, int>(StringComparer.Ordinal);
+            foreach (KeyValuePair<string, int> s in stars) best[s.Key] = s.Value;
+            var pairs = new List<KeyValuePair<string, int>>();
+            foreach (KeyValuePair<string, JsonValue> m in rewarded.Members)
+            {
+                if (m.Key.Length == 0) return "a rewardedStars level id is empty";
+                if (!m.Value.IsInteger || m.Value.Number < 1 || m.Value.Number > StarRules.MaxStars) return $"rewardedStars of \"{m.Key}\" is not 1 to 3";
+                if (!completedIds.Contains(m.Key)) return $"rewardedStars has \"{m.Key}\", which is not completed";
+                // The level's best stars as PlayerProgress.BestStars has them: measured, else 1 for a level won before stars.
+                int levelBest = best.TryGetValue(m.Key, out int n) ? n : 1;
+                if (m.Value.Number > levelBest) return $"rewardedStars of \"{m.Key}\" is more than its best stars";
+                pairs.Add(new KeyValuePair<string, int>(m.Key, (int)m.Value.Number));
+            }
+            wallet = Wallet.Restore((int)balance.Number, (int)seq.Number, starter.Boolean, pairs);
+            return null;
+        }
+
+        /// <summary>
         /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
-        /// (schema 2) or "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3 on), as 8 lower-case hex
-        /// digits. The stars and result count do not count before schema 3.
+        /// (schema 2), "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3) or that and
+        /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on), as 8 lower-case hex digits. The stars and
+        /// result count do not count before schema 3, the wallet not before schema 4.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
-            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0)
+            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -209,6 +270,26 @@ namespace CubeHaul.Gameplay.Progress
                     }
                 Mix("|");
                 Mix(resultSequence.ToString(CultureInfo.InvariantCulture));
+            }
+            if (schemaVersion >= 4)
+            {
+                Wallet w = wallet ?? new Wallet();
+                Mix("|");
+                Mix(w.Balance.ToString(CultureInfo.InvariantCulture));
+                Mix("|");
+                Mix(w.TransactionSequence.ToString(CultureInfo.InvariantCulture));
+                Mix("|");
+                Mix(w.StarterGranted ? "1" : "0");
+                Mix("|");
+                bool first = true;
+                foreach (KeyValuePair<string, int> r in w.Pairs())
+                {
+                    if (!first) Mix(",");
+                    first = false;
+                    Mix(r.Key);
+                    Mix(":");
+                    Mix(r.Value.ToString(CultureInfo.InvariantCulture));
+                }
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

@@ -28,6 +28,8 @@ namespace CubeHaul.Gameplay.Undo
         WildTruckSince,
         /// <summary>The tray was shuffled after the move (Task 35): undoing the move would give the shuffle back.</summary>
         ShuffleSince,
+        /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
+        NoCoins,
     }
 
     /// <summary>
@@ -205,6 +207,7 @@ namespace CubeHaul.Gameplay.Undo
         public const string NoneLeft = "undo.block.none_left";
         public const string WildTruckSince = "undo.block.wild_truck";
         public const string ShuffleSince = "undo.block.shuffle";
+        public const string NoCoins = "undo.block.no_coins";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -219,6 +222,7 @@ namespace CubeHaul.Gameplay.Undo
             [NoneLeft] = "No undos left for this level.",
             [WildTruckSince] = "A Wild Truck was sent after that move, so it can't be undone.",
             [ShuffleSince] = "The tray was shuffled after that move, so it can't be undone.",
+            [NoCoins] = "Not enough coins for an undo.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -239,6 +243,7 @@ namespace CubeHaul.Gameplay.Undo
                 case UndoBlock.Locked: return Locked;
                 case UndoBlock.WildTruckSince: return WildTruckSince;
                 case UndoBlock.ShuffleSince: return ShuffleSince;
+                case UndoBlock.NoCoins: return NoCoins;
                 default: return NoneLeft;
             }
         }

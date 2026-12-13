@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
@@ -27,7 +28,11 @@ namespace CubeHaul.Presentation.Session
     /// The level flow (Task 17, docs/GAME_FLOW.md): a <see cref="GameFlow"/> holds the start screen (nothing moves
     /// until Play), and opens the won or stuck panel only once the game is over and every truck is home. Restart and
     /// Retry play the level again, Next and Previous go round the library (after the last level, the first), +1 Slot
-    /// calls GameEngine.AddSlot through the session (free: no ad or purchase in front of it).
+    /// calls GameEngine.AddSlot through the session (free in classic play: no ad or purchase in front of it).
+    ///
+    /// The coin economy (Task 37, docs/ECONOMY.md): off by default (classic play, cube-hunt parity: everything free, the
+    /// wallet untouched). On, Hint, Undo, Wild Truck, Shuffle and +1 Slot cost coins, paid only once the action has
+    /// happened, and a level's new star milestones pay coins, saved with the win in the same snapshot.
     ///
     /// Progress (Task 19, docs/PROGRESS.md): the levels are listed by a <see cref="LevelCatalog"/> with the player's
     /// <see cref="PlayerProgress"/>. The game opens on the level the player is on, a won level is completed and opens
@@ -63,6 +68,10 @@ namespace CubeHaul.Presentation.Session
         bool wildTruck;
         [SerializeField, Tooltip("The Shuffle booster (Task 35): put the tray's crates in a new order. Off: classic play, as cube-hunt.")]
         bool shuffle;
+        [SerializeField, Tooltip("The offline coin economy (Task 37): boosters and +1 Slot cost coins, new stars pay coins. Off: classic play, everything free, the wallet untouched.")]
+        bool economy;
+        [SerializeField, Tooltip("The economy's prices and rewards (economy.json). None: the draft defaults (EconomyConfig.Default).")]
+        TextAsset economyConfig;
 
         readonly GameFlow flow = new GameFlow();
         readonly SessionUndo undo = new SessionUndo();
@@ -82,6 +91,8 @@ namespace CubeHaul.Presentation.Session
         bool themesRead;
         DifficultyTiers tiers;
         bool tiersRead;
+        EconomyConfig economyValues;
+        EconomyService economyService;
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
@@ -92,6 +103,10 @@ namespace CubeHaul.Presentation.Session
         /// Not raised for the tutorial or a level from outside the catalog.
         /// </summary>
         public event Action<LevelResult> LevelFinished;
+        /// <summary>A win paid coins (Task 37): the reward, raised after <see cref="LevelFinished"/>.</summary>
+        public event Action<LevelReward> RewardPaid;
+        /// <summary>A purchase was refused for want of coins (Task 37): the product.</summary>
+        public event Action<string> PurchaseRefused;
         /// <summary>The speed changed (1, 2 or 3).</summary>
         public event Action<int> SpeedChanged;
         /// <summary>The start screen, playing, or an end panel (GameFlow.ScreenChanged).</summary>
@@ -455,6 +470,7 @@ namespace CubeHaul.Presentation.Session
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             undo.Clear();
             help.Clear();
+            LastReward = LevelReward.Nothing;
             UndoPolicy.NewLevel();
             WildPolicy.NewLevel();
             ShufflePolicy.NewLevel();
@@ -591,7 +607,8 @@ namespace CubeHaul.Presentation.Session
                 if (b == UndoBlock.Won) return b;
                 if (Paused || flow.Screen == FlowScreen.Start) return UndoBlock.NotPlaying;
                 if (b != UndoBlock.None) return b;
-                return UndoPolicy.CanUse(BoosterKind.Undo) ? UndoBlock.None : UndoBlock.NoneLeft;
+                if (!UndoPolicy.CanUse(BoosterKind.Undo)) return UndoBlock.NoneLeft;
+                return CanAfford(EconomyProducts.Undo) ? UndoBlock.None : UndoBlock.NoCoins;
             }
         }
 
@@ -606,14 +623,25 @@ namespace CubeHaul.Presentation.Session
         public bool Undo()
         {
             if (!CanUndo) return false;
-            double remainder = undo.Checkpoint.ClockRemainder;
-            GameSession restored = undo.Undo(loop.Session);
-            if (restored == null) return false;
-            UndoPolicy.Spend(BoosterKind.Undo);
-            help.Record(BoosterKind.Undo);
-            Adopt(restored, remainder);
-            Undone?.Invoke(this);
-            return true;
+            CoinPurchase purchase = BeginPurchase(EconomyProducts.Undo);
+            if (purchase != null && !purchase.Ok) return false;
+            try
+            {
+                double remainder = undo.Checkpoint.ClockRemainder;
+                GameSession restored = undo.Undo(loop.Session);
+                if (restored == null) return false;
+                UndoPolicy.Spend(BoosterKind.Undo);
+                help.Record(BoosterKind.Undo);
+                Adopt(restored, remainder);
+                Pay(purchase);
+                Undone?.Invoke(this);
+                return true;
+            }
+            finally
+            {
+                // Not done (or it threw): nothing is paid.
+                purchase?.Cancel();
+            }
         }
 
         /// <summary>
@@ -651,7 +679,8 @@ namespace CubeHaul.Presentation.Session
                 if (status == GameStatus.Won) return WildBlock.Won;
                 if (Paused || flow.Screen == FlowScreen.Start) return WildBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return WildBlock.Stuck;
-                return WildPolicy.CanUse(BoosterKind.WildTruck) ? WildBlock.None : WildBlock.NoneLeft;
+                if (!WildPolicy.CanUse(BoosterKind.WildTruck)) return WildBlock.NoneLeft;
+                return CanAfford(EconomyProducts.WildTruck) ? WildBlock.None : WildBlock.NoCoins;
             }
         }
 
@@ -672,12 +701,22 @@ namespace CubeHaul.Presentation.Session
         public TruckMotion SendWildTruck(int cell)
         {
             if (WildBlockerFor(cell) != WildBlock.None) return null;
-            TruckMotion truck = loop.Session.SendWildTruck(cell);
-            if (truck == null) return null;
-            WildPolicy.Spend(BoosterKind.WildTruck);
-            help.Record(BoosterKind.WildTruck);
-            WildTruckSent?.Invoke(truck);
-            return truck;
+            CoinPurchase purchase = BeginPurchase(EconomyProducts.WildTruck);
+            if (purchase != null && !purchase.Ok) return null;
+            try
+            {
+                TruckMotion truck = loop.Session.SendWildTruck(cell);
+                if (truck == null) return null;
+                WildPolicy.Spend(BoosterKind.WildTruck);
+                help.Record(BoosterKind.WildTruck);
+                Pay(purchase);
+                WildTruckSent?.Invoke(truck);
+                return truck;
+            }
+            finally
+            {
+                purchase?.Cancel();
+            }
         }
 
         /// <summary>
@@ -715,7 +754,8 @@ namespace CubeHaul.Presentation.Session
                 if (status == GameStatus.Won) return ShuffleBlock.Won;
                 if (Paused || flow.Screen == FlowScreen.Start) return ShuffleBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return ShuffleBlock.Stuck;
-                return ShufflePolicy.CanUse(BoosterKind.Shuffle) ? ShuffleBlock.None : ShuffleBlock.NoneLeft;
+                if (!ShufflePolicy.CanUse(BoosterKind.Shuffle)) return ShuffleBlock.NoneLeft;
+                return CanAfford(EconomyProducts.Shuffle) ? ShuffleBlock.None : ShuffleBlock.NoCoins;
             }
         }
 
@@ -740,12 +780,23 @@ namespace CubeHaul.Presentation.Session
         {
             ShuffleBlock b = ShuffleBlocker;
             if (b != ShuffleBlock.None) return ShufflePlan.Refused(b);
-            ShufflePlan plan = loop.Session.Shuffle();
-            if (!plan.Ok) return plan;
-            ShufflePolicy.Spend(BoosterKind.Shuffle);
-            help.Record(BoosterKind.Shuffle);
-            TrayShuffled?.Invoke(plan);
-            return plan;
+            CoinPurchase purchase = BeginPurchase(EconomyProducts.Shuffle);
+            if (purchase != null && !purchase.Ok) return ShufflePlan.Refused(ShuffleBlock.NoCoins);
+            try
+            {
+                ShufflePlan plan = loop.Session.Shuffle();
+                // No new order (none better, the game moved on): nothing is paid.
+                if (!plan.Ok) return plan;
+                ShufflePolicy.Spend(BoosterKind.Shuffle);
+                help.Record(BoosterKind.Shuffle);
+                Pay(purchase);
+                TrayShuffled?.Invoke(plan);
+                return plan;
+            }
+            finally
+            {
+                purchase?.Cancel();
+            }
         }
 
         /// <summary>Plays <paramref name="session"/> (a restored one) instead of the current one, the level and screen kept.</summary>
@@ -797,16 +848,171 @@ namespace CubeHaul.Presentation.Session
 
         /// <summary>
         /// The +1 Slot booster: GameEngine.AddSlot through the session, once per level, up to six slots, not after a win.
-        /// It un-sticks a stuck game; the stuck panel closes on the next frame. Free for now.
+        /// It un-sticks a stuck game; the stuck panel closes on the next frame. Free in classic play; with the economy on
+        /// (Task 37) it costs coins, paid once the slot is added: without enough coins nothing happens and
+        /// <see cref="PurchaseRefused"/> says so.
         /// </summary>
         public bool AddSlot()
         {
-            if (loop == null || !loop.Session.AddSlot()) return false;
-            help.RecordSlotAdd();
+            if (loop == null || !loop.Session.CanAddSlot) return false;
+            CoinPurchase purchase = BeginPurchase(EconomyProducts.AddSlot);
+            if (purchase != null && !purchase.Ok)
+            {
+                PurchaseRefused?.Invoke(EconomyProducts.AddSlot);
+                return false;
+            }
+            try
+            {
+                if (!loop.Session.AddSlot()) return false;
+                help.RecordSlotAdd();
+                Pay(purchase);
+                return true;
+            }
+            finally
+            {
+                purchase?.Cancel();
+            }
+        }
+
+        /// <summary>+1 Slot is still there this level (the game's rule; the coins are <see cref="CanAffordAddSlot"/>).</summary>
+        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot;
+
+        /// <summary>The coins for +1 Slot are there (always, with the economy off).</summary>
+        public bool CanAffordAddSlot => CanAfford(EconomyProducts.AddSlot);
+
+        // ---- The coin economy (Task 37, docs/ECONOMY.md) ----
+
+        /// <summary>
+        /// The economy is on: prices and rewards. Off by default (classic play, the 44 classic levels and every booster as
+        /// before: free, the wallet untouched). Turned on in the Inspector or by code.
+        /// </summary>
+        public bool EconomyEnabled
+        {
+            get => economy;
+            set
+            {
+                if (economy == value) return;
+                economy = value;
+                economyService = null;
+            }
+        }
+
+        /// <summary>The prices and rewards: <see cref="UseEconomyConfig"/>'s, else economy.json's, else the draft defaults.</summary>
+        public EconomyConfig EconomyConfig
+        {
+            get
+            {
+                if (economyValues != null) return economyValues;
+                if (economyConfig != null)
+                {
+                    economyValues = EconomyConfig.Read(economyConfig.text, out var problems);
+                    if (economyValues == null)
+                        Debug.LogWarning("GameSessionDriver: the economy config has problems; the defaults are used:\n" + string.Join("\n", problems), this);
+                }
+                return economyValues ?? (economyValues = EconomyConfig.Default);
+            }
+        }
+
+        /// <summary>Uses these prices and rewards (tests, tuning); null: back to economy.json or the defaults.</summary>
+        public void UseEconomyConfig(EconomyConfig config)
+        {
+            economyValues = config;
+            economyService = null;
+        }
+
+        /// <summary>The economy file (the game scene sets economy.json).</summary>
+        public TextAsset EconomyConfigAsset
+        {
+            get => economyConfig;
+            set
+            {
+                economyConfig = value;
+                economyValues = null;
+                economyService = null;
+            }
+        }
+
+        /// <summary>
+        /// The economy over the player's wallet (made on first use for the progress loaded), or null without levels. On,
+        /// it opens once (the starting coins; nothing won before pays afterwards) and pays any star owed, saved at once.
+        /// </summary>
+        public EconomyService Economy
+        {
+            get
+            {
+                PlayerProgress progress = Progress;
+                if (progress == null) return null;
+                if (economyService == null || economyService.Progress != progress)
+                {
+                    economyService = new EconomyService(progress, EconomyConfig, economy);
+                    if (economy)
+                    {
+                        bool opened = economyService.Open();
+                        int owed = economyService.Reconcile();
+                        if (opened || owed > 0) Save();
+                    }
+                }
+                return economyService;
+            }
+        }
+
+        /// <summary>The coins, or 0 (no levels).</summary>
+        public int Coins => Economy?.Balance ?? 0;
+
+        /// <summary>What a product costs now: 0 with the economy off.</summary>
+        public int PriceOf(string productId)
+        {
+            EconomyService e = Economy;
+            return e != null ? e.PriceOf(productId) : 0;
+        }
+
+        /// <summary>The coins for the product are there (always with the economy off or without levels).</summary>
+        public bool CanAfford(string productId)
+        {
+            EconomyService e = Economy;
+            return e == null || !e.Enabled || e.CanAfford(productId);
+        }
+
+        /// <summary>The coins the last win paid (Nothing: none, or the economy off).</summary>
+        public LevelReward LastReward { get; private set; } = LevelReward.Nothing;
+
+        /// <summary>
+        /// Pays for a hint that pointed at a crate (HintController, Task 32): true when paid (or free). False: not enough
+        /// coins, nothing paid and <see cref="PurchaseRefused"/> raised; the hint is not shown.
+        /// </summary>
+        public bool PayForHint()
+        {
+            CoinPurchase purchase = BeginPurchase(EconomyProducts.Hint);
+            if (purchase == null) return true;
+            if (!purchase.Ok)
+            {
+                PurchaseRefused?.Invoke(EconomyProducts.Hint);
+                return false;
+            }
+            Pay(purchase);
             return true;
         }
 
-        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot;
+        /// <summary>Why a product cannot be bought: "Undo costs 5 coins; you have 3."</summary>
+        public string NoCoinsText(string productId)
+        {
+            EconomyService e = Economy;
+            return EconomyTexts.NotEnoughLine(productId, e != null ? e.PriceOf(productId) : 0, e != null ? e.Available : 0);
+        }
+
+        /// <summary>A purchase begun before an action (null with the economy off or without levels: free).</summary>
+        CoinPurchase BeginPurchase(string productId)
+        {
+            EconomyService e = Economy;
+            return e != null && e.Enabled ? e.Begin(productId) : null;
+        }
+
+        /// <summary>The action happened: the purchase is paid and the wallet saved with the progress.</summary>
+        void Pay(CoinPurchase purchase)
+        {
+            if (purchase == null || !purchase.Commit()) return;
+            if (purchase.Transaction != null) Save();
+        }
 
         void OnSpeedChanged(int value)
         {
@@ -847,9 +1053,13 @@ namespace CubeHaul.Presentation.Session
                 {
                     LevelResult result = PreviewResult();
                     Catalog.Complete(playing, result);
+                    // The coins for its new stars (Task 37), from the progress just recorded: paid once, saved with the win.
+                    EconomyService e = Economy;
+                    LastReward = e != null ? e.Reward(result.LevelId, result.ResultId) : LevelReward.Nothing;
                     flow.Finish(result);
                     Save();
                     LevelFinished?.Invoke(result);
+                    if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
                 }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +

@@ -112,7 +112,7 @@ Her kazanılan bölüm 1–3 yıldız alıyor:
 - Kazanma paneli yıldızları, nedenini ve en iyiyi gösteriyor; bölüm menüsü her bölümün en iyi yıldızını gösteriyor.
 - En iyi yıldız bölüm kimliğiyle kaydediliyor ve düşük skor onu düşürmüyor (kayıt şeması 3).
 - Eski kayıtlarda tamamlanan bölümler korunuyor ve 1 yıldızla (legacy) görünüyor.
-- Her sonuç ileride ödül için benzersiz bir kimlik alıyor; henüz coin verilmiyor.
+- Her sonuç benzersiz bir kimlik alıyor; coin ekonomisi açıksa yeni yıldızlar bu kimlikle bir kez ödeniyor.
 
 Ayrıntılar: [docs/STARS.md](docs/STARS.md).
 
@@ -121,6 +121,33 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~StarT
 ```
 
 Sahnedeki yıldız testleri PlayMode'da (`StarSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
+## Coin ekonomisi
+
+Tamamen çevrimdışı, sanal coin ekonomisi: reklam, ödeme, IAP ya da gerçek para yok. Bir özellik bayrağıyla açılıyor
+(`GameSessionDriver` → **Economy**) ve **varsayılan olarak kapalı**. Kapalıyken klasik oyun aynen kalıyor: her şey
+ücretsiz, +1 Slot bedava, cüzdana dokunulmuyor.
+
+Açıkken:
+
+- Hint 10, Undo 5, Wild Truck 30, Shuffle 20, +1 Slot 25 coin. Bunlar taslak denge değerleri;
+  `Gameplay/Economy/economy.json`'da duruyorlar.
+- Başlangıçta bir kez 100 coin veriliyor.
+- Bir bölümün ilk kazanılması 20, ilk 2 yıldız 10, ilk 3 yıldız 15 coin ediyor. Her kilometre taşı bir kez ödeniyor;
+  tekrar oynanış yeni yıldız olmadan coin vermiyor.
+- Ücret yalnızca eylem gerçekleşince alınıyor. Reddedilen ya da iptal edilen eylem hiçbir şey harcamıyor. Undo ve
+  Restart iade yapmıyor.
+- Bakiye asla negatif olmuyor ve taşmıyor.
+- Coin'ler ilerlemeyle aynı kayıtta tutuluyor (kayıt şeması 4), yani kazanma ve ödülü birbirinden ayrılamıyor.
+- Eski kayıtlar korunuyor; daha önce kazanılan bölümler geriye dönük coin vermiyor.
+
+Ayrıntılar: [docs/ECONOMY.md](docs/ECONOMY.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~EconomyTests"
+```
+
+Sahnedeki ekonomi testleri PlayMode'da (`EconomySceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
 ## Kayıt güvenliği
 

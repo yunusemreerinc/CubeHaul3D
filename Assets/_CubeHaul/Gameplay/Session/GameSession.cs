@@ -112,7 +112,8 @@ namespace CubeHaul.Gameplay.Session
         public bool ShowsEndPanel => OverlayDelay >= SimConstants.EndPanelDelay;
         /// <summary>
         /// The +1 Slot booster is still there: once per level, up to MAX_SLOTS, not after a win (main.ts canSlot, B-30).
-        /// Free for now: no ad or purchase stands in front of it (Task 17).
+        /// The session never charges for it: no ad or purchase stands in front of it (Task 17); with the coin economy on,
+        /// GameSessionDriver.AddSlot pays for it once it is added (Task 37, docs/ECONOMY.md).
         /// </summary>
         public bool CanAddSlot => !SlotBoostUsed && Game.State.SlotCount < SimConstants.MaxSlots && Game.Status != GameStatus.Won;
 

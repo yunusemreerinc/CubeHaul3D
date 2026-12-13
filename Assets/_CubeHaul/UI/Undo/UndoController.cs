@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Undo;
 using CubeHaul.Presentation.Session;
@@ -80,7 +81,7 @@ namespace CubeHaul.UI.Undo
             UndoBlock why = driver.UndoBlocker;
             bool done = why == UndoBlock.None && driver.Undo();
             LastAnswer = done ? UndoBlock.None : why == UndoBlock.None ? UndoBlock.NothingToUndo : why;
-            Show(UndoTexts.Get(UndoTexts.KeyOf(LastAnswer)));
+            Show(LastAnswer == UndoBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Undo) : UndoTexts.Get(UndoTexts.KeyOf(LastAnswer)));
             return done;
         }
 

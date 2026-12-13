@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CubeHaul.Gameplay.Economy;
 
 namespace CubeHaul.Gameplay.Progress
 {
@@ -8,12 +9,13 @@ namespace CubeHaul.Gameplay.Progress
     /// Levels are named by their <c>levelId</c>, never by their place in the list, so adding, moving or removing
     /// levels in a later version never shifts anyone's progress onto other levels. Ids of levels this version does not
     /// know are kept as they are (a level taken out and put back keeps its completion). From schema 3 (Task 36,
-    /// docs/STARS.md) it also keeps each level's best stars and the count of results recorded. Engine-free.
+    /// docs/STARS.md) it also keeps each level's best stars and the count of results recorded; from schema 4 (Task 37,
+    /// docs/ECONOMY.md) the coin <see cref="Wallet"/>, so coins and progress are always saved together. Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 3;
+        public const int CurrentSchemaVersion = 4;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -111,9 +113,24 @@ namespace CubeHaul.Gameplay.Progress
         public static string FormatResultId(int sequence, string levelId) =>
             "result-" + sequence.ToString("D6", System.Globalization.CultureInfo.InvariantCulture) + "-" + levelId;
 
+        // ---- Coins (schema 4, Task 37) ----
+
+        Wallet wallet = new Wallet();
+
+        /// <summary>
+        /// The player's coins (Task 37, docs/ECONOMY.md): balance, transaction count, starting coins given, stars already
+        /// paid for. Kept in this save so a win and its reward are written in the same snapshot. A save from before schema
+        /// 4 reads with an empty wallet (0 coins, nothing given yet).
+        /// </summary>
+        public Wallet Wallet
+        {
+            get => wallet;
+            set => wallet = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone() };
             foreach (string id in completed) copy.MarkCompleted(id);
             foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
@@ -122,7 +139,8 @@ namespace CubeHaul.Gameplay.Progress
         public bool ContentEquals(PlayerProgress other)
         {
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
-                TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count) return false;
+                TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count ||
+                !wallet.ContentEquals(other.wallet)) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
             for (int i = 0; i < starred.Count; i++)
@@ -131,6 +149,6 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         public override string ToString() =>
-            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}";
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}";
     }
 }

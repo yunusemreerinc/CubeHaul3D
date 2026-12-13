@@ -23,6 +23,7 @@ namespace CubeHaul.EditorTools
         const string LevelsFolder = "Assets/_CubeHaul/Levels/Content";
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
         const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
+        const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
         const string AutoKey = "CubeHaul.GameSceneBuilder.AutoChecked";
 
         static GameSceneBuilder()
@@ -78,6 +79,8 @@ namespace CubeHaul.EditorTools
             GameSceneComposer.Composition built = GameSceneComposer.Compose(library, EnsureCubeMaterial(), TruckPrefabBuilder.EnsurePrefab(), EnsureParticleMaterial());
             // The game scene keeps the player's progress in its save file (Task 19); composed elsewhere (tests) it stays in memory.
             built.Session.SaveProgress = true;
+            // The economy's prices and rewards (Task 37); the economy itself stays off (classic play) until turned on.
+            built.Session.EconomyConfigAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(EconomyPath);
             // And the settings in theirs (Task 23).
             built.Settings.SaveSettings = true;
             // And opens on Home (Task 30; before it, the theme cards of Task 20); composed elsewhere Home stays closed.

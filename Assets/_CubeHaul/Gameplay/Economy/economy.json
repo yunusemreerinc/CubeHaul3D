@@ -1,0 +1,17 @@
+{
+  "format": "cubehaul.economy",
+  "schemaVersion": 1,
+  "prices": {
+    "hint": 10,
+    "undo": 5,
+    "wild-truck": 30,
+    "shuffle": 20,
+    "add-slot": 25
+  },
+  "rewards": {
+    "starting": 100,
+    "firstWin": 20,
+    "secondStar": 10,
+    "thirdStar": 15
+  }
+}

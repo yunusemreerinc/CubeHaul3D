@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Shuffle;
 using CubeHaul.Presentation.Session;
@@ -75,7 +76,7 @@ namespace CubeHaul.UI.Shuffle
             if (driver == null) return false;
             ShufflePlan plan = driver.Shuffle();
             LastAnswer = plan;
-            Show(ShuffleTexts.Get(ShuffleTexts.KeyOf(plan, driver.CanAddSlot)));
+            Show(!plan.Ok && plan.Block == ShuffleBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Shuffle) : ShuffleTexts.Get(ShuffleTexts.KeyOf(plan, driver.CanAddSlot)));
             return plan.Ok;
         }
 

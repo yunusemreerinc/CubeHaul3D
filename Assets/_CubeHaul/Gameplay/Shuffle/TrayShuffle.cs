@@ -34,6 +34,8 @@ namespace CubeHaul.Gameplay.Shuffle
         Locked,
         /// <summary>Every Shuffle of this level is used (a limit set on the booster policy).</summary>
         NoneLeft,
+        /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
+        NoCoins,
     }
 
     /// <summary>How good the new order looked when it was chosen. Never a guarantee (see <see cref="WinFound"/>).</summary>
@@ -336,6 +338,7 @@ namespace CubeHaul.Gameplay.Shuffle
         public const string NotPlaying = "shuffle.block.not_playing";
         public const string Locked = "shuffle.block.locked";
         public const string NoneLeft = "shuffle.block.none_left";
+        public const string NoCoins = "shuffle.block.no_coins";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -353,6 +356,7 @@ namespace CubeHaul.Gameplay.Shuffle
             [NotPlaying] = "The Shuffle works while you play.",
             [Locked] = "No Shuffle in the tutorial.",
             [NoneLeft] = "No Shuffles left for this level.",
+            [NoCoins] = "Not enough coins for a Shuffle.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -383,6 +387,7 @@ namespace CubeHaul.Gameplay.Shuffle
                 case ShuffleBlock.Disabled: return Disabled;
                 case ShuffleBlock.NotPlaying: return NotPlaying;
                 case ShuffleBlock.Locked: return Locked;
+                case ShuffleBlock.NoCoins: return NoCoins;
                 default: return NoneLeft;
             }
         }

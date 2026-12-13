@@ -130,7 +130,7 @@ namespace CubeHaul.UI
             if (addSlotButton.interactable != can) addSlotButton.interactable = can;
             if (addSlotButton.targetGraphic != null)
             {
-                Color c = driver.CanAddSlot ? SlotGreen : SlotSpent;
+                Color c = driver.CanAddSlot && driver.CanAffordAddSlot ? SlotGreen : SlotSpent;
                 if (addSlotButton.targetGraphic.color != c) addSlotButton.targetGraphic.color = c;
             }
         }

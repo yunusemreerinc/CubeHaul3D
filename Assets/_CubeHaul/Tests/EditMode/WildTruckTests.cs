@@ -432,7 +432,7 @@ namespace CubeHaul.Tests.EditMode
                 string key = WildTexts.KeyOf(block);
                 Assert.That(WildTexts.Get(key), Is.Not.EqualTo(key).And.Not.Empty, block.ToString());
             }
-            Assert.That(WildTexts.Keys.Count(), Is.EqualTo(14));
+            Assert.That(WildTexts.Keys.Count(), Is.EqualTo(15));
         }
     }
 }
