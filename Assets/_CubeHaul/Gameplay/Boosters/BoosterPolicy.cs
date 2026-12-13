@@ -14,6 +14,8 @@ namespace CubeHaul.Gameplay.Boosters
         Undo = 1,
         /// <summary>A Wild Truck for a cube the player picks (Task 34, docs/WILD_TRUCK.md); off unless a mode turns it on.</summary>
         WildTruck = 2,
+        /// <summary>Shuffle the tray (Task 35, docs/SHUFFLE.md); off unless a mode turns it on.</summary>
+        Shuffle = 3,
     }
 
     /// <summary>

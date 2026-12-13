@@ -53,6 +53,8 @@ dokunuştan sonra hız değiştirildiyse geri alma eski hızı da geri getiriyor
 - **Kazanılmış** oyun (son küp toplandı) geri alınamıyor: bölüm tamamlanmış olarak kaydediliyor.
 - Hamleden sonra **+1 Slot** kullanıldıysa geri alınamıyor: geri almak güçlendiriciyi geri verirdi.
 - Hamleden sonra bir **joker kamyon** gönderildiyse de geri alınamıyor (Görev 34, `WILD_TRUCK.md`), aynı nedenle.
+- Hamleden sonra **tepsi karıştırıldıysa** da geri alınamıyor (Görev 35, `SHUFFLE.md`, `UndoBlock.ShuffleSince`), aynı
+  nedenle.
 - Yeniden başlatma, başka bölüm, Leave: geri alınacak bir şey yok.
 - Başlangıç ekranında, menü açıkken, duraklatılmışken ve **öğreticide** yok.
 

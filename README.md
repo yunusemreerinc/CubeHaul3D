@@ -75,6 +75,28 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~WildT
 
 Sahnedeki joker kamyon PlayMode testlerinde (`WildTruckSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Tepsiyi karıştırma (Shuffle)
+
+İsteğe bağlı bir güçlendirici ve varsayılan olarak **kapalı**: klasik oyun ve klasik bölümler değişmedi. Inspector'da
+`GameSessionDriver` → **Shuffle** ile açılınca alt çubukta **Shuffle** görünüyor.
+
+- Yalnızca tepsideki kasaların yeri değişiyor. Her sütun uzunluğunu, her kasa kimliğini, rengini ve sayısını koruyor;
+  slotlar, yoldaki kamyonlar ve tahta olduğu gibi kalıyor.
+- Sıra, oturumun seed'i ve karıştırma sayacıyla Fisher-Yates'ten geliyor. Aynı durum ve seed hep aynı sırayı veriyor;
+  önizleme hiçbir şey çekmiyor.
+- En fazla 6 sıra deneniyor. Önde hemen başlayabilecek bir kasa olan sıralar ileri oynanıyor ve resmi temizleyen ilk
+  sıra seçiliyor. Kart çözüm bulunup bulunmadığını söylüyor; bulunmadıysa bunun bir garanti olmadığını belirtiyor.
+- Uygun sıra yoksa, 0–1 kasa kaldıysa, kasaların hepsi aynıysa, oyun tıkanmışsa (kart +1 Slot'u öneriyor), oyun
+  kazanılmışsa ya da öğretici sürüyorsa reddediliyor. Ret hiçbir şey harcamıyor.
+
+Ayrıntılar: [docs/SHUFFLE.md](docs/SHUFFLE.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~ShuffleTests"
+```
+
+Sahnedeki karıştırma PlayMode testlerinde (`ShuffleSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

@@ -107,7 +107,8 @@ kurtarma yok, bu yüzden tıkanmış oyunda joker kamyon reddediliyor ve tıkanm
   | Undo | +31 | 50 |
   | Wild | +86 | 52 |
 
-  Mod kapalıyken düğme gizli ve alt çubuk eskisiyle aynı. Mod kaydedilmiyor.
+  Mod kapalıyken düğme gizli ve alt çubuk eskisiyle aynı. Mod kaydedilmiyor. Görev 35'ten beri alt çubuğu
+  `BoosterBar` diziyor (Shuffle ile birlikte açıkken düzen: `SHUFFLE.md` §7).
 - **Kullanım:** `GameSessionDriver.WildPolicy` (ortak `BoosterPolicy`). Varsayılan değeri ücretsiz ve sınırsız; bölüm
   başına bir sınır konabiliyor.
   - Yalnızca gerçekten gönderilen joker kamyon bir kullanım sayılıyor. Reddedilen ya da iptal edilen bir seçim bir şey

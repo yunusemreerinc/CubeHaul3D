@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Session;
+using CubeHaul.Gameplay.Shuffle;
 
 namespace CubeHaul.Gameplay.Undo
 {
@@ -25,6 +26,8 @@ namespace CubeHaul.Gameplay.Undo
         NoneLeft,
         /// <summary>A Wild Truck was sent after the move (Task 34): undoing the move would give it back.</summary>
         WildTruckSince,
+        /// <summary>The tray was shuffled after the move (Task 35): undoing the move would give the shuffle back.</summary>
+        ShuffleSince,
     }
 
     /// <summary>
@@ -72,7 +75,8 @@ namespace CubeHaul.Gameplay.Undo
     /// session made from that checkpoint, which replaces the one being played. Only the last move goes back, once:
     /// <list type="bullet">
     /// <item>a tap that was refused (an empty column, every slot full, the game over) keeps the checkpoint before;</item>
-    /// <item>+1 Slot after the move drops it (undoing it would give the booster back);</item>
+    /// <item>+1 Slot, a Wild Truck (Task 34) or a Shuffle (Task 35) after the move drops it (undoing it would give the
+    /// booster back);</item>
     /// <item>a won game cannot go back (the level is saved as won);</item>
     /// <item>a stuck game can: it is not saved, and going back a move is what undo is for;</item>
     /// <item>a session other than the one the move was made in (a restart, another level) has nothing to undo.</item>
@@ -87,6 +91,7 @@ namespace CubeHaul.Gameplay.Undo
         UndoBlock gone = UndoBlock.NothingToUndo;
         Action onSlotAdded;
         Action<Trucks.TruckMotion, WildSource> onWild;
+        Action<ShufflePlan> onShuffled;
 
         /// <summary>The checkpoint of the last move, or null.</summary>
         public SessionCheckpoint Checkpoint => checkpoint;
@@ -153,12 +158,22 @@ namespace CubeHaul.Gameplay.Undo
             if (owner == session) return;
             if (owner != null && onSlotAdded != null) owner.SlotAdded -= onSlotAdded;
             if (owner != null && onWild != null) owner.WildTruckSent -= onWild;
+            if (owner != null && onShuffled != null) owner.TrayShuffled -= onShuffled;
             owner = session;
             if (owner == null) return;
             onSlotAdded = OnSlotAdded;
             owner.SlotAdded += onSlotAdded;
             onWild = OnWild;
             owner.WildTruckSent += onWild;
+            onShuffled = OnShuffled;
+            owner.TrayShuffled += onShuffled;
+        }
+
+        void OnShuffled(ShufflePlan plan)
+        {
+            if (checkpoint == null) return;
+            checkpoint = null;
+            gone = UndoBlock.ShuffleSince;
         }
 
         void OnWild(Trucks.TruckMotion truck, WildSource source)
@@ -189,6 +204,7 @@ namespace CubeHaul.Gameplay.Undo
         public const string Locked = "undo.block.locked";
         public const string NoneLeft = "undo.block.none_left";
         public const string WildTruckSince = "undo.block.wild_truck";
+        public const string ShuffleSince = "undo.block.shuffle";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -202,6 +218,7 @@ namespace CubeHaul.Gameplay.Undo
             [Locked] = "No undo in the tutorial.",
             [NoneLeft] = "No undos left for this level.",
             [WildTruckSince] = "A Wild Truck was sent after that move, so it can't be undone.",
+            [ShuffleSince] = "The tray was shuffled after that move, so it can't be undone.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -221,6 +238,7 @@ namespace CubeHaul.Gameplay.Undo
                 case UndoBlock.NotPlaying: return NotPlaying;
                 case UndoBlock.Locked: return Locked;
                 case UndoBlock.WildTruckSince: return WildTruckSince;
+                case UndoBlock.ShuffleSince: return ShuffleSince;
                 default: return NoneLeft;
             }
         }

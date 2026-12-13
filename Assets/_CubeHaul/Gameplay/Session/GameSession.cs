@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Roads;
+using CubeHaul.Gameplay.Shuffle;
 using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Gameplay.Wild;
 using CubeHaul.Levels;
@@ -52,6 +53,8 @@ namespace CubeHaul.Gameplay.Session
             Frames = from.Frames;
             SlotBoostUsed = from.SlotBoostUsed;
             WildTrucksSent = from.WildTrucksSent;
+            Seed = from.Seed;
+            ShufflesDone = from.ShufflesDone;
             OverlayDelay = from.OverlayDelay;
             docked = IsDocked;
         }
@@ -62,8 +65,9 @@ namespace CubeHaul.Gameplay.Session
         /// <summary>
         /// An independent copy of the whole session as it is now (Task 33, docs/UNDO.md): the game (board, claims, tray,
         /// slots), the slot cooldowns and the crates still flying, every truck where it is (ramp queues, the road, loading),
-        /// the speed, the clocks and the +1 Slot flag. Nothing is shared but the level's fixed data; the copy sends no
-        /// event to anyone listening to this one. The rules have no randomness, so nothing else is needed for the copy to
+        /// the speed, the clocks, the +1 Slot flag, the Wild Trucks sent and the Shuffle's seed and count (Task 35).
+        /// Nothing is shared but the level's fixed data; the copy sends no event to anyone listening to this one. The rules
+        /// have no randomness (the Shuffle draws only from the seed and count), so nothing else is needed for the copy to
         /// play exactly as this one would.
         /// </summary>
         public GameSession Copy() => new GameSession(this);
@@ -90,6 +94,13 @@ namespace CubeHaul.Gameplay.Session
         public bool SlotBoostUsed { get; private set; }
         /// <summary>Wild Trucks sent this game (Task 34).</summary>
         public int WildTrucksSent { get; private set; }
+        /// <summary>
+        /// The session's seed (Task 35): with <see cref="ShufflesDone"/>, where the Shuffle's random orders come from. The
+        /// rules themselves have no randomness; a scene sets it when the level starts (TrayShuffle.SeedFor its id).
+        /// </summary>
+        public int Seed { get; set; }
+        /// <summary>Shuffles done this game (Task 35): each one draws new orders.</summary>
+        public int ShufflesDone { get; private set; }
         /// <summary>Real seconds since the game ended and the last truck came home (main.ts overlayDelay, B-36).</summary>
         public double OverlayDelay { get; private set; }
 
@@ -122,6 +133,8 @@ namespace CubeHaul.Gameplay.Session
         /// </summary>
         public event Action<TruckMotion, WildSource> WildTruckSent;
         public event Action<int> SpeedChanged;
+        /// <summary>The tray was shuffled (Task 35): the plan applied. Only the tray changed.</summary>
+        public event Action<ShufflePlan> TrayShuffled;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -228,6 +241,36 @@ namespace CubeHaul.Gameplay.Session
             WildTruckSent?.Invoke(truck, source);
             if (source.InSlot && source.Emptied) CrateEmptied?.Invoke(source.Slot, source.Color);
             return truck;
+        }
+
+        /// <summary>
+        /// The next Shuffle's plan (Task 35, docs/SHUFFLE.md): a preview, nothing changes (<see cref="TrayShuffle.Plan"/>).
+        /// </summary>
+        public ShufflePlan PlanShuffle(int maxCandidates = TrayShuffle.DefaultCandidates, int maxTicks = TrayShuffle.DefaultMaxTicks) =>
+            TrayShuffle.Plan(this, maxCandidates, maxTicks);
+
+        /// <summary>
+        /// Shuffles the tray (Task 35, docs/SHUFFLE.md): plans, then applies (<see cref="ApplyShuffle"/>). The plan says what
+        /// happened: <see cref="ShufflePlan.Ok"/> when the tray changed, otherwise why not (nothing changed).
+        /// </summary>
+        public ShufflePlan Shuffle(int maxCandidates = TrayShuffle.DefaultCandidates, int maxTicks = TrayShuffle.DefaultMaxTicks)
+        {
+            ShufflePlan plan = PlanShuffle(maxCandidates, maxTicks);
+            return !plan.Ok || ApplyShuffle(plan) ? plan : ShufflePlan.Refused(ShuffleBlock.Stale);
+        }
+
+        /// <summary>
+        /// Puts the tray in the plan's order: only the tray changes (no slot, flight, truck or cube), the shuffle count goes
+        /// up and <see cref="TrayShuffled"/> is raised. False, and nothing changes, for a refusal or a plan made for another
+        /// state (stale: a tap, a truck sent or a cube collected since, another shuffle, another session).
+        /// </summary>
+        public bool ApplyShuffle(ShufflePlan plan)
+        {
+            if (!TrayShuffle.Fits(plan, this) || Game.Status != GameStatus.Playing) return false;
+            if (!Game.RearrangeTray(plan.Order)) return false;
+            ShufflesDone++;
+            TrayShuffled?.Invoke(plan);
+            return true;
         }
 
         /// <summary>One frame of main.ts update(<paramref name="realSeconds"/>); see the class notes for the order.</summary>
