@@ -86,6 +86,7 @@ namespace CubeHaul.Gameplay.Trucks
             CarScale = from.CarScale;
             Slot = from.Slot;
             Color = from.Color;
+            Wild = from.Wild;
             State = from.State;
             X = from.X;
             Y = from.Y;
@@ -119,6 +120,8 @@ namespace CubeHaul.Gameplay.Trucks
         /// <summary>The slot that sent it and the palette color it hauls; -1 when sent by hand.</summary>
         public int Slot { get; } = -1;
         public int Color { get; } = -1;
+        /// <summary>A Wild Truck (Task 34, docs/WILD_TRUCK.md): sent by the player for a cube they chose, not by a slot.</summary>
+        public bool Wild { get; internal set; }
         public PointD Cube { get; }
         public double CarScale { get; }
 

@@ -43,6 +43,7 @@ namespace CubeHaul.Presentation.Trucks
         double lastOdometer;
         Vector3 cargoScale;
         bool cargoScaleKnown;
+        GameObject wildMark;
 
         public Renderer[] Paint => paint;
         public Renderer[] Trim => trim;
@@ -117,6 +118,46 @@ namespace CubeHaul.Presentation.Trucks
             }
             cargo.transform.localScale = new Vector3(cargoScale.x * scale, cargoScale.y / Mathf.Max(0.01f, scale), cargoScale.z * scale);
         }
+
+        /// <summary>
+        /// The Wild Truck's mark (Task 34, docs/WILD_TRUCK.md): a gold diamond over the cab, so a truck the player
+        /// sent stands out from the rule trucks. Made the first time it is needed (in this <paramref name="material"/>,
+        /// shared), hidden with null; the pool reuses it.
+        /// </summary>
+        public void SetWild(Material material)
+        {
+            if (material == null)
+            {
+                if (wildMark != null && wildMark.activeSelf) wildMark.SetActive(false);
+                return;
+            }
+            if (wildMark == null)
+            {
+                wildMark = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                wildMark.name = "Wild Mark";
+                var collider = wildMark.GetComponent<Collider>();
+                if (collider != null)
+                {
+                    if (Application.isPlaying) Destroy(collider);
+                    else DestroyImmediate(collider);
+                }
+                wildMark.transform.SetParent(transform, false);
+                wildMark.transform.localPosition = WildMarkAt;
+                wildMark.transform.localScale = new Vector3(4.2f, 4.2f, 4.2f);
+                wildMark.transform.localRotation = Quaternion.Euler(45f, 0f, 45f);
+                var r = wildMark.GetComponent<Renderer>();
+                r.shadowCastingMode = ShadowCastingMode.Off;
+            }
+            wildMark.GetComponent<Renderer>().sharedMaterial = material;
+            if (!wildMark.activeSelf) wildMark.SetActive(true);
+        }
+
+        /// <summary>Where the Wild Truck's mark floats, model units: over the cab.</summary>
+        public static readonly Vector3 WildMarkAt = new Vector3(0f, 19f, 4f);
+
+        /// <summary>The Wild Truck's mark is showing.</summary>
+        public bool WildMarkShown => wildMark != null && wildMark.activeSelf;
+        public Transform WildMark => wildMark != null ? wildMark.transform : null;
 
         public void SetBlobShadow(bool shown)
         {

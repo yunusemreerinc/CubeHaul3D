@@ -1,0 +1,95 @@
+using System;
+using System.Collections.Generic;
+
+namespace CubeHaul.Gameplay.Wild
+{
+    /// <summary>
+    /// Why a Wild Truck cannot go now (Task 34, docs/WILD_TRUCK.md); <see cref="None"/>: it can. The first ones come
+    /// from the game (GameSession.WildBlockerFor), the last ones from the scene around it (GameSessionDriver).
+    /// </summary>
+    public enum WildBlock
+    {
+        None = 0,
+        /// <summary>The picture is complete.</summary>
+        Won,
+        /// <summary>The game is stuck: the Wild Truck does not rescue it (the stuck panel is unchanged).</summary>
+        Stuck,
+        /// <summary>There is no cube there.</summary>
+        NoCube,
+        /// <summary>A truck is already on its way to that cube.</summary>
+        Claimed,
+        /// <summary>No road reaches that cube yet: the cubes around it have to go first.</summary>
+        Unreachable,
+        /// <summary>No crate of that color has a truck left (cannot happen while the books are right; checked all the same).</summary>
+        NoTruckLeft,
+        /// <summary>The Wild Truck is off: classic play, or this level does not have it.</summary>
+        Disabled,
+        /// <summary>Not while the level waits on its start screen, a menu is over it or it is paused.</summary>
+        NotPlaying,
+        /// <summary>Not during the tutorial.</summary>
+        Locked,
+        /// <summary>Every Wild Truck of this level is used (a limit set on the booster policy).</summary>
+        NoneLeft,
+    }
+
+    /// <summary>The Wild Truck's texts (English; keys for the localization to come).</summary>
+    public static class WildTexts
+    {
+        public const string Button = "wild.button";
+        public const string Pick = "wild.pick";
+        public const string Sent = "wild.sent";
+        public const string Cancelled = "wild.cancelled";
+        public const string Won = "wild.block.won";
+        public const string Stuck = "wild.block.stuck";
+        public const string NoCube = "wild.block.no_cube";
+        public const string Claimed = "wild.block.claimed";
+        public const string Unreachable = "wild.block.unreachable";
+        public const string NoTruckLeft = "wild.block.no_truck";
+        public const string Disabled = "wild.block.disabled";
+        public const string NotPlaying = "wild.block.not_playing";
+        public const string Locked = "wild.block.locked";
+        public const string NoneLeft = "wild.block.none_left";
+
+        static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
+        {
+            [Button] = "Wild",
+            [Pick] = "Tap a cube for the Wild Truck.",
+            [Sent] = "Wild Truck on its way!",
+            [Cancelled] = "Wild Truck cancelled.",
+            [Won] = "The picture is complete.",
+            [Stuck] = "The Wild Truck can't help now: no truck can move.",
+            [NoCube] = "Tap a cube on the picture.",
+            [Claimed] = "A truck is already on its way to that cube.",
+            [Unreachable] = "No road reaches that cube yet.",
+            [NoTruckLeft] = "No crate of that color has a truck left.",
+            [Disabled] = "No Wild Truck in this level.",
+            [NotPlaying] = "The Wild Truck works while you play.",
+            [Locked] = "No Wild Truck in the tutorial.",
+            [NoneLeft] = "No Wild Trucks left for this level.",
+        };
+
+        public static IEnumerable<string> Keys => English.Keys;
+
+        /// <summary>The text for a key; the key itself when there is none.</summary>
+        public static string Get(string key) => key != null && English.TryGetValue(key, out string text) ? text : key ?? "";
+
+        /// <summary>The key telling why (<see cref="Sent"/> for <see cref="WildBlock.None"/>).</summary>
+        public static string KeyOf(WildBlock block)
+        {
+            switch (block)
+            {
+                case WildBlock.None: return Sent;
+                case WildBlock.Won: return Won;
+                case WildBlock.Stuck: return Stuck;
+                case WildBlock.NoCube: return NoCube;
+                case WildBlock.Claimed: return Claimed;
+                case WildBlock.Unreachable: return Unreachable;
+                case WildBlock.NoTruckLeft: return NoTruckLeft;
+                case WildBlock.Disabled: return Disabled;
+                case WildBlock.NotPlaying: return NotPlaying;
+                case WildBlock.Locked: return Locked;
+                default: return NoneLeft;
+            }
+        }
+    }
+}

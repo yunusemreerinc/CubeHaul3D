@@ -127,6 +127,79 @@ namespace CubeHaul.Domain
             return output;
         }
 
+        /// <summary>
+        /// The crate a Wild Truck for a cube of <paramref name="color"/> would take its truck from, by the fixed rule
+        /// (Task 34, docs/WILD_TRUCK.md): first a docked crate of that color, lowest slot first (<paramref name="docked"/>
+        /// says which slots have landed; null = all); then the tray, front row first, each row left to right; last a crate
+        /// still flying to its slot. False when no crate of that color has a truck left. A query: nothing changes.
+        /// </summary>
+        public bool FindWildSource(int color, Func<int, bool> docked, out bool inSlot, out int slot, out int column, out int row)
+        {
+            inSlot = false;
+            slot = column = row = -1;
+            List<Crate> slots = State.slots;
+            for (int pass = 0; pass < 2; pass++)
+            {
+                if (pass == 1)
+                {
+                    int depth = 0;
+                    foreach (List<Crate> col in State.columns) depth = Math.Max(depth, col.Count);
+                    for (int r = 0; r < depth; r++)
+                        for (int c = 0; c < State.columns.Count; c++)
+                        {
+                            Crate crate = State.CrateAt(c, r);
+                            if (crate == null || crate.Color != color || crate.Count <= 0) continue;
+                            column = c;
+                            row = r;
+                            return true;
+                        }
+                }
+                for (int s = 0; s < slots.Count; s++)
+                {
+                    Crate crate = slots[s];
+                    if (crate == null || crate.Color != color || crate.Count <= 0) continue;
+                    bool landed = docked == null || docked(s);
+                    if (landed != (pass == 0)) continue;
+                    inSlot = true;
+                    slot = s;
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// A Wild Truck (Task 34, docs/WILD_TRUCK.md), as one step: the cube in <paramref name="cell"/> (any color,
+        /// reachable and not yet claimed) is claimed, and one truck of a crate of its color, chosen by
+        /// <see cref="FindWildSource"/>, stands in for it: that crate's count goes down by one, and a crate left with none
+        /// leaves (its slot is free, or the crates behind it move up). So the trucks still to come of each color always
+        /// equal its cubes not yet claimed. The cube is then collected like any other (<see cref="Collect"/>).
+        /// Refused (false, nothing changed) unless the game is Playing, the cell holds a reachable unclaimed cube and some
+        /// crate of its color has a truck left. Not part of cube-hunt: a classic game never calls it.
+        /// </summary>
+        public bool WildDispatch(int cell, Func<int, bool> docked, out Dispatch dispatch, out WildSource source)
+        {
+            dispatch = default;
+            source = default;
+            if (State.Status != GameStatus.Playing || cell < 0 || cell >= Board.CellCount) return false;
+            int color = Board.Cell(cell);
+            if (color == Cells.Empty || !Board.IsReachable(cell)) return false;
+            if (!FindWildSource(color, docked, out bool inSlot, out int slot, out int column, out int row)) return false;
+
+            Crate crate = inSlot ? State.slots[slot] : State.columns[column][row];
+            crate.Count--;
+            if (crate.Count == 0)
+            {
+                if (inSlot) State.slots[slot] = null;
+                else State.columns[column].RemoveAt(row);
+            }
+            Board.Claim(cell);
+            source = new WildSource(inSlot, slot, column, row, crate);
+            dispatch = new Dispatch(-1, cell, color);
+            UpdateStatus();
+            return true;
+        }
+
         /// <summary>A truck has picked up its claimed cube: it leaves the board and opens the space behind it.</summary>
         public void Collect(int cell)
         {

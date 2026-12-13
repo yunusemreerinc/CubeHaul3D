@@ -232,6 +232,7 @@ namespace CubeHaul.Presentation.Trucks
             visual.SetCargo(false);
             visual.SetCargoSettle(1);
             visual.SetBlobShadow(blobShadows);
+            visual.SetWild(motion.Wild ? WildMaterial : null);
             visual.ResetWheels();
             var a = new Active { Motion = motion, Visual = visual, Owned = owned, Landed = landed };
             active.Add(a);
@@ -338,6 +339,33 @@ namespace CubeHaul.Presentation.Trucks
             Vector3 parent = cube.parent != null ? cube.parent.lossyScale : Vector3.one;
             cube.localScale = new Vector3(size.x / parent.x, size.y / parent.y, size.z / parent.z);
         }
+
+        /// <summary>The Wild Truck mark's gold (Task 34), shared by every wild truck.</summary>
+        public static readonly Color WildGold = new Color32(0xff, 0xc8, 0x1e, 0xff);
+
+        Material wildMaterial;
+
+        Material WildMaterial
+        {
+            get
+            {
+                if (wildMaterial != null) return wildMaterial;
+                Material m = paintMaterial != null ? new Material(paintMaterial) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                m.name = "Wild Truck Mark";
+                m.hideFlags = HideFlags.DontSave;
+                m.SetColor("_BaseColor", WildGold);
+                m.color = WildGold;
+                if (m.HasProperty("_EmissionColor"))
+                {
+                    m.EnableKeyword("_EMISSION");
+                    m.SetColor("_EmissionColor", WildGold * 0.45f);
+                }
+                return wildMaterial = m;
+            }
+        }
+
+        /// <summary>This truck shows the Wild Truck's mark (Task 34).</summary>
+        public bool ShowsWildMark(TruckMotion motion) => VisualOf(motion) is TruckVisual v && v.WildMarkShown;
 
         void Release(Active a)
         {
