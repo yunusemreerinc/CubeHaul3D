@@ -41,6 +41,19 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~HintT
 
 Sahnedeki ipucu PlayMode testlerinde (`HintSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Son hamleyi geri alma
+
+Oyun sırasında alt çubuktaki **Undo**, oyunu son kasa dokunuşundan hemen önceki ana döndürüyor: tahta, slotlar, yoldaki
+kamyonlar, bekleme süreleri ve hız dahil. Görünümler geri gelen oturumdan yeniden kuruluyor. Yalnızca son hamle bir kez
+geri alınıyor. Kazanılmış bölümde, hamleden sonra +1 Slot kullanıldıysa ve öğreticide geri alınamıyor; düğme nedenini
+söylüyor. Tıkanma panelinde de var. Şimdilik ücretsiz ve sınırsız. Ayrıntılar: [docs/UNDO.md](docs/UNDO.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~UndoTests"
+```
+
+Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

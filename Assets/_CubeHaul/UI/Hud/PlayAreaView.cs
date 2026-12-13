@@ -109,10 +109,12 @@ namespace CubeHaul.UI.Hud
 
         void Bind(GameSession session)
         {
+            // A session put back by undo (Task 33) carries on the tray's looks from the one it replaced.
+            HudModel before = session != null && session.IsRestored ? model : null;
             Unbind();
             bound = session;
             if (session == null) return;
-            model = new HudModel(session);
+            model = before != null ? new HudModel(session, before) : new HudModel(session);
             string[] colors = driver != null && driver.Level != null ? driver.Level.Picture.Palette : null;
             if (colors != null && colors.Length > 0)
             {

@@ -76,6 +76,36 @@ namespace CubeHaul.Gameplay.Trucks
             Snapshot();
         }
 
+        /// <summary>A copy of another truck exactly where it is (<see cref="Copy"/>).</summary>
+        TruckMotion(TruckMotion from)
+        {
+            route = from.route;
+            ring = from.ring;
+            path = from.path;
+            Cube = from.Cube;
+            CarScale = from.CarScale;
+            Slot = from.Slot;
+            Color = from.Color;
+            State = from.State;
+            X = from.X;
+            Y = from.Y;
+            Angle = from.Angle;
+            Step = from.Step;
+            Wait = from.Wait;
+            HasCargo = from.HasCargo;
+            Odometer = from.Odometer;
+            PreviousX = from.PreviousX;
+            PreviousY = from.PreviousY;
+            PreviousAngle = from.PreviousAngle;
+            PreviousFade = from.PreviousFade;
+        }
+
+        /// <summary>
+        /// An independent copy of the truck as it is now: route, leg, position, heading, loading time, cargo (the route
+        /// and the road are shared: they never change). For session checkpoints (undo, Task 33).
+        /// </summary>
+        public TruckMotion Copy() => new TruckMotion(this);
+
         /// <param name="slot">The slot that sent it, and the color it hauls (a GameSession sets these).</param>
         public TruckMotion(TruckRoute route, PointD cube, double cellSize, RoadRing ring, int slot, int color)
             : this(route, cube, cellSize, ring)

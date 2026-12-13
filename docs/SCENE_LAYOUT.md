@@ -14,11 +14,11 @@ cube-hunt'ın 420 × 900 tasarım ekranı (`src/main.ts`) yukarıdan aşağıya 
 | Rampa (tünel) | 478–514 | 3D dünya | `DesignLayout.Tunnel` |
 | Slotlar (en fazla 6) | 540–606 | 3D dünya | `DesignLayout.SlotRect` |
 | Tepsi (3 sıra görünür) | 636–808 | 3D dünya | `DesignLayout.BlockRect` |
-| Alt çubuk: Themes, "+1 Slot", Hint, Settings | 826–900 | UI (Canvas) | `Bottom Bar` |
+| Alt çubuk: Themes, "+1 Slot", Hint, Undo, Settings | 826–900 | UI (Canvas) | `Bottom Bar` |
 
-"Your image" v1'de yok. Alt çubukta solda Themes (92), ortada "+1 Slot" (108 × 54, merkezden −44) ve **Hint**
-(72 × 54, merkezden +56, Görev 32, `HINTS.md`), sağda Settings (92) var. +1 Slot önceden 176 genişliğinde tek başına
-ortadaydı. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
+"Your image" v1'de yok. Alt çubukta solda Themes (80 × 44), ortada "+1 Slot" (84 × 54, merkezden −68), **Hint**
+(64 × 54, merkezden +10, Görev 32, `HINTS.md`) ve **Undo** (64 × 54, merkezden +78, Görev 33, `UNDO.md`), sağda
+Settings (80 × 44) var. +1 Slot önceden 176 genişliğinde tek başına ortadaydı; Themes ve Settings 92 genişliğindeydi. Tasarım düzlemi dünyaya `WorldMapper` ile yatırılır:
 `(x, y) → (x · 0,025; 0; −y · 0,025)` dünya birimi. Böylece 420 birimlik genişlik 10,5 dünya birimi olur.
 
 ## 2. Kamera
@@ -74,8 +74,9 @@ Game
 │  ├─ Play Area       PlayAreaView: dokunmatik tepsi ve slotlar (Görev 16, TRAY_UI.md)
 │  ├─ Safe Area       SafeAreaFitter
 │  │  ├─ Top Bar      Restart, Previous, Next, Speed, Title, Difficulty
-│  │  └─ Bottom Bar   Themes, Add Slot, Hint, Settings
+│  │  └─ Bottom Bar   Themes, Add Slot, Hint, Undo, Settings
 │  ├─ Hints           HintController: ipucu halkası ve kartı (Görev 32, HINTS.md)
+│  ├─ Undo            UndoController: geri alma nedeni kartı (Görev 33, UNDO.md)
 │  └─ Overlay         GameFlowView: başlangıç, kazanma ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
 └─ EventSystem        EventSystem, InputSystemUIInputModule
 ```

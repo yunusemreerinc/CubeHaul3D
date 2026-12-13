@@ -24,6 +24,15 @@ namespace CubeHaul.Gameplay.Session
             Ready = IsReady;
         }
 
+        /// <summary>An independent copy: every slot's cooldown and every crate still flying, in tap order (undo, Task 33).</summary>
+        public DispatchScheduler Copy()
+        {
+            var copy = new DispatchScheduler();
+            Array.Copy(slotTimer, copy.slotTimer, slotTimer.Length);
+            copy.flights.AddRange(flights);
+            return copy;
+        }
+
         public int FlightCount => flights.Count;
 
         /// <summary>Seconds (simulation time) until this slot may send again; ≤ 0 when it may.</summary>

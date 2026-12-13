@@ -41,5 +41,12 @@ namespace CubeHaul.Gameplay.Session
         }
 
         public void Reset() => accumulator = 0;
+
+        /// <summary>Real seconds counted but not yet stepped (for session checkpoints, Task 33).</summary>
+        public double Remainder
+        {
+            get => accumulator;
+            set => accumulator = double.IsNaN(value) || value < 0 ? 0 : Math.Min(value, Step);
+        }
     }
 }

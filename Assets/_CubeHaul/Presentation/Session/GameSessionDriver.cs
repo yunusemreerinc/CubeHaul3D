@@ -1,9 +1,11 @@
 using System;
 using System.IO;
+using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Themes;
+using CubeHaul.Gameplay.Undo;
 using CubeHaul.Levels;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Trucks;
@@ -55,6 +57,8 @@ namespace CubeHaul.Presentation.Session
         bool unlockAllLevels;
 
         readonly GameFlow flow = new GameFlow();
+        readonly SessionUndo undo = new SessionUndo();
+        BoosterPolicy undoPolicy;
         LevelRepository levels;
         LevelDefinition level;
         SessionLoop loop;
@@ -69,6 +73,8 @@ namespace CubeHaul.Presentation.Session
 
         /// <summary>A level started (a new session).</summary>
         public event Action<GameSessionDriver> LevelStarted;
+        /// <summary>The last move was undone: <see cref="Session"/> is a new session, the one before that move (Task 33).</summary>
+        public event Action<GameSessionDriver> Undone;
         /// <summary>The speed changed (1, 2 or 3).</summary>
         public event Action<int> SpeedChanged;
         /// <summary>The start screen, playing, or an end panel (GameFlow.ScreenChanged).</summary>
@@ -428,6 +434,8 @@ namespace CubeHaul.Presentation.Session
         void Begin(LevelDefinition definition, int index, bool showStart)
         {
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
+            undo.Clear();
+            UndoPolicy.NewLevel();
             level = definition;
             var session = GameSession.For(level);
             session.SetSpeed(Mathf.Clamp(speed, 1, 3));
@@ -499,7 +507,79 @@ namespace CubeHaul.Presentation.Session
                 TapFiltered?.Invoke(column);
                 return -1;
             }
-            return loop.Session.Tap(column);
+            // Through the undo (Task 33): the session is frozen just before a tap that goes through.
+            return undo.Tap(loop.Session, column, loop.Clock.Remainder);
+        }
+
+        /// <summary>
+        /// How undo may be used (Task 33, docs/UNDO.md): free and unlimited by default; a limit per level can be set. A use
+        /// is recorded only when a move was undone. Not saved; a new level starts the count again.
+        /// </summary>
+        public BoosterPolicy UndoPolicy
+        {
+            get => undoPolicy ?? (undoPolicy = BoosterPolicy.Free());
+            set => undoPolicy = value ?? BoosterPolicy.Free();
+        }
+
+        /// <summary>
+        /// Why the last move cannot be undone now (None: it can): nothing tapped yet, undone already, +1 Slot since, the
+        /// level won, not playing (the start screen, a menu, paused), the tutorial, or no undo left this level.
+        /// </summary>
+        public UndoBlock UndoBlocker
+        {
+            get
+            {
+                if (loop == null) return UndoBlock.NotPlaying;
+                if (TapFilter != null) return UndoBlock.Locked;
+                UndoBlock b = undo.BlockerFor(loop.Session);
+                if (b == UndoBlock.Won) return b;
+                if (Paused || flow.Screen == FlowScreen.Start) return UndoBlock.NotPlaying;
+                if (b != UndoBlock.None) return b;
+                return UndoPolicy.CanUse(BoosterKind.Undo) ? UndoBlock.None : UndoBlock.NoneLeft;
+            }
+        }
+
+        public bool CanUndo => UndoBlocker == UndoBlock.None;
+
+        /// <summary>
+        /// Undoes the last move (Task 33, docs/UNDO.md): the game goes back to just before the last crate tap, with its
+        /// trucks, cooldowns, crates in flight, speed and clocks, as a new session; the views are rebuilt from it and the
+        /// session left behind is dropped with its listeners (nothing it would still have done happens). A stuck panel
+        /// closes. One use is recorded. False, and nothing changes, when <see cref="UndoBlocker"/> says no.
+        /// </summary>
+        public bool Undo()
+        {
+            if (!CanUndo) return false;
+            double remainder = undo.Checkpoint.ClockRemainder;
+            GameSession restored = undo.Undo(loop.Session);
+            if (restored == null) return false;
+            UndoPolicy.Spend(BoosterKind.Undo);
+            Adopt(restored, remainder);
+            Undone?.Invoke(this);
+            return true;
+        }
+
+        /// <summary>Plays <paramref name="session"/> (a restored one) instead of the current one, the level and screen kept.</summary>
+        void Adopt(GameSession session, double clockRemainder)
+        {
+            loop.Session.SpeedChanged -= OnSpeedChanged;
+            bool auto = loop.AutoPlay;
+            loop = new SessionLoop(session) { AutoPlay = auto };
+            loop.Clock.Remainder = clockRemainder;
+            session.SpeedChanged += OnSpeedChanged;
+            if (speed != session.Speed)
+            {
+                speed = session.Speed;
+                SpeedChanged?.Invoke(speed);
+            }
+            // The pools are emptied and filled again from the session: the trucks it has, where they are, and the board.
+            if (trucks != null) trucks.Bind(session, grid);
+            if (grid != null) grid.Show(level.Picture);
+            if (trucks != null) trucks.Adopt();
+            if (grid != null) grid.Bind(session.Game.Board);
+            // A stuck panel closes now (the game before the move was being played).
+            flow.Update(session, 0);
+            reported = flow.Screen;
         }
 
         /// <summary>

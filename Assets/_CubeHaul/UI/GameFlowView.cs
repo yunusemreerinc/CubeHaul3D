@@ -26,6 +26,8 @@ namespace CubeHaul.UI
         [SerializeField] Text startTitle;
         [SerializeField] Button playButton, nextButton, addSlotButton, retryButton;
         [SerializeField] Text nextLabel;
+        [SerializeField, Tooltip("The stuck panel's Undo (Task 33): shown only when the last move can be undone.")]
+        Button undoButton;
         [SerializeField, Tooltip("The theme menu (Task 20): the won panel's button opens it after a theme's last level.")]
         ThemeMenuView menu;
 
@@ -43,6 +45,14 @@ namespace CubeHaul.UI
         public Button NextButton => nextButton;
         public Button AddSlotButton => addSlotButton;
         public Button RetryButton => retryButton;
+        public Button UndoButton => undoButton;
+
+        /// <summary>The stuck panel's Undo button (Task 33). Its press is handled by the UndoController; this lays it out.</summary>
+        public void ConfigureUndo(Button undo)
+        {
+            undoButton = undo;
+            Refresh();
+        }
         public Text NextLabel => nextLabel;
         public Text StartTitle => startTitle;
 
@@ -95,24 +105,31 @@ namespace CubeHaul.UI
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
             if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
-            if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot);
+            if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
         }
 
-        /// <summary>main.ts panel: two buttons 130 wide, 16 apart; one alone is 200 wide.</summary>
-        void LayOutStuckButtons(bool canSlot)
+        /// <summary>
+        /// main.ts panel: two buttons 130 wide, 16 apart; one alone is 200 wide. With Undo (Task 33) three, 92 wide and
+        /// 10 apart: Undo, +1 Slot, Retry.
+        /// </summary>
+        void LayOutStuckButtons(bool canSlot, bool canUndo)
         {
             if (addSlotButton == null || retryButton == null) return;
             Show(addSlotButton.gameObject, canSlot);
+            if (undoButton != null) Show(undoButton.gameObject, canUndo);
             var slot = (RectTransform)addSlotButton.transform;
             var retry = (RectTransform)retryButton.transform;
-            if (canSlot)
+            var shown = new System.Collections.Generic.List<RectTransform>(3);
+            if (canUndo && undoButton != null) shown.Add((RectTransform)undoButton.transform);
+            if (canSlot) shown.Add(slot);
+            shown.Add(retry);
+            float width = shown.Count == 1 ? 200 : shown.Count == 2 ? 130 : 92;
+            float gap = shown.Count == 3 ? 10 : 16;
+            float x = -(shown.Count * width + (shown.Count - 1) * gap) / 2 + width / 2;
+            foreach (RectTransform b in shown)
             {
-                Hud.UiSet.Box(slot, new Vector2(-73, slot.anchoredPosition.y), new Vector2(130, slot.sizeDelta.y));
-                Hud.UiSet.Box(retry, new Vector2(73, retry.anchoredPosition.y), new Vector2(130, retry.sizeDelta.y));
-            }
-            else
-            {
-                Hud.UiSet.Box(retry, new Vector2(0, retry.anchoredPosition.y), new Vector2(200, retry.sizeDelta.y));
+                Hud.UiSet.Box(b, new Vector2(x, b.anchoredPosition.y), new Vector2(width, b.sizeDelta.y));
+                x += width + gap;
             }
         }
 
