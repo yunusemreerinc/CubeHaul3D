@@ -30,6 +30,8 @@ namespace CubeHaul.Gameplay.Wild
         Locked,
         /// <summary>Every Wild Truck of this level is used (a limit set on the booster policy).</summary>
         NoneLeft,
+        /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
+        NoCoins,
     }
 
     /// <summary>The Wild Truck's texts (English; keys for the localization to come).</summary>
@@ -49,6 +51,7 @@ namespace CubeHaul.Gameplay.Wild
         public const string NotPlaying = "wild.block.not_playing";
         public const string Locked = "wild.block.locked";
         public const string NoneLeft = "wild.block.none_left";
+        public const string NoCoins = "wild.block.no_coins";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -66,6 +69,7 @@ namespace CubeHaul.Gameplay.Wild
             [NotPlaying] = "The Wild Truck works while you play.",
             [Locked] = "No Wild Truck in the tutorial.",
             [NoneLeft] = "No Wild Trucks left for this level.",
+            [NoCoins] = "Not enough coins for a Wild Truck.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -88,6 +92,7 @@ namespace CubeHaul.Gameplay.Wild
                 case WildBlock.Disabled: return Disabled;
                 case WildBlock.NotPlaying: return NotPlaying;
                 case WildBlock.Locked: return Locked;
+                case WildBlock.NoCoins: return NoCoins;
                 default: return NoneLeft;
             }
         }

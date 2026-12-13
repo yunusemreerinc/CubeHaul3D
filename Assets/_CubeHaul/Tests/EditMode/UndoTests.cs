@@ -448,7 +448,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(UndoTexts.Get(UndoTexts.KeyOf(b)), Does.Not.StartWith("undo."), b.ToString());
             // Nine of Task 33, the Wild Truck's reason of Task 34 (undo.block.wild_truck) and the Shuffle's of Task 35
             // (undo.block.shuffle).
-            Assert.That(UndoTexts.Keys.Count(), Is.EqualTo(11));
+            Assert.That(UndoTexts.Keys.Count(), Is.EqualTo(12));
             Assert.That(UndoTexts.Get(UndoTexts.Button), Is.EqualTo("Undo"));
         }
     }

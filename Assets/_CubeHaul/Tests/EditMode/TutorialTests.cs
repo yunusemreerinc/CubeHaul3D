@@ -247,7 +247,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(p.MarkTutorialDone(1), Is.False, "already");
             Assert.That(p.MarkTutorialDone(0), Is.False, "never back");
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 3", text); // the version this game writes (3 from Task 36)
+            StringAssert.Contains("\"schemaVersion\": 4", text); // the version this game writes (4 from Task 37)
             StringAssert.Contains("\"tutorialVersion\": 1", text);
             ProgressReadResult r = ProgressCodec.Read(text);
             Assert.That(r.Status, Is.EqualTo(ProgressReadStatus.Ok), r.Problem);

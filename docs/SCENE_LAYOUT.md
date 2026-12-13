@@ -78,10 +78,12 @@ Game
 │  ├─ Safe Area       SafeAreaFitter
 │  │  ├─ Top Bar      Restart, Previous, Next, Speed, Title, Difficulty
 │  │  └─ Bottom Bar   BoosterBar: Themes, Add Slot, Hint, Undo, Wild ve Shuffle (gizli; Görev 34, 35), Settings
+│  ├─ Economy         EconomyView: bakiye hapı ve booster fiyat rozetleri; yalnızca ekonomi açıkken (Görev 37, ECONOMY.md)
 │  ├─ Hints           HintController: ipucu halkası ve kartı (Görev 32, HINTS.md)
 │  ├─ Undo            UndoController: geri alma nedeni kartı (Görev 33, UNDO.md)
 │  ├─ Wild Truck      WildTruckController: küp seçme yakalayıcısı ve kartı (Görev 34, WILD_TRUCK.md)
 │  ├─ Shuffle         ShuffleController: karıştırma sonucu ve nedeni kartı (Görev 35, SHUFFLE.md)
+│  ├─ Economy Messages EconomyView'ın kartları: +1 Slot için "coin yetmedi" ve kazanmada "+45 coins" (Görev 37)
 │  └─ Overlay         GameFlowView: başlangıç, kazanma (yıldızlarla, Görev 36) ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
 └─ EventSystem        EventSystem, InputSystemUIInputModule
 ```

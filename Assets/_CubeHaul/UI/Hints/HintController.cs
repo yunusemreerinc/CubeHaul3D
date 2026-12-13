@@ -1,4 +1,5 @@
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Hints;
 using CubeHaul.Gameplay.Settings;
@@ -18,7 +19,9 @@ namespace CubeHaul.UI.Hints
     /// never taps. The hint goes away after <see cref="ShowSeconds"/> or as soon as the game moves on (a tap, a truck, a
     /// cube, a slot), and a search whose game moved on before it finished is thrown away. Uses go through the shared
     /// <see cref="BoosterPolicy"/> (free by default): one is recorded only when a crate was pointed at. Off during the
-    /// tutorial (the driver has an input filter), on the start screen and while a menu is over the game.
+    /// tutorial (the driver has an input filter), on the start screen and while a menu is over the game. With the coin
+    /// economy on (Task 37, docs/ECONOMY.md) a hint that points at a crate costs coins, paid when the crate is shown;
+    /// without enough coins a press says so and nothing is searched, shown or paid.
     /// </summary>
     [RequireComponent(typeof(RectTransform))]
     public sealed class HintController : MonoBehaviour
@@ -35,7 +38,7 @@ namespace CubeHaul.UI.Hints
         [SerializeField] PlayAreaView playArea;
         [SerializeField] Button button;
         [SerializeField] GameSettings settings;
-        [SerializeField, Tooltip("Hints per level; -1: unlimited (free, until the economy).")]
+        [SerializeField, Tooltip("Hints per level; -1: unlimited. Coins, when the economy is on, are the driver's (Task 37).")]
         int usesPerLevel = BoosterPolicy.Unlimited;
 
         RectTransform root, card;
@@ -110,14 +113,23 @@ namespace CubeHaul.UI.Hints
             Policy.NewLevel();
         }
 
-        /// <summary>A hint can be asked for now: a level being played, no menu over it, not the tutorial, uses left.</summary>
-        public bool CanRequest =>
+        /// <summary>A hint can be asked for now: a level being played, no menu over it, not the tutorial, uses left, coins.</summary>
+        public bool CanRequest => CanPress && driver.CanAfford(EconomyProducts.Hint);
+
+        /// <summary>The button answers a press: as <see cref="CanRequest"/>, coins or not (a press then says what is missing).</summary>
+        bool CanPress =>
             driver != null && driver.Session != null && !driver.Paused && driver.Screen == FlowScreen.Playing &&
             driver.TapFilter == null && Policy.CanUse(BoosterKind.Hint);
 
         /// <summary>Starts a hint for the game as it is now (the one showing goes). False when none can be asked for.</summary>
         public bool Request()
         {
+            if (CanPress && !CanRequest)
+            {
+                Clear();
+                ShowNoCoins();
+                return false;
+            }
             if (!CanRequest) return false;
             Clear();
             search = new HintSearch(driver.Session);
@@ -140,7 +152,7 @@ namespace CubeHaul.UI.Hints
         {
             if (button != null)
             {
-                bool can = CanRequest;
+                bool can = CanPress;
                 if (button.interactable != can) button.interactable = can;
             }
             if (search != null)
@@ -155,7 +167,12 @@ namespace CubeHaul.UI.Hints
                 if (search.Advance()) Present(search.Result);
                 return;
             }
-            if (Showing == null) return;
+            if (Showing == null)
+            {
+                // Only a message (not enough coins): it goes after a while.
+                if (hideAt >= 0 && Time.unscaledTime >= hideAt) Clear();
+                return;
+            }
             // Gone once the game moves on (the crate pointed at may no longer be the one to tap) or after a while.
             if (driver == null || driver.Session == null || HintSearch.KeyOf(driver.Session.Game) != Showing.StateKey ||
                 (hideAt >= 0 && Time.unscaledTime >= hideAt))
@@ -165,12 +182,29 @@ namespace CubeHaul.UI.Hints
         void Present(HintResult result)
         {
             search = null;
+            // Charged only for a crate pointed at, when it is shown; a wait or no-move answer costs nothing. Not enough
+            // coins (Task 37): no crate is shown and nothing is paid.
+            if (result.Kind == HintKind.Tap && driver != null && !driver.PayForHint())
+            {
+                Showing = null;
+                ShowNoCoins();
+                return;
+            }
             Showing = result;
             ShowText(HintTexts.Get(result.TextKey));
             hideAt = Time.unscaledTime + ShowSeconds;
-            // Charged only for a crate pointed at; a wait or no-move answer costs nothing.
             // The play's help tally (its stars, Task 36) counts it too.
             if (result.Kind == HintKind.Tap && Policy.Spend(BoosterKind.Hint) && driver != null) driver.NoteHintUsed();
+        }
+
+        /// <summary>The card says a hint costs more coins than there are.</summary>
+        void ShowNoCoins()
+        {
+            EconomyService e = driver != null ? driver.Economy : null;
+            ShowText(e != null && e.Enabled
+                ? EconomyTexts.NotEnoughLine(EconomyProducts.Hint, e.PriceOf(EconomyProducts.Hint), e.Available)
+                : HintTexts.Get(HintTexts.NoCoins));
+            hideAt = Time.unscaledTime + ShowSeconds;
         }
 
         void ShowText(string value)

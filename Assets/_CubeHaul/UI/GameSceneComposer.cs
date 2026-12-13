@@ -11,6 +11,7 @@ using CubeHaul.Presentation.Session;
 using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Economy;
 using CubeHaul.UI.Hints;
 using CubeHaul.UI.Shuffle;
 using CubeHaul.UI.Undo;
@@ -64,6 +65,8 @@ namespace CubeHaul.UI
             public UndoController Undo;
             public WildTruckController Wild;
             public ShuffleController Shuffle;
+            /// <summary>The coin economy's balance, prices and messages (Task 37); shows nothing unless the economy is on.</summary>
+            public EconomyView Economy;
             public BoosterBar BoosterBar;
             public GameSettings Settings;
             public GameFeedback Feedback;
@@ -282,6 +285,12 @@ namespace CubeHaul.UI
             c.SessionControls.ConfigureLevels(c.Header.Find("Previous").GetComponent<Button>(), c.Header.Find("Next").GetComponent<Button>(),
                 titleRect.GetComponent<Text>(), chip.GetComponent<Image>(), chip.Find("Label").GetComponent<Text>());
 
+            // The coins and the prices (Task 37, docs/ECONOMY.md), under the hint's card; their messages go on a layer over
+            // the end panels, made below.
+            RectTransform economyLayer = Rect("Economy", canvasGo.transform);
+            Stretch(economyLayer);
+            c.Economy = economyLayer.gameObject.AddComponent<EconomyView>();
+
             // The hint's ring and text over the play area, under the end panels (Task 32, docs/HINTS.md).
             RectTransform hints = Rect("Hints", canvasGo.transform);
             Stretch(hints);
@@ -307,6 +316,12 @@ namespace CubeHaul.UI
             Stretch(shuffleLayer);
             c.Shuffle = shuffleLayer.gameObject.AddComponent<ShuffleController>();
             c.Shuffle.Configure(c.Session, shuffleButton.GetComponent<Button>());
+
+            // The economy's messages (Task 37): why +1 Slot could not be bought, the coins a win paid.
+            RectTransform economyMessages = Rect("Economy Messages", canvasGo.transform);
+            Stretch(economyMessages);
+            c.Economy.Configure(c.Session, economyMessages, slot.GetComponent<Button>(), hint.GetComponent<Button>(), undoButton.GetComponent<Button>(),
+                wildButton.GetComponent<Button>(), shuffleButton.GetComponent<Button>());
 
             // The tutorial over the game and its panels, under the menus (Task 31, docs/TUTORIAL.md).
             RectTransform tutorial = Rect("Tutorial", canvasGo.transform);

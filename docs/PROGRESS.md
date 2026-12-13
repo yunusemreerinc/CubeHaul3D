@@ -67,12 +67,13 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
   "bestStars": { "strawberry": 3 },
   "resultSequence": 1,
+  "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
   "checksum": "…"
 }
 ```
@@ -83,10 +84,13 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     `tutorialVersion = 0` olarak okunuyor.
   - Şema 3 (Görev 36) `bestStars` (bölüm kimliği → en iyi 1–3 yıldız) ve `resultSequence`'ı (kaydedilen sonuç
     sayısı) ekledi ([STARS.md](STARS.md)). Şema 1–2 kayıtların tamamlanan bölümleri kayıpsız korunuyor; ölçülmemiş
-    oldukları için 1 yıldızlık açık legacy durumunda görünüyorlar (asla 3 değil). Bir sonraki kayıt şema 3 yazıyor.
+    oldukları için 1 yıldızlık açık legacy durumunda görünüyorlar (asla 3 değil).
+  - Şema 4 (Görev 37) coin cüzdanını (`wallet`: bakiye, işlem sayacı, başlangıç coin'i verildi mi, ödenmiş yıldızlar)
+    ekledi ([ECONOMY.md](ECONOMY.md)). Coin ve ilerleme aynı snapshot'ta yazılıyor. Şema 1–3 kayıtlar boş cüzdanla
+    okunuyor; önceden kazanılan bölümler sonradan coin üretmiyor. Bir sonraki kayıt şema 4 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
-  itibaren) en iyi yıldızlar ile sonuç sayısı üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
+  itibaren) en iyi yıldızlar ile sonuç sayısı ve (şema 4'ten itibaren) cüzdan üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
   1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.

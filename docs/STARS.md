@@ -3,8 +3,8 @@
 Her kazanılan bölüm 1–3 yıldız alıyor. Yıldız hesabı deterministik ve şeffaf: yalnızca kazanma ve kullanılan
 yardım sayısı giriyor. Kazanma panelinde yıldızlar ve "neden" satırı, bölüm menüsünde her bölümün en iyi yıldızı
 görünüyor. En iyi yıldız `levelId` ile kayıtta saklanıyor ve daha düşük bir skor onu düşürmüyor. Eski kayıtlar
-kayıpsız taşınıyor. Ödül verilmiyor; her kayıtlı sonuç, ileride ödül dağıtımı (Grant API) için benzersiz bir
-kimlik alıyor.
+kayıpsız taşınıyor. Her kayıtlı sonuç benzersiz bir kimlik alıyor; Görev 37'nin coin ekonomisi (açıksa) yeni yıldız
+kilometre taşlarını bu kimlikle bir kez ödüyor ([ECONOMY.md](ECONOMY.md)).
 
 ## 1. Parçalar
 

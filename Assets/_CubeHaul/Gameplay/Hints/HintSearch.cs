@@ -365,6 +365,7 @@ namespace CubeHaul.Gameplay.Hints
         public const string StuckAddSlot = "hint.none.stuck_add_slot";
         public const string Won = "hint.over.won";
         public const string NoneLeft = "hint.none_left";
+        public const string NoCoins = "hint.no_coins";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -382,6 +383,7 @@ namespace CubeHaul.Gameplay.Hints
             [StuckAddSlot] = "No move left: try +1 Slot.",
             [Won] = "The picture is cleared!",
             [NoneLeft] = "No hints left for this level.",
+            [NoCoins] = "Not enough coins for a hint.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
