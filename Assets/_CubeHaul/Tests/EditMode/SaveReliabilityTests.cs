@@ -376,9 +376,9 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((p.SelectedLevelId, p.IsCompleted("strawberry"), p.IsCompleted("fish"), p.CompletedCount), Is.EqualTo(("mushroom", true, true, 2)));
             Assert.That(p.TutorialVersion, Is.Zero, "schema 1 had no tutorial");
             Assert.That(storage.Main, Is.EqualTo(ProgressV1), "loading does not touch the file");
-            // The next save writes it as schema 2 (Task 31), with the same content.
+            // The next save writes it as the current schema (3 since Task 36), with the same content.
             string v2 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 2", v2);
+            StringAssert.Contains("\"schemaVersion\": 3", v2);
             StringAssert.Contains("\"tutorialVersion\": 0", v2);
             Assert.That(ProgressCodec.Read(v2).Progress.ContentEquals(p), Is.True);
 

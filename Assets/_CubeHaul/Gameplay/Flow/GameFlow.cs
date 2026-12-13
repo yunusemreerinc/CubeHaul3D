@@ -1,5 +1,6 @@
 using System;
 using CubeHaul.Domain;
+using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
 
 namespace CubeHaul.Gameplay.Flow
@@ -37,6 +38,21 @@ namespace CubeHaul.Gameplay.Flow
         public event Action<FlowScreen> ScreenChanged;
 
         /// <summary>
+        /// How the level just won went (Task 36, docs/STARS.md): its stars, help and result id, for the won panel. Null
+        /// until a win is reported (<see cref="Finish"/>), and again on <see cref="Begin"/>. A play left or retried
+        /// before its win never gets one.
+        /// </summary>
+        public LevelResult Result { get; private set; }
+
+        /// <summary>The won panel's result (set once per play; a second one is refused).</summary>
+        public bool Finish(LevelResult result)
+        {
+            if (result == null || Result != null || !result.Won) return false;
+            Result = result;
+            return true;
+        }
+
+        /// <summary>
         /// What the player still sees moving that belongs to the game: trucks on the road or waiting in the ramp, crates
         /// flying into their slots. The end panel waits for 0.
         /// </summary>
@@ -47,6 +63,7 @@ namespace CubeHaul.Gameplay.Flow
         public void Begin(bool showStart)
         {
             Settled = 0;
+            Result = null;
             Set(showStart ? FlowScreen.Start : FlowScreen.Playing);
         }
 

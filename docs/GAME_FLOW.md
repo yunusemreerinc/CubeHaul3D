@@ -10,7 +10,7 @@ zaman açılacağına ise `GameFlow` karar veriyor: oyuncunun izlediği her şey
 |---|---|---|
 | **Start** | Oyun açılınca (`GameSessionDriver › Show Start Screen`) | Bölüm başlığı ("1/10 · Strawberry"), kısa açıklama, **Play**. Bölüm görünür ama hiçbir şey hareket etmez. cube-hunt'ta yok; görev istedi |
 | **Playing** | Oyun sürerken, ayrıca son kamyonlar eve dönerken | Panel yok |
-| **Won** | Kazanıldı ve her şey yerine oturdu | "Picture complete!" / "Every cube was hauled away." / **Next level** (son bölümde **Back to level 1**) |
+| **Won** | Kazanıldı ve her şey yerine oturdu | "Picture complete!" / yıldızlar, nedeni ve en iyi (Görev 36, [STARS.md](STARS.md); katalog dışı bölümde "Every cube was hauled away.") / **Next level** (son bölümde **Back to level 1**) |
 | **Stuck** | Tıkandı ve her şey yerine oturdu | "Out of moves" / "Every slot is waiting for a color that can't be reached." / **+1 Slot** (hakkı varsa) ve **Retry** |
 
 - **Arka plan:** Paneller açıkken oyunun üstünü karartan katman bütün dokunuşları alır; tepsi oynanamaz (main.ts: tam ekran boş düğme).

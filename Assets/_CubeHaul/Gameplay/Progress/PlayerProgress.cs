@@ -7,15 +7,18 @@ namespace CubeHaul.Gameplay.Progress
     /// What the player has done (Task 19, docs/PROGRESS.md): the level they are on and the levels they have completed.
     /// Levels are named by their <c>levelId</c>, never by their place in the list, so adding, moving or removing
     /// levels in a later version never shifts anyone's progress onto other levels. Ids of levels this version does not
-    /// know are kept as they are (a level taken out and put back keeps its completion). Engine-free.
+    /// know are kept as they are (a level taken out and put back keeps its completion). From schema 3 (Task 36,
+    /// docs/STARS.md) it also keeps each level's best stars and the count of results recorded. Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 2;
+        public const int CurrentSchemaVersion = 3;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
+        readonly List<string> starred = new List<string>();
+        readonly Dictionary<string, int> bestStars = new Dictionary<string, int>(StringComparer.Ordinal);
 
         /// <summary>The level the player last chose or reached, or null (none yet).</summary>
         public string SelectedLevelId { get; set; }
@@ -49,22 +52,85 @@ namespace CubeHaul.Gameplay.Progress
             return true;
         }
 
+        // ---- Stars (schema 3, Task 36) ----
+
+        /// <summary>Levels with measured stars, in the order they first got them.</summary>
+        public IReadOnlyList<string> StarredLevelIds => starred;
+
+        /// <summary>
+        /// Results recorded so far (schema 3): each recorded result takes the next number, so result ids never repeat in a
+        /// save. A save from before schema 3 starts at 0.
+        /// </summary>
+        public int ResultSequence { get; set; }
+
+        /// <summary>
+        /// The level's best measured stars (1 to 3), or 0: none measured. A level completed before stars were measured
+        /// (an older save) has none; see <see cref="BestStars"/> and <see cref="IsLegacyCompletion"/>.
+        /// </summary>
+        public int MeasuredStars(string levelId) => levelId != null && bestStars.TryGetValue(levelId, out int n) ? n : 0;
+
+        /// <summary>
+        /// The level's best stars to show: the measured best; 1 for a level completed before stars were measured (it was
+        /// won, how is not known, so never more); 0 for a level not won.
+        /// </summary>
+        public int BestStars(string levelId)
+        {
+            int measured = MeasuredStars(levelId);
+            if (measured > 0) return measured;
+            return IsCompleted(levelId) ? 1 : 0;
+        }
+
+        /// <summary>Completed before stars were measured (an older save) and not won since.</summary>
+        public bool IsLegacyCompletion(string levelId) => IsCompleted(levelId) && MeasuredStars(levelId) == 0;
+
+        /// <summary>
+        /// Keeps <paramref name="stars"/> (1 to 3) as the level's best if it beats the best so far; a lower score never
+        /// lowers it. The level is marked completed too. Returns the best measured stars after it.
+        /// </summary>
+        public int RecordStars(string levelId, int stars)
+        {
+            if (string.IsNullOrEmpty(levelId)) throw new ArgumentException("no level id", nameof(levelId));
+            if (stars < 1 || stars > StarRules.MaxStars) throw new ArgumentOutOfRangeException(nameof(stars), "1 to 3 stars");
+            MarkCompleted(levelId);
+            int before = MeasuredStars(levelId);
+            if (stars <= before) return before;
+            if (before == 0) starred.Add(levelId);
+            bestStars[levelId] = stars;
+            return stars;
+        }
+
+        /// <summary>The next result id: "result-000001-strawberry" (the count of results, then the level).</summary>
+        public string IssueResultId(string levelId)
+        {
+            if (string.IsNullOrEmpty(levelId)) throw new ArgumentException("no level id", nameof(levelId));
+            if (ResultSequence == int.MaxValue) throw new InvalidOperationException("no result ids left");
+            ResultSequence++;
+            return FormatResultId(ResultSequence, levelId);
+        }
+
+        public static string FormatResultId(int sequence, string levelId) =>
+            "result-" + sequence.ToString("D6", System.Globalization.CultureInfo.InvariantCulture) + "-" + levelId;
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence };
             foreach (string id in completed) copy.MarkCompleted(id);
+            foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
         }
 
         public bool ContentEquals(PlayerProgress other)
         {
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
-                TutorialVersion != other.TutorialVersion) return false;
+                TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
+            for (int i = 0; i < starred.Count; i++)
+                if (!string.Equals(starred[i], other.starred[i], StringComparison.Ordinal) || bestStars[starred[i]] != other.bestStars[starred[i]]) return false;
             return true;
         }
 
-        public override string ToString() => $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, tutorial {TutorialVersion}";
+        public override string ToString() =>
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}";
     }
 }

@@ -169,7 +169,8 @@ namespace CubeHaul.UI.Hints
             ShowText(HintTexts.Get(result.TextKey));
             hideAt = Time.unscaledTime + ShowSeconds;
             // Charged only for a crate pointed at; a wait or no-move answer costs nothing.
-            if (result.Kind == HintKind.Tap) Policy.Spend(BoosterKind.Hint);
+            // The play's help tally (its stars, Task 36) counts it too.
+            if (result.Kind == HintKind.Tap && Policy.Spend(BoosterKind.Hint) && driver != null) driver.NoteHintUsed();
         }
 
         void ShowText(string value)

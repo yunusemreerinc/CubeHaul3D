@@ -84,7 +84,8 @@ değişmiyor.
 ```
 
 - Sağlama toplamı şema 2'den itibaren `|tutorialVersion`'ı da kapsıyor. Şema 1'in sağlama toplamı değişmedi.
-- Şema 1 kayıt `tutorialVersion = 0` olarak okunuyor. Yükleme dosyaya dokunmuyor; bir sonraki kayıt şema 2 yazıyor.
+- Şema 1 kayıt `tutorialVersion = 0` olarak okunuyor. Yükleme dosyaya dokunmuyor; bir sonraki kayıt güncel şemayı yazıyor
+  (Görev 36'dan beri şema 3, [STARS.md](STARS.md)). Öğretici sonuç ve yıldız üretmiyor.
 - Daha yeni bir öğretici (`CurrentVersion` artarsa) eskisini görmüş oyuncuyu zorlamıyor (`tutorialVersion != 0`).
 
 ## 6. Yerelleştirme

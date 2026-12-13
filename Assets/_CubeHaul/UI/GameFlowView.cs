@@ -1,5 +1,7 @@
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Progress;
 using CubeHaul.Presentation.Session;
+using CubeHaul.UI.Hud;
 using CubeHaul.UI.Menu;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,8 +13,9 @@ namespace CubeHaul.UI
     /// every touch so nothing underneath can be played, and a card.
     /// <list type="bullet">
     /// <item><b>Start:</b> the level's title, Play.</item>
-    /// <item><b>Won</b> ("Picture complete!"): Next level; after a theme's last level, All themes (the theme menu,
-    /// Task 20), or Back to level 1 without themes.</item>
+    /// <item><b>Won</b> ("Picture complete!"): the stars of the play and why, and the level's best (Task 36,
+    /// docs/STARS.md); Next level; after a theme's last level, All themes (the theme menu, Task 20), or Back to level 1
+    /// without themes. A level from outside the catalog (the tutorial, a test level) records nothing and shows no stars.</item>
     /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry.</item>
     /// </list>
     /// Which one shows is <see cref="GameSessionDriver.Screen"/>: the won and stuck panels open only once every truck
@@ -30,6 +33,24 @@ namespace CubeHaul.UI
         Button undoButton;
         [SerializeField, Tooltip("The theme menu (Task 20): the won panel's button opens it after a theme's last level.")]
         ThemeMenuView menu;
+        [SerializeField, Tooltip("The won panel's stars (Task 36).")]
+        StarRow wonStars;
+        [SerializeField, Tooltip("The won panel's text: why these stars, and the best (Task 36).")]
+        Text wonBody;
+
+        /// <summary>The won panel's text when there are no stars to show (a level from outside the catalog).</summary>
+        public const string PlainWonBody = "Every cube was hauled away.";
+
+        public StarRow WonStars => wonStars;
+        public Text WonBody => wonBody;
+
+        /// <summary>The won panel's stars and text (Task 36).</summary>
+        public void ConfigureStars(StarRow stars, Text body)
+        {
+            wonStars = stars;
+            wonBody = body;
+            Refresh();
+        }
 
         public ThemeMenuView Menu
         {
@@ -105,7 +126,22 @@ namespace CubeHaul.UI
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
             if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
+            if (screen == FlowScreen.Won) ShowStars(driver.LastResult);
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
+        }
+
+        void ShowStars(LevelResult result)
+        {
+            if (wonStars != null)
+            {
+                Show(wonStars.gameObject, result != null);
+                if (result != null && wonStars.Shown != result.Stars) wonStars.Show(result.Stars);
+            }
+            if (wonBody != null)
+            {
+                string text = result != null ? StarTexts.WonBody(result) : PlainWonBody;
+                if (wonBody.text != text) wonBody.text = text;
+            }
         }
 
         /// <summary>

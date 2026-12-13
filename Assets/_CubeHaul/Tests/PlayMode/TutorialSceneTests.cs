@@ -143,6 +143,10 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Won));
             yield return null;
             Assert.That(driver.Progress.CompletedCount, Is.Zero, "no level completed at the win screen");
+            // No stars either (Task 36): no result, none shown, no result id used.
+            Assert.That(driver.LastResult, Is.Null);
+            Assert.That(scene.Flow.WonStars.gameObject.activeSelf, Is.False);
+            Assert.That((driver.Progress.ResultSequence, driver.Progress.StarredLevelIds.Count), Is.EqualTo((0, 0)));
             Assert.That(File.ReadAllText(SavePath), Is.EqualTo(saved), "nothing more written");
             Assert.That(Tutorial.DoneShowing, Is.True, "the card stays over the win screen");
             Assert.That(Pressed((RectTransform)Tutorial.ContinueButton.transform), Is.SameAs(Tutorial.ContinueButton));

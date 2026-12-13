@@ -56,6 +56,12 @@ namespace CubeHaul.UI.Menu
             public GameObject Badge, Lock;
             /// <summary>The difficulties won (dots under the number), 0 to 4; -1 for a level without difficulties.</summary>
             public int TiersDone = -1;
+            /// <summary>Best stars (Task 36): the best of the level's difficulties; 0 not won.</summary>
+            public int BestStars;
+            /// <summary>Won before stars were measured: the 1 star shown stands in for a play not measured.</summary>
+            public bool LegacyStars;
+            /// <summary>The stars under the picture, or null (not won).</summary>
+            public StarRow Stars;
         }
 
         /// <summary>One of a level's four difficulties on its page.</summary>
@@ -65,6 +71,9 @@ namespace CubeHaul.UI.Menu
             public Button Button;
             public bool Locked, Completed;
             public Text Label;
+            /// <summary>Best stars of this difficulty (Task 36); 0 not won.</summary>
+            public int BestStars;
+            public StarRow Stars;
         }
 
         [SerializeField] GameSessionDriver driver;
@@ -281,7 +290,11 @@ namespace CubeHaul.UI.Menu
             {
                 int index = catalog.TierLevel(level, k);
                 if (index < 0) continue;
-                var tb = new TierButton { Tier = k, Level = index, Locked = !catalog.IsUnlocked(index), Completed = catalog.Progress.IsCompleted(catalog[index].LevelId) };
+                var tb = new TierButton
+                {
+                    Tier = k, Level = index, Locked = !catalog.IsUnlocked(index), Completed = catalog.Progress.IsCompleted(catalog[index].LevelId),
+                    BestStars = catalog.BestStars(index),
+                };
                 RectTransform rt = Child("Difficulty " + DifficultyTiers.Keys[k], page);
                 Place(rt, new Vector2(0.5f, 1), new Vector2(0, -(top + k * (h + gap) + h / 2)), new Vector2(w, h));
                 Color tone = tb.Locked ? ToColor(LockedTile) : DifficultyChipColors.ForTier(k);
@@ -294,6 +307,11 @@ namespace CubeHaul.UI.Menu
                 tb.Button.onClick.AddListener(() => ChooseLevel(play));
                 tb.Label = Text(rt, "Label", DifficultyTiers.NameOf(k), 28, Color.white, new Vector2(0.5f, 0.5f), new Vector2(0, 1), new Vector2(w - 80, h));
                 if (tb.Completed) DoneBadge(rt);
+                if (tb.BestStars > 0)
+                {
+                    tb.Stars = StarRow.Build(rt, "Stars", new Vector2(0, 0.5f), new Vector2(46, 0), 18, 3);
+                    tb.Stars.Show(tb.BestStars);
+                }
                 if (tb.Locked)
                 {
                     GameObject icon = LockIcon(rt, new Vector2(0, 0.5f), new Vector2(34, 0));
@@ -479,6 +497,8 @@ namespace CubeHaul.UI.Menu
                 Locked = tiered ? !catalog.IsUnlocked(catalog.TierStart(index)) : entry.IsLocked,
                 Completed = entry.IsCompleted,
                 TiersDone = tiered ? catalog.TiersDone(index) : -1,
+                BestStars = entry.BestStars,
+                LegacyStars = entry.IsLegacy,
             };
             RectTransform rt = Child("Level " + entry.LevelId, parent);
             Place(rt, new Vector2(0.5f, 1), center, size);
@@ -507,6 +527,12 @@ namespace CubeHaul.UI.Menu
                     Place(dot.rectTransform, new Vector2(0.5f, 0), new Vector2((k - (DifficultyTiers.Count - 1) / 2f) * 13, 5), new Vector2(8, 8));
                 }
             if (tile.Locked) tile.Lock = LockIcon(rt, new Vector2(0.5f, 1), new Vector2(0, -54));
+            if (tile.BestStars > 0)
+            {
+                // The best stars on the picture's bottom edge (Task 36).
+                tile.Stars = StarRow.Build(rt, "Stars", new Vector2(0.5f, 1), new Vector2(0, -94), 20, 2);
+                tile.Stars.Show(tile.BestStars);
+            }
             return tile;
         }
 

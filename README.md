@@ -97,6 +97,31 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Shuff
 
 Sahnedeki karıştırma PlayMode testlerinde (`ShuffleSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Yıldızlar
+
+Her kazanılan bölüm 1–3 yıldız alıyor:
+
+| Yıldız | Koşul |
+|---|---|
+| 1 | Kazanma |
+| 2 | En fazla 1 yardımla kazanma |
+| 3 | Hiç yardım kullanmadan kazanma |
+
+- Yardım, işe yarayan her güçlendirici kullanımı: ipucu, geri alma, Joker kamyon, karıştırma, +1 Slot.
+- Hız, süre, reduced-motion ve önceki denemeler yıldızı etkilemiyor.
+- Kazanma paneli yıldızları, nedenini ve en iyiyi gösteriyor; bölüm menüsü her bölümün en iyi yıldızını gösteriyor.
+- En iyi yıldız bölüm kimliğiyle kaydediliyor ve düşük skor onu düşürmüyor (kayıt şeması 3).
+- Eski kayıtlarda tamamlanan bölümler korunuyor ve 1 yıldızla (legacy) görünüyor.
+- Her sonuç ileride ödül için benzersiz bir kimlik alıyor; henüz coin verilmiyor.
+
+Ayrıntılar: [docs/STARS.md](docs/STARS.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~StarTests"
+```
+
+Sahnedeki yıldız testleri PlayMode'da (`StarSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.
