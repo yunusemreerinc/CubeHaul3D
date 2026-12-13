@@ -95,6 +95,7 @@ namespace CubeHaul.Tests.PlayMode
             GameSessionDriver driver = Launch();
             Assert.That(driver.OpenLevel("fish", false), Is.True);
             yield return null;
+            string saved = File.Exists(SavePath) ? File.ReadAllText(SavePath) : null; // the level chosen
             GameSession first = driver.Session;
             Assert.That(scene.PlayArea.TapColumn(0, "test"), Is.GreaterThanOrEqualTo(0));
             for (int f = 0; f < 200; f++) driver.Frame(Dt);
@@ -128,7 +129,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(first.TrucksOut, Is.EqualTo(oldTrucks));
             AssertViewsFollow(back, "played on");
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Playing));
-            Assert.That(File.Exists(SavePath), Is.False, "nothing saved");
+            Assert.That(File.Exists(SavePath) ? File.ReadAllText(SavePath) : null, Is.EqualTo(saved), "undo writes nothing");
         }
 
         [UnityTest]

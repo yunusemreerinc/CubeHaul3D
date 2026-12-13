@@ -61,6 +61,9 @@ namespace CubeHaul.Tests.PlayMode
 
         HintController Hints => scene.Hints;
 
+        /// <summary>The save as it is (opening a level already writes it: the level chosen), or null.</summary>
+        string SavedText => File.Exists(SavePath) ? File.ReadAllText(SavePath) : null;
+
         static GameObject Hit(RectTransform control)
         {
             Vector2 at = RectTransformUtility.WorldToScreenPoint(null, control.TransformPoint(control.rect.center));
@@ -84,6 +87,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             GameState state = driver.Session.Game.State;
             long key = HintSearch.KeyOf(driver.Session.Game);
+            string saved = SavedText;
             Button button = Hints.Button;
             Assert.That(button.interactable, Is.True);
             Assert.That(Hit((RectTransform)button.transform).GetComponentInParent<Button>(), Is.SameAs(button), "a real tap reaches it");
@@ -102,7 +106,7 @@ namespace CubeHaul.Tests.PlayMode
             // Nothing was tapped, nothing moved, nothing was saved.
             for (int k = 0; k < state.SlotCount; k++) Assert.That(state.SlotAt(k), Is.Null);
             Assert.That(HintSearch.KeyOf(driver.Session.Game), Is.EqualTo(key));
-            Assert.That(File.Exists(SavePath), Is.False);
+            Assert.That(SavedText, Is.EqualTo(saved), "the hint writes nothing");
 
             // The ring is on that crate, and a finger on it presses the crate (the ring takes no touch).
             Assert.That(Hints.RingShowing, Is.True);
@@ -190,7 +194,8 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That((Hints.Button.interactable, Hints.Request()), Is.EqualTo((false, false)), "none left this level");
 
-            // A new level: the uses start over.
+            // A new level: the uses start over (a new player has not opened it yet: every level opened for the test).
+            driver.UnlockAllLevels = true;
             Assert.That(driver.OpenLevel("fruit-strawberry", false), Is.True);
             yield return null;
             Assert.That(Hints.Button.interactable, Is.True);
