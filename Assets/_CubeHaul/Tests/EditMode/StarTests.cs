@@ -223,7 +223,8 @@ namespace CubeHaul.Tests.EditMode
                 ProgressReadResult read = ProgressCodec.Read(text);
                 Assert.That(read.Status, Is.EqualTo(ProgressReadStatus.Ok), read.Problem);
                 PlayerProgress p = read.Progress;
-                Assert.That((p.CompletedLevelIds, p.SelectedLevelId), Is.EqualTo((new[] { "strawberry", "mushroom" }, "cat")), "nothing lost");
+                Assert.That(p.CompletedLevelIds, Is.EqualTo(new[] { "strawberry", "mushroom" }), "nothing lost");
+                Assert.That(p.SelectedLevelId, Is.EqualTo("cat"));
                 Assert.That((p.ResultSequence, p.StarredLevelIds.Count), Is.EqualTo((0, 0)), "no stars measured");
                 foreach (string id in new[] { "strawberry", "mushroom" })
                     Assert.That((p.BestStars(id), p.MeasuredStars(id), p.IsLegacyCompletion(id)), Is.EqualTo((1, 0, true)), id + ": never 3, never 0");

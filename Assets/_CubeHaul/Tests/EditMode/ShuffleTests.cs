@@ -305,7 +305,9 @@ namespace CubeHaul.Tests.EditMode
             ShufflePlan a = s.PlanShuffle();
             ShufflePlan b = s.PlanShuffle();
             Assert.That(a.Ok, Is.True, a.ToString());
-            Assert.That((b.Order, b.Attempt, b.Confidence, b.Counter), Is.EqualTo((a.Order, a.Attempt, a.Confidence, 0)), "looking twice: the same");
+            // Collections apart from the tuple: Unity's NUnit 3.5 compares a tuple's members with Equals (by reference).
+            Assert.That(b.Order, Is.EqualTo(a.Order), "looking twice: the same order");
+            Assert.That((b.Attempt, b.Confidence, b.Counter), Is.EqualTo((a.Attempt, a.Confidence, 0)), "looking twice: the same");
             Assert.That((Tray(s.Game.State), AllButTheTray(s), s.ShufflesDone), Is.EqualTo((tray, rest, 0)), "looking changed nothing");
 
             GameSession twin = s.Copy();
@@ -353,8 +355,9 @@ namespace CubeHaul.Tests.EditMode
             ShufflePlan plan = s.Shuffle();
             Assert.That(plan.Ok, Is.True, plan.ToString());
             Assert.That(Tray(s.Game.State), Is.Not.EqualTo(Tray(twin.Game.State)));
-            Assert.That((TrayCrates(s.Game.State), Lengths(s.Game.State), s.Game.State.ColumnCount), Is.EqualTo((crates, lengths, twin.Game.State.ColumnCount)),
-                "the same crates (id, color, trucks), columns and column lengths");
+            Assert.That(TrayCrates(s.Game.State), Is.EqualTo(crates), "the same crates (id, color, trucks)");
+            Assert.That(Lengths(s.Game.State), Is.EqualTo(lengths), "the same column lengths");
+            Assert.That(s.Game.State.ColumnCount, Is.EqualTo(twin.Game.State.ColumnCount), "the same columns");
             Assert.That(s.Game.Board.Remaining, Is.EqualTo(remaining), "the same cubes to haul");
             Assert.That(AllButTheTray(s), Is.EqualTo(AllButTheTray(twin)), "slots, flights, trucks and board untouched");
             AssertBooks(s, "after the shuffle");
@@ -387,7 +390,8 @@ namespace CubeHaul.Tests.EditMode
                 List<string> crates = TrayCrates(s.Game.State);
                 int[] lengths = Lengths(s.Game.State);
                 Assert.That(s.ApplyShuffle(preview), Is.True, id);
-                Assert.That((TrayCrates(s.Game.State), Lengths(s.Game.State)), Is.EqualTo((crates, lengths)), id);
+                Assert.That(TrayCrates(s.Game.State), Is.EqualTo(crates), id);
+                Assert.That(Lengths(s.Game.State), Is.EqualTo(lengths), id);
                 AssertBooks(s, id);
                 Assert.That(Enumerable.Range(0, s.Game.State.ColumnCount).Any(c =>
                     s.Game.State.Front(c) is Crate f && s.Game.Board.ReachableCount(f.Color) > 0), Is.True, $"{id}: a front crate can start");
