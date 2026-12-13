@@ -41,13 +41,16 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 2, "selectedLevelId": "mushroom",
-    ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1, "checksum": "1f0c55ab" }
+    /// { "format": "cubehaul.progress", "schemaVersion": 3, "selectedLevelId": "mushroom",
+    ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
+    ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1, "checksum": "1f0c55ab" }
     /// </code>
-    /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids and (from schema 2)
-    /// the tutorial version. A save with a lower schema version is migrated when read: schema 1 (Task 19) has no
-    /// tutorialVersion and reads as 0, its checksum as it was. One with a higher version comes from a newer game and is
-    /// not used. Engine-free.
+    /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
+    /// tutorial version and (from schema 3) the best stars and the result count. A save with a lower schema version is
+    /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
+    /// no stars, so their completed levels read as won before stars were measured (shown as 1 star, never 3) and the
+    /// result count starts at 0. Each checksum is checked as its version wrote it. One with a higher version comes from
+    /// a newer game and is not used. Engine-free.
     /// </summary>
     public static class ProgressCodec
     {
@@ -70,8 +73,21 @@ namespace CubeHaul.Gameplay.Progress
                 JsonWriter.WriteString(sb, progress.CompletedLevelIds[i]);
             }
             sb.Append("],\n  \"tutorialVersion\": ").Append(progress.TutorialVersion.ToString(CultureInfo.InvariantCulture));
+            sb.Append(",\n  \"bestStars\": {");
+            var stars = new List<KeyValuePair<string, int>>(progress.StarredLevelIds.Count);
+            for (int i = 0; i < progress.StarredLevelIds.Count; i++)
+            {
+                string id = progress.StarredLevelIds[i];
+                stars.Add(new KeyValuePair<string, int>(id, progress.MeasuredStars(id)));
+                sb.Append(i > 0 ? ", " : " ");
+                JsonWriter.WriteString(sb, id);
+                sb.Append(": ").Append(progress.MeasuredStars(id).ToString(CultureInfo.InvariantCulture));
+            }
+            sb.Append(stars.Count > 0 ? " }" : "}");
+            sb.Append(",\n  \"resultSequence\": ").Append(progress.ResultSequence.ToString(CultureInfo.InvariantCulture));
             sb.Append(",\n  \"checksum\": ");
-            JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion));
+            JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
+                stars, progress.ResultSequence));
             sb.Append("\n}\n");
             return sb.ToString();
         }
@@ -118,20 +134,44 @@ namespace CubeHaul.Gameplay.Progress
                 if (t == null || !t.IsInteger || t.Number < 0 || t.Number > int.MaxValue) return Corrupt("no valid tutorialVersion", v);
                 tutorial = (int)t.Number;
             }
+            // Version 3 adds bestStars and resultSequence (Task 36); older saves have neither (no stars measured, 0 results).
+            var stars = new List<KeyValuePair<string, int>>();
+            int sequence = 0;
+            if (v >= 3)
+            {
+                JsonValue best = root.Get("bestStars");
+                if (best == null || !best.IsObject) return Corrupt("no bestStars object", v);
+                var completedIds = new HashSet<string>(ids, StringComparer.Ordinal);
+                foreach (KeyValuePair<string, JsonValue> m in best.Members)
+                {
+                    if (m.Key.Length == 0) return Corrupt("a bestStars level id is empty", v);
+                    if (!m.Value.IsInteger || m.Value.Number < 1 || m.Value.Number > StarRules.MaxStars) return Corrupt($"bestStars of \"{m.Key}\" is not 1 to 3", v);
+                    if (!completedIds.Contains(m.Key)) return Corrupt($"bestStars has \"{m.Key}\", which is not completed", v);
+                    stars.Add(new KeyValuePair<string, int>(m.Key, (int)m.Value.Number));
+                }
+                JsonValue seq = root.Get("resultSequence");
+                if (seq == null || !seq.IsInteger || seq.Number < 0 || seq.Number > int.MaxValue) return Corrupt("no valid resultSequence", v);
+                sequence = (int)seq.Number;
+                if (sequence < stars.Count) return Corrupt("resultSequence is lower than the levels with stars", v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial), StringComparison.Ordinal)) return Corrupt("checksum does not match: cut short or edited", v);
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence), StringComparison.Ordinal))
+                return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence };
             foreach (string id in ids) progress.MarkCompleted(id);
+            foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
         }
 
         /// <summary>
-        /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1) or "v|selected|id,id,…|tutorial"
-        /// (schema 2 on), as 8 lower-case hex digits.
+        /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
+        /// (schema 2) or "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3 on), as 8 lower-case hex
+        /// digits. The stars and result count do not count before schema 3.
         /// </summary>
-        public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0)
+        public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
+            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -155,6 +195,20 @@ namespace CubeHaul.Gameplay.Progress
             {
                 Mix("|");
                 Mix(tutorialVersion.ToString(CultureInfo.InvariantCulture));
+            }
+            if (schemaVersion >= 3)
+            {
+                Mix("|");
+                if (bestStars != null)
+                    for (int i = 0; i < bestStars.Count; i++)
+                    {
+                        if (i > 0) Mix(",");
+                        Mix(bestStars[i].Key);
+                        Mix(":");
+                        Mix(bestStars[i].Value.ToString(CultureInfo.InvariantCulture));
+                    }
+                Mix("|");
+                Mix(resultSequence.ToString(CultureInfo.InvariantCulture));
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

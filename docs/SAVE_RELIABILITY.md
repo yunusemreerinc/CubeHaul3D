@@ -2,7 +2,7 @@
 
 İlerleme (`progress.json`) ve ayarlar (`settings.json`) aynı güvenli yazma ve okuma düzenini kullanıyor. Amaç: yazma
 hangi adımda kesilirse kesilsin, daha önce geçerli bir kayıt varsa en az o kayıt (ya da yeni kayıt) geri
-yüklenebilsin. Dosya biçimi Görev 29'da değişmedi; `schemaVersion` 1 kayıtları olduğu gibi okunuyor (ilerleme şeması Görev 31'de 2 oldu, [TUTORIAL.md](TUTORIAL.md)). Görev 19'un kuralları için
+yüklenebilsin. Dosya biçimi Görev 29'da değişmedi; `schemaVersion` 1 kayıtları olduğu gibi okunuyor (ilerleme şeması Görev 31'de 2, Görev 36'da 3 oldu: [TUTORIAL.md](TUTORIAL.md), [STARS.md](STARS.md)). Görev 19'un kuralları için
 [PROGRESS.md](PROGRESS.md), ayarlar için [FEEDBACK.md](FEEDBACK.md).
 
 ## 1. Görev 19'daki sorun
@@ -78,8 +78,8 @@ durumda durmuyor. `FromBackup`, `FromUnfinishedWrite` ve `Reset` durumlarında C
 | Durum | Davranış |
 |---|---|
 | Bozuk ana kayıt, geçerli yedek | Yedek yükleniyor. Sonraki kayıtta bozuk dosya `.unreadable` oluyor, yedek değişmiyor |
-| Daha yeni bir oyunun kaydı (ilerlemede `schemaVersion` > 2, ayarlarda > 1) | Kullanılmıyor, `.unreadable`'a alınıyor, yedek olmuyor. Oyun yedekten ya da sıfırdan devam ediyor |
-| `schemaVersion` 1 | Olduğu gibi okunuyor; yükleme dosyayı değiştirmiyor. Ayarlar aynı içeriği byte byte aynı yazıyor. İlerleme `tutorialVersion` 0 alıyor ve bir sonraki kayıt aynı içeriği şema 2 olarak yazıyor (Görev 31) |
+| Daha yeni bir oyunun kaydı (ilerlemede `schemaVersion` > 3, ayarlarda > 1) | Kullanılmıyor, `.unreadable`'a alınıyor, yedek olmuyor. Oyun yedekten ya da sıfırdan devam ediyor |
+| `schemaVersion` 1 | Olduğu gibi okunuyor; yükleme dosyayı değiştirmiyor. Ayarlar aynı içeriği byte byte aynı yazıyor. İlerleme `tutorialVersion` 0 alıyor ve bir sonraki kayıt aynı içeriği güncel şemayla (şema 3, Görev 36) yazıyor |
 | Tam `.tmp`, ana kayıt yok ya da bozuk | Yükleniyor (`FromUnfinishedWrite`); bir sonraki kayıtta önce ana kayıt yapılıyor |
 | Yarım `.tmp` | Yok sayılıyor, sonraki kayıtta siliniyor |
 | Disk dolu | `.tmp` yazılamıyor ya da yarım kalıyor: siliniyor, ana kayıt ve yedek değişmiyor. `Save` false döndürüyor, `LastProblem` nedeni söylüyor, oyun sürüyor. Sonraki kayıt yeniden deniyor |

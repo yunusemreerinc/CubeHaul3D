@@ -82,7 +82,7 @@ Game
 │  ├─ Undo            UndoController: geri alma nedeni kartı (Görev 33, UNDO.md)
 │  ├─ Wild Truck      WildTruckController: küp seçme yakalayıcısı ve kartı (Görev 34, WILD_TRUCK.md)
 │  ├─ Shuffle         ShuffleController: karıştırma sonucu ve nedeni kartı (Görev 35, SHUFFLE.md)
-│  └─ Overlay         GameFlowView: başlangıç, kazanma ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
+│  └─ Overlay         GameFlowView: başlangıç, kazanma (yıldızlarla, Görev 36) ve tıkanma panelleri (Görev 17, GAME_FLOW.md)
 └─ EventSystem        EventSystem, InputSystemUIInputModule
 ```
 

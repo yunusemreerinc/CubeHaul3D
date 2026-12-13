@@ -23,8 +23,10 @@ namespace CubeHaul.Gameplay.Progress
     /// <summary>One level of the catalog, with the player's state of it.</summary>
     public readonly struct LevelCatalogEntry
     {
-        public LevelCatalogEntry(int index, LevelInfo info, bool locked, bool completed, int next)
+        public LevelCatalogEntry(int index, LevelInfo info, bool locked, bool completed, int next, int bestStars = 0, bool legacy = false)
         {
+            BestStars = bestStars;
+            IsLegacy = legacy;
             Index = index;
             ThemeId = info.ThemeId;
             LevelId = info.LevelId;
@@ -46,8 +48,12 @@ namespace CubeHaul.Gameplay.Progress
         /// <summary>The level after it in play order, or -1 after the last.</summary>
         public int NextIndex { get; }
         public bool IsLast => NextIndex < 0;
+        /// <summary>Best stars (Task 36): 0 not won, 1 to 3; a level won before stars were measured shows 1 (<see cref="IsLegacy"/>).</summary>
+        public int BestStars { get; }
+        /// <summary>Won before stars were measured, not won since: its 1 star is a stand-in, not a measure.</summary>
+        public bool IsLegacy { get; }
 
-        public override string ToString() => $"{Number}. {LevelId} ({ThemeId}){(IsCompleted ? " done" : "")}{(IsLocked ? " locked" : "")}";
+        public override string ToString() => $"{Number}. {LevelId} ({ThemeId}){(IsCompleted ? " done" : "")}{(BestStars > 0 ? $" {BestStars}★" : "")}{(IsLocked ? " locked" : "")}";
     }
 
     /// <summary>
@@ -131,9 +137,10 @@ namespace CubeHaul.Gameplay.Progress
                 int t = Layout.ThemeOf(index);
                 info = new LevelInfo(info.LevelId, t >= 0 ? Layout.Theme(t).ThemeId : info.ThemeId, info.Name);
                 bool done = Layout.HasTiers(index) && !Layout.IsVariant(index) ? IsDone(index) : Progress.IsCompleted(info.LevelId);
-                return new LevelCatalogEntry(index, info, !IsUnlocked(index), done, NextAfter(index));
+                return new LevelCatalogEntry(index, info, !IsUnlocked(index), done, NextAfter(index), BestStars(index), IsLegacyStars(index));
             }
-            return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), index + 1 < levels.Length ? index + 1 : -1);
+            return new LevelCatalogEntry(index, info, !IsUnlocked(index), Progress.IsCompleted(info.LevelId), index + 1 < levels.Length ? index + 1 : -1,
+                BestStars(index), IsLegacyStars(index));
         }
 
         /// <summary>The level's theme (index into <see cref="Layout"/>), or -1 without themes or for a level left out.</summary>
@@ -198,6 +205,40 @@ namespace CubeHaul.Gameplay.Progress
                 if (t >= 0 && Progress.IsCompleted(levels[t].LevelId)) n++;
             }
             return n;
+        }
+
+        // ---- Stars (Task 36, docs/STARS.md) ----
+
+        /// <summary>
+        /// The best stars of a level index (0 to 3). A level with difficulties shows the best of its difficulties (and of
+        /// its own file, won before difficulties); a difficulty its own. A level won before stars were measured shows 1.
+        /// </summary>
+        public int BestStars(int index)
+        {
+            if (index < 0 || index >= levels.Length) return 0;
+            if (Layout == null || !Layout.HasTiers(index) || Layout.TierOf(index) >= 0) return Progress.BestStars(levels[index].LevelId);
+            int best = Progress.BestStars(levels[Layout.BaseOf(index)].LevelId);
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                int t = Layout.TierLevel(index, k);
+                if (t >= 0) best = Math.Max(best, Progress.BestStars(levels[t].LevelId));
+            }
+            return best;
+        }
+
+        /// <summary>The stars shown for the level are a stand-in (won before stars were measured, nothing measured since).</summary>
+        public bool IsLegacyStars(int index)
+        {
+            if (index < 0 || index >= levels.Length || BestStars(index) != 1) return false;
+            if (Layout == null || !Layout.HasTiers(index) || Layout.TierOf(index) >= 0) return Progress.IsLegacyCompletion(levels[index].LevelId);
+            // A level with difficulties: no difficulty (nor its own file) has measured stars.
+            if (Progress.MeasuredStars(levels[Layout.BaseOf(index)].LevelId) > 0) return false;
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                int t = Layout.TierLevel(index, k);
+                if (t >= 0 && Progress.MeasuredStars(levels[t].LevelId) > 0) return false;
+            }
+            return true;
         }
 
         /// <summary>The difficulty of a level index (0 Easy … 3 Extreme), or -1 for a level without difficulties.</summary>
@@ -334,10 +375,30 @@ namespace CubeHaul.Gameplay.Progress
         /// The level is won: it is completed, the next one opens and becomes the selected level (after the last level,
         /// the first), so the game reopens where the player goes on. Returns that next index.
         /// </summary>
-        public int Complete(int index)
+        public int Complete(int index) => Complete(index, null);
+
+        /// <summary>
+        /// The level is won with this result (Task 36): as <see cref="Complete(int)"/>, and the result is recorded: it
+        /// gets the save's next result id, and its stars become the level's best if they beat it (a lower score never
+        /// lowers the best). The result is stamped with the id and the best before and after. Locking and unlocking are
+        /// as without stars. A result that is not won, is for another level or was recorded already is refused.
+        /// </summary>
+        public int Complete(int index, LevelResult result)
         {
             if (index < 0 || index >= levels.Length) throw new ArgumentOutOfRangeException(nameof(index));
-            Progress.MarkCompleted(levels[index].LevelId);
+            string levelId = levels[index].LevelId;
+            if (result != null)
+            {
+                if (!result.Won) throw new ArgumentException("only a win is recorded", nameof(result));
+                if (!string.Equals(result.LevelId, levelId, StringComparison.Ordinal)) throw new ArgumentException($"the result is for \"{result.LevelId}\", not \"{levelId}\"", nameof(result));
+                if (result.IsRecorded) throw new ArgumentException("the result was recorded already", nameof(result));
+                bool first = !Progress.IsCompleted(levelId);
+                int before = Progress.BestStars(levelId);
+                string id = Progress.IssueResultId(levelId);
+                int measured = Progress.RecordStars(levelId, result.Stars);
+                result.Stamp(id, before, Math.Max(before, measured), first);
+            }
+            Progress.MarkCompleted(levelId);
             if (Layout != null && Layout.ThemeOf(index) >= 0)
             {
                 // The level's next difficulty, else the next level of the theme; after its last, the first level still to

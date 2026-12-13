@@ -366,8 +366,12 @@ namespace CubeHaul.UI
 
             RectTransform start = Panel(overlay, "Start Panel", "1/10 · Level", "Tap a crate at the front of the tray: its trucks haul away the cubes of its color.", Purple, out Text startTitle);
             RectTransform play = PanelButton(start, "Play", "Play", ButtonGreen, 0, 200);
-            RectTransform won = Panel(overlay, "Won Panel", "Picture complete!", "Every cube was hauled away.", ButtonGreen, out _);
+            // Task 36: taller, for the stars between the title and the text (why these stars, and the best).
+            RectTransform won = Panel(overlay, "Won Panel", "Picture complete!", GameFlowView.PlainWonBody, ButtonGreen, out _, WonPanelHeight);
             RectTransform next = PanelButton(won, "Next Level", "Next level", ButtonGreen, 0, 200);
+            StarRow wonStars = StarRow.Build(won, "Stars", new Vector2(0.5f, 1), new Vector2(0, -88), 36, 8);
+            RectTransform wonBody = (RectTransform)won.Find("Body");
+            wonBody.anchoredPosition = new Vector2(0, -136);
             RectTransform stuck = Panel(overlay, "Stuck Panel", "Out of moves", "Every slot is waiting for a color that can't be reached.", Red, out _);
             RectTransform addSlot = PanelButton(stuck, "Add Slot", "+1 Slot", ButtonGreen, -73, 130);
             RectTransform retry = PanelButton(stuck, "Retry", "Retry", Purple, 73, 130);
@@ -380,13 +384,17 @@ namespace CubeHaul.UI
                 addSlot.GetComponent<Button>(), retry.GetComponent<Button>());
             // Hidden until the game asks for them (GameFlowView shows the one for the current screen).
             c.Flow.ConfigureUndo(undo.GetComponent<Button>());
+            c.Flow.ConfigureStars(wonStars, wonBody.GetComponent<Text>());
             foreach (RectTransform panel in new[] { start, won, stuck }) panel.gameObject.SetActive(false);
             dim.gameObject.SetActive(false);
         }
 
-        static RectTransform Panel(RectTransform parent, string name, string title, string body, Color tone, out Text titleText)
+        /// <summary>The won panel's height (Task 36: the stars); the others are 220.</summary>
+        public const float WonPanelHeight = 260;
+
+        static RectTransform Panel(RectTransform parent, string name, string title, string body, Color tone, out Text titleText, float h = 220)
         {
-            const float w = 320, h = 220;
+            const float w = 320;
             RectTransform card = Rect(name, parent);
             card.anchorMin = card.anchorMax = new Vector2(0.5f, 0.5f);
             card.pivot = new Vector2(0.5f, 0.5f);

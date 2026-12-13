@@ -20,7 +20,7 @@ namespace CubeHaul.UI.Hud
         public const int SoftBlur = 24;
         const int SoftSize = (Radius + SoftBlur) * 2 + 4;
 
-        static Sprite rounded, outline, thickOutline, stripes, soft;
+        static Sprite rounded, outline, thickOutline, stripes, soft, star;
 
         /// <summary>A filled rounded rectangle (Image.Type.Sliced).</summary>
         public static Sprite Rounded => rounded != null ? rounded : (rounded = MakeRounded(fill: true));
@@ -40,6 +40,9 @@ namespace CubeHaul.UI.Hud
 
         /// <summary>How far a soft shadow's image reaches past its box, canvas units, for a corner radius of <paramref name="radius"/>.</summary>
         public static float SoftMargin(float radius) => (SoftBlur + 2) / RadiusMultiplier(radius);
+
+        /// <summary>A five-pointed star, point up (Image.Type.Simple): the stars of a level (Task 36).</summary>
+        public static Sprite Star => star != null ? star : (star = MakeStar());
 
         /// <summary>Diagonal stripes, 45°, half covered (Image.Type.Tiled).</summary>
         public static Sprite Stripes => stripes != null ? stripes : (stripes = MakeStripes());
@@ -113,6 +116,52 @@ namespace CubeHaul.UI.Hud
             float t = 1 / (1 + 0.3275911f * z);
             float y = t * (0.254829592f + t * (-0.284496736f + t * (1.421413741f + t * (-1.453152027f + t * 1.061405429f)))) * Mathf.Exp(-z * z);
             return x >= 0 ? y : 2 - y;
+        }
+
+        static Sprite MakeStar()
+        {
+            const int n = 64, samples = 4;
+            var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { name = "Star", hideFlags = HideFlags.DontSave };
+            tex.wrapMode = TextureWrapMode.Clamp;
+            tex.filterMode = FilterMode.Bilinear;
+            // Ten corners, outer and inner by turns, from the top point; the inner radius of a regular star is 0.382.
+            var corners = new Vector2[10];
+            float outer = n / 2f - 1.5f, inner = outer * 0.382f;
+            Vector2 c = new Vector2(n / 2f, n / 2f - 1);
+            for (int i = 0; i < 10; i++)
+            {
+                float angle = Mathf.PI / 2 + i * Mathf.PI / 5;
+                float r = i % 2 == 0 ? outer : inner;
+                corners[i] = c + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r;
+            }
+            var pixels = new Color32[n * n];
+            for (int y = 0; y < n; y++)
+                for (int x = 0; x < n; x++)
+                {
+                    int hits = 0;
+                    for (int sy = 0; sy < samples; sy++)
+                        for (int sx = 0; sx < samples; sx++)
+                            if (Inside(corners, new Vector2(x + (sx + 0.5f) / samples, y + (sy + 0.5f) / samples))) hits++;
+                    pixels[y * n + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(255f * hits / (samples * samples)));
+                }
+            tex.SetPixels32(pixels);
+            tex.Apply(false, true);
+            Sprite s = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100, 0, SpriteMeshType.FullRect);
+            s.name = tex.name;
+            s.hideFlags = HideFlags.DontSave;
+            return s;
+        }
+
+        /// <summary>Even-odd point in polygon.</summary>
+        static bool Inside(Vector2[] polygon, Vector2 p)
+        {
+            bool inside = false;
+            for (int i = 0, j = polygon.Length - 1; i < polygon.Length; j = i++)
+            {
+                Vector2 a = polygon[i], b = polygon[j];
+                if ((a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+            }
+            return inside;
         }
 
         static Sprite MakeStripes()

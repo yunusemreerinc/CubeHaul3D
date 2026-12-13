@@ -66,6 +66,8 @@ namespace CubeHaul.Presentation.Session
 
         readonly GameFlow flow = new GameFlow();
         readonly SessionUndo undo = new SessionUndo();
+        readonly LevelRunTally help = new LevelRunTally();
+        int retries;
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
         BoosterPolicy shufflePolicy;
@@ -85,6 +87,11 @@ namespace CubeHaul.Presentation.Session
         public event Action<GameSessionDriver> LevelStarted;
         /// <summary>The last move was undone: <see cref="Session"/> is a new session, the one before that move (Task 33).</summary>
         public event Action<GameSessionDriver> Undone;
+        /// <summary>
+        /// A level of the catalog was won and its result recorded and saved (Task 36, docs/STARS.md): stars, help, result id.
+        /// Not raised for the tutorial or a level from outside the catalog.
+        /// </summary>
+        public event Action<LevelResult> LevelFinished;
         /// <summary>The speed changed (1, 2 or 3).</summary>
         public event Action<int> SpeedChanged;
         /// <summary>The start screen, playing, or an end panel (GameFlow.ScreenChanged).</summary>
@@ -381,6 +388,7 @@ namespace CubeHaul.Presentation.Session
             LevelRepository repo = Levels;
             if (repo == null || repo.Count == 0) return false;
             levelIndex = ((index % repo.Count) + repo.Count) % repo.Count;
+            retries = 0;
             Begin(repo.GetAt(levelIndex), levelIndex, showStart);
             if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
@@ -437,6 +445,7 @@ namespace CubeHaul.Presentation.Session
         public bool Play(LevelDefinition definition, bool showStart)
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
+            retries = 0;
             Begin(definition, -1, showStart);
             return true;
         }
@@ -445,6 +454,7 @@ namespace CubeHaul.Presentation.Session
         {
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             undo.Clear();
+            help.Clear();
             UndoPolicy.NewLevel();
             WildPolicy.NewLevel();
             ShufflePolicy.NewLevel();
@@ -472,11 +482,43 @@ namespace CubeHaul.Presentation.Session
         public bool Restart()
         {
             if (level == null) return false;
+            retries++;
             Begin(level, playing, false);
             return true;
         }
 
         public bool Retry() => Restart();
+
+        // ---- Stars (Task 36, docs/STARS.md) ----
+
+        /// <summary>The help used in this play so far: what its stars will be measured on.</summary>
+        public LevelRunTally Help => help;
+
+        /// <summary>Times the level was started again (Retry / Restart) since it was opened. Information only.</summary>
+        public int Retries => retries;
+
+        /// <summary>The star rules (the defaults unless set: 3 with no help, 2 with up to one).</summary>
+        public StarRules StarRules { get; set; } = StarRules.Default;
+
+        /// <summary>The level just won, or null (also for the tutorial and levels outside the catalog, which record nothing).</summary>
+        public LevelResult LastResult => flow.Result;
+
+        /// <summary>The hint booster pointed at a crate (HintController keeps its own policy): one help.</summary>
+        public void NoteHintUsed()
+        {
+            if (loop != null) help.Record(BoosterKind.Hint);
+        }
+
+        /// <summary>The result of this play as it stands (won or not), never recorded; null with no level.</summary>
+        public LevelResult PreviewResult()
+        {
+            if (loop == null || level == null) return null;
+            GameSession s = loop.Session;
+            // +1 Slot added by the auto player goes past the driver; a session undone to before it still counts the tally's.
+            int slots = Math.Max(help.SlotAdds, s.SlotBoostUsed ? 1 : 0);
+            return new LevelResult(level.LevelId, s.Game.Status == GameStatus.Won, help.Hints, help.Undos, help.WildTrucks, help.Shuffles, slots,
+                retries, s.Speed, s.RealTime, StarRules);
+        }
 
         /// <summary>
         /// Leaving the level for the menus (Task 30, docs/NAVIGATION.md): the same level back on its start screen, so
@@ -568,6 +610,7 @@ namespace CubeHaul.Presentation.Session
             GameSession restored = undo.Undo(loop.Session);
             if (restored == null) return false;
             UndoPolicy.Spend(BoosterKind.Undo);
+            help.Record(BoosterKind.Undo);
             Adopt(restored, remainder);
             Undone?.Invoke(this);
             return true;
@@ -632,6 +675,7 @@ namespace CubeHaul.Presentation.Session
             TruckMotion truck = loop.Session.SendWildTruck(cell);
             if (truck == null) return null;
             WildPolicy.Spend(BoosterKind.WildTruck);
+            help.Record(BoosterKind.WildTruck);
             WildTruckSent?.Invoke(truck);
             return truck;
         }
@@ -699,6 +743,7 @@ namespace CubeHaul.Presentation.Session
             ShufflePlan plan = loop.Session.Shuffle();
             if (!plan.Ok) return plan;
             ShufflePolicy.Spend(BoosterKind.Shuffle);
+            help.Record(BoosterKind.Shuffle);
             TrayShuffled?.Invoke(plan);
             return plan;
         }
@@ -754,7 +799,12 @@ namespace CubeHaul.Presentation.Session
         /// The +1 Slot booster: GameEngine.AddSlot through the session, once per level, up to six slots, not after a win.
         /// It un-sticks a stuck game; the stuck panel closes on the next frame. Free for now.
         /// </summary>
-        public bool AddSlot() => loop != null && loop.Session.AddSlot();
+        public bool AddSlot()
+        {
+            if (loop == null || !loop.Session.AddSlot()) return false;
+            help.RecordSlotAdd();
+            return true;
+        }
 
         public bool CanAddSlot => loop != null && loop.Session.CanAddSlot;
 
@@ -791,11 +841,15 @@ namespace CubeHaul.Presentation.Session
             {
                 reported = flow.Screen;
                 GameSession s = loop.Session;
-                // Won: the level is completed and the next one opens, saved at once.
-                if (reported == FlowScreen.Won && playing >= 0 && Catalog != null)
+                // Won: the level is completed with its result (stars, Task 36) and the next one opens, saved at once. The
+                // tutorial and levels from outside the catalog (playing < 0) record nothing.
+                if (reported == FlowScreen.Won && playing >= 0 && Catalog != null && flow.Result == null)
                 {
-                    Catalog.Complete(playing);
+                    LevelResult result = PreviewResult();
+                    Catalog.Complete(playing, result);
+                    flow.Finish(result);
                     Save();
+                    LevelFinished?.Invoke(result);
                 }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +
