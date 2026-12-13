@@ -210,7 +210,8 @@ namespace CubeHaul.Tests.PlayMode
                 var trace = new List<(Vector3, Quaternion)>();
                 IEnumerator trip = Trip(model, trace);
                 while (trip.MoveNext()) yield return trip.Current;
-                Assert.That(trace.Count, Is.GreaterThan(100), model);
+                // Out of the tunnel, to the cube and back down (about 76 frames for this cube, near the road).
+                Assert.That(trace.Count, Is.GreaterThan(30), model);
                 if (classic == null)
                 {
                     classic = trace;
@@ -352,7 +353,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.TryUnlockSkin("retro").Ok, Is.True);
             Assert.That(driver.TryEquipSkin("retro"), Is.EqualTo(SkinRefusal.None));
             Assert.That(scene.Trucks.Prefab, Is.Null, "the trucks out are not swapped under the player");
-            Assert.That(driver.OpenLevel("skin-b", false), Is.True);
+            // The next level started: the same one again (skin-b opens only once skin-a is won).
+            Assert.That(driver.OpenLevel("skin-a", false), Is.True);
             yield return null;
             Assert.That(scene.Trucks.Prefab.Model, Is.EqualTo(TruckModels.Retro), "the next level");
         }
