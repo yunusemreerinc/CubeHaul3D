@@ -25,6 +25,11 @@ namespace CubeHaul.Gameplay.Themes
         public PaletteColor TableTint { get; set; } = PaletteColor.Parse("#ffffff");
         /// <summary>The truck model variant (ThemeLibrary maps it to a prefab); "standard" is the built-in truck.</summary>
         public string TruckVariant { get; set; } = StandardTruck;
+        /// <summary>
+        /// The theme's surroundings (Task 39, docs/ENVIRONMENTS.md): an id of the environments catalog ("wild",
+        /// "garden"...). Null: the plain wooden table. An id the catalog does not have also shows the table.
+        /// </summary>
+        public string Environment { get; set; }
 
         public const string StandardTruck = "standard";
     }
@@ -52,7 +57,8 @@ namespace CubeHaul.Gameplay.Themes
     public sealed class ThemeSet
     {
         public const string Format = "cubehaul.themes";
-        public const int CurrentSchemaVersion = 1;
+        /// <summary>2 (Task 39): a theme's visual may name its environment. Files of version 1 read as before.</summary>
+        public const int CurrentSchemaVersion = 2;
 
         readonly List<ThemeDefinition> themes = new List<ThemeDefinition>();
         readonly List<string> problems = new List<string>();
@@ -159,6 +165,11 @@ namespace CubeHaul.Gameplay.Themes
                 JsonWriter.WriteString(sb, v.TableTint.ToString());
                 sb.Append(", \"truckVariant\": ");
                 JsonWriter.WriteString(sb, v.TruckVariant ?? ThemeVisual.StandardTruck);
+                if (!string.IsNullOrEmpty(v.Environment))
+                {
+                    sb.Append(", \"environment\": ");
+                    JsonWriter.WriteString(sb, v.Environment);
+                }
                 sb.Append(" }\n    }");
             }
             sb.Append("\n  ]");
@@ -271,6 +282,12 @@ namespace CubeHaul.Gameplay.Themes
             visual.TableTint = Color(v, "tableTint", visual.TableTint, where, problems);
             string truck = v.Get("truckVariant")?.String;
             if (!string.IsNullOrWhiteSpace(truck)) visual.TruckVariant = truck;
+            JsonValue environment = v.Get("environment");
+            if (environment != null)
+            {
+                if (environment.Kind == JsonKind.String && Environments.EnvironmentCatalog.IsValidId(environment.String)) visual.Environment = environment.String;
+                else problems.Add($"{where}: environment is not an environment id (a-z, 0-9 and '-'); the table is used");
+            }
             return visual;
         }
 

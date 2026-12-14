@@ -83,6 +83,8 @@ namespace CubeHaul.UI
             public VisualQualityApplier Quality;
             public Light Sun;
             public TableView Table;
+            /// <summary>The theme environments (Task 39): ground, light and decoration around the play area, on the table's object.</summary>
+            public EnvironmentView Environment;
             public Canvas Canvas;
             public CanvasScaler Scaler;
             public SafeAreaFitter SafeArea;
@@ -128,6 +130,7 @@ namespace CubeHaul.UI
             tableGo.SetActive(false);
             c.Table = tableGo.AddComponent<TableView>();
             c.Table.BaseMaterial = cubeMaterial;
+            c.Environment = tableGo.AddComponent<EnvironmentView>();
             tableGo.SetActive(true);
 
             var previewGo = new GameObject("Layout Preview");
@@ -163,7 +166,7 @@ namespace CubeHaul.UI
             c.Feedback = sessionGo.AddComponent<GameFeedback>();
             c.Feedback.Configure(c.Session, c.Settings);
             c.ThemeVisuals = sessionGo.AddComponent<ThemeVisualApplier>();
-            c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks, c.TruckSkins);
+            c.ThemeVisuals.Configure(c.Session, c.Preview, c.Table, c.Trucks, c.TruckSkins, c.Environment);
 
             var roadGo = new GameObject("Road");
             roadGo.transform.SetParent(world.transform, false);
@@ -179,6 +182,7 @@ namespace CubeHaul.UI
             c.Trucks.Fx = c.Fx;
             c.Quality = fxGo.AddComponent<VisualQualityApplier>();
             c.Quality.Configure(l, c.Trucks, c.Fx, c.Session);
+            c.Environment.Configure(c.Table, l, c.Quality, cubeMaterial, particleMaterial);
 
             var roadsGo = new GameObject("Road Debug");
             roadsGo.transform.SetParent(world.transform, false);

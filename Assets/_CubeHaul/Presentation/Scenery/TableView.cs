@@ -7,7 +7,9 @@ namespace CubeHaul.Presentation.Scenery
     /// <summary>
     /// The wooden table the board stands on (Task 18, docs/VISUALS.md): a large plane just under the board, covering
     /// everything the camera sees around it, with <see cref="WoodPattern"/>'s planks (made in code, no texture asset)
-    /// running up the screen, about 60 design units apart like cube-hunt's. It takes the board's shadow.
+    /// running up the screen, about 60 design units apart like cube-hunt's. It takes the board's shadow. A theme
+    /// environment (Task 39, docs/ENVIRONMENTS.md) may lay another ground on it (<see cref="SetGround"/>: grass, tiles):
+    /// the one texture is made again and the old one destroyed, so changing themes never piles textures up.
     /// </summary>
     [ExecuteAlways]
     public sealed class TableView : MonoBehaviour
@@ -30,6 +32,23 @@ namespace CubeHaul.Presentation.Scenery
         Texture2D texture;
 
         Color tint = Color.white;
+        GroundKind ground = GroundKind.Wood;
+
+        /// <summary>The ground the table shows (Task 39; wood: cube-hunt's planks).</summary>
+        public GroundKind Ground => ground;
+
+        /// <summary>Lays another ground on the table (Task 39): its texture is made again, the old one destroyed.</summary>
+        public void SetGround(GroundKind kind)
+        {
+            if (kind == ground) return;
+            ground = kind;
+            if (material == null) return;
+            Texture2D old = texture;
+            texture = MakeTexture(ground);
+            material.SetTexture("_BaseMap", texture);
+            material.mainTexture = texture;
+            DestroyNow(old);
+        }
 
         public Renderer Renderer => plane != null ? plane.GetComponent<Renderer>() : null;
 
@@ -65,14 +84,7 @@ namespace CubeHaul.Presentation.Scenery
         void Build()
         {
             if (plane != null) return;
-            texture = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, true) { name = "Wood", hideFlags = HideFlags.DontSave };
-            texture.wrapMode = TextureWrapMode.Repeat;
-            texture.filterMode = FilterMode.Bilinear;
-            texture.anisoLevel = 2;
-            // Only the top mip level's pixels; Apply makes the smaller levels. (LoadRawTextureData would want every level's
-            // data for a mipmapped texture, and throws on one level's worth.)
-            texture.SetPixelData(WoodPattern.Pixels(TextureSize), 0);
-            texture.Apply(true, true);
+            texture = MakeTexture(ground);
 
             Shader lit = Shader.Find("Universal Render Pipeline/Lit");
             material = baseMaterial != null ? new Material(baseMaterial) : new Material(lit != null ? lit : Shader.Find("Standard"));
@@ -103,6 +115,19 @@ namespace CubeHaul.Presentation.Scenery
             r.receiveShadows = true;
             r.lightProbeUsage = LightProbeUsage.Off;
             r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+        }
+
+        static Texture2D MakeTexture(GroundKind kind)
+        {
+            var t = new Texture2D(TextureSize, TextureSize, TextureFormat.RGBA32, true) { name = kind == GroundKind.Wood ? "Wood" : kind.ToString(), hideFlags = HideFlags.DontSave };
+            t.wrapMode = TextureWrapMode.Repeat;
+            t.filterMode = FilterMode.Bilinear;
+            t.anisoLevel = 2;
+            // Only the top mip level's pixels; Apply makes the smaller levels. (LoadRawTextureData would want every level's
+            // data for a mipmapped texture, and throws on one level's worth.)
+            t.SetPixelData(GroundPattern.Pixels(kind, TextureSize), 0);
+            t.Apply(true, true);
+            return t;
         }
 
         static void DestroyNow(Object o)

@@ -81,6 +81,9 @@ zemin serildi. Ekranda kalaslar yukarı doğru uzanıyor. Zemin tek bir quad ve 
   - Doku yukarı doğru dikişsiz tekrarlanıyor.
 - **Ölçek:** Kalaslar yaklaşık 60 tasarım birimi aralıklı (cube-hunt'taki gibi).
 - **Gölge:** Zemin tahtanın gölgesini alıyor.
+- **Başka zeminler (Görev 39):** Aynı zemin temanın ortamına göre `GroundPattern` ile çim (`grass`) ya da karo
+  (`tiles`) dokusu da giyebiliyor. Bunlar da kodla üretiliyor, açık renkli ve dikişsiz. Zemin değişince eski doku yok
+  ediliyor. Ayrıntılar [ENVIRONMENTS.md](ENVIRONMENTS.md)'de.
 
 ## 5. Efektler (`ParticleFx`)
 
@@ -116,6 +119,10 @@ konfeti ve kamyonların altında gölge. Çözünürlük her seviyede tam; sayı
 
 `VisualQualityApplier`, kalite seviyesi değişince seviyenin profilini (`VisualProfile`) uyguluyor: güneşin gölgesi,
 blob gölgeler ve partikül payı. Oyun sırasında seviye değiştirilirse bir sonraki karede uygulanıyor.
+
+**Tema ortamları (Görev 39):** Low'da yalnızca rampanın yanındaki birkaç prop çiziliyor; prop gölgesi ve ortam
+parçacığı yok. Medium büyük prop'lara gölge ve %75 parçacık veriyor, High hepsini çiziyor. Kalite değişince ortam bir
+sonraki karede yeniden kuruluyor ([ENVIRONMENTS.md](ENVIRONMENTS.md) §4).
 
 ## 7. Testler
 

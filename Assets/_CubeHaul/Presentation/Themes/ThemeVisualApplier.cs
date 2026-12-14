@@ -12,7 +12,9 @@ namespace CubeHaul.Presentation.Themes
     /// table's tint and the truck model variant. Only the look: the game, its rules and the level are untouched (every
     /// theme plays on the same GameEngine). A truck variant the list does not name falls back to the player's truck: the
     /// model of the skin they chose (Task 38, docs/TRUCK_SKINS.md, through <see cref="TruckSkinLibrary"/>), the standard
-    /// truck for the default skin. A skin chosen while trucks are out shows from the next level.
+    /// truck for the default skin. A skin chosen while trucks are out shows from the next level. The theme's environment
+    /// (Task 39, docs/ENVIRONMENTS.md: its ground, light and decoration around the play area) is shown by the
+    /// <see cref="EnvironmentView"/>; a theme without one shows the plain wooden table.
     /// </summary>
     public sealed class ThemeVisualApplier : MonoBehaviour
     {
@@ -32,6 +34,8 @@ namespace CubeHaul.Presentation.Themes
         TruckVariant[] truckVariants = new TruckVariant[0];
         [SerializeField, Tooltip("The skins' truck models (Task 38). None: the one on the trucks' object, made if missing.")]
         TruckSkinLibrary skins;
+        [SerializeField, Tooltip("The theme environments (Task 39). None: the one on the table's object, made in Play mode if missing.")]
+        EnvironmentView environment;
 
         TruckVisual standard;
         bool standardKnown;
@@ -41,8 +45,10 @@ namespace CubeHaul.Presentation.Themes
         /// <summary>The theme applied last, or null (a level outside any theme: the default look).</summary>
         public ThemeDefinition AppliedTheme { get; private set; }
 
-        public void Configure(GameSessionDriver gameDriver, LayoutPreview layoutPreview, TableView tableView, TruckFleetView fleet, TruckSkinLibrary skinModels = null)
+        public void Configure(GameSessionDriver gameDriver, LayoutPreview layoutPreview, TableView tableView, TruckFleetView fleet, TruckSkinLibrary skinModels = null,
+            EnvironmentView environmentView = null)
         {
+            environment = environmentView;
             if (isActiveAndEnabled && driver != null) Unsubscribe();
             driver = gameDriver;
             preview = layoutPreview;
@@ -63,6 +69,30 @@ namespace CubeHaul.Presentation.Themes
                     if (skins == null && Application.isPlaying) skins = trucks.gameObject.AddComponent<TruckSkinLibrary>();
                 }
                 return skins;
+            }
+        }
+
+        /// <summary>
+        /// The theme environments: the one set, else the one on the table's object (in Play mode added if missing, lit by
+        /// the scene's sun and following its quality level: a scene saved before Task 39 gets its environments too).
+        /// </summary>
+        public EnvironmentView Environment
+        {
+            get
+            {
+                if (environment == null && table != null)
+                {
+                    environment = table.GetComponent<EnvironmentView>();
+                    if (environment == null && Application.isPlaying)
+                    {
+                        environment = table.gameObject.AddComponent<EnvironmentView>();
+                        Light sun = null;
+                        foreach (Light l in FindObjectsByType<Light>(FindObjectsSortMode.None))
+                            if (l.type == LightType.Directional) sun = l;
+                        environment.Configure(table, sun, FindFirstObjectByType<Fx.VisualQualityApplier>(), table.BaseMaterial);
+                    }
+                }
+                return environment;
             }
         }
 
@@ -117,7 +147,9 @@ namespace CubeHaul.Presentation.Themes
             AppliedTheme = theme;
             Applied = v;
             if (preview != null) preview.SetBoardColor(ToColor(v.BoardColor));
-            if (table != null) table.SetTint(ToColor(v.TableTint));
+            EnvironmentView env = Environment;
+            if (env != null) env.Show(v.Environment, ToColor(v.TableTint));
+            else if (table != null) table.SetTint(ToColor(v.TableTint));
             if (trucks != null)
             {
                 _ = Standard;
