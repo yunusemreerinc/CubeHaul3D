@@ -65,7 +65,7 @@ Game
 ├─ Main Camera        Camera (Solid Color #f6efe4), AudioListener, GameCameraRig
 ├─ Directional Light
 ├─ World
-│  ├─ Table           TableView: tahtanın altındaki ahşap zemin (Görev 18, VISUALS.md)
+│  ├─ Table           TableView: tahtanın altındaki zemin (Görev 18, VISUALS.md); EnvironmentView: temanın ortamı (Görev 39, ENVIRONMENTS.md)
 │  ├─ Layout Preview  LayoutPreview: tahta (yer tutucu kutu; slotları ve tepsiyi UI, rampayı RoadView çizer)
 │  ├─ Grid            GridPresenter: bölümün 3D küpleri (Görev 12, GRID_VIEW.md)
 │  ├─ Trucks          TruckFleetView: havuzlanmış kamyonlar (Görev 14, TRUCKS.md); TruckSkinLibrary: skin modelleri (Görev 38, TRUCK_SKINS.md)

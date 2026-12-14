@@ -176,6 +176,30 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Garag
 
 Sahnedeki skin testleri PlayMode'da (`TruckSkinTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
+## Tema ortamları
+
+Beş tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`), Nature bahçe
+(`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Numbers renkli atölye
+(`workshop`). Fruits ve Food düz ahşap masada kalıyor.
+
+- **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
+  değişmiyor.
+- **Oyun alanı açık:** Dekor tahtanın, rampanın, yolun, slotların ve tepsinin dışında kalıyor. Bunu 11 ekran oranında
+  ve dört kamera açısında testler denetliyor.
+- **Veri:** `Gameplay/Environments/environments.json`. Tema, ortamını `themes.json`'da `visual.environment` ile
+  adlandırıyor (tema şeması 2). İstenirse bir prefab, kurulan dekorun yerini alabiliyor.
+- **Kalite:** Low'da birkaç prop çiziliyor; prop gölgesi ve ortam parçacığı yok. Medium ve High daha fazlasını
+  gösteriyor.
+- **Lisans:** Dış asset yok, her şey kodla üretiliyor.
+
+Ayrıntılar: [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~EnvironmentTests"
+```
+
+Sahnedeki ortam testleri PlayMode'da (`EnvironmentSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
 ## Kayıt güvenliği
 
 Oyuncunun ilerlemesi (`progress.json`) ve ayarları (`settings.json`) `Application.persistentDataPath`'te tutuluyor.

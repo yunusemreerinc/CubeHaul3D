@@ -25,6 +25,7 @@ namespace CubeHaul.EditorTools
         const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
         const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
         const string SkinsPath = "Assets/_CubeHaul/Gameplay/Garage/skins.json";
+        const string EnvironmentsPath = "Assets/_CubeHaul/Gameplay/Environments/environments.json";
         const string AutoKey = "CubeHaul.GameSceneBuilder.AutoChecked";
 
         static GameSceneBuilder()
@@ -84,6 +85,8 @@ namespace CubeHaul.EditorTools
             built.Session.EconomyConfigAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(EconomyPath);
             // The truck skins (Task 38): the catalog, and a prefab per model (made if missing; the classic one is Truck.prefab).
             built.Session.SkinCatalogAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(SkinsPath);
+            // Task 39: the theme environments (built in code from the file; none of them needs an asset).
+            built.Environment.CatalogAsset = AssetDatabase.LoadAssetAtPath<TextAsset>(EnvironmentsPath);
             foreach (var model in TruckPrefabBuilder.EnsureSkinPrefabs())
                 if (model.Key != CubeHaul.Gameplay.Garage.TruckModels.Classic) built.TruckSkins.SetModel(model.Key, model.Value);
             // And the settings in theirs (Task 23).
