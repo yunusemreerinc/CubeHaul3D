@@ -109,14 +109,16 @@ namespace CubeHaul.Tests.EditMode
                     Assert.That(EnvironmentRules.IsClear(p), Is.True, $"{e.Id}: {p}");
                 }
             Assert.That(props, Is.GreaterThan(100));
-            // The keep-out covers the board, the ramp, and the whole HUD column under the tray.
+            // The keep-out covers the board, the ramp, the whole HUD column under the tray, and the top bar.
             Assert.That(EnvironmentRules.Board.Contains(DesignLayout.Board), Is.True);
             Assert.That(EnvironmentRules.Ramp.Contains(DesignLayout.Tunnel), Is.True);
             Assert.That(EnvironmentRules.Hud.Contains(RectD.FromMinMax(0, DesignLayout.HudTop, DesignLayout.Width, DesignLayout.TrayBottom)), Is.True);
             // A prop's height counts: a tree beside the ramp would show over the board's edge.
             Assert.That(EnvironmentRules.IsClear(new PropPlacement(PropKinds.Tree, 60, 480, "leaf")), Is.False);
             Assert.That(EnvironmentRules.IsClear(new PropPlacement(PropKinds.Rock, 60, 480, "stone")), Is.True);
-            Assert.That(EnvironmentRules.IsClear(new PropPlacement(PropKinds.Tree, 60, 40, "leaf")), Is.True, "beyond the far edge it leans away");
+            Assert.That(EnvironmentRules.IsClear(new PropPlacement(PropKinds.Stone, 60, 40, "stone")), Is.False, "beyond the far edge: behind the top bar");
+            Assert.That(EnvironmentRules.IsClear(new PropPlacement(PropKinds.Stone, -60, 30, "stone")), Is.False, "the top bar is as wide as the screen");
+            Assert.That(EnvironmentRules.Header.Contains(RectD.FromMinMax(-1000, -1000, 1420, DesignLayout.WorldContent.YMin)), Is.True);
         }
 
         static IEnumerable<(int w, int h, RectD? safe)> Screens()
@@ -148,6 +150,9 @@ namespace CubeHaul.Tests.EditMode
             (double _, double hudTop) = l.DesignToScreen(0, DesignLayout.HudTop);
             (double __, double hudBottom) = l.HudToScreen(0, DesignLayout.TrayBottom);
             yield return ("slots and tray", RectD.FromMinMax(0, hudBottom, l.ScreenWidth, hudTop));
+            // The bars: the top one (title, restart, previous, next, speed) and the bottom one (themes, boosters, settings).
+            yield return ("top bar", l.Header);
+            yield return ("bottom bar", l.Footer);
         }
 
         [Test]
@@ -193,10 +198,16 @@ namespace CubeHaul.Tests.EditMode
         public void TheAmbientParticlesStayBeyondThePlayArea()
         {
             double d = EnvironmentRules.AmbientDrift;
-            RectD a = EnvironmentRules.AmbientArea;
-            RectD reach = RectD.FromMinMax(a.XMin - d, a.YMin - d, a.XMax + d, a.YMax + d);
-            foreach (RectD k in EnvironmentRules.KeepOut) Assert.That(k.Overlaps(reach, 0), Is.False, k.ToString());
-            Assert.That(EnvironmentRules.AmbientMinHeight, Is.GreaterThan(0), "above the ground: the camera shows them further from the board");
+            // At their highest (born at the top and drifting up) the camera shows them that much further up the ground.
+            double lift = (EnvironmentRules.AmbientMaxHeight + d) / Math.Tan(EnvironmentRules.MinPitch * Math.PI / 180);
+            Assert.That(EnvironmentRules.AmbientAreas, Is.Not.Empty);
+            foreach (RectD a in EnvironmentRules.AmbientAreas)
+            {
+                RectD reach = RectD.FromMinMax(a.XMin - d, a.YMin - d - lift, a.XMax + d, a.YMax + d);
+                foreach (RectD k in EnvironmentRules.KeepOut) Assert.That(k.Overlaps(reach, 0), Is.False, $"{a}: {k}");
+                Assert.That(a.XMax + d < DesignLayout.Board.XMin || a.XMin - d > DesignLayout.Board.XMax, Is.True, a + ": beside the board");
+            }
+            Assert.That(EnvironmentRules.AmbientMinHeight, Is.GreaterThan(0), "above the ground");
         }
 
         // ---- Quality levels ----

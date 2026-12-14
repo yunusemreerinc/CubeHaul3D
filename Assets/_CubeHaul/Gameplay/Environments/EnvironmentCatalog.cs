@@ -10,7 +10,7 @@ using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Environments
 {
-    /// <summary>The ambient particles of an environment (Task 39): none, or a few drifting things beyond the board.</summary>
+    /// <summary>The ambient particles of an environment (Task 39): none, or a few drifting things beside the board, on wide screens.</summary>
     public enum AmbientKind
     {
         None,
@@ -201,16 +201,16 @@ namespace CubeHaul.Gameplay.Environments
             var table = new EnvironmentDefinition(DefaultId, "Table", GroundKind.Wood, PaletteColor.Parse("#ffffff"),
                 Light("#fff5e6", 1.15, "#dbd6cc", "#b8a899", "#806b5c"), AmbientKind.None, 0, null);
 
-            // Animals: natural life. Sun-warmed grass, trees, bushes and rocks; a pond and more trees on wide screens.
+            // Animals: natural life. Sun-warmed grass, trees, bushes, rocks and a log; a pond and more trees on wide screens.
             var wild = new EnvironmentDefinition("wild", "Wild", GroundKind.Grass, PaletteColor.Parse("#f3ecd2"),
                 Light("#fff3e2", 1.18, "#dcd8c4", "#b9ae98", "#7d6d58"), AmbientKind.Leaves, 14, new[]
                 {
                     P(PropKinds.Tree, 40, 506, "leaf"), P(PropKinds.Rock, 80, 512, "stone"), P(PropKinds.Bush, 116, 510, "leafDark"),
                     P(PropKinds.Rock, 318, 512, "stoneDark", Low, 30), P(PropKinds.Bush, 346, 512, "leaf"), P(PropKinds.Tree, 384, 506, "savanna"),
                     P(PropKinds.Grass, 5, 150, "leafDark", Medium), P(PropKinds.Grass, 5, 330, "leaf", Medium), P(PropKinds.Grass, 415, 240, "leafDark", Medium),
-                    P(PropKinds.Grass, 415, 410, "leaf", Medium), P(PropKinds.Log, 92, 46, "bark", Medium, 8), P(PropKinds.Rock, 34, 44, "stone", Medium),
-                    P(PropKinds.Grass, 206, 48, "leaf", Medium), P(PropKinds.Bush, 300, 44, "leafDark", Medium), P(PropKinds.Rock, 386, 46, "stoneDark", Medium, -20),
-                    P(PropKinds.Tree, 120, 6, "leafDark", High, 0, 1.1), P(PropKinds.Tree, 318, 10, "savanna", High), P(PropKinds.Pond, -64, 250, "water", High),
+                    P(PropKinds.Grass, 415, 410, "leaf", Medium), P(PropKinds.Grass, 62, 470, "leaf", Medium), P(PropKinds.Rock, 100, 474, "stone", Medium),
+                    P(PropKinds.Grass, 300, 472, "leafDark", Medium), P(PropKinds.Log, 360, 476, "bark", Medium, 8), P(PropKinds.Rock, 403, 476, "stoneDark", Medium, -20),
+                    P(PropKinds.Tree, -34, 330, "leafDark", High, 0, 1.1), P(PropKinds.Tree, 470, 300, "savanna", High), P(PropKinds.Pond, -64, 250, "water", High),
                     P(PropKinds.Tree, -40, 120, "leaf", High, 0, 1.2), P(PropKinds.Tree, -36, 400, "leafDark", High), P(PropKinds.Rock, -24, 470, "stone", High),
                     P(PropKinds.Tree, 462, 196, "savanna", High, 0, 1.2), P(PropKinds.Rock, 446, 330, "stoneDark", High, 15), P(PropKinds.Bush, 458, 440, "leaf", High),
                     P(PropKinds.Log, 478, 500, "bark", High, 70), P(PropKinds.Bush, -64, 500, "leafDark", High),
@@ -224,25 +224,26 @@ namespace CubeHaul.Gameplay.Environments
                     P(PropKinds.Hedge, 326, 514, "leafDark"), P(PropKinds.Flowerbed, 370, 505, "petalYellow"), P(PropKinds.Flower, 406, 517, "petalPink"),
                     P(PropKinds.Fence, 5, 120, "fenceWhite", Medium, 90), P(PropKinds.Fence, 5, 250, "fenceWhite", Medium, 90), P(PropKinds.Fence, 5, 380, "fenceWhite", Medium, 90),
                     P(PropKinds.Fence, 415, 120, "fenceWhite", Medium, 90), P(PropKinds.Fence, 415, 250, "fenceWhite", Medium, 90), P(PropKinds.Fence, 415, 380, "fenceWhite", Medium, 90),
-                    P(PropKinds.Stone, 180, 50, "stone", Medium), P(PropKinds.Stone, 210, 47, "stone", Medium, 20), P(PropKinds.Stone, 240, 50, "stone", Medium, -15),
-                    P(PropKinds.Flowerbed, 80, 44, "petalLilac", Medium), P(PropKinds.Flowerbed, 340, 44, "petalYellow", Medium),
-                    P(PropKinds.Hedge, 210, 12, "leaf", High), P(PropKinds.Tree, -40, 150, "leaf", High), P(PropKinds.Tree, 462, 300, "leafLight", High, 0, 1.1),
+                    P(PropKinds.Stone, 36, 472, "stone", Medium), P(PropKinds.Stone, 66, 476, "stone", Medium, 20), P(PropKinds.Stone, 394, 474, "stone", Medium, -15),
+                    P(PropKinds.Flowerbed, 120, 482, "petalLilac", Medium), P(PropKinds.Flowerbed, 302, 482, "petalYellow", Medium),
+                    P(PropKinds.Hedge, -40, 260, "leaf", High, 90), P(PropKinds.Tree, -40, 150, "leaf", High), P(PropKinds.Tree, 462, 300, "leafLight", High, 0, 1.1),
                     P(PropKinds.Bench, -40, 420, "woodLight", High, 90), P(PropKinds.Flower, -20, 330, "petalYellow", High), P(PropKinds.Flower, 440, 130, "petalLilac", High),
                     P(PropKinds.Flowerbed, 470, 470, "petalPink", High, 90), P(PropKinds.Pine, -60, 496, "leafDark", High),
                 });
 
-            // Cars: a miniature town and garage. Pale paving, street lamps, cones, a hydrant and a bench; houses and a
-            // garage beyond the board.
+            // Cars: a miniature town and garage. Pale paving, street lamps, cones, hydrants and benches; houses and
+            // garages on wide screens.
             var town = new EnvironmentDefinition("town", "Town", GroundKind.Tiles, PaletteColor.Parse("#f4f4f6"),
                 Light("#f7f8ff", 1.12, "#d6dae2", "#adb0b6", "#73767c"), AmbientKind.None, 0, new[]
                 {
                     P(PropKinds.Lamp, 20, 510, "metal"), P(PropKinds.Hydrant, 60, 514, "paintRed"), P(PropKinds.Cone, 112, 516, "coneOrange"),
                     P(PropKinds.Cone, 132, 510, "coneOrange"), P(PropKinds.Cone, 304, 512, "coneOrange"), P(PropKinds.Bench, 352, 514, "woodDark"),
                     P(PropKinds.Lamp, 400, 510, "metal"),
-                    P(PropKinds.House, 60, 30, "roofRed", Medium), P(PropKinds.Garage, 210, 30, "paintBlue", Medium), P(PropKinds.House, 360, 30, "roofBlue", Medium),
+                    P(PropKinds.Bench, 80, 478, "woodDark", Medium), P(PropKinds.Cone, 300, 474, "coneOrange", Medium), P(PropKinds.Hydrant, 380, 474, "paintRed", Medium),
                     P(PropKinds.Fence, 5, 160, "metal", Medium, 90), P(PropKinds.Fence, 5, 340, "metal", Medium, 90),
                     P(PropKinds.Fence, 415, 160, "metal", Medium, 90), P(PropKinds.Fence, 415, 340, "metal", Medium, 90),
-                    P(PropKinds.House, 130, -20, "roofBlue", High), P(PropKinds.House, 290, -16, "roofRed", High),
+                    P(PropKinds.House, -48, 110, "roofRed", High), P(PropKinds.House, -46, 320, "roofBlue", High),
+                    P(PropKinds.Garage, 470, 250, "paintBlue", High, 90), P(PropKinds.House, 470, 362, "roofRed", High),
                     P(PropKinds.House, -40, 200, "roofBlue", High), P(PropKinds.Garage, -52, 400, "paintRed", High, 90),
                     P(PropKinds.Lamp, -15, 300, "metal", High), P(PropKinds.Hydrant, -15, 100, "paintRed", High), P(PropKinds.Cone, -20, 480, "coneOrange", High),
                     P(PropKinds.House, 466, 150, "roofRed", High), P(PropKinds.Lamp, 435, 300, "metal", High), P(PropKinds.Cone, 440, 480, "coneOrange", High),
@@ -257,12 +258,12 @@ namespace CubeHaul.Gameplay.Environments
                     P(PropKinds.Block, 24, 508, "paintBlue"), P(PropKinds.Pencil, 72, 510, "paintYellow", Low, 20), P(PropKinds.Eraser, 126, 514, "eraserPink"),
                     P(PropKinds.Crayon, 312, 520, "paintRed"), P(PropKinds.Mug, 336, 510, "paintGreen"), P(PropKinds.Block, 378, 510, "paintRed"),
                     P(PropKinds.Block, 398, 498, "paintYellow", Low, 15),
-                    P(PropKinds.Ruler, 210, 46, "woodLight", Medium), P(PropKinds.Notebook, 72, 20, "paintBlue", Medium, -8), P(PropKinds.Block, 350, 40, "paintGreen", Medium),
+                    P(PropKinds.Ruler, 80, 474, "woodLight", Medium), P(PropKinds.Notebook, 352, 482, "paintBlue", Medium, -8), P(PropKinds.Block, 40, 478, "paintGreen", Medium),
                     P(PropKinds.Crayon, 5, 200, "paintGreen", Medium, 90), P(PropKinds.Crayon, 415, 320, "paintBlue", Medium, 90),
-                    P(PropKinds.Eraser, 300, 48, "eraserPink", Medium, -12),
+                    P(PropKinds.Eraser, 300, 474, "eraserPink", Medium, -12),
                     P(PropKinds.Notebook, -52, 250, "paintRed", High, 6), P(PropKinds.Mug, 455, 120, "paintBlue", High), P(PropKinds.Pencil, -30, 420, "paintGreen", High, 80),
                     P(PropKinds.Block, 460, 400, "paintLilac", High), P(PropKinds.Block, 472, 384, "paintYellow", High, 20), P(PropKinds.Eraser, 440, 260, "eraserPink", High),
-                    P(PropKinds.Crayon, -20, 120, "paintYellow", High, 30), P(PropKinds.Notebook, 160, -18, "paintGreen", High, 4), P(PropKinds.Mug, -66, 500, "paintRed", High),
+                    P(PropKinds.Crayon, -20, 120, "paintYellow", High, 30), P(PropKinds.Notebook, 470, 200, "paintGreen", High, 4), P(PropKinds.Mug, -66, 500, "paintRed", High),
                 });
 
             // Numbers: a colorful workshop. Warm floor tiles, paint cans and jars, toolboxes, brushes and crayons.
@@ -271,12 +272,12 @@ namespace CubeHaul.Gameplay.Environments
                 {
                     P(PropKinds.Can, 30, 510, "paintRed"), P(PropKinds.Can, 56, 516, "paintBlue"), P(PropKinds.Toolbox, 110, 512, "paintGreen"),
                     P(PropKinds.Jar, 320, 514, "paintYellow"), P(PropKinds.Can, 366, 510, "paintYellow"), P(PropKinds.Brush, 395, 520, "woodLight"),
-                    P(PropKinds.Toolbox, 80, 42, "paintRed", Medium), P(PropKinds.Brush, 220, 50, "woodLight", Medium), P(PropKinds.Can, 330, 46, "paintGreen", Medium),
-                    P(PropKinds.Jar, 360, 48, "paintBlue", Medium), P(PropKinds.Crayon, 5, 300, "paintYellow", Medium, 90), P(PropKinds.Crayon, 415, 180, "paintRed", Medium, 90),
-                    P(PropKinds.Jar, 30, 46, "paintLilac", Medium),
+                    P(PropKinds.Toolbox, 388, 480, "paintRed", Medium), P(PropKinds.Brush, 84, 476, "woodLight", Medium, 10), P(PropKinds.Can, 124, 482, "paintGreen", Medium),
+                    P(PropKinds.Jar, 302, 476, "paintBlue", Medium), P(PropKinds.Crayon, 5, 300, "paintYellow", Medium, 90), P(PropKinds.Crayon, 415, 180, "paintRed", Medium, 90),
+                    P(PropKinds.Jar, 30, 476, "paintLilac", Medium),
                     P(PropKinds.Can, -20, 150, "paintLilac", High), P(PropKinds.Can, -36, 172, "paintBlue", High), P(PropKinds.Toolbox, -46, 300, "paintBlue", High, 90),
                     P(PropKinds.Jar, 440, 120, "paintRed", High), P(PropKinds.Jar, 452, 134, "paintGreen", High), P(PropKinds.Toolbox, 466, 420, "paintYellow", High, 90),
-                    P(PropKinds.Brush, -30, 470, "woodDark", High, 70), P(PropKinds.Block, 450, 250, "paintBlue", High), P(PropKinds.Toolbox, 210, -10, "paintLilac", High),
+                    P(PropKinds.Brush, -30, 470, "woodDark", High, 70), P(PropKinds.Block, 450, 250, "paintBlue", High), P(PropKinds.Toolbox, -44, 410, "paintLilac", High, 90),
                     P(PropKinds.Can, 478, 500, "paintRed", High),
                 });
 
