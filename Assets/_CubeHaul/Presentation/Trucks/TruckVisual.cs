@@ -195,21 +195,33 @@ namespace CubeHaul.Presentation.Trucks
             public bool Known;
             public Vector3 Position;
             public Quaternion Rotation;
+            /// <summary>The part's parent in the truck's own space (a cargo cube sits in the model's bed group).</summary>
+            public Vector3 ParentPosition;
+            public Quaternion ParentRotation;
+            public float ParentScale;
         }
 
         float posePitch, poseLift;
         Rest bodyRest, cargoRest, markRest;
 
-        static void Lean(Transform t, ref Rest rest, Quaternion turn, Vector3 pivot, float lift)
+        void Lean(Transform t, ref Rest rest, Quaternion turn, Vector3 pivot, float lift)
         {
             if (!rest.Known)
             {
                 rest.Known = true;
                 rest.Position = t.localPosition;
                 rest.Rotation = t.localRotation;
+                Matrix4x4 parent = t.parent == null || t.parent == transform ? Matrix4x4.identity : LocalMatrix(t.parent);
+                rest.ParentPosition = parent.GetColumn(3);
+                rest.ParentRotation = parent.rotation;
+                rest.ParentScale = Mathf.Max(1e-4f, parent.lossyScale.x);
             }
-            t.localPosition = pivot + turn * (rest.Position - pivot) + Vector3.up * lift;
-            t.localRotation = turn * rest.Rotation;
+            // The turn about the pivot and the lift, in the truck's space, said in the parent's.
+            Quaternion back = Quaternion.Inverse(rest.ParentRotation);
+            Vector3 at = back * (pivot - rest.ParentPosition) / rest.ParentScale;
+            Quaternion turnHere = back * turn * rest.ParentRotation;
+            t.localPosition = at + turnHere * (rest.Position - at) + back * Vector3.up * (lift / rest.ParentScale);
+            t.localRotation = turnHere * rest.Rotation;
         }
 
         public void SetBlobShadow(bool shown)
