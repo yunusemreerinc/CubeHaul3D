@@ -68,5 +68,11 @@ namespace CubeHaul.Gameplay.Visual
         public VisualProfile WithoutParticles() => new VisualProfile(Tier, RealtimeShadows, SoftShadows, BlobShadows, 0, 0);
 
         public bool HasParticles => ParticleScale > 0;
+
+        /// <summary>
+        /// The most particles alive at once (Task 40): the particle pool's size, so a busy level at 3x never floods the
+        /// screen; bursts past it are dropped. 0 without particles.
+        /// </summary>
+        public int MaxParticles => !HasParticles ? 0 : Tier == QualityTier.Low ? 160 : Tier == QualityTier.Medium ? 320 : 600;
     }
 }

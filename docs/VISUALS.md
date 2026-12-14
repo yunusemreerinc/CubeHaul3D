@@ -96,6 +96,9 @@ Tek bir ParticleSystem istek üzerine yayın yapıyor; bütün efektler tek draw
 | Konfeti | "Picture complete!" açılınca, resmin renklerinde | 80 | 24 |
 
 - **Kasaya oturma:** Küp kasaya (LAND_AT) biraz yassılıp genişleyerek iner, yükleme bitene kadar eski boyuna yaylanır.
+- **Görev 40:** Kamyon gövdesinin süspansiyon hareketleri, teker tozu, son küp parıltısı, kutlamanın ikinci dalgası,
+  partikül havuzunun üst sınırı (Low 160, Medium 320, High 600) ve restart/undo/tema değişiminde temizlik eklendi.
+  Ayrıntılar [FEEL.md](FEEL.md)'de.
 - **Mevcut animasyonlar duruyor:** Görev 15'teki havalanma ve kavis ile Görev 16'daki tepsi ve slot geri bildirimleri (basma, sallanma, iniş halkası, sayı zıplaması) aynen sürüyor.
 
 ## 6. Kalite profilleri
@@ -112,6 +115,7 @@ Tek bir ParticleSystem istek üzerine yayın yapıyor; bütün efektler tek draw
 | Kamyon altında blob gölge | **Var** | Yok | Yok |
 | Partikül payı | %50 (her efekt en az 1) | %75 | %100 |
 | Konfeti | 24 | 48 | 80 |
+| Aynı anda en çok partikül (Görev 40) | 160 | 320 | 600 |
 | Varsayılan | — | Android, iOS | Masaüstü |
 
 **Low'da korunanlar:** Yuvarlak, parlak ve aydınlatılmış küpler, ahşap zemin, yol ve duvarlar, küpün havalanıp kasaya oturması, toz, puf,

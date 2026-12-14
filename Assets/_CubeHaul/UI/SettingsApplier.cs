@@ -14,7 +14,8 @@ namespace CubeHaul.UI
     /// <item>Color symbols: on the board's cubes (<see cref="GridPresenter.ShowSymbols"/>) and on the crates
     /// (<see cref="PlayAreaView.ShowSymbols"/>).</item>
     /// <item>Reduced motion: the tray and the slots (<see cref="PlayAreaView.ReducedMotion"/>), the cube landing in the
-    /// truck's bed, and no win confetti.</item>
+    /// truck's bed, the trucks' body motion, tyre dust and the last cube's sparkle (Task 40, docs/FEEL.md), and no win
+    /// confetti (neither wave).</item>
     /// <item>Effects: Full keeps the device's quality level; Low and Off switch to the Low quality level (no shadow maps,
     /// a lighter render); Off also leaves out every particle and the confetti. The level the game started with comes back
     /// on Full and when the scene goes.</item>

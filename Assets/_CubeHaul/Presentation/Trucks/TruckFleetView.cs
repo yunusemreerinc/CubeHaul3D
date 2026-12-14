@@ -49,6 +49,10 @@ namespace CubeHaul.Presentation.Trucks
             public Vector3 LoadFromScale;
             /// <summary>The cube has landed in the bed (the puff was shown).</summary>
             public bool Landed;
+            /// <summary>It has rolled up out of the tunnel onto the road (its tyre dust was shown, Task 40).</summary>
+            public bool Emerged;
+            /// <summary>It carries the level's last cube (a harder landing and a gold sparkle, Task 40).</summary>
+            public bool Final;
         }
 
         readonly List<Active> active = new List<Active>();
@@ -98,8 +102,20 @@ namespace CubeHaul.Presentation.Trucks
             prefab = model;
         }
 
-        /// <summary>Reduced motion (Task 23): the cube lands in the bed without the squash.</summary>
+        /// <summary>
+        /// Reduced motion (Task 23, Task 40): the cube lands in the bed without the squash, the body sits still on its
+        /// wheels, and no tyre dust or sparkle is made (the cube still lands, the truck still drives).
+        /// </summary>
         public bool ReducedMotion { get; set; }
+
+        /// <summary>
+        /// The game's clock for the effects (Task 40): paused, everything holds still, the particles too; at 2x and 3x
+        /// they play faster. The trucks' own motions need nothing: they are read off the trucks, which the game moves.
+        /// </summary>
+        public void SetClock(bool paused, float gameSpeed)
+        {
+            if (fx != null) fx.SetClock(paused, gameSpeed);
+        }
 
         public ParticleFx Fx
         {
@@ -115,6 +131,12 @@ namespace CubeHaul.Presentation.Trucks
 
         /// <summary>Cubes that have landed in a bed so far (each with its puff).</summary>
         public int Landings { get; private set; }
+        /// <summary>Cubes lifted off the board so far (each with its dust).</summary>
+        public int Lifts { get; private set; }
+        /// <summary>Trucks that have rolled up out of the tunnel so far (each once, Task 40).</summary>
+        public int Emerges { get; private set; }
+        /// <summary>Last cubes that have landed so far (each with its sparkle, Task 40).</summary>
+        public int FinalLandings { get; private set; }
 
         public bool AutoStep
         {
@@ -142,6 +164,8 @@ namespace CubeHaul.Presentation.Trucks
         {
             Clear(); // while the old grid is still known, so loading cubes go back to it
             Unbind();
+            // Nothing of the old game stays on screen: no dust, no puffs, no confetti, no second wave waiting (Task 40).
+            if (fx != null) fx.Clear();
             session = gameSession;
             grid = cubes;
             if (session == null) return;
@@ -177,12 +201,14 @@ namespace CubeHaul.Presentation.Trucks
             for (int lane = 0; lane < RoadLayout.LaneCount; lane++)
             {
                 Queue<TruckMotion>.Enumerator queued = fleet.Queue(lane);
-                while (queued.MoveNext()) Track(queued.Current, ColorOf(queued.Current.Color), owned: false, landed: false);
+                while (queued.MoveNext()) Track(queued.Current, ColorOf(queued.Current.Color), owned: false);
             }
             foreach (TruckMotion motion in fleet.OnRoad)
             {
                 if (byMotion.ContainsKey(motion)) continue;
-                Track(motion, ColorOf(motion.Color), owned: false, landed: motion.CargoVisible);
+                // What it has done already is not shown again: no second puff, no second tyre dust.
+                Track(motion, ColorOf(motion.Color), owned: false, landed: motion.CargoVisible,
+                    emerged: motion.State != TruckState.Out || motion.Fade >= 1);
                 if (motion.State == TruckState.Load && !motion.CargoVisible && grid != null)
                 {
                     Active a = byMotion[motion];
@@ -203,8 +229,17 @@ namespace CubeHaul.Presentation.Trucks
             a.LoadCube = cube;
             a.LoadFrom = cube.transform.position;
             a.LoadFromScale = cube.transform.lossyScale;
+            // The board's last cube: the game decided that (it is empty now), the view only marks it.
+            a.Final = session != null && session.Game.Board.Remaining == 0;
+            Lifts++;
             // A little dust where it comes loose (main.ts pickUp).
             if (fx != null) fx.Dust(a.LoadFrom, a.LoadFromScale.x);
+        }
+
+        Color CargoColor(TruckMotion m)
+        {
+            PaletteColor p = ColorOf(m.Color);
+            return new Color32(p.R, p.G, p.B, 255);
         }
 
         PaletteColor ColorOf(int color)
@@ -222,7 +257,7 @@ namespace CubeHaul.Presentation.Trucks
             return motion;
         }
 
-        void Track(TruckMotion motion, PaletteColor color, bool owned, bool landed = false)
+        void Track(TruckMotion motion, PaletteColor color, bool owned, bool landed = false, bool emerged = false)
         {
             TruckVisual visual = Pool.Get();
             (Material paint, Material trim, Material accent) = MaterialsFor(color);
@@ -231,10 +266,11 @@ namespace CubeHaul.Presentation.Trucks
             if (grid != null) visual.SetCargoLook(grid.CubeMeshShared, grid.MaterialOf(motion.Color));
             visual.SetCargo(false);
             visual.SetCargoSettle(1);
+            visual.SetBodyPose(0f, 0f);
             visual.SetBlobShadow(blobShadows);
             visual.SetWild(motion.Wild ? WildMaterial : null);
             visual.ResetWheels();
-            var a = new Active { Motion = motion, Visual = visual, Owned = owned, Landed = landed };
+            var a = new Active { Motion = motion, Visual = visual, Owned = owned, Landed = landed, Emerged = emerged };
             active.Add(a);
             byMotion[motion] = a;
             Place(a, 1f);
@@ -296,18 +332,31 @@ namespace CubeHaul.Presentation.Trucks
                 t.localScale = Vector3.one * scale;
                 v.SetCargo(m.CargoVisible);
                 v.SetBlobShadow(blobShadows);
-                // The cube settles into the bed: it lands a little squashed and springs back while the truck finishes loading.
-                if (m.CargoVisible && m.State == TruckState.Load && !ReducedMotion)
+                // How the body sits on its wheels, read off the trip (TruckFeel, Task 40): squat pulling out, nose down
+                // stopping, a dip as the cube lands, squat pulling away. Nothing with reduced motion.
+                TruckBodyPose body = TruckFeel.Body(m, ReducedMotion);
+                v.SetBodyPose((float)body.Pitch, (float)body.Lift);
+                // The cube settles into the bed: it lands a little squashed and springs back with a small bounce while the
+                // truck finishes loading (the last cube: harder).
+                v.SetCargoSettle(m.CargoVisible && m.State == TruckState.Load ? (float)TruckFeel.CargoSettle(m.LoadProgress, a.Final, ReducedMotion) : 1f);
+                float design = v.transform.lossyScale.x / WorldMapper.UnitsPerDesign;
+                if (!a.Emerged && m.State == TruckState.Out && m.Fade >= 1)
                 {
-                    double k = (m.LoadProgress - TruckMotion.LandAt) / (1 - TruckMotion.LandAt);
-                    v.SetCargoSettle((float)(1 + 0.18 * (1 - k) * (1 - k)));
+                    // Up out of the tunnel onto the road: a little tyre dust behind it, once.
+                    a.Emerged = true;
+                    Emerges++;
+                    if (fx != null && !ReducedMotion) fx.Kick(t.position - t.forward * (float)(TruckMotion.Length * 0.4) * t.lossyScale.x, design);
                 }
-                else v.SetCargoSettle(1);
                 if (!a.Landed && m.HasCargo && m.CargoVisible)
                 {
                     a.Landed = true;
                     Landings++;
-                    if (fx != null && v.Cargo != null) fx.Puff(v.Cargo.transform.position, v.transform.lossyScale.x / WorldMapper.UnitsPerDesign);
+                    if (fx != null && v.Cargo != null) fx.Puff(v.Cargo.transform.position, design);
+                    if (a.Final)
+                    {
+                        FinalLandings++;
+                        if (fx != null && v.Cargo != null && !ReducedMotion) fx.Sparkle(v.Cargo.transform.position, CargoColor(m), design);
+                    }
                 }
                 v.Roll(m.Odometer, (float)(1 / m.CarScale));
             }
