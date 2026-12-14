@@ -163,7 +163,13 @@ namespace CubeHaul.Tests.PlayMode
                         Assert.That(casters, Is.Zero, at + ": no prop shadows");
                         Assert.That(scene.Sun.shadows, Is.EqualTo(LightShadows.None), at);
                     }
-                    else Assert.That(casters, Is.GreaterThan(0), at);
+                    else
+                    {
+                        // Medium: only the large props cast (an environment may have none drawn); High: every one.
+                        bool anyCasts = e.PropsFor(profile.Tier).Any(p => EnvironmentRules.CastsShadow(p, profile));
+                        Assert.That(casters > 0, Is.EqualTo(anyCasts), at + ": prop shadows");
+                        if (profile.Tier == QualityTier.High) Assert.That(casters, Is.GreaterThan(0), at);
+                    }
                     Assert.That(view.AmbientParticles, Is.EqualTo(EnvironmentRules.AmbientParticles(e, profile)), at);
                     // The light is the environment's.
                     Assert.That((Color32)scene.Sun.color, Is.EqualTo(new Color32(e.Light.Sun.R, e.Light.Sun.G, e.Light.Sun.B, 255)), at);
@@ -277,6 +283,8 @@ namespace CubeHaul.Tests.PlayMode
                         Assert.That(board.Overlaps(shown, 0.5), Is.False, at + " over the board");
                         Assert.That(ramp.Overlaps(shown, 0.5), Is.False, at + " over the ramp");
                         Assert.That(hud.Overlaps(shown, 0.5), Is.False, at + " over the slots and tray");
+                        Assert.That(l.Header.Overlaps(shown, 0.5), Is.False, at + " behind the top bar");
+                        Assert.That(l.Footer.Overlaps(shown, 0.5), Is.False, at + " behind the bottom bar");
                         checks++;
                     }
                 }
@@ -316,7 +324,7 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(censuses[i], Is.EqualTo(censuses[1]), $"round {i + 1}: objects, meshes, materials, textures");
             EnvironmentView view = scene.Environment;
             Assert.That(view.OwnedMeshes, Is.EqualTo(view.Renderers.Count), "one merged mesh a renderer");
-            Assert.That(view.Root.childCount, Is.LessThanOrEqualTo(view.Renderers.Count + 1), "the merged renderers (and the ambient particles)");
+            Assert.That(view.Root.childCount, Is.LessThanOrEqualTo(view.Renderers.Count + view.Ambient.Count), "the merged renderers (and the ambient particles)");
         }
 
         // ---- The game is the same ----

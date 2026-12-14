@@ -286,9 +286,10 @@ namespace CubeHaul.Presentation.Scenery
 
         static void Mug(Parts b)
         {
-            b.Cyl("Body", 0, 5.25f, 0, 7.6f, 10.5f, 7.6f, b.Main);
-            b.Cyl("Tea", 0, 10.3f, 0, 6.4f, 0.4f, 6.4f, b.Of("bark"));
-            b.Box("Handle", 4.4f, 5.5f, 0, 1.2f, 5, 1.4f, b.Main);
+            // Body and handle centered together across the box.
+            b.Cyl("Body", -0.6f, 5.25f, 0, 7.6f, 10.5f, 7.6f, b.Main);
+            b.Cyl("Tea", -0.6f, 10.3f, 0, 6.4f, 0.4f, 6.4f, b.Of("bark"));
+            b.Box("Handle", 3.8f, 5.5f, 0, 1.2f, 5, 1.4f, b.Main);
         }
 
         static void Ruler(Parts b)

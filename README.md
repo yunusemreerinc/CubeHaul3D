@@ -184,7 +184,7 @@ Beş tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals 
 
 - **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
   değişmiyor.
-- **Oyun alanı açık:** Dekor tahtanın, rampanın, yolun, slotların ve tepsinin dışında kalıyor. Bunu 11 ekran oranında
+- **Oyun alanı açık:** Dekor tahtanın, rampanın, yolun, slotların, tepsinin ve üst/alt çubukların dışında kalıyor. Bunu 11 ekran oranında
   ve dört kamera açısında testler denetliyor.
 - **Veri:** `Gameplay/Environments/environments.json`. Tema, ortamını `themes.json`'da `visual.environment` ile
   adlandırıyor (tema şeması 2). İstenirse bir prefab, kurulan dekorun yerini alabiliyor.

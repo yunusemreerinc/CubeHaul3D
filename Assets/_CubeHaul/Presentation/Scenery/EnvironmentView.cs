@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using CubeHaul.Gameplay.Environments;
 using CubeHaul.Gameplay.Grid;
+using CubeHaul.Gameplay.Layout;
 using CubeHaul.Gameplay.Visual;
 using CubeHaul.Presentation.Fx;
 using UnityEngine;
@@ -12,7 +14,7 @@ namespace CubeHaul.Presentation.Scenery
     /// <summary>
     /// Dresses the ground around the play area in a theme's environment (Task 39, docs/ENVIRONMENTS.md): the table's
     /// ground (wood, grass or tiles) and tint, the sun's color and strength and the ambient light, the decoration around
-    /// the board, and a few ambient particles beyond it. Only a look: nothing here touches the session, the routes, the
+    /// the board, and a few ambient particles beside it on wide screens. Only a look: nothing here touches the session, the routes, the
     /// board's coordinates or the taps (props have no colliders; the rules keep them out of the play area).
     ///
     /// The props the quality level draws (<see cref="EnvironmentRules.Draws"/>) are built by <see cref="PropBuilder"/>,
@@ -56,7 +58,7 @@ namespace CubeHaul.Presentation.Scenery
         readonly List<Mesh> meshes = new List<Mesh>();
         readonly List<Renderer> renderers = new List<Renderer>();
         readonly List<(PropPlacement prop, Bounds bounds)> props = new List<(PropPlacement, Bounds)>();
-        ParticleSystem ambient;
+        readonly List<ParticleSystem> ambient = new List<ParticleSystem>();
 
         public void Configure(TableView tableView, Light sunLight, VisualQualityApplier qualityApplier, Material material, Material particles = null)
         {
@@ -152,8 +154,9 @@ namespace CubeHaul.Presentation.Scenery
         public int OwnedMaterials => materials.Count;
         public int OwnedMeshes => meshes.Count;
         /// <summary>The ambient particles alive at once (0: none).</summary>
-        public int AmbientParticles => ambient != null ? ambient.main.maxParticles : 0;
-        public ParticleSystem Ambient => ambient;
+        public int AmbientParticles => ambient.Sum(a => a != null ? a.main.maxParticles : 0);
+        /// <summary>The ambient particle systems (one an area of <see cref="EnvironmentRules.AmbientAreas"/>).</summary>
+        public IReadOnlyList<ParticleSystem> Ambient => ambient;
 
         /// <summary>The quality level's look: the applier's, else the current quality level's.</summary>
         public VisualProfile Profile
@@ -195,9 +198,9 @@ namespace CubeHaul.Presentation.Scenery
 
         void LateUpdate() => Refresh();
 
-        void OnDisable() => Clear();
+        void OnDisable() => Clear(false);
 
-        void OnDestroy() => Clear();
+        void OnDestroy() => Clear(false);
 
         void ApplyGround()
         {
@@ -223,17 +226,26 @@ namespace CubeHaul.Presentation.Scenery
         static Color ToColor(PaletteColor c) => new Color32(c.R, c.G, c.B, 255);
 
         /// <summary>Destroys everything the shown environment made (objects, merged meshes, materials).</summary>
-        public void Clear()
+        public void Clear() => Clear(true);
+
+        /// <param name="detach">
+        /// Takes the built objects out of sight and off the table at once (Destroy in Play mode waits for the end of the
+        /// frame). Not while the table itself is being disabled or destroyed: Unity refuses to reparent then, and the
+        /// objects go with the table anyway.
+        /// </param>
+        void Clear(bool detach)
         {
             if (root != null)
             {
-                // Out of sight at once (Destroy in Play mode waits for the end of the frame).
-                root.SetActive(false);
-                root.transform.SetParent(null, false);
+                if (detach)
+                {
+                    root.SetActive(false);
+                    root.transform.SetParent(null, false);
+                }
                 DestroyNow(root);
             }
             root = null;
-            ambient = null;
+            ambient.Clear();
             foreach (Mesh m in meshes) DestroyNow(m);
             meshes.Clear();
             foreach (Material m in materials.Values) DestroyNow(m);
@@ -337,17 +349,27 @@ namespace CubeHaul.Presentation.Scenery
         void BuildAmbient(VisualProfile profile)
         {
             int count = EnvironmentRules.AmbientParticles(Current, profile);
-            if (count <= 0) return;
+            IReadOnlyList<RectD> areas = EnvironmentRules.AmbientAreas;
+            // The count shared out among the areas (the first ones take the remainder).
+            for (int i = 0; i < areas.Count; i++)
+            {
+                int share = count / areas.Count + (i < count % areas.Count ? 1 : 0);
+                if (share > 0) BuildAmbient(areas[i], share);
+            }
+        }
+
+        void BuildAmbient(RectD area, int count)
+        {
             var go = new GameObject("Ambient " + Current.Ambient) { hideFlags = HideFlags.DontSave };
             go.transform.SetParent(root.transform, false);
-            var area = EnvironmentRules.AmbientArea;
             double midHeight = (EnvironmentRules.AmbientMinHeight + EnvironmentRules.AmbientMaxHeight) / 2;
             go.transform.localPosition = WorldMapper.FromDesign(area.CenterX, area.CenterY, midHeight);
-            ambient = go.AddComponent<ParticleSystem>();
-            ambient.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            var system = go.AddComponent<ParticleSystem>();
+            ambient.Add(system);
+            system.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
             float u = WorldMapper.UnitsPerDesign;
             float life = (float)EnvironmentRules.AmbientLifetime;
-            ParticleSystem.MainModule main = ambient.main;
+            ParticleSystem.MainModule main = system.main;
             main.playOnAwake = false;
             main.loop = true;
             main.prewarm = true;
@@ -355,18 +377,19 @@ namespace CubeHaul.Presentation.Scenery
             main.maxParticles = count;
             main.startLifetime = life;
             // Speeds so a particle drifts at most AmbientDrift across the ground in its life (the rules' margin).
-            main.startSpeed = new ParticleSystem.MinMaxCurve(0.2f, (float)(EnvironmentRules.AmbientDrift / EnvironmentRules.AmbientLifetime) * u);
+            float fastest = (float)(EnvironmentRules.AmbientDrift / EnvironmentRules.AmbientLifetime) * u;
+            main.startSpeed = new ParticleSystem.MinMaxCurve(fastest * 0.3f, fastest);
             main.startSize = new ParticleSystem.MinMaxCurve(2.2f * u, 4f * u);
             main.startRotation = new ParticleSystem.MinMaxCurve(0, Mathf.PI * 2);
             main.gravityModifier = 0;
             main.startColor = AmbientColors(Current.Ambient);
-            ParticleSystem.EmissionModule emission = ambient.emission;
+            ParticleSystem.EmissionModule emission = system.emission;
             emission.rateOverTime = count / life;
-            ParticleSystem.ShapeModule shape = ambient.shape;
+            ParticleSystem.ShapeModule shape = system.shape;
             shape.shapeType = ParticleSystemShapeType.Box;
             shape.scale = new Vector3((float)area.Width * u, (float)(EnvironmentRules.AmbientMaxHeight - EnvironmentRules.AmbientMinHeight) * u, (float)area.Height * u);
             shape.randomDirectionAmount = 1;
-            ParticleSystem.ColorOverLifetimeModule fade = ambient.colorOverLifetime;
+            ParticleSystem.ColorOverLifetimeModule fade = system.colorOverLifetime;
             fade.enabled = true;
             var g = new Gradient();
             g.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) },
@@ -377,7 +400,7 @@ namespace CubeHaul.Presentation.Scenery
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = false;
             renderer.sharedMaterial = particleMaterial != null ? particleMaterial : RuntimeParticleMaterial();
-            ambient.Play();
+            system.Play();
         }
 
         static ParticleSystem.MinMaxGradient AmbientColors(AmbientKind kind)

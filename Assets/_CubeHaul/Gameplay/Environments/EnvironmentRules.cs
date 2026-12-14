@@ -45,19 +45,30 @@ namespace CubeHaul.Gameplay.Environments
         /// </summary>
         public static readonly RectD Hud = RectD.FromMinMax(-40, DesignLayout.HudTop - Margin, DesignLayout.Width + 40, 100000);
 
+        /// <summary>
+        /// The top bar (the level title and the restart, previous, next and speed buttons), as ground: the camera fits the
+        /// board's far edge (<see cref="DesignLayout.WorldContent"/>) right under the bar on every screen where the board
+        /// fills the height, so all ground beyond that edge, across the whole width, shows behind the bar.
+        /// </summary>
+        public static readonly RectD Header = RectD.FromMinMax(-100000, -100000, 100000, DesignLayout.WorldContent.YMin);
+
         /// <summary>The ground decoration must keep off (design units, y down).</summary>
-        public static readonly IReadOnlyList<RectD> KeepOut = new[] { Board, Ramp, Hud };
+        public static readonly IReadOnlyList<RectD> KeepOut = new[] { Board, Ramp, Hud, Header };
 
         /// <summary>
-        /// Where the ambient particles (leaves, petals, dust) are born: a band of ground beyond the board's far edge, seen
-        /// on tall phones above the board and on wide screens around it. Particles drift at most <see cref="AmbientDrift"/>
-        /// across the ground while they live, and fall towards it, which the camera shows as moving up the screen: away
-        /// from the play area.
+        /// Where the ambient particles (leaves, petals, dust) are born: two bands of ground beside the board, beyond the
+        /// design screen's sides (seen on tablets and wide screens), clear of the top bar and the slots. Particles drift at
+        /// most <see cref="AmbientDrift"/> in any direction while they live; even at their highest, seen at
+        /// <see cref="MinPitch"/>, they stay off the play area (a test checks).
         /// </summary>
-        public static readonly RectD AmbientArea = RectD.FromMinMax(-240, -200, DesignLayout.Width + 240, SimConstants.BoardY - Margin - 26);
+        public static readonly IReadOnlyList<RectD> AmbientAreas = new[]
+        {
+            RectD.FromMinMax(-240, 130, -32, 496),
+            RectD.FromMinMax(DesignLayout.Width + 32, 130, DesignLayout.Width + 240, 496),
+        };
         public const double AmbientDrift = 18;
         /// <summary>How high above the ground ambient particles are born (design units).</summary>
-        public const double AmbientMinHeight = 12, AmbientMaxHeight = 48;
+        public const double AmbientMinHeight = 8, AmbientMaxHeight = 30;
         /// <summary>Seconds an ambient particle lives.</summary>
         public const double AmbientLifetime = 4;
 
