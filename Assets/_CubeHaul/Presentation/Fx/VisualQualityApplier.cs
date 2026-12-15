@@ -81,7 +81,15 @@ namespace CubeHaul.Presentation.Fx
             if (fx != null) fx.Profile = profile;
         }
 
-        /// <summary>Confetti in the picture's colors over the board.</summary>
+        /// <summary>Seconds of game time between the win's confetti and its second, smaller wave (Task 40).</summary>
+        public const float SecondWaveDelay = 0.45f;
+
+        /// <summary>
+        /// The win (the flow's Won screen, once per win): confetti in the picture's colors over the board, and a moment
+        /// later a second, smaller wave from the board's two sides (Task 40). The second wave waits on the game's clock,
+        /// so a pause holds it, and a restart, an undo or a new level before it comes takes it away (ParticleFx.Clear).
+        /// None with reduced motion or effects off; the "Picture complete!" panel and its stars say it all the same.
+        /// </summary>
         public void Celebrate()
         {
             if (fx == null || driver == null || driver.Level == null || !ConfettiOn || !Profile.HasParticles) return;
@@ -90,7 +98,13 @@ namespace CubeHaul.Presentation.Fx
             for (int k = 0; k < palette.Length; k++)
                 colors[k] = ColorUtility.TryParseHtmlString(palette[k], out Color c) ? c : Color.white;
             Vector3 center = transform.TransformPoint(WorldMapper.FromDesign(210, 258, 30));
-            fx.Confetti(center, colors, 388 * WorldMapper.UnitsPerDesign);
+            float width = 388 * WorldMapper.UnitsPerDesign;
+            fx.Confetti(center, colors, width);
+            Vector3 left = transform.TransformPoint(WorldMapper.FromDesign(40, 258, 30));
+            Vector3 right = transform.TransformPoint(WorldMapper.FromDesign(380, 258, 30));
+            int half = Mathf.Max(1, Profile.Confetti / 4);
+            fx.Schedule(SecondWaveDelay, () =>
+                fx.Confetti(left, colors, width * 0.25f, half) + fx.Confetti(right, colors, width * 0.25f, half));
             ConfettiBursts++;
         }
     }

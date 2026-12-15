@@ -1132,6 +1132,8 @@ namespace CubeHaul.Presentation.Session
         public void Frame(float seconds)
         {
             if (loop == null) return;
+            // The effects keep the game's clock (Task 40): still while paused, faster at 2x and 3x.
+            if (trucks != null) trucks.SetClock(Paused, Speed);
             if (Paused)
             {
                 if (trucks != null) trucks.Render((float)loop.Alpha);

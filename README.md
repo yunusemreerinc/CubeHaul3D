@@ -198,6 +198,29 @@ Ayrıntılar: [docs/ENVIRONMENTS.md](docs/ENVIRONMENTS.md).
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~EnvironmentTests"
 ```
 
+## Animasyon ve oyun hissi
+
+Kamyonlar ve kutlama küçük mikro animasyonlar kazandı:
+
+- Kalkışta, frende, küp inerken ve eve dönerken hafif süspansiyon hareketi.
+- Kasada squash ve küçük bir zıplamayla oturma.
+- Tünelden çıkarken teker tozu.
+- Son küpte altın parıltı.
+- Kazanınca ikinci bir konfeti dalgası.
+
+Kurallar:
+
+- **Yalnızca görünüş:** Hepsi kamyonun durumundan türetiliyor; simülasyon efektler açıkken ve kapalıyken kare kare aynı.
+- **Hız ve pause:** 1x/2x/3x ve pause ile uyumlu.
+- **Havuz ve temizlik:** Partiküller üst sınırlı bir havuzda; restart, undo ve tema değişiminde temizleniyor.
+- **Ayarlar:** Reduced Motion ve Effects Off yeni efektlerin hepsini kapsıyor.
+
+Ayrıntılar: [docs/FEEL.md](docs/FEEL.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~TruckFeelTests"
+```
+
 Sahnedeki ortam testleri PlayMode'da (`EnvironmentSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
 ## Kayıt güvenliği

@@ -154,6 +154,9 @@ namespace CubeHaul.Presentation.Trucks
                 wildMark.transform.localRotation = Quaternion.Euler(45f, 0f, 45f);
                 var r = wildMark.GetComponent<Renderer>();
                 r.shadowCastingMode = ShadowCastingMode.Off;
+                // Made at rest: it takes the body's pose now.
+                if (merged != null && (posePitch != 0 || poseLift != 0))
+                    Lean(wildMark.transform, ref markRest, Quaternion.Euler(posePitch * Mathf.Rad2Deg, 0f, 0f), new Vector3(0f, wheelRadius, 0f), poseLift);
             }
             wildMark.GetComponent<Renderer>().sharedMaterial = material;
             if (!wildMark.activeSelf) wildMark.SetActive(true);
@@ -165,6 +168,61 @@ namespace CubeHaul.Presentation.Trucks
         /// <summary>The Wild Truck's mark is showing.</summary>
         public bool WildMarkShown => wildMark != null && wildMark.activeSelf;
         public Transform WildMark => wildMark != null ? wildMark.transform : null;
+
+        /// <summary>
+        /// How the body sits on its wheels (Task 40, TruckFeel, docs/FEEL.md): pitched by <paramref name="pitch"/>
+        /// radians (+: nose down) about the axles' height and raised by <paramref name="lift"/> model units. The merged
+        /// body, the cargo cube and the Wild Truck's mark move; the wheels and the blob shadow stay on the road. Only on a
+        /// merged body (Play mode); 0, 0 puts it back.
+        /// </summary>
+        public void SetBodyPose(float pitch, float lift)
+        {
+            if (merged == null || (pitch == posePitch && lift == poseLift)) return;
+            posePitch = pitch;
+            poseLift = lift;
+            Quaternion turn = Quaternion.Euler(pitch * Mathf.Rad2Deg, 0f, 0f);
+            Vector3 pivot = new Vector3(0f, wheelRadius, 0f);
+            Lean(merged.transform, ref bodyRest, turn, pivot, lift);
+            if (cargo != null) Lean(cargo.transform, ref cargoRest, turn, pivot, lift);
+            if (wildMark != null) Lean(wildMark.transform, ref markRest, turn, pivot, lift);
+        }
+
+        /// <summary>The body's pitch and lift now (0, 0 at rest).</summary>
+        public Vector2 BodyPose => new Vector2(posePitch, poseLift);
+
+        struct Rest
+        {
+            public bool Known;
+            public Vector3 Position;
+            public Quaternion Rotation;
+            /// <summary>The part's parent in the truck's own space (a cargo cube sits in the model's bed group).</summary>
+            public Vector3 ParentPosition;
+            public Quaternion ParentRotation;
+            public float ParentScale;
+        }
+
+        float posePitch, poseLift;
+        Rest bodyRest, cargoRest, markRest;
+
+        void Lean(Transform t, ref Rest rest, Quaternion turn, Vector3 pivot, float lift)
+        {
+            if (!rest.Known)
+            {
+                rest.Known = true;
+                rest.Position = t.localPosition;
+                rest.Rotation = t.localRotation;
+                Matrix4x4 parent = t.parent == null || t.parent == transform ? Matrix4x4.identity : LocalMatrix(t.parent);
+                rest.ParentPosition = parent.GetColumn(3);
+                rest.ParentRotation = parent.rotation;
+                rest.ParentScale = Mathf.Max(1e-4f, parent.lossyScale.x);
+            }
+            // The turn about the pivot and the lift, in the truck's space, said in the parent's.
+            Quaternion back = Quaternion.Inverse(rest.ParentRotation);
+            Vector3 at = back * (pivot - rest.ParentPosition) / rest.ParentScale;
+            Quaternion turnHere = back * turn * rest.ParentRotation;
+            t.localPosition = at + turnHere * (rest.Position - at) + back * Vector3.up * (lift / rest.ParentScale);
+            t.localRotation = turnHere * rest.Rotation;
+        }
 
         public void SetBlobShadow(bool shown)
         {
