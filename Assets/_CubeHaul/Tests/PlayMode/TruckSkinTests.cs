@@ -186,7 +186,9 @@ namespace CubeHaul.Tests.PlayMode
                 {
                     landed = true;
                     Assert.That(truck.Cargo.gameObject.activeSelf, Is.True, model);
-                    Vector3 anchor = truck.transform.TransformPoint(TruckModelBuilder.CargoAnchor);
+                    // The bed leans with the body (Task 40, TruckFeel): the anchor in the body as it sits now.
+                    Transform body = truck.MergedBody != null ? truck.MergedBody.transform : truck.transform;
+                    Vector3 anchor = body.TransformPoint(TruckModelBuilder.CargoAnchor);
                     Assert.That(Vector3.Distance(truck.Cargo.transform.position, anchor), Is.LessThan(1e-3f), model + ": the cube sits at the bed's anchor");
                 }
             }

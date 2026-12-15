@@ -16,7 +16,7 @@ Kamyonlara ve kutlamaya küçük, tutarlı mikro animasyonlar eklendi. Hepsi yal
 | Frende burun eğilmesi | Küpün yanında dururken | Yükleme ilerlemesi (`LoadProgress`) ilk %40 | `TruckFeel.Body` |
 | Süspansiyon çökmesi | Küp kasaya inerken gövde hafif çöküp toparlanıyor | `LoadProgress`, LAND_AT'tan sonraki %22 | `TruckFeel.Body` |
 | Dönüş kalkışı | Küpü alıp eve dönerken burun hafif kalkıyor | Park noktasından yol boyunca uzaklık (< 30 birim) | `TruckFeel.Body` |
-| Kasada squash/settle | Küp yassılıp genişleyerek iniyor, küçük bir zıplamayla oturuyor | `LoadProgress` (LAND_AT → 1) | `TruckFeel.CargoSettle` |
+| Kasada squash/settle | Küp yassılıp genişleyerek iniyor, yumuşakça eski boyuna dönüyor (iniş penceresi 1x'te ~5 kare; zıplama orada titreme gibi göründüğü için tek yönlü) | `LoadProgress` (LAND_AT → 1) | `TruckFeel.CargoSettle` |
 | Teker tozu | Kamyon tünelden yola tam çıktığında, bir kez | `Fade` 1'e ulaştığında | `ParticleFx.Kick` |
 | Kaldırma tozu | Küp tahtadan kalkarken (Görev 18'den beri) | Oturumun `CubeCollected` olayı | `ParticleFx.Dust` |
 | İniş pufu | Küp kasaya inerken (Görev 18'den beri) | `CargoVisible` ilk kez doğru olduğunda | `ParticleFx.Puff` |
@@ -101,7 +101,7 @@ Kaynakta gerçek cihaz ölçümü yok, o yüzden bu belge FPS iddiası taşımı
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `TruckFeelTests` (7) | EditMode + `dotnet test` | Tam bir yolculukta (strawberry, armadillo) kalkış, fren, iniş çökmesi ve dönüş kalkışı var; tünelde dinlenme. Eğim ve çökme sınırlı, 1/240 sn adımda hiçbir sıçrama yok. Reduced Motion'da hep dinlenme ve squash yok. Efekti okumak yolculuğu değiştirmiyor (okunan ve okunmayan kopya aynı). 1x ve 3x aynı noktada aynı poz. Squash iniş anında en geniş, son küpte daha belirgin, küçük bir zıplamayla 1'e dönüyor. Partikül havuzu Low < Medium < High ≤ 600, Effects Off'ta 0 |
+| `TruckFeelTests` (7) | EditMode + `dotnet test` | Tam bir yolculukta (strawberry, armadillo) kalkış, fren, iniş çökmesi ve dönüş kalkışı var; tünelde dinlenme. Eğim ve çökme sınırlı, 1/240 sn adımda hiçbir sıçrama yok. Reduced Motion'da hep dinlenme ve squash yok. Efekti okumak yolculuğu değiştirmiyor (okunan ve okunmayan kopya aynı). 1x ve 3x aynı noktada aynı poz. Squash iniş anında en geniş, son küpte daha belirgin, hiç daralmadan tek yönlü 1'e dönüyor; 1x'te inişten sonraki karede hâlâ görülüyor. Partikül havuzu Low < Medium < High ≤ 600, Effects Off'ta 0 |
 | `FeelSceneTests` (6) | **PlayMode** | **Kabul:** Strawberry'nin bütün oyunu Medium, High, Low, Effects Off, Reduced Motion ve hepsi birden ayarlarında kare kare aynı. Her olay bir efekt: küp başına bir toz ve bir puf, kamyon başına bir teker tozu, tek bir son küp parıltısı; yayılan her parçacık bu hesaba uyuyor; tek kutlama, ikinci dalga bir kez. Restart ve yeni bölüm hiçbir parçacık ve bekleyen dalga bırakmıyor. Reduced Motion'da gövde sabit ve squash yok; toz ve puf kalıyor, konfeti yok. Effects Off'ta tek parçacık yok, küpler yine kasaya iniyor. Pause parçacıkları, pozları ve ikinci dalgayı donduruyor; devam edince dalga geliyor. Aynı tohum aynı parçacıkları veriyor ve havuz sınırı aşılamıyor |
 
 ```bash
