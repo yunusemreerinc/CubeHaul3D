@@ -216,6 +216,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(garage.Act(), Is.False, "the question is open");
             Assert.That(scene.Navigation.Current, Is.EqualTo(ScreenRoute.Garage));
             Assert.That((driver.Coins, SavedText), Is.EqualTo((400, before)), "asking pays nothing");
+            // A finger reaches the question once it is drawn: the UI raycast skips graphics the canvas has not drawn yet.
+            yield return null;
             Assert.That(Pressed((RectTransform)garage.ConfirmButton.transform), Is.SameAs(garage.ConfirmButton), "the question takes the taps");
             Assert.That(Pressed((RectTransform)garage.CardOf("electric").Button.transform), Is.Not.SameAs(garage.CardOf("electric").Button), "nothing under it does");
 
