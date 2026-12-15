@@ -2,8 +2,8 @@
 
 ## Ana menü ve ekran akışı
 
-Oyun **Home** ekranında açılıyor: ilerleme özeti, **Play / Continue** (kalınan son açık bölüm), **Themes** ve
-**Settings**. Akış Home → Temalar → Bölümler → Oyun → Sonuç. Geri tuşu (ESC / Android geri) en üstteki katmanı
+Oyun **Home** ekranında açılıyor: ilerleme özeti, **Play / Continue** (kalınan son açık bölüm), **Themes**,
+**Garage** ve **Settings**. Akış Home → Temalar → Bölümler → Oyun → Sonuç. Geri tuşu (ESC / Android geri) en üstteki katmanı
 kapatıyor. Aktif oyunda çıkmadan önce "Leave this level?" soruluyor. Hızlı çift dokunuş tek bölüm açıyor.
 Ayrıntılar: [docs/NAVIGATION.md](docs/NAVIGATION.md).
 
@@ -164,8 +164,7 @@ primitive'lerinden kuruluyor; dış asset kullanılmıyor.
     açılıyor.
 - **Kayıt:** Sahiplik ve seçim skin id'siyle kaydediliyor (kayıt şeması 5). Bilinmeyen ya da sahip olunmayan bir
   id varsayılana dönüyor.
-- **Garaj:** Garaj ekranı Görev 41'de geliyor. API: `GarageService`, `GameSessionDriver.TryUnlockSkin` ve
-  `TryEquipSkin`.
+- **Garaj:** Home'daki **Garage** ekranında (Görev 41). Aşağıya bakın.
 - **Prefab'lar:** **CubeHaul ▸ Setup ▸ Create Truck Skin Prefabs** ile üretiliyor.
 
 Ayrıntılar: [docs/TRUCK_SKINS.md](docs/TRUCK_SKINS.md).
@@ -175,6 +174,29 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Garag
 ```
 
 Sahnedeki skin testleri PlayMode'da (`TruckSkinTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
+
+## Kamyon garajı
+
+Home'daki **Garage** düğmesi garajı açıyor. Her skin için bir kart var: kilit durumu, açılma koşulu, coin fiyatı ve
+kullanımdaki kamyonun işareti. Seçili kartın kamyonu 3D önizlemede dönüyor.
+
+- **Unlock ve Use ayrı:** Açılan skin kendiliğinden seçilmiyor. Yalnızca sahip olunan skin seçilebiliyor.
+- **Satın alma:** Yalnızca oyun içi coin ile ve açık onayla ("Unlock City Mini?"). Çift dokunuş ikinci kez ödemiyor.
+  Ödeme SDK'sı yok.
+- **Kayıt:** Seçili `skinId` kalıcı; oyun yeniden açılınca aynı skin geliyor. Kayıt başarısız olursa coin ve skin
+  bellekte birlikte kalıyor ve sonra birlikte kaydediliyor.
+- **Önizleme:** Kendi katmanı (`TruckPreview`, 8), kendi kamerası ve `RenderTexture`'ı. Oyun oturumundan ya da kamyon
+  havuzundan hiçbir şey almıyor. Low kalitede daha küçük resim, reduced motion'da dönmüyor.
+- **Tema önceliği:** Oyuncunun kendi seçtiği skin, temanın kamyon modelini geçiyor. Yeni model bir sonraki bölümde
+  havuza geçiyor.
+
+Ayrıntılar: [docs/GARAGE.md](docs/GARAGE.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~GarageScreenTests"
+```
+
+Sahnedeki garaj testleri PlayMode'da (`GarageSceneTests`); bunlar yalnızca Unity Test Runner'da çalışıyor.
 
 ## Tema ortamları
 

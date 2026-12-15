@@ -16,9 +16,9 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 `ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`.
 
-- `ScreenNavigation.IsAvailable(route)`: `Garage` ve `Gallery` henüz yapılmadığı için `false`. Bunlara giden **hiçbir
-  düğme yok**. Çalışmayan düğme gösterilmiyor. İleride eklendiklerinde yalnızca `IsAvailable` ve Home'a bir düğme
-  eklenecek.
+- `ScreenNavigation.IsAvailable(route)`: `Gallery` henüz yapılmadığı için `false`; ona giden **hiçbir düğme yok**.
+  Çalışmayan düğme gösterilmiyor. `Garage` Görev 41'de eklendi ve artık `true` (Home'da **Garage** düğmesi,
+  [GARAGE.md](GARAGE.md)).
 - `ScreenNavigation.Parent(route)`: her rotanın geri gittiği yer. Zorluklar → Bölümler → Temalar → Home. Bölüm →
   temanın bölümleri. Her rota en çok dört adımda Home'a varıyor, döngü yok.
 
@@ -33,6 +33,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | İlerleme satırı ve çubuk | `12/146 levels · 3/6 themes open`. Temasız oyunda yalnızca `12/146 levels` |
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
 | **Themes** | Tema kartları. Temasız oyunda gizli |
+| **Garage** | Kamyon garajı (Görev 41, [GARAGE.md](GARAGE.md)). Bölümsüz oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
 | **How to play** | Öğretici, baştan (Görev 31, [TUTORIAL.md](TUTORIAL.md)). Yeni oyuncuda öğretici Home'dan önce kendiliğinden açılıyor |
 
@@ -57,6 +58,8 @@ katmandan başlıyor:**
 |---|---|
 | "Leave this level?" açık | Kapatıyor (Stay), bölüm sürüyor |
 | Ayarlar açık | Ayarları kapatıyor. Altındaki ekran neyse ona dönülüyor |
+| Garajın satın alma sorusu açık | Soruyu kapatıyor, hiçbir şey ödenmiyor (`CloseGarageConfirm`, Görev 41) |
+| Garaj | Home'a (`GarageToHome`, Görev 41) |
 | Zorluklar / Bölümler | Bir sayfa geri |
 | Tema kartları | Home'a. Home'suz bir sahnede (testler) alttaki bölüme ya da hiçbir yere |
 | Home | Hiçbir şey. Oyun kendini kapatmıyor |

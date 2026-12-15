@@ -10,7 +10,8 @@ namespace CubeHaul.UI.Menu
     /// <summary>
     /// One place for the screen flow (Task 30, docs/NAVIGATION.md): Home → Themes → Levels → a level → its result, and
     /// back. Reads the back key (Escape; Android's back button arrives as Escape) and does what
-    /// <see cref="ScreenNavigation.OnBack"/> says, topmost first: the leave dialog, the settings, the menu page, the level.
+    /// <see cref="ScreenNavigation.OnBack"/> says, topmost first: the leave dialog, the settings, the garage's purchase
+    /// question, the menu page or the garage (Task 41: back to Home), the level.
     /// Leaving a level being played asks first ("Leave this level?"); the dialog takes every touch while it is open and
     /// the game waits. Leaving goes to the level's theme (its levels), or Home without themes.
     /// </summary>
@@ -27,6 +28,8 @@ namespace CubeHaul.UI.Menu
         [SerializeField] HomeView home;
         [SerializeField] ThemeMenuView menu;
         [SerializeField] SettingsView settings;
+        [SerializeField, Tooltip("The truck garage (Task 41), or none.")]
+        GarageView garage;
         [SerializeField, Tooltip("Read the back key (Escape, Android's back). Off: only HandleBack (tests).")]
         bool readBackKey = true;
 
@@ -38,6 +41,11 @@ namespace CubeHaul.UI.Menu
         public HomeView Home => home;
         public ThemeMenuView Menu => menu;
         public SettingsView Settings => settings;
+        public GarageView Garage
+        {
+            get => garage;
+            set => garage = value;
+        }
         public bool LeaveDialogOpen => dialog != null && dialog.gameObject.activeSelf;
         public Button LeaveButton => leaveButton;
         public Button StayButton => stayButton;
@@ -71,6 +79,7 @@ namespace CubeHaul.UI.Menu
         {
             get
             {
+                if (garage != null && garage.IsOpen) return ScreenRoute.Garage;
                 if (home != null && home.IsOpen) return ScreenRoute.Home;
                 if (menu != null)
                     switch (menu.Page)
@@ -89,7 +98,7 @@ namespace CubeHaul.UI.Menu
             {
                 bool game = driver != null && driver.Session != null;
                 return new NavigationState(Current, game ? driver.Screen : FlowScreen.Start, settings != null && settings.IsOpen,
-                    LeaveDialogOpen, home != null, game);
+                    LeaveDialogOpen, home != null, game, garage != null && garage.ConfirmOpen);
             }
         }
 
@@ -106,6 +115,8 @@ namespace CubeHaul.UI.Menu
                 case BackAction.MenuToGame: menu.Close(); break;
                 case BackAction.AskLeave: AskLeave(); break;
                 case BackAction.LeaveLevel: LeaveLevel(); break;
+                case BackAction.CloseGarageConfirm: garage.CancelPurchase(); break;
+                case BackAction.GarageToHome: garage.Close(); break;
             }
             return action;
         }

@@ -14,9 +14,9 @@ namespace CubeHaul.UI.Menu
 {
     /// <summary>
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
-    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes, the settings and
-    /// How to play (the tutorial again, Task 31).
-    /// Nothing that is not built yet (a garage, a gallery) has a button. Built at run time over the game, which waits
+    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes, the truck garage
+    /// (Task 41, docs/GARAGE.md), the settings and How to play (the tutorial again, Task 31).
+    /// Nothing that is not built yet (a gallery) has a button. Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
     /// opens, so it always shows the saved progress.
     /// </summary>
@@ -28,18 +28,21 @@ namespace CubeHaul.UI.Menu
         static readonly Color Green = new Color32(0x5c, 0xc4, 0x64, 0xff);
         static readonly Color Purple = new Color32(0x8f, 0x7c, 0xf0, 0xff);
         static readonly Color Blue = new Color32(0x3f, 0xb6, 0xf2, 0xff);
+        static readonly Color Teal = new Color32(0x2f, 0xb8, 0xa4, 0xff);
         static readonly Color Soft = new Color(1, 1, 1, 0.8f);
 
         [SerializeField] GameSessionDriver driver;
         [SerializeField] ThemeMenuView menu;
         [SerializeField] SettingsView settings;
         [SerializeField] TutorialController tutorial;
+        [SerializeField, Tooltip("The truck garage (Task 41). None: no Garage button.")]
+        GarageView garage;
         [SerializeField, Tooltip("Open on Home when the game starts (the game scene). Off: closed (tests, tools).")]
         bool showOnStart;
 
         RectTransform root;
         Text title, progressLine, continueDetail;
-        Button playButton, themesButton, settingsButton, tutorialButton;
+        Button playButton, themesButton, garageButton, settingsButton, tutorialButton;
         Image progressFill;
 
         public bool IsOpen { get; private set; }
@@ -51,6 +54,17 @@ namespace CubeHaul.UI.Menu
         public Text ContinueDetail => continueDetail;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
+        public Button GarageButton => garageButton;
+        /// <summary>The truck garage the Garage button opens (Task 41), or null.</summary>
+        public GarageView Garage
+        {
+            get => garage;
+            set
+            {
+                garage = value;
+                if (garageButton != null) garageButton.gameObject.SetActive(IsOpen && garage != null);
+            }
+        }
         public Button TutorialButton => tutorialButton;
         public TutorialController Tutorial
         {
@@ -122,6 +136,7 @@ namespace CubeHaul.UI.Menu
             playButton.interactable = Summary.ContinueIndex >= 0 || (driver != null && driver.Session != null);
             // Themes only where there are themes (one list of levels has none).
             themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
+            garageButton.gameObject.SetActive(garage != null && driver != null && driver.Garage != null);
             settingsButton.gameObject.SetActive(settings != null);
             tutorialButton.gameObject.SetActive(tutorial != null);
         }
@@ -155,6 +170,16 @@ namespace CubeHaul.UI.Menu
             if (!IsOpen || menu == null) return false;
             Hide();
             if (menu.ShowThemes()) return true;
+            Show();
+            return false;
+        }
+
+        /// <summary>The truck garage (Task 41): Home closes and the garage opens. False when Home is not open or there is none.</summary>
+        public bool OpenGarage()
+        {
+            if (!IsOpen || garage == null) return false;
+            Hide();
+            if (garage.Open()) return true;
             Show();
             return false;
         }
@@ -214,9 +239,11 @@ namespace CubeHaul.UI.Menu
             continueDetail = Label(safe, "Continue Detail", "", 16, Soft, middle, new Vector2(0, -20), new Vector2(360, 24));
             themesButton = Pill(safe, "Themes", "Themes", middle, new Vector2(0, -86), new Vector2(300, 64), Purple, 26);
             themesButton.onClick.AddListener(() => OpenThemes());
-            settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -166), new Vector2(300, 64), Blue, 26);
+            garageButton = Pill(safe, "Garage", "Garage", middle, new Vector2(0, -164), new Vector2(300, 64), Teal, 26);
+            garageButton.onClick.AddListener(() => OpenGarage());
+            settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -242), new Vector2(300, 64), Blue, 26);
             settingsButton.onClick.AddListener(() => OpenSettings());
-            tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -240), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
+            tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -316), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
             tutorialButton.onClick.AddListener(() => PlayTutorial());
         }
     }

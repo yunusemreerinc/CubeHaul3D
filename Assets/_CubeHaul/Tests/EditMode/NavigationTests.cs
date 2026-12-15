@@ -25,9 +25,22 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(all.Where(ScreenNavigation.IsAvailable), Is.EqualTo(new[]
             {
                 ScreenRoute.Home, ScreenRoute.Themes, ScreenRoute.Levels, ScreenRoute.Difficulties, ScreenRoute.Gameplay, ScreenRoute.Settings,
+                ScreenRoute.Garage,
             }));
-            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Garage), Is.False, "not built yet: no button leads there");
-            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.False);
+            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Garage), Is.True, "built in Task 41: Home leads there");
+            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.False, "not built yet: no button leads there");
+        }
+
+        [Test]
+        public void TheBackKeyLeavesTheGarageForHome()
+        {
+            // Task 41: the purchase question closes first (nothing bought), then the garage goes back to Home.
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Garage, FlowScreen.Start, garageConfirmOpen: true)), Is.EqualTo(BackAction.CloseGarageConfirm));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage)), Is.EqualTo(BackAction.GarageToHome));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage, FlowScreen.Playing, game: false)), Is.EqualTo(BackAction.GarageToHome), "the level under it does not matter");
+            // Settings and the leave dialog over it still close first.
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Garage, FlowScreen.Start, settingsOpen: true, garageConfirmOpen: true)), Is.EqualTo(BackAction.CloseSettings));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage, dialog: true)), Is.EqualTo(BackAction.CloseLeaveDialog));
         }
 
         [Test]

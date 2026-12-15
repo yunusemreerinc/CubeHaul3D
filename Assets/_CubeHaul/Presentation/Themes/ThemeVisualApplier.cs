@@ -10,9 +10,10 @@ namespace CubeHaul.Presentation.Themes
     /// <summary>
     /// Dresses the scene in the theme of the level being played (Task 20, docs/THEMES.md): the board's color, the
     /// table's tint and the truck model variant. Only the look: the game, its rules and the level are untouched (every
-    /// theme plays on the same GameEngine). A truck variant the list does not name falls back to the player's truck: the
-    /// model of the skin they chose (Task 38, docs/TRUCK_SKINS.md, through <see cref="TruckSkinLibrary"/>), the standard
-    /// truck for the default skin. A skin chosen while trucks are out shows from the next level. The theme's environment
+    /// theme plays on the same GameEngine). The player's truck is the model of the skin they chose (Task 38,
+    /// docs/TRUCK_SKINS.md, through <see cref="TruckSkinLibrary"/>), the standard truck for the default skin; a skin
+    /// of their own wins over a theme's truck variant, which is shown with the default skin (Task 41, docs/GARAGE.md).
+    /// A truck variant the list does not name falls back to the player's truck. A skin chosen while trucks are out shows from the next level. The theme's environment
     /// (Task 39, docs/ENVIRONMENTS.md: its ground, light and decoration around the play area) is shown by the
     /// <see cref="EnvironmentView"/>; a theme without one shows the plain wooden table.
     /// </summary>
@@ -157,12 +158,22 @@ namespace CubeHaul.Presentation.Themes
             }
         }
 
-        /// <summary>The truck model of a variant: the listed one, else the player's truck (<see cref="SkinTruck"/>).</summary>
+        /// <summary>
+        /// The truck model of a level whose theme names this variant (Task 41, <see cref="Gameplay.Garage.TruckLook"/>):
+        /// the player's own skin first; with the default skin, the variant's model when the list has it; else the
+        /// player's truck (<see cref="SkinTruck"/>).
+        /// </summary>
         public TruckVisual TruckFor(string variant)
         {
+            TruckVisual listed = null;
             foreach (TruckVariant t in truckVariants)
-                if (t.Id == variant && t.Prefab != null) return t.Prefab;
-            return SkinTruck();
+                if (t.Id == variant && t.Prefab != null)
+                {
+                    listed = t.Prefab;
+                    break;
+                }
+            bool own = driver != null && driver.Garage != null && driver.Garage.HasOwnChoice;
+            return Gameplay.Garage.TruckLook.Choose(listed != null, own) == Gameplay.Garage.TruckLookSource.Theme ? listed : SkinTruck();
         }
 
         /// <summary>The standard truck: the scene's own (the classic model).</summary>
