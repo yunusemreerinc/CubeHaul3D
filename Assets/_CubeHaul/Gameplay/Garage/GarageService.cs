@@ -117,6 +117,12 @@ namespace CubeHaul.Gameplay.Garage
 
         public string EquippedId => Equipped.Id;
 
+        /// <summary>
+        /// Whether the player chose a skin of their own (one that is not the default) that is still valid: owned and in
+        /// the catalog. Such a choice wins over a theme's truck model (<see cref="TruckLook"/>, Task 41).
+        /// </summary>
+        public bool HasOwnChoice => Equipped != Catalog.Default;
+
         /// <summary>A skin of the catalog the player has: free (the default always is), or unlocked.</summary>
         public bool IsOwned(string skinId)
         {

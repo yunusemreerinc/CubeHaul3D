@@ -60,6 +60,10 @@ namespace CubeHaul.UI
             public HomeView Home;
             /// <summary>The screen flow (Task 30): the back key, the leave dialog.</summary>
             public NavigationController Navigation;
+            /// <summary>The truck garage (Task 41, docs/GARAGE.md), opened from Home.</summary>
+            public GarageView Garage;
+            /// <summary>The garage's 3D truck: a stage, layer and camera of its own (Task 41).</summary>
+            public TruckPreview TruckPreview;
             public TutorialController Tutorial;
             public HintController Hints;
             public UndoController Undo;
@@ -104,6 +108,8 @@ namespace CubeHaul.UI
             c.Camera.clearFlags = CameraClearFlags.SolidColor;
             c.Camera.backgroundColor = Background;
             c.Rig = camGo.AddComponent<GameCameraRig>();
+            // The garage's preview has a layer of its own (Task 41): the game's camera never draws it.
+            c.Camera.cullingMask &= ~(1 << TruckPreview.Layer);
 
             // Task 18: a warm sun from the upper left (cube-hunt lights its cubes from the top left), soft shadows on High,
             // and a warm three-colour ambient so the shaded sides stay colourful, not grey.
@@ -154,6 +160,11 @@ namespace CubeHaul.UI
             c.Trucks = trucksGo.AddComponent<TruckFleetView>();
             c.Trucks.Prefab = truckPrefab;
             c.TruckSkins = trucksGo.AddComponent<TruckSkinLibrary>();
+            // The garage's 3D truck (Task 41): its own stage far from the board, its own camera; nothing from the pool.
+            var truckPreviewGo = new GameObject("Truck Preview");
+            truckPreviewGo.transform.SetParent(c.Root.transform, false);
+            c.TruckPreview = truckPreviewGo.AddComponent<TruckPreview>();
+            c.TruckPreview.Configure(c.TruckSkins, truckPrefab);
 
             gridGo.SetActive(true);
 
@@ -348,6 +359,11 @@ namespace CubeHaul.UI
             c.Home = home.gameObject.AddComponent<HomeView>();
             c.Menu.Home = c.Home;
 
+            // The truck garage over Home (Task 41, docs/GARAGE.md); the settings and the back key stay over it.
+            RectTransform garage = Rect("Garage", canvasGo.transform);
+            Stretch(garage);
+            c.Garage = garage.gameObject.AddComponent<GarageView>();
+
             // The settings panel over everything (Task 23), and what puts the settings to work.
             RectTransform panel = Rect("Settings Panel", canvasGo.transform);
             Stretch(panel);
@@ -358,12 +374,15 @@ namespace CubeHaul.UI
             c.Home.Configure(c.Session, c.Menu, c.SettingsPanel);
             c.Tutorial.Configure(c.Session, c.PlayArea, c.SessionControls, c.Home, c.Menu, c.Settings);
             c.Home.Tutorial = c.Tutorial;
+            c.Garage.Configure(c.Session, c.Home, c.TruckPreview, c.Settings, c.Quality);
+            c.Home.Garage = c.Garage;
 
             // The screen flow over everything: the back key and the leave dialog (Task 30).
             RectTransform navigation = Rect("Navigation", canvasGo.transform);
             Stretch(navigation);
             c.Navigation = navigation.gameObject.AddComponent<NavigationController>();
             c.Navigation.Configure(c.Session, c.Home, c.Menu, c.SettingsPanel);
+            c.Navigation.Garage = c.Garage;
         }
 
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);

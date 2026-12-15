@@ -308,9 +308,20 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public void UseProgressFile(string path)
         {
+            UseProgressStorage(new FileProgressStorage(path));
+        }
+
+        /// <summary>
+        /// Keeps the progress in this storage from now on (tests: a storage that fails to write, Task 41). Call before
+        /// the first level loads.
+        /// </summary>
+        public void UseProgressStorage(IProgressStorage storage)
+        {
             saveProgress = true;
-            store = new ProgressStore(new FileProgressStorage(path));
+            store = new ProgressStore(storage ?? throw new ArgumentNullException(nameof(storage)));
             catalog = null;
+            LastSaveOk = true;
+            LastSaveProblem = null;
         }
 
         /// <summary>The level the game opens on: where the player is (with progress saved), else the Inspector's index.</summary>
@@ -429,8 +440,27 @@ namespace CubeHaul.Presentation.Session
 
         void Save()
         {
-            if (store == null || !saveProgress) return;
-            if (!store.Save(catalog.Progress)) Debug.LogWarning("GameSessionDriver: " + store.LastProblem, this);
+            if (store == null || !saveProgress || catalog == null) return;
+            LastSaveOk = store.Save(catalog.Progress);
+            LastSaveProblem = LastSaveOk ? null : store.LastProblem;
+            if (!LastSaveOk) Debug.LogWarning("GameSessionDriver: " + store.LastProblem, this);
+        }
+
+        /// <summary>
+        /// Whether the last save of the progress worked (true while nothing failed, or progress is not saved). A failed
+        /// save keeps every change in memory together (coins and what they bought, docs/ECONOMY.md §5): the next save,
+        /// or <see cref="RetrySave"/>, writes them all (Task 41, docs/GARAGE.md).
+        /// </summary>
+        public bool LastSaveOk { get; private set; } = true;
+        /// <summary>Why the last save failed, or null.</summary>
+        public string LastSaveProblem { get; private set; }
+
+        /// <summary>Saves again after a failed save (the garage, when it closes or on the next change); true when nothing is left unsaved.</summary>
+        public bool RetrySave()
+        {
+            if (LastSaveOk) return true;
+            Save();
+            return LastSaveOk;
         }
 
         /// <summary>The next level of the library (after the last, the first); a level from outside it is played again.</summary>

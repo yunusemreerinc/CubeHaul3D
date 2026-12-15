@@ -8,8 +8,8 @@ Oyuncu kamyonunun görünüşünü seçebiliyor. Skin yalnızca görsel bir nite
 - Animasyonlar her modelde aynı: tekerlek dönüşü, yükleme yayı, küpün oturma esnemesi, Wild Truck işareti ve blob
   gölge.
 
-Garaj ekranı bu görevde yok; o Görev 41'de geliyor. Bu görev veriyi, kaydı, kuralları ve Görev 41'in kullanacağı
-API'yi sağlıyor.
+Bu görev veriyi, kaydı, kuralları ve garajın kullandığı API'yi sağlıyor. Garaj ekranı Görev 41'de eklendi:
+[GARAGE.md](GARAGE.md) (kartlar, onaylı satın alma, 3D önizleme, tema önceliği).
 
 ## 1. Katalog: `skins.json`
 
