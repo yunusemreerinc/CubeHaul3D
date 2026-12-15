@@ -139,8 +139,14 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.Fx.Emitted + scene.Fx.Dropped, Is.EqualTo(expected));
             Assert.That(scene.Fx.LiveParticles, Is.LessThanOrEqualTo(p.MaxParticles), "the pool's ceiling");
 
-            // The win: one celebration, its second wave waiting on the game's clock.
+            // The win: one celebration, its second wave waiting on the game's clock. The level above was played without a
+            // Unity frame (no particle has died yet): first let them fade, as they do in a real game.
+            float faded = Time.realtimeSinceStartup + 5f;
+            while (scene.Fx.LiveParticles > 0 && Time.realtimeSinceStartup < faded) yield return null;
+            Assert.That(scene.Fx.LiveParticles, Is.EqualTo(0), "the level's dust and puffs have faded");
+            int first = scene.Fx.Emitted;
             scene.Quality.Celebrate();
+            Assert.That(scene.Fx.Emitted - first, Is.EqualTo(p.Confetti), "the confetti, whole");
             Assert.That(scene.Quality.ConfettiBursts, Is.EqualTo(1));
             Assert.That(scene.Fx.PendingBursts, Is.EqualTo(1), "the second wave");
             int before = scene.Fx.Emitted;

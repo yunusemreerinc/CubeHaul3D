@@ -203,7 +203,7 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Envir
 Kamyonlar ve kutlama küçük mikro animasyonlar kazandı:
 
 - Kalkışta, frende, küp inerken ve eve dönerken hafif süspansiyon hareketi.
-- Kasada squash ve küçük bir zıplamayla oturma.
+- Kasada squash ve yumuşak oturma.
 - Tünelden çıkarken teker tozu.
 - Son küpte altın parıltı.
 - Kazanınca ikinci bir konfeti dalgası.

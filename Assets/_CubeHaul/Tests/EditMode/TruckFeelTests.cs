@@ -138,7 +138,7 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheCubeLandsSquashedAndSettlesBackToItsSize()
+        public void TheCubeLandsSquashedAndSpringsBackToItsSize()
         {
             Assert.That(TruckFeel.CargoSettle(0), Is.EqualTo(1));
             Assert.That(TruckFeel.CargoSettle(TruckMotion.LandAt - 1e-9), Is.EqualTo(1), "nothing before it lands");
@@ -148,16 +148,17 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(TruckFeel.CargoSettle(1), Is.EqualTo(1));
             Assert.That(TruckFeel.CargoSettle(double.NaN), Is.EqualTo(1));
             double previous = TruckFeel.CargoSettle(TruckMotion.LandAt, finalCube: true);
-            bool bounced = false;
             for (double p = TruckMotion.LandAt; p < 1; p += 0.001)
             {
                 double s = TruckFeel.CargoSettle(p, finalCube: true);
-                Assert.That(s, Is.InRange(1 - TruckFeel.FinalSettleAmplitude, 1 + TruckFeel.FinalSettleAmplitude));
-                Assert.That(Math.Abs(s - previous), Is.LessThan(0.02), $"smooth at {p}");
-                bounced |= s < 1;
+                Assert.That(s, Is.InRange(1.0, 1 + TruckFeel.FinalSettleAmplitude), "never narrower than its size");
+                Assert.That(s, Is.LessThanOrEqualTo(previous), $"one way, back to its size, at {p}");
+                Assert.That(previous - s, Is.LessThan(0.02), $"smooth at {p}");
                 previous = s;
             }
-            Assert.That(bounced, Is.True, "a small bounce below its size");
+            // Wide enough to see on the frame after it lands at 1x (the load's landing window is ~5 frames there).
+            double frame = 1 / 60.0 / TruckMotion.LoadTime;
+            Assert.That(TruckFeel.CargoSettle(TruckMotion.LandAt + 2 * frame), Is.GreaterThan(1.02));
             Assert.That(Math.Abs(previous - 1), Is.LessThan(0.01), "back to its size by the end of the load");
         }
 

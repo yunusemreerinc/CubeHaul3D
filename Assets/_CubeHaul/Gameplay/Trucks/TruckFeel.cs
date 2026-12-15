@@ -34,7 +34,7 @@ namespace CubeHaul.Gameplay.Trucks
     /// The trucks' small motions (Task 40, docs/FEEL.md), engine-free. Every one of them is read off where the truck is
     /// in its trip, never timed on its own, and nothing here is written back: the truck squats a little as it pulls
     /// out of the tunnel, dips its nose as it stops at its cube, sinks a touch when the cube lands in the bed, squats
-    /// again as it pulls away for home; the cube in the bed lands squashed and settles with a small bounce (more for the
+    /// again as it pulls away for home; the cube in the bed lands squashed and springs back to its size (more for the
     /// level's last cube). Because each motion is a function of the truck's own state (how far it has driven, how far
     /// through loading), it plays at the game's speed (1x, 2x, 3x), stops when the game is paused, and comes back exactly
     /// where it was after an undo; the simulation never sees it. With reduced motion there is none of it.
@@ -91,16 +91,17 @@ namespace CubeHaul.Gameplay.Trucks
         }
 
         /// <summary>
-        /// The cube in the bed, wider than tall as it lands and back to 1 with a small bounce by the end of the load
+        /// The cube in the bed, wider than tall as it lands and back to 1, smoothly, by the end of the load
         /// (<paramref name="loadProgress"/>: TruckMotion.LoadProgress). 1 before LAND_AT, after the load, and with
-        /// reduced motion.
+        /// reduced motion. One way only: the landing window is under a tenth of a second at 1x, too short for a bounce
+        /// to read as anything but a flicker.
         /// </summary>
         public static double CargoSettle(double loadProgress, bool finalCube = false, bool reducedMotion = false)
         {
             if (reducedMotion || double.IsNaN(loadProgress) || loadProgress < TruckMotion.LandAt || loadProgress >= 1) return 1;
             double k = (loadProgress - TruckMotion.LandAt) / (1 - TruckMotion.LandAt);
             double a = finalCube ? FinalSettleAmplitude : SettleAmplitude;
-            return 1 + a * (1 - k) * (1 - k) * Math.Cos(3 * Math.PI * k);
+            return 1 + a * (1 - k) * (1 - k);
         }
 
         /// <summary>0 at both ends of the window, 1 in its middle, with no kink at either end (sin²).</summary>
