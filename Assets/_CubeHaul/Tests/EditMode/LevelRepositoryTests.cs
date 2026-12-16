@@ -32,11 +32,12 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.FoodIds.Skip(11))
                 .Concat(StarterPack.AnimalIds)
                 .Concat(StarterPack.NatureIds)
-                .Concat(StarterPack.VehicleIds)
-                .Concat(new[] { "fruit-strawberry" }), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (146 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.OriginalVehicleIds)
+                .Concat(new[] { "fruit-strawberry" })
+                .Concat(StarterPack.ExpansionVehicleIds), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (156 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(147));
+            Assert.That(repo.Count, Is.EqualTo(157));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

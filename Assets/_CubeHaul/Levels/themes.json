@@ -20,7 +20,7 @@
       "themeId": "cars",
       "name": "Cars",
       "unlockAfter": 2,
-      "levels": ["car", "scooter", "bus", "vehicle-dune-buggy", "taxi", "vehicle-snowmobile", "vehicle-quad-bike", "vehicle-jeep", "vehicle-mail-truck", "vehicle-school-bus", "tractor", "vehicle-tanker-truck", "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car", "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck", "fire-truck", "vehicle-tow-truck", "vehicle-convertible", "vehicle-car-transporter", "race-car"],
+      "levels": ["car", "scooter", "bus", "vehicle-dune-buggy", "vehicle-city-microcar", "taxi", "vehicle-snowmobile", "vehicle-quad-bike", "vehicle-jeep", "vehicle-mail-truck", "vehicle-school-bus", "tractor", "vehicle-tanker-truck", "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car", "vehicle-classic-station-wagon", "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck", "vehicle-sidecar-motorcycle", "fire-truck", "vehicle-tow-truck", "vehicle-convertible", "vehicle-racing-service-van", "vehicle-car-transporter", "vehicle-long-nose-semi", "vehicle-pickup-and-trailer", "vehicle-road-line-painter", "race-car", "vehicle-three-wheel-delivery-truck", "vehicle-amphibious-car", "vehicle-single-cab-track-maintainer"],
       "visual": { "cover": "car", "cardColor": "#e8424f", "cardShade": "#9e2433", "boardColor": "#e9e6e1", "tableTint": "#e6e3df", "truckVariant": "standard", "environment": "town" }
     },
     {
