@@ -35,8 +35,9 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ANewerSchemaVersionIsRefusedClearly()
         {
-            LevelReadResult r = LevelDefinitionReader.Read(Ring.Replace("\"schemaVersion\": 1", "\"schemaVersion\": 2"));
-            Assert.That(r.Describe(), Is.EqualTo("1 error:\n  - UNSUPPORTED_SCHEMA_VERSION at /schemaVersion: schema version 2 is not supported (this reader knows 1)"));
+            // Version 2 is known since Task 42 (docs/MECHANICS.md); 3 is the next one nobody reads yet.
+            LevelReadResult r = LevelDefinitionReader.Read(Ring.Replace("\"schemaVersion\": 1", "\"schemaVersion\": 3"));
+            Assert.That(r.Describe(), Is.EqualTo("1 error:\n  - UNSUPPORTED_SCHEMA_VERSION at /schemaVersion: schema version 3 is not supported (this reader knows 1..2)"));
         }
 
         [Test]

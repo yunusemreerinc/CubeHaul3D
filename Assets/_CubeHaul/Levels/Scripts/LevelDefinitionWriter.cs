@@ -28,6 +28,7 @@ namespace CubeHaul.Levels
             if (level.Picture != null) root.Set("picture", Picture(level.Picture));
             root.Set("edges", JsonValue.FromString(EdgesName(level.Edges)));
             root.Set("slotCount", Number(level.SlotCount));
+            if (level.Rules != null) root.Set("rules", Rules(level.Rules));
             if (level.Tray != null) root.Set("tray", Tray(level.Tray));
             if (level.Generation != null) root.Set("generation", Generation(level.Generation));
             if (level.DifficultyMetadata != null) root.Set("difficultyMetadata", Difficulty(level.DifficultyMetadata));
@@ -48,6 +49,7 @@ namespace CubeHaul.Levels
                 string comma = i < members.Count - 1 ? "," : "";
                 if (key == "picture") WritePicture(lines, level.Picture, comma);
                 else if (key == "tray") WriteTray(lines, level.Tray, comma);
+                else if (key == "rules") WriteRules(lines, v, comma);
                 else if (key == "generation" || key == "difficultyMetadata")
                 {
                     lines.Add("  " + Quote(key) + ": {");
@@ -104,6 +106,74 @@ namespace CubeHaul.Levels
             }
             lines.Add("    ]");
             lines.Add("  }" + comma);
+        }
+
+        /// <summary>
+        /// "rules" (schema version 2): the mechanics on one line, then each mechanic's section; a list of cubes is written
+        /// one cube per line, like the tray's crates.
+        /// </summary>
+        static void WriteRules(List<string> lines, JsonValue rules, string comma)
+        {
+            lines.Add("  \"rules\": {");
+            IReadOnlyList<KeyValuePair<string, JsonValue>> members = rules.Members;
+            for (int i = 0; i < members.Count; i++)
+            {
+                string key = members[i].Key;
+                JsonValue v = members[i].Value;
+                string mc = i < members.Count - 1 ? "," : "";
+                if (key == Mechanics.MysteryName && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
+                {
+                    IReadOnlyList<JsonValue> cubes = v.Get("cubes").Items;
+                    lines.Add("    " + Quote(key) + ": {");
+                    if (cubes.Count == 0) lines.Add("      \"cubes\": []");
+                    else
+                    {
+                        lines.Add("      \"cubes\": [");
+                        for (int k = 0; k < cubes.Count; k++)
+                            lines.Add("        " + Inline(cubes[k]).Replace("{", "{ ").Replace("}", " }") + (k < cubes.Count - 1 ? "," : ""));
+                        lines.Add("      ]");
+                    }
+                    lines.Add("    }" + mc);
+                }
+                else lines.Add("    " + Quote(key) + ": " + Inline(v) + mc);
+            }
+            lines.Add("  }" + comma);
+        }
+
+        static JsonValue Rules(LevelRules rules)
+        {
+            JsonValue o = JsonValue.NewObject();
+            if (rules.Mechanics == null) o.Set("mechanics", JsonValue.Null);
+            else
+            {
+                JsonValue list = JsonValue.NewArray();
+                foreach (string m in rules.Mechanics) list.Add(Str(m));
+                o.Set("mechanics", list);
+            }
+            if (rules.Mystery != null)
+            {
+                JsonValue mystery = JsonValue.NewObject();
+                if (rules.Mystery.Cubes == null) mystery.Set("cubes", JsonValue.Null);
+                else
+                {
+                    JsonValue cubes = JsonValue.NewArray();
+                    foreach (MysteryCubeDefinition m in rules.Mystery.Cubes)
+                    {
+                        if (m == null)
+                        {
+                            cubes.Add(JsonValue.Null);
+                            continue;
+                        }
+                        JsonValue cube = JsonValue.NewObject();
+                        cube.Set("cell", Number(m.Cell));
+                        cube.Set("reveal", JsonValue.FromString(MysteryRevealJson.ToJson(m.Reveal)));
+                        cubes.Add(cube);
+                    }
+                    mystery.Set("cubes", cubes);
+                }
+                o.Set(Mechanics.MysteryName, mystery);
+            }
+            return o;
         }
 
         static JsonValue Picture(PictureDefinition p)

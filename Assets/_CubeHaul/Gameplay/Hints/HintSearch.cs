@@ -195,8 +195,9 @@ namespace CubeHaul.Gameplay.Hints
                 return;
             }
 
-            // The copy every try starts from: the trucks out have picked up their cubes.
-            snapshot = game.Copy();
+            // The copy every try starts from: the trucks out have picked up their cubes. As the player sees it (Task 42):
+            // a mystery cube still hidden stays hidden on it, so no hint depends on a color the player has not seen.
+            snapshot = game.CopyAsSeen();
             Board copy = snapshot.Board;
             for (int i = 0; i < copy.CellCount && copy.Pending > 0; i++)
                 if (copy.IsClaimed(i)) snapshot.Collect(i);

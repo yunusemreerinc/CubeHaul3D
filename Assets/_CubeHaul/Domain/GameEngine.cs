@@ -42,8 +42,8 @@ namespace CubeHaul.Domain
             State = new GameState(board, cols, slotCount);
         }
 
-        /// <summary>A copy of another game as it is now (<see cref="Copy"/>).</summary>
-        GameEngine(GameEngine from)
+        /// <summary>A copy of another game as it is now (<see cref="Copy"/>, <see cref="CopyAsSeen"/>).</summary>
+        GameEngine(GameEngine from, bool asSeen)
         {
             GameState s = from.State;
             var cols = new List<List<Crate>>(s.columns.Count);
@@ -53,7 +53,7 @@ namespace CubeHaul.Domain
                 foreach (Crate crate in column) col.Add(new Crate(crate));
                 cols.Add(col);
             }
-            State = new GameState(s.Board.Copy(), cols, 0);
+            State = new GameState(asSeen ? s.Board.CopyAsSeen() : s.Board.Copy(), cols, 0);
             foreach (Crate crate in s.slots) State.slots.Add(crate != null ? new Crate(crate) : null);
             State.Status = s.Status;
         }
@@ -63,7 +63,15 @@ namespace CubeHaul.Domain
         /// left in each crate, the status. For looking ahead (hints, Task 32): playing the copy never changes this game,
         /// and the other way round. Not part of cube-hunt; it changes no rule.
         /// </summary>
-        public GameEngine Copy() => new GameEngine(this);
+        public GameEngine Copy() => new GameEngine(this, false);
+
+        /// <summary>
+        /// A copy of the game as the player sees it (Task 42): like <see cref="Copy"/>, but the mystery cubes still hidden
+        /// never show their colors on it (<see cref="Board.CopyAsSeen"/>). What a player is told (a hint, the Shuffle's
+        /// look-ahead) is worked out on this copy, never on <see cref="Copy"/>, so it cannot give a hidden color away. A
+        /// level checked in the editor (does it solve?) is played on the real game instead.
+        /// </summary>
+        public GameEngine CopyAsSeen() => new GameEngine(this, true);
 
         public GameState State { get; }
         public Board Board => State.Board;
@@ -231,7 +239,10 @@ namespace CubeHaul.Domain
             return true;
         }
 
-        /// <summary>A truck has picked up its claimed cube: it leaves the board and opens the space behind it.</summary>
+        /// <summary>
+        /// A truck has picked up its claimed cube: it leaves the board and opens the space behind it. Mystery cubes it
+        /// exposes or neighbors may be revealed (Task 42): <see cref="Board.RevealedCount"/> goes up.
+        /// </summary>
         public void Collect(int cell)
         {
             Board.Eat(cell);

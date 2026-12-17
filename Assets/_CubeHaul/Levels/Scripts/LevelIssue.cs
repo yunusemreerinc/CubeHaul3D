@@ -23,12 +23,22 @@ namespace CubeHaul.Levels
         public const string NoTrayOrGeneration = "NO_TRAY_OR_GENERATION";
         public const string DifficultyWithoutTray = "DIFFICULTY_WITHOUT_TRAY";
         public const string DifficultyLabelMismatch = "DIFFICULTY_LABEL_MISMATCH";
+        // mechanics (schema version 2, Task 42, docs/MECHANICS.md)
+        public const string UnknownMechanic = "UNKNOWN_MECHANIC";
+        public const string DuplicateMechanic = "DUPLICATE_MECHANIC";
+        public const string MechanicWithoutData = "MECHANIC_WITHOUT_DATA";
+        public const string MechanicNotEnabled = "MECHANIC_NOT_ENABLED";
+        public const string MechanicsNeedTray = "MECHANICS_NEED_TRAY";
+        public const string MysteryCell = "MYSTERY_CELL";
+        public const string DuplicateMysteryCell = "DUPLICATE_MYSTERY_CELL";
+        public const string MysteryNeverRevealed = "MYSTERY_NEVER_REVEALED";
         // repository (C# only: a set of level files, not one file)
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings
         public const string UnusedPaletteColor = "UNUSED_PALETTE_COLOR";
         public const string DuplicatePaletteColor = "DUPLICATE_PALETTE_COLOR";
         public const string BlockSizeOverride = "BLOCK_SIZE_OVERRIDE";
+        public const string MysteryRevealedAtStart = "MYSTERY_REVEALED_AT_START";
     }
 
     public sealed class LevelIssue

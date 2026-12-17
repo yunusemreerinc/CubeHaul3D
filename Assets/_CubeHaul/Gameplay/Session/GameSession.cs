@@ -17,7 +17,8 @@ namespace CubeHaul.Gameplay.Session
     /// <item>while Playing, GameEngine.Tick with the ready slots: each claimed cube gets a truck (cheapest ramp lane), the
     /// slot waits POP_INTERVAL, an emptied crate leaves;</item>
     /// <item>each ramp lane lets its next truck out when its spacing is up;</item>
-    /// <item>the trucks move; one reaching its cube collects it (GameEngine.Collect) right then, loads, drives home;</item>
+    /// <item>the trucks move; one reaching its cube collects it (GameEngine.Collect) right then, loads, drives home; mystery
+    /// cubes that collection revealed are told (<see cref="CubeRevealed"/>, Task 42);</item>
     /// <item>trucks back in the tunnel leave; tapped crates fly on in real time and land.</item>
     /// </list>
     /// So a cube is claimed by exactly one truck and leaves the board only when that truck picks it up; the cubes
@@ -30,6 +31,8 @@ namespace CubeHaul.Gameplay.Session
         readonly List<Dispatch> sent = new List<Dispatch>(SimConstants.MaxSlots);
         readonly List<int> landed = new List<int>(SimConstants.MaxSlots);
         readonly Func<int, bool> docked;
+        /// <summary>Mystery cubes revealed so far that <see cref="CubeRevealed"/> has told about (Board.RevealedCount).</summary>
+        int revealsTold;
 
         public GameSession(GameEngine game)
         {
@@ -38,6 +41,8 @@ namespace CubeHaul.Gameplay.Session
             Scheduler = new DispatchScheduler();
             Fleet = new TruckFleet(Roads);
             docked = IsDocked;
+            // Cubes revealed before the first move (exposed from the start) were never hidden from the player.
+            revealsTold = game.Board.RevealedCount;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -57,6 +62,7 @@ namespace CubeHaul.Gameplay.Session
             ShufflesDone = from.ShufflesDone;
             OverlayDelay = from.OverlayDelay;
             docked = IsDocked;
+            revealsTold = Game.Board.RevealedCount;
         }
 
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
@@ -136,6 +142,12 @@ namespace CubeHaul.Gameplay.Session
         public event Action<int> SpeedChanged;
         /// <summary>The tray was shuffled (Task 35): the plan applied. Only the tray changed.</summary>
         public event Action<ShufflePlan> TrayShuffled;
+        /// <summary>
+        /// A mystery cube showed its color (Task 42, docs/MECHANICS.md): its cell and its real color. Raised once per cube,
+        /// in the frame the cube that revealed it was collected, after <see cref="CubeCollected"/>. The rule is the
+        /// board's; the view only shows it (the question mark goes, a short reveal animation plays).
+        /// </summary>
+        public event Action<int, int> CubeRevealed;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -218,6 +230,7 @@ namespace CubeHaul.Gameplay.Session
             Board board = Game.Board;
             if (cell < 0 || cell >= board.CellCount || board.Cell(cell) == Cells.Empty) return WildBlock.NoCube;
             if (board.IsClaimed(cell)) return WildBlock.Claimed;
+            if (board.IsHidden(cell)) return WildBlock.Hidden;
             if (!board.IsReachable(cell)) return WildBlock.Unreachable;
             if (!Game.FindWildSource(board.Cell(cell), docked, out _, out _, out _, out _)) return WildBlock.NoTruckLeft;
             return WildBlock.None;
@@ -274,6 +287,17 @@ namespace CubeHaul.Gameplay.Session
             return true;
         }
 
+        /// <summary>Raises <see cref="CubeRevealed"/> for the mystery cubes revealed since the last time (Task 42).</summary>
+        void TellReveals()
+        {
+            Board board = Game.Board;
+            while (revealsTold < board.RevealedCount)
+            {
+                int cell = board.RevealedAt(revealsTold++);
+                CubeRevealed?.Invoke(cell, board.Cell(cell));
+            }
+        }
+
         /// <summary>One frame of main.ts update(<paramref name="realSeconds"/>); see the class notes for the order.</summary>
         public void Advance(double realSeconds)
         {
@@ -300,6 +324,7 @@ namespace CubeHaul.Gameplay.Session
 
             Fleet.AdvanceRamp(sdt);
             Fleet.AdvanceCars(sdt, Game);
+            TellReveals();
 
             landed.Clear();
             Scheduler.AdvanceFlights(realSeconds, landed);

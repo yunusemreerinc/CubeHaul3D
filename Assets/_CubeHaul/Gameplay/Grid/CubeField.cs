@@ -15,14 +15,20 @@ namespace CubeHaul.Gameplay.Grid
         Present,
         /// <summary>A cube a truck is on its way for: still on the board and still shown (the timing contract).</summary>
         Claimed,
+        /// <summary>
+        /// A mystery cube whose color is not shown yet (Task 42, docs/MECHANICS.md): on the board, blocking the way, drawn
+        /// as a question mark. It becomes <see cref="Present"/> when the board reveals it.
+        /// </summary>
+        Hidden,
     }
 
     /// <summary>
     /// The cube field the 3D view draws, engine-free (docs/GRID_VIEW.md): one cube per non-empty cell of
     /// <c>LevelDefinition.picture.cells</c>, addressed by the same row-major cell index as <see cref="Board"/>, its color
     /// the palette entry and its place cube-hunt's cell center (<see cref="DesignLayout.CellCenter"/>). It follows the game
-    /// only through <see cref="Sync"/>: a cell the board has emptied loses its cube, a claimed one keeps it. Nothing here
-    /// (and nothing in the view) uses physics to decide anything.
+    /// only through <see cref="Sync"/>: a cell the board has emptied loses its cube, a claimed one keeps it, a mystery cube
+    /// the board still hides is <see cref="CubeState.Hidden"/> (Task 42). Nothing here (and nothing in the view) uses
+    /// physics to decide anything.
     /// </summary>
     public sealed class CubeField
     {
@@ -63,13 +69,21 @@ namespace CubeHaul.Gameplay.Grid
 
         public int PresentCount { get; private set; }
         public int ClaimedCount { get; private set; }
-        /// <summary>Cubes shown: present and claimed.</summary>
-        public int VisibleCount => PresentCount + ClaimedCount;
+        /// <summary>Mystery cubes shown as a question mark (Task 42).</summary>
+        public int HiddenCount { get; private set; }
+        /// <summary>Cubes shown: present, claimed and hidden.</summary>
+        public int VisibleCount => PresentCount + ClaimedCount + HiddenCount;
 
-        /// <summary>Palette index of the cell's cube, or -1 for a cell the picture leaves empty.</summary>
+        /// <summary>
+        /// Palette index of the cell's cube (its real color, even while it is hidden: a view shows
+        /// <see cref="IsHidden"/> cubes as a question mark instead), or -1 for a cell the picture leaves empty.
+        /// </summary>
         public int ColorOf(int cell) => colors[cell];
 
         public CubeState StateOf(int cell) => states[cell];
+
+        /// <summary>A mystery cube whose color must not be shown yet (Task 42).</summary>
+        public bool IsHidden(int cell) => states[cell] == CubeState.Hidden;
 
         public bool IsVisible(int cell) => states[cell] != CubeState.Empty;
 
@@ -107,7 +121,8 @@ namespace CubeHaul.Gameplay.Grid
 
         /// <summary>
         /// Brings the field in line with the board: cubes of emptied cells go, cubes of claimed cells stay (marked
-        /// claimed). Appends every cell whose state changed to <paramref name="changed"/> (if given). Allocation-free.
+        /// claimed), mystery cubes the board hides are hidden and revealed ones present (Task 42). Appends every cell whose
+        /// state changed to <paramref name="changed"/> (if given). Allocation-free.
         /// </summary>
         public int Sync(Board board, List<int> changed = null)
         {
@@ -118,7 +133,10 @@ namespace CubeHaul.Gameplay.Grid
             {
                 CubeState s = states[i];
                 if (s == CubeState.Empty) continue; // a collected cube never comes back (I-05)
-                CubeState now = board.Cell(i) == Cells.Empty ? CubeState.Empty : board.IsClaimed(i) ? CubeState.Claimed : CubeState.Present;
+                CubeState now = board.Cell(i) == Cells.Empty ? CubeState.Empty
+                    : board.IsClaimed(i) ? CubeState.Claimed
+                    : board.IsHidden(i) ? CubeState.Hidden
+                    : CubeState.Present;
                 if (now == s) continue;
                 Set(i, now);
                 changed?.Add(i);
@@ -148,8 +166,10 @@ namespace CubeHaul.Gameplay.Grid
             CubeState was = states[cell];
             if (was == CubeState.Present) PresentCount--;
             else if (was == CubeState.Claimed) ClaimedCount--;
+            else if (was == CubeState.Hidden) HiddenCount--;
             if (now == CubeState.Present) PresentCount++;
             else if (now == CubeState.Claimed) ClaimedCount++;
+            else if (now == CubeState.Hidden) HiddenCount++;
             states[cell] = now;
         }
     }

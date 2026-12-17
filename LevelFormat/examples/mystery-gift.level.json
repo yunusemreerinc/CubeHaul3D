@@ -1,0 +1,71 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-gift",
+  "themeId": "default",
+  "name": "Mystery Gift",
+  "picture": {
+    "width": 7,
+    "height": 7,
+    "palette": ["#e0474c", "#f4c542", "#3d7bd9"],
+    "cells": [
+      -1, 1,-1,-1,-1, 1,-1,
+      -1,-1, 1,-1, 1,-1,-1,
+       0, 0, 0, 1, 0, 0, 0,
+       0, 0, 0, 1, 0, 0, 0,
+       2, 2, 2, 1, 2, 2, 2,
+       0, 0, 0, 1, 0, 0, 0,
+       0, 0, 0, 1, 0, 0, 0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["mystery"],
+    "mystery": {
+      "cubes": [
+        { "cell": 9, "reveal": "exposed" },
+        { "cell": 11, "reveal": "exposed" },
+        { "cell": 22, "reveal": "exposed" },
+        { "cell": 26, "reveal": "exposed" },
+        { "cell": 17, "reveal": "neighborCollected" },
+        { "cell": 38, "reveal": "neighborCollected" },
+        { "cell": 28, "reveal": "neighborCollected" },
+        { "cell": 34, "reveal": "neighborCollected" }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 0, "color": 0, "count": 6 },
+        { "id": 1, "color": 1, "count": 3 },
+        { "id": 2, "color": 0, "count": 6 }
+      ],
+      [
+        { "id": 3, "color": 2, "count": 3 },
+        { "id": 4, "color": 0, "count": 6 },
+        { "id": 5, "color": 1, "count": 3 }
+      ],
+      [
+        { "id": 6, "color": 1, "count": 3 },
+        { "id": 7, "color": 2, "count": 3 }
+      ],
+      [
+        { "id": 8, "color": 0, "count": 6 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.2,
+    "targetWinRate": 1,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 1,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 13, "taps": 9}
+  }
+}

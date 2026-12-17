@@ -233,8 +233,9 @@ namespace CubeHaul.Gameplay.Shuffle
 
                 if (snapshot == null)
                 {
-                    // The copy every look-ahead starts from: the trucks out have picked up their cubes.
-                    snapshot = game.Copy();
+                    // The copy every look-ahead starts from: the trucks out have picked up their cubes. As the player
+                    // sees it (Task 42): hidden mystery cubes stay hidden, so the order chosen gives no hidden color away.
+                    snapshot = game.CopyAsSeen();
                     Board copy = snapshot.Board;
                     for (int i = 0; i < copy.CellCount && copy.Pending > 0; i++)
                         if (copy.IsClaimed(i)) snapshot.Collect(i);

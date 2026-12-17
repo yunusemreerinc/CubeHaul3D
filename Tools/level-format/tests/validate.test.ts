@@ -21,8 +21,11 @@ const invalidExpected: Expected<{ errors: Issue[]; schemaRejects: boolean | null
 const validExpected: Expected<{ warnings: Issue[] }> = JSON.parse(read("fixtures/valid/expected.json"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false });
-const schemaCheck = ajv.compile(JSON.parse(read("level-definition.v1.schema.json")));
+const schemaV1 = ajv.compile(JSON.parse(read("level-definition.v1.schema.json")));
+const schemaV2 = ajv.compile(JSON.parse(read("level-definition.v2.schema.json")));
 const parse = (text: string) => JSON.parse(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
+/** Each file against its own version's schema (version 2 = mechanics); any other version against version 1's, which rejects it. */
+const schemaFor = (doc: unknown) => ((doc as { schemaVersion?: unknown } | null)?.schemaVersion === 2 ? schemaV2 : schemaV1);
 
 describe("fixture lists", () => {
   it("every fixture file has an expected result, and every expected result a file", () => {
@@ -60,15 +63,18 @@ describe("the JSON Schema agrees with the validator on structure", () => {
   it.each([...files("fixtures/valid").map((f) => `fixtures/valid/${f}`), ...files("examples").map((f) => `examples/${f}`)])(
     "accepts %s",
     (path) => {
-      const ok = schemaCheck(parse(read(path)));
-      expect(schemaCheck.errors ?? []).toEqual([]);
+      const doc = parse(read(path));
+      const check = schemaFor(doc);
+      const ok = check(doc);
+      expect(check.errors ?? []).toEqual([]);
       expect(ok).toBe(true);
     },
   );
 
   it.each(files("fixtures/invalid").filter((f) => invalidExpected[f].schemaRejects !== null))("%s", (file) => {
     // Structural mistakes are caught by the schema too; rules between fields (lengths, totals, labels) only by the validator.
-    expect(!schemaCheck(parse(read("fixtures/invalid", file)))).toBe(invalidExpected[file].schemaRejects);
+    const doc = parse(read("fixtures/invalid", file));
+    expect(!schemaFor(doc)(doc)).toBe(invalidExpected[file].schemaRejects);
   });
 });
 

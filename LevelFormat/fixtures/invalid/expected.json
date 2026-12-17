@@ -236,6 +236,51 @@
     ],
     "schemaRejects": true
   },
+  "mechanic-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_MECHANIC",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mechanic-unknown.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_MECHANIC",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mechanic-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mechanics-empty.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/mechanics"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mechanics-without-tray.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NEED_TRAY",
+        "path": "/rules"
+      }
+    ],
+    "schemaRejects": true
+  },
   "missing-required-fields.json": {
     "errors": [
       {
@@ -249,6 +294,82 @@
       {
         "code": "MISSING_FIELD",
         "path": "/edges"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mystery-cell-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_MYSTERY_CELL",
+        "path": "/rules/mystery/cubes/1/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "mystery-cell-empty.json": {
+    "errors": [
+      {
+        "code": "MYSTERY_CELL",
+        "path": "/rules/mystery/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "mystery-cell-outside.json": {
+    "errors": [
+      {
+        "code": "MYSTERY_CELL",
+        "path": "/rules/mystery/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "mystery-cube-missing-reveal.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/mystery/cubes/0/reveal"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mystery-cubes-empty.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/mystery/cubes"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "mystery-isolated.json": {
+    "errors": [
+      {
+        "code": "MYSTERY_NEVER_REVEALED",
+        "path": "/rules/mystery/cubes/0"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "mystery-never-revealed.json": {
+    "errors": [
+      {
+        "code": "MYSTERY_NEVER_REVEALED",
+        "path": "/rules/mystery/cubes/0"
+      },
+      {
+        "code": "MYSTERY_NEVER_REVEALED",
+        "path": "/rules/mystery/cubes/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "mystery-reveal-invalid.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/rules/mystery/cubes/0/reveal"
       }
     ],
     "schemaRejects": true
@@ -334,6 +455,24 @@
     ],
     "schemaRejects": true
   },
+  "rules-in-v1.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/rules"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "rules-unknown-field.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/rules/ice"
+      }
+    ],
+    "schemaRejects": true
+  },
   "schema-version-0.json": {
     "errors": [
       {
@@ -343,7 +482,7 @@
     ],
     "schemaRejects": true
   },
-  "schema-version-2.json": {
+  "schema-version-3.json": {
     "errors": [
       {
         "code": "UNSUPPORTED_SCHEMA_VERSION",
@@ -545,6 +684,15 @@
       {
         "code": "UNKNOWN_FIELD",
         "path": "/author"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "v2-missing-rules.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules"
       }
     ],
     "schemaRejects": true

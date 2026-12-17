@@ -13,15 +13,19 @@ namespace CubeHaul.Levels
         public static GameEngine CreateGame(this LevelDefinition level)
         {
             if (level.Tray == null) throw new InvalidOperationException($"level \"{level.LevelId}\" has no static tray; bake one first (LevelBaker)");
-            return CreateGame(level.Picture, level.Edges, level.SlotCount, level.Tray);
+            return CreateGame(level.Picture, level.Edges, level.SlotCount, level.Tray, level.ToBoardRules());
         }
 
-        /// <summary>A new game of this picture and tray.</summary>
-        public static GameEngine CreateGame(PictureDefinition picture, OpenEdges edges, int slotCount, TrayDefinition tray)
+        /// <summary>A new game of this picture and tray, with no extra rule.</summary>
+        public static GameEngine CreateGame(PictureDefinition picture, OpenEdges edges, int slotCount, TrayDefinition tray) =>
+            CreateGame(picture, edges, slotCount, tray, null);
+
+        /// <summary>A new game of this picture and tray with these rules (Task 42; null: none).</summary>
+        public static GameEngine CreateGame(PictureDefinition picture, OpenEdges edges, int slotCount, TrayDefinition tray, BoardRules rules)
         {
             if (picture == null) throw new ArgumentNullException(nameof(picture));
             if (tray == null) throw new ArgumentNullException(nameof(tray));
-            return new GameEngine(picture.CreateBoard(edges), Specs(tray), slotCount);
+            return new GameEngine(picture.CreateBoard(edges, rules), Specs(tray), slotCount);
         }
 
         /// <summary>The tray as engine input.</summary>

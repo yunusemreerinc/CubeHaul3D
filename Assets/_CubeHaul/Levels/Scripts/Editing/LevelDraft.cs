@@ -35,6 +35,8 @@ namespace CubeHaul.Levels.Editing
         OpenEdges edges = OpenEdges.All;
         int slotCount = 5;
         GenerationSettings generation = new GenerationSettings { Seed = 1, Shuffle = 0.2, TargetWinRate = 1, Columns = GenerationSettings.DefaultColumns, BigChance = GenerationSettings.DefaultBigChance, Candidates = GenerationSettings.DefaultCandidates };
+        /// <summary>Mystery cubes (Task 42), in the order they were marked.</summary>
+        readonly List<MysteryCubeDefinition> mystery = new List<MysteryCubeDefinition>();
 
         public string LevelId { get; set; } = "my-level";
         public string ThemeId { get; set; } = "default";
@@ -140,6 +142,7 @@ namespace CubeHaul.Levels.Editing
             (int w, int h) = ImageScaler.GridSize(sourceWidth, sourceHeight, maxSide);
             byte[] small = ImageScaler.Resize(source, sourceWidth, sourceHeight, w, h, sourceBottomUp);
             picture = ImageQuantizer.Quantize(small, w, h, maxColors, alphaThreshold);
+            mystery.Clear(); // a new picture: the old cells mean nothing on it
             Invalidate();
         }
 
@@ -157,6 +160,9 @@ namespace CubeHaul.Levels.Editing
                 slotCount = level.SlotCount,
             };
             if (level.Generation != null) draft.generation = level.Generation.DeepCopy();
+            if (level.Rules != null && level.Rules.Has(Mechanics.MysteryName) && level.Rules.Mystery?.Cubes != null)
+                foreach (MysteryCubeDefinition m in level.Rules.Mystery.Cubes)
+                    if (m != null) draft.mystery.Add(m.DeepCopy());
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -199,7 +205,51 @@ namespace CubeHaul.Levels.Editing
             int i = y * picture.Width + x;
             if (picture.Cells[i] == color) return false;
             picture.Cells[i] = color;
+            if (color == Cells.Empty) mystery.RemoveAll(m => m.Cell == i); // no cube, no mystery
             Invalidate();
+            return true;
+        }
+
+        // ---- Mystery cubes (Task 42, docs/MECHANICS.md): basic authoring; the editor window gets its tools in Task 59 ----
+
+        /// <summary>The mystery cubes marked so far (copies), in order.</summary>
+        public IReadOnlyList<MysteryCubeDefinition> MysteryCubes => mystery.Select(m => m.DeepCopy()).ToList();
+
+        /// <summary>Has the level any mystery cube (it is then written as schema version 2)?</summary>
+        public bool HasMystery => mystery.Count > 0;
+
+        /// <summary>How this cell's cube is revealed, or <see cref="MysteryReveal.None"/> if it is not a mystery cube.</summary>
+        public MysteryReveal MysteryAt(int x, int y)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return MysteryReveal.None;
+            int i = y * picture.Width + x;
+            return mystery.Find(m => m.Cell == i)?.Reveal ?? MysteryReveal.None;
+        }
+
+        /// <summary>
+        /// Makes a cube a mystery cube revealed by <paramref name="reveal"/> (Exposed or NeighborCollected), or an ordinary
+        /// cube again (<see cref="MysteryReveal.None"/>). Only cubes can be: false for an empty cell, an unknown rule, or no
+        /// change. The tray stays (the cubes and their colors do not change), but its difficulty is dropped: it was measured
+        /// without this rule. Whether the level can still be finished, and solved with its tray, is in <see cref="Problems"/>.
+        /// </summary>
+        public bool SetMystery(int x, int y, MysteryReveal reveal)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
+            int i = y * picture.Width + x;
+            if (picture.Cells[i] == Cells.Empty) return false;
+            MysteryCubeDefinition now = mystery.Find(m => m.Cell == i);
+            if (reveal == MysteryReveal.None)
+            {
+                if (now == null) return false;
+                mystery.Remove(now);
+            }
+            else if (now == null) mystery.Add(new MysteryCubeDefinition(i, reveal));
+            else if (now.Reveal == reveal) return false;
+            else now.Reveal = reveal;
+            Difficulty = null;
+            LastBuild = null;
+            Version++;
             return true;
         }
 
@@ -266,12 +316,17 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
+                // Mystery cubes need schema version 2 and its rules (Task 42); a classic level stays version 1.
+                SchemaVersion = HasMystery ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
                 ThemeId = ThemeId,
                 Name = Name,
                 Picture = picture.DeepCopy(),
                 Edges = edges,
                 SlotCount = slotCount,
+                Rules = HasMystery
+                    ? new LevelRules { Mechanics = new[] { Mechanics.MysteryName }, Mystery = new MysteryRules(mystery.ToArray()) }
+                    : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
                 DifficultyMetadata = Difficulty?.DeepCopy(),
@@ -300,6 +355,9 @@ namespace CubeHaul.Levels.Editing
             }
             if (!IsGenerated) problems.Add("no tray yet: generate one");
             else if (LastBuild != null && !LastBuild.Verified) problems.Add("the generated tray could not be verified solvable: try another seed or shuffle");
+            // The editor's own check plays with every color known (the player's hints never do, Task 42).
+            if (IsGenerated && HasMystery && problems.Count == 0 && !GreedySolver.Solve(ToDefinition()).Solved)
+                problems.Add("with its mystery cubes the simple player does not clear the board: move them, or generate again");
             return problems;
         }
 

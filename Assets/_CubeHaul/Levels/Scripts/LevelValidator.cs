@@ -8,7 +8,7 @@ using CubeHaul.Levels.Json;
 namespace CubeHaul.Levels
 {
     /// <summary>
-    /// Validates LevelDefinition v1 JSON. A rule-for-rule twin of Tools/level-format/src/validate.ts: the same checks in
+    /// Validates LevelDefinition JSON, schema versions 1 and 2 (version 2 = mechanics, Task 42). A rule-for-rule twin of Tools/level-format/src/validate.ts: the same checks in
     /// the same order, reporting the same codes at the same JSON Pointer paths (checked by the shared fixtures in
     /// LevelFormat/fixtures). The rules are listed in docs/LEVEL_FORMAT.md §5.
     /// </summary>
@@ -26,6 +26,8 @@ namespace CubeHaul.Levels
         public const int MinCandidates = 1, MaxCandidates = 1_000;
         public const int MinRandomGames = 1, MaxRandomGames = 10_000;
         public const int MaxNameLength = 64;
+        public const int MinMechanics = 1, MaxMechanics = 16;
+        public const int MaxCell = MaxSide * MaxSide - 1;
         /// <summary>JavaScript's Number.MAX_SAFE_INTEGER, the open upper bound the TypeScript validator uses.</summary>
         const double MaxSafeInteger = 9_007_199_254_740_991;
 
@@ -39,6 +41,17 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequired = { "levelId", "themeId", "name", "picture", "edges", "slotCount" };
+        // Version 2: the same, plus a required "rules" (after slotCount, as written).
+        static readonly string[] RootKeysV2 =
+        {
+            "$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules",
+            "tray", "generation", "difficultyMetadata", "extensions",
+        };
+        static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName };
+        static readonly string[] RulesRequired = { "mechanics" };
+        static readonly string[] MysteryKeys = { "cubes" };
+        static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
         static readonly string[] PictureKeys = { "width", "height", "cells", "palette" };
         static readonly string[] TrayKeys = { "columns" };
         static readonly string[] CrateKeys = { "id", "color", "count" };
@@ -80,14 +93,15 @@ namespace CubeHaul.Levels
                 c.Error(IssueCodes.WrongType, "/schemaVersion", $"expected an integer, got {version.TypeName}");
                 return c.Result(null);
             }
-            if (version.Number != LevelDefinition.CurrentSchemaVersion)
+            if (version.Number < LevelDefinition.CurrentSchemaVersion || version.Number > LevelDefinition.LatestSchemaVersion)
             {
                 c.Error(IssueCodes.UnsupportedSchemaVersion, "/schemaVersion",
-                    $"schema version {Format(version.Number)} is not supported (this reader knows {LevelDefinition.CurrentSchemaVersion})");
+                    $"schema version {Format(version.Number)} is not supported (this reader knows {LevelDefinition.CurrentSchemaVersion}..{LevelDefinition.LatestSchemaVersion})");
                 return c.Result(null);
             }
+            bool v2 = version.Number == LevelDefinition.MechanicsSchemaVersion;
 
-            c.Object(root, "", RootKeys, RootRequired);
+            c.Object(root, "", v2 ? RootKeysV2 : RootKeys, v2 ? RootRequiredV2 : RootRequired);
             if (root.Has("$schema")) c.String(root.Get("$schema"), "/$schema");
             foreach (string k in new[] { "levelId", "themeId" })
             {
@@ -101,10 +115,12 @@ namespace CubeHaul.Levels
                 if (s != null && (IsBlank(s) || s.Length > MaxNameLength))
                     c.Error(IssueCodes.InvalidValue, "/name", $"the name must be 1..{MaxNameLength} characters and not blank");
             }
+            OpenEdges? edges = null;
             if (root.Has("edges"))
             {
                 string s = c.String(root.Get("edges"), "/edges");
-                if (s != null && !OpenEdgesJson.TryParse(s, out _)) c.Error(IssueCodes.InvalidValue, "/edges", $"\"{s}\" is not one of bottom, sides, all");
+                if (s != null && OpenEdgesJson.TryParse(s, out OpenEdges parsed)) edges = parsed;
+                else if (s != null) c.Error(IssueCodes.InvalidValue, "/edges", $"\"{s}\" is not one of bottom, sides, all");
             }
             if (root.Has("slotCount")) c.Integer(root.Get("slotCount"), "/slotCount", MinSlots, MaxSlots);
             if (root.Has("extensions") && !root.Get("extensions").IsObject)
@@ -119,6 +135,7 @@ namespace CubeHaul.Levels
             int? generationColumns = null;
             if (root.Has("generation")) generationOk = CheckGeneration(c, root.Get("generation"), out generationColumns);
             if (root.Has("difficultyMetadata")) CheckDifficulty(c, root.Get("difficultyMetadata"));
+            RulesInfo rules = v2 && root.Has("rules") ? CheckRules(c, root.Get("rules")) : null;
 
             bool playable = picture != null && CheckPictureRules(c, picture); // S1
             if (tray != null) CheckTrayRules(c, tray, palette, playable ? picture : null); // S2
@@ -129,6 +146,7 @@ namespace CubeHaul.Levels
                 c.Error(IssueCodes.DifficultyWithoutTray, "/difficultyMetadata", "difficultyMetadata describes a static tray, but there is none");
             if (!root.Has("tray") && !root.Has("generation")) // S5
                 c.Error(IssueCodes.NoTrayOrGeneration, "", "a level needs a static tray, generation settings, or both");
+            if (rules != null) CheckMechanicRules(c, rules, playable ? picture : null, edges, root.Has("tray")); // S6
 
             return c.Result(c.Errors.Count == 0 ? Build(root) : null);
         }
@@ -315,6 +333,136 @@ namespace CubeHaul.Levels
             }
         }
 
+        sealed class RulesInfo
+        {
+            public readonly List<string> Mechanics = new List<string>();
+            /// <summary>The mystery cubes (null without a "mystery" section): cell, rule and path of each.</summary>
+            public List<MysteryInfo> Mystery;
+        }
+
+        sealed class MysteryInfo
+        {
+            public int Cell;
+            public MysteryReveal Reveal;
+            public string Path;
+        }
+
+        /// <summary>The structure of "rules" (version 2). Null if anything in it is malformed (then S6 is skipped).</summary>
+        static RulesInfo CheckRules(Checker c, JsonValue v)
+        {
+            const string path = "/rules";
+            int before = c.Errors.Count;
+            if (!c.Object(v, path, RulesKeys, RulesRequired)) return null;
+            var info = new RulesInfo();
+            if (v.Has("mechanics"))
+            {
+                IReadOnlyList<JsonValue> list = c.ArrayOfLength(v.Get("mechanics"), path + "/mechanics", MinMechanics, MaxMechanics);
+                if (list != null)
+                    for (int k = 0; k < list.Count; k++)
+                    {
+                        string p = Pointer.At(path + "/mechanics", k);
+                        string name = c.String(list[k], p);
+                        if (name == null) continue;
+                        if (Levels.Mechanics.Find(name) == null)
+                            c.Error(IssueCodes.UnknownMechanic, p, $"\"{name}\" is not a mechanic this reader knows ({string.Join(", ", Known())})");
+                        else if (info.Mechanics.Contains(name)) c.Error(IssueCodes.DuplicateMechanic, p, $"\"{name}\" is listed twice");
+                        else info.Mechanics.Add(name);
+                    }
+            }
+            if (v.Has(Mechanics.MysteryName)) info.Mystery = CheckMystery(c, v.Get(Mechanics.MysteryName));
+            return c.Errors.Count == before ? info : null;
+        }
+
+        static List<MysteryInfo> CheckMystery(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.MysteryName;
+            if (!c.Object(v, path, MysteryKeys, MysteryKeys) || !v.Has("cubes")) return null;
+            IReadOnlyList<JsonValue> cubes = c.ArrayOfLength(v.Get("cubes"), path + "/cubes", 1, MaxCell + 1);
+            if (cubes == null) return null;
+            var output = new List<MysteryInfo>();
+            for (int k = 0; k < cubes.Count; k++)
+            {
+                string p = Pointer.At(path + "/cubes", k);
+                JsonValue m = cubes[k];
+                if (!c.Object(m, p, MysteryCubeKeys, MysteryCubeKeys)) continue;
+                int? cell = m.Has("cell") ? c.Integer(m.Get("cell"), p + "/cell", 0, MaxCell) : null;
+                MysteryReveal? reveal = null;
+                if (m.Has("reveal"))
+                {
+                    string s = c.String(m.Get("reveal"), p + "/reveal");
+                    if (s != null && MysteryRevealJson.TryParse(s, out MysteryReveal parsed)) reveal = parsed;
+                    else if (s != null)
+                        c.Error(IssueCodes.InvalidValue, p + "/reveal", $"\"{s}\" is not one of {MysteryRevealJson.Exposed}, {MysteryRevealJson.NeighborCollected}");
+                }
+                if (cell.HasValue && reveal.HasValue) output.Add(new MysteryInfo { Cell = cell.Value, Reveal = reveal.Value, Path = p });
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// S6, mechanics: every mechanic turned on has its data and every data section is turned on; a level with
+        /// mechanics has a static tray (the generator does not know them yet); then each mechanic against the picture.
+        /// </summary>
+        static void CheckMechanicRules(Checker c, RulesInfo rules, PictureInfo picture, OpenEdges? edges, bool hasTray)
+        {
+            for (int k = 0; k < rules.Mechanics.Count; k++)
+                if (rules.Mechanics[k] == Mechanics.MysteryName && rules.Mystery == null)
+                    c.Error(IssueCodes.MechanicWithoutData, Pointer.At("/rules/mechanics", k),
+                        $"\"{Mechanics.MysteryName}\" is turned on but rules has no \"{Mechanics.MysteryName}\" section");
+            bool mysteryOn = rules.Mechanics.Contains(Mechanics.MysteryName);
+            if (rules.Mystery != null && !mysteryOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.MysteryName,
+                    $"there is a \"{Mechanics.MysteryName}\" section but rules.mechanics does not turn it on");
+            if (!hasTray)
+                c.Error(IssueCodes.MechanicsNeedTray, "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
+            if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
+        }
+
+        /// <summary>
+        /// The mystery cubes against the picture: each on a cube of the picture, none twice; then, playing every cube that
+        /// can be collected in any order (<see cref="MysteryCheck"/>), each must be revealed at some point, or the level
+        /// could never be finished whatever the tray. A cube revealed by being exposed that is exposed from the start is
+        /// never a mystery: a warning.
+        /// </summary>
+        static void CheckMysteryRules(Checker c, List<MysteryInfo> mystery, PictureInfo p, OpenEdges? edges)
+        {
+            int n = p.Width * p.Height;
+            var seen = new HashSet<int>();
+            bool bad = false;
+            foreach (MysteryInfo m in mystery)
+            {
+                if (m.Cell >= n || p.Cells[m.Cell] == LevelDefinition.Empty)
+                {
+                    c.Error(IssueCodes.MysteryCell, m.Path + "/cell",
+                        m.Cell >= n ? $"cell {m.Cell} is outside the {p.Width}x{p.Height} picture" : $"cell {m.Cell} has no cube");
+                    bad = true;
+                }
+                else if (!seen.Add(m.Cell))
+                {
+                    c.Error(IssueCodes.DuplicateMysteryCell, m.Path + "/cell", $"cell {m.Cell} is a mystery cube twice");
+                    bad = true;
+                }
+            }
+            if (bad || !edges.HasValue) return;
+            var cubes = new MysteryCube[mystery.Count];
+            for (int k = 0; k < cubes.Length; k++) cubes[k] = new MysteryCube(mystery[k].Cell, mystery[k].Reveal);
+            MysteryCheck.Result result = MysteryCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(cubes));
+            foreach (MysteryInfo m in mystery)
+            {
+                if (result.NeverRevealed(m.Cell))
+                    c.Error(IssueCodes.MysteryNeverRevealed, m.Path,
+                        $"the cube in cell {m.Cell} can never be revealed: whatever is collected, its rule is never met");
+                else if (result.RevealedAtStart(m.Cell))
+                    c.Warn(IssueCodes.MysteryRevealedAtStart, m.Path,
+                        $"the cube in cell {m.Cell} is exposed from the start, so it is revealed before the first move");
+            }
+        }
+
+        static IEnumerable<string> Known()
+        {
+            foreach (MechanicDefinition m in Levels.Mechanics.All) yield return m.Name;
+        }
+
         static bool CheckGeneration(Checker c, JsonValue v, out int? columns)
         {
             const string path = "/generation";
@@ -393,6 +541,26 @@ namespace CubeHaul.Levels
                 SlotCount = (int)root.Get("slotCount").Number,
                 Extensions = root.Has("extensions") ? root.Get("extensions") : null,
             };
+
+            if (root.Has("rules"))
+            {
+                JsonValue r = root.Get("rules");
+                IReadOnlyList<JsonValue> names = r.Get("mechanics").Items;
+                var rules = new LevelRules { Mechanics = new string[names.Count] };
+                for (int k = 0; k < names.Count; k++) rules.Mechanics[k] = names[k].String;
+                if (r.Has(Mechanics.MysteryName))
+                {
+                    IReadOnlyList<JsonValue> cubes = r.Get(Mechanics.MysteryName).Get("cubes").Items;
+                    var list = new MysteryCubeDefinition[cubes.Count];
+                    for (int k = 0; k < list.Length; k++)
+                    {
+                        MysteryRevealJson.TryParse(cubes[k].Get("reveal").String, out MysteryReveal reveal);
+                        list[k] = new MysteryCubeDefinition((int)cubes[k].Get("cell").Number, reveal);
+                    }
+                    rules.Mystery = new MysteryRules { Cubes = list };
+                }
+                level.Rules = rules;
+            }
 
             if (root.Has("tray"))
             {

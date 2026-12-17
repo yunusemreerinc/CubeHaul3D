@@ -41,13 +41,17 @@ namespace CubeHaul.Levels.Generation
             if (level == null) throw new ArgumentNullException(nameof(level));
             GenerationOptions options = GenerationOptions.For(level);
             BuildResult build = LevelBuilder.Build(level.Picture, options, cancel);
-            SolveResult greedy = GreedySolver.Solve(level.Picture, level.Edges, level.SlotCount, build.Tray);
             LevelDefinition baked = level.DeepCopy();
             baked.Tray = build.Tray.DeepCopy();
+            // The generator does not know mechanics yet (Task 42): it builds the tray for the classic picture. A level with
+            // mechanics is then measured as it is played, by its own rules, so its difficulty is not the classic one's.
+            bool mechanics = level.HasMechanics;
+            SolveResult greedy = mechanics ? GreedySolver.Solve(baked) : GreedySolver.Solve(level.Picture, level.Edges, level.SlotCount, build.Tray);
+            double winRate = mechanics ? RandomPlayer.WinRate(baked, RandomPlayer.DefaultGames, 1, cancel) : build.WinRate;
             baked.DifficultyMetadata = new DifficultyMetadata
             {
-                WinRate = build.WinRate,
-                Label = DifficultyLabels.FromWinRate(build.WinRate),
+                WinRate = winRate,
+                Label = DifficultyLabels.FromWinRate(winRate),
                 RandomGames = RandomPlayer.DefaultGames,
                 Greedy = new GreedyResult { Solved = greedy.Solved, Ticks = greedy.Ticks, Taps = greedy.Taps },
             };

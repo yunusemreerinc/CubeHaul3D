@@ -5,7 +5,8 @@
  */
 import type { LevelDefinition } from "./levelDefinition";
 
-const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "tray", "generation", "difficultyMetadata", "extensions"];
+const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
+const RULES_ORDER = ["mechanics", "mystery"];
 const GENERATION_ORDER = ["seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates"];
 const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 
@@ -47,6 +48,27 @@ export function formatLevelDefinition(level: LevelDefinition): string {
         lines.push(`      ]${cc}`);
       });
       lines.push(`    ]`);
+      lines.push(`  }${comma}`);
+    } else if (key === "rules" && typeof v === "object" && v) {
+      // Schema version 2: the mechanics on one line, then each mechanic's section; cubes one per line, like crates.
+      const r = v as Record<string, unknown>;
+      const ks = ordered(r, RULES_ORDER).filter((k) => r[k] !== undefined);
+      lines.push(`  "rules": {`);
+      ks.forEach((k, j) => {
+        const mc = j < ks.length - 1 ? "," : "";
+        const section = r[k] as { cubes?: unknown };
+        if (k === "mystery" && section && Array.isArray(section.cubes)) {
+          const cubes = section.cubes as { cell: number; reveal: string }[];
+          lines.push(`    "mystery": {`);
+          if (cubes.length === 0) lines.push(`      "cubes": []`);
+          else {
+            lines.push(`      "cubes": [`);
+            cubes.forEach((m, i) => lines.push(`        { "cell": ${m.cell}, "reveal": ${JSON.stringify(m.reveal)} }${i < cubes.length - 1 ? "," : ""}`));
+            lines.push(`      ]`);
+          }
+          lines.push(`    }${mc}`);
+        } else lines.push(`    ${JSON.stringify(k)}: ${inline(r[k])}${mc}`);
+      });
       lines.push(`  }${comma}`);
     } else if ((key === "generation" || key === "difficultyMetadata") && typeof v === "object" && v) {
       const o = v as Record<string, unknown>;

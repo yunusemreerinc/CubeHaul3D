@@ -1,9 +1,9 @@
 {
-  "$schema": "../../level-definition.v1.schema.json",
+  "$schema": "../../level-definition.v2.schema.json",
   "schemaVersion": 2,
-  "levelId": "ring",
+  "levelId": "ring-mystery",
   "themeId": "default",
-  "name": "Ring",
+  "name": "Ring Mystery",
   "picture": {
     "width": 3,
     "height": 3,
@@ -25,6 +25,23 @@
   },
   "edges": "all",
   "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 4,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 4,
+          "reveal": "neighborCollected"
+        }
+      ]
+    }
+  },
   "tray": {
     "columns": [
       [
@@ -42,6 +59,5 @@
         }
       ]
     ]
-  },
-  "somethingNew": true
+  }
 }

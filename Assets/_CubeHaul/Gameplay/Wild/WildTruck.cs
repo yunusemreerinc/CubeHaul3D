@@ -32,6 +32,11 @@ namespace CubeHaul.Gameplay.Wild
         NoneLeft,
         /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
         NoCoins,
+        /// <summary>
+        /// A mystery cube whose color is still hidden (Task 42): no truck may be sent for it yet, and taking one from a
+        /// crate of its color would give the color away.
+        /// </summary>
+        Hidden,
     }
 
     /// <summary>The Wild Truck's texts (English; keys for the localization to come).</summary>
@@ -52,6 +57,7 @@ namespace CubeHaul.Gameplay.Wild
         public const string Locked = "wild.block.locked";
         public const string NoneLeft = "wild.block.none_left";
         public const string NoCoins = "wild.block.no_coins";
+        public const string Hidden = "wild.block.hidden";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -70,6 +76,7 @@ namespace CubeHaul.Gameplay.Wild
             [Locked] = "No Wild Truck in the tutorial.",
             [NoneLeft] = "No Wild Trucks left for this level.",
             [NoCoins] = "Not enough coins for a Wild Truck.",
+            [Hidden] = "That cube's color is still a mystery.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -93,6 +100,7 @@ namespace CubeHaul.Gameplay.Wild
                 case WildBlock.NotPlaying: return NotPlaying;
                 case WildBlock.Locked: return Locked;
                 case WildBlock.NoCoins: return NoCoins;
+                case WildBlock.Hidden: return Hidden;
                 default: return NoneLeft;
             }
         }
