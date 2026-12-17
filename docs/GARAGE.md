@@ -17,10 +17,14 @@ bekliyor (`driver.Paused`). İçerik `SafeAreaFitter` altında.
 | **Back** (sol üst) | Home'a döner |
 | Coin bakiyesi (sağ üst) | `400 coins`. Yalnızca ekonomi açıkken |
 | 3D önizleme | Seçili kartın kamyonu, yavaşça dönüyor (bkz. §4) |
-| Ad ve durum satırı | `City Mini` / `150 coins · you have 400`, `Complete 10 levels · 3/10`, `In use` |
+| Ad ve durum satırı | `City Mini` / `150 coins · you have 400`, `Complete 10 levels · 3/10`; kullanımdaki kamyonda `Your trucks drive this one.` |
 | **Eylem düğmesi** | Seçili kart için: `Use`, `Unlock`, `Unlock · 150`; yapılamıyorsa gerekçe (`Locked`, `Not enough coins`, `Not on sale`, `In use`) |
 | Mesaj satırı | Son işlemin sonucu ve kaydı: `City Mini unlocked. Saved on this device.` |
-| Kartlar (3 × 2) | Her skin için: rozet (`In use` yeşil, `Owned` mavi, `Locked` gri), ad, açılma koşulu ya da fiyat, ilerleme (`0/10`) |
+| Kartlar (3 × 2, ekranın altında) | Her skin için: rozet (`In use` yeşil, `Owned` mavi, `Locked` gri), ad, açılma koşulu ya da fiyat, ilerleme (`0/10`). Yazı sığmazsa küçülüyor (en az 11) |
+
+**Yerleşim:** Kartlar güvenli alanın altına yaslı (başparmağın eriştiği yer). Önizleme, ad, durum, düğme ve mesaj
+başlık ile kartlar arasındaki alana ortalanıyor. Önizleme bu alana sığacak kadar büyük (150–300 birim); kısa ya da
+çentikli ekranlarda küçülüyor, böylece hiçbir öğe kartların üstüne binmiyor.
 
 Garaj açıldığında kullanımdaki skin seçili oluyor. Bir karta dokunmak yalnızca onu seçiyor (önizleme ve eylem düğmesi
 ona geçiyor). Kilitli bir kamyon da önizlenebiliyor.

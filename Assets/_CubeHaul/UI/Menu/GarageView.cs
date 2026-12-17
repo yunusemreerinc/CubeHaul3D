@@ -58,7 +58,13 @@ namespace CubeHaul.UI.Menu
         [SerializeField] GameSettings settings;
         [SerializeField] VisualQualityApplier quality;
 
-        RectTransform root, dialog, cardGrid;
+        // The layout (design units): the cards along the bottom of the safe area, the preview block centered between them
+        // and the title, its preview as large as the room allows (smaller on short screens: a notch, a wide phone).
+        const float TopBar = 84, CardsArea = 300, CardWidth = 130, CardHeight = 132, CardStepX = 136, CardStepY = 140, CardsBottom = 20;
+        const float BelowPreview = 170, PreviewMin = 150, PreviewMax = 300;
+
+        RectTransform root, dialog, cardGrid, middle, frameRect, picRect;
+        float laidOutHeight = -1;
         Text title, balance, skinName, statusLine, message, dialogTitle, dialogBody;
         Button backButton, actionButton, confirmButton, cancelButton;
         RawImage previewImage;
@@ -147,6 +153,7 @@ namespace CubeHaul.UI.Menu
             SelectedId = driver.Garage.EquippedId;
             message.text = "";
             SetVisible(true);
+            Layout(true);
             Refresh();
             return true;
         }
@@ -271,7 +278,7 @@ namespace CubeHaul.UI.Menu
             GarageCard s = Selected;
             if (s == null) return;
             skinName.text = s.Title;
-            statusLine.text = s.Equipped ? GarageScreen.InUse : s.Line;
+            statusLine.text = s.Equipped ? GarageScreen.InUseLine : s.Line;
             Text label = LabelOf(actionButton);
             label.text = s.ActionLabel;
             actionButton.interactable = s.ActionEnabled;
@@ -305,6 +312,33 @@ namespace CubeHaul.UI.Menu
                 tier = VisualProfile.ForLevel(level >= 0 && level < names.Length ? names[level] : null).Tier;
             }
             return GaragePreviewLook.For(tier, reduced);
+        }
+
+        void LateUpdate()
+        {
+            if (IsOpen) Layout(false);
+        }
+
+        /// <summary>The preview's side now, in design units (smaller when the screen is short).</summary>
+        public float PreviewSize => frameRect != null ? frameRect.sizeDelta.x : 0;
+
+        // Places the preview block in the room between the title bar and the cards: the preview square as large as fits
+        // (PreviewMin..PreviewMax), the name, the status, the button and the message under it, the whole block centered.
+        void Layout(bool force)
+        {
+            if (middle == null) return;
+            float h = middle.rect.height;
+            if (!force && Mathf.Abs(h - laidOutHeight) < 0.5f) return;
+            laidOutHeight = h;
+            float size = Mathf.Clamp(h - BelowPreview, PreviewMin, PreviewMax);
+            float top = -Mathf.Max(0, (h - (size + BelowPreview)) / 2);
+            var anchor = new Vector2(0.5f, 1);
+            Place(frameRect, anchor, new Vector2(0, top - size / 2), new Vector2(size, size));
+            Place(picRect, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(size - 16, size - 16));
+            Place(skinName.rectTransform, anchor, new Vector2(0, top - size - 24), new Vector2(380, 38));
+            Place(statusLine.rectTransform, anchor, new Vector2(0, top - size - 54), new Vector2(380, 24));
+            Place((RectTransform)actionButton.transform, anchor, new Vector2(0, top - size - 102), new Vector2(240, 60));
+            Place(message.rectTransform, anchor, new Vector2(0, top - size - 151), new Vector2(380, 36));
         }
 
         void OnSettings(Gameplay.Settings.PlayerSettings s)
@@ -342,20 +376,26 @@ namespace CubeHaul.UI.Menu
             backButton.onClick.AddListener(() => Close());
             balance = Label(safe, "Balance", "", 18, new Color32(0xff, 0xd8, 0x5a, 0xff), new Vector2(1, 1), new Vector2(-70, -56), new Vector2(120, 30));
 
-            Image frame = Rounded(safe, "Preview Frame", new Color(0, 0, 0, 0.25f), 24);
-            Place(frame.rectTransform, top, new Vector2(0, -226), new Vector2(272, 272));
+            // The room between the title bar and the cards; Layout places the preview block in it.
+            middle = Child("Middle", safe);
+            Stretch(middle);
+            middle.offsetMin = new Vector2(0, CardsArea);
+            middle.offsetMax = new Vector2(0, -TopBar);
+            Image frame = Rounded(middle, "Preview Frame", new Color(0, 0, 0, 0.25f), 24);
+            frameRect = frame.rectTransform;
             frame.raycastTarget = false;
-            RectTransform pic = Child("Preview", frame.rectTransform);
-            Place(pic, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(256, 256));
-            previewImage = pic.gameObject.AddComponent<RawImage>();
+            picRect = Child("Preview", frameRect);
+            previewImage = picRect.gameObject.AddComponent<RawImage>();
             previewImage.raycastTarget = false;
 
-            skinName = Label(safe, "Skin Name", "", 28, Color.white, top, new Vector2(0, -386), new Vector2(380, 38));
-            statusLine = Label(safe, "Status", "", 16, Soft, top, new Vector2(0, -418), new Vector2(380, 24));
-            actionButton = Pill(safe, "Action", GarageScreen.Use, top, new Vector2(0, -470), new Vector2(240, 60), Green, 24);
+            skinName = Label(middle, "Skin Name", "", 28, Color.white, top, Vector2.zero, new Vector2(380, 38));
+            statusLine = Label(middle, "Status", "", 16, Soft, top, Vector2.zero, new Vector2(380, 24));
+            actionButton = Pill(middle, "Action", GarageScreen.Use, top, Vector2.zero, new Vector2(240, 60), Green, 24);
             actionButton.onClick.AddListener(() => Act());
-            message = Label(safe, "Message", "", 15, Soft, top, new Vector2(0, -516), new Vector2(380, 40));
+            message = Label(middle, "Message", "", 15, Soft, top, Vector2.zero, new Vector2(380, 36));
+            Layout(true);
 
+            // The cards along the bottom, where a thumb reaches.
             cardGrid = Child("Cards", safe);
             Stretch(cardGrid);
 
@@ -374,14 +414,16 @@ namespace CubeHaul.UI.Menu
             for (int i = 0; i < wanted.Count; i++)
             {
                 int col = i % 3, row = i / 3;
-                cards.Add(BuildCard(cardGrid, wanted[i].Id, new Vector2((col - 1) * 132, -604 - row * 132)));
+                int rows = (wanted.Count + 2) / 3;
+                float y = CardsBottom + CardHeight / 2 + (rows - 1 - row) * CardStepY;
+                cards.Add(BuildCard(cardGrid, wanted[i].Id, new Vector2((col - 1) * CardStepX, y)));
             }
         }
 
         CardParts BuildCard(RectTransform parent, string id, Vector2 center)
         {
             RectTransform rt = Child("Card " + id, parent);
-            Place(rt, new Vector2(0.5f, 1), center, new Vector2(124, 122));
+            Place(rt, new Vector2(0.5f, 0), center, new Vector2(CardWidth, CardHeight));
             Image body = Rounded(rt, "Body", CardBody, 18);
             Stretch(body.rectTransform);
             body.raycastTarget = true;
@@ -389,12 +431,23 @@ namespace CubeHaul.UI.Menu
             button.targetGraphic = body;
             button.onClick.AddListener(() => Select(id));
             Image badgeBody = Rounded(rt, "Badge Body", Grey, 10);
-            Place(badgeBody.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -18), new Vector2(84, 22));
+            Place(badgeBody.rectTransform, new Vector2(0.5f, 1), new Vector2(0, -19), new Vector2(88, 24));
             badgeBody.raycastTarget = false;
-            Text badge = Label(badgeBody.rectTransform, "Badge", "", 13, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(84, 22));
-            Text name = Label(rt, "Name", id, 16, Color.white, new Vector2(0.5f, 1), new Vector2(0, -50), new Vector2(118, 24));
-            Text line = Label(rt, "Line", "", 12, Soft, new Vector2(0.5f, 1), new Vector2(0, -88), new Vector2(116, 40));
+            Text badge = Label(badgeBody.rectTransform, "Badge", "", 14, Color.white, new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(88, 24));
+            Text name = Label(rt, "Name", id, 17, Color.white, new Vector2(0.5f, 1), new Vector2(0, -52), new Vector2(122, 26));
+            Fit(name, 13);
+            Text line = Label(rt, "Line", "", 14, Soft, new Vector2(0.5f, 1), new Vector2(0, -96), new Vector2(122, 50));
+            Fit(line, 11);
             return new CardParts { Id = id, Button = button, Body = body, Name = name, Badge = badge, BadgeBody = badgeBody, Line = line };
+        }
+
+        // The text keeps its size when it fits, and shrinks (down to minSize) instead of running out of the card.
+        static void Fit(Text t, int minSize)
+        {
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = minSize;
+            t.resizeTextMaxSize = t.fontSize;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         void BuildDialog()
