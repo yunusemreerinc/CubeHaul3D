@@ -27,6 +27,12 @@ namespace CubeHaul.Domain
     /// value from the start, so every count by color (remaining, trucks) stays as it is; <see cref="IsHidden"/> says
     /// whether a view may show it. Without rules (a classic board) none of this exists and nothing changes.
     ///
+    /// Iced cubes (Task 43) likewise block the way and are in no reachable set while any ice is left. Each collection
+    /// (<see cref="Eat"/>) of a cube right next to one (left, right, above, below; not diagonal, and not a mere
+    /// <see cref="Claim"/>) takes one layer off it, at most one per collection. Once the last layer is gone it is an
+    /// ordinary cube, next to the cell just cleared, so it is reachable at once. Melting adds and removes nothing: the cube
+    /// and its color were counted from the start. Every layer lost is logged in order (<see cref="CrackCount"/>).
+    ///
     /// Not thread-safe (shared scratch buffers); use one Board per thread.
     /// </summary>
     public sealed class Board
@@ -66,6 +72,14 @@ namespace CubeHaul.Domain
         readonly int[] revealed;
         int revealedCount;
         int hiddenCount;
+
+        // Iced cubes (Task 43): null on a board without them. ice[cell] = layers left (0 = no ice); the layers lost so far,
+        // in order: crackCell[k] lost one and had crackLeft[k] left.
+        readonly byte[] ice;
+        readonly int[] crackCell;
+        readonly byte[] crackLeft;
+        int crackCount;
+        int icedCount;
 
         // Scratch, reused by Flood / UpdateDepths / OpensUp.
         readonly int[] stack;
@@ -141,7 +155,7 @@ namespace CubeHaul.Domain
             queue = new List<int>(4 * n);
             seen = new int[n];
 
-            if (rules != null && !rules.IsClassic)
+            if (rules != null && rules.Mystery.Count > 0)
             {
                 hidden = new byte[n];
                 revealed = new int[rules.Mystery.Count];
@@ -155,6 +169,26 @@ namespace CubeHaul.Domain
                     hidden[m.Cell] = (byte)m.Reveal;
                     hiddenCount++;
                 }
+            }
+            if (rules != null && rules.Ice.Count > 0)
+            {
+                ice = new byte[n];
+                int layers = 0;
+                foreach (IceCube c in rules.Ice)
+                {
+                    if (c.Cell < 0 || c.Cell >= n) throw new ArgumentException($"iced cube at cell {c.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (this.cells[c.Cell] == Cells.Empty) throw new ArgumentException($"iced cube at cell {c.Cell}, which is empty", nameof(rules));
+                    if (c.Layers < IceCube.MinLayers || c.Layers > IceCube.MaxLayers)
+                        throw new ArgumentException($"iced cube at cell {c.Cell} has {c.Layers} layers, outside {IceCube.MinLayers}..{IceCube.MaxLayers}", nameof(rules));
+                    if (ice[c.Cell] != 0) throw new ArgumentException($"cell {c.Cell} is iced twice", nameof(rules));
+                    // Not combined yet (docs/MECHANICS.md): a cube is either a mystery or iced.
+                    if (hidden != null && hidden[c.Cell] != 0) throw new ArgumentException($"cell {c.Cell} is both a mystery cube and iced", nameof(rules));
+                    ice[c.Cell] = (byte)c.Layers;
+                    icedCount++;
+                    layers += c.Layers;
+                }
+                crackCell = new int[layers];
+                crackLeft = new byte[layers];
             }
 
             for (int i = 0; i < n; i++)
@@ -195,6 +229,11 @@ namespace CubeHaul.Domain
             revealed = (int[])from.revealed?.Clone();
             revealedCount = from.revealedCount;
             hiddenCount = from.hiddenCount;
+            ice = (byte[])from.ice?.Clone();
+            crackCell = (int[])from.crackCell?.Clone();
+            crackLeft = (byte[])from.crackLeft?.Clone();
+            crackCount = from.crackCount;
+            icedCount = from.icedCount;
             int n = cells.Length;
             stack = new int[n];
             opened = new int[n];
@@ -298,6 +337,28 @@ namespace CubeHaul.Domain
         /// <summary>Mystery cubes still hidden.</summary>
         public int HiddenCount => hiddenCount;
 
+        /// <summary>The board has iced cubes (Task 43), iced or melted.</summary>
+        public bool HasIce => ice != null;
+
+        /// <summary>Layers of ice left on this cell's cube (0 = none: never iced, or melted).</summary>
+        public int IceLayers(int i) => ice == null ? 0 : ice[i];
+
+        /// <summary>Is this cube still iced (it blocks, and no truck can be sent for it)?</summary>
+        public bool IsIced(int i) => ice != null && ice[i] != 0;
+
+        /// <summary>Cubes still iced.</summary>
+        public int IcedCount => icedCount;
+
+        /// <summary>Layers of ice lost so far, from the start of the level; <see cref="CrackAt"/> lists them in order.</summary>
+        public int CrackCount => crackCount;
+
+        /// <summary>The <paramref name="k"/>-th layer lost (0 = first): its cell and the layers it had left after.</summary>
+        public (int cell, int layersLeft) CrackAt(int k)
+        {
+            if (k < 0 || k >= crackCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return (crackCell[k], crackLeft[k]);
+        }
+
         /// <summary>
         /// Mystery cubes revealed so far, from the start of the level (those exposed from the start included). Each is
         /// revealed once; <see cref="RevealedAt"/> lists them in order, so a listener keeps how many it has seen.
@@ -364,7 +425,9 @@ namespace CubeHaul.Domain
                 return false;
             }
             // A hidden cube does not count: its color is not known yet (Task 42), so nothing may be told about it.
-            return c == color && claimed[n] == 0 && (hidden == null || hidden[n] == 0);
+            if (c != color || claimed[n] != 0 || (hidden != null && hidden[n] != 0)) return false;
+            // An iced one (Task 43) opens up only if the claimed cubes next to it are enough to melt it.
+            return ice == null || ice[n] == 0 || ice[n] <= ClaimedNeighbors(n);
         }
 
         /// <summary>
@@ -437,6 +500,7 @@ namespace CubeHaul.Domain
             // It was reachable, so it connects to an open edge; so does any sealed gap it touches.
             Flood(i);
             if (hiddenCount > 0) RevealAround(i);
+            if (icedCount > 0) CrackAround(i);
         }
 
         // ---- internals, for the tests (I-09) ----
@@ -452,6 +516,7 @@ namespace CubeHaul.Domain
         /// </summary>
         void Expose(int i)
         {
+            if (ice != null && ice[i] != 0) return; // it waits for its neighbors (CrackAround)
             if (hidden != null && hidden[i] != 0)
             {
                 if (hidden[i] != (byte)MysteryReveal.Exposed) return;
@@ -480,6 +545,44 @@ namespace CubeHaul.Domain
             if (hidden[n] != (byte)MysteryReveal.NeighborCollected) return;
             Reveal(n);
             AddReachable(cells[n], n);
+        }
+
+        /// <summary>
+        /// The cube in <paramref name="i"/> was just collected: each iced neighbor (left, right, up, down) loses one layer,
+        /// once. One whose last layer goes touches <paramref name="i"/>, open now, so it is reachable at once.
+        /// </summary>
+        void CrackAround(int i)
+        {
+            int x = i % width;
+            int y = i / width;
+            if (x > 0) Crack(i - 1);
+            if (x < width - 1) Crack(i + 1);
+            if (y > 0) Crack(i - width);
+            if (y < height - 1) Crack(i + width);
+        }
+
+        void Crack(int n)
+        {
+            if (ice[n] == 0) return;
+            ice[n]--;
+            crackCell[crackCount] = n;
+            crackLeft[crackCount++] = ice[n];
+            if (ice[n] != 0) return;
+            icedCount--;
+            AddReachable(cells[n], n);
+        }
+
+        /// <summary>Claimed cubes right next to <paramref name="i"/> (each will take a layer off it when collected).</summary>
+        int ClaimedNeighbors(int i)
+        {
+            int x = i % width;
+            int y = i / width;
+            int k = 0;
+            if (x > 0 && claimed[i - 1] == 1) k++;
+            if (x < width - 1 && claimed[i + 1] == 1) k++;
+            if (y > 0 && claimed[i - width] == 1) k++;
+            if (y < height - 1 && claimed[i + width] == 1) k++;
+            return k;
         }
 
         void Reveal(int i)

@@ -163,7 +163,7 @@ namespace CubeHaul.UI.Wild
             }
             if (why == WildBlock.None) why = LastAnswer = WildBlock.NoTruckLeft;
             bool aboutTheCube = why == WildBlock.NoCube || why == WildBlock.Claimed || why == WildBlock.Unreachable || why == WildBlock.NoTruckLeft ||
-                              why == WildBlock.Hidden;
+                              why == WildBlock.Hidden || why == WildBlock.Frozen;
             if (!aboutTheCube) StopPicking();
             // The reason stays up while picking goes on (the player tries another cube), then the request comes back.
             Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck) : WildTexts.Get(WildTexts.KeyOf(why)), true);

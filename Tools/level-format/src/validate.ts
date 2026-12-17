@@ -5,7 +5,9 @@
  * The rules are listed in docs/LEVEL_FORMAT.md §5.
  */
 import {
+  canCombine,
   difficultyLabel,
+  ICE_LAYERS,
   GENERATION_DEFAULTS,
   LATEST_SCHEMA_VERSION,
   MECHANICS,
@@ -48,6 +50,10 @@ export type IssueCode =
   | "MYSTERY_CELL"
   | "DUPLICATE_MYSTERY_CELL"
   | "MYSTERY_NEVER_REVEALED"
+  | "MECHANICS_NOT_COMBINABLE"
+  | "ICE_CELL"
+  | "DUPLICATE_ICE_CELL"
+  | "ICE_NEVER_MELTS"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
@@ -84,6 +90,7 @@ export const LIMITS = {
   nameLength: 64,
   mechanics: [1, 16],
   cell: [0, 64 * 64 - 1],
+  iceLayers: ICE_LAYERS,
 } as const;
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -401,17 +408,25 @@ interface MysteryInfo {
   path: string;
 }
 
+interface IceInfo {
+  cell: number;
+  layers: number;
+  path: string;
+}
+
 interface RulesInfo {
   mechanics: string[];
   /** The mystery cubes; undefined without a "mystery" section. */
   mystery?: MysteryInfo[];
+  /** The iced cubes (Task 43); undefined without an "ice" section. */
+  ice?: IceInfo[];
 }
 
 /** The structure of "rules" (version 2). Undefined if anything in it is malformed (then S6 is skipped). */
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -425,7 +440,24 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
     });
   }
   if (has(v, "mystery")) info.mystery = checkMystery(c, v.mystery);
+  if (has(v, "ice")) info.ice = checkIce(c, v.ice);
   return c.count === before ? info : undefined;
+}
+
+function checkIce(c: Checker, v: Json): IceInfo[] | undefined {
+  const path = "/rules/ice";
+  if (!c.object(v, path, ["cubes"], ["cubes"]) || !has(v, "cubes")) return undefined;
+  const cubes = c.arrayOfLength(v.cubes, at(path, "cubes"), 1, LIMITS.cell[1] + 1);
+  if (!cubes) return undefined;
+  const out: IceInfo[] = [];
+  cubes.forEach((m, k) => {
+    const p = at(at(path, "cubes"), k);
+    if (!c.object(m, p, ["cell", "layers"], ["cell", "layers"])) return;
+    const cell = has(m, "cell") ? c.integer(m.cell, at(p, "cell"), ...LIMITS.cell) : undefined;
+    const layers = has(m, "layers") ? c.integer(m.layers, at(p, "layers"), ...LIMITS.iceLayers) : undefined;
+    if (cell !== undefined && layers !== undefined) out.push({ cell, layers, path: p });
+  });
+  return out;
 }
 
 function checkMystery(c: Checker, v: Json): MysteryInfo[] | undefined {
@@ -454,15 +486,52 @@ function checkMystery(c: Checker, v: Json): MysteryInfo[] | undefined {
  * static tray (the generator does not know them yet); then each mechanic against the picture.
  */
 function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo | undefined, edges: string | undefined, hasTray: boolean): void {
+  // Mechanics are combined only once their rules together are defined (Gate H); nothing else is checked before.
+  let combined = false;
   rules.mechanics.forEach((m, k) => {
-    if (m === "mystery" && !rules.mystery) {
-      c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"mystery" is turned on but rules has no "mystery" section`);
+    const other = rules.mechanics.slice(0, k).find((o) => !canCombine(o, m));
+    if (other === undefined) return;
+    c.error("MECHANICS_NOT_COMBINABLE", at("/rules/mechanics", k), `"${m}" cannot be combined with "${other}" in one level yet`);
+    combined = true;
+  });
+  if (combined) return;
+  rules.mechanics.forEach((m, k) => {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice)) {
+      c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
   const mysteryOn = rules.mechanics.includes("mystery");
+  const iceOn = rules.mechanics.includes("ice");
   if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
+  if (rules.ice && !iceOn) c.error("MECHANIC_NOT_ENABLED", "/rules/ice", `there is an "ice" section but rules.mechanics does not turn it on`);
   if (!hasTray) c.error("MECHANICS_NEED_TRAY", "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
   if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
+  if (rules.ice && iceOn && picture) checkIceRules(c, rules.ice, picture, edges);
+}
+
+/**
+ * The iced cubes against the picture (Task 43): each on a cube of the picture, none twice; then, collecting every cube that
+ * can be collected in any order (analyzeIce), each must melt at some point.
+ */
+function checkIceRules(c: Checker, ice: IceInfo[], p: PictureInfo, edges: string | undefined): void {
+  const n = p.width * p.height;
+  const seen = new Set<number>();
+  let bad = false;
+  for (const m of ice) {
+    if (m.cell >= n || p.cells[m.cell] === -1) {
+      c.error("ICE_CELL", at(m.path, "cell"), m.cell >= n ? `cell ${m.cell} is outside the ${p.width}x${p.height} picture` : `cell ${m.cell} has no cube`);
+      bad = true;
+    } else if (seen.has(m.cell)) {
+      c.error("DUPLICATE_ICE_CELL", at(m.path, "cell"), `cell ${m.cell} is iced twice`);
+      bad = true;
+    } else seen.add(m.cell);
+  }
+  if (bad || edges === undefined) return;
+  const left = analyzeIce(p, edges, ice);
+  for (const m of ice) {
+    const l = left.get(m.cell) ?? 0;
+    if (l > 0) c.error("ICE_NEVER_MELTS", m.path, `the cube in cell ${m.cell} can never melt: whatever is collected, ${l} of its ${m.layers} layers stay`);
+  }
 }
 
 /**
@@ -497,7 +566,7 @@ function checkMysteryRules(c: Checker, mystery: MysteryInfo[], p: PictureInfo, e
  * "exposed" shows its color once exposed, one revealed "neighborCollected" once a cube next to it is collected; a
  * shown, exposed cube can be collected, which opens its cell and any sealed gap behind it. Collecting everything that can
  * be, in any order, leaves the same cubes (collecting only ever opens and reveals): the hidden ones left can never be
- * revealed. The C# twin (MysteryCheck) asks the game's Board itself.
+ * revealed. The C# twin (MechanicCheck) asks the game's Board itself.
  */
 export function analyzeMystery(p: { width: number; height: number; cells: number[] }, edges: string, mystery: { cell: number; reveal: MysteryReveal }[]) {
   const w = p.width;
@@ -556,6 +625,67 @@ export function analyzeMystery(p: { width: number; height: number; cells: number
   const never = new Set<number>();
   for (const m of mystery) if (hidden[m.cell] !== 0) never.add(m.cell);
   return { never, atStart };
+}
+
+/**
+ * Iced cubes (Task 43) the same way as analyzeMystery: an iced cube blocks and cannot be collected; each collection of a
+ * cube next to it (left, right, up, down) takes one layer off; once none is left it is an ordinary cube. Collecting
+ * everything that can be, in any order, leaves the same layers (each cube is collected at most once, and collecting only
+ * ever opens and melts). Returns the layers left by cell; a cube with any left never melts. The C# twin (MechanicCheck)
+ * asks the game's Board itself.
+ */
+export function analyzeIce(p: { width: number; height: number; cells: number[] }, edges: string, ice: { cell: number; layers: number }[]) {
+  const w = p.width;
+  const h = p.height;
+  const n = w * h;
+  const cells = p.cells.slice();
+  const layers = new Uint8Array(n);
+  for (const m of ice) layers[m.cell] = m.layers;
+  const open = new Uint8Array(n);
+  const neighbors = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    const out: number[] = [];
+    if (x > 0) out.push(i - 1);
+    if (x < w - 1) out.push(i + 1);
+    if (y > 0) out.push(i - w);
+    if (y < h - 1) out.push(i + w);
+    return out;
+  };
+  const onEdge = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    return y === h - 1 || (edges !== "bottom" && (x === 0 || x === w - 1)) || (edges === "all" && y === 0);
+  };
+  const flood = (start: number) => {
+    const stack = [start];
+    open[start] = 1;
+    while (stack.length > 0) {
+      for (const j of neighbors(stack.pop()!)) {
+        if (cells[j] === -1 && open[j] === 0) {
+          open[j] = 1;
+          stack.push(j);
+        }
+      }
+    }
+  };
+  const exposed = (i: number) => onEdge(i) || neighbors(i).some((j) => open[j] === 1);
+
+  for (let i = 0; i < n; i++) if (cells[i] === -1 && open[i] === 0 && onEdge(i)) flood(i);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < n; i++) {
+      if (cells[i] === -1 || layers[i] !== 0 || !exposed(i)) continue;
+      cells[i] = -1;
+      flood(i);
+      for (const j of neighbors(i)) if (layers[j] > 0) layers[j]--;
+      changed = true;
+    }
+  }
+  const left = new Map<number, number>();
+  for (const m of ice) left.set(m.cell, layers[m.cell]);
+  return left;
 }
 
 /** Validates an already parsed JSON value. */

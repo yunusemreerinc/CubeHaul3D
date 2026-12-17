@@ -25,6 +25,35 @@ namespace CubeHaul.Levels.Generation
         public override string ToString() => $"solved {Solved}, {Ticks} ticks, {Taps} taps";
     }
 
+    /// <summary>What a solver can say about a level (Task 43): it is solved, it is not, or the solver cannot tell.</summary>
+    public enum SolveVerdict
+    {
+        Solved,
+        NotSolved,
+        /// <summary>The level has rules the solver does not play by: no claim either way.</summary>
+        Unsupported,
+    }
+
+    /// <summary>A solver's verdict on a level, with its run (none when <see cref="SolveVerdict.Unsupported"/>).</summary>
+    public readonly struct SolveCheck
+    {
+        public SolveVerdict Verdict { get; }
+        public SolveResult Result { get; }
+        /// <summary>Why it could not be checked (Unsupported), or null.</summary>
+        public string Reason { get; }
+
+        public SolveCheck(SolveVerdict verdict, SolveResult result, string reason)
+        {
+            Verdict = verdict;
+            Result = result;
+            Reason = reason;
+        }
+
+        public bool Solved => Verdict == SolveVerdict.Solved;
+
+        public override string ToString() => Verdict == SolveVerdict.Unsupported ? "cannot be checked: " + Reason : Verdict + " (" + Result + ")";
+    }
+
     /// <summary>
     /// cube-hunt solveGreedy (src/levels/solver.ts): plays a level with a simple greedy strategy. A win shows the level
     /// is winnable without boosters; a loss proves nothing (the generator just tries again).
@@ -34,6 +63,20 @@ namespace CubeHaul.Levels.Generation
         public const int DefaultMaxTicks = 200_000;
 
         public static SolveResult Solve(LevelDefinition level, int maxTicks = DefaultMaxTicks) => Solve(level.CreateGame(), maxTicks);
+
+        /// <summary>
+        /// solveGreedy on a level with its own rules (mechanics included), or <see cref="SolveVerdict.Unsupported"/> when
+        /// it has a mechanic the board does not play by. Never "solved" for rules it did not play.
+        /// </summary>
+        public static SolveCheck Check(LevelDefinition level, int maxTicks = DefaultMaxTicks)
+        {
+            if (level == null) throw new ArgumentNullException(nameof(level));
+            string unsupported = level.Rules?.Unsupported();
+            if (unsupported != null)
+                return new SolveCheck(SolveVerdict.Unsupported, default, $"the solver does not play the \"{unsupported}\" mechanic");
+            SolveResult r = Solve(level, maxTicks);
+            return new SolveCheck(r.Solved ? SolveVerdict.Solved : SolveVerdict.NotSolved, r, null);
+        }
 
         public static SolveResult Solve(PictureDefinition picture, OpenEdges edges, int slotCount, TrayDefinition tray, int maxTicks = DefaultMaxTicks) =>
             Solve(GameFactory.CreateGame(picture, edges, slotCount, tray), maxTicks);

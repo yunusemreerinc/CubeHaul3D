@@ -31,6 +31,12 @@
   "generation-only.json": {
     "warnings": []
   },
+  "ice-chain.json": {
+    "warnings": []
+  },
+  "ice-minimal.json": {
+    "warnings": []
+  },
   "integers-written-as-decimals.json": {
     "warnings": []
   },

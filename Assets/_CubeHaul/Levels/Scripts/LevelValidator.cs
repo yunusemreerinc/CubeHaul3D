@@ -48,10 +48,12 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
+        static readonly string[] IceKeys = { "cubes" };
+        static readonly string[] IceCubeKeys = { "cell", "layers" };
         static readonly string[] PictureKeys = { "width", "height", "cells", "palette" };
         static readonly string[] TrayKeys = { "columns" };
         static readonly string[] CrateKeys = { "id", "color", "count" };
@@ -338,6 +340,18 @@ namespace CubeHaul.Levels
             public readonly List<string> Mechanics = new List<string>();
             /// <summary>The mystery cubes (null without a "mystery" section): cell, rule and path of each.</summary>
             public List<MysteryInfo> Mystery;
+            /// <summary>The iced cubes (null without an "ice" section): cell, layers and path of each.</summary>
+            public List<IceInfo> Ice;
+
+            public bool HasData(string mechanic) =>
+                mechanic == Levels.Mechanics.MysteryName ? Mystery != null : mechanic == Levels.Mechanics.IceName && Ice != null;
+        }
+
+        sealed class IceInfo
+        {
+            public int Cell;
+            public int Layers;
+            public string Path;
         }
 
         sealed class MysteryInfo
@@ -370,7 +384,27 @@ namespace CubeHaul.Levels
                     }
             }
             if (v.Has(Mechanics.MysteryName)) info.Mystery = CheckMystery(c, v.Get(Mechanics.MysteryName));
+            if (v.Has(Mechanics.IceName)) info.Ice = CheckIce(c, v.Get(Mechanics.IceName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        static List<IceInfo> CheckIce(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.IceName;
+            if (!c.Object(v, path, IceKeys, IceKeys) || !v.Has("cubes")) return null;
+            IReadOnlyList<JsonValue> cubes = c.ArrayOfLength(v.Get("cubes"), path + "/cubes", 1, MaxCell + 1);
+            if (cubes == null) return null;
+            var output = new List<IceInfo>();
+            for (int k = 0; k < cubes.Count; k++)
+            {
+                string p = Pointer.At(path + "/cubes", k);
+                JsonValue m = cubes[k];
+                if (!c.Object(m, p, IceCubeKeys, IceCubeKeys)) continue;
+                int? cell = m.Has("cell") ? c.Integer(m.Get("cell"), p + "/cell", 0, MaxCell) : null;
+                int? layers = m.Has("layers") ? c.Integer(m.Get("layers"), p + "/layers", IceCube.MinLayers, IceCube.MaxLayers) : null;
+                if (cell.HasValue && layers.HasValue) output.Add(new IceInfo { Cell = cell.Value, Layers = layers.Value, Path = p });
+            }
+            return output;
         }
 
         static List<MysteryInfo> CheckMystery(Checker c, JsonValue v)
@@ -405,22 +439,73 @@ namespace CubeHaul.Levels
         /// </summary>
         static void CheckMechanicRules(Checker c, RulesInfo rules, PictureInfo picture, OpenEdges? edges, bool hasTray)
         {
+            // Mechanics are combined only once their rules together are defined (Gate H); nothing else is checked before.
+            bool combined = false;
+            for (int k = 1; k < rules.Mechanics.Count; k++)
+                for (int j = 0; j < k; j++)
+                    if (!Mechanics.CanCombine(rules.Mechanics[j], rules.Mechanics[k]))
+                    {
+                        c.Error(IssueCodes.MechanicsNotCombinable, Pointer.At("/rules/mechanics", k),
+                            $"\"{rules.Mechanics[k]}\" cannot be combined with \"{rules.Mechanics[j]}\" in one level yet");
+                        combined = true;
+                        break;
+                    }
+            if (combined) return;
             for (int k = 0; k < rules.Mechanics.Count; k++)
-                if (rules.Mechanics[k] == Mechanics.MysteryName && rules.Mystery == null)
+                if (!rules.HasData(rules.Mechanics[k]))
                     c.Error(IssueCodes.MechanicWithoutData, Pointer.At("/rules/mechanics", k),
-                        $"\"{Mechanics.MysteryName}\" is turned on but rules has no \"{Mechanics.MysteryName}\" section");
+                        $"\"{rules.Mechanics[k]}\" is turned on but rules has no \"{rules.Mechanics[k]}\" section");
             bool mysteryOn = rules.Mechanics.Contains(Mechanics.MysteryName);
+            bool iceOn = rules.Mechanics.Contains(Mechanics.IceName);
             if (rules.Mystery != null && !mysteryOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.MysteryName,
                     $"there is a \"{Mechanics.MysteryName}\" section but rules.mechanics does not turn it on");
+            if (rules.Ice != null && !iceOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.IceName,
+                    $"there is an \"{Mechanics.IceName}\" section but rules.mechanics does not turn it on");
             if (!hasTray)
                 c.Error(IssueCodes.MechanicsNeedTray, "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
             if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
+            if (rules.Ice != null && iceOn && picture != null) CheckIceRules(c, rules.Ice, picture, edges);
+        }
+
+        /// <summary>
+        /// The iced cubes against the picture (Task 43): each on a cube of the picture, none twice; then, collecting every
+        /// cube that can be collected in any order (<see cref="MechanicCheck"/>), each must melt at some point, or the level
+        /// could never be finished whatever the tray (for one, more layers than it has cubes next to it).
+        /// </summary>
+        static void CheckIceRules(Checker c, List<IceInfo> ice, PictureInfo p, OpenEdges? edges)
+        {
+            int n = p.Width * p.Height;
+            var seen = new HashSet<int>();
+            bool bad = false;
+            foreach (IceInfo m in ice)
+            {
+                if (m.Cell >= n || p.Cells[m.Cell] == LevelDefinition.Empty)
+                {
+                    c.Error(IssueCodes.IceCell, m.Path + "/cell",
+                        m.Cell >= n ? $"cell {m.Cell} is outside the {p.Width}x{p.Height} picture" : $"cell {m.Cell} has no cube");
+                    bad = true;
+                }
+                else if (!seen.Add(m.Cell))
+                {
+                    c.Error(IssueCodes.DuplicateIceCell, m.Path + "/cell", $"cell {m.Cell} is iced twice");
+                    bad = true;
+                }
+            }
+            if (bad || !edges.HasValue) return;
+            var cubes = new IceCube[ice.Count];
+            for (int k = 0; k < cubes.Length; k++) cubes[k] = new IceCube(ice[k].Cell, ice[k].Layers);
+            MechanicCheck.Result result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(null, cubes));
+            foreach (IceInfo m in ice)
+                if (result.NeverMelts(m.Cell))
+                    c.Error(IssueCodes.IceNeverMelts, m.Path,
+                        $"the cube in cell {m.Cell} can never melt: whatever is collected, {result.IceLeft(m.Cell)} of its {m.Layers} layers stay");
         }
 
         /// <summary>
         /// The mystery cubes against the picture: each on a cube of the picture, none twice; then, playing every cube that
-        /// can be collected in any order (<see cref="MysteryCheck"/>), each must be revealed at some point, or the level
+        /// can be collected in any order (<see cref="MechanicCheck"/>), each must be revealed at some point, or the level
         /// could never be finished whatever the tray. A cube revealed by being exposed that is exposed from the start is
         /// never a mystery: a warning.
         /// </summary>
@@ -446,7 +531,7 @@ namespace CubeHaul.Levels
             if (bad || !edges.HasValue) return;
             var cubes = new MysteryCube[mystery.Count];
             for (int k = 0; k < cubes.Length; k++) cubes[k] = new MysteryCube(mystery[k].Cell, mystery[k].Reveal);
-            MysteryCheck.Result result = MysteryCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(cubes));
+            MechanicCheck.Result result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(cubes));
             foreach (MysteryInfo m in mystery)
             {
                 if (result.NeverRevealed(m.Cell))
@@ -558,6 +643,14 @@ namespace CubeHaul.Levels
                         list[k] = new MysteryCubeDefinition((int)cubes[k].Get("cell").Number, reveal);
                     }
                     rules.Mystery = new MysteryRules { Cubes = list };
+                }
+                if (r.Has(Mechanics.IceName))
+                {
+                    IReadOnlyList<JsonValue> cubes = r.Get(Mechanics.IceName).Get("cubes").Items;
+                    var list = new IceCubeDefinition[cubes.Count];
+                    for (int k = 0; k < list.Length; k++)
+                        list[k] = new IceCubeDefinition((int)cubes[k].Get("cell").Number, (int)cubes[k].Get("layers").Number);
+                    rules.Ice = new IceRules { Cubes = list };
                 }
                 level.Rules = rules;
             }

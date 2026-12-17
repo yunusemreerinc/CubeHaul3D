@@ -37,6 +37,7 @@ hiçbir kararda kullanılmıyor.
 | Hücre boşaldı (`Collect` / `Step`) | Havuza döner, görünmez olur (`Empty`); bir daha gelmez |
 | Gizemli küp, henüz gizli (Görev 42) | Görünür (`Hidden`): gri (`MysteryLook.Cube`), gri yatak, üstünde her zaman soru işareti; ayrı bir çizim grubunda |
 | Gizemli küp açıldı | Kendi rengine ve yatağına geçer, 0,3 sn hafif bir "pop" yapar (Reduced Motion'da yok); [`MECHANICS.md`](MECHANICS.md) |
+| Buzlu küp (Görev 43) | Kendi renginde; üst yüzünde soluk mavi (`IceLook.Ice`) kare çerçeve + parıltı, katman sayısıyla kalınlaşır (3 mesh, instanced). Bir katman kırılınca çerçeve incelir ve küp aynı "pop"u yapar (Reduced Motion'da yok); erimiş küpte çerçeve yok |
 
 `Sync` bellek ayırmaz ve yalnızca durumu değişen hücreleri bildirir.
 

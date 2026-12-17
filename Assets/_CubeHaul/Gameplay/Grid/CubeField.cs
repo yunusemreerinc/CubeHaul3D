@@ -27,13 +27,15 @@ namespace CubeHaul.Gameplay.Grid
     /// <c>LevelDefinition.picture.cells</c>, addressed by the same row-major cell index as <see cref="Board"/>, its color
     /// the palette entry and its place cube-hunt's cell center (<see cref="DesignLayout.CellCenter"/>). It follows the game
     /// only through <see cref="Sync"/>: a cell the board has emptied loses its cube, a claimed one keeps it, a mystery cube
-    /// the board still hides is <see cref="CubeState.Hidden"/> (Task 42). Nothing here (and nothing in the view) uses
+    /// the board still hides is <see cref="CubeState.Hidden"/> (Task 42), and an iced cube keeps its state but shows its
+    /// layers of ice (<see cref="IceOf"/>, Task 43). Nothing here (and nothing in the view) uses
     /// physics to decide anything.
     /// </summary>
     public sealed class CubeField
     {
         readonly int[] colors;
         readonly CubeState[] states;
+        readonly byte[] ice;
         readonly RectD field;
 
         public CubeField(PictureDefinition picture)
@@ -45,6 +47,7 @@ namespace CubeHaul.Gameplay.Grid
             Height = picture.Height;
             colors = (int[])picture.Cells.Clone();
             states = new CubeState[colors.Length];
+            ice = new byte[colors.Length];
             Palette = new PaletteColor[picture.Palette.Length];
             for (int c = 0; c < Palette.Length; c++) Palette[c] = PaletteColor.Parse(picture.Palette[c]);
             for (int i = 0; i < colors.Length; i++)
@@ -71,6 +74,8 @@ namespace CubeHaul.Gameplay.Grid
         public int ClaimedCount { get; private set; }
         /// <summary>Mystery cubes shown as a question mark (Task 42).</summary>
         public int HiddenCount { get; private set; }
+        /// <summary>Cubes shown with ice on them (Task 43).</summary>
+        public int IcedCount { get; private set; }
         /// <summary>Cubes shown: present, claimed and hidden.</summary>
         public int VisibleCount => PresentCount + ClaimedCount + HiddenCount;
 
@@ -79,6 +84,12 @@ namespace CubeHaul.Gameplay.Grid
         /// <see cref="IsHidden"/> cubes as a question mark instead), or -1 for a cell the picture leaves empty.
         /// </summary>
         public int ColorOf(int cell) => colors[cell];
+
+        /// <summary>Layers of ice shown on the cell's cube (Task 43); 0 = none.</summary>
+        public int IceOf(int cell) => ice[cell];
+
+        /// <summary>Is the cell's cube shown iced?</summary>
+        public bool IsIced(int cell) => ice[cell] != 0;
 
         public CubeState StateOf(int cell) => states[cell];
 
@@ -121,8 +132,9 @@ namespace CubeHaul.Gameplay.Grid
 
         /// <summary>
         /// Brings the field in line with the board: cubes of emptied cells go, cubes of claimed cells stay (marked
-        /// claimed), mystery cubes the board hides are hidden and revealed ones present (Task 42). Appends every cell whose
-        /// state changed to <paramref name="changed"/> (if given). Allocation-free.
+        /// claimed), mystery cubes the board hides are hidden and revealed ones present (Task 42), and each cube shows the
+        /// ice the board has left on it (Task 43). Appends every cell whose state or ice changed to
+        /// <paramref name="changed"/> (if given). Allocation-free.
         /// </summary>
         public int Sync(Board board, List<int> changed = null)
         {
@@ -137,7 +149,14 @@ namespace CubeHaul.Gameplay.Grid
                     : board.IsClaimed(i) ? CubeState.Claimed
                     : board.IsHidden(i) ? CubeState.Hidden
                     : CubeState.Present;
-                if (now == s) continue;
+                int layers = now == CubeState.Empty ? 0 : board.IceLayers(i);
+                if (now == s && layers == ice[i]) continue;
+                if (layers != ice[i])
+                {
+                    if (ice[i] == 0) IcedCount++;
+                    else if (layers == 0) IcedCount--;
+                    ice[i] = (byte)layers;
+                }
                 Set(i, now);
                 changed?.Add(i);
                 n++;
@@ -158,6 +177,11 @@ namespace CubeHaul.Gameplay.Grid
         {
             if (states[cell] == CubeState.Empty) return false;
             Set(cell, CubeState.Empty);
+            if (ice[cell] != 0)
+            {
+                ice[cell] = 0;
+                IcedCount--;
+            }
             return true;
         }
 

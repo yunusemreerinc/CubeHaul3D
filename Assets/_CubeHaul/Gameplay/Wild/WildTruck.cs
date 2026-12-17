@@ -37,6 +37,8 @@ namespace CubeHaul.Gameplay.Wild
         /// crate of its color would give the color away.
         /// </summary>
         Hidden,
+        /// <summary>An iced cube (Task 43): no truck may be sent for it until its ice has melted.</summary>
+        Frozen,
     }
 
     /// <summary>The Wild Truck's texts (English; keys for the localization to come).</summary>
@@ -58,6 +60,7 @@ namespace CubeHaul.Gameplay.Wild
         public const string NoneLeft = "wild.block.none_left";
         public const string NoCoins = "wild.block.no_coins";
         public const string Hidden = "wild.block.hidden";
+        public const string Frozen = "wild.block.frozen";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -77,6 +80,7 @@ namespace CubeHaul.Gameplay.Wild
             [NoneLeft] = "No Wild Trucks left for this level.",
             [NoCoins] = "Not enough coins for a Wild Truck.",
             [Hidden] = "That cube's color is still a mystery.",
+            [Frozen] = "That cube is still frozen.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -101,6 +105,7 @@ namespace CubeHaul.Gameplay.Wild
                 case WildBlock.Locked: return Locked;
                 case WildBlock.NoCoins: return NoCoins;
                 case WildBlock.Hidden: return Hidden;
+                case WildBlock.Frozen: return Frozen;
                 default: return NoneLeft;
             }
         }

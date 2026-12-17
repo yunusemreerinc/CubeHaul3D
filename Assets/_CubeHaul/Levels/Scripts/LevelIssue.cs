@@ -32,6 +32,10 @@ namespace CubeHaul.Levels
         public const string MysteryCell = "MYSTERY_CELL";
         public const string DuplicateMysteryCell = "DUPLICATE_MYSTERY_CELL";
         public const string MysteryNeverRevealed = "MYSTERY_NEVER_REVEALED";
+        public const string MechanicsNotCombinable = "MECHANICS_NOT_COMBINABLE";
+        public const string IceCell = "ICE_CELL";
+        public const string DuplicateIceCell = "DUPLICATE_ICE_CELL";
+        public const string IceNeverMelts = "ICE_NEVER_MELTS";
         // repository (C# only: a set of level files, not one file)
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings

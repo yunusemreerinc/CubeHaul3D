@@ -47,6 +47,17 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
   Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
 
+### Buzlu küpler (Görev 43, temel destek)
+
+- `SetIce(x, y, layers)`: küpü 1–3 katman buzla kaplar; `0` buzu kaldırır. Boş hücrede, 3'ten fazla katmanla ve
+  gizemli küplü taslakta olmaz (birleşim henüz yok); gizemli küp de buzlu taslağa eklenmez. Tepsi kalır, zorluk düşer.
+- `IceAt`, `IceCubes`, `HasIce`; `HasMechanics` = gizem ya da buz. `SetCell(..., Empty)` o hücrenin buzunu siler,
+  yeniden kantizasyon listeyi temizler. `ToDefinition`: buz varsa şema v2 + `rules.ice`.
+- `Problems()`: doğrulayıcı hiç erimeyecek buzu (`ICE_NEVER_MELTS`) zaten bildirir; ardından kurallı çıkmaz analizi ve
+  açgözlü çözücü (`GreedySolver.Check`). Çözücü bir kuralı bilmiyorsa "cannot be verified: …" der, asla "çözülebilir"
+  demez. **Generate** mesajı mekanikli bölümde "Verified solvable with its mechanics" olur.
+- **Add to catalog** mekanikli bölümü eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Ice Sample**.
+
 ## 2. Pencere
 
 1. **Picture:**

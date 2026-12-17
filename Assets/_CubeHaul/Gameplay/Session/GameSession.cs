@@ -18,7 +18,8 @@ namespace CubeHaul.Gameplay.Session
     /// slot waits POP_INTERVAL, an emptied crate leaves;</item>
     /// <item>each ramp lane lets its next truck out when its spacing is up;</item>
     /// <item>the trucks move; one reaching its cube collects it (GameEngine.Collect) right then, loads, drives home; mystery
-    /// cubes that collection revealed are told (<see cref="CubeRevealed"/>, Task 42);</item>
+    /// cubes that collection revealed are told (<see cref="CubeRevealed"/>, Task 42), then the layers of ice it broke
+    /// (<see cref="IceCracked"/>, Task 43);</item>
     /// <item>trucks back in the tunnel leave; tapped crates fly on in real time and land.</item>
     /// </list>
     /// So a cube is claimed by exactly one truck and leaves the board only when that truck picks it up; the cubes
@@ -33,6 +34,8 @@ namespace CubeHaul.Gameplay.Session
         readonly Func<int, bool> docked;
         /// <summary>Mystery cubes revealed so far that <see cref="CubeRevealed"/> has told about (Board.RevealedCount).</summary>
         int revealsTold;
+        /// <summary>Layers of ice lost so far that <see cref="IceCracked"/> has told about (Board.CrackCount).</summary>
+        int cracksTold;
 
         public GameSession(GameEngine game)
         {
@@ -43,6 +46,7 @@ namespace CubeHaul.Gameplay.Session
             docked = IsDocked;
             // Cubes revealed before the first move (exposed from the start) were never hidden from the player.
             revealsTold = game.Board.RevealedCount;
+            cracksTold = game.Board.CrackCount;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -63,6 +67,7 @@ namespace CubeHaul.Gameplay.Session
             OverlayDelay = from.OverlayDelay;
             docked = IsDocked;
             revealsTold = Game.Board.RevealedCount;
+            cracksTold = Game.Board.CrackCount;
         }
 
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
@@ -148,6 +153,12 @@ namespace CubeHaul.Gameplay.Session
         /// board's; the view only shows it (the question mark goes, a short reveal animation plays).
         /// </summary>
         public event Action<int, int> CubeRevealed;
+        /// <summary>
+        /// An iced cube lost a layer (Task 43, docs/MECHANICS.md): its cell and the layers left (0 = melted, it can be
+        /// collected now). Raised once per layer, in order, in the frame the neighbor that broke it was collected, after
+        /// <see cref="CubeRevealed"/>. The rule is the board's; the view's animation changes nothing.
+        /// </summary>
+        public event Action<int, int> IceCracked;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -231,6 +242,7 @@ namespace CubeHaul.Gameplay.Session
             if (cell < 0 || cell >= board.CellCount || board.Cell(cell) == Cells.Empty) return WildBlock.NoCube;
             if (board.IsClaimed(cell)) return WildBlock.Claimed;
             if (board.IsHidden(cell)) return WildBlock.Hidden;
+            if (board.IsIced(cell)) return WildBlock.Frozen;
             if (!board.IsReachable(cell)) return WildBlock.Unreachable;
             if (!Game.FindWildSource(board.Cell(cell), docked, out _, out _, out _, out _)) return WildBlock.NoTruckLeft;
             return WildBlock.None;
@@ -295,6 +307,11 @@ namespace CubeHaul.Gameplay.Session
             {
                 int cell = board.RevealedAt(revealsTold++);
                 CubeRevealed?.Invoke(cell, board.Cell(cell));
+            }
+            while (cracksTold < board.CrackCount)
+            {
+                (int cell, int left) = board.CrackAt(cracksTold++);
+                IceCracked?.Invoke(cell, left);
             }
         }
 

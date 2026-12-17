@@ -121,7 +121,7 @@ namespace CubeHaul.Levels
                 string key = members[i].Key;
                 JsonValue v = members[i].Value;
                 string mc = i < members.Count - 1 ? "," : "";
-                if (key == Mechanics.MysteryName && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
+                if ((key == Mechanics.MysteryName || key == Mechanics.IceName) && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
                 {
                     IReadOnlyList<JsonValue> cubes = v.Get("cubes").Items;
                     lines.Add("    " + Quote(key) + ": {");
@@ -172,6 +172,29 @@ namespace CubeHaul.Levels
                     mystery.Set("cubes", cubes);
                 }
                 o.Set(Mechanics.MysteryName, mystery);
+            }
+            if (rules.Ice != null)
+            {
+                JsonValue ice = JsonValue.NewObject();
+                if (rules.Ice.Cubes == null) ice.Set("cubes", JsonValue.Null);
+                else
+                {
+                    JsonValue cubes = JsonValue.NewArray();
+                    foreach (IceCubeDefinition c in rules.Ice.Cubes)
+                    {
+                        if (c == null)
+                        {
+                            cubes.Add(JsonValue.Null);
+                            continue;
+                        }
+                        JsonValue cube = JsonValue.NewObject();
+                        cube.Set("cell", Number(c.Cell));
+                        cube.Set("layers", Number(c.Layers));
+                        cubes.Add(cube);
+                    }
+                    ice.Set("cubes", cubes);
+                }
+                o.Set(Mechanics.IceName, ice);
             }
             return o;
         }

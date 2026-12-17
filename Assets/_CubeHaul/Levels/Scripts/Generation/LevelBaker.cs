@@ -10,8 +10,18 @@ namespace CubeHaul.Levels.Generation
         /// <summary>A copy of the input level with <c>tray</c> and <c>difficultyMetadata</c> filled in.</summary>
         public LevelDefinition Level { get; internal set; }
         public BuildResult Build { get; internal set; }
-        /// <summary>False if no tray could be verified as solvable (<see cref="BuildPath.Unverified"/>).</summary>
-        public bool Verified => Build.Verified;
+        /// <summary>
+        /// For a level with mechanics (Tasks 42–43): the tray checked with the level's own rules. The generator builds and
+        /// verifies trays for the classic picture only, so its verdict does not count for such a level. Null for a classic
+        /// level.
+        /// </summary>
+        public SolveCheck? RulesCheck { get; internal set; }
+        /// <summary>
+        /// False if the tray could not be verified as solvable: by the generator for a classic level
+        /// (<see cref="BuildPath.Unverified"/>), by the greedy solver with the level's rules otherwise (never true for
+        /// rules it does not play).
+        /// </summary>
+        public bool Verified => RulesCheck.HasValue ? RulesCheck.Value.Solved : Build.Verified;
     }
 
     /// <summary>What baking one level file would do.</summary>
@@ -46,7 +56,10 @@ namespace CubeHaul.Levels.Generation
             // The generator does not know mechanics yet (Task 42): it builds the tray for the classic picture. A level with
             // mechanics is then measured as it is played, by its own rules, so its difficulty is not the classic one's.
             bool mechanics = level.HasMechanics;
-            SolveResult greedy = mechanics ? GreedySolver.Solve(baked) : GreedySolver.Solve(level.Picture, level.Edges, level.SlotCount, build.Tray);
+            SolveCheck? rules = mechanics ? GreedySolver.Check(baked) : (SolveCheck?)null;
+            if (rules.HasValue && rules.Value.Verdict == SolveVerdict.Unsupported)
+                throw new NotSupportedException("cannot measure the level: " + rules.Value.Reason);
+            SolveResult greedy = mechanics ? rules.Value.Result : GreedySolver.Solve(level.Picture, level.Edges, level.SlotCount, build.Tray);
             double winRate = mechanics ? RandomPlayer.WinRate(baked, RandomPlayer.DefaultGames, 1, cancel) : build.WinRate;
             baked.DifficultyMetadata = new DifficultyMetadata
             {
@@ -55,7 +68,7 @@ namespace CubeHaul.Levels.Generation
                 RandomGames = RandomPlayer.DefaultGames,
                 Greedy = new GreedyResult { Solved = greedy.Solved, Ticks = greedy.Ticks, Taps = greedy.Taps },
             };
-            return new BakeResult { Level = baked, Build = build };
+            return new BakeResult { Level = baked, Build = build, RulesCheck = rules };
         }
 
         /// <summary>
