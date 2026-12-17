@@ -63,6 +63,8 @@ namespace CubeHaul.Gameplay.Garage
     {
         public const string Title = "Garage";
         public const string InUse = "In use";
+        /// <summary>The status line under the truck in use (its button already says "In use").</summary>
+        public const string InUseLine = "Your trucks drive this one.";
         public const string OwnedBadge = "Owned";
         public const string LockedBadge = "Locked";
         public const string Use = "Use";

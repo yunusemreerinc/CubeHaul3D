@@ -111,6 +111,13 @@ namespace CubeHaul.Tests.PlayMode
             return hits.Count > 0 ? hits[0].gameObject.GetComponentInParent<Button>() : null;
         }
 
+        static Rect Bounds(RectTransform r)
+        {
+            var c = new Vector3[4];
+            r.GetWorldCorners(c);
+            return new Rect(c[0].x, c[0].y, c[2].x - c[0].x, c[2].y - c[0].y);
+        }
+
         static int Charges(GameSessionDriver driver, string skinId) =>
             driver.Economy.Journal.Count(t => t.Subject == GarageService.SubjectOf(driver.SkinCatalog.Find(skinId)));
 
@@ -144,6 +151,12 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(garage.SkinName.text, Is.EqualTo("Classic Pickup"));
             Assert.That(garage.ActionLabel.text, Is.EqualTo("In use"));
             Assert.That(garage.ActionButton.interactable, Is.False);
+            Assert.That(garage.StatusLine.text, Is.EqualTo("Your trucks drive this one."), "not \"In use\" twice");
+            // The layout: the cards along the bottom, the preview block above them and under the title, never over them.
+            Assert.That(garage.PreviewSize, Is.InRange(150f, 300f));
+            float cardsTop = garage.CardViews.Max(c => Bounds((RectTransform)c.Button.transform).yMax);
+            Assert.That(Bounds(garage.Message.rectTransform).yMin, Is.GreaterThanOrEqualTo(cardsTop - 0.01f), "the message above the cards");
+            Assert.That(Bounds((RectTransform)garage.PreviewImage.transform.parent).yMax, Is.LessThanOrEqualTo(Bounds(garage.Title.rectTransform).yMin + 0.01f), "the preview under the title");
             Assert.That(Pressed((RectTransform)garage.BackButton.transform), Is.SameAs(garage.BackButton), "Back takes a real tap");
             Assert.That(SavedText, Is.EqualTo(before), "opening the garage writes nothing");
 
