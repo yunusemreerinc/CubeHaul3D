@@ -1,7 +1,7 @@
 {
   "format": "cubehaul.level-pack",
   "schemaVersion": 1,
-  "name": "Cars (26 vehicles in addition to the theme's original eight)",
+  "name": "Cars (sixteen more vehicles; the theme's first eight are cube-hunt's and the starter pack's)",
   "levels": [
     {"levelId": "vehicle-dune-buggy", "name": "Dune Buggy", "themeId": "cars", "image": "vehicle-dune-buggy.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
     {"levelId": "vehicle-snowmobile", "name": "Snowmobile", "themeId": "cars", "image": "vehicle-snowmobile.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 2.0, "targetWinRate": 0.917},
@@ -18,16 +18,6 @@
     {"levelId": "vehicle-ice-cream-truck", "name": "Ice Cream Truck", "themeId": "cars", "image": "vehicle-ice-cream-truck.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.625},
     {"levelId": "vehicle-tow-truck", "name": "Tow Truck", "themeId": "cars", "image": "vehicle-tow-truck.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 2.0, "targetWinRate": 0.583},
     {"levelId": "vehicle-convertible", "name": "Convertible", "themeId": "cars", "image": "vehicle-convertible.png", "gridSize": 48, "maxColors": 10, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.542},
-    {"levelId": "vehicle-car-transporter", "name": "Car Transporter", "themeId": "cars", "image": "vehicle-car-transporter.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 0.6, "targetWinRate": 0.5},
-    {"levelId": "vehicle-city-microcar", "name": "City Microcar", "themeId": "cars", "image": "vehicle-city-microcar.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
-    {"levelId": "vehicle-classic-station-wagon", "name": "Classic Station Wagon", "themeId": "cars", "image": "vehicle-classic-station-wagon.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1, "targetWinRate": 0.708},
-    {"levelId": "vehicle-sidecar-motorcycle", "name": "Sidecar Motorcycle", "themeId": "cars", "image": "vehicle-sidecar-motorcycle.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1, "targetWinRate": 0.625},
-    {"levelId": "vehicle-racing-service-van", "name": "Racing Service Van", "themeId": "cars", "image": "vehicle-racing-service-van.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1, "targetWinRate": 0.542},
-    {"levelId": "vehicle-long-nose-semi", "name": "Long-Nose Semi", "themeId": "cars", "image": "vehicle-long-nose-semi.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 50, "shuffle": 2, "targetWinRate": 0.5},
-    {"levelId": "vehicle-pickup-and-trailer", "name": "Pickup and Trailer", "themeId": "cars", "image": "vehicle-pickup-and-trailer.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.458},
-    {"levelId": "vehicle-road-line-painter", "name": "Road Line Painter", "themeId": "cars", "image": "vehicle-road-line-painter.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1, "targetWinRate": 0.458},
-    {"levelId": "vehicle-three-wheel-delivery-truck", "name": "Three-Wheel Delivery Truck", "themeId": "cars", "image": "vehicle-three-wheel-delivery-truck.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1, "targetWinRate": 0.417},
-    {"levelId": "vehicle-amphibious-car", "name": "Amphibious Car", "themeId": "cars", "image": "vehicle-amphibious-car.png", "gridSize": 48, "maxColors": 9, "edges": "bottom", "slotCount": 5, "seed": 15, "shuffle": 1, "targetWinRate": 0.375},
-    {"levelId": "vehicle-single-cab-track-maintainer", "name": "Single-Cab Track Maintainer", "themeId": "cars", "image": "vehicle-single-cab-track-maintainer.png", "gridSize": 48, "maxColors": 9, "edges": "bottom", "slotCount": 5, "seed": 6, "shuffle": 1, "targetWinRate": 0.333}
+    {"levelId": "vehicle-car-transporter", "name": "Car Transporter", "themeId": "cars", "image": "vehicle-car-transporter.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 19, "shuffle": 0.6, "targetWinRate": 0.5}
   ]
 }

@@ -223,125 +223,85 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Dune Buggy](vehicle-dune-buggy.png)
 
-### 5. City Microcar
-
-![City Microcar](vehicle-city-microcar.png)
-
-### 6. Taxi
+### 5. Taxi
 
 ![Taxi](taxi.png)
 
-### 7. Snowmobile
+### 6. Snowmobile
 
 ![Snowmobile](vehicle-snowmobile.png)
 
-### 8. Quad Bike
+### 7. Quad Bike
 
 ![Quad Bike](vehicle-quad-bike.png)
 
-### 9. Jeep
+### 8. Jeep
 
 ![Jeep](vehicle-jeep.png)
 
-### 10. Mail Truck
+### 9. Mail Truck
 
 ![Mail Truck](vehicle-mail-truck.png)
 
-### 11. School Bus
+### 10. School Bus
 
 ![School Bus](vehicle-school-bus.png)
 
-### 12. Tractor
+### 11. Tractor
 
 ![Tractor](tractor.png)
 
-### 13. Tanker Truck
+### 12. Tanker Truck
 
 ![Tanker Truck](vehicle-tanker-truck.png)
 
-### 14. Double-Decker Bus
+### 13. Double-Decker Bus
 
 ![Double-Decker Bus](vehicle-double-decker-bus.png)
 
-### 15. Golf Cart
+### 14. Golf Cart
 
 ![Golf Cart](vehicle-golf-cart.png)
 
-### 16. Rocket
+### 15. Rocket
 
 ![Rocket](rocket.png)
 
-### 17. Vintage Car
+### 16. Vintage Car
 
 ![Vintage Car](vehicle-vintage-car.png)
 
-### 18. Classic Station Wagon
-
-![Classic Station Wagon](vehicle-classic-station-wagon.png)
-
-### 19. Street Sweeper
+### 17. Street Sweeper
 
 ![Street Sweeper](vehicle-street-sweeper.png)
 
-### 20. Limousine
+### 18. Limousine
 
 ![Limousine](vehicle-limousine.png)
 
-### 21. Ice Cream Truck
+### 19. Ice Cream Truck
 
 ![Ice Cream Truck](vehicle-ice-cream-truck.png)
 
-### 22. Sidecar Motorcycle
-
-![Sidecar Motorcycle](vehicle-sidecar-motorcycle.png)
-
-### 23. Fire Truck
+### 20. Fire Truck
 
 ![Fire Truck](fire-truck.png)
 
-### 24. Tow Truck
+### 21. Tow Truck
 
 ![Tow Truck](vehicle-tow-truck.png)
 
-### 25. Convertible
+### 22. Convertible
 
 ![Convertible](vehicle-convertible.png)
 
-### 26. Racing Service Van
-
-![Racing Service Van](vehicle-racing-service-van.png)
-
-### 27. Car Transporter
+### 23. Car Transporter
 
 ![Car Transporter](vehicle-car-transporter.png)
 
-### 28. Long-Nose Semi
-
-![Long-Nose Semi](vehicle-long-nose-semi.png)
-
-### 29. Pickup and Trailer
-
-![Pickup and Trailer](vehicle-pickup-and-trailer.png)
-
-### 30. Road Line Painter
-
-![Road Line Painter](vehicle-road-line-painter.png)
-
-### 31. Race Car
+### 24. Race Car
 
 ![Race Car](race-car.png)
-
-### 32. Three-Wheel Delivery Truck
-
-![Three-Wheel Delivery Truck](vehicle-three-wheel-delivery-truck.png)
-
-### 33. Amphibious Car
-
-![Amphibious Car](vehicle-amphibious-car.png)
-
-### 34. Single-Cab Track Maintainer
-
-![Single-Cab Track Maintainer](vehicle-single-cab-track-maintainer.png)
 
 ## Letters
 

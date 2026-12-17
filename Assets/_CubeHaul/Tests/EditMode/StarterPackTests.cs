@@ -76,7 +76,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + StarterPack.VehicleIds.Length + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the Cars pack vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's");
         }
 
         [Test]
@@ -543,26 +543,20 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheCarsIncludeBothVehiclePacksInDifficultyOrder()
+        public void TheCarsAreTheFirstEightWithSixteenMoreAmongThemByDifficulty()
         {
             LevelPack pack = StarterPack.ReadCars();
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.VehicleIds));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dune Buggy", "Snowmobile", "Quad Bike", "Jeep", "Mail Truck",
                 "School Bus", "Tanker Truck", "Double-Decker Bus", "Golf Cart", "Vintage Car", "Street Sweeper", "Limousine", "Ice Cream Truck",
-                "Tow Truck", "Convertible", "Car Transporter", "City Microcar", "Classic Station Wagon", "Sidecar Motorcycle",
-                "Racing Service Van", "Long-Nose Semi", "Pickup and Trailer", "Road Line Painter", "Three-Wheel Delivery Truck",
-                "Amphibious Car", "Single-Cab Track Maintainer" }));
-            Assert.That(TestLevels.Themes.Find("cars").LevelIds, Is.EqualTo(new[]
-            {
-                "car", "scooter", "bus", "vehicle-dune-buggy", "vehicle-city-microcar", "taxi", "vehicle-snowmobile",
-                "vehicle-quad-bike", "vehicle-jeep", "vehicle-mail-truck", "vehicle-school-bus", "tractor",
+                "Tow Truck", "Convertible", "Car Transporter" }));
+            // The first eight (cube-hunt's Car, Bus and Rocket, the starter pack's five; their files unchanged) and the
+            // sixteen added vehicles among them by difficulty (24 in all); the Race Car still closes the theme.
+            Assert.That(TestLevels.Themes.Find("cars").LevelIds, Is.EqualTo(new[] { "car", "scooter", "bus", "vehicle-dune-buggy", "taxi",
+                "vehicle-snowmobile", "vehicle-quad-bike", "vehicle-jeep", "vehicle-mail-truck", "vehicle-school-bus", "tractor",
                 "vehicle-tanker-truck", "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car",
-                "vehicle-classic-station-wagon", "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck",
-                "vehicle-sidecar-motorcycle", "fire-truck", "vehicle-tow-truck", "vehicle-convertible",
-                "vehicle-racing-service-van", "vehicle-car-transporter", "vehicle-long-nose-semi",
-                "vehicle-pickup-and-trailer", "vehicle-road-line-painter", "race-car", "vehicle-three-wheel-delivery-truck",
-                "vehicle-amphibious-car", "vehicle-single-cab-track-maintainer"
-            }));
+                "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck", "fire-truck", "vehicle-tow-truck",
+                "vehicle-convertible", "vehicle-car-transporter", "race-car" }));
             var others = Themes().Find("land-vehicles").LevelIds.Concat(Themes().Find("construction").LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty, "none of them is a Land Vehicles or Construction level");
             LevelRepository repo = Repo();
@@ -572,7 +566,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That(TestLevels.InGame(e.LevelId), Is.True, e.LevelId + " is in the game");
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cars", e.Name)));
-                // Every board is fully filled, with the pale sky first in the palette.
+                // A vehicle under a pale sky on a road (or sand, snow or grass): 48 x 48 (drawn 48 x 36, then six more rows of
+                // sky above and six of road below by Tools/level-art/pad_to_48x48.py), every cell filled, the sky the first colour.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 48));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cde9fb"), "the sky");
@@ -2171,8 +2166,7 @@ namespace CubeHaul.Tests.EditMode
                 case "emojis": return 1643;
                 case "fruits": return 23;
                 case "food": return 23;
-                case "animals": return 21;
-                case "cars": return 31;
+                case "animals": case "cars": return 21;
                 case "nature": return 20;
                 case "traffic-signs": return 97;
                 default: return StepByStep.Contains(themeId) ? 24 : 12;

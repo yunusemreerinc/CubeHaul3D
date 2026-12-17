@@ -147,16 +147,6 @@
     { "levelId": "vehicle-tow-truck", "themeId": "cars", "sha256": "6c547b004b4c9898ddad0afd7dac2264ee32cd81de4f556998bc6423e402b1f1" },
     { "levelId": "vehicle-convertible", "themeId": "cars", "sha256": "84d31e02bb93de5b5bb4bfeb7757454b8bfb964149c61a198e489562e5d4eb46" },
     { "levelId": "vehicle-car-transporter", "themeId": "cars", "sha256": "8cf757af2335829aa3776a53abf4b7ed6f968e4decef989dce5545766b2c1749" },
-    { "levelId": "fruit-strawberry", "themeId": "fruits", "sha256": "9182734e792431c678530ffca07a06c55f8c57c4e362459198048fc099794c4e" },
-    { "levelId": "vehicle-city-microcar", "themeId": "cars", "sha256": "69cfea671e3d5d63b74286c5691760447f505f6efb9bab52bed8d4ac77f69599" },
-    { "levelId": "vehicle-classic-station-wagon", "themeId": "cars", "sha256": "db70e8dc656cf5f9b38287d904d917f3ebde84d85a41959b547e672446ab7a7c" },
-    { "levelId": "vehicle-sidecar-motorcycle", "themeId": "cars", "sha256": "1b76e119ab3dd778fb535073a13db964fb5f7883730cc536f9258916c1734d30" },
-    { "levelId": "vehicle-racing-service-van", "themeId": "cars", "sha256": "5b0054ed6b6b707bc5072672c7198cc11803cd1e9887b4edcdc80f7eebce7d67" },
-    { "levelId": "vehicle-long-nose-semi", "themeId": "cars", "sha256": "bbaf19928ac57b816fb1e46dd29943792371bf0690ae17d0df4b7890d9d035fd" },
-    { "levelId": "vehicle-pickup-and-trailer", "themeId": "cars", "sha256": "cc7dc29298947d458917c23c199143b44d5e64bc32763b38a2466e783b581102" },
-    { "levelId": "vehicle-road-line-painter", "themeId": "cars", "sha256": "236507137ef280384a8084cab64ac9adfde0e118d61c2daa4b69f132a7520b89" },
-    { "levelId": "vehicle-three-wheel-delivery-truck", "themeId": "cars", "sha256": "291cf8b9cf942bdd4ebafc01b92de307a049fc2a05a82766070c1a14bb02d1ff" },
-    { "levelId": "vehicle-amphibious-car", "themeId": "cars", "sha256": "62c0f084edae2fa474547d975fa5c6c3e282dbc25df1073b5690ef5799f9ece7" },
-    { "levelId": "vehicle-single-cab-track-maintainer", "themeId": "cars", "sha256": "53d07bde6cfd63f509cd3cf32442ee4d11f0bd36598854c178a5654aaf94b343" }
+    { "levelId": "fruit-strawberry", "themeId": "fruits", "sha256": "9182734e792431c678530ffca07a06c55f8c57c4e362459198048fc099794c4e" }
   ]
 }

@@ -70,7 +70,7 @@ namespace CubeHaul.Tests.EditMode
     /// (Tools/level-art/draw_cute_monsters.py).</item>
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
-    /// <item>The Cars theme's original and expansion vehicles, placed by difficulty.</item>
+    /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -198,17 +198,10 @@ namespace CubeHaul.Tests.EditMode
             new[] { "geyser", "glacier", "canyon", "waterfall", "iceberg", "cave", "acorn", "pinecone", "cocoon", "oasis", "hot-spring", "tree-stump", "geode", "pebbles", "honeycomb" }
                 .Select(s => "nature-" + s).ToArray();
 
-        /// <summary>The original sixteen vehicles in the Cars pack.</summary>
-        public static readonly string[] OriginalVehicleIds =
+        /// <summary>The Cars theme's sixteen added vehicles in their pack's order, the plainest first (the theme plays them among its first eight by difficulty).</summary>
+        public static readonly string[] VehicleIds =
             new[] { "dune-buggy", "snowmobile", "quad-bike", "jeep", "mail-truck", "school-bus", "tanker-truck", "double-decker-bus", "golf-cart", "vintage-car", "street-sweeper", "limousine", "ice-cream-truck", "tow-truck", "convertible", "car-transporter" }
                 .Select(s => "vehicle-" + s).ToArray();
-
-        public static readonly string[] ExpansionVehicleIds =
-            new[] { "city-microcar", "classic-station-wagon", "sidecar-motorcycle", "racing-service-van", "long-nose-semi",
-                "pickup-and-trailer", "road-line-painter", "three-wheel-delivery-truck", "amphibious-car", "single-cab-track-maintainer" }
-                .Select(s => "vehicle-" + s).ToArray();
-
-        public static readonly string[] VehicleIds = OriginalVehicleIds.Concat(ExpansionVehicleIds).ToArray();
 
         /// <summary>The Boats theme's levels, the plainest first.</summary>
         public static readonly string[] BoatIds =
