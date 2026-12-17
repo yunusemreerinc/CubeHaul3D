@@ -89,6 +89,7 @@ EditMode testleri şunları sınıyor:
 | `NoneLeft` | Bölüm başına konan sınır doldu |
 | `NoCube` | O hücrede küp yok, ya da dokunuş resmin dışında |
 | `Claimed` | O küp için zaten bir kamyon yolda |
+| `Hidden` | Gizemli küp, rengi henüz açılmadı (Görev 42, [`MECHANICS.md`](MECHANICS.md)); `Unreachable`'dan önce bakılır |
 | `Unreachable` | O küpe henüz yol yok; önce önündeki küplerin gitmesi gerekiyor |
 | `NoTruckLeft` | O renkten kamyonu kalan kasa yok. Muhasebe doğruyken olmuyor ama yine de denetleniyor |
 

@@ -1,14 +1,14 @@
-# LevelDefinition — Bölüm Formatı (şema v1)
+# LevelDefinition — Bölüm Formatı (şema v1, mekanikler için v2)
 
 CubeHaul3D bölümlerinin JSON formatı. Aynı dosyayı TypeScript araçları (dışa aktarma, test) ve Unity'deki C# oyunu
 okur; ikisi de aynı kurallarla doğrular ve aynı hataları aynı yerlerde bildirir.
 
 | | |
 |---|---|
-| **Şema sürümü** | `1` |
-| **JSON Schema** | [`LevelFormat/level-definition.v1.schema.json`](../LevelFormat/level-definition.v1.schema.json) (draft 2020-12, yapısal) |
-| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm |
-| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 58 geçersiz + 12 geçerli dosya, beklenen sonuçlarıyla |
+| **Şema sürümü** | `1` (klasik), `2` (opsiyonel mekanikler — §2.6, [`MECHANICS.md`](MECHANICS.md)) |
+| **JSON Schema** | [`LevelFormat/level-definition.v1.schema.json`](../LevelFormat/level-definition.v1.schema.json), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) (draft 2020-12, yapısal) |
+| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler) |
+| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 74 geçersiz + 15 geçerli dosya, beklenen sonuçlarıyla |
 | **TypeScript okuyucu** | [`Tools/level-format/src/validate.ts`](../Tools/level-format/src/validate.ts) |
 | **C# okuyucu** | [`Assets/_CubeHaul/Levels/Scripts/`](../Assets/_CubeHaul/Levels/Scripts) — `CubeHaul.Levels`, Unity'ye bağımlı değil |
 
@@ -47,19 +47,20 @@ Bu belge [`PORTING_PLAN.md`](PORTING_PLAN.md) §6'daki ilk taslağın yerini al�
 | Alan | Tür | Zorunlu | Açıklama |
 |---|---|:-:|---|
 | `$schema` | string | – | Editör desteği için şema yolu; okuyucular yok sayar |
-| `schemaVersion` | tamsayı | ✔ | `1` |
+| `schemaVersion` | tamsayı | ✔ | `1`; mekanik kullanan bölümde `2` |
 | `levelId` | string | ✔ | `^[a-z0-9][a-z0-9_-]{0,63}$` — kalıcı kimlik (kayıtlar, analitik) |
 | `themeId` | string | ✔ | Aynı desen — görsel tema/ortam seti; v1'de tüm bölümler `"default"` |
 | `name` | string | ✔ | Görünen ad, 1–64 karakter, boşluktan ibaret olamaz |
 | `picture` | nesne | ✔ | §2.2 |
 | `edges` | string | ✔ | `"bottom"` \| `"sides"` \| `"all"` — kamyonların girebildiği kenarlar (B-02) |
 | `slotCount` | tamsayı | ✔ | Başlangıç slot sayısı, 1–6 (+1 Slot güçlendirmesi en fazla 6'ya çıkarır) |
+| `rules` | nesne | v2'de ✔ | Açılan mekanikler, §2.6 — v1'de bulunamaz (`UNKNOWN_FIELD`) |
 | `tray` | nesne | * | Statik tepsi, §2.3 |
 | `generation` | nesne | * | Üretim ayarları, §2.4 |
 | `difficultyMetadata` | nesne | – | Statik tepsinin zorluğu, §2.5 (yalnızca `tray` varsa) |
 | `extensions` | nesne | – | Araçlara ait serbest veri; oyun okumaz |
 
-\* `tray` ve `generation`'dan en az biri.
+\* `tray` ve `generation`'dan en az biri. v2'de `tray` zorunludur (üretici henüz mekanik bilmez).
 
 ### 2.2 `picture`
 
@@ -102,6 +103,28 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 | `label` | string | ✔ | `Easy` \| `Medium` \| `Hard` \| `Expert`; `winRate`'ten türetilenle **aynı** olmalı (≥0.9 / ≥0.65 / ≥0.45 / altı, B-25) |
 | `randomGames` | tamsayı | – | Oranın ölçüldüğü oyun sayısı (cube-hunt: 24) |
 | `greedy` | `{solved, ticks, taps}` | – | Açgözlü çözücü sonucu |
+
+### 2.6 `rules` — opsiyonel mekanikler (yalnızca v2)
+
+| Alan | Tür | Zorunlu | Açıklama |
+|---|---|:-:|---|
+| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız; şimdilik yalnızca `"mystery"` |
+| `mystery` | nesne | `"mystery"` açıksa ✔ | `{ "cubes": [ { "cell": N, "reveal": "exposed" \| "neighborCollected" } ] }`, 1–4096 küp |
+
+Bir mekaniğin verisi ancak adı `mechanics`'te varsa bulunabilir; açılan her mekaniğin verisi zorunludur. Kurallar ve
+oyun davranışı: [`MECHANICS.md`](MECHANICS.md).
+
+```json
+"rules": {
+  "mechanics": ["mystery"],
+  "mystery": {
+    "cubes": [
+      { "cell": 9, "reveal": "exposed" },
+      { "cell": 17, "reveal": "neighborCollected" }
+    ]
+  }
+}
+```
 
 ---
 
@@ -200,7 +223,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 (böylece tek bir hata zincirleme sahte hatalar üretmez ve iki dil aynı listeyi verir).
 
 1. **Kök nesne** değilse `WRONG_TYPE ""` → dur.
-2. **Sürüm:** `schemaVersion` yoksa `MISSING_FIELD`, tamsayı değilse `WRONG_TYPE`, `1` değilse
+2. **Sürüm:** `schemaVersion` yoksa `MISSING_FIELD`, tamsayı değilse `WRONG_TYPE`, `1` ya da `2` değilse
    `UNSUPPORTED_SCHEMA_VERSION` → dur (bilinmeyen bir sürümün geri kalanı yorumlanmaz).
 3. **Kök alanlar:** bilinmeyen → `UNKNOWN_FIELD`, eksik zorunlu → `MISSING_FIELD`; sonra her alanın türü, deseni ve
    aralığı.
@@ -213,6 +236,10 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 8. **S4** — `difficultyMetadata` var ama `tray` yoksa: `DIFFICULTY_WITHOUT_TRAY`. (Etiket–oran uyuşmazlığı
    `DIFFICULTY_LABEL_MISMATCH` bölüm yapısı kontrolünde verilir.)
 9. **S5** — `tray` de `generation` da yoksa: `NO_TRAY_OR_GENERATION ""`.
+10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §3):
+    `MECHANIC_WITHOUT_DATA` → `MECHANIC_NOT_ENABLED` → `MECHANICS_NEED_TRAY` → (resim S1'i geçtiyse) `MYSTERY_CELL`,
+    `DUPLICATE_MYSTERY_CELL` → (hepsi temizse) kilitlenme analizi: `MYSTERY_NEVER_REVEALED`, uyarı
+    `MYSTERY_REVEALED_AT_START`.
 
 ### 5.2 Kodlar
 
@@ -222,7 +249,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `WRONG_TYPE` | hata | değer | Yanlış JSON türü, `null`, tamsayı yerine kesirli/sonsuz sayı | `slot-count-fraction`, `theme-id-null`, `tray-flat-columns` |
 | `MISSING_FIELD` | hata | eksik alan | Zorunlu alan yok | `missing-required-fields`, `crate-missing-count` |
 | `UNKNOWN_FIELD` | hata | alan | Şemada olmayan alan | `unknown-root-field`, `crate-unknown-field` |
-| `UNSUPPORTED_SCHEMA_VERSION` | hata | `/schemaVersion` | Sürüm 1 değil | `schema-version-2`, `schema-version-0` |
+| `UNSUPPORTED_SCHEMA_VERSION` | hata | `/schemaVersion` | Sürüm 1 ya da 2 değil | `schema-version-3`, `schema-version-0` |
 | `INVALID_VALUE` | hata | değer | Desen/enum dışı: kimlik, renk, `edges`, `label`, boş ad | `level-id-pattern`, `edges-uppercase`, `palette-bad-color` |
 | `OUT_OF_RANGE` | hata | değer/dizi | Sayı ya da dizi uzunluğu sınır dışı | `slot-count-too-big`, `tray-no-columns`, `generation-seed-too-big` |
 | `CELLS_LENGTH` | hata | `/picture/cells` | `cells.length ≠ width * height` | `cells-length` |
@@ -239,6 +266,15 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `UNUSED_PALETTE_COLOR` | uyarı | `/picture/palette/k` | Hiçbir hücrenin kullanmadığı renk | `valid/unused-palette-color` |
 | `DUPLICATE_PALETTE_COLOR` | uyarı | `/picture/palette/k` | Aynı renk iki kez (ayırt edilemez kasalar) | `valid/duplicate-palette-color` |
 | `BLOCK_SIZE_OVERRIDE` | uyarı | `/generation/minBlock\|maxBlock` | Elle kasa boyutu (F-4) | `valid/block-size-override` |
+| `UNKNOWN_MECHANIC` | hata | `/rules/mechanics/k` | Tanınmayan mekanik adı | `mechanic-unknown` |
+| `DUPLICATE_MECHANIC` | hata | `/rules/mechanics/k` | Aynı mekanik iki kez | `mechanic-duplicate` |
+| `MECHANIC_WITHOUT_DATA` | hata | `/rules/mechanics/k` | Açılan mekaniğin verisi yok | `mechanic-without-data` |
+| `MECHANIC_NOT_ENABLED` | hata | `/rules/<ad>` | Veri var, mekanik açılmamış | (şimdilik tek mekanik; ulaşılamaz) |
+| `MECHANICS_NEED_TRAY` | hata | `/rules` | Mekanikli bölümde statik tepsi yok | `mechanics-without-tray` |
+| `MYSTERY_CELL` | hata | `/rules/mystery/cubes/k/cell` | Gizemli küp boş ya da resim dışı hücrede | `mystery-cell-empty`, `mystery-cell-outside` |
+| `DUPLICATE_MYSTERY_CELL` | hata | `/rules/mystery/cubes/k/cell` | Aynı hücre iki kez | `mystery-cell-duplicate` |
+| `MYSTERY_NEVER_REVEALED` | hata | `/rules/mystery/cubes/k` | Kuralı hiçbir oyunda tetiklenemez (çıkmaz) | `mystery-never-revealed`, `mystery-isolated` |
+| `MYSTERY_REVEALED_AT_START` | uyarı | `/rules/mystery/cubes/k` | `exposed` küp baştan açıkta: hiç gizli görünmez | `valid/mystery-revealed-at-start` |
 
 JSON Schema yapısal kuralların tamamını içerir (`anyOf` ile S5, `dependentRequired` ile S4); alanlar arası kuralları
 (uzunluk, renk indeksi, toplamlar, etiket, kolon sayısı) yalnızca doğrulayıcılar uygular. Hangi geçersiz dosyanın
@@ -248,8 +284,12 @@ JSON Schema yapısal kuralların tamamını içerir (`anyOf` ile S5, `dependentR
 
 ## 6. Sürümleme
 
-- `schemaVersion` tek bir tamsayıdır. Okuyucu yalnızca bildiği sürümü kabul eder; daha yeni bir dosya açık bir
-  `UNSUPPORTED_SCHEMA_VERSION` hatası verir, yarım yorumlanmaz.
+- `schemaVersion` tek bir tamsayıdır. Okuyucu yalnızca bildiği sürümleri (şimdi `1..2`) kabul eder; daha yeni bir
+  dosya açık bir `UNSUPPORTED_SCHEMA_VERSION` hatası verir, yarım yorumlanmaz.
+- **v2 (Görev 42)** v1'in üzerine yalnızca zorunlu `rules` nesnesini ekler; diğer her alan v1 ile aynıdır. v1 dosyalar
+  değişmeden v1 olarak kalır, okunur ve yazılır (yazıcı `rules` yoksa hiçbir şey eklemez; 44 klasik bölümün baytları ve
+  hash'leri aynı). Mekanik kullanmayan bir bölüm v2'ye taşınmaz; göç gerekmez. Önceki `schema-version-2` test verisi
+  ("desteklenmeyen sürüm") aynı anlamla `schema-version-3` oldu.
 - **Sürüm artırmayı gerektiren** değişiklikler: alanın anlamını, türünü, birimini ya da zorunluluğunu değiştirmek;
   alan kaldırmak; yeni zorunlu alan; yeni bir `edges` değeri gibi eski okuyucunun yanlış oynayacağı her şey.
 - **Sürüm artırmadan** yapılabilir: yalnızca `extensions` içine veri eklemek. Bilinmeyen alanlar hata olduğundan,
@@ -373,6 +413,6 @@ içeren satırlar üretir:
 broken.json:
   - JSON_SYNTAX at (root): expected a string key at line 1, column 23
 level-03.json:
-  - UNSUPPORTED_SCHEMA_VERSION at /schemaVersion: schema version 2 is not supported (this reader knows 1)
+  - UNSUPPORTED_SCHEMA_VERSION at /schemaVersion: schema version 3 is not supported (this reader knows 1..2)
   - CELLS_LENGTH at /picture/cells: has 8 cells, expected width * height = 9
 ```

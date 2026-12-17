@@ -69,6 +69,17 @@ Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Un
 
 Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
+## Opsiyonel mekanikler: gizemli küpler
+
+Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
+görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
+değişmeden kalıyor; örnek bölüm (`LevelFormat/examples/mystery-gift.level.json`) yayında değil, Editor'de
+**CubeHaul ▸ Levels ▸ Play Mystery Sample** ile oynanıyor. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
+```
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~WildTruckTests"
 ```

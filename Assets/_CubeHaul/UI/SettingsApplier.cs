@@ -14,8 +14,9 @@ namespace CubeHaul.UI
     /// <item>Color symbols: on the board's cubes (<see cref="GridPresenter.ShowSymbols"/>) and on the crates
     /// (<see cref="PlayAreaView.ShowSymbols"/>).</item>
     /// <item>Reduced motion: the tray and the slots (<see cref="PlayAreaView.ReducedMotion"/>), the cube landing in the
-    /// truck's bed, the trucks' body motion, tyre dust and the last cube's sparkle (Task 40, docs/FEEL.md), and no win
-    /// confetti (neither wave).</item>
+    /// truck's bed, the trucks' body motion, tyre dust and the last cube's sparkle (Task 40, docs/FEEL.md), no win
+    /// confetti (neither wave), and no pop when a mystery cube is revealed (<see cref="GridPresenter.ReducedMotion"/>,
+    /// Task 42).</item>
     /// <item>Effects: Full keeps the device's quality level; Low and Off switch to the Low quality level (no shadow maps,
     /// a lighter render); Off also leaves out every particle and the confetti. The level the game started with comes back
     /// on Full and when the scene goes.</item>
@@ -77,7 +78,11 @@ namespace CubeHaul.UI
         public void Apply(PlayerSettings s)
         {
             Applied = s.Clone();
-            if (grid != null) grid.ShowSymbols = s.ColorSymbols;
+            if (grid != null)
+            {
+                grid.ShowSymbols = s.ColorSymbols;
+                grid.ReducedMotion = s.ReducedMotion;
+            }
             if (playArea != null)
             {
                 playArea.ShowSymbols = s.ColorSymbols;

@@ -21,6 +21,12 @@ namespace CubeHaul.Domain
     ///   (PickTarget, Claim, Eat, OpensUp, ReachableCount) allocate nothing.
     /// Road distances are stored as float, like the TypeScript Float32Array, and compared as double.
     ///
+    /// Mystery cubes (Task 42, docs/MECHANICS.md) come only with <see cref="BoardRules"/>: a hidden cube is a full cell
+    /// like any other, so it blocks the way, but it is in no reachable set, so no truck is sent for it. It is revealed
+    /// once, by its rule: when it is first exposed, or when a cube next to it is collected. Its real color is the cell's
+    /// value from the start, so every count by color (remaining, trucks) stays as it is; <see cref="IsHidden"/> says
+    /// whether a view may show it. Without rules (a classic board) none of this exists and nothing changes.
+    ///
     /// Not thread-safe (shared scratch buffers); use one Board per thread.
     /// </summary>
     public sealed class Board
@@ -54,6 +60,13 @@ namespace CubeHaul.Domain
         int remaining;
         int pending;
 
+        // Mystery cubes (Task 42): null on a board without them. hidden[cell] = the MysteryReveal rule of a cube still
+        // hidden, 0 (None) otherwise; revealed[0..revealedCount) = the cells revealed so far, in order.
+        readonly byte[] hidden;
+        readonly int[] revealed;
+        int revealedCount;
+        int hiddenCount;
+
         // Scratch, reused by Flood / UpdateDepths / OpensUp.
         readonly int[] stack;
         readonly int[] opened;
@@ -69,6 +82,17 @@ namespace CubeHaul.Domain
         /// <param name="colorCount">Palette size.</param>
         /// <param name="edges">Which edges trucks drive in from.</param>
         public Board(int width, int height, int[] cells, int colorCount, OpenEdges edges = OpenEdges.All)
+            : this(width, height, cells, colorCount, edges, null)
+        {
+        }
+
+        /// <param name="width">Board width in cells.</param>
+        /// <param name="height">Board height in cells.</param>
+        /// <param name="cells">Row-major, width * height values: <see cref="Cells.Empty"/> or a color 0..colorCount-1. Copied.</param>
+        /// <param name="colorCount">Palette size.</param>
+        /// <param name="edges">Which edges trucks drive in from.</param>
+        /// <param name="rules">The level's extra rules (Task 42), or null / <see cref="BoardRules.Classic"/> for none.</param>
+        public Board(int width, int height, int[] cells, int colorCount, OpenEdges edges, BoardRules rules)
         {
             if (width < 1 || height < 1) throw new ArgumentOutOfRangeException(nameof(width), "the board needs at least one cell");
             if (cells == null) throw new ArgumentNullException(nameof(cells));
@@ -117,6 +141,22 @@ namespace CubeHaul.Domain
             queue = new List<int>(4 * n);
             seen = new int[n];
 
+            if (rules != null && !rules.IsClassic)
+            {
+                hidden = new byte[n];
+                revealed = new int[rules.Mystery.Count];
+                foreach (MysteryCube m in rules.Mystery)
+                {
+                    if (m.Cell < 0 || m.Cell >= n) throw new ArgumentException($"mystery cube at cell {m.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (this.cells[m.Cell] == Cells.Empty) throw new ArgumentException($"mystery cube at cell {m.Cell}, which is empty", nameof(rules));
+                    if (m.Reveal != MysteryReveal.Exposed && m.Reveal != MysteryReveal.NeighborCollected)
+                        throw new ArgumentException($"mystery cube at cell {m.Cell} has no reveal rule ({m.Reveal})", nameof(rules));
+                    if (hidden[m.Cell] != 0) throw new ArgumentException($"cell {m.Cell} is a mystery cube twice", nameof(rules));
+                    hidden[m.Cell] = (byte)m.Reveal;
+                    hiddenCount++;
+                }
+            }
+
             for (int i = 0; i < n; i++)
             {
                 if (this.cells[i] == Cells.Empty && open[i] == 0 && OpenSides(i) != SideMask.None) Flood(i);
@@ -126,7 +166,7 @@ namespace CubeHaul.Domain
                 int c = this.cells[i];
                 if (c == Cells.Empty) continue;
                 remaining++;
-                if (IsExposed(i)) AddReachable(c, i);
+                if (IsExposed(i)) Expose(i);
             }
         }
 
@@ -151,6 +191,10 @@ namespace CubeHaul.Domain
             claimedPos = (int[])from.claimedPos.Clone();
             remaining = from.remaining;
             pending = from.pending;
+            hidden = (byte[])from.hidden?.Clone();
+            revealed = (int[])from.revealed?.Clone();
+            revealedCount = from.revealedCount;
+            hiddenCount = from.hiddenCount;
             int n = cells.Length;
             stack = new int[n];
             opened = new int[n];
@@ -163,6 +207,21 @@ namespace CubeHaul.Domain
         /// either one never changes the other. Not part of cube-hunt; it changes no rule.
         /// </summary>
         public Board Copy() => new Board(this);
+
+        /// <summary>
+        /// A copy of the board as the player sees it (Task 42): like <see cref="Copy"/>, but the mystery cubes still hidden
+        /// stay hidden for good (<see cref="MysteryReveal.Never"/>), because their colors are not known yet. Hints and
+        /// the Shuffle look ahead on it, so what they suggest never depends on a color the player has not seen. On a board
+        /// with no hidden cube it is the same as <see cref="Copy"/>.
+        /// </summary>
+        public Board CopyAsSeen()
+        {
+            var copy = new Board(this);
+            if (copy.hidden != null)
+                for (int i = 0; i < copy.hidden.Length; i++)
+                    if (copy.hidden[i] != 0) copy.hidden[i] = (byte)MysteryReveal.Never;
+            return copy;
+        }
 
         public int Width => width;
         public int Height => height;
@@ -224,6 +283,34 @@ namespace CubeHaul.Domain
 
         public int RemainingOf(int color) => color >= 0 && color < colorCount ? remainingByColor[color] : 0;
 
+        /// <summary>The board has mystery cubes (Task 42), hidden or revealed.</summary>
+        public bool HasMystery => hidden != null;
+
+        /// <summary>
+        /// Is this a mystery cube whose color is not shown yet (Task 42)? <see cref="Cell"/> is its real color all the same:
+        /// the rules count by it, but a view must not show it.
+        /// </summary>
+        public bool IsHidden(int i) => hidden != null && hidden[i] != 0;
+
+        /// <summary>The rule that will reveal this hidden cube, or <see cref="MysteryReveal.None"/> if it is not hidden.</summary>
+        public MysteryReveal RevealRuleOf(int i) => hidden == null ? MysteryReveal.None : (MysteryReveal)hidden[i];
+
+        /// <summary>Mystery cubes still hidden.</summary>
+        public int HiddenCount => hiddenCount;
+
+        /// <summary>
+        /// Mystery cubes revealed so far, from the start of the level (those exposed from the start included). Each is
+        /// revealed once; <see cref="RevealedAt"/> lists them in order, so a listener keeps how many it has seen.
+        /// </summary>
+        public int RevealedCount => revealedCount;
+
+        /// <summary>The <paramref name="k"/>-th cell revealed (0 = first).</summary>
+        public int RevealedAt(int k)
+        {
+            if (k < 0 || k >= revealedCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return revealed[k];
+        }
+
         /// <summary>The reachable cells of one color, in ascending order (a new array; not for hot paths).</summary>
         public int[] ReachableCells(int color)
         {
@@ -276,7 +363,8 @@ namespace CubeHaul.Domain
                 }
                 return false;
             }
-            return c == color && claimed[n] == 0;
+            // A hidden cube does not count: its color is not known yet (Task 42), so nothing may be told about it.
+            return c == color && claimed[n] == 0 && (hidden == null || hidden[n] == 0);
         }
 
         /// <summary>
@@ -348,6 +436,7 @@ namespace CubeHaul.Domain
             remainingByColor[c]--;
             // It was reachable, so it connects to an open edge; so does any sealed gap it touches.
             Flood(i);
+            if (hiddenCount > 0) RevealAround(i);
         }
 
         // ---- internals, for the tests (I-09) ----
@@ -356,6 +445,49 @@ namespace CubeHaul.Domain
         internal float RoadAt(int i) => road[i];
 
         // ---- reachability bookkeeping ----
+
+        /// <summary>
+        /// A cube a truck could now get to: reachable, unless it is a hidden mystery cube. One revealed when exposed is
+        /// revealed now and becomes reachable; any other hidden one waits for its rule.
+        /// </summary>
+        void Expose(int i)
+        {
+            if (hidden != null && hidden[i] != 0)
+            {
+                if (hidden[i] != (byte)MysteryReveal.Exposed) return;
+                Reveal(i);
+            }
+            AddReachable(cells[i], i);
+        }
+
+        /// <summary>
+        /// The cube in <paramref name="i"/> was just collected: hidden neighbors revealed by a neighbor's collection show
+        /// their colors, in cube-hunt's neighbor order (left, right, up, down). Each touches <paramref name="i"/>, which
+        /// is open now, so it is reachable at once.
+        /// </summary>
+        void RevealAround(int i)
+        {
+            int x = i % width;
+            int y = i / width;
+            if (x > 0) RevealByNeighbor(i - 1);
+            if (x < width - 1) RevealByNeighbor(i + 1);
+            if (y > 0) RevealByNeighbor(i - width);
+            if (y < height - 1) RevealByNeighbor(i + width);
+        }
+
+        void RevealByNeighbor(int n)
+        {
+            if (hidden[n] != (byte)MysteryReveal.NeighborCollected) return;
+            Reveal(n);
+            AddReachable(cells[n], n);
+        }
+
+        void Reveal(int i)
+        {
+            hidden[i] = 0;
+            hiddenCount--;
+            revealed[revealedCount++] = i;
+        }
 
         bool IsExposed(int i)
         {
@@ -410,7 +542,7 @@ namespace CubeHaul.Domain
             if (c != Cells.Empty)
             {
                 // A claimed cube already has a truck coming for it; do not offer it again.
-                if (claimed[n] == 0) AddReachable(c, n);
+                if (claimed[n] == 0) Expose(n);
             }
             else if (open[n] == 0)
             {

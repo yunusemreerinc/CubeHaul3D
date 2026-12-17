@@ -37,6 +37,20 @@
   "minimal-static.json": {
     "warnings": []
   },
+  "mystery-minimal.json": {
+    "warnings": []
+  },
+  "mystery-neighbor-collected.json": {
+    "warnings": []
+  },
+  "mystery-revealed-at-start.json": {
+    "warnings": [
+      {
+        "code": "MYSTERY_REVEALED_AT_START",
+        "path": "/rules/mystery/cubes/1"
+      }
+    ]
+  },
   "static-and-generation.json": {
     "warnings": []
   },

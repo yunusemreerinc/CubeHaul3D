@@ -65,6 +65,23 @@ namespace CubeHaul.Gameplay.Visual
             return t.ToArray();
         }
 
+        /// <summary>
+        /// The mystery cube's mark (Task 42, docs/MECHANICS.md): a question mark in the symbols' space (the unit square,
+        /// y up), x, y per vertex, three vertices per triangle. It is drawn on every hidden cube whether color symbols are
+        /// on or not: it stands for "color unknown", not for a color.
+        /// </summary>
+        public static float[] QuestionMark()
+        {
+            var t = new List<float>();
+            // The hook: a band from the left, over the top and round to the lower right…
+            ArcBand(t, 0, 0.17f, 0.27f, 0.15f, Math.PI * 1.05, -Math.PI * 0.3, 14);
+            // …the neck down to the stem, the stem, and the dot.
+            Bar(t, 0.062f, -0.02f, 0.072f, 0.06f, Math.Atan2(-0.04, -0.123));
+            Rect(t, 0, -0.12f, 0.06f, 0.09f);
+            Disc(t, 0, -0.33f, 0.07f, 12);
+            return t.ToArray();
+        }
+
         /// <summary>The shape alone, filling the unit square.</summary>
         public static float[] Triangles(SymbolShape shape)
         {
@@ -170,6 +187,18 @@ namespace CubeHaul.Gameplay.Visual
             {
                 double a0 = start + 2 * Math.PI * k / sides, a1 = start + 2 * Math.PI * (k + 1) / sides;
                 Add(t, cx, cy, cx + r * (float)Math.Cos(a0), cy + r * (float)Math.Sin(a0), cx + r * (float)Math.Cos(a1), cy + r * (float)Math.Sin(a1));
+            }
+        }
+
+        /// <summary>A band between two radii from angle <paramref name="from"/> to <paramref name="to"/> (radians, either way round).</summary>
+        static void ArcBand(List<float> t, float cx, float cy, float outer, float inner, double from, double to, int segments)
+        {
+            for (int k = 0; k < segments; k++)
+            {
+                double a0 = from + (to - from) * k / segments, a1 = from + (to - from) * (k + 1) / segments;
+                float c0 = (float)Math.Cos(a0), s0 = (float)Math.Sin(a0), c1 = (float)Math.Cos(a1), s1 = (float)Math.Sin(a1);
+                Add(t, cx + inner * c0, cy + inner * s0, cx + outer * c0, cy + outer * s0, cx + outer * c1, cy + outer * s1);
+                Add(t, cx + inner * c0, cy + inner * s0, cx + outer * c1, cy + outer * s1, cx + inner * c1, cy + inner * s1);
             }
         }
 

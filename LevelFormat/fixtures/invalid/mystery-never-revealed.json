@@ -1,0 +1,48 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "pair",
+  "themeId": "default",
+  "name": "Pair",
+  "picture": {
+    "width": 2,
+    "height": 1,
+    "palette": [
+      "#ff0000"
+    ],
+    "cells": [
+      0,
+      0
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 0,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 1,
+          "reveal": "neighborCollected"
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 2
+        }
+      ]
+    ]
+  }
+}

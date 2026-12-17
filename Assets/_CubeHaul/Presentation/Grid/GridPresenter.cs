@@ -25,6 +25,11 @@ namespace CubeHaul.Presentation.Grid
     /// Beds: under each cube lies a flat square the size of its cell in a darker tone of its color
     /// (<see cref="CubeField.BedColor"/>), so the gaps between cubes read as seams instead of light stripes of board.
     /// One mesh per palette color; a bed goes when its cube leaves the cell (taken by a truck, or collected).
+    ///
+    /// Mystery cubes (Task 42, docs/MECHANICS.md): a cube the board still hides is drawn in one more group after the
+    /// palette colors, gray (<see cref="MysteryLook"/>) with a question mark on top, its bed gray too, so nothing on screen
+    /// gives its color away. When the board reveals it, it moves to its color's group (the beds are rebuilt: a few times a
+    /// level) and pops briefly; with <see cref="ReducedMotion"/> it just changes. The view only shows the board's rule.
     /// </summary>
     [ExecuteAlways]
     public sealed class GridPresenter : MonoBehaviour
@@ -73,6 +78,13 @@ namespace CubeHaul.Presentation.Grid
         Matrix4x4[][] instances = new Matrix4x4[0][];
         int[] instanceCounts = new int[0];
         RenderParams[] instanceParams = new RenderParams[0];
+        // Mystery cubes (Task 42): drawn as group "palette length" while hidden; the cells in their reveal pop.
+        Material mysteryMaterial;
+        bool[] shownHidden = new bool[0];
+        int[] bedGroup = new int[0];
+        readonly List<int> revealing = new List<int>();
+        float[] revealProgress = new float[0];
+        Vector3 cubeScale = Vector3.one;
 
         public CubeField Field => field;
         public CubePool Pool => pool;
@@ -144,6 +156,33 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>Side of a cube, design units.</summary>
         public float CubeSize => field == null ? 0f : (float)(field.CellSize * (1 - gap));
 
+        /// <summary>No reveal pop for mystery cubes (the reduced-motion setting); they just change.</summary>
+        public bool ReducedMotion { get; set; }
+
+        /// <summary>The gray material of hidden mystery cubes (Task 42), or null before a picture is shown.</summary>
+        public Material MysteryMaterial => mysteryMaterial;
+
+        /// <summary>The question mark drawn on hidden cubes (tests), or null.</summary>
+        public Mesh QuestionMarkMesh => field != null && symbolMeshes.Length > field.Palette.Length ? symbolMeshes[field.Palette.Length] : null;
+
+        /// <summary>Is this cell's cube drawn as a hidden mystery cube (gray, question mark) now?</summary>
+        public bool ShowsHidden(int cell) => cell >= 0 && cell < shownHidden.Length && shownHidden[cell];
+
+        /// <summary>Hidden cubes drawn instanced in the last frame.</summary>
+        public int HiddenDrawn { get; private set; }
+
+        /// <summary>Mystery cubes revealed on screen since the picture was shown (each once).</summary>
+        public int RevealsShown { get; private set; }
+
+        /// <summary>Is this cell's cube in its reveal pop now?</summary>
+        public bool IsRevealing(int cell) => revealing.Contains(cell);
+
+        /// <summary>The material of the bed under this cell's cube now (its color's, or the mystery gray), or null.</summary>
+        public Material BedMaterialAt(int cell) => HasBed(cell) && bedGroup[cell] >= 0 && bedGroup[cell] < bedMaterials.Length ? bedMaterials[bedGroup[cell]] : null;
+
+        /// <summary>The draw group of a cube: its palette color, or (hidden) the one after the palette.</summary>
+        int GroupOf(int cell) => shownHidden[cell] ? field.Palette.Length : field.ColorOf(cell);
+
         void OnEnable()
         {
             if (field == null && library != null)
@@ -172,6 +211,7 @@ namespace CubeHaul.Presentation.Grid
         void LateUpdate()
         {
             if (board != null) SyncNow();
+            AnimateReveals();
             FlushBeds();
             DrawInstanced();
         }
@@ -184,10 +224,17 @@ namespace CubeHaul.Presentation.Grid
             field = new CubeField(picture);
             materials = new Material[field.Palette.Length];
             for (int c = 0; c < materials.Length; c++) materials[c] = MaterialFor(field.Palette[c]);
+            mysteryMaterial = MaterialFor(MysteryLook.Cube);
+            mysteryMaterial.name = "Cube mystery";
             cubes = new GameObject[field.CellCount];
+            shownHidden = new bool[field.CellCount];
+            revealProgress = new float[field.CellCount];
+            revealing.Clear();
+            RevealsShown = 0;
             instanced = Application.isPlaying;
             float size = CubeSize;
             Vector3 scale = Vector3.one * (size * WorldMapper.UnitsPerDesign);
+            cubeScale = scale;
             for (int i = 0; i < field.CellCount; i++)
             {
                 if (!field.IsVisible(i)) continue;
@@ -216,18 +263,75 @@ namespace CubeHaul.Presentation.Grid
             if (field == null || board == null) return 0;
             changed.Clear();
             int n = field.Sync(board, changed);
+            bool regroup = false;
             for (int k = 0; k < changed.Count; k++)
             {
                 int cell = changed[k];
-                if (field.StateOf(cell) != CubeState.Empty) continue; // claimed: the cube stays where it is
+                CubeState state = field.StateOf(cell);
+                if (state == CubeState.Hidden != shownHidden[cell])
+                {
+                    // A mystery cube the board hides (it is gray from now on) or has just revealed (its color, a pop).
+                    shownHidden[cell] = state == CubeState.Hidden;
+                    Paint(cell);
+                    if (!shownHidden[cell]) StartReveal(cell);
+                    instancesDirty = true;
+                    regroup = true;
+                }
+                if (state != CubeState.Empty) continue; // claimed: the cube stays where it is
                 if (cubes[cell] == null) continue; // taken by its truck (TakeCube)
                 pool.Release(cubes[cell]);
                 cubes[cell] = null;
                 HideBed(cell);
                 instancesDirty = true;
             }
+            if (regroup) RebuildBeds();
             FlushBeds();
             return n;
+        }
+
+        /// <summary>The cube's own renderer gets the material it is drawn with: gray while hidden, its color after.</summary>
+        void Paint(int cell)
+        {
+            GameObject go = cubes[cell];
+            if (go == null) return;
+            go.GetComponent<MeshRenderer>().sharedMaterial = shownHidden[cell] ? mysteryMaterial : materials[field.ColorOf(cell)];
+        }
+
+        void StartReveal(int cell)
+        {
+            RevealsShown++;
+            if (ReducedMotion || !Application.isPlaying || cubes[cell] == null) return;
+            revealProgress[cell] = 0;
+            if (!revealing.Contains(cell)) revealing.Add(cell);
+        }
+
+        /// <summary>The reveal pops (<see cref="MysteryLook.RevealScale"/>), in real time. Allocation-free.</summary>
+        void AnimateReveals()
+        {
+            for (int k = revealing.Count - 1; k >= 0; k--)
+            {
+                int cell = revealing[k];
+                GameObject go = cubes[cell];
+                if (go == null)
+                {
+                    revealing.RemoveAt(k);
+                    continue;
+                }
+                revealProgress[cell] += Time.unscaledDeltaTime / (float)MysteryLook.RevealSeconds;
+                bool done = revealProgress[cell] >= 1 || ReducedMotion;
+                go.transform.localScale = done ? cubeScale : cubeScale * (float)MysteryLook.RevealScale(revealProgress[cell], ReducedMotion);
+                if (done) revealing.RemoveAt(k);
+                instancesDirty = true;
+            }
+        }
+
+        /// <summary>Ends a cell's reveal pop at once (its cube back to its size).</summary>
+        void StopReveal(int cell)
+        {
+            int k = revealing.IndexOf(cell);
+            if (k < 0) return;
+            revealing.RemoveAt(k);
+            if (cubes[cell] != null) cubes[cell].transform.localScale = cubeScale;
         }
 
         /// <summary>The cube shown for this cell, or null (empty cell, or already collected).</summary>
@@ -242,6 +346,7 @@ namespace CubeHaul.Presentation.Grid
             GameObject go = CubeAt(cell);
             if (go != null)
             {
+                StopReveal(cell);
                 cubes[cell] = null;
                 HideBed(cell);
                 // Out of the instanced draws: from now on it is drawn by its own renderer, wherever it is carried.
@@ -273,15 +378,14 @@ namespace CubeHaul.Presentation.Grid
             cubes = new GameObject[0];
             foreach (Material m in materials) DestroyNow(m);
             materials = new Material[0];
-            foreach (GameObject go in bedObjects) DestroyNow(go);
-            foreach (Mesh m in bedMeshes) DestroyNow(m);
-            foreach (Material m in bedMaterials) DestroyNow(m);
-            bedObjects = new GameObject[0];
-            bedMeshes = new Mesh[0];
-            bedVertices = new Vector3[0][];
-            bedMaterials = new Material[0];
-            bedDirty = new bool[0];
-            bedQuad = new int[0];
+            DestroyNow(mysteryMaterial);
+            mysteryMaterial = null;
+            shownHidden = new bool[0];
+            bedGroup = new int[0];
+            revealProgress = new float[0];
+            revealing.Clear();
+            HiddenDrawn = 0;
+            DestroyBeds();
             instances = new Matrix4x4[0][];
             instanceCounts = new int[0];
             instanceParams = new RenderParams[0];
@@ -294,19 +398,23 @@ namespace CubeHaul.Presentation.Grid
             field = null;
         }
 
-        /// <summary>Room for each color's matrices (the most it will hold: its cubes at the start).</summary>
+        /// <summary>
+        /// Room for each color's matrices (the most it will hold: its cubes at the start), and one more group for hidden
+        /// mystery cubes (Task 42), sized when they are first known (<see cref="GatherInstances"/>).
+        /// </summary>
         void BuildInstances()
         {
             int colors = field.Palette.Length;
-            var counts = new int[colors];
+            int groups = colors + 1;
+            var counts = new int[groups];
             for (int i = 0; i < field.CellCount; i++)
                 if (cubes[i] != null) counts[field.ColorOf(i)]++;
-            instances = new Matrix4x4[colors][];
-            for (int c = 0; c < colors; c++) instances[c] = new Matrix4x4[counts[c]];
-            instanceCounts = new int[colors];
-            instanceParams = new RenderParams[colors];
-            for (int c = 0; c < colors; c++)
-                instanceParams[c] = new RenderParams(materials[c])
+            instances = new Matrix4x4[groups][];
+            for (int c = 0; c < groups; c++) instances[c] = new Matrix4x4[counts[c]];
+            instanceCounts = new int[groups];
+            instanceParams = new RenderParams[groups];
+            for (int c = 0; c < groups; c++)
+                instanceParams[c] = new RenderParams(c < colors ? materials[c] : mysteryMaterial)
                 {
                     shadowCastingMode = ShadowCastingMode.On,
                     receiveShadows = true,
@@ -314,15 +422,15 @@ namespace CubeHaul.Presentation.Grid
                     lightProbeUsage = LightProbeUsage.Off,
                     reflectionProbeUsage = ReflectionProbeUsage.Off,
                 };
-            // The symbols' meshes and their places, the same size as the cubes'.
-            symbolMeshes = new Mesh[colors];
-            symbolInstances = new Matrix4x4[colors][];
-            symbolParams = new RenderParams[colors];
-            for (int c = 0; c < colors; c++)
+            // The symbols' meshes and their places, the same size as the cubes'; the last group's is the question mark.
+            symbolMeshes = new Mesh[groups];
+            symbolInstances = new Matrix4x4[groups][];
+            symbolParams = new RenderParams[groups];
+            for (int c = 0; c < groups; c++)
             {
-                symbolMeshes[c] = SymbolMesh(c);
+                symbolMeshes[c] = c < colors ? SymbolMesh(c) : FlatMesh(ColorSymbols.QuestionMark(), "Question mark");
                 symbolInstances[c] = new Matrix4x4[counts[c]];
-                symbolParams[c] = new RenderParams(InkFor(field.Palette[c]))
+                symbolParams[c] = new RenderParams(InkFor(c < colors ? field.Palette[c] : MysteryLook.Cube))
                 {
                     shadowCastingMode = ShadowCastingMode.Off,
                     receiveShadows = true,
@@ -343,9 +451,11 @@ namespace CubeHaul.Presentation.Grid
         }
 
         /// <summary>Color <paramref name="color"/>'s symbol as a flat mesh in the cube's top plane, seen from both sides.</summary>
-        static Mesh SymbolMesh(int color)
+        static Mesh SymbolMesh(int color) => FlatMesh(ColorSymbols.Triangles(color), "Symbol " + color);
+
+        /// <summary>Triangles (x, y per vertex) as a flat mesh in the cube's top plane, seen from both sides.</summary>
+        static Mesh FlatMesh(float[] t, string name)
         {
-            float[] t = ColorSymbols.Triangles(color);
             int n = t.Length / 2;
             var vertices = new Vector3[n];
             var normals = new Vector3[n];
@@ -366,7 +476,7 @@ namespace CubeHaul.Presentation.Grid
                 tris[2 * k + 4] = k + 2;
                 tris[2 * k + 5] = k + 1;
             }
-            var mesh = new Mesh { name = "Symbol " + color, hideFlags = HideFlags.DontSave };
+            var mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave };
             mesh.vertices = vertices;
             mesh.normals = normals;
             mesh.triangles = tris;
@@ -387,13 +497,17 @@ namespace CubeHaul.Presentation.Grid
                     InstancedDraws++;
                 }
             SymbolDraws = 0;
-            if (!showSymbols) return;
+            int mystery = field.Palette.Length;
             for (int c = 0; c < symbolInstances.Length; c++)
+            {
+                // Color symbols only when they are on; the question mark on hidden cubes always.
+                if (!showSymbols && c != mystery) continue;
                 for (int start = 0; start < instanceCounts[c]; start += InstanceChunk)
                 {
                     Graphics.RenderMeshInstanced(symbolParams[c], symbolMeshes[c], 0, symbolInstances[c], Mathf.Min(InstanceChunk, instanceCounts[c] - start), start);
                     SymbolDraws++;
                 }
+            }
         }
 
         /// <summary>The matrices of the cubes still on the board, and the box round them for culling.</summary>
@@ -404,13 +518,23 @@ namespace CubeHaul.Presentation.Grid
             Bounds bounds = default;
             bool any = false;
             InstancedCount = 0;
+            int mystery = field.Palette.Length;
+            int hidden = 0;
+            for (int i = 0; i < cubes.Length; i++)
+                if (cubes[i] != null && shownHidden[i]) hidden++;
+            if (instances[mystery].Length < hidden)
+            {
+                // The hidden cubes are first known when the board is bound; there are never more after that.
+                instances[mystery] = new Matrix4x4[hidden];
+                symbolInstances[mystery] = new Matrix4x4[hidden];
+            }
             for (int i = 0; i < cubes.Length; i++)
             {
                 GameObject go = cubes[i];
                 if (go == null) continue;
-                int c = field.ColorOf(i);
+                int c = GroupOf(i);
                 Matrix4x4 m = go.transform.localToWorldMatrix;
-                if (showSymbols) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
+                if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
                 instances[c][instanceCounts[c]++] = m;
                 InstancedCount++;
                 Bounds b = go.GetComponent<MeshRenderer>().bounds;
@@ -430,10 +554,35 @@ namespace CubeHaul.Presentation.Grid
                 rp.worldBounds = bounds;
                 symbolParams[c] = rp;
             }
-            SymbolCount = showSymbols ? InstancedCount : 0;
+            HiddenDrawn = instanceCounts[mystery];
+            SymbolCount = showSymbols ? InstancedCount : HiddenDrawn;
         }
 
-        /// <summary>One mesh per palette color: a flat square over each of its cubes' cells, just above the board.</summary>
+        /// <summary>The beds again from scratch, for the cubes on the board now (after a mystery cube was hidden or revealed).</summary>
+        void RebuildBeds()
+        {
+            DestroyBeds();
+            BuildBeds();
+        }
+
+        void DestroyBeds()
+        {
+            foreach (GameObject go in bedObjects) DestroyNow(go);
+            foreach (Mesh m in bedMeshes) DestroyNow(m);
+            foreach (Material m in bedMaterials) DestroyNow(m);
+            bedObjects = new GameObject[0];
+            bedMeshes = new Mesh[0];
+            bedVertices = new Vector3[0][];
+            bedMaterials = new Material[0];
+            bedDirty = new bool[0];
+            bedQuad = new int[0];
+            bedGroup = new int[0];
+        }
+
+        /// <summary>
+        /// One mesh per palette color (and one for hidden mystery cubes, gray): a flat square over each of its cubes' cells,
+        /// just above the board.
+        /// </summary>
         void BuildBeds()
         {
             if (bedRoot == null)
@@ -443,27 +592,36 @@ namespace CubeHaul.Presentation.Grid
                 bedRoot = root.transform;
             }
             int colors = field.Palette.Length;
-            var counts = new int[colors];
+            int groups = colors + 1;
+            var counts = new int[groups];
             bedQuad = new int[field.CellCount];
+            bedGroup = new int[field.CellCount];
             for (int i = 0; i < field.CellCount; i++)
             {
-                if (!field.IsVisible(i)) { bedQuad[i] = -1; continue; }
-                bedQuad[i] = counts[field.ColorOf(i)]++;
+                // Only under a cube still in its cell (a cube taken by its truck has left its bed behind).
+                if (!field.IsVisible(i) || cubes[i] == null)
+                {
+                    bedQuad[i] = bedGroup[i] = -1;
+                    continue;
+                }
+                bedGroup[i] = GroupOf(i);
+                bedQuad[i] = counts[bedGroup[i]]++;
             }
-            bedObjects = new GameObject[colors];
-            bedMeshes = new Mesh[colors];
-            bedVertices = new Vector3[colors][];
-            bedMaterials = new Material[colors];
-            bedDirty = new bool[colors];
-            for (int c = 0; c < colors; c++)
+            bedObjects = new GameObject[groups];
+            bedMeshes = new Mesh[groups];
+            bedVertices = new Vector3[groups][];
+            bedMaterials = new Material[groups];
+            bedDirty = new bool[groups];
+            for (int c = 0; c < groups; c++)
             {
                 if (counts[c] == 0) continue;
+                string label = c < colors ? field.Palette[c].ToString() : "mystery";
                 var vertices = new Vector3[4 * counts[c]];
                 var normals = new Vector3[vertices.Length];
                 var triangles = new int[6 * counts[c]];
                 for (int i = 0; i < field.CellCount; i++)
                 {
-                    if (bedQuad[i] < 0 || field.ColorOf(i) != c) continue;
+                    if (bedQuad[i] < 0 || bedGroup[i] != c) continue;
                     int q = bedQuad[i], v = 4 * q, t = 6 * q;
                     RectD r = field.CellRect(i);
                     // Front left, back left, back right, front right (y down in design, so the back is the smaller y):
@@ -480,7 +638,7 @@ namespace CubeHaul.Presentation.Grid
                     triangles[t + 4] = v + 2;
                     triangles[t + 5] = v + 3;
                 }
-                var m = new Mesh { name = "Beds " + field.Palette[c], hideFlags = HideFlags.DontSave };
+                var m = new Mesh { name = "Beds " + label, hideFlags = HideFlags.DontSave };
                 if (vertices.Length > 65535) m.indexFormat = IndexFormat.UInt32;
                 m.MarkDynamic();
                 m.vertices = vertices;
@@ -488,11 +646,11 @@ namespace CubeHaul.Presentation.Grid
                 m.triangles = triangles;
                 m.RecalculateBounds();
 
-                Material material = MaterialFor(field.BedColor(c));
-                material.name = "Bed " + field.Palette[c];
+                Material material = MaterialFor(c < colors ? field.BedColor(c) : MysteryLook.Bed);
+                material.name = "Bed " + label;
                 if (!unlit) material.SetFloat("_Smoothness", 0.2f); // a matte seam, no highlight of its own
 
-                var go = new GameObject("Beds " + field.Palette[c], typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
+                var go = new GameObject("Beds " + label, typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
                 go.transform.SetParent(bedRoot, false);
                 go.GetComponent<MeshFilter>().sharedMesh = m;
                 var renderer = go.GetComponent<MeshRenderer>();
@@ -513,7 +671,7 @@ namespace CubeHaul.Presentation.Grid
         void HideBed(int cell)
         {
             if (!HasBed(cell)) return;
-            int c = field.ColorOf(cell), v = 4 * bedQuad[cell];
+            int c = bedGroup[cell], v = 4 * bedQuad[cell];
             Vector3[] vertices = bedVertices[c];
             vertices[v + 1] = vertices[v + 2] = vertices[v + 3] = vertices[v];
             bedQuad[cell] = -1;

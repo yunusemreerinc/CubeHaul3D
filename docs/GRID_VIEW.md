@@ -35,6 +35,8 @@ hiçbir kararda kullanılmıyor.
 | Hücre dolu, claim edilmemiş | Görünür (`Present`) |
 | Hücre claim edilmiş (kamyon yolda) | **Görünür kalır** (`Claimed`): zamanlama sözleşmesi, küp ancak toplanınca gider |
 | Hücre boşaldı (`Collect` / `Step`) | Havuza döner, görünmez olur (`Empty`); bir daha gelmez |
+| Gizemli küp, henüz gizli (Görev 42) | Görünür (`Hidden`): gri (`MysteryLook.Cube`), gri yatak, üstünde her zaman soru işareti; ayrı bir çizim grubunda |
+| Gizemli küp açıldı | Kendi rengine ve yatağına geçer, 0,3 sn hafif bir "pop" yapar (Reduced Motion'da yok); [`MECHANICS.md`](MECHANICS.md) |
 
 `Sync` bellek ayırmaz ve yalnızca durumu değişen hücreleri bildirir.
 

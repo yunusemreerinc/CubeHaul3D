@@ -1,5 +1,5 @@
 /**
- * Reader and validator for LevelDefinition v1. The C# twin is
+ * Reader and validator for LevelDefinition, schema versions 1 and 2 (2 = mechanics, docs/MECHANICS.md). The C# twin is
  * Assets/_CubeHaul/Levels/Scripts/LevelValidator.cs: both apply the same rules in the same order and report the
  * same issue codes at the same JSON Pointer paths, which the shared fixtures in LevelFormat/fixtures check.
  * The rules are listed in docs/LEVEL_FORMAT.md §5.
@@ -7,8 +7,13 @@
 import {
   difficultyLabel,
   GENERATION_DEFAULTS,
+  LATEST_SCHEMA_VERSION,
+  MECHANICS,
+  MECHANICS_SCHEMA_VERSION,
+  MYSTERY_REVEALS,
   SCHEMA_VERSION,
   type LevelDefinition,
+  type MysteryReveal,
 } from "./levelDefinition";
 
 export type IssueCode =
@@ -34,10 +39,20 @@ export type IssueCode =
   | "NO_TRAY_OR_GENERATION"
   | "DIFFICULTY_WITHOUT_TRAY"
   | "DIFFICULTY_LABEL_MISMATCH"
+  // mechanics (schema version 2)
+  | "UNKNOWN_MECHANIC"
+  | "DUPLICATE_MECHANIC"
+  | "MECHANIC_WITHOUT_DATA"
+  | "MECHANIC_NOT_ENABLED"
+  | "MECHANICS_NEED_TRAY"
+  | "MYSTERY_CELL"
+  | "DUPLICATE_MYSTERY_CELL"
+  | "MYSTERY_NEVER_REVEALED"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
-  | "BLOCK_SIZE_OVERRIDE";
+  | "BLOCK_SIZE_OVERRIDE"
+  | "MYSTERY_REVEALED_AT_START";
 
 export interface Issue {
   code: IssueCode;
@@ -67,6 +82,8 @@ export const LIMITS = {
   candidates: [1, 1_000],
   randomGames: [1, 10_000],
   nameLength: 64,
+  mechanics: [1, 16],
+  cell: [0, 64 * 64 - 1],
 } as const;
 
 const ID = /^[a-z0-9][a-z0-9_-]{0,63}$/;
@@ -89,6 +106,9 @@ const ROOT_KEYS = [
   "extensions",
 ];
 const ROOT_REQUIRED = ["levelId", "themeId", "name", "picture", "edges", "slotCount"];
+// Version 2: the same, plus a required "rules" (after slotCount, as written).
+const ROOT_KEYS_V2 = [...ROOT_KEYS.slice(0, ROOT_KEYS.indexOf("slotCount") + 1), "rules", ...ROOT_KEYS.slice(ROOT_KEYS.indexOf("slotCount") + 1)];
+const ROOT_REQUIRED_V2 = [...ROOT_REQUIRED, "rules"];
 
 type Json = unknown;
 type Obj = Record<string, Json>;
@@ -375,6 +395,169 @@ function checkDifficulty(c: Checker, v: Json): void {
   }
 }
 
+interface MysteryInfo {
+  cell: number;
+  reveal: MysteryReveal;
+  path: string;
+}
+
+interface RulesInfo {
+  mechanics: string[];
+  /** The mystery cubes; undefined without a "mystery" section. */
+  mystery?: MysteryInfo[];
+}
+
+/** The structure of "rules" (version 2). Undefined if anything in it is malformed (then S6 is skipped). */
+function checkRules(c: Checker, v: Json): RulesInfo | undefined {
+  const path = "/rules";
+  const before = c.count;
+  if (!c.object(v, path, ["mechanics", "mystery"], ["mechanics"])) return undefined;
+  const info: RulesInfo = { mechanics: [] };
+  if (has(v, "mechanics")) {
+    const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
+    list?.forEach((x, k) => {
+      const p = at(at(path, "mechanics"), k);
+      const name = c.string(x, p);
+      if (name === undefined) return;
+      if (!(MECHANICS as readonly string[]).includes(name)) c.error("UNKNOWN_MECHANIC", p, `"${name}" is not a mechanic this reader knows (${MECHANICS.join(", ")})`);
+      else if (info.mechanics.includes(name)) c.error("DUPLICATE_MECHANIC", p, `"${name}" is listed twice`);
+      else info.mechanics.push(name);
+    });
+  }
+  if (has(v, "mystery")) info.mystery = checkMystery(c, v.mystery);
+  return c.count === before ? info : undefined;
+}
+
+function checkMystery(c: Checker, v: Json): MysteryInfo[] | undefined {
+  const path = "/rules/mystery";
+  if (!c.object(v, path, ["cubes"], ["cubes"]) || !has(v, "cubes")) return undefined;
+  const cubes = c.arrayOfLength(v.cubes, at(path, "cubes"), 1, LIMITS.cell[1] + 1);
+  if (!cubes) return undefined;
+  const out: MysteryInfo[] = [];
+  cubes.forEach((m, k) => {
+    const p = at(at(path, "cubes"), k);
+    if (!c.object(m, p, ["cell", "reveal"], ["cell", "reveal"])) return;
+    const cell = has(m, "cell") ? c.integer(m.cell, at(p, "cell"), ...LIMITS.cell) : undefined;
+    let reveal: MysteryReveal | undefined;
+    if (has(m, "reveal")) {
+      const s = c.string(m.reveal, at(p, "reveal"));
+      if (s !== undefined && (MYSTERY_REVEALS as readonly string[]).includes(s)) reveal = s as MysteryReveal;
+      else if (s !== undefined) c.error("INVALID_VALUE", at(p, "reveal"), `"${s}" is not one of ${MYSTERY_REVEALS.join(", ")}`);
+    }
+    if (cell !== undefined && reveal !== undefined) out.push({ cell, reveal, path: p });
+  });
+  return out;
+}
+
+/**
+ * S6, mechanics: every mechanic turned on has its data and every data section is turned on; a level with mechanics has a
+ * static tray (the generator does not know them yet); then each mechanic against the picture.
+ */
+function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo | undefined, edges: string | undefined, hasTray: boolean): void {
+  rules.mechanics.forEach((m, k) => {
+    if (m === "mystery" && !rules.mystery) {
+      c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"mystery" is turned on but rules has no "mystery" section`);
+    }
+  });
+  const mysteryOn = rules.mechanics.includes("mystery");
+  if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
+  if (!hasTray) c.error("MECHANICS_NEED_TRAY", "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
+  if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
+}
+
+/**
+ * The mystery cubes against the picture: each on a cube of the picture, none twice; then, collecting every cube that can
+ * be collected in any order (analyzeMystery), each must be revealed at some point. One revealed by being exposed that is
+ * exposed from the start is never a mystery: a warning.
+ */
+function checkMysteryRules(c: Checker, mystery: MysteryInfo[], p: PictureInfo, edges: string | undefined): void {
+  const n = p.width * p.height;
+  const seen = new Set<number>();
+  let bad = false;
+  for (const m of mystery) {
+    if (m.cell >= n || p.cells[m.cell] === -1) {
+      c.error("MYSTERY_CELL", at(m.path, "cell"), m.cell >= n ? `cell ${m.cell} is outside the ${p.width}x${p.height} picture` : `cell ${m.cell} has no cube`);
+      bad = true;
+    } else if (seen.has(m.cell)) {
+      c.error("DUPLICATE_MYSTERY_CELL", at(m.path, "cell"), `cell ${m.cell} is a mystery cube twice`);
+      bad = true;
+    } else seen.add(m.cell);
+  }
+  if (bad || edges === undefined) return;
+  const { never, atStart } = analyzeMystery(p, edges, mystery);
+  for (const m of mystery) {
+    if (never.has(m.cell)) c.error("MYSTERY_NEVER_REVEALED", m.path, `the cube in cell ${m.cell} can never be revealed: whatever is collected, its rule is never met`);
+    else if (atStart.has(m.cell)) c.warn("MYSTERY_REVEALED_AT_START", m.path, `the cube in cell ${m.cell} is exposed from the start, so it is revealed before the first move`);
+  }
+}
+
+/**
+ * The game's reachability (cube-hunt Board, with mystery cubes) reduced to what can ever happen: empty cells joined to
+ * an open edge are open; a cube is exposed when it lies on an open edge or next to an open cell; a hidden cube revealed
+ * "exposed" shows its color once exposed, one revealed "neighborCollected" once a cube next to it is collected; a
+ * shown, exposed cube can be collected, which opens its cell and any sealed gap behind it. Collecting everything that can
+ * be, in any order, leaves the same cubes (collecting only ever opens and reveals): the hidden ones left can never be
+ * revealed. The C# twin (MysteryCheck) asks the game's Board itself.
+ */
+export function analyzeMystery(p: { width: number; height: number; cells: number[] }, edges: string, mystery: { cell: number; reveal: MysteryReveal }[]) {
+  const w = p.width;
+  const h = p.height;
+  const n = w * h;
+  const cells = p.cells.slice();
+  const hidden = new Uint8Array(n); // 1 = revealed when exposed, 2 = when a neighbor is collected
+  for (const m of mystery) hidden[m.cell] = m.reveal === "exposed" ? 1 : 2;
+  const open = new Uint8Array(n);
+  const neighbors = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    const out: number[] = [];
+    if (x > 0) out.push(i - 1);
+    if (x < w - 1) out.push(i + 1);
+    if (y > 0) out.push(i - w);
+    if (y < h - 1) out.push(i + w);
+    return out;
+  };
+  const onEdge = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    return y === h - 1 || (edges !== "bottom" && (x === 0 || x === w - 1)) || (edges === "all" && y === 0);
+  };
+  const flood = (start: number) => {
+    const stack = [start];
+    open[start] = 1;
+    while (stack.length > 0) {
+      for (const j of neighbors(stack.pop()!)) {
+        if (cells[j] === -1 && open[j] === 0) {
+          open[j] = 1;
+          stack.push(j);
+        }
+      }
+    }
+  };
+  const exposed = (i: number) => onEdge(i) || neighbors(i).some((j) => open[j] === 1);
+
+  for (let i = 0; i < n; i++) if (cells[i] === -1 && open[i] === 0 && onEdge(i)) flood(i);
+  const atStart = new Set<number>();
+  for (const m of mystery) if (m.reveal === "exposed" && exposed(m.cell)) atStart.add(m.cell);
+
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < n; i++) {
+      if (cells[i] === -1 || !exposed(i)) continue;
+      if (hidden[i] === 1) hidden[i] = 0;
+      if (hidden[i] !== 0) continue;
+      cells[i] = -1;
+      flood(i);
+      for (const j of neighbors(i)) if (hidden[j] === 2) hidden[j] = 0;
+      changed = true;
+    }
+  }
+  const never = new Set<number>();
+  for (const m of mystery) if (hidden[m.cell] !== 0) never.add(m.cell);
+  return { never, atStart };
+}
+
 /** Validates an already parsed JSON value. */
 export function validateLevelDefinition(root: Json): ReadResult {
   const c = new Checker();
@@ -397,12 +580,13 @@ export function validateLevelDefinition(root: Json): ReadResult {
     c.error("WRONG_TYPE", "/schemaVersion", `expected an integer, got ${typeName(version)}`);
     return done();
   }
-  if (version !== SCHEMA_VERSION) {
-    c.error("UNSUPPORTED_SCHEMA_VERSION", "/schemaVersion", `schema version ${version} is not supported (this reader knows ${SCHEMA_VERSION})`);
+  if (version < SCHEMA_VERSION || version > LATEST_SCHEMA_VERSION) {
+    c.error("UNSUPPORTED_SCHEMA_VERSION", "/schemaVersion", `schema version ${version} is not supported (this reader knows ${SCHEMA_VERSION}..${LATEST_SCHEMA_VERSION})`);
     return done();
   }
+  const v2 = version === MECHANICS_SCHEMA_VERSION;
 
-  c.object(root, "", ROOT_KEYS, ROOT_REQUIRED);
+  c.object(root, "", v2 ? ROOT_KEYS_V2 : ROOT_KEYS, v2 ? ROOT_REQUIRED_V2 : ROOT_REQUIRED);
   if (has(root, "$schema")) c.string(root.$schema, "/$schema");
   for (const k of ["levelId", "themeId"]) {
     if (!has(root, k)) continue;
@@ -415,9 +599,11 @@ export function validateLevelDefinition(root: Json): ReadResult {
       c.error("INVALID_VALUE", "/name", `the name must be 1..${LIMITS.nameLength} characters and not blank`);
     }
   }
+  let edges: string | undefined;
   if (has(root, "edges")) {
     const s = c.string(root.edges, "/edges");
-    if (s !== undefined && !EDGES.includes(s)) c.error("INVALID_VALUE", "/edges", `"${s}" is not one of ${EDGES.join(", ")}`);
+    if (s !== undefined && EDGES.includes(s)) edges = s;
+    else if (s !== undefined) c.error("INVALID_VALUE", "/edges", `"${s}" is not one of ${EDGES.join(", ")}`);
   }
   if (has(root, "slotCount")) c.integer(root.slotCount, "/slotCount", ...LIMITS.slotCount);
   if (has(root, "extensions") && !isObject(root.extensions)) {
@@ -429,6 +615,7 @@ export function validateLevelDefinition(root: Json): ReadResult {
   const tray = has(root, "tray") ? checkTray(c, root.tray) : undefined;
   const generation = has(root, "generation") ? checkGeneration(c, root.generation) : { ok: false };
   if (has(root, "difficultyMetadata")) checkDifficulty(c, root.difficultyMetadata);
+  const rules = v2 && has(root, "rules") ? checkRules(c, root.rules) : undefined;
 
   const playable = picture ? checkPictureRules(c, picture) : false; // S1
   if (tray) checkTrayRules(c, tray, palette, playable ? picture : undefined); // S2
@@ -444,6 +631,7 @@ export function validateLevelDefinition(root: Json): ReadResult {
     // S5
     c.error("NO_TRAY_OR_GENERATION", "", "a level needs a static tray, generation settings, or both");
   }
+  if (rules) checkMechanicRules(c, rules, playable ? picture : undefined, edges, has(root, "tray")); // S6
   return done();
 }
 

@@ -17,6 +17,10 @@ golden/parity fikstürlerine dokunulmadı.
 
 ## 2. Arama
 
+Arama oyunun **oyuncunun gördüğü** kopyası üzerinde çalışır (`GameEngine.CopyAsSeen`, Görev 42): henüz açılmamış
+gizemli küpler o kopyada hiç açılmaz ve `Board.OpensUp` onları saymaz. Bu yüzden ipucu oyuncunun görmediği bir rengi
+asla ele vermez; renkleri bilen çözüm doğrulaması yalnızca editörde ve doğrulayıcıdadır ([`MECHANICS.md`](MECHANICS.md)).
+
 Sırayla:
 
 1. **Kazanılmış** oyun → `Over / Won`. **Tıkanmış** oyun → `NoMove / Stuck`. Bölümde +1 Slot hâlâ kullanılabiliyorsa

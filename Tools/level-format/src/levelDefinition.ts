@@ -1,12 +1,18 @@
 /**
- * CubeHaul3D LevelDefinition, schema version 1. See docs/LEVEL_FORMAT.md.
+ * CubeHaul3D LevelDefinition, schema versions 1 and 2. See docs/LEVEL_FORMAT.md and docs/MECHANICS.md.
  *
  * Everything a level needs, in a form both the TypeScript tools and the C# game read:
  * a picture (row-major cell colors, EMPTY = -1), the board rules (edges, slotCount),
  * and either a static tray to play as-is, generation settings to build one, or both.
+ * Version 2 adds a required `rules` section that turns mechanics on (Task 42: mystery cubes).
  */
 
+/** The classic format; every published level is version 1. */
 export const SCHEMA_VERSION = 1;
+/** Version 2: version 1 plus `rules` (mechanics). */
+export const MECHANICS_SCHEMA_VERSION = 2;
+/** The newest version this reader knows. */
+export const LATEST_SCHEMA_VERSION = MECHANICS_SCHEMA_VERSION;
 export const EMPTY = -1;
 
 export type Edges = "bottom" | "sides" | "all";
@@ -58,15 +64,37 @@ export interface DifficultyMetadata {
   greedy?: { solved: boolean; ticks: number; taps: number };
 }
 
+/** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
+export const MECHANICS = ["mystery"] as const;
+export type Mechanic = (typeof MECHANICS)[number];
+
+/** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
+export type MysteryReveal = "exposed" | "neighborCollected";
+export const MYSTERY_REVEALS: readonly MysteryReveal[] = ["exposed", "neighborCollected"];
+
+export interface MysteryCubeDefinition {
+  /** Row-major index into picture.cells; the cell's value is the cube's real (hidden) color. */
+  cell: number;
+  reveal: MysteryReveal;
+}
+
+/** Schema version 2: the mechanics turned on and each one's data. */
+export interface LevelRules {
+  mechanics: Mechanic[];
+  mystery?: { cubes: MysteryCubeDefinition[] };
+}
+
 export interface LevelDefinition {
   $schema?: string;
-  schemaVersion: 1;
+  schemaVersion: 1 | 2;
   levelId: string;
   themeId: string;
   name: string;
   picture: PictureDefinition;
   edges: Edges;
   slotCount: number;
+  /** Version 2 only, and required there. */
+  rules?: LevelRules;
   tray?: TrayDefinition;
   generation?: GenerationSettings;
   difficultyMetadata?: DifficultyMetadata;

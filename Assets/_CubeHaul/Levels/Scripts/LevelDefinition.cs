@@ -23,7 +23,17 @@ namespace CubeHaul.Levels
     /// <summary>A level: picture, board rules, and a static tray and/or the settings to generate one.</summary>
     public sealed class LevelDefinition
     {
+        /// <summary>
+        /// The classic format, and the version a new level starts with. Every published level is version 1, and stays so.
+        /// </summary>
         public const int CurrentSchemaVersion = 1;
+        /// <summary>
+        /// Version 2 (Task 42, docs/MECHANICS.md): version 1 plus a required <c>rules</c> section that turns mechanics on.
+        /// A level uses it only for mechanics; a reader that knows only version 1 rejects it instead of playing it wrong.
+        /// </summary>
+        public const int MechanicsSchemaVersion = 2;
+        /// <summary>The newest version this reader knows.</summary>
+        public const int LatestSchemaVersion = MechanicsSchemaVersion;
         /// <summary>Cell value for an empty (transparent) cell; the same as <see cref="Cells.Empty"/>.</summary>
         public const int Empty = Cells.Empty;
 
@@ -36,6 +46,10 @@ namespace CubeHaul.Levels
         public PictureDefinition Picture { get; set; }
         public OpenEdges Edges { get; set; }
         public int SlotCount { get; set; }
+        /// <summary>
+        /// The mechanics this level turns on and their data (schema version 2, Task 42), or null for a classic level.
+        /// </summary>
+        public LevelRules Rules { get; set; }
         /// <summary>The exact tray to play, or null for a generation-only level.</summary>
         public TrayDefinition Tray { get; set; }
         /// <summary>How to generate a tray, or null for a static-only level.</summary>
@@ -46,6 +60,9 @@ namespace CubeHaul.Levels
         public JsonValue Extensions { get; set; }
 
         public bool HasStaticTray => Tray != null;
+
+        /// <summary>Turns on at least one mechanic (Task 42): not a classic level.</summary>
+        public bool HasMechanics => Rules?.Mechanics != null && Rules.Mechanics.Length > 0;
 
         /// <summary>A fully independent copy: changing it (or the original) never affects the other.</summary>
         public LevelDefinition DeepCopy()
@@ -60,6 +77,7 @@ namespace CubeHaul.Levels
                 Picture = Picture?.DeepCopy(),
                 Edges = Edges,
                 SlotCount = SlotCount,
+                Rules = Rules?.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
                 Generation = Generation?.DeepCopy(),
                 DifficultyMetadata = DifficultyMetadata?.DeepCopy(),

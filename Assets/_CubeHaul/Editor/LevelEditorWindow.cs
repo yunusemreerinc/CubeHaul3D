@@ -365,6 +365,12 @@ namespace CubeHaul.EditorTools
         /// </summary>
         void AddToCatalog()
         {
+            if (draft.HasMystery)
+            {
+                // Levels with mechanics (Task 42) are published only with an approved content plan (docs/MECHANICS.md).
+                Say("A level with mystery cubes is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
+                return;
+            }
             string[] files = Directory.GetFiles(ContentFolder, "*" + LevelFiles.Extension);
             LevelRepository repo = LevelRepository.LoadDirectory(ContentFolder);
             if (repo.IndexOf(draft.LevelId) >= 0)
