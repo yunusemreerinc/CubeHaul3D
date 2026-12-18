@@ -85,13 +85,20 @@ namespace CubeHaul.Presentation.Grid
         readonly List<int> revealing = new List<int>();
         float[] revealProgress = new float[0];
         Vector3 cubeScale = Vector3.one;
-        // Iced cubes (Task 43): a frame of ice on the top, one instanced draw per layer count (1..3), always shown.
+        // Iced cubes (Task 43): a pale slab of ice on the top with a window on the cube's color (IceLook.Cover), and dark
+        // ink over it (IceLook.Marks: outline, window rim, a diamond per layer left), one ink mesh per layer count (1..3),
+        // always shown. A color symbol on an iced cube shrinks into the window, above the ice.
         static readonly Matrix4x4 IceOnTop = Matrix4x4.TRS(new Vector3(0, 0.51f, 0), Quaternion.identity, Vector3.one);
-        Material iceMaterial;
+        static readonly Matrix4x4 IceInkOnTop = Matrix4x4.TRS(new Vector3(0, 0.515f, 0), Quaternion.identity, Vector3.one);
+        static readonly Matrix4x4 SymbolInIce = Matrix4x4.TRS(new Vector3(0, 0.52f, 0), Quaternion.identity, new Vector3(0.34f, 1, 0.34f));
+        Material iceMaterial, iceInkMaterial;
         byte[] shownIce = new byte[0];
+        Mesh iceCover;
         Mesh[] iceMeshes = new Mesh[0];
         Matrix4x4[][] iceInstances = new Matrix4x4[0][];
+        Matrix4x4[][] iceInkInstances = new Matrix4x4[0][];
         int[] iceCounts = new int[0];
+        RenderParams iceCoverParams;
         RenderParams[] iceParams = new RenderParams[0];
 
         public CubeField Field => field;
@@ -185,10 +192,16 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>Is this cell's cube in its reveal pop now?</summary>
         public bool IsRevealing(int cell) => revealing.Contains(cell);
 
-        /// <summary>The material of the ice frames (Task 43), or null before a picture is shown.</summary>
+        /// <summary>The material of the pale ice slab (Task 43), or null before a picture is shown.</summary>
         public Material IceMaterial => iceMaterial;
 
-        /// <summary>The ice frame drawn for this many layers (1..3, tests), or null.</summary>
+        /// <summary>The material of the ice's dark ink: outline, window rim, layer diamonds; null before a picture.</summary>
+        public Material IceInkMaterial => iceInkMaterial;
+
+        /// <summary>The pale ice slab, the same for every layer count (tests), or null.</summary>
+        public Mesh IceCoverMesh => iceCover;
+
+        /// <summary>The ice's ink drawn for this many layers left (1..3, tests), or null.</summary>
         public Mesh IceMeshOf(int layers) => layers >= 1 && layers <= iceMeshes.Length ? iceMeshes[layers - 1] : null;
 
         /// <summary>Layers of ice drawn on this cell's cube now (0 = none).</summary>
@@ -255,6 +268,8 @@ namespace CubeHaul.Presentation.Grid
             CracksShown = 0;
             iceMaterial = MaterialFor(IceLook.Ice);
             iceMaterial.name = "Ice";
+            iceInkMaterial = MaterialFor(IceLook.Edge);
+            iceInkMaterial.name = "Ice ink";
             revealProgress = new float[field.CellCount];
             revealing.Clear();
             RevealsShown = 0;
@@ -428,10 +443,15 @@ namespace CubeHaul.Presentation.Grid
             mysteryMaterial = null;
             DestroyNow(iceMaterial);
             iceMaterial = null;
+            DestroyNow(iceInkMaterial);
+            iceInkMaterial = null;
             shownIce = new byte[0];
+            DestroyNow(iceCover);
+            iceCover = null;
             foreach (Mesh m in iceMeshes) DestroyNow(m);
             iceMeshes = new Mesh[0];
             iceInstances = new Matrix4x4[0][];
+            iceInkInstances = new Matrix4x4[0][];
             iceCounts = new int[0];
             iceParams = new RenderParams[0];
             IceDrawn = 0;
@@ -494,16 +514,27 @@ namespace CubeHaul.Presentation.Grid
                     reflectionProbeUsage = ReflectionProbeUsage.Off,
                 };
             }
-            // The ice frames (Task 43), one mesh per layer count; their matrices are sized when ice is first known.
+            // The ice (Task 43): one slab mesh, one ink mesh per layer count; their matrices are sized when ice is first known.
+            iceCover = FlatMesh(IceLook.Cover(), "Ice");
+            iceCoverParams = new RenderParams(iceMaterial)
+            {
+                shadowCastingMode = ShadowCastingMode.Off,
+                receiveShadows = true,
+                layer = gameObject.layer,
+                lightProbeUsage = LightProbeUsage.Off,
+                reflectionProbeUsage = ReflectionProbeUsage.Off,
+            };
             iceMeshes = new Mesh[IceCube.MaxLayers];
             iceInstances = new Matrix4x4[IceCube.MaxLayers][];
+            iceInkInstances = new Matrix4x4[IceCube.MaxLayers][];
             iceCounts = new int[IceCube.MaxLayers];
             iceParams = new RenderParams[IceCube.MaxLayers];
             for (int k = 0; k < IceCube.MaxLayers; k++)
             {
-                iceMeshes[k] = FlatMesh(IceLook.Frame(k + 1), "Ice " + (k + 1));
+                iceMeshes[k] = FlatMesh(IceLook.Marks(k + 1), "Ice ink " + (k + 1));
                 iceInstances[k] = new Matrix4x4[0];
-                iceParams[k] = new RenderParams(iceMaterial)
+                iceInkInstances[k] = new Matrix4x4[0];
+                iceParams[k] = new RenderParams(iceInkMaterial)
                 {
                     shadowCastingMode = ShadowCastingMode.Off,
                     receiveShadows = true,
@@ -583,7 +614,11 @@ namespace CubeHaul.Presentation.Grid
             }
             for (int k = 0; k < iceCounts.Length; k++)
                 for (int start = 0; start < iceCounts[k]; start += InstanceChunk)
-                    Graphics.RenderMeshInstanced(iceParams[k], iceMeshes[k], 0, iceInstances[k], Mathf.Min(InstanceChunk, iceCounts[k] - start), start);
+                {
+                    int count = Mathf.Min(InstanceChunk, iceCounts[k] - start);
+                    Graphics.RenderMeshInstanced(iceCoverParams, iceCover, 0, iceInstances[k], count, start);
+                    Graphics.RenderMeshInstanced(iceParams[k], iceMeshes[k], 0, iceInkInstances[k], count, start);
+                }
         }
 
         /// <summary>The matrices of the cubes still on the board, and the box round them for culling.</summary>
@@ -611,7 +646,11 @@ namespace CubeHaul.Presentation.Grid
             {
                 // Ice is first known when the board is bound; a layer count only ever loses cubes after that, but a
                 // cube can move down to it, so it grows when needed.
-                if (iceInstances[k].Length < iceCounts[k]) iceInstances[k] = new Matrix4x4[Mathf.Max(iceCounts[k], 2 * iceInstances[k].Length)];
+                if (iceInstances[k].Length < iceCounts[k])
+                {
+                    iceInstances[k] = new Matrix4x4[Mathf.Max(iceCounts[k], 2 * iceInstances[k].Length)];
+                    iceInkInstances[k] = new Matrix4x4[iceInstances[k].Length];
+                }
                 iceCounts[k] = 0;
             }
             for (int i = 0; i < cubes.Length; i++)
@@ -623,9 +662,10 @@ namespace CubeHaul.Presentation.Grid
                 if (shownIce[i] > 0)
                 {
                     int k = shownIce[i] - 1;
+                    iceInkInstances[k][iceCounts[k]] = m * IceInkOnTop;
                     iceInstances[k][iceCounts[k]++] = m * IceOnTop;
                 }
-                if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
+                if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * (shownIce[i] > 0 ? SymbolInIce : SymbolOnTop);
                 instances[c][instanceCounts[c]++] = m;
                 InstancedCount++;
                 Bounds b = go.GetComponent<MeshRenderer>().bounds;
@@ -651,6 +691,7 @@ namespace CubeHaul.Presentation.Grid
                 rp.worldBounds = bounds;
                 iceParams[k] = rp;
             }
+            iceCoverParams.worldBounds = bounds;
             HiddenDrawn = instanceCounts[mystery];
             IceDrawn = 0;
             for (int k = 0; k < iceCounts.Length; k++) IceDrawn += iceCounts[k];
