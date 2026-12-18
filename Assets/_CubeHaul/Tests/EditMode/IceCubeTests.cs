@@ -358,21 +358,53 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheIceFrameIsThickerWithMoreLayers()
+        public void TheIceShowsOneDiamondPerLayerLeft()
         {
-            Assert.That(IceLook.FrameWidth(0), Is.Zero);
-            Assert.That(IceLook.FrameWidth(1), Is.LessThan(IceLook.FrameWidth(2)));
-            Assert.That(IceLook.FrameWidth(2), Is.LessThan(IceLook.FrameWidth(3)));
-            Assert.That(IceLook.FrameWidth(3), Is.LessThan(0.25f), "the color still shows in the middle");
-            for (int layers = 1; layers <= 3; layers++)
+            float[] cover = IceLook.Cover();
+            Assert.That(cover.Length % 6, Is.Zero);
+            Assert.That(cover.All(v => !float.IsNaN(v) && Math.Abs(v) <= IceLook.Outer), Is.True);
+            Assert.That(IceLook.Window, Is.InRange(0.15f, 0.25f), "the cube's color still shows in the middle");
+            float bandIn = IceLook.Window + IceLook.WindowRim, bandOut = IceLook.Outer - IceLook.OutlineWidth;
+            float d = IceLook.DiamondSize;
+            int one = IceLook.Marks(1).Length;
+            for (int layers = 1; layers <= IceCube.MaxLayers; layers++)
             {
-                float[] t = IceLook.Frame(layers);
-                Assert.That(t.Length % 6, Is.Zero);
-                Assert.That(t.All(v => !float.IsNaN(v) && v >= -0.5f && v <= 0.5f), Is.True);
+                float[] marks = IceLook.Marks(layers);
+                Assert.That(marks.Length % 6, Is.Zero);
+                Assert.That(marks.All(v => !float.IsNaN(v) && Math.Abs(v) <= IceLook.Outer), Is.True);
+                Assert.That(marks.Length - one, Is.EqualTo((layers - 1) * 12), "one diamond (a quad) more per layer");
+                (float x, float y)[] c = IceLook.DiamondCenters(layers);
+                Assert.That(c.Length, Is.EqualTo(layers));
+                foreach ((float x, float y) in c)
+                {
+                    Assert.That(y, Is.LessThan(0), "below the window, on the side nearest the player");
+                    Assert.That((-y - d >= bandIn, -y + d <= bandOut, Math.Abs(x) + d <= bandOut), Is.EqualTo((true, true, true)), "on the ice, clear of the ink");
+                }
+                for (int k = 1; k < c.Length; k++) Assert.That(c[k].x - c[k - 1].x, Is.GreaterThan(2 * d), "apart");
+                Assert.That(c.Sum(p => p.x), Is.EqualTo(0).Within(1e-5), "centered");
             }
-            Assert.Throws<ArgumentOutOfRangeException>(() => IceLook.Frame(0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => IceLook.Frame(4));
-            Assert.That(IceLook.Ice.Luminance, Is.GreaterThan(0.85));
+            Assert.Throws<ArgumentOutOfRangeException>(() => IceLook.Marks(0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => IceLook.Marks(4));
+            Assert.Throws<ArgumentOutOfRangeException>(() => IceLook.DiamondCenters(4));
+        }
+
+        [Test]
+        public void TheIceStandsOutOnEveryColor()
+        {
+            // The pale ice and its dark ink are far apart in brightness, so on any cube one of them stands out: on a
+            // white cube the ink, on a dark one the ice.
+            Assert.That(IceLook.MinContrast, Is.GreaterThanOrEqualTo(0.3));
+            for (int r = 0; r < 256; r += 15)
+                for (int g = 0; g < 256; g += 15)
+                    for (int b = 0; b < 256; b += 15)
+                    {
+                        var color = new PaletteColor((byte)r, (byte)g, (byte)b);
+                        Assert.That(IceLook.Contrast(color), Is.GreaterThanOrEqualTo(IceLook.MinContrast - 1e-9), color.ToString());
+                    }
+            foreach (PaletteColor c in Sample().Picture.Palette.Select(PaletteColor.Parse))
+                Assert.That(IceLook.Contrast(c), Is.GreaterThanOrEqualTo(0.3), c.ToString());
+            // The ice is a blue, not a white: it is not taken for a white cube.
+            Assert.That(IceLook.Ice.B - IceLook.Ice.R, Is.GreaterThanOrEqualTo(40));
         }
 
         [Test]

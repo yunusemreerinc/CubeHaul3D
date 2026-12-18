@@ -2,6 +2,7 @@ using System.Collections;
 using System.IO;
 using System.Linq;
 using CubeHaul.Domain;
+using CubeHaul.Gameplay.Grid;
 using CubeHaul.Levels;
 using CubeHaul.Presentation;
 using CubeHaul.UI;
@@ -12,9 +13,10 @@ using UnityEngine.TestTools;
 namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
-    /// Task 43 in Play Mode (docs/MECHANICS.md): the ice sample in the game scene. Every iced cube is drawn with a pale
-    /// frame as thick as its layers; a layer the board breaks makes the frame thinner and the cube pop for a moment (not
-    /// with reduced motion); a melted cube has no frame. The view only shows the board's layers.
+    /// Task 43 in Play Mode (docs/MECHANICS.md): the ice sample in the game scene. Every iced cube is drawn under a pale
+    /// slab of ice with a window on its color and dark ink with one diamond per layer left; a layer the board breaks takes
+    /// a diamond away and makes the cube pop for a moment (not with reduced motion); a melted cube has no ice. The view
+    /// only shows the board's layers.
     /// </summary>
     public class IceSceneTests
     {
@@ -66,15 +68,21 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
-        public IEnumerator IcedCubesHaveAFrameThatThinsAsTheIceBreaks()
+        public IEnumerator IcedCubesShowTheirLayersAndLoseOneAsTheIceBreaks()
         {
             LevelDefinition level = Sample();
             Board board = level.CreateBoard();
             yield return Build(level, board, false);
             var grid = scene.Grid;
-            Assert.That(grid.IceMaterial, Is.Not.Null);
-            for (int layers = 1; layers <= IceCube.MaxLayers; layers++) Assert.That(grid.IceMeshOf(layers), Is.Not.Null, layers + " layers");
-            Assert.That(grid.IceDrawn, Is.EqualTo(level.Rules.Ice.Cubes.Length), "a frame on every iced cube");
+            Assert.That((grid.IceMaterial != null, grid.IceInkMaterial != null, grid.IceCoverMesh != null), Is.EqualTo((true, true, true)));
+            Color32 ice = grid.IceMaterial.GetColor("_BaseColor"), ink = grid.IceInkMaterial.GetColor("_BaseColor");
+            Assert.That((ice.r, ice.g, ice.b, ink.r, ink.g, ink.b), Is.EqualTo((IceLook.Ice.R, IceLook.Ice.G, IceLook.Ice.B, IceLook.Edge.R, IceLook.Edge.G, IceLook.Edge.B)));
+            for (int layers = 1; layers <= IceCube.MaxLayers; layers++)
+            {
+                Assert.That(grid.IceMeshOf(layers), Is.Not.Null, layers + " layers");
+                if (layers > 1) Assert.That(grid.IceMeshOf(layers).vertexCount, Is.GreaterThan(grid.IceMeshOf(layers - 1).vertexCount), "a diamond more");
+            }
+            Assert.That(grid.IceDrawn, Is.EqualTo(level.Rules.Ice.Cubes.Length), "ice on every iced cube");
             foreach (IceCubeDefinition c in level.Rules.Ice.Cubes)
                 Assert.That(grid.IceShown(c.Cell), Is.EqualTo(c.Layers), "cell " + c.Cell);
             int plain = Enumerable.Range(0, 49).First(i => level.Picture.Cells[i] != Cells.Empty && !level.Rules.Ice.Cubes.Any(c => c.Cell == i));
@@ -95,11 +103,11 @@ namespace CubeHaul.Tests.PlayMode
             int shown = grid.CracksShown;
             yield return null;
             Assert.That(grid.CracksShown, Is.EqualTo(shown), "told once");
-            Assert.That(grid.IceDrawn, Is.EqualTo(board.IcedCount), "a melted cube has no frame");
+            Assert.That(grid.IceDrawn, Is.EqualTo(board.IcedCount), "a melted cube has no ice");
         }
 
         [UnityTest]
-        public IEnumerator WithReducedMotionTheFrameThinsWithoutAPop()
+        public IEnumerator WithReducedMotionALayerGoesWithoutAPop()
         {
             LevelDefinition level = Sample();
             Board board = level.CreateBoard();
