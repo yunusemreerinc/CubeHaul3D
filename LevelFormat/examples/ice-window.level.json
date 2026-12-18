@@ -1,0 +1,66 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "ice-window",
+  "themeId": "default",
+  "name": "Ice Window",
+  "picture": {
+    "width": 7,
+    "height": 7,
+    "palette": ["#4aa3df", "#f2f6fa", "#2c4f86"],
+    "cells": [
+      -1, 2, 2, 2, 2, 2,-1,
+       2, 1, 1, 1, 1, 1, 2,
+       2, 1, 0, 0, 0, 1, 2,
+       2, 1, 0, 1, 0, 1, 2,
+       2, 1, 0, 0, 0, 1, 2,
+       2, 1, 1, 1, 1, 1, 2,
+       0, 0, 0, 0, 0, 0, 0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["ice"],
+    "ice": {
+      "cubes": [
+        { "cell": 45, "layers": 1 },
+        { "cell": 35, "layers": 2 },
+        { "cell": 41, "layers": 2 },
+        { "cell": 24, "layers": 3 },
+        { "cell": 8, "layers": 1 },
+        { "cell": 12, "layers": 2 }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 4, "color": 2, "count": 7 }
+      ],
+      [
+        { "id": 2, "color": 1, "count": 11 }
+      ],
+      [
+        { "id": 0, "color": 0, "count": 6 },
+        { "id": 5, "color": 2, "count": 8 }
+      ],
+      [
+        { "id": 1, "color": 0, "count": 9 },
+        { "id": 3, "color": 1, "count": 6 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.3,
+    "targetWinRate": 1,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.9166666666666666,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 15, "taps": 6}
+  }
+}

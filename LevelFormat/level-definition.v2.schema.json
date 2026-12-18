@@ -107,7 +107,8 @@
           "uniqueItems": true,
           "items": {
             "enum": [
-              "mystery"
+              "mystery",
+              "ice"
             ]
           }
         },
@@ -128,33 +129,82 @@
               }
             }
           }
-        }
-      },
-      "if": {
-        "required": [
-          "mechanics"
-        ],
-        "properties": {
-          "mechanics": {
-            "type": "array",
-            "contains": {
-              "const": "mystery"
+        },
+        "ice": {
+          "description": "Iced cubes (Task 43): a cube frozen under 1 to 3 layers of ice; each collection of an orthogonal neighbor takes one layer off.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cubes"
+          ],
+          "properties": {
+            "cubes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/iceCube"
+              }
             }
           }
         }
       },
-      "then": {
-        "required": [
-          "mystery"
-        ]
-      },
-      "else": {
-        "not": {
-          "required": [
-            "mystery"
-          ]
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "mystery"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "mystery"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "mystery"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "ice"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "ice"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "ice"
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     "tray": {
       "description": "Static tray: the exact crates to play. columns[c][0] is the front crate of column c.",
@@ -335,6 +385,28 @@
             "exposed",
             "neighborCollected"
           ]
+        }
+      }
+    },
+    "iceCube": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell",
+        "layers"
+      ],
+      "properties": {
+        "cell": {
+          "description": "Row-major index into picture.cells.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "layers": {
+          "description": "Layers of ice, 1 to 3.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
         }
       }
     }

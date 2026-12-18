@@ -310,7 +310,11 @@ namespace CubeHaul.EditorTools
                 EditorUtility.DisplayProgressBar("Level Editor", "Generating the tray…", 0.5f);
                 BakeResult baked = draft.Generate();
                 DifficultyMetadata d = draft.Difficulty;
-                generateResult = $"{(baked.Verified ? "Verified solvable" : "NOT verified solvable")}: {draft.Tray.Columns.Length} columns, {draft.Tray.BlockCount} crates. " +
+                // With mechanics the generator's own check is for the classic picture; the verdict is the solver's, with the rules.
+                string verdict = baked.RulesCheck.HasValue
+                    ? (baked.Verified ? "Verified solvable with its mechanics" : "NOT verified solvable with its mechanics")
+                    : (baked.Verified ? "Verified solvable" : "NOT verified solvable");
+                generateResult = $"{verdict}: {draft.Tray.Columns.Length} columns, {draft.Tray.BlockCount} crates. " +
                                  $"Win rate {d.WinRate:P0} ({DifficultyLabels.ToJson(d.Label)}), greedy {(d.Greedy != null && d.Greedy.Solved ? "solves it" : "does not solve it")}.";
                 greedyResult = winRateResult = null;
             }
@@ -365,10 +369,10 @@ namespace CubeHaul.EditorTools
         /// </summary>
         void AddToCatalog()
         {
-            if (draft.HasMystery)
+            if (draft.HasMechanics)
             {
-                // Levels with mechanics (Task 42) are published only with an approved content plan (docs/MECHANICS.md).
-                Say("A level with mystery cubes is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
+                // Levels with mechanics (Tasks 42–43) are published only with an approved content plan (docs/MECHANICS.md).
+                Say("A level with mystery or iced cubes is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
                 return;
             }
             string[] files = Directory.GetFiles(ContentFolder, "*" + LevelFiles.Extension);

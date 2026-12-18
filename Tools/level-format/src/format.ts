@@ -6,7 +6,7 @@
 import type { LevelDefinition } from "./levelDefinition";
 
 const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
-const RULES_ORDER = ["mechanics", "mystery"];
+const RULES_ORDER = ["mechanics", "mystery", "ice"];
 const GENERATION_ORDER = ["seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates"];
 const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 
@@ -57,13 +57,15 @@ export function formatLevelDefinition(level: LevelDefinition): string {
       ks.forEach((k, j) => {
         const mc = j < ks.length - 1 ? "," : "";
         const section = r[k] as { cubes?: unknown };
-        if (k === "mystery" && section && Array.isArray(section.cubes)) {
-          const cubes = section.cubes as { cell: number; reveal: string }[];
-          lines.push(`    "mystery": {`);
+        if ((k === "mystery" || k === "ice") && section && Array.isArray(section.cubes)) {
+          const cubes = section.cubes as Record<string, unknown>[];
+          lines.push(`    ${JSON.stringify(k)}: {`);
           if (cubes.length === 0) lines.push(`      "cubes": []`);
           else {
             lines.push(`      "cubes": [`);
-            cubes.forEach((m, i) => lines.push(`        { "cell": ${m.cell}, "reveal": ${JSON.stringify(m.reveal)} }${i < cubes.length - 1 ? "," : ""}`));
+            // cell first, then its rule, whatever order the object came in (the C# writer builds them in this order).
+            const cube = (m: Record<string, unknown>) => Object.fromEntries(ordered(m, ["cell", "reveal", "layers"]).map((x) => [x, m[x]]));
+            cubes.forEach((m, i) => lines.push(`        ${inline(cube(m)).replace(/\{/g, "{ ").replace(/\}/g, " }")}${i < cubes.length - 1 ? "," : ""}`));
             lines.push(`      ]`);
           }
           lines.push(`    }${mc}`);

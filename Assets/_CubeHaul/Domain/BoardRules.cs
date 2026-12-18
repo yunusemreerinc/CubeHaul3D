@@ -42,34 +42,66 @@ namespace CubeHaul.Domain
     }
 
     /// <summary>
+    /// One iced cube of a board (Task 43, docs/MECHANICS.md): its cell and how many layers of ice it starts with (1 to
+    /// <see cref="MaxLayers"/>). Until the last layer is gone it is a full cell like any cube (it blocks the way) but no
+    /// truck can be sent for it; each collection of a cube right next to it (not diagonal; a claim is not enough) takes one
+    /// layer off. Melting never adds or removes a cube: once free, it is collected by an ordinary truck of its color.
+    /// </summary>
+    public readonly struct IceCube : IEquatable<IceCube>
+    {
+        public const int MinLayers = 1;
+        public const int MaxLayers = 3;
+
+        public int Cell { get; }
+        public int Layers { get; }
+
+        public IceCube(int cell, int layers)
+        {
+            Cell = cell;
+            Layers = layers;
+        }
+
+        public bool Equals(IceCube other) => Cell == other.Cell && Layers == other.Layers;
+        public override bool Equals(object obj) => obj is IceCube o && Equals(o);
+        public override int GetHashCode() => Cell * 4 + Layers;
+        public override string ToString() => $"iced cube {Cell} ({Layers} layers)";
+    }
+
+    /// <summary>
     /// The rules a board plays by beyond cube-hunt's (Task 42, docs/MECHANICS.md): a level turns each on explicitly, and a
     /// board without any (<see cref="Classic"/>) plays exactly as cube-hunt. Immutable.
     /// </summary>
     public sealed class BoardRules
     {
-        static readonly MysteryCube[] None = new MysteryCube[0];
-
         /// <summary>No extra rule: cube-hunt's board.</summary>
         public static readonly BoardRules Classic = new BoardRules(null);
 
         readonly MysteryCube[] mystery;
+        readonly IceCube[] ice;
 
         /// <param name="mystery">The mystery cubes (copied); null or empty for none.</param>
-        public BoardRules(IReadOnlyList<MysteryCube> mystery)
+        /// <param name="ice">The iced cubes (Task 43, copied); null or empty for none.</param>
+        public BoardRules(IReadOnlyList<MysteryCube> mystery, IReadOnlyList<IceCube> ice = null)
         {
-            if (mystery == null || mystery.Count == 0)
-            {
-                this.mystery = None;
-                return;
-            }
-            this.mystery = new MysteryCube[mystery.Count];
-            for (int k = 0; k < mystery.Count; k++) this.mystery[k] = mystery[k];
+            this.mystery = Copy(mystery);
+            this.ice = Copy(ice);
+        }
+
+        static T[] Copy<T>(IReadOnlyList<T> list)
+        {
+            if (list == null || list.Count == 0) return Array.Empty<T>();
+            var copy = new T[list.Count];
+            for (int k = 0; k < list.Count; k++) copy[k] = list[k];
+            return copy;
         }
 
         /// <summary>The mystery cubes, in the level's order.</summary>
         public IReadOnlyList<MysteryCube> Mystery => mystery;
 
+        /// <summary>The iced cubes (Task 43), in the level's order.</summary>
+        public IReadOnlyList<IceCube> Ice => ice;
+
         /// <summary>No extra rule is on.</summary>
-        public bool IsClassic => mystery.Length == 0;
+        public bool IsClassic => mystery.Length == 0 && ice.Length == 0;
     }
 }

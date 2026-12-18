@@ -37,6 +37,8 @@ namespace CubeHaul.Levels.Editing
         GenerationSettings generation = new GenerationSettings { Seed = 1, Shuffle = 0.2, TargetWinRate = 1, Columns = GenerationSettings.DefaultColumns, BigChance = GenerationSettings.DefaultBigChance, Candidates = GenerationSettings.DefaultCandidates };
         /// <summary>Mystery cubes (Task 42), in the order they were marked.</summary>
         readonly List<MysteryCubeDefinition> mystery = new List<MysteryCubeDefinition>();
+        /// <summary>Iced cubes (Task 43), in the order they were marked.</summary>
+        readonly List<IceCubeDefinition> ice = new List<IceCubeDefinition>();
 
         public string LevelId { get; set; } = "my-level";
         public string ThemeId { get; set; } = "default";
@@ -143,6 +145,7 @@ namespace CubeHaul.Levels.Editing
             byte[] small = ImageScaler.Resize(source, sourceWidth, sourceHeight, w, h, sourceBottomUp);
             picture = ImageQuantizer.Quantize(small, w, h, maxColors, alphaThreshold);
             mystery.Clear(); // a new picture: the old cells mean nothing on it
+            ice.Clear();
             Invalidate();
         }
 
@@ -163,6 +166,9 @@ namespace CubeHaul.Levels.Editing
             if (level.Rules != null && level.Rules.Has(Mechanics.MysteryName) && level.Rules.Mystery?.Cubes != null)
                 foreach (MysteryCubeDefinition m in level.Rules.Mystery.Cubes)
                     if (m != null) draft.mystery.Add(m.DeepCopy());
+            if (level.Rules != null && level.Rules.Has(Mechanics.IceName) && level.Rules.Ice?.Cubes != null)
+                foreach (IceCubeDefinition c in level.Rules.Ice.Cubes)
+                    if (c != null) draft.ice.Add(c.DeepCopy());
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -205,7 +211,12 @@ namespace CubeHaul.Levels.Editing
             int i = y * picture.Width + x;
             if (picture.Cells[i] == color) return false;
             picture.Cells[i] = color;
-            if (color == Cells.Empty) mystery.RemoveAll(m => m.Cell == i); // no cube, no mystery
+            if (color == Cells.Empty)
+            {
+                // No cube, no mystery and no ice.
+                mystery.RemoveAll(m => m.Cell == i);
+                ice.RemoveAll(c => c.Cell == i);
+            }
             Invalidate();
             return true;
         }
@@ -235,6 +246,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (reveal != MysteryReveal.None && HasIce) return false; // not combined with ice yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -247,6 +259,52 @@ namespace CubeHaul.Levels.Editing
             else if (now == null) mystery.Add(new MysteryCubeDefinition(i, reveal));
             else if (now.Reveal == reveal) return false;
             else now.Reveal = reveal;
+            Difficulty = null;
+            LastBuild = null;
+            Version++;
+            return true;
+        }
+
+        // ---- Iced cubes (Task 43, docs/MECHANICS.md): basic authoring, like the mystery cubes ----
+
+        /// <summary>The iced cubes marked so far (copies), in order.</summary>
+        public IReadOnlyList<IceCubeDefinition> IceCubes => ice.Select(c => c.DeepCopy()).ToList();
+
+        /// <summary>Has the level any iced cube (it is then written as schema version 2)?</summary>
+        public bool HasIce => ice.Count > 0;
+
+        /// <summary>Has the level any mechanic (mystery or ice)?</summary>
+        public bool HasMechanics => HasMystery || HasIce;
+
+        /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
+        public int IceAt(int x, int y)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return 0;
+            int i = y * picture.Width + x;
+            return ice.Find(c => c.Cell == i)?.Layers ?? 0;
+        }
+
+        /// <summary>
+        /// Ices a cube under 1 to 3 layers, or frees it (0). Only cubes can be, and not in a level with mystery cubes (the
+        /// two are not combined yet): false then, or for a layer count outside 0..3, or no change. The tray stays, its
+        /// difficulty is dropped, as with <see cref="SetMystery"/>. Whether the ice can ever melt is in <see cref="Problems"/>.
+        /// </summary>
+        public bool SetIce(int x, int y, int layers)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (layers < 0 || layers > IceCube.MaxLayers) return false;
+            if (layers > 0 && HasMystery) return false;
+            int i = y * picture.Width + x;
+            if (picture.Cells[i] == Cells.Empty) return false;
+            IceCubeDefinition now = ice.Find(c => c.Cell == i);
+            if (layers == 0)
+            {
+                if (now == null) return false;
+                ice.Remove(now);
+            }
+            else if (now == null) ice.Add(new IceCubeDefinition(i, layers));
+            else if (now.Layers == layers) return false;
+            else now.Layers = layers;
             Difficulty = null;
             LastBuild = null;
             Version++;
@@ -316,8 +374,8 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
-                // Mystery cubes need schema version 2 and its rules (Task 42); a classic level stays version 1.
-                SchemaVersion = HasMystery ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
+                // Mechanics need schema version 2 and its rules (Tasks 42–43); a classic level stays version 1.
+                SchemaVersion = HasMechanics ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
                 ThemeId = ThemeId,
                 Name = Name,
@@ -326,6 +384,8 @@ namespace CubeHaul.Levels.Editing
                 SlotCount = slotCount,
                 Rules = HasMystery
                     ? new LevelRules { Mechanics = new[] { Mechanics.MysteryName }, Mystery = new MysteryRules(mystery.ToArray()) }
+                    : HasIce
+                    ? new LevelRules { Mechanics = new[] { Mechanics.IceName }, Ice = new IceRules(ice.ToArray()) }
                     : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
@@ -356,8 +416,20 @@ namespace CubeHaul.Levels.Editing
             if (!IsGenerated) problems.Add("no tray yet: generate one");
             else if (LastBuild != null && !LastBuild.Verified) problems.Add("the generated tray could not be verified solvable: try another seed or shuffle");
             // The editor's own check plays with every color known (the player's hints never do, Task 42).
-            if (IsGenerated && HasMystery && problems.Count == 0 && !GreedySolver.Solve(ToDefinition()).Solved)
-                problems.Add("with its mystery cubes the simple player does not clear the board: move them, or generate again");
+            if (HasMechanics && problems.Count == 0)
+            {
+                LevelDefinition level = ToDefinition();
+                MechanicCheck.Result dead = MechanicCheck.Analyze(level);
+                string what = HasMystery ? "mystery" : "iced";
+                if (!dead.AllClear)
+                    problems.Add($"its {what} cubes leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
+                else if (IsGenerated)
+                {
+                    SolveCheck check = GreedySolver.Check(level);
+                    if (check.Verdict == SolveVerdict.Unsupported) problems.Add("cannot be verified: " + check.Reason);
+                    else if (!check.Solved) problems.Add($"with its {what} cubes the simple player does not clear the board: move them, or generate again");
+                }
+            }
             return problems;
         }
 

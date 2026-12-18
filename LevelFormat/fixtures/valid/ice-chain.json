@@ -1,0 +1,50 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "row-ice",
+  "themeId": "default",
+  "name": "Ice Fixture",
+  "picture": {
+    "width": 4,
+    "height": 1,
+    "palette": [
+      "#ff0000"
+    ],
+    "cells": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "ice"
+    ],
+    "ice": {
+      "cubes": [
+        {
+          "cell": 1,
+          "layers": 2
+        },
+        {
+          "cell": 2,
+          "layers": 1
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 4
+        }
+      ]
+    ]
+  }
+}

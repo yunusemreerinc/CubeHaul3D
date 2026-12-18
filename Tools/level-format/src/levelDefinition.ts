@@ -65,7 +65,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery"] as const;
+export const MECHANICS = ["mystery", "ice"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -78,10 +78,26 @@ export interface MysteryCubeDefinition {
   reveal: MysteryReveal;
 }
 
+/** Layers of ice an iced cube starts with (Task 43). */
+export const ICE_LAYERS = [1, 3] as const;
+
+export interface IceCubeDefinition {
+  /** Row-major index into picture.cells. */
+  cell: number;
+  /** 1 to 3; one is lost per collection of an orthogonal neighbor. */
+  layers: number;
+}
+
 /** Schema version 2: the mechanics turned on and each one's data. */
 export interface LevelRules {
   mechanics: Mechanic[];
   mystery?: { cubes: MysteryCubeDefinition[] };
+  ice?: { cubes: IceCubeDefinition[] };
+}
+
+/** May one level turn both on? None yet (Gate H, docs/MECHANICS.md): one mechanic per level. */
+export function canCombine(_a: string, _b: string): boolean {
+  return false;
 }
 
 export interface LevelDefinition {

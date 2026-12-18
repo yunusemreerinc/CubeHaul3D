@@ -176,13 +176,13 @@ namespace CubeHaul.Tests.EditMode
         public void TheCheckFindsCubesThatNeverShow()
         {
             // Two hidden neighbors waiting on each other.
-            MysteryCheck.Result r = MysteryCheck.Analyze(2, 1, new[] { 0, 1 }, 2, OpenEdges.Bottom, new BoardRules(new[] { ByNeighbor(0), ByNeighbor(1) }));
+            MechanicCheck.Result r = MechanicCheck.Analyze(2, 1, new[] { 0, 1 }, 2, OpenEdges.Bottom, new BoardRules(new[] { ByNeighbor(0), ByNeighbor(1) }));
             Assert.That((r.NeverRevealed(0), r.NeverRevealed(1), r.Stranded, r.AllClear), Is.EqualTo((true, true, 2, false)));
 
-            MysteryCheck.Result start = MysteryCheck.Analyze(1, 2, new[] { 0, 1 }, 2, OpenEdges.Bottom, new BoardRules(new[] { Exposed(1) }));
+            MechanicCheck.Result start = MechanicCheck.Analyze(1, 2, new[] { 0, 1 }, 2, OpenEdges.Bottom, new BoardRules(new[] { Exposed(1) }));
             Assert.That((start.RevealedAtStart(1), start.AllClear), Is.EqualTo((true, true)));
 
-            MysteryCheck.Result sample = MysteryCheck.Analyze(Sample());
+            MechanicCheck.Result sample = MechanicCheck.Analyze(Sample());
             Assert.That(sample.AllClear, Is.True);
             Assert.That(Enumerable.Range(0, 49).Any(sample.RevealedAtStart), Is.False);
         }

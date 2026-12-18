@@ -197,6 +197,109 @@
     ],
     "schemaRejects": true
   },
+  "ice-cell-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_ICE_CELL",
+        "path": "/rules/ice/cubes/1/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "ice-cell-empty.json": {
+    "errors": [
+      {
+        "code": "ICE_CELL",
+        "path": "/rules/ice/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "ice-cell-outside.json": {
+    "errors": [
+      {
+        "code": "ICE_CELL",
+        "path": "/rules/ice/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "ice-cube-missing-layers.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/ice/cubes/0/layers"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "ice-layers-four.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/ice/cubes/0/layers"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "ice-layers-fraction.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/ice/cubes/0/layers"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "ice-layers-zero.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/ice/cubes/0/layers"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "ice-locked-pair.json": {
+    "errors": [
+      {
+        "code": "ICE_NEVER_MELTS",
+        "path": "/rules/ice/cubes/0"
+      },
+      {
+        "code": "ICE_NEVER_MELTS",
+        "path": "/rules/ice/cubes/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "ice-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/ice"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "ice-too-thick.json": {
+    "errors": [
+      {
+        "code": "ICE_NEVER_MELTS",
+        "path": "/rules/ice/cubes/0"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "ice-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "level-id-pattern.json": {
     "errors": [
       {
@@ -271,6 +374,15 @@
       }
     ],
     "schemaRejects": true
+  },
+  "mechanics-not-combinable.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
   },
   "mechanics-without-tray.json": {
     "errors": [
@@ -468,7 +580,7 @@
     "errors": [
       {
         "code": "UNKNOWN_FIELD",
-        "path": "/rules/ice"
+        "path": "/rules/rainbow"
       }
     ],
     "schemaRejects": true

@@ -85,6 +85,14 @@ namespace CubeHaul.Presentation.Grid
         readonly List<int> revealing = new List<int>();
         float[] revealProgress = new float[0];
         Vector3 cubeScale = Vector3.one;
+        // Iced cubes (Task 43): a frame of ice on the top, one instanced draw per layer count (1..3), always shown.
+        static readonly Matrix4x4 IceOnTop = Matrix4x4.TRS(new Vector3(0, 0.51f, 0), Quaternion.identity, Vector3.one);
+        Material iceMaterial;
+        byte[] shownIce = new byte[0];
+        Mesh[] iceMeshes = new Mesh[0];
+        Matrix4x4[][] iceInstances = new Matrix4x4[0][];
+        int[] iceCounts = new int[0];
+        RenderParams[] iceParams = new RenderParams[0];
 
         public CubeField Field => field;
         public CubePool Pool => pool;
@@ -177,6 +185,21 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>Is this cell's cube in its reveal pop now?</summary>
         public bool IsRevealing(int cell) => revealing.Contains(cell);
 
+        /// <summary>The material of the ice frames (Task 43), or null before a picture is shown.</summary>
+        public Material IceMaterial => iceMaterial;
+
+        /// <summary>The ice frame drawn for this many layers (1..3, tests), or null.</summary>
+        public Mesh IceMeshOf(int layers) => layers >= 1 && layers <= iceMeshes.Length ? iceMeshes[layers - 1] : null;
+
+        /// <summary>Layers of ice drawn on this cell's cube now (0 = none).</summary>
+        public int IceShown(int cell) => cell >= 0 && cell < shownIce.Length ? shownIce[cell] : 0;
+
+        /// <summary>Iced cubes drawn instanced in the last frame.</summary>
+        public int IceDrawn { get; private set; }
+
+        /// <summary>Layers of ice seen breaking on screen since the picture was shown (each once).</summary>
+        public int CracksShown { get; private set; }
+
         /// <summary>The material of the bed under this cell's cube now (its color's, or the mystery gray), or null.</summary>
         public Material BedMaterialAt(int cell) => HasBed(cell) && bedGroup[cell] >= 0 && bedGroup[cell] < bedMaterials.Length ? bedMaterials[bedGroup[cell]] : null;
 
@@ -228,6 +251,10 @@ namespace CubeHaul.Presentation.Grid
             mysteryMaterial.name = "Cube mystery";
             cubes = new GameObject[field.CellCount];
             shownHidden = new bool[field.CellCount];
+            shownIce = new byte[field.CellCount];
+            CracksShown = 0;
+            iceMaterial = MaterialFor(IceLook.Ice);
+            iceMaterial.name = "Ice";
             revealProgress = new float[field.CellCount];
             revealing.Clear();
             RevealsShown = 0;
@@ -277,6 +304,19 @@ namespace CubeHaul.Presentation.Grid
                     instancesDirty = true;
                     regroup = true;
                 }
+                int layers = field.IceOf(cell);
+                if (layers != shownIce[cell])
+                {
+                    // Ice the board has put on (when bound) or broken: a layer less plays the pop, the rule is the board's.
+                    bool cracked = layers < shownIce[cell];
+                    shownIce[cell] = (byte)layers;
+                    if (cracked)
+                    {
+                        CracksShown++;
+                        StartPop(cell);
+                    }
+                    instancesDirty = true;
+                }
                 if (state != CubeState.Empty) continue; // claimed: the cube stays where it is
                 if (cubes[cell] == null) continue; // taken by its truck (TakeCube)
                 pool.Release(cubes[cell]);
@@ -300,6 +340,12 @@ namespace CubeHaul.Presentation.Grid
         void StartReveal(int cell)
         {
             RevealsShown++;
+            StartPop(cell);
+        }
+
+        /// <summary>The cube's short pop (a mystery revealed, a layer of ice broken), unless motion is reduced.</summary>
+        void StartPop(int cell)
+        {
             if (ReducedMotion || !Application.isPlaying || cubes[cell] == null) return;
             revealProgress[cell] = 0;
             if (!revealing.Contains(cell)) revealing.Add(cell);
@@ -380,6 +426,15 @@ namespace CubeHaul.Presentation.Grid
             materials = new Material[0];
             DestroyNow(mysteryMaterial);
             mysteryMaterial = null;
+            DestroyNow(iceMaterial);
+            iceMaterial = null;
+            shownIce = new byte[0];
+            foreach (Mesh m in iceMeshes) DestroyNow(m);
+            iceMeshes = new Mesh[0];
+            iceInstances = new Matrix4x4[0][];
+            iceCounts = new int[0];
+            iceParams = new RenderParams[0];
+            IceDrawn = 0;
             shownHidden = new bool[0];
             bedGroup = new int[0];
             revealProgress = new float[0];
@@ -431,6 +486,24 @@ namespace CubeHaul.Presentation.Grid
                 symbolMeshes[c] = c < colors ? SymbolMesh(c) : FlatMesh(ColorSymbols.QuestionMark(), "Question mark");
                 symbolInstances[c] = new Matrix4x4[counts[c]];
                 symbolParams[c] = new RenderParams(InkFor(c < colors ? field.Palette[c] : MysteryLook.Cube))
+                {
+                    shadowCastingMode = ShadowCastingMode.Off,
+                    receiveShadows = true,
+                    layer = gameObject.layer,
+                    lightProbeUsage = LightProbeUsage.Off,
+                    reflectionProbeUsage = ReflectionProbeUsage.Off,
+                };
+            }
+            // The ice frames (Task 43), one mesh per layer count; their matrices are sized when ice is first known.
+            iceMeshes = new Mesh[IceCube.MaxLayers];
+            iceInstances = new Matrix4x4[IceCube.MaxLayers][];
+            iceCounts = new int[IceCube.MaxLayers];
+            iceParams = new RenderParams[IceCube.MaxLayers];
+            for (int k = 0; k < IceCube.MaxLayers; k++)
+            {
+                iceMeshes[k] = FlatMesh(IceLook.Frame(k + 1), "Ice " + (k + 1));
+                iceInstances[k] = new Matrix4x4[0];
+                iceParams[k] = new RenderParams(iceMaterial)
                 {
                     shadowCastingMode = ShadowCastingMode.Off,
                     receiveShadows = true,
@@ -508,6 +581,9 @@ namespace CubeHaul.Presentation.Grid
                     SymbolDraws++;
                 }
             }
+            for (int k = 0; k < iceCounts.Length; k++)
+                for (int start = 0; start < iceCounts[k]; start += InstanceChunk)
+                    Graphics.RenderMeshInstanced(iceParams[k], iceMeshes[k], 0, iceInstances[k], Mathf.Min(InstanceChunk, iceCounts[k] - start), start);
         }
 
         /// <summary>The matrices of the cubes still on the board, and the box round them for culling.</summary>
@@ -528,12 +604,27 @@ namespace CubeHaul.Presentation.Grid
                 instances[mystery] = new Matrix4x4[hidden];
                 symbolInstances[mystery] = new Matrix4x4[hidden];
             }
+            for (int k = 0; k < iceCounts.Length; k++) iceCounts[k] = 0;
+            for (int i = 0; i < cubes.Length; i++)
+                if (cubes[i] != null && shownIce[i] > 0) iceCounts[shownIce[i] - 1]++;
+            for (int k = 0; k < iceCounts.Length; k++)
+            {
+                // Ice is first known when the board is bound; a layer count only ever loses cubes after that, but a
+                // cube can move down to it, so it grows when needed.
+                if (iceInstances[k].Length < iceCounts[k]) iceInstances[k] = new Matrix4x4[Mathf.Max(iceCounts[k], 2 * iceInstances[k].Length)];
+                iceCounts[k] = 0;
+            }
             for (int i = 0; i < cubes.Length; i++)
             {
                 GameObject go = cubes[i];
                 if (go == null) continue;
                 int c = GroupOf(i);
                 Matrix4x4 m = go.transform.localToWorldMatrix;
+                if (shownIce[i] > 0)
+                {
+                    int k = shownIce[i] - 1;
+                    iceInstances[k][iceCounts[k]++] = m * IceOnTop;
+                }
                 if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
                 instances[c][instanceCounts[c]++] = m;
                 InstancedCount++;
@@ -554,7 +645,15 @@ namespace CubeHaul.Presentation.Grid
                 rp.worldBounds = bounds;
                 symbolParams[c] = rp;
             }
+            for (int k = 0; k < iceParams.Length; k++)
+            {
+                RenderParams rp = iceParams[k];
+                rp.worldBounds = bounds;
+                iceParams[k] = rp;
+            }
             HiddenDrawn = instanceCounts[mystery];
+            IceDrawn = 0;
+            for (int k = 0; k < iceCounts.Length; k++) IceDrawn += iceCounts[k];
             SymbolCount = showSymbols ? InstancedCount : HiddenDrawn;
         }
 

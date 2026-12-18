@@ -7,33 +7,40 @@ using UnityEngine;
 namespace CubeHaul.EditorTools
 {
     /// <summary>
-    /// CubeHaul > Levels > Play Mystery Sample (Task 42, docs/MECHANICS.md): plays LevelFormat/examples/mystery-gift.level.json
-    /// in the game scene, the way the level editor's test button does (<see cref="EditorTestLevel"/>). The sample is not
-    /// in the catalog and never published; this is how it is looked at by hand.
+    /// CubeHaul > Levels > Play Mystery Sample / Play Ice Sample (Tasks 42–43, docs/MECHANICS.md): plays a mechanic's sample
+    /// level from LevelFormat/examples in the game scene, the way the level editor's test button does
+    /// (<see cref="EditorTestLevel"/>). The samples are not in the catalog and never published; this is how they are looked
+    /// at by hand.
     /// </summary>
     public static class MechanicSampleMenu
     {
         public const string SamplePath = "LevelFormat/examples/mystery-gift.level.json";
+        public const string IceSamplePath = "LevelFormat/examples/ice-window.level.json";
 
         [MenuItem("CubeHaul/Levels/Play Mystery Sample")]
-        public static void PlayMysterySample()
+        public static void PlayMysterySample() => Play(SamplePath);
+
+        [MenuItem("CubeHaul/Levels/Play Ice Sample")]
+        public static void PlayIceSample() => Play(IceSamplePath);
+
+        static void Play(string samplePath)
         {
             if (EditorApplication.isPlaying)
             {
                 Debug.LogWarning("CubeHaul: stop Play Mode first, then play the sample again.");
                 return;
             }
-            string path = Path.GetFullPath(Path.Combine(Application.dataPath, "..", SamplePath));
+            string path = Path.GetFullPath(Path.Combine(Application.dataPath, "..", samplePath));
             if (!File.Exists(path))
             {
-                Debug.LogError("CubeHaul: the mystery sample is missing: " + path);
+                Debug.LogError("CubeHaul: the sample is missing: " + path);
                 return;
             }
             string text = File.ReadAllText(path);
             LevelReadResult read = LevelDefinitionReader.Read(text);
             if (!read.Ok)
             {
-                Debug.LogError("CubeHaul: the mystery sample does not read: " + read.Describe());
+                Debug.LogError("CubeHaul: the sample does not read: " + read.Describe());
                 return;
             }
             EditorTestLevel.Put(text);

@@ -1,0 +1,68 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "ring-ice",
+  "themeId": "default",
+  "name": "Ice Fixture",
+  "picture": {
+    "width": 3,
+    "height": 3,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery",
+      "ice"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 4,
+          "reveal": "neighborCollected"
+        }
+      ]
+    },
+    "ice": {
+      "cubes": [
+        {
+          "cell": 1,
+          "layers": 1
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 8
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}
