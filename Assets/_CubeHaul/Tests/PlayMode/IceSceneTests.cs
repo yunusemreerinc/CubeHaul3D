@@ -13,10 +13,10 @@ using UnityEngine.TestTools;
 namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
-    /// Task 43 in Play Mode (docs/MECHANICS.md): the ice sample in the game scene. Every iced cube is drawn under a pale
-    /// slab of ice with a window on its color and dark ink with one diamond per layer left; a layer the board breaks takes
-    /// a diamond away and makes the cube pop for a moment (not with reduced motion); a melted cube has no ice. The view
-    /// only shows the board's layers.
+    /// Task 43 in Play Mode (docs/MECHANICS.md): the ice sample in the game scene. Every iced cube is sealed in a
+    /// see-through block of ice, thicker per layer, with white frost and one rimmed diamond per layer left on top; a layer
+    /// the board breaks takes a diamond away and makes the cube pop for a moment (not with reduced motion); a melted cube
+    /// has no ice. The view only shows the board's layers.
     /// </summary>
     public class IceSceneTests
     {
@@ -74,12 +74,17 @@ namespace CubeHaul.Tests.PlayMode
             Board board = level.CreateBoard();
             yield return Build(level, board, false);
             var grid = scene.Grid;
-            Assert.That((grid.IceMaterial != null, grid.IceInkMaterial != null, grid.IceCoverMesh != null), Is.EqualTo((true, true, true)));
-            Color32 ice = grid.IceMaterial.GetColor("_BaseColor"), ink = grid.IceInkMaterial.GetColor("_BaseColor");
-            Assert.That((ice.r, ice.g, ice.b, ink.r, ink.g, ink.b), Is.EqualTo((IceLook.Ice.R, IceLook.Ice.G, IceLook.Ice.B, IceLook.Edge.R, IceLook.Edge.G, IceLook.Edge.B)));
+            Color32 ink = grid.IceInkMaterial.GetColor("_BaseColor"), frost = grid.IceFrostMaterial.GetColor("_BaseColor");
+            Assert.That((ink.r, ink.g, ink.b), Is.EqualTo((IceLook.Edge.R, IceLook.Edge.G, IceLook.Edge.B)));
+            Assert.That((frost.r, frost.g, frost.b), Is.EqualTo((IceLook.Frost.R, IceLook.Frost.G, IceLook.Frost.B)));
             for (int layers = 1; layers <= IceCube.MaxLayers; layers++)
             {
-                Assert.That(grid.IceMeshOf(layers), Is.Not.Null, layers + " layers");
+                Material block = grid.IceMaterialOf(layers);
+                Assert.That(block, Is.Not.Null, layers + " layers");
+                Assert.That(block.renderQueue, Is.GreaterThanOrEqualTo((int)UnityEngine.Rendering.RenderQueue.Transparent), "see-through");
+                Assert.That(block.GetColor("_BaseColor").a, Is.EqualTo(IceLook.ShellAlpha(layers)).Within(0.01f));
+                Assert.That(grid.IceMeshOf(layers), Is.Not.Null);
+                Assert.That(grid.IceFrostMeshOf(layers), Is.Not.Null);
                 if (layers > 1) Assert.That(grid.IceMeshOf(layers).vertexCount, Is.GreaterThan(grid.IceMeshOf(layers - 1).vertexCount), "a diamond more");
             }
             Assert.That(grid.IceDrawn, Is.EqualTo(level.Rules.Ice.Cubes.Length), "ice on every iced cube");

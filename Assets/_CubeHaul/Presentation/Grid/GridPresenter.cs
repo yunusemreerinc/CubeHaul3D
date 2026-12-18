@@ -85,20 +85,24 @@ namespace CubeHaul.Presentation.Grid
         readonly List<int> revealing = new List<int>();
         float[] revealProgress = new float[0];
         Vector3 cubeScale = Vector3.one;
-        // Iced cubes (Task 43): a pale slab of ice on the top with a window on the cube's color (IceLook.Cover), and dark
-        // ink over it (IceLook.Marks: outline, window rim, a diamond per layer left), one ink mesh per layer count (1..3),
-        // always shown. A color symbol on an iced cube shrinks into the window, above the ice.
-        static readonly Matrix4x4 IceOnTop = Matrix4x4.TRS(new Vector3(0, 0.51f, 0), Quaternion.identity, Vector3.one);
-        static readonly Matrix4x4 IceInkOnTop = Matrix4x4.TRS(new Vector3(0, 0.515f, 0), Quaternion.identity, Vector3.one);
-        static readonly Matrix4x4 SymbolInIce = Matrix4x4.TRS(new Vector3(0, 0.52f, 0), Quaternion.identity, new Vector3(0.34f, 1, 0.34f));
-        Material iceMaterial, iceInkMaterial;
+        // Iced cubes (Task 43): the cube sealed in a see-through block of ice (the cube's mesh, a little larger, glossy and
+        // pale blue, thicker and more frosted per layer: IceLook.ShellScale/ShellAlpha), and on the block's top white frost
+        // and one dark, white-rimmed diamond per layer left. One block material, frost mesh and ink mesh per layer count
+        // (1..3), drawn instanced, always shown. The cube and its symbol show through the block.
+        static readonly Matrix4x4[] IceShell = IceMatrices(0, 0);
+        static readonly Matrix4x4[] IceFrostOnTop = IceMatrices(1, 0.006f);
+        static readonly Matrix4x4[] IceInkOnTop = IceMatrices(1, 0.012f);
+        Material[] iceMaterials = new Material[0];
+        Material iceInkMaterial, iceFrostMaterial;
         byte[] shownIce = new byte[0];
-        Mesh iceCover;
         Mesh[] iceMeshes = new Mesh[0];
+        Mesh[] iceFrostMeshes = new Mesh[0];
         Matrix4x4[][] iceInstances = new Matrix4x4[0][];
+        Matrix4x4[][] iceFrostInstances = new Matrix4x4[0][];
         Matrix4x4[][] iceInkInstances = new Matrix4x4[0][];
         int[] iceCounts = new int[0];
-        RenderParams iceCoverParams;
+        RenderParams[] iceShellParams = new RenderParams[0];
+        RenderParams[] iceFrostParams = new RenderParams[0];
         RenderParams[] iceParams = new RenderParams[0];
 
         public CubeField Field => field;
@@ -192,17 +196,20 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>Is this cell's cube in its reveal pop now?</summary>
         public bool IsRevealing(int cell) => revealing.Contains(cell);
 
-        /// <summary>The material of the pale ice slab (Task 43), or null before a picture is shown.</summary>
-        public Material IceMaterial => iceMaterial;
+        /// <summary>The see-through material of the ice block for this many layers left (1..3, Task 43), or null.</summary>
+        public Material IceMaterialOf(int layers) => layers >= 1 && layers <= iceMaterials.Length ? iceMaterials[layers - 1] : null;
 
-        /// <summary>The material of the ice's dark ink: outline, window rim, layer diamonds; null before a picture.</summary>
+        /// <summary>The material of the layer diamonds' dark ink; null before a picture.</summary>
         public Material IceInkMaterial => iceInkMaterial;
 
-        /// <summary>The pale ice slab, the same for every layer count (tests), or null.</summary>
-        public Mesh IceCoverMesh => iceCover;
+        /// <summary>The material of the frost: the diamonds' white rims and the streaks; null before a picture.</summary>
+        public Material IceFrostMaterial => iceFrostMaterial;
 
-        /// <summary>The ice's ink drawn for this many layers left (1..3, tests), or null.</summary>
+        /// <summary>The dark diamonds drawn for this many layers left (1..3, tests), or null.</summary>
         public Mesh IceMeshOf(int layers) => layers >= 1 && layers <= iceMeshes.Length ? iceMeshes[layers - 1] : null;
+
+        /// <summary>The white frost drawn for this many layers left (rims and streaks; tests), or null.</summary>
+        public Mesh IceFrostMeshOf(int layers) => layers >= 1 && layers <= iceFrostMeshes.Length ? iceFrostMeshes[layers - 1] : null;
 
         /// <summary>Layers of ice drawn on this cell's cube now (0 = none).</summary>
         public int IceShown(int cell) => cell >= 0 && cell < shownIce.Length ? shownIce[cell] : 0;
@@ -266,10 +273,12 @@ namespace CubeHaul.Presentation.Grid
             shownHidden = new bool[field.CellCount];
             shownIce = new byte[field.CellCount];
             CracksShown = 0;
-            iceMaterial = MaterialFor(IceLook.Ice);
-            iceMaterial.name = "Ice";
+            iceMaterials = new Material[IceCube.MaxLayers];
+            for (int k = 0; k < iceMaterials.Length; k++) iceMaterials[k] = IceMaterial(k + 1);
             iceInkMaterial = MaterialFor(IceLook.Edge);
             iceInkMaterial.name = "Ice ink";
+            iceFrostMaterial = MaterialFor(IceLook.Frost);
+            iceFrostMaterial.name = "Ice frost";
             revealProgress = new float[field.CellCount];
             revealing.Clear();
             RevealsShown = 0;
@@ -441,18 +450,23 @@ namespace CubeHaul.Presentation.Grid
             materials = new Material[0];
             DestroyNow(mysteryMaterial);
             mysteryMaterial = null;
-            DestroyNow(iceMaterial);
-            iceMaterial = null;
+            foreach (Material m in iceMaterials) DestroyNow(m);
+            iceMaterials = new Material[0];
             DestroyNow(iceInkMaterial);
             iceInkMaterial = null;
+            DestroyNow(iceFrostMaterial);
+            iceFrostMaterial = null;
             shownIce = new byte[0];
-            DestroyNow(iceCover);
-            iceCover = null;
             foreach (Mesh m in iceMeshes) DestroyNow(m);
             iceMeshes = new Mesh[0];
+            foreach (Mesh m in iceFrostMeshes) DestroyNow(m);
+            iceFrostMeshes = new Mesh[0];
             iceInstances = new Matrix4x4[0][];
+            iceFrostInstances = new Matrix4x4[0][];
             iceInkInstances = new Matrix4x4[0][];
             iceCounts = new int[0];
+            iceShellParams = new RenderParams[0];
+            iceFrostParams = new RenderParams[0];
             iceParams = new RenderParams[0];
             IceDrawn = 0;
             shownHidden = new bool[0];
@@ -514,34 +528,26 @@ namespace CubeHaul.Presentation.Grid
                     reflectionProbeUsage = ReflectionProbeUsage.Off,
                 };
             }
-            // The ice (Task 43): one slab mesh, one ink mesh per layer count; their matrices are sized when ice is first known.
-            iceCover = FlatMesh(IceLook.Cover(), "Ice");
-            iceCoverParams = new RenderParams(iceMaterial)
-            {
-                shadowCastingMode = ShadowCastingMode.Off,
-                receiveShadows = true,
-                layer = gameObject.layer,
-                lightProbeUsage = LightProbeUsage.Off,
-                reflectionProbeUsage = ReflectionProbeUsage.Off,
-            };
+            // The ice (Task 43): per layer count a block (the cube's mesh), frost and ink; matrices sized when ice is first known.
             iceMeshes = new Mesh[IceCube.MaxLayers];
+            iceFrostMeshes = new Mesh[IceCube.MaxLayers];
             iceInstances = new Matrix4x4[IceCube.MaxLayers][];
+            iceFrostInstances = new Matrix4x4[IceCube.MaxLayers][];
             iceInkInstances = new Matrix4x4[IceCube.MaxLayers][];
             iceCounts = new int[IceCube.MaxLayers];
+            iceShellParams = new RenderParams[IceCube.MaxLayers];
+            iceFrostParams = new RenderParams[IceCube.MaxLayers];
             iceParams = new RenderParams[IceCube.MaxLayers];
             for (int k = 0; k < IceCube.MaxLayers; k++)
             {
                 iceMeshes[k] = FlatMesh(IceLook.Marks(k + 1), "Ice ink " + (k + 1));
-                iceInstances[k] = new Matrix4x4[0];
-                iceInkInstances[k] = new Matrix4x4[0];
-                iceParams[k] = new RenderParams(iceInkMaterial)
-                {
-                    shadowCastingMode = ShadowCastingMode.Off,
-                    receiveShadows = true,
-                    layer = gameObject.layer,
-                    lightProbeUsage = LightProbeUsage.Off,
-                    reflectionProbeUsage = ReflectionProbeUsage.Off,
-                };
+                var frost = new List<float>(IceLook.Halos(k + 1));
+                frost.AddRange(IceLook.Glint());
+                iceFrostMeshes[k] = FlatMesh(frost.ToArray(), "Ice frost " + (k + 1));
+                iceInstances[k] = iceFrostInstances[k] = iceInkInstances[k] = new Matrix4x4[0];
+                iceShellParams[k] = IceParams(iceMaterials[k]);
+                iceFrostParams[k] = IceParams(iceFrostMaterial);
+                iceParams[k] = IceParams(iceInkMaterial);
             }
             instancesDirty = true;
         }
@@ -616,7 +622,8 @@ namespace CubeHaul.Presentation.Grid
                 for (int start = 0; start < iceCounts[k]; start += InstanceChunk)
                 {
                     int count = Mathf.Min(InstanceChunk, iceCounts[k] - start);
-                    Graphics.RenderMeshInstanced(iceCoverParams, iceCover, 0, iceInstances[k], count, start);
+                    Graphics.RenderMeshInstanced(iceShellParams[k], mesh, 0, iceInstances[k], count, start);
+                    Graphics.RenderMeshInstanced(iceFrostParams[k], iceFrostMeshes[k], 0, iceFrostInstances[k], count, start);
                     Graphics.RenderMeshInstanced(iceParams[k], iceMeshes[k], 0, iceInkInstances[k], count, start);
                 }
         }
@@ -649,6 +656,7 @@ namespace CubeHaul.Presentation.Grid
                 if (iceInstances[k].Length < iceCounts[k])
                 {
                     iceInstances[k] = new Matrix4x4[Mathf.Max(iceCounts[k], 2 * iceInstances[k].Length)];
+                    iceFrostInstances[k] = new Matrix4x4[iceInstances[k].Length];
                     iceInkInstances[k] = new Matrix4x4[iceInstances[k].Length];
                 }
                 iceCounts[k] = 0;
@@ -662,10 +670,11 @@ namespace CubeHaul.Presentation.Grid
                 if (shownIce[i] > 0)
                 {
                     int k = shownIce[i] - 1;
-                    iceInkInstances[k][iceCounts[k]] = m * IceInkOnTop;
-                    iceInstances[k][iceCounts[k]++] = m * IceOnTop;
+                    iceInkInstances[k][iceCounts[k]] = m * IceInkOnTop[k];
+                    iceFrostInstances[k][iceCounts[k]] = m * IceFrostOnTop[k];
+                    iceInstances[k][iceCounts[k]++] = m * IceShell[k];
                 }
-                if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * (shownIce[i] > 0 ? SymbolInIce : SymbolOnTop);
+                if (showSymbols || c == mystery) symbolInstances[c][instanceCounts[c]] = m * SymbolOnTop;
                 instances[c][instanceCounts[c]++] = m;
                 InstancedCount++;
                 Bounds b = go.GetComponent<MeshRenderer>().bounds;
@@ -687,11 +696,10 @@ namespace CubeHaul.Presentation.Grid
             }
             for (int k = 0; k < iceParams.Length; k++)
             {
-                RenderParams rp = iceParams[k];
-                rp.worldBounds = bounds;
-                iceParams[k] = rp;
+                iceParams[k].worldBounds = bounds;
+                iceFrostParams[k].worldBounds = bounds;
+                iceShellParams[k].worldBounds = bounds;
             }
-            iceCoverParams.worldBounds = bounds;
             HiddenDrawn = instanceCounts[mystery];
             IceDrawn = 0;
             for (int k = 0; k < iceCounts.Length; k++) IceDrawn += iceCounts[k];
@@ -838,6 +846,57 @@ namespace CubeHaul.Presentation.Grid
             mesh = CubeMesh.CreateRounded();
             mesh.hideFlags = HideFlags.DontSave;
             pool = new CubePool(cubeRoot, mesh);
+        }
+
+        /// <summary>
+        /// Per layer count (1..3): the ice block's matrix against the cube's (<paramref name="top"/> 0), or a flat mesh's
+        /// on the block's top, lifted by <paramref name="lift"/> (<paramref name="top"/> 1).
+        /// </summary>
+        static Matrix4x4[] IceMatrices(int top, float lift)
+        {
+            var m = new Matrix4x4[IceCube.MaxLayers];
+            for (int k = 0; k < m.Length; k++)
+            {
+                float s = IceLook.ShellScale(k + 1);
+                m[k] = top == 0
+                    ? Matrix4x4.TRS(Vector3.zero, Quaternion.identity, new Vector3(s, s, s))
+                    : Matrix4x4.TRS(new Vector3(0, 0.5f * s + lift, 0), Quaternion.identity, new Vector3(s, 1, s));
+            }
+            return m;
+        }
+
+        RenderParams IceParams(Material material) => new RenderParams(material)
+        {
+            shadowCastingMode = ShadowCastingMode.Off,
+            receiveShadows = true,
+            layer = gameObject.layer,
+            lightProbeUsage = LightProbeUsage.Off,
+            reflectionProbeUsage = ReflectionProbeUsage.Off,
+        };
+
+        /// <summary>The see-through, glossy ice block for this many layers left (alpha-blended, no depth writes).</summary>
+        Material IceMaterial(int layers)
+        {
+            Material m = MaterialFor(IceLook.Ice);
+            m.name = "Ice " + layers;
+            Color32 ice = new Color32(IceLook.Ice.R, IceLook.Ice.G, IceLook.Ice.B, 255);
+            Color color = ice;
+            color.a = IceLook.ShellAlpha(layers);
+            m.SetColor("_BaseColor", color);
+            m.color = color;
+            m.SetFloat("_Surface", 1);
+            m.SetFloat("_Blend", 0);
+            m.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            m.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            m.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            m.SetFloat("_ZWrite", 0);
+            m.SetOverrideTag("RenderType", "Transparent");
+            m.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            m.renderQueue = (int)RenderQueue.Transparent;
+            // Glassy: a sharp highlight rolls over the block.
+            if (!unlit) m.SetFloat("_Smoothness", 0.9f);
+            return m;
         }
 
         Material MaterialFor(PaletteColor p)

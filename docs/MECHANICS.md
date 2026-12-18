@@ -115,15 +115,16 @@ geri yüklenen oturum eski kırılmaları tekrar bildirmez. Joker kamyon buzlu k
 **Görünüm (`GridPresenter`, `CubeField`):**
 
 - `CubeField.IceOf(cell)` tahtanın katmanını izler; değişen hücreler `Sync`'te bildirilir.
-- Buzlu küpün üst yüzü soluk camgöbeği bir buz levhasıyla kaplanır (`IceLook.Ice` = `#bfe9f7`, `IceLook.Cover`);
-  ortadaki pencereden (`Window` = üst yüzün %40'ı) küpün kendi rengi görünür. Üstünde koyu mürekkep
-  (`IceLook.Edge` = `#164e66`, `IceLook.Marks`): levhanın dış çizgisi, pencerenin kenarı ve pencerenin altında
-  (oyuncuya yakın tarafta) **kalan her katman için bir elmas**. Katman sayısı kalınlıktan tahmin edilmez, sayılır.
-- Açık buz ile koyu mürekkep parlaklıkça uzak (`IceLook.MinContrast` ≈ 0,31): her küp renginde biri belirgin kalır
-  (beyaz küpte mürekkep, koyu küpte buz). Görev 43'ün ilk sürümündeki ince çerçeve (`#d9f3ff`) beyaz küpte
-  görünmüyordu; bu yüzden değişti.
-- Renk sembolleri açıksa buzlu küpün sembolü küçülüp pencereye, buzun üstüne çizilir.
-- Çizim: bir levha mesh'i + katman sayısı başına bir mürekkep mesh'i, instanced; erimiş küpte buz yok.
+- Buzlu küp **bir buz bloğunun içindedir**: küpün kendi mesh'i biraz büyütülüp (`IceLook.ShellScale` = 1,05 / 1,07 /
+  1,09) yarı saydam, parlak, camgöbeği bir malzemeyle (`IceLook.Ice` = `#8fd3f0`, URP Lit transparent, smoothness
+  0,9) çizilir. Katman arttıkça blok kalınlaşır ve buzlanır (`ShellAlpha` = 0,40 / 0,54 / 0,68). Küpün rengi ve renk
+  sembolü bloğun içinden görünür; renkler buz altında da birbirinden ayrılır (`SeenThrough`, testli).
+- Bloğun üstünde beyaz buz çizgileri (`IceLook.Glint`) ve oyuncuya yakın tarafta **kalan her katman için bir elmas**:
+  koyu (`IceLook.Edge` = `#164e66`) elmas, beyaz kenarlı (`Halos`), böylece her renkte okunur. Katman sayısı
+  kalınlıktan tahmin edilmez, sayılır.
+- Görev 43'ün ilk sürümündeki ince çerçeve (`#d9f3ff`) beyaz küpte görünmüyordu; ikinci denemedeki üst yüz levhası
+  "küp buzla kaplı" gibi okunmuyordu. Bu yüzden blok oldu.
+- Çizim: katman sayısı başına blok malzemesi + beyaz buz mesh'i + koyu elmas mesh'i, instanced; erimiş küpte buz yok.
 - Bir katman kırılınca bir elmas gider ve küp gizem açılışındaki pop'u yapar; Reduced Motion'da pop yok.
 
 ## 4. Çıkmaz analizi (validator)
@@ -183,7 +184,7 @@ Shuffle planı birebir aynıdır. Buz görünür bilgidir; ipucu ve Shuffle katm
 | Test | Nerede | Ne sınar |
 |---|---|---|
 | `MysteryCubeTests` (20) | EditMode + `dotnet test` | Blokaj ve hedef olmama; iki kuralın bir kez açılması ve sırası; `OpensUp` sızdırmıyor; `CopyAsSeen` açmıyor, `Copy` açıyor; kuralsız tahta klasik; hatalı kurallar reddediliyor; çıkmaz analizi; örnek bölüm geçerli, çözülebilir ve `GameSession`'da kazanılıyor (8 açılış, gerçek renkler); olay bir kez, undo yeniden gizliyor; Wild `Hidden`; ipucu ve Shuffle gizli renge bağlı değil; `CubeField.Hidden`; pop eğrisi ve soru işareti; `LevelDraft` yazımı; üretimde zorluk kurallarla |
-| `IceCubeTests` (20 / 25) | EditMode + `dotnet test` | Ortogonal komşu katman alır, çapraz almaz; claim/pending almaz, `OpensUp` claim'lerle; aynı toplama tekrarı etkisiz; blokaj ve hedef olmama; çoklu buz zinciri ve kırılma sırası; `Copy`/`CopyAsSeen`; hatalı buz reddi; klasik tahta ve mystery bölümünde buz yok; örnek bölüm geçerli, kurallarla çözülür, kazanılır, her karede renk kapasitesi korunur, 11 kırılma her katman için bir kez; 1x/3x deterministik; undo/restart katmanları geri getirir, eski kırılma tekrar bildirilmez; Wild `Frozen`; bilinmeyen mekanik `Unsupported`, oyun/çözücü/baker reddeder; bake kurallı doğrulama; validator kodları/yolları; gizem+buz birleşimi engelli; `CubeField.IceOf`; buz geometrisi (katman başına bir elmas) ve her renkte kontrast; `LevelDraft` buz yazımı |
+| `IceCubeTests` (20 / 25) | EditMode + `dotnet test` | Ortogonal komşu katman alır, çapraz almaz; claim/pending almaz, `OpensUp` claim'lerle; aynı toplama tekrarı etkisiz; blokaj ve hedef olmama; çoklu buz zinciri ve kırılma sırası; `Copy`/`CopyAsSeen`; hatalı buz reddi; klasik tahta ve mystery bölümünde buz yok; örnek bölüm geçerli, kurallarla çözülür, kazanılır, her karede renk kapasitesi korunur, 11 kırılma her katman için bir kez; 1x/3x deterministik; undo/restart katmanları geri getirir, eski kırılma tekrar bildirilmez; Wild `Frozen`; bilinmeyen mekanik `Unsupported`, oyun/çözücü/baker reddeder; bake kurallı doğrulama; validator kodları/yolları; gizem+buz birleşimi engelli; `CubeField.IceOf`; buz bloğu (katmanla kalınlaşır ve buzlanır, hücrede kalır, renkler buz altında ayrılır) ve katman başına beyaz kenarlı bir elmas; `LevelDraft` buz yazımı |
 | `MysterySceneTests` (2) | **PlayMode** | Gizli küpler gri + soru işareti + gri yatak; açılınca gerçek renk, pop, eski boyuta dönüş; Reduced Motion'da pop yok |
-| `IceSceneTests` (2) | **PlayMode** | Her buzlu küpte buz levhası + mürekkep, renkler `IceLook`'tan, katman başına bir elmas; kırılınca katman azalır, pop, eski boyuta dönüş, bir kez; erimişte buz yok; Reduced Motion'da pop yok |
+| `IceSceneTests` (2) | **PlayMode** | Her buzlu küp saydam bir buz bloğunda (transparent, katmana göre alfa), beyaz buz + katman başına bir elmas, renkler `IceLook`'tan; kırılınca katman azalır, pop, eski boyuta dönüş, bir kez; erimişte buz yok; Reduced Motion'da pop yok |
 | Ortak fixture'lar | C# `SharedFixtureTests`, TS `validate.test.ts` | 5 geçerli + 28 geçersiz v2 dosyası, iki dilde aynı kod/yol; JSON Schema v2 uyumu; kanonik yazım |

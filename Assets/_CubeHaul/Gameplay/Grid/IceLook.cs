@@ -5,83 +5,85 @@ using CubeHaul.Domain;
 namespace CubeHaul.Gameplay.Grid
 {
     /// <summary>
-    /// How an iced cube looks (Task 43, docs/MECHANICS.md), engine-free. The top of the cube is under a slab of pale ice
-    /// (<see cref="Cover"/>) with a window in the middle where the cube's color still shows (the color is known; ice is no
-    /// secret). Dark ink (<see cref="Marks"/>) outlines the slab and the window and puts one diamond on the ice for each
-    /// layer left, so the count is read, not guessed from a thickness. The pale ice and the dark ink are far apart in
-    /// brightness: on any cube color one of them stands out (<see cref="Contrast"/>). A layer lost plays the cube's short
-    /// pop (<see cref="MysteryLook.RevealScale"/>; none with reduced motion) and takes a diamond away. The look and its
-    /// timing are only shown: the board's rule decides when ice breaks.
+    /// How an iced cube looks (Task 43, docs/MECHANICS.md), engine-free. The whole cube is sealed in a block of ice: a
+    /// see-through, glossy, pale blue shell a little larger than the cube (<see cref="ShellScale"/>), the thicker and the
+    /// more frosted (<see cref="ShellAlpha"/>) the more layers are left, so the cube's color still shows through it (the
+    /// color is known; ice is no secret). On the block's top: white frost streaks (<see cref="Glint"/>) and one dark
+    /// diamond with a white rim for each layer left (<see cref="Marks"/>, <see cref="Halos"/>), so the count is read on any
+    /// cube color, not guessed. A layer lost plays the cube's short pop (<see cref="MysteryLook.RevealScale"/>; none with
+    /// reduced motion), thins the block and takes a diamond away. The look and its timing are only shown: the board's rule
+    /// decides when ice breaks.
     /// </summary>
     public static class IceLook
     {
-        /// <summary>The ice: a pale, slightly cyan blue, so it is not mistaken for a white cube.</summary>
-        public static readonly PaletteColor Ice = PaletteColor.Parse("#bfe9f7");
+        /// <summary>The ice: a pale, slightly cyan blue, so a block of it is not mistaken for a white cube.</summary>
+        public static readonly PaletteColor Ice = PaletteColor.Parse("#8fd3f0");
 
-        /// <summary>The ink of the ice's outline, the window's rim and the layer diamonds: a deep sea blue.</summary>
+        /// <summary>The dark ink of the layer diamonds: a deep sea blue.</summary>
         public static readonly PaletteColor Edge = PaletteColor.Parse("#164e66");
 
-        /// <summary>Half the slab's side, as a share of the top face (inside the cube's outline, over its rounded rim).</summary>
-        public const float Outer = 0.47f;
+        /// <summary>The frost: the diamonds' rims and the streaks on the block.</summary>
+        public static readonly PaletteColor Frost = PaletteColor.Parse("#ffffff");
 
-        /// <summary>Half the window's side: the cube's own color shows through it.</summary>
-        public const float Window = 0.2f;
+        /// <summary>Half a layer diamond's diagonal, its white rim, and the distance between two diamonds' centers.</summary>
+        public const float DiamondSize = 0.095f, DiamondRim = 0.035f, DiamondGap = 0.27f;
 
-        /// <summary>The dark outline round the slab.</summary>
-        public const float OutlineWidth = 0.045f;
-
-        /// <summary>The dark rim round the window.</summary>
-        public const float WindowRim = 0.035f;
-
-        /// <summary>Half a layer diamond's diagonal, and the distance between two diamonds' centers.</summary>
-        public const float DiamondSize = 0.08f, DiamondGap = 0.18f;
-
-        /// <summary>
-        /// The least brightness difference between a cube's color and the ice's colors (<see cref="Contrast"/>) on any
-        /// color: halfway between the two, so the ice is clearly seen on every palette.
-        /// </summary>
-        public static double MinContrast => (Ice.Luminance - Edge.Luminance) / 2;
-
-        /// <summary>How far the brighter-differing of the ice's two colors is from this cube color (0..1).</summary>
-        public static double Contrast(PaletteColor cube) =>
-            Math.Max(Math.Abs(Ice.Luminance - cube.Luminance), Math.Abs(Edge.Luminance - cube.Luminance));
-
-        /// <summary>
-        /// The pale slab as triangles in the unit square (-0.5..0.5, design y up), x, y per vertex: a square ring from
-        /// <see cref="Outer"/> in to <see cref="Window"/>. The same for every layer count.
-        /// </summary>
-        public static float[] Cover()
+        /// <summary>The block's size against the cube's: it wraps the cube, thicker with more layers, and stays in its cell.</summary>
+        public static float ShellScale(int layers)
         {
-            var t = new List<float>();
-            Ring(t, Outer, Window);
-            return t.ToArray();
+            CheckLayers(layers);
+            return 1.05f + 0.02f * (layers - 1);
+        }
+
+        /// <summary>How much the block hides of the cube (0 clear .. 1 solid): more layers, more frost.</summary>
+        public static float ShellAlpha(int layers)
+        {
+            CheckLayers(layers);
+            return 0.4f + 0.14f * (layers - 1);
+        }
+
+        /// <summary>The cube's color as seen through the block: the ice laid over it.</summary>
+        public static PaletteColor SeenThrough(PaletteColor cube, int layers)
+        {
+            float a = ShellAlpha(layers);
+            byte Mix(byte c, byte i) => (byte)Math.Round(c + (i - c) * a);
+            return new PaletteColor(Mix(cube.R, Ice.R), Mix(cube.G, Ice.G), Mix(cube.B, Ice.B));
         }
 
         /// <summary>
-        /// The dark ink for this many layers left, drawn just above <see cref="Cover"/>: the slab's outline, the window's
-        /// rim and <paramref name="layers"/> diamonds in the ice below the window (the side nearest the player).
+        /// The dark diamonds for this many layers left, as triangles in the unit square of the block's top (-0.5..0.5,
+        /// design y up), x, y per vertex: in a row, centered, on the side nearest the player.
         /// </summary>
         public static float[] Marks(int layers)
         {
-            CheckLayers(layers);
             var t = new List<float>();
-            Ring(t, Outer, Outer - OutlineWidth);
-            Ring(t, Window + WindowRim, Window);
-            foreach ((float x, float y) in DiamondCenters(layers))
-            {
-                float d = DiamondSize;
-                Quad(t, x, y - d, x + d, y, x, y + d, x - d, y);
-            }
+            foreach ((float x, float y) in DiamondCenters(layers)) Diamond(t, x, y, DiamondSize);
             return t.ToArray();
         }
 
-        /// <summary>The centers of the layer diamonds: in a row, centered, halfway across the ice below the window.</summary>
+        /// <summary>The white rims under the diamonds (a larger white diamond under each), drawn just below <see cref="Marks"/>.</summary>
+        public static float[] Halos(int layers)
+        {
+            var t = new List<float>();
+            foreach ((float x, float y) in DiamondCenters(layers)) Diamond(t, x, y, DiamondSize + DiamondRim);
+            return t.ToArray();
+        }
+
+        /// <summary>Two white frost streaks across the block's top-left corner, the same for every layer count.</summary>
+        public static float[] Glint()
+        {
+            var t = new List<float>();
+            Bar(t, -0.4f, 0.1f, -0.1f, 0.4f, 0.055f);
+            Bar(t, -0.4f, -0.05f, -0.25f, 0.1f, 0.04f);
+            return t.ToArray();
+        }
+
+        /// <summary>The centers of the layer diamonds: in a row, centered, on the near side of the block's top.</summary>
         public static (float x, float y)[] DiamondCenters(int layers)
         {
             CheckLayers(layers);
-            float y = -((Outer - OutlineWidth) + (Window + WindowRim)) / 2;
             var c = new (float, float)[layers];
-            for (int k = 0; k < layers; k++) c[k] = ((k - (layers - 1) / 2f) * DiamondGap, y);
+            for (int k = 0; k < layers; k++) c[k] = ((k - (layers - 1) / 2f) * DiamondGap, -0.25f);
             return c;
         }
 
@@ -90,13 +92,14 @@ namespace CubeHaul.Gameplay.Grid
             if (layers < IceCube.MinLayers || layers > IceCube.MaxLayers) throw new ArgumentOutOfRangeException(nameof(layers));
         }
 
-        /// <summary>A square ring between two half-sides, as four quads.</summary>
-        static void Ring(List<float> t, float o, float i)
+        static void Diamond(List<float> t, float x, float y, float d) => Quad(t, x, y - d, x + d, y, x, y + d, x - d, y);
+
+        /// <summary>A bar of this width from one point to another.</summary>
+        static void Bar(List<float> t, float x0, float y0, float x1, float y1, float width)
         {
-            Quad(t, -o, -o, o, -o, o, -i, -o, -i); // bottom
-            Quad(t, -o, i, o, i, o, o, -o, o); // top
-            Quad(t, -o, -i, -i, -i, -i, i, -o, i); // left
-            Quad(t, i, -i, o, -i, o, i, i, i); // right
+            float dx = x1 - x0, dy = y1 - y0, len = (float)Math.Sqrt(dx * dx + dy * dy);
+            float nx = -dy / len * width / 2, ny = dx / len * width / 2;
+            Quad(t, x0 - nx, y0 - ny, x1 - nx, y1 - ny, x1 + nx, y1 + ny, x0 + nx, y0 + ny);
         }
 
         static void Quad(List<float> t, float ax, float ay, float bx, float by, float cx, float cy, float dx, float dy)
