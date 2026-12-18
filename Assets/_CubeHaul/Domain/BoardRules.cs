@@ -68,6 +68,50 @@ namespace CubeHaul.Domain
     }
 
     /// <summary>
+    /// A key cube of a board (Task 44, docs/MECHANICS.md): an ordinary cube of its color in <see cref="Cell"/> that holds
+    /// key <see cref="Key"/> (0, 1, …; the level names them). Collecting it (<see cref="Board.Eat"/>; a claim is not
+    /// enough) earns the key, once, and opens every lock of that key.
+    /// </summary>
+    public readonly struct KeyCube : IEquatable<KeyCube>
+    {
+        public int Cell { get; }
+        public int Key { get; }
+
+        public KeyCube(int cell, int key)
+        {
+            Cell = cell;
+            Key = key;
+        }
+
+        public bool Equals(KeyCube other) => Cell == other.Cell && Key == other.Key;
+        public override bool Equals(object obj) => obj is KeyCube o && Equals(o);
+        public override int GetHashCode() => Cell * 31 + Key;
+        public override string ToString() => $"key {Key} in cube {Cell}";
+    }
+
+    /// <summary>
+    /// A lock of a board (Task 44, docs/MECHANICS.md), opened by key <see cref="Key"/>. On a cube it is a locked cube: a
+    /// full cell that blocks the way and that no truck can be sent for, its color counted (its truck waits in the tray).
+    /// On an empty cell it is a gate: a wall of its own, no cube and no color, that trucks and open space cannot pass.
+    /// </summary>
+    public readonly struct KeyLock : IEquatable<KeyLock>
+    {
+        public int Cell { get; }
+        public int Key { get; }
+
+        public KeyLock(int cell, int key)
+        {
+            Cell = cell;
+            Key = key;
+        }
+
+        public bool Equals(KeyLock other) => Cell == other.Cell && Key == other.Key;
+        public override bool Equals(object obj) => obj is KeyLock o && Equals(o);
+        public override int GetHashCode() => Cell * 31 + Key;
+        public override string ToString() => $"lock {Key} on cell {Cell}";
+    }
+
+    /// <summary>
     /// The rules a board plays by beyond cube-hunt's (Task 42, docs/MECHANICS.md): a level turns each on explicitly, and a
     /// board without any (<see cref="Classic"/>) plays exactly as cube-hunt. Immutable.
     /// </summary>
@@ -78,13 +122,20 @@ namespace CubeHaul.Domain
 
         readonly MysteryCube[] mystery;
         readonly IceCube[] ice;
+        readonly KeyCube[] keys;
+        readonly KeyLock[] locks;
 
         /// <param name="mystery">The mystery cubes (copied); null or empty for none.</param>
         /// <param name="ice">The iced cubes (Task 43, copied); null or empty for none.</param>
-        public BoardRules(IReadOnlyList<MysteryCube> mystery, IReadOnlyList<IceCube> ice = null)
+        /// <param name="keys">The key cubes (Task 44, copied); null or empty for none.</param>
+        /// <param name="locks">The locks and gates (Task 44, copied); null or empty for none.</param>
+        public BoardRules(IReadOnlyList<MysteryCube> mystery, IReadOnlyList<IceCube> ice = null,
+            IReadOnlyList<KeyCube> keys = null, IReadOnlyList<KeyLock> locks = null)
         {
             this.mystery = Copy(mystery);
             this.ice = Copy(ice);
+            this.keys = Copy(keys);
+            this.locks = Copy(locks);
         }
 
         static T[] Copy<T>(IReadOnlyList<T> list)
@@ -101,7 +152,13 @@ namespace CubeHaul.Domain
         /// <summary>The iced cubes (Task 43), in the level's order.</summary>
         public IReadOnlyList<IceCube> Ice => ice;
 
+        /// <summary>The key cubes (Task 44), in the level's order.</summary>
+        public IReadOnlyList<KeyCube> Keys => keys;
+
+        /// <summary>The locks and gates (Task 44), in the level's order: a key opens its own in this order.</summary>
+        public IReadOnlyList<KeyLock> Locks => locks;
+
         /// <summary>No extra rule is on.</summary>
-        public bool IsClassic => mystery.Length == 0 && ice.Length == 0;
+        public bool IsClassic => mystery.Length == 0 && ice.Length == 0 && keys.Length == 0 && locks.Length == 0;
     }
 }

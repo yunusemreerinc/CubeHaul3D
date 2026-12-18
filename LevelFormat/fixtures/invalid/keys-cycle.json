@@ -1,0 +1,67 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "keys-cycle",
+  "themeId": "default",
+  "name": "Keys Fixture",
+  "picture": {
+    "width": 3,
+    "height": 1,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      1,
+      0
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "keys"
+    ],
+    "keys": {
+      "cubes": [
+        {
+          "cell": 0,
+          "key": "gold"
+        },
+        {
+          "cell": 2,
+          "key": "silver"
+        }
+      ],
+      "locks": [
+        {
+          "cell": 2,
+          "key": "gold"
+        },
+        {
+          "cell": 0,
+          "key": "silver"
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 2
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

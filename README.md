@@ -69,15 +69,17 @@ Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Un
 
 Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
-## Opsiyonel mekanikler: gizemli ve buzlu küpler
+## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler
 
 Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
 görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
 değişmeden kalıyor; örnek bölüm (`LevelFormat/examples/mystery-gift.level.json`) yayında değil, Editor'de
 **CubeHaul ▸ Levels ▸ Play Mystery Sample** ile oynanıyor. İkincisi **buzlu küp** (Görev 43): 1–3 katman buz, her
 ortogonal komşu toplanışında bir katman incelir; eriyene kadar yolu kapatır, sonra normal kamyonla toplanır. Örnek:
-`LevelFormat/examples/ice-window.level.json`, **CubeHaul ▸ Levels ▸ Play Ice Sample**. İki mekanik şimdilik aynı bölümde
-birleşmez. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
+`LevelFormat/examples/ice-window.level.json`, **CubeHaul ▸ Levels ▸ Play Ice Sample**. Üçüncüsü **anahtar ve kilit**
+(Görev 44): anahtar küpü toplanınca o anahtarın kilitli küpleri ve kapıları açılır. Claim açmaz. Kilitli küpün
+kamyonları baştan tepsidedir; kapıdan rota geçmez. Örnek: `LevelFormat/examples/key-vault.level.json`,
+**CubeHaul ▸ Levels ▸ Play Keys Sample**. Mekanikler şimdilik aynı bölümde birleşmez. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
@@ -85,6 +87,10 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Myste
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~IceCubeTests"
+```
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~KeyLockTests"
 ```
 
 ```bash

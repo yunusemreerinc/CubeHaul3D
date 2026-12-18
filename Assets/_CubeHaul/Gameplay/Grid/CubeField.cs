@@ -28,7 +28,9 @@ namespace CubeHaul.Gameplay.Grid
     /// the palette entry and its place cube-hunt's cell center (<see cref="DesignLayout.CellCenter"/>). It follows the game
     /// only through <see cref="Sync"/>: a cell the board has emptied loses its cube, a claimed one keeps it, a mystery cube
     /// the board still hides is <see cref="CubeState.Hidden"/> (Task 42), and an iced cube keeps its state but shows its
-    /// layers of ice (<see cref="IceOf"/>, Task 43). Nothing here (and nothing in the view) uses
+    /// layers of ice (<see cref="IceOf"/>, Task 43). A key cube shows its key and a locked cube its padlock until the
+    /// board opens it, and an empty cell with a closed gate shows the gate (<see cref="KeyOf"/>, <see cref="LockOf"/>,
+    /// Task 44). Nothing here (and nothing in the view) uses
     /// physics to decide anything.
     /// </summary>
     public sealed class CubeField
@@ -36,6 +38,10 @@ namespace CubeHaul.Gameplay.Grid
         readonly int[] colors;
         readonly CubeState[] states;
         readonly byte[] ice;
+        /// <summary>The key a cube shows (-1: none), Task 44.</summary>
+        readonly short[] keys;
+        /// <summary>The key of the closed lock a cell shows, on a cube or a gate (-1: none), Task 44.</summary>
+        readonly short[] locks;
         readonly RectD field;
 
         public CubeField(PictureDefinition picture)
@@ -48,6 +54,9 @@ namespace CubeHaul.Gameplay.Grid
             colors = (int[])picture.Cells.Clone();
             states = new CubeState[colors.Length];
             ice = new byte[colors.Length];
+            keys = new short[colors.Length];
+            locks = new short[colors.Length];
+            for (int i = 0; i < colors.Length; i++) keys[i] = locks[i] = -1;
             Palette = new PaletteColor[picture.Palette.Length];
             for (int c = 0; c < Palette.Length; c++) Palette[c] = PaletteColor.Parse(picture.Palette[c]);
             for (int i = 0; i < colors.Length; i++)
@@ -76,6 +85,12 @@ namespace CubeHaul.Gameplay.Grid
         public int HiddenCount { get; private set; }
         /// <summary>Cubes shown with ice on them (Task 43).</summary>
         public int IcedCount { get; private set; }
+        /// <summary>Cubes shown holding a key (Task 44).</summary>
+        public int KeyCount { get; private set; }
+        /// <summary>Cubes shown locked (Task 44).</summary>
+        public int LockedCount { get; private set; }
+        /// <summary>Empty cells shown with a closed gate (Task 44).</summary>
+        public int GateCount { get; private set; }
         /// <summary>Cubes shown: present, claimed and hidden.</summary>
         public int VisibleCount => PresentCount + ClaimedCount + HiddenCount;
 
@@ -90,6 +105,18 @@ namespace CubeHaul.Gameplay.Grid
 
         /// <summary>Is the cell's cube shown iced?</summary>
         public bool IsIced(int cell) => ice[cell] != 0;
+
+        /// <summary>The key the cell's cube holds (Task 44): its number on the board, or -1.</summary>
+        public int KeyOf(int cell) => keys[cell];
+
+        /// <summary>The key of the lock still closed on the cell (Task 44): on a cube or a gate, or -1.</summary>
+        public int LockOf(int cell) => locks[cell];
+
+        /// <summary>A cube shown locked (Task 44).</summary>
+        public bool IsLocked(int cell) => locks[cell] >= 0 && colors[cell] != Cells.Empty;
+
+        /// <summary>An empty cell shown with its gate closed (Task 44).</summary>
+        public bool IsGate(int cell) => locks[cell] >= 0 && colors[cell] == Cells.Empty;
 
         public CubeState StateOf(int cell) => states[cell];
 
@@ -133,8 +160,9 @@ namespace CubeHaul.Gameplay.Grid
         /// <summary>
         /// Brings the field in line with the board: cubes of emptied cells go, cubes of claimed cells stay (marked
         /// claimed), mystery cubes the board hides are hidden and revealed ones present (Task 42), and each cube shows the
-        /// ice the board has left on it (Task 43). Appends every cell whose state or ice changed to
-        /// <paramref name="changed"/> (if given). Allocation-free.
+        /// ice the board has left on it (Task 43), its key and its lock, and each empty cell its gate while closed
+        /// (Task 44). Appends every cell whose state, ice, key or lock changed to <paramref name="changed"/> (if given).
+        /// Allocation-free.
         /// </summary>
         public int Sync(Board board, List<int> changed = null)
         {
@@ -144,13 +172,31 @@ namespace CubeHaul.Gameplay.Grid
             for (int i = 0; i < states.Length; i++)
             {
                 CubeState s = states[i];
-                if (s == CubeState.Empty) continue; // a collected cube never comes back (I-05)
+                if (s == CubeState.Empty)
+                {
+                    // A collected cube never comes back (I-05); an empty cell only shows its gate until it opens.
+                    if (SetMarks(i, -1, colors[i] == Cells.Empty ? board.LockOf(i) : -1))
+                    {
+                        changed?.Add(i);
+                        n++;
+                    }
+                    continue;
+                }
                 CubeState now = board.Cell(i) == Cells.Empty ? CubeState.Empty
                     : board.IsClaimed(i) ? CubeState.Claimed
                     : board.IsHidden(i) ? CubeState.Hidden
                     : CubeState.Present;
                 int layers = now == CubeState.Empty ? 0 : board.IceLayers(i);
-                if (now == s && layers == ice[i]) continue;
+                bool marks = SetMarks(i, now == CubeState.Empty ? -1 : board.KeyOf(i), now == CubeState.Empty ? -1 : board.LockOf(i));
+                if (now == s && layers == ice[i])
+                {
+                    if (marks)
+                    {
+                        changed?.Add(i);
+                        n++;
+                    }
+                    continue;
+                }
                 if (layers != ice[i])
                 {
                     if (ice[i] == 0) IcedCount++;
@@ -182,7 +228,38 @@ namespace CubeHaul.Gameplay.Grid
                 ice[cell] = 0;
                 IcedCount--;
             }
+            SetMarks(cell, -1, -1);
             return true;
+        }
+
+        /// <summary>Shows this key and lock on the cell (-1: none); true if either changed.</summary>
+        bool SetMarks(int cell, int key, int lck)
+        {
+            bool cube = colors[cell] != Cells.Empty;
+            bool changed = false;
+            if (keys[cell] != key)
+            {
+                if (keys[cell] >= 0) KeyCount--;
+                if (key >= 0) KeyCount++;
+                keys[cell] = (short)key;
+                changed = true;
+            }
+            if (locks[cell] != lck)
+            {
+                if (locks[cell] >= 0)
+                {
+                    if (cube) LockedCount--;
+                    else GateCount--;
+                }
+                if (lck >= 0)
+                {
+                    if (cube) LockedCount++;
+                    else GateCount++;
+                }
+                locks[cell] = (short)lck;
+                changed = true;
+            }
+            return changed;
         }
 
         void Set(int cell, CubeState now)

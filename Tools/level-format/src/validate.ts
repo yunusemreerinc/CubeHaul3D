@@ -9,6 +9,7 @@ import {
   difficultyLabel,
   ICE_LAYERS,
   GENERATION_DEFAULTS,
+  KEY_ID,
   LATEST_SCHEMA_VERSION,
   MECHANICS,
   MECHANICS_SCHEMA_VERSION,
@@ -54,11 +55,20 @@ export type IssueCode =
   | "ICE_CELL"
   | "DUPLICATE_ICE_CELL"
   | "ICE_NEVER_MELTS"
+  | "KEY_CELL"
+  | "DUPLICATE_KEY"
+  | "DUPLICATE_KEY_CELL"
+  | "LOCK_CELL"
+  | "DUPLICATE_LOCK_CELL"
+  | "UNKNOWN_KEY"
+  | "KEY_NEVER_COLLECTED"
+  | "LOCK_NEVER_OPENS"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
   | "BLOCK_SIZE_OVERRIDE"
-  | "MYSTERY_REVEALED_AT_START";
+  | "MYSTERY_REVEALED_AT_START"
+  | "KEY_WITHOUT_LOCK";
 
 export interface Issue {
   code: IssueCode;
@@ -420,13 +430,22 @@ interface RulesInfo {
   mystery?: MysteryInfo[];
   /** The iced cubes (Task 43); undefined without an "ice" section. */
   ice?: IceInfo[];
+  /** The keys and locks (Task 44); undefined without a "keys" section. */
+  keys?: { cubes: KeyInfo[]; locks: KeyInfo[] };
+}
+
+/** A key cube or a lock: its cell, the key's name and its path. */
+interface KeyInfo {
+  cell: number;
+  key: string;
+  path: string;
 }
 
 /** The structure of "rules" (version 2). Undefined if anything in it is malformed (then S6 is skipped). */
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery", "ice"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -441,7 +460,34 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   }
   if (has(v, "mystery")) info.mystery = checkMystery(c, v.mystery);
   if (has(v, "ice")) info.ice = checkIce(c, v.ice);
+  if (has(v, "keys")) info.keys = checkKeys(c, v.keys);
   return c.count === before ? info : undefined;
+}
+
+function checkKeys(c: Checker, v: Json): { cubes: KeyInfo[]; locks: KeyInfo[] } | undefined {
+  const path = "/rules/keys";
+  if (!c.object(v, path, ["cubes", "locks"], ["cubes", "locks"]) || !has(v, "cubes") || !has(v, "locks")) return undefined;
+  return { cubes: checkKeyList(c, v.cubes, at(path, "cubes")), locks: checkKeyList(c, v.locks, at(path, "locks")) };
+}
+
+function checkKeyList(c: Checker, v: Json, path: string): KeyInfo[] {
+  const out: KeyInfo[] = [];
+  const list = c.arrayOfLength(v, path, 1, LIMITS.cell[1] + 1);
+  list?.forEach((m, k) => {
+    const p = at(path, k);
+    if (!c.object(m, p, ["cell", "key"], ["cell", "key"])) return;
+    const cell = has(m, "cell") ? c.integer(m.cell, at(p, "cell"), ...LIMITS.cell) : undefined;
+    let key: string | undefined;
+    if (has(m, "key")) {
+      key = c.string(m.key, at(p, "key"));
+      if (key !== undefined && !KEY_ID.test(key)) {
+        c.error("INVALID_VALUE", at(p, "key"), `"${key}" is not a key name: a lowercase letter, then up to 31 lowercase letters, digits or '-'`);
+        key = undefined;
+      }
+    }
+    if (cell !== undefined && key !== undefined) out.push({ cell, key, path: p });
+  });
+  return out;
 }
 
 function checkIce(c: Checker, v: Json): IceInfo[] | undefined {
@@ -496,17 +542,73 @@ function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo |
   });
   if (combined) return;
   rules.mechanics.forEach((m, k) => {
-    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice)) {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
   const mysteryOn = rules.mechanics.includes("mystery");
   const iceOn = rules.mechanics.includes("ice");
+  const keysOn = rules.mechanics.includes("keys");
   if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
   if (rules.ice && !iceOn) c.error("MECHANIC_NOT_ENABLED", "/rules/ice", `there is an "ice" section but rules.mechanics does not turn it on`);
+  if (rules.keys && !keysOn) c.error("MECHANIC_NOT_ENABLED", "/rules/keys", `there is a "keys" section but rules.mechanics does not turn it on`);
   if (!hasTray) c.error("MECHANICS_NEED_TRAY", "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
   if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
   if (rules.ice && iceOn && picture) checkIceRules(c, rules.ice, picture, edges);
+  if (rules.keys && keysOn && picture) checkKeyRules(c, rules.keys, picture, edges);
+}
+
+/**
+ * The keys and locks against the picture (Task 44): each key cube on a cube of the picture, each key name held by one cube
+ * and each cube holding one key; each lock inside the picture (on a cube: a locked cube; on an empty cell: a gate), no cell
+ * locked twice, and each naming a key a cube holds. A key that opens nothing is a warning. Then, collecting every cube
+ * that can be collected in any order (analyzeKeys), every key cube must be collected and every lock open: a key behind its
+ * own lock, keys locking each other in a cycle, or a key walled in by gates it does not open is a dead end.
+ */
+function checkKeyRules(c: Checker, keys: { cubes: KeyInfo[]; locks: KeyInfo[] }, p: PictureInfo, edges: string | undefined): void {
+  const n = p.width * p.height;
+  let bad = false;
+  const names = new Map<string, KeyInfo>();
+  const keyCells = new Set<number>();
+  for (const m of keys.cubes) {
+    if (m.cell >= n || p.cells[m.cell] === -1) {
+      c.error("KEY_CELL", at(m.path, "cell"), m.cell >= n ? `cell ${m.cell} is outside the ${p.width}x${p.height} picture` : `cell ${m.cell} has no cube to hold a key`);
+      bad = true;
+    } else if (keyCells.has(m.cell)) {
+      c.error("DUPLICATE_KEY_CELL", at(m.path, "cell"), `cell ${m.cell} holds two keys`);
+      bad = true;
+    } else keyCells.add(m.cell);
+    if (names.has(m.key)) {
+      c.error("DUPLICATE_KEY", at(m.path, "key"), `key "${m.key}" is held by two cubes`);
+      bad = true;
+    } else names.set(m.key, m);
+  }
+  const lockCells = new Set<number>();
+  const used = new Set<string>();
+  for (const l of keys.locks) {
+    if (l.cell >= n) {
+      c.error("LOCK_CELL", at(l.path, "cell"), `cell ${l.cell} is outside the ${p.width}x${p.height} picture`);
+      bad = true;
+    } else if (lockCells.has(l.cell)) {
+      c.error("DUPLICATE_LOCK_CELL", at(l.path, "cell"), `cell ${l.cell} is locked twice`);
+      bad = true;
+    } else lockCells.add(l.cell);
+    if (!names.has(l.key)) {
+      c.error("UNKNOWN_KEY", at(l.path, "key"), `no key cube holds key "${l.key}"`);
+      bad = true;
+    } else used.add(l.key);
+  }
+  for (const m of keys.cubes) if (!used.has(m.key) && names.get(m.key) === m) c.warn("KEY_WITHOUT_LOCK", m.path, `key "${m.key}" opens no lock`);
+  if (bad || edges === undefined) return;
+  const { keyLeft, lockLeft } = analyzeKeys(p, edges, keys.cubes, keys.locks);
+  for (const m of keys.cubes) {
+    if (keyLeft.has(m.cell)) {
+      c.error("KEY_NEVER_COLLECTED", m.path, `the key cube in cell ${m.cell} can never be collected, so key "${m.key}" is never earned (it is behind its own lock, in a cycle of keys, or walled in)`);
+    }
+  }
+  for (const l of keys.locks) {
+    if (lockLeft.has(l.cell)) c.error("LOCK_NEVER_OPENS", l.path, `the ${p.cells[l.cell] === -1 ? "gate" : "locked cube"} in cell ${l.cell} never opens: key "${l.key}" is never earned`);
+  }
 }
 
 /**
@@ -686,6 +788,82 @@ export function analyzeIce(p: { width: number; height: number; cells: number[] }
   const left = new Map<number, number>();
   for (const m of ice) left.set(m.cell, layers[m.cell]);
   return left;
+}
+
+/**
+ * Keys and locks (Task 44) the same way as analyzeMystery: a locked cube blocks and cannot be collected; a gate (a lock on
+ * an empty cell) is a wall that open space does not cross; collecting a key cube earns its key, which opens all its
+ * locks at once (an opened gate next to open space opens at once, and so on behind it). Collecting everything that can be,
+ * in any order, leaves the same cubes and locks (collecting only ever opens). Returns the key cubes never collected and
+ * the locks never opened. The C# twin (MechanicCheck) asks the game's Board itself.
+ */
+export function analyzeKeys(
+  p: { width: number; height: number; cells: number[] },
+  edges: string,
+  keys: { cell: number; key: string }[],
+  locks: { cell: number; key: string }[],
+) {
+  const w = p.width;
+  const h = p.height;
+  const n = w * h;
+  const cells = p.cells.slice();
+  const holds = new Map<number, string>();
+  for (const k of keys) holds.set(k.cell, k.key);
+  const locked = new Map<number, string>();
+  for (const l of locks) locked.set(l.cell, l.key);
+  const open = new Uint8Array(n);
+  const neighbors = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    const out: number[] = [];
+    if (x > 0) out.push(i - 1);
+    if (x < w - 1) out.push(i + 1);
+    if (y > 0) out.push(i - w);
+    if (y < h - 1) out.push(i + w);
+    return out;
+  };
+  const onEdge = (i: number) => {
+    const x = i % w;
+    const y = Math.floor(i / w);
+    return y === h - 1 || (edges !== "bottom" && (x === 0 || x === w - 1)) || (edges === "all" && y === 0);
+  };
+  const flood = (start: number) => {
+    const stack = [start];
+    open[start] = 1;
+    while (stack.length > 0) {
+      for (const j of neighbors(stack.pop()!)) {
+        if (cells[j] === -1 && open[j] === 0 && !locked.has(j)) {
+          open[j] = 1;
+          stack.push(j);
+        }
+      }
+    }
+  };
+  const exposed = (i: number) => onEdge(i) || neighbors(i).some((j) => open[j] === 1);
+
+  for (let i = 0; i < n; i++) if (cells[i] === -1 && open[i] === 0 && !locked.has(i) && onEdge(i)) flood(i);
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (let i = 0; i < n; i++) {
+      if (cells[i] === -1 || locked.has(i) || !exposed(i)) continue;
+      cells[i] = -1;
+      flood(i);
+      const key = holds.get(i);
+      if (key !== undefined) {
+        for (const l of locks) {
+          if (l.key !== key || !locked.has(l.cell)) continue;
+          locked.delete(l.cell);
+          if (cells[l.cell] === -1 && open[l.cell] === 0 && exposed(l.cell)) flood(l.cell);
+        }
+      }
+      changed = true;
+    }
+  }
+  const keyLeft = new Set<number>();
+  for (const k of keys) if (cells[k.cell] !== -1) keyLeft.add(k.cell);
+  const lockLeft = new Set<number>(locked.keys());
+  return { keyLeft, lockLeft };
 }
 
 /** Validates an already parsed JSON value. */

@@ -300,6 +300,164 @@
     ],
     "schemaRejects": true
   },
+  "keys-behind-own-lock.json": {
+    "errors": [
+      {
+        "code": "KEY_NEVER_COLLECTED",
+        "path": "/rules/keys/cubes/0"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/0"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-cube-missing-key.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/keys/cubes/0/key"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "keys-cycle.json": {
+    "errors": [
+      {
+        "code": "KEY_NEVER_COLLECTED",
+        "path": "/rules/keys/cubes/0"
+      },
+      {
+        "code": "KEY_NEVER_COLLECTED",
+        "path": "/rules/keys/cubes/1"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/0"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-duplicate-key-cell.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_KEY_CELL",
+        "path": "/rules/keys/cubes/1/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-duplicate-key.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_KEY",
+        "path": "/rules/keys/cubes/1/key"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-id-pattern.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/rules/keys/cubes/0/key"
+      },
+      {
+        "code": "INVALID_VALUE",
+        "path": "/rules/keys/locks/0/key"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "keys-key-cell-empty.json": {
+    "errors": [
+      {
+        "code": "KEY_CELL",
+        "path": "/rules/keys/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-lock-cell-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_LOCK_CELL",
+        "path": "/rules/keys/locks/1/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-lock-outside.json": {
+    "errors": [
+      {
+        "code": "LOCK_CELL",
+        "path": "/rules/keys/locks/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-missing-locks.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/keys/locks"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "keys-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/keys"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "keys-unknown-key.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_KEY",
+        "path": "/rules/keys/locks/0/key"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-walled-in.json": {
+    "errors": [
+      {
+        "code": "KEY_NEVER_COLLECTED",
+        "path": "/rules/keys/cubes/0"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/0"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/1"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/2"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "keys-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "level-id-pattern.json": {
     "errors": [
       {

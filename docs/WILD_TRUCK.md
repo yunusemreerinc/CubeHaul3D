@@ -91,6 +91,7 @@ EditMode testleri şunları sınıyor:
 | `Claimed` | O küp için zaten bir kamyon yolda |
 | `Hidden` | Gizemli küp, rengi henüz açılmadı (Görev 42, [`MECHANICS.md`](MECHANICS.md)); `Unreachable`'dan önce bakılır |
 | `Frozen` | Buzlu küp, buzu henüz erimedi (Görev 43, `wild.block.frozen`: "That cube is still frozen."); `Hidden`'dan sonra, `Unreachable`'dan önce bakılır |
+| `KeyLocked` | Kilitli küp, anahtarı henüz toplanmadı (Görev 44, `wild.block.key_locked`: "That cube is locked: collect its key first."); `Frozen`'dan sonra, `Unreachable`'dan önce bakılır. Kapı küp olmadığından `NoCube` |
 | `Unreachable` | O küpe henüz yol yok; önce önündeki küplerin gitmesi gerekiyor |
 | `NoTruckLeft` | O renkten kamyonu kalan kasa yok. Muhasebe doğruyken olmuyor ama yine de denetleniyor |
 

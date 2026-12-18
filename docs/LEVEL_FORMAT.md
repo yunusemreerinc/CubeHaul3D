@@ -7,8 +7,8 @@ okur; ikisi de aynı kurallarla doğrular ve aynı hataları aynı yerlerde bild
 |---|---|
 | **Şema sürümü** | `1` (klasik), `2` (opsiyonel mekanikler — §2.6, [`MECHANICS.md`](MECHANICS.md)) |
 | **JSON Schema** | [`LevelFormat/level-definition.v1.schema.json`](../LevelFormat/level-definition.v1.schema.json), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) (draft 2020-12, yapısal) |
-| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler) |
-| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 86 geçersiz + 17 geçerli dosya, beklenen sonuçlarıyla |
+| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler), `key-vault` (v2, anahtar ve kilitler) |
+| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 100 geçersiz + 19 geçerli dosya, beklenen sonuçlarıyla |
 | **TypeScript okuyucu** | [`Tools/level-format/src/validate.ts`](../Tools/level-format/src/validate.ts) |
 | **C# okuyucu** | [`Assets/_CubeHaul/Levels/Scripts/`](../Assets/_CubeHaul/Levels/Scripts) — `CubeHaul.Levels`, Unity'ye bağımlı değil |
 
@@ -108,12 +108,14 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 
 | Alan | Tür | Zorunlu | Açıklama |
 |---|---|:-:|---|
-| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
+| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
 | `mystery` | nesne | `"mystery"` açıksa ✔ | `{ "cubes": [ { "cell": N, "reveal": "exposed" \| "neighborCollected" } ] }`, 1–4096 küp |
 | `ice` | nesne | `"ice"` açıksa ✔ | `{ "cubes": [ { "cell": N, "layers": 1..3 } ] }`, 1–4096 küp (Görev 43) |
+| `keys` | nesne | `"keys"` açıksa ✔ | `{ "cubes": [ { "cell": N, "key": "gold" } ], "locks": [ { "cell": M, "key": "gold" } ] }`, ikisi de zorunlu, 1–4096 girdi. Anahtar adı `^[a-z][a-z0-9-]{0,31}$`. Kilit bir küpteyse kilitli küp, boş hücredeyse kapı (Görev 44) |
 
 Bir mekaniğin verisi ancak adı `mechanics`'te varsa bulunabilir; açılan her mekaniğin verisi zorunludur. Kanonik yazımda
-anahtar sırası `mechanics`, `mystery`, `ice`; her küp tek satırda, `cell` önce. Kurallar ve oyun davranışı:
+anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`); her küp ve kilit tek satırda, `cell`
+önce. Kurallar ve oyun davranışı:
 [`MECHANICS.md`](MECHANICS.md).
 
 ```json
@@ -135,6 +137,21 @@ anahtar sırası `mechanics`, `mystery`, `ice`; her küp tek satırda, `cell` ö
     "cubes": [
       { "cell": 24, "layers": 3 },
       { "cell": 45, "layers": 1 }
+    ]
+  }
+}
+```
+
+```json
+"rules": {
+  "mechanics": ["keys"],
+  "keys": {
+    "cubes": [
+      { "cell": 42, "key": "gold" }
+    ],
+    "locks": [
+      { "cell": 45, "key": "gold" },
+      { "cell": 17, "key": "gold" }
     ]
   }
 }
@@ -250,11 +267,14 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 8. **S4** — `difficultyMetadata` var ama `tray` yoksa: `DIFFICULTY_WITHOUT_TRAY`. (Etiket–oran uyuşmazlığı
    `DIFFICULTY_LABEL_MISMATCH` bölüm yapısı kontrolünde verilir.)
 9. **S5** — `tray` de `generation` da yoksa: `NO_TRAY_OR_GENERATION ""`.
-10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §4):
+10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §5):
     `MECHANICS_NOT_COMBINABLE` (varsa S6 burada durur) → `MECHANIC_WITHOUT_DATA` → `MECHANIC_NOT_ENABLED` →
     `MECHANICS_NEED_TRAY` → (resim S1'i geçtiyse) `MYSTERY_CELL`, `DUPLICATE_MYSTERY_CELL`, `ICE_CELL`,
     `DUPLICATE_ICE_CELL` → (hepsi temizse) kilitlenme analizi: `MYSTERY_NEVER_REVEALED`, uyarı
     `MYSTERY_REVEALED_AT_START`, `ICE_NEVER_MELTS`. Katman sayısı (1–3) yapısaldır: `OUT_OF_RANGE` / `WRONG_TYPE`.
+    Anahtarlar (Görev 44): her anahtar küpü için `KEY_CELL` ya da `DUPLICATE_KEY_CELL`, sonra `DUPLICATE_KEY`; her
+    kilit için `LOCK_CELL` ya da `DUPLICATE_LOCK_CELL`, sonra `UNKNOWN_KEY`; uyarı `KEY_WITHOUT_LOCK` → (hepsi temizse)
+    `KEY_NEVER_COLLECTED`, `LOCK_NEVER_OPENS`. Anahtar adı deseni yapısaldır: `INVALID_VALUE`.
 
 ### 5.2 Kodlar
 
@@ -294,6 +314,15 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `ICE_CELL` | hata | `/rules/ice/cubes/k/cell` | Buzlu küp boş ya da resim dışı hücrede | `ice-cell-empty`, `ice-cell-outside` |
 | `DUPLICATE_ICE_CELL` | hata | `/rules/ice/cubes/k/cell` | Aynı hücre iki kez | `ice-cell-duplicate` |
 | `ICE_NEVER_MELTS` | hata | `/rules/ice/cubes/k` | Hiçbir oyunda tamamen erimez (komşusu katmanından az ya da kilitli) | `ice-too-thick`, `ice-locked-pair` |
+| `KEY_CELL` | hata | `/rules/keys/cubes/k/cell` | Anahtar boş ya da resim dışı hücrede | `keys-key-cell-empty` |
+| `DUPLICATE_KEY_CELL` | hata | `/rules/keys/cubes/k/cell` | Bir hücrede iki anahtar | `keys-duplicate-key-cell` |
+| `DUPLICATE_KEY` | hata | `/rules/keys/cubes/k/key` | Aynı anahtar adı iki küpte | `keys-duplicate-key` |
+| `LOCK_CELL` | hata | `/rules/keys/locks/k/cell` | Kilit resim dışında (boş hücre = kapı, geçerli) | `keys-lock-outside` |
+| `DUPLICATE_LOCK_CELL` | hata | `/rules/keys/locks/k/cell` | Aynı hücre iki kez kilitli | `keys-lock-cell-duplicate` |
+| `UNKNOWN_KEY` | hata | `/rules/keys/locks/k/key` | Hiçbir küpün tutmadığı anahtar | `keys-unknown-key` |
+| `KEY_NEVER_COLLECTED` | hata | `/rules/keys/cubes/k` | Anahtar küpü hiçbir oyunda toplanamaz (kendi kilidinin arkasında, döngü, kendi kapılarıyla çevrili) | `keys-behind-own-lock`, `keys-cycle`, `keys-walled-in` |
+| `LOCK_NEVER_OPENS` | hata | `/rules/keys/locks/k` | Kilidin anahtarı hiç kazanılmaz | aynı üçü |
+| `KEY_WITHOUT_LOCK` | uyarı | `/rules/keys/cubes/k` | Anahtar hiçbir kilidi açmıyor | – |
 
 JSON Schema yapısal kuralların tamamını içerir (`anyOf` ile S5, `dependentRequired` ile S4); alanlar arası kuralları
 (uzunluk, renk indeksi, toplamlar, etiket, kolon sayısı) yalnızca doğrulayıcılar uygular. Hangi geçersiz dosyanın

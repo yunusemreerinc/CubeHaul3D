@@ -36,6 +36,10 @@ namespace CubeHaul.Gameplay.Session
         int revealsTold;
         /// <summary>Layers of ice lost so far that <see cref="IceCracked"/> has told about (Board.CrackCount).</summary>
         int cracksTold;
+        /// <summary>Keys earned so far that <see cref="KeyCollected"/> has told about (Board.EarnedCount).</summary>
+        int keysTold;
+        /// <summary>Locks opened so far that <see cref="LockOpened"/> has told about (Board.OpenedCount).</summary>
+        int locksTold;
 
         public GameSession(GameEngine game)
         {
@@ -47,6 +51,8 @@ namespace CubeHaul.Gameplay.Session
             // Cubes revealed before the first move (exposed from the start) were never hidden from the player.
             revealsTold = game.Board.RevealedCount;
             cracksTold = game.Board.CrackCount;
+            keysTold = game.Board.EarnedCount;
+            locksTold = game.Board.OpenedCount;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -68,6 +74,8 @@ namespace CubeHaul.Gameplay.Session
             docked = IsDocked;
             revealsTold = Game.Board.RevealedCount;
             cracksTold = Game.Board.CrackCount;
+            keysTold = Game.Board.EarnedCount;
+            locksTold = Game.Board.OpenedCount;
         }
 
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
@@ -159,6 +167,17 @@ namespace CubeHaul.Gameplay.Session
         /// <see cref="CubeRevealed"/>. The rule is the board's; the view's animation changes nothing.
         /// </summary>
         public event Action<int, int> IceCracked;
+        /// <summary>
+        /// A key was earned (Task 44, docs/MECHANICS.md): the key (its number on the board, the order of rules.keys.cubes)
+        /// and the cell of the key cube collected. Raised once per key, in the frame the cube was collected (never when it
+        /// was claimed), after <see cref="IceCracked"/>, before the <see cref="LockOpened"/> it causes.
+        /// </summary>
+        public event Action<int, int> KeyCollected;
+        /// <summary>
+        /// A lock opened (Task 44): its cell (a locked cube, now free to collect, or a gate, now open road) and its key.
+        /// Raised once per lock, in order, after the <see cref="KeyCollected"/> that opened it. The rule is the board's.
+        /// </summary>
+        public event Action<int, int> LockOpened;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -243,6 +262,7 @@ namespace CubeHaul.Gameplay.Session
             if (board.IsClaimed(cell)) return WildBlock.Claimed;
             if (board.IsHidden(cell)) return WildBlock.Hidden;
             if (board.IsIced(cell)) return WildBlock.Frozen;
+            if (board.IsLocked(cell)) return WildBlock.KeyLocked;
             if (!board.IsReachable(cell)) return WildBlock.Unreachable;
             if (!Game.FindWildSource(board.Cell(cell), docked, out _, out _, out _, out _)) return WildBlock.NoTruckLeft;
             return WildBlock.None;
@@ -299,7 +319,10 @@ namespace CubeHaul.Gameplay.Session
             return true;
         }
 
-        /// <summary>Raises <see cref="CubeRevealed"/> for the mystery cubes revealed since the last time (Task 42).</summary>
+        /// <summary>
+        /// Raises <see cref="CubeRevealed"/>, <see cref="IceCracked"/>, <see cref="KeyCollected"/> and
+        /// <see cref="LockOpened"/> for what the board logged since the last time (Tasks 42–44).
+        /// </summary>
         void TellReveals()
         {
             Board board = Game.Board;
@@ -312,6 +335,16 @@ namespace CubeHaul.Gameplay.Session
             {
                 (int cell, int left) = board.CrackAt(cracksTold++);
                 IceCracked?.Invoke(cell, left);
+            }
+            while (keysTold < board.EarnedCount)
+            {
+                (int key, int cell) = board.EarnedAt(keysTold++);
+                KeyCollected?.Invoke(key, cell);
+            }
+            while (locksTold < board.OpenedCount)
+            {
+                (int cell, int key) = board.OpenedAt(locksTold++);
+                LockOpened?.Invoke(cell, key);
             }
         }
 

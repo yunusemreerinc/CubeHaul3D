@@ -33,6 +33,15 @@ namespace CubeHaul.Domain
     /// ordinary cube, next to the cell just cleared, so it is reachable at once. Melting adds and removes nothing: the cube
     /// and its color were counted from the start. Every layer lost is logged in order (<see cref="CrackCount"/>).
     ///
+    /// Keys and locks (Task 44): a key cube is an ordinary cube that holds a key. Collecting it (<see cref="Eat"/>; a claim
+    /// is not enough) earns the key, once, and opens every lock of that key, in the level's order. A lock on a cube makes
+    /// it a locked cube: it blocks the way and is in no reachable set, but its color is counted from the start (its truck
+    /// waits in the tray). A lock on an empty cell is a gate: a wall that open space, flood fill and trucks do not pass,
+    /// with no color. Once open, a locked cube is an ordinary cube (reachable if exposed) and a gate an ordinary empty
+    /// cell (open at once if it touches an open edge or open space). Opening only ever adds open space, so a route already
+    /// driven stays valid. Earned keys and opened locks are logged in order (<see cref="EarnedCount"/>,
+    /// <see cref="OpenedCount"/>).
+    ///
     /// Not thread-safe (shared scratch buffers); use one Board per thread.
     /// </summary>
     public sealed class Board
@@ -80,6 +89,24 @@ namespace CubeHaul.Domain
         readonly byte[] crackLeft;
         int crackCount;
         int icedCount;
+
+        // Keys and locks (Task 44): null on a board without them. keyOf[cell] = the key its cube holds, -1 for none, and
+        // keyLocks[key] = that key's lock cells in the level's order (both fixed, shared by copies); lockOf[cell] = the key
+        // of a lock still closed on it, -1 for none (on a cube: locked; on an empty cell: a gate). Earned keys
+        // (earnedKey/earnedCell) and opened locks (openedCell/openedKey) are logged in order.
+        readonly int[] keyOf;
+        readonly int[][] keyLocks;
+        readonly int[] lockOf;
+        readonly bool[] earned;
+        readonly int[] earnedKey;
+        readonly int[] earnedCell;
+        readonly int[] openedCell;
+        readonly int[] openedKey;
+        readonly int[] keyStamp;
+        int earnedCount;
+        int openedCount;
+        int lockedCount;
+        int keyMark;
 
         // Scratch, reused by Flood / UpdateDepths / OpensUp.
         readonly int[] stack;
@@ -190,10 +217,57 @@ namespace CubeHaul.Domain
                 crackCell = new int[layers];
                 crackLeft = new byte[layers];
             }
+            if (rules != null && (rules.Keys.Count > 0 || rules.Locks.Count > 0))
+            {
+                keyOf = new int[n];
+                lockOf = new int[n];
+                for (int i = 0; i < n; i++) keyOf[i] = lockOf[i] = -1;
+                int keyCount = 0;
+                foreach (KeyCube k in rules.Keys)
+                {
+                    if (k.Cell < 0 || k.Cell >= n) throw new ArgumentException($"key cube at cell {k.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (this.cells[k.Cell] == Cells.Empty) throw new ArgumentException($"key cube at cell {k.Cell}, which is empty", nameof(rules));
+                    if (k.Key < 0) throw new ArgumentException($"key cube at cell {k.Cell} holds key {k.Key}", nameof(rules));
+                    if (keyOf[k.Cell] >= 0) throw new ArgumentException($"cell {k.Cell} holds two keys", nameof(rules));
+                    keyOf[k.Cell] = k.Key;
+                    keyCount = Math.Max(keyCount, k.Key + 1);
+                }
+                var cubeOfKey = new int[keyCount];
+                for (int k = 0; k < keyCount; k++) cubeOfKey[k] = -1;
+                foreach (KeyCube k in rules.Keys)
+                {
+                    if (cubeOfKey[k.Key] >= 0) throw new ArgumentException($"key {k.Key} is held by two cubes ({cubeOfKey[k.Key]}, {k.Cell})", nameof(rules));
+                    cubeOfKey[k.Key] = k.Cell;
+                }
+                var lockCount = new int[keyCount];
+                foreach (KeyLock l in rules.Locks)
+                {
+                    if (l.Cell < 0 || l.Cell >= n) throw new ArgumentException($"lock on cell {l.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (l.Key < 0 || l.Key >= keyCount || cubeOfKey[l.Key] < 0) throw new ArgumentException($"the lock on cell {l.Cell} needs key {l.Key}, which no cube holds", nameof(rules));
+                    if (lockOf[l.Cell] >= 0) throw new ArgumentException($"cell {l.Cell} is locked twice", nameof(rules));
+                    lockOf[l.Cell] = l.Key;
+                    lockCount[l.Key]++;
+                    lockedCount++;
+                }
+                keyLocks = new int[keyCount][];
+                for (int k = 0; k < keyCount; k++) keyLocks[k] = new int[lockCount[k]];
+                Array.Clear(lockCount, 0, keyCount);
+                foreach (KeyLock l in rules.Locks) keyLocks[l.Key][lockCount[l.Key]++] = l.Cell;
+                // Not combined yet (docs/MECHANICS.md): no key or lock on a mystery or iced cube.
+                for (int i = 0; i < n; i++)
+                    if ((keyOf[i] >= 0 || lockOf[i] >= 0) && ((hidden != null && hidden[i] != 0) || (ice != null && ice[i] != 0)))
+                        throw new ArgumentException($"cell {i} has a key or a lock and is also a mystery or iced cube", nameof(rules));
+                earned = new bool[keyCount];
+                earnedKey = new int[rules.Keys.Count];
+                earnedCell = new int[rules.Keys.Count];
+                openedCell = new int[rules.Locks.Count];
+                openedKey = new int[rules.Locks.Count];
+                keyStamp = new int[keyCount];
+            }
 
             for (int i = 0; i < n; i++)
             {
-                if (this.cells[i] == Cells.Empty && open[i] == 0 && OpenSides(i) != SideMask.None) Flood(i);
+                if (this.cells[i] == Cells.Empty && open[i] == 0 && !IsGate(i) && OpenSides(i) != SideMask.None) Flood(i);
             }
             for (int i = 0; i < n; i++)
             {
@@ -234,6 +308,18 @@ namespace CubeHaul.Domain
             crackLeft = (byte[])from.crackLeft?.Clone();
             crackCount = from.crackCount;
             icedCount = from.icedCount;
+            keyOf = from.keyOf;
+            keyLocks = from.keyLocks;
+            lockOf = (int[])from.lockOf?.Clone();
+            earned = (bool[])from.earned?.Clone();
+            earnedKey = (int[])from.earnedKey?.Clone();
+            earnedCell = (int[])from.earnedCell?.Clone();
+            openedCell = (int[])from.openedCell?.Clone();
+            openedKey = (int[])from.openedKey?.Clone();
+            keyStamp = from.keyStamp == null ? null : new int[from.keyStamp.Length];
+            earnedCount = from.earnedCount;
+            openedCount = from.openedCount;
+            lockedCount = from.lockedCount;
             int n = cells.Length;
             stack = new int[n];
             opened = new int[n];
@@ -359,6 +445,57 @@ namespace CubeHaul.Domain
             return (crackCell[k], crackLeft[k]);
         }
 
+        /// <summary>The board has keys and locks (Task 44), earned and opened or not.</summary>
+        public bool HasKeys => keyOf != null;
+
+        /// <summary>How many keys there are (numbered 0..KeyCount-1, each held by one cube).</summary>
+        public int KeyCount => earned == null ? 0 : earned.Length;
+
+        /// <summary>The key held by the cube in this cell, or -1: no key, or the cube is collected (its key earned).</summary>
+        public int KeyOf(int i) => keyOf == null || cells[i] == Cells.Empty ? -1 : keyOf[i];
+
+        /// <summary>The key of the lock still closed on this cell, or -1 (no lock, or opened).</summary>
+        public int LockOf(int i) => lockOf == null ? -1 : lockOf[i];
+
+        /// <summary>Is this a cube still locked (it blocks, and no truck can be sent for it)?</summary>
+        public bool IsLocked(int i) => lockOf != null && lockOf[i] >= 0 && cells[i] != Cells.Empty;
+
+        /// <summary>Is this an empty cell with a gate still closed (a wall for open space and trucks)?</summary>
+        public bool IsGate(int i) => lockOf != null && lockOf[i] >= 0 && cells[i] == Cells.Empty;
+
+        /// <summary>Has this key been earned (its cube collected)?</summary>
+        public bool IsEarned(int key) => earned != null && key >= 0 && key < earned.Length && earned[key];
+
+        /// <summary>Locks (locked cubes and gates) still closed.</summary>
+        public int LockedCount => lockedCount;
+
+        /// <summary>Keys earned so far, from the start of the level; <see cref="EarnedAt"/> lists them in order.</summary>
+        public int EarnedCount => earnedCount;
+
+        /// <summary>The <paramref name="k"/>-th key earned (0 = first) and the cell of the cube that held it.</summary>
+        public (int key, int cell) EarnedAt(int k)
+        {
+            if (k < 0 || k >= earnedCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return (earnedKey[k], earnedCell[k]);
+        }
+
+        /// <summary>Locks opened so far, from the start of the level; <see cref="OpenedAt"/> lists them in order.</summary>
+        public int OpenedCount => openedCount;
+
+        /// <summary>The <paramref name="k"/>-th lock opened (0 = first): its cell and its key.</summary>
+        public (int cell, int key) OpenedAt(int k)
+        {
+            if (k < 0 || k >= openedCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return (openedCell[k], openedKey[k]);
+        }
+
+        /// <summary>The cells this key opens, in the level's order (a new array; not for hot paths).</summary>
+        public int[] LocksOf(int key)
+        {
+            if (keyLocks == null || key < 0 || key >= keyLocks.Length) return new int[0];
+            return (int[])keyLocks[key].Clone();
+        }
+
         /// <summary>
         /// Mystery cubes revealed so far, from the start of the level (those exposed from the start included). Each is
         /// revealed once; <see cref="RevealedAt"/> lists them in order, so a listener keeps how many it has seen.
@@ -398,6 +535,7 @@ namespace CubeHaul.Domain
                 seen[c] = seenStamp;
                 stack[stackSize++] = c;
             }
+            if (keyOf != null && OpensUpWithKeys(color)) return true;
             while (stackSize > 0)
             {
                 int j = stack[--stackSize];
@@ -410,12 +548,55 @@ namespace CubeHaul.Domain
             return false;
         }
 
+        /// <summary>
+        /// For <see cref="OpensUp"/> (Task 44): marks the keys the claimed cubes hold (they will be earned when collected),
+        /// adds their gates that will open onto open space to the flood, and says whether one of their locked cubes of
+        /// <paramref name="color"/> is exposed already (it opens as soon as the key is earned).
+        /// </summary>
+        bool OpensUpWithKeys(int color)
+        {
+            keyMark++;
+            if (keyMark == int.MaxValue)
+            {
+                Array.Clear(keyStamp, 0, keyStamp.Length);
+                keyMark = 1;
+            }
+            bool any = false;
+            for (int k = 0; k < pending; k++)
+            {
+                int key = keyOf[claimedItems[k]];
+                if (key < 0) continue;
+                keyStamp[key] = keyMark;
+                any = true;
+            }
+            if (!any) return false;
+            for (int k = 0; k < pending; k++)
+            {
+                int key = keyOf[claimedItems[k]];
+                if (key < 0) continue;
+                foreach (int l in keyLocks[key])
+                {
+                    if (lockOf[l] != key || seen[l] == seenStamp) continue;
+                    if (cells[l] == Cells.Empty)
+                    {
+                        if (OpenSides(l) == SideMask.None && !TouchesOpen(l)) continue;
+                        seen[l] = seenStamp;
+                        stack[stackSize++] = l;
+                    }
+                    else if (cells[l] == color && IsExposed(l)) return true;
+                }
+            }
+            return false;
+        }
+
         bool OpensUpVisit(int n, int color)
         {
             if (seen[n] == seenStamp) return false;
             int c = cells[n];
             if (c == Cells.Empty)
             {
+                // A closed gate (Task 44) stays a wall, unless a truck on its way is fetching its key.
+                if (lockOf != null && lockOf[n] >= 0 && keyStamp[lockOf[n]] != keyMark) return false;
                 // Already-open space exposes nothing new; a sealed gap opens up too.
                 if (open[n] == 0)
                 {
@@ -426,6 +607,8 @@ namespace CubeHaul.Domain
             }
             // A hidden cube does not count: its color is not known yet (Task 42), so nothing may be told about it.
             if (c != color || claimed[n] != 0 || (hidden != null && hidden[n] != 0)) return false;
+            // A locked one (Task 44) only if a truck on its way is fetching its key.
+            if (lockOf != null && lockOf[n] >= 0 && keyStamp[lockOf[n]] != keyMark) return false;
             // An iced one (Task 43) opens up only if the claimed cubes next to it are enough to melt it.
             return ice == null || ice[n] == 0 || ice[n] <= ClaimedNeighbors(n);
         }
@@ -501,6 +684,7 @@ namespace CubeHaul.Domain
             Flood(i);
             if (hiddenCount > 0) RevealAround(i);
             if (icedCount > 0) CrackAround(i);
+            if (keyOf != null && keyOf[i] >= 0) EarnKey(keyOf[i], i);
         }
 
         // ---- internals, for the tests (I-09) ----
@@ -517,6 +701,7 @@ namespace CubeHaul.Domain
         void Expose(int i)
         {
             if (ice != null && ice[i] != 0) return; // it waits for its neighbors (CrackAround)
+            if (lockOf != null && lockOf[i] >= 0) return; // it waits for its key (EarnKey)
             if (hidden != null && hidden[i] != 0)
             {
                 if (hidden[i] != (byte)MysteryReveal.Exposed) return;
@@ -585,6 +770,49 @@ namespace CubeHaul.Domain
             return k;
         }
 
+        /// <summary>
+        /// The cube in <paramref name="cell"/>, holding <paramref name="key"/>, was just collected: the key is earned (once:
+        /// a cube is collected once) and opens its locks in the level's order.
+        /// </summary>
+        void EarnKey(int key, int cell)
+        {
+            if (earned[key]) return;
+            earned[key] = true;
+            earnedKey[earnedCount] = key;
+            earnedCell[earnedCount++] = cell;
+            foreach (int l in keyLocks[key])
+                if (lockOf[l] == key) Unlock(l);
+        }
+
+        /// <summary>
+        /// Opens the lock on <paramref name="l"/>. A gate becomes empty space, open at once (with whatever it seals off) if
+        /// it touches an open edge or open space; a locked cube becomes an ordinary cube, reachable at once if exposed.
+        /// </summary>
+        void Unlock(int l)
+        {
+            openedCell[openedCount] = l;
+            openedKey[openedCount++] = lockOf[l];
+            lockOf[l] = -1;
+            lockedCount--;
+            if (cells[l] == Cells.Empty)
+            {
+                if (open[l] == 0 && (OpenSides(l) != SideMask.None || TouchesOpen(l))) Flood(l);
+            }
+            else if (claimed[l] == 0 && IsExposed(l))
+            {
+                Expose(l);
+            }
+        }
+
+        /// <summary>Does this cell touch an open (empty, connected) cell?</summary>
+        bool TouchesOpen(int i)
+        {
+            int x = i % width;
+            int y = i / width;
+            return (x > 0 && open[i - 1] == 1) || (x < width - 1 && open[i + 1] == 1) ||
+                   (y > 0 && open[i - width] == 1) || (y < height - 1 && open[i + width] == 1);
+        }
+
         void Reveal(int i)
         {
             hidden[i] = 0;
@@ -647,8 +875,9 @@ namespace CubeHaul.Domain
                 // A claimed cube already has a truck coming for it; do not offer it again.
                 if (claimed[n] == 0) Expose(n);
             }
-            else if (open[n] == 0)
+            else if (open[n] == 0 && (lockOf == null || lockOf[n] < 0))
             {
+                // A closed gate (Task 44) is a wall: the flood stops at it.
                 open[n] = 1;
                 stack[stackSize++] = n;
                 opened[openedSize++] = n;

@@ -108,7 +108,8 @@
           "items": {
             "enum": [
               "mystery",
-              "ice"
+              "ice",
+              "keys"
             ]
           }
         },
@@ -144,6 +145,33 @@
               "maxItems": 4096,
               "items": {
                 "$ref": "#/$defs/iceCube"
+              }
+            }
+          }
+        },
+        "keys": {
+          "description": "Keys and locks (Task 44): collecting a key cube earns its key, which opens every lock naming it. A lock on a cube is a locked cube (it blocks and cannot be collected); a lock on an empty cell is a gate (a wall for open space and trucks).",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cubes",
+            "locks"
+          ],
+          "properties": {
+            "cubes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/keyCube"
+              }
+            },
+            "locks": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/keyLock"
               }
             }
           }
@@ -200,6 +228,33 @@
             "not": {
               "required": [
                 "ice"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "keys"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "keys"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "keys"
               ]
             }
           }
@@ -407,6 +462,48 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 3
+        }
+      }
+    },
+    "keyCube": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell",
+        "key"
+      ],
+      "properties": {
+        "cell": {
+          "description": "Row-major index into picture.cells: a cube.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "key": {
+          "description": "The key's name.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        }
+      }
+    },
+    "keyLock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell",
+        "key"
+      ],
+      "properties": {
+        "cell": {
+          "description": "Row-major index into picture.cells: a cube (locked cube) or an empty cell (gate).",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "key": {
+          "description": "The key that opens it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
         }
       }
     }

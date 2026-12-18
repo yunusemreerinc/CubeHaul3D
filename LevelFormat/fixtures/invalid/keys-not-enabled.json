@@ -1,0 +1,67 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "keys-not-enabled",
+  "themeId": "default",
+  "name": "Keys Fixture",
+  "picture": {
+    "width": 3,
+    "height": 1,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      1,
+      0
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "ice"
+    ],
+    "ice": {
+      "cubes": [
+        {
+          "cell": 1,
+          "layers": 1
+        }
+      ]
+    },
+    "keys": {
+      "cubes": [
+        {
+          "cell": 0,
+          "key": "gold"
+        }
+      ],
+      "locks": [
+        {
+          "cell": 1,
+          "key": "gold"
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 2
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

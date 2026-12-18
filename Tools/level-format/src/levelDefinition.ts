@@ -65,7 +65,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice"] as const;
+export const MECHANICS = ["mystery", "ice", "keys"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -88,11 +88,28 @@ export interface IceCubeDefinition {
   layers: number;
 }
 
+/** A key's name (Task 44): a lowercase letter, then up to 31 lowercase letters, digits or '-'. */
+export const KEY_ID = /^[a-z][a-z0-9-]{0,31}$/;
+
+export interface KeyCubeDefinition {
+  /** Row-major index into picture.cells: a cube; collecting it earns the key. */
+  cell: number;
+  key: string;
+}
+
+export interface LockDefinition {
+  /** Row-major index into picture.cells: on a cube, a locked cube; on an empty cell, a gate. */
+  cell: number;
+  /** The key that opens it, held by one of rules.keys.cubes. */
+  key: string;
+}
+
 /** Schema version 2: the mechanics turned on and each one's data. */
 export interface LevelRules {
   mechanics: Mechanic[];
   mystery?: { cubes: MysteryCubeDefinition[] };
   ice?: { cubes: IceCubeDefinition[] };
+  keys?: { cubes: KeyCubeDefinition[]; locks: LockDefinition[] };
 }
 
 /** May one level turn both on? None yet (Gate H, docs/MECHANICS.md): one mechanic per level. */

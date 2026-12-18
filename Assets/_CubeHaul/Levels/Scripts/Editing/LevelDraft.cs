@@ -39,6 +39,11 @@ namespace CubeHaul.Levels.Editing
         readonly List<MysteryCubeDefinition> mystery = new List<MysteryCubeDefinition>();
         /// <summary>Iced cubes (Task 43), in the order they were marked.</summary>
         readonly List<IceCubeDefinition> ice = new List<IceCubeDefinition>();
+        /// <summary>Key cubes (Task 44), in the order they were marked.</summary>
+        readonly List<KeyCubeDefinition> keyCubes = new List<KeyCubeDefinition>();
+        /// <summary>Locks (Task 44): on a cube a locked cube, on an empty cell a gate; in the order they were marked.</summary>
+        readonly List<LockDefinition> locks = new List<LockDefinition>();
+        static readonly Regex KeyName = new Regex(@"^[a-z][a-z0-9-]{0,31}\z", RegexOptions.CultureInvariant);
 
         public string LevelId { get; set; } = "my-level";
         public string ThemeId { get; set; } = "default";
@@ -146,6 +151,8 @@ namespace CubeHaul.Levels.Editing
             picture = ImageQuantizer.Quantize(small, w, h, maxColors, alphaThreshold);
             mystery.Clear(); // a new picture: the old cells mean nothing on it
             ice.Clear();
+            keyCubes.Clear();
+            locks.Clear();
             Invalidate();
         }
 
@@ -169,6 +176,15 @@ namespace CubeHaul.Levels.Editing
             if (level.Rules != null && level.Rules.Has(Mechanics.IceName) && level.Rules.Ice?.Cubes != null)
                 foreach (IceCubeDefinition c in level.Rules.Ice.Cubes)
                     if (c != null) draft.ice.Add(c.DeepCopy());
+            if (level.Rules != null && level.Rules.Has(Mechanics.KeysName) && level.Rules.Keys != null)
+            {
+                if (level.Rules.Keys.Cubes != null)
+                    foreach (KeyCubeDefinition k in level.Rules.Keys.Cubes)
+                        if (k != null) draft.keyCubes.Add(k.DeepCopy());
+                if (level.Rules.Keys.Locks != null)
+                    foreach (LockDefinition l in level.Rules.Keys.Locks)
+                        if (l != null) draft.locks.Add(l.DeepCopy());
+            }
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -213,9 +229,10 @@ namespace CubeHaul.Levels.Editing
             picture.Cells[i] = color;
             if (color == Cells.Empty)
             {
-                // No cube, no mystery and no ice.
+                // No cube, no mystery, no ice and no key; a lock stays, as a gate (Task 44).
                 mystery.RemoveAll(m => m.Cell == i);
                 ice.RemoveAll(c => c.Cell == i);
+                keyCubes.RemoveAll(k => k.Cell == i);
             }
             Invalidate();
             return true;
@@ -246,7 +263,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (reveal != MysteryReveal.None && HasIce) return false; // not combined with ice yet (docs/MECHANICS.md)
+            if (reveal != MysteryReveal.None && (HasIce || HasKeys)) return false; // not combined yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -273,8 +290,8 @@ namespace CubeHaul.Levels.Editing
         /// <summary>Has the level any iced cube (it is then written as schema version 2)?</summary>
         public bool HasIce => ice.Count > 0;
 
-        /// <summary>Has the level any mechanic (mystery or ice)?</summary>
-        public bool HasMechanics => HasMystery || HasIce;
+        /// <summary>Has the level any mechanic (mystery, ice or keys)?</summary>
+        public bool HasMechanics => HasMystery || HasIce || HasKeys;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -293,7 +310,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (layers < 0 || layers > IceCube.MaxLayers) return false;
-            if (layers > 0 && HasMystery) return false;
+            if (layers > 0 && (HasMystery || HasKeys)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             IceCubeDefinition now = ice.Find(c => c.Cell == i);
@@ -309,6 +326,92 @@ namespace CubeHaul.Levels.Editing
             LastBuild = null;
             Version++;
             return true;
+        }
+
+        // ---- Keys and locks (Task 44, docs/MECHANICS.md): basic authoring, like the iced cubes ----
+
+        /// <summary>The key cubes marked so far (copies), in order.</summary>
+        public IReadOnlyList<KeyCubeDefinition> KeyCubes => keyCubes.Select(k => k.DeepCopy()).ToList();
+
+        /// <summary>The locks marked so far (copies), in order.</summary>
+        public IReadOnlyList<LockDefinition> Locks => locks.Select(l => l.DeepCopy()).ToList();
+
+        /// <summary>Has the level any key cube or lock (it is then written as schema version 2)?</summary>
+        public bool HasKeys => keyCubes.Count > 0 || locks.Count > 0;
+
+        /// <summary>A key's name: a lowercase letter, then up to 31 lowercase letters, digits or '-'.</summary>
+        public static bool IsKeyName(string key) => key != null && KeyName.IsMatch(key);
+
+        /// <summary>The key this cell's cube holds, or null.</summary>
+        public string KeyAt(int x, int y)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return null;
+            int i = y * picture.Width + x;
+            return keyCubes.Find(k => k.Cell == i)?.Key;
+        }
+
+        /// <summary>The key of the lock on this cell (a locked cube, or a gate on an empty cell), or null.</summary>
+        public string LockAt(int x, int y)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return null;
+            int i = y * picture.Width + x;
+            return locks.Find(l => l.Cell == i)?.Key;
+        }
+
+        /// <summary>
+        /// Gives a cube the key <paramref name="key"/>, or takes its key away (null). Only cubes can hold one, each key by one
+        /// cube only, and not in a level with mystery or iced cubes (not combined yet): false then, for a name that is not a
+        /// key name, or no change. The tray stays, its difficulty is dropped, as with <see cref="SetIce"/>.
+        /// </summary>
+        public bool SetKey(int x, int y, string key)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce)) return false;
+            int i = y * picture.Width + x;
+            if (picture.Cells[i] == Cells.Empty) return false;
+            KeyCubeDefinition now = keyCubes.Find(k => k.Cell == i);
+            if (key == null)
+            {
+                if (now == null) return false;
+                keyCubes.Remove(now);
+            }
+            else if (keyCubes.Exists(k => k.Cell != i && k.Key == key)) return false;
+            else if (now == null) keyCubes.Add(new KeyCubeDefinition(i, key));
+            else if (now.Key == key) return false;
+            else now.Key = key;
+            Changed();
+            return true;
+        }
+
+        /// <summary>
+        /// Locks a cell with the key <paramref name="key"/> (a cube: a locked cube; an empty cell: a gate), or unlocks it
+        /// (null). Not in a level with mystery or iced cubes: false then, for a name that is not a key name, or no change.
+        /// A key no cube holds yet, or a lock that can never open, is in <see cref="Problems"/>.
+        /// </summary>
+        public bool SetLock(int x, int y, string key)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce)) return false;
+            int i = y * picture.Width + x;
+            LockDefinition now = locks.Find(l => l.Cell == i);
+            if (key == null)
+            {
+                if (now == null) return false;
+                locks.Remove(now);
+            }
+            else if (now == null) locks.Add(new LockDefinition(i, key));
+            else if (now.Key == key) return false;
+            else now.Key = key;
+            Changed();
+            return true;
+        }
+
+        /// <summary>A rule changed, not the cubes: the tray stays, but its difficulty was measured without the change.</summary>
+        void Changed()
+        {
+            Difficulty = null;
+            LastBuild = null;
+            Version++;
         }
 
         public int CellAt(int x, int y) => picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height ? Cells.Empty : picture.Cells[y * picture.Width + x];
@@ -374,7 +477,7 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
-                // Mechanics need schema version 2 and its rules (Tasks 42–43); a classic level stays version 1.
+                // Mechanics need schema version 2 and its rules (Tasks 42–44); a classic level stays version 1.
                 SchemaVersion = HasMechanics ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
                 ThemeId = ThemeId,
@@ -386,6 +489,8 @@ namespace CubeHaul.Levels.Editing
                     ? new LevelRules { Mechanics = new[] { Mechanics.MysteryName }, Mystery = new MysteryRules(mystery.ToArray()) }
                     : HasIce
                     ? new LevelRules { Mechanics = new[] { Mechanics.IceName }, Ice = new IceRules(ice.ToArray()) }
+                    : HasKeys
+                    ? new LevelRules { Mechanics = new[] { Mechanics.KeysName }, Keys = new KeyRules(keyCubes.ToArray(), locks.ToArray()) }
                     : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
@@ -420,7 +525,7 @@ namespace CubeHaul.Levels.Editing
             {
                 LevelDefinition level = ToDefinition();
                 MechanicCheck.Result dead = MechanicCheck.Analyze(level);
-                string what = HasMystery ? "mystery" : "iced";
+                string what = HasMystery ? "mystery" : HasIce ? "iced" : "locked";
                 if (!dead.AllClear)
                     problems.Add($"its {what} cubes leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
                 else if (IsGenerated)

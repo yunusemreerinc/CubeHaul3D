@@ -40,6 +40,12 @@
   "integers-written-as-decimals.json": {
     "warnings": []
   },
+  "keys-gate.json": {
+    "warnings": []
+  },
+  "keys-minimal.json": {
+    "warnings": []
+  },
   "minimal-static.json": {
     "warnings": []
   },

@@ -48,12 +48,17 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
         static readonly string[] IceKeys = { "cubes" };
         static readonly string[] IceCubeKeys = { "cell", "layers" };
+        static readonly string[] KeysKeys = { "cubes", "locks" };
+        static readonly string[] KeyCubeKeys = { "cell", "key" };
+        static readonly string[] LockKeys = { "cell", "key" };
+        /// <summary>A key's name: a lowercase word, as in "gold" or "red-2".</summary>
+        static readonly Regex KeyIdPattern = new Regex("^[a-z][a-z0-9-]{0,31}$");
         static readonly string[] PictureKeys = { "width", "height", "cells", "palette" };
         static readonly string[] TrayKeys = { "columns" };
         static readonly string[] CrateKeys = { "id", "color", "count" };
@@ -342,9 +347,33 @@ namespace CubeHaul.Levels
             public List<MysteryInfo> Mystery;
             /// <summary>The iced cubes (null without an "ice" section): cell, layers and path of each.</summary>
             public List<IceInfo> Ice;
+            /// <summary>The keys and locks (null without a "keys" section).</summary>
+            public KeysInfo Keys;
 
-            public bool HasData(string mechanic) =>
-                mechanic == Levels.Mechanics.MysteryName ? Mystery != null : mechanic == Levels.Mechanics.IceName && Ice != null;
+            public bool HasData(string mechanic)
+            {
+                switch (mechanic)
+                {
+                    case Levels.Mechanics.MysteryName: return Mystery != null;
+                    case Levels.Mechanics.IceName: return Ice != null;
+                    case Levels.Mechanics.KeysName: return Keys != null;
+                    default: return false;
+                }
+            }
+        }
+
+        sealed class KeysInfo
+        {
+            public readonly List<KeyInfo> Cubes = new List<KeyInfo>();
+            public readonly List<KeyInfo> Locks = new List<KeyInfo>();
+        }
+
+        /// <summary>A key cube or a lock: its cell, the key's name and its path.</summary>
+        sealed class KeyInfo
+        {
+            public int Cell;
+            public string Key;
+            public string Path;
         }
 
         sealed class IceInfo
@@ -385,7 +414,42 @@ namespace CubeHaul.Levels
             }
             if (v.Has(Mechanics.MysteryName)) info.Mystery = CheckMystery(c, v.Get(Mechanics.MysteryName));
             if (v.Has(Mechanics.IceName)) info.Ice = CheckIce(c, v.Get(Mechanics.IceName));
+            if (v.Has(Mechanics.KeysName)) info.Keys = CheckKeys(c, v.Get(Mechanics.KeysName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        static KeysInfo CheckKeys(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.KeysName;
+            if (!c.Object(v, path, KeysKeys, KeysKeys) || !v.Has("cubes") || !v.Has("locks")) return null;
+            var output = new KeysInfo();
+            CheckKeyList(c, v.Get("cubes"), path + "/cubes", KeyCubeKeys, output.Cubes);
+            CheckKeyList(c, v.Get("locks"), path + "/locks", LockKeys, output.Locks);
+            return output;
+        }
+
+        static void CheckKeyList(Checker c, JsonValue v, string path, string[] keys, List<KeyInfo> output)
+        {
+            IReadOnlyList<JsonValue> list = c.ArrayOfLength(v, path, 1, MaxCell + 1);
+            if (list == null) return;
+            for (int k = 0; k < list.Count; k++)
+            {
+                string p = Pointer.At(path, k);
+                JsonValue m = list[k];
+                if (!c.Object(m, p, keys, keys)) continue;
+                int? cell = m.Has("cell") ? c.Integer(m.Get("cell"), p + "/cell", 0, MaxCell) : null;
+                string key = null;
+                if (m.Has("key"))
+                {
+                    key = c.String(m.Get("key"), p + "/key");
+                    if (key != null && !KeyIdPattern.IsMatch(key))
+                    {
+                        c.Error(IssueCodes.InvalidValue, p + "/key", $"\"{key}\" is not a key name: a lowercase letter, then up to 31 lowercase letters, digits or '-'");
+                        key = null;
+                    }
+                }
+                if (cell.HasValue && key != null) output.Add(new KeyInfo { Cell = cell.Value, Key = key, Path = p });
+            }
         }
 
         static List<IceInfo> CheckIce(Checker c, JsonValue v)
@@ -457,16 +521,96 @@ namespace CubeHaul.Levels
                         $"\"{rules.Mechanics[k]}\" is turned on but rules has no \"{rules.Mechanics[k]}\" section");
             bool mysteryOn = rules.Mechanics.Contains(Mechanics.MysteryName);
             bool iceOn = rules.Mechanics.Contains(Mechanics.IceName);
+            bool keysOn = rules.Mechanics.Contains(Mechanics.KeysName);
             if (rules.Mystery != null && !mysteryOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.MysteryName,
                     $"there is a \"{Mechanics.MysteryName}\" section but rules.mechanics does not turn it on");
             if (rules.Ice != null && !iceOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.IceName,
                     $"there is an \"{Mechanics.IceName}\" section but rules.mechanics does not turn it on");
+            if (rules.Keys != null && !keysOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.KeysName,
+                    $"there is a \"{Mechanics.KeysName}\" section but rules.mechanics does not turn it on");
             if (!hasTray)
                 c.Error(IssueCodes.MechanicsNeedTray, "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
             if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
             if (rules.Ice != null && iceOn && picture != null) CheckIceRules(c, rules.Ice, picture, edges);
+            if (rules.Keys != null && keysOn && picture != null) CheckKeyRules(c, rules.Keys, picture, edges);
+        }
+
+        /// <summary>
+        /// The keys and locks against the picture (Task 44): each key cube on a cube of the picture, each key name held by
+        /// one cube and each cube holding one key; each lock inside the picture (on a cube: a locked cube; on an empty
+        /// cell: a gate), no cell locked twice, and each naming a key a cube holds. A key that opens nothing is a warning.
+        /// Then, collecting every cube that can be collected in any order (<see cref="MechanicCheck"/>), every key cube
+        /// must be collected and every lock open, or the level could never be finished whatever the tray: a key behind
+        /// its own lock, keys locking each other in a cycle, or a key walled in by gates it does not open.
+        /// </summary>
+        static void CheckKeyRules(Checker c, KeysInfo keys, PictureInfo p, OpenEdges? edges)
+        {
+            int n = p.Width * p.Height;
+            bool bad = false;
+            var names = new Dictionary<string, int>(StringComparer.Ordinal);
+            var keyCells = new HashSet<int>();
+            for (int k = 0; k < keys.Cubes.Count; k++)
+            {
+                KeyInfo m = keys.Cubes[k];
+                if (m.Cell >= n || p.Cells[m.Cell] == LevelDefinition.Empty)
+                {
+                    c.Error(IssueCodes.KeyCell, m.Path + "/cell",
+                        m.Cell >= n ? $"cell {m.Cell} is outside the {p.Width}x{p.Height} picture" : $"cell {m.Cell} has no cube to hold a key");
+                    bad = true;
+                }
+                else if (!keyCells.Add(m.Cell))
+                {
+                    c.Error(IssueCodes.DuplicateKeyCell, m.Path + "/cell", $"cell {m.Cell} holds two keys");
+                    bad = true;
+                }
+                if (names.ContainsKey(m.Key))
+                {
+                    c.Error(IssueCodes.DuplicateKey, m.Path + "/key", $"key \"{m.Key}\" is held by two cubes");
+                    bad = true;
+                }
+                else names.Add(m.Key, k);
+            }
+            var lockCells = new HashSet<int>();
+            var used = new HashSet<string>(StringComparer.Ordinal);
+            foreach (KeyInfo l in keys.Locks)
+            {
+                if (l.Cell >= n)
+                {
+                    c.Error(IssueCodes.LockCell, l.Path + "/cell", $"cell {l.Cell} is outside the {p.Width}x{p.Height} picture");
+                    bad = true;
+                }
+                else if (!lockCells.Add(l.Cell))
+                {
+                    c.Error(IssueCodes.DuplicateLockCell, l.Path + "/cell", $"cell {l.Cell} is locked twice");
+                    bad = true;
+                }
+                if (!names.ContainsKey(l.Key))
+                {
+                    c.Error(IssueCodes.UnknownKey, l.Path + "/key", $"no key cube holds key \"{l.Key}\"");
+                    bad = true;
+                }
+                else used.Add(l.Key);
+            }
+            foreach (KeyInfo m in keys.Cubes)
+                if (!used.Contains(m.Key) && names.TryGetValue(m.Key, out int first) && keys.Cubes[first] == m)
+                    c.Warn(IssueCodes.KeyWithoutLock, m.Path, $"key \"{m.Key}\" opens no lock");
+            if (bad || !edges.HasValue) return;
+            var cubes = new KeyCube[keys.Cubes.Count];
+            for (int k = 0; k < cubes.Length; k++) cubes[k] = new KeyCube(keys.Cubes[k].Cell, k);
+            var locks = new KeyLock[keys.Locks.Count];
+            for (int k = 0; k < locks.Length; k++) locks[k] = new KeyLock(keys.Locks[k].Cell, names[keys.Locks[k].Key]);
+            MechanicCheck.Result result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(null, null, cubes, locks));
+            foreach (KeyInfo m in keys.Cubes)
+                if (result.KeyNeverCollected(m.Cell))
+                    c.Error(IssueCodes.KeyNeverCollected, m.Path,
+                        $"the key cube in cell {m.Cell} can never be collected, so key \"{m.Key}\" is never earned (it is behind its own lock, in a cycle of keys, or walled in)");
+            foreach (KeyInfo l in keys.Locks)
+                if (result.LockNeverOpens(l.Cell))
+                    c.Error(IssueCodes.LockNeverOpens, l.Path,
+                        $"the {(p.Cells[l.Cell] == LevelDefinition.Empty ? "gate" : "locked cube")} in cell {l.Cell} never opens: key \"{l.Key}\" is never earned");
         }
 
         /// <summary>
@@ -651,6 +795,19 @@ namespace CubeHaul.Levels
                     for (int k = 0; k < list.Length; k++)
                         list[k] = new IceCubeDefinition((int)cubes[k].Get("cell").Number, (int)cubes[k].Get("layers").Number);
                     rules.Ice = new IceRules { Cubes = list };
+                }
+                if (r.Has(Mechanics.KeysName))
+                {
+                    JsonValue k = r.Get(Mechanics.KeysName);
+                    IReadOnlyList<JsonValue> cubes = k.Get("cubes").Items;
+                    IReadOnlyList<JsonValue> locks = k.Get("locks").Items;
+                    var keyList = new KeyCubeDefinition[cubes.Count];
+                    for (int j = 0; j < keyList.Length; j++)
+                        keyList[j] = new KeyCubeDefinition((int)cubes[j].Get("cell").Number, cubes[j].Get("key").String);
+                    var lockList = new LockDefinition[locks.Count];
+                    for (int j = 0; j < lockList.Length; j++)
+                        lockList[j] = new LockDefinition((int)locks[j].Get("cell").Number, locks[j].Get("key").String);
+                    rules.Keys = new KeyRules { Cubes = keyList, Locks = lockList };
                 }
                 level.Rules = rules;
             }

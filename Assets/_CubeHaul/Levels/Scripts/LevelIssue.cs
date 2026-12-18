@@ -36,6 +36,14 @@ namespace CubeHaul.Levels
         public const string IceCell = "ICE_CELL";
         public const string DuplicateIceCell = "DUPLICATE_ICE_CELL";
         public const string IceNeverMelts = "ICE_NEVER_MELTS";
+        public const string KeyCell = "KEY_CELL";
+        public const string DuplicateKey = "DUPLICATE_KEY";
+        public const string DuplicateKeyCell = "DUPLICATE_KEY_CELL";
+        public const string LockCell = "LOCK_CELL";
+        public const string DuplicateLockCell = "DUPLICATE_LOCK_CELL";
+        public const string UnknownKey = "UNKNOWN_KEY";
+        public const string KeyNeverCollected = "KEY_NEVER_COLLECTED";
+        public const string LockNeverOpens = "LOCK_NEVER_OPENS";
         // repository (C# only: a set of level files, not one file)
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings
@@ -43,6 +51,7 @@ namespace CubeHaul.Levels
         public const string DuplicatePaletteColor = "DUPLICATE_PALETTE_COLOR";
         public const string BlockSizeOverride = "BLOCK_SIZE_OVERRIDE";
         public const string MysteryRevealedAtStart = "MYSTERY_REVEALED_AT_START";
+        public const string KeyWithoutLock = "KEY_WITHOUT_LOCK";
     }
 
     public sealed class LevelIssue

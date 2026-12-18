@@ -30,6 +30,11 @@ namespace CubeHaul.Presentation.Grid
     /// palette colors, gray (<see cref="MysteryLook"/>) with a question mark on top, its bed gray too, so nothing on screen
     /// gives its color away. When the board reveals it, it moves to its color's group (the beds are rebuilt: a few times a
     /// level) and pops briefly; with <see cref="ReducedMotion"/> it just changes. The view only shows the board's rule.
+    ///
+    /// Keys and locks (Task 44): a key cube carries its key, a locked cube a padlock, in the key's color with a dark rim
+    /// (<see cref="KeyLook"/>), and a gate on an empty cell is a low slab in that color with the padlock on top. They are a
+    /// few per level, so each is a small object of its own (not instanced). When the board opens a lock its padlock or
+    /// gate goes and a locked cube pops; a key goes with its cube.
     /// </summary>
     [ExecuteAlways]
     public sealed class GridPresenter : MonoBehaviour
@@ -92,6 +97,13 @@ namespace CubeHaul.Presentation.Grid
         static readonly Matrix4x4[] IceShell = IceMatrices(0, 0);
         static readonly Matrix4x4[] IceFrostOnTop = IceMatrices(1, 0.006f);
         static readonly Matrix4x4[] IceInkOnTop = IceMatrices(1, 0.012f);
+        // Keys and locks (Task 44): one small object per key, padlock or gate, by cell.
+        GameObject[] keyMarks = new GameObject[0];
+        GameObject[] lockMarks = new GameObject[0];
+        Material[] keyMaterials = new Material[0];
+        Material keyRimMaterial;
+        Mesh keyMesh, padlockMesh;
+        Transform markRoot;
         Material[] iceMaterials = new Material[0];
         Material iceInkMaterial, iceFrostMaterial;
         byte[] shownIce = new byte[0];
@@ -214,6 +226,33 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>Layers of ice drawn on this cell's cube now (0 = none).</summary>
         public int IceShown(int cell) => cell >= 0 && cell < shownIce.Length ? shownIce[cell] : 0;
 
+        /// <summary>The key drawn on this cell's cube (Task 44), or null.</summary>
+        public GameObject KeyMarkAt(int cell) => cell >= 0 && cell < keyMarks.Length ? keyMarks[cell] : null;
+
+        /// <summary>The padlock drawn on this cell's cube, or its gate (an empty cell), while its lock is closed; or null.</summary>
+        public GameObject LockMarkAt(int cell) => cell >= 0 && cell < lockMarks.Length ? lockMarks[cell] : null;
+
+        /// <summary>Keys drawn now.</summary>
+        public int KeysShown { get; private set; }
+
+        /// <summary>Padlocks and gates drawn now.</summary>
+        public int LocksShown { get; private set; }
+
+        /// <summary>Locks seen opening on screen since the picture was shown (each once).</summary>
+        public int LocksOpenedShown { get; private set; }
+
+        /// <summary>The material of this key's color (its number on the board), or null before it is first drawn.</summary>
+        public Material KeyMaterialOf(int key) => key >= 0 && keyMaterials.Length > 0 ? keyMaterials[key % keyMaterials.Length] : null;
+
+        /// <summary>The dark rim's material of keys and padlocks, or null.</summary>
+        public Material KeyRimMaterial => keyRimMaterial;
+
+        /// <summary>The key's mesh (rim, then the key), or null.</summary>
+        public Mesh KeyMesh => keyMesh;
+
+        /// <summary>The padlock's mesh (rim, then the padlock), or null.</summary>
+        public Mesh PadlockMesh => padlockMesh;
+
         /// <summary>Iced cubes drawn instanced in the last frame.</summary>
         public int IceDrawn { get; private set; }
 
@@ -246,6 +285,8 @@ namespace CubeHaul.Presentation.Grid
             cubeRoot = null;
             if (bedRoot != null) DestroyNow(bedRoot.gameObject);
             bedRoot = null;
+            if (markRoot != null) DestroyNow(markRoot.gameObject);
+            markRoot = null;
             DestroyNow(inkDark);
             DestroyNow(inkLight);
             inkDark = inkLight = null;
@@ -279,6 +320,14 @@ namespace CubeHaul.Presentation.Grid
             iceInkMaterial.name = "Ice ink";
             iceFrostMaterial = MaterialFor(IceLook.Frost);
             iceFrostMaterial.name = "Ice frost";
+            keyMarks = new GameObject[field.CellCount];
+            lockMarks = new GameObject[field.CellCount];
+            keyMaterials = new Material[KeyLook.Colors.Length];
+            keyRimMaterial = MaterialFor(KeyLook.Rim);
+            keyRimMaterial.name = "Key rim";
+            keyMesh = GlyphMesh(KeyLook.KeyRim(), KeyLook.Key(), "Key");
+            padlockMesh = GlyphMesh(KeyLook.PadlockRim(), KeyLook.Padlock(), "Padlock");
+            KeysShown = LocksShown = LocksOpenedShown = 0;
             revealProgress = new float[field.CellCount];
             revealing.Clear();
             RevealsShown = 0;
@@ -341,6 +390,7 @@ namespace CubeHaul.Presentation.Grid
                     }
                     instancesDirty = true;
                 }
+                ShowMarks(cell);
                 if (state != CubeState.Empty) continue; // claimed: the cube stays where it is
                 if (cubes[cell] == null) continue; // taken by its truck (TakeCube)
                 pool.Release(cubes[cell]);
@@ -350,6 +400,11 @@ namespace CubeHaul.Presentation.Grid
             }
             if (regroup) RebuildBeds();
             FlushBeds();
+            if (n > 0 && keyMarks.Length > 0)
+            {
+                KeysShown = CountMarks(keyMarks);
+                LocksShown = CountMarks(lockMarks);
+            }
             return n;
         }
 
@@ -418,6 +473,8 @@ namespace CubeHaul.Presentation.Grid
             {
                 StopReveal(cell);
                 cubes[cell] = null;
+                DropMark(keyMarks, cell); // the key leaves with its cube
+                KeysShown = CountMarks(keyMarks);
                 HideBed(cell);
                 // Out of the instanced draws: from now on it is drawn by its own renderer, wherever it is carried.
                 go.GetComponent<MeshRenderer>().forceRenderingOff = false;
@@ -450,6 +507,18 @@ namespace CubeHaul.Presentation.Grid
             materials = new Material[0];
             DestroyNow(mysteryMaterial);
             mysteryMaterial = null;
+            foreach (GameObject go in keyMarks) DestroyNow(go);
+            foreach (GameObject go in lockMarks) DestroyNow(go);
+            keyMarks = new GameObject[0];
+            lockMarks = new GameObject[0];
+            foreach (Material m in keyMaterials) DestroyNow(m);
+            keyMaterials = new Material[0];
+            DestroyNow(keyRimMaterial);
+            keyRimMaterial = null;
+            DestroyNow(keyMesh);
+            DestroyNow(padlockMesh);
+            keyMesh = padlockMesh = null;
+            KeysShown = LocksShown = 0;
             foreach (Material m in iceMaterials) DestroyNow(m);
             iceMaterials = new Material[0];
             DestroyNow(iceInkMaterial);
@@ -835,6 +904,151 @@ namespace CubeHaul.Presentation.Grid
                 bedMeshes[c].vertices = bedVertices[c];
                 bedDirty[c] = false;
             }
+        }
+
+        /// <summary>
+        /// The cell's key and lock as the field shows them now (Task 44): a key or padlock put on or taken off, a gate put
+        /// on an empty cell or opened. A lock opening on a cube plays its pop; the rule is the board's.
+        /// </summary>
+        void ShowMarks(int cell)
+        {
+            int key = field.KeyOf(cell);
+            if (key >= 0 && keyMarks[cell] == null && cubes[cell] != null)
+                keyMarks[cell] = Glyph("Key " + cell, keyMesh, key, cell, BoardTop + CubeSize);
+            else if (key < 0 && keyMarks[cell] != null) DropMark(keyMarks, cell);
+            int lck = field.LockOf(cell);
+            if (lck >= 0 && lockMarks[cell] == null)
+            {
+                if (field.IsGate(cell)) lockMarks[cell] = Gate(cell, lck);
+                else if (cubes[cell] != null) lockMarks[cell] = Glyph("Padlock " + cell, padlockMesh, lck, cell, BoardTop + CubeSize);
+            }
+            else if (lck < 0 && lockMarks[cell] != null)
+            {
+                DropMark(lockMarks, cell);
+                LocksOpenedShown++;
+                StartPop(cell); // nothing for a gate: it has no cube
+            }
+        }
+
+        static int CountMarks(GameObject[] marks)
+        {
+            int n = 0;
+            foreach (GameObject go in marks)
+                if (go != null) n++;
+            return n;
+        }
+
+        static void DropMark(GameObject[] marks, int cell)
+        {
+            if (cell < 0 || cell >= marks.Length || marks[cell] == null) return;
+            DestroyNow(marks[cell]);
+            marks[cell] = null;
+        }
+
+        Transform MarkRoot()
+        {
+            if (markRoot == null)
+            {
+                var root = new GameObject("Keys and locks") { hideFlags = HideFlags.DontSave };
+                root.transform.SetParent(transform, false);
+                markRoot = root.transform;
+            }
+            return markRoot;
+        }
+
+        /// <summary>The material of a key's color, made when first needed.</summary>
+        Material KeyMaterial(int key)
+        {
+            int k = key % keyMaterials.Length;
+            if (keyMaterials[k] == null)
+            {
+                keyMaterials[k] = MaterialFor(KeyLook.ColorOf(k));
+                keyMaterials[k].name = "Key " + k;
+            }
+            return keyMaterials[k];
+        }
+
+        /// <summary>A key or padlock (rim and shape) lying on a top at <paramref name="height"/> design units over the cell.</summary>
+        GameObject Glyph(string name, Mesh glyph, int key, int cell, float height)
+        {
+            (double x, double y) = field.DesignCenter(cell);
+            GameObject go = GlyphObject(name, glyph, key, MarkRoot());
+            go.transform.localPosition = WorldMapper.FromDesign(x, y, height + 0.012f * CubeSize);
+            go.transform.localScale = Vector3.one * (CubeSize * WorldMapper.UnitsPerDesign);
+            return go;
+        }
+
+        GameObject GlyphObject(string name, Mesh glyph, int key, Transform parent)
+        {
+            var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
+            go.transform.SetParent(parent, false);
+            go.GetComponent<MeshFilter>().sharedMesh = glyph;
+            var renderer = go.GetComponent<MeshRenderer>();
+            renderer.sharedMaterials = new[] { keyRimMaterial, KeyMaterial(key) };
+            renderer.shadowCastingMode = ShadowCastingMode.Off;
+            renderer.receiveShadows = true;
+            renderer.lightProbeUsage = LightProbeUsage.Off;
+            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return go;
+        }
+
+        /// <summary>A gate: a low slab of the key's color on the empty cell, the padlock on its top.</summary>
+        GameObject Gate(int cell, int key)
+        {
+            (double x, double y) = field.DesignCenter(cell);
+            float size = CubeSize, world = size * WorldMapper.UnitsPerDesign;
+            var gate = new GameObject("Gate " + cell) { hideFlags = HideFlags.DontSave };
+            gate.transform.SetParent(MarkRoot(), false);
+            gate.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop);
+            var slab = new GameObject("Slab", typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
+            slab.transform.SetParent(gate.transform, false);
+            slab.transform.localPosition = new Vector3(0, KeyLook.GateHeight * world / 2, 0);
+            slab.transform.localScale = new Vector3(KeyLook.GateWidth * world, KeyLook.GateHeight * world, KeyLook.GateWidth * world);
+            slab.GetComponent<MeshFilter>().sharedMesh = mesh;
+            var renderer = slab.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = KeyMaterial(key);
+            renderer.shadowCastingMode = ShadowCastingMode.On;
+            renderer.receiveShadows = true;
+            renderer.lightProbeUsage = LightProbeUsage.Off;
+            renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            GameObject top = GlyphObject("Padlock", padlockMesh, key, gate.transform);
+            top.transform.localPosition = new Vector3(0, (KeyLook.GateHeight + 0.012f) * world, 0);
+            top.transform.localScale = Vector3.one * world * KeyLook.GateWidth;
+            return gate;
+        }
+
+        /// <summary>A rim under a shape, as one flat mesh in the top plane: submesh 0 the rim, 1 the shape just above it.</summary>
+        static Mesh GlyphMesh(float[] rim, float[] shape, string name)
+        {
+            int nr = rim.Length / 2, ns = shape.Length / 2;
+            var vertices = new Vector3[nr + ns];
+            var normals = new Vector3[vertices.Length];
+            for (int k = 0; k < nr; k++) vertices[k] = new Vector3(rim[2 * k], 0, rim[2 * k + 1]);
+            for (int k = 0; k < ns; k++) vertices[nr + k] = new Vector3(shape[2 * k], 0.006f, shape[2 * k + 1]);
+            for (int k = 0; k < normals.Length; k++) normals[k] = Vector3.up;
+            var mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave, subMeshCount = 2 };
+            mesh.vertices = vertices;
+            mesh.normals = normals;
+            mesh.SetTriangles(BothWindings(0, nr), 0);
+            mesh.SetTriangles(BothWindings(nr, ns), 1);
+            mesh.RecalculateBounds();
+            return mesh;
+        }
+
+        /// <summary>Triangles first..first+n, each in both windings (seen from above however it was wound).</summary>
+        static int[] BothWindings(int first, int n)
+        {
+            var tris = new int[n * 2];
+            for (int k = 0; k < n; k += 3)
+            {
+                tris[2 * k] = first + k;
+                tris[2 * k + 1] = first + k + 1;
+                tris[2 * k + 2] = first + k + 2;
+                tris[2 * k + 3] = first + k;
+                tris[2 * k + 4] = first + k + 2;
+                tris[2 * k + 5] = first + k + 1;
+            }
+            return tris;
         }
 
         void EnsurePool()
