@@ -31,8 +31,9 @@ namespace CubeHaul.Presentation.Grid
     /// gives its color away. When the board reveals it, it moves to its color's group (the beds are rebuilt: a few times a
     /// level) and pops briefly; with <see cref="ReducedMotion"/> it just changes. The view only shows the board's rule.
     ///
-    /// Keys and locks (Task 44): a key cube carries its key, a locked cube a padlock, in the key's color with a dark rim
-    /// (<see cref="KeyLook"/>), and a gate on an empty cell is a low slab in that color with the padlock on top. They are a
+    /// Keys and locks (Task 44): a key cube carries its key, a locked cube a padlock, in the key's color on a dark round
+    /// badge ringed in that color (<see cref="KeyLook"/>), and a gate on an empty cell is a low dark slab crossed in that
+    /// color with a smaller padlock badge on top. They are a
     /// few per level, so each is a small object of its own (not instanced). When the board opens a lock its padlock or
     /// gate goes and a locked cube pops; a key goes with its cube.
     /// </summary>
@@ -101,8 +102,8 @@ namespace CubeHaul.Presentation.Grid
         GameObject[] keyMarks = new GameObject[0];
         GameObject[] lockMarks = new GameObject[0];
         Material[] keyMaterials = new Material[0];
-        Material keyRimMaterial;
-        Mesh keyMesh, padlockMesh;
+        Material keyDarkMaterial;
+        Mesh keyMesh, padlockMesh, gateTopMesh;
         Transform markRoot;
         Material[] iceMaterials = new Material[0];
         Material iceInkMaterial, iceFrostMaterial;
@@ -244,14 +245,17 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>The material of this key's color (its number on the board), or null before it is first drawn.</summary>
         public Material KeyMaterialOf(int key) => key >= 0 && keyMaterials.Length > 0 ? keyMaterials[key % keyMaterials.Length] : null;
 
-        /// <summary>The dark rim's material of keys and padlocks, or null.</summary>
-        public Material KeyRimMaterial => keyRimMaterial;
+        /// <summary>The dark of the badges, keyholes and gate slabs, or null.</summary>
+        public Material KeyDarkMaterial => keyDarkMaterial;
 
-        /// <summary>The key's mesh (rim, then the key), or null.</summary>
+        /// <summary>The key's mesh (the dark badge, then its ring and the key in the key's color), or null.</summary>
         public Mesh KeyMesh => keyMesh;
 
-        /// <summary>The padlock's mesh (rim, then the padlock), or null.</summary>
+        /// <summary>The padlock's mesh (the dark badge, its ring and the padlock in the key's color, the dark keyhole), or null.</summary>
         public Mesh PadlockMesh => padlockMesh;
+
+        /// <summary>A gate's top (its frame and X in the key's color), or null.</summary>
+        public Mesh GateTopMesh => gateTopMesh;
 
         /// <summary>Iced cubes drawn instanced in the last frame.</summary>
         public int IceDrawn { get; private set; }
@@ -323,10 +327,11 @@ namespace CubeHaul.Presentation.Grid
             keyMarks = new GameObject[field.CellCount];
             lockMarks = new GameObject[field.CellCount];
             keyMaterials = new Material[KeyLook.Colors.Length];
-            keyRimMaterial = MaterialFor(KeyLook.Rim);
-            keyRimMaterial.name = "Key rim";
-            keyMesh = GlyphMesh(KeyLook.KeyRim(), KeyLook.Key(), "Key");
-            padlockMesh = GlyphMesh(KeyLook.PadlockRim(), KeyLook.Padlock(), "Padlock");
+            keyDarkMaterial = MaterialFor(KeyLook.Dark);
+            keyDarkMaterial.name = "Key dark";
+            keyMesh = GlyphMesh("Key", KeyLook.Badge(), Join(KeyLook.BadgeRing(), KeyLook.Key()));
+            padlockMesh = GlyphMesh("Padlock", KeyLook.Badge(), Join(KeyLook.BadgeRing(), KeyLook.Padlock()), KeyLook.Keyhole());
+            gateTopMesh = GlyphMesh("Gate top", KeyLook.GateTop());
             KeysShown = LocksShown = LocksOpenedShown = 0;
             revealProgress = new float[field.CellCount];
             revealing.Clear();
@@ -513,11 +518,12 @@ namespace CubeHaul.Presentation.Grid
             lockMarks = new GameObject[0];
             foreach (Material m in keyMaterials) DestroyNow(m);
             keyMaterials = new Material[0];
-            DestroyNow(keyRimMaterial);
-            keyRimMaterial = null;
+            DestroyNow(keyDarkMaterial);
+            keyDarkMaterial = null;
             DestroyNow(keyMesh);
             DestroyNow(padlockMesh);
-            keyMesh = padlockMesh = null;
+            DestroyNow(gateTopMesh);
+            keyMesh = padlockMesh = gateTopMesh = null;
             KeysShown = LocksShown = 0;
             foreach (Material m in iceMaterials) DestroyNow(m);
             iceMaterials = new Material[0];
@@ -968,23 +974,31 @@ namespace CubeHaul.Presentation.Grid
             return keyMaterials[k];
         }
 
-        /// <summary>A key or padlock (rim and shape) lying on a top at <paramref name="height"/> design units over the cell.</summary>
+        /// <summary>A key or padlock badge lying on a top at <paramref name="height"/> design units over the cell.</summary>
         GameObject Glyph(string name, Mesh glyph, int key, int cell, float height)
         {
             (double x, double y) = field.DesignCenter(cell);
-            GameObject go = GlyphObject(name, glyph, key, MarkRoot());
+            GameObject go = GlyphObject(name, glyph, Layers(glyph, key), MarkRoot());
             go.transform.localPosition = WorldMapper.FromDesign(x, y, height + 0.012f * CubeSize);
             go.transform.localScale = Vector3.one * (CubeSize * WorldMapper.UnitsPerDesign);
             return go;
         }
 
-        GameObject GlyphObject(string name, Mesh glyph, int key, Transform parent)
+        /// <summary>A badge's materials, layer by layer: dark, the key's color, dark again.</summary>
+        Material[] Layers(Mesh glyph, int key)
+        {
+            var layers = new Material[glyph.subMeshCount];
+            for (int k = 0; k < layers.Length; k++) layers[k] = k % 2 == 0 ? keyDarkMaterial : KeyMaterial(key);
+            return layers;
+        }
+
+        GameObject GlyphObject(string name, Mesh glyph, Material[] layers, Transform parent)
         {
             var go = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
             go.transform.SetParent(parent, false);
             go.GetComponent<MeshFilter>().sharedMesh = glyph;
             var renderer = go.GetComponent<MeshRenderer>();
-            renderer.sharedMaterials = new[] { keyRimMaterial, KeyMaterial(key) };
+            renderer.sharedMaterials = layers;
             renderer.shadowCastingMode = ShadowCastingMode.Off;
             renderer.receiveShadows = true;
             renderer.lightProbeUsage = LightProbeUsage.Off;
@@ -992,7 +1006,10 @@ namespace CubeHaul.Presentation.Grid
             return go;
         }
 
-        /// <summary>A gate: a low slab of the key's color on the empty cell, the padlock on its top.</summary>
+        /// <summary>
+        /// A gate: a low dark slab on the empty cell, crossed on its top in the key's color (a frame and an X), a smaller
+        /// padlock badge in the middle: a barrier, not a cube.
+        /// </summary>
         GameObject Gate(int cell, int key)
         {
             (double x, double y) = field.DesignCenter(cell);
@@ -1006,33 +1023,53 @@ namespace CubeHaul.Presentation.Grid
             slab.transform.localScale = new Vector3(KeyLook.GateWidth * world, KeyLook.GateHeight * world, KeyLook.GateWidth * world);
             slab.GetComponent<MeshFilter>().sharedMesh = mesh;
             var renderer = slab.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = KeyMaterial(key);
+            renderer.sharedMaterial = keyDarkMaterial;
             renderer.shadowCastingMode = ShadowCastingMode.On;
             renderer.receiveShadows = true;
             renderer.lightProbeUsage = LightProbeUsage.Off;
             renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
-            GameObject top = GlyphObject("Padlock", padlockMesh, key, gate.transform);
-            top.transform.localPosition = new Vector3(0, (KeyLook.GateHeight + 0.012f) * world, 0);
-            top.transform.localScale = Vector3.one * world * KeyLook.GateWidth;
+            GameObject cross = GlyphObject("Cross", gateTopMesh, new[] { KeyMaterial(key) }, gate.transform);
+            cross.transform.localPosition = new Vector3(0, (KeyLook.GateHeight + 0.006f) * world, 0);
+            cross.transform.localScale = Vector3.one * world * KeyLook.GateWidth;
+            GameObject top = GlyphObject("Padlock", padlockMesh, Layers(padlockMesh, key), gate.transform);
+            top.transform.localPosition = new Vector3(0, (KeyLook.GateHeight + 0.014f) * world, 0);
+            top.transform.localScale = Vector3.one * world * KeyLook.GateBadgeScale;
             return gate;
         }
 
-        /// <summary>A rim under a shape, as one flat mesh in the top plane: submesh 0 the rim, 1 the shape just above it.</summary>
-        static Mesh GlyphMesh(float[] rim, float[] shape, string name)
+        /// <summary>Flat layers in the top plane as one mesh: submesh k is layer k, each 0.006 above the one before.</summary>
+        static Mesh GlyphMesh(string name, params float[][] layers)
         {
-            int nr = rim.Length / 2, ns = shape.Length / 2;
-            var vertices = new Vector3[nr + ns];
-            var normals = new Vector3[vertices.Length];
-            for (int k = 0; k < nr; k++) vertices[k] = new Vector3(rim[2 * k], 0, rim[2 * k + 1]);
-            for (int k = 0; k < ns; k++) vertices[nr + k] = new Vector3(shape[2 * k], 0.006f, shape[2 * k + 1]);
+            int total = 0;
+            foreach (float[] layer in layers) total += layer.Length / 2;
+            var vertices = new Vector3[total];
+            var normals = new Vector3[total];
+            var mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave };
+            int first = 0;
+            for (int l = 0; l < layers.Length; l++)
+                for (int k = 0; k < layers[l].Length / 2; k++, first++)
+                    vertices[first] = new Vector3(layers[l][2 * k], 0.006f * l, layers[l][2 * k + 1]);
             for (int k = 0; k < normals.Length; k++) normals[k] = Vector3.up;
-            var mesh = new Mesh { name = name, hideFlags = HideFlags.DontSave, subMeshCount = 2 };
             mesh.vertices = vertices;
             mesh.normals = normals;
-            mesh.SetTriangles(BothWindings(0, nr), 0);
-            mesh.SetTriangles(BothWindings(nr, ns), 1);
+            mesh.subMeshCount = layers.Length;
+            first = 0;
+            for (int l = 0; l < layers.Length; l++)
+            {
+                int n = layers[l].Length / 2;
+                mesh.SetTriangles(BothWindings(first, n), l);
+                first += n;
+            }
             mesh.RecalculateBounds();
             return mesh;
+        }
+
+        static float[] Join(float[] a, float[] b)
+        {
+            var all = new float[a.Length + b.Length];
+            a.CopyTo(all, 0);
+            b.CopyTo(all, a.Length);
+            return all;
         }
 
         /// <summary>Triangles first..first+n, each in both windings (seen from above however it was wound).</summary>
