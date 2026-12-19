@@ -4,6 +4,7 @@
 #
 # - quick: everything but the per-level cases in the Content category (a few minutes).
 # - content: the Content category, in three shards that run side by side.
+# - unity-nunit: every EditMode test again on Unity's NUnit (3.5), which asserts differently from the 3.14 above.
 name: Tests
 
 on:
@@ -59,3 +60,14 @@ jobs:
           dotnet-version: '8.0.x'
       - name: Tests (Content category, ${{ matrix.shard }})
         run: dotnet test Tools/dotnet/CubeHaul.Tests --filter "${{ matrix.filter }}"
+
+  unity-nunit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: EditMode tests on Unity's NUnit 3.5
+        run: dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun

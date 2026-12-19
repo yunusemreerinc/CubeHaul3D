@@ -159,7 +159,7 @@ Henüz karar bekleyen: **Company Name** (`DefaultCompany`) ve uygulama paket kim
 
 | Takım | Yer | Ne sınar | Nerede koşar |
 |---|---|---|---|
-| EditMode | `Tests/EditMode` | Saf katmanların Unity'ye başvurmaması ve bağımlılık yönü; bölüm dosyalarının oyunun okuyucusuyla yüklenmesi; `SimConstants` değerleri | Unity Test Runner **ve** `dotnet test` (testler yalnızca NUnit ve saf .NET kullanır) |
+| EditMode | `Tests/EditMode` | Saf katmanların Unity'ye başvurmaması ve bağımlılık yönü; bölüm dosyalarının oyunun okuyucusuyla yüklenmesi; `SimConstants` değerleri | Unity Test Runner **ve** `dotnet test` (testler yalnızca NUnit ve saf .NET kullanır): NUnit 3.14 ile `CubeHaul.Tests`, Unity'nin NUnit 3.5'iyle `CubeHaul.UnityNUnitRun` (§6) |
 | PlayMode | `Tests/PlayMode` | Motorun kare ilerletmesi; `WorldMapper` dönüşümü; oyun sahnesinin her ekran boyunda taşmadan yerleşmesi (Görev 11) | Yalnızca Unity |
 | Yapı | `Tools/dotnet/CubeHaul.Tests/UnityProjectTests.cs` | Klasörler, asmdef kuralları, paket sürümlerinin tam sabitlenmesi, editör sürümü, proje ayarları (§3.1), URP ataması, `.meta` dosyaları | `dotnet test` |
 
@@ -200,6 +200,7 @@ sırasında oyunda yalnızca altı tema (146 bölüm) var, diğerleri `LevelShel
 - **GitHub Actions (`.github/workflows/tests.yml`):** Her PR'da ve `main`'e her push'ta Unity'siz testler:
   - `quick` işi: `.meta` denetimi, `Content` dışı testler ve TypeScript testleri.
   - `content` işleri: `Content` kategorisi üç parçada yan yana (zorluklar, paketler, kurallar).
+  - `unity-nunit` işi: bütün EditMode testleri bir kez daha, Unity'nin NUnit 3.5'iyle (`CubeHaul.UnityNUnitRun`, §6).
 
   Depo açık olduğu için dakikalar ücretsiz. Unity'nin kendi EditMode/PlayMode koşusu yine Unity'li bir makinede.
 
@@ -250,6 +251,10 @@ node Tools/unity/metas.mjs --check
 dotnet build Tools/dotnet/CubeHaul.UnityNUnitCheck
 ```
 
+```bash
+dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun
+```
+
 - `Tools/dotnet/CubeHaul.Domain`, `CubeHaul.Levels`, `CubeHaul.Gameplay`: `Assets` altındaki kaynakları
   `netstandard2.1` + C# 9 ile, **UnityEngine olmadan** derler; proje başvuruları asmdef başvurularıyla aynıdır
   (test edilir).
@@ -261,6 +266,22 @@ dotnet build Tools/dotnet/CubeHaul.UnityNUnitCheck
   derler: Unity'nin NUnit'i (`com.unity.ext.nunit`, NUnit 3.5), .NET Framework, C# 9. `CubeHaul.Tests` NUnit 3.14 ile
   koşar; 3.14'te olup Unity'de olmayan bir API (`Is.AnyOf`, `Assert.Multiple`…) orada geçer, Unity'nin derlemesini
   bozar (Görev 16'da oldu). Bu proje onu burada yakalar.
+- `Tools/dotnet/CubeHaul.UnityNUnitRun`: EditMode testlerini Unity'nin NUnit'iyle (3.5) derleyip **koşturur**
+  (net8.0, NUnit 3.5'in netstandard yapısı). İki NUnit bazı assert'leri farklı değerlendirir; 3.14'te geçen test
+  Unity'de düşebilir. Görev 43–45'te 14 test böyle düştü: hata mesajında beklenen ve gerçekleşen değer aynı
+  görünüyordu. Bu proje o 14 hatanın aynısını verir. Tam koşu yaklaşık 15 dakika; `--filter` çalışır (bu yüzden test
+  adaptörü 3.17'de sabit: 4.x NUnit 3.5'te filtreyi yok sayıp her testi koşuyor). Derleme adı Unity'deki gibi
+  `CubeHaul.Tests.EditMode`'dur, `InternalsVisibleTo` aynen geçerlidir.
+
+  ```bash
+  dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun --filter "FullyQualifiedName~MultiColorCrateTests"
+  ```
+
+  **NUnit 3.5'te dikkat:** `Is.EqualTo` ile tuple karşılaştırması `ValueTuple.Equals`'tır. Bunun sonuçları:
+  - tuple içindeki dizi ya da liste referansla karşılaştırılır;
+  - `int` ile `byte`, `int?` ile `int` farklı tür sayılır.
+
+  Bu yüzden diziler ayrı assert edilir. Tuple içine yalnızca aynı türden skaler değerler (ya da metin) konur.
 - Presentation, UI, Editor ve PlayMode kodu Unity API'si kullandığı için burada derlenemez. Bu yüzden yalnızca yerleşik,
   uzun süredir değişmeyen API'ler kullanıldı (`Vector3`, `Color32`, `GameObject`, `Time.frameCount`, `MenuItem`,
   `Debug.Log`, `UnityTest`). Kesin doğrulama §5'teki adımlardır.
