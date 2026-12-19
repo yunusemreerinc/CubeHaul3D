@@ -7,7 +7,7 @@
   "picture": {
     "width": 7,
     "height": 7,
-    "palette": ["#f2b632", "#2c3e66", "#3fa7a0"],
+    "palette": ["#e8684a", "#2c3e66", "#3fa7a0"],
     "cells": [
        1, 1, 1, 1, 1, 1, 1,
        1, 2, 2, 2, 2, 2, 1,

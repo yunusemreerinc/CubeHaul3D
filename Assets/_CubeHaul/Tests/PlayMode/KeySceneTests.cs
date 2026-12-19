@@ -80,10 +80,19 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(grid.KeyMarkAt(keyCell), Is.Not.Null);
             Assert.That(grid.LockMarkAt(locked), Is.Not.Null);
             foreach (int g in gates) Assert.That(grid.LockMarkAt(g), Is.Not.Null, "gate " + g);
-            Color32 gold = grid.KeyMaterialOf(0).GetColor("_BaseColor"), rim = grid.KeyRimMaterial.GetColor("_BaseColor");
+            Color32 gold = grid.KeyMaterialOf(0).GetColor("_BaseColor"), dark = grid.KeyDarkMaterial.GetColor("_BaseColor");
             Assert.That((gold.r, gold.g, gold.b), Is.EqualTo((KeyLook.ColorOf(0).R, KeyLook.ColorOf(0).G, KeyLook.ColorOf(0).B)));
-            Assert.That((rim.r, rim.g, rim.b), Is.EqualTo((KeyLook.Rim.R, KeyLook.Rim.G, KeyLook.Rim.B)));
-            Assert.That((grid.KeyMesh.subMeshCount, grid.PadlockMesh.subMeshCount), Is.EqualTo((2, 2)), "a rim, then the shape");
+            Assert.That((dark.r, dark.g, dark.b), Is.EqualTo((KeyLook.Dark.R, KeyLook.Dark.G, KeyLook.Dark.B)));
+            Assert.That((grid.KeyMesh.subMeshCount, grid.PadlockMesh.subMeshCount, grid.GateTopMesh.subMeshCount), Is.EqualTo((2, 3, 1)),
+                "badge, then ring and shape (then the keyhole); a gate's cross");
+            Assert.That(grid.KeyMarkAt(keyCell).GetComponent<MeshRenderer>().sharedMaterials,
+                Is.EqualTo(new[] { grid.KeyDarkMaterial, grid.KeyMaterialOf(0) }), "a dark badge under the key's color");
+            Assert.That(grid.LockMarkAt(locked).GetComponent<MeshRenderer>().sharedMaterials,
+                Is.EqualTo(new[] { grid.KeyDarkMaterial, grid.KeyMaterialOf(0), grid.KeyDarkMaterial }), "and a dark keyhole");
+            Transform gate = grid.LockMarkAt(gates[0]).transform;
+            Assert.That(gate.Find("Slab").GetComponent<MeshRenderer>().sharedMaterial, Is.SameAs(grid.KeyDarkMaterial), "a dark slab, not a cube of the key's color");
+            Assert.That(gate.Find("Cross").GetComponent<MeshRenderer>().sharedMaterial, Is.SameAs(grid.KeyMaterialOf(0)), "crossed in the key's color");
+            Assert.That(gate.Find("Padlock").GetComponent<MeshFilter>().sharedMesh, Is.SameAs(grid.PadlockMesh));
             Assert.That(grid.LockMarkAt(locked).transform.position.y, Is.GreaterThan(grid.CubeAt(locked).transform.position.y), "on the cube's top");
             float gateTop = grid.LockMarkAt(gates[0]).GetComponentsInChildren<MeshRenderer>().Max(r => r.bounds.max.y);
             Assert.That(gateTop, Is.LessThan(grid.CubeAt(locked).GetComponent<MeshRenderer>().bounds.max.y), "a gate is lower than a cube");

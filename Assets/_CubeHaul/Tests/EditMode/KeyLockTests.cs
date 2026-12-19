@@ -239,6 +239,13 @@ namespace CubeHaul.Tests.EditMode
             int gates = level.Rules.Keys.Locks.Count(l => level.Picture.Cells[l.Cell] == Cells.Empty);
             Assert.That((gates, level.Rules.Keys.Locks.Length - gates), Is.EqualTo((2, 1)), "one key: two gates and a locked cube");
             Assert.That(MechanicCheck.Analyze(level).AllClear, Is.True);
+            PaletteColor gold = KeyLook.ColorOf(0);
+            foreach (string hex in level.Picture.Palette)
+            {
+                PaletteColor c = PaletteColor.Parse(hex);
+                int far = Math.Abs(c.R - gold.R) + Math.Abs(c.G - gold.G) + Math.Abs(c.B - gold.B);
+                Assert.That(far, Is.GreaterThan(90), $"{hex}: no cube of nearly its key's color in the sample");
+            }
             SolveCheck check = GreedySolver.Check(level);
             Assert.That(check.Verdict, Is.EqualTo(SolveVerdict.Solved), "the greedy player, no boosters");
             Assert.That((check.Result.Ticks, check.Result.Taps), Is.EqualTo((level.DifficultyMetadata.Greedy.Ticks, level.DifficultyMetadata.Greedy.Taps)));
@@ -469,15 +476,30 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(KeyLook.ColorOf(KeyLook.Colors.Length), Is.EqualTo(KeyLook.ColorOf(0)), "then again from the first");
             Assert.Throws<ArgumentOutOfRangeException>(() => KeyLook.ColorOf(-1));
             foreach (PaletteColor c in KeyLook.Colors)
-                Assert.That(c.Luminance - KeyLook.Rim.Luminance, Is.GreaterThan(0.3), $"{c} on its dark rim");
-            foreach ((float[] shape, float[] rim) in new[] { (KeyLook.Key(), KeyLook.KeyRim()), (KeyLook.Padlock(), KeyLook.PadlockRim()) })
+                Assert.That(c.Luminance - KeyLook.Dark.Luminance, Is.GreaterThan(0.3), $"{c} on its dark badge");
+            float[] badge = KeyLook.Badge(), ring = KeyLook.BadgeRing();
+            foreach (float[] shape in new[] { badge, ring, KeyLook.Key(), KeyLook.Padlock(), KeyLook.Keyhole(), KeyLook.GateTop() })
             {
-                Assert.That(shape.Length > 0 && shape.Length % 6 == 0 && rim.Length == shape.Length, Is.True, "triangles; the rim the same shape");
-                Assert.That(shape.Concat(rim).All(v => !float.IsNaN(v) && Math.Abs(v) < 0.5f), Is.True, "on the cube's top");
-                Assert.That(Extent(rim), Is.GreaterThan(Extent(shape)), "the rim shows round the shape");
+                Assert.That(shape.Length > 0 && shape.Length % 6 == 0, Is.True, "triangles");
+                Assert.That(shape.All(v => !float.IsNaN(v) && Math.Abs(v) <= 0.5f), Is.True, "on the top");
             }
-            Assert.That((KeyLook.GateHeight, KeyLook.GateWidth), Is.EqualTo((0.3f, 0.92f)).Using<(float, float)>((a, b) => a.Equals(b) ? 0 : 1));
+            float badgeReach = Reach(badge), ringReach = Reach(ring);
+            Assert.That(ringReach, Is.EqualTo(KeyLook.BadgeRadius + KeyLook.RingWidth).Within(1e-4), "the ring round the badge");
+            Assert.That(ringReach, Is.LessThan(0.4f), "on the cube's flat top, not over its rounded edge");
+            foreach (float[] glyph in new[] { KeyLook.Key(), KeyLook.Padlock(), KeyLook.Keyhole() })
+                Assert.That(Reach(glyph), Is.LessThan(KeyLook.BadgeRadius - 0.02f), "inside the dark badge, so it reads on any cube");
+            Assert.That(badgeReach, Is.GreaterThan(KeyLook.BadgeRadius), "the badge reaches under the ring: no seam");
+            Assert.That(Extent(KeyLook.GateTop()), Is.EqualTo(1f).Within(1e-4), "a gate is crossed edge to edge");
+            Assert.That((KeyLook.GateHeight, KeyLook.GateWidth, KeyLook.GateBadgeScale), Is.EqualTo((0.2f, 0.92f, 0.6f))
+                .Using<(float, float, float)>((a, b) => a.Equals(b) ? 0 : 1));
             Assert.That(KeyLook.GateHeight, Is.LessThan(0.5f), "a gate is low: no cube");
+        }
+
+        static float Reach(float[] t)
+        {
+            float r = 0;
+            for (int k = 0; k < t.Length; k += 2) r = Math.Max(r, (float)Math.Sqrt(t[k] * t[k] + t[k + 1] * t[k + 1]));
+            return r;
         }
 
         static float Extent(float[] t)
