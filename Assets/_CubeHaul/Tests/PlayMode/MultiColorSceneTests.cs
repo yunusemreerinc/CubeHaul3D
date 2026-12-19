@@ -60,7 +60,7 @@ namespace CubeHaul.Tests.PlayMode
             {
                 Color fill = w.CompartmentAt(k).color;
                 PaletteColor c = palette[crate.ColorAt(k)];
-                Assert.That((Mathf.RoundToInt(fill.r * 255), Mathf.RoundToInt(fill.g * 255), Mathf.RoundToInt(fill.b * 255)), Is.EqualTo((c.R, c.G, c.B)), $"{where}: compartment {k} in its color");
+                Assert.That((Mathf.RoundToInt(fill.r * 255), Mathf.RoundToInt(fill.g * 255), Mathf.RoundToInt(fill.b * 255)), Is.EqualTo(((int)c.R, (int)c.G, (int)c.B)), $"{where}: compartment {k} in its color");
                 Assert.That(w.CompartmentLabel(k).text, Is.EqualTo(crate.CountAt(k).ToString()), $"{where}: compartment {k}'s trucks left");
                 Assert.That(w.CompartmentAt(k).gameObject.activeSelf && w.CompartmentLabel(k).gameObject.activeSelf, Is.True);
             }
