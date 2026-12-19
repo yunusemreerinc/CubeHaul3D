@@ -37,7 +37,7 @@ namespace CubeHaul.Gameplay.Session
                 for (int c = 0; c < s.ColumnCount && col < 0; c++)
                 {
                     Crate front = s.Front(c);
-                    if (front != null && (g.Board.ReachableCount(front.Color) > 0 || g.Board.OpensUp(front.Color))) col = c;
+                    if (front != null && (s.CanEat(front) || s.OpensUpFor(front))) col = c;
                 }
                 if (col < 0 && session.TrucksOut == 0 && !AnySlotCanEat(s))
                     for (int c = 0; c < s.ColumnCount && col < 0; c++)

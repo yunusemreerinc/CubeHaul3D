@@ -20,6 +20,8 @@ namespace CubeHaul.Levels
         public const int MinColumns = 1, MaxColumns = 10;
         public const int MaxCrateId = 999_999;
         public const int MinCrateCount = 1, MaxCrateCount = 9_999;
+        /// <summary>A multi-color crate's colors (Task 45): two at least, and as many as its box can show.</summary>
+        public const int MinCrateColors = 2, MaxCrateColors = 4;
         public const int MaxSeed = 2_147_483_647;
         public const double MaxShuffle = 100;
         public const int MinBlockSize = 1, MaxBlockSize = 9_999;
@@ -62,6 +64,8 @@ namespace CubeHaul.Levels
         static readonly string[] PictureKeys = { "width", "height", "cells", "palette" };
         static readonly string[] TrayKeys = { "columns" };
         static readonly string[] CrateKeys = { "id", "color", "count" };
+        static readonly string[] MultiCrateKeys = { "id", "colors" };
+        static readonly string[] QuotaKeys = { "color", "count" };
         static readonly string[] GenerationKeys = { "seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates" };
         static readonly string[] GenerationRequired = { "seed", "shuffle" };
         static readonly string[] DifficultyKeys = { "winRate", "label", "randomGames", "greedy" };
@@ -137,7 +141,7 @@ namespace CubeHaul.Levels
             PictureInfo picture = null;
             string[] palette = null;
             if (root.Has("picture")) CheckPicture(c, root.Get("picture"), out picture, out palette);
-            List<List<CrateInfo>> tray = root.Has("tray") ? CheckTray(c, root.Get("tray")) : null;
+            List<List<CrateInfo>> tray = root.Has("tray") ? CheckTray(c, root.Get("tray"), v2) : null;
             bool generationOk = false;
             int? generationColumns = null;
             if (root.Has("generation")) generationOk = CheckGeneration(c, root.Get("generation"), out generationColumns);
@@ -153,7 +157,7 @@ namespace CubeHaul.Levels
                 c.Error(IssueCodes.DifficultyWithoutTray, "/difficultyMetadata", "difficultyMetadata describes a static tray, but there is none");
             if (!root.Has("tray") && !root.Has("generation")) // S5
                 c.Error(IssueCodes.NoTrayOrGeneration, "", "a level needs a static tray, generation settings, or both");
-            if (rules != null) CheckMechanicRules(c, rules, playable ? picture : null, edges, root.Has("tray")); // S6
+            if (rules != null) CheckMechanicRules(c, rules, playable ? picture : null, edges, root.Has("tray"), tray); // S6
 
             return c.Result(c.Errors.Count == 0 ? Build(root) : null);
         }
@@ -171,6 +175,17 @@ namespace CubeHaul.Levels
         {
             public int Id, Color, Count;
             public string Path;
+            /// <summary>A multi-color crate's colors (Task 45), each with its trucks and path; null for a classic crate.</summary>
+            public List<CrateInfo> Quota;
+
+            public long TrucksOf(int color)
+            {
+                if (Quota == null) return Color == color ? Count : 0;
+                long n = 0;
+                foreach (CrateInfo q in Quota)
+                    if (q.Color == color) n += q.Count;
+                return n;
+            }
         }
 
         static void CheckPicture(Checker c, JsonValue v, out PictureInfo picture, out string[] palette)
@@ -269,7 +284,12 @@ namespace CubeHaul.Levels
             return true;
         }
 
-        static List<List<CrateInfo>> CheckTray(Checker c, JsonValue v)
+        /// <summary>
+        /// The tray's structure. In version 2 a crate may be a multi-color one (Task 45): <c>{ "id", "colors": [{ "color",
+        /// "count" }, ...] }</c>, 2 to 4 colors; whether the mechanic is on is checked with the rules (S6). Version 1 knows
+        /// only the classic crate.
+        /// </summary>
+        static List<List<CrateInfo>> CheckTray(Checker c, JsonValue v, bool v2)
         {
             const string path = "/tray";
             int before = c.Errors.Count;
@@ -289,6 +309,12 @@ namespace CubeHaul.Levels
                 {
                     string p = Pointer.At(colPath, ki);
                     JsonValue k = crates[ki];
+                    if (v2 && k.IsObject && k.Has("colors"))
+                    {
+                        CrateInfo multi = CheckMultiCrate(c, k, p);
+                        if (multi != null) list.Add(multi);
+                        continue;
+                    }
                     if (!c.Object(k, p, CrateKeys, CrateKeys)) continue;
                     int? id = k.Has("id") ? c.Integer(k.Get("id"), p + "/id", 0, MaxCrateId) : null;
                     int? color = k.Has("color") ? c.Integer(k.Get("color"), p + "/color", 0, MaxSafeInteger) : null;
@@ -298,6 +324,34 @@ namespace CubeHaul.Levels
                 }
             }
             return c.Errors.Count == before ? output : null;
+        }
+
+        static CrateInfo CheckMultiCrate(Checker c, JsonValue k, string p)
+        {
+            if (!c.Object(k, p, MultiCrateKeys, MultiCrateKeys)) return null;
+            int? id = k.Has("id") ? c.Integer(k.Get("id"), p + "/id", 0, MaxCrateId) : null;
+            IReadOnlyList<JsonValue> colors = c.ArrayOfLength(k.Get("colors"), p + "/colors", MinCrateColors, MaxCrateColors);
+            if (colors == null) return null;
+            var quota = new List<CrateInfo>();
+            bool ok = id.HasValue;
+            for (int j = 0; j < colors.Count; j++)
+            {
+                string q = Pointer.At(p + "/colors", j);
+                JsonValue e = colors[j];
+                if (!c.Object(e, q, QuotaKeys, QuotaKeys))
+                {
+                    ok = false;
+                    continue;
+                }
+                int? color = e.Has("color") ? c.Integer(e.Get("color"), q + "/color", 0, MaxSafeInteger) : null;
+                int? count = e.Has("count") ? c.Integer(e.Get("count"), q + "/count", MinCrateCount, MaxCrateCount) : null;
+                if (color.HasValue && count.HasValue) quota.Add(new CrateInfo { Color = color.Value, Count = count.Value, Path = q });
+                else ok = false;
+            }
+            if (!ok) return null;
+            long total = 0;
+            foreach (CrateInfo q in quota) total += q.Count;
+            return new CrateInfo { Id = id.Value, Color = quota[0].Color, Count = (int)Math.Min(total, int.MaxValue), Path = p, Quota = quota };
         }
 
         /// <summary>S2: the tray against itself and the picture.</summary>
@@ -315,13 +369,29 @@ namespace CubeHaul.Levels
             {
                 if (!ids.Add(k.Id)) c.Error(IssueCodes.DuplicateCrateId, k.Path + "/id", $"crate id {k.Id} is used more than once");
             }
+            foreach (CrateInfo k in crates)
+            {
+                if (k.Quota == null) continue;
+                for (int j = 1; j < k.Quota.Count; j++)
+                    for (int i = 0; i < j; i++)
+                        if (k.Quota[i].Color == k.Quota[j].Color)
+                        {
+                            c.Error(IssueCodes.DuplicateCrateColor, k.Quota[j].Path + "/color", $"color {k.Quota[j].Color} is listed twice in this crate");
+                            break;
+                        }
+                long total = 0;
+                foreach (CrateInfo q in k.Quota) total += q.Count;
+                if (total > MaxCrateCount)
+                    c.Error(IssueCodes.OutOfRange, k.Path + "/colors", $"the crate holds {total} trucks; at most {MaxCrateCount}");
+            }
             if (palette == null) return;
             bool badColor = false;
             foreach (CrateInfo k in crates)
             {
-                if (k.Color >= palette.Length)
+                foreach (CrateInfo q in k.Quota ?? new List<CrateInfo> { k })
                 {
-                    c.Error(IssueCodes.CrateColor, k.Path + "/color", $"{k.Color} is not a palette index 0..{palette.Length - 1}");
+                    if (q.Color < palette.Length) continue;
+                    c.Error(IssueCodes.CrateColor, q.Path + "/color", $"{q.Color} is not a palette index 0..{palette.Length - 1}");
                     badColor = true;
                 }
             }
@@ -332,8 +402,7 @@ namespace CubeHaul.Levels
                 foreach (int x in picture.Cells)
                     if (x == color) cubes++;
                 long trucks = 0;
-                foreach (CrateInfo k in crates)
-                    if (k.Color == color) trucks += k.Count;
+                foreach (CrateInfo k in crates) trucks += k.TrucksOf(color);
                 if (cubes != trucks)
                     c.Error(IssueCodes.TrayTotalMismatch, "/picture/palette/" + color.ToString(CultureInfo.InvariantCulture),
                         $"color {color} has {cubes} cubes but {trucks} trucks in the tray");
@@ -501,7 +570,7 @@ namespace CubeHaul.Levels
         /// S6, mechanics: every mechanic turned on has its data and every data section is turned on; a level with
         /// mechanics has a static tray (the generator does not know them yet); then each mechanic against the picture.
         /// </summary>
-        static void CheckMechanicRules(Checker c, RulesInfo rules, PictureInfo picture, OpenEdges? edges, bool hasTray)
+        static void CheckMechanicRules(Checker c, RulesInfo rules, PictureInfo picture, OpenEdges? edges, bool hasTray, List<List<CrateInfo>> tray)
         {
             // Mechanics are combined only once their rules together are defined (Gate H); nothing else is checked before.
             bool combined = false;
@@ -515,10 +584,25 @@ namespace CubeHaul.Levels
                         break;
                     }
             if (combined) return;
+            // A multi-color crate (Task 45) is the multiColor mechanic's data; known only once the tray's structure is.
+            var multi = new List<CrateInfo>();
+            if (tray != null)
+                foreach (List<CrateInfo> col in tray)
+                    foreach (CrateInfo k in col)
+                        if (k.Quota != null) multi.Add(k);
             for (int k = 0; k < rules.Mechanics.Count; k++)
+            {
+                if (rules.Mechanics[k] == Mechanics.MultiColorName)
+                {
+                    if (tray != null && multi.Count == 0)
+                        c.Error(IssueCodes.MechanicWithoutData, Pointer.At("/rules/mechanics", k),
+                            $"\"{Mechanics.MultiColorName}\" is turned on but no tray crate has \"colors\"");
+                    continue;
+                }
                 if (!rules.HasData(rules.Mechanics[k]))
                     c.Error(IssueCodes.MechanicWithoutData, Pointer.At("/rules/mechanics", k),
                         $"\"{rules.Mechanics[k]}\" is turned on but rules has no \"{rules.Mechanics[k]}\" section");
+            }
             bool mysteryOn = rules.Mechanics.Contains(Mechanics.MysteryName);
             bool iceOn = rules.Mechanics.Contains(Mechanics.IceName);
             bool keysOn = rules.Mechanics.Contains(Mechanics.KeysName);
@@ -531,6 +615,10 @@ namespace CubeHaul.Levels
             if (rules.Keys != null && !keysOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.KeysName,
                     $"there is a \"{Mechanics.KeysName}\" section but rules.mechanics does not turn it on");
+            if (!rules.Mechanics.Contains(Mechanics.MultiColorName))
+                foreach (CrateInfo k in multi)
+                    c.Error(IssueCodes.MechanicNotEnabled, k.Path + "/colors",
+                        $"the crate has \"colors\" but rules.mechanics does not turn \"{Mechanics.MultiColorName}\" on");
             if (!hasTray)
                 c.Error(IssueCodes.MechanicsNeedTray, "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
             if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
@@ -823,7 +911,14 @@ namespace CubeHaul.Levels
                     for (int k = 0; k < blocks.Count; k++)
                     {
                         JsonValue x = blocks[k];
-                        columns[c][k] = new BlockDefinition((int)x.Get("id").Number, (int)x.Get("color").Number, (int)x.Get("count").Number);
+                        if (x.Has("colors"))
+                        {
+                            IReadOnlyList<JsonValue> q = x.Get("colors").Items;
+                            var quota = new ColorQuota[q.Count];
+                            for (int j = 0; j < quota.Length; j++) quota[j] = new ColorQuota((int)q[j].Get("color").Number, (int)q[j].Get("count").Number);
+                            columns[c][k] = new BlockDefinition((int)x.Get("id").Number, quota);
+                        }
+                        else columns[c][k] = new BlockDefinition((int)x.Get("id").Number, (int)x.Get("color").Number, (int)x.Get("count").Number);
                     }
                 }
                 level.Tray = new TrayDefinition { Columns = columns };

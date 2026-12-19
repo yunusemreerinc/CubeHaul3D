@@ -78,6 +78,7 @@ namespace CubeHaul.UI.Hud
 
         /// <summary>The slot widget (tests).</summary>
         public RectTransform SlotCrate(int slot) => slot >= 0 && slot < slotCrates.Length ? slotCrates[slot].Root : null;
+        public CrateWidget SlotWidget(int slot) => slot >= 0 && slot < slotCrates.Length ? slotCrates[slot] : null;
         public RectTransform BlockedPill(int slot) => slot >= 0 && slot < pills.Length ? pills[slot].Root : null;
         public RectTransform TrayCrate(int col, int row) => col >= 0 && col < tray.GetLength(0) && row >= 0 && row < tray.GetLength(1) ? tray[col, row].Root : null;
         public RectTransform Dock => dock != null ? dock.rectTransform : null;
@@ -279,14 +280,16 @@ namespace CubeHaul.UI.Hud
                     CrateWidget w = tray[c, row];
                     w.Show(look.Visible);
                     if (!look.Visible) continue;
-                    PaletteColor color = palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
+                    bool multi = look.Crate != null && look.Crate.IsMultiColor;
+                    PaletteColor color = multi ? MultiColorLook.Body : palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
                     float h = Down(map, look.Height);
                     w.Place(Point(map, look.CenterX, look.Bottom + 3 * look.Dip), Across(map, look.Width), h, Down(map, Math.Max(3, look.Height * 0.1)), Across(map, 14));
                     w.Transform(1 - 0.06f * (float)look.Dip, 1 - 0.12f * (float)look.Dip, 0);
                     w.Paint(color, (float)look.BodyAlpha);
                     w.Flash((float)look.Dip);
                     w.Count(look.Count, color, Across(map, look.LabelSize), h * 0.58f, (float)look.LabelAlpha, !look.Front);
-                    w.ShowSymbol(ShowSymbols, look.Color, color, (float)look.LabelAlpha);
+                    w.ShowSymbol(ShowSymbols && !multi, look.Color, color, (float)look.LabelAlpha);
+                    w.Compartments(look.Crate, palette, Across(map, look.LabelSize), (float)look.LabelAlpha, !look.Front, ShowSymbols);
                 }
                 RectD front = model.FrontBox(c);
                 bool live = front.Width > 0;
@@ -329,7 +332,8 @@ namespace CubeHaul.UI.Hud
                 RectD r = look.Rect;
                 if (crate)
                 {
-                    PaletteColor color = palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
+                    bool multi = look.Crate != null && look.Crate.IsMultiColor;
+                    PaletteColor color = multi ? MultiColorLook.Body : palette[Mathf.Clamp(look.Color, 0, palette.Length - 1)];
                     float h = Down(map, r.Height);
                     float wob = (float)model.LandWobble(look.Land);
                     w.Place(Point(map, r.CenterX, r.YMax), Across(map, r.Width), h, Down(map, Math.Max(3, r.Height * 0.1)), Across(map, 14));
@@ -339,7 +343,8 @@ namespace CubeHaul.UI.Hud
                     w.Stripes(look.Blocked, color, Across(map, 11));
                     float alpha = look.Blocked ? 0.6f : 1f;
                     w.Count(look.Count, color, Across(map, 25), h * 0.6f, alpha, false, (float)model.CountPop(look.Bump));
-                    w.ShowSymbol(ShowSymbols, look.Color, color, alpha);
+                    w.ShowSymbol(ShowSymbols && !multi, look.Color, color, alpha);
+                    w.Compartments(look.Crate, palette, Across(map, 25), alpha, false, ShowSymbols);
                     w.Bar(true, color, (float)look.Progress, Across(map, 11), Down(map, r.Height * 0.29 - 5), Across(map, r.Width - 22), Down(map, 5), alpha);
                     if (look.Land > 0 && model.LandRing)
                     {
@@ -374,6 +379,7 @@ namespace CubeHaul.UI.Hud
                     w.Bar(false, color, 0, 0, 0, 0, 0, 0);
                     w.Text("0", color, Across(map, 25), h * 0.6f, (float)alpha, false);
                     w.ShowSymbol(ShowSymbols, look.Color, color, (float)alpha);
+                    w.Compartments(null, palette, 0, 0, false, false);
                     Show(rings[i], ring > 0);
                     SetRect(rings[i], map, new RectD(r.X - ring, r.Y - ring, r.Width + 2 * ring, r.Height + 2 * ring), 14 + ring);
                     rings[i].color = new Color(1, 1, 1, (float)((1 - look.LeaveT) * 0.85));
@@ -386,14 +392,16 @@ namespace CubeHaul.UI.Hud
                 bool flying = model.Flyer(i, out FlyerLook f);
                 w.Show(flying);
                 if (!flying) continue;
-                PaletteColor color = palette[Mathf.Clamp(f.Color, 0, palette.Length - 1)];
+                bool multiFlyer = f.Crate != null && f.Crate.IsMultiColor;
+                PaletteColor color = multiFlyer ? MultiColorLook.Body : palette[Mathf.Clamp(f.Color, 0, palette.Length - 1)];
                 float h = Down(map, f.Height);
                 w.Place(Point(map, f.CenterX, f.CenterY + f.Height / 2), Across(map, f.Width), h, Down(map, Math.Max(3, f.Height * 0.1)), Across(map, 14));
                 w.Transform(1, 1, 0);
                 w.Paint(color, 1);
                 w.Flash(0);
                 w.Count(f.Count, color, Across(map, f.LabelSize), h * 0.58f, 1, false);
-                w.ShowSymbol(ShowSymbols, f.Color, color, 1);
+                w.ShowSymbol(ShowSymbols && !multiFlyer, f.Color, color, 1);
+                w.Compartments(f.Crate, palette, Across(map, f.LabelSize), 1, false, ShowSymbols);
             }
         }
 

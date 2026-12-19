@@ -41,7 +41,8 @@ duruyor.
 |---|---|
 | Tepside hangi kasa, rengi, sayısı | `GameState.CrateAt(col, row)` |
 | Slottaki kasa, rengi, sayısı | `GameState.SlotAt(i)` |
-| "blocked" (çizgiler, soluk sayı, rozet) | `GameState.SlotBlocked(i)` (`opensUp` dahil) |
+| "blocked" (çizgiler, soluk sayı, rozet) | `GameState.SlotBlocked(i)` (`opensUp` dahil; çok renkli kasada kotası kalan bütün renkler) |
+| Çok renkli kasanın bölmeleri (Görev 45) | `Crate.ColorAt(k)`/`CountAt(k)` → `MultiColorLook` (gri gövde `#5b6270`, renk başına bölme ve kalan sayı, biten renk alfa 0,3) → `CrateWidget.Compartments`. Kasanın kendi sayısı gizli. Ayrıntı: [MECHANICS.md](MECHANICS.md) §5 |
 | İlerleme çubuğu | `Count` / dokunulduğundaki `Count` |
 | Slota uçan kasa | `DispatchScheduler.IsFlying` / `FlightOf` (1/3,8 s gerçek zaman) |
 | Kasa ayrılıyor | `GameSession.CrateEmptied` |

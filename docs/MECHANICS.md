@@ -1,14 +1,15 @@
-# Opsiyonel mekanikler: gizemli küpler (Görev 42), buzlu küpler (Görev 43), anahtar ve kilitler (Görev 44)
+# Opsiyonel mekanikler: gizemli küpler (Görev 42), buzlu küpler (Görev 43), anahtar ve kilitler (Görev 44), çok renkli kasalar (Görev 45)
 
 Klasik oyun cube-hunt'ın kurallarıyla oynanır ve değişmez. Yeni mekanikler bölüm bölüm, **açık bir bayrakla** ve şema
-v2 ile gelir. Bu belge altyapıyı ve ilk üç mekaniği anlatır: **gizemli küp**, **buzlu küp** ve **anahtar/kilit**.
-Görev 45–50'deki mekanikler aynı altyapıya eklenecek.
+v2 ile gelir. Bu belge altyapıyı ve ilk dört mekaniği anlatır: **gizemli küp**, **buzlu küp**, **anahtar/kilit** ve
+**çok renkli kasa**. İlk üçü tahtanın, dördüncüsü tepsinin kuralıdır. Görev 46–50'deki mekanikler aynı altyapıya
+eklenecek.
 
 | | |
 |---|---|
 | **Şema** | `schemaVersion: 2` + zorunlu `rules` ([`LEVEL_FORMAT.md`](LEVEL_FORMAT.md) §2.6), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) |
-| **Örnek bölümler** | [`mystery-gift.level.json`](../LevelFormat/examples/mystery-gift.level.json) (7×7, 8 gizemli küp), [`ice-window.level.json`](../LevelFormat/examples/ice-window.level.json) (7×7, 6 buzlu küp, 1–3 katman), [`key-vault.level.json`](../LevelFormat/examples/key-vault.level.json) (7×7, bir anahtar: 2 kapı + 1 kilitli küp). Hiçbiri yayında değil |
-| **Testler** | `MysteryCubeTests` (EditMode, 20), `IceCubeTests` (EditMode, 20 test / 25 durum), `KeyLockTests` (EditMode, 24 test / 27 durum), `MysterySceneTests` + `IceSceneTests` + `KeySceneTests` (PlayMode, 2 + 2 + 2), ortak fixture'lar (C# + TS) |
+| **Örnek bölümler** | [`mystery-gift.level.json`](../LevelFormat/examples/mystery-gift.level.json) (7×7, 8 gizemli küp), [`ice-window.level.json`](../LevelFormat/examples/ice-window.level.json) (7×7, 6 buzlu küp, 1–3 katman), [`key-vault.level.json`](../LevelFormat/examples/key-vault.level.json) (7×7, bir anahtar: 2 kapı + 1 kilitli küp), [`mixed-cargo.level.json`](../LevelFormat/examples/mixed-cargo.level.json) (7×7, 11 kasa, 3'ü çok renkli). Hiçbiri yayında değil |
+| **Testler** | `MysteryCubeTests` (EditMode, 20), `IceCubeTests` (EditMode, 20 test / 25 durum), `KeyLockTests` (EditMode, 24 test / 27 durum), `MultiColorCrateTests` (EditMode, 21), `MysterySceneTests` + `IceSceneTests` + `KeySceneTests` + `MultiColorSceneTests` (PlayMode, 2 + 2 + 2 + 2), ortak fixture'lar (C# + TS) |
 
 ---
 
@@ -17,17 +18,20 @@ Görev 45–50'deki mekanikler aynı altyapıya eklenecek.
 | Katman | Tür | Görev |
 |---|---|---|
 | Domain | `BoardRules`, `MysteryCube`, `MysteryReveal`, `IceCube`, `KeyCube`, `KeyLock` | Tahtanın cube-hunt dışındaki kuralları. `BoardRules.Classic` = hiçbiri; böyle bir tahta önceki gibi oynar |
-| Levels | `MechanicDefinition`, `Mechanics` | Bilinen mekaniklerin kaydı: ad, hangi şema sürümünden beri, kısa açıklama, tahtanın onu oynayıp oynamadığı (`BoardPlaysIt`). Şimdilik `mystery`, `ice`, `keys` |
+| Domain | `ColorQuota`, `CrateSpec(id, quota)`, `Crate` | Tepsinin kuralı (Görev 45): renk başına kotalı kasa. Klasik kasa aynı API'yi tek renkli kasa olarak yanıtlar (§5) |
+| Levels | `MechanicDefinition`, `Mechanics` | Bilinen mekaniklerin kaydı: ad, hangi şema sürümünden beri, kısa açıklama, tahtanın onu oynayıp oynamadığı (`BoardPlaysIt`). Şimdilik `mystery`, `ice`, `keys`, `multiColor` |
 | Levels | `LevelRules`, `MysteryRules`, `IceRules`, `KeyRules`, `…CubeDefinition`, `LockDefinition` | Dosyadaki `rules`. `ToBoardRules()` yalnızca `mechanics`'te açılmış mekanikleri tahtaya taşır |
+| Levels | `BlockDefinition.Quota`, `TrayDefinition.HasMultiColor` | Tepsideki `colors` kasası; `TrucksOf(color)` kotaları da sayar |
 | Levels | `LevelValidator` / `validate.ts` | Yapı + S6 kuralları; iki dilde aynı kod ve yol |
-| Levels | `MechanicCheck` / `analyzeMystery`, `analyzeIce`, `analyzeKeys` | Çıkmaz analizi (§5). Görev 42'deki `MysteryCheck` buzla genelleşti ve yeniden adlandırıldı (`.meta`/GUID korundu) |
-| Levels | `GreedySolver.Check` → `SolveCheck` (`Solved` / `NotSolved` / `Unsupported`) | Bölümün kendi kurallarıyla çözüm doğrulaması (§6) |
+| Levels | `MechanicCheck` / `analyzeMystery`, `analyzeIce`, `analyzeKeys` | Çıkmaz analizi (§6). Görev 42'deki `MysteryCheck` buzla genelleşti ve yeniden adlandırıldı (`.meta`/GUID korundu) |
+| Levels | `GreedySolver.Check` → `SolveCheck` (`Solved` / `NotSolved` / `Unsupported`) | Bölümün kendi kurallarıyla çözüm doğrulaması (§7) |
 
 **Kurallar:**
 
 - Bir mekanik ancak `rules.mechanics`'te adı varsa çalışır; açılan her mekaniğin verisi zorunludur
   (`MECHANIC_WITHOUT_DATA`), açılmamış mekaniğin verisi hatadır (`MECHANIC_NOT_ENABLED`). Bilinmeyen ad
-  (`UNKNOWN_MECHANIC`) okunmaz: eski bir oyun anlamadığı bir kuralı sessizce yok saymasın.
+  (`UNKNOWN_MECHANIC`) okunmaz: eski bir oyun anlamadığı bir kuralı sessizce yok saymasın. `multiColor`'ın `rules`
+  altında bölümü yoktur: verisi tepsideki `colors` kasalarıdır (§5).
 - Desteklenmeyen birleşimler açıkça engellenir. Şimdilik:
   - **iki mekanik bir bölümde birleşmez** (`MECHANICS_NOT_COMBINABLE`, `/rules/mechanics/k`). `Mechanics.CanCombine`
     her çift için `false`; birleşimler ancak birlikte tasarlanıp test edildiğinde açılacak. `Board` aynı hücrede gizem +
@@ -208,7 +212,91 @@ anahtarlar `rules.keys.cubes` sırasıyla numaralanır (`KeyCube(cell, key)`, `K
 - Açılınca asma kilit ya da kapı kalkar ve kilitli küp pop yapar. Reduced Motion'da pop yok. Anahtar küpüyle birlikte
   gider.
 
-## 5. Çıkmaz analizi (validator)
+## 5. Çok renkli kasa (Görev 45)
+
+Bir **çok renkli kasa** tek renk + adet yerine renk başına bir **kota** taşır (ör. 3 kırmızı + 2 mavi). Toplam kamyon
+sayısı kotaların toplamıdır. Mekanik tahtayı değil tepsiyi değiştirir: küpler, erişim ve rotalar klasik kalır.
+
+```json
+"rules": { "mechanics": ["multiColor"] },
+"tray": { "columns": [ [
+  { "id": 2, "colors": [ { "color": 0, "count": 2 }, { "color": 2, "count": 2 } ] },
+  { "id": 6, "color": 1, "count": 3 }
+] ] }
+```
+
+- Yalnızca şema v2'de ve `multiColor` açıkken. Bir kasada `colors` **ya da** `color`/`count` bulunur, ikisi birden
+  bulunmaz. 2–4 renk, her renk bir kez (`DUPLICATE_CRATE_COLOR`), her kota 1..9999, kasa toplamı ≤ 9999. Klasik tek
+  renkli kasaların biçimi değişmedi; aynı tepside ikisi karışabilir.
+- Kasa ID'leri tepside yine tekildir. Renk kapasitesi (`TRAY_TOTAL_MISMATCH`) her rengin kotalarını da sayar: her renk
+  için tepsideki kamyonlar = o rengin küpleri.
+
+**Dağıtım kuralı (`GameEngine.Tick` → `PickMulti`):**
+
+1. Kasanın renkleri **dosyadaki sırayla** denenir.
+2. Kotası > 0 olan ve tahtada **ulaşılabilir, claim edilmemiş** küpü bulunan ilk renk kazanır. Hücre o rengin olağan
+   hedefidir (`Board.PickTarget`), yani seçim klasikteki gibi deterministiktir.
+3. Yalnızca o rengin kotası bir azalır (`Crate.Spend(color)`); `Dispatch.Color` taşınan renktir.
+4. Hiçbir renk gidemiyorsa o tick kamyon çıkmaz. Kasa başka rengin küpünü **asla** almaz.
+5. Bütün kotalar bitince slot boşalır (`CrateEmptied` bir kez).
+
+Oyuncu renk seçmez. Eşitlik bozucu yalnızca kota sırasıdır, bu yüzden 1x ve 3x'te her koşu aynıdır. Aynı tick'te iki
+slot aynı küpü alamaz: her claim bir sonraki `PickTarget`'tan önce işlenir.
+
+**Joker kamyon (Wild Truck) çatışması:** çok renkli kasa, kamyonu kalan her renk için o rengin kaynağı sayılır.
+Wild Truck, küpün rengindeki kotadan bir kamyon alır; kaynak sırası değişmedi (önce inmiş slotlar, sonra tepsi, en son
+uçan kasa). `WildSource.Color` taşınan renktir, `CountLeft` kasanın kalan bütün kamyonlarıdır. Kotası bitmiş renk için
+kasa kaynak değildir: kırmızı kamyon mavi küpü asla taşımaz.
+
+**Değişmezler:**
+
+- Her an, her renk için: *tepsi + slotlardaki o rengin kotaları + yoldaki claim'ler = kalan küp*.
+- Her kasanın kotalarının toplamı = `Count`.
+
+Testler bunu her 20 karede bir sınar. Örnek bölümün sonunda her kasa tam kendi kotasını taşımış olur.
+
+**Klasik kasa:** aynı API'yi (`IsMultiColor` false, `ColorCount` 1, `ColorAt`, `CountAt`, `CountOf`, `Carries`) tek
+renkli kasa olarak yanıtlar. `Color` ve `Count` önceki gibidir. Çok renkli kasada `Color` öncü renktir (kamyonu kalan ilk
+renk), `Count` bütün kamyonlardır.
+
+**Oyun durumu (`GameState`):** `CanEat`, `OpensUpFor`, `ReachFor`, `StillToSend(color)`, `DockedLike`, `TapTier`. Bunlar
+klasik kasada önceki hesaplarla birebir aynıdır. Çok renkli kasada kotası kalan renklere bakar:
+
+- `SlotBlocked` = hiçbir rengi ne ulaşılabilir ne de açılacak;
+- `TapTier` 3 = her rengin kotası şu an karşılanıyor;
+- `TapTier` 2/1 = herhangi bir rengi ulaşılabilir / açılacak.
+
+İpucu, `CarefulPlayer`, `AutoPlayer`, Shuffle ve açgözlü/rastgele çözücüler bunları kullanır. Klasik bölümlerde
+seçimler ve TS paritesi değişmedi.
+
+**Undo / restart:** kotalar `Crate` kopyasıyla `GameEngine.Copy()` / `SessionCheckpoint`'e girer. Geri yükleme kotaları
+olduğu gibi getirir; kopyayı oynamak aslını değiştirmez.
+
+**Üretici desteklemez:** `LevelBuilder` yalnızca klasik kasa üretir. Çok renkli tepsi elle yazılır:
+
+- `LevelBaker.Bake` `multiColor` bölümünü `NotSupportedException` ile reddeder;
+- `LevelDraft.Generate` de reddeder, böylece elle yazılmış tepsi asla sessizce değişmez;
+- `generation` bölümü olmayan bir dosya `LevelDraft`'a açıldığında `generation.columns` tepsinin sütun sayısını alır.
+
+Çözüm doğrulaması (`GreedySolver`, `RandomPlayer`) desteklenir: ikisi de `GameEngine` ile oynar.
+
+**HUD (`MultiColorLook`, `CrateWidget.Compartments`):**
+
+- Gövde nötr gri (`#5b6270`), tek bir rengin kasası gibi okunmaz.
+- Yüzde renk başına bir bölme vardır, kasanın sırasıyla: o renkte, üzerinde kalan kamyon sayısı. Kasanın kendi sayısı
+  gizlenir. Renk sembolleri açıksa her bölmede kendi sembolü görünür.
+- Kotası biten renk yerinde kalır, soluklaşır (alfa 0,3).
+- Bölmeler slotun ilerleme çubuğunun üstündedir. Tepside, slotta ve uçarken aynı görünür; arka sıralarla birlikte
+  solar. Görünüm yalnızca motorun kotalarını gösterir.
+
+**Örnek `mixed-cargo`:**
+
+- 7×7, 4 renk, 3 slot, alt kenar; 11 kasa, 3'ü çok renkli: 2 kırmızı + 2 turkuaz, 2 lacivert + 4 sarı,
+  6 turkuaz + 5 lacivert.
+- Açgözlü çözücü boostersız 19 tick / 11 dokunuşta çözer; kazanma oranı 0,792 (Medium, 24 rastgele oyun).
+- `generation` bölümü yoktur.
+
+## 6. Çıkmaz analizi (validator)
 
 Kendiliğinden açılma / erime kuralı çıkmaz üretmemeli. Doğrulayıcı tahtayı **tepsiden bağımsız** bir sabit noktaya
 kadar oynar: her renk için ulaşılabilir küpleri toplar, açılanları ve erimiş olanları ekler, yeni bir şey olmayana kadar
@@ -242,7 +330,7 @@ sürer.
 C#'ta `MechanicCheck` gerçek `Board` sınıfını oynatır; TS'te `analyzeMystery`, `analyzeIce` ve `analyzeKeys` aynı kuralı
 bağımsız yazar. İki dil ortak fixture'larda aynı sonucu verir.
 
-## 6. Çözücüler bilmediği kuralı çözülebilir saymaz
+## 7. Çözücüler bilmediği kuralı çözülebilir saymaz
 
 `GreedySolver.Solve(level)` ve `RandomPlayer.WinRate(level)` bölümün kurallarıyla (`GameEngine` → `Board`) oynar.
 Tahtanın oynamadığı bir mekanik (bilinmeyen ad ya da `BoardPlaysIt = false`) için:
@@ -258,9 +346,10 @@ Tahtanın oynamadığı bir mekanik (bilinmeyen ad ya da `BoardPlaysIt = false`)
 
 Örnek bölümler: `mystery-gift` açgözlü çözücüyle 13 tick / 9 dokunuş, kazanma oranı 1; `ice-window` 15 tick / 6
 dokunuş, kazanma oranı 0,917 (Easy), 11 katmanın hepsi kırılır; `key-vault` boostersız 20 tick / 5 dokunuş, kazanma
-oranı 0,792 (Medium); anahtar bir kez, üç kilit sırayla açılır.
+oranı 0,792 (Medium); anahtar bir kez, üç kilit sırayla açılır; `mixed-cargo` boostersız 19 tick / 11 dokunuş, kazanma
+oranı 0,792 (Medium); her kasa tam kendi kotasını taşır.
 
-## 7. İpucu ile editör doğrulaması ayrı
+## 8. İpucu ile editör doğrulaması ayrı
 
 | | Renkleri biliyor mu? | Kullanan |
 |---|:-:|---|
@@ -271,24 +360,28 @@ Testte iki bölüm yalnızca iki gizli küpün renkleri yer değiştirerek ayrı
 Shuffle planı birebir aynıdır. Buz ve anahtar/kilitler görünür bilgidir. İpucu ve Shuffle katmanları, kilitleri ve
 kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `OpensUp` yoldaki anahtarı sayar.
 
-## 8. Yazım ve yayın
+## 9. Yazım ve yayın
 
 - `LevelDraft`: `SetMystery`, `MysteryAt`, `MysteryCubes`; `SetIce(x, y, katman 0..3)`, `IceAt`, `IceCubes`;
   `SetKey(x, y, ad|null)`, `SetLock(x, y, ad|null)` (küpte kilitli küp, boşta kapı), `KeyAt`, `LockAt`, `KeyCubes`,
   `Locks`, `HasKeys`; `HasMechanics` ([`LEVEL_EDITOR.md`](LEVEL_EDITOR.md)). Pencere araçları Görev 59'da.
-- **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample**: örnek bölümü oyun sahnesinde oynatır
+- `LevelDraft.HasMultiColor`: çok renkli tepsi dosyadan gelir ve olduğu gibi korunur; resim değişince tepsi her tepsi
+  gibi silinir, yeniden üretim klasik kasa verir. Kasa kotalarını düzenleyen pencere aracı yok (Görev 59).
+- **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample** / **Play Multi-Color Sample**: örnek bölümü oyun sahnesinde oynatır
   (`EditorTestLevel`).
 - **Yayın yok:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. Editörün
   **Add to catalog** düğmesi mekanikli bölümü reddeder.
 
-## 9. Testler
+## 10. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
 | `MysteryCubeTests` (20) | EditMode + `dotnet test` | Blokaj ve hedef olmama; iki kuralın bir kez açılması ve sırası; `OpensUp` sızdırmıyor; `CopyAsSeen` açmıyor, `Copy` açıyor; kuralsız tahta klasik; hatalı kurallar reddediliyor; çıkmaz analizi; örnek bölüm geçerli, çözülebilir ve `GameSession`'da kazanılıyor (8 açılış, gerçek renkler); olay bir kez, undo yeniden gizliyor; Wild `Hidden`; ipucu ve Shuffle gizli renge bağlı değil; `CubeField.Hidden`; pop eğrisi ve soru işareti; `LevelDraft` yazımı; üretimde zorluk kurallarla |
 | `IceCubeTests` (20 / 25) | EditMode + `dotnet test` | Ortogonal komşu katman alır, çapraz almaz; claim/pending almaz, `OpensUp` claim'lerle; aynı toplama tekrarı etkisiz; blokaj ve hedef olmama; çoklu buz zinciri ve kırılma sırası; `Copy`/`CopyAsSeen`; hatalı buz reddi; klasik tahta ve mystery bölümünde buz yok; örnek bölüm geçerli, kurallarla çözülür, kazanılır, her karede renk kapasitesi korunur, 11 kırılma her katman için bir kez; 1x/3x deterministik; undo/restart katmanları geri getirir, eski kırılma tekrar bildirilmez; Wild `Frozen`; bilinmeyen mekanik `Unsupported`, oyun/çözücü/baker reddeder; bake kurallı doğrulama; validator kodları/yolları; gizem+buz birleşimi engelli; `CubeField.IceOf`; buz bloğu (katmanla kalınlaşır ve buzlanır, hücrede kalır, renkler buz altında ayrılır) ve katman başına beyaz kenarlı bir elmas; `LevelDraft` buz yazımı |
 | `KeyLockTests` (24 / 27) | EditMode + `dotnet test` | Claim açmaz, collect açar; bir anahtar bütün kilitlerini sırayla bir kez açar, aynı toplamanın tekrarı hiçbir şey değiştirmez; kapı açılana dek duvar (açık alan, `OpensUp`); sonradan açık alanla birleşen kapı; kilitli küp blokaj + hedef değil + kapasitesi tepside; kendi kilidinin arkasındaki anahtar ve döngü çıkmaz; kapalı kapıdan rota yok, açılma yoldaki rotayı bozmaz; `Copy`/`CopyAsSeen`; hatalı anahtar/kilit reddi; klasik tahta ve öğretici etkilenmez; örnek bölüm geçerli, küp renkleri anahtar renginden uzak, boostersız çözülür ve kazanılır, kapasite korunur; olay claim'de değil collect'te, bir kez; 1x/3x deterministik; undo/restart kilitleri geri getirir, olaylar tekrar bildirilmez; Wild `KeyLocked`, kapı `NoCube`; ipucu kilitleri görür; bake kurallı doğrulama; validator kodları/yolları; birleşim engelli; yazıcı birebir; `CubeField` işaretleri; `KeyLook`; `LevelDraft` yazımı |
+| `MultiColorCrateTests` (21) | EditMode + `dotnet test` | Klasik kasa aynı API'yi tek renk olarak yanıtlar ve önceki gibi oynar; `CrateSpec` kotası ve reddedilen kotalar (tek renk, 0/negatif, tekrar eden renk); bir renk bitince sıradakine geçiş, yalnızca taşınan rengin kotası azalır, kotalar bitince slot boşalır; ulaşılamayan renk bekler, diğeri önce gider, yanlış renk asla tüketilmez, bekleyen slot bloklu değil; hiçbir rengi gidemeyen kasa bloklu; iki slot aynı küpü iki kez claim etmez, her kamyon kendi rengini taşır, her kasa tam kotasını; Wild Truck yalnızca küpün renginin kotasından alır (slot önce, sonra tepsi), kotası biten renk kaynak değil; `Copy`/`CopyAsSeen` kotaları ayrı; `TapTier`; örnek bölüm geçerli, kapasite her 20 karede, açgözlü sonuç ve kazanma oranı metadata ile aynı, boostersız kazanılır, her kasa tam kotası, her slot bir kez boşalır; 1x/3x deterministik; undo/restart kotaları geri getirir; örnek bölümde Wild Truck; ipucu ve Shuffle (kotalar kasayla taşınır); öğretici klasik; yazıcı birebir, `DeepCopy`; kota renk toplamına sayılır; mekanik kapalıyken `MECHANIC_NOT_ENABLED`, birleşim yok; üretici ve `LevelDraft.Generate` reddeder, taslak tepsiyi korur; `MultiColorLook` bölme yerleşimi, gri gövde, soluk renk; HUD görünümleri kasayı taşır |
 | `MysterySceneTests` (2) | **PlayMode** | Gizli küpler gri + soru işareti + gri yatak; açılınca gerçek renk, pop, eski boyuta dönüş; Reduced Motion'da pop yok |
 | `IceSceneTests` (2) | **PlayMode** | Her buzlu küp saydam bir buz bloğunda (transparent, katmana göre alfa), beyaz buz + katman başına bir elmas, renkler `IceLook`'tan; kırılınca katman azalır, pop, eski boyuta dönüş, bir kez; erimişte buz yok; Reduced Motion'da pop yok |
+| `MultiColorSceneTests` (2) | **PlayMode** | Çok renkli kasa tepside gri gövde + renk başına bölme (renk ve kalan sayı), kasa sayısı gizli; klasik kasada bölme yok; slotta sayılar kamyonlarla azalır, biten renk soluklaşır (bloklu slotta 0,6 ile), oyun kazanılır, boş slotta bölme kalmaz |
 | `KeySceneTests` (2) | **PlayMode** | Anahtar, asma kilit ve iki kapı çizili; renkler `KeyLook`'tan, mesh'ler rozet + halka/şekil (+ anahtar deliği); kapı koyu taban + anahtar renginde çarpı + asma kilit rozeti, küpten alçak; anahtar toplanınca hepsi kalkar, kilitli küp pop yapar ve eski boyuta döner, bir kez; Reduced Motion'da pop yok |
-| Ortak fixture'lar | C# `SharedFixtureTests`, TS `validate.test.ts` | 7 geçerli + 42 geçersiz v2 dosyası (Görev 44: `keys-minimal`, `keys-gate` + 14 `keys-*` geçersiz), iki dilde aynı kod/yol; JSON Schema v2 uyumu; kanonik yazım |
+| Ortak fixture'lar | C# `SharedFixtureTests`, TS `validate.test.ts` | 9 geçerli + 53 geçersiz v2 dosyası (Görev 44: `keys-minimal`, `keys-gate` + 14 `keys-*` geçersiz; Görev 45: `multicolor-minimal`, `multicolor-mixed` + 11 `multicolor-*` geçersiz), iki dilde aynı kod/yol; JSON Schema v2 uyumu; kanonik yazım |

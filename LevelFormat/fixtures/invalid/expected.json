@@ -568,6 +568,113 @@
     ],
     "schemaRejects": true
   },
+  "multicolor-combined.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "multicolor-crate-color.json": {
+    "errors": [
+      {
+        "code": "CRATE_COLOR",
+        "path": "/tray/columns/0/0/colors/1/color"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "multicolor-duplicate-color.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_CRATE_COLOR",
+        "path": "/tray/columns/0/0/colors/2/color"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "multicolor-five-colors.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/tray/columns/0/0/colors"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-in-v1.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/tray/columns/0/0/colors"
+      },
+      {
+        "code": "MISSING_FIELD",
+        "path": "/tray/columns/0/0/color"
+      },
+      {
+        "code": "MISSING_FIELD",
+        "path": "/tray/columns/0/0/count"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-mixed-fields.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/tray/columns/0/0/color"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/tray/columns/0/0/colors"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-one-color.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/tray/columns/0/0/colors"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-quota-count.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/tray/columns/0/0/colors/1/count"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "multicolor-total-mismatch.json": {
+    "errors": [
+      {
+        "code": "TRAY_TOTAL_MISMATCH",
+        "path": "/picture/palette/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "multicolor-without-crates.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "mystery-cell-duplicate.json": {
     "errors": [
       {

@@ -38,6 +38,7 @@ namespace CubeHaul.Levels
         public const string MysteryName = "mystery";
         public const string IceName = "ice";
         public const string KeysName = "keys";
+        public const string MultiColorName = "multiColor";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -51,7 +52,14 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition Keys = new MechanicDefinition(KeysName, LevelDefinition.MechanicsSchemaVersion,
             "collecting a key cube opens every locked cube and gate of its key; until then they block the way");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys };
+        /// <summary>
+        /// Multi-color crates (Task 45): a tray crate with a quota per color (3 red + 2 blue). Its data is in the tray (the
+        /// crates written with "colors"), not in a section of rules; the engine plays it, the board is the classic one.
+        /// </summary>
+        public static readonly MechanicDefinition MultiColor = new MechanicDefinition(MultiColorName, LevelDefinition.MechanicsSchemaVersion,
+            "a tray crate carries a quota per color; each truck hauls one of its colors with trucks left, and only that quota goes down");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;

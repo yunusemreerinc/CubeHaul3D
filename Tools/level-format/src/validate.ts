@@ -63,6 +63,7 @@ export type IssueCode =
   | "UNKNOWN_KEY"
   | "KEY_NEVER_COLLECTED"
   | "LOCK_NEVER_OPENS"
+  | "DUPLICATE_CRATE_COLOR"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
@@ -92,6 +93,7 @@ export const LIMITS = {
   columns: [1, 10],
   crateId: [0, 999_999],
   crateCount: [1, 9_999],
+  crateColors: [2, 4],
   seed: [0, 2_147_483_647],
   shuffle: [0, 100],
   blockSize: [1, 9_999],
@@ -308,9 +310,18 @@ interface CrateInfo {
   color: number;
   count: number;
   path: string;
+  /** A multi-color crate's colors (Task 45), each with its trucks and path; undefined for a classic crate. */
+  quota?: { color: number; count: number; path: string }[];
 }
 
-function checkTray(c: Checker, v: Json): CrateInfo[][] | undefined {
+const trucksIn = (k: CrateInfo, color: number) =>
+  k.quota ? k.quota.filter((q) => q.color === color).reduce((n, q) => n + q.count, 0) : k.color === color ? k.count : 0;
+
+/**
+ * The tray's structure. In version 2 a crate may be a multi-color one (Task 45): { "id", "colors": [{ "color", "count" }, ...] },
+ * 2 to 4 colors; whether the mechanic is on is checked with the rules (S6). Version 1 knows only the classic crate.
+ */
+function checkTray(c: Checker, v: Json, v2: boolean): CrateInfo[][] | undefined {
   const path = "/tray";
   const before = c.count;
   if (!c.object(v, path, ["columns"], ["columns"])) return undefined;
@@ -325,6 +336,11 @@ function checkTray(c: Checker, v: Json): CrateInfo[][] | undefined {
     out.push(list);
     crates?.forEach((k, ki) => {
       const p = at(colPath, ki);
+      if (v2 && isObject(k) && has(k, "colors")) {
+        const multi = checkMultiCrate(c, k, p);
+        if (multi) list.push(multi);
+        return;
+      }
       if (!c.object(k, p, ["id", "color", "count"], ["id", "color", "count"])) return;
       const id = has(k, "id") ? c.integer(k.id, at(p, "id"), ...LIMITS.crateId) : undefined;
       const color = has(k, "color") ? c.integer(k.color, at(p, "color"), 0, Number.MAX_SAFE_INTEGER) : undefined;
@@ -333,6 +349,28 @@ function checkTray(c: Checker, v: Json): CrateInfo[][] | undefined {
     });
   });
   return c.count === before ? out : undefined;
+}
+
+function checkMultiCrate(c: Checker, k: Json, p: string): CrateInfo | undefined {
+  if (!c.object(k, p, ["id", "colors"], ["id", "colors"])) return undefined;
+  const id = has(k, "id") ? c.integer(k.id, at(p, "id"), ...LIMITS.crateId) : undefined;
+  const colors = c.arrayOfLength((k as Record<string, Json>).colors, at(p, "colors"), ...LIMITS.crateColors);
+  if (!colors) return undefined;
+  const quota: { color: number; count: number; path: string }[] = [];
+  let ok = id !== undefined;
+  colors.forEach((e, j) => {
+    const q = at(at(p, "colors"), j);
+    if (!c.object(e, q, ["color", "count"], ["color", "count"])) {
+      ok = false;
+      return;
+    }
+    const color = has(e, "color") ? c.integer(e.color, at(q, "color"), 0, Number.MAX_SAFE_INTEGER) : undefined;
+    const count = has(e, "count") ? c.integer(e.count, at(q, "count"), ...LIMITS.crateCount) : undefined;
+    if (color !== undefined && count !== undefined) quota.push({ color, count, path: q });
+    else ok = false;
+  });
+  if (!ok || id === undefined) return undefined;
+  return { id, color: quota[0].color, count: quota.reduce((n, q) => n + q.count, 0), path: p, quota };
 }
 
 /** S2: the tray against itself and the picture. */
@@ -347,18 +385,27 @@ function checkTrayRules(c: Checker, columns: CrateInfo[][], palette: string[] | 
     if (ids.has(k.id)) c.error("DUPLICATE_CRATE_ID", at(k.path, "id"), `crate id ${k.id} is used more than once`);
     ids.add(k.id);
   }
+  for (const k of crates) {
+    if (!k.quota) continue;
+    k.quota.forEach((q, j) => {
+      if (k.quota!.slice(0, j).some((o) => o.color === q.color)) c.error("DUPLICATE_CRATE_COLOR", at(q.path, "color"), `color ${q.color} is listed twice in this crate`);
+    });
+    const total = k.quota.reduce((n, q) => n + q.count, 0);
+    if (total > LIMITS.crateCount[1]) c.error("OUT_OF_RANGE", at(k.path, "colors"), `the crate holds ${total} trucks; at most ${LIMITS.crateCount[1]}`);
+  }
   if (!palette) return;
   let badColor = false;
   for (const k of crates) {
-    if (k.color >= palette.length) {
-      c.error("CRATE_COLOR", at(k.path, "color"), `${k.color} is not a palette index 0..${palette.length - 1}`);
+    for (const q of k.quota ?? [k]) {
+      if (q.color < palette.length) continue;
+      c.error("CRATE_COLOR", at(q.path, "color"), `${q.color} is not a palette index 0..${palette.length - 1}`);
       badColor = true;
     }
   }
   if (badColor || !picture) return;
   for (let color = 0; color < palette.length; color++) {
     const cubes = picture.cells.filter((x) => x === color).length;
-    const trucks = crates.filter((k) => k.color === color).reduce((n, k) => n + k.count, 0);
+    const trucks = crates.reduce((n, k) => n + trucksIn(k, color), 0);
     if (cubes !== trucks) {
       c.error("TRAY_TOTAL_MISMATCH", `/picture/palette/${color}`, `color ${color} has ${cubes} cubes but ${trucks} trucks in the tray`);
     }
@@ -531,7 +578,14 @@ function checkMystery(c: Checker, v: Json): MysteryInfo[] | undefined {
  * S6, mechanics: every mechanic turned on has its data and every data section is turned on; a level with mechanics has a
  * static tray (the generator does not know them yet); then each mechanic against the picture.
  */
-function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo | undefined, edges: string | undefined, hasTray: boolean): void {
+function checkMechanicRules(
+  c: Checker,
+  rules: RulesInfo,
+  picture: PictureInfo | undefined,
+  edges: string | undefined,
+  hasTray: boolean,
+  tray: CrateInfo[][] | undefined,
+): void {
   // Mechanics are combined only once their rules together are defined (Gate H); nothing else is checked before.
   let combined = false;
   rules.mechanics.forEach((m, k) => {
@@ -541,7 +595,13 @@ function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo |
     combined = true;
   });
   if (combined) return;
+  // A multi-color crate (Task 45) is the multiColor mechanic's data; known only once the tray's structure is.
+  const multi = tray ? tray.flat().filter((k) => k.quota) : [];
   rules.mechanics.forEach((m, k) => {
+    if (m === "multiColor") {
+      if (tray && multi.length === 0) c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"multiColor" is turned on but no tray crate has "colors"`);
+      return;
+    }
     if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
@@ -552,6 +612,9 @@ function checkMechanicRules(c: Checker, rules: RulesInfo, picture: PictureInfo |
   if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
   if (rules.ice && !iceOn) c.error("MECHANIC_NOT_ENABLED", "/rules/ice", `there is an "ice" section but rules.mechanics does not turn it on`);
   if (rules.keys && !keysOn) c.error("MECHANIC_NOT_ENABLED", "/rules/keys", `there is a "keys" section but rules.mechanics does not turn it on`);
+  if (!rules.mechanics.includes("multiColor")) {
+    for (const k of multi) c.error("MECHANIC_NOT_ENABLED", at(k.path, "colors"), `the crate has "colors" but rules.mechanics does not turn "multiColor" on`);
+  }
   if (!hasTray) c.error("MECHANICS_NEED_TRAY", "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
   if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
   if (rules.ice && iceOn && picture) checkIceRules(c, rules.ice, picture, edges);
@@ -920,7 +983,7 @@ export function validateLevelDefinition(root: Json): ReadResult {
 
   // Structure of each section, then the rules between them (S1..S5 in docs/LEVEL_FORMAT.md).
   const { picture, palette } = has(root, "picture") ? checkPicture(c, root.picture) : {};
-  const tray = has(root, "tray") ? checkTray(c, root.tray) : undefined;
+  const tray = has(root, "tray") ? checkTray(c, root.tray, v2) : undefined;
   const generation = has(root, "generation") ? checkGeneration(c, root.generation) : { ok: false };
   if (has(root, "difficultyMetadata")) checkDifficulty(c, root.difficultyMetadata);
   const rules = v2 && has(root, "rules") ? checkRules(c, root.rules) : undefined;
@@ -939,7 +1002,7 @@ export function validateLevelDefinition(root: Json): ReadResult {
     // S5
     c.error("NO_TRAY_OR_GENERATION", "", "a level needs a static tray, generation settings, or both");
   }
-  if (rules) checkMechanicRules(c, rules, playable ? picture : undefined, edges, has(root, "tray")); // S6
+  if (rules) checkMechanicRules(c, rules, playable ? picture : undefined, edges, has(root, "tray"), tray); // S6
   return done();
 }
 

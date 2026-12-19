@@ -1,0 +1,63 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "multicolor-five-colors",
+  "themeId": "default",
+  "name": "Multi-Color Fixture",
+  "picture": {
+    "width": 5,
+    "height": 1,
+    "palette": [
+      "#ff0000",
+      "#0000ff",
+      "#00aa00",
+      "#ffff00",
+      "#ff00ff"
+    ],
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "multiColor"
+    ]
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "colors": [
+            {
+              "color": 0,
+              "count": 1
+            },
+            {
+              "color": 1,
+              "count": 1
+            },
+            {
+              "color": 2,
+              "count": 1
+            },
+            {
+              "color": 3,
+              "count": 1
+            },
+            {
+              "color": 4,
+              "count": 1
+            }
+          ]
+        }
+      ]
+    ]
+  }
+}

@@ -1,3 +1,4 @@
+using CubeHaul.Domain;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
 using UnityEngine;
@@ -35,6 +36,13 @@ namespace CubeHaul.UI.Hud
         Vector2 labelBox;
         int shownCount = int.MinValue;
         string shownText;
+        // A multi-color crate's compartments (Task 45): one per color, made when first needed.
+        Image[] cells = new Image[0];
+        Text[] cellLabels = new Text[0];
+        CountLabelEffect[] cellEffects = new CountLabelEffect[0];
+        UiSymbol[] cellSymbols = new UiSymbol[0];
+        int[] cellCounts = new int[0];
+        Font labelFont;
 
         public bool Visible => Root.gameObject.activeSelf;
 
@@ -46,6 +54,13 @@ namespace CubeHaul.UI.Hud
         /// <summary>The color symbol (Task 23), or null before one was first shown.</summary>
         public UiSymbol Symbol => symbol;
         public bool SymbolShown => Visible && symbol != null && symbol.gameObject.activeSelf;
+
+        /// <summary>Compartments shown now: a multi-color crate's colors (Task 45), 0 for a classic crate.</summary>
+        public int CompartmentsShown { get; private set; }
+        /// <summary>A compartment's image and number (tests), or null.</summary>
+        public Image CompartmentAt(int k) => k >= 0 && k < cells.Length ? cells[k] : null;
+        public Text CompartmentLabel(int k) => k >= 0 && k < cellLabels.Length ? cellLabels[k] : null;
+        public UiSymbol CompartmentSymbol(int k) => k >= 0 && k < cellSymbols.Length ? cellSymbols[k] : null;
 
         /// <summary>draw.ts pod's shadow: rgba(80,45,15,0.28), blur 10, 4 down.</summary>
         public static readonly Color ShadowColor = new Color(80 / 255f, 45 / 255f, 15 / 255f, 0.28f);
@@ -97,6 +112,7 @@ namespace CubeHaul.UI.Hud
             w.Label.verticalOverflow = VerticalWrapMode.Overflow;
             w.Label.raycastTarget = false;
             w.labelEffect = w.labelRect.gameObject.AddComponent<CountLabelEffect>();
+            w.labelFont = font;
             return w;
         }
 
@@ -232,6 +248,104 @@ namespace CubeHaul.UI.Hud
             labelBox = new Vector2(Root.sizeDelta.x * 1.5f + size, size * 1.4f);
             UiSet.Box(labelRect, new Vector2(labelShift, labelFromBottom), labelBox);
             UiSet.Scale(labelRect, new Vector3(pop, pop, 1));
+        }
+
+        /// <summary>
+        /// A multi-color crate's compartments (Task 45, <see cref="MultiColorLook"/>): one per color on the face, in the
+        /// crate's order, each in its color with the trucks it has left; a spent color faded in place. The crate's own count
+        /// is hidden meanwhile. For a classic crate (or null) they go and the count is back. With <paramref name="symbols"/>
+        /// each compartment also carries its color's symbol (Task 23). Call after Place.
+        /// </summary>
+        public void Compartments(Crate crate, PaletteColor[] palette, float crateLabel, float alpha, bool flat, bool symbols)
+        {
+            int n = crate != null && crate.IsMultiColor && palette != null && palette.Length > 0 ? crate.ColorCount : 0;
+            if (n > cells.Length) Grow(n);
+            for (int k = 0; k < cells.Length; k++)
+            {
+                bool on = k < n;
+                if (cells[k].gameObject.activeSelf != on) cells[k].gameObject.SetActive(on);
+                if (cellLabels[k].gameObject.activeSelf != on) cellLabels[k].gameObject.SetActive(on);
+                if (!on && cellSymbols[k] != null && cellSymbols[k].gameObject.activeSelf) cellSymbols[k].gameObject.SetActive(false);
+            }
+            CompartmentsShown = n;
+            if (Label.enabled != (n == 0)) Label.enabled = n == 0;
+            if (n == 0) return;
+            float size = MultiColorLook.LabelSize(n, placedWidth, placedFaceH, crateLabel);
+            for (int k = 0; k < n; k++)
+            {
+                (float x, float y, float cw, float ch) = MultiColorLook.Compartment(k, n);
+                float left = x * placedWidth, bottom = placedDepth + y * placedFaceH, width = cw * placedWidth, height = ch * placedFaceH;
+                RectTransform cell = cells[k].rectTransform;
+                Set(cell, left, bottom, width, height);
+                UiSet.Multiplier(cells[k], UiShapes.RadiusMultiplier(Mathf.Max(1, Mathf.Min(width, height) * 0.3f)));
+                PaletteColor c = palette[Mathf.Clamp(crate.ColorAt(k), 0, palette.Length - 1)];
+                float a = MultiColorLook.AlphaOf(crate, k);
+                Color fill = ToColor(c, a * alpha); // a row further back fades as a whole
+                if (cells[k].color != fill) cells[k].color = fill;
+
+                float labelSize = size, labelMiddle = bottom + height * 0.5f;
+                UiSymbol sym = cellSymbols[k];
+                if (symbols)
+                {
+                    if (sym == null)
+                    {
+                        RectTransform sr = Rect("Symbol", cell);
+                        sym = cellSymbols[k] = sr.gameObject.AddComponent<UiSymbol>();
+                        sym.raycastTarget = false;
+                    }
+                    if (!sym.gameObject.activeSelf) sym.gameObject.SetActive(true);
+                    sym.ColorIndex = crate.ColorAt(k);
+                    float side = Mathf.Max(3, Mathf.Min(width * 0.6f, height * 0.38f));
+                    Set(sym.rectTransform, (width - side) / 2, height - side - height * 0.06f, side, side);
+                    Color ink = ToColor(Gameplay.Visual.ColorSymbols.InkFor(c), 0.9f * a);
+                    if (sym.color != ink) sym.color = ink;
+                    labelSize = Mathf.Max(1, Mathf.Min(size, height * 0.5f));
+                    labelMiddle = bottom + height * 0.3f;
+                }
+                else if (sym != null && sym.gameObject.activeSelf) sym.gameObject.SetActive(false);
+
+                Text label = cellLabels[k];
+                int count = crate.CountAt(k);
+                if (cellCounts[k] != count)
+                {
+                    cellCounts[k] = count;
+                    label.text = count.ToString(System.Globalization.CultureInfo.InvariantCulture);
+                }
+                label.fontSize = Mathf.Max(1, Mathf.RoundToInt(labelSize));
+                label.color = new Color(1, 1, 1, alpha * a);
+                cellEffects[k].Style(c, labelSize, flat || n > 2);
+                RectTransform lr = label.rectTransform;
+                UiSet.Anchor(lr, Vector2.zero);
+                UiSet.Pivot(lr, new Vector2(0.5f, 0.5f));
+                UiSet.Box(lr, new Vector2(left + width / 2, labelMiddle), new Vector2(width + labelSize, labelSize * 1.4f));
+            }
+        }
+
+        void Grow(int n)
+        {
+            int from = cells.Length;
+            System.Array.Resize(ref cells, n);
+            System.Array.Resize(ref cellLabels, n);
+            System.Array.Resize(ref cellEffects, n);
+            System.Array.Resize(ref cellSymbols, n);
+            System.Array.Resize(ref cellCounts, n);
+            for (int k = from; k < n; k++)
+            {
+                // Over the face, under the gloss, so they look set into the crate.
+                cells[k] = ImageOf(Body, "Compartment " + k, UiShapes.Rounded, out RectTransform rt);
+                rt.SetSiblingIndex(glossRect.GetSiblingIndex());
+                RectTransform lr = Rect("Compartment Count " + k, Root);
+                Text t = lr.gameObject.AddComponent<Text>();
+                t.font = labelFont;
+                t.fontStyle = labelFont == UiFonts.Label ? UiFonts.LabelStyle : FontStyle.Bold;
+                t.alignment = TextAnchor.MiddleCenter;
+                t.horizontalOverflow = HorizontalWrapMode.Overflow;
+                t.verticalOverflow = VerticalWrapMode.Overflow;
+                t.raycastTarget = false;
+                cellLabels[k] = t;
+                cellEffects[k] = lr.gameObject.AddComponent<CountLabelEffect>();
+                cellCounts[k] = int.MinValue;
+            }
         }
 
         /// <summary>The slot's progress bar: <paramref name="progress"/> of the trucks still to go (draw: a recessed track, a bright fill).</summary>

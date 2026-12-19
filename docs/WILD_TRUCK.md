@@ -60,12 +60,18 @@ Neden bu sıra:
 
 Aynı durumda hep aynı kasa seçiliyor.
 
+**Çok renkli kasa (Görev 45, [MECHANICS.md](MECHANICS.md) §5):** kasa, kamyonu kalan her rengi için o rengin kasası
+sayılıyor ve yukarıdaki sırada yerini alıyor. Joker kamyon kasanın yalnızca küpün renginin kotasından bir kamyon
+düşüyor; diğer renklerin kotası değişmiyor. Kotası bitmiş renk için kasa kaynak değil: başka rengin kamyonu o küpü
+asla taşımıyor. `WildSource.Color` taşınan renk, `CountLeft` kasanın kalan bütün kamyonları. Bütün kotalar bitince
+kasa slottan ya da tepsiden çıkıyor.
+
 ## 3. Muhasebe ve değişmez kural
 
 Her renk için şu eşitlik oyunun her anında geçerli:
 
-> **Henüz gönderilmemiş kamyonlar** (tepsideki ve slotlardaki kasaların sayıları toplamı) = **sahiplenilmemiş kalan
-> küpler**
+> **Henüz gönderilmemiş kamyonlar** (tepsideki ve slotlardaki kasaların o renkteki sayıları; çok renkli kasada o
+> rengin kotası) = **sahiplenilmemiş kalan küpler**
 
 Joker kamyon bir küpü sahipleniyor ve aynı renkten bir kamyonu düşüyor; iki taraf birlikte bir azalıyor.
 
