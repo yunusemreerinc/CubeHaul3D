@@ -130,7 +130,8 @@ namespace CubeHaul.Tests.EditMode
         {
             // A row: cube 1 (two layers) melts only after cube 2 (one layer) has melted and been collected.
             Board b = B(4, 1, new int[4], 1, OpenEdges.Bottom, Ice(1, 2), Ice(2, 1));
-            Assert.That((b.IcedCount, b.ReachableCells(0)), Is.EqualTo((2, new[] { 0, 3 })));
+            Assert.That(b.IcedCount, Is.EqualTo(2));
+            Assert.That(b.ReachableCells(0), Is.EqualTo(new[] { 0, 3 }));
             Collect(b, 0);
             Collect(b, 3);
             Assert.That((b.IsReachable(2), b.IsReachable(1)), Is.EqualTo((true, false)));

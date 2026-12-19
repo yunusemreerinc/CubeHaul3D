@@ -40,6 +40,11 @@ namespace CubeHaul.Tests.EditMode
 
         static (int, int)[] Quota(Crate c) => Enumerable.Range(0, c.ColorCount).Select(k => (c.ColorAt(k), c.CountAt(k))).ToArray();
 
+        // Unity's NUnit (3.5) compares a tuple by ValueTuple.Equals: an array in it is compared by reference. Quotas go
+        // into tuples as text ("0x2 1x1"), and arrays are asserted on their own.
+        static string Text((int, int)[] quota) => string.Join(" ", quota.Select(q => q.Item1 + "x" + q.Item2));
+        static string Text(Crate c) => Text(Quota(c));
+
         static LevelDefinition Sample()
         {
             LevelReadResult r = LevelDefinitionReader.Read(File.ReadAllText(ProjectPaths.Of(SamplePath)));
@@ -89,7 +94,8 @@ namespace CubeHaul.Tests.EditMode
             g.Tap(0);
             var colors = new List<int>();
             while (g.Status == GameStatus.Playing) colors.AddRange(g.Step().Select(d => d.Color));
-            Assert.That((g.Status, colors), Is.EqualTo((GameStatus.Won, new[] { 1, 1, 1 })), "a classic crate plays as before");
+            Assert.That(g.Status, Is.EqualTo(GameStatus.Won));
+            Assert.That(colors, Is.EqualTo(new[] { 1, 1, 1 }), "a classic crate plays as before");
             Assert.That((c.Count, c.CountAt(0), c.Carries(1)), Is.EqualTo((0, 0, false)));
         }
 
@@ -120,20 +126,20 @@ namespace CubeHaul.Tests.EditMode
             GameEngine g = Game(new Board(4, 1, new[] { 0, 0, 1, 1 }, 2), 1, new[] { Multi(0, (0, 2), (1, 2)) });
             Crate crate = g.State.Front(0);
             Assert.That(g.Tap(0), Is.EqualTo(0));
-            var seen = new List<(int, (int, int)[])>();
+            var seen = new List<(int, string)>();
             while (g.Status == GameStatus.Playing)
             {
                 List<Dispatch> step = g.Step();
                 Assert.That(step.Count, Is.EqualTo(1), "one truck a tick from the one slot");
                 AssertCapacity(g, "after a step");
-                seen.Add((step[0].Color, Quota(crate)));
+                seen.Add((step[0].Color, Text(crate)));
             }
             Assert.That(seen, Is.EqualTo(new[]
             {
-                (0, new[] { (0, 1), (1, 2) }),
-                (0, new[] { (0, 0), (1, 2) }),
-                (1, new[] { (0, 0), (1, 1) }),
-                (1, new[] { (0, 0), (1, 0) }),
+                (0, "0x1 1x2"),
+                (0, "0x0 1x2"),
+                (1, "0x0 1x1"),
+                (1, "0x0 1x0"),
             }), "red first, then blue: only the color hauled goes down");
             Assert.That((g.Status, g.State.SlotAt(0), crate.Count), Is.EqualTo((GameStatus.Won, (Crate)null, 0)), "every quota spent: the slot is free");
         }
@@ -148,7 +154,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((g.State.CanEat(crate), g.State.SlotCanEat(0), g.State.SlotBlocked(0)), Is.EqualTo((true, true, false)));
             List<Dispatch> first = g.Tick();
             Assert.That(first.Select(d => (d.Cell, d.Color)), Is.EqualTo(new[] { (2, 1) }), "red is out of reach: blue goes first");
-            Assert.That((Quota(crate), crate.Color), Is.EqualTo((new[] { (0, 2), (1, 0) }, 0)), "only blue went down; red leads now");
+            Assert.That((Text(crate), crate.Color), Is.EqualTo(("0x2 1x0", 0)), "only blue went down; red leads now");
             AssertCapacity(g, "with the blue truck out");
 
             Assert.That(g.Tick(), Is.Empty, "nothing reachable for red, blue is spent: no truck, never a red cube for blue");
@@ -222,7 +228,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(g.WildDispatch(2, null, out d, out src), Is.True);
             Assert.That((src.InSlot, src.Column, src.Row, src.CrateId, src.Color, src.CountLeft, src.Emptied),
                 Is.EqualTo((false, 0, 0, 0, 1, 1, false)), "then the tray: blue out of its blue quota");
-            Assert.That((Quota(multi), multi.Color), Is.EqualTo((new[] { (0, 1), (1, 0) }, 0)));
+            Assert.That((Text(multi), multi.Color), Is.EqualTo(("0x1 1x0", 0)));
             AssertCapacity(g, "after two Wild Trucks");
             Assert.That(g.FindWildSource(1, null, out _, out _, out _, out _), Is.False, "its red trucks never haul blue");
 
@@ -266,7 +272,8 @@ namespace CubeHaul.Tests.EditMode
             LevelDefinition level = Sample();
             LevelReadResult read = LevelDefinitionReader.Read(File.ReadAllText(ProjectPaths.Of(SamplePath)));
             Assert.That(read.Warnings, Is.Empty);
-            Assert.That((level.SchemaVersion, level.Rules.Mechanics, level.Generation), Is.EqualTo((2, new[] { Mechanics.MultiColorName }, (GenerationSettings)null)));
+            Assert.That((level.SchemaVersion, level.Generation), Is.EqualTo((2, (GenerationSettings)null)));
+            Assert.That(level.Rules.Mechanics, Is.EqualTo(new[] { Mechanics.MultiColorName }));
             BlockDefinition[] blocks = level.Tray.Columns.SelectMany(c => c).ToArray();
             Assert.That(blocks.Count(b => b.IsMultiColor), Is.EqualTo(3));
             for (int c = 0; c < level.Picture.Palette.Length; c++)
@@ -356,7 +363,7 @@ namespace CubeHaul.Tests.EditMode
 
             GameSession resumed = mid.Restore();
             Crate back = Enumerable.Range(0, resumed.Game.State.SlotCount).Select(resumed.Game.State.SlotAt).First(c => c != null && c.Id == half.Id);
-            Assert.That((Quota(back), back.Count, back.Color), Is.EqualTo((quota, half.Count, half.Color)), "the quotas as they were");
+            Assert.That((Text(back), back.Count, back.Color), Is.EqualTo((Text(quota), half.Count, half.Color)), "the quotas as they were");
             Assert.That(back, Is.Not.SameAs(half));
             Assert.That(AutoPlayer.Play(resumed, Frame), Is.EqualTo(AutoPlayOutcome.Won));
             Assert.That(Quota(half), Is.EqualTo(quota), "playing the restored game spends none of the original's trucks");
@@ -422,15 +429,15 @@ namespace CubeHaul.Tests.EditMode
         {
             GameSession s = GameSession.For(Sample());
             Assert.That(HintSearch.For(s).Kind, Is.EqualTo(HintKind.Tap));
-            var before = new List<(int, (int, int)[])>();
+            var before = new List<(int, string)>();
             for (int c = 0; c < s.Game.State.ColumnCount; c++)
                 for (int r = 0; r < s.Game.State.ColumnLength(c); r++)
-                    before.Add((s.Game.State.CrateAt(c, r).Id, Quota(s.Game.State.CrateAt(c, r))));
+                    before.Add((s.Game.State.CrateAt(c, r).Id, Text(s.Game.State.CrateAt(c, r))));
             ShufflePlan plan = s.Shuffle();
-            var after = new List<(int, (int, int)[])>();
+            var after = new List<(int, string)>();
             for (int c = 0; c < s.Game.State.ColumnCount; c++)
                 for (int r = 0; r < s.Game.State.ColumnLength(c); r++)
-                    after.Add((s.Game.State.CrateAt(c, r).Id, Quota(s.Game.State.CrateAt(c, r))));
+                    after.Add((s.Game.State.CrateAt(c, r).Id, Text(s.Game.State.CrateAt(c, r))));
             Assert.That(after.OrderBy(x => x.Item1), Is.EqualTo(before.OrderBy(x => x.Item1)), "a shuffle moves crates, never their quotas: " + plan);
             AssertCapacity(s.Game, "after a shuffle");
             Assert.That(AutoPlayer.Play(s, Frame), Is.EqualTo(AutoPlayOutcome.Won));
@@ -490,7 +497,8 @@ namespace CubeHaul.Tests.EditMode
             LevelDraft draft = LevelDraft.FromDefinition(Sample());
             Assert.That((draft.HasMultiColor, draft.HasMechanics, draft.HasKeys, draft.HasIce, draft.HasMystery), Is.EqualTo((true, true, false, false, false)));
             LevelDefinition back = draft.ToDefinition();
-            Assert.That((back.SchemaVersion, back.Rules.Mechanics), Is.EqualTo((LevelDefinition.MechanicsSchemaVersion, new[] { Mechanics.MultiColorName })));
+            Assert.That(back.SchemaVersion, Is.EqualTo(LevelDefinition.MechanicsSchemaVersion));
+            Assert.That(back.Rules.Mechanics, Is.EqualTo(new[] { Mechanics.MultiColorName }));
             Assert.That(back.Tray.Columns[1][2].Quota.Select(q => (q.Color, q.Count)), Is.EqualTo(new[] { (2, 6), (1, 5) }));
             Assert.That(draft.Problems(), Is.Empty, string.Join("; ", draft.Problems()));
             Assert.Throws<NotSupportedException>(() => draft.Generate(), "generating again would replace the hand-written tray");
@@ -542,7 +550,8 @@ namespace CubeHaul.Tests.EditMode
             GameSession s = GameSession.For(Sample());
             var hud = new HudModel(s);
             TrayCrateLook front = hud.TrayCrate(2, 0);
-            Assert.That((front.Visible, front.Crate?.Id, front.Crate?.IsMultiColor, front.Count), Is.EqualTo((true, 2, true, 4)));
+            Assert.That(front.Crate, Is.Not.Null);
+            Assert.That((front.Visible, front.Crate.Id, front.Crate.IsMultiColor, front.Count), Is.EqualTo((true, 2, true, 4)));
             Assert.That(hud.TrayCrate(0, 0).Crate.IsMultiColor, Is.False);
             s.Tap(2);
             for (int f = 0; f < 120; f++)
@@ -551,7 +560,8 @@ namespace CubeHaul.Tests.EditMode
                 hud.Advance(Frame);
             }
             SlotLook slot = hud.Slot(0);
-            Assert.That((slot.Shows, slot.Crate?.Id), Is.EqualTo((SlotShows.Crate, 2)));
+            Assert.That(slot.Crate, Is.Not.Null);
+            Assert.That((slot.Shows, slot.Crate.Id), Is.EqualTo((SlotShows.Crate, 2)));
             Assert.That(slot.Count, Is.EqualTo(slot.Crate.Count));
         }
     }
