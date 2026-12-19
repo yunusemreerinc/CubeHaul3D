@@ -78,13 +78,15 @@ namespace CubeHaul.Tests.EditMode
             // One row, trucks from every side: the key cube, a blue cube, the cube its key locks.
             Board b = B(3, 1, new[] { 0, 1, 0 }, 2, OpenEdges.All, new[] { Key(0, 0) }, Lock(2, 0));
             Assert.That((b.HasKeys, b.KeyCount, b.KeyOf(0), b.LockOf(2), b.IsLocked(2), b.LockedCount), Is.EqualTo((true, 1, 0, 0, true, 1)));
-            Assert.That((b.ReachableCells(0), b.IsReachable(2)), Is.EqualTo((new[] { 0 }, false)), "the locked cube is no target");
+            Assert.That(b.ReachableCells(0), Is.EqualTo(new[] { 0 }), "the locked cube is no target");
+            Assert.That(b.IsReachable(2), Is.False, "the locked cube is no target");
             b.Claim(0);
             Assert.That((b.IsEarned(0), b.EarnedCount, b.OpenedCount, b.IsLocked(2)), Is.EqualTo((false, 0, 0, true)), "claimed: nothing opens yet");
             Assert.That(b.OpensUp(0), Is.True, "the truck on its way fetches the key of an exposed locked cube");
             b.Eat(0);
             Assert.That((b.IsEarned(0), b.EarnedCount, b.EarnedAt(0)), Is.EqualTo((true, 1, (0, 0))));
-            Assert.That((Opened(b), b.IsLocked(2), b.LockOf(2), b.LockedCount), Is.EqualTo((new[] { (2, 0) }, false, -1, 0)));
+            Assert.That(Opened(b), Is.EqualTo(new[] { (2, 0) }));
+            Assert.That((b.IsLocked(2), b.LockOf(2), b.LockedCount), Is.EqualTo((false, -1, 0)));
             Assert.That((b.IsReachable(2), b.PickTarget(0)), Is.EqualTo((true, 2)), "an ordinary cube now, reachable at once");
             Assert.That(b.KeyOf(0), Is.EqualTo(-1), "the key left with its cube");
         }
@@ -115,7 +117,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(b.OpensUp(1), Is.True, "the key on its way opens the gate onto it");
             Assert.That((b.IsOpen(4), b.ReachableCount(1)), Is.EqualTo((false, 0)), "a claim opens nothing");
             b.Eat(3);
-            Assert.That((b.IsOpen(4), b.IsGate(4), b.ReachableCells(1)), Is.EqualTo((true, false, new[] { 1 })));
+            Assert.That((b.IsOpen(4), b.IsGate(4)), Is.EqualTo((true, false)));
+            Assert.That(b.ReachableCells(1), Is.EqualTo(new[] { 1 }));
         }
 
         [Test]
@@ -234,8 +237,8 @@ namespace CubeHaul.Tests.EditMode
             LevelDefinition level = Sample();
             LevelReadResult read = LevelDefinitionReader.Read(File.ReadAllText(ProjectPaths.Of(SamplePath)));
             Assert.That(read.Warnings, Is.Empty);
-            Assert.That((level.SchemaVersion, level.Rules.Mechanics, level.Rules.Keys.Cubes.Length, level.Rules.Keys.Locks.Length),
-                Is.EqualTo((2, new[] { Mechanics.KeysName }, 1, 3)));
+            Assert.That((level.SchemaVersion, level.Rules.Keys.Cubes.Length, level.Rules.Keys.Locks.Length), Is.EqualTo((2, 1, 3)));
+            Assert.That(level.Rules.Mechanics, Is.EqualTo(new[] { Mechanics.KeysName }));
             int gates = level.Rules.Keys.Locks.Count(l => level.Picture.Cells[l.Cell] == Cells.Empty);
             Assert.That((gates, level.Rules.Keys.Locks.Length - gates), Is.EqualTo((2, 1)), "one key: two gates and a locked cube");
             Assert.That(MechanicCheck.Analyze(level).AllClear, Is.True);
@@ -523,7 +526,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((draft.HasKeys, draft.HasIce, draft.HasMystery, draft.HasMechanics, draft.KeyCubes.Count, draft.Locks.Count), Is.EqualTo((true, false, false, true, 1, 3)));
             Assert.That((draft.KeyAt(0, 6), draft.LockAt(3, 6), draft.LockAt(3, 2), draft.LockAt(0, 0)), Is.EqualTo(("gold", "gold", "gold", (string)null)));
             LevelDefinition back = draft.ToDefinition();
-            Assert.That((back.SchemaVersion, back.Rules.Mechanics), Is.EqualTo((LevelDefinition.MechanicsSchemaVersion, new[] { Mechanics.KeysName })));
+            Assert.That(back.SchemaVersion, Is.EqualTo(LevelDefinition.MechanicsSchemaVersion));
+            Assert.That(back.Rules.Mechanics, Is.EqualTo(new[] { Mechanics.KeysName }));
             Assert.That(back.Rules.Keys.Locks.Select(l => (l.Cell, l.Key)), Is.EqualTo(level.Rules.Keys.Locks.Select(l => (l.Cell, l.Key))));
             Assert.That(draft.Problems(), Is.Empty, string.Join("; ", draft.Problems()));
 
@@ -535,7 +539,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(draft.SetLock(0, 6, "gold"), Is.True, "the key behind its own lock");
             Assert.That(draft.Problems().Any(p => p.Contains("never be collected")), Is.True, string.Join("; ", draft.Problems()));
             Assert.That(draft.SetLock(0, 6, null), Is.True);
-            Assert.That((draft.SetLock(0, 6, null), draft.Problems()), Is.EqualTo((false, new List<string>())));
+            Assert.That(draft.SetLock(0, 6, null), Is.False);
+            Assert.That(draft.Problems(), Is.Empty);
             Assert.That(draft.SetKey(0, 6, null) && draft.SetLock(3, 6, null) && draft.SetLock(3, 4, null) && draft.SetLock(3, 2, null), Is.True);
             Assert.That((draft.HasKeys, draft.HasMechanics, draft.ToDefinition().SchemaVersion), Is.EqualTo((false, false, LevelDefinition.CurrentSchemaVersion)), "a classic level again");
         }
