@@ -1,0 +1,65 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "key-vault",
+  "themeId": "default",
+  "name": "Key Vault",
+  "picture": {
+    "width": 7,
+    "height": 7,
+    "palette": ["#f2b632", "#2c3e66", "#3fa7a0"],
+    "cells": [
+       1, 1, 1, 1, 1, 1, 1,
+       1, 2, 2, 2, 2, 2, 1,
+       1, 2, 0, 0, 0, 2, 1,
+       1, 2, 0, 0, 0, 2, 1,
+       1, 2, 2,-1, 2, 2, 1,
+       1, 1, 1,-1, 1, 1, 1,
+       0, 0, 0,-1, 0, 0, 0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["keys"],
+    "keys": {
+      "cubes": [
+        { "cell": 42, "key": "gold" }
+      ],
+      "locks": [
+        { "cell": 45, "key": "gold" },
+        { "cell": 31, "key": "gold" },
+        { "cell": 17, "key": "gold" }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 4, "color": 2, "count": 13 }
+      ],
+      [
+        { "id": 0, "color": 0, "count": 12 }
+      ],
+      [
+        { "id": 1, "color": 1, "count": 6 },
+        { "id": 3, "color": 1, "count": 6 }
+      ],
+      [
+        { "id": 2, "color": 1, "count": 9 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.3,
+    "targetWinRate": 1,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.7916666666666666,
+    "label": "Medium",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 20, "taps": 5}
+  }
+}

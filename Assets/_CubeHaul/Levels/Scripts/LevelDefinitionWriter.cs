@@ -135,9 +135,38 @@ namespace CubeHaul.Levels
                     }
                     lines.Add("    }" + mc);
                 }
+                else if (key == Mechanics.KeysName && v.IsObject && AllArrays(v))
+                {
+                    // Task 44: "cubes" and "locks", each entry on its own line.
+                    IReadOnlyList<KeyValuePair<string, JsonValue>> lists = v.Members;
+                    lines.Add("    " + Quote(key) + ": {");
+                    for (int j = 0; j < lists.Count; j++)
+                    {
+                        IReadOnlyList<JsonValue> items = lists[j].Value.Items;
+                        string lc = j < lists.Count - 1 ? "," : "";
+                        if (items.Count == 0)
+                        {
+                            lines.Add("      " + Quote(lists[j].Key) + ": []" + lc);
+                            continue;
+                        }
+                        lines.Add("      " + Quote(lists[j].Key) + ": [");
+                        for (int k = 0; k < items.Count; k++)
+                            lines.Add("        " + Inline(items[k]).Replace("{", "{ ").Replace("}", " }") + (k < items.Count - 1 ? "," : ""));
+                        lines.Add("      ]" + lc);
+                    }
+                    lines.Add("    }" + mc);
+                }
                 else lines.Add("    " + Quote(key) + ": " + Inline(v) + mc);
             }
             lines.Add("  }" + comma);
+        }
+
+        static bool AllArrays(JsonValue o)
+        {
+            if (o.Members.Count == 0) return false;
+            foreach (KeyValuePair<string, JsonValue> m in o.Members)
+                if (!m.Value.IsArray) return false;
+            return true;
         }
 
         static JsonValue Rules(LevelRules rules)
@@ -196,7 +225,35 @@ namespace CubeHaul.Levels
                 }
                 o.Set(Mechanics.IceName, ice);
             }
+            if (rules.Keys != null)
+            {
+                JsonValue keys = JsonValue.NewObject();
+                keys.Set("cubes", KeyList(rules.Keys.Cubes, k => k.Cell, k => k.Key));
+                keys.Set("locks", KeyList(rules.Keys.Locks, l => l.Cell, l => l.Key));
+                o.Set(Mechanics.KeysName, keys);
+            }
             return o;
+        }
+
+        /// <summary>Key cubes or locks: each { "cell", "key" }, in that order.</summary>
+        static JsonValue KeyList<T>(T[] list, System.Func<T, int> cell, System.Func<T, string> key) where T : class
+        {
+            if (list == null) return JsonValue.Null;
+            JsonValue array = JsonValue.NewArray();
+            foreach (T x in list)
+            {
+                if (x == null)
+                {
+                    array.Add(JsonValue.Null);
+                    continue;
+                }
+                JsonValue o = JsonValue.NewObject();
+                o.Set("cell", Number(cell(x)));
+                string k = key(x);
+                o.Set("key", k == null ? JsonValue.Null : Str(k));
+                array.Add(o);
+            }
+            return array;
         }
 
         static JsonValue Picture(PictureDefinition p)

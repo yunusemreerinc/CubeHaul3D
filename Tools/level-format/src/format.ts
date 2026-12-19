@@ -6,7 +6,7 @@
 import type { LevelDefinition } from "./levelDefinition";
 
 const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
-const RULES_ORDER = ["mechanics", "mystery", "ice"];
+const RULES_ORDER = ["mechanics", "mystery", "ice", "keys"];
 const GENERATION_ORDER = ["seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates"];
 const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 
@@ -68,6 +68,24 @@ export function formatLevelDefinition(level: LevelDefinition): string {
             cubes.forEach((m, i) => lines.push(`        ${inline(cube(m)).replace(/\{/g, "{ ").replace(/\}/g, " }")}${i < cubes.length - 1 ? "," : ""}`));
             lines.push(`      ]`);
           }
+          lines.push(`    }${mc}`);
+        } else if (k === "keys" && section && typeof section === "object" && Object.keys(section).length > 0 && Object.values(section).every(Array.isArray)) {
+          // Task 44: "cubes" and "locks", each entry on its own line, cell first.
+          const lists = section as Record<string, Record<string, unknown>[]>;
+          const names = ordered(lists, ["cubes", "locks"]);
+          const entry = (m: Record<string, unknown>) => Object.fromEntries(ordered(m, ["cell", "key"]).map((x) => [x, m[x]]));
+          lines.push(`    ${JSON.stringify(k)}: {`);
+          names.forEach((name, j) => {
+            const items = lists[name];
+            const lc = j < names.length - 1 ? "," : "";
+            if (items.length === 0) {
+              lines.push(`      ${JSON.stringify(name)}: []${lc}`);
+              return;
+            }
+            lines.push(`      ${JSON.stringify(name)}: [`);
+            items.forEach((m, i) => lines.push(`        ${inline(entry(m)).replace(/\{/g, "{ ").replace(/\}/g, " }")}${i < items.length - 1 ? "," : ""}`));
+            lines.push(`      ]${lc}`);
+          });
           lines.push(`    }${mc}`);
         } else lines.push(`    ${JSON.stringify(k)}: ${inline(r[k])}${mc}`);
       });

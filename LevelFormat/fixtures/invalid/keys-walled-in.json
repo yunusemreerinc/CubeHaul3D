@@ -1,0 +1,62 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "keys-walled-in",
+  "themeId": "default",
+  "name": "Keys Fixture",
+  "picture": {
+    "width": 3,
+    "height": 2,
+    "palette": [
+      "#ff0000"
+    ],
+    "cells": [
+      -1,
+      0,
+      -1,
+      0,
+      -1,
+      0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "keys"
+    ],
+    "keys": {
+      "cubes": [
+        {
+          "cell": 1,
+          "key": "gold"
+        }
+      ],
+      "locks": [
+        {
+          "cell": 0,
+          "key": "gold"
+        },
+        {
+          "cell": 2,
+          "key": "gold"
+        },
+        {
+          "cell": 4,
+          "key": "gold"
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 3
+        }
+      ]
+    ]
+  }
+}

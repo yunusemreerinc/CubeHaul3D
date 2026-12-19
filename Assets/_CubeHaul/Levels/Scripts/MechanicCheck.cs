@@ -4,12 +4,14 @@ using CubeHaul.Domain;
 namespace CubeHaul.Levels
 {
     /// <summary>
-    /// Do a level's mechanics leave a dead end (Tasks 42–43, docs/MECHANICS.md)? Can every mystery cube be revealed and
-    /// every iced cube melt? Asked of the board itself, with the game's own rules: every cube that can be collected is
-    /// collected, in any order, until none can. Collecting only ever opens space, reveals cubes and takes ice off, so
-    /// what is left at the end is the same in every order: the cubes no tray and no player could ever clear, and among
-    /// them the mystery cubes whose rule is never met and the iced cubes that never melt. A level with any of those
-    /// cannot be finished, so the validator rejects it (MYSTERY_NEVER_REVEALED, ICE_NEVER_MELTS). Whether a given tray
+    /// Do a level's mechanics leave a dead end (Tasks 42–44, docs/MECHANICS.md)? Can every mystery cube be revealed,
+    /// every iced cube melt, every key be collected and every lock open? Asked of the board itself, with the game's own
+    /// rules: every cube that can be collected is collected, in any order, until none can. Collecting only ever opens
+    /// space, reveals cubes, takes ice off and opens locks, so what is left at the end is the same in every order: the
+    /// cubes no tray and no player could ever clear, and among them the mystery cubes whose rule is never met, the iced
+    /// cubes that never melt, the key cubes never reached (a key behind its own lock, or keys locking each other in a
+    /// cycle) and the locks they would open. A level with any of those cannot be finished, so the validator rejects it
+    /// (MYSTERY_NEVER_REVEALED, ICE_NEVER_MELTS, KEY_NEVER_COLLECTED, LOCK_NEVER_OPENS). Whether a given tray
     /// solves the level is the solver's question (<see cref="Generation.GreedySolver"/>), asked separately.
     /// </summary>
     public static class MechanicCheck
@@ -20,12 +22,16 @@ namespace CubeHaul.Levels
             readonly bool[] neverRevealed;
             readonly bool[] revealedAtStart;
             readonly int[] iceLeft;
+            readonly bool[] keyLeft;
+            readonly bool[] lockLeft;
 
-            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, int stranded)
+            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, bool[] keyLeft, bool[] lockLeft, int stranded)
             {
                 this.neverRevealed = neverRevealed;
                 this.revealedAtStart = revealedAtStart;
                 this.iceLeft = iceLeft;
+                this.keyLeft = keyLeft;
+                this.lockLeft = lockLeft;
                 Stranded = stranded;
             }
 
@@ -41,7 +47,13 @@ namespace CubeHaul.Levels
             /// <summary>Layers of ice that would be left on this cell's cube at the end (0 for a cube that melts).</summary>
             public int IceLeft(int cell) => iceLeft[cell];
 
-            /// <summary>Cubes that could never be collected (the hidden and iced ones, and every cube only they open the way to).</summary>
+            /// <summary>A key cube that would never be collected, so its key is never earned (Task 44).</summary>
+            public bool KeyNeverCollected(int cell) => keyLeft[cell];
+
+            /// <summary>A lock (locked cube or gate) that would never open (Task 44).</summary>
+            public bool LockNeverOpens(int cell) => lockLeft[cell];
+
+            /// <summary>Cubes that could never be collected (the hidden, iced and locked ones, and every cube only they open the way to).</summary>
             public int Stranded { get; }
 
             /// <summary>Every cube can be collected: the rules leave no dead end.</summary>
@@ -81,12 +93,16 @@ namespace CubeHaul.Levels
 
             var never = new bool[n];
             var ice = new int[n];
+            var keyLeft = new bool[n];
+            var lockLeft = new bool[n];
             for (int i = 0; i < n; i++)
             {
                 never[i] = board.IsHidden(i);
                 ice[i] = board.IceLayers(i);
+                keyLeft[i] = board.KeyOf(i) >= 0;
+                lockLeft[i] = board.LockOf(i) >= 0;
             }
-            return new Result(never, atStart, ice, board.Remaining);
+            return new Result(never, atStart, ice, keyLeft, lockLeft, board.Remaining);
         }
     }
 }

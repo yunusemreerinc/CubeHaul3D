@@ -37,6 +37,7 @@ namespace CubeHaul.Levels
     {
         public const string MysteryName = "mystery";
         public const string IceName = "ice";
+        public const string KeysName = "keys";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -46,7 +47,11 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition Ice = new MechanicDefinition(IceName, LevelDefinition.MechanicsSchemaVersion,
             "a cube is frozen under 1 to 3 layers of ice; each collection of an orthogonal neighbor takes one layer off");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice };
+        /// <summary>Keys and locks (Task 44): collecting a key cube opens the locked cubes and gates of its key.</summary>
+        public static readonly MechanicDefinition Keys = new MechanicDefinition(KeysName, LevelDefinition.MechanicsSchemaVersion,
+            "collecting a key cube opens every locked cube and gate of its key; until then they block the way");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;
@@ -79,6 +84,8 @@ namespace CubeHaul.Levels
         public MysteryRules Mystery { get; set; }
         /// <summary>The iced cubes (Task 43), or null when the level has none.</summary>
         public IceRules Ice { get; set; }
+        /// <summary>The key cubes and locks (Task 44), or null when the level has none.</summary>
+        public KeyRules Keys { get; set; }
 
         /// <summary>Is this mechanic listed?</summary>
         public bool Has(string mechanic)
@@ -94,6 +101,7 @@ namespace CubeHaul.Levels
             Mechanics = (string[])Mechanics?.Clone(),
             Mystery = Mystery?.DeepCopy(),
             Ice = Ice?.DeepCopy(),
+            Keys = Keys?.DeepCopy(),
         };
 
         /// <summary>
@@ -130,7 +138,21 @@ namespace CubeHaul.Levels
             if (Has(Levels.Mechanics.IceName) && Ice?.Cubes != null)
                 foreach (IceCubeDefinition c in Ice.Cubes)
                     if (c != null) ice.Add(new IceCube(c.Cell, c.Layers));
-            return mystery.Count == 0 && ice.Count == 0 ? BoardRules.Classic : new BoardRules(mystery, ice);
+            var keys = new List<KeyCube>();
+            var locks = new List<KeyLock>();
+            if (Has(Levels.Mechanics.KeysName) && Keys != null)
+            {
+                // Keys are numbered by their order in rules.keys.cubes; a lock naming no key gets -1, which the board refuses.
+                if (Keys.Cubes != null)
+                    foreach (KeyCubeDefinition k in Keys.Cubes)
+                        if (k != null) keys.Add(new KeyCube(k.Cell, Keys.IndexOf(k.Key)));
+                if (Keys.Locks != null)
+                    foreach (LockDefinition l in Keys.Locks)
+                        if (l != null) locks.Add(new KeyLock(l.Cell, Keys.IndexOf(l.Key)));
+            }
+            return mystery.Count == 0 && ice.Count == 0 && keys.Count == 0 && locks.Count == 0
+                ? BoardRules.Classic
+                : new BoardRules(mystery, ice, keys, locks);
         }
     }
 
@@ -224,6 +246,100 @@ namespace CubeHaul.Levels
         public IceCubeDefinition DeepCopy() => new IceCubeDefinition(Cell, Layers);
 
         public override string ToString() => $"iced cube {Cell}: {Layers} layers";
+    }
+
+    /// <summary>
+    /// The <c>rules.keys</c> section (Task 44): the key cubes, each holding a named key, and the locks each key opens (on a
+    /// cube: a locked cube; on an empty cell: a gate).
+    /// </summary>
+    public sealed class KeyRules
+    {
+        public KeyCubeDefinition[] Cubes { get; set; }
+        public LockDefinition[] Locks { get; set; }
+
+        public KeyRules() { }
+
+        /// <summary>Copies the arrays and their entries.</summary>
+        public KeyRules(KeyCubeDefinition[] cubes, LockDefinition[] locks)
+        {
+            if (cubes != null)
+            {
+                Cubes = new KeyCubeDefinition[cubes.Length];
+                for (int k = 0; k < cubes.Length; k++) Cubes[k] = cubes[k]?.DeepCopy();
+            }
+            if (locks != null)
+            {
+                Locks = new LockDefinition[locks.Length];
+                for (int k = 0; k < locks.Length; k++) Locks[k] = locks[k]?.DeepCopy();
+            }
+        }
+
+        public KeyRules DeepCopy() => new KeyRules(Cubes, Locks);
+
+        /// <summary>The key's number on the board: the index of the first cube holding it in <see cref="Cubes"/>, or -1.</summary>
+        public int IndexOf(string key)
+        {
+            if (Cubes == null || key == null) return -1;
+            for (int k = 0; k < Cubes.Length; k++)
+                if (Cubes[k] != null && string.Equals(Cubes[k].Key, key, StringComparison.Ordinal)) return k;
+            return -1;
+        }
+
+        /// <summary>The key cube in this cell, or null.</summary>
+        public KeyCubeDefinition KeyAt(int cell)
+        {
+            if (Cubes == null) return null;
+            foreach (KeyCubeDefinition k in Cubes)
+                if (k != null && k.Cell == cell) return k;
+            return null;
+        }
+
+        /// <summary>The lock on this cell, or null.</summary>
+        public LockDefinition LockAt(int cell)
+        {
+            if (Locks == null) return null;
+            foreach (LockDefinition l in Locks)
+                if (l != null && l.Cell == cell) return l;
+            return null;
+        }
+    }
+
+    /// <summary>One key cube (Task 44): its cell (a cube of the picture) and the name of the key it holds.</summary>
+    public sealed class KeyCubeDefinition
+    {
+        public int Cell { get; set; }
+        public string Key { get; set; }
+
+        public KeyCubeDefinition() { }
+
+        public KeyCubeDefinition(int cell, string key)
+        {
+            Cell = cell;
+            Key = key;
+        }
+
+        public KeyCubeDefinition DeepCopy() => new KeyCubeDefinition(Cell, Key);
+
+        public override string ToString() => $"key cube {Cell}: {Key}";
+    }
+
+    /// <summary>One lock (Task 44): its cell (a cube: locked cube; empty: gate) and the name of the key that opens it.</summary>
+    public sealed class LockDefinition
+    {
+        public int Cell { get; set; }
+        public string Key { get; set; }
+
+        public LockDefinition() { }
+
+        public LockDefinition(int cell, string key)
+        {
+            Cell = cell;
+            Key = key;
+        }
+
+        public LockDefinition DeepCopy() => new LockDefinition(Cell, Key);
+
+        public override string ToString() => $"lock {Cell}: {Key}";
     }
 
     /// <summary>JSON names of <see cref="MysteryReveal"/>, culture-independent and case-sensitive.</summary>
