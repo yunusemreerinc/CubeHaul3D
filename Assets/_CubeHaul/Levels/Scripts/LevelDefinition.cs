@@ -139,13 +139,20 @@ namespace CubeHaul.Levels
         public PictureDefinition DeepCopy() => new PictureDefinition(Width, Height, Cells, Palette);
     }
 
-    /// <summary>A tray block (cube-hunt Block): Count trucks of one color, each hauling away one cube.</summary>
+    /// <summary>
+    /// A tray block (cube-hunt Block): Count trucks of one color, each hauling away one cube. A multi-color block
+    /// (Task 45, schema version 2, mechanic "multiColor") has a quota per color instead (<see cref="Quota"/>, written as
+    /// <c>"colors"</c>): then <see cref="Color"/> is its first color and <see cref="Count"/> all its trucks.
+    /// </summary>
     public sealed class BlockDefinition
     {
         public int Id { get; set; }
-        /// <summary>Palette index.</summary>
+        /// <summary>Palette index (a multi-color block: its first color).</summary>
         public int Color { get; set; }
+        /// <summary>Trucks (a multi-color block: of every color).</summary>
         public int Count { get; set; }
+        /// <summary>The colors of a multi-color block and their trucks, in order; null for a classic block.</summary>
+        public ColorQuota[] Quota { get; set; }
 
         public BlockDefinition() { }
 
@@ -156,9 +163,32 @@ namespace CubeHaul.Levels
             Count = count;
         }
 
-        public BlockDefinition DeepCopy() => new BlockDefinition(Id, Color, Count);
+        /// <summary>A multi-color block (Task 45): its color is the first one's, its count all of them.</summary>
+        public BlockDefinition(int id, ColorQuota[] quota)
+        {
+            Id = id;
+            Quota = (ColorQuota[])quota?.Clone() ?? throw new ArgumentNullException(nameof(quota));
+            Color = Quota.Length > 0 ? Quota[0].Color : 0;
+            foreach (ColorQuota q in Quota) Count += q.Count;
+        }
 
-        public override string ToString() => $"block {Id}: color {Color} x {Count}";
+        public bool IsMultiColor => Quota != null;
+
+        /// <summary>Trucks of this color in the block.</summary>
+        public int TrucksOf(int color)
+        {
+            if (Quota == null) return Color == color ? Count : 0;
+            int n = 0;
+            foreach (ColorQuota q in Quota)
+                if (q.Color == color) n += q.Count;
+            return n;
+        }
+
+        public BlockDefinition DeepCopy() => Quota != null ? new BlockDefinition(Id, Quota) { Color = Color, Count = Count } : new BlockDefinition(Id, Color, Count);
+
+        public override string ToString() => Quota == null
+            ? $"block {Id}: color {Color} x {Count}"
+            : $"block {Id}: " + string.Join(" + ", Array.ConvertAll(Quota, q => $"color {q.Color} x {q.Count}"));
     }
 
     /// <summary>The static tray. Columns[c][0] is the front (tappable) block of column c.</summary>
@@ -172,6 +202,20 @@ namespace CubeHaul.Levels
         public TrayDefinition(BlockDefinition[][] columns)
         {
             Columns = CopyColumns(columns);
+        }
+
+        /// <summary>Has the tray a multi-color block (Task 45)?</summary>
+        public bool HasMultiColor
+        {
+            get
+            {
+                if (Columns == null) return false;
+                foreach (BlockDefinition[] col in Columns)
+                    if (col != null)
+                        foreach (BlockDefinition b in col)
+                            if (b?.Quota != null) return true;
+                return false;
+            }
         }
 
         /// <summary>Blocks in all columns.</summary>
@@ -191,7 +235,7 @@ namespace CubeHaul.Levels
             int n = 0;
             foreach (BlockDefinition[] col in Columns)
                 foreach (BlockDefinition b in col)
-                    if (b.Color == color) n += b.Count;
+                    n += b.TrucksOf(color);
             return n;
         }
 

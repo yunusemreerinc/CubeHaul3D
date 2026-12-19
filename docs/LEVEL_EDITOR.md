@@ -42,7 +42,7 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `SetCell(..., Empty)` o hücrenin gizemini siler; yeni resim (yeniden kantizasyon) listeyi temizler.
 - `ToDefinition`: gizemli küp varsa şema v2 + `rules`, yoksa v1. JSON'dan okunan v2 bölüm kurallarıyla gelir.
 - `Problems()`: gizemli küpler varken açgözlü çözücü kurallarla tahtayı bitiremiyorsa bunu söyler. Bu editör
-  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §7).
+  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §8).
 - Üretim (`LevelBaker`) tepsiyi klasik resim için kurar, zorluğu bölümün kurallarıyla ölçer.
 - **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
   Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.

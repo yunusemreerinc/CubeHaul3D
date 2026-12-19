@@ -49,6 +49,12 @@
   "minimal-static.json": {
     "warnings": []
   },
+  "multicolor-minimal.json": {
+    "warnings": []
+  },
+  "multicolor-mixed.json": {
+    "warnings": []
+  },
   "mystery-minimal.json": {
     "warnings": []
   },

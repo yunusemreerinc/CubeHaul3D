@@ -113,15 +113,35 @@ namespace CubeHaul.Domain
             {
                 Crate crate = slots[s];
                 if (crate == null || !ready(s)) continue;
-                int cell = Board.PickTarget(crate.Color);
+                int color = crate.Color, cell = crate.IsMultiColor ? PickMulti(crate, out color) : Board.PickTarget(color);
                 if (cell < 0) continue;
                 Board.Claim(cell);
-                crate.Count--;
-                output.Add(new Dispatch(s, cell, crate.Color));
+                crate.Spend(color);
+                output.Add(new Dispatch(s, cell, color));
                 if (crate.Count == 0) slots[s] = null;
             }
             UpdateStatus();
             return output.Count;
+        }
+
+        /// <summary>
+        /// The cube a multi-color crate's next truck hauls (Task 45, docs/MECHANICS.md): its colors in order, the first with
+        /// trucks left and a reachable cube not yet claimed wins, and within it the board's usual target
+        /// (<see cref="Board.PickTarget"/>). So a crate hauls its first color while it can, and turns to the next when that
+        /// one runs out or has nothing reachable for now. -1 (and its lead color) when none of its colors can go.
+        /// </summary>
+        int PickMulti(Crate crate, out int color)
+        {
+            for (int k = 0; k < crate.ColorCount; k++)
+            {
+                if (crate.CountAt(k) <= 0) continue;
+                int cell = Board.PickTarget(crate.ColorAt(k));
+                if (cell < 0) continue;
+                color = crate.ColorAt(k);
+                return cell;
+            }
+            color = crate.Color;
+            return -1;
         }
 
         /// <summary>Tick with every slot ready; returns a new list.</summary>
@@ -139,7 +159,9 @@ namespace CubeHaul.Domain
         /// The crate a Wild Truck for a cube of <paramref name="color"/> would take its truck from, by the fixed rule
         /// (Task 34, docs/WILD_TRUCK.md): first a docked crate of that color, lowest slot first (<paramref name="docked"/>
         /// says which slots have landed; null = all); then the tray, front row first, each row left to right; last a crate
-        /// still flying to its slot. False when no crate of that color has a truck left. A query: nothing changes.
+        /// still flying to its slot. False when no crate of that color has a truck left. A query: nothing changes. A
+        /// multi-color crate (Task 45) counts as a crate of each color it still has trucks of, and the Wild Truck takes one
+        /// truck out of that color's quota only, so no color is ever hauled by another's truck.
         /// </summary>
         public bool FindWildSource(int color, Func<int, bool> docked, out bool inSlot, out int slot, out int column, out int row)
         {
@@ -156,7 +178,7 @@ namespace CubeHaul.Domain
                         for (int c = 0; c < State.columns.Count; c++)
                         {
                             Crate crate = State.CrateAt(c, r);
-                            if (crate == null || crate.Color != color || crate.Count <= 0) continue;
+                            if (crate == null || !crate.Carries(color)) continue;
                             column = c;
                             row = r;
                             return true;
@@ -165,7 +187,7 @@ namespace CubeHaul.Domain
                 for (int s = 0; s < slots.Count; s++)
                 {
                     Crate crate = slots[s];
-                    if (crate == null || crate.Color != color || crate.Count <= 0) continue;
+                    if (crate == null || !crate.Carries(color)) continue;
                     bool landed = docked == null || docked(s);
                     if (landed != (pass == 0)) continue;
                     inSlot = true;
@@ -195,14 +217,14 @@ namespace CubeHaul.Domain
             if (!FindWildSource(color, docked, out bool inSlot, out int slot, out int column, out int row)) return false;
 
             Crate crate = inSlot ? State.slots[slot] : State.columns[column][row];
-            crate.Count--;
+            crate.Spend(color);
             if (crate.Count == 0)
             {
                 if (inSlot) State.slots[slot] = null;
                 else State.columns[column].RemoveAt(row);
             }
             Board.Claim(cell);
-            source = new WildSource(inSlot, slot, column, row, crate);
+            source = new WildSource(inSlot, slot, column, row, crate, color);
             dispatch = new Dispatch(-1, cell, color);
             UpdateStatus();
             return true;

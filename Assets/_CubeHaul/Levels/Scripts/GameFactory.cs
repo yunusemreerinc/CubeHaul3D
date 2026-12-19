@@ -35,7 +35,8 @@ namespace CubeHaul.Levels
             foreach (BlockDefinition[] col in tray.Columns)
             {
                 var specs = new CrateSpec[col.Length];
-                for (int k = 0; k < col.Length; k++) specs[k] = new CrateSpec(col[k].Id, col[k].Color, col[k].Count);
+                for (int k = 0; k < col.Length; k++)
+                    specs[k] = col[k].Quota != null ? new CrateSpec(col[k].Id, col[k].Quota) : new CrateSpec(col[k].Id, col[k].Color, col[k].Count);
                 columns.Add(specs);
             }
             return columns;

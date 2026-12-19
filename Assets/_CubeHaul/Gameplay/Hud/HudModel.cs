@@ -11,6 +11,8 @@ namespace CubeHaul.Gameplay.Hud
     {
         public bool Visible;
         public int Column, Row, Color, Count;
+        /// <summary>The crate itself: a multi-color one (Task 45) is drawn with a compartment per color (<see cref="MultiColorLook"/>).</summary>
+        public Crate Crate;
         /// <summary>Middle of the box horizontally, and its bottom edge (y down): it stretches and dips from the bottom.</summary>
         public double CenterX, Bottom;
         public double Width, Height;
@@ -42,6 +44,8 @@ namespace CubeHaul.Gameplay.Hud
         /// <summary>Where the slot's crate is drawn: the bay, shaken sideways while a tap is refused.</summary>
         public RectD Rect;
         public int Color, Count;
+        /// <summary>The crate shown (null while empty or leaving); a multi-color one has its compartments (Task 45).</summary>
+        public Crate Crate;
         /// <summary>Trucks still to go, as a share of the crate's trucks when it was tapped (the progress bar).</summary>
         public double Progress;
         /// <summary>GameState.SlotBlocked: nothing of its color reachable now or once the trucks out collect.</summary>
@@ -56,6 +60,8 @@ namespace CubeHaul.Gameplay.Hud
     public struct FlyerLook
     {
         public int Slot, Column, Color, Count;
+        /// <summary>The flying crate (it is already its slot's in the rules); a multi-color one has its compartments (Task 45).</summary>
+        public Crate Crate;
         public double CenterX, CenterY, Width, Height, LabelSize;
     }
 
@@ -322,6 +328,7 @@ namespace CubeHaul.Gameplay.Hud
             look.Visible = true;
             look.Color = b.Color;
             look.Count = b.Count;
+            look.Crate = b;
             look.CenterX = x + DesignLayout.BlockWidth / 2;
             look.Bottom = y + DesignLayout.BlockHeight;
             look.Width = (DesignLayout.BlockWidth - inset * 2) * (1 - 0.05 * moving);
@@ -385,6 +392,7 @@ namespace CubeHaul.Gameplay.Hud
             look.Shows = SlotShows.Crate;
             look.Color = b.Color;
             look.Count = b.Count;
+            look.Crate = b;
             int start = startCounts.TryGetValue(b.Id, out int n) ? n : b.Count;
             look.Progress = start > 0 ? (double)b.Count / start : 0;
             look.Blocked = s.SlotBlocked(i);
@@ -424,6 +432,7 @@ namespace CubeHaul.Gameplay.Hud
             look.CenterX = fromX + bw / 2 + (r.X + r.Width / 2 - fromX - bw / 2) * t;
             look.CenterY = fromY + bh / 2 + (r.Y + r.Height / 2 - fromY - bh / 2) * t - FlyArc * lift;
             look.LabelSize = 25 * grow;
+            look.Crate = State.SlotAt(slot);
             return true;
         }
 

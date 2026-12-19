@@ -158,17 +158,8 @@ namespace CubeHaul.Gameplay.Hints
             {
                 if (!s.CanTap(c)) continue;
                 Crate front = s.Front(c);
-                int docked = 0, still = 0;
-                for (int k = 0; k < s.SlotCount; k++)
-                {
-                    Crate slot = s.SlotAt(k);
-                    if (slot == null || slot.Color != front.Color) continue;
-                    docked++;
-                    still += slot.Count;
-                }
-                int reach = board.ReachableCount(front.Color);
-                tier[c] = reach - still >= front.Count ? 3 : reach > 0 ? 2 : board.OpensUp(front.Color) ? 1 : 0;
-                score[c] = tier[c] * 1e6 + reach / (1.0 + docked);
+                tier[c] = s.TapTier(front); // a multi-color crate (Task 45) by all its colors
+                score[c] = tier[c] * 1e6 + s.ReachFor(front) / (1.0 + s.DockedLike(front));
                 order.Add(c);
             }
             // Stable: equal scores keep the column order.

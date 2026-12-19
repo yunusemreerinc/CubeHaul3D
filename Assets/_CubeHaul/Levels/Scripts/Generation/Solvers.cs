@@ -123,11 +123,27 @@ namespace CubeHaul.Levels.Generation
             {
                 Crate b = g.Front(c);
                 if (b == null) continue;
+                if (b.IsMultiColor)
+                {
+                    // Task 45, not in cube-hunt: the same score over the colors the crate still has trucks of.
+                    int r = g.ReachFor(b);
+                    if (!force && r == 0) continue;
+                    int left = 0;
+                    for (int k = 0; k < b.ColorCount; k++)
+                        if (b.CountAt(k) > 0) left += board.RemainingOf(b.ColorAt(k));
+                    double multi = r / (1.0 + g.DockedLike(b)) + (force ? left * 1e-3 : 0);
+                    if (multi > bestScore)
+                    {
+                        bestScore = multi;
+                        best = c;
+                    }
+                    continue;
+                }
                 int reach = board.ReachableCount(b.Color);
                 if (!force && reach == 0) continue;
                 int sameColor = 0;
                 for (int s = 0; s < g.SlotCount; s++)
-                    if (g.SlotAt(s)?.Color == b.Color) sameColor++;
+                    if (g.SlotAt(s) is Crate docked && (docked.IsMultiColor ? docked.Carries(b.Color) : docked.Color == b.Color)) sameColor++;
                 double score = reach / (1.0 + sameColor) + (force ? board.RemainingOf(b.Color) * 1e-3 : 0);
                 if (score > bestScore)
                 {

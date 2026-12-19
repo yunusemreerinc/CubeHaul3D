@@ -51,7 +51,7 @@ namespace CubeHaul.Domain
         public bool SlotCanEat(int slot)
         {
             Crate c = SlotAt(slot);
-            return c != null && Board.ReachableCount(c.Color) > 0;
+            return c != null && CanEat(c);
         }
 
         /// <summary>
@@ -61,7 +61,80 @@ namespace CubeHaul.Domain
         public bool SlotBlocked(int slot)
         {
             Crate c = SlotAt(slot);
-            return c != null && Board.ReachableCount(c.Color) == 0 && !Board.OpensUp(c.Color);
+            return c != null && !CanEat(c) && !OpensUpFor(c);
+        }
+
+        /// <summary>Is a cube of a color this crate still has trucks of reachable now? (Task 45: any of its colors.)</summary>
+        public bool CanEat(Crate c)
+        {
+            if (!c.IsMultiColor) return Board.ReachableCount(c.Color) > 0;
+            for (int k = 0; k < c.ColorCount; k++)
+                if (c.CountAt(k) > 0 && Board.ReachableCount(c.ColorAt(k)) > 0) return true;
+            return false;
+        }
+
+        /// <summary>Will the trucks out open up a cube of one of this crate's colors with trucks left?</summary>
+        public bool OpensUpFor(Crate c)
+        {
+            if (!c.IsMultiColor) return Board.OpensUp(c.Color);
+            for (int k = 0; k < c.ColorCount; k++)
+                if (c.CountAt(k) > 0 && Board.OpensUp(c.ColorAt(k))) return true;
+            return false;
+        }
+
+        /// <summary>Cubes reachable now of the colors this crate still has trucks of.</summary>
+        public int ReachFor(Crate c)
+        {
+            if (!c.IsMultiColor) return Board.ReachableCount(c.Color);
+            int n = 0;
+            for (int k = 0; k < c.ColorCount; k++)
+                if (c.CountAt(k) > 0) n += Board.ReachableCount(c.ColorAt(k));
+            return n;
+        }
+
+        /// <summary>Trucks of this color the docked crates still have to send.</summary>
+        public int StillToSend(int color)
+        {
+            int n = 0;
+            foreach (Crate slot in slots)
+                if (slot != null) n += slot.CountOf(color);
+            return n;
+        }
+
+        /// <summary>Docked crates sharing a color with this one (a classic crate: of its color).</summary>
+        public int DockedLike(Crate c)
+        {
+            int n = 0;
+            foreach (Crate slot in slots)
+            {
+                if (slot == null) continue;
+                for (int k = 0; k < c.ColorCount; k++)
+                    if (c.CountAt(k) > 0 && slot.Carries(c.ColorAt(k)))
+                    {
+                        n++;
+                        break;
+                    }
+            }
+            return n;
+        }
+
+        /// <summary>
+        /// How good a tap of this crate looks, as the hint ranks it (Task 32): 3 when every truck can go with the cubes
+        /// reachable now, after what the docked crates of its color still have to send; 2 when some cube of its color is
+        /// reachable; 1 when the trucks out will open one up; 0 otherwise. A multi-color crate (Task 45) is 3 only when
+        /// each of its colors is, and 2 or 1 when any of them is.
+        /// </summary>
+        public int TapTier(Crate c)
+        {
+            if (!c.IsMultiColor)
+            {
+                int reach = Board.ReachableCount(c.Color);
+                return reach - StillToSend(c.Color) >= c.Count ? 3 : reach > 0 ? 2 : Board.OpensUp(c.Color) ? 1 : 0;
+            }
+            bool all = true;
+            for (int k = 0; k < c.ColorCount; k++)
+                if (c.CountAt(k) > 0 && Board.ReachableCount(c.ColorAt(k)) - StillToSend(c.ColorAt(k)) < c.CountAt(k)) all = false;
+            return all ? 3 : CanEat(c) ? 2 : OpensUpFor(c) ? 1 : 0;
         }
 
         /// <summary>Stuck = every slot is taken, none of them can eat, and no truck is still on its way.</summary>

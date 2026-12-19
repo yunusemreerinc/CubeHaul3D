@@ -170,6 +170,10 @@ namespace CubeHaul.Levels.Editing
                 slotCount = level.SlotCount,
             };
             if (level.Generation != null) draft.generation = level.Generation.DeepCopy();
+            // A tray written by hand with no generation settings (a multi-color tray, Task 45): the settings written back
+            // keep its column count, so the level stays valid (S3).
+            else if (level.Tray?.Columns != null)
+                draft.generation.Columns = Math.Max(LevelValidator.MinColumns, Math.Min(LevelValidator.MaxColumns, level.Tray.Columns.Length));
             if (level.Rules != null && level.Rules.Has(Mechanics.MysteryName) && level.Rules.Mystery?.Cubes != null)
                 foreach (MysteryCubeDefinition m in level.Rules.Mystery.Cubes)
                     if (m != null) draft.mystery.Add(m.DeepCopy());
@@ -290,8 +294,14 @@ namespace CubeHaul.Levels.Editing
         /// <summary>Has the level any iced cube (it is then written as schema version 2)?</summary>
         public bool HasIce => ice.Count > 0;
 
-        /// <summary>Has the level any mechanic (mystery, ice or keys)?</summary>
-        public bool HasMechanics => HasMystery || HasIce || HasKeys;
+        /// <summary>
+        /// Has the tray a multi-color crate (Task 45)? Such a tray comes from a level file (the generator makes classic
+        /// crates only); it is kept as it is, and generating again refuses rather than replace it.
+        /// </summary>
+        public bool HasMultiColor => Tray != null && Tray.HasMultiColor;
+
+        /// <summary>Has the level any mechanic (mystery, ice, keys or multi-color crates)?</summary>
+        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -491,6 +501,8 @@ namespace CubeHaul.Levels.Editing
                     ? new LevelRules { Mechanics = new[] { Mechanics.IceName }, Ice = new IceRules(ice.ToArray()) }
                     : HasKeys
                     ? new LevelRules { Mechanics = new[] { Mechanics.KeysName }, Keys = new KeyRules(keyCubes.ToArray(), locks.ToArray()) }
+                    : HasMultiColor
+                    ? new LevelRules { Mechanics = new[] { Mechanics.MultiColorName } }
                     : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
@@ -525,14 +537,14 @@ namespace CubeHaul.Levels.Editing
             {
                 LevelDefinition level = ToDefinition();
                 MechanicCheck.Result dead = MechanicCheck.Analyze(level);
-                string what = HasMystery ? "mystery" : HasIce ? "iced" : "locked";
+                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasKeys ? "locked cubes" : "multi-color crates";
                 if (!dead.AllClear)
-                    problems.Add($"its {what} cubes leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
+                    problems.Add($"its {what} leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
                 else if (IsGenerated)
                 {
                     SolveCheck check = GreedySolver.Check(level);
                     if (check.Verdict == SolveVerdict.Unsupported) problems.Add("cannot be verified: " + check.Reason);
-                    else if (!check.Solved) problems.Add($"with its {what} cubes the simple player does not clear the board: move them, or generate again");
+                    else if (!check.Solved) problems.Add($"with its {what} the simple player does not clear the board: move them, or generate again");
                 }
             }
             return problems;

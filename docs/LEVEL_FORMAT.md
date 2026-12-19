@@ -7,7 +7,7 @@ okur; ikisi de aynı kurallarla doğrular ve aynı hataları aynı yerlerde bild
 |---|---|
 | **Şema sürümü** | `1` (klasik), `2` (opsiyonel mekanikler — §2.6, [`MECHANICS.md`](MECHANICS.md)) |
 | **JSON Schema** | [`LevelFormat/level-definition.v1.schema.json`](../LevelFormat/level-definition.v1.schema.json), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) (draft 2020-12, yapısal) |
-| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler), `key-vault` (v2, anahtar ve kilitler) |
+| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler), `key-vault` (v2, anahtar ve kilitler), `mixed-cargo` (v2, çok renkli kasalar) |
 | **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 100 geçersiz + 19 geçerli dosya, beklenen sonuçlarıyla |
 | **TypeScript okuyucu** | [`Tools/level-format/src/validate.ts`](../Tools/level-format/src/validate.ts) |
 | **C# okuyucu** | [`Assets/_CubeHaul/Levels/Scripts/`](../Assets/_CubeHaul/Levels/Scripts) — `CubeHaul.Levels`, Unity'ye bağımlı değil |
@@ -78,8 +78,11 @@ Bu belge [`PORTING_PLAN.md`](PORTING_PLAN.md) §6'daki ilk taslağın yerini al�
 | `Crate.id` | tamsayı | 0–999 999, tepside benzersiz |
 | `Crate.color` | tamsayı | Palet indeksi |
 | `Crate.count` | tamsayı | 1–9 999 kamyon; her biri bir küp taşır |
+| `Crate.colors` | `{ color, count }[]` | Yalnızca v2 ve `"multiColor"` açıkken (Görev 45): `color`/`count` yerine renk başına kota. 2–4 renk, her renk bir kez (`DUPLICATE_CRATE_COLOR`), kota 1–9 999, kasa toplamı ≤ 9 999. Bir kasada `colors` ile `color`/`count` birlikte bulunamaz (`UNKNOWN_FIELD`) |
 
-Her renk için kasa sayılarının toplamı o rengin küp sayısına **eşit** olmalıdır (I-01, B-26).
+Her renk için kasa sayılarının (çok renkli kasada o rengin kotasının) toplamı o rengin küp sayısına **eşit**
+olmalıdır (I-01, B-26). Çok renkli kasa tek satırda yazılır:
+`{ "id": 9, "colors": [{ "color": 2, "count": 6 }, { "color": 1, "count": 5 }] }`.
 
 ### 2.4 `generation` — üretim ayarları
 
@@ -108,10 +111,14 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 
 | Alan | Tür | Zorunlu | Açıklama |
 |---|---|:-:|---|
-| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
+| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`, `"multiColor"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
 | `mystery` | nesne | `"mystery"` açıksa ✔ | `{ "cubes": [ { "cell": N, "reveal": "exposed" \| "neighborCollected" } ] }`, 1–4096 küp |
 | `ice` | nesne | `"ice"` açıksa ✔ | `{ "cubes": [ { "cell": N, "layers": 1..3 } ] }`, 1–4096 küp (Görev 43) |
 | `keys` | nesne | `"keys"` açıksa ✔ | `{ "cubes": [ { "cell": N, "key": "gold" } ], "locks": [ { "cell": M, "key": "gold" } ] }`, ikisi de zorunlu, 1–4096 girdi. Anahtar adı `^[a-z][a-z0-9-]{0,31}$`. Kilit bir küpteyse kilitli küp, boş hücredeyse kapı (Görev 44) |
+
+`"multiColor"` (Görev 45) `rules` altında bölüm almaz; verisi tepsideki `colors` kasalarıdır (§2.3). Açıkken en az
+bir kasa `colors` taşımalı (`MECHANIC_WITHOUT_DATA`, `/rules/mechanics/k`); kapalıyken `colors` taşıyan her kasa
+`MECHANIC_NOT_ENABLED` verir (`/tray/columns/c/r/colors`). JSON Schema'da bu bağ kökteki `allOf` koşuludur.
 
 Bir mekaniğin verisi ancak adı `mechanics`'te varsa bulunabilir; açılan her mekaniğin verisi zorunludur. Kanonik yazımda
 anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`); her küp ve kilit tek satırda, `cell`
@@ -219,6 +226,10 @@ Statik tepsi, üretim ayarları ve zorluk bilgisi olan tam bir bölüm: [`strawb
 Yalnızca üretim ayarı olan bölüm: [`heart.generated.level.json`](../LevelFormat/examples/heart.generated.level.json)
 (`tray` yok; tepsi tohumdan üretilir).
 
+Çok renkli kasalı bölüm: [`mixed-cargo.level.json`](../LevelFormat/examples/mixed-cargo.level.json) (v2,
+`"multiColor"`, 11 kasanın 3'ü çok renkli). Üretici çok renkli kasa yapmadığından `generation` bölümü yoktur; tepsi
+elle yazılmıştır.
+
 Dosyaların biçimi kanoniktir: anahtarlar şema sırasında, resim satır satır, her kasa bir satırda. Bu yalnızca
 okunabilirlik ve diff içindir; okuyucular boşluk ve sıra bağımsızdır. Yazıcı:
 [`Tools/level-format/src/format.ts`](../Tools/level-format/src/format.ts).
@@ -261,13 +272,15 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 4. **Bölüm yapıları:** `picture`, `tray`, `generation`, `difficultyMetadata` — aynı tür/aralık kontrolleri.
 5. **S1 — resim** (yalnızca `picture` yapısal olarak sağlamsa): `CELLS_LENGTH` → `CELL_COLOR` → `EMPTY_PICTURE`;
    ardından uyarılar `UNUSED_PALETTE_COLOR`, `DUPLICATE_PALETTE_COLOR`.
-6. **S2 — tepsi** (yalnızca `tray` yapısal olarak sağlamsa): `TRAY_EMPTY` → `DUPLICATE_CRATE_ID` → (palet sağlamsa)
-   `CRATE_COLOR` → (resim S1'i geçtiyse ve kasa renkleri geçerliyse) renk başına `TRAY_TOTAL_MISMATCH`.
+6. **S2 — tepsi** (yalnızca `tray` yapısal olarak sağlamsa): `TRAY_EMPTY` → `DUPLICATE_CRATE_ID` → (çok renkli
+   kasada) `DUPLICATE_CRATE_COLOR`, kasa toplamı > 9 999 ise `OUT_OF_RANGE` (`…/colors`) → (palet sağlamsa)
+   `CRATE_COLOR` (çok renkli kasada `…/colors/j/color`) → (resim S1'i geçtiyse ve kasa renkleri geçerliyse) renk başına
+   `TRAY_TOTAL_MISMATCH`; kotalar kendi renklerine sayılır.
 7. **S3** — `tray` ve `generation` sağlamsa: `COLUMN_COUNT_MISMATCH`.
 8. **S4** — `difficultyMetadata` var ama `tray` yoksa: `DIFFICULTY_WITHOUT_TRAY`. (Etiket–oran uyuşmazlığı
    `DIFFICULTY_LABEL_MISMATCH` bölüm yapısı kontrolünde verilir.)
 9. **S5** — `tray` de `generation` da yoksa: `NO_TRAY_OR_GENERATION ""`.
-10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §5):
+10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §6):
     `MECHANICS_NOT_COMBINABLE` (varsa S6 burada durur) → `MECHANIC_WITHOUT_DATA` → `MECHANIC_NOT_ENABLED` →
     `MECHANICS_NEED_TRAY` → (resim S1'i geçtiyse) `MYSTERY_CELL`, `DUPLICATE_MYSTERY_CELL`, `ICE_CELL`,
     `DUPLICATE_ICE_CELL` → (hepsi temizse) kilitlenme analizi: `MYSTERY_NEVER_REVEALED`, uyarı
@@ -292,7 +305,8 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `EMPTY_PICTURE` | hata | `/picture/cells` | Hiç küp yok (TS_BASELINE F-2'yi formatta engeller) | `picture-empty` |
 | `TRAY_EMPTY` | hata | `/tray/columns` | Tepside hiç kasa yok | `tray-empty` |
 | `DUPLICATE_CRATE_ID` | hata | `…/id` | Aynı kasa kimliği ikinci kez | `crate-duplicate-id` |
-| `CRATE_COLOR` | hata | `…/color` | Kasa rengi paletin dışında | `crate-color-outside-palette` |
+| `DUPLICATE_CRATE_COLOR` | hata | `…/colors/j/color` | Çok renkli kasada aynı renk iki kez (Görev 45) | `multicolor-duplicate-color` |
+| `CRATE_COLOR` | hata | `…/color` | Kasa rengi paletin dışında (çok renkli kasada `…/colors/j/color`) | `crate-color-outside-palette`, `multicolor-crate-color` |
 | `TRAY_TOTAL_MISMATCH` | hata | `/picture/palette/k` | `k` renginin kamyon toplamı ≠ küp sayısı | `tray-total-mismatch`, `tray-color-missing` |
 | `COLUMN_COUNT_MISMATCH` | hata | `/tray/columns` | Tepsi kolonu ≠ `generation.columns` (varsayılan 5) | `column-count-mismatch` |
 | `NO_TRAY_OR_GENERATION` | hata | `""` | İkisi de yok | `no-tray-or-generation` |
@@ -304,7 +318,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `UNKNOWN_MECHANIC` | hata | `/rules/mechanics/k` | Tanınmayan mekanik adı | `mechanic-unknown` |
 | `DUPLICATE_MECHANIC` | hata | `/rules/mechanics/k` | Aynı mekanik iki kez | `mechanic-duplicate` |
 | `MECHANIC_WITHOUT_DATA` | hata | `/rules/mechanics/k` | Açılan mekaniğin verisi yok | `mechanic-without-data` |
-| `MECHANIC_NOT_ENABLED` | hata | `/rules/<ad>` | Veri var, mekanik açılmamış | `ice-not-enabled` |
+| `MECHANIC_NOT_ENABLED` | hata | `/rules/<ad>` (çok renkli kasada `/tray/columns/c/r/colors`) | Veri var, mekanik açılmamış | `ice-not-enabled`, `multicolor-not-enabled` |
 | `MECHANICS_NOT_COMBINABLE` | hata | `/rules/mechanics/k` | Bu mekanik öncekilerden biriyle henüz birleşemez | `mechanics-not-combinable` |
 | `MECHANICS_NEED_TRAY` | hata | `/rules` | Mekanikli bölümde statik tepsi yok | `mechanics-without-tray` |
 | `MYSTERY_CELL` | hata | `/rules/mystery/cubes/k/cell` | Gizemli küp boş ya da resim dışı hücrede | `mystery-cell-empty`, `mystery-cell-outside` |
@@ -406,6 +420,7 @@ cd Tools/dotnet/CubeHaul.Tests && dotnet test
 | `slotCount` | 1–6 | `MAX_SLOTS` (B-30) |
 | `tray.columns` | 1–10 | Varsayılan 5 |
 | `Crate.count` | 1–9 999 | |
+| `Crate.colors` | 2–4 renk, kota 1–9 999, toplam ≤ 9 999 | Görev 45; HUD bölmeleri okunaklı kalsın |
 | `Crate.id` | 0–999 999 | |
 | `generation.seed` | 0–2 147 483 647 | C# `int` ve JS'te güvenli; `mulberry32` tohumu |
 | `name` | 1–64 karakter | |

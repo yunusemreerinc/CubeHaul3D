@@ -58,18 +58,8 @@ namespace CubeHaul.Gameplay.Session
             for (int c = 0; c < s.ColumnCount; c++)
             {
                 Crate front = s.Front(c);
-                if (front == null) continue;
-                int docked = 0, still = 0;
-                for (int k = 0; k < s.SlotCount; k++)
-                {
-                    Crate slot = s.SlotAt(k);
-                    if (slot == null || slot.Color != front.Color) continue;
-                    docked++;
-                    still += slot.Count;
-                }
-                int reach = board.ReachableCount(front.Color);
-                if (reach - still < front.Count) continue;
-                double score = reach / (1.0 + docked);
+                if (front == null || s.TapTier(front) < 3) continue; // every truck can go (Task 45: of every color)
+                double score = s.ReachFor(front) / (1.0 + s.DockedLike(front));
                 if (score > bestScore)
                 {
                     bestScore = score;

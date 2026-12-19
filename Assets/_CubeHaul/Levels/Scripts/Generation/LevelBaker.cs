@@ -49,6 +49,9 @@ namespace CubeHaul.Levels.Generation
         public static BakeResult Bake(LevelDefinition level, CancellationToken cancel = default)
         {
             if (level == null) throw new ArgumentNullException(nameof(level));
+            // The generator makes classic crates only: a multi-color tray (Task 45) is written by hand, never replaced.
+            if (level.Rules != null && level.Rules.Has(Mechanics.MultiColorName))
+                throw new NotSupportedException("the generator does not make multi-color crates (Task 45): such a tray is written by hand");
             GenerationOptions options = GenerationOptions.For(level);
             BuildResult build = LevelBuilder.Build(level.Picture, options, cancel);
             LevelDefinition baked = level.DeepCopy();

@@ -371,8 +371,8 @@ namespace CubeHaul.EditorTools
         {
             if (draft.HasMechanics)
             {
-                // Levels with mechanics (Tasks 42–44) are published only with an approved content plan (docs/MECHANICS.md).
-                Say("A level with mystery, iced or locked cubes is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
+                // Levels with mechanics (Tasks 42–45) are published only with an approved content plan (docs/MECHANICS.md).
+                Say("A level with mystery, iced or locked cubes or multi-color crates is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
                 return;
             }
             string[] files = Directory.GetFiles(ContentFolder, "*" + LevelFiles.Extension);

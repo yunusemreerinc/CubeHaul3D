@@ -263,7 +263,14 @@ namespace CubeHaul.Gameplay.Shuffle
             plan != null && session != null && plan.Ok && plan.StateKey == HintSearch.KeyOf(session.Game) &&
             plan.Seed == session.Seed && plan.Counter == session.ShufflesDone && plan.Order.Count == session.Game.State.TrayCount();
 
-        static bool Alike(Crate a, Crate b) => a.Color == b.Color && a.Count == b.Count;
+        /// <summary>Same colors and trucks (a multi-color crate, Task 45: the same quota, color by color).</summary>
+        static bool Alike(Crate a, Crate b)
+        {
+            if (a.IsMultiColor != b.IsMultiColor || a.Count != b.Count || a.ColorCount != b.ColorCount) return false;
+            for (int k = 0; k < a.ColorCount; k++)
+                if (a.ColorAt(k) != b.ColorAt(k) || a.CountAt(k) != b.CountAt(k)) return false;
+            return true;
+        }
 
         /// <summary>Every place gets a crate of the same color and trucks as the one there now: nothing visible changes.</summary>
         static bool SameLook(int[] order, Crate[] crates)
@@ -278,10 +285,22 @@ namespace CubeHaul.Gameplay.Shuffle
             var look = new int[order.Length * 2];
             for (int k = 0; k < order.Length; k++)
             {
-                look[2 * k] = crates[order[k]].Color;
+                look[2 * k] = ColorLook(crates[order[k]]);
                 look[2 * k + 1] = crates[order[k]].Count;
             }
             return look;
+        }
+
+        /// <summary>A classic crate's color; for a multi-color crate (Task 45) a negative code of its whole quota.</summary>
+        static int ColorLook(Crate c)
+        {
+            if (!c.IsMultiColor) return c.Color;
+            unchecked
+            {
+                int h = 17;
+                for (int k = 0; k < c.ColorCount; k++) h = (h * 31 + c.ColorAt(k)) * 31 + c.CountAt(k);
+                return h | int.MinValue;
+            }
         }
 
         static bool SameArrays(int[] a, int[] b)
@@ -304,14 +323,7 @@ namespace CubeHaul.Gameplay.Shuffle
                 if (length > 0)
                 {
                     Crate front = crates[order[start]];
-                    int still = 0;
-                    for (int k = 0; k < s.SlotCount; k++)
-                    {
-                        Crate slot = s.SlotAt(k);
-                        if (slot != null && slot.Color == front.Color) still += slot.Count;
-                    }
-                    int reach = board.ReachableCount(front.Color);
-                    int tier = reach - still >= front.Count ? 3 : reach > 0 ? 2 : board.OpensUp(front.Color) ? 1 : 0;
+                    int tier = s.TapTier(front); // a multi-color crate (Task 45) by all its colors
                     top = Math.Max(top, tier);
                     if (tier >= 2) good++;
                     sum += tier;

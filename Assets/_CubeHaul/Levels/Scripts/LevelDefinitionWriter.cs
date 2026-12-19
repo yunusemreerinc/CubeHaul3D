@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using CubeHaul.Domain;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Levels
@@ -101,11 +102,21 @@ namespace CubeHaul.Levels
                 }
                 lines.Add("      [");
                 for (int k = 0; k < col.Length; k++)
-                    lines.Add("        { \"id\": " + Int(col[k].Id) + ", \"color\": " + Int(col[k].Color) + ", \"count\": " + Int(col[k].Count) + " }" + (k < col.Length - 1 ? "," : ""));
+                    lines.Add("        " + CrateLine(col[k]) + (k < col.Length - 1 ? "," : ""));
                 lines.Add("      ]" + cc);
             }
             lines.Add("    ]");
             lines.Add("  }" + comma);
+        }
+
+        /// <summary>A crate on one line; a multi-color one (Task 45) with its colors in order.</summary>
+        static string CrateLine(BlockDefinition b)
+        {
+            if (b.Quota == null) return "{ \"id\": " + Int(b.Id) + ", \"color\": " + Int(b.Color) + ", \"count\": " + Int(b.Count) + " }";
+            var parts = new string[b.Quota.Length];
+            for (int j = 0; j < parts.Length; j++)
+                parts[j] = "{ \"color\": " + Int(b.Quota[j].Color) + ", \"count\": " + Int(b.Quota[j].Count) + " }";
+            return "{ \"id\": " + Int(b.Id) + ", \"colors\": [" + string.Join(", ", parts) + "] }";
         }
 
         /// <summary>
@@ -306,8 +317,23 @@ namespace CubeHaul.Levels
                     }
                     JsonValue block = JsonValue.NewObject();
                     block.Set("id", Number(b.Id));
-                    block.Set("color", Number(b.Color));
-                    block.Set("count", Number(b.Count));
+                    if (b.Quota != null)
+                    {
+                        JsonValue colors = JsonValue.NewArray();
+                        foreach (ColorQuota q in b.Quota)
+                        {
+                            JsonValue e = JsonValue.NewObject();
+                            e.Set("color", Number(q.Color));
+                            e.Set("count", Number(q.Count));
+                            colors.Add(e);
+                        }
+                        block.Set("colors", colors);
+                    }
+                    else
+                    {
+                        block.Set("color", Number(b.Color));
+                        block.Set("count", Number(b.Count));
+                    }
                     column.Add(block);
                 }
                 columns.Add(column);

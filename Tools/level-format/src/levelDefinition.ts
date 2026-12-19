@@ -28,12 +28,39 @@ export interface PictureDefinition {
 }
 
 /** A tray block (cube-hunt Block); called BlockDefinition in C# too. */
-export interface BlockDefinition {
+export interface ClassicBlockDefinition {
   id: number;
   /** Palette index. */
   color: number;
   /** Trucks in the crate: each hauls away one cube. */
   count: number;
+}
+
+/** One color of a multi-color crate (Task 45) and its trucks. */
+export interface ColorQuota {
+  color: number;
+  count: number;
+}
+
+/**
+ * A multi-color crate (Task 45, schema version 2, mechanic "multiColor"): 2 to 4 colors, each once, in order. Each truck
+ * hauls one of its colors that still has trucks (the first that can go), and only that color's quota goes down.
+ */
+export interface MultiColorBlockDefinition {
+  id: number;
+  colors: ColorQuota[];
+}
+
+export type BlockDefinition = ClassicBlockDefinition | MultiColorBlockDefinition;
+
+/** A multi-color crate? */
+export function isMultiColor(b: BlockDefinition): b is MultiColorBlockDefinition {
+  return (b as MultiColorBlockDefinition).colors !== undefined;
+}
+
+/** Trucks of this color in the crate. */
+export function trucksOf(b: BlockDefinition, color: number): number {
+  return isMultiColor(b) ? b.colors.filter((q) => q.color === color).reduce((n, q) => n + q.count, 0) : b.color === color ? b.count : 0;
 }
 
 /** The exact tray to play. columns[c][0] is the front (tappable) crate of column c. */
@@ -65,7 +92,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice", "keys"] as const;
+export const MECHANICS = ["mystery", "ice", "keys", "multiColor"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */

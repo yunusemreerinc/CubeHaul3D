@@ -106,6 +106,16 @@ namespace CubeHaul.Levels.Images
                     byte[] color = Rgb(p.Palette[b.Color]);
                     c.Fill(x0, y0, CrateWidth, CrateHeight, Shade(color, -60));
                     c.Fill(x0 + 2, y0 + 2, CrateWidth - 4, CrateHeight - 4, color);
+                    if (b.Quota != null)
+                    {
+                        // A multi-color crate (Task 45): one band per color, in its order.
+                        int inner = CrateWidth - 4, n = b.Quota.Length;
+                        for (int j = 0; j < n; j++)
+                        {
+                            int bx = x0 + 2 + inner * j / n, bw = inner * (j + 1) / n - inner * j / n;
+                            c.Fill(bx, y0 + 2, bw, CrateHeight - 4, Rgb(p.Palette[b.Quota[j].Color]));
+                        }
+                    }
                     c.Fill(x0 + 2, y0 + 2, CrateWidth - 4, 2, Shade(color, 45));
                     string count = b.Count.ToString(CultureInfo.InvariantCulture);
                     int tw = PixelFont.Width(count) * 2;

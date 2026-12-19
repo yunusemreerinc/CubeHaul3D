@@ -3,7 +3,7 @@
  * the picture one row of cells per line, and one crate per line. The output is plain JSON, so any
  * reader (JSON.parse, the C# reader) sees the same values; the layout only helps people and diffs.
  */
-import type { LevelDefinition } from "./levelDefinition";
+import { isMultiColor, type BlockDefinition, type LevelDefinition } from "./levelDefinition";
 
 const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
 const RULES_ORDER = ["mechanics", "mystery", "ice", "keys"];
@@ -13,6 +13,12 @@ const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 const inline = (v: unknown) => JSON.stringify(v).replace(/,/g, ", ").replace(/:/g, ": ");
 const ordered = (o: Record<string, unknown>, order: string[]) =>
   [...order.filter((k) => k in o), ...Object.keys(o).filter((k) => !order.includes(k))];
+
+/** A crate on one line; a multi-color one (Task 45) with its colors in order. */
+function crateLine(k: BlockDefinition): string {
+  if (!isMultiColor(k)) return `{ "id": ${k.id}, "color": ${k.color}, "count": ${k.count} }`;
+  return `{ "id": ${k.id}, "colors": [${k.colors.map((q) => `{ "color": ${q.color}, "count": ${q.count} }`).join(", ")}] }`;
+}
 
 export function formatLevelDefinition(level: LevelDefinition): string {
   const root = level as unknown as Record<string, unknown>;
@@ -44,7 +50,7 @@ export function formatLevelDefinition(level: LevelDefinition): string {
           return;
         }
         lines.push(`      [`);
-        col.forEach((k, j) => lines.push(`        { "id": ${k.id}, "color": ${k.color}, "count": ${k.count} }${j < col.length - 1 ? "," : ""}`));
+        col.forEach((k, j) => lines.push(`        ${crateLine(k)}${j < col.length - 1 ? "," : ""}`));
         lines.push(`      ]${cc}`);
       });
       lines.push(`    ]`);
