@@ -922,6 +922,82 @@
     ],
     "schemaRejects": true
   },
+  "stacked-cell-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_STACKED_CELL",
+        "path": "/rules/stacked/cubes/1/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stacked-cell-empty.json": {
+    "errors": [
+      {
+        "code": "STACKED_CELL",
+        "path": "/rules/stacked/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stacked-cell-outside.json": {
+    "errors": [
+      {
+        "code": "STACKED_CELL",
+        "path": "/rules/stacked/cubes/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stacked-color-outside.json": {
+    "errors": [
+      {
+        "code": "STACKED_COLOR",
+        "path": "/rules/stacked/cubes/0/color"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stacked-cube-missing-color.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/stacked/cubes/0/color"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stacked-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/stacked"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stacked-tray-short.json": {
+    "errors": [
+      {
+        "code": "TRAY_TOTAL_MISMATCH",
+        "path": "/picture/palette/0"
+      },
+      {
+        "code": "TRAY_TOTAL_MISMATCH",
+        "path": "/picture/palette/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stacked-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "syntax-comment.json": {
     "errors": [
       {

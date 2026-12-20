@@ -61,6 +61,23 @@ namespace CubeHaul.Levels
 
         public bool HasStaticTray => Tray != null;
 
+        /// <summary>
+        /// Cubes in all: the picture's, and with stacked cubes (Task 46) the ones under them too (each needs a truck). For a
+        /// level without stacks, <c>Picture.CubeCount</c>.
+        /// </summary>
+        public int CubeCount
+        {
+            get
+            {
+                int n = Picture?.CubeCount ?? 0;
+                int[] under = Rules?.UnderColors(Picture?.Cells?.Length ?? 0);
+                if (under != null)
+                    foreach (int c in under)
+                        if (c != Empty) n++;
+                return n;
+            }
+        }
+
         /// <summary>Turns on at least one mechanic (Task 42): not a classic level.</summary>
         public bool HasMechanics => Rules?.Mechanics != null && Rules.Mechanics.Length > 0;
 

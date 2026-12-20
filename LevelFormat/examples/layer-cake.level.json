@@ -1,0 +1,60 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "layer-cake",
+  "themeId": "default",
+  "name": "Layer Cake",
+  "picture": {
+    "width": 7,
+    "height": 7,
+    "palette": ["#e8b04a", "#c2185b", "#6d4c41"],
+    "cells": [
+      -1,-1,-1, 1,-1,-1,-1,
+      -1, 0, 0, 0, 0, 0,-1,
+      -1, 1, 1, 1, 1, 1,-1,
+      -1, 2, 2, 2, 2, 2,-1,
+      -1, 0, 0, 0, 0, 0,-1,
+      -1, 2, 2, 2, 2, 2,-1,
+       0, 0, 0, 0, 0, 0, 0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["stacked"],
+    "stacked": {
+      "cubes": [
+        { "cell": 43, "color": 1 },
+        { "cell": 45, "color": 1 },
+        { "cell": 47, "color": 1 },
+        { "cell": 29, "color": 2 },
+        { "cell": 31, "color": 2 },
+        { "cell": 33, "color": 2 }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 0, "color": 0, "count": 9 },
+        { "id": 4, "color": 2, "count": 6 }
+      ],
+      [
+        { "id": 1, "color": 1, "count": 5 },
+        { "id": 5, "color": 0, "count": 8 }
+      ],
+      [
+        { "id": 2, "color": 2, "count": 7 }
+      ],
+      [
+        { "id": 3, "color": 1, "count": 4 }
+      ]
+    ]
+  },
+  "difficultyMetadata": {
+    "winRate": 1,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 14, "taps": 6}
+  }
+}

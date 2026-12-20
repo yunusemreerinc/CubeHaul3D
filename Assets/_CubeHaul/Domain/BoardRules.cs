@@ -112,6 +112,35 @@ namespace CubeHaul.Domain
     }
 
     /// <summary>
+    /// A cube with another one under it (Task 46, docs/MECHANICS.md): the picture's cube in <see cref="Cell"/> stands on top
+    /// (layer 1), and under it, on the ground (layer 0), is a cube of <see cref="Color"/>. Only the top one can be taken;
+    /// collecting it uncovers the one under it, in the same cell, which stays full (it blocks the way) until both are
+    /// gone. Each cube is one of its color: the tray carries a truck for each.
+    /// </summary>
+    public readonly struct StackedCube : IEquatable<StackedCube>
+    {
+        /// <summary>The ground layer: a cell's only cube, or the one under another.</summary>
+        public const int Ground = 0;
+        /// <summary>The top layer: a cube standing on another.</summary>
+        public const int Top = 1;
+
+        public int Cell { get; }
+        /// <summary>The palette color of the cube under the picture's cube.</summary>
+        public int Color { get; }
+
+        public StackedCube(int cell, int color)
+        {
+            Cell = cell;
+            Color = color;
+        }
+
+        public bool Equals(StackedCube other) => Cell == other.Cell && Color == other.Color;
+        public override bool Equals(object obj) => obj is StackedCube o && Equals(o);
+        public override int GetHashCode() => Cell * 31 + Color;
+        public override string ToString() => $"cube of color {Color} under cell {Cell}";
+    }
+
+    /// <summary>
     /// The rules a board plays by beyond cube-hunt's (Task 42, docs/MECHANICS.md): a level turns each on explicitly, and a
     /// board without any (<see cref="Classic"/>) plays exactly as cube-hunt. Immutable.
     /// </summary>
@@ -124,18 +153,21 @@ namespace CubeHaul.Domain
         readonly IceCube[] ice;
         readonly KeyCube[] keys;
         readonly KeyLock[] locks;
+        readonly StackedCube[] stacked;
 
         /// <param name="mystery">The mystery cubes (copied); null or empty for none.</param>
         /// <param name="ice">The iced cubes (Task 43, copied); null or empty for none.</param>
         /// <param name="keys">The key cubes (Task 44, copied); null or empty for none.</param>
         /// <param name="locks">The locks and gates (Task 44, copied); null or empty for none.</param>
+        /// <param name="stacked">The cubes under other cubes (Task 46, copied); null or empty for none.</param>
         public BoardRules(IReadOnlyList<MysteryCube> mystery, IReadOnlyList<IceCube> ice = null,
-            IReadOnlyList<KeyCube> keys = null, IReadOnlyList<KeyLock> locks = null)
+            IReadOnlyList<KeyCube> keys = null, IReadOnlyList<KeyLock> locks = null, IReadOnlyList<StackedCube> stacked = null)
         {
             this.mystery = Copy(mystery);
             this.ice = Copy(ice);
             this.keys = Copy(keys);
             this.locks = Copy(locks);
+            this.stacked = Copy(stacked);
         }
 
         static T[] Copy<T>(IReadOnlyList<T> list)
@@ -158,7 +190,10 @@ namespace CubeHaul.Domain
         /// <summary>The locks and gates (Task 44), in the level's order: a key opens its own in this order.</summary>
         public IReadOnlyList<KeyLock> Locks => locks;
 
+        /// <summary>The cubes under other cubes (Task 46), in the level's order.</summary>
+        public IReadOnlyList<StackedCube> Stacked => stacked;
+
         /// <summary>No extra rule is on.</summary>
-        public bool IsClassic => mystery.Length == 0 && ice.Length == 0 && keys.Length == 0 && locks.Length == 0;
+        public bool IsClassic => mystery.Length == 0 && ice.Length == 0 && keys.Length == 0 && locks.Length == 0 && stacked.Length == 0;
     }
 }

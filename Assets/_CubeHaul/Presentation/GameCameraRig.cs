@@ -1,4 +1,5 @@
 using CubeHaul.Gameplay.Layout;
+using CubeHaul.Presentation.Grid;
 using UnityEngine;
 
 namespace CubeHaul.Presentation
@@ -19,8 +20,12 @@ namespace CubeHaul.Presentation
         float objectHeight = 40f;
         [SerializeField, Tooltip("False: the screen size and safe area come from Apply (tests, render textures).")]
         bool followScreen = true;
+        [SerializeField, Tooltip("The board view; stacked cubes (Task 46) add their extra height. Empty: the scene's.")]
+        GridPresenter grid;
 
         Camera cam;
+        bool gridSought;
+        float lastObjectHeight;
         int lastWidth, lastHeight;
         Rect lastSafe;
         float lastPitch;
@@ -40,6 +45,38 @@ namespace CubeHaul.Presentation
             set => followScreen = value;
         }
 
+        /// <summary>The board view whose stacked cubes (Task 46) raise <see cref="ObjectHeight"/>; null: the scene's.</summary>
+        public GridPresenter GridView
+        {
+            get
+            {
+                if (grid == null && !gridSought)
+                {
+                    gridSought = true;
+                    grid = FindFirstObjectByType<GridPresenter>();
+                }
+                return grid;
+            }
+            set
+            {
+                grid = value;
+                gridSought = value != null;
+            }
+        }
+
+        /// <summary>
+        /// How tall things on the ground get, design units: the serialized height, plus what a stack's top cube stands
+        /// above a single cube on a board showing stacks (Task 46, <c>GridPresenter.ExtraHeight</c>; 0 for other levels).
+        /// </summary>
+        public float ObjectHeight
+        {
+            get
+            {
+                GridPresenter g = GridView;
+                return objectHeight + (g != null ? g.ExtraHeight : 0f);
+            }
+        }
+
         void OnEnable() => Refresh(true);
 
         void LateUpdate() => Refresh(false);
@@ -49,7 +86,8 @@ namespace CubeHaul.Presentation
             if (!followScreen) return;
             int w = Screen.width, h = Screen.height;
             Rect safe = Screen.safeArea;
-            if (!force && w == lastWidth && h == lastHeight && safe == lastSafe && pitch == lastPitch) return;
+            float height = ObjectHeight;
+            if (!force && w == lastWidth && h == lastHeight && safe == lastSafe && pitch == lastPitch && height == lastObjectHeight) return;
             Apply(w, h, safe);
         }
 
@@ -60,6 +98,8 @@ namespace CubeHaul.Presentation
             lastHeight = height;
             lastSafe = safeArea;
             lastPitch = pitch;
+            float tallest = ObjectHeight;
+            lastObjectHeight = tallest;
             Layout = ScreenLayout.Compute(new ScreenLayoutInput
             {
                 ScreenWidth = Mathf.Max(1, width),
@@ -67,7 +107,7 @@ namespace CubeHaul.Presentation
                 SafeArea = new RectD(safeArea.x, safeArea.y, safeArea.width, safeArea.height),
                 PitchDegrees = pitch,
                 UnitsPerDesign = WorldMapper.UnitsPerDesign,
-                ObjectHeight = objectHeight,
+                ObjectHeight = tallest,
             });
             Camera c = Camera;
             c.orthographic = true;

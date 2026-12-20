@@ -36,6 +36,12 @@ namespace CubeHaul.Presentation.Grid
     /// color with a smaller padlock badge on top. They are a
     /// few per level, so each is a small object of its own (not instanced). When the board opens a lock its padlock or
     /// gate goes and a locked cube pops; a key goes with its cube.
+    ///
+    /// Stacked cubes (Task 46): a stacked cell has two cube objects, the one under on the ground like any cube (drawn in its
+    /// color's group, its bed under it), the top one standing on it, smaller (<see cref="StackLook"/>), so a rim of the one
+    /// under shows round it and the cell stands twice as tall. The top one is the cell's cube (<see cref="CubeAt"/>): a truck
+    /// takes it, and the one under it becomes the cell's cube on the spot (it pops; its bed stays). The camera rig makes
+    /// room for the taller cells (<see cref="ExtraHeight"/>).
     /// </summary>
     [ExecuteAlways]
     public sealed class GridPresenter : MonoBehaviour
@@ -91,6 +97,9 @@ namespace CubeHaul.Presentation.Grid
         readonly List<int> revealing = new List<int>();
         float[] revealProgress = new float[0];
         Vector3 cubeScale = Vector3.one;
+        // Stacked cubes (Task 46): per cell the cube under the top one while there are two, else null.
+        GameObject[] lowerCubes = new GameObject[0];
+        Vector3 topScale = Vector3.one;
         // Iced cubes (Task 43): the cube sealed in a see-through block of ice (the cube's mesh, a little larger, glossy and
         // pale blue, thicker and more frosted per layer: IceLook.ShellScale/ShellAlpha), and on the block's top white frost
         // and one dark, white-rimmed diamond per layer left. One block material, frost mesh and ink mesh per layer count
@@ -269,6 +278,24 @@ namespace CubeHaul.Presentation.Grid
         /// <summary>The draw group of a cube: its palette color, or (hidden) the one after the palette.</summary>
         int GroupOf(int cell) => shownHidden[cell] ? field.Palette.Length : field.ColorOf(cell);
 
+        /// <summary>The group of a cell's bed: the color of the cube on the ground (under a stack, the one under; Task 46).</summary>
+        int BedGroupOf(int cell) => shownHidden[cell] ? field.Palette.Length : field.GroundColorOf(cell);
+
+        /// <summary>The cube under this cell's top cube while there are two (Task 46), or null.</summary>
+        public GameObject LowerCubeAt(int cell) => cell >= 0 && cell < lowerCubes.Length ? lowerCubes[cell] : null;
+
+        /// <summary>Cells drawn with two cubes now (Task 46).</summary>
+        public int StacksShown { get; private set; }
+
+        /// <summary>Cubes seen uncovered on screen since the picture was shown (each once, Task 46).</summary>
+        public int UncoversShown { get; private set; }
+
+        /// <summary>
+        /// How much taller than a cube the tallest cell stands, design units (Task 46): a stack's top cube while the picture
+        /// has stacks, else 0. The camera rig keeps that much more above the board in view.
+        /// </summary>
+        public float ExtraHeight { get; private set; }
+
         void OnEnable()
         {
             if (field == null && library != null)
@@ -305,11 +332,17 @@ namespace CubeHaul.Presentation.Grid
         }
 
         /// <summary>Shows a picture's cubes, all present. Any game previously bound is unbound.</summary>
-        public void Show(PictureDefinition picture)
+        public void Show(PictureDefinition picture) => Show(picture, null);
+
+        /// <summary>
+        /// Shows a picture's cubes, all present, with a cube under each cell that <paramref name="under"/> gives a color
+        /// (Task 46, <c>LevelRules.UnderColors</c>; null for none). Any game previously bound is unbound.
+        /// </summary>
+        public void Show(PictureDefinition picture, int[] under)
         {
             Clear();
             EnsurePool();
-            field = new CubeField(picture);
+            field = new CubeField(picture, under);
             materials = new Material[field.Palette.Length];
             for (int c = 0; c < materials.Length; c++) materials[c] = MaterialFor(field.Palette[c]);
             mysteryMaterial = MaterialFor(MysteryLook.Cube);
@@ -340,17 +373,31 @@ namespace CubeHaul.Presentation.Grid
             float size = CubeSize;
             Vector3 scale = Vector3.one * (size * WorldMapper.UnitsPerDesign);
             cubeScale = scale;
+            topScale = scale * StackLook.TopScale;
+            lowerCubes = new GameObject[field.CellCount];
+            UncoversShown = 0;
             for (int i = 0; i < field.CellCount; i++)
             {
                 if (!field.IsVisible(i)) continue;
                 GameObject go = pool.Get("Cube " + i, materials[field.ColorOf(i)]);
                 (double x, double y) = field.DesignCenter(i);
-                go.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + size / 2);
+                bool stacked = field.IsStacked(i);
+                go.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + (stacked ? StackLook.TopCenter(size) : size / 2));
                 go.transform.localRotation = Quaternion.identity;
-                go.transform.localScale = scale;
+                go.transform.localScale = stacked ? topScale : scale;
                 go.GetComponent<MeshRenderer>().forceRenderingOff = instanced;
                 cubes[i] = go;
+                if (!stacked) continue;
+                // Task 46: the cube under it, on the ground where a single cube stands.
+                GameObject lower = pool.Get("Cube " + i + " under", materials[field.UnderOf(i)]);
+                lower.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + size / 2);
+                lower.transform.localRotation = Quaternion.identity;
+                lower.transform.localScale = scale;
+                lower.GetComponent<MeshRenderer>().forceRenderingOff = instanced;
+                lowerCubes[i] = lower;
             }
+            StacksShown = field.StackedCount;
+            ExtraHeight = field.StackedCount > 0 ? StackLook.StackTop(size) - size : 0f;
             BuildBeds();
             BuildInstances();
         }
@@ -396,6 +443,8 @@ namespace CubeHaul.Presentation.Grid
                     instancesDirty = true;
                 }
                 ShowMarks(cell);
+                // Task 46: the board took a stack's top cube without a truck showing it (TakeCube): it just goes.
+                if (lowerCubes[cell] != null && !field.IsStacked(cell)) Uncover(cell, true);
                 if (state != CubeState.Empty) continue; // claimed: the cube stays where it is
                 if (cubes[cell] == null) continue; // taken by its truck (TakeCube)
                 pool.Release(cubes[cell]);
@@ -435,6 +484,49 @@ namespace CubeHaul.Presentation.Grid
             if (!revealing.Contains(cell)) revealing.Add(cell);
         }
 
+        /// <summary>
+        /// The cube under a stack's top one is the cell's cube now (Task 46): it takes the top one's place in the cell (the top
+        /// one goes back to the pool when <paramref name="releaseTop"/>; a truck carries it otherwise) and pops. Its bed was
+        /// there all along.
+        /// </summary>
+        void Uncover(int cell, bool releaseTop)
+        {
+            GameObject top = cubes[cell];
+            if (releaseTop && top != null)
+            {
+                StopReveal(cell);
+                pool.Release(top);
+            }
+            cubes[cell] = lowerCubes[cell];
+            lowerCubes[cell] = null;
+            StacksShown--;
+            UncoversShown++;
+            StartPop(cell);
+            instancesDirty = true;
+        }
+
+        /// <summary>
+        /// Brings stacks in line with a board before it is bound (Task 46): cells whose top cube that board has collected
+        /// show only the one under it, without a pop. For a session put back by undo, after the trucks have taken the cubes
+        /// they are loading again (<c>TruckFleetView.Adopt</c>, which takes a loading top cube itself).
+        /// </summary>
+        public void Settle(Board stateOf)
+        {
+            if (field == null || stateOf == null || stateOf.CellCount != lowerCubes.Length) return;
+            for (int cell = 0; cell < lowerCubes.Length; cell++)
+            {
+                if (lowerCubes[cell] == null || stateOf.IsStacked(cell)) continue;
+                if (cubes[cell] != null) pool.Release(cubes[cell]);
+                cubes[cell] = lowerCubes[cell];
+                lowerCubes[cell] = null;
+                StacksShown--;
+                instancesDirty = true;
+            }
+        }
+
+        /// <summary>The size a cell's cube is drawn at: a stack's top cube is smaller (Task 46).</summary>
+        Vector3 ScaleOf(int cell) => cell < lowerCubes.Length && lowerCubes[cell] != null ? topScale : cubeScale;
+
         /// <summary>The reveal pops (<see cref="MysteryLook.RevealScale"/>), in real time. Allocation-free.</summary>
         void AnimateReveals()
         {
@@ -449,7 +541,8 @@ namespace CubeHaul.Presentation.Grid
                 }
                 revealProgress[cell] += Time.unscaledDeltaTime / (float)MysteryLook.RevealSeconds;
                 bool done = revealProgress[cell] >= 1 || ReducedMotion;
-                go.transform.localScale = done ? cubeScale : cubeScale * (float)MysteryLook.RevealScale(revealProgress[cell], ReducedMotion);
+                Vector3 size = ScaleOf(cell);
+                go.transform.localScale = done ? size : size * (float)MysteryLook.RevealScale(revealProgress[cell], ReducedMotion);
                 if (done) revealing.RemoveAt(k);
                 instancesDirty = true;
             }
@@ -461,7 +554,7 @@ namespace CubeHaul.Presentation.Grid
             int k = revealing.IndexOf(cell);
             if (k < 0) return;
             revealing.RemoveAt(k);
-            if (cubes[cell] != null) cubes[cell].transform.localScale = cubeScale;
+            if (cubes[cell] != null) cubes[cell].transform.localScale = ScaleOf(cell);
         }
 
         /// <summary>The cube shown for this cell, or null (empty cell, or already collected).</summary>
@@ -474,6 +567,15 @@ namespace CubeHaul.Presentation.Grid
         public GameObject TakeCube(int cell)
         {
             GameObject go = CubeAt(cell);
+            if (go != null && lowerCubes[cell] != null)
+            {
+                // A stack's top cube (Task 46): the one under it stays, the cell's cube now, on its bed.
+                StopReveal(cell);
+                go.transform.localScale = topScale;
+                Uncover(cell, false);
+                go.GetComponent<MeshRenderer>().forceRenderingOff = false;
+                return go;
+            }
             if (go != null)
             {
                 StopReveal(cell);
@@ -488,26 +590,50 @@ namespace CubeHaul.Presentation.Grid
             return go;
         }
 
+        /// <summary>
+        /// <see cref="TakeCube(int)"/> for a truck hauling <paramref name="color"/> (Task 46): on a cell still shown stacked
+        /// whose top cube is another color and whose cube under it is this one, that truck is loading the cube under (a
+        /// session put back by undo, its top cube collected earlier): the top one goes first, and the one under it is taken.
+        /// </summary>
+        public GameObject TakeCube(int cell, int color)
+        {
+            if (field != null && cell >= 0 && cell < lowerCubes.Length && lowerCubes[cell] != null &&
+                field.ColorOf(cell) != color && field.UnderOf(cell) == color)
+            {
+                Uncover(cell, true);
+                StopReveal(cell);
+            }
+            return TakeCube(cell);
+        }
+
         /// <summary>A cube taken with <see cref="TakeCube"/> goes back to the pool.</summary>
         public void ReturnCube(GameObject cube)
         {
             if (cube != null) pool?.Release(cube);
         }
 
-        /// <summary>The center of the top face of this cell's cube, world units.</summary>
+        /// <summary>The center of the top face of this cell's cube (a stack's: the top cube's, Task 46), world units.</summary>
         public Vector3 TopCenter(int cell)
         {
             (double x, double y) = field.DesignCenter(cell);
-            return transform.TransformPoint(WorldMapper.FromDesign(x, y, BoardTop + CubeSize));
+            bool stacked = cell >= 0 && cell < lowerCubes.Length && lowerCubes[cell] != null;
+            return transform.TransformPoint(WorldMapper.FromDesign(x, y, BoardTop + (stacked ? StackLook.StackTop(CubeSize) : CubeSize)));
         }
 
         void Clear()
         {
             board = null;
             if (pool != null)
+            {
                 foreach (GameObject go in cubes)
                     if (go != null) pool.Release(go);
+                foreach (GameObject go in lowerCubes)
+                    if (go != null) pool.Release(go);
+            }
             cubes = new GameObject[0];
+            lowerCubes = new GameObject[0];
+            StacksShown = 0;
+            ExtraHeight = 0f;
             foreach (Material m in materials) DestroyNow(m);
             materials = new Material[0];
             DestroyNow(mysteryMaterial);
@@ -572,7 +698,10 @@ namespace CubeHaul.Presentation.Grid
             int groups = colors + 1;
             var counts = new int[groups];
             for (int i = 0; i < field.CellCount; i++)
+            {
                 if (cubes[i] != null) counts[field.ColorOf(i)]++;
+                if (lowerCubes[i] != null) counts[field.UnderOf(i)]++; // Task 46: once uncovered it stays in its color's group
+            }
             instances = new Matrix4x4[groups][];
             for (int c = 0; c < groups; c++) instances[c] = new Matrix4x4[counts[c]];
             instanceCounts = new int[groups];
@@ -757,6 +886,23 @@ namespace CubeHaul.Presentation.Grid
                 else bounds = b;
                 any = true;
             }
+            // Stacked cubes (Task 46): the cubes under, in their colors' groups. Their tops are covered, so no symbol: a
+            // zero matrix draws nothing in the symbol's place (an old one there would show where no cube is).
+            int lowerDrawn = 0;
+            for (int i = 0; i < lowerCubes.Length; i++)
+            {
+                GameObject go = lowerCubes[i];
+                if (go == null) continue;
+                int c = field.UnderOf(i);
+                symbolInstances[c][instanceCounts[c]] = default;
+                instances[c][instanceCounts[c]++] = go.transform.localToWorldMatrix;
+                lowerDrawn++;
+                InstancedCount++;
+                Bounds b = go.GetComponent<MeshRenderer>().bounds;
+                if (any) bounds.Encapsulate(b);
+                else bounds = b;
+                any = true;
+            }
             for (int c = 0; c < instanceParams.Length; c++)
             {
                 RenderParams rp = instanceParams[c];
@@ -778,7 +924,7 @@ namespace CubeHaul.Presentation.Grid
             HiddenDrawn = instanceCounts[mystery];
             IceDrawn = 0;
             for (int k = 0; k < iceCounts.Length; k++) IceDrawn += iceCounts[k];
-            SymbolCount = showSymbols ? InstancedCount : HiddenDrawn;
+            SymbolCount = showSymbols ? InstancedCount - lowerDrawn : HiddenDrawn;
         }
 
         /// <summary>The beds again from scratch, for the cubes on the board now (after a mystery cube was hidden or revealed).</summary>
@@ -827,7 +973,7 @@ namespace CubeHaul.Presentation.Grid
                     bedQuad[i] = bedGroup[i] = -1;
                     continue;
                 }
-                bedGroup[i] = GroupOf(i);
+                bedGroup[i] = BedGroupOf(i);
                 bedQuad[i] = counts[bedGroup[i]]++;
             }
             bedObjects = new GameObject[groups];

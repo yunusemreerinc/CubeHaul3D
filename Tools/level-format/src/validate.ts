@@ -64,6 +64,9 @@ export type IssueCode =
   | "KEY_NEVER_COLLECTED"
   | "LOCK_NEVER_OPENS"
   | "DUPLICATE_CRATE_COLOR"
+  | "STACKED_CELL"
+  | "DUPLICATE_STACKED_CELL"
+  | "STACKED_COLOR"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
@@ -273,7 +276,27 @@ function checkPicture(c: Checker, v: Json): { picture?: PictureInfo; palette?: s
 }
 
 /** S1: the picture's cells against its size and palette. Returns true if the picture is playable. */
-function checkPictureRules(c: Checker, p: PictureInfo): boolean {
+/**
+ * The cubes under the picture's cubes (Task 46), by color: only well-placed ones (on a cube of the picture, a palette
+ * color, the first for their cell) of a level that turns stacks on; undefined when there are none. The rest is reported
+ * with the rules (S6).
+ */
+function underCounts(rules: RulesInfo | undefined, p: PictureInfo | undefined): number[] | undefined {
+  if (!rules?.stacked || !rules.mechanics.includes("stacked") || !p) return undefined;
+  const counts = new Array<number>(p.palette.length).fill(0);
+  const seen = new Set<number>();
+  let any = false;
+  for (const m of rules.stacked) {
+    if (m.cell >= p.cells.length || p.cells[m.cell] < 0 || p.cells[m.cell] >= p.palette.length) continue;
+    if (m.color >= p.palette.length || seen.has(m.cell)) continue;
+    seen.add(m.cell);
+    counts[m.color]++;
+    any = true;
+  }
+  return any ? counts : undefined;
+}
+
+function checkPictureRules(c: Checker, p: PictureInfo, under?: number[]): boolean {
   const path = "/picture";
   if (p.cells.length !== p.width * p.height) {
     c.error("CELLS_LENGTH", at(path, "cells"), `has ${p.cells.length} cells, expected width * height = ${p.width * p.height}`);
@@ -294,7 +317,7 @@ function checkPictureRules(c: Checker, p: PictureInfo): boolean {
     return false;
   }
   used.forEach((n, k) => {
-    if (n === 0) c.warn("UNUSED_PALETTE_COLOR", at(at(path, "palette"), k), `palette color ${k} is not used by any cell`);
+    if (n === 0 && !(under && under[k] > 0)) c.warn("UNUSED_PALETTE_COLOR", at(at(path, "palette"), k), `palette color ${k} is not used by any cell`);
   });
   const seen = new Map<string, number>();
   p.palette.forEach((hex, k) => {
@@ -374,7 +397,7 @@ function checkMultiCrate(c: Checker, k: Json, p: string): CrateInfo | undefined 
 }
 
 /** S2: the tray against itself and the picture. */
-function checkTrayRules(c: Checker, columns: CrateInfo[][], palette: string[] | undefined, picture: PictureInfo | undefined): void {
+function checkTrayRules(c: Checker, columns: CrateInfo[][], palette: string[] | undefined, picture: PictureInfo | undefined, under?: number[]): void {
   const crates = columns.flat();
   if (crates.length === 0) {
     c.error("TRAY_EMPTY", "/tray/columns", "the tray has no crates");
@@ -404,7 +427,7 @@ function checkTrayRules(c: Checker, columns: CrateInfo[][], palette: string[] | 
   }
   if (badColor || !picture) return;
   for (let color = 0; color < palette.length; color++) {
-    const cubes = picture.cells.filter((x) => x === color).length;
+    const cubes = picture.cells.filter((x) => x === color).length + (under ? under[color] : 0);
     const trucks = crates.reduce((n, k) => n + trucksIn(k, color), 0);
     if (cubes !== trucks) {
       c.error("TRAY_TOTAL_MISMATCH", `/picture/palette/${color}`, `color ${color} has ${cubes} cubes but ${trucks} trucks in the tray`);
@@ -471,6 +494,12 @@ interface IceInfo {
   path: string;
 }
 
+interface StackedInfo {
+  cell: number;
+  color: number;
+  path: string;
+}
+
 interface RulesInfo {
   mechanics: string[];
   /** The mystery cubes; undefined without a "mystery" section. */
@@ -479,6 +508,8 @@ interface RulesInfo {
   ice?: IceInfo[];
   /** The keys and locks (Task 44); undefined without a "keys" section. */
   keys?: { cubes: KeyInfo[]; locks: KeyInfo[] };
+  /** The cubes under others (Task 46); undefined without a "stacked" section. */
+  stacked?: StackedInfo[];
 }
 
 /** A key cube or a lock: its cell, the key's name and its path. */
@@ -492,7 +523,7 @@ interface KeyInfo {
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -508,7 +539,25 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   if (has(v, "mystery")) info.mystery = checkMystery(c, v.mystery);
   if (has(v, "ice")) info.ice = checkIce(c, v.ice);
   if (has(v, "keys")) info.keys = checkKeys(c, v.keys);
+  if (has(v, "stacked")) info.stacked = checkStacked(c, v.stacked);
   return c.count === before ? info : undefined;
+}
+
+function checkStacked(c: Checker, v: Json): StackedInfo[] | undefined {
+  const path = "/rules/stacked";
+  if (!c.object(v, path, ["cubes"], ["cubes"]) || !has(v, "cubes")) return undefined;
+  const cubes = c.arrayOfLength(v.cubes, at(path, "cubes"), 1, LIMITS.cell[1] + 1);
+  if (!cubes) return undefined;
+  const out: StackedInfo[] = [];
+  cubes.forEach((m, k) => {
+    const p = at(at(path, "cubes"), k);
+    if (!c.object(m, p, ["cell", "color"], ["cell", "color"])) return;
+    const cell = has(m, "cell") ? c.integer(m.cell, at(p, "cell"), ...LIMITS.cell) : undefined;
+    // Range is a rule (STACKED_COLOR, against the palette); here only the type, as for a crate's color.
+    const color = has(m, "color") ? c.integer(m.color, at(p, "color"), 0, Number.MAX_SAFE_INTEGER) : undefined;
+    if (cell !== undefined && color !== undefined) out.push({ cell, color, path: p });
+  });
+  return out;
 }
 
 function checkKeys(c: Checker, v: Json): { cubes: KeyInfo[]; locks: KeyInfo[] } | undefined {
@@ -602,16 +651,18 @@ function checkMechanicRules(
       if (tray && multi.length === 0) c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"multiColor" is turned on but no tray crate has "colors"`);
       return;
     }
-    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys)) {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
   const mysteryOn = rules.mechanics.includes("mystery");
   const iceOn = rules.mechanics.includes("ice");
   const keysOn = rules.mechanics.includes("keys");
+  const stackedOn = rules.mechanics.includes("stacked");
   if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
   if (rules.ice && !iceOn) c.error("MECHANIC_NOT_ENABLED", "/rules/ice", `there is an "ice" section but rules.mechanics does not turn it on`);
   if (rules.keys && !keysOn) c.error("MECHANIC_NOT_ENABLED", "/rules/keys", `there is a "keys" section but rules.mechanics does not turn it on`);
+  if (rules.stacked && !stackedOn) c.error("MECHANIC_NOT_ENABLED", "/rules/stacked", `there is a "stacked" section but rules.mechanics does not turn it on`);
   if (!rules.mechanics.includes("multiColor")) {
     for (const k of multi) c.error("MECHANIC_NOT_ENABLED", at(k.path, "colors"), `the crate has "colors" but rules.mechanics does not turn "multiColor" on`);
   }
@@ -619,6 +670,25 @@ function checkMechanicRules(
   if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
   if (rules.ice && iceOn && picture) checkIceRules(c, rules.ice, picture, edges);
   if (rules.keys && keysOn && picture) checkKeyRules(c, rules.keys, picture, edges);
+  if (rules.stacked && stackedOn && picture) checkStackedRules(c, rules.stacked, picture);
+}
+
+/**
+ * The cubes under others against the picture (Task 46): each under a cube of the picture (a cell holds at most two cubes,
+ * so one entry per cell) and of a palette color. Nothing can strand one: collecting the top cube always uncovers it,
+ * reachable at once. The tray counting them is S2.
+ */
+function checkStackedRules(c: Checker, stacked: StackedInfo[], p: PictureInfo): void {
+  const n = p.width * p.height;
+  const seen = new Set<number>();
+  for (const m of stacked) {
+    if (m.cell >= n || p.cells[m.cell] === -1) {
+      c.error("STACKED_CELL", at(m.path, "cell"), m.cell >= n ? `cell ${m.cell} is outside the ${p.width}x${p.height} picture` : `cell ${m.cell} has no cube to stand on top`);
+    } else if (seen.has(m.cell)) {
+      c.error("DUPLICATE_STACKED_CELL", at(m.path, "cell"), `cell ${m.cell} has two cubes under it: a cell holds at most two`);
+    } else seen.add(m.cell);
+    if (m.color >= p.palette.length) c.error("STACKED_COLOR", at(m.path, "color"), `${m.color} is not a palette index 0..${p.palette.length - 1}`);
+  }
 }
 
 /**
@@ -988,8 +1058,9 @@ export function validateLevelDefinition(root: Json): ReadResult {
   if (has(root, "difficultyMetadata")) checkDifficulty(c, root.difficultyMetadata);
   const rules = v2 && has(root, "rules") ? checkRules(c, root.rules) : undefined;
 
-  const playable = picture ? checkPictureRules(c, picture) : false; // S1
-  if (tray) checkTrayRules(c, tray, palette, playable ? picture : undefined); // S2
+  const under = underCounts(rules, picture); // Task 46: the cubes under others count with the picture's
+  const playable = picture ? checkPictureRules(c, picture, under) : false; // S1
+  if (tray) checkTrayRules(c, tray, palette, playable ? picture : undefined, under); // S2
   if (tray && generation.ok && generation.columns !== undefined && generation.columns !== tray.length) {
     // S3
     c.error("COLUMN_COUNT_MISMATCH", "/tray/columns", `the tray has ${tray.length} columns but generation.columns is ${generation.columns}`);

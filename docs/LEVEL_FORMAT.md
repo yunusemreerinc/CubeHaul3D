@@ -7,8 +7,8 @@ okur; ikisi de aynı kurallarla doğrular ve aynı hataları aynı yerlerde bild
 |---|---|
 | **Şema sürümü** | `1` (klasik), `2` (opsiyonel mekanikler — §2.6, [`MECHANICS.md`](MECHANICS.md)) |
 | **JSON Schema** | [`LevelFormat/level-definition.v1.schema.json`](../LevelFormat/level-definition.v1.schema.json), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) (draft 2020-12, yapısal) |
-| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler), `key-vault` (v2, anahtar ve kilitler), `mixed-cargo` (v2, çok renkli kasalar) |
-| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 100 geçersiz + 19 geçerli dosya, beklenen sonuçlarıyla |
+| **Örnekler** | [`LevelFormat/examples/`](../LevelFormat/examples) — tam, statik ve yalnızca üretimli birer bölüm; `mystery-gift` (v2, gizemli küpler), `ice-window` (v2, buzlu küpler), `key-vault` (v2, anahtar ve kilitler), `mixed-cargo` (v2, çok renkli kasalar), `layer-cake` (v2, katmanlı küpler) |
+| **Ortak test verisi** | [`LevelFormat/fixtures/`](../LevelFormat/fixtures) — 119 geçersiz + 23 geçerli dosya, beklenen sonuçlarıyla |
 | **TypeScript okuyucu** | [`Tools/level-format/src/validate.ts`](../Tools/level-format/src/validate.ts) |
 | **C# okuyucu** | [`Assets/_CubeHaul/Levels/Scripts/`](../Assets/_CubeHaul/Levels/Scripts) — `CubeHaul.Levels`, Unity'ye bağımlı değil |
 
@@ -111,18 +111,19 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 
 | Alan | Tür | Zorunlu | Açıklama |
 |---|---|:-:|---|
-| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`, `"multiColor"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
+| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`, `"multiColor"`, `"stacked"`. Şimdilik bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`) |
 | `mystery` | nesne | `"mystery"` açıksa ✔ | `{ "cubes": [ { "cell": N, "reveal": "exposed" \| "neighborCollected" } ] }`, 1–4096 küp |
 | `ice` | nesne | `"ice"` açıksa ✔ | `{ "cubes": [ { "cell": N, "layers": 1..3 } ] }`, 1–4096 küp (Görev 43) |
 | `keys` | nesne | `"keys"` açıksa ✔ | `{ "cubes": [ { "cell": N, "key": "gold" } ], "locks": [ { "cell": M, "key": "gold" } ] }`, ikisi de zorunlu, 1–4096 girdi. Anahtar adı `^[a-z][a-z0-9-]{0,31}$`. Kilit bir küpteyse kilitli küp, boş hücredeyse kapı (Görev 44) |
+| `stacked` | nesne | `"stacked"` açıksa ✔ | `{ "cubes": [ { "cell": N, "color": K } ] }`, 1–4096 küp (Görev 46). Dolu hücrenin **altındaki** küp; `picture.cells[N]` üstteki küptür. Hücre başına bir tane, renk paletten |
 
 `"multiColor"` (Görev 45) `rules` altında bölüm almaz; verisi tepsideki `colors` kasalarıdır (§2.3). Açıkken en az
 bir kasa `colors` taşımalı (`MECHANIC_WITHOUT_DATA`, `/rules/mechanics/k`); kapalıyken `colors` taşıyan her kasa
 `MECHANIC_NOT_ENABLED` verir (`/tray/columns/c/r/colors`). JSON Schema'da bu bağ kökteki `allOf` koşuludur.
 
 Bir mekaniğin verisi ancak adı `mechanics`'te varsa bulunabilir; açılan her mekaniğin verisi zorunludur. Kanonik yazımda
-anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`); her küp ve kilit tek satırda, `cell`
-önce. Kurallar ve oyun davranışı:
+anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`), `stacked`; her küp ve kilit tek
+satırda, `cell` önce. Kurallar ve oyun davranışı:
 [`MECHANICS.md`](MECHANICS.md).
 
 ```json
@@ -230,6 +231,9 @@ Yalnızca üretim ayarı olan bölüm: [`heart.generated.level.json`](../LevelFo
 `"multiColor"`, 11 kasanın 3'ü çok renkli). Üretici çok renkli kasa yapmadığından `generation` bölümü yoktur; tepsi
 elle yazılmıştır.
 
+Katmanlı bölüm: [`layer-cake.level.json`](../LevelFormat/examples/layer-cake.level.json) (v2, `"stacked"`, 6 hücrede
+iki küp). Renk kapasitesi alt küpleri de sayar; üretici katman bilmediğinden tepsi elle yazılmıştır.
+
 Dosyaların biçimi kanoniktir: anahtarlar şema sırasında, resim satır satır, her kasa bir satırda. Bu yalnızca
 okunabilirlik ve diff içindir; okuyucular boşluk ve sıra bağımsızdır. Yazıcı:
 [`Tools/level-format/src/format.ts`](../Tools/level-format/src/format.ts).
@@ -280,14 +284,16 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 8. **S4** — `difficultyMetadata` var ama `tray` yoksa: `DIFFICULTY_WITHOUT_TRAY`. (Etiket–oran uyuşmazlığı
    `DIFFICULTY_LABEL_MISMATCH` bölüm yapısı kontrolünde verilir.)
 9. **S5** — `tray` de `generation` da yoksa: `NO_TRAY_OR_GENERATION ""`.
-10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §6):
+10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §6–7):
     `MECHANICS_NOT_COMBINABLE` (varsa S6 burada durur) → `MECHANIC_WITHOUT_DATA` → `MECHANIC_NOT_ENABLED` →
     `MECHANICS_NEED_TRAY` → (resim S1'i geçtiyse) `MYSTERY_CELL`, `DUPLICATE_MYSTERY_CELL`, `ICE_CELL`,
     `DUPLICATE_ICE_CELL` → (hepsi temizse) kilitlenme analizi: `MYSTERY_NEVER_REVEALED`, uyarı
     `MYSTERY_REVEALED_AT_START`, `ICE_NEVER_MELTS`. Katman sayısı (1–3) yapısaldır: `OUT_OF_RANGE` / `WRONG_TYPE`.
     Anahtarlar (Görev 44): her anahtar küpü için `KEY_CELL` ya da `DUPLICATE_KEY_CELL`, sonra `DUPLICATE_KEY`; her
     kilit için `LOCK_CELL` ya da `DUPLICATE_LOCK_CELL`, sonra `UNKNOWN_KEY`; uyarı `KEY_WITHOUT_LOCK` → (hepsi temizse)
-    `KEY_NEVER_COLLECTED`, `LOCK_NEVER_OPENS`. Anahtar adı deseni yapısaldır: `INVALID_VALUE`.
+    `KEY_NEVER_COLLECTED`, `LOCK_NEVER_OPENS`. Anahtar adı deseni yapısaldır: `INVALID_VALUE`. Katmanlı küpler
+    (Görev 46): her alt küp için `STACKED_CELL` ya da `DUPLICATE_STACKED_CELL`, sonra `STACKED_COLOR`; çıkmaz analizi
+    gerekmez. `TRAY_TOTAL_MISMATCH` (S4) alt küpleri de sayar.
 
 ### 5.2 Kodlar
 
@@ -307,7 +313,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `DUPLICATE_CRATE_ID` | hata | `…/id` | Aynı kasa kimliği ikinci kez | `crate-duplicate-id` |
 | `DUPLICATE_CRATE_COLOR` | hata | `…/colors/j/color` | Çok renkli kasada aynı renk iki kez (Görev 45) | `multicolor-duplicate-color` |
 | `CRATE_COLOR` | hata | `…/color` | Kasa rengi paletin dışında (çok renkli kasada `…/colors/j/color`) | `crate-color-outside-palette`, `multicolor-crate-color` |
-| `TRAY_TOTAL_MISMATCH` | hata | `/picture/palette/k` | `k` renginin kamyon toplamı ≠ küp sayısı | `tray-total-mismatch`, `tray-color-missing` |
+| `TRAY_TOTAL_MISMATCH` | hata | `/picture/palette/k` | `k` renginin kamyon toplamı ≠ küp sayısı (katmanlı bölümde alt küpler dahil) | `tray-total-mismatch`, `tray-color-missing`, `stacked-tray-short` |
 | `COLUMN_COUNT_MISMATCH` | hata | `/tray/columns` | Tepsi kolonu ≠ `generation.columns` (varsayılan 5) | `column-count-mismatch` |
 | `NO_TRAY_OR_GENERATION` | hata | `""` | İkisi de yok | `no-tray-or-generation` |
 | `DIFFICULTY_WITHOUT_TRAY` | hata | `/difficultyMetadata` | Zorluk var, statik tepsi yok | `difficulty-without-tray` |
@@ -337,6 +343,9 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `KEY_NEVER_COLLECTED` | hata | `/rules/keys/cubes/k` | Anahtar küpü hiçbir oyunda toplanamaz (kendi kilidinin arkasında, döngü, kendi kapılarıyla çevrili) | `keys-behind-own-lock`, `keys-cycle`, `keys-walled-in` |
 | `LOCK_NEVER_OPENS` | hata | `/rules/keys/locks/k` | Kilidin anahtarı hiç kazanılmaz | aynı üçü |
 | `KEY_WITHOUT_LOCK` | uyarı | `/rules/keys/cubes/k` | Anahtar hiçbir kilidi açmıyor | – |
+| `STACKED_CELL` | hata | `/rules/stacked/cubes/k/cell` | Alt küp boş ya da resim dışı hücrede (Görev 46) | `stacked-cell-empty`, `stacked-cell-outside` |
+| `DUPLICATE_STACKED_CELL` | hata | `/rules/stacked/cubes/k/cell` | Bir hücrenin altında iki küp | `stacked-cell-duplicate` |
+| `STACKED_COLOR` | hata | `/rules/stacked/cubes/k/color` | Alt küpün rengi paletin dışında | `stacked-color-outside` |
 
 JSON Schema yapısal kuralların tamamını içerir (`anyOf` ile S5, `dependentRequired` ile S4); alanlar arası kuralları
 (uzunluk, renk indeksi, toplamlar, etiket, kolon sayısı) yalnızca doğrulayıcılar uygular. Hangi geçersiz dosyanın

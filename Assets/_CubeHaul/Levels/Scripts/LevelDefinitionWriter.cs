@@ -132,7 +132,7 @@ namespace CubeHaul.Levels
                 string key = members[i].Key;
                 JsonValue v = members[i].Value;
                 string mc = i < members.Count - 1 ? "," : "";
-                if ((key == Mechanics.MysteryName || key == Mechanics.IceName) && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
+                if ((key == Mechanics.MysteryName || key == Mechanics.IceName || key == Mechanics.StackedName) && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
                 {
                     IReadOnlyList<JsonValue> cubes = v.Get("cubes").Items;
                     lines.Add("    " + Quote(key) + ": {");
@@ -242,6 +242,29 @@ namespace CubeHaul.Levels
                 keys.Set("cubes", KeyList(rules.Keys.Cubes, k => k.Cell, k => k.Key));
                 keys.Set("locks", KeyList(rules.Keys.Locks, l => l.Cell, l => l.Key));
                 o.Set(Mechanics.KeysName, keys);
+            }
+            if (rules.Stacked != null)
+            {
+                JsonValue stacked = JsonValue.NewObject();
+                if (rules.Stacked.Cubes == null) stacked.Set("cubes", JsonValue.Null);
+                else
+                {
+                    JsonValue cubes = JsonValue.NewArray();
+                    foreach (StackedCubeDefinition c in rules.Stacked.Cubes)
+                    {
+                        if (c == null)
+                        {
+                            cubes.Add(JsonValue.Null);
+                            continue;
+                        }
+                        JsonValue cube = JsonValue.NewObject();
+                        cube.Set("cell", Number(c.Cell));
+                        cube.Set("color", Number(c.Color));
+                        cubes.Add(cube);
+                    }
+                    stacked.Set("cubes", cubes);
+                }
+                o.Set(Mechanics.StackedName, stacked);
             }
             return o;
         }

@@ -212,7 +212,7 @@ namespace CubeHaul.Presentation.Trucks
                 if (motion.State == TruckState.Load && !motion.CargoVisible && grid != null)
                 {
                     Active a = byMotion[motion];
-                    GameObject cube = grid.TakeCube(motion.Cell);
+                    GameObject cube = grid.TakeCube(motion.Cell, motion.Color);
                     if (cube == null) continue;
                     a.LoadCube = cube;
                     a.LoadFrom = cube.transform.position;
@@ -224,7 +224,7 @@ namespace CubeHaul.Presentation.Trucks
         void OnCollected(TruckMotion motion)
         {
             if (grid == null || !byMotion.TryGetValue(motion, out Active a)) return;
-            GameObject cube = grid.TakeCube(motion.Cell);
+            GameObject cube = grid.TakeCube(motion.Cell, motion.Color);
             if (cube == null) return;
             a.LoadCube = cube;
             a.LoadFrom = cube.transform.position;
