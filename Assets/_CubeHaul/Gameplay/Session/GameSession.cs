@@ -40,6 +40,8 @@ namespace CubeHaul.Gameplay.Session
         int keysTold;
         /// <summary>Locks opened so far that <see cref="LockOpened"/> has told about (Board.OpenedCount).</summary>
         int locksTold;
+        /// <summary>Cubes uncovered so far that <see cref="CubeUncovered"/> has told about (Board.UncoveredCount).</summary>
+        int uncoversTold;
 
         public GameSession(GameEngine game)
         {
@@ -53,6 +55,7 @@ namespace CubeHaul.Gameplay.Session
             cracksTold = game.Board.CrackCount;
             keysTold = game.Board.EarnedCount;
             locksTold = game.Board.OpenedCount;
+            uncoversTold = game.Board.UncoveredCount;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -76,6 +79,7 @@ namespace CubeHaul.Gameplay.Session
             cracksTold = Game.Board.CrackCount;
             keysTold = Game.Board.EarnedCount;
             locksTold = Game.Board.OpenedCount;
+            uncoversTold = Game.Board.UncoveredCount;
         }
 
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
@@ -178,6 +182,12 @@ namespace CubeHaul.Gameplay.Session
         /// Raised once per lock, in order, after the <see cref="KeyCollected"/> that opened it. The rule is the board's.
         /// </summary>
         public event Action<int, int> LockOpened;
+        /// <summary>
+        /// A stacked cell's top cube was collected and the cube under it is the cell's cube now (Task 46,
+        /// docs/MECHANICS.md): its cell and that cube's color. Raised once per cell, in the frame the top cube was collected,
+        /// after <see cref="CubeCollected"/>. The cube can be claimed at once; the cell still blocks the way.
+        /// </summary>
+        public event Action<int, int> CubeUncovered;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -321,7 +331,7 @@ namespace CubeHaul.Gameplay.Session
 
         /// <summary>
         /// Raises <see cref="CubeRevealed"/>, <see cref="IceCracked"/>, <see cref="KeyCollected"/> and
-        /// <see cref="LockOpened"/> for what the board logged since the last time (Tasks 42–44).
+        /// <see cref="LockOpened"/> and <see cref="CubeUncovered"/> for what the board logged since the last time (Tasks 42–44, 46).
         /// </summary>
         void TellReveals()
         {
@@ -345,6 +355,11 @@ namespace CubeHaul.Gameplay.Session
             {
                 (int cell, int key) = board.OpenedAt(locksTold++);
                 LockOpened?.Invoke(cell, key);
+            }
+            while (uncoversTold < board.UncoveredCount)
+            {
+                (int cell, int color) = board.UncoveredAt(uncoversTold++);
+                CubeUncovered?.Invoke(cell, color);
             }
         }
 

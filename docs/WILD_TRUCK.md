@@ -66,6 +66,10 @@ düşüyor; diğer renklerin kotası değişmiyor. Kotası bitmiş renk için ka
 asla taşımıyor. `WildSource.Color` taşınan renk, `CountLeft` kasanın kalan bütün kamyonları. Bütün kotalar bitince
 kasa slottan ya da tepsiden çıkıyor.
 
+**Katmanlı küp (Görev 46, [MECHANICS.md](MECHANICS.md) §6):** yığına dokunmak her zaman **üstteki** küpü seçer;
+alttaki küp üstteki toplanana dek seçilemez. Üstteki toplanınca alttaki sıradan bir küp gibi seçilir ve kendi renginin
+kasasından kamyon alır. Kural değişmedi: joker kamyon `Board`'un hedef ve erişim kurallarını kullanır.
+
 ## 3. Muhasebe ve değişmez kural
 
 Her renk için şu eşitlik oyunun her anında geçerli:

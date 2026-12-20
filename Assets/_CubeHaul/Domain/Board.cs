@@ -42,6 +42,14 @@ namespace CubeHaul.Domain
     /// driven stays valid. Earned keys and opened locks are logged in order (<see cref="EarnedCount"/>,
     /// <see cref="OpenedCount"/>).
     ///
+    /// Stacked cubes (Task 46): a cell may hold two cubes, one on top of the other. <see cref="Cell"/> is always the color
+    /// of the cube a truck can take there (the top one while there are two); <see cref="UnderOf"/> the one under it.
+    /// Collecting the top cube (<see cref="Eat"/>) uncovers the one under it: the cell stays full, so it still blocks the
+    /// way and opens nothing, and that cube is reachable at once (the cell was reachable a moment ago, and open space
+    /// never closes). Both cubes count from the start (remaining, by color), so the tray carries a truck for each.
+    /// Uncovered cubes are logged in order (<see cref="UncoveredCount"/>). A cell has at most two cubes; stacks are not
+    /// combined with the other rules yet.
+    ///
     /// Not thread-safe (shared scratch buffers); use one Board per thread.
     /// </summary>
     public sealed class Board
@@ -108,6 +116,15 @@ namespace CubeHaul.Domain
         int lockedCount;
         int keyMark;
 
+        // Stacked cubes (Task 46): null on a board without them. under[cell] = the color of the cube under the cell's cube,
+        // Cells.Empty for none (a single cube, or already uncovered); uncovered[0..uncoveredCount) = the cells whose top
+        // cube was collected, in order, and uncoveredColor the color then on top.
+        readonly int[] under;
+        readonly int[] uncovered;
+        readonly int[] uncoveredColor;
+        int uncoveredCount;
+        int stackedCount;
+
         // Scratch, reused by Flood / UpdateDepths / OpensUp.
         readonly int[] stack;
         readonly int[] opened;
@@ -164,6 +181,26 @@ namespace CubeHaul.Domain
                 if (c == Cells.Empty) continue;
                 if (c < 0 || c >= colorCount) throw new ArgumentException($"cell {i} has color {c}, outside 0..{colorCount - 1}", nameof(cells));
                 remainingByColor[c]++;
+            }
+            if (rules != null && rules.Stacked.Count > 0)
+            {
+                // Not combined yet (docs/MECHANICS.md): a level has stacks or another rule.
+                if (rules.Mystery.Count > 0 || rules.Ice.Count > 0 || rules.Keys.Count > 0 || rules.Locks.Count > 0)
+                    throw new ArgumentException("stacked cubes cannot be combined with mystery, ice or keys yet", nameof(rules));
+                under = new int[n];
+                for (int i = 0; i < n; i++) under[i] = Cells.Empty;
+                uncovered = new int[rules.Stacked.Count];
+                uncoveredColor = new int[rules.Stacked.Count];
+                foreach (StackedCube s in rules.Stacked)
+                {
+                    if (s.Cell < 0 || s.Cell >= n) throw new ArgumentException($"stacked cube under cell {s.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (this.cells[s.Cell] == Cells.Empty) throw new ArgumentException($"stacked cube under cell {s.Cell}, which has no cube on top", nameof(rules));
+                    if (s.Color < 0 || s.Color >= colorCount) throw new ArgumentException($"the cube under cell {s.Cell} has color {s.Color}, outside 0..{colorCount - 1}", nameof(rules));
+                    if (under[s.Cell] != Cells.Empty) throw new ArgumentException($"cell {s.Cell} has two cubes under it", nameof(rules));
+                    under[s.Cell] = s.Color;
+                    remainingByColor[s.Color]++;
+                    stackedCount++;
+                }
             }
             reachItems = new int[colorCount][];
             for (int c = 0; c < colorCount; c++) reachItems[c] = new int[remainingByColor[c]];
@@ -276,6 +313,7 @@ namespace CubeHaul.Domain
                 remaining++;
                 if (IsExposed(i)) Expose(i);
             }
+            remaining += stackedCount;
         }
 
         /// <summary>A copy of another board as it is now (<see cref="Copy"/>): every cell, claim and reachable set.</summary>
@@ -320,6 +358,11 @@ namespace CubeHaul.Domain
             earnedCount = from.earnedCount;
             openedCount = from.openedCount;
             lockedCount = from.lockedCount;
+            under = (int[])from.under?.Clone();
+            uncovered = (int[])from.uncovered?.Clone();
+            uncoveredColor = (int[])from.uncoveredColor?.Clone();
+            uncoveredCount = from.uncoveredCount;
+            stackedCount = from.stackedCount;
             int n = cells.Length;
             stack = new int[n];
             opened = new int[n];
@@ -496,6 +539,37 @@ namespace CubeHaul.Domain
             return (int[])keyLocks[key].Clone();
         }
 
+        /// <summary>The board has stacked cubes (Task 46), still stacked or uncovered.</summary>
+        public bool HasStacked => under != null;
+
+        /// <summary>
+        /// The color of the cube under this cell's cube (Task 46), or <see cref="Cells.Empty"/>: a single cube, an empty
+        /// cell, or one whose top cube is collected already.
+        /// </summary>
+        public int UnderOf(int i) => under == null ? Cells.Empty : under[i];
+
+        /// <summary>Are there two cubes in this cell now (Task 46)? Only the top one (<see cref="Cell"/>) can be taken.</summary>
+        public bool IsStacked(int i) => under != null && under[i] != Cells.Empty;
+
+        /// <summary>
+        /// The layer of the cube a truck can take in this cell (Task 46): <see cref="StackedCube.Top"/> while another is under
+        /// it, <see cref="StackedCube.Ground"/> for a single cube, -1 for an empty cell. A cube's identity is (x, y, layer).
+        /// </summary>
+        public int LayerOf(int i) => cells[i] == Cells.Empty ? -1 : IsStacked(i) ? StackedCube.Top : StackedCube.Ground;
+
+        /// <summary>Cells with two cubes still.</summary>
+        public int StackedCount => stackedCount;
+
+        /// <summary>Cubes uncovered so far (their top cube collected), from the start; <see cref="UncoveredAt"/> lists them.</summary>
+        public int UncoveredCount => uncoveredCount;
+
+        /// <summary>The <paramref name="k"/>-th cell uncovered (0 = first) and the color of the ground cube it showed.</summary>
+        public (int cell, int color) UncoveredAt(int k)
+        {
+            if (k < 0 || k >= uncoveredCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return (uncovered[k], uncoveredColor[k]);
+        }
+
         /// <summary>
         /// Mystery cubes revealed so far, from the start of the level (those exposed from the start included). Each is
         /// revealed once; <see cref="RevealedAt"/> lists them in order, so a listener keeps how many it has seen.
@@ -533,6 +607,12 @@ namespace CubeHaul.Domain
             {
                 int c = claimedItems[k];
                 seen[c] = seenStamp;
+                if (under != null && under[c] != Cells.Empty)
+                {
+                    // A top cube (Task 46) uncovers the one under it, reachable at once, and opens nothing around it.
+                    if (under[c] == color) return true;
+                    continue;
+                }
                 stack[stackSize++] = c;
             }
             if (keyOf != null && OpensUpWithKeys(color)) return true;
@@ -680,11 +760,32 @@ namespace CubeHaul.Domain
             RemoveReachable(c, i);
             remaining--;
             remainingByColor[c]--;
+            if (under != null && under[i] != Cells.Empty)
+            {
+                Uncover(i);
+                return;
+            }
             // It was reachable, so it connects to an open edge; so does any sealed gap it touches.
             Flood(i);
             if (hiddenCount > 0) RevealAround(i);
             if (icedCount > 0) CrackAround(i);
             if (keyOf != null && keyOf[i] >= 0) EarnKey(keyOf[i], i);
+        }
+
+        /// <summary>
+        /// The top cube in <paramref name="i"/> was just collected (Task 46): the one under it is the cell's cube now. The
+        /// cell stays full (nothing opens), and that cube is reachable at once: the cell was reachable when its top cube was
+        /// claimed or taken, and open space never closes.
+        /// </summary>
+        void Uncover(int i)
+        {
+            int c = under[i];
+            cells[i] = c;
+            under[i] = Cells.Empty;
+            stackedCount--;
+            uncovered[uncoveredCount] = i;
+            uncoveredColor[uncoveredCount++] = c;
+            if (IsExposed(i)) AddReachable(c, i);
         }
 
         // ---- internals, for the tests (I-09) ----

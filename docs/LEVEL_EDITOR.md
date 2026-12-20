@@ -42,7 +42,7 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `SetCell(..., Empty)` o hücrenin gizemini siler; yeni resim (yeniden kantizasyon) listeyi temizler.
 - `ToDefinition`: gizemli küp varsa şema v2 + `rules`, yoksa v1. JSON'dan okunan v2 bölüm kurallarıyla gelir.
 - `Problems()`: gizemli küpler varken açgözlü çözücü kurallarla tahtayı bitiremiyorsa bunu söyler. Bu editör
-  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §8).
+  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §9).
 - Üretim (`LevelBaker`) tepsiyi klasik resim için kurar, zorluğu bölümün kurallarıyla ölçer.
 - **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
   Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
@@ -70,6 +70,18 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `Problems()`: doğrulayıcı hiç toplanamayan anahtarı ve hiç açılmayan kilidi (`KEY_NEVER_COLLECTED`,
   `LOCK_NEVER_OPENS`), bilinmeyen anahtarı (`UNKNOWN_KEY`) bildirir; ardından kurallı çıkmaz analizi ve açgözlü çözücü.
 - **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Keys Sample**.
+
+### Katmanlı küpler (Görev 46, temel destek)
+
+- `SetUnder(x, y, renk)`: hücrenin küpünün altına o renkte bir küp koyar (resmin küpü üstteki olur); `-1` kaldırır.
+  Boş hücrede, paletin dışındaki renkle ve gizemli/buzlu/anahtarlı taslakta olmaz; bunlar da katmanlı taslağa eklenmez.
+- `UnderAt`, `StackedCubes`, `HasStacked`; `HasMechanics` katmanları da sayar. `SetCell(..., Empty)` o hücrenin alt
+  küpünü siler, yeniden kantizasyon listeyi temizler. Renk birleştirme/silme alt küpleri de taşır. `ToDefinition`: alt
+  küp varsa şema v2 + `rules.stacked`.
+- Alt küp eklemek tepsiyi değiştirmez: üretici katman bilmez (`LevelBaker` reddeder), tepsi elle yazılır. `Problems()`
+  hangi rengin kamyonunun eksik olduğunu söyler (`TRAY_TOTAL_MISMATCH` alt küpleri de sayar).
+- Önizleme (`LevelPreview`) alt küpü koyu bir çerçeve olarak, üst küpü içinde çizer; açıklama `· N STACKED` ekler.
+- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Stacked Sample**.
 
 ## 2. Pencere
 

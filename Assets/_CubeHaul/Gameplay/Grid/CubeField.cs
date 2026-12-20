@@ -30,7 +30,9 @@ namespace CubeHaul.Gameplay.Grid
     /// the board still hides is <see cref="CubeState.Hidden"/> (Task 42), and an iced cube keeps its state but shows its
     /// layers of ice (<see cref="IceOf"/>, Task 43). A key cube shows its key and a locked cube its padlock until the
     /// board opens it, and an empty cell with a closed gate shows the gate (<see cref="KeyOf"/>, <see cref="LockOf"/>,
-    /// Task 44). Nothing here (and nothing in the view) uses
+    /// Task 44). A stacked cell (Task 46) has a second cube under its own (<see cref="UnderOf"/>): <see cref="ColorOf"/> is
+    /// the top one, the one a truck takes; once the board has collected it, the one under it is the cell's cube (its color
+    /// in <see cref="ColorOf"/>, nothing under it any more). Nothing here (and nothing in the view) uses
     /// physics to decide anything.
     /// </summary>
     public sealed class CubeField
@@ -42,9 +44,20 @@ namespace CubeHaul.Gameplay.Grid
         readonly short[] keys;
         /// <summary>The key of the closed lock a cell shows, on a cube or a gate (-1: none), Task 44.</summary>
         readonly short[] locks;
+        /// <summary>The color of the cube under the cell's cube (Task 46), or Cells.Empty.</summary>
+        readonly int[] under;
         readonly RectD field;
 
-        public CubeField(PictureDefinition picture)
+        public CubeField(PictureDefinition picture) : this(picture, null)
+        {
+        }
+
+        /// <param name="picture">The level's picture: the top cube of each cell.</param>
+        /// <param name="underColors">
+        /// Stacked cubes (Task 46): per cell the color of the cube under the picture's cube, or Cells.Empty
+        /// (<c>LevelRules.UnderColors</c>); null for none.
+        /// </param>
+        public CubeField(PictureDefinition picture, int[] underColors)
         {
             if (picture == null) throw new ArgumentNullException(nameof(picture));
             if (picture.Width < 1 || picture.Height < 1 || picture.Cells == null || picture.Cells.Length != picture.Width * picture.Height)
@@ -65,6 +78,21 @@ namespace CubeHaul.Gameplay.Grid
                 if (colors[i] < 0 || colors[i] >= Palette.Length) throw new ArgumentException($"cell {i} has color {colors[i]} outside the palette", nameof(picture));
                 states[i] = CubeState.Present;
                 PresentCount++;
+            }
+            under = new int[colors.Length];
+            for (int i = 0; i < under.Length; i++) under[i] = Cells.Empty;
+            if (underColors != null)
+            {
+                if (underColors.Length != colors.Length) throw new ArgumentException("one color per cell under the picture", nameof(underColors));
+                for (int i = 0; i < under.Length; i++)
+                {
+                    int c = underColors[i];
+                    if (c == Cells.Empty) continue;
+                    if (colors[i] == Cells.Empty) throw new ArgumentException($"a cube under cell {i}, which has none on top", nameof(underColors));
+                    if (c < 0 || c >= Palette.Length) throw new ArgumentException($"the cube under cell {i} has color {c} outside the palette", nameof(underColors));
+                    under[i] = c;
+                    StackedCount++;
+                }
             }
             field = DesignLayout.Field(Width, Height);
             CellSize = field.Width / Width;
@@ -93,6 +121,19 @@ namespace CubeHaul.Gameplay.Grid
         public int GateCount { get; private set; }
         /// <summary>Cubes shown: present, claimed and hidden.</summary>
         public int VisibleCount => PresentCount + ClaimedCount + HiddenCount;
+        /// <summary>Cells shown with a second cube under their own (Task 46).</summary>
+        public int StackedCount { get; private set; }
+        /// <summary>Cubes uncovered so far (their top cube collected, Task 46).</summary>
+        public int UncoveredCount { get; private set; }
+
+        /// <summary>The color of the cube shown under this cell's cube (Task 46), or -1: none, or already uncovered.</summary>
+        public int UnderOf(int cell) => under[cell];
+
+        /// <summary>Two cubes shown in this cell (Task 46): <see cref="ColorOf"/> on top of <see cref="UnderOf"/>.</summary>
+        public bool IsStacked(int cell) => under[cell] != Cells.Empty;
+
+        /// <summary>The color of the cube standing on the ground (Task 46): the one under, or the cell's only cube; -1 for none.</summary>
+        public int GroundColorOf(int cell) => under[cell] != Cells.Empty ? under[cell] : colors[cell];
 
         /// <summary>
         /// Palette index of the cell's cube (its real color, even while it is hidden: a view shows
@@ -182,13 +223,16 @@ namespace CubeHaul.Gameplay.Grid
                     }
                     continue;
                 }
+                // A stacked cell whose top cube the board has collected (Task 46): the cube under it is the cell's cube now.
+                bool uncovered = under[i] != Cells.Empty && board.UnderOf(i) == Cells.Empty;
+                if (uncovered) Uncover(i);
                 CubeState now = board.Cell(i) == Cells.Empty ? CubeState.Empty
                     : board.IsClaimed(i) ? CubeState.Claimed
                     : board.IsHidden(i) ? CubeState.Hidden
                     : CubeState.Present;
                 int layers = now == CubeState.Empty ? 0 : board.IceLayers(i);
                 bool marks = SetMarks(i, now == CubeState.Empty ? -1 : board.KeyOf(i), now == CubeState.Empty ? -1 : board.LockOf(i));
-                if (now == s && layers == ice[i])
+                if (now == s && layers == ice[i] && !uncovered)
                 {
                     if (marks)
                     {
@@ -218,10 +262,19 @@ namespace CubeHaul.Gameplay.Grid
             return true;
         }
 
-        /// <summary>This cell's cube was collected: it is no longer shown.</summary>
+        /// <summary>
+        /// This cell's cube was collected: it is no longer shown. On a stacked cell (Task 46) that is the top one: the cube
+        /// under it is the cell's cube now, present.
+        /// </summary>
         public bool MarkCollected(int cell)
         {
             if (states[cell] == CubeState.Empty) return false;
+            if (under[cell] != Cells.Empty)
+            {
+                Uncover(cell);
+                Set(cell, CubeState.Present);
+                return true;
+            }
             Set(cell, CubeState.Empty);
             if (ice[cell] != 0)
             {
@@ -260,6 +313,15 @@ namespace CubeHaul.Gameplay.Grid
                 changed = true;
             }
             return changed;
+        }
+
+        /// <summary>The top cube of a stacked cell is gone (Task 46): the one under it takes its place.</summary>
+        void Uncover(int cell)
+        {
+            colors[cell] = under[cell];
+            under[cell] = Cells.Empty;
+            StackedCount--;
+            UncoveredCount++;
         }
 
         void Set(int cell, CubeState now)

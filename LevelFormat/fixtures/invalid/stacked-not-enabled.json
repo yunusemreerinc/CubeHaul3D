@@ -1,0 +1,67 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "stacked-off",
+  "themeId": "default",
+  "name": "Stacked Off",
+  "picture": {
+    "width": 3,
+    "height": 3,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "ice"
+    ],
+    "ice": {
+      "cubes": [
+        {
+          "cell": 4,
+          "layers": 1
+        }
+      ]
+    },
+    "stacked": {
+      "cubes": [
+        {
+          "cell": 0,
+          "color": 0
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 8
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

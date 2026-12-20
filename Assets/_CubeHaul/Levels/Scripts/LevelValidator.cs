@@ -50,13 +50,15 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
         static readonly string[] IceKeys = { "cubes" };
         static readonly string[] IceCubeKeys = { "cell", "layers" };
         static readonly string[] KeysKeys = { "cubes", "locks" };
+        static readonly string[] StackedKeys = { "cubes" };
+        static readonly string[] StackedCubeKeys = { "cell", "color" };
         static readonly string[] KeyCubeKeys = { "cell", "key" };
         static readonly string[] LockKeys = { "cell", "key" };
         /// <summary>A key's name: a lowercase word, as in "gold" or "red-2".</summary>
@@ -148,8 +150,9 @@ namespace CubeHaul.Levels
             if (root.Has("difficultyMetadata")) CheckDifficulty(c, root.Get("difficultyMetadata"));
             RulesInfo rules = v2 && root.Has("rules") ? CheckRules(c, root.Get("rules")) : null;
 
-            bool playable = picture != null && CheckPictureRules(c, picture); // S1
-            if (tray != null) CheckTrayRules(c, tray, palette, playable ? picture : null); // S2
+            int[] under = UnderCounts(rules, picture); // Task 46: the cubes under others count with the picture's
+            bool playable = picture != null && CheckPictureRules(c, picture, under); // S1
+            if (tray != null) CheckTrayRules(c, tray, palette, playable ? picture : null, under); // S2
             if (tray != null && generationOk && generationColumns.HasValue && generationColumns.Value != tray.Count) // S3
                 c.Error(IssueCodes.ColumnCountMismatch, "/tray/columns",
                     $"the tray has {tray.Count} columns but generation.columns is {generationColumns.Value}");
@@ -239,8 +242,29 @@ namespace CubeHaul.Levels
             picture = new PictureInfo { Width = width.Value, Height = height.Value, Palette = palette, Cells = cells };
         }
 
+        /// <summary>
+        /// The cubes under the picture's cubes (Task 46), by color: only well-placed ones (on a cube of the picture, a
+        /// palette color, the first for their cell) of a level that turns stacks on; null when there are none. The rest is
+        /// reported with the rules (S6).
+        /// </summary>
+        static int[] UnderCounts(RulesInfo rules, PictureInfo p)
+        {
+            if (rules?.Stacked == null || !rules.Mechanics.Contains(Mechanics.StackedName) || p == null) return null;
+            var counts = new int[p.Palette.Length];
+            var seen = new HashSet<int>();
+            bool any = false;
+            foreach (StackedInfo m in rules.Stacked)
+            {
+                if (m.Cell >= p.Cells.Length || p.Cells[m.Cell] < 0 || p.Cells[m.Cell] >= p.Palette.Length) continue;
+                if (m.Color >= p.Palette.Length || !seen.Add(m.Cell)) continue;
+                counts[m.Color]++;
+                any = true;
+            }
+            return any ? counts : null;
+        }
+
         /// <summary>S1: the cells against the size and the palette. True if the picture is playable.</summary>
-        static bool CheckPictureRules(Checker c, PictureInfo p)
+        static bool CheckPictureRules(Checker c, PictureInfo p, int[] under)
         {
             const string path = "/picture";
             if (p.Cells.Length != p.Width * p.Height)
@@ -272,7 +296,7 @@ namespace CubeHaul.Levels
                 return false;
             }
             for (int k = 0; k < used.Length; k++)
-                if (used[k] == 0) c.Warn(IssueCodes.UnusedPaletteColor, Pointer.At(path + "/palette", k), $"palette color {k} is not used by any cell");
+                if (used[k] == 0 && (under == null || under[k] == 0)) c.Warn(IssueCodes.UnusedPaletteColor, Pointer.At(path + "/palette", k), $"palette color {k} is not used by any cell");
             var seen = new Dictionary<string, int>(StringComparer.Ordinal);
             for (int k = 0; k < p.Palette.Length; k++)
             {
@@ -355,7 +379,7 @@ namespace CubeHaul.Levels
         }
 
         /// <summary>S2: the tray against itself and the picture.</summary>
-        static void CheckTrayRules(Checker c, List<List<CrateInfo>> columns, string[] palette, PictureInfo picture)
+        static void CheckTrayRules(Checker c, List<List<CrateInfo>> columns, string[] palette, PictureInfo picture, int[] under)
         {
             var crates = new List<CrateInfo>();
             foreach (List<CrateInfo> col in columns) crates.AddRange(col);
@@ -401,6 +425,7 @@ namespace CubeHaul.Levels
                 int cubes = 0;
                 foreach (int x in picture.Cells)
                     if (x == color) cubes++;
+                if (under != null) cubes += under[color];
                 long trucks = 0;
                 foreach (CrateInfo k in crates) trucks += k.TrucksOf(color);
                 if (cubes != trucks)
@@ -418,6 +443,8 @@ namespace CubeHaul.Levels
             public List<IceInfo> Ice;
             /// <summary>The keys and locks (null without a "keys" section).</summary>
             public KeysInfo Keys;
+            /// <summary>The cubes under others (null without a "stacked" section): cell, color and path of each.</summary>
+            public List<StackedInfo> Stacked;
 
             public bool HasData(string mechanic)
             {
@@ -426,6 +453,7 @@ namespace CubeHaul.Levels
                     case Levels.Mechanics.MysteryName: return Mystery != null;
                     case Levels.Mechanics.IceName: return Ice != null;
                     case Levels.Mechanics.KeysName: return Keys != null;
+                    case Levels.Mechanics.StackedName: return Stacked != null;
                     default: return false;
                 }
             }
@@ -442,6 +470,13 @@ namespace CubeHaul.Levels
         {
             public int Cell;
             public string Key;
+            public string Path;
+        }
+
+        sealed class StackedInfo
+        {
+            public int Cell;
+            public int Color;
             public string Path;
         }
 
@@ -484,7 +519,28 @@ namespace CubeHaul.Levels
             if (v.Has(Mechanics.MysteryName)) info.Mystery = CheckMystery(c, v.Get(Mechanics.MysteryName));
             if (v.Has(Mechanics.IceName)) info.Ice = CheckIce(c, v.Get(Mechanics.IceName));
             if (v.Has(Mechanics.KeysName)) info.Keys = CheckKeys(c, v.Get(Mechanics.KeysName));
+            if (v.Has(Mechanics.StackedName)) info.Stacked = CheckStacked(c, v.Get(Mechanics.StackedName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        static List<StackedInfo> CheckStacked(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.StackedName;
+            if (!c.Object(v, path, StackedKeys, StackedKeys) || !v.Has("cubes")) return null;
+            IReadOnlyList<JsonValue> cubes = c.ArrayOfLength(v.Get("cubes"), path + "/cubes", 1, MaxCell + 1);
+            if (cubes == null) return null;
+            var output = new List<StackedInfo>();
+            for (int k = 0; k < cubes.Count; k++)
+            {
+                string p = Pointer.At(path + "/cubes", k);
+                JsonValue m = cubes[k];
+                if (!c.Object(m, p, StackedCubeKeys, StackedCubeKeys)) continue;
+                int? cell = m.Has("cell") ? c.Integer(m.Get("cell"), p + "/cell", 0, MaxCell) : null;
+                // Range is a rule (STACKED_COLOR, against the palette); here only the type, as for a crate's color.
+                int? color = m.Has("color") ? c.Integer(m.Get("color"), p + "/color", 0, MaxSafeInteger) : null;
+                if (cell.HasValue && color.HasValue) output.Add(new StackedInfo { Cell = cell.Value, Color = color.Value, Path = p });
+            }
+            return output;
         }
 
         static KeysInfo CheckKeys(Checker c, JsonValue v)
@@ -606,6 +662,7 @@ namespace CubeHaul.Levels
             bool mysteryOn = rules.Mechanics.Contains(Mechanics.MysteryName);
             bool iceOn = rules.Mechanics.Contains(Mechanics.IceName);
             bool keysOn = rules.Mechanics.Contains(Mechanics.KeysName);
+            bool stackedOn = rules.Mechanics.Contains(Mechanics.StackedName);
             if (rules.Mystery != null && !mysteryOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.MysteryName,
                     $"there is a \"{Mechanics.MysteryName}\" section but rules.mechanics does not turn it on");
@@ -615,6 +672,9 @@ namespace CubeHaul.Levels
             if (rules.Keys != null && !keysOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.KeysName,
                     $"there is a \"{Mechanics.KeysName}\" section but rules.mechanics does not turn it on");
+            if (rules.Stacked != null && !stackedOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.StackedName,
+                    $"there is a \"{Mechanics.StackedName}\" section but rules.mechanics does not turn it on");
             if (!rules.Mechanics.Contains(Mechanics.MultiColorName))
                 foreach (CrateInfo k in multi)
                     c.Error(IssueCodes.MechanicNotEnabled, k.Path + "/colors",
@@ -624,6 +684,28 @@ namespace CubeHaul.Levels
             if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
             if (rules.Ice != null && iceOn && picture != null) CheckIceRules(c, rules.Ice, picture, edges);
             if (rules.Keys != null && keysOn && picture != null) CheckKeyRules(c, rules.Keys, picture, edges);
+            if (rules.Stacked != null && stackedOn && picture != null) CheckStackedRules(c, rules.Stacked, picture);
+        }
+
+        /// <summary>
+        /// The cubes under others against the picture (Task 46): each under a cube of the picture (a cell has at most two
+        /// cubes, so one entry per cell) and of a palette color. Nothing can strand one: collecting the top cube always
+        /// uncovers it, reachable at once, so there is no dead end to look for. The tray counting them is S2.
+        /// </summary>
+        static void CheckStackedRules(Checker c, List<StackedInfo> stacked, PictureInfo p)
+        {
+            int n = p.Width * p.Height;
+            var seen = new HashSet<int>();
+            foreach (StackedInfo m in stacked)
+            {
+                if (m.Cell >= n || p.Cells[m.Cell] == LevelDefinition.Empty)
+                    c.Error(IssueCodes.StackedCell, m.Path + "/cell",
+                        m.Cell >= n ? $"cell {m.Cell} is outside the {p.Width}x{p.Height} picture" : $"cell {m.Cell} has no cube to stand on top");
+                else if (!seen.Add(m.Cell))
+                    c.Error(IssueCodes.DuplicateStackedCell, m.Path + "/cell", $"cell {m.Cell} has two cubes under it: a cell holds at most two");
+                if (m.Color >= p.Palette.Length)
+                    c.Error(IssueCodes.StackedColor, m.Path + "/color", $"{m.Color} is not a palette index 0..{p.Palette.Length - 1}");
+            }
         }
 
         /// <summary>
@@ -896,6 +978,14 @@ namespace CubeHaul.Levels
                     for (int j = 0; j < lockList.Length; j++)
                         lockList[j] = new LockDefinition((int)locks[j].Get("cell").Number, locks[j].Get("key").String);
                     rules.Keys = new KeyRules { Cubes = keyList, Locks = lockList };
+                }
+                if (r.Has(Mechanics.StackedName))
+                {
+                    IReadOnlyList<JsonValue> cubes = r.Get(Mechanics.StackedName).Get("cubes").Items;
+                    var list = new StackedCubeDefinition[cubes.Count];
+                    for (int k = 0; k < list.Length; k++)
+                        list[k] = new StackedCubeDefinition((int)cubes[k].Get("cell").Number, (int)cubes[k].Get("color").Number);
+                    rules.Stacked = new StackedRules { Cubes = list };
                 }
                 level.Rules = rules;
             }

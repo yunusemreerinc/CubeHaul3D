@@ -45,6 +45,9 @@ namespace CubeHaul.Levels
         public const string KeyNeverCollected = "KEY_NEVER_COLLECTED";
         public const string LockNeverOpens = "LOCK_NEVER_OPENS";
         public const string DuplicateCrateColor = "DUPLICATE_CRATE_COLOR";
+        public const string StackedCell = "STACKED_CELL";
+        public const string DuplicateStackedCell = "DUPLICATE_STACKED_CELL";
+        public const string StackedColor = "STACKED_COLOR";
         // repository (C# only: a set of level files, not one file)
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings

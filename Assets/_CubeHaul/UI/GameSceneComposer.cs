@@ -155,6 +155,7 @@ namespace CubeHaul.UI
             c.Grid = gridGo.AddComponent<GridPresenter>();
             c.Grid.Library = library;
             c.Grid.CubeMaterial = cubeMaterial;
+            c.Rig.GridView = c.Grid; // stacked cubes (Task 46) make the board taller: the camera keeps their tops in view
             var trucksGo = new GameObject("Trucks");
             trucksGo.transform.SetParent(world.transform, false);
             c.Trucks = trucksGo.AddComponent<TruckFleetView>();

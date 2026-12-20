@@ -69,6 +69,9 @@ namespace CubeHaul.Levels.Images
             int boardX = (width - boardW) / 2;
             byte[] board = Rgb(boardColor ?? DefaultBoardColor);
             byte[] boardDark = Shade(board, -14);
+            // Stacked cubes (Task 46): the cube under shows as a frame round the top one, as the 3D view shows its rim.
+            int[] under = level.Rules?.UnderColors(p.Cells.Length);
+            int inset = Math.Max(1, cs / 5);
             for (int cy = 0; cy < p.Height; cy++)
                 for (int cx = 0; cx < p.Width; cx++)
                 {
@@ -79,7 +82,14 @@ namespace CubeHaul.Levels.Images
                         c.Fill(x0, y0, cs, cs, (cx + cy) % 2 == 0 ? board : boardDark);
                         continue;
                     }
-                    Cube(c, x0, y0, cs, Rgb(p.Palette[cell]));
+                    int below = under == null ? Cells.Empty : under[cy * p.Width + cx];
+                    if (below == Cells.Empty || below >= p.Palette.Length)
+                    {
+                        Cube(c, x0, y0, cs, Rgb(p.Palette[cell]));
+                        continue;
+                    }
+                    Cube(c, x0, y0, cs, Shade(Rgb(p.Palette[below]), -25));
+                    Cube(c, x0 + inset, y0 + inset, cs - 2 * inset, Rgb(p.Palette[cell]));
                 }
             int gap = 3;
             // The bottom is open in every layout.
@@ -162,14 +172,16 @@ namespace CubeHaul.Levels.Images
         /// <summary>The line under the name: difficulty, size, cubes, colors, slots, open edges.</summary>
         public static string Describe(LevelDefinition level)
         {
-            int cubes = level.Picture.CubeCount;
+            int cubes = level.CubeCount;
+            int stacked = cubes - level.Picture.CubeCount;
             string edges = OpenEdgesJson.ToJson(level.Edges);
             string head = level.DifficultyMetadata != null
                 ? string.Format(CultureInfo.InvariantCulture, "{0} · WIN {1}% · ", level.DifficultyMetadata.Label.ToString().ToUpperInvariant(),
                     Math.Round(level.DifficultyMetadata.WinRate * 100))
                 : "";
             return head + string.Format(CultureInfo.InvariantCulture, "{0}x{1} · {2} CUBES · {3} COLORS · {4} SLOTS · EDGES {5}",
-                level.Picture.Width, level.Picture.Height, cubes, level.Picture.Palette.Length, level.SlotCount, edges.ToUpperInvariant());
+                level.Picture.Width, level.Picture.Height, cubes, level.Picture.Palette.Length, level.SlotCount, edges.ToUpperInvariant())
+                + (stacked > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} STACKED", stacked) : "");
         }
 
         static void Cube(Canvas c, int x, int y, int cs, byte[] color)

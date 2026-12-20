@@ -69,7 +69,7 @@ Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Un
 
 Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
-## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar
+## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar, katmanlı küpler
 
 Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
 görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
@@ -82,7 +82,10 @@ kamyonları baştan tepsidedir; kapıdan rota geçmez. Örnek: `LevelFormat/exam
 **CubeHaul ▸ Levels ▸ Play Keys Sample**. Dördüncüsü **çok renkli kasa** (Görev 45): kasa renk başına bir kota
 taşır (ör. 2 kırmızı + 2 turkuaz). Her kamyon, sırayla kotası kalan ve ulaşılabilir küpü olan ilk rengi taşır; yalnızca
 o rengin kotası azalır. HUD'da gri gövde ve renk başına bir bölme görünür. Üretici bu kasaları yapmaz. Örnek:
-`LevelFormat/examples/mixed-cargo.level.json`, **CubeHaul ▸ Levels ▸ Play Multi-Color Sample**. Mekanikler şimdilik
+`LevelFormat/examples/mixed-cargo.level.json`, **CubeHaul ▸ Levels ▸ Play Multi-Color Sample**. Beşincisi **katmanlı küp**
+(Görev 46): bir hücrede iki küp, üstteki alttakini örter. Alttaki üstteki toplanmadan hedef olmaz; toplanınca hemen
+ulaşılabilir ama hücre o da gidene kadar dolu kalır, yol geçmez. Renk kapasitesi iki katmanı sayar. Örnek:
+`LevelFormat/examples/layer-cake.level.json`, **CubeHaul ▸ Levels ▸ Play Stacked Sample**. Mekanikler şimdilik
 aynı bölümde birleşmez. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
 ```bash

@@ -528,7 +528,7 @@ namespace CubeHaul.Presentation.Session
             if (trucks != null) trucks.Bind(session, grid);
             if (grid != null)
             {
-                grid.Show(level.Picture);
+                grid.Show(level.Picture, level.Rules?.UnderColors(level.Picture.Cells.Length));
                 grid.Bind(session.Game.Board);
             }
             LevelStarted?.Invoke(this);
@@ -854,8 +854,9 @@ namespace CubeHaul.Presentation.Session
             }
             // The pools are emptied and filled again from the session: the trucks it has, where they are, and the board.
             if (trucks != null) trucks.Bind(session, grid);
-            if (grid != null) grid.Show(level.Picture);
+            if (grid != null) grid.Show(level.Picture, level.Rules?.UnderColors(level.Picture.Cells.Length));
             if (trucks != null) trucks.Adopt();
+            if (grid != null) grid.Settle(session.Game.Board); // stack tops collected already (Task 46), no truck loading them
             if (grid != null) grid.Bind(session.Game.Board);
             // A stuck panel closes now (the game before the move was being played).
             flow.Update(session, 0);
@@ -1195,7 +1196,7 @@ namespace CubeHaul.Presentation.Session
                 }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +
-                              $"{level.Picture.CubeCount - s.Game.Board.Remaining} of {level.Picture.CubeCount} cubes collected.", this);
+                              $"{level.CubeCount - s.Game.Board.Remaining} of {level.CubeCount} cubes collected.", this);
             }
         }
 

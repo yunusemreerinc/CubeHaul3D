@@ -39,6 +39,7 @@ namespace CubeHaul.Levels
         public const string IceName = "ice";
         public const string KeysName = "keys";
         public const string MultiColorName = "multiColor";
+        public const string StackedName = "stacked";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -59,7 +60,14 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition MultiColor = new MechanicDefinition(MultiColorName, LevelDefinition.MechanicsSchemaVersion,
             "a tray crate carries a quota per color; each truck hauls one of its colors with trucks left, and only that quota goes down");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor };
+        /// <summary>
+        /// Stacked cubes (Task 46): a cube on top of another in the same cell. Only the top one can be taken; the cell stays
+        /// full until both are collected.
+        /// </summary>
+        public static readonly MechanicDefinition Stacked = new MechanicDefinition(StackedName, LevelDefinition.MechanicsSchemaVersion,
+            "a cube stands on another in the same cell; the one under it can be taken only once the top one is collected, and the cell blocks the way until both are gone");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;
@@ -94,6 +102,8 @@ namespace CubeHaul.Levels
         public IceRules Ice { get; set; }
         /// <summary>The key cubes and locks (Task 44), or null when the level has none.</summary>
         public KeyRules Keys { get; set; }
+        /// <summary>The cubes under other cubes (Task 46), or null when the level has none.</summary>
+        public StackedRules Stacked { get; set; }
 
         /// <summary>Is this mechanic listed?</summary>
         public bool Has(string mechanic)
@@ -110,6 +120,7 @@ namespace CubeHaul.Levels
             Mystery = Mystery?.DeepCopy(),
             Ice = Ice?.DeepCopy(),
             Keys = Keys?.DeepCopy(),
+            Stacked = Stacked?.DeepCopy(),
         };
 
         /// <summary>
@@ -158,9 +169,27 @@ namespace CubeHaul.Levels
                     foreach (LockDefinition l in Keys.Locks)
                         if (l != null) locks.Add(new KeyLock(l.Cell, Keys.IndexOf(l.Key)));
             }
-            return mystery.Count == 0 && ice.Count == 0 && keys.Count == 0 && locks.Count == 0
+            var stacked = new List<StackedCube>();
+            if (Has(Levels.Mechanics.StackedName) && Stacked?.Cubes != null)
+                foreach (StackedCubeDefinition c in Stacked.Cubes)
+                    if (c != null) stacked.Add(new StackedCube(c.Cell, c.Color));
+            return mystery.Count == 0 && ice.Count == 0 && keys.Count == 0 && locks.Count == 0 && stacked.Count == 0
                 ? BoardRules.Classic
-                : new BoardRules(mystery, ice, keys, locks);
+                : new BoardRules(mystery, ice, keys, locks, stacked);
+        }
+
+        /// <summary>
+        /// The colors of the cubes under the picture's cubes (Task 46), one per cell (<see cref="LevelDefinition.Empty"/>
+        /// where there is none), or null when the level turns no stacks on. For views that show the level before a board.
+        /// </summary>
+        public int[] UnderColors(int cellCount)
+        {
+            if (!Has(Levels.Mechanics.StackedName) || Stacked?.Cubes == null) return null;
+            var under = new int[cellCount];
+            for (int i = 0; i < cellCount; i++) under[i] = LevelDefinition.Empty;
+            foreach (StackedCubeDefinition c in Stacked.Cubes)
+                if (c != null && c.Cell >= 0 && c.Cell < cellCount) under[c.Cell] = c.Color;
+            return under;
         }
     }
 
@@ -254,6 +283,58 @@ namespace CubeHaul.Levels
         public IceCubeDefinition DeepCopy() => new IceCubeDefinition(Cell, Layers);
 
         public override string ToString() => $"iced cube {Cell}: {Layers} layers";
+    }
+
+    /// <summary>
+    /// The <c>rules.stacked</c> section (Task 46): the cubes under the picture's cubes. The picture shows the top cube of
+    /// each cell (what is seen from above); each entry puts a cube of its color under the one in its cell.
+    /// </summary>
+    public sealed class StackedRules
+    {
+        public StackedCubeDefinition[] Cubes { get; set; }
+
+        public StackedRules() { }
+
+        /// <summary>Copies the array and its entries.</summary>
+        public StackedRules(StackedCubeDefinition[] cubes)
+        {
+            if (cubes == null) return;
+            Cubes = new StackedCubeDefinition[cubes.Length];
+            for (int k = 0; k < cubes.Length; k++) Cubes[k] = cubes[k]?.DeepCopy();
+        }
+
+        public StackedRules DeepCopy() => new StackedRules(Cubes);
+
+        /// <summary>The entry for this cell, or null.</summary>
+        public StackedCubeDefinition At(int cell)
+        {
+            if (Cubes == null) return null;
+            foreach (StackedCubeDefinition c in Cubes)
+                if (c != null && c.Cell == cell) return c;
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// One cube under another (Task 46): its cell (row-major index into <c>picture.cells</c>, whose value is the top cube's
+    /// color) and its own palette color.
+    /// </summary>
+    public sealed class StackedCubeDefinition
+    {
+        public int Cell { get; set; }
+        public int Color { get; set; }
+
+        public StackedCubeDefinition() { }
+
+        public StackedCubeDefinition(int cell, int color)
+        {
+            Cell = cell;
+            Color = color;
+        }
+
+        public StackedCubeDefinition DeepCopy() => new StackedCubeDefinition(Cell, Color);
+
+        public override string ToString() => $"cube under {Cell}: color {Color}";
     }
 
     /// <summary>

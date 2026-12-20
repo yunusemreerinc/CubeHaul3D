@@ -43,6 +43,8 @@ namespace CubeHaul.Levels.Editing
         readonly List<KeyCubeDefinition> keyCubes = new List<KeyCubeDefinition>();
         /// <summary>Locks (Task 44): on a cube a locked cube, on an empty cell a gate; in the order they were marked.</summary>
         readonly List<LockDefinition> locks = new List<LockDefinition>();
+        /// <summary>Cubes under other cubes (Task 46), in the order they were put.</summary>
+        readonly List<StackedCubeDefinition> stacked = new List<StackedCubeDefinition>();
         static readonly Regex KeyName = new Regex(@"^[a-z][a-z0-9-]{0,31}\z", RegexOptions.CultureInvariant);
 
         public string LevelId { get; set; } = "my-level";
@@ -153,6 +155,7 @@ namespace CubeHaul.Levels.Editing
             ice.Clear();
             keyCubes.Clear();
             locks.Clear();
+            stacked.Clear();
             Invalidate();
         }
 
@@ -189,6 +192,9 @@ namespace CubeHaul.Levels.Editing
                     foreach (LockDefinition l in level.Rules.Keys.Locks)
                         if (l != null) draft.locks.Add(l.DeepCopy());
             }
+            if (level.Rules != null && level.Rules.Has(Mechanics.StackedName) && level.Rules.Stacked?.Cubes != null)
+                foreach (StackedCubeDefinition c in level.Rules.Stacked.Cubes)
+                    if (c != null) draft.stacked.Add(c.DeepCopy());
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -233,10 +239,11 @@ namespace CubeHaul.Levels.Editing
             picture.Cells[i] = color;
             if (color == Cells.Empty)
             {
-                // No cube, no mystery, no ice and no key; a lock stays, as a gate (Task 44).
+                // No cube, no mystery, no ice, no key and nothing under it; a lock stays, as a gate (Task 44).
                 mystery.RemoveAll(m => m.Cell == i);
                 ice.RemoveAll(c => c.Cell == i);
                 keyCubes.RemoveAll(k => k.Cell == i);
+                stacked.RemoveAll(c => c.Cell == i);
             }
             Invalidate();
             return true;
@@ -267,7 +274,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (reveal != MysteryReveal.None && (HasIce || HasKeys)) return false; // not combined yet (docs/MECHANICS.md)
+            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked)) return false; // not combined yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -300,8 +307,8 @@ namespace CubeHaul.Levels.Editing
         /// </summary>
         public bool HasMultiColor => Tray != null && Tray.HasMultiColor;
 
-        /// <summary>Has the level any mechanic (mystery, ice, keys or multi-color crates)?</summary>
-        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor;
+        /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates or stacked cubes)?</summary>
+        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -320,7 +327,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (layers < 0 || layers > IceCube.MaxLayers) return false;
-            if (layers > 0 && (HasMystery || HasKeys)) return false;
+            if (layers > 0 && (HasMystery || HasKeys || HasStacked)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             IceCubeDefinition now = ice.Find(c => c.Cell == i);
@@ -376,7 +383,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetKey(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce)) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             KeyCubeDefinition now = keyCubes.Find(k => k.Cell == i);
@@ -401,7 +408,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetLock(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce)) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked)) return false;
             int i = y * picture.Width + x;
             LockDefinition now = locks.Find(l => l.Cell == i);
             if (key == null)
@@ -412,6 +419,49 @@ namespace CubeHaul.Levels.Editing
             else if (now == null) locks.Add(new LockDefinition(i, key));
             else if (now.Key == key) return false;
             else now.Key = key;
+            Changed();
+            return true;
+        }
+
+        // ---- Stacked cubes (Task 46, docs/MECHANICS.md): basic authoring, like the iced cubes ----
+
+        /// <summary>The cubes put under others so far (copies), in order.</summary>
+        public IReadOnlyList<StackedCubeDefinition> StackedCubes => stacked.Select(c => c.DeepCopy()).ToList();
+
+        /// <summary>Has the level any cube under another (it is then written as schema version 2)?</summary>
+        public bool HasStacked => stacked.Count > 0;
+
+        /// <summary>The color of the cube under this cell's cube, or -1 (none).</summary>
+        public int UnderAt(int x, int y)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return Cells.Empty;
+            int i = y * picture.Width + x;
+            return stacked.Find(c => c.Cell == i)?.Color ?? Cells.Empty;
+        }
+
+        /// <summary>
+        /// Puts a cube of palette color <paramref name="color"/> under this cell's cube (the picture's cube is then the top
+        /// one), or takes it away (-1). Only under a cube, one per cell, and not in a level with mystery, iced or locked
+        /// cubes (not combined yet): false then, for a color outside the palette, or no change. The cubes change, so the
+        /// tray no longer adds up: it stays as it is (the generator does not count stacked cubes; such a tray is written by
+        /// hand) and <see cref="Problems"/> says what it is short of; its difficulty is dropped.
+        /// </summary>
+        public bool SetUnder(int x, int y, int color)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (color < Cells.Empty || color >= picture.Palette.Length) return false;
+            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys)) return false;
+            int i = y * picture.Width + x;
+            if (picture.Cells[i] == Cells.Empty) return false;
+            StackedCubeDefinition now = stacked.Find(c => c.Cell == i);
+            if (color == Cells.Empty)
+            {
+                if (now == null) return false;
+                stacked.Remove(now);
+            }
+            else if (now == null) stacked.Add(new StackedCubeDefinition(i, color));
+            else if (now.Color == color) return false;
+            else now.Color = color;
             Changed();
             return true;
         }
@@ -452,6 +502,8 @@ namespace CubeHaul.Levels.Editing
             if (picture == null || from == into || from < 0 || into < 0 || from >= picture.Palette.Length || into >= picture.Palette.Length) return false;
             for (int i = 0; i < picture.Cells.Length; i++)
                 if (picture.Cells[i] == from) picture.Cells[i] = into;
+            foreach (StackedCubeDefinition c in stacked)
+                if (c.Color == from) c.Color = into;
             RemoveColor(from);
             Invalidate();
             return true;
@@ -463,7 +515,7 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) return 0;
             int removed = 0;
             for (int c = picture.Palette.Length - 1; c >= 0; c--)
-                if (!picture.Cells.Contains(c))
+                if (!picture.Cells.Contains(c) && !stacked.Exists(s => s.Color == c))
                 {
                     RemoveColor(c);
                     removed++;
@@ -477,6 +529,8 @@ namespace CubeHaul.Levels.Editing
             picture.Palette = picture.Palette.Where((_, k) => k != color).ToArray();
             for (int i = 0; i < picture.Cells.Length; i++)
                 if (picture.Cells[i] > color) picture.Cells[i]--;
+            foreach (StackedCubeDefinition c in stacked)
+                if (c.Color > color) c.Color--;
         }
 
         // ---- The level ----
@@ -487,7 +541,7 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
-                // Mechanics need schema version 2 and its rules (Tasks 42–44); a classic level stays version 1.
+                // Mechanics need schema version 2 and its rules (Tasks 42–46); a classic level stays version 1.
                 SchemaVersion = HasMechanics ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
                 ThemeId = ThemeId,
@@ -503,6 +557,8 @@ namespace CubeHaul.Levels.Editing
                     ? new LevelRules { Mechanics = new[] { Mechanics.KeysName }, Keys = new KeyRules(keyCubes.ToArray(), locks.ToArray()) }
                     : HasMultiColor
                     ? new LevelRules { Mechanics = new[] { Mechanics.MultiColorName } }
+                    : HasStacked
+                    ? new LevelRules { Mechanics = new[] { Mechanics.StackedName }, Stacked = new StackedRules(stacked.ToArray()) }
                     : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
@@ -537,7 +593,7 @@ namespace CubeHaul.Levels.Editing
             {
                 LevelDefinition level = ToDefinition();
                 MechanicCheck.Result dead = MechanicCheck.Analyze(level);
-                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasKeys ? "locked cubes" : "multi-color crates";
+                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasKeys ? "locked cubes" : HasStacked ? "stacked cubes" : "multi-color crates";
                 if (!dead.AllClear)
                     problems.Add($"its {what} leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
                 else if (IsGenerated)

@@ -92,7 +92,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice", "keys", "multiColor"] as const;
+export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -131,12 +131,24 @@ export interface LockDefinition {
   key: string;
 }
 
+/**
+ * A cube under another (Task 46): the picture shows the cube on top of `cell`; this one, of palette color `color`, is under
+ * it. Only the top one can be collected; that uncovers this one, and the cell blocks the way until both are gone.
+ */
+export interface StackedCubeDefinition {
+  /** Row-major index into picture.cells: a cube (the top one). */
+  cell: number;
+  /** Palette index of the cube under it. */
+  color: number;
+}
+
 /** Schema version 2: the mechanics turned on and each one's data. */
 export interface LevelRules {
   mechanics: Mechanic[];
   mystery?: { cubes: MysteryCubeDefinition[] };
   ice?: { cubes: IceCubeDefinition[] };
   keys?: { cubes: KeyCubeDefinition[]; locks: LockDefinition[] };
+  stacked?: { cubes: StackedCubeDefinition[] };
 }
 
 /** May one level turn both on? None yet (Gate H, docs/MECHANICS.md): one mechanic per level. */
