@@ -63,9 +63,11 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(grid.LowerCubeAt(Plain), Is.Null, "an ordinary cube");
 
             Transform top = grid.CubeAt(Stack).transform, under = grid.LowerCubeAt(Stack).transform, plain = grid.CubeAt(Plain).transform;
-            Assert.That(under.localScale, Is.EqualTo(plain.localScale), "the one under is a whole cube");
+            Assert.That(under.localScale.x, Is.EqualTo(plain.localScale.x).Within(1e-4), "the one under as wide as a cube");
+            Assert.That(under.localScale.y, Is.EqualTo(plain.localScale.y * StackLook.UnderHeight).Within(1e-4), "and a slab while covered");
             Assert.That(top.localScale.x, Is.EqualTo(plain.localScale.x * StackLook.TopScale).Within(1e-4), "the top one smaller");
-            Assert.That(under.position.y, Is.EqualTo(plain.position.y).Within(1e-4), "the one under on the ground");
+            Assert.That(under.localPosition.y - under.localScale.y / 2, Is.EqualTo(plain.localPosition.y - plain.localScale.y / 2).Within(1e-4), "the one under on the ground");
+            Assert.That(top.localPosition.y + top.localScale.y / 2, Is.LessThan(plain.localPosition.y + plain.localScale.y * 0.9f), "a stack is not two cubes tall");
             Assert.That(top.position.y - under.position.y, Is.GreaterThan(under.localScale.y * 0.5f + top.localScale.y * 0.5f - 1e-4f), "the top one on it, not in it");
             Assert.That(MaterialOf(grid.LowerCubeAt(Stack)), Is.SameAs(MaterialOf(grid.CubeAt(RedCube))), "the one under in its own color");
             Assert.That(MaterialOf(grid.CubeAt(Stack)), Is.SameAs(MaterialOf(grid.CubeAt(Plain))));
@@ -90,7 +92,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That((grid.StacksShown, grid.UncoversShown), Is.EqualTo((5, 1)));
             Assert.That(grid.LowerCubeAt(Stack), Is.Null);
             Assert.That(grid.CubeAt(Stack), Is.SameAs(under), "the one under is the cell's cube");
-            Assert.That(grid.CubeAt(Stack).transform.localScale, Is.EqualTo(grid.CubeAt(Plain).transform.localScale));
+            Assert.That(grid.CubeAt(Stack).transform.localScale, Is.EqualTo(grid.CubeAt(Plain).transform.localScale), "from a slab to a whole cube");
+            Assert.That(grid.CubeAt(Stack).transform.localPosition.y, Is.EqualTo(grid.CubeAt(Plain).transform.localPosition.y).Within(1e-4), "standing where a single cube stands");
             Assert.That(grid.TopCenter(Stack).y, Is.EqualTo(grid.TopCenter(Plain).y).Within(1e-4));
             yield return null;
             Assert.That(grid.UncoversShown, Is.EqualTo(1), "told once");
@@ -114,6 +117,7 @@ namespace CubeHaul.Tests.PlayMode
             GameObject taken = grid.TakeCube(other, board.Cell(other));
             Assert.That(taken, Is.SameAs(top), "the truck carries the top cube");
             Assert.That((grid.CubeAt(other) == under, grid.LowerCubeAt(other) == null, grid.StacksShown), Is.EqualTo((true, true, 5)));
+            Assert.That(under.transform.localScale, Is.EqualTo(grid.CubeAt(Plain).transform.localScale), "a whole cube once its top one is taken");
             board.Eat(other);
             yield return null;
             Assert.That((grid.CubeAt(other) == under, grid.UncoversShown), Is.EqualTo((true, 1)), "the board catching up uncovers nothing more");
