@@ -414,6 +414,14 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(StackLook.TopCenter(1f) - StackLook.TopScale / 2, Is.EqualTo(StackLook.UnderHeight + StackLook.Seam).Within(1e-6), "it stands on the slab");
             Assert.That(StackLook.StackTop(10f), Is.InRange(11f, 14f), "taller than a cube, but not so tall its top cube reaches over the row behind");
             Assert.Throws<ArgumentOutOfRangeException>(() => StackLook.UnderCenter(-1f));
+            // The slab in its color's shade: never the same as a whole cube of that color next to it or behind it.
+            foreach (string hex in Sample().Picture.Palette)
+            {
+                PaletteColor c = PaletteColor.Parse(hex), covered = StackLook.Covered(c);
+                Assert.That((covered.R <= c.R, covered.G <= c.G, covered.B <= c.B), Is.EqualTo((true, true, true)), hex + ": darker in every channel");
+                Assert.That(covered.Luminance, Is.LessThan(c.Luminance * 0.8), hex + ": clearly darker");
+                Assert.That(covered.Luminance, Is.GreaterThan(c.Luminance * 0.5), hex + ": still its color");
+            }
         }
 
         [Test]
