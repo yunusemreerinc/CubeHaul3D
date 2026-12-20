@@ -1,0 +1,48 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "heavy-haul",
+  "themeId": "default",
+  "name": "Heavy Haul",
+  "picture": {
+    "width": 6,
+    "height": 6,
+    "palette": ["#e63946", "#457b9d", "#f4a261"],
+    "cells": [
+       1, 1, 1, 1, 1, 1,
+       1, 0, 0, 0, 0, 1,
+       1, 0, 2, 2, 0, 1,
+       1, 0, 2, 2, 0, 1,
+       1, 0, 0, 0, 0, 1,
+       1, 1, 1, 1, 1, 1
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["bigTrucks"],
+    "bigTrucks": { "cargoCapacity": 2 }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 0, "color": 1, "count": 6 },
+        { "id": 3, "color": 0, "count": 6 }
+      ],
+      [
+        { "id": 1, "color": 0, "count": 6 },
+        { "id": 4, "color": 1, "count": 7 }
+      ],
+      [
+        { "id": 2, "color": 2, "count": 4 },
+        { "id": 5, "color": 1, "count": 7 }
+      ]
+    ]
+  },
+  "difficultyMetadata": {
+    "winRate": 1,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 8, "taps": 6}
+  }
+}

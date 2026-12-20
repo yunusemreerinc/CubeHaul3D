@@ -19,5 +19,8 @@ namespace CubeHaul.Levels
 
         /// <summary>The level's rules for a board: <see cref="BoardRules.Classic"/> when it has none.</summary>
         public static BoardRules ToBoardRules(this LevelDefinition level) => level.Rules?.ToBoardRules() ?? BoardRules.Classic;
+
+        /// <summary>Cubes a truck hauls in one trip in this level (Task 48): 1 unless it turns big trucks on.</summary>
+        public static int CargoCapacity(this LevelDefinition level) => level.Rules?.CargoCapacity() ?? 1;
     }
 }

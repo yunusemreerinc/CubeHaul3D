@@ -6,6 +6,7 @@
  */
 import {
   canCombine,
+  CARGO_CAPACITY,
   difficultyLabel,
   ICE_LAYERS,
   GENERATION_DEFAULTS,
@@ -81,7 +82,8 @@ export type IssueCode =
   | "DUPLICATE_PALETTE_COLOR"
   | "BLOCK_SIZE_OVERRIDE"
   | "MYSTERY_REVEALED_AT_START"
-  | "KEY_WITHOUT_LOCK";
+  | "KEY_WITHOUT_LOCK"
+  | "CARGO_CAPACITY_UNUSED";
 
 export interface Issue {
   code: IssueCode;
@@ -530,6 +532,8 @@ interface RulesInfo {
   stacked?: StackedInfo[];
   /** The road openings (Task 47); undefined without a "roads" section. */
   roads?: RoadInfo[];
+  /** The trucks' cargo capacity (Task 48); undefined without a "bigTrucks" section. */
+  bigTrucks?: number;
 }
 
 /** A key cube or a lock: its cell, the key's name and its path. */
@@ -543,7 +547,7 @@ interface KeyInfo {
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked", "roads"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -561,7 +565,15 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   if (has(v, "keys")) info.keys = checkKeys(c, v.keys);
   if (has(v, "stacked")) info.stacked = checkStacked(c, v.stacked);
   if (has(v, "roads")) info.roads = checkRoads(c, v.roads);
+  if (has(v, "bigTrucks")) info.bigTrucks = checkBigTrucks(c, v.bigTrucks);
   return c.count === before ? info : undefined;
+}
+
+/** The `rules.bigTrucks` section (Task 48): a cargo capacity of 2 to 4 cubes a truck. */
+function checkBigTrucks(c: Checker, v: Json): number | undefined {
+  const path = "/rules/bigTrucks";
+  if (!c.object(v, path, ["cargoCapacity"], ["cargoCapacity"]) || !has(v, "cargoCapacity")) return undefined;
+  return c.integer(v.cargoCapacity, at(path, "cargoCapacity"), ...CARGO_CAPACITY);
 }
 
 function checkRoads(c: Checker, v: Json): RoadInfo[] | undefined {
@@ -705,7 +717,7 @@ function checkMechanicRules(
       if (tray && multi.length === 0) c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"multiColor" is turned on but no tray crate has "colors"`);
       return;
     }
-    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked) || (m === "roads" && !rules.roads)) {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked) || (m === "roads" && !rules.roads) || (m === "bigTrucks" && rules.bigTrucks === undefined)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
@@ -719,6 +731,14 @@ function checkMechanicRules(
   if (rules.keys && !keysOn) c.error("MECHANIC_NOT_ENABLED", "/rules/keys", `there is a "keys" section but rules.mechanics does not turn it on`);
   if (rules.stacked && !stackedOn) c.error("MECHANIC_NOT_ENABLED", "/rules/stacked", `there is a "stacked" section but rules.mechanics does not turn it on`);
   if (rules.roads && !roadsOn) c.error("MECHANIC_NOT_ENABLED", "/rules/roads", `there is a "roads" section but rules.mechanics does not turn it on`);
+  const bigTrucksOn = rules.mechanics.includes("bigTrucks");
+  if (rules.bigTrucks !== undefined && !bigTrucksOn) {
+    c.error("MECHANIC_NOT_ENABLED", "/rules/bigTrucks", `there is a "bigTrucks" section but rules.mechanics does not turn it on`);
+  }
+  // Big trucks (Task 48) haul more than one cube only for a crate of more than one: with none, they change nothing.
+  if (rules.bigTrucks !== undefined && bigTrucksOn && tray && !tray.flat().some((k) => k.count > 1)) {
+    c.warn("CARGO_CAPACITY_UNUSED", "/rules/bigTrucks/cargoCapacity", "every tray crate has a count of 1: no truck can haul more than one cube");
+  }
   if (!rules.mechanics.includes("multiColor")) {
     for (const k of multi) c.error("MECHANIC_NOT_ENABLED", at(k.path, "colors"), `the crate has "colors" but rules.mechanics does not turn "multiColor" on`);
   }

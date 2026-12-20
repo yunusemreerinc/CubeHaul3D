@@ -1,0 +1,59 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "big-trucks",
+  "themeId": "default",
+  "name": "Big Trucks Fixture",
+  "picture": {
+    "width": 3,
+    "height": 3,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      0,
+      1,
+      0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "bigTrucks"
+    ],
+    "bigTrucks": {
+      "cargoCapacity": 3
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 1
+        },
+        {
+          "id": 1,
+          "color": 0,
+          "count": 1
+        }
+      ],
+      [
+        {
+          "id": 2,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

@@ -47,8 +47,8 @@ namespace CubeHaul.Presentation.Trucks
             public GameObject LoadCube;
             public Vector3 LoadFrom;
             public Vector3 LoadFromScale;
-            /// <summary>The cube has landed in the bed (the puff was shown).</summary>
-            public bool Landed;
+            /// <summary>Cubes landed in the bed this trip, each with its puff (a big truck's several, Task 48).</summary>
+            public int Landed;
             /// <summary>It has rolled up out of the tunnel onto the road (its tyre dust was shown, Task 40).</summary>
             public bool Emerged;
             /// <summary>It carries the level's last cube (a harder landing and a gold sparkle, Task 40).</summary>
@@ -207,9 +207,10 @@ namespace CubeHaul.Presentation.Trucks
             {
                 if (byMotion.ContainsKey(motion)) continue;
                 // What it has done already is not shown again: no second puff, no second tyre dust.
-                Track(motion, ColorOf(motion.Color), owned: false, landed: motion.CargoVisible,
-                    emerged: motion.State != TruckState.Out || motion.Fade >= 1);
-                if (motion.State == TruckState.Load && !motion.CargoVisible && grid != null)
+                Track(motion, ColorOf(motion.Color), owned: false, landed: motion.CargoShown,
+                    emerged: motion.State != TruckState.Out || motion.Fade >= 1 || motion.Legs > 0);
+                // A cube still on its way into the bed (a big truck's may have others in it already, Task 48).
+                if (motion.State == TruckState.Load && motion.CargoShown < motion.Load && grid != null)
                 {
                     Active a = byMotion[motion];
                     GameObject cube = grid.TakeCube(motion.Cell, motion.Color);
@@ -257,14 +258,15 @@ namespace CubeHaul.Presentation.Trucks
             return motion;
         }
 
-        void Track(TruckMotion motion, PaletteColor color, bool owned, bool landed = false, bool emerged = false)
+        void Track(TruckMotion motion, PaletteColor color, bool owned, int landed = 0, bool emerged = false)
         {
             TruckVisual visual = Pool.Get();
             (Material paint, Material trim, Material accent) = MaterialsFor(color);
             visual.SetPaint(paint, trim, accent);
             // The cube in the bed is one of the board's cubes: same rounded mesh, same material.
             if (grid != null) visual.SetCargoLook(grid.CubeMeshShared, grid.MaterialOf(motion.Color));
-            visual.SetCargo(false);
+            // A big truck (Task 48): high sides, its pips and a cargo stack; a truck of one cube hides them (pooled).
+            visual.SetCapacity(motion.Capacity, PipMaterial);
             visual.SetCargoSettle(1);
             visual.SetBodyPose(0f, 0f);
             visual.SetBlobShadow(blobShadows);
@@ -323,14 +325,14 @@ namespace CubeHaul.Presentation.Trucks
             if (v.gameObject.activeSelf != visible) v.gameObject.SetActive(visible);
             if (visible)
             {
-                float scale = (float)(m.CarScale * (0.55 + 0.45 * fade) * WorldMapper.UnitsPerDesign);
+                float scale = (float)(m.CarScale * CargoLook.BodyScale(m.Capacity) * (0.55 + 0.45 * fade) * WorldMapper.UnitsPerDesign);
                 // Climbing out of the tunnel it rises to the board; rolling back down it sinks below it.
                 float sink = (float)((1 - fade) * 8);
                 Transform t = v.transform;
                 t.localPosition = WorldMapper.FromDesign(pose.X, pose.Y, GridPresenter.BoardTop - sink);
                 t.localRotation = Quaternion.Euler(0f, 90f + (float)(angle * Mathf.Rad2Deg), 0f);
                 t.localScale = Vector3.one * scale;
-                v.SetCargo(m.CargoVisible);
+                v.SetCargoCount(m.CargoShown);
                 v.SetBlobShadow(blobShadows);
                 // How the body sits on its wheels, read off the trip (TruckFeel, Task 40): squat pulling out, nose down
                 // stopping, a dip as the cube lands, squat pulling away. Nothing with reduced motion.
@@ -347,15 +349,17 @@ namespace CubeHaul.Presentation.Trucks
                     Emerges++;
                     if (fx != null && !ReducedMotion) fx.Kick(t.position - t.forward * (float)(TruckMotion.Length * 0.4) * t.lossyScale.x, design);
                 }
-                if (!a.Landed && m.HasCargo && m.CargoVisible)
+                if (m.HasCargo && m.CargoShown > a.Landed)
                 {
-                    a.Landed = true;
+                    // Each cube as it lands, where it sits (a big truck's own anchor, Task 48).
+                    a.Landed = m.CargoShown;
                     Landings++;
-                    if (fx != null && v.Cargo != null) fx.Puff(v.Cargo.transform.position, design);
+                    Vector3 at = v.CargoAnchor(m.CargoShown - 1).position;
+                    if (fx != null && v.Cargo != null) fx.Puff(at, design);
                     if (a.Final)
                     {
                         FinalLandings++;
-                        if (fx != null && v.Cargo != null && !ReducedMotion) fx.Sparkle(v.Cargo.transform.position, CargoColor(m), design);
+                        if (fx != null && v.Cargo != null && !ReducedMotion) fx.Sparkle(at, CargoColor(m), design);
                     }
                 }
                 v.Roll(m.Odometer, (float)(1 / m.CarScale));
@@ -375,7 +379,8 @@ namespace CubeHaul.Presentation.Trucks
                 a.LoadCube = null;
                 return;
             }
-            Transform bed = cargo.transform;
+            // Into the place of the cube it is (a big truck's k-th, Task 48).
+            Transform bed = a.Visual.CargoAnchor(m.Load - 1);
             Transform cube = a.LoadCube.transform;
             float e = (float)f.Along;
             float worldPerDesign = WorldMapper.UnitsPerDesign * transform.lossyScale.y;
@@ -412,6 +417,26 @@ namespace CubeHaul.Presentation.Trucks
                 return wildMaterial = m;
             }
         }
+
+        Material pipMaterial;
+
+        /// <summary>An empty capacity pip's look (Task 48): pale, shared by every big truck.</summary>
+        Material PipMaterial
+        {
+            get
+            {
+                if (pipMaterial != null) return pipMaterial;
+                Material m = paintMaterial != null ? new Material(paintMaterial) : new Material(Shader.Find("Universal Render Pipeline/Lit"));
+                m.name = "Capacity Pip (empty)";
+                m.hideFlags = HideFlags.DontSave;
+                m.SetColor("_BaseColor", PipEmpty);
+                m.color = PipEmpty;
+                return pipMaterial = m;
+            }
+        }
+
+        /// <summary>An empty capacity pip's color (Task 48).</summary>
+        public static readonly Color PipEmpty = new Color32(0xee, 0xee, 0xe8, 0xff);
 
         /// <summary>This truck shows the Wild Truck's mark (Task 34).</summary>
         public bool ShowsWildMark(TruckMotion motion) => VisualOf(motion) is TruckVisual v && v.WildMarkShown;
@@ -469,6 +494,8 @@ namespace CubeHaul.Presentation.Trucks
                 DestroyNow(set.Item3);
             }
             materials.Clear();
+            DestroyNow(pipMaterial);
+            pipMaterial = null;
         }
 
         static void DestroyNow(UnityEngine.Object o)

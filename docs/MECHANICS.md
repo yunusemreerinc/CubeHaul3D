@@ -1,15 +1,15 @@
-# Opsiyonel mekanikler: gizemli küpler (Görev 42), buzlu küpler (Görev 43), anahtar ve kilitler (Görev 44), çok renkli kasalar (Görev 45), katmanlı küpler (Görev 46), yol açılmaları (Görev 47)
+# Opsiyonel mekanikler: gizemli küpler (Görev 42), buzlu küpler (Görev 43), anahtar ve kilitler (Görev 44), çok renkli kasalar (Görev 45), katmanlı küpler (Görev 46), yol açılmaları (Görev 47), büyük kapasiteli kamyonlar (Görev 48)
 
 Klasik oyun cube-hunt'ın kurallarıyla oynanır ve değişmez. Yeni mekanikler bölüm bölüm, **açık bir bayrakla** ve şema
-v2 ile gelir. Bu belge altyapıyı ve ilk altı mekaniği anlatır: **gizemli küp**, **buzlu küp**, **anahtar/kilit**,
-**çok renkli kasa**, **katmanlı küp** ve **yol açılması**. Çok renkli kasa tepsinin, ötekiler tahtanın kuralıdır.
-Görev 48–50'deki mekanikler aynı altyapıya eklenecek.
+v2 ile gelir. Bu belge altyapıyı ve ilk yedi mekaniği anlatır: **gizemli küp**, **buzlu küp**, **anahtar/kilit**,
+**çok renkli kasa**, **katmanlı küp**, **yol açılması** ve **büyük kamyon**. Çok renkli kasa tepsinin, büyük kamyon
+motorun (`GameEngine`), ötekiler tahtanın kuralıdır. Görev 49–50'deki mekanikler aynı altyapıya eklenecek.
 
 | | |
 |---|---|
 | **Şema** | `schemaVersion: 2` + zorunlu `rules` ([`LEVEL_FORMAT.md`](LEVEL_FORMAT.md) §2.6), [`level-definition.v2.schema.json`](../LevelFormat/level-definition.v2.schema.json) |
-| **Örnek bölümler** | [`mystery-gift.level.json`](../LevelFormat/examples/mystery-gift.level.json) (7×7, 8 gizemli küp), [`ice-window.level.json`](../LevelFormat/examples/ice-window.level.json) (7×7, 6 buzlu küp, 1–3 katman), [`key-vault.level.json`](../LevelFormat/examples/key-vault.level.json) (7×7, bir anahtar: 2 kapı + 1 kilitli küp), [`mixed-cargo.level.json`](../LevelFormat/examples/mixed-cargo.level.json) (7×7, 11 kasa, 3'ü çok renkli), [`layer-cake.level.json`](../LevelFormat/examples/layer-cake.level.json) (7×7, 6 iki katmanlı hücre), [`side-door.level.json`](../LevelFormat/examples/side-door.level.json) (7×7, 2 yol açılması). Hiçbiri yayında değil |
-| **Testler** | `MysteryCubeTests` (EditMode, 20), `IceCubeTests` (EditMode, 20 test / 25 durum), `KeyLockTests` (EditMode, 24 test / 27 durum), `MultiColorCrateTests` (EditMode, 21), `StackedCubeTests` (EditMode, 19 test / 23 durum), `RoadOpeningTests` (EditMode, 27 test / 34 durum), `MysterySceneTests` + `IceSceneTests` + `KeySceneTests` + `MultiColorSceneTests` + `StackedSceneTests` + `RoadSceneTests` (PlayMode, 2 + 2 + 2 + 2 + 4 + 3), ortak fixture'lar (C# + TS) |
+| **Örnek bölümler** | [`mystery-gift.level.json`](../LevelFormat/examples/mystery-gift.level.json) (7×7, 8 gizemli küp), [`ice-window.level.json`](../LevelFormat/examples/ice-window.level.json) (7×7, 6 buzlu küp, 1–3 katman), [`key-vault.level.json`](../LevelFormat/examples/key-vault.level.json) (7×7, bir anahtar: 2 kapı + 1 kilitli küp), [`mixed-cargo.level.json`](../LevelFormat/examples/mixed-cargo.level.json) (7×7, 11 kasa, 3'ü çok renkli), [`layer-cake.level.json`](../LevelFormat/examples/layer-cake.level.json) (7×7, 6 iki katmanlı hücre), [`side-door.level.json`](../LevelFormat/examples/side-door.level.json) (7×7, 2 yol açılması), [`heavy-haul.level.json`](../LevelFormat/examples/heavy-haul.level.json) (6×6, kapasite 2). Hiçbiri yayında değil |
+| **Testler** | `MysteryCubeTests` (EditMode, 20), `IceCubeTests` (EditMode, 20 test / 25 durum), `KeyLockTests` (EditMode, 24 test / 27 durum), `MultiColorCrateTests` (EditMode, 21), `StackedCubeTests` (EditMode, 19 test / 23 durum), `RoadOpeningTests` (EditMode, 27 test / 34 durum), `BigTruckTests` (EditMode, 20 test / 28 durum), `MysterySceneTests` + `IceSceneTests` + `KeySceneTests` + `MultiColorSceneTests` + `StackedSceneTests` + `RoadSceneTests` + `BigTruckSceneTests` (PlayMode, 2 + 2 + 2 + 2 + 4 + 3 + 3), ortak fixture'lar (C# + TS) |
 
 ---
 
@@ -19,12 +19,13 @@ Görev 48–50'deki mekanikler aynı altyapıya eklenecek.
 |---|---|---|
 | Domain | `BoardRules`, `MysteryCube`, `MysteryReveal`, `IceCube`, `KeyCube`, `KeyLock`, `StackedCube`, `RoadOpening` | Tahtanın cube-hunt dışındaki kuralları. `BoardRules.Classic` = hiçbiri; böyle bir tahta önceki gibi oynar |
 | Domain | `ColorQuota`, `CrateSpec(id, quota)`, `Crate` | Tepsinin kuralı (Görev 45): renk başına kotalı kasa. Klasik kasa aynı API'yi tek renkli kasa olarak yanıtlar (§5) |
-| Levels | `MechanicDefinition`, `Mechanics` | Bilinen mekaniklerin kaydı: ad, hangi şema sürümünden beri, kısa açıklama, tahtanın onu oynayıp oynamadığı (`BoardPlaysIt`). Şimdilik `mystery`, `ice`, `keys`, `multiColor`, `stacked`, `roads` |
-| Levels | `LevelRules`, `MysteryRules`, `IceRules`, `KeyRules`, `StackedRules`, `RoadRules`, `…CubeDefinition`, `LockDefinition`, `RoadOpeningDefinition` | Dosyadaki `rules`. `ToBoardRules()` yalnızca `mechanics`'te açılmış mekanikleri tahtaya taşır |
+| Domain | `GameEngine(…, cargoCapacity)`, `Crate.Reserved`/`Free`, `Dispatch.Haul`, `CollectHaul` | Motorun kuralı (Görev 48): bir kamyon bir turda birden çok küp taşır (§8) |
+| Levels | `MechanicDefinition`, `Mechanics` | Bilinen mekaniklerin kaydı: ad, hangi şema sürümünden beri, kısa açıklama, tahtanın onu oynayıp oynamadığı (`BoardPlaysIt`). Şimdilik `mystery`, `ice`, `keys`, `multiColor`, `stacked`, `roads`, `bigTrucks` |
+| Levels | `LevelRules`, `MysteryRules`, `IceRules`, `KeyRules`, `StackedRules`, `RoadRules`, `BigTruckRules`, `…CubeDefinition`, `LockDefinition`, `RoadOpeningDefinition` | Dosyadaki `rules`. `ToBoardRules()` yalnızca `mechanics`'te açılmış mekanikleri tahtaya taşır |
 | Levels | `BlockDefinition.Quota`, `TrayDefinition.HasMultiColor` | Tepsideki `colors` kasası; `TrucksOf(color)` kotaları da sayar |
 | Levels | `LevelValidator` / `validate.ts` | Yapı + S6 kuralları; iki dilde aynı kod ve yol |
-| Levels | `MechanicCheck` / `analyzeMystery`, `analyzeIce`, `analyzeKeys` | Çıkmaz analizi (§8). Görev 42'deki `MysteryCheck` buzla genelleşti ve yeniden adlandırıldı (`.meta`/GUID korundu) |
-| Levels | `GreedySolver.Check` → `SolveCheck` (`Solved` / `NotSolved` / `Unsupported`) | Bölümün kendi kurallarıyla çözüm doğrulaması (§9) |
+| Levels | `MechanicCheck` / `analyzeMystery`, `analyzeIce`, `analyzeKeys` | Çıkmaz analizi (§9). Görev 42'deki `MysteryCheck` buzla genelleşti ve yeniden adlandırıldı (`.meta`/GUID korundu) |
+| Levels | `GreedySolver.Check` → `SolveCheck` (`Solved` / `NotSolved` / `Unsupported`) | Bölümün kendi kurallarıyla çözüm doğrulaması (§10) |
 
 **Kurallar:**
 
@@ -469,7 +470,78 @@ ana dönünce duvar geri gelir. **Üretici desteklemez:** tepsi elle yazılır.
 - Açgözlü çözücü boostersız 14 tick / 7 dokunuşta çözer; kazanma oranı 1 (Easy, 24 rastgele oyun). İki açılma da sırayla
   bir kez olur. `generation` bölümü yoktur.
 
-## 8. Çıkmaz analizi (validator)
+## 8. Büyük kapasiteli kamyonlar (Görev 48)
+
+Bir kamyon bir rota turunda **aynı renkten birden fazla küp** taşıyabilir. Kapasite bölümün kuralıdır ve bütün
+kamyonlara uygulanır:
+
+```json
+"rules": {
+  "mechanics": ["bigTrucks"],
+  "bigTrucks": { "cargoCapacity": 2 }
+}
+```
+
+**Sözleşme: kasa sayısı = küp birimi, kapasite ≠ araç sayısı.** Kasanın `count`'u önceki gibi **tek küp taşıyan kamyon
+adedi**, yani küp birimidir; değişmez. `cargoCapacity` (2–4) yalnızca bir aracın bir turda alabileceği küp sayısıdır.
+Her claim tam bir birim düşer; bekleyen (`Board.Pending`) ve toplanan sayaçları küp bazlıdır. Tepsi + slot birimleri
+her an = tahtada henüz claim edilmemiş küp sayısı (klasik eşitlik korunur).
+
+**Motor (`GameEngine`, `cargoCapacity` 1–`MaxCargoCapacity` = 4):**
+
+- Kapasite 1 klasik oyundur: aynı kod yolu, `Dispatch.Haul = -1`, hiçbir haul yok.
+- Kapasite > 1'de `Tick` bir slottan kamyon gönderirken: bir küp claim eder ve bir birim düşer; kasanın kalan serbest
+  biriminden `min(kapasite − 1, Free)` kadarını bu kamyon için **rezerve eder** (`Crate.Reserved`; `Free = Count −
+  Reserved`). Rezerve birim başka kamyonla gönderilmez; slot, rezerve birim varken boşalmaz (`Reserved ≤ Count`),
+  yani aktif kamyon ve yükü slot bilgisiyle kaybolmaz.
+- `CollectHaul(haul, hücre, out slotBoşaldı)`: küp toplanır (`Eat`); kamyonun yeri ve rezervi varsa **o anki tahtada**
+  bir sonraki erişilebilir hedef (`PickTarget`) claim edilir, rezerve birim harcanır. Gizli, kapalı ya da henüz erişilemeyen
+  küp asla önceden claim edilmez. Hedef yoksa (kapasite dolu, ya da o renkte ulaşılabilir küp yok) rezerv kasaya geri
+  döner, haul biter ve kamyon **kısmi yükle** döner; geri dönen birim sonra kendi kamyonuyla gider.
+- Diğer kamyonla claim yarışı: `PickTarget` claim edilmiş küpü vermez; iki kamyon aynı küpü alamaz. Yarışı kaybeden
+  kamyon hedef bulamazsa birimini geri verir.
+- Son claim kasanın son birimini harcarsa slot o anda boşalır (`slotBoşaldı`; oturum `CrateEmptied` yollar).
+- `Won` son **collect** ile gelir (kalan küp 0); `GameSession.IsOver` ayrıca bütün kamyonların dönmesini bekler.
+- `Step` (çözücü/test) bir kamyonun bütün turunu aynı adımda toplar. `Copy`/`CopyAsSeen` haul'ları ve rezervleri taşır.
+- Çok renkli kasa ile kapasite > 1 motor tarafından da reddedilir (`ArgumentException`).
+- **Wild Truck** her zaman tek küplük kamyondur ve yalnızca **serbest** birim kullanır; büyük kamyonun rezervine dokunmaz.
+
+**Rota (`RoadPathPlanner.PlanLeg`):** toplamadan sonra kamyon bulunduğu park noktasından bir sonraki hedefe gider.
+İki güvenli yol karşılaştırılır, kısa olan seçilir (eşitlikte saha): (1) **saha içinden** yalnızca açık hücrelerden
+(BFS) taze bir kamyonun park edeceği hücreye; (2) geldiği yoldan çevre yoluna çıkıp yolu kısa yönden dolaşıp taze
+kamyon gibi girmek. Bacak her zaman taze planın park noktasında biter ve eve dönüş o planın yoludur. Kapalı kenar ya da
+dolu hücreden geçmez.
+
+**Hareket (`TruckMotion`):** `Haul`, `Capacity`, `Load` (kasadaki küp), `Legs` (ilkten sonraki bacak), `GoesOn`,
+`NextRoute`. Yükleme sürerken `ContinueTo(bacak, küp)` bir kez verilir; yükleme bitince kamyon eve değil bacağa çıkar.
+Tünelden çıkış solması yalnızca ilk bacakta. `CargoShown`: yüklenen küp `LAND_AT`'ten itibaren görünür.
+`TruckFleet.Continued` / `GameSession.TruckContinued` her yeni claim için bir kez, `CubeCollected`'tan sonra.
+
+**Görünüm (`CargoLook`, `TruckVisual`, `TruckFleetView`):**
+
+- Büyük kamyon: gövde kapasite başına %5 büyük (`BodyScale`), kasada yüksek yan kenarlar (boyalı), kasanın üstünde
+  kapasite başına bir **pip** (yüklenen küp renginde dolar, kalan yer soluk).
+- Kargo yığını: her küp kendi **ankrajında** (`CargoLook.Slot`): 2 → kasa boyunca iki küp, 3 → ikisinin üstünde
+  bir, 4 → 2×2 blok (küpler `Fit` ile küçülür, kasanın içinde, çakışmaz). Yığın kargo küpünün çocuğudur; gövde
+  duruşu ve oturma animasyonu ile birlikte hareket eder.
+- Yükleme animasyonu küp başına: tahtadan kalkan küp k'ıncı ankraja uçar, iner, kendi toz bulutu ile (`Landings` küp
+  başına). Havuz bir kamyonu klasik bölüme verirse büyük kamyon parçaları gizlenir.
+
+**Validator (C# + TS, aynı kod/yol):** `bigTrucks` başka hiçbir mekanikle birleşmez (`MECHANICS_NOT_COMBINABLE`;
+çok renkli kasa, yol, anahtar, buz, gizem, katman). Yapı: `MISSING_FIELD`, `WRONG_TYPE`, `OUT_OF_RANGE` (1 ya da 5),
+`UNKNOWN_FIELD`; bayraksız bölüm `MECHANIC_NOT_ENABLED`, bölümsüz bayrak `MECHANIC_WITHOUT_DATA`. Uyarı
+`CARGO_CAPACITY_UNUSED`: tepsideki her kasa 1 ise hiçbir kamyon ikinci küpü alamaz.
+
+**Çözücü, ipucu, undo, boosters:** `GreedySolver`, `RandomPlayer`, `HintSearch`, Shuffle ve `SessionCheckpoint`
+motorun kopyalarıyla oynar, yani kapasiteyi ve yoldaki haul'ları görür. Undo yükleme ortasında alınan noktaya kamyonu
+yüküyle, bacağıyla ve rezerviyle döner; restart haul'suz başlar. +1 Slot etkilenmez. **Üretici** klasik tepsi üretir;
+bölüm sonra kapasitesiyle ölçülür (`LevelBaker`).
+
+**Örnek `heavy-haul`:** 6×6, 3 renk, 4 slot, yalnızca alt kenar açık, 36 küp, kapasite 2. Açgözlü çözücü boostersız
+8 tick / 6 dokunuş; kazanma oranı 1 (Easy). Basit oynayışta gönderilen kamyon sayısı kapasiteyle 36 → 19 → 14 → 11
+(kapasite 1–4) azalır, toplanan küp hep 36'dır. Oturumda her küp bir kez toplanır, kamyon sayısı + devam bacağı = 36.
+
+## 9. Çıkmaz analizi (validator)
 
 Kendiliğinden açılma / erime kuralı çıkmaz üretmemeli. Doğrulayıcı tahtayı **tepsiden bağımsız** bir sabit noktaya
 kadar oynar: her renk için ulaşılabilir küpleri toplar, açılanları ve erimiş olanları ekler, yeni bir şey olmayana kadar
@@ -503,7 +575,7 @@ sürer.
 C#'ta `MechanicCheck` gerçek `Board` sınıfını oynatır; TS'te `analyzeMystery`, `analyzeIce` ve `analyzeKeys` aynı kuralı
 bağımsız yazar. İki dil ortak fixture'larda aynı sonucu verir.
 
-## 9. Çözücüler bilmediği kuralı çözülebilir saymaz
+## 10. Çözücüler bilmediği kuralı çözülebilir saymaz
 
 `GreedySolver.Solve(level)` ve `RandomPlayer.WinRate(level)` bölümün kurallarıyla (`GameEngine` → `Board`) oynar.
 Tahtanın oynamadığı bir mekanik (bilinmeyen ad ya da `BoardPlaysIt = false`) için:
@@ -522,9 +594,10 @@ dokunuş, kazanma oranı 0,917 (Easy), 11 katmanın hepsi kırılır; `key-vault
 oranı 0,792 (Medium); anahtar bir kez, üç kilit sırayla açılır; `mixed-cargo` boostersız 19 tick / 11 dokunuş, kazanma
 oranı 0,792 (Medium); her kasa tam kendi kotasını taşır; `layer-cake` boostersız 14 tick / 6 dokunuş, kazanma oranı 1
 (Easy); altı yığının her biri bir kez açılır; `side-door` boostersız 14 tick / 7 dokunuş, kazanma oranı 1 (Easy); iki
-yol açılması sırayla bir kez.
+yol açılması sırayla bir kez; `heavy-haul` boostersız 8 tick / 6 dokunuş (aynı tepsi klasik kamyonlarla 13 tick),
+kazanma oranı 1 (Easy). Büyük kamyonlu bölümde çözücüler bölümün kapasitesiyle oynar (`CreateGame`, `WinRate`).
 
-## 10. İpucu ile editör doğrulaması ayrı
+## 11. İpucu ile editör doğrulaması ayrı
 
 | | Renkleri biliyor mu? | Kullanan |
 |---|:-:|---|
@@ -535,7 +608,7 @@ Testte iki bölüm yalnızca iki gizli küpün renkleri yer değiştirerek ayrı
 Shuffle planı birebir aynıdır. Buz ve anahtar/kilitler görünür bilgidir. İpucu ve Shuffle katmanları, kilitleri ve
 kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `OpensUp` yoldaki anahtarı sayar.
 
-## 11. Yazım ve yayın
+## 12. Yazım ve yayın
 
 - `LevelDraft`: `SetMystery`, `MysteryAt`, `MysteryCubes`; `SetIce(x, y, katman 0..3)`, `IceAt`, `IceCubes`;
   `SetKey(x, y, ad|null)`, `SetLock(x, y, ad|null)` (küpte kilitli küp, boşta kapı), `KeyAt`, `LockAt`, `KeyCubes`,
@@ -547,12 +620,14 @@ kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `Ope
 - `LevelDraft`: `SetRoadOnCollect(x, y, kenar, toplanacakX, toplanacakY)`, `SetRoadOnKey(x, y, kenar, ad)`,
   `ClearRoad`, `RoadAt`, `RoadOpenings`, `HasRoads` (Görev 47). Yol açılması anahtarlarla birleşir; gizem, buz ve katman
   eklenmez. Pencere aracı yok (Görev 59).
-- **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample** / **Play Multi-Color Sample** / **Play Stacked Sample** / **Play Road Sample**: örnek bölümü oyun sahnesinde oynatır
+- `LevelDraft`: `SetCargoCapacity(1..4)`, `CargoCapacity`, `HasBigTrucks` (Görev 48). Başka mekanikle birleşmez; tepsi
+  korunur, zorluk düşer. Pencere aracı yok (Görev 59).
+- **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample** / **Play Multi-Color Sample** / **Play Stacked Sample** / **Play Road Sample** / **Play Big Truck Sample**: örnek bölümü oyun sahnesinde oynatır
   (`EditorTestLevel`).
 - **Yayın yok:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. Editörün
   **Add to catalog** düğmesi mekanikli bölümü reddeder.
 
-## 12. Testler
+## 13. Testler
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
@@ -562,10 +637,12 @@ kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `Ope
 | `MultiColorCrateTests` (21) | EditMode + `dotnet test` | Klasik kasa aynı API'yi tek renk olarak yanıtlar ve önceki gibi oynar; `CrateSpec` kotası ve reddedilen kotalar (tek renk, 0/negatif, tekrar eden renk); bir renk bitince sıradakine geçiş, yalnızca taşınan rengin kotası azalır, kotalar bitince slot boşalır; ulaşılamayan renk bekler, diğeri önce gider, yanlış renk asla tüketilmez, bekleyen slot bloklu değil; hiçbir rengi gidemeyen kasa bloklu; iki slot aynı küpü iki kez claim etmez, her kamyon kendi rengini taşır, her kasa tam kotasını; Wild Truck yalnızca küpün renginin kotasından alır (slot önce, sonra tepsi), kotası biten renk kaynak değil; `Copy`/`CopyAsSeen` kotaları ayrı; `TapTier`; örnek bölüm geçerli, kapasite her 20 karede, açgözlü sonuç ve kazanma oranı metadata ile aynı, boostersız kazanılır, her kasa tam kotası, her slot bir kez boşalır; 1x/3x deterministik; undo/restart kotaları geri getirir; örnek bölümde Wild Truck; ipucu ve Shuffle (kotalar kasayla taşınır); öğretici klasik; yazıcı birebir, `DeepCopy`; kota renk toplamına sayılır; mekanik kapalıyken `MECHANIC_NOT_ENABLED`, birleşim yok; üretici ve `LevelDraft.Generate` reddeder, taslak tepsiyi korur; `MultiColorLook` bölme yerleşimi, gri gövde, soluk renk; HUD görünümleri kasayı taşır |
 | `StackedCubeTests` (19 / 23) | EditMode + `dotnet test` | Alt küp üst küp toplanana dek hedef değil (claim yetmez), toplanınca hemen ulaşılabilir ama hücre dolu; alt küp arkasındaki küpü ve yolu kapatır (rota açık kolondan, yığından asla); `OpensUp` alt küpü bilir, etrafı açmaz; `Copy`/`CopyAsSeen` ve açılma kaydı; hatalı yığın ve birleşim reddi; klasik tahta ve öğretici etkilenmez; örnek bölüm geçerli, `MechanicCheck` temiz, açgözlü sonuç ve kazanma oranı metadata ile aynı, boostersız kazanılır, kapasite ve iki katmanlı kalan her 30 karede; `CubeUncovered` claim'de değil collect'te, bir kez; 1x/3x deterministik; undo/restart yığınları geri getirir, eski açılmalar tekrar bildirilmez; baker reddeder; validator kodları/yolları, kısa tepsi, birleşim engelli; yazıcı birebir, `DeepCopy`, `UnderColors`; `CubeField` alt küpe geçiş; `StackLook`; önizleme; `LevelDraft.SetUnder` |
 | `RoadOpeningTests` (27 / 34) | EditMode + `dotnet test` | Açılmadan önce rota yok; claim yetmez, collect açar (yeni giriş, cep açılır, küpler ulaşılabilir, planlayıcı yeni kenardan girer); bir koşulla iki açılma aynı anda sırayla, iki koşulla ayrı ayrı; küp hücresinde açılma; anahtar koşulu kilitlerden sonra; kapı anahtarına kadar duvar; `Copy`/`CopyAsSeen` deterministik; hatalı açılma ve birleşim reddi; klasik tahta ve `RoadGeometry` birebir; duvar kapı parçalarına kesilir; plan önbelleği ve sürümle invalidation; örnek bölüm geçerli, `MechanicCheck` temiz, açgözlü sonuç ve kazanma oranı metadata ile aynı, boostersız kazanılır, iki açılma bir kez sırayla; olay claim'de değil collect'te; açılmadan önce gönderilen kamyonlar rotasını (nesne + noktalar) korur ve tamamlar, sonrakiler yeni ağda; hiçbir rota duvardan/dolu hücreden geçmez (her 3 karede); 1x/3x deterministik; undo/restart duvarları geri getirir, olay tekrar bildirilmez; ipucu ve çözücü açılmaları görür; validator kodları/yolları (8 durum + `ROAD_NEVER_OPENS`); `keys`+`roads` birleşir, diğerleri birleşmez; yazıcı birebir, `DeepCopy`; `LevelDraft` yazımı; önizleme; `RoadOpeningLook` |
+| `BigTruckTests` (20 / 28) | EditMode + `dotnet test` | Kapasite 1 klasik oyunla tick tick aynı (haul yok, kamyon = küp); hatalı kapasite ve çok renkli kasa reddi; kapasite 2 tam yük (rezerv, ikinci tick göndermez, ikinci claim slotu boşaltır, Won); gizli/kapalı küp önceden claim edilmez, kısmi yük ve rezervin iadesi; iki büyük kamyonun claim yarışı (aynı küp iki kez claim edilmez, her küp bir kez); Wild yalnızca serbest birim; `Step` bütün turu toplar, kopya haul'ları taşır; kapasite arttıkça kamyon azalır, küp sayısı aynı; rastgele oyunlarda (2/3/4) her adımda birim = claim edilmemiş küp, `Reserved ≤ Count`, hiçbir küp iki kez; `ContinueTo` yalnızca yüklemede ve bir kez, sonraki bacak tünelsiz, dolu kamyona üçüncü bacak yok, `CargoShown`; her bacak yalnızca açık hücrelerden, taze kamyonun park yerine ve onun eve yoluyla; örnek bölüm geçerli, kanonik, açgözlü/kazanma oranı metadata ile aynı, klasik kamyonla daha uzun, boostersız kazanılır, gönderilen + devam = küp, her kasa bir kez boşalır, Won kamyonlar dönmeden; 1x/3x deterministik; tur ortasında undo ve restart; ipucu, Shuffle planı, Wild Truck; validator kodları/yolları (7 durum), birleşim yok, `CARGO_CAPACITY_UNUSED`; yazıcı, `DeepCopy`, önizleme, `LevelDraft`; `CargoLook` yerleşimi kasaya sığar ve çakışmaz |
+| `BigTruckSceneTests` (3) | **PlayMode** | Büyük kamyon: 3 yüksek kenar, 2 pip, gövde `BodyScale` kadar büyük; birinci küp birinci ankraja iner (bir toz, bir pip dolar), ikinci küp kendi ankrajına uçar ve iner; örnek bölümde her küp bir kez kalkar ve iner, Won, kamyon < küp, tünelden çıkış kamyon başına bir; havuzdan klasik bölüme verilen kamyonda büyük kamyon parçası yok |
 | `RoadSceneTests` (3) | **PlayMode** | Her açılma kendi kapı nesnesi, açılana dek ayakta; collect sonrası gömülür, `OpenSeconds` sonra gizli, öteki ayakta; Reduced Motion'da hemen; yeni tahta kapıları hemen geri koyar, undo'da açık tahta animasyonsuz; gizmo sürüm değişince yeniden planlar |
 | `StackedSceneTests` (4) | **PlayMode** | Yığında iki küp: alt küp zeminde, tam genişlikte yarım yükseklikte taban, kendi renginin gölgesinde (ayrı malzeme), üst küp %80 boyda onun üstünde, yığın iki küp boyu değil; yükleme ankrajı yığının tepesinde; üst küp toplanınca alt küp hücrenin küpü olur (tam boy, bir kez); kamyon üst küpü alır, alt küp kalır; geri yüklenen oturumda alt küpü yükleyen kamyon alt küpü alır; kamera yüksekliği yığınlarla artar, klasik tahtada geri döner |
 | `MysterySceneTests` (2) | **PlayMode** | Gizli küpler gri + soru işareti + gri yatak; açılınca gerçek renk, pop, eski boyuta dönüş; Reduced Motion'da pop yok |
 | `IceSceneTests` (2) | **PlayMode** | Her buzlu küp saydam bir buz bloğunda (transparent, katmana göre alfa), beyaz buz + katman başına bir elmas, renkler `IceLook`'tan; kırılınca katman azalır, pop, eski boyuta dönüş, bir kez; erimişte buz yok; Reduced Motion'da pop yok |
 | `MultiColorSceneTests` (2) | **PlayMode** | Çok renkli kasa tepside gri gövde + renk başına bölme (renk ve kalan sayı), kasa sayısı gizli; klasik kasada bölme yok; slotta sayılar kamyonlarla azalır, biten renk soluklaşır (bloklu slotta 0,6 ile), oyun kazanılır, boş slotta bölme kalmaz |
 | `KeySceneTests` (2) | **PlayMode** | Anahtar, asma kilit ve iki kapı çizili; renkler `KeyLook`'tan, mesh'ler rozet + halka/şekil (+ anahtar deliği); kapı koyu taban + anahtar renginde çarpı + asma kilit rozeti, küpten alçak; anahtar toplanınca hepsi kalkar, kilitli küp pop yapar ve eski boyuta döner, bir kez; Reduced Motion'da pop yok |
-| Ortak fixture'lar | C# `SharedFixtureTests`, TS `validate.test.ts` | 13 geçerli + 75 geçersiz v2 dosyası (Görev 47: `roads-minimal`, `roads-with-keys` + 14 `roads-*` geçersiz; Görev 44: `keys-minimal`, `keys-gate` + 14 `keys-*` geçersiz; Görev 45: `multicolor-minimal`, `multicolor-mixed` + 11 `multicolor-*` geçersiz; Görev 46: `stacked-minimal`, `stacked-color-only-under` + 8 `stacked-*` geçersiz), iki dilde aynı kod/yol; JSON Schema v2 uyumu; kanonik yazım |
+| Ortak fixture'lar | C# `SharedFixtureTests`, TS `validate.test.ts` | 16 geçerli + 85 geçersiz v2 dosyası (Görev 48: `bigtrucks-minimal`, `bigtrucks-capacity-four`, `bigtrucks-unused` (uyarı) + 10 `bigtrucks-*` geçersiz; Görev 47: `roads-minimal`, `roads-with-keys` + 14 `roads-*` geçersiz; Görev 44: `keys-minimal`, `keys-gate` + 14 `keys-*` geçersiz; Görev 45: `multicolor-minimal`, `multicolor-mixed` + 11 `multicolor-*` geçersiz; Görev 46: `stacked-minimal`, `stacked-color-only-under` + 8 `stacked-*` geçersiz), iki dilde aynı kod/yol; JSON Schema v2 uyumu; kanonik yazım |

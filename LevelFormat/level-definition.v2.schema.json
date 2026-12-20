@@ -112,7 +112,8 @@
               "keys",
               "multiColor",
               "stacked",
-              "roads"
+              "roads",
+              "bigTrucks"
             ]
           }
         },
@@ -212,6 +213,22 @@
               "items": {
                 "$ref": "#/$defs/roadOpening"
               }
+            }
+          }
+        },
+        "bigTrucks": {
+          "description": "Big trucks (Task 48): every truck hauls up to cargoCapacity cubes of its color in one trip, claiming the next reachable one after each collection (never a cube still hidden or shut in); a crate's count is still one unit per cube. Combines with no other mechanic yet.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cargoCapacity"
+          ],
+          "properties": {
+            "cargoCapacity": {
+              "description": "Cubes a truck hauls in one trip: 2 to 4 (1 is the classic game, without the mechanic).",
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 4
             }
           }
         }
@@ -348,6 +365,33 @@
             "not": {
               "required": [
                 "roads"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "bigTrucks"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "bigTrucks"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "bigTrucks"
               ]
             }
           }

@@ -12,6 +12,8 @@ namespace CubeHaul.Gameplay.Session
     /// one truck up every CONVOY_GAP · carScale / CAR_SPEED seconds, so they leave in a spaced-out line. On the road
     /// trucks never wait for each other. When a truck reaches its cube, the game collects it right then (main.ts
     /// pickUp → Game.collect): only from that moment does the space behind it open up. Then it loads and drives home.
+    /// A big truck (Task 48) may instead be given the next cube its haul claimed (GameEngine.CollectHaul) and a leg there
+    /// from where it stands (RoadPathPlanner.PlanLeg); it drives that leg after loading and loads again.
     /// </summary>
     public sealed class TruckFleet
     {
@@ -78,12 +80,23 @@ namespace CubeHaul.Gameplay.Session
         public event Action<TruckMotion> Loaded;
         /// <summary>A truck is back down in the tunnel.</summary>
         public event Action<TruckMotion> Returned;
+        /// <summary>
+        /// A big truck's haul claimed its next cube as it collected one (Task 48): it drives there after loading. The flag:
+        /// that claim spent its crate's last unit, so its slot is free now.
+        /// </summary>
+        public event Action<TruckMotion, bool> Continued;
 
         /// <summary>main.ts sendTruck: plans the truck for this dispatch and queues it in its ramp lane.</summary>
-        public TruckMotion Send(Dispatch d)
+        /// <param name="capacity">The game's cargo capacity (Task 48): a big truck's, when the dispatch is a haul.</param>
+        public TruckMotion Send(Dispatch d, int capacity = 1)
         {
             TruckRoute route = roads.PlanTruck(d.Cell);
             var truck = new TruckMotion(route, roads.Center(d.Cell), roads.CellSize, roads.Ring, d.Slot, d.Color);
+            if (d.Haul >= 0)
+            {
+                truck.Haul = d.Haul;
+                truck.Capacity = Math.Max(1, capacity);
+            }
             ramp[route.Lane].Enqueue(truck);
             return truck;
         }
@@ -118,8 +131,19 @@ namespace CubeHaul.Gameplay.Session
                 TruckEvents e = t.Advance(simSeconds);
                 if ((e & TruckEvents.Arrived) != 0)
                 {
-                    game.Collect(t.Cell);
-                    Collected?.Invoke(t);
+                    if (t.Haul < 0)
+                    {
+                        game.Collect(t.Cell);
+                        Collected?.Invoke(t);
+                    }
+                    else
+                    {
+                        // A big truck (Task 48): the collection and its next claim are one step of the game.
+                        int next = game.CollectHaul(t.Haul, t.Cell, out bool emptied);
+                        if (next >= 0) t.ContinueTo(roads.PlanLeg(t.Route, next), roads.Center(next));
+                        Collected?.Invoke(t);
+                        if (next >= 0) Continued?.Invoke(t, emptied);
+                    }
                 }
                 if ((e & TruckEvents.Loaded) != 0) Loaded?.Invoke(t);
                 if ((e & TruckEvents.Gone) != 0) gone++;

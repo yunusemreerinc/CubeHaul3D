@@ -202,7 +202,8 @@ namespace CubeHaul.Levels.Images
             return head + string.Format(CultureInfo.InvariantCulture, "{0}x{1} · {2} CUBES · {3} COLORS · {4} SLOTS · EDGES {5}",
                 level.Picture.Width, level.Picture.Height, cubes, level.Picture.Palette.Length, level.SlotCount, edges.ToUpperInvariant())
                 + (stacked > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} STACKED", stacked) : "")
-                + (RoadCount(level) > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} ROADS", RoadCount(level)) : "");
+                + (RoadCount(level) > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} ROADS", RoadCount(level)) : "")
+                + (level.CargoCapacity() > 1 ? string.Format(CultureInfo.InvariantCulture, " · CARGO x{0}", level.CargoCapacity()) : "");
         }
 
         /// <summary>The level's road openings (Task 47), when it turns them on.</summary>

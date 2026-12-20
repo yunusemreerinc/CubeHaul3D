@@ -111,12 +111,13 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 
 | Alan | Tür | Zorunlu | Açıklama |
 |---|---|:-:|---|
-| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`, `"multiColor"`, `"stacked"`, `"roads"`. Bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`); tek istisna `"keys"` + `"roads"` (Görev 47) |
+| `mechanics` | string dizisi | ✔ | Açılan mekanikler (feature flag), 1–16, tekrarsız: `"mystery"`, `"ice"`, `"keys"`, `"multiColor"`, `"stacked"`, `"roads"`, `"bigTrucks"`. Bölüm başına **bir** mekanik (`MECHANICS_NOT_COMBINABLE`); tek istisna `"keys"` + `"roads"` (Görev 47) |
 | `mystery` | nesne | `"mystery"` açıksa ✔ | `{ "cubes": [ { "cell": N, "reveal": "exposed" \| "neighborCollected" } ] }`, 1–4096 küp |
 | `ice` | nesne | `"ice"` açıksa ✔ | `{ "cubes": [ { "cell": N, "layers": 1..3 } ] }`, 1–4096 küp (Görev 43) |
 | `keys` | nesne | `"keys"` açıksa ✔ | `{ "cubes": [ { "cell": N, "key": "gold" } ], "locks": [ { "cell": M, "key": "gold" } ] }`, ikisi de zorunlu, 1–4096 girdi. Anahtar adı `^[a-z][a-z0-9-]{0,31}$`. Kilit bir küpteyse kilitli küp, boş hücredeyse kapı (Görev 44) |
 | `stacked` | nesne | `"stacked"` açıksa ✔ | `{ "cubes": [ { "cell": N, "color": K } ] }`, 1–4096 küp (Görev 46). Dolu hücrenin **altındaki** küp; `picture.cells[N]` üstteki küptür. Hücre başına bir tane, renk paletten |
 | `roads` | nesne | `"roads"` açıksa ✔ | `{ "openings": [ { "cell": N, "side": "left", "collect": M } ] }` ya da `{ …, "key": "gold" }`, 1–4096 açılma (Görev 47). `side` ∈ `top`, `right`, `bottom`, `left`; hücre o kenarda olmalı ve kenar `edges` ile baştan kapalı olmalı. Koşul **tam olarak bir tane**: `collect` (o hücrenin küpü toplanınca) ya da `key` (o anahtar kazanılınca; `keys` açık olmalı) |
+| `bigTrucks` | nesne | `"bigTrucks"` açıksa ✔ | `{ "cargoCapacity": 2..4 }` (Görev 48). Bir kamyonun bir turda taşıyabileceği küp sayısı; kasa `count`'u yine küp birimidir (tek küp taşıyan kamyon adedi). Hiçbir mekanikle birleşmez |
 
 `"multiColor"` (Görev 45) `rules` altında bölüm almaz; verisi tepsideki `colors` kasalarıdır (§2.3). Açıkken en az
 bir kasa `colors` taşımalı (`MECHANIC_WITHOUT_DATA`, `/rules/mechanics/k`); kapalıyken `colors` taşıyan her kasa
@@ -124,7 +125,7 @@ bir kasa `colors` taşımalı (`MECHANIC_WITHOUT_DATA`, `/rules/mechanics/k`); k
 
 Bir mekaniğin verisi ancak adı `mechanics`'te varsa bulunabilir; açılan her mekaniğin verisi zorunludur. Kanonik yazımda
 anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`), `stacked`, `roads` (içinde
-`openings`); her küp, kilit ve açılma tek satırda, `cell` önce (açılmada `cell`, `side`, sonra `collect` ya da `key`). Kurallar ve oyun davranışı:
+`openings`), `bigTrucks` (tek satırda `{ "cargoCapacity": N }`); her küp, kilit ve açılma tek satırda, `cell` önce (açılmada `cell`, `side`, sonra `collect` ya da `key`). Kurallar ve oyun davranışı:
 [`MECHANICS.md`](MECHANICS.md).
 
 ```json
@@ -175,6 +176,13 @@ anahtar sırası `mechanics`, `mystery`, `ice`, `keys` (içinde `cubes`, `locks`
       { "cell": 13, "side": "right", "collect": 21 }
     ]
   }
+}
+```
+
+```json
+"rules": {
+  "mechanics": ["bigTrucks"],
+  "bigTrucks": { "cargoCapacity": 2 }
 }
 ```
 
@@ -297,7 +305,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 8. **S4** — `difficultyMetadata` var ama `tray` yoksa: `DIFFICULTY_WITHOUT_TRAY`. (Etiket–oran uyuşmazlığı
    `DIFFICULTY_LABEL_MISMATCH` bölüm yapısı kontrolünde verilir.)
 9. **S5** — `tray` de `generation` da yoksa: `NO_TRAY_OR_GENERATION ""`.
-10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §2–8):
+10. **S6 — mekanikler** (yalnızca v2, `rules` yapısal olarak sağlamsa; ayrıntı [`MECHANICS.md`](MECHANICS.md) §2–9):
     `MECHANICS_NOT_COMBINABLE` (varsa S6 burada durur) → `MECHANIC_WITHOUT_DATA` → `MECHANIC_NOT_ENABLED` →
     `MECHANICS_NEED_TRAY` → (resim S1'i geçtiyse) `MYSTERY_CELL`, `DUPLICATE_MYSTERY_CELL`, `ICE_CELL`,
     `DUPLICATE_ICE_CELL` → (hepsi temizse) kilitlenme analizi: `MYSTERY_NEVER_REVEALED`, uyarı
@@ -309,7 +317,9 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
     gerekmez. `TRAY_TOTAL_MISMATCH` (S4) alt küpleri de sayar. Yol açılmaları (Görev 47) anahtarlardan **önce**: her
     açılma için `ROAD_CELL` → `DUPLICATE_ROAD` → `ROAD_ALREADY_OPEN` → `ROAD_CONDITION` → `ROAD_COLLECT_CELL` /
     `ROAD_UNKNOWN_KEY`; hepsi temizse (anahtarlarla birlikte) `ROAD_NEVER_OPENS`. `side` enum'u yapısaldır:
-    `INVALID_VALUE`.
+    `INVALID_VALUE`. Büyük kamyonlar (Görev 48): `cargoCapacity` yapısaldır (2–4 tamsayı: `OUT_OF_RANGE` /
+    `WRONG_TYPE` / `MISSING_FIELD`); `MECHANIC_NOT_ENABLED`'dan sonra (tepsi yapısal sağlamsa) uyarı
+    `CARGO_CAPACITY_UNUSED`.
 
 ### 5.2 Kodlar
 
@@ -341,7 +351,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `DUPLICATE_MECHANIC` | hata | `/rules/mechanics/k` | Aynı mekanik iki kez | `mechanic-duplicate` |
 | `MECHANIC_WITHOUT_DATA` | hata | `/rules/mechanics/k` | Açılan mekaniğin verisi yok | `mechanic-without-data` |
 | `MECHANIC_NOT_ENABLED` | hata | `/rules/<ad>` (çok renkli kasada `/tray/columns/c/r/colors`) | Veri var, mekanik açılmamış | `ice-not-enabled`, `multicolor-not-enabled` |
-| `MECHANICS_NOT_COMBINABLE` | hata | `/rules/mechanics/k` | Bu mekanik öncekilerden biriyle henüz birleşemez | `mechanics-not-combinable` |
+| `MECHANICS_NOT_COMBINABLE` | hata | `/rules/mechanics/k` | Bu mekanik öncekilerden biriyle henüz birleşemez | `mechanics-not-combinable`, `bigtrucks-combined-multicolor`, `bigtrucks-combined-roads` |
 | `MECHANICS_NEED_TRAY` | hata | `/rules` | Mekanikli bölümde statik tepsi yok | `mechanics-without-tray` |
 | `MYSTERY_CELL` | hata | `/rules/mystery/cubes/k/cell` | Gizemli küp boş ya da resim dışı hücrede | `mystery-cell-empty`, `mystery-cell-outside` |
 | `DUPLICATE_MYSTERY_CELL` | hata | `/rules/mystery/cubes/k/cell` | Aynı hücre iki kez | `mystery-cell-duplicate` |
@@ -359,6 +369,7 @@ Kurallar her iki dilde **bu sırayla** işletilir; bir bölümün yapısı bozuk
 | `KEY_NEVER_COLLECTED` | hata | `/rules/keys/cubes/k` | Anahtar küpü hiçbir oyunda toplanamaz (kendi kilidinin arkasında, döngü, kendi kapılarıyla çevrili) | `keys-behind-own-lock`, `keys-cycle`, `keys-walled-in` |
 | `LOCK_NEVER_OPENS` | hata | `/rules/keys/locks/k` | Kilidin anahtarı hiç kazanılmaz | aynı üçü |
 | `KEY_WITHOUT_LOCK` | uyarı | `/rules/keys/cubes/k` | Anahtar hiçbir kilidi açmıyor | – |
+| `CARGO_CAPACITY_UNUSED` | uyarı | `/rules/bigTrucks/cargoCapacity` | Tepsideki her kasa 1: hiçbir kamyon ikinci küpü alamaz (Görev 48) | `valid/bigtrucks-unused` |
 | `STACKED_CELL` | hata | `/rules/stacked/cubes/k/cell` | Alt küp boş ya da resim dışı hücrede (Görev 46) | `stacked-cell-empty`, `stacked-cell-outside` |
 | `DUPLICATE_STACKED_CELL` | hata | `/rules/stacked/cubes/k/cell` | Bir hücrenin altında iki küp | `stacked-cell-duplicate` |
 | `STACKED_COLOR` | hata | `/rules/stacked/cubes/k/color` | Alt küpün rengi paletin dışında | `stacked-color-outside` |

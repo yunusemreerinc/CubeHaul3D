@@ -15,30 +15,62 @@ namespace CubeHaul.Domain
     /// Kept exactly as in TypeScript (docs/TS_BASELINE.md §4): a level with no cubes starts as Playing until the first
     /// change (F-2); Collect accepts a reachable cube no truck was sent for (F-3); AddSlot has no limit (the once per
     /// level, at most 6 rule belongs to the session, B-30).
+    ///
+    /// Big trucks (Task 48, docs/MECHANICS.md): with a <see cref="CargoCapacity"/> above 1 a truck may haul up to that many
+    /// cubes of its color in one trip. A crate's count is still one unit per cube (never per truck): each claim spends
+    /// exactly one unit. A truck sent claims one cube and keeps (reserves) up to capacity − 1 more units of its crate, so
+    /// the slot sends no other truck for them; when it collects a cube (<see cref="CollectHaul"/>) it claims the next
+    /// reachable cube of its color, spending one kept unit, or gives the units it kept back and drives home part-loaded.
+    /// Pending claims, collections and the trucks-left-equals-cubes-left count stay per cube. Capacity 1 is the classic
+    /// game, untouched.
     /// </summary>
     public sealed class GameEngine
     {
         static readonly Func<int, bool> AllReady = _ => true;
 
+        /// <summary>The biggest cargo capacity a truck can have (Task 48).</summary>
+        public const int MaxCargoCapacity = 4;
+
         readonly List<Dispatch> stepBuffer = new List<Dispatch>();
+        /// <summary>Big trucks out (Task 48), by haul id: none in a classic game.</summary>
+        readonly Dictionary<int, Haul> hauls = new Dictionary<int, Haul>();
+        int nextHaul;
+
+        /// <summary>A big truck's trip (Task 48): the cubes it claimed so far, the units it still keeps, its claim now.</summary>
+        struct Haul
+        {
+            public int Slot, Color, Claimed, Reserved, Cell;
+        }
 
         /// <param name="board">A fresh board for the level; the engine owns it from now on.</param>
         /// <param name="columns">The tray, front crate first in each column; copied.</param>
         /// <param name="slotCount">Free slots at the start.</param>
-        public GameEngine(Board board, IReadOnlyList<IReadOnlyList<CrateSpec>> columns, int slotCount)
+        /// <param name="cargoCapacity">
+        /// Cubes a truck can haul in one trip (Task 48): 1 (classic) to <see cref="MaxCargoCapacity"/>. Not with
+        /// multi-color crates (not combined yet).
+        /// </param>
+        public GameEngine(Board board, IReadOnlyList<IReadOnlyList<CrateSpec>> columns, int slotCount, int cargoCapacity = 1)
         {
             if (board == null) throw new ArgumentNullException(nameof(board));
             if (columns == null) throw new ArgumentNullException(nameof(columns));
             if (slotCount < 0) throw new ArgumentOutOfRangeException(nameof(slotCount));
+            if (cargoCapacity < 1 || cargoCapacity > MaxCargoCapacity)
+                throw new ArgumentOutOfRangeException(nameof(cargoCapacity), $"1 to {MaxCargoCapacity} cubes a truck");
             if (board.Pending != 0) throw new ArgumentException("the board already has trucks out; pass a fresh board", nameof(board));
             var cols = new List<List<Crate>>(columns.Count);
             foreach (IReadOnlyList<CrateSpec> column in columns)
             {
                 if (column == null) throw new ArgumentException("a tray column is null", nameof(columns));
                 var col = new List<Crate>(column.Count);
-                foreach (CrateSpec spec in column) col.Add(new Crate(spec));
+                foreach (CrateSpec spec in column)
+                {
+                    if (spec.IsMultiColor && cargoCapacity > 1)
+                        throw new ArgumentException("big trucks do not haul for multi-color crates (not combined yet)", nameof(cargoCapacity));
+                    col.Add(new Crate(spec));
+                }
                 cols.Add(col);
             }
+            CargoCapacity = cargoCapacity;
             State = new GameState(board, cols, slotCount);
         }
 
@@ -56,6 +88,9 @@ namespace CubeHaul.Domain
             State = new GameState(asSeen ? s.Board.CopyAsSeen() : s.Board.Copy(), cols, 0);
             foreach (Crate crate in s.slots) State.slots.Add(crate != null ? new Crate(crate) : null);
             State.Status = s.Status;
+            CargoCapacity = from.CargoCapacity;
+            foreach (KeyValuePair<int, Haul> h in from.hauls) hauls.Add(h.Key, h.Value);
+            nextHaul = from.nextHaul;
         }
 
         /// <summary>
@@ -76,6 +111,30 @@ namespace CubeHaul.Domain
         public GameState State { get; }
         public Board Board => State.Board;
         public GameStatus Status => State.Status;
+
+        /// <summary>Cubes a truck can haul in one trip (Task 48); 1 in a classic game.</summary>
+        public int CargoCapacity { get; }
+
+        /// <summary>Big trucks out that may still claim a cube or hold one (Task 48).</summary>
+        public int HaulCount => hauls.Count;
+
+        /// <summary>Is this haul still out (sent, its last cube not yet collected)?</summary>
+        public bool HasHaul(int haul) => hauls.ContainsKey(haul);
+
+        /// <summary>
+        /// A big truck's haul as it is now (Task 48): its slot and color, the cubes it has claimed so far (collected ones
+        /// included), the units of its crate it still keeps, and the cube it is going for. False when it is not out.
+        /// </summary>
+        public bool HaulInfo(int haul, out int slot, out int color, out int claimed, out int reserved, out int cell)
+        {
+            bool found = hauls.TryGetValue(haul, out Haul h);
+            slot = h.Slot;
+            color = h.Color;
+            claimed = h.Claimed;
+            reserved = h.Reserved;
+            cell = h.Cell;
+            return found;
+        }
 
         /// <summary>Moves the front crate of a column into the first free slot. Returns the slot index, or -1.</summary>
         public int Tap(int col)
@@ -113,11 +172,22 @@ namespace CubeHaul.Domain
             {
                 Crate crate = slots[s];
                 if (crate == null || !ready(s)) continue;
+                // Units kept by a big truck out are its own to claim (Task 48): none left free, nothing to send.
+                if (crate.Free <= 0) continue;
                 int color = crate.Color, cell = crate.IsMultiColor ? PickMulti(crate, out color) : Board.PickTarget(color);
                 if (cell < 0) continue;
                 Board.Claim(cell);
                 crate.Spend(color);
-                output.Add(new Dispatch(s, cell, color));
+                int haul = -1;
+                if (CargoCapacity > 1)
+                {
+                    // A big truck: it keeps what it can of the crate's free units for its next cubes.
+                    int keep = Math.Min(CargoCapacity - 1, crate.Free);
+                    crate.Reserved += keep;
+                    haul = nextHaul++;
+                    hauls.Add(haul, new Haul { Slot = s, Color = color, Claimed = 1, Reserved = keep, Cell = cell });
+                }
+                output.Add(new Dispatch(s, cell, color, haul));
                 if (crate.Count == 0) slots[s] = null;
             }
             UpdateStatus();
@@ -187,7 +257,8 @@ namespace CubeHaul.Domain
                 for (int s = 0; s < slots.Count; s++)
                 {
                     Crate crate = slots[s];
-                    if (crate == null || !crate.Carries(color)) continue;
+                    // A unit kept by a big truck out (Task 48) is that truck's, not the Wild Truck's.
+                    if (crate == null || !crate.Carries(color) || crate.Free <= 0) continue;
                     bool landed = docked == null || docked(s);
                     if (landed != (pass == 0)) continue;
                     inSlot = true;
@@ -271,11 +342,69 @@ namespace CubeHaul.Domain
             UpdateStatus();
         }
 
-        /// <summary>One tick with every truck picking up its cube at once. Used by the solver and tests.</summary>
+        /// <summary>
+        /// A big truck (Task 48) has picked up the cube it claimed: <paramref name="cell"/> is collected as by
+        /// <see cref="Collect"/>; then, while it has room and still keeps a unit of its crate, it claims the next reachable
+        /// cube of its color (<see cref="Board.PickTarget"/>: on the board as it is now, so never a cube still hidden or
+        /// shut in) and spends that unit. Returns that cube, or -1: the truck is full, or no cube of its color can be
+        /// reached now; then it gives back the units it kept (the slot may send them with another truck) and its haul ends.
+        /// <paramref name="slotEmptied"/>: that claim spent its crate's last unit, so the slot is free now.
+        /// </summary>
+        public int CollectHaul(int haul, int cell, out bool slotEmptied)
+        {
+            slotEmptied = false;
+            if (!hauls.TryGetValue(haul, out Haul h)) throw new ArgumentException($"haul {haul} is not out", nameof(haul));
+            if (cell != h.Cell) throw new ArgumentException($"haul {haul} is going for cell {h.Cell}, not {cell}", nameof(cell));
+            Board.Eat(cell);
+            int next = -1;
+            Crate crate = State.SlotAt(h.Slot);
+            if (h.Reserved > 0 && h.Claimed < CargoCapacity && Board.Remaining > 0)
+            {
+                next = Board.PickTarget(h.Color);
+                if (next >= 0)
+                {
+                    Board.Claim(next);
+                    crate.Spend(h.Color);
+                    crate.Reserved--;
+                    h.Reserved--;
+                    h.Claimed++;
+                    h.Cell = next;
+                    if (crate.Count == 0)
+                    {
+                        State.slots[h.Slot] = null;
+                        slotEmptied = true;
+                    }
+                }
+            }
+            if (next < 0)
+            {
+                // Home with what it has: the units it kept go back to its crate.
+                if (h.Reserved > 0) crate.Reserved -= h.Reserved;
+                hauls.Remove(haul);
+            }
+            else hauls[haul] = h;
+            UpdateStatus();
+            return next;
+        }
+
+        /// <summary>
+        /// One tick with every truck picking up its cube at once. Used by the solver and tests. A big truck (Task 48) goes
+        /// on collecting in the same step: each cube it claims after one is collected is picked up at once, until it is
+        /// full or finds none.
+        /// </summary>
         public int Step(List<Dispatch> output)
         {
             Tick(null, output);
-            for (int k = 0; k < output.Count; k++) Board.Eat(output[k].Cell);
+            for (int k = 0; k < output.Count; k++)
+            {
+                Dispatch d = output[k];
+                if (d.Haul < 0)
+                {
+                    Board.Eat(d.Cell);
+                    continue;
+                }
+                for (int cell = d.Cell; cell >= 0;) cell = CollectHaul(d.Haul, cell, out _);
+            }
             UpdateStatus();
             return output.Count;
         }
