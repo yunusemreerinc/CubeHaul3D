@@ -24,6 +24,8 @@ namespace CubeHaul.Levels.Images
         static readonly byte[] Title = { 0xff, 0xff, 0xff };
         static readonly byte[] Subtitle = { 0xb8, 0xc4, 0xd4 };
         static readonly byte[] Edge = { 0xff, 0xd1, 0x66 };
+        /// <summary>A road opening (Task 47): a dashed strip in brick, a wall that opens during play.</summary>
+        static readonly byte[] Opening = { 0xd9, 0x5f, 0x3b };
         static readonly byte[] SlotLine = { 0x8a, 0xa0, 0xb8 };
 
         /// <summary>The cell size: big pictures get smaller cells, so the board is about 300 to 460 pixels wide.</summary>
@@ -100,6 +102,24 @@ namespace CubeHaul.Levels.Images
                 c.Fill(boardX + boardW + gap, boardY, EdgeStrip, boardH, Edge);
             }
             if (level.Edges == OpenEdges.All) c.Fill(boardX, boardY - gap - EdgeStrip, boardW, EdgeStrip, Edge);
+            // Road openings (Task 47): a dashed brick strip on the side of the cell that opens during play.
+            RoadOpeningDefinition[] openings = level.Rules != null && level.Rules.Has(Mechanics.RoadsName) ? level.Rules.Roads?.Openings : null;
+            if (openings != null)
+                foreach (RoadOpeningDefinition o in openings)
+                {
+                    if (o == null || o.Cell < 0 || o.Cell >= p.Cells.Length) continue;
+                    int ox = boardX + o.Cell % p.Width * cs, oy = boardY + o.Cell / p.Width * cs;
+                    bool across = o.Side == Side.Top || o.Side == Side.Bottom;
+                    int sx = o.Side == Side.Left ? boardX - gap - EdgeStrip : o.Side == Side.Right ? boardX + boardW + gap : ox;
+                    int sy = o.Side == Side.Top ? boardY - gap - EdgeStrip : o.Side == Side.Bottom ? boardY + boardH + gap : oy;
+                    int dash = Math.Max(2, cs / 4);
+                    for (int d = 0; d < cs; d += 2 * dash)
+                    {
+                        int len = Math.Min(dash, cs - d);
+                        if (across) c.Fill(sx + d, sy, len, EdgeStrip, Opening);
+                        else c.Fill(sx, sy + d, EdgeStrip, len, Opening);
+                    }
+                }
 
             // The slots, empty.
             int slotsX = (width - slotsW) / 2;
@@ -181,7 +201,15 @@ namespace CubeHaul.Levels.Images
                 : "";
             return head + string.Format(CultureInfo.InvariantCulture, "{0}x{1} · {2} CUBES · {3} COLORS · {4} SLOTS · EDGES {5}",
                 level.Picture.Width, level.Picture.Height, cubes, level.Picture.Palette.Length, level.SlotCount, edges.ToUpperInvariant())
-                + (stacked > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} STACKED", stacked) : "");
+                + (stacked > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} STACKED", stacked) : "")
+                + (RoadCount(level) > 0 ? string.Format(CultureInfo.InvariantCulture, " · {0} ROADS", RoadCount(level)) : "");
+        }
+
+        /// <summary>The level's road openings (Task 47), when it turns them on.</summary>
+        static int RoadCount(LevelDefinition level)
+        {
+            if (level.Rules == null || !level.Rules.Has(Mechanics.RoadsName) || level.Rules.Roads?.Openings == null) return 0;
+            return level.Rules.Roads.Openings.Length;
         }
 
         static void Cube(Canvas c, int x, int y, int cs, byte[] color)

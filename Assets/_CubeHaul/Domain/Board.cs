@@ -50,6 +50,14 @@ namespace CubeHaul.Domain
     /// Uncovered cubes are logged in order (<see cref="UncoveredCount"/>). A cell has at most two cubes; stacks are not
     /// combined with the other rules yet.
     ///
+    /// Road openings (Task 47, docs/ROADS.md): a boundary cell's side that the level's edges leave walled can open during
+    /// play, for good, when its condition is met: a set cube is collected (<see cref="Eat"/>; a claim is not enough) or a
+    /// set key is earned. Opening is atomic and deterministic: in one call, in the level's order, the side joins
+    /// <see cref="OpenSides"/>, the cell (empty: with whatever space it seals off; a cube: exposed) opens up and the drives
+    /// are updated, and <see cref="RoadVersion"/> goes up by one. Like a gate, it only adds ways in, so a route already
+    /// planned stays valid. Openings opened are logged in order (<see cref="RoadOpenedCount"/>). They combine with keys
+    /// only.
+    ///
     /// Not thread-safe (shared scratch buffers); use one Board per thread.
     /// </summary>
     public sealed class Board
@@ -124,6 +132,20 @@ namespace CubeHaul.Domain
         readonly int[] uncoveredColor;
         int uncoveredCount;
         int stackedCount;
+
+        // Road openings (Task 47): null on a board without them. roadCell/roadSide/roadCollect/roadKey[k] = opening k in the
+        // level's order and collectTrigger[cell] = some opening waits for that cube's collection (all fixed, shared by
+        // copies); extraSides[cell] = the sides opened on it so far (a SideMask), roadOpen[k] = opening k is open, and
+        // roadLog[0..roadOpenedCount) = the openings opened, in order.
+        readonly int[] roadCell;
+        readonly Side[] roadSide;
+        readonly int[] roadCollect;
+        readonly int[] roadKey;
+        readonly bool[] collectTrigger;
+        readonly byte[] extraSides;
+        readonly bool[] roadOpen;
+        readonly int[] roadLog;
+        int roadOpenedCount;
 
         // Scratch, reused by Flood / UpdateDepths / OpensUp.
         readonly int[] stack;
@@ -301,6 +323,48 @@ namespace CubeHaul.Domain
                 openedKey = new int[rules.Locks.Count];
                 keyStamp = new int[keyCount];
             }
+            if (rules != null && rules.Roads.Count > 0)
+            {
+                // Combined with keys only (docs/MECHANICS.md).
+                if (rules.Mystery.Count > 0 || rules.Ice.Count > 0 || rules.Stacked.Count > 0)
+                    throw new ArgumentException("road openings cannot be combined with mystery, ice or stacked cubes yet", nameof(rules));
+                int count = rules.Roads.Count;
+                roadCell = new int[count];
+                roadSide = new Side[count];
+                roadCollect = new int[count];
+                roadKey = new int[count];
+                collectTrigger = new bool[n];
+                extraSides = new byte[n];
+                roadOpen = new bool[count];
+                roadLog = new int[count];
+                for (int k = 0; k < count; k++)
+                {
+                    RoadOpening o = rules.Roads[k];
+                    if (o.Cell < 0 || o.Cell >= n) throw new ArgumentException($"road opening into cell {o.Cell}, outside 0..{n - 1}", nameof(rules));
+                    if (!Enum.IsDefined(typeof(Side), o.Side)) throw new ArgumentException($"road opening into cell {o.Cell} has no side ({o.Side})", nameof(rules));
+                    if (!OnBoundary(o.Cell, o.Side)) throw new ArgumentException($"cell {o.Cell} is not on the board's {o.Side} edge", nameof(rules));
+                    SideMask mask = MaskOf(o.Side);
+                    if ((EdgeSides(o.Cell) & mask) != 0) throw new ArgumentException($"the {o.Side} side of cell {o.Cell} is open from the start", nameof(rules));
+                    for (int j = 0; j < k; j++)
+                        if (roadCell[j] == o.Cell && roadSide[j] == o.Side) throw new ArgumentException($"the {o.Side} side of cell {o.Cell} opens twice", nameof(rules));
+                    if ((o.CollectCell >= 0) == (o.Key >= 0))
+                        throw new ArgumentException($"road opening into cell {o.Cell} needs exactly one condition (a cube to collect or a key)", nameof(rules));
+                    if (o.CollectCell >= 0)
+                    {
+                        if (o.CollectCell >= n) throw new ArgumentException($"road opening into cell {o.Cell} waits for cell {o.CollectCell}, outside 0..{n - 1}", nameof(rules));
+                        if (this.cells[o.CollectCell] == Cells.Empty) throw new ArgumentException($"road opening into cell {o.Cell} waits for cell {o.CollectCell}, which is empty", nameof(rules));
+                        collectTrigger[o.CollectCell] = true;
+                    }
+                    else if (!HoldsKey(o.Key))
+                    {
+                        throw new ArgumentException($"road opening into cell {o.Cell} waits for key {o.Key}, which no cube holds", nameof(rules));
+                    }
+                    roadCell[k] = o.Cell;
+                    roadSide[k] = o.Side;
+                    roadCollect[k] = o.CollectCell;
+                    roadKey[k] = o.Key;
+                }
+            }
 
             for (int i = 0; i < n; i++)
             {
@@ -363,6 +427,15 @@ namespace CubeHaul.Domain
             uncoveredColor = (int[])from.uncoveredColor?.Clone();
             uncoveredCount = from.uncoveredCount;
             stackedCount = from.stackedCount;
+            roadCell = from.roadCell;
+            roadSide = from.roadSide;
+            roadCollect = from.roadCollect;
+            roadKey = from.roadKey;
+            collectTrigger = from.collectTrigger;
+            extraSides = (byte[])from.extraSides?.Clone();
+            roadOpen = (bool[])from.roadOpen?.Clone();
+            roadLog = (int[])from.roadLog?.Clone();
+            roadOpenedCount = from.roadOpenedCount;
             int n = cells.Length;
             stack = new int[n];
             opened = new int[n];
@@ -407,8 +480,14 @@ namespace CubeHaul.Domain
         /// <summary>Copies the cells into <paramref name="destination"/> (length >= CellCount).</summary>
         public void CopyCells(int[] destination) => Array.Copy(cells, destination, cells.Length);
 
-        /// <summary>The open board edges this cell lies on (None for interior cells).</summary>
-        public SideMask OpenSides(int i)
+        /// <summary>
+        /// The open board edges this cell lies on (None for interior cells): the level's open edges, and the road openings
+        /// opened on it so far (Task 47).
+        /// </summary>
+        public SideMask OpenSides(int i) => extraSides == null ? EdgeSides(i) : EdgeSides(i) | (SideMask)extraSides[i];
+
+        /// <summary>The level's open edges this cell lies on (cube-hunt's openSides).</summary>
+        SideMask EdgeSides(int i)
         {
             int x = i % width;
             int y = i / width;
@@ -570,6 +649,39 @@ namespace CubeHaul.Domain
             return (uncovered[k], uncoveredColor[k]);
         }
 
+        /// <summary>The board has road openings (Task 47), opened or not.</summary>
+        public bool HasRoads => roadCell != null;
+
+        /// <summary>How many road openings the level has (opened or not).</summary>
+        public int RoadOpeningCount => roadCell == null ? 0 : roadCell.Length;
+
+        /// <summary>Road opening <paramref name="k"/> in the level's order.</summary>
+        public RoadOpening RoadOpeningAt(int k)
+        {
+            if (k < 0 || k >= RoadOpeningCount) throw new ArgumentOutOfRangeException(nameof(k));
+            return new RoadOpening(roadCell[k], roadSide[k], roadCollect[k], roadKey[k]);
+        }
+
+        /// <summary>Is road opening <paramref name="k"/> open?</summary>
+        public bool IsRoadOpen(int k) => roadOpen != null && k >= 0 && k < roadOpen.Length && roadOpen[k];
+
+        /// <summary>Road openings opened so far, from the start; <see cref="RoadOpenedAt"/> lists them in order.</summary>
+        public int RoadOpenedCount => roadOpenedCount;
+
+        /// <summary>The <paramref name="j"/>-th road opening opened (0 = first): its index in the level's order.</summary>
+        public int RoadOpenedAt(int j)
+        {
+            if (j < 0 || j >= roadOpenedCount) throw new ArgumentOutOfRangeException(nameof(j));
+            return roadLog[j];
+        }
+
+        /// <summary>
+        /// The version of the road network (Task 47): 0 at the start, one more for each opening opened. Ways in only ever
+        /// get added, so a route planned on an older version is still drivable; anything kept about the network (a
+        /// view's road, a debug drawing, a cached plan) is stale once this changes.
+        /// </summary>
+        public int RoadVersion => roadOpenedCount;
+
         /// <summary>
         /// Mystery cubes revealed so far, from the start of the level (those exposed from the start included). Each is
         /// revealed once; <see cref="RevealedAt"/> lists them in order, so a listener keeps how many it has seen.
@@ -616,6 +728,7 @@ namespace CubeHaul.Domain
                 stack[stackSize++] = c;
             }
             if (keyOf != null && OpensUpWithKeys(color)) return true;
+            if (roadCell != null && OpensUpWithRoads(color)) return true;
             while (stackSize > 0)
             {
                 int j = stack[--stackSize];
@@ -664,6 +777,37 @@ namespace CubeHaul.Domain
                         stack[stackSize++] = l;
                     }
                     else if (cells[l] == color && IsExposed(l)) return true;
+                }
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// For <see cref="OpensUp"/> (Task 47): the road openings the claimed cubes will open once collected (their own
+        /// cube, or the key one holds). An empty entry cell still sealed off joins the flood; a cube of
+        /// <paramref name="color"/> in one is reachable as soon as it opens.
+        /// </summary>
+        bool OpensUpWithRoads(int color)
+        {
+            for (int k = 0; k < roadCell.Length; k++)
+            {
+                if (roadOpen[k]) continue;
+                bool fires = roadCollect[k] >= 0
+                    ? claimed[roadCollect[k]] == 1
+                    : keyStamp != null && keyStamp[roadKey[k]] == keyMark;
+                if (!fires) continue;
+                int c = roadCell[k];
+                if (seen[c] == seenStamp) continue;
+                if (cells[c] == Cells.Empty)
+                {
+                    if (open[c] == 1) continue;
+                    if (lockOf != null && lockOf[c] >= 0 && keyStamp[lockOf[c]] != keyMark) continue;
+                    seen[c] = seenStamp;
+                    stack[stackSize++] = c;
+                }
+                else if (cells[c] == color && claimed[c] == 0 && (lockOf == null || lockOf[c] < 0 || keyStamp[lockOf[c]] == keyMark))
+                {
+                    return true;
                 }
             }
             return false;
@@ -770,6 +914,7 @@ namespace CubeHaul.Domain
             if (hiddenCount > 0) RevealAround(i);
             if (icedCount > 0) CrackAround(i);
             if (keyOf != null && keyOf[i] >= 0) EarnKey(keyOf[i], i);
+            if (collectTrigger != null && collectTrigger[i]) OpenRoads(i, -1);
         }
 
         /// <summary>
@@ -883,6 +1028,86 @@ namespace CubeHaul.Domain
             earnedCell[earnedCount++] = cell;
             foreach (int l in keyLocks[key])
                 if (lockOf[l] == key) Unlock(l);
+            if (roadCell != null) OpenRoads(-1, key);
+        }
+
+        /// <summary>
+        /// Opens, in the level's order, every road opening still closed that waits for the collection of
+        /// <paramref name="collectCell"/> or for <paramref name="key"/> (Task 47).
+        /// </summary>
+        void OpenRoads(int collectCell, int key)
+        {
+            for (int k = 0; k < roadCell.Length; k++)
+            {
+                if (roadOpen[k]) continue;
+                if (collectCell >= 0 ? roadCollect[k] == collectCell : roadKey[k] == key) OpenRoad(k);
+            }
+        }
+
+        /// <summary>
+        /// Opens road opening <paramref name="k"/>, all at once: its side joins the cell's open sides and the network's
+        /// version goes up; an empty cell opens (with whatever space it seals off) unless a gate still closes it, or, open
+        /// already, gets the shorter drives the new way in gives it and its neighbors; a cube is exposed.
+        /// </summary>
+        void OpenRoad(int k)
+        {
+            roadOpen[k] = true;
+            roadLog[roadOpenedCount++] = k;
+            int c = roadCell[k];
+            extraSides[c] |= (byte)MaskOf(roadSide[k]);
+            if (cells[c] == Cells.Empty)
+            {
+                if (lockOf != null && lockOf[c] >= 0) return; // a gate: it opens with its key (Unlock)
+                if (open[c] == 0)
+                {
+                    Flood(c);
+                }
+                else
+                {
+                    stackSize = 0;
+                    openedSize = 0;
+                    opened[openedSize++] = c;
+                    UpdateDepths();
+                }
+            }
+            else if (claimed[c] == 0)
+            {
+                Expose(c);
+            }
+        }
+
+        /// <summary>Is <paramref name="key"/> held by a cube of this board?</summary>
+        bool HoldsKey(int key)
+        {
+            if (keyOf == null || key < 0) return false;
+            foreach (int k in keyOf)
+                if (k == key) return true;
+            return false;
+        }
+
+        /// <summary>Does cell <paramref name="i"/> lie on the board's <paramref name="side"/> edge?</summary>
+        bool OnBoundary(int i, Side side)
+        {
+            int x = i % width;
+            int y = i / width;
+            switch (side)
+            {
+                case Side.Top: return y == 0;
+                case Side.Bottom: return y == height - 1;
+                case Side.Left: return x == 0;
+                default: return x == width - 1;
+            }
+        }
+
+        static SideMask MaskOf(Side side)
+        {
+            switch (side)
+            {
+                case Side.Bottom: return SideMask.Bottom;
+                case Side.Left: return SideMask.Left;
+                case Side.Right: return SideMask.Right;
+                default: return SideMask.Top;
+            }
         }
 
         /// <summary>
@@ -1104,6 +1329,14 @@ namespace CubeHaul.Domain
                     r = rs;
                 }
             }
+            if (extraSides != null && extraSides[i] != 0)
+            {
+                // Road openings opened on this cell (Task 47), in openSides' order.
+                SideMask extra = (SideMask)extraSides[i];
+                if ((extra & SideMask.Left) != 0) WayInFrom(i, Side.Left, ref d, ref r);
+                if ((extra & SideMask.Right) != 0) WayInFrom(i, Side.Right, ref d, ref r);
+                if ((extra & SideMask.Top) != 0) WayInFrom(i, Side.Top, ref d, ref r);
+            }
             if (x > 0 && open[i - 1] == 1 && Better(depth[i - 1] + 1, road[i - 1], d, r))
             {
                 d = depth[i - 1] + 1;
@@ -1123,6 +1356,16 @@ namespace CubeHaul.Domain
             {
                 d = depth[i + w] + 1;
                 r = road[i + w];
+            }
+        }
+
+        void WayInFrom(int i, Side side, ref double d, ref double r)
+        {
+            double rs = RoadTo(i, side);
+            if (Better(0, rs, d, r))
+            {
+                d = 0;
+                r = rs;
             }
         }
 

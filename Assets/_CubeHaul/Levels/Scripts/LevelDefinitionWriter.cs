@@ -132,14 +132,16 @@ namespace CubeHaul.Levels
                 string key = members[i].Key;
                 JsonValue v = members[i].Value;
                 string mc = i < members.Count - 1 ? "," : "";
-                if ((key == Mechanics.MysteryName || key == Mechanics.IceName || key == Mechanics.StackedName) && v.IsObject && v.Has("cubes") && v.Get("cubes").IsArray)
+                string listName = key == Mechanics.RoadsName ? "openings" : "cubes";
+                if ((key == Mechanics.MysteryName || key == Mechanics.IceName || key == Mechanics.StackedName || key == Mechanics.RoadsName) &&
+                    v.IsObject && v.Has(listName) && v.Get(listName).IsArray)
                 {
-                    IReadOnlyList<JsonValue> cubes = v.Get("cubes").Items;
+                    IReadOnlyList<JsonValue> cubes = v.Get(listName).Items;
                     lines.Add("    " + Quote(key) + ": {");
-                    if (cubes.Count == 0) lines.Add("      \"cubes\": []");
+                    if (cubes.Count == 0) lines.Add("      " + Quote(listName) + ": []");
                     else
                     {
-                        lines.Add("      \"cubes\": [");
+                        lines.Add("      " + Quote(listName) + ": [");
                         for (int k = 0; k < cubes.Count; k++)
                             lines.Add("        " + Inline(cubes[k]).Replace("{", "{ ").Replace("}", " }") + (k < cubes.Count - 1 ? "," : ""));
                         lines.Add("      ]");
@@ -265,6 +267,32 @@ namespace CubeHaul.Levels
                     stacked.Set("cubes", cubes);
                 }
                 o.Set(Mechanics.StackedName, stacked);
+            }
+            if (rules.Roads != null)
+            {
+                // Task 47: each opening { "cell", "side", then its condition, "collect" or "key" }.
+                JsonValue roads = JsonValue.NewObject();
+                if (rules.Roads.Openings == null) roads.Set("openings", JsonValue.Null);
+                else
+                {
+                    JsonValue openings = JsonValue.NewArray();
+                    foreach (RoadOpeningDefinition r in rules.Roads.Openings)
+                    {
+                        if (r == null)
+                        {
+                            openings.Add(JsonValue.Null);
+                            continue;
+                        }
+                        JsonValue opening = JsonValue.NewObject();
+                        opening.Set("cell", Number(r.Cell));
+                        opening.Set("side", Str(SideJson.ToJson(r.Side)));
+                        if (r.Collect.HasValue) opening.Set("collect", Number(r.Collect.Value));
+                        if (r.Key != null) opening.Set("key", Str(r.Key));
+                        openings.Add(opening);
+                    }
+                    roads.Set("openings", openings);
+                }
+                o.Set(Mechanics.RoadsName, roads);
             }
             return o;
         }

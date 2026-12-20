@@ -823,6 +823,140 @@
     ],
     "schemaRejects": true
   },
+  "roads-already-open.json": {
+    "errors": [
+      {
+        "code": "ROAD_ALREADY_OPEN",
+        "path": "/rules/roads/openings/0/side"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-cell-not-on-edge.json": {
+    "errors": [
+      {
+        "code": "ROAD_CELL",
+        "path": "/rules/roads/openings/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-cell-outside.json": {
+    "errors": [
+      {
+        "code": "ROAD_CELL",
+        "path": "/rules/roads/openings/0/cell"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-collect-empty.json": {
+    "errors": [
+      {
+        "code": "ROAD_COLLECT_CELL",
+        "path": "/rules/roads/openings/0/collect"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-combined-ice.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-duplicate.json": {
+    "errors": [
+      {
+        "code": "DUPLICATE_ROAD",
+        "path": "/rules/roads/openings/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-never-opens.json": {
+    "errors": [
+      {
+        "code": "ROAD_NEVER_OPENS",
+        "path": "/rules/roads/openings/0"
+      },
+      {
+        "code": "KEY_NEVER_COLLECTED",
+        "path": "/rules/keys/cubes/0"
+      },
+      {
+        "code": "LOCK_NEVER_OPENS",
+        "path": "/rules/keys/locks/0"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-no-condition.json": {
+    "errors": [
+      {
+        "code": "ROAD_CONDITION",
+        "path": "/rules/roads/openings/0"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "roads-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/roads"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "roads-side-invalid.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/rules/roads/openings/0/side"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "roads-side-open-edges.json": {
+    "errors": [
+      {
+        "code": "ROAD_ALREADY_OPEN",
+        "path": "/rules/roads/openings/0/side"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-two-conditions.json": {
+    "errors": [
+      {
+        "code": "ROAD_CONDITION",
+        "path": "/rules/roads/openings/0"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "roads-unknown-key.json": {
+    "errors": [
+      {
+        "code": "ROAD_UNKNOWN_KEY",
+        "path": "/rules/roads/openings/0/key"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "roads-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "root-is-array.json": {
     "errors": [
       {

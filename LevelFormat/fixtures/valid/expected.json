@@ -69,6 +69,12 @@
       }
     ]
   },
+  "roads-minimal.json": {
+    "warnings": []
+  },
+  "roads-with-keys.json": {
+    "warnings": []
+  },
   "stacked-color-only-under.json": {
     "warnings": []
   },

@@ -16,6 +16,11 @@ namespace CubeHaul.Gameplay.Roads
     /// Same numbers as TypeScript: the breadth-first search visits neighbours and open sides in RoadMap's order and keeps
     /// the first of equal costs, so ties resolve identically. Buffers are reused: routing allocates nothing but the
     /// caller's output list growing.
+    ///
+    /// The network can grow during play (Task 47): cubes collected and gates opened clear cells, road openings add ways
+    /// in. The planner reads the board live, so every new plan is on the network as it is now; a truck keeps the route it
+    /// was given (ways only ever get added, so it stays drivable). <see cref="PlanTruck"/> keeps its plans while the
+    /// network is unchanged (<see cref="NetworkStamp"/>) and drops them all the moment it changes.
     /// </summary>
     public sealed class RoadPathPlanner
     {
@@ -26,6 +31,8 @@ namespace CubeHaul.Gameplay.Roads
         readonly int[] neighbors = new int[4];
         readonly (PointD p, double t)[] corners = new (PointD, double)[4];
         readonly List<(PointD p, double d, int k)> passed = new List<(PointD, double, int)>(4);
+        readonly Dictionary<int, TruckRoute> plans = new Dictionary<int, TruckRoute>();
+        (int remaining, int locksOpened, int roadVersion) plansStamp = (-1, -1, -1);
 
         /// <param name="fieldX">Left of the cell grid, design units.</param>
         /// <param name="fieldY">Top of the cell grid, design units.</param>
@@ -62,6 +69,22 @@ namespace CubeHaul.Gameplay.Roads
         public double CellSize { get; }
         public RoadRing Ring { get; }
         public PointD Entry { get; }
+
+        /// <summary>The board's road network version (<see cref="Domain.Board.RoadVersion"/>): ways in opened so far.</summary>
+        public int RoadVersion => board.RoadVersion;
+
+        /// <summary>
+        /// What the drivable network depends on: cubes left (a collection clears a cell), locks opened (a gate clears one)
+        /// and the road version (an opening adds a way in). Each only ever moves one way, so an unchanged stamp means an
+        /// unchanged network.
+        /// </summary>
+        public (int remaining, int locksOpened, int roadVersion) NetworkStamp => (board.Remaining, board.OpenedCount, board.RoadVersion);
+
+        /// <summary>Plans answered from the cache since the planner was made (tests, profiling).</summary>
+        public int CachedPlans { get; private set; }
+
+        /// <summary>Plans kept for the current network.</summary>
+        public int CachedCount => plans.Count;
 
         /// <summary>After a route: the cell where the truck left the road, and through which open side.</summary>
         public int LastWayInCell { get; private set; } = -1;
@@ -229,6 +252,26 @@ namespace CubeHaul.Gameplay.Roads
         /// </summary>
         public TruckRoute PlanTruck(int target)
         {
+            var stamp = NetworkStamp;
+            if (stamp != plansStamp)
+            {
+                plans.Clear();
+                plansStamp = stamp;
+            }
+            else if (plans.TryGetValue(target, out TruckRoute kept))
+            {
+                CachedPlans++;
+                LastWayInCell = kept.WayInCell;
+                LastWayInSide = kept.WayInSide;
+                return kept;
+            }
+            TruckRoute plan = Plan(target);
+            plans[target] = plan;
+            return plan;
+        }
+
+        TruckRoute Plan(int target)
+        {
             var best = new List<PointD>();
             var tryPath = new List<PointD>();
             double bestCost = double.PositiveInfinity;
@@ -249,7 +292,7 @@ namespace CubeHaul.Gameplay.Roads
             var home = new List<PointD>(best.Count);
             for (int i = best.Count - 2; i >= 0; i--) home.Add(best[i]);
             home.Add(start);
-            return new TruckRoute(target, lane, start, best, home, bestCost, LastWayInCell, LastWayInSide);
+            return new TruckRoute(target, lane, start, best, home, bestCost, LastWayInCell, LastWayInSide, board.RoadVersion);
         }
 
         static SideMask Mask(Side s)
@@ -270,8 +313,10 @@ namespace CubeHaul.Gameplay.Roads
     /// <summary>A truck's trip (main.ts sendTruck and the "home" leg).</summary>
     public sealed class TruckRoute
     {
-        public TruckRoute(int target, int lane, PointD start, IReadOnlyList<PointD> outward, IReadOnlyList<PointD> home, double cost, int wayInCell, Side wayInSide)
+        public TruckRoute(int target, int lane, PointD start, IReadOnlyList<PointD> outward, IReadOnlyList<PointD> home, double cost, int wayInCell, Side wayInSide,
+            int roadVersion = 0)
         {
+            RoadVersion = roadVersion;
             Target = target;
             Lane = lane;
             Start = start;
@@ -295,6 +340,8 @@ namespace CubeHaul.Gameplay.Roads
         /// <summary>The cell where it leaves the road (on the field's boundary) and the open side it crosses.</summary>
         public int WayInCell { get; }
         public Side WayInSide { get; }
+        /// <summary>The road network version it was planned on (Task 47); the truck keeps this route whatever opens later.</summary>
+        public int RoadVersion { get; }
         public PointD Parking => Out[Out.Count - 1];
     }
 }

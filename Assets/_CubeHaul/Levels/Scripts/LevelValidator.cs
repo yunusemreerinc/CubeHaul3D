@@ -50,7 +50,7 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName, Mechanics.RoadsName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
@@ -59,6 +59,9 @@ namespace CubeHaul.Levels
         static readonly string[] KeysKeys = { "cubes", "locks" };
         static readonly string[] StackedKeys = { "cubes" };
         static readonly string[] StackedCubeKeys = { "cell", "color" };
+        static readonly string[] RoadsKeys = { "openings" };
+        static readonly string[] RoadOpeningKeys = { "cell", "side", "collect", "key" };
+        static readonly string[] RoadOpeningRequired = { "cell", "side" };
         static readonly string[] KeyCubeKeys = { "cell", "key" };
         static readonly string[] LockKeys = { "cell", "key" };
         /// <summary>A key's name: a lowercase word, as in "gold" or "red-2".</summary>
@@ -445,6 +448,8 @@ namespace CubeHaul.Levels
             public KeysInfo Keys;
             /// <summary>The cubes under others (null without a "stacked" section): cell, color and path of each.</summary>
             public List<StackedInfo> Stacked;
+            /// <summary>The road openings (null without a "roads" section): cell, side, condition and path of each.</summary>
+            public List<RoadInfo> Roads;
 
             public bool HasData(string mechanic)
             {
@@ -454,6 +459,7 @@ namespace CubeHaul.Levels
                     case Levels.Mechanics.IceName: return Ice != null;
                     case Levels.Mechanics.KeysName: return Keys != null;
                     case Levels.Mechanics.StackedName: return Stacked != null;
+                    case Levels.Mechanics.RoadsName: return Roads != null;
                     default: return false;
                 }
             }
@@ -477,6 +483,15 @@ namespace CubeHaul.Levels
         {
             public int Cell;
             public int Color;
+            public string Path;
+        }
+
+        sealed class RoadInfo
+        {
+            public int Cell;
+            public Side Side;
+            public int? Collect;
+            public string Key;
             public string Path;
         }
 
@@ -520,7 +535,48 @@ namespace CubeHaul.Levels
             if (v.Has(Mechanics.IceName)) info.Ice = CheckIce(c, v.Get(Mechanics.IceName));
             if (v.Has(Mechanics.KeysName)) info.Keys = CheckKeys(c, v.Get(Mechanics.KeysName));
             if (v.Has(Mechanics.StackedName)) info.Stacked = CheckStacked(c, v.Get(Mechanics.StackedName));
+            if (v.Has(Mechanics.RoadsName)) info.Roads = CheckRoads(c, v.Get(Mechanics.RoadsName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        static List<RoadInfo> CheckRoads(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.RoadsName;
+            if (!c.Object(v, path, RoadsKeys, RoadsKeys) || !v.Has("openings")) return null;
+            IReadOnlyList<JsonValue> list = c.ArrayOfLength(v.Get("openings"), path + "/openings", 1, MaxCell + 1);
+            if (list == null) return null;
+            var output = new List<RoadInfo>();
+            for (int k = 0; k < list.Count; k++)
+            {
+                string p = Pointer.At(path + "/openings", k);
+                JsonValue m = list[k];
+                if (!c.Object(m, p, RoadOpeningKeys, RoadOpeningRequired)) continue;
+                int? cell = m.Has("cell") ? c.Integer(m.Get("cell"), p + "/cell", 0, MaxCell) : null;
+                Side? side = null;
+                if (m.Has("side"))
+                {
+                    string s = c.String(m.Get("side"), p + "/side");
+                    if (s != null && SideJson.TryParse(s, out Side parsed)) side = parsed;
+                    else if (s != null) c.Error(IssueCodes.InvalidValue, p + "/side", $"\"{s}\" is not one of {string.Join(", ", SideJson.Names)}");
+                }
+                // Which of the two conditions it has is a rule (ROAD_CONDITION); here only their types.
+                int? collect = m.Has("collect") ? c.Integer(m.Get("collect"), p + "/collect", 0, MaxCell) : null;
+                string key = null;
+                bool keyOk = true;
+                if (m.Has("key"))
+                {
+                    key = c.String(m.Get("key"), p + "/key");
+                    if (key != null && !KeyIdPattern.IsMatch(key))
+                    {
+                        c.Error(IssueCodes.InvalidValue, p + "/key", $"\"{key}\" is not a key name: a lowercase letter, then up to 31 lowercase letters, digits or '-'");
+                        key = null;
+                    }
+                    keyOk = key != null;
+                }
+                if (cell.HasValue && side.HasValue && (!m.Has("collect") || collect.HasValue) && keyOk)
+                    output.Add(new RoadInfo { Cell = cell.Value, Side = side.Value, Collect = collect, Key = key, Path = p });
+            }
+            return output;
         }
 
         static List<StackedInfo> CheckStacked(Checker c, JsonValue v)
@@ -663,6 +719,7 @@ namespace CubeHaul.Levels
             bool iceOn = rules.Mechanics.Contains(Mechanics.IceName);
             bool keysOn = rules.Mechanics.Contains(Mechanics.KeysName);
             bool stackedOn = rules.Mechanics.Contains(Mechanics.StackedName);
+            bool roadsOn = rules.Mechanics.Contains(Mechanics.RoadsName);
             if (rules.Mystery != null && !mysteryOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.MysteryName,
                     $"there is a \"{Mechanics.MysteryName}\" section but rules.mechanics does not turn it on");
@@ -675,6 +732,9 @@ namespace CubeHaul.Levels
             if (rules.Stacked != null && !stackedOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.StackedName,
                     $"there is a \"{Mechanics.StackedName}\" section but rules.mechanics does not turn it on");
+            if (rules.Roads != null && !roadsOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.RoadsName,
+                    $"there is a \"{Mechanics.RoadsName}\" section but rules.mechanics does not turn it on");
             if (!rules.Mechanics.Contains(Mechanics.MultiColorName))
                 foreach (CrateInfo k in multi)
                     c.Error(IssueCodes.MechanicNotEnabled, k.Path + "/colors",
@@ -683,8 +743,124 @@ namespace CubeHaul.Levels
                 c.Error(IssueCodes.MechanicsNeedTray, "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
             if (rules.Mystery != null && mysteryOn && picture != null) CheckMysteryRules(c, rules.Mystery, picture, edges);
             if (rules.Ice != null && iceOn && picture != null) CheckIceRules(c, rules.Ice, picture, edges);
-            if (rules.Keys != null && keysOn && picture != null) CheckKeyRules(c, rules.Keys, picture, edges);
+            // Road openings (Task 47) first: a key cube may be reachable only through one, so the keys' dead-end check plays
+            // with them (and is skipped while they are wrong).
+            KeysInfo keysForRoads = keysOn ? rules.Keys : null;
+            RoadOpening[] roads = Array.Empty<RoadOpening>();
+            if (roadsOn && rules.Roads != null && picture != null) roads = CheckRoadRules(c, rules.Roads, picture, edges, keysForRoads, keysOn);
+            else if (roadsOn) roads = null;
+            if (rules.Keys != null && keysOn && picture != null) CheckKeyRules(c, rules.Keys, picture, edges, roads);
             if (rules.Stacked != null && stackedOn && picture != null) CheckStackedRules(c, rules.Stacked, picture);
+        }
+
+        /// <summary>
+        /// The road openings against the picture (Task 47, docs/ROADS.md): each on the named edge of the picture, on a side
+        /// the level's edges leave walled, no side twice; each with exactly one condition: a cube of the picture to collect,
+        /// or a key a key cube holds (keys turned on). Then, collecting every cube that can be collected in any order
+        /// (<see cref="MechanicCheck"/>, with the keys), each must open at some point: one whose cube or key is never
+        /// reached opens nothing. Returns the openings for the board, or null when any is wrong.
+        /// </summary>
+        static RoadOpening[] CheckRoadRules(Checker c, List<RoadInfo> roads, PictureInfo p, OpenEdges? edges, KeysInfo keys, bool keysOn)
+        {
+            int n = p.Width * p.Height;
+            bool bad = false;
+            var names = new Dictionary<string, int>(StringComparer.Ordinal);
+            if (keys != null)
+                for (int k = 0; k < keys.Cubes.Count; k++)
+                    if (!names.ContainsKey(keys.Cubes[k].Key)) names.Add(keys.Cubes[k].Key, k);
+            var seen = new HashSet<(int, Side)>();
+            var output = new RoadOpening[roads.Count];
+            for (int k = 0; k < roads.Count; k++)
+            {
+                RoadInfo o = roads[k];
+                string side = SideJson.ToJson(o.Side);
+                if (o.Cell >= n)
+                {
+                    c.Error(IssueCodes.RoadCell, o.Path + "/cell", $"cell {o.Cell} is outside the {p.Width}x{p.Height} picture");
+                    bad = true;
+                }
+                else if (!OnEdge(o.Cell, o.Side, p.Width, p.Height))
+                {
+                    c.Error(IssueCodes.RoadCell, o.Path + "/cell", $"cell {o.Cell} is not on the picture's {side} edge");
+                    bad = true;
+                }
+                else if (!seen.Add((o.Cell, o.Side)))
+                {
+                    c.Error(IssueCodes.DuplicateRoad, o.Path, $"the {side} side of cell {o.Cell} opens twice");
+                    bad = true;
+                }
+                else if (edges.HasValue && OpenFromStart(o.Side, edges.Value))
+                {
+                    c.Error(IssueCodes.RoadAlreadyOpen, o.Path + "/side",
+                        $"the {side} edge is open from the start (edges \"{OpenEdgesJson.ToJson(edges.Value)}\"): nothing to open");
+                    bad = true;
+                }
+                if (o.Collect.HasValue == (o.Key != null))
+                {
+                    c.Error(IssueCodes.RoadCondition, o.Path,
+                        o.Collect.HasValue ? "an opening has one condition: \"collect\" or \"key\", not both" : "an opening needs a condition: \"collect\" (a cube's cell) or \"key\"");
+                    bad = true;
+                }
+                else if (o.Collect.HasValue && (o.Collect.Value >= n || p.Cells[o.Collect.Value] == LevelDefinition.Empty))
+                {
+                    c.Error(IssueCodes.RoadCollectCell, o.Path + "/collect",
+                        o.Collect.Value >= n ? $"cell {o.Collect.Value} is outside the {p.Width}x{p.Height} picture" : $"cell {o.Collect.Value} has no cube to collect");
+                    bad = true;
+                }
+                else if (o.Key != null && !names.ContainsKey(o.Key))
+                {
+                    c.Error(IssueCodes.RoadUnknownKey, o.Path + "/key",
+                        keysOn ? $"no key cube holds key \"{o.Key}\"" : $"key \"{o.Key}\" needs the \"{Mechanics.KeysName}\" mechanic and a cube holding it");
+                    bad = true;
+                }
+                output[k] = new RoadOpening(o.Cell, o.Side, o.Collect ?? -1, o.Key != null && names.TryGetValue(o.Key, out int key) ? key : -1);
+            }
+            if (bad) return null;
+            if (!edges.HasValue) return output;
+            var cubes = new KeyCube[keys?.Cubes.Count ?? 0];
+            for (int k = 0; k < cubes.Length; k++) cubes[k] = new KeyCube(keys.Cubes[k].Cell, k);
+            var locks = new KeyLock[keys?.Locks.Count ?? 0];
+            for (int k = 0; k < locks.Length; k++)
+                locks[k] = new KeyLock(keys.Locks[k].Cell, names.TryGetValue(keys.Locks[k].Key, out int key) ? key : -1);
+            MechanicCheck.Result result;
+            try
+            {
+                result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(null, null, cubes, locks, null, output));
+            }
+            catch (ArgumentException)
+            {
+                return output; // the keys are wrong: CheckKeyRules says how
+            }
+            for (int k = 0; k < roads.Count; k++)
+                if (result.RoadNeverOpens(k))
+                    c.Error(IssueCodes.RoadNeverOpens, roads[k].Path,
+                        roads[k].Collect.HasValue
+                            ? $"the {SideJson.ToJson(roads[k].Side)} side of cell {roads[k].Cell} never opens: the cube in cell {roads[k].Collect.Value} can never be collected"
+                            : $"the {SideJson.ToJson(roads[k].Side)} side of cell {roads[k].Cell} never opens: key \"{roads[k].Key}\" is never earned");
+            return output;
+        }
+
+        /// <summary>Does cell <paramref name="i"/> lie on the picture's <paramref name="side"/> edge?</summary>
+        static bool OnEdge(int i, Side side, int width, int height)
+        {
+            switch (side)
+            {
+                case Side.Top: return i / width == 0;
+                case Side.Bottom: return i / width == height - 1;
+                case Side.Left: return i % width == 0;
+                default: return i % width == width - 1;
+            }
+        }
+
+        /// <summary>Is this edge open from the start (cube-hunt's openSides)?</summary>
+        static bool OpenFromStart(Side side, OpenEdges edges)
+        {
+            switch (side)
+            {
+                case Side.Bottom: return true;
+                case Side.Top: return edges == OpenEdges.All;
+                default: return edges != OpenEdges.Bottom;
+            }
         }
 
         /// <summary>
@@ -716,7 +892,9 @@ namespace CubeHaul.Levels
         /// must be collected and every lock open, or the level could never be finished whatever the tray: a key behind
         /// its own lock, keys locking each other in a cycle, or a key walled in by gates it does not open.
         /// </summary>
-        static void CheckKeyRules(Checker c, KeysInfo keys, PictureInfo p, OpenEdges? edges)
+        /// <param name="roads">The level's road openings (Task 47; empty for none), or null when they are wrong: then the
+        /// dead-end check is skipped, since a key may be reachable only through one.</param>
+        static void CheckKeyRules(Checker c, KeysInfo keys, PictureInfo p, OpenEdges? edges, RoadOpening[] roads)
         {
             int n = p.Width * p.Height;
             bool bad = false;
@@ -767,12 +945,12 @@ namespace CubeHaul.Levels
             foreach (KeyInfo m in keys.Cubes)
                 if (!used.Contains(m.Key) && names.TryGetValue(m.Key, out int first) && keys.Cubes[first] == m)
                     c.Warn(IssueCodes.KeyWithoutLock, m.Path, $"key \"{m.Key}\" opens no lock");
-            if (bad || !edges.HasValue) return;
+            if (bad || !edges.HasValue || roads == null) return;
             var cubes = new KeyCube[keys.Cubes.Count];
             for (int k = 0; k < cubes.Length; k++) cubes[k] = new KeyCube(keys.Cubes[k].Cell, k);
             var locks = new KeyLock[keys.Locks.Count];
             for (int k = 0; k < locks.Length; k++) locks[k] = new KeyLock(keys.Locks[k].Cell, names[keys.Locks[k].Key]);
-            MechanicCheck.Result result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(null, null, cubes, locks));
+            MechanicCheck.Result result = MechanicCheck.Analyze(p.Width, p.Height, p.Cells, p.Palette.Length, edges.Value, new BoardRules(null, null, cubes, locks, null, roads));
             foreach (KeyInfo m in keys.Cubes)
                 if (result.KeyNeverCollected(m.Cell))
                     c.Error(IssueCodes.KeyNeverCollected, m.Path,
@@ -986,6 +1164,19 @@ namespace CubeHaul.Levels
                     for (int k = 0; k < list.Length; k++)
                         list[k] = new StackedCubeDefinition((int)cubes[k].Get("cell").Number, (int)cubes[k].Get("color").Number);
                     rules.Stacked = new StackedRules { Cubes = list };
+                }
+                if (r.Has(Mechanics.RoadsName))
+                {
+                    IReadOnlyList<JsonValue> openings = r.Get(Mechanics.RoadsName).Get("openings").Items;
+                    var list = new RoadOpeningDefinition[openings.Count];
+                    for (int k = 0; k < list.Length; k++)
+                    {
+                        JsonValue o = openings[k];
+                        SideJson.TryParse(o.Get("side").String, out Side side);
+                        list[k] = new RoadOpeningDefinition((int)o.Get("cell").Number, side,
+                            o.Has("collect") ? (int?)(int)o.Get("collect").Number : null, o.Has("key") ? o.Get("key").String : null);
+                    }
+                    rules.Roads = new RoadRules { Openings = list };
                 }
                 level.Rules = rules;
             }

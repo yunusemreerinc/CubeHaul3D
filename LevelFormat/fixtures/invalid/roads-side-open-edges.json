@@ -1,0 +1,60 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "ring-roads",
+  "themeId": "default",
+  "name": "Roads Fixture",
+  "picture": {
+    "width": 3,
+    "height": 3,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "edges": "sides",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "roads"
+    ],
+    "roads": {
+      "openings": [
+        {
+          "cell": 3,
+          "side": "left",
+          "collect": 7
+        }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 8
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

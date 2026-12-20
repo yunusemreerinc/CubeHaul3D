@@ -18,6 +18,12 @@ namespace CubeHaul.Presentation.Roads
     /// row of warm lamps. One mesh per material, so the whole road is a handful of draw calls. It follows the level the
     /// <see cref="GameSessionDriver"/> plays (in the Editor, the library's first level). Scenery only: the trucks' routes
     /// and every rule stay where they were.
+    ///
+    /// Road openings (Task 47, docs/ROADS.md): each opening's stretch of wall is a door of its own (<see cref="DoorOf"/>).
+    /// It follows the game's board: when the board opens it, it sinks into the ground (<see cref="RoadOpeningLook"/>; at
+    /// once with reduced motion); a board that has it closed (a fresh level, or an undo back to before it opened) has it
+    /// standing, without animating. The road's meshes are rebuilt only when the level's layout changes (size, edges,
+    /// openings), never as the network grows.
     /// </summary>
     [ExecuteAlways]
     public sealed class RoadView : MonoBehaviour
@@ -52,6 +58,59 @@ namespace CubeHaul.Presentation.Roads
         LevelDefinition shown;
         string shownKey;
 
+        /// <summary>A road opening's stretch of wall (Task 47): its own object, so it can sink on its own.</summary>
+        sealed class Door
+        {
+            public GameObject Root;
+            public readonly List<(Mesh mesh, Material material)> Owned = new List<(Mesh, Material)>();
+            /// <summary>-1 standing; 0..1 sinking (of RoadOpeningLook.OpenSeconds); 1 gone.</summary>
+            public float Progress = -1;
+            public float Height;
+        }
+
+        readonly List<Door> doors = new List<Door>();
+        Board doorBoard;
+        int doorVersion;
+        GridPresenter grid;
+        bool gridSought;
+
+        /// <summary>
+        /// The board view whose game board the doors follow and whose reduced-motion setting they take (found in the scene
+        /// when not set); without one, the driver's session board.
+        /// </summary>
+        public GridPresenter Grid
+        {
+            get
+            {
+                if (grid == null && !gridSought)
+                {
+                    gridSought = true;
+                    grid = FindFirstObjectByType<GridPresenter>();
+                }
+                return grid;
+            }
+            set
+            {
+                grid = value;
+                gridSought = value != null;
+            }
+        }
+
+        /// <summary>The doors sink at once (also when <see cref="Grid"/>'s ReducedMotion is on).</summary>
+        public bool ReducedMotion { get; set; }
+
+        /// <summary>The road openings of the level shown, as many as it has doors (0 for a level without any).</summary>
+        public int DoorCount => doors.Count;
+
+        /// <summary>The object of road opening <paramref name="k"/>'s stretch of wall, or null.</summary>
+        public GameObject DoorOf(int k) => k >= 0 && k < doors.Count ? doors[k].Root : null;
+
+        /// <summary>Is road opening <paramref name="k"/>'s wall still standing (not sinking, not gone)?</summary>
+        public bool DoorStanding(int k) => k >= 0 && k < doors.Count && doors[k].Progress < 0;
+
+        /// <summary>Has road opening <paramref name="k"/>'s wall sunk all the way (it is hidden)?</summary>
+        public bool DoorGone(int k) => k >= 0 && k < doors.Count && doors[k].Progress >= 1;
+
         public void Configure(GameSessionDriver gameDriver, LevelLibrary levels, Material material)
         {
             driver = gameDriver;
@@ -77,6 +136,44 @@ namespace CubeHaul.Presentation.Roads
         {
             LevelDefinition level = driver != null ? driver.Level : null;
             if (level != null && level != shown) Show(level);
+            FollowBoard(Time.unscaledDeltaTime);
+        }
+
+        /// <summary>
+        /// The doors as the game's board has its openings: one it opened since the last look starts sinking; on another
+        /// board (a new game, an undo) each is put standing or gone as that board has it, at once. Then the sinking ones
+        /// move on by <paramref name="seconds"/> (real time).
+        /// </summary>
+        public void FollowBoard(float seconds)
+        {
+            if (doors.Count == 0) return;
+            GridPresenter view = Grid;
+            Board board = (view != null ? view.BoundBoard : null) ?? (driver != null ? driver.Session?.Game.Board : null);
+            bool reduced = ReducedMotion || (view != null && view.ReducedMotion);
+            bool same = board != null && board == doorBoard;
+            for (int k = 0; k < doors.Count; k++)
+            {
+                Door d = doors[k];
+                bool open = board != null && k < board.RoadOpeningCount && board.IsRoadOpen(k);
+                if (!open) SetDoor(d, -1);
+                else if (d.Progress < 0) SetDoor(d, same && board.RoadVersion > doorVersion && !reduced ? 0 : 1);
+            }
+            doorBoard = board;
+            doorVersion = board?.RoadVersion ?? 0;
+            foreach (Door d in doors)
+            {
+                if (d.Progress < 0 || d.Progress >= 1) continue;
+                SetDoor(d, reduced ? 1 : Mathf.Min(1, d.Progress + seconds / (float)RoadOpeningLook.OpenSeconds));
+            }
+        }
+
+        static void SetDoor(Door d, float progress)
+        {
+            d.Progress = progress;
+            if (d.Root == null) return;
+            double sink = progress < 0 ? 0 : RoadOpeningLook.Sink(progress, false);
+            d.Root.transform.localPosition = new Vector3(0, -(float)(d.Height - RoadOpeningLook.HeightLeft(d.Height, sink)), 0);
+            d.Root.SetActive(progress < 1);
         }
 
         void OnDisable()
@@ -88,8 +185,36 @@ namespace CubeHaul.Presentation.Roads
                 if (p.filter != null) DestroyNow(p.filter.gameObject);
             }
             parts.Clear();
+            ClearDoors();
             shown = null;
             shownKey = null;
+        }
+
+        void ClearDoors()
+        {
+            foreach (Door d in doors)
+            {
+                foreach (var (mesh, material) in d.Owned)
+                {
+                    DestroyNow(mesh);
+                    DestroyNow(material);
+                }
+                if (d.Root != null) DestroyNow(d.Root);
+            }
+            doors.Clear();
+            doorBoard = null;
+            doorVersion = 0;
+        }
+
+        /// <summary>The level's road openings (Task 47) when it turns them on, for the walls; null otherwise.</summary>
+        static List<RoadOpening> OpeningsOf(LevelDefinition level)
+        {
+            RoadOpeningDefinition[] list = level.Rules != null && level.Rules.Has(Mechanics.RoadsName) ? level.Rules.Roads?.Openings : null;
+            if (list == null || list.Length == 0) return null;
+            var openings = new List<RoadOpening>(list.Length);
+            foreach (RoadOpeningDefinition o in list)
+                openings.Add(o == null ? new RoadOpening(-1, Side.Top, -1) : new RoadOpening(o.Cell, o.Side, o.Collect ?? -1));
+            return openings;
         }
 
         /// <summary>Builds the road of this level now.</summary>
@@ -97,10 +222,13 @@ namespace CubeHaul.Presentation.Roads
         {
             shown = level;
             if (level?.Picture == null) return;
+            List<RoadOpening> openings = OpeningsOf(level);
             string key = $"{level.Picture.Width}x{level.Picture.Height}/{level.Edges}";
+            if (openings != null)
+                foreach (RoadOpening o in openings) key += $"/{o.Cell}{o.Side}";
             if (key == shownKey) return;
             shownKey = key;
-            List<RoadPiece> pieces = RoadGeometry.Build(level.Picture.Width, level.Picture.Height, level.Edges);
+            List<RoadPiece> pieces = RoadGeometry.Build(level.Picture.Width, level.Picture.Height, level.Edges, openings);
             Pieces = pieces;
 
             var boxes = new Dictionary<string, List<Prism>>();
@@ -124,6 +252,13 @@ namespace CubeHaul.Presentation.Roads
                     case RoadPieceKind.EdgeLine: AddPiece("EdgeLine", p, top, top + LineHeight); break;
                     case RoadPieceKind.CenterDash: AddPiece("CenterDash", p, top, top + LineHeight); break;
                     case RoadPieceKind.LaneDash: AddPiece("LaneDash", p, top, top + LineHeight); break;
+                    case RoadPieceKind.Wall when p.Opening >= 0:
+                        // A road opening's stretch (Task 47): the same wall, as a door of its own.
+                        AddPrism($"Door{p.Opening}/Wall", new Prism(p.Rect, null, top, top + wall));
+                        AddPrism($"Door{p.Opening}/Mortar", new Prism(p.Rect, null, top + wall, top + wall + 0.2f));
+                        foreach (RectD brick in RoadGeometry.Bricks(p.Rect))
+                            AddPrism($"Door{p.Opening}/Brick", new Prism(brick, null, top + wall, top + wall + BrickRelief));
+                        break;
                     case RoadPieceKind.Wall:
                         // The body, a layer of mortar on top, and the bricks set in it, standing out a little.
                         Add("Wall", p.Rect, top, top + wall);
@@ -143,9 +278,38 @@ namespace CubeHaul.Presentation.Roads
             for (double lx = t.XMin + 10; lx <= t.XMax - 9; lx += 11)
                 Add("Lamp", new RectD(lx - 1.3, t.YMin - 4.3, 2.6, 2.6), top + PortalHeight, top + PortalHeight + 0.8f);
 
-            foreach (var kv in boxes) SetPart(kv.Key, kv.Value);
+            ClearDoors();
+            for (int k = 0; openings != null && k < openings.Count; k++) doors.Add(MakeDoor(k, boxes, wall + BrickRelief));
+            foreach (var kv in boxes)
+                if (!kv.Key.StartsWith("Door")) SetPart(kv.Key, kv.Value);
             foreach (string part in new List<string>(parts.Keys))
                 if (!boxes.ContainsKey(part)) SetPart(part, new List<Prism>());
+            FollowBoard(0);
+        }
+
+        /// <summary>Road opening <paramref name="k"/>'s stretch of wall as an object of its own: wall, mortar and bricks.</summary>
+        Door MakeDoor(int k, Dictionary<string, List<Prism>> boxes, float height)
+        {
+            var d = new Door { Height = height };
+            d.Root = new GameObject($"Door {k}") { hideFlags = HideFlags.DontSave };
+            d.Root.transform.SetParent(transform, false);
+            foreach (string part in new[] { "Wall", "Mortar", "Brick" })
+            {
+                if (!boxes.TryGetValue($"Door{k}/{part}", out List<Prism> list)) continue;
+                var go = new GameObject(part, typeof(MeshFilter), typeof(MeshRenderer)) { hideFlags = HideFlags.DontSave };
+                go.transform.SetParent(d.Root.transform, false);
+                var mesh = new Mesh { name = $"Road Door {k} {part}", hideFlags = HideFlags.DontSave };
+                Fill(mesh, list);
+                Material material = MaterialFor(part);
+                go.GetComponent<MeshFilter>().sharedMesh = mesh;
+                var renderer = go.GetComponent<MeshRenderer>();
+                renderer.sharedMaterial = material;
+                renderer.shadowCastingMode = part == "Mortar" ? ShadowCastingMode.Off : ShadowCastingMode.On;
+                renderer.lightProbeUsage = LightProbeUsage.Off;
+                renderer.reflectionProbeUsage = ReflectionProbeUsage.Off;
+                d.Owned.Add((mesh, material));
+            }
+            return d;
         }
 
         /// <summary>A wall's height for this cell size: at least <see cref="WallHeight"/>, and 1.5 above the cubes.</summary>

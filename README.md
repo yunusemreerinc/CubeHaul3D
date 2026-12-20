@@ -85,8 +85,11 @@ o rengin kotası azalır. HUD'da gri gövde ve renk başına bir bölme görün�
 `LevelFormat/examples/mixed-cargo.level.json`, **CubeHaul ▸ Levels ▸ Play Multi-Color Sample**. Beşincisi **katmanlı küp**
 (Görev 46): bir hücrede iki küp, üstteki alttakini örter. Alttaki üstteki toplanmadan hedef olmaz; toplanınca hemen
 ulaşılabilir ama hücre o da gidene kadar dolu kalır, yol geçmez. Renk kapasitesi iki katmanı sayar. Örnek:
-`LevelFormat/examples/layer-cake.level.json`, **CubeHaul ▸ Levels ▸ Play Stacked Sample**. Mekanikler şimdilik
-aynı bölümde birleşmez. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
+`LevelFormat/examples/layer-cake.level.json`, **CubeHaul ▸ Levels ▸ Play Stacked Sample**. Altıncısı **yol açılması**
+(Görev 47): kapalı bir kenardaki duvar, tanımlı bir küp toplanınca ya da bir anahtar kazanılınca kalıcı olarak açılır ve
+kamyonlara yeni bir giriş verir; claim yetmez. Yoldaki kamyonlar rotalarını tamamlar, yenileri güncel ağdan gider; duvar
+parçası zemine gömülür. Örnek: `LevelFormat/examples/side-door.level.json`, **CubeHaul ▸ Levels ▸ Play Road Sample**.
+Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"

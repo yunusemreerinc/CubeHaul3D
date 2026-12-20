@@ -45,6 +45,8 @@ namespace CubeHaul.Levels.Editing
         readonly List<LockDefinition> locks = new List<LockDefinition>();
         /// <summary>Cubes under other cubes (Task 46), in the order they were put.</summary>
         readonly List<StackedCubeDefinition> stacked = new List<StackedCubeDefinition>();
+        /// <summary>Road openings (Task 47), in the order they open on a tie (the level's order).</summary>
+        readonly List<RoadOpeningDefinition> roads = new List<RoadOpeningDefinition>();
         static readonly Regex KeyName = new Regex(@"^[a-z][a-z0-9-]{0,31}\z", RegexOptions.CultureInvariant);
 
         public string LevelId { get; set; } = "my-level";
@@ -156,6 +158,7 @@ namespace CubeHaul.Levels.Editing
             keyCubes.Clear();
             locks.Clear();
             stacked.Clear();
+            roads.Clear();
             Invalidate();
         }
 
@@ -195,6 +198,9 @@ namespace CubeHaul.Levels.Editing
             if (level.Rules != null && level.Rules.Has(Mechanics.StackedName) && level.Rules.Stacked?.Cubes != null)
                 foreach (StackedCubeDefinition c in level.Rules.Stacked.Cubes)
                     if (c != null) draft.stacked.Add(c.DeepCopy());
+            if (level.Rules != null && level.Rules.Has(Mechanics.RoadsName) && level.Rules.Roads?.Openings != null)
+                foreach (RoadOpeningDefinition o in level.Rules.Roads.Openings)
+                    if (o != null) draft.roads.Add(o.DeepCopy());
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -274,7 +280,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked)) return false; // not combined yet (docs/MECHANICS.md)
+            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked || HasRoads)) return false; // not combined yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -307,8 +313,8 @@ namespace CubeHaul.Levels.Editing
         /// </summary>
         public bool HasMultiColor => Tray != null && Tray.HasMultiColor;
 
-        /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates or stacked cubes)?</summary>
-        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked;
+        /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates, stacked cubes or road openings)?</summary>
+        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -327,7 +333,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (layers < 0 || layers > IceCube.MaxLayers) return false;
-            if (layers > 0 && (HasMystery || HasKeys || HasStacked)) return false;
+            if (layers > 0 && (HasMystery || HasKeys || HasStacked || HasRoads)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             IceCubeDefinition now = ice.Find(c => c.Cell == i);
@@ -450,7 +456,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (color < Cells.Empty || color >= picture.Palette.Length) return false;
-            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys)) return false;
+            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys || HasRoads)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             StackedCubeDefinition now = stacked.Find(c => c.Cell == i);
@@ -462,6 +468,70 @@ namespace CubeHaul.Levels.Editing
             else if (now == null) stacked.Add(new StackedCubeDefinition(i, color));
             else if (now.Color == color) return false;
             else now.Color = color;
+            Changed();
+            return true;
+        }
+
+        // ---- Road openings (Task 47, docs/ROADS.md): basic authoring; they combine with keys ----
+
+        /// <summary>The road openings so far (copies), in order.</summary>
+        public IReadOnlyList<RoadOpeningDefinition> RoadOpenings => roads.Select(o => o.DeepCopy()).ToList();
+
+        /// <summary>Has the level any road opening (it is then written as schema version 2)?</summary>
+        public bool HasRoads => roads.Count > 0;
+
+        /// <summary>The opening on this side of this cell, or null (a copy).</summary>
+        public RoadOpeningDefinition RoadAt(int x, int y, Side side)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return null;
+            int i = y * picture.Width + x;
+            return roads.Find(o => o.Cell == i && o.Side == side)?.DeepCopy();
+        }
+
+        /// <summary>
+        /// Makes the <paramref name="side"/> side of the boundary cell (x, y) a road opening: walled at the start, open for
+        /// good once the cube in (<paramref name="collectX"/>, <paramref name="collectY"/>) is collected. Replaces the
+        /// condition of an opening already there. Only on the picture's edge on that side, not on an edge open from the
+        /// start, only for a cube, and not in a level with mystery, iced or stacked cubes (keys are fine): false then, or for no
+        /// change. The tray stays, its difficulty is dropped. An opening that can never open is in <see cref="Problems"/>.
+        /// </summary>
+        public bool SetRoadOnCollect(int x, int y, Side side, int collectX, int collectY)
+        {
+            if (picture == null || collectX < 0 || collectY < 0 || collectX >= picture.Width || collectY >= picture.Height) return false;
+            int c = collectY * picture.Width + collectX;
+            if (picture.Cells[c] == Cells.Empty) return false;
+            return SetRoad(x, y, side, c, null);
+        }
+
+        /// <summary>As <see cref="SetRoadOnCollect"/>, opened instead by earning key <paramref name="key"/> (a key name).</summary>
+        public bool SetRoadOnKey(int x, int y, Side side, string key) => IsKeyName(key) && SetRoad(x, y, side, null, key);
+
+        /// <summary>Walls this side of this cell for good again (no opening). False if there was none.</summary>
+        public bool ClearRoad(int x, int y, Side side)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            int i = y * picture.Width + x;
+            if (roads.RemoveAll(o => o.Cell == i && o.Side == side) == 0) return false;
+            Changed();
+            return true;
+        }
+
+        bool SetRoad(int x, int y, Side side, int? collect, string key)
+        {
+            if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
+            if (HasMystery || HasIce || HasStacked) return false; // combined with keys only (docs/MECHANICS.md)
+            bool onEdge = side == Side.Top ? y == 0 : side == Side.Bottom ? y == picture.Height - 1 : side == Side.Left ? x == 0 : x == picture.Width - 1;
+            bool openAlready = side == Side.Bottom || (side == Side.Top ? edges == OpenEdges.All : edges != OpenEdges.Bottom);
+            if (!onEdge || openAlready) return false;
+            int i = y * picture.Width + x;
+            RoadOpeningDefinition now = roads.Find(o => o.Cell == i && o.Side == side);
+            if (now == null) roads.Add(new RoadOpeningDefinition(i, side, collect, key));
+            else if (now.Collect == collect && now.Key == key) return false;
+            else
+            {
+                now.Collect = collect;
+                now.Key = key;
+            }
             Changed();
             return true;
         }
@@ -541,7 +611,7 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
-                // Mechanics need schema version 2 and its rules (Tasks 42–46); a classic level stays version 1.
+                // Mechanics need schema version 2 and its rules (Tasks 42–47); a classic level stays version 1.
                 SchemaVersion = HasMechanics ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
                 ThemeId = ThemeId,
@@ -553,6 +623,14 @@ namespace CubeHaul.Levels.Editing
                     ? new LevelRules { Mechanics = new[] { Mechanics.MysteryName }, Mystery = new MysteryRules(mystery.ToArray()) }
                     : HasIce
                     ? new LevelRules { Mechanics = new[] { Mechanics.IceName }, Ice = new IceRules(ice.ToArray()) }
+                    : HasRoads
+                    ? new LevelRules
+                    {
+                        // Road openings combine with keys (Task 47).
+                        Mechanics = HasKeys ? new[] { Mechanics.KeysName, Mechanics.RoadsName } : new[] { Mechanics.RoadsName },
+                        Keys = HasKeys ? new KeyRules(keyCubes.ToArray(), locks.ToArray()) : null,
+                        Roads = new RoadRules(roads.ToArray()),
+                    }
                     : HasKeys
                     ? new LevelRules { Mechanics = new[] { Mechanics.KeysName }, Keys = new KeyRules(keyCubes.ToArray(), locks.ToArray()) }
                     : HasMultiColor
@@ -593,7 +671,7 @@ namespace CubeHaul.Levels.Editing
             {
                 LevelDefinition level = ToDefinition();
                 MechanicCheck.Result dead = MechanicCheck.Analyze(level);
-                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasKeys ? "locked cubes" : HasStacked ? "stacked cubes" : "multi-color crates";
+                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasRoads ? "road openings" : HasKeys ? "locked cubes" : HasStacked ? "stacked cubes" : "multi-color crates";
                 if (!dead.AllClear)
                     problems.Add($"its {what} leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
                 else if (IsGenerated)

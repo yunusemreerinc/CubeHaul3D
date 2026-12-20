@@ -92,7 +92,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked"] as const;
+export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked", "roads"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -142,6 +142,24 @@ export interface StackedCubeDefinition {
   color: number;
 }
 
+/** A side of a board cell (Task 47). */
+export type Side = "top" | "right" | "bottom" | "left";
+export const SIDES: readonly Side[] = ["top", "right", "bottom", "left"];
+
+/**
+ * A road opening (Task 47, docs/ROADS.md): the `side` side of the boundary cell `cell`, walled at the start, opens for good
+ * once its one condition is met: the cube in `collect` is collected, or key `key` (rules.keys) is earned.
+ */
+export interface RoadOpeningDefinition {
+  /** Row-major index into picture.cells, on the picture's `side` edge. */
+  cell: number;
+  side: Side;
+  /** The cell of the cube whose collection opens it. */
+  collect?: number;
+  /** The key whose earning opens it. */
+  key?: string;
+}
+
 /** Schema version 2: the mechanics turned on and each one's data. */
 export interface LevelRules {
   mechanics: Mechanic[];
@@ -149,11 +167,15 @@ export interface LevelRules {
   ice?: { cubes: IceCubeDefinition[] };
   keys?: { cubes: KeyCubeDefinition[]; locks: LockDefinition[] };
   stacked?: { cubes: StackedCubeDefinition[] };
+  roads?: { openings: RoadOpeningDefinition[] };
 }
 
-/** May one level turn both on? None yet (Gate H, docs/MECHANICS.md): one mechanic per level. */
-export function canCombine(_a: string, _b: string): boolean {
-  return false;
+/**
+ * May one level turn both on? Only once their rules together are defined (Gate H, docs/MECHANICS.md): so far road openings
+ * with keys (Task 47), so that an opening can wait for a key.
+ */
+export function canCombine(a: string, b: string): boolean {
+  return (a === "keys" && b === "roads") || (a === "roads" && b === "keys");
 }
 
 export interface LevelDefinition {
