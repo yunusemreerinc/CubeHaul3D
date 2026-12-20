@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Runs the Unity EditMode tests on Unity's NUnit (3.5, com.unity.ext.nunit), outside Unity:
+      dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun
+    CubeHaul.Tests runs the same tests on NUnit 3.14, which asserts differently in places: 3.14 compares tuples item by
+    item, 3.5 with ValueTuple.Equals (an array or list in a tuple by reference, int? and int as different types), so an
+    assert can pass there and fail in Unity with "Expected: (2, System.Int32[]) But was: (2, System.Int32[])". This
+    project catches that here (docs/UNITY_PROJECT.md §6). CubeHaul.UnityNUnitCheck still checks the .NET Framework build.
+
+    NuGet would pick NUnit 3.5's net45 build for net8.0; its netstandard build (lib/dotnet) is referenced instead.
+    The assembly is named like Unity's test assembly (CubeHaul.Tests.EditMode.asmdef), so Domain's InternalsVisibleTo
+    holds. NUnit3TestAdapter 3.17 is the last that filters on NUnit 3.5 (4.x runs every test whatever the filter).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>CubeHaul.Tests.EditMode</AssemblyName>
+    <RootNamespace>CubeHaul.Tests.EditMode</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <NoWarn>$(NoWarn);NU1701</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Assets/_CubeHaul/Tests/EditMode/**/*.cs" Link="EditMode/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="NUnit" Version="3.5.0" GeneratePathProperty="true" ExcludeAssets="compile;runtime" />
+    <PackageReference Include="NUnit3TestAdapter" Version="3.17.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="nunit.framework">
+      <HintPath>$(PkgNUnit)/lib/dotnet/nunit.framework.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CubeHaul.Domain/CubeHaul.Domain.csproj" />
+    <ProjectReference Include="../CubeHaul.Levels/CubeHaul.Levels.csproj" />
+    <ProjectReference Include="../CubeHaul.Gameplay/CubeHaul.Gameplay.csproj" />
+  </ItemGroup>
+</Project>
