@@ -101,6 +101,11 @@ namespace CubeHaul.Presentation.Grid
         GameObject[] lowerCubes = new GameObject[0];
         Vector3 topScale = Vector3.one;
         Vector3 underScale = Vector3.one;
+        // Task 46: the covered cubes, slabs in their colors' shade (StackLook.Covered), drawn in groups of their own.
+        Material[] slabMaterials = new Material[0];
+        Matrix4x4[][] slabInstances = new Matrix4x4[0][];
+        int[] slabCounts = new int[0];
+        RenderParams[] slabParams = new RenderParams[0];
         // Iced cubes (Task 43): the cube sealed in a see-through block of ice (the cube's mesh, a little larger, glossy and
         // pale blue, thicker and more frosted per layer: IceLook.ShellScale/ShellAlpha), and on the block's top white frost
         // and one dark, white-rimmed diamond per layer left. One block material, frost mesh and ink mesh per layer count
@@ -203,6 +208,9 @@ namespace CubeHaul.Presentation.Grid
 
         /// <summary>The gray material of hidden mystery cubes (Task 42), or null before a picture is shown.</summary>
         public Material MysteryMaterial => mysteryMaterial;
+
+        /// <summary>The material a covered cube of this color is drawn with: a slab in the color's shade (Task 46).</summary>
+        public Material SlabMaterialOf(int color) => color >= 0 && color < slabMaterials.Length ? slabMaterials[color] : null;
 
         /// <summary>The question mark drawn on hidden cubes (tests), or null.</summary>
         public Mesh QuestionMarkMesh => field != null && symbolMeshes.Length > field.Palette.Length ? symbolMeshes[field.Palette.Length] : null;
@@ -346,6 +354,12 @@ namespace CubeHaul.Presentation.Grid
             field = new CubeField(picture, under);
             materials = new Material[field.Palette.Length];
             for (int c = 0; c < materials.Length; c++) materials[c] = MaterialFor(field.Palette[c]);
+            slabMaterials = new Material[field.Palette.Length];
+            for (int c = 0; c < slabMaterials.Length; c++)
+            {
+                slabMaterials[c] = MaterialFor(StackLook.Covered(field.Palette[c]));
+                slabMaterials[c].name = "Cube " + field.Palette[c] + " covered";
+            }
             mysteryMaterial = MaterialFor(MysteryLook.Cube);
             mysteryMaterial.name = "Cube mystery";
             cubes = new GameObject[field.CellCount];
@@ -391,7 +405,7 @@ namespace CubeHaul.Presentation.Grid
                 cubes[i] = go;
                 if (!stacked) continue;
                 // Task 46: the cube under it, a slab on the ground while it is covered (StackLook.UnderHeight).
-                GameObject lower = pool.Get("Cube " + i + " under", materials[field.UnderOf(i)]);
+                GameObject lower = pool.Get("Cube " + i + " under", slabMaterials[field.UnderOf(i)]);
                 lower.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + StackLook.UnderCenter(size));
                 lower.transform.localRotation = Quaternion.identity;
                 lower.transform.localScale = underScale;
@@ -512,6 +526,7 @@ namespace CubeHaul.Presentation.Grid
             p.y = (BoardTop + CubeSize / 2) * WorldMapper.UnitsPerDesign;
             lower.transform.localPosition = p;
             lower.transform.localScale = cubeScale;
+            lower.GetComponent<MeshRenderer>().sharedMaterial = materials[field.GroundColorOf(cell)]; // out of the shade
             cubes[cell] = lower;
             lowerCubes[cell] = null;
             StacksShown--;
@@ -646,6 +661,11 @@ namespace CubeHaul.Presentation.Grid
             ExtraHeight = 0f;
             foreach (Material m in materials) DestroyNow(m);
             materials = new Material[0];
+            foreach (Material m in slabMaterials) DestroyNow(m);
+            slabMaterials = new Material[0];
+            slabInstances = new Matrix4x4[0][];
+            slabCounts = new int[0];
+            slabParams = new RenderParams[0];
             DestroyNow(mysteryMaterial);
             mysteryMaterial = null;
             foreach (GameObject go in keyMarks) DestroyNow(go);
@@ -725,6 +745,25 @@ namespace CubeHaul.Presentation.Grid
                     lightProbeUsage = LightProbeUsage.Off,
                     reflectionProbeUsage = ReflectionProbeUsage.Off,
                 };
+            // Task 46: the covered cubes' slabs, one group per color in its shade.
+            var slabs = new int[colors];
+            for (int i = 0; i < field.CellCount; i++)
+                if (lowerCubes[i] != null) slabs[field.UnderOf(i)]++;
+            slabInstances = new Matrix4x4[colors][];
+            slabCounts = new int[colors];
+            slabParams = new RenderParams[colors];
+            for (int c = 0; c < colors; c++)
+            {
+                slabInstances[c] = new Matrix4x4[slabs[c]];
+                slabParams[c] = new RenderParams(slabMaterials[c])
+                {
+                    shadowCastingMode = ShadowCastingMode.On,
+                    receiveShadows = true,
+                    layer = gameObject.layer,
+                    lightProbeUsage = LightProbeUsage.Off,
+                    reflectionProbeUsage = ReflectionProbeUsage.Off,
+                };
+            }
             // The symbols' meshes and their places, the same size as the cubes'; the last group's is the question mark.
             symbolMeshes = new Mesh[groups];
             symbolInstances = new Matrix4x4[groups][];
@@ -820,6 +859,12 @@ namespace CubeHaul.Presentation.Grid
                     Graphics.RenderMeshInstanced(instanceParams[c], mesh, 0, instances[c], Mathf.Min(InstanceChunk, instanceCounts[c] - start), start);
                     InstancedDraws++;
                 }
+            for (int c = 0; c < slabInstances.Length; c++)
+                for (int start = 0; start < slabCounts[c]; start += InstanceChunk)
+                {
+                    Graphics.RenderMeshInstanced(slabParams[c], mesh, 0, slabInstances[c], Mathf.Min(InstanceChunk, slabCounts[c] - start), start);
+                    InstancedDraws++;
+                }
             SymbolDraws = 0;
             int mystery = field.Palette.Length;
             for (int c = 0; c < symbolInstances.Length; c++)
@@ -896,16 +941,16 @@ namespace CubeHaul.Presentation.Grid
                 else bounds = b;
                 any = true;
             }
-            // Stacked cubes (Task 46): the cubes under, in their colors' groups. Their tops are covered, so no symbol: a
-            // zero matrix draws nothing in the symbol's place (an old one there would show where no cube is).
+            // Stacked cubes (Task 46): the covered ones, slabs in their colors' shade, in groups of their own and with no
+            // symbol (their tops are covered).
             int lowerDrawn = 0;
+            for (int c = 0; c < slabCounts.Length; c++) slabCounts[c] = 0;
             for (int i = 0; i < lowerCubes.Length; i++)
             {
                 GameObject go = lowerCubes[i];
                 if (go == null) continue;
                 int c = field.UnderOf(i);
-                symbolInstances[c][instanceCounts[c]] = default;
-                instances[c][instanceCounts[c]++] = go.transform.localToWorldMatrix;
+                slabInstances[c][slabCounts[c]++] = go.transform.localToWorldMatrix;
                 lowerDrawn++;
                 InstancedCount++;
                 Bounds b = go.GetComponent<MeshRenderer>().bounds;
@@ -924,6 +969,12 @@ namespace CubeHaul.Presentation.Grid
                 RenderParams rp = symbolParams[c];
                 rp.worldBounds = bounds;
                 symbolParams[c] = rp;
+            }
+            for (int c = 0; c < slabParams.Length; c++)
+            {
+                RenderParams rp = slabParams[c];
+                rp.worldBounds = bounds;
+                slabParams[c] = rp;
             }
             for (int k = 0; k < iceParams.Length; k++)
             {

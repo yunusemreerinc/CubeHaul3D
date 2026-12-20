@@ -69,7 +69,13 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(under.localPosition.y - under.localScale.y / 2, Is.EqualTo(plain.localPosition.y - plain.localScale.y / 2).Within(1e-4), "the one under on the ground");
             Assert.That(top.localPosition.y + top.localScale.y / 2, Is.LessThan(plain.localPosition.y + plain.localScale.y * 0.9f), "a stack is not two cubes tall");
             Assert.That(top.position.y - under.position.y, Is.GreaterThan(under.localScale.y * 0.5f + top.localScale.y * 0.5f - 1e-4f), "the top one on it, not in it");
-            Assert.That(MaterialOf(grid.LowerCubeAt(Stack)), Is.SameAs(MaterialOf(grid.CubeAt(RedCube))), "the one under in its own color");
+            Material slab = MaterialOf(grid.LowerCubeAt(Stack));
+            Assert.That(slab, Is.SameAs(grid.SlabMaterialOf(1)), "the one under: its color's slab");
+            Assert.That(slab, Is.Not.SameAs(MaterialOf(grid.CubeAt(RedCube))), "in shade, not as a whole cube of its color");
+            Color32 shade = slab.GetColor("_BaseColor"), whole = MaterialOf(grid.CubeAt(RedCube)).GetColor("_BaseColor");
+            PaletteColor covered = StackLook.Covered(PaletteColor.Parse(level.Picture.Palette[1]));
+            Assert.That((shade.r, shade.g, shade.b), Is.EqualTo((covered.R, covered.G, covered.B)));
+            Assert.That(shade.r + shade.g + shade.b, Is.LessThan(whole.r + whole.g + whole.b), "darker");
             Assert.That(MaterialOf(grid.CubeAt(Stack)), Is.SameAs(MaterialOf(grid.CubeAt(Plain))));
             Assert.That(grid.TopCenter(Stack).y, Is.GreaterThan(grid.TopCenter(Plain).y), "trucks load from the top of the stack");
             Assert.That(grid.ExtraHeight, Is.GreaterThan(0f));
@@ -94,6 +100,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(grid.CubeAt(Stack), Is.SameAs(under), "the one under is the cell's cube");
             Assert.That(grid.CubeAt(Stack).transform.localScale, Is.EqualTo(grid.CubeAt(Plain).transform.localScale), "from a slab to a whole cube");
             Assert.That(grid.CubeAt(Stack).transform.localPosition.y, Is.EqualTo(grid.CubeAt(Plain).transform.localPosition.y).Within(1e-4), "standing where a single cube stands");
+            Assert.That(MaterialOf(grid.CubeAt(Stack)), Is.SameAs(MaterialOf(grid.CubeAt(RedCube))), "out of the shade: its own color");
             Assert.That(grid.TopCenter(Stack).y, Is.EqualTo(grid.TopCenter(Plain).y).Within(1e-4));
             yield return null;
             Assert.That(grid.UncoversShown, Is.EqualTo(1), "told once");

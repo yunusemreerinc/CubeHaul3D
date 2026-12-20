@@ -9,7 +9,9 @@ namespace CubeHaul.Gameplay.Grid
     /// so only about a third taller than a single cube: from the camera's angle its top cube stays over its own cell instead
     /// of reaching over the row behind, where it would read as that row's cube. Both colors read at a glance: the top one is
     /// the one a truck takes now, the slab the one that comes next; once uncovered the slab grows into a whole cube. The
-    /// look is only shown: the board's rule decides which cube can be taken.
+    /// slab is drawn in its color's shade (<see cref="Covered"/>), as if the top cube shaded it: it never merges with a
+    /// whole cube of the same color next to it or behind it, and gets its own color back when uncovered. The look is only
+    /// shown: the board's rule decides which cube can be taken.
     /// </summary>
     public static class StackLook
     {
@@ -21,6 +23,12 @@ namespace CubeHaul.Gameplay.Grid
 
         /// <summary>The covered cube's height against a cube's: a slab, low enough to read as the base of its stack.</summary>
         public const float UnderHeight = 0.5f;
+
+        /// <summary>How far the covered cube's color is darkened (<see cref="PaletteColor.Shade"/>, toward black).</summary>
+        public const double CoveredShade = -0.3;
+
+        /// <summary>The color a covered cube of <paramref name="color"/> is drawn in: the same hue, in shade.</summary>
+        public static PaletteColor Covered(PaletteColor color) => color.Shade(CoveredShade);
 
         /// <summary>Height of the covered cube's center above the board, for cubes of side <paramref name="cubeSize"/>.</summary>
         public static float UnderCenter(float cubeSize)
