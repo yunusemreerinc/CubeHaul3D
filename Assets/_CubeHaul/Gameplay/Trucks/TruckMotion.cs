@@ -37,6 +37,10 @@ namespace CubeHaul.Gameplay.Trucks
     /// toward the next waypoint (at most 14 rad/s, 10 while loading) so turns look natural, keeps to the right on the
     /// road, and climbs out of / sinks into the tunnel. Positions are design units; the view maps them to the world.
     /// Allocation-free after construction.
+    ///
+    /// A big truck (Task 48, docs/TRUCKS.md) may go on to another cube after loading one: given its next leg
+    /// (<see cref="ContinueTo"/>) while it loads, it drives that leg from where it is parked instead of home, and loads
+    /// again; <see cref="Load"/> counts the cubes in its bed. A truck of one cube never gets a leg and drives as before.
     /// </summary>
     public sealed class TruckMotion
     {
@@ -54,9 +58,12 @@ namespace CubeHaul.Gameplay.Trucks
         /// <summary>A truck is this long and wide at scale 1, design units (main.ts truckSprite).</summary>
         public const double Length = 21.4, Width = 11.4;
 
-        readonly TruckRoute route;
+        TruckRoute route;
         readonly RoadRing ring;
         IReadOnlyList<PointD> path;
+        /// <summary>The leg it drives after loading (a big truck's next cube), or null: home.</summary>
+        TruckRoute nextRoute;
+        PointD nextCube;
 
         /// <param name="route">The planned trip (RoadPathPlanner.PlanTruck).</param>
         /// <param name="cube">Center of the cube it goes for.</param>
@@ -82,6 +89,12 @@ namespace CubeHaul.Gameplay.Trucks
             route = from.route;
             ring = from.ring;
             path = from.path;
+            nextRoute = from.nextRoute;
+            nextCube = from.nextCube;
+            Haul = from.Haul;
+            Capacity = from.Capacity;
+            Load = from.Load;
+            Legs = from.Legs;
             Cube = from.Cube;
             CarScale = from.CarScale;
             Slot = from.Slot;
@@ -115,14 +128,43 @@ namespace CubeHaul.Gameplay.Trucks
             Color = color;
         }
 
+        /// <summary>The leg it is on: its first trip, or a big truck's later leg (Task 48).</summary>
         public TruckRoute Route => route;
+        /// <summary>The cube it is going for, loading, or (driving home) last loaded.</summary>
         public int Cell => route.Target;
+
+        /// <summary>The big truck's haul in the game (GameEngine.CollectHaul, Task 48); -1 for a truck of one cube.</summary>
+        public int Haul { get; internal set; } = -1;
+        /// <summary>Cubes it can haul in one trip (Task 48): 1 for a classic truck.</summary>
+        public int Capacity { get; internal set; } = 1;
+        /// <summary>Cubes it has picked up this trip (from each arrival on).</summary>
+        public int Load { get; private set; }
+        /// <summary>Legs driven after the first (a big truck going on to another cube, Task 48).</summary>
+        public int Legs { get; private set; }
+        /// <summary>It has its next leg and drives it after loading, not home.</summary>
+        public bool GoesOn => nextRoute != null;
+        /// <summary>The next leg, or null.</summary>
+        public TruckRoute NextRoute => nextRoute;
+
+        /// <summary>
+        /// A big truck's next cube (Task 48): after the load in progress it drives <paramref name="leg"/> (from its parking
+        /// point now, RoadPathPlanner.PlanLeg) to the cube at <paramref name="cube"/>, not home. Only while loading, once.
+        /// </summary>
+        public void ContinueTo(TruckRoute leg, PointD cube)
+        {
+            if (leg == null) throw new ArgumentNullException(nameof(leg));
+            if (State != TruckState.Load) throw new InvalidOperationException("a truck goes on to another cube only from loading one");
+            if (nextRoute != null) throw new InvalidOperationException("the truck has its next leg already");
+            if (Load >= Capacity) throw new InvalidOperationException("the truck is full");
+            nextRoute = leg;
+            nextCube = cube;
+        }
         /// <summary>The slot that sent it and the palette color it hauls; -1 when sent by hand.</summary>
         public int Slot { get; } = -1;
         public int Color { get; } = -1;
         /// <summary>A Wild Truck (Task 34, docs/WILD_TRUCK.md): sent by the player for a cube they chose, not by a slot.</summary>
         public bool Wild { get; internal set; }
-        public PointD Cube { get; }
+        public PointD Cube { get; private set; }
         public double CarScale { get; }
 
         public TruckState State { get; private set; }
@@ -167,6 +209,19 @@ namespace CubeHaul.Gameplay.Trucks
                 Wait -= dt;
                 if (Wait <= 0)
                 {
+                    if (nextRoute != null)
+                    {
+                        // A big truck: on to its next cube from where it stands (Task 48).
+                        route = nextRoute;
+                        Cube = nextCube;
+                        nextRoute = null;
+                        State = TruckState.Out;
+                        path = route.Out;
+                        Step = 0;
+                        Legs++;
+                        events |= TruckEvents.Loaded;
+                        return events;
+                    }
                     // Drive back out the way it came, then down the ramp.
                     State = TruckState.Home;
                     path = route.Home;
@@ -210,6 +265,7 @@ namespace CubeHaul.Gameplay.Trucks
                 State = TruckState.Load;
                 Wait = LoadTime;
                 HasCargo = true;
+                Load++;
                 return TruckEvents.Arrived;
             }
             State = TruckState.Gone;
@@ -280,7 +336,8 @@ namespace CubeHaul.Gameplay.Trucks
             get
             {
                 double fade = 1;
-                if (State == TruckState.Out && Step == 0) fade = Hypot(X - route.Start.X, Y - route.Start.Y) / RampFade;
+                // Only the first leg climbs out of the tunnel; a big truck's later legs start on the board (Task 48).
+                if (State == TruckState.Out && Step == 0 && Legs == 0) fade = Hypot(X - route.Start.X, Y - route.Start.Y) / RampFade;
                 if (State == TruckState.Home && Step == path.Count - 1)
                 {
                     PointD end = path[path.Count - 1];
@@ -301,7 +358,13 @@ namespace CubeHaul.Gameplay.Trucks
         public double LoadProgress => State == TruckState.Load ? 1 - Wait / LoadTime : 1;
 
         /// <summary>The cube shows in the bed: from LAND_AT through the load on.</summary>
-        public bool CargoVisible => HasCargo && (State != TruckState.Load || LoadProgress >= LandAt);
+        public bool CargoVisible => CargoShown > 0;
+
+        /// <summary>
+        /// Cubes showing in the bed (Task 48): every cube picked up, but the one being loaded only from LAND_AT on. 0 or 1
+        /// for a truck of one cube.
+        /// </summary>
+        public int CargoShown => State == TruckState.Load && LoadProgress < LandAt ? Load - 1 : Load;
 
         static double Hypot(double x, double y) => JsMath.Hypot(x, y);
     }

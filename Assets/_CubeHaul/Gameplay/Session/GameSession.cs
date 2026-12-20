@@ -51,6 +51,7 @@ namespace CubeHaul.Gameplay.Session
             Roads = RoadPathPlanner.ForBoard(game.Board);
             Scheduler = new DispatchScheduler();
             Fleet = new TruckFleet(Roads);
+            Fleet.Continued += OnContinued;
             docked = IsDocked;
             // Cubes revealed before the first move (exposed from the start) were never hidden from the player.
             revealsTold = game.Board.RevealedCount;
@@ -68,6 +69,7 @@ namespace CubeHaul.Gameplay.Session
             Roads = RoadPathPlanner.ForBoard(Game.Board);
             Scheduler = from.Scheduler.Copy();
             Fleet = new TruckFleet(from.Fleet, Roads);
+            Fleet.Continued += OnContinued;
             Speed = from.Speed;
             RealTime = from.RealTime;
             SimTime = from.SimTime;
@@ -89,6 +91,13 @@ namespace CubeHaul.Gameplay.Session
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
         bool IsDocked(int slot) => !Scheduler.IsFlying(slot);
 
+        void OnContinued(TruckMotion truck, bool slotEmptied)
+        {
+            TruckContinued?.Invoke(truck);
+            // Its claim took the crate's last unit: the crate leaves the dock, as when a slot sends its last truck.
+            if (slotEmptied) CrateEmptied?.Invoke(truck.Slot, truck.Color);
+        }
+
         /// <summary>
         /// An independent copy of the whole session as it is now (Task 33, docs/UNDO.md): the game (board, claims, tray,
         /// slots), the slot cooldowns and the crates still flying, every truck where it is (ramp queues, the road, loading),
@@ -102,7 +111,7 @@ namespace CubeHaul.Gameplay.Session
         /// <summary>This session was made by undoing a move (a copy of a checkpoint), not by starting the level.</summary>
         public bool IsRestored { get; internal set; }
 
-        /// <summary>A fresh game of this level.</summary>
+        /// <summary>A fresh game of this level (its rules and its trucks' cargo capacity, Task 48, included).</summary>
         public static GameSession For(LevelDefinition level) => new GameSession(level.CreateGame());
 
         public GameEngine Game { get; }
@@ -154,6 +163,12 @@ namespace CubeHaul.Gameplay.Session
         public event Action<int, int> CrateEmptied;
         /// <summary>A truck was sent for a claimed cube; it waits in its ramp lane.</summary>
         public event Action<TruckMotion> TruckSent;
+        /// <summary>
+        /// A big truck collected a cube and its haul claimed the next one (Task 48, docs/MECHANICS.md): it drives there
+        /// from where it stands once it has loaded (TruckMotion.NextRoute). Raised after <see cref="CubeCollected"/>; if
+        /// that claim emptied its crate, <see cref="CrateEmptied"/> follows.
+        /// </summary>
+        public event Action<TruckMotion> TruckContinued;
         public event Action SlotAdded;
         /// <summary>
         /// A Wild Truck was sent (Task 34): the truck (also reported by <see cref="TruckSent"/>) and the crate whose truck it
@@ -397,7 +412,7 @@ namespace CubeHaul.Gameplay.Session
                 for (int k = 0; k < sent.Count; k++)
                 {
                     Dispatch d = sent[k];
-                    TruckMotion truck = Fleet.Send(d);
+                    TruckMotion truck = Fleet.Send(d, Game.CargoCapacity);
                     Scheduler.TruckSent(d.Slot);
                     TruckSent?.Invoke(truck);
                     // That was the crate's last truck: it leaves the dock.

@@ -92,7 +92,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked", "roads"] as const;
+export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -168,6 +168,18 @@ export interface LevelRules {
   keys?: { cubes: KeyCubeDefinition[]; locks: LockDefinition[] };
   stacked?: { cubes: StackedCubeDefinition[] };
   roads?: { openings: RoadOpeningDefinition[] };
+  bigTrucks?: BigTruckRules;
+}
+
+/** Cubes a big truck (Task 48) hauls in one trip: 2 to 4 (1 is the classic game, without the mechanic). */
+export const CARGO_CAPACITY = [2, 4] as const;
+
+/**
+ * Big trucks (Task 48, docs/MECHANICS.md): every truck hauls up to `cargoCapacity` cubes of its color in one trip, claiming
+ * the next reachable one after each collection. A crate's count is still one unit per cube, never per truck.
+ */
+export interface BigTruckRules {
+  cargoCapacity: number;
 }
 
 /**

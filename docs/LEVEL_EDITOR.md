@@ -42,7 +42,7 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `SetCell(..., Empty)` o hücrenin gizemini siler; yeni resim (yeniden kantizasyon) listeyi temizler.
 - `ToDefinition`: gizemli küp varsa şema v2 + `rules`, yoksa v1. JSON'dan okunan v2 bölüm kurallarıyla gelir.
 - `Problems()`: gizemli küpler varken açgözlü çözücü kurallarla tahtayı bitiremiyorsa bunu söyler. Bu editör
-  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §10).
+  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §11).
 - Üretim (`LevelBaker`) tepsiyi klasik resim için kurar, zorluğu bölümün kurallarıyla ölçer.
 - **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
   Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
@@ -95,6 +95,17 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
   (üretici yol açılmalarını bilmez).
 - Önizleme açılma kenarına kesikli tuğla şerit çizer; açıklama `· N ROADS` ekler.
 - **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Road Sample**.
+
+### Büyük kapasiteli kamyonlar (Görev 48, temel destek)
+
+- `SetCargoCapacity(1..4)`: 1 klasik kamyon, 2–4 büyük kamyon (bir turda o kadar küp). Başka bir mekaniği olan taslakta
+  reddedilir; büyük kamyonlu taslağa da gizem, buz, anahtar/kilit, katman ve yol eklenmez. Çok renkli tepsiyle birleşmez.
+- `CargoCapacity`, `HasBigTrucks`; `HasMechanics` kapasiteyi de sayar. `ToDefinition`: kapasite > 1 ise şema v2 +
+  `rules.bigTrucks`; 1'e dönünce bölüm yine klasik (v1).
+- Küpler değişmediği için tepsi korunur, zorluk düşer (aynı tepsi büyük kamyonla farklı oynar). Üretici klasik tepsi
+  üretir; zorluk bölümün kapasitesiyle ölçülür. `Problems()` açgözlü çözücüyü kapasiteyle oynatır.
+- Önizleme açıklaması `· CARGO xN` ekler. Pencere aracı yok (Görev 59).
+- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
 
 ## 2. Pencere
 

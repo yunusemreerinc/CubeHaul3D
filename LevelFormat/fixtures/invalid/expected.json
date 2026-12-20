@@ -1,4 +1,94 @@
 {
+  "bigtrucks-capacity-five.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-capacity-fraction.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-capacity-one.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-capacity-string.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-combined-multicolor.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "bigtrucks-combined-roads.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "bigtrucks-missing-capacity.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/bigTrucks"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-unknown-field.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/rules/bigTrucks/capacity"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bigtrucks-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "cell-below-empty.json": {
     "errors": [
       {

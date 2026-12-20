@@ -93,6 +93,16 @@ namespace CubeHaul.Domain
         /// <summary>Trucks left, of every color.</summary>
         public int Count { get; internal set; }
 
+        /// <summary>
+        /// Of <see cref="Count"/>, the units a big truck already out has kept for its next cubes (Task 48,
+        /// docs/MECHANICS.md): still to be claimed, one by one, by that truck, so the slot sends no truck for them. Given
+        /// back when the truck finds no further cube. Always 0 with trucks of one cube (a classic game).
+        /// </summary>
+        public int Reserved { get; internal set; }
+
+        /// <summary>Units the slot may still send a truck for: <see cref="Count"/> less <see cref="Reserved"/>.</summary>
+        public int Free => Count - Reserved;
+
         internal Crate(CrateSpec spec)
         {
             Id = spec.Id;
@@ -113,6 +123,7 @@ namespace CubeHaul.Domain
             Id = from.Id;
             color = from.color;
             Count = from.Count;
+            Reserved = from.Reserved;
             if (from.colors == null) return;
             colors = (int[])from.colors.Clone();
             counts = (int[])from.counts.Clone();
@@ -170,15 +181,23 @@ namespace CubeHaul.Domain
         public int Slot { get; }
         public int Cell { get; }
         public int Color { get; }
+        /// <summary>
+        /// The big truck's haul (Task 48, <see cref="GameEngine.CollectHaul"/>): it may take more cubes after this one.
+        /// -1 for a truck of one cube (every truck of a classic game, every Wild Truck).
+        /// </summary>
+        public int Haul { get; }
 
-        public Dispatch(int slot, int cell, int color)
+        public Dispatch(int slot, int cell, int color, int haul = -1)
         {
             Slot = slot;
             Cell = cell;
             Color = color;
+            Haul = haul;
         }
 
-        public override string ToString() => $"slot {Slot} -> cell {Cell} (color {Color})";
+        public override string ToString() => Haul < 0
+            ? $"slot {Slot} -> cell {Cell} (color {Color})"
+            : $"slot {Slot} -> cell {Cell} (color {Color}, haul {Haul})";
     }
 
     /// <summary>

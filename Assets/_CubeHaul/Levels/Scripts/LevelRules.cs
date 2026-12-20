@@ -41,6 +41,7 @@ namespace CubeHaul.Levels
         public const string MultiColorName = "multiColor";
         public const string StackedName = "stacked";
         public const string RoadsName = "roads";
+        public const string BigTrucksName = "bigTrucks";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -75,7 +76,14 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition Roads = new MechanicDefinition(RoadsName, LevelDefinition.MechanicsSchemaVersion,
             "a walled side of a boundary cell opens for good as a new way in for the trucks once a set cube is collected or a set key is earned");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked, Roads };
+        /// <summary>
+        /// Big trucks (Task 48, docs/MECHANICS.md): every truck hauls up to <c>rules.bigTrucks.cargoCapacity</c> cubes of its
+        /// color in one trip. A crate's count stays one unit per cube; the board is the classic one, the engine plays it.
+        /// </summary>
+        public static readonly MechanicDefinition BigTrucks = new MechanicDefinition(BigTrucksName, LevelDefinition.MechanicsSchemaVersion,
+            "a truck hauls up to cargoCapacity cubes of its color in one trip, claiming the next reachable one after each collection; a crate's count is still one per cube");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked, Roads, BigTrucks };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;
@@ -116,6 +124,8 @@ namespace CubeHaul.Levels
         public StackedRules Stacked { get; set; }
         /// <summary>The road openings (Task 47), or null when the level has none.</summary>
         public RoadRules Roads { get; set; }
+        /// <summary>The trucks' cargo capacity (Task 48), or null when the level has no big trucks.</summary>
+        public BigTruckRules BigTrucks { get; set; }
 
         /// <summary>Is this mechanic listed?</summary>
         public bool Has(string mechanic)
@@ -134,7 +144,14 @@ namespace CubeHaul.Levels
             Keys = Keys?.DeepCopy(),
             Stacked = Stacked?.DeepCopy(),
             Roads = Roads?.DeepCopy(),
+            BigTrucks = BigTrucks?.DeepCopy(),
         };
+
+        /// <summary>
+        /// Cubes a truck hauls in one trip (Task 48): <c>rules.bigTrucks.cargoCapacity</c> when big trucks are turned on,
+        /// else 1 (classic). A section without its flag changes nothing, as for the board's mechanics.
+        /// </summary>
+        public int CargoCapacity() => Has(Levels.Mechanics.BigTrucksName) && BigTrucks != null ? BigTrucks.CargoCapacity : 1;
 
         /// <summary>
         /// The first mechanic turned on that the board does not play by (unknown, or <see cref="MechanicDefinition.BoardPlaysIt"/>
@@ -358,6 +375,25 @@ namespace CubeHaul.Levels
         public StackedCubeDefinition DeepCopy() => new StackedCubeDefinition(Cell, Color);
 
         public override string ToString() => $"cube under {Cell}: color {Color}";
+    }
+
+    /// <summary>The <c>rules.bigTrucks</c> section (Task 48): how many cubes a truck hauls in one trip.</summary>
+    public sealed class BigTruckRules
+    {
+        /// <summary>The smallest capacity worth the mechanic (1 is the classic game).</summary>
+        public const int MinCargoCapacity = 2;
+        /// <summary>The biggest (GameEngine.MaxCargoCapacity).</summary>
+        public const int MaxCargoCapacity = GameEngine.MaxCargoCapacity;
+
+        public int CargoCapacity { get; set; }
+
+        public BigTruckRules() { }
+
+        public BigTruckRules(int cargoCapacity) => CargoCapacity = cargoCapacity;
+
+        public BigTruckRules DeepCopy() => new BigTruckRules(CargoCapacity);
+
+        public override string ToString() => $"cargo capacity {CargoCapacity}";
     }
 
     /// <summary>The <c>rules.roads</c> section (Task 47): the ways in that open during play, in the order they open.</summary>

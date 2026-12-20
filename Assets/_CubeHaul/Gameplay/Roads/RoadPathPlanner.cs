@@ -295,6 +295,121 @@ namespace CubeHaul.Gameplay.Roads
             return new TruckRoute(target, lane, start, best, home, bestCost, LastWayInCell, LastWayInSide, board.RoadVersion);
         }
 
+        /// <summary>
+        /// A big truck's next leg (Task 48, docs/ROADS.md): from where it is parked now (<paramref name="from"/>'s parking
+        /// point, its last cube just collected) to where a truck parks to load <paramref name="target"/>. Of two safe ways
+        /// it takes the shorter (the field way on a tie): through the field, over open cells only, to the parking cell a
+        /// fresh truck would use; or back out the way it came to the road, along the road the short way round, and in as a
+        /// fresh truck would. Either way it ends where <see cref="PlanTruck"/>'s plan for the target parks, so the way
+        /// home is that plan's. Never through a closed side or a cube still on the board.
+        /// </summary>
+        public TruckRoute PlanLeg(TruckRoute from, int target)
+        {
+            if (from == null) throw new ArgumentNullException(nameof(from));
+            if (target < 0 || target >= board.CellCount) throw new ArgumentOutOfRangeException(nameof(target));
+            TruckRoute plan = PlanTruck(target);
+            PointD at = from.Parking;
+            var path = new List<PointD> { at };
+            if (plan.WayInCell < 0 || from.WayInCell < 0)
+            {
+                // No road to it (cannot happen for a reachable cube): as Plan's fallback, straight there.
+                path.Add(plan.Parking);
+                return Leg(plan, path, Hypot(plan.Parking.X - at.X, plan.Parking.Y - at.Y));
+            }
+
+            // Back out the way it came (its way home) to the road...
+            PointD exit = RoadPoint(from.WayInCell, from.WayInSide);
+            var road = new List<PointD>();
+            double roadCost = 0;
+            PointD last = at;
+            foreach (PointD p in from.Home)
+            {
+                road.Add(p);
+                roadCost += Hypot(p.X - last.X, p.Y - last.Y);
+                last = p;
+                if (Same(p, exit)) break;
+            }
+            // ... round to where the plan leaves the road, then in as the plan goes.
+            PointD wayIn = RoadPoint(plan.WayInCell, plan.WayInSide);
+            int inAt = 0;
+            while (inAt < plan.Out.Count && !Same(plan.Out[inAt], wayIn)) inAt++;
+            if (!Same(last, wayIn))
+            {
+                int before = road.Count;
+                RoadPath(last, wayIn, road);
+                for (int i = before; i < road.Count; i++)
+                {
+                    roadCost += Hypot(road[i].X - last.X, road[i].Y - last.Y);
+                    last = road[i];
+                }
+            }
+            for (int i = inAt + 1; i < plan.Out.Count; i++)
+            {
+                roadCost += Hypot(plan.Out[i].X - last.X, plan.Out[i].Y - last.Y);
+                last = plan.Out[i];
+                road.Add(last);
+            }
+
+            // Through the field: from its parking cell to the plan's, over open cells.
+            int here = CellAt(at), there = CellAt(plan.Parking);
+            if (here >= 0 && there >= 0 && board.IsOpen(here) && board.IsOpen(there) && FieldSteps(there, here) is int steps &&
+                steps * CellSize <= roadCost)
+            {
+                for (int u = here; u != there;)
+                {
+                    u = toward[u];
+                    path.Add(Center(u));
+                }
+                if (!Same(path[path.Count - 1], plan.Parking)) path.Add(plan.Parking);
+                return Leg(plan, path, steps * CellSize);
+            }
+            path.AddRange(road);
+            return Leg(plan, path, roadCost);
+        }
+
+        TruckRoute Leg(TruckRoute plan, List<PointD> path, double cost) =>
+            new TruckRoute(plan.Target, plan.Lane, plan.Start, path, plan.Home, cost, plan.WayInCell, plan.WayInSide, board.RoadVersion);
+
+        /// <summary>The cell a point of the field is in, or -1 outside it.</summary>
+        int CellAt(PointD p)
+        {
+            int x = (int)Math.Floor((p.X - FieldX) / CellSize), y = (int)Math.Floor((p.Y - FieldY) / CellSize);
+            return x < 0 || y < 0 || x >= board.Width || y >= board.Height ? -1 : y * board.Width + x;
+        }
+
+        /// <summary>
+        /// Breadth-first over open cells from <paramref name="to"/>: the steps from <paramref name="from"/> to it, or null;
+        /// <c>toward</c> then leads from <paramref name="from"/> to <paramref name="to"/>.
+        /// </summary>
+        int? FieldSteps(int to, int from)
+        {
+            for (int i = 0; i < dist.Length; i++)
+            {
+                dist[i] = -1;
+                toward[i] = -1;
+            }
+            dist[to] = 0;
+            int head = 0, tail = 0;
+            queue[tail++] = to;
+            while (head < tail)
+            {
+                int u = queue[head++];
+                if (u == from) return dist[u];
+                int n = board.Neighbors(u, neighbors);
+                for (int k = 0; k < n; k++)
+                {
+                    int m = neighbors[k];
+                    if (dist[m] >= 0 || !board.IsOpen(m)) continue;
+                    dist[m] = dist[u] + 1;
+                    toward[m] = u;
+                    queue[tail++] = m;
+                }
+            }
+            return null;
+        }
+
+        static bool Same(PointD a, PointD b) => Math.Abs(a.X - b.X) < 1e-6 && Math.Abs(a.Y - b.Y) < 1e-6;
+
         static SideMask Mask(Side s)
         {
             switch (s)

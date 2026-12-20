@@ -1,4 +1,18 @@
 {
+  "bigtrucks-capacity-four.json": {
+    "warnings": []
+  },
+  "bigtrucks-minimal.json": {
+    "warnings": []
+  },
+  "bigtrucks-unused.json": {
+    "warnings": [
+      {
+        "code": "CARGO_CAPACITY_UNUSED",
+        "path": "/rules/bigTrucks/cargoCapacity"
+      }
+    ]
+  },
   "block-size-override.json": {
     "warnings": [
       {

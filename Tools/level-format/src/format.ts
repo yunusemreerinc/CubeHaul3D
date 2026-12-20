@@ -6,7 +6,7 @@
 import { isMultiColor, type BlockDefinition, type LevelDefinition } from "./levelDefinition";
 
 const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
-const RULES_ORDER = ["mechanics", "mystery", "ice", "keys", "stacked", "roads"];
+const RULES_ORDER = ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks"];
 const GENERATION_ORDER = ["seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates"];
 const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 
@@ -94,6 +94,9 @@ export function formatLevelDefinition(level: LevelDefinition): string {
             lines.push(`      ]${lc}`);
           });
           lines.push(`    }${mc}`);
+        } else if (k === "bigTrucks" && section && typeof section === "object" && !Array.isArray(section)) {
+          // Task 48: one line, as the C# writer.
+          lines.push(`    ${JSON.stringify(k)}: ${inline(section).replace(/\{/g, "{ ").replace(/\}/g, " }")}${mc}`);
         } else lines.push(`    ${JSON.stringify(k)}: ${inline(r[k])}${mc}`);
       });
       lines.push(`  }${comma}`);

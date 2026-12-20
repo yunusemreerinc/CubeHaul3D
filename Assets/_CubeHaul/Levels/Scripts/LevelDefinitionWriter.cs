@@ -169,6 +169,8 @@ namespace CubeHaul.Levels
                     }
                     lines.Add("    }" + mc);
                 }
+                else if (key == Mechanics.BigTrucksName && v.IsObject)
+                    lines.Add("    " + Quote(key) + ": " + Inline(v).Replace("{", "{ ").Replace("}", " }") + mc); // Task 48, one line
                 else lines.Add("    " + Quote(key) + ": " + Inline(v) + mc);
             }
             lines.Add("  }" + comma);
@@ -293,6 +295,13 @@ namespace CubeHaul.Levels
                     roads.Set("openings", openings);
                 }
                 o.Set(Mechanics.RoadsName, roads);
+            }
+            if (rules.BigTrucks != null)
+            {
+                // Task 48: { "cargoCapacity" }.
+                JsonValue big = JsonValue.NewObject();
+                big.Set("cargoCapacity", Number(rules.BigTrucks.CargoCapacity));
+                o.Set(Mechanics.BigTrucksName, big);
             }
             return o;
         }

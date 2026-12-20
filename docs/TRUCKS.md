@@ -28,6 +28,16 @@ model Unity'nin yerleşik küp ve silindir mesh'lerinden kuruluyor ve sonradan d
   Oyun kodu modelin içine bakmıyor.
 - **Görev 38 (skinler):** Aynı çatıda altı model var: classic, mini, retro, offroad, electric, hauler. Oyuncu
   bunları açıp seçebiliyor. Ayrıntılar [TRUCK_SKINS.md](TRUCK_SKINS.md).
+- **Görev 48 (büyük kamyon):** Kapasitesi > 1 olan bölümde her model büyük kamyon olarak çizilir
+  (`TruckVisual.SetCapacity`, ölçüler `Gameplay/Trucks/CargoLook`):
+  - gövde kapasite başına %5 büyük (`BodyScale`); kasada boyalı **yüksek yan kenarlar** (`Rail L/R/Back`, Play'de
+    birleşik gövdenin çocuğu, onunla eğilir);
+  - kasanın üstünde kapasite başına bir **pip** (`Pip k`): yüklenen küp renginde dolar, kalan yer soluk
+    (`TruckFleetView.PipEmpty`);
+  - **kargo ankrajları**: `Bed/Cargo` küpü büyük kamyonda görünmez, çocukları (`Cargo k`) küp başına bir yer olur:
+    2 → kasa boyunca iki küp, 3 → üstlerinde bir küp, 4 → 2×2 blok (`CargoLook.Slot`, `Fit`; kasanın içinde,
+    çakışmadan). `CargoAnchor(k)` k'ıncı küpün yeri.
+  - Parçalar ilk büyük kamyonda yaratılır, havuzla korunur; kapasite 1'de gizlenir (klasik kamyon aynen eskisi).
 
 ## 2. Renk ve havuz
 
@@ -65,6 +75,13 @@ malzeme başına bir alt mesh oluyor. Kamyon başına yaklaşık 20 renderer ve 
 Hareket, rotanın kırık çizgisini birebir izliyor ve yumuşaklığı burnun dönüşünden geliyor. Köşeleri yuvarlamak varış
 zamanlarını, dolayısıyla hangi küplerin ne zaman açılacağını değiştirirdi (R-07).
 
+**Büyük kamyon (Görev 48, [MECHANICS.md](MECHANICS.md) §8):** yükleme sürerken oturum bir sonraki küpü claim ederse
+kamyona bir **bacak** verilir (`ContinueTo`, `RoadPathPlanner.PlanLeg`: park noktasından açık hücrelerden ya da yoldan
+dolaşarak, kısa olanı). Yükleme bitince kamyon eve değil bacağa çıkar (`Legs`++, tünel solması yok) ve yeniden yükler.
+`Load` kasadaki küp sayısı, `CargoShown` görünen (yüklenen küp `LAND_AT`'ten sonra). Yükleme animasyonu küp başına:
+kalkan küp k'ıncı ankraja uçar, iner, kendi toz bulutuyla (`Landings` küp başına bir). Klasik kamyonda hiçbir şey
+değişmez.
+
 ## 4. Sahnede
 
 - **Bileşen:** `World ▸ Trucks` (`TruckFleetView`).
@@ -78,6 +95,8 @@ zamanlarını, dolayısıyla hangi küplerin ne zaman açılacağını değişti
 |---|---|---|
 | `TruckMotionTests` (12) | EditMode + `dotnet test` | Kamyon rotasının uzunluğu / hız sürede varıyor, 0,42 sn yüklüyor, aynı yoldan dönüp tünel noktasında bitiyor. Her karede rotanın üstünde ve dönüşü 14 rad/sn'yi geçmiyor (40 rotada). Yüklerken küpe dönüyor. Yolda sağ şeritte, tarlada ortada. Tünelde görünmüyor. Küp %78'de kasada. `turnToward` kısa yönden dönüyor. Rocket bölümü baştan sona: küp başına bir kamyon, hepsi eve dönüyor |
 | `GameAllocationTests.MovingATruckAllocatesNothing` | `dotnet test` | Kamyon hareketi bellek ayırmıyor |
+| `BigTruckTests` (20 / 28) | EditMode + `dotnet test` | Bacaklar, `ContinueTo`, `CargoShown`, `CargoLook` yerleşimi ([MECHANICS.md](MECHANICS.md) §13) |
+| `BigTruckSceneTests` (3) | **PlayMode** | Büyük kamyonun kenarları, pip'leri, gövde ölçeği; küp küp ankraja yükleme; havuzdan klasik bölüme temiz dönüş |
 | `TruckTests` (6) | **PlayMode** | Modelde gövde, kabin, kasa, yük ve 4 teker var, collider yok, ölçüler doğru. Play'de kamyonun sabit parçaları tek renderer'da birleşiyor: en çok 7 renderer çiziliyor, hiçbir köşe kaybolmuyor, alt mesh sayısı malzeme sayısına eşit, boya ve koyu ton yuvalarda, gövde gölge düşürüyor. Sahnede bir kamyon kasanın rengine boyanıyor, rotasını izliyor (model konumu ve yönü hareketle aynı), varınca küp toplanıyor, rampadan tünele iniyor ve havuza dönüyor. Üç tur gönderimde aynı kamyonlar kullanılıyor; tünelde gizlenmiş kamyon da havuza dönüyor. Çilek kamyonlarla baştan sona oynanıyor |
 
 ## 6. Elle doğrulama

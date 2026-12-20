@@ -50,7 +50,7 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName, Mechanics.RoadsName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName, Mechanics.RoadsName, Mechanics.BigTrucksName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
@@ -60,6 +60,7 @@ namespace CubeHaul.Levels
         static readonly string[] StackedKeys = { "cubes" };
         static readonly string[] StackedCubeKeys = { "cell", "color" };
         static readonly string[] RoadsKeys = { "openings" };
+        static readonly string[] BigTrucksKeys = { "cargoCapacity" };
         static readonly string[] RoadOpeningKeys = { "cell", "side", "collect", "key" };
         static readonly string[] RoadOpeningRequired = { "cell", "side" };
         static readonly string[] KeyCubeKeys = { "cell", "key" };
@@ -450,6 +451,8 @@ namespace CubeHaul.Levels
             public List<StackedInfo> Stacked;
             /// <summary>The road openings (null without a "roads" section): cell, side, condition and path of each.</summary>
             public List<RoadInfo> Roads;
+            /// <summary>The trucks' cargo capacity (null without a "bigTrucks" section, Task 48).</summary>
+            public int? BigTrucks;
 
             public bool HasData(string mechanic)
             {
@@ -460,6 +463,7 @@ namespace CubeHaul.Levels
                     case Levels.Mechanics.KeysName: return Keys != null;
                     case Levels.Mechanics.StackedName: return Stacked != null;
                     case Levels.Mechanics.RoadsName: return Roads != null;
+                    case Levels.Mechanics.BigTrucksName: return BigTrucks != null;
                     default: return false;
                 }
             }
@@ -536,7 +540,16 @@ namespace CubeHaul.Levels
             if (v.Has(Mechanics.KeysName)) info.Keys = CheckKeys(c, v.Get(Mechanics.KeysName));
             if (v.Has(Mechanics.StackedName)) info.Stacked = CheckStacked(c, v.Get(Mechanics.StackedName));
             if (v.Has(Mechanics.RoadsName)) info.Roads = CheckRoads(c, v.Get(Mechanics.RoadsName));
+            if (v.Has(Mechanics.BigTrucksName)) info.BigTrucks = CheckBigTrucks(c, v.Get(Mechanics.BigTrucksName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        /// <summary>The <c>rules.bigTrucks</c> section (Task 48): a cargo capacity of 2 to 4 cubes a truck.</summary>
+        static int? CheckBigTrucks(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.BigTrucksName;
+            if (!c.Object(v, path, BigTrucksKeys, BigTrucksKeys) || !v.Has("cargoCapacity")) return null;
+            return c.Integer(v.Get("cargoCapacity"), path + "/cargoCapacity", BigTruckRules.MinCargoCapacity, BigTruckRules.MaxCargoCapacity);
         }
 
         static List<RoadInfo> CheckRoads(Checker c, JsonValue v)
@@ -735,6 +748,21 @@ namespace CubeHaul.Levels
             if (rules.Roads != null && !roadsOn)
                 c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.RoadsName,
                     $"there is a \"{Mechanics.RoadsName}\" section but rules.mechanics does not turn it on");
+            bool bigTrucksOn = rules.Mechanics.Contains(Mechanics.BigTrucksName);
+            if (rules.BigTrucks != null && !bigTrucksOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.BigTrucksName,
+                    $"there is a \"{Mechanics.BigTrucksName}\" section but rules.mechanics does not turn it on");
+            // Big trucks (Task 48) haul more than one cube only for a crate of more than one: with none, they change nothing.
+            if (rules.BigTrucks != null && bigTrucksOn && tray != null)
+            {
+                bool any = false;
+                foreach (List<CrateInfo> col in tray)
+                    foreach (CrateInfo k in col)
+                        if (k.Count > 1) any = true;
+                if (!any)
+                    c.Warn(IssueCodes.CargoCapacityUnused, "/rules/" + Mechanics.BigTrucksName + "/cargoCapacity",
+                        "every tray crate has a count of 1: no truck can haul more than one cube");
+            }
             if (!rules.Mechanics.Contains(Mechanics.MultiColorName))
                 foreach (CrateInfo k in multi)
                     c.Error(IssueCodes.MechanicNotEnabled, k.Path + "/colors",
@@ -1178,6 +1206,8 @@ namespace CubeHaul.Levels
                     }
                     rules.Roads = new RoadRules { Openings = list };
                 }
+                if (r.Has(Mechanics.BigTrucksName))
+                    rules.BigTrucks = new BigTruckRules((int)r.Get(Mechanics.BigTrucksName).Get("cargoCapacity").Number);
                 level.Rules = rules;
             }
 

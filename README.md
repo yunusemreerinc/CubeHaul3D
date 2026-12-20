@@ -69,7 +69,7 @@ Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Un
 
 Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
-## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar, katmanlı küpler
+## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar, katmanlı küpler, yol açılmaları, büyük kamyonlar
 
 Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
 görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
@@ -89,6 +89,10 @@ ulaşılabilir ama hücre o da gidene kadar dolu kalır, yol geçmez. Renk kapas
 (Görev 47): kapalı bir kenardaki duvar, tanımlı bir küp toplanınca ya da bir anahtar kazanılınca kalıcı olarak açılır ve
 kamyonlara yeni bir giriş verir; claim yetmez. Yoldaki kamyonlar rotalarını tamamlar, yenileri güncel ağdan gider; duvar
 parçası zemine gömülür. Örnek: `LevelFormat/examples/side-door.level.json`, **CubeHaul ▸ Levels ▸ Play Road Sample**.
+Yedincisi **büyük kapasiteli kamyon** (Görev 48): `cargoCapacity` (2–4) kadar aynı renk küpü bir turda taşır; her
+toplamadan sonra o an ulaşılabilir bir sonraki küpü claim eder, yoksa kısmi yükle döner. Kasa sayısı yine küp birimidir;
+daha az kamyon gider, küp sayısı değişmez. Kasada yüksek kenarlar, kapasite pip'leri, küp başına ankraj. Örnek:
+`LevelFormat/examples/heavy-haul.level.json`, **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
 Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
 ```bash
@@ -105,6 +109,10 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~KeyLo
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MultiColorCrateTests"
+```
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~BigTruckTests"
 ```
 
 ```bash

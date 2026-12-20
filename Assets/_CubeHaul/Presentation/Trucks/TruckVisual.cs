@@ -14,6 +14,11 @@ namespace CubeHaul.Presentation.Trucks
     /// shadow) are merged, the first time the truck is painted, into one mesh with one submesh per material: one
     /// renderer and one shadow caster instead of about twenty, so a board full of trucks stays cheap to draw. The
     /// parts stay where they are (their renderers off), so the model's structure and its paint lists are unchanged.
+    ///
+    /// A big truck (Task 48, <see cref="SetCapacity"/>) is the same model with high side boards on its bed, a row of
+    /// capacity pips over it, and its cargo as a stack: one cube per cube loaded, each at its own anchor in the bed
+    /// (<see cref="CargoAnchor"/>, CargoLook). The cubes are children of the cargo cube, so they lean and settle with it.
+    /// Made the first time a truck is big; the pool reuses them, and a truck of one cube hides them again.
     /// </summary>
     public sealed class TruckVisual : MonoBehaviour
     {
@@ -46,6 +51,12 @@ namespace CubeHaul.Presentation.Trucks
         Vector3 cargoScale;
         bool cargoScaleKnown;
         GameObject wildMark;
+        // Big trucks (Task 48): made on first need, reused by the pool.
+        Renderer[] stack = new Renderer[0];
+        Renderer[] pips = new Renderer[0];
+        Renderer[] rails = new Renderer[0];
+        int capacity = 1, cargoShown = -1, pipsFilled = -1;
+        Material paintNow, pipEmpty;
 
         public Renderer[] Paint => paint;
         public Renderer[] Trim => trim;
@@ -87,6 +98,8 @@ namespace CubeHaul.Presentation.Trucks
         /// <summary>Colors the truck: shared materials per color, so trucks of one color batch together.</summary>
         public void SetPaint(Material paintMaterial, Material trimMaterial, Material accentMaterial = null)
         {
+            paintNow = paintMaterial;
+            foreach (Renderer r in rails) if (r != null) r.sharedMaterial = paintMaterial;
             if (Application.isPlaying) EnsureMerged();
             if (merged != null)
             {
@@ -103,6 +116,8 @@ namespace CubeHaul.Presentation.Trucks
             if (accentMaterial != null)
                 foreach (Renderer r in accent) if (r != null) r.sharedMaterial = accentMaterial;
             if (cargo != null) cargo.sharedMaterial = paintMaterial;
+            foreach (Renderer r in stack) if (r != null) r.sharedMaterial = paintMaterial;
+            pipsFilled = -1;
         }
 
         /// <summary>The cargo cube looks like the board's cubes (same mesh and material).</summary>
@@ -112,6 +127,179 @@ namespace CubeHaul.Presentation.Trucks
             var filter = cargo.GetComponent<MeshFilter>();
             if (mesh != null && filter != null && filter.sharedMesh != mesh) filter.sharedMesh = mesh;
             if (material != null) cargo.sharedMaterial = material;
+            foreach (Renderer r in stack)
+            {
+                if (r == null) continue;
+                var f = r.GetComponent<MeshFilter>();
+                if (mesh != null && f != null && f.sharedMesh != mesh) f.sharedMesh = mesh;
+                if (material != null) r.sharedMaterial = material;
+            }
+            pipsFilled = -1;
+        }
+
+        /// <summary>Cubes it hauls in one trip (Task 48): 1 for a classic truck.</summary>
+        public int Capacity => capacity;
+
+        /// <summary>The big truck's cargo cubes, in loading order (empty until a truck is big).</summary>
+        public IReadOnlyList<Renderer> Stack => stack;
+
+        /// <summary>The capacity pips (empty until a truck is big); the first <see cref="PipsFilled"/> take the cargo's color.</summary>
+        public IReadOnlyList<Renderer> Pips => pips;
+
+        /// <summary>The high side boards of a big truck's bed (empty until a truck is big).</summary>
+        public IReadOnlyList<Renderer> Rails => rails;
+
+        /// <summary>Pips showing the cargo's color now.</summary>
+        public int PipsFilled => Mathf.Max(0, pipsFilled);
+
+        /// <summary>
+        /// Makes it a truck of <paramref name="cubes"/> cubes (Task 48, CargoLook): above 1, high side boards, a pip per
+        /// cube (<paramref name="emptyPip"/> while not loaded) and a cargo stack; 1 hides them all and its cargo is the
+        /// one cube again. Call after <see cref="SetPaint"/> and <see cref="SetCargoLook"/>.
+        /// </summary>
+        public void SetCapacity(int cubes, Material emptyPip)
+        {
+            int c = Gameplay.Trucks.CargoLook.Clamp(cubes);
+            capacity = c;
+            pipEmpty = emptyPip;
+            cargoShown = -1;
+            pipsFilled = -1;
+            bool big = c > 1;
+            if (cargo != null)
+            {
+                cargo.enabled = !big;
+                if (big) EnsureStack();
+                for (int k = 0; k < stack.Length; k++)
+                {
+                    bool used = big && k < c;
+                    if (stack[k].gameObject.activeSelf != used) stack[k].gameObject.SetActive(used);
+                    if (!used) continue;
+                    Gameplay.Trucks.CargoLook.Slot(c, k, out double x, out double y, out double z);
+                    float fit = (float)Gameplay.Trucks.CargoLook.Fit(c);
+                    stack[k].transform.localPosition = new Vector3((float)x, (float)y, (float)z);
+                    stack[k].transform.localRotation = Quaternion.identity;
+                    stack[k].transform.localScale = new Vector3(fit, fit, fit);
+                }
+            }
+            if (big) EnsureRails();
+            foreach (Renderer r in rails)
+                if (r != null && r.gameObject.activeSelf != big) r.gameObject.SetActive(big);
+            if (big) EnsurePips();
+            int pipCount = Gameplay.Trucks.CargoLook.PipCount(c);
+            for (int k = 0; k < pips.Length; k++)
+            {
+                bool used = k < pipCount;
+                if (pips[k].gameObject.activeSelf != used) pips[k].gameObject.SetActive(used);
+                if (used) pips[k].transform.localPosition = new Vector3((float)Gameplay.Trucks.CargoLook.PipX(c, k), (float)Gameplay.Trucks.CargoLook.PipHeight, BedZ);
+            }
+            SetCargoCount(0);
+        }
+
+        /// <summary>
+        /// Shows <paramref name="cubes"/> cubes in the bed (Task 48): the cargo cube for a classic truck (0 or 1), the first
+        /// cubes of the stack for a big one; the pips fill as many in the cargo's color.
+        /// </summary>
+        public void SetCargoCount(int cubes)
+        {
+            int n = Mathf.Clamp(cubes, 0, capacity);
+            if (n != cargoShown)
+            {
+                cargoShown = n;
+                SetCargo(n > 0);
+                if (capacity > 1)
+                    for (int k = 0; k < capacity && k < stack.Length; k++)
+                        if (stack[k].enabled != k < n) stack[k].enabled = k < n;
+            }
+            if (capacity <= 1 || pipsFilled == n) return;
+            pipsFilled = n;
+            Material full = cargo != null ? cargo.sharedMaterial : null;
+            for (int k = 0; k < capacity && k < pips.Length; k++)
+                pips[k].sharedMaterial = k < n && full != null ? full : pipEmpty;
+        }
+
+        /// <summary>Cubes showing in the bed now.</summary>
+        public int CargoShown => Mathf.Max(0, cargoShown);
+
+        /// <summary>
+        /// Where the <paramref name="k"/>-th cube loaded sits (Task 48): a big truck's stack cube, else the cargo cube. A
+        /// loading cube flies there; a landing puffs there.
+        /// </summary>
+        public Transform CargoAnchor(int k)
+        {
+            if (capacity > 1 && k >= 0 && k < capacity && k < stack.Length) return stack[k].transform;
+            return cargo != null ? cargo.transform : transform;
+        }
+
+        /// <summary>Where the bed's middle is along the truck, model units (TruckModelBuilder.CargoAnchor.z).</summary>
+        const float BedZ = -4.9f;
+
+        void EnsureStack()
+        {
+            if (stack.Length >= Domain.GameEngine.MaxCargoCapacity) return;
+            var list = new List<Renderer>(stack);
+            var filter = cargo.GetComponent<MeshFilter>();
+            while (list.Count < Domain.GameEngine.MaxCargoCapacity)
+            {
+                var go = new GameObject("Cargo " + list.Count, typeof(MeshFilter), typeof(MeshRenderer)) { layer = gameObject.layer };
+                go.transform.SetParent(cargo.transform, false);
+                go.GetComponent<MeshFilter>().sharedMesh = filter != null ? filter.sharedMesh : null;
+                var r = go.GetComponent<MeshRenderer>();
+                r.sharedMaterial = cargo.sharedMaterial;
+                r.shadowCastingMode = cargo.shadowCastingMode;
+                r.receiveShadows = cargo.receiveShadows;
+                list.Add(r);
+            }
+            stack = list.ToArray();
+        }
+
+        void EnsureRails()
+        {
+            if (rails.Length > 0) return;
+            // On the merged body (Play mode) they lean with it; else on the truck.
+            Transform parent = merged != null ? merged.transform : transform;
+            rails = new[]
+            {
+                Board("Rail L", parent, new Vector3(-4.75f, 8.2f, BedZ), new Vector3(0.7f, 2.4f, 11.4f)),
+                Board("Rail R", parent, new Vector3(4.75f, 8.2f, BedZ), new Vector3(0.7f, 2.4f, 11.4f)),
+                Board("Rail Back", parent, new Vector3(0f, 8.2f, BedZ - 5.35f), new Vector3(10.2f, 2.4f, 0.7f)),
+            };
+        }
+
+        Renderer Board(string name, Transform parent, Vector3 at, Vector3 size)
+        {
+            Renderer r = Cube(name, parent, at, size, ShadowCastingMode.On);
+            if (paintNow != null) r.sharedMaterial = paintNow;
+            return r;
+        }
+
+        void EnsurePips()
+        {
+            int n = Domain.GameEngine.MaxCargoCapacity;
+            if (pips.Length >= n) return;
+            var list = new List<Renderer>(pips);
+            float size = (float)Gameplay.Trucks.CargoLook.PipSize;
+            while (list.Count < n)
+                list.Add(Cube("Pip " + list.Count, transform, Vector3.zero, new Vector3(size, size * 0.5f, size), ShadowCastingMode.Off));
+            pips = list.ToArray();
+        }
+
+        Renderer Cube(string name, Transform parent, Vector3 at, Vector3 size, ShadowCastingMode shadows)
+        {
+            GameObject go = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            go.name = name;
+            go.layer = gameObject.layer;
+            var collider = go.GetComponent<Collider>();
+            if (collider != null)
+            {
+                if (Application.isPlaying) Destroy(collider);
+                else DestroyImmediate(collider);
+            }
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = at;
+            go.transform.localScale = size;
+            var r = go.GetComponent<Renderer>();
+            r.shadowCastingMode = shadows;
+            return r;
         }
 
         /// <summary>The cube settling into the bed: a little bigger as it lands, back to size (1 = at rest).</summary>
@@ -263,6 +451,8 @@ namespace CubeHaul.Presentation.Trucks
             foreach (MeshRenderer r in GetComponentsInChildren<MeshRenderer>(true))
             {
                 if (r == cargo || r == blobShadow || !r.enabled || !r.gameObject.activeSelf || OnAWheel(r.transform)) continue;
+                // A big truck's parts (Task 48) come and go with the truck it is; never merged.
+                if ((cargo != null && r.transform.IsChildOf(cargo.transform)) || System.Array.IndexOf(rails, r) >= 0 || System.Array.IndexOf(pips, r) >= 0) continue;
                 var f = r.GetComponent<MeshFilter>();
                 if (f == null || f.sharedMesh == null || f.sharedMesh.subMeshCount != 1 || r.sharedMaterials.Length != 1) continue;
                 parts.Add(r);

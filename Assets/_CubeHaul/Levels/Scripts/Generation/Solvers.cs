@@ -165,12 +165,13 @@ namespace CubeHaul.Levels.Generation
 
         /// <summary>The level's win rate, played with its rules (a level with mechanics, Task 42, plays by them).</summary>
         public static double WinRate(LevelDefinition level, int games = DefaultGames, long seed = 1, CancellationToken cancel = default) =>
-            WinRate(level.Picture, level.Edges, level.SlotCount, level.Tray, games, seed, null, cancel, level.ToBoardRules());
+            WinRate(level.Picture, level.Edges, level.SlotCount, level.Tray, games, seed, null, cancel, level.ToBoardRules(), level.CargoCapacity());
 
         /// <param name="results">If given (length &gt;= games), receives each game's outcome.</param>
         /// <param name="rules">The board's extra rules (Task 42); null: none, as cube-hunt.</param>
+        /// <param name="cargoCapacity">Cubes a truck hauls in one trip (Task 48); 1: classic.</param>
         public static double WinRate(PictureDefinition picture, OpenEdges edges, int slotCount, TrayDefinition tray, int games = DefaultGames, long seed = 1,
-            bool[] results = null, CancellationToken cancel = default, BoardRules rules = null)
+            bool[] results = null, CancellationToken cancel = default, BoardRules rules = null, int cargoCapacity = 1)
         {
             if (games <= 0) throw new ArgumentOutOfRangeException(nameof(games));
             List<IReadOnlyList<CrateSpec>> specs = GameFactory.Specs(tray);
@@ -178,7 +179,7 @@ namespace CubeHaul.Levels.Generation
             for (int k = 0; k < games; k++)
             {
                 cancel.ThrowIfCancellationRequested();
-                var game = new GameEngine(picture.CreateBoard(edges, rules), specs, slotCount);
+                var game = new GameEngine(picture.CreateBoard(edges, rules), specs, slotCount, cargoCapacity);
                 bool won = Play(game, new Mulberry32(seed + k * 101L));
                 if (results != null) results[k] = won;
                 if (won) wins++;
