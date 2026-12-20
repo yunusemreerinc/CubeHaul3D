@@ -405,12 +405,15 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheStackLooksTallerAndShowsTheCubeUnderAsARim()
+        public void TheStackLooksLikeACubeOnItsBaseAndStaysOverItsCell()
         {
             Assert.That(StackLook.TopScale, Is.InRange(0.6f, 0.9f), "the top cube smaller: the one under shows round it");
             Assert.That(StackLook.Rim, Is.EqualTo((1 - StackLook.TopScale) / 2).Within(1e-6));
-            Assert.That(StackLook.TopCenter(1f) - StackLook.TopScale / 2, Is.EqualTo(1 + StackLook.Seam).Within(1e-6), "it stands on the cube under");
-            Assert.That(StackLook.StackTop(10f), Is.GreaterThan(10f * 1.5f), "a stack reads as two cubes high");
+            Assert.That(StackLook.UnderHeight, Is.InRange(0.3f, 0.7f), "the covered cube a slab: the base of its stack");
+            Assert.That(StackLook.UnderCenter(1f), Is.EqualTo(StackLook.UnderHeight / 2).Within(1e-6), "on the ground");
+            Assert.That(StackLook.TopCenter(1f) - StackLook.TopScale / 2, Is.EqualTo(StackLook.UnderHeight + StackLook.Seam).Within(1e-6), "it stands on the slab");
+            Assert.That(StackLook.StackTop(10f), Is.InRange(11f, 14f), "taller than a cube, but not so tall its top cube reaches over the row behind");
+            Assert.Throws<ArgumentOutOfRangeException>(() => StackLook.UnderCenter(-1f));
         }
 
         [Test]

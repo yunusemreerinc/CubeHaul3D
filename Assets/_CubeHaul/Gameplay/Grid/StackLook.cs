@@ -3,11 +3,13 @@ using System;
 namespace CubeHaul.Gameplay.Grid
 {
     /// <summary>
-    /// How a stacked cell looks (Task 46, docs/MECHANICS.md), engine-free. The cube under stands on the ground, as a single
-    /// cube does; the top one stands on it, a little smaller (<see cref="TopScale"/>), so seen from above a rim of the cube
-    /// under it shows round it in that cube's own color, and from the camera's angle the cell is twice as tall as its
-    /// neighbors. Both colors read at a glance: the top one is the one a truck takes now, the rim the one that comes next.
-    /// The look is only shown: the board's rule decides which cube can be taken.
+    /// How a stacked cell looks (Task 46, docs/MECHANICS.md), engine-free. While covered, the cube under is a low slab on
+    /// the ground (<see cref="UnderHeight"/> of a cube's height): a base the top one stands on, a little smaller
+    /// (<see cref="TopScale"/>), so seen from above a rim of the slab shows round it in that cube's own color. A stack is
+    /// so only about a third taller than a single cube: from the camera's angle its top cube stays over its own cell instead
+    /// of reaching over the row behind, where it would read as that row's cube. Both colors read at a glance: the top one is
+    /// the one a truck takes now, the slab the one that comes next; once uncovered the slab grows into a whole cube. The
+    /// look is only shown: the board's rule decides which cube can be taken.
     /// </summary>
     public static class StackLook
     {
@@ -17,18 +19,28 @@ namespace CubeHaul.Gameplay.Grid
         /// <summary>A sliver between the two cubes, against the cube's side, so their faces never fight on screen.</summary>
         public const float Seam = 0.02f;
 
+        /// <summary>The covered cube's height against a cube's: a slab, low enough to read as the base of its stack.</summary>
+        public const float UnderHeight = 0.5f;
+
+        /// <summary>Height of the covered cube's center above the board, for cubes of side <paramref name="cubeSize"/>.</summary>
+        public static float UnderCenter(float cubeSize)
+        {
+            if (cubeSize < 0) throw new ArgumentOutOfRangeException(nameof(cubeSize));
+            return cubeSize * UnderHeight / 2;
+        }
+
         /// <summary>Height of the top cube's center above the board, for cubes of side <paramref name="cubeSize"/> (any unit).</summary>
         public static float TopCenter(float cubeSize)
         {
             if (cubeSize < 0) throw new ArgumentOutOfRangeException(nameof(cubeSize));
-            return cubeSize * (1 + Seam + TopScale / 2);
+            return cubeSize * (UnderHeight + Seam + TopScale / 2);
         }
 
         /// <summary>Height of a stacked cell's top above the board: the tallest thing on it.</summary>
         public static float StackTop(float cubeSize)
         {
             if (cubeSize < 0) throw new ArgumentOutOfRangeException(nameof(cubeSize));
-            return cubeSize * (1 + Seam + TopScale);
+            return cubeSize * (UnderHeight + Seam + TopScale);
         }
 
         /// <summary>The rim of the cube under that shows round the top one, on each side, against the cube's side.</summary>

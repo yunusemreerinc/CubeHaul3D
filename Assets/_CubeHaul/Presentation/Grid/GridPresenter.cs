@@ -100,6 +100,7 @@ namespace CubeHaul.Presentation.Grid
         // Stacked cubes (Task 46): per cell the cube under the top one while there are two, else null.
         GameObject[] lowerCubes = new GameObject[0];
         Vector3 topScale = Vector3.one;
+        Vector3 underScale = Vector3.one;
         // Iced cubes (Task 43): the cube sealed in a see-through block of ice (the cube's mesh, a little larger, glossy and
         // pale blue, thicker and more frosted per layer: IceLook.ShellScale/ShellAlpha), and on the block's top white frost
         // and one dark, white-rimmed diamond per layer left. One block material, frost mesh and ink mesh per layer count
@@ -374,6 +375,7 @@ namespace CubeHaul.Presentation.Grid
             Vector3 scale = Vector3.one * (size * WorldMapper.UnitsPerDesign);
             cubeScale = scale;
             topScale = scale * StackLook.TopScale;
+            underScale = new Vector3(scale.x, scale.y * StackLook.UnderHeight, scale.z);
             lowerCubes = new GameObject[field.CellCount];
             UncoversShown = 0;
             for (int i = 0; i < field.CellCount; i++)
@@ -388,11 +390,11 @@ namespace CubeHaul.Presentation.Grid
                 go.GetComponent<MeshRenderer>().forceRenderingOff = instanced;
                 cubes[i] = go;
                 if (!stacked) continue;
-                // Task 46: the cube under it, on the ground where a single cube stands.
+                // Task 46: the cube under it, a slab on the ground while it is covered (StackLook.UnderHeight).
                 GameObject lower = pool.Get("Cube " + i + " under", materials[field.UnderOf(i)]);
-                lower.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + size / 2);
+                lower.transform.localPosition = WorldMapper.FromDesign(x, y, BoardTop + StackLook.UnderCenter(size));
                 lower.transform.localRotation = Quaternion.identity;
-                lower.transform.localScale = scale;
+                lower.transform.localScale = underScale;
                 lower.GetComponent<MeshRenderer>().forceRenderingOff = instanced;
                 lowerCubes[i] = lower;
             }
@@ -486,8 +488,8 @@ namespace CubeHaul.Presentation.Grid
 
         /// <summary>
         /// The cube under a stack's top one is the cell's cube now (Task 46): it takes the top one's place in the cell (the top
-        /// one goes back to the pool when <paramref name="releaseTop"/>; a truck carries it otherwise) and pops. Its bed was
-        /// there all along.
+        /// one goes back to the pool when <paramref name="releaseTop"/>; a truck carries it otherwise), grows from its slab
+        /// into a whole cube where a single cube stands, and pops. Its bed was there all along.
         /// </summary>
         void Uncover(int cell, bool releaseTop)
         {
@@ -497,11 +499,22 @@ namespace CubeHaul.Presentation.Grid
                 StopReveal(cell);
                 pool.Release(top);
             }
-            cubes[cell] = lowerCubes[cell];
-            lowerCubes[cell] = null;
-            StacksShown--;
+            Promote(cell);
             UncoversShown++;
             StartPop(cell);
+        }
+
+        /// <summary>The cube under is the cell's cube now: a whole cube, standing where a single cube stands.</summary>
+        void Promote(int cell)
+        {
+            GameObject lower = lowerCubes[cell];
+            Vector3 p = lower.transform.localPosition;
+            p.y = (BoardTop + CubeSize / 2) * WorldMapper.UnitsPerDesign;
+            lower.transform.localPosition = p;
+            lower.transform.localScale = cubeScale;
+            cubes[cell] = lower;
+            lowerCubes[cell] = null;
+            StacksShown--;
             instancesDirty = true;
         }
 
@@ -517,10 +530,7 @@ namespace CubeHaul.Presentation.Grid
             {
                 if (lowerCubes[cell] == null || stateOf.IsStacked(cell)) continue;
                 if (cubes[cell] != null) pool.Release(cubes[cell]);
-                cubes[cell] = lowerCubes[cell];
-                lowerCubes[cell] = null;
-                StacksShown--;
-                instancesDirty = true;
+                Promote(cell);
             }
         }
 
