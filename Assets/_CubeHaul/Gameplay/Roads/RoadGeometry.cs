@@ -23,11 +23,17 @@ namespace CubeHaul.Gameplay.Roads
 
     public readonly struct RoadPiece
     {
-        public RoadPiece(RoadPieceKind kind, RectD rect)
+        public RoadPiece(RoadPieceKind kind, RectD rect) : this(kind, rect, -1)
+        {
+        }
+
+        /// <summary>A rectangle; for a wall, the stretch that road opening <paramref name="opening"/> takes away (Task 47).</summary>
+        public RoadPiece(RoadPieceKind kind, RectD rect, int opening)
         {
             Kind = kind;
             Rect = rect;
             Corners = null;
+            Opening = opening;
         }
 
         /// <summary>A convex quadrilateral piece (a slice of a rounded corner), corners in order round it.</summary>
@@ -35,6 +41,7 @@ namespace CubeHaul.Gameplay.Roads
         {
             Kind = kind;
             Corners = corners;
+            Opening = -1;
             double x0 = double.MaxValue, y0 = double.MaxValue, x1 = double.MinValue, y1 = double.MinValue;
             foreach (PointD c in corners)
             {
@@ -51,6 +58,11 @@ namespace CubeHaul.Gameplay.Roads
         public RectD Rect { get; }
         /// <summary>The quadrilateral's corners, or null for a rectangle (<see cref="Rect"/>).</summary>
         public PointD[] Corners { get; }
+        /// <summary>
+        /// For a wall: the road opening (Task 47; its index in the level's order) whose stretch of wall this is, gone once
+        /// it opens; -1 for any other piece.
+        /// </summary>
+        public int Opening { get; }
 
         /// <summary>The footprint's corners in order: the rectangle's, or the quadrilateral's.</summary>
         public PointD[] Outline => Corners ?? new[]
@@ -89,6 +101,8 @@ namespace CubeHaul.Gameplay.Roads
     /// the ramp with its curbs, edge lines and dashed lane lines; brick walls WALL_T thick between the road and the
     /// field on every closed side. Rectangles, and the ring's corners as thin slices (convex quadrilaterals), engine-free;
     /// the view gives them height. Nothing here is used by the rules or the trucks: the routes come from RoadPathPlanner.
+    /// A wall with road openings (Task 47) is cut where each one is: that cell's stretch is a piece of its own
+    /// (<see cref="RoadPiece.Opening"/>), which the view takes away when the opening opens.
     /// </summary>
     public static class RoadGeometry
     {
@@ -109,7 +123,9 @@ namespace CubeHaul.Gameplay.Roads
         public static double Apron => SimConstants.RampLanes[SimConstants.RampLanes.Count - 1] + 14;
 
         /// <summary>Every piece of a level's road scenery.</summary>
-        public static List<RoadPiece> Build(int pictureWidth, int pictureHeight, OpenEdges edges)
+        /// <param name="openings">The level's road openings (Task 47), or null: their stretches of wall come as pieces of
+        /// their own. One on a side that has no wall (open from the start) is ignored.</param>
+        public static List<RoadPiece> Build(int pictureWidth, int pictureHeight, OpenEdges edges, IReadOnlyList<RoadOpening> openings = null)
         {
             var (cs, fx, fy, ring) = RoadLayout.Geometry(pictureWidth, pictureHeight);
             var field = new RectD(fx, fy, cs * pictureWidth, cs * pictureHeight);
@@ -143,14 +159,52 @@ namespace CubeHaul.Gameplay.Roads
             if (edges != OpenEdges.All)
             {
                 double t = WallThickness, o = WallOut;
-                pieces.Add(new RoadPiece(RoadPieceKind.Wall, new RectD(field.X - o - t, field.Y - o - t, field.Width + 2 * (o + t), t)));
+                Wall(pieces, new RectD(field.X - o - t, field.Y - o - t, field.Width + 2 * (o + t), t), true, Doors(openings, Side.Top, pictureWidth, fx, fy, cs));
                 if (edges == OpenEdges.Bottom)
                 {
-                    pieces.Add(new RoadPiece(RoadPieceKind.Wall, new RectD(field.X - o - t, field.Y - o, t, field.Height + o)));
-                    pieces.Add(new RoadPiece(RoadPieceKind.Wall, new RectD(field.XMax + o, field.Y - o, t, field.Height + o)));
+                    Wall(pieces, new RectD(field.X - o - t, field.Y - o, t, field.Height + o), false, Doors(openings, Side.Left, pictureWidth, fx, fy, cs));
+                    Wall(pieces, new RectD(field.XMax + o, field.Y - o, t, field.Height + o), false, Doors(openings, Side.Right, pictureWidth, fx, fy, cs));
                 }
             }
             return pieces;
+        }
+
+        /// <summary>The stretches (along the wall: x for the top one, y for a side one) of the openings on this side, in order.</summary>
+        static List<(double from, double to, int opening)> Doors(IReadOnlyList<RoadOpening> openings, Side side, int width, double fx, double fy, double cs)
+        {
+            if (openings == null) return null;
+            List<(double, double, int)> doors = null;
+            for (int k = 0; k < openings.Count; k++)
+            {
+                if (openings[k].Side != side) continue;
+                int cell = openings[k].Cell, x = cell % width, y = cell / width;
+                double from = side == Side.Top ? fx + x * cs : fy + y * cs;
+                (doors = doors ?? new List<(double, double, int)>()).Add((from, from + cs, k));
+            }
+            doors?.Sort((a, b) => a.Item1.CompareTo(b.Item1));
+            return doors;
+        }
+
+        /// <summary>A wall as one piece, or, with openings on it, cut into the stretches between them and one per opening.</summary>
+        static void Wall(List<RoadPiece> pieces, RectD wall, bool along, List<(double from, double to, int opening)> doors)
+        {
+            if (doors == null)
+            {
+                pieces.Add(new RoadPiece(RoadPieceKind.Wall, wall));
+                return;
+            }
+            double start = along ? wall.XMin : wall.YMin, end = along ? wall.XMax : wall.YMax;
+            RectD Span(double a, double b) => along ? RectD.FromMinMax(a, wall.YMin, b, wall.YMax) : RectD.FromMinMax(wall.XMin, a, wall.XMax, b);
+            double at = start;
+            foreach (var (from, to, opening) in doors)
+            {
+                double a = Math.Max(at, from), b = Math.Min(end, to);
+                if (b <= a) continue;
+                if (a > at) pieces.Add(new RoadPiece(RoadPieceKind.Wall, Span(at, a)));
+                pieces.Add(new RoadPiece(RoadPieceKind.Wall, Span(a, b), opening));
+                at = b;
+            }
+            if (end > at) pieces.Add(new RoadPiece(RoadPieceKind.Wall, Span(at, end)));
         }
 
         /// <summary>

@@ -48,6 +48,13 @@ namespace CubeHaul.Levels
         public const string StackedCell = "STACKED_CELL";
         public const string DuplicateStackedCell = "DUPLICATE_STACKED_CELL";
         public const string StackedColor = "STACKED_COLOR";
+        public const string RoadCell = "ROAD_CELL";
+        public const string DuplicateRoad = "DUPLICATE_ROAD";
+        public const string RoadAlreadyOpen = "ROAD_ALREADY_OPEN";
+        public const string RoadCondition = "ROAD_CONDITION";
+        public const string RoadCollectCell = "ROAD_COLLECT_CELL";
+        public const string RoadUnknownKey = "ROAD_UNKNOWN_KEY";
+        public const string RoadNeverOpens = "ROAD_NEVER_OPENS";
         // repository (C# only: a set of level files, not one file)
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings

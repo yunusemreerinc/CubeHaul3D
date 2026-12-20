@@ -15,7 +15,9 @@ import {
   MECHANICS_SCHEMA_VERSION,
   MYSTERY_REVEALS,
   SCHEMA_VERSION,
+  SIDES,
   type LevelDefinition,
+  type Side,
   type MysteryReveal,
 } from "./levelDefinition";
 
@@ -67,6 +69,13 @@ export type IssueCode =
   | "STACKED_CELL"
   | "DUPLICATE_STACKED_CELL"
   | "STACKED_COLOR"
+  | "ROAD_CELL"
+  | "DUPLICATE_ROAD"
+  | "ROAD_ALREADY_OPEN"
+  | "ROAD_CONDITION"
+  | "ROAD_COLLECT_CELL"
+  | "ROAD_UNKNOWN_KEY"
+  | "ROAD_NEVER_OPENS"
   // warnings
   | "UNUSED_PALETTE_COLOR"
   | "DUPLICATE_PALETTE_COLOR"
@@ -494,6 +503,15 @@ interface IceInfo {
   path: string;
 }
 
+/** A road opening (Task 47): its cell, side, condition and path. */
+interface RoadInfo {
+  cell: number;
+  side: Side;
+  collect?: number;
+  key?: string;
+  path: string;
+}
+
 interface StackedInfo {
   cell: number;
   color: number;
@@ -510,6 +528,8 @@ interface RulesInfo {
   keys?: { cubes: KeyInfo[]; locks: KeyInfo[] };
   /** The cubes under others (Task 46); undefined without a "stacked" section. */
   stacked?: StackedInfo[];
+  /** The road openings (Task 47); undefined without a "roads" section. */
+  roads?: RoadInfo[];
 }
 
 /** A key cube or a lock: its cell, the key's name and its path. */
@@ -523,7 +543,7 @@ interface KeyInfo {
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked", "roads"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -540,7 +560,41 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   if (has(v, "ice")) info.ice = checkIce(c, v.ice);
   if (has(v, "keys")) info.keys = checkKeys(c, v.keys);
   if (has(v, "stacked")) info.stacked = checkStacked(c, v.stacked);
+  if (has(v, "roads")) info.roads = checkRoads(c, v.roads);
   return c.count === before ? info : undefined;
+}
+
+function checkRoads(c: Checker, v: Json): RoadInfo[] | undefined {
+  const path = "/rules/roads";
+  if (!c.object(v, path, ["openings"], ["openings"]) || !has(v, "openings")) return undefined;
+  const list = c.arrayOfLength(v.openings, at(path, "openings"), 1, LIMITS.cell[1] + 1);
+  if (!list) return undefined;
+  const out: RoadInfo[] = [];
+  list.forEach((m, k) => {
+    const p = at(at(path, "openings"), k);
+    if (!c.object(m, p, ["cell", "side", "collect", "key"], ["cell", "side"])) return;
+    const cell = has(m, "cell") ? c.integer(m.cell, at(p, "cell"), ...LIMITS.cell) : undefined;
+    let side: Side | undefined;
+    if (has(m, "side")) {
+      const s = c.string(m.side, at(p, "side"));
+      if (s !== undefined && (SIDES as readonly string[]).includes(s)) side = s as Side;
+      else if (s !== undefined) c.error("INVALID_VALUE", at(p, "side"), `"${s}" is not one of ${SIDES.join(", ")}`);
+    }
+    // Which of the two conditions it has is a rule (ROAD_CONDITION); here only their types.
+    const collect = has(m, "collect") ? c.integer(m.collect, at(p, "collect"), ...LIMITS.cell) : undefined;
+    let key: string | undefined;
+    let keyOk = true;
+    if (has(m, "key")) {
+      key = c.string(m.key, at(p, "key"));
+      if (key !== undefined && !KEY_ID.test(key)) {
+        c.error("INVALID_VALUE", at(p, "key"), `"${key}" is not a key name: a lowercase letter, then up to 31 lowercase letters, digits or '-'`);
+        key = undefined;
+      }
+      keyOk = key !== undefined;
+    }
+    if (cell !== undefined && side !== undefined && (!has(m, "collect") || collect !== undefined) && keyOk) out.push({ cell, side, collect, key, path: p });
+  });
+  return out;
 }
 
 function checkStacked(c: Checker, v: Json): StackedInfo[] | undefined {
@@ -651,7 +705,7 @@ function checkMechanicRules(
       if (tray && multi.length === 0) c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"multiColor" is turned on but no tray crate has "colors"`);
       return;
     }
-    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked)) {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked) || (m === "roads" && !rules.roads)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
@@ -659,18 +713,118 @@ function checkMechanicRules(
   const iceOn = rules.mechanics.includes("ice");
   const keysOn = rules.mechanics.includes("keys");
   const stackedOn = rules.mechanics.includes("stacked");
+  const roadsOn = rules.mechanics.includes("roads");
   if (rules.mystery && !mysteryOn) c.error("MECHANIC_NOT_ENABLED", "/rules/mystery", `there is a "mystery" section but rules.mechanics does not turn it on`);
   if (rules.ice && !iceOn) c.error("MECHANIC_NOT_ENABLED", "/rules/ice", `there is an "ice" section but rules.mechanics does not turn it on`);
   if (rules.keys && !keysOn) c.error("MECHANIC_NOT_ENABLED", "/rules/keys", `there is a "keys" section but rules.mechanics does not turn it on`);
   if (rules.stacked && !stackedOn) c.error("MECHANIC_NOT_ENABLED", "/rules/stacked", `there is a "stacked" section but rules.mechanics does not turn it on`);
+  if (rules.roads && !roadsOn) c.error("MECHANIC_NOT_ENABLED", "/rules/roads", `there is a "roads" section but rules.mechanics does not turn it on`);
   if (!rules.mechanics.includes("multiColor")) {
     for (const k of multi) c.error("MECHANIC_NOT_ENABLED", at(k.path, "colors"), `the crate has "colors" but rules.mechanics does not turn "multiColor" on`);
   }
   if (!hasTray) c.error("MECHANICS_NEED_TRAY", "/rules", "a level with mechanics needs a static tray: the generator does not know them yet");
   if (rules.mystery && mysteryOn && picture) checkMysteryRules(c, rules.mystery, picture, edges);
   if (rules.ice && iceOn && picture) checkIceRules(c, rules.ice, picture, edges);
-  if (rules.keys && keysOn && picture) checkKeyRules(c, rules.keys, picture, edges);
+  // Road openings (Task 47) first: a key cube may be reachable only through one, so the keys' dead-end check plays with
+  // them (and is skipped while they are wrong).
+  let roads: RoadInfo[] | undefined = [];
+  if (roadsOn && rules.roads && picture) roads = checkRoadRules(c, rules.roads, picture, edges, keysOn ? rules.keys : undefined, keysOn);
+  else if (roadsOn) roads = undefined;
+  if (rules.keys && keysOn && picture) checkKeyRules(c, rules.keys, picture, edges, roads);
   if (rules.stacked && stackedOn && picture) checkStackedRules(c, rules.stacked, picture);
+}
+
+/** Does cell i lie on the picture's `side` edge? */
+const onPictureEdge = (i: number, side: Side, w: number, h: number) =>
+  side === "top" ? Math.floor(i / w) === 0 : side === "bottom" ? Math.floor(i / w) === h - 1 : side === "left" ? i % w === 0 : i % w === w - 1;
+
+/** Is this edge open from the start (cube-hunt's openSides)? */
+const openFromStart = (side: Side, edges: string) => (side === "bottom" ? true : side === "top" ? edges === "all" : edges !== "bottom");
+
+/**
+ * The road openings against the picture (Task 47, docs/ROADS.md): each on the named edge of the picture, on a side the
+ * level's edges leave walled, no side twice; each with exactly one condition: a cube of the picture to collect, or a key a
+ * key cube holds (keys turned on). Then, collecting every cube that can be collected in any order (analyzeKeys, with the
+ * openings), each must open at some point. Returns the openings, or undefined when any is wrong.
+ */
+function checkRoadRules(
+  c: Checker,
+  roads: RoadInfo[],
+  p: PictureInfo,
+  edges: string | undefined,
+  keys: { cubes: KeyInfo[]; locks: KeyInfo[] } | undefined,
+  keysOn: boolean,
+): RoadInfo[] | undefined {
+  const n = p.width * p.height;
+  let bad = false;
+  const names = new Set<string>();
+  if (keys) for (const k of keys.cubes) names.add(k.key);
+  const seen = new Set<string>();
+  for (const o of roads) {
+    if (o.cell >= n) {
+      c.error("ROAD_CELL", at(o.path, "cell"), `cell ${o.cell} is outside the ${p.width}x${p.height} picture`);
+      bad = true;
+    } else if (!onPictureEdge(o.cell, o.side, p.width, p.height)) {
+      c.error("ROAD_CELL", at(o.path, "cell"), `cell ${o.cell} is not on the picture's ${o.side} edge`);
+      bad = true;
+    } else if (seen.has(`${o.cell}/${o.side}`)) {
+      c.error("DUPLICATE_ROAD", o.path, `the ${o.side} side of cell ${o.cell} opens twice`);
+      bad = true;
+    } else {
+      seen.add(`${o.cell}/${o.side}`);
+      if (edges !== undefined && openFromStart(o.side, edges)) {
+        c.error("ROAD_ALREADY_OPEN", at(o.path, "side"), `the ${o.side} edge is open from the start (edges "${edges}"): nothing to open`);
+        bad = true;
+      }
+    }
+    if ((o.collect !== undefined) === (o.key !== undefined)) {
+      c.error(
+        "ROAD_CONDITION",
+        o.path,
+        o.collect !== undefined ? `an opening has one condition: "collect" or "key", not both` : `an opening needs a condition: "collect" (a cube's cell) or "key"`,
+      );
+      bad = true;
+    } else if (o.collect !== undefined && (o.collect >= n || p.cells[o.collect] === -1)) {
+      c.error("ROAD_COLLECT_CELL", at(o.path, "collect"), o.collect >= n ? `cell ${o.collect} is outside the ${p.width}x${p.height} picture` : `cell ${o.collect} has no cube to collect`);
+      bad = true;
+    } else if (o.key !== undefined && !names.has(o.key)) {
+      c.error("ROAD_UNKNOWN_KEY", at(o.path, "key"), keysOn ? `no key cube holds key "${o.key}"` : `key "${o.key}" needs the "keys" mechanic and a cube holding it`);
+      bad = true;
+    }
+  }
+  if (bad) return undefined;
+  if (edges === undefined) return roads;
+  // The keys must be right for the play to mean anything; if not, checkKeyRules says how.
+  if (keys && !keysPlayable(keys, n, p.cells)) return roads;
+  const { roadLeft } = analyzeKeys(p, edges, keys?.cubes ?? [], keys?.locks ?? [], roads);
+  roads.forEach((o, k) => {
+    if (!roadLeft.has(k)) return;
+    c.error(
+      "ROAD_NEVER_OPENS",
+      o.path,
+      o.collect !== undefined
+        ? `the ${o.side} side of cell ${o.cell} never opens: the cube in cell ${o.collect} can never be collected`
+        : `the ${o.side} side of cell ${o.cell} never opens: key "${o.key}" is never earned`,
+    );
+  });
+  return roads;
+}
+
+/** Would the game's board take these keys and locks (Task 44)? The same as checkKeyRules finding no error in them. */
+function keysPlayable(keys: { cubes: KeyInfo[]; locks: KeyInfo[] }, n: number, cells: number[]): boolean {
+  const names = new Set<string>();
+  const keyCells = new Set<number>();
+  for (const m of keys.cubes) {
+    if (m.cell >= n || cells[m.cell] === -1 || keyCells.has(m.cell) || names.has(m.key)) return false;
+    keyCells.add(m.cell);
+    names.add(m.key);
+  }
+  const lockCells = new Set<number>();
+  for (const l of keys.locks) {
+    if (l.cell >= n || lockCells.has(l.cell) || !names.has(l.key)) return false;
+    lockCells.add(l.cell);
+  }
+  return true;
 }
 
 /**
@@ -698,7 +852,13 @@ function checkStackedRules(c: Checker, stacked: StackedInfo[], p: PictureInfo): 
  * that can be collected in any order (analyzeKeys), every key cube must be collected and every lock open: a key behind its
  * own lock, keys locking each other in a cycle, or a key walled in by gates it does not open is a dead end.
  */
-function checkKeyRules(c: Checker, keys: { cubes: KeyInfo[]; locks: KeyInfo[] }, p: PictureInfo, edges: string | undefined): void {
+function checkKeyRules(
+  c: Checker,
+  keys: { cubes: KeyInfo[]; locks: KeyInfo[] },
+  p: PictureInfo,
+  edges: string | undefined,
+  roads: RoadInfo[] | undefined,
+): void {
   const n = p.width * p.height;
   let bad = false;
   const names = new Map<string, KeyInfo>();
@@ -732,8 +892,8 @@ function checkKeyRules(c: Checker, keys: { cubes: KeyInfo[]; locks: KeyInfo[] },
     } else used.add(l.key);
   }
   for (const m of keys.cubes) if (!used.has(m.key) && names.get(m.key) === m) c.warn("KEY_WITHOUT_LOCK", m.path, `key "${m.key}" opens no lock`);
-  if (bad || edges === undefined) return;
-  const { keyLeft, lockLeft } = analyzeKeys(p, edges, keys.cubes, keys.locks);
+  if (bad || edges === undefined || roads === undefined) return;
+  const { keyLeft, lockLeft } = analyzeKeys(p, edges, keys.cubes, keys.locks, roads);
   for (const m of keys.cubes) {
     if (keyLeft.has(m.cell)) {
       c.error("KEY_NEVER_COLLECTED", m.path, `the key cube in cell ${m.cell} can never be collected, so key "${m.key}" is never earned (it is behind its own lock, in a cycle of keys, or walled in)`);
@@ -928,13 +1088,16 @@ export function analyzeIce(p: { width: number; height: number; cells: number[] }
  * an empty cell) is a wall that open space does not cross; collecting a key cube earns its key, which opens all its
  * locks at once (an opened gate next to open space opens at once, and so on behind it). Collecting everything that can be,
  * in any order, leaves the same cubes and locks (collecting only ever opens). Returns the key cubes never collected and
- * the locks never opened. The C# twin (MechanicCheck) asks the game's Board itself.
+ * the locks never opened. Road openings (Task 47) take part too: one opens, for good, as its cube is collected or its key
+ * earned, making its cell a way in (an empty one opens at once, with whatever it seals off, unless a gate still closes it);
+ * the openings never opened are returned by index. The C# twin (MechanicCheck) asks the game's Board itself.
  */
 export function analyzeKeys(
   p: { width: number; height: number; cells: number[] },
   edges: string,
   keys: { cell: number; key: string }[],
   locks: { cell: number; key: string }[],
+  roads: { cell: number; collect?: number; key?: string }[] = [],
 ) {
   const w = p.width;
   const h = p.height;
@@ -955,10 +1118,12 @@ export function analyzeKeys(
     if (y < h - 1) out.push(i + w);
     return out;
   };
+  const way = new Uint8Array(n); // 1 = a road opening opened on this cell (Task 47)
+  const roadOpen = roads.map(() => false);
   const onEdge = (i: number) => {
     const x = i % w;
     const y = Math.floor(i / w);
-    return y === h - 1 || (edges !== "bottom" && (x === 0 || x === w - 1)) || (edges === "all" && y === 0);
+    return way[i] === 1 || y === h - 1 || (edges !== "bottom" && (x === 0 || x === w - 1)) || (edges === "all" && y === 0);
   };
   const flood = (start: number) => {
     const stack = [start];
@@ -990,13 +1155,23 @@ export function analyzeKeys(
           if (cells[l.cell] === -1 && open[l.cell] === 0 && exposed(l.cell)) flood(l.cell);
         }
       }
+      roads.forEach((o, k) => {
+        if (roadOpen[k] || !(o.collect === i || (key !== undefined && o.key === key))) return;
+        roadOpen[k] = true;
+        way[o.cell] = 1;
+        if (cells[o.cell] === -1 && open[o.cell] === 0 && !locked.has(o.cell)) flood(o.cell);
+      });
       changed = true;
     }
   }
   const keyLeft = new Set<number>();
   for (const k of keys) if (cells[k.cell] !== -1) keyLeft.add(k.cell);
   const lockLeft = new Set<number>(locked.keys());
-  return { keyLeft, lockLeft };
+  const roadLeft = new Set<number>();
+  roadOpen.forEach((opened, k) => {
+    if (!opened) roadLeft.add(k);
+  });
+  return { keyLeft, lockLeft, roadLeft };
 }
 
 /** Validates an already parsed JSON value. */

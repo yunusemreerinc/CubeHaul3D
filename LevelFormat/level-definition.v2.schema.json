@@ -111,7 +111,8 @@
               "ice",
               "keys",
               "multiColor",
-              "stacked"
+              "stacked",
+              "roads"
             ]
           }
         },
@@ -192,6 +193,24 @@
               "maxItems": 4096,
               "items": {
                 "$ref": "#/$defs/stackedCube"
+              }
+            }
+          }
+        },
+        "roads": {
+          "description": "Road openings (Task 47): a side of a boundary cell that the level's edges leave walled, opened for good during play as a new way in for the trucks, once its one condition is met: the cube in \"collect\" is collected, or the key \"key\" (rules.keys) is earned. Combines with keys only.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "openings"
+          ],
+          "properties": {
+            "openings": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4096,
+              "items": {
+                "$ref": "#/$defs/roadOpening"
               }
             }
           }
@@ -302,6 +321,33 @@
             "not": {
               "required": [
                 "stacked"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "roads"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "roads"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "roads"
               ]
             }
           }
@@ -640,6 +686,64 @@
           "minimum": 0
         }
       }
+    },
+    "roadOpening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell",
+        "side"
+      ],
+      "properties": {
+        "cell": {
+          "description": "Row-major index into picture.cells, on the picture's edge on that side.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "side": {
+          "description": "The side of the cell that opens.",
+          "enum": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        },
+        "collect": {
+          "description": "The cell of the cube whose collection opens it.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4095
+        },
+        "key": {
+          "description": "The name of the key whose earning opens it.",
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,31}$"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "collect"
+          ],
+          "not": {
+            "required": [
+              "key"
+            ]
+          }
+        },
+        {
+          "required": [
+            "key"
+          ],
+          "not": {
+            "required": [
+              "collect"
+            ]
+          }
+        }
+      ]
     },
     "keyCube": {
       "type": "object",

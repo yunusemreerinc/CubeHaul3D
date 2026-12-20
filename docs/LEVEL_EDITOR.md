@@ -42,7 +42,7 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `SetCell(..., Empty)` o hücrenin gizemini siler; yeni resim (yeniden kantizasyon) listeyi temizler.
 - `ToDefinition`: gizemli küp varsa şema v2 + `rules`, yoksa v1. JSON'dan okunan v2 bölüm kurallarıyla gelir.
 - `Problems()`: gizemli küpler varken açgözlü çözücü kurallarla tahtayı bitiremiyorsa bunu söyler. Bu editör
-  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §9).
+  doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §10).
 - Üretim (`LevelBaker`) tepsiyi klasik resim için kurar, zorluğu bölümün kurallarıyla ölçer.
 - **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
   Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
@@ -82,6 +82,19 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
   hangi rengin kamyonunun eksik olduğunu söyler (`TRAY_TOTAL_MISMATCH` alt küpleri de sayar).
 - Önizleme (`LevelPreview`) alt küpü koyu bir çerçeve olarak, üst küpü içinde çizer; açıklama `· N STACKED` ekler.
 - **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Stacked Sample**.
+
+### Yol açılmaları (Görev 47, temel destek)
+
+- `SetRoadOnCollect(x, y, kenar, toplanacakX, toplanacakY)`: (x, y) sınır hücresinin o kenarını, toplanacak hücrenin
+  küpü toplanınca açılacak bir giriş yapar. `SetRoadOnKey(x, y, kenar, ad)`: anahtar kazanılınca. Aynı hücre + kenar
+  için koşulu değiştirir. Kenarda olmayan, `edges` ile baştan açık, boş hücrenin toplanması, geçersiz anahtar adı ve
+  gizemli/buzlu/katmanlı taslak reddedilir; bunlar da yollu taslağa eklenmez. Anahtarlar eklenebilir (`keys` + `roads`).
+- `ClearRoad`, `RoadAt`, `RoadOpenings`, `HasRoads`; `HasMechanics` yolları da sayar. `ToDefinition`: açılma varsa şema
+  v2 + `rules.roads` (anahtar da varsa `mechanics` = `["keys", "roads"]`).
+- `Problems()` hiç açılmayacak yolu (`ROAD_NEVER_OPENS`) ve anahtarı tutulmayan yolu söyler. Tepsi elle yazılır
+  (üretici yol açılmalarını bilmez).
+- Önizleme açılma kenarına kesikli tuğla şerit çizer; açıklama `· N ROADS` ekler.
+- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Road Sample**.
 
 ## 2. Pencere
 

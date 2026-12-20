@@ -7,7 +7,7 @@ using UnityEngine;
 namespace CubeHaul.EditorTools
 {
     /// <summary>
-    /// CubeHaul > Levels > Play Mystery Sample / Play Ice Sample / Play Keys Sample / Play Multi-Color Sample / Play Stacked Sample (Tasks 42–46, docs/MECHANICS.md): plays a mechanic's sample
+    /// CubeHaul > Levels > Play Mystery Sample / Play Ice Sample / Play Keys Sample / Play Multi-Color Sample / Play Stacked Sample / Play Road Sample (Tasks 42–47, docs/MECHANICS.md): plays a mechanic's sample
     /// level from LevelFormat/examples in the game scene, the way the level editor's test button does
     /// (<see cref="EditorTestLevel"/>). The samples are not in the catalog and never published; this is how they are looked
     /// at by hand.
@@ -19,6 +19,7 @@ namespace CubeHaul.EditorTools
         public const string KeysSamplePath = "LevelFormat/examples/key-vault.level.json";
         public const string MultiColorSamplePath = "LevelFormat/examples/mixed-cargo.level.json";
         public const string StackedSamplePath = "LevelFormat/examples/layer-cake.level.json";
+        public const string RoadSamplePath = "LevelFormat/examples/side-door.level.json";
 
         [MenuItem("CubeHaul/Levels/Play Mystery Sample")]
         public static void PlayMysterySample() => Play(SamplePath);
@@ -34,6 +35,9 @@ namespace CubeHaul.EditorTools
 
         [MenuItem("CubeHaul/Levels/Play Stacked Sample")]
         public static void PlayStackedSample() => Play(StackedSamplePath);
+
+        [MenuItem("CubeHaul/Levels/Play Road Sample")]
+        public static void PlayRoadSample() => Play(RoadSamplePath);
 
         static void Play(string samplePath)
         {

@@ -42,6 +42,8 @@ namespace CubeHaul.Gameplay.Session
         int locksTold;
         /// <summary>Cubes uncovered so far that <see cref="CubeUncovered"/> has told about (Board.UncoveredCount).</summary>
         int uncoversTold;
+        /// <summary>Road openings opened so far that <see cref="RoadOpened"/> has told about (Board.RoadOpenedCount).</summary>
+        int roadsTold;
 
         public GameSession(GameEngine game)
         {
@@ -56,6 +58,7 @@ namespace CubeHaul.Gameplay.Session
             keysTold = game.Board.EarnedCount;
             locksTold = game.Board.OpenedCount;
             uncoversTold = game.Board.UncoveredCount;
+            roadsTold = game.Board.RoadOpenedCount;
         }
 
         /// <summary>A copy of another session exactly as it is now (<see cref="Copy"/>).</summary>
@@ -80,6 +83,7 @@ namespace CubeHaul.Gameplay.Session
             keysTold = Game.Board.EarnedCount;
             locksTold = Game.Board.OpenedCount;
             uncoversTold = Game.Board.UncoveredCount;
+            roadsTold = Game.Board.RoadOpenedCount;
         }
 
         /// <summary>The crate in this slot has landed (none is flying there).</summary>
@@ -188,6 +192,13 @@ namespace CubeHaul.Gameplay.Session
         /// after <see cref="CubeCollected"/>. The cube can be claimed at once; the cell still blocks the way.
         /// </summary>
         public event Action<int, int> CubeUncovered;
+        /// <summary>
+        /// A road opening opened (Task 47, docs/ROADS.md): its index in the level's order (Board.RoadOpeningAt). Raised once
+        /// per opening, in order, in the frame its cube was collected or its key earned (never on a claim), after
+        /// <see cref="LockOpened"/>. From then on new trucks plan on the bigger network; the trucks already sent keep
+        /// their routes.
+        /// </summary>
+        public event Action<int> RoadOpened;
 
         /// <summary>Trucks leaving the ramp, collecting, loading, returning: see <see cref="TruckFleet"/>.</summary>
         public event Action<TruckMotion> TruckLaunched
@@ -331,7 +342,8 @@ namespace CubeHaul.Gameplay.Session
 
         /// <summary>
         /// Raises <see cref="CubeRevealed"/>, <see cref="IceCracked"/>, <see cref="KeyCollected"/> and
-        /// <see cref="LockOpened"/> and <see cref="CubeUncovered"/> for what the board logged since the last time (Tasks 42–44, 46).
+        /// <see cref="LockOpened"/>, <see cref="CubeUncovered"/> and <see cref="RoadOpened"/> for what the board logged since
+        /// the last time (Tasks 42–44, 46, 47).
         /// </summary>
         void TellReveals()
         {
@@ -360,6 +372,12 @@ namespace CubeHaul.Gameplay.Session
             {
                 (int cell, int color) = board.UncoveredAt(uncoversTold++);
                 CubeUncovered?.Invoke(cell, color);
+            }
+            while (roadsTold < board.RoadOpenedCount)
+            {
+                // Counted outside the call: ?.Invoke skips its arguments when nobody listens.
+                int opening = board.RoadOpenedAt(roadsTold++);
+                RoadOpened?.Invoke(opening);
             }
         }
 

@@ -90,3 +90,22 @@ Sahnede `Game ▸ World ▸ Road Debug` (`RoadDebugGizmos`). Scene görünümün
 
 Oyun çalışırken (`GridPresenter`'a bağlı bir tahta varken) rotalar oyunun tahtasından ve her yeniden çizimde
 hesaplanır.
+
+## 6. Yol açılmaları ve ağ sürümü (Görev 47)
+
+Bölüm `rules.roads` ile kapalı bir kenara **yeni bir giriş** tanımlayabilir: bir küp toplanınca ya da bir anahtar
+kazanılınca o sınır hücresinin o kenarı açılır ve bir daha kapanmaz. Kurallar, format ve doğrulama:
+[`MECHANICS.md`](MECHANICS.md) §7. Yol kodu şöyle izler:
+
+| Parça | Davranış |
+|---|---|
+| `Board.OpenSides(i)` | `edges`'in açtığı kenarlar + açılmış yolların kenarları. Planlayıcı ve erişim aynı maskeyi okur: ulaşılabilir her küpe açık bir kenardan, yalnızca açık hücrelerden bir rota vardır |
+| `Board.RoadVersion` | Açılan yol sayısı = ağ sürümü. Açılma atomik: `Eat`/`EarnKey` içinde kaydedilir, kenar eklenir, erişim güncellenir |
+| `RoadPathPlanner` | Planları önbellekte tutar (`CachedPlans`); anahtar `NetworkStamp` = (kalan, açılan kilit, `RoadVersion`). Değişince önbellek düşer. `TruckRoute.RoadVersion` rotanın planlandığı sürüm |
+| Yoldaki kamyonlar | Açılma yalnızca giriş ekler; planlanmış rota geçerli kalır ve tamamlanır. Yeni kamyonlar güncel ağdan seçer |
+| `RoadGeometry.Build(w, h, edges, openings)` | Açılmanın duvar parçası ayrı bir kapı parçası olur (`RoadPiece.Opening`); açılma yoksa geometri birebir eskisi |
+| `RoadView` | Kapı tahta açınca 0,6 sn'de zemine gömülür (`RoadOpeningLook`), Reduced Motion'da hemen; yeni tahta / undo'da animasyonsuz |
+| `RoadDebugGizmos` | Açılmalar kırmızı (kapalı) / yeşil (açık), yol noktasına çizgi; sürüm değişince yeniden planlar (`PlannedVersion`) |
+
+Klasik bölümlerin rotaları ve `roads.json` golden'ları değişmedi: açılma yokken `OpenSides` ve geometri eskisiyle aynıdır.
+Testler: `RoadOpeningTests` (EditMode), `RoadSceneTests` (PlayMode).

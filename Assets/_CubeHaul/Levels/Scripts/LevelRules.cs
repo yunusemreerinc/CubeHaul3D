@@ -40,6 +40,7 @@ namespace CubeHaul.Levels
         public const string KeysName = "keys";
         public const string MultiColorName = "multiColor";
         public const string StackedName = "stacked";
+        public const string RoadsName = "roads";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -67,17 +68,26 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition Stacked = new MechanicDefinition(StackedName, LevelDefinition.MechanicsSchemaVersion,
             "a cube stands on another in the same cell; the one under it can be taken only once the top one is collected, and the cell blocks the way until both are gone");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked };
+        /// <summary>
+        /// Road openings (Task 47, docs/ROADS.md): a walled side of a boundary cell opens for good, a new way in for the
+        /// trucks, once a set cube is collected or a set key is earned.
+        /// </summary>
+        public static readonly MechanicDefinition Roads = new MechanicDefinition(RoadsName, LevelDefinition.MechanicsSchemaVersion,
+            "a walled side of a boundary cell opens for good as a new way in for the trucks once a set cube is collected or a set key is earned");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked, Roads };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;
 
         /// <summary>
         /// May one level turn both on? Combinations are allowed one by one, once their rules together are defined and
-        /// tested (Gate H, docs/MECHANICS.md); none is yet, so a level has one mechanic and the validator says
-        /// MECHANICS_NOT_COMBINABLE otherwise.
+        /// tested (Gate H, docs/MECHANICS.md). The only one so far: road openings with keys (Task 47), so that an opening
+        /// can wait for a key. Any other pair is MECHANICS_NOT_COMBINABLE.
         /// </summary>
-        public static bool CanCombine(string a, string b) => false;
+        public static bool CanCombine(string a, string b) =>
+            (string.Equals(a, KeysName, StringComparison.Ordinal) && string.Equals(b, RoadsName, StringComparison.Ordinal)) ||
+            (string.Equals(a, RoadsName, StringComparison.Ordinal) && string.Equals(b, KeysName, StringComparison.Ordinal));
 
         /// <summary>The mechanic of this JSON name (case-sensitive), or null.</summary>
         public static MechanicDefinition Find(string name)
@@ -104,6 +114,8 @@ namespace CubeHaul.Levels
         public KeyRules Keys { get; set; }
         /// <summary>The cubes under other cubes (Task 46), or null when the level has none.</summary>
         public StackedRules Stacked { get; set; }
+        /// <summary>The road openings (Task 47), or null when the level has none.</summary>
+        public RoadRules Roads { get; set; }
 
         /// <summary>Is this mechanic listed?</summary>
         public bool Has(string mechanic)
@@ -121,6 +133,7 @@ namespace CubeHaul.Levels
             Ice = Ice?.DeepCopy(),
             Keys = Keys?.DeepCopy(),
             Stacked = Stacked?.DeepCopy(),
+            Roads = Roads?.DeepCopy(),
         };
 
         /// <summary>
@@ -173,9 +186,19 @@ namespace CubeHaul.Levels
             if (Has(Levels.Mechanics.StackedName) && Stacked?.Cubes != null)
                 foreach (StackedCubeDefinition c in Stacked.Cubes)
                     if (c != null) stacked.Add(new StackedCube(c.Cell, c.Color));
-            return mystery.Count == 0 && ice.Count == 0 && keys.Count == 0 && locks.Count == 0 && stacked.Count == 0
+            var roads = new List<RoadOpening>();
+            if (Has(Levels.Mechanics.RoadsName) && Roads?.Openings != null)
+                foreach (RoadOpeningDefinition o in Roads.Openings)
+                {
+                    if (o == null) continue;
+                    // A key is numbered as the keys' own (the order of rules.keys.cubes); one naming no key gets -1, and
+                    // an opening with no condition or two, which the board refuses.
+                    int key = o.Key == null ? -1 : Has(Levels.Mechanics.KeysName) && Keys != null ? Keys.IndexOf(o.Key) : -1;
+                    roads.Add(new RoadOpening(o.Cell, o.Side, o.Collect ?? -1, key));
+                }
+            return mystery.Count == 0 && ice.Count == 0 && keys.Count == 0 && locks.Count == 0 && stacked.Count == 0 && roads.Count == 0
                 ? BoardRules.Classic
-                : new BoardRules(mystery, ice, keys, locks, stacked);
+                : new BoardRules(mystery, ice, keys, locks, stacked, roads);
         }
 
         /// <summary>
@@ -335,6 +358,88 @@ namespace CubeHaul.Levels
         public StackedCubeDefinition DeepCopy() => new StackedCubeDefinition(Cell, Color);
 
         public override string ToString() => $"cube under {Cell}: color {Color}";
+    }
+
+    /// <summary>The <c>rules.roads</c> section (Task 47): the ways in that open during play, in the order they open.</summary>
+    public sealed class RoadRules
+    {
+        public RoadOpeningDefinition[] Openings { get; set; }
+
+        public RoadRules() { }
+
+        /// <summary>Copies the array and its entries.</summary>
+        public RoadRules(RoadOpeningDefinition[] openings)
+        {
+            if (openings == null) return;
+            Openings = new RoadOpeningDefinition[openings.Length];
+            for (int k = 0; k < openings.Length; k++) Openings[k] = openings[k]?.DeepCopy();
+        }
+
+        public RoadRules DeepCopy() => new RoadRules(Openings);
+
+        /// <summary>The opening on this side of this cell, or null.</summary>
+        public RoadOpeningDefinition At(int cell, Side side)
+        {
+            if (Openings == null) return null;
+            foreach (RoadOpeningDefinition o in Openings)
+                if (o != null && o.Cell == cell && o.Side == side) return o;
+            return null;
+        }
+    }
+
+    /// <summary>
+    /// One road opening (Task 47): the side <see cref="Side"/> of the boundary cell <see cref="Cell"/> (row-major index
+    /// into <c>picture.cells</c>), walled at the start, and its one condition: <see cref="Collect"/>, the cell of the cube
+    /// whose collection opens it, or <see cref="Key"/>, the name of the key (rules.keys) whose earning does.
+    /// </summary>
+    public sealed class RoadOpeningDefinition
+    {
+        public int Cell { get; set; }
+        public Side Side { get; set; }
+        public int? Collect { get; set; }
+        public string Key { get; set; }
+
+        public RoadOpeningDefinition() { }
+
+        public RoadOpeningDefinition(int cell, Side side, int? collect, string key = null)
+        {
+            Cell = cell;
+            Side = side;
+            Collect = collect;
+            Key = key;
+        }
+
+        public RoadOpeningDefinition DeepCopy() => new RoadOpeningDefinition(Cell, Side, Collect, Key);
+
+        public override string ToString() => Collect.HasValue
+            ? $"road into {Cell} from the {SideJson.ToJson(Side)}: collect {Collect.Value}"
+            : $"road into {Cell} from the {SideJson.ToJson(Side)}: key {Key}";
+    }
+
+    /// <summary>JSON names of a board <see cref="Side"/> (Task 47), case-sensitive.</summary>
+    public static class SideJson
+    {
+        public const string Top = "top";
+        public const string Right = "right";
+        public const string Bottom = "bottom";
+        public const string Left = "left";
+
+        /// <summary>Every name, in <see cref="Side"/>'s order.</summary>
+        public static readonly string[] Names = { Top, Right, Bottom, Left };
+
+        public static bool TryParse(string text, out Side side)
+        {
+            for (int k = 0; k < Names.Length; k++)
+                if (string.Equals(Names[k], text, StringComparison.Ordinal))
+                {
+                    side = (Side)k;
+                    return true;
+                }
+            side = Side.Top;
+            return false;
+        }
+
+        public static string ToJson(Side side) => (int)side >= 0 && (int)side < Names.Length ? Names[(int)side] : ((int)side).ToString(System.Globalization.CultureInfo.InvariantCulture);
     }
 
     /// <summary>

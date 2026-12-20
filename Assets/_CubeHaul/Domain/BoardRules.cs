@@ -141,6 +141,43 @@ namespace CubeHaul.Domain
     }
 
     /// <summary>
+    /// A new way in from the road (Task 47, docs/ROADS.md): the side <see cref="Side"/> of the boundary cell
+    /// <see cref="Cell"/>, walled at the start, opens for good when its condition is met, exactly one of: the cube in
+    /// <see cref="CollectCell"/> is collected (<see cref="Board.Eat"/>; a claim is not enough), or key
+    /// <see cref="Key"/> is earned (Task 44). Openings only open, never close.
+    /// </summary>
+    public readonly struct RoadOpening : IEquatable<RoadOpening>
+    {
+        public int Cell { get; }
+        public Side Side { get; }
+        /// <summary>The cell whose cube's collection opens it, or -1 when a key does.</summary>
+        public int CollectCell { get; }
+        /// <summary>The key (its number on the board) whose earning opens it, or -1 when a collection does.</summary>
+        public int Key { get; }
+
+        public RoadOpening(int cell, Side side, int collectCell, int key = -1)
+        {
+            Cell = cell;
+            Side = side;
+            CollectCell = collectCell;
+            Key = key;
+        }
+
+        /// <summary>Opened by collecting the cube in <paramref name="collectCell"/>.</summary>
+        public static RoadOpening OnCollect(int cell, Side side, int collectCell) => new RoadOpening(cell, side, collectCell, -1);
+
+        /// <summary>Opened by earning <paramref name="key"/>.</summary>
+        public static RoadOpening OnKey(int cell, Side side, int key) => new RoadOpening(cell, side, -1, key);
+
+        public bool Equals(RoadOpening other) => Cell == other.Cell && Side == other.Side && CollectCell == other.CollectCell && Key == other.Key;
+        public override bool Equals(object obj) => obj is RoadOpening o && Equals(o);
+        public override int GetHashCode() => ((Cell * 4 + (int)Side) * 31 + CollectCell) * 31 + Key;
+        public override string ToString() => CollectCell >= 0
+            ? $"road into cell {Cell} from the {Side}, opened by collecting cell {CollectCell}"
+            : $"road into cell {Cell} from the {Side}, opened by key {Key}";
+    }
+
+    /// <summary>
     /// The rules a board plays by beyond cube-hunt's (Task 42, docs/MECHANICS.md): a level turns each on explicitly, and a
     /// board without any (<see cref="Classic"/>) plays exactly as cube-hunt. Immutable.
     /// </summary>
@@ -154,20 +191,24 @@ namespace CubeHaul.Domain
         readonly KeyCube[] keys;
         readonly KeyLock[] locks;
         readonly StackedCube[] stacked;
+        readonly RoadOpening[] roads;
 
         /// <param name="mystery">The mystery cubes (copied); null or empty for none.</param>
         /// <param name="ice">The iced cubes (Task 43, copied); null or empty for none.</param>
         /// <param name="keys">The key cubes (Task 44, copied); null or empty for none.</param>
         /// <param name="locks">The locks and gates (Task 44, copied); null or empty for none.</param>
         /// <param name="stacked">The cubes under other cubes (Task 46, copied); null or empty for none.</param>
+        /// <param name="roads">The ways in that open during play (Task 47, copied); null or empty for none.</param>
         public BoardRules(IReadOnlyList<MysteryCube> mystery, IReadOnlyList<IceCube> ice = null,
-            IReadOnlyList<KeyCube> keys = null, IReadOnlyList<KeyLock> locks = null, IReadOnlyList<StackedCube> stacked = null)
+            IReadOnlyList<KeyCube> keys = null, IReadOnlyList<KeyLock> locks = null, IReadOnlyList<StackedCube> stacked = null,
+            IReadOnlyList<RoadOpening> roads = null)
         {
             this.mystery = Copy(mystery);
             this.ice = Copy(ice);
             this.keys = Copy(keys);
             this.locks = Copy(locks);
             this.stacked = Copy(stacked);
+            this.roads = Copy(roads);
         }
 
         static T[] Copy<T>(IReadOnlyList<T> list)
@@ -193,7 +234,10 @@ namespace CubeHaul.Domain
         /// <summary>The cubes under other cubes (Task 46), in the level's order.</summary>
         public IReadOnlyList<StackedCube> Stacked => stacked;
 
+        /// <summary>The ways in that open during play (Task 47), in the level's order: one condition opens its own in this order.</summary>
+        public IReadOnlyList<RoadOpening> Roads => roads;
+
         /// <summary>No extra rule is on.</summary>
-        public bool IsClassic => mystery.Length == 0 && ice.Length == 0 && keys.Length == 0 && locks.Length == 0 && stacked.Length == 0;
+        public bool IsClassic => mystery.Length == 0 && ice.Length == 0 && keys.Length == 0 && locks.Length == 0 && stacked.Length == 0 && roads.Length == 0;
     }
 }

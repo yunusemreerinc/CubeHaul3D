@@ -13,6 +13,10 @@ namespace CubeHaul.Presentation.Roads
     /// cell (or every reachable cell) the route out, its waypoints, where it parks and the way home. The board is the
     /// game's (the GridPresenter's bound board) when there is one, else the library level peeled by
     /// <see cref="peelRounds"/>. Nothing here takes part in the game.
+    ///
+    /// Road openings (Task 47): each is drawn on its side of its cell, red while walled, green once open, with a line out
+    /// to the road. The routes are planned again as soon as the board's road network version changes
+    /// (<see cref="Board.RoadVersion"/>), whatever the target.
     /// </summary>
     [ExecuteAlways]
     public sealed class RoadDebugGizmos : MonoBehaviour
@@ -39,9 +43,12 @@ namespace CubeHaul.Presentation.Roads
         RoadPathPlanner planner;
         BoardCoordinateMapper mapper;
         bool dirty = true;
+        int plannedVersion = -1;
 
         public IReadOnlyList<TruckRoute> Plans => plans;
         public RoadPathPlanner Planner => planner;
+        /// <summary>The road network version (<see cref="Board.RoadVersion"/>) the routes shown were planned on.</summary>
+        public int PlannedVersion => plannedVersion;
         public BoardCoordinateMapper Mapper => mapper;
 
         public int TargetCell
@@ -97,6 +104,7 @@ namespace CubeHaul.Presentation.Roads
                 for (int c = 0; c < b.ColorCount; c++)
                     foreach (int cell in b.ReachableCells(c)) plans.Add(planner.PlanTruck(cell));
             }
+            plannedVersion = b.RoadVersion;
             dirty = false;
         }
 
@@ -113,7 +121,20 @@ namespace CubeHaul.Presentation.Roads
             LevelDefinition level = repo.GetAt(Mathf.Clamp(levelIndex, 0, repo.Count - 1));
             OpenEdges e = edges == EdgeChoice.Level ? level.Edges : edges == EdgeChoice.Bottom ? OpenEdges.Bottom : edges == EdgeChoice.Sides ? OpenEdges.Sides : OpenEdges.All;
             PictureDefinition p = level.Picture;
-            var b = new Board(p.Width, p.Height, p.Cells, p.Palette.Length, e);
+            // The level's own rules (its road openings, Task 47) only with its own edges: on others they may not fit.
+            BoardRules rules = null;
+            if (edges == EdgeChoice.Level)
+            {
+                try
+                {
+                    rules = level.ToBoardRules();
+                }
+                catch (System.NotSupportedException)
+                {
+                    rules = null;
+                }
+            }
+            var b = new Board(p.Width, p.Height, p.Cells, p.Palette.Length, e, rules);
             for (int r = 0; r < peelRounds; r++)
                 for (int c = 0; c < b.ColorCount; c++)
                 {
@@ -130,7 +151,7 @@ namespace CubeHaul.Presentation.Roads
 
         void OnDrawGizmos()
         {
-            if (dirty || (grid != null && grid.BoundBoard != null && grid.BoundBoard != board) || board == null) Refresh();
+            if (dirty || (grid != null && grid.BoundBoard != null && grid.BoundBoard != board) || board == null || board.RoadVersion != plannedVersion) Refresh();
             else if (targetCell < 0) Refresh(); // the game moves on: replan every repaint
             if (board == null) return;
             float h = height;
@@ -159,6 +180,21 @@ namespace CubeHaul.Presentation.Roads
                 Gizmos.color = new Color(0.6f, 0.6f, 0.6f, 0.6f);
                 for (int i = 0; i < board.CellCount; i++)
                     if (board.IsOpen(i)) Gizmos.DrawWireCube(WorldPoint(mapper.CellCenter(i), 0.5f), new Vector3(cell * 0.8f, 0.01f, cell * 0.8f));
+            }
+
+            for (int k = 0; k < board.RoadOpeningCount; k++)
+            {
+                RoadOpening o = board.RoadOpeningAt(k);
+                Gizmos.color = board.IsRoadOpen(k) ? Color.green : Color.red;
+                PointD c = planner.Center(o.Cell);
+                double half = planner.CellSize / 2;
+                bool across = o.Side == Side.Top || o.Side == Side.Bottom;
+                double ox = o.Side == Side.Left ? -half : o.Side == Side.Right ? half : 0;
+                double oy = o.Side == Side.Top ? -half : o.Side == Side.Bottom ? half : 0;
+                var mid = new PointD(c.X + ox, c.Y + oy);
+                Line(across ? new PointD(mid.X - half, mid.Y) : new PointD(mid.X, mid.Y - half),
+                    across ? new PointD(mid.X + half, mid.Y) : new PointD(mid.X, mid.Y + half), h);
+                Line(mid, planner.RoadPoint(o.Cell, o.Side), h);
             }
 
             foreach (TruckRoute t in plans)

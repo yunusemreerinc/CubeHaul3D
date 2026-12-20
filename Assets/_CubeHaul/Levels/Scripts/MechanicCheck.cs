@@ -11,7 +11,8 @@ namespace CubeHaul.Levels
     /// cubes no tray and no player could ever clear, and among them the mystery cubes whose rule is never met, the iced
     /// cubes that never melt, the key cubes never reached (a key behind its own lock, or keys locking each other in a
     /// cycle) and the locks they would open. A level with any of those cannot be finished, so the validator rejects it
-    /// (MYSTERY_NEVER_REVEALED, ICE_NEVER_MELTS, KEY_NEVER_COLLECTED, LOCK_NEVER_OPENS). Whether a given tray
+    /// (MYSTERY_NEVER_REVEALED, ICE_NEVER_MELTS, KEY_NEVER_COLLECTED, LOCK_NEVER_OPENS). Road openings (Task 47) open as
+    /// their cube is collected or their key earned, so the same play tells which never open (ROAD_NEVER_OPENS). Whether a given tray
     /// solves the level is the solver's question (<see cref="Generation.GreedySolver"/>), asked separately.
     /// </summary>
     public static class MechanicCheck
@@ -24,9 +25,11 @@ namespace CubeHaul.Levels
             readonly int[] iceLeft;
             readonly bool[] keyLeft;
             readonly bool[] lockLeft;
+            readonly bool[] roadLeft;
 
-            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, bool[] keyLeft, bool[] lockLeft, int stranded)
+            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, bool[] keyLeft, bool[] lockLeft, bool[] roadLeft, int stranded)
             {
+                this.roadLeft = roadLeft;
                 this.neverRevealed = neverRevealed;
                 this.revealedAtStart = revealedAtStart;
                 this.iceLeft = iceLeft;
@@ -52,6 +55,9 @@ namespace CubeHaul.Levels
 
             /// <summary>A lock (locked cube or gate) that would never open (Task 44).</summary>
             public bool LockNeverOpens(int cell) => lockLeft[cell];
+
+            /// <summary>Road opening <paramref name="k"/> (the level's order) would never open (Task 47).</summary>
+            public bool RoadNeverOpens(int k) => roadLeft[k];
 
             /// <summary>Cubes that could never be collected (the hidden, iced and locked ones, and every cube only they open the way to).</summary>
             public int Stranded { get; }
@@ -102,7 +108,9 @@ namespace CubeHaul.Levels
                 keyLeft[i] = board.KeyOf(i) >= 0;
                 lockLeft[i] = board.LockOf(i) >= 0;
             }
-            return new Result(never, atStart, ice, keyLeft, lockLeft, board.Remaining);
+            var roadLeft = new bool[board.RoadOpeningCount];
+            for (int k = 0; k < roadLeft.Length; k++) roadLeft[k] = !board.IsRoadOpen(k);
+            return new Result(never, atStart, ice, keyLeft, lockLeft, roadLeft, board.Remaining);
         }
     }
 }

@@ -1,0 +1,57 @@
+{
+  "$schema": "../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "side-door",
+  "themeId": "default",
+  "name": "Side Door",
+  "picture": {
+    "width": 7,
+    "height": 7,
+    "palette": ["#f2c14e", "#3d5a80", "#e07a5f"],
+    "cells": [
+       1, 1, 1, 1, 1, 1, 1,
+      -1,-1, 0, 0, 0, 0, 1,
+      -1,-1, 0, 2, 2, 0, 1,
+       2, 2, 0, 2, 2, 0, 1,
+       0, 0, 0, 0, 0, 0, 1,
+       2, 2, 2, 2, 2, 2, 1,
+       0, 0, 0, 0, 0, 0, 0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 4,
+  "rules": {
+    "mechanics": ["roads"],
+    "roads": {
+      "openings": [
+        { "cell": 14, "side": "left", "collect": 45 },
+        { "cell": 13, "side": "right", "collect": 21 }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 0, "color": 0, "count": 7 },
+        { "id": 4, "color": 2, "count": 6 }
+      ],
+      [
+        { "id": 1, "color": 1, "count": 6 },
+        { "id": 5, "color": 0, "count": 7 }
+      ],
+      [
+        { "id": 2, "color": 2, "count": 6 },
+        { "id": 6, "color": 1, "count": 6 }
+      ],
+      [
+        { "id": 3, "color": 0, "count": 7 }
+      ]
+    ]
+  },
+  "difficultyMetadata": {
+    "winRate": 1,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 14, "taps": 7}
+  }
+}

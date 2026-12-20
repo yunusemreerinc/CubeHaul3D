@@ -185,6 +185,7 @@ namespace CubeHaul.UI
             roadGo.SetActive(false);
             c.Road = roadGo.AddComponent<RoadView>();
             c.Road.Configure(c.Session, library, cubeMaterial);
+            c.Road.Grid = c.Grid; // the doors of road openings follow the game's board (Task 47)
             roadGo.SetActive(true);
 
             var fxGo = new GameObject("Effects");
