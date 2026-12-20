@@ -20,7 +20,7 @@ namespace CubeHaul.Tests.PlayMode
     public class RoadSceneTests
     {
         const string SamplePath = "LevelFormat/examples/side-door.level.json";
-        const int PocketTrigger = 45, RightTrigger = 21;
+        const int PocketTrigger = 45;
 
         GameSceneComposer.Composition scene;
 
@@ -94,16 +94,17 @@ namespace CubeHaul.Tests.PlayMode
             Board board = level.CreateBoard();
             yield return Build(level, board, true);
             RoadView road = scene.Road;
-            Collect(board, RightTrigger);
+            // The pocket's trigger is on the bottom row, reachable from the start (cell 21 is not: Claim refuses it).
+            Collect(board, PocketTrigger);
             yield return null;
-            Assert.That((road.DoorGone(1), road.DoorOf(1).activeSelf, road.DoorStanding(0)), Is.EqualTo((true, false, true)), "at once");
+            Assert.That((road.DoorGone(0), road.DoorOf(0).activeSelf, road.DoorStanding(1)), Is.EqualTo((true, false, true)), "at once");
 
             // A new game: the doors as its board has them, at once (no sinking back up).
             Board fresh = level.CreateBoard();
             scene.Grid.Bind(fresh);
             yield return null;
-            Assert.That((road.DoorStanding(0), road.DoorStanding(1), road.DoorOf(1).activeSelf), Is.EqualTo((true, true, true)));
-            Assert.That(road.DoorOf(1).transform.localPosition.y, Is.EqualTo(0).Within(1e-4f));
+            Assert.That((road.DoorStanding(0), road.DoorStanding(1), road.DoorOf(0).activeSelf), Is.EqualTo((true, true, true)));
+            Assert.That(road.DoorOf(0).transform.localPosition.y, Is.EqualTo(0).Within(1e-4f));
 
             // An undo to after the opening: open at once, without the sinking.
             scene.Grid.ReducedMotion = false;
