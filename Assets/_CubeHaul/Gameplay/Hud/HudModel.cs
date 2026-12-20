@@ -10,7 +10,10 @@ namespace CubeHaul.Gameplay.Hud
     public struct TrayCrateLook
     {
         public bool Visible;
+        /// <summary>Count: the trucks it still sends (<see cref="HudModel.TrucksToGo"/>; its cubes in a classic game).</summary>
         public int Column, Row, Color, Count;
+        /// <summary>Cubes a truck of this game carries (Task 48): above 1 the crate wears a "×N" badge.</summary>
+        public int Capacity;
         /// <summary>The crate itself: a multi-color one (Task 45) is drawn with a compartment per color (<see cref="MultiColorLook"/>).</summary>
         public Crate Crate;
         /// <summary>Middle of the box horizontally, and its bottom edge (y down): it stretches and dips from the bottom.</summary>
@@ -43,7 +46,10 @@ namespace CubeHaul.Gameplay.Hud
         public SlotShows Shows;
         /// <summary>Where the slot's crate is drawn: the bay, shaken sideways while a tap is refused.</summary>
         public RectD Rect;
+        /// <summary>Count: the trucks it still sends (<see cref="HudModel.TrucksToGo"/>).</summary>
         public int Color, Count;
+        /// <summary>Cubes a truck of this game carries (Task 48).</summary>
+        public int Capacity;
         /// <summary>The crate shown (null while empty or leaving); a multi-color one has its compartments (Task 45).</summary>
         public Crate Crate;
         /// <summary>Trucks still to go, as a share of the crate's trucks when it was tapped (the progress bar).</summary>
@@ -59,7 +65,10 @@ namespace CubeHaul.Gameplay.Hud
     /// <summary>A crate in flight from the tray into its slot (main.ts drawFlyers), design units.</summary>
     public struct FlyerLook
     {
+        /// <summary>Count: the trucks it will send (<see cref="HudModel.TrucksToGo"/>).</summary>
         public int Slot, Column, Color, Count;
+        /// <summary>Cubes a truck of this game carries (Task 48).</summary>
+        public int Capacity;
         /// <summary>The flying crate (it is already its slot's in the rules); a multi-color one has its compartments (Task 45).</summary>
         public Crate Crate;
         public double CenterX, CenterY, Width, Height, LabelSize;
@@ -129,7 +138,7 @@ namespace CubeHaul.Gameplay.Hud
             {
                 Crate crate = State.SlotAt(k);
                 if (!session.Scheduler.IsFlying(k)) continue;
-                flights[k] = crate != null && carry.flights[k].color == crate.Color && carry.flights[k].count == crate.Count
+                flights[k] = crate != null && carry.flights[k].color == crate.Color && carry.flights[k].count == TrucksToGo(crate, session.Game.CargoCapacity)
                     ? carry.flights[k]
                     : (0, 0, -1, 0, 0);
             }
@@ -137,6 +146,26 @@ namespace CubeHaul.Gameplay.Hud
 
         public GameSession Session => session;
         GameState State => session.Game.State;
+
+        /// <summary>Cubes one truck of this game carries: 1 in a classic game, rules.bigTrucks.cargoCapacity (Task 48).</summary>
+        public int Capacity => session.Game.CargoCapacity;
+
+        /// <summary>
+        /// What a crate's number says (Task 48, docs/MECHANICS.md §8): the trucks it still sends. A crate's count is its
+        /// cubes, one each; with trucks of <paramref name="capacity"/> cubes it sends one truck for up to that many of
+        /// the units no truck out has kept (<see cref="Crate.Free"/>), so the number drops by one with every truck that
+        /// leaves and stays put while a truck out claims its next cube. It can grow back by one when a truck goes home
+        /// part loaded and gives its kept units back. With trucks of one cube it is the count itself, as ever.
+        /// </summary>
+        public static int TrucksToGo(Crate crate, int capacity)
+        {
+            if (crate == null) return 0;
+            if (capacity <= 1) return crate.Count;
+            int free = Math.Max(0, crate.Free);
+            return (free + capacity - 1) / capacity;
+        }
+
+        int Trucks(Crate crate) => TrucksToGo(crate, Capacity);
 
         /// <summary>Seconds of shaking left: every slot was full when a crate was tapped.</summary>
         public double Shake { get; private set; }
@@ -166,9 +195,9 @@ namespace CubeHaul.Gameplay.Hud
         void OnTapped(int col, int slot)
         {
             Crate crate = State.SlotAt(slot);
-            if (crate != null) startCounts[crate.Id] = crate.Count;
+            if (crate != null) startCounts[crate.Id] = Trucks(crate);
             if (slot >= 0 && slot < flights.Length)
-                flights[slot] = (ColumnX(col), DesignLayout.TrayY, col, crate?.Color ?? 0, crate?.Count ?? 0);
+                flights[slot] = (ColumnX(col), DesignLayout.TrayY, col, crate?.Color ?? 0, Trucks(crate));
             if (col >= 0 && col < trayRise.Length) trayRise[col] = 0; // the crates behind move up a row
             Press(col);
         }
@@ -327,7 +356,8 @@ namespace CubeHaul.Gameplay.Hud
             double y = DesignLayout.TrayY + row * (DesignLayout.BlockHeight + DesignLayout.BlockGapY) + rise * (DesignLayout.BlockHeight + DesignLayout.BlockGapY);
             look.Visible = true;
             look.Color = b.Color;
-            look.Count = b.Count;
+            look.Count = Trucks(b);
+            look.Capacity = Capacity;
             look.Crate = b;
             look.CenterX = x + DesignLayout.BlockWidth / 2;
             look.Bottom = y + DesignLayout.BlockHeight;
@@ -391,10 +421,12 @@ namespace CubeHaul.Gameplay.Hud
             }
             look.Shows = SlotShows.Crate;
             look.Color = b.Color;
-            look.Count = b.Count;
+            look.Count = Trucks(b);
+            look.Capacity = Capacity;
             look.Crate = b;
-            int start = startCounts.TryGetValue(b.Id, out int n) ? n : b.Count;
-            look.Progress = start > 0 ? (double)b.Count / start : 0;
+            int start = startCounts.TryGetValue(b.Id, out int n) ? n : look.Count;
+            // A truck going home part loaded can give a unit back (Task 48): the bar never runs past full.
+            look.Progress = start > 0 ? Math.Min(1, (double)look.Count / start) : 0;
             look.Blocked = s.SlotBlocked(i);
             look.Land = i < slotLand.Length ? slotLand[i] : 0;
             look.Bump = i < slotBump.Length ? slotBump[i] : 0;
@@ -417,7 +449,7 @@ namespace CubeHaul.Gameplay.Hud
                 fromY = r.Y + r.Height / 2 - bh0 / 2;
                 col = -1;
                 color = known.Color;
-                count = known.Count;
+                count = Trucks(known);
             }
             double t = 1 - Math.Pow(1 - ft, 3);
             double lift = ReducedMotion ? 0 : Math.Sin(Math.PI * ft);
@@ -427,6 +459,7 @@ namespace CubeHaul.Gameplay.Hud
             look.Column = col;
             look.Color = color;
             look.Count = count;
+            look.Capacity = Capacity;
             look.Width = (bw + (r.Width - bw) * t) * grow;
             look.Height = (bh + (r.Height - bh) * t) * grow;
             look.CenterX = fromX + bw / 2 + (r.X + r.Width / 2 - fromX - bw / 2) * t;

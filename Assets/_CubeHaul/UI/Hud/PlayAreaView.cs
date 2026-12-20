@@ -290,6 +290,7 @@ namespace CubeHaul.UI.Hud
                     w.Count(look.Count, color, Across(map, look.LabelSize), h * 0.58f, (float)look.LabelAlpha, !look.Front);
                     w.ShowSymbol(ShowSymbols && !multi, look.Color, color, (float)look.LabelAlpha);
                     w.Compartments(look.Crate, palette, Across(map, look.LabelSize), (float)look.LabelAlpha, !look.Front, ShowSymbols);
+                    w.CapacityBadge(look.Capacity, color, (float)look.LabelAlpha);
                 }
                 RectD front = model.FrontBox(c);
                 bool live = front.Width > 0;
@@ -345,6 +346,7 @@ namespace CubeHaul.UI.Hud
                     w.Count(look.Count, color, Across(map, 25), h * 0.6f, alpha, false, (float)model.CountPop(look.Bump));
                     w.ShowSymbol(ShowSymbols && !multi, look.Color, color, alpha);
                     w.Compartments(look.Crate, palette, Across(map, 25), alpha, false, ShowSymbols);
+                    w.CapacityBadge(look.Capacity, color, alpha);
                     w.Bar(true, color, (float)look.Progress, Across(map, 11), Down(map, r.Height * 0.29 - 5), Across(map, r.Width - 22), Down(map, 5), alpha);
                     if (look.Land > 0 && model.LandRing)
                     {
@@ -380,6 +382,7 @@ namespace CubeHaul.UI.Hud
                     w.Text("0", color, Across(map, 25), h * 0.6f, (float)alpha, false);
                     w.ShowSymbol(ShowSymbols, look.Color, color, (float)alpha);
                     w.Compartments(null, palette, 0, 0, false, false);
+                    w.CapacityBadge(1, color, 0);
                     Show(rings[i], ring > 0);
                     SetRect(rings[i], map, new RectD(r.X - ring, r.Y - ring, r.Width + 2 * ring, r.Height + 2 * ring), 14 + ring);
                     rings[i].color = new Color(1, 1, 1, (float)((1 - look.LeaveT) * 0.85));
@@ -402,6 +405,7 @@ namespace CubeHaul.UI.Hud
                 w.Count(f.Count, color, Across(map, f.LabelSize), h * 0.58f, 1, false);
                 w.ShowSymbol(ShowSymbols && !multiFlyer, f.Color, color, 1);
                 w.Compartments(f.Crate, palette, Across(map, f.LabelSize), 1, false, ShowSymbols);
+                w.CapacityBadge(f.Capacity, color, 1);
             }
         }
 

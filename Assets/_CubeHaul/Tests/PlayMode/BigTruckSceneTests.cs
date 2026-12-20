@@ -1,7 +1,9 @@
 using System.Collections;
 using System.IO;
 using System.Linq;
+using CubeHaul.Domain;
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Hud;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Levels;
@@ -9,6 +11,7 @@ using CubeHaul.Presentation;
 using CubeHaul.Presentation.Session;
 using CubeHaul.Presentation.Trucks;
 using CubeHaul.UI;
+using CubeHaul.UI.Hud;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -128,6 +131,42 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(trucks.FinalLandings, Is.EqualTo(1));
             Assert.That(sent, Is.LessThan(cubes), "fewer trucks than cubes");
             Assert.That(trucks.Emerges, Is.EqualTo(sent), "a truck climbs out of the tunnel once, whatever its legs");
+        }
+
+        [UnityTest]
+        public IEnumerator EveryCrateShowsTheTrucksItSendsWithATimesTwoBadgeAndClassicOnesNone()
+        {
+            GameSessionDriver driver = Launch();
+            yield return null;
+            yield return null;
+            GameState state = driver.Session.Game.State;
+            CrateWidget front = scene.PlayArea.TrayWidget(0, 0);
+            Assert.That(front.Visible, Is.True);
+            Assert.That((front.Label.text, front.Badge?.text), Is.EqualTo(("3", "\u00d72")), "six cubes: three trucks of two");
+            int docked = 0;
+            for (int f = 0; f < 1500; f++)
+            {
+                Frame(driver);
+                yield return null;
+                for (int k = 0; k < state.SlotCount; k++)
+                {
+                    if (driver.Session.Scheduler.IsFlying(k) || !(state.SlotAt(k) is Crate crate)) continue;
+                    CrateWidget w = scene.PlayArea.SlotWidget(k);
+                    if (!w.Visible) continue;
+                    docked++;
+                    Assert.That((w.Label.text, w.Badge?.text), Is.EqualTo((HudModel.TrucksToGo(crate, 2).ToString(), "\u00d72")), $"frame {f} slot {k}");
+                }
+                if (docked > 30) break;
+            }
+            Assert.That(docked, Is.GreaterThan(0));
+
+            LevelRepository repo = LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
+            Assert.That(driver.Play(repo.Get("strawberry")), Is.True);
+            yield return null;
+            yield return null;
+            CrateWidget classic = scene.PlayArea.TrayWidget(0, 0);
+            Assert.That(classic.Badge, Is.Null, "a classic crate: no badge");
+            Assert.That(classic.Label.text, Is.EqualTo(driver.Session.Game.State.Front(0).Count.ToString()), "and its cubes, as before");
         }
 
         [UnityTest]

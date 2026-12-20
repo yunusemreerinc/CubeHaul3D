@@ -90,8 +90,9 @@ ulaşılabilir ama hücre o da gidene kadar dolu kalır, yol geçmez. Renk kapas
 kamyonlara yeni bir giriş verir; claim yetmez. Yoldaki kamyonlar rotalarını tamamlar, yenileri güncel ağdan gider; duvar
 parçası zemine gömülür. Örnek: `LevelFormat/examples/side-door.level.json`, **CubeHaul ▸ Levels ▸ Play Road Sample**.
 Yedincisi **büyük kapasiteli kamyon** (Görev 48): `cargoCapacity` (2–4) kadar aynı renk küpü bir turda taşır; her
-toplamadan sonra o an ulaşılabilir bir sonraki küpü claim eder, yoksa kısmi yükle döner. Kasa sayısı yine küp birimidir;
-daha az kamyon gider, küp sayısı değişmez. Kasada yüksek kenarlar, kapasite pip'leri, küp başına ankraj. Örnek:
+toplamadan sonra o an ulaşılabilir bir sonraki küpü claim eder, yoksa kısmi yükle döner. Kasa sayısı kuralda yine küp birimidir;
+daha az kamyon gider, küp sayısı değişmez. Ekranda kasa göndereceği kamyon sayısını ve köşesinde "×N" rozetini gösterir
+(6 küp, kapasite 2 → "3" ve "×2"). Kasada yüksek kenarlar, kapasite pip'leri, küp başına ankraj. Örnek:
 `LevelFormat/examples/heavy-haul.level.json`, **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
 Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
