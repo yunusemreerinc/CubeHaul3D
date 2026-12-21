@@ -43,6 +43,10 @@ namespace CubeHaul.UI.Hud
         UiSymbol[] cellSymbols = new UiSymbol[0];
         int[] cellCounts = new int[0];
         Font labelFont;
+        // A big truck game's "×N" badge (Task 48): made when first needed.
+        Text badge;
+        CountLabelEffect badgeEffect;
+        int shownCapacity = int.MinValue;
 
         public bool Visible => Root.gameObject.activeSelf;
 
@@ -207,6 +211,52 @@ namespace CubeHaul.UI.Hud
         /// <summary>How far the count sits right of the middle (a symbol in the corner).</summary>
         public float LabelShift => labelShift;
         public RectTransform SymbolRect => symbolRect;
+
+        /// <summary>The "×N" badge now shown (Task 48), or null when none is.</summary>
+        public Text Badge => badge != null && badge.gameObject.activeSelf ? badge : null;
+
+        /// <summary>
+        /// A big truck game's badge (Task 48, docs/MECHANICS.md §8): "×N" in the face's top right corner, N the cubes each
+        /// of the crate's trucks carries, so the number on the crate (its trucks still to go) times N is what it still
+        /// takes. None for trucks of one cube (a classic game), as before. Call after Place.
+        /// </summary>
+        public void CapacityBadge(int capacity, PaletteColor color, float alpha)
+        {
+            bool shown = capacity > 1;
+            if (!shown)
+            {
+                if (badge != null && badge.gameObject.activeSelf) badge.gameObject.SetActive(false);
+                return;
+            }
+            if (badge == null)
+            {
+                RectTransform br = Rect("Capacity", Root);
+                badge = br.gameObject.AddComponent<Text>();
+                badge.font = labelFont;
+                badge.fontStyle = labelFont == UiFonts.Label ? UiFonts.LabelStyle : FontStyle.Bold;
+                badge.alignment = TextAnchor.MiddleRight;
+                badge.horizontalOverflow = HorizontalWrapMode.Overflow;
+                badge.verticalOverflow = VerticalWrapMode.Overflow;
+                badge.raycastTarget = false;
+                badgeEffect = br.gameObject.AddComponent<CountLabelEffect>();
+            }
+            if (!badge.gameObject.activeSelf) badge.gameObject.SetActive(true);
+            if (shownCapacity != capacity)
+            {
+                shownCapacity = capacity;
+                badge.text = "\u00d7" + capacity.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            }
+            // As big as the color symbol in the other corner, clear of the rounded corner.
+            float size = Mathf.Max(4, Mathf.Min(placedFaceH * 0.36f, placedWidth * 0.26f));
+            float inset = Mathf.Max(3, size * 0.3f);
+            badge.fontSize = Mathf.Max(1, Mathf.RoundToInt(size));
+            badge.color = new Color(1, 1, 1, alpha);
+            badgeEffect.Style(color, size, true);
+            RectTransform rt = badge.rectTransform;
+            UiSet.Anchor(rt, Vector2.zero);
+            UiSet.Pivot(rt, new Vector2(1, 0.5f));
+            UiSet.Box(rt, new Vector2(placedWidth - inset, placedDepth + placedFaceH - inset - size * 0.5f), new Vector2(placedWidth, size * 1.4f));
+        }
 
         public void Flash(float amount) => flash.color = new Color(1, 1, 1, 0.22f * Mathf.Clamp01(amount));
 

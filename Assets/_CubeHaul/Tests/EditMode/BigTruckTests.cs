@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Hints;
+using CubeHaul.Gameplay.Hud;
 using CubeHaul.Gameplay.Roads;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Trucks;
@@ -574,6 +575,84 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((draft.HasBigTrucks, draft.ToDefinition().Rules, draft.ToDefinition().SchemaVersion), Is.EqualTo((false, (LevelRules)null, LevelDefinition.CurrentSchemaVersion)), "off: classic again");
             Assert.That(draft.SetIce(0, 5, 1), Is.True);
             Assert.That(draft.SetCargoCapacity(2), Is.False, "nor big trucks once there is ice");
+        }
+
+        // ---- the crate's number ----
+
+        [Test]
+        public void ACrateCountsTheTrucksItSendsAndClassicCratesTheirCubesAsBefore()
+        {
+            GameEngine g = Game(6, 1, new int[6], 1, 2, new[] { C(0, 0, 6), C(1, 0, 5) }, new[] { C(2, 0, 1) });
+            Assert.That((HudModel.TrucksToGo(g.State.CrateAt(0, 0), 2), HudModel.TrucksToGo(g.State.CrateAt(0, 1), 2), HudModel.TrucksToGo(g.State.CrateAt(1, 0), 2)),
+                Is.EqualTo((3, 3, 1)), "six cubes in trucks of two: three trucks; five: three, the last one part loaded");
+            Assert.That((HudModel.TrucksToGo(g.State.CrateAt(0, 0), 1), HudModel.TrucksToGo(g.State.CrateAt(0, 0), 4), HudModel.TrucksToGo(null, 2)),
+                Is.EqualTo((6, 2, 0)), "one cube a truck: the count itself");
+
+            // In a slot: each truck that leaves takes one off; a claim of a kept unit changes nothing.
+            Assert.That(g.Tap(0), Is.EqualTo(0));
+            Crate crate = g.State.SlotAt(0);
+            var sent = new List<Dispatch>();
+            int trucks = HudModel.TrucksToGo(crate, 2);
+            for (int t = 0; t < 3; t++)
+            {
+                sent.Clear();
+                g.Tick(null, sent);
+                Assert.That(sent.Count, Is.EqualTo(1), $"tick {t}");
+                Assert.That(HudModel.TrucksToGo(crate, 2), Is.EqualTo(trucks - 1), $"tick {t}: one truck left, one off the number");
+                trucks--;
+            }
+            Assert.That((trucks, crate.Count, crate.Free), Is.EqualTo((0, 3, 0)), "no truck to go: three cubes kept by the trucks out");
+            sent.Clear();
+            g.Tick(null, sent);
+            Assert.That(sent, Is.Empty, "and none is sent for them");
+        }
+
+        [Test]
+        public void TheHudShowsTheTrucksEachCrateSendsAndEveryTruckTakesOneOff()
+        {
+            GameSession s = GameSession.For(Sample());
+            var model = new HudModel(s);
+            Assert.That(model.Capacity, Is.EqualTo(2));
+            TrayCrateLook first = model.TrayCrate(0, 0);
+            Assert.That((first.Count, first.Capacity), Is.EqualTo((3, 2)), "the sample's first crate: six cubes, three trucks of two");
+
+            int cubes = s.Game.Board.Remaining;
+            // The number each slot's crate showed last: what it said when tapped, then frame by frame.
+            int[] shown = new int[s.Game.State.SlotCount];
+            int[] sentFrom = new int[shown.Length];
+            int tapped = 0, given = 0, sent = 0;
+            s.CrateTapped += (col, slot) =>
+            {
+                shown[slot] = HudModel.TrucksToGo(s.Game.State.SlotAt(slot), 2);
+                tapped += shown[slot];
+            };
+            s.TruckSent += t =>
+            {
+                if (t.Slot >= 0 && t.Slot < sentFrom.Length) sentFrom[t.Slot]++;
+                sent++;
+            };
+            for (int f = 0; f < 20000 && !s.IsOver; f++)
+            {
+                AutoPlayer.Act(s);
+                Array.Clear(sentFrom, 0, sentFrom.Length);
+                s.Advance(Frame);
+                model.Advance(Frame);
+                for (int k = 0; k < shown.Length; k++)
+                {
+                    SlotLook look = model.Slot(k);
+                    if (look.Shows != SlotShows.Crate) continue;
+                    Assert.That((look.Count, look.Capacity), Is.EqualTo((HudModel.TrucksToGo(look.Crate, 2), 2)), $"frame {f} slot {k}");
+                    Assert.That(look.Progress, Is.InRange(0.0, 1.0));
+                    // Down by one a truck that left; up only by a truck gone home part loaded giving its units back.
+                    int up = look.Count - shown[k] + sentFrom[k];
+                    Assert.That(up, Is.GreaterThanOrEqualTo(0), $"frame {f} slot {k}: the number drops only by the trucks that left");
+                    given += up;
+                    shown[k] = look.Count;
+                }
+            }
+            Assert.That(s.Game.Status, Is.EqualTo(GameStatus.Won));
+            Assert.That(sent, Is.EqualTo(tapped + given), "every truck shown on a crate left it, and no other");
+            Assert.That(sent, Is.LessThan(cubes), "fewer trucks than cubes");
         }
 
         // ---- the look ----

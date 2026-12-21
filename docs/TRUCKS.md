@@ -95,7 +95,7 @@ değişmez.
 |---|---|---|
 | `TruckMotionTests` (12) | EditMode + `dotnet test` | Kamyon rotasının uzunluğu / hız sürede varıyor, 0,42 sn yüklüyor, aynı yoldan dönüp tünel noktasında bitiyor. Her karede rotanın üstünde ve dönüşü 14 rad/sn'yi geçmiyor (40 rotada). Yüklerken küpe dönüyor. Yolda sağ şeritte, tarlada ortada. Tünelde görünmüyor. Küp %78'de kasada. `turnToward` kısa yönden dönüyor. Rocket bölümü baştan sona: küp başına bir kamyon, hepsi eve dönüyor |
 | `GameAllocationTests.MovingATruckAllocatesNothing` | `dotnet test` | Kamyon hareketi bellek ayırmıyor |
-| `BigTruckTests` (20 / 28) | EditMode + `dotnet test` | Bacaklar, `ContinueTo`, `CargoShown`, `CargoLook` yerleşimi ([MECHANICS.md](MECHANICS.md) §13) |
+| `BigTruckTests` (22 / 30) | EditMode + `dotnet test` | Bacaklar, `ContinueTo`, `CargoShown`, `CargoLook` yerleşimi ([MECHANICS.md](MECHANICS.md) §13) |
 | `BigTruckSceneTests` (3) | **PlayMode** | Büyük kamyonun kenarları, pip'leri, gövde ölçeği; küp küp ankraja yükleme; havuzdan klasik bölüme temiz dönüş |
 | `TruckTests` (6) | **PlayMode** | Modelde gövde, kabin, kasa, yük ve 4 teker var, collider yok, ölçüler doğru. Play'de kamyonun sabit parçaları tek renderer'da birleşiyor: en çok 7 renderer çiziliyor, hiçbir köşe kaybolmuyor, alt mesh sayısı malzeme sayısına eşit, boya ve koyu ton yuvalarda, gövde gölge düşürüyor. Sahnede bir kamyon kasanın rengine boyanıyor, rotasını izliyor (model konumu ve yönü hareketle aynı), varınca küp toplanıyor, rampadan tünele iniyor ve havuza dönüyor. Üç tur gönderimde aynı kamyonlar kullanılıyor; tünelde gizlenmiş kamyon da havuza dönüyor. Çilek kamyonlarla baştan sona oynanıyor |
 
