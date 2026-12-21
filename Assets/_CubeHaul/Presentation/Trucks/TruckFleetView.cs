@@ -156,6 +156,9 @@ namespace CubeHaul.Presentation.Trucks
         /// <summary>The cube being loaded into this truck right now, or null.</summary>
         public GameObject LoadingCubeOf(TruckMotion motion) => motion != null && byMotion.TryGetValue(motion, out Active a) ? a.LoadCube : null;
 
+        /// <summary>Cubes that have landed (each with its puff) in this truck's bed so far; 0 for a truck not shown.</summary>
+        public int LandingsOf(TruckMotion motion) => motion != null && byMotion.TryGetValue(motion, out Active a) ? a.Landed : 0;
+
         /// <summary>
         /// Shows this session's trucks from now on, taking loaded cubes from <paramref name="cubes"/>. Whatever the fleet
         /// showed before goes back to the pools. Null unbinds.
