@@ -5,8 +5,17 @@
   "themeOrder": "pack",
   "levels": [
     {"levelId": "comm-tin-can-phone", "name": "Tin Can Phone", "themeId": "communication", "image": "comm-tin-can-phone.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "comm-underwater-signal-buoy", "name": "Underwater Signal Buoy", "themeId": "communication", "image": "comm-underwater-signal-buoy.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
     {"levelId": "comm-smoke-signal", "name": "Smoke Signal", "themeId": "communication", "image": "comm-smoke-signal.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.958},
     {"levelId": "comm-headset", "name": "Headset", "themeId": "communication", "image": "comm-headset.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-morse-light-board", "name": "Morse Light Board", "themeId": "communication", "image": "comm-morse-light-board.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-pneumatic-mail-tube", "name": "Pneumatic Mail Tube", "themeId": "communication", "image": "comm-pneumatic-mail-tube.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-semaphore-signal-tower", "name": "Semaphore Signal Tower", "themeId": "communication", "image": "comm-semaphore-signal-tower.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-relay-station", "name": "Relay Station", "themeId": "communication", "image": "comm-relay-station.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-electronic-message-board", "name": "Electronic Message Board", "themeId": "communication", "image": "comm-electronic-message-board.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-satellite-earth-station", "name": "Satellite Earth Station", "themeId": "communication", "image": "comm-satellite-earth-station.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-theatre-headset-line", "name": "Theatre Headset Line", "themeId": "communication", "image": "comm-theatre-headset-line.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "comm-fiber-light-signal-map", "name": "Fiber Light Signal Map", "themeId": "communication", "image": "comm-fiber-light-signal-map.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
     {"levelId": "comm-walkie-talkie", "name": "Walkie-Talkie", "themeId": "communication", "image": "comm-walkie-talkie.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
     {"levelId": "comm-signal-lamp", "name": "Signal Lamp", "themeId": "communication", "image": "comm-signal-lamp.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.875},
     {"levelId": "comm-payphone", "name": "Payphone", "themeId": "communication", "image": "comm-payphone.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
@@ -27,6 +36,7 @@
     {"levelId": "comm-switchboard", "name": "Switchboard", "themeId": "communication", "image": "comm-switchboard.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.458},
     {"levelId": "comm-baby-monitor", "name": "Baby Monitor", "themeId": "communication", "image": "comm-baby-monitor.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.417},
     {"levelId": "comm-intercom", "name": "Intercom", "themeId": "communication", "image": "comm-intercom.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.375},
-    {"levelId": "comm-smartphone", "name": "Smartphone", "themeId": "communication", "image": "comm-smartphone.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+    {"levelId": "comm-smartphone", "name": "Smartphone", "themeId": "communication", "image": "comm-smartphone.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333},
+    {"levelId": "comm-digital-call-panel", "name": "Digital Call Panel", "themeId": "communication", "image": "comm-digital-call-panel.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
   ]
 }

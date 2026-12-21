@@ -25,6 +25,16 @@
     {"levelId": "fruit-fig", "name": "Fig", "themeId": "fruits", "image": "fruit-fig.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 0.6, "targetWinRate": 0.458},
     {"levelId": "fruit-passion-fruit", "name": "Passion Fruit", "themeId": "fruits", "image": "fruit-passion-fruit.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.0, "targetWinRate": 0.458},
     {"levelId": "fruit-apricot", "name": "Apricot", "themeId": "fruits", "image": "fruit-apricot.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 1.0, "targetWinRate": 0.375},
-    {"levelId": "fruit-strawberry", "name": "Strawberry", "themeId": "fruits", "image": "fruit-strawberry.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97}
+    {"levelId": "fruit-strawberry", "name": "Strawberry", "themeId": "fruits", "image": "fruit-strawberry.png", "gridSize": 36, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "fruit-starfruit", "name": "Starfruit", "themeId": "fruits", "image": "fruit-starfruit.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-quince", "name": "Quince", "themeId": "fruits", "image": "fruit-quince.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-loquat", "name": "Loquat", "themeId": "fruits", "image": "fruit-loquat.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-gooseberry", "name": "Gooseberry", "themeId": "fruits", "image": "fruit-gooseberry.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-redcurrant", "name": "Redcurrant", "themeId": "fruits", "image": "fruit-redcurrant.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-rambutan", "name": "Rambutan", "themeId": "fruits", "image": "fruit-rambutan.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-mangosteen", "name": "Mangosteen", "themeId": "fruits", "image": "fruit-mangosteen.png", "gridSize": 36, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-cherimoya", "name": "Cherimoya", "themeId": "fruits", "image": "fruit-cherimoya.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-tamarind", "name": "Tamarind", "themeId": "fruits", "image": "fruit-tamarind.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "fruit-salak", "name": "Salak", "themeId": "fruits", "image": "fruit-salak.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
   ]
 }

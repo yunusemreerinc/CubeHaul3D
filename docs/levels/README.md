@@ -19,91 +19,131 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Chick](chick.png)
 
-### 3. Armadillo
+### 3. Firefly
+
+![Firefly](animal-firefly.png)
+
+### 4. Praying Mantis
+
+![Praying Mantis](animal-praying-mantis.png)
+
+### 5. Flying Squirrel
+
+![Flying Squirrel](animal-flying-squirrel.png)
+
+### 6. Wombat
+
+![Wombat](animal-wombat.png)
+
+### 7. Echidna
+
+![Echidna](animal-echidna.png)
+
+### 8. Armadillo
 
 ![Armadillo](animal-armadillo.png)
 
-### 4. Corgi
+### 9. Corgi
 
 ![Corgi](animal-corgi.png)
 
-### 5. Frog
+### 10. Dragonfly
+
+![Dragonfly](animal-dragonfly.png)
+
+### 11. Stag Beetle
+
+![Stag Beetle](animal-stag-beetle.png)
+
+### 12. Sugar Glider
+
+![Sugar Glider](animal-sugar-glider.png)
+
+### 13. Kingfisher
+
+![Kingfisher](animal-kingfisher.png)
+
+### 14. Shoebill
+
+![Shoebill](animal-shoebill.png)
+
+### 15. Frog
 
 ![Frog](frog.png)
 
-### 6. Axolotl
+### 16. Axolotl
 
 ![Axolotl](animal-axolotl.png)
 
-### 7. Meerkat
+### 17. Meerkat
 
 ![Meerkat](animal-meerkat.png)
 
-### 8. Chameleon
+### 18. Chameleon
 
 ![Chameleon](animal-chameleon.png)
 
-### 9. Platypus
+### 19. Platypus
 
 ![Platypus](animal-platypus.png)
 
-### 10. Pelican
+### 20. Pelican
 
 ![Pelican](animal-pelican.png)
 
-### 11. Puffin
+### 21. Puffin
 
 ![Puffin](animal-puffin.png)
 
-### 12. Turtle
+### 22. Turtle
 
 ![Turtle](turtle.png)
 
-### 13. Red Panda
+### 23. Red Panda
 
 ![Red Panda](animal-red-panda.png)
 
-### 14. Rubber Duck
+### 24. Rubber Duck
 
 ![Rubber Duck](rubber-duck.png)
 
-### 15. Lemur
+### 25. Lemur
 
 ![Lemur](animal-lemur.png)
 
-### 16. Narwhal
+### 26. Narwhal
 
 ![Narwhal](animal-narwhal.png)
 
-### 17. Hummingbird
+### 27. Hummingbird
 
 ![Hummingbird](animal-hummingbird.png)
 
-### 18. Woodpecker
+### 28. Woodpecker
 
 ![Woodpecker](animal-woodpecker.png)
 
-### 19. Guinea Pig
+### 29. Guinea Pig
 
 ![Guinea Pig](animal-guinea-pig.png)
 
-### 20. Penguin
+### 30. Penguin
 
 ![Penguin](penguin.png)
 
-### 21. Squirrel
+### 31. Squirrel
 
 ![Squirrel](animal-squirrel.png)
 
-### 22. Toucan
+### 32. Toucan
 
 ![Toucan](animal-toucan.png)
 
-### 23. Cat
+### 33. Cat
 
 ![Cat](cat.png)
 
-### 24. Fox
+### 34. Fox
 
 ![Fox](fox.png)
 
@@ -117,91 +157,131 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Geyser](nature-geyser.png)
 
-### 3. Glacier
+### 3. Basalt Columns
+
+![Basalt Columns](nature-basalt-columns.png)
+
+### 4. Ice Cave
+
+![Ice Cave](nature-ice-cave.png)
+
+### 5. Glacier
 
 ![Glacier](nature-glacier.png)
 
-### 4. Canyon
+### 6. Canyon
 
 ![Canyon](nature-canyon.png)
 
-### 5. Waterfall
+### 7. Tide Pool
+
+![Tide Pool](nature-tide-pool.png)
+
+### 8. Sea Arch
+
+![Sea Arch](nature-sea-arch.png)
+
+### 9. Blue Hole
+
+![Blue Hole](nature-blue-hole.png)
+
+### 10. Salt Flat
+
+![Salt Flat](nature-salt-flat.png)
+
+### 11. Meander
+
+![Meander](nature-meander.png)
+
+### 12. Wind-Sculpted Dunes
+
+![Wind-Sculpted Dunes](nature-wind-sculpted-dunes.png)
+
+### 13. Coral Atoll
+
+![Coral Atoll](nature-coral-atoll.png)
+
+### 14. Hoodoo Spires
+
+![Hoodoo Spires](nature-hoodoo-spires.png)
+
+### 15. Waterfall
 
 ![Waterfall](nature-waterfall.png)
 
-### 6. Iceberg
+### 16. Iceberg
 
 ![Iceberg](nature-iceberg.png)
 
-### 7. Tulip
+### 17. Tulip
 
 ![Tulip](tulip.png)
 
-### 8. Cave
+### 18. Cave
 
 ![Cave](nature-cave.png)
 
-### 9. Mushroom
+### 19. Mushroom
 
 ![Mushroom](mushroom.png)
 
-### 10. Acorn
+### 20. Acorn
 
 ![Acorn](nature-acorn.png)
 
-### 11. Cactus
+### 21. Cactus
 
 ![Cactus](cactus.png)
 
-### 12. Pinecone
+### 22. Pinecone
 
 ![Pinecone](nature-pinecone.png)
 
-### 13. Pine Tree
+### 23. Pine Tree
 
 ![Pine Tree](pine-tree.png)
 
-### 14. Cocoon
+### 24. Cocoon
 
 ![Cocoon](nature-cocoon.png)
 
-### 15. Oasis
+### 25. Oasis
 
 ![Oasis](nature-oasis.png)
 
-### 16. Hot Spring
+### 26. Hot Spring
 
 ![Hot Spring](nature-hot-spring.png)
 
-### 17. Tree Stump
+### 27. Tree Stump
 
 ![Tree Stump](nature-tree-stump.png)
 
-### 18. Geode
+### 28. Geode
 
 ![Geode](nature-geode.png)
 
-### 19. Rainbow
+### 29. Rainbow
 
 ![Rainbow](rainbow.png)
 
-### 20. Pebbles
+### 30. Pebbles
 
 ![Pebbles](nature-pebbles.png)
 
-### 21. Sunset
+### 31. Sunset
 
 ![Sunset](sunset.png)
 
-### 22. Ringed Planet
+### 32. Ringed Planet
 
 ![Ringed Planet](ringed-planet.png)
 
-### 23. Honeycomb
+### 33. Honeycomb
 
 ![Honeycomb](nature-honeycomb.png)
 
-### 24. Sunflower
+### 34. Sunflower
 
 ![Sunflower](sunflower.png)
 
@@ -223,85 +303,125 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Dune Buggy](vehicle-dune-buggy.png)
 
-### 5. Taxi
+### 5. City Microcar
+
+![City Microcar](vehicle-city-microcar.png)
+
+### 6. Taxi
 
 ![Taxi](taxi.png)
 
-### 6. Snowmobile
+### 7. Snowmobile
 
 ![Snowmobile](vehicle-snowmobile.png)
 
-### 7. Quad Bike
+### 8. Quad Bike
 
 ![Quad Bike](vehicle-quad-bike.png)
 
-### 8. Jeep
+### 9. Jeep
 
 ![Jeep](vehicle-jeep.png)
 
-### 9. Mail Truck
+### 10. Mail Truck
 
 ![Mail Truck](vehicle-mail-truck.png)
 
-### 10. School Bus
+### 11. School Bus
 
 ![School Bus](vehicle-school-bus.png)
 
-### 11. Tractor
+### 12. Tractor
 
 ![Tractor](tractor.png)
 
-### 12. Tanker Truck
+### 13. Tanker Truck
 
 ![Tanker Truck](vehicle-tanker-truck.png)
 
-### 13. Double-Decker Bus
+### 14. Double-Decker Bus
 
 ![Double-Decker Bus](vehicle-double-decker-bus.png)
 
-### 14. Golf Cart
+### 15. Golf Cart
 
 ![Golf Cart](vehicle-golf-cart.png)
 
-### 15. Rocket
+### 16. Rocket
 
 ![Rocket](rocket.png)
 
-### 16. Vintage Car
+### 17. Vintage Car
 
 ![Vintage Car](vehicle-vintage-car.png)
 
-### 17. Street Sweeper
+### 18. Classic Station Wagon
+
+![Classic Station Wagon](vehicle-classic-station-wagon.png)
+
+### 19. Street Sweeper
 
 ![Street Sweeper](vehicle-street-sweeper.png)
 
-### 18. Limousine
+### 20. Limousine
 
 ![Limousine](vehicle-limousine.png)
 
-### 19. Ice Cream Truck
+### 21. Ice Cream Truck
 
 ![Ice Cream Truck](vehicle-ice-cream-truck.png)
 
-### 20. Fire Truck
+### 22. Sidecar Motorcycle
+
+![Sidecar Motorcycle](vehicle-sidecar-motorcycle.png)
+
+### 23. Fire Truck
 
 ![Fire Truck](fire-truck.png)
 
-### 21. Tow Truck
+### 24. Tow Truck
 
 ![Tow Truck](vehicle-tow-truck.png)
 
-### 22. Convertible
+### 25. Convertible
 
 ![Convertible](vehicle-convertible.png)
 
-### 23. Car Transporter
+### 26. Racing Service Van
+
+![Racing Service Van](vehicle-racing-service-van.png)
+
+### 27. Car Transporter
 
 ![Car Transporter](vehicle-car-transporter.png)
 
-### 24. Race Car
+### 28. Long-Nose Semi
+
+![Long-Nose Semi](vehicle-long-nose-semi.png)
+
+### 29. Pickup and Trailer
+
+![Pickup and Trailer](vehicle-pickup-and-trailer.png)
+
+### 30. Road Line Painter
+
+![Road Line Painter](vehicle-road-line-painter.png)
+
+### 31. Race Car
 
 ![Race Car](race-car.png)
+
+### 32. Three-Wheel Delivery Truck
+
+![Three-Wheel Delivery Truck](vehicle-three-wheel-delivery-truck.png)
+
+### 33. Amphibious Car
+
+![Amphibious Car](vehicle-amphibious-car.png)
+
+### 34. Single-Cab Track Maintainer
+
+![Single-Cab Track Maintainer](vehicle-single-cab-track-maintainer.png)
 
 ## Letters
 
@@ -415,95 +535,135 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Strawberry](fruit-strawberry.png)
 
-### 2. Apple
+### 2. Gooseberry
+
+![Gooseberry](fruit-gooseberry.png)
+
+### 3. Rambutan
+
+![Rambutan](fruit-rambutan.png)
+
+### 4. Apple
 
 ![Apple](fruit-apple.png)
 
-### 3. Pomegranate
+### 5. Pomegranate
 
 ![Pomegranate](fruit-pomegranate.png)
 
-### 4. Cherry
+### 6. Starfruit
+
+![Starfruit](fruit-starfruit.png)
+
+### 7. Quince
+
+![Quince](fruit-quince.png)
+
+### 8. Loquat
+
+![Loquat](fruit-loquat.png)
+
+### 9. Mangosteen
+
+![Mangosteen](fruit-mangosteen.png)
+
+### 10. Cherimoya
+
+![Cherimoya](fruit-cherimoya.png)
+
+### 11. Tamarind
+
+![Tamarind](fruit-tamarind.png)
+
+### 12. Salak
+
+![Salak](fruit-salak.png)
+
+### 13. Cherry
 
 ![Cherry](fruit-cherry.png)
 
-### 5. Lemon
+### 14. Redcurrant
+
+![Redcurrant](fruit-redcurrant.png)
+
+### 15. Lemon
 
 ![Lemon](fruit-lemon.png)
 
-### 6. Grapefruit
+### 16. Grapefruit
 
 ![Grapefruit](fruit-grapefruit.png)
 
-### 7. Orange
+### 17. Orange
 
 ![Orange](fruit-orange.png)
 
-### 8. Pear
+### 18. Pear
 
 ![Pear](fruit-pear.png)
 
-### 9. Papaya
+### 19. Papaya
 
 ![Papaya](fruit-papaya.png)
 
-### 10. Banana
+### 20. Banana
 
 ![Banana](fruit-banana.png)
 
-### 11. Raspberry
+### 21. Raspberry
 
 ![Raspberry](fruit-raspberry.png)
 
-### 12. Persimmon
+### 22. Persimmon
 
 ![Persimmon](fruit-persimmon.png)
 
-### 13. Peach
+### 23. Peach
 
 ![Peach](fruit-peach.png)
 
-### 14. Dragon Fruit
+### 24. Dragon Fruit
 
 ![Dragon Fruit](fruit-dragon-fruit.png)
 
-### 15. Blackberry
+### 25. Blackberry
 
 ![Blackberry](fruit-blackberry.png)
 
-### 16. Kiwi
+### 26. Kiwi
 
 ![Kiwi](fruit-kiwi.png)
 
-### 17. Lychee
+### 27. Lychee
 
 ![Lychee](fruit-lychee.png)
 
-### 18. Plum
+### 28. Plum
 
 ![Plum](fruit-plum.png)
 
-### 19. Grapes
+### 29. Grapes
 
 ![Grapes](fruit-grapes.png)
 
-### 20. Fig
+### 30. Fig
 
 ![Fig](fruit-fig.png)
 
-### 21. Passion Fruit
+### 31. Passion Fruit
 
 ![Passion Fruit](fruit-passion-fruit.png)
 
-### 22. Pineapple
+### 32. Pineapple
 
 ![Pineapple](fruit-pineapple.png)
 
-### 23. Apricot
+### 33. Apricot
 
 ![Apricot](fruit-apricot.png)
 
-### 24. Watermelon
+### 34. Watermelon
 
 ![Watermelon](watermelon.png)
 
@@ -513,94 +673,134 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Cookie](food-cookie.png)
 
-### 2. Donut
+### 2. Kol Böreği
+
+![Kol Böreği](food-kol-boregi.png)
+
+### 3. Donut
 
 ![Donut](food-donut.png)
 
-### 3. Cinnamon Roll
+### 4. Cinnamon Roll
 
 ![Cinnamon Roll](food-cinnamon-roll.png)
 
-### 4. Fries
+### 5. Baklava
+
+![Baklava](food-baklava.png)
+
+### 6. Mantı Bowl
+
+![Mantı Bowl](food-manti-bowl.png)
+
+### 7. Belgian Waffle
+
+![Belgian Waffle](food-belgian-waffle.png)
+
+### 8. Cheese Ravioli
+
+![Cheese Ravioli](food-cheese-ravioli.png)
+
+### 9. Samosa
+
+![Samosa](food-samosa.png)
+
+### 10. Gyoza Fan
+
+![Gyoza Fan](food-gyoza-fan.png)
+
+### 11. Marble Cake
+
+![Marble Cake](food-marble-cake.png)
+
+### 12. Paella Pan
+
+![Paella Pan](food-paella-pan.png)
+
+### 13. Fries
 
 ![Fries](food-fries.png)
 
-### 5. Cupcake
+### 14. Hummus Plate
+
+![Hummus Plate](food-hummus-plate.png)
+
+### 15. Cupcake
 
 ![Cupcake](food-cupcake.png)
 
-### 6. Onion Rings
+### 16. Onion Rings
 
 ![Onion Rings](food-onion-rings.png)
 
-### 7. Sandwich
+### 17. Sandwich
 
 ![Sandwich](food-sandwich.png)
 
-### 8. Hot Dog
+### 18. Hot Dog
 
 ![Hot Dog](food-hot-dog.png)
 
-### 9. Cheesecake
+### 19. Cheesecake
 
 ![Cheesecake](food-cheesecake.png)
 
-### 10. Burger
+### 20. Burger
 
 ![Burger](food-burger.png)
 
-### 11. Brownie
+### 21. Brownie
 
 ![Brownie](food-brownie.png)
 
-### 12. Milkshake
+### 22. Milkshake
 
 ![Milkshake](food-milkshake.png)
 
-### 13. Pizza
+### 23. Pizza
 
 ![Pizza](food-pizza.png)
 
-### 14. Macaron
+### 24. Macaron
 
 ![Macaron](food-macaron.png)
 
-### 15. Muffin
+### 25. Muffin
 
 ![Muffin](food-muffin.png)
 
-### 16. Taco
+### 26. Taco
 
 ![Taco](food-taco.png)
 
-### 17. Nachos
+### 27. Nachos
 
 ![Nachos](food-nachos.png)
 
-### 18. Kebab
+### 28. Kebab
 
 ![Kebab](food-kebab.png)
 
-### 19. Ice Cream
+### 29. Ice Cream
 
 ![Ice Cream](ice-cream.png)
 
-### 20. Simit
+### 30. Simit
 
 ![Simit](food-simit.png)
 
-### 21. Lasagna
+### 31. Lasagna
 
 ![Lasagna](food-lasagna.png)
 
-### 22. Pancakes
+### 32. Pancakes
 
 ![Pancakes](food-pancakes.png)
 
-### 23. Sushi
+### 33. Sushi
 
 ![Sushi](food-sushi.png)
 
-### 24. Omelette
+### 34. Omelette
 
 ![Omelette](food-omelette.png)

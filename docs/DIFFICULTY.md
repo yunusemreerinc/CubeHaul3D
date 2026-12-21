@@ -84,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 3305 bölümün hepsinde (oyundaki 147'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Very Easy iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
+**Sonuç:** 3875 bölümün hepsinde (oyundaki 197'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71; tek istisna LevelsToBeAdded'den gelen University bölümü Observatory Dome Console'un Medium'u, %46: denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta) > Hard > Extreme (%0–33). Very Easy iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
@@ -135,7 +135,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 146 bölümün resmi (raftakilerinki `LevelShelf/docs/levels`'ta).
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 196 bölümün resmi (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,

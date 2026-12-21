@@ -119,13 +119,13 @@ namespace CubeHaul.Tests.EditMode
         public void TheTopBarStaysWithinTheTheme()
         {
             LevelCatalog c = Catalog();
-            int fish = Index(c, "fish"), chick = Index(c, "chick"), armadillo = Index(c, "animal-armadillo"), fox = Index(c, "fox");
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), firefly = Index(c, "animal-firefly"), fox = Index(c, "fox");
             c.Complete(fish);
             Assert.That(c.Browse(fish, +1), Is.EqualTo(chick));
-            Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "the Armadillo is locked: round to Fish");
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "the Firefly (from LevelsToBeAdded, after Chick) is locked: round to Fish");
             Assert.That(c.Browse(fish, -1), Is.EqualTo(chick));
             c.UnlockAll = true;
-            Assert.That(c.Browse(chick, +1), Is.EqualTo(armadillo));
+            Assert.That(c.Browse(chick, +1), Is.EqualTo(firefly));
             Assert.That(c.Browse(fish, -1), Is.EqualTo(fox), "round to the theme's last");
             Assert.That(c.Browse(fox, +1), Is.EqualTo(fish), "not into Nature");
             Assert.That(Enumerable.Range(0, c.Layout.ThemeCount).All(c.IsThemeUnlocked), Is.True);

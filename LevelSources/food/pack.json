@@ -25,6 +25,16 @@
     {"levelId": "food-kebab", "name": "Kebab", "themeId": "food", "image": "food-kebab.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.0, "targetWinRate": 0.542},
     {"levelId": "food-simit", "name": "Simit", "themeId": "food", "image": "food-simit.png", "gridSize": 36, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.458},
     {"levelId": "food-lasagna", "name": "Lasagna", "themeId": "food", "image": "food-lasagna.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.458},
-    {"levelId": "food-omelette", "name": "Omelette", "themeId": "food", "image": "food-omelette.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.333}
+    {"levelId": "food-omelette", "name": "Omelette", "themeId": "food", "image": "food-omelette.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.333},
+    {"levelId": "food-baklava", "name": "Baklava", "themeId": "food", "image": "food-baklava.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-kol-boregi", "name": "Kol Böreği", "themeId": "food", "image": "food-kol-boregi.png", "gridSize": 36, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-manti-bowl", "name": "Mantı Bowl", "themeId": "food", "image": "food-manti-bowl.png", "gridSize": 36, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-hummus-plate", "name": "Hummus Plate", "themeId": "food", "image": "food-hummus-plate.png", "gridSize": 36, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-belgian-waffle", "name": "Belgian Waffle", "themeId": "food", "image": "food-belgian-waffle.png", "gridSize": 36, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-cheese-ravioli", "name": "Cheese Ravioli", "themeId": "food", "image": "food-cheese-ravioli.png", "gridSize": 36, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-samosa", "name": "Samosa", "themeId": "food", "image": "food-samosa.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-gyoza-fan", "name": "Gyoza Fan", "themeId": "food", "image": "food-gyoza-fan.png", "gridSize": 36, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-marble-cake", "name": "Marble Cake", "themeId": "food", "image": "food-marble-cake.png", "gridSize": 36, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "food-paella-pan", "name": "Paella Pan", "themeId": "food", "image": "food-paella-pan.png", "gridSize": 36, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
   ]
 }

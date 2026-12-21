@@ -29,14 +29,20 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.FruitIds.Take(10))
                 .Concat(StarterPack.FoodIds.Take(11))
                 .Concat(StarterPack.FruitIds.Skip(10).Take(12))
-                .Concat(StarterPack.FoodIds.Skip(11))
-                .Concat(StarterPack.AnimalIds)
-                .Concat(StarterPack.NatureIds)
-                .Concat(StarterPack.VehicleIds)
-                .Concat(new[] { "fruit-strawberry" }), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (146 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.FoodIds.Skip(11).Take(12))
+                .Concat(StarterPack.AnimalIds.Take(16))
+                .Concat(StarterPack.NatureIds.Take(15))
+                .Concat(StarterPack.VehicleIds.Take(16))
+                .Concat(new[] { "fruit-strawberry" })
+                // The ten levels each of these themes took from LevelsToBeAdded, after every earlier file (the shelf's too).
+                .Concat(StarterPack.AnimalIds.Skip(16))
+                .Concat(StarterPack.NatureIds.Skip(15))
+                .Concat(StarterPack.VehicleIds.Skip(16))
+                .Concat(StarterPack.FruitIds.Skip(23))
+                .Concat(StarterPack.FoodIds.Skip(23)), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (196 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(147));
+            Assert.That(repo.Count, Is.EqualTo(197));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

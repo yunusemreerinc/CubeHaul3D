@@ -17,6 +17,16 @@
     {"levelId": "nature-tree-stump", "name": "Tree Stump", "themeId": "nature", "image": "nature-tree-stump.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 1.0, "targetWinRate": 0.625},
     {"levelId": "nature-geode", "name": "Geode", "themeId": "nature", "image": "nature-geode.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.6, "targetWinRate": 0.625},
     {"levelId": "nature-pebbles", "name": "Pebbles", "themeId": "nature", "image": "nature-pebbles.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 3.0, "targetWinRate": 0.458},
-    {"levelId": "nature-honeycomb", "name": "Honeycomb", "themeId": "nature", "image": "nature-honeycomb.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.458}
+    {"levelId": "nature-honeycomb", "name": "Honeycomb", "themeId": "nature", "image": "nature-honeycomb.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 8, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "nature-tide-pool", "name": "Tide Pool", "themeId": "nature", "image": "nature-tide-pool.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-basalt-columns", "name": "Basalt Columns", "themeId": "nature", "image": "nature-basalt-columns.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-sea-arch", "name": "Sea Arch", "themeId": "nature", "image": "nature-sea-arch.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-blue-hole", "name": "Blue Hole", "themeId": "nature", "image": "nature-blue-hole.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-salt-flat", "name": "Salt Flat", "themeId": "nature", "image": "nature-salt-flat.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-meander", "name": "Meander", "themeId": "nature", "image": "nature-meander.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-ice-cave", "name": "Ice Cave", "themeId": "nature", "image": "nature-ice-cave.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-wind-sculpted-dunes", "name": "Wind-Sculpted Dunes", "themeId": "nature", "image": "nature-wind-sculpted-dunes.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-coral-atoll", "name": "Coral Atoll", "themeId": "nature", "image": "nature-coral-atoll.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nature-hoodoo-spires", "name": "Hoodoo Spires", "themeId": "nature", "image": "nature-hoodoo-spires.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
   ]
 }

@@ -257,7 +257,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelCatalog c = Catalog();
             Assert.That(c.Layout.Problems, Is.Empty, string.Join("\n", c.Layout.Problems));
-            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(24), "the theme menu still shows a tile a level");
+            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(34), "the theme menu still shows a tile a level (Animals: 24 and the ten from LevelsToBeAdded)");
             int fish = c.IndexOf("fish-very-easy"), easy = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"),
                 hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
             int chick = c.IndexOf("chick-very-easy");
