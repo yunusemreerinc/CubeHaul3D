@@ -64,6 +64,7 @@ namespace CubeHaul.Levels
         public const string MysteryRevealedAtStart = "MYSTERY_REVEALED_AT_START";
         public const string KeyWithoutLock = "KEY_WITHOUT_LOCK";
         public const string CargoCapacityUnused = "CARGO_CAPACITY_UNUSED";
+        public const string ChallengeActionUnaffordable = "CHALLENGE_ACTION_UNAFFORDABLE";
     }
 
     public sealed class LevelIssue

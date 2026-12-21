@@ -81,7 +81,9 @@ namespace CubeHaul.UI.Undo
             UndoBlock why = driver.UndoBlocker;
             bool done = why == UndoBlock.None && driver.Undo();
             LastAnswer = done ? UndoBlock.None : why == UndoBlock.None ? UndoBlock.NothingToUndo : why;
-            Show(LastAnswer == UndoBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Undo) : UndoTexts.Get(UndoTexts.KeyOf(LastAnswer)));
+            Show(LastAnswer == UndoBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Undo)
+                : LastAnswer == UndoBlock.NoBudget ? driver.ChallengeBlockText(EconomyProducts.Undo)
+                : UndoTexts.Get(UndoTexts.KeyOf(LastAnswer)));
             return done;
         }
 

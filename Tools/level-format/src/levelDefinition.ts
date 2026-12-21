@@ -92,7 +92,7 @@ export interface DifficultyMetadata {
 }
 
 /** The mechanics this reader knows (the feature flags of `rules.mechanics`). */
-export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks"] as const;
+export const MECHANICS = ["mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks", "challenge"] as const;
 export type Mechanic = (typeof MECHANICS)[number];
 
 /** When a mystery cube shows its color: when first exposed, or when an orthogonal neighbor is collected. */
@@ -169,6 +169,7 @@ export interface LevelRules {
   stacked?: { cubes: StackedCubeDefinition[] };
   roads?: { openings: RoadOpeningDefinition[] };
   bigTrucks?: BigTruckRules;
+  challenge?: ChallengeRules;
 }
 
 /** Cubes a big truck (Task 48) hauls in one trip: 2 to 4 (1 is the classic game, without the mechanic). */
@@ -180,6 +181,22 @@ export const CARGO_CAPACITY = [2, 4] as const;
  */
 export interface BigTruckRules {
   cargoCapacity: number;
+}
+
+/** The tactics a challenge (Task 49) may pay for, in the writer's order: the coin economy's product ids. Tapping is free. */
+export const CHALLENGE_ACTIONS = ["hint", "undo", "wild-truck", "shuffle", "add-slot"] as const;
+export type ChallengeAction = (typeof CHALLENGE_ACTIONS)[number];
+/** A challenge's budget of tactic points (0 allows no tactic) and each tactic's cost. */
+export const CHALLENGE_BUDGET = [0, 99] as const;
+export const CHALLENGE_COST = [1, 99] as const;
+
+/**
+ * Challenge budget (Task 49, docs/CHALLENGE.md): the tactics allowed, each with its cost, paid from a budget of its own for
+ * the whole play. Tapping crates stays free; the game is the classic one.
+ */
+export interface ChallengeRules {
+  budget: number;
+  actions: Partial<Record<ChallengeAction, number>>;
 }
 
 /**

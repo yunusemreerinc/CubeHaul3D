@@ -143,6 +143,13 @@ reddediliyor (`NegativeAmount`).
 - Düğmeler basılabilir kalıyor, böylece oyuncu nedeni görebiliyor. Renkleri "harcanmış" tonuna dönüyor, fiyat rozeti
   kırmızı oluyor.
 
+### Challenge bölümlerinin taktik bütçesi (Görev 49)
+
+Challenge bölümünün **taktik bütçesi** coin değildir ve cüzdana dokunmaz ([`CHALLENGE.md`](CHALLENGE.md)). İkisi ayrı
+kontrol edilir: önce bütçe (`NoBudget` / izin yok `NotInChallenge`), sonra coin (`NoCoins`). Ekonomi açıksa bir taktik
+ikisini de öder, yine yalnızca işe yaradıktan sonra. Ekranda coin fiyatı düğmenin sağ üstündeki altın rozette, taktik
+maliyeti sol üstteki turkuaz rozette; bakiye hapı solda, `Tactics n/m` hapı sağda. Kazanç ödülü normal yıldız ödülüdür.
+
 ## 5. Kayıt, commit sınırı ve çökme kurtarma
 
 Cüzdan, ilerleme kaydının içinde (`PlayerProgress.Wallet`). Coin ve ilerleme **tek sürümlü tek bir snapshot**:

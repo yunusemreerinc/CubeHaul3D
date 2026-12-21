@@ -7,6 +7,9 @@
 import {
   canCombine,
   CARGO_CAPACITY,
+  CHALLENGE_ACTIONS,
+  CHALLENGE_BUDGET,
+  CHALLENGE_COST,
   difficultyLabel,
   ICE_LAYERS,
   GENERATION_DEFAULTS,
@@ -83,7 +86,8 @@ export type IssueCode =
   | "BLOCK_SIZE_OVERRIDE"
   | "MYSTERY_REVEALED_AT_START"
   | "KEY_WITHOUT_LOCK"
-  | "CARGO_CAPACITY_UNUSED";
+  | "CARGO_CAPACITY_UNUSED"
+  | "CHALLENGE_ACTION_UNAFFORDABLE";
 
 export interface Issue {
   code: IssueCode;
@@ -534,6 +538,8 @@ interface RulesInfo {
   roads?: RoadInfo[];
   /** The trucks' cargo capacity (Task 48); undefined without a "bigTrucks" section. */
   bigTrucks?: number;
+  /** The challenge budget and tactics (Task 49); undefined without a "challenge" section. */
+  challenge?: { budget: number; actions: Record<string, number> };
 }
 
 /** A key cube or a lock: its cell, the key's name and its path. */
@@ -547,7 +553,7 @@ interface KeyInfo {
 function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   const path = "/rules";
   const before = c.count;
-  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks"], ["mechanics"])) return undefined;
+  if (!c.object(v, path, ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks", "challenge"], ["mechanics"])) return undefined;
   const info: RulesInfo = { mechanics: [] };
   if (has(v, "mechanics")) {
     const list = c.arrayOfLength(v.mechanics, at(path, "mechanics"), ...LIMITS.mechanics);
@@ -566,7 +572,28 @@ function checkRules(c: Checker, v: Json): RulesInfo | undefined {
   if (has(v, "stacked")) info.stacked = checkStacked(c, v.stacked);
   if (has(v, "roads")) info.roads = checkRoads(c, v.roads);
   if (has(v, "bigTrucks")) info.bigTrucks = checkBigTrucks(c, v.bigTrucks);
+  if (has(v, "challenge")) info.challenge = checkChallenge(c, v.challenge);
   return c.count === before ? info : undefined;
+}
+
+/**
+ * The `rules.challenge` section (Task 49, docs/CHALLENGE.md): a budget of 0 to 99 tactic points and the tactics allowed
+ * ("actions": tactic → cost 1 to 99; an empty object allows none). A name that is no tactic is an unknown field.
+ */
+function checkChallenge(c: Checker, v: Json): { budget: number; actions: Record<string, number> } | undefined {
+  const path = "/rules/challenge";
+  if (!c.object(v, path, ["budget", "actions"], ["budget", "actions"]) || !has(v, "budget") || !has(v, "actions")) return undefined;
+  const budget = c.integer(v.budget, at(path, "budget"), ...CHALLENGE_BUDGET);
+  if (!c.object(v.actions, at(path, "actions"), CHALLENGE_ACTIONS, [])) return undefined;
+  const actions: Record<string, number> = {};
+  let ok = budget !== undefined;
+  for (const [name, x] of Object.entries(v.actions)) {
+    if (!(CHALLENGE_ACTIONS as readonly string[]).includes(name)) continue;
+    const cost = c.integer(x, at(at(path, "actions"), name), ...CHALLENGE_COST);
+    if (cost === undefined) ok = false;
+    else actions[name] = cost;
+  }
+  return ok && budget !== undefined ? { budget, actions } : undefined;
 }
 
 /** The `rules.bigTrucks` section (Task 48): a cargo capacity of 2 to 4 cubes a truck. */
@@ -717,7 +744,7 @@ function checkMechanicRules(
       if (tray && multi.length === 0) c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"multiColor" is turned on but no tray crate has "colors"`);
       return;
     }
-    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked) || (m === "roads" && !rules.roads) || (m === "bigTrucks" && rules.bigTrucks === undefined)) {
+    if ((m === "mystery" && !rules.mystery) || (m === "ice" && !rules.ice) || (m === "keys" && !rules.keys) || (m === "stacked" && !rules.stacked) || (m === "roads" && !rules.roads) || (m === "bigTrucks" && rules.bigTrucks === undefined) || (m === "challenge" && !rules.challenge)) {
       c.error("MECHANIC_WITHOUT_DATA", at("/rules/mechanics", k), `"${m}" is turned on but rules has no "${m}" section`);
     }
   });
@@ -738,6 +765,17 @@ function checkMechanicRules(
   // Big trucks (Task 48) haul more than one cube only for a crate of more than one: with none, they change nothing.
   if (rules.bigTrucks !== undefined && bigTrucksOn && tray && !tray.flat().some((k) => k.count > 1)) {
     c.warn("CARGO_CAPACITY_UNUSED", "/rules/bigTrucks/cargoCapacity", "every tray crate has a count of 1: no truck can haul more than one cube");
+  }
+  const challengeOn = rules.mechanics.includes("challenge");
+  if (rules.challenge && !challengeOn) c.error("MECHANIC_NOT_ENABLED", "/rules/challenge", `there is a "challenge" section but rules.mechanics does not turn it on`);
+  // A tactic that costs more than the whole budget can never be used (Task 49): allowed in name only.
+  if (rules.challenge && challengeOn) {
+    for (const a of CHALLENGE_ACTIONS) {
+      const cost = rules.challenge.actions[a];
+      if (cost !== undefined && cost > rules.challenge.budget) {
+        c.warn("CHALLENGE_ACTION_UNAFFORDABLE", at("/rules/challenge/actions", a), `"${a}" costs ${cost} but the whole budget is ${rules.challenge.budget}: it can never be used`);
+      }
+    }
   }
   if (!rules.mechanics.includes("multiColor")) {
     for (const k of multi) c.error("MECHANIC_NOT_ENABLED", at(k.path, "colors"), `the crate has "colors" but rules.mechanics does not turn "multiColor" on`);

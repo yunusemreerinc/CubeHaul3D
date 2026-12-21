@@ -25,6 +25,20 @@
       }
     ]
   },
+  "challenge-minimal.json": {
+    "warnings": []
+  },
+  "challenge-unaffordable.json": {
+    "warnings": [
+      {
+        "code": "CHALLENGE_ACTION_UNAFFORDABLE",
+        "path": "/rules/challenge/actions/add-slot"
+      }
+    ]
+  },
+  "challenge-zero-budget.json": {
+    "warnings": []
+  },
   "difficulty-boundaries.json": {
     "warnings": []
   },

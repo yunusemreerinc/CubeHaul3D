@@ -42,6 +42,7 @@ namespace CubeHaul.Levels
         public const string StackedName = "stacked";
         public const string RoadsName = "roads";
         public const string BigTrucksName = "bigTrucks";
+        public const string ChallengeName = "challenge";
 
         /// <summary>Mystery cubes (Task 42): a cube's color is hidden until a set condition reveals it.</summary>
         public static readonly MechanicDefinition Mystery = new MechanicDefinition(MysteryName, LevelDefinition.MechanicsSchemaVersion,
@@ -83,7 +84,15 @@ namespace CubeHaul.Levels
         public static readonly MechanicDefinition BigTrucks = new MechanicDefinition(BigTrucksName, LevelDefinition.MechanicsSchemaVersion,
             "a truck hauls up to cargoCapacity cubes of its color in one trip, claiming the next reachable one after each collection; a crate's count is still one per cube");
 
-        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked, Roads, BigTrucks };
+        /// <summary>
+        /// Challenge budget (Task 49, docs/CHALLENGE.md): a special level's tactics (hint, undo, Wild Truck, shuffle, +1 Slot)
+        /// are paid for from a budget of its own, <c>rules.challenge</c>; tapping crates stays free. The board and the engine
+        /// play the classic game, so the solvers do too; only the scene around the game (GameSessionDriver) spends it.
+        /// </summary>
+        public static readonly MechanicDefinition Challenge = new MechanicDefinition(ChallengeName, LevelDefinition.MechanicsSchemaVersion,
+            "the level allows a set of tactics (hint, undo, Wild Truck, shuffle, +1 Slot), each with a cost paid from its own budget; tapping crates is free and the game is the classic one");
+
+        static readonly MechanicDefinition[] all = { Mystery, Ice, Keys, MultiColor, Stacked, Roads, BigTrucks, Challenge };
 
         /// <summary>Every mechanic known, in a fixed order.</summary>
         public static IReadOnlyList<MechanicDefinition> All => all;
@@ -126,6 +135,8 @@ namespace CubeHaul.Levels
         public RoadRules Roads { get; set; }
         /// <summary>The trucks' cargo capacity (Task 48), or null when the level has no big trucks.</summary>
         public BigTruckRules BigTrucks { get; set; }
+        /// <summary>The challenge budget and the tactics it pays for (Task 49), or null when the level is no challenge.</summary>
+        public ChallengeRules Challenge { get; set; }
 
         /// <summary>Is this mechanic listed?</summary>
         public bool Has(string mechanic)
@@ -145,7 +156,14 @@ namespace CubeHaul.Levels
             Stacked = Stacked?.DeepCopy(),
             Roads = Roads?.DeepCopy(),
             BigTrucks = BigTrucks?.DeepCopy(),
+            Challenge = Challenge?.DeepCopy(),
         };
+
+        /// <summary>
+        /// The challenge (Task 49): <c>rules.challenge</c> when the mechanic is turned on, else null (a normal level, every
+        /// tactic as the game's settings have it). A section without its flag changes nothing.
+        /// </summary>
+        public ChallengeRules ActiveChallenge() => Has(Levels.Mechanics.ChallengeName) ? Challenge : null;
 
         /// <summary>
         /// Cubes a truck hauls in one trip (Task 48): <c>rules.bigTrucks.cargoCapacity</c> when big trucks are turned on,
@@ -394,6 +412,65 @@ namespace CubeHaul.Levels
         public BigTruckRules DeepCopy() => new BigTruckRules(CargoCapacity);
 
         public override string ToString() => $"cargo capacity {CargoCapacity}";
+    }
+
+    /// <summary>
+    /// The tactics a challenge level may pay for (Task 49, docs/CHALLENGE.md), by the names <c>rules.challenge.actions</c>
+    /// uses: the same as the coin economy's product ids (Gameplay.Economy.EconomyProducts), in a fixed order (the one the
+    /// writer uses). Tapping a crate is never one of them: it is always free.
+    /// </summary>
+    public static class ChallengeActions
+    {
+        public const string Hint = "hint";
+        public const string Undo = "undo";
+        public const string WildTruck = "wild-truck";
+        public const string Shuffle = "shuffle";
+        public const string AddSlot = "add-slot";
+
+        static readonly string[] all = { Hint, Undo, WildTruck, Shuffle, AddSlot };
+
+        public static IReadOnlyList<string> All => all;
+
+        public static bool IsKnown(string action) => action != null && Array.IndexOf(all, action) >= 0;
+    }
+
+    /// <summary>
+    /// The <c>rules.challenge</c> section (Task 49, docs/CHALLENGE.md): a budget of tactic points for the whole play and the
+    /// tactics allowed, each with its cost in points. A tactic not listed cannot be used in the level; a budget of 0 allows
+    /// none. Coins (Task 37) are another matter: with the economy on, a tactic costs its coins too.
+    /// </summary>
+    public sealed class ChallengeRules
+    {
+        public const int MinBudget = 0, MaxBudget = 99;
+        public const int MinCost = 1, MaxCost = 99;
+
+        public int Budget { get; set; }
+        /// <summary>Allowed tactic → its cost; the keys are <see cref="ChallengeActions"/> names.</summary>
+        public Dictionary<string, int> Actions { get; set; } = new Dictionary<string, int>();
+
+        public ChallengeRules() { }
+
+        public ChallengeRules(int budget, IEnumerable<KeyValuePair<string, int>> actions)
+        {
+            Budget = budget;
+            if (actions != null)
+                foreach (KeyValuePair<string, int> a in actions) Actions[a.Key] = a.Value;
+        }
+
+        /// <summary>Is the tactic allowed, and at what cost (0: not allowed).</summary>
+        public int CostOf(string action) => action != null && Actions != null && Actions.TryGetValue(action, out int cost) ? cost : 0;
+
+        public bool Allows(string action) => CostOf(action) > 0;
+
+        public ChallengeRules DeepCopy() => new ChallengeRules(Budget, Actions);
+
+        public override string ToString()
+        {
+            var parts = new List<string>();
+            foreach (string a in ChallengeActions.All)
+                if (Allows(a)) parts.Add(a + " " + CostOf(a));
+            return $"budget {Budget}" + (parts.Count > 0 ? ": " + string.Join(", ", parts) : ", no tactics");
+        }
     }
 
     /// <summary>The <c>rules.roads</c> section (Task 47): the ways in that open during play, in the order they open.</summary>

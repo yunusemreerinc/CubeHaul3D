@@ -76,7 +76,9 @@ namespace CubeHaul.UI.Shuffle
             if (driver == null) return false;
             ShufflePlan plan = driver.Shuffle();
             LastAnswer = plan;
-            Show(!plan.Ok && plan.Block == ShuffleBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Shuffle) : ShuffleTexts.Get(ShuffleTexts.KeyOf(plan, driver.CanAddSlot)));
+            Show(!plan.Ok && plan.Block == ShuffleBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.Shuffle)
+                : !plan.Ok && plan.Block == ShuffleBlock.NoBudget ? driver.ChallengeBlockText(EconomyProducts.Shuffle)
+                : ShuffleTexts.Get(ShuffleTexts.KeyOf(plan, driver.CanAddSlot)));
             return plan.Ok;
         }
 
@@ -95,7 +97,7 @@ namespace CubeHaul.UI.Shuffle
 
         void Update()
         {
-            if (button != null && driver != null && driver.ShuffleEnabled)
+            if (button != null && driver != null && driver.ShuffleAvailable)
             {
                 ShuffleBlock why = driver.ShuffleBlocker;
                 bool on = driver.Session != null && why != ShuffleBlock.Locked && !driver.Paused && driver.Screen != FlowScreen.Start;

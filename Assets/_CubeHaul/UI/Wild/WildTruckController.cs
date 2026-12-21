@@ -116,7 +116,9 @@ namespace CubeHaul.UI.Wild
             LastAnswer = why;
             if (why != WildBlock.None)
             {
-                Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck) : WildTexts.Get(WildTexts.KeyOf(why)), true);
+                Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck)
+                : why == WildBlock.NoBudget ? driver.ChallengeBlockText(EconomyProducts.WildTruck)
+                : WildTexts.Get(WildTexts.KeyOf(why)), true);
                 return false;
             }
             Picking = true;
@@ -166,7 +168,9 @@ namespace CubeHaul.UI.Wild
                               why == WildBlock.Hidden || why == WildBlock.Frozen || why == WildBlock.KeyLocked;
             if (!aboutTheCube) StopPicking();
             // The reason stays up while picking goes on (the player tries another cube), then the request comes back.
-            Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck) : WildTexts.Get(WildTexts.KeyOf(why)), true);
+            Show(why == WildBlock.NoCoins ? driver.NoCoinsText(EconomyProducts.WildTruck)
+                : why == WildBlock.NoBudget ? driver.ChallengeBlockText(EconomyProducts.WildTruck)
+                : WildTexts.Get(WildTexts.KeyOf(why)), true);
             return why;
         }
 
@@ -207,7 +211,7 @@ namespace CubeHaul.UI.Wild
         void Update()
         {
             if (driver == null || button == null) return;
-            bool on = driver.WildTruckEnabled;
+            bool on = driver.WildTruckAvailable;
             WildBlock why = driver.WildBlocker;
             // Picking ends by itself when the game stops being played.
             if (Picking && why != WildBlock.None) StopPicking();

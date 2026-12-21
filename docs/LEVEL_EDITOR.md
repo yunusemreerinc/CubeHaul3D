@@ -107,6 +107,15 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - Önizleme açıklaması `· CARGO xN` ekler. Pencere aracı yok (Görev 59).
 - **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
 
+### Taktik bütçeli challenge (Görev 49, temel destek)
+
+- `SetChallenge(bütçe 0..99, taktikler)`: izin verilen taktikler ve maliyetleri (1..99; `hint`, `undo`, `wild-truck`,
+  `shuffle`, `add-slot`). Bilinmeyen taktik ya da aralık dışı değer reddedilir; başka bir mekaniği olan taslakta
+  reddedilir, challenge taslağına da başka mekanik eklenmez. `ClearChallenge()` bölümü klasiğe (v1) döndürür.
+- `Challenge`, `HasChallenge`; `HasMechanics` challenge'ı da sayar. `ToDefinition`: şema v2 + `rules.challenge`.
+- Oyun değişmediği için tepsi ve zorluk korunur. Önizleme açıklaması `· BUDGET N` ekler. Pencere aracı yok (Görev 59).
+- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Challenge Sample** ([`CHALLENGE.md`](CHALLENGE.md)).
+
 ## 2. Pencere
 
 1. **Picture:**

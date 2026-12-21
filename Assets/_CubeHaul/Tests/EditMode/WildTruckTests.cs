@@ -432,7 +432,7 @@ namespace CubeHaul.Tests.EditMode
                 string key = WildTexts.KeyOf(block);
                 Assert.That(WildTexts.Get(key), Is.Not.EqualTo(key).And.Not.Empty, block.ToString());
             }
-            Assert.That(WildTexts.Keys.Count(), Is.EqualTo(18), "wild.block.hidden came with Task 42, wild.block.frozen with Task 43, wild.block.key_locked with Task 44");
+            Assert.That(WildTexts.Keys.Count(), Is.EqualTo(20), "wild.block.hidden came with Task 42, wild.block.frozen with Task 43, wild.block.key_locked with Task 44, the challenge's two with Task 49");
         }
     }
 }

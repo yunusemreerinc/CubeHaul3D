@@ -50,7 +50,7 @@ namespace CubeHaul.Levels
             "tray", "generation", "difficultyMetadata", "extensions",
         };
         static readonly string[] RootRequiredV2 = { "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules" };
-        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName, Mechanics.RoadsName, Mechanics.BigTrucksName };
+        static readonly string[] RulesKeys = { "mechanics", Mechanics.MysteryName, Mechanics.IceName, Mechanics.KeysName, Mechanics.StackedName, Mechanics.RoadsName, Mechanics.BigTrucksName, Mechanics.ChallengeName };
         static readonly string[] RulesRequired = { "mechanics" };
         static readonly string[] MysteryKeys = { "cubes" };
         static readonly string[] MysteryCubeKeys = { "cell", "reveal" };
@@ -61,6 +61,7 @@ namespace CubeHaul.Levels
         static readonly string[] StackedCubeKeys = { "cell", "color" };
         static readonly string[] RoadsKeys = { "openings" };
         static readonly string[] BigTrucksKeys = { "cargoCapacity" };
+        static readonly string[] ChallengeKeys = { "budget", "actions" };
         static readonly string[] RoadOpeningKeys = { "cell", "side", "collect", "key" };
         static readonly string[] RoadOpeningRequired = { "cell", "side" };
         static readonly string[] KeyCubeKeys = { "cell", "key" };
@@ -453,6 +454,8 @@ namespace CubeHaul.Levels
             public List<RoadInfo> Roads;
             /// <summary>The trucks' cargo capacity (null without a "bigTrucks" section, Task 48).</summary>
             public int? BigTrucks;
+            /// <summary>The challenge budget and tactics (null without a "challenge" section, Task 49).</summary>
+            public ChallengeRules Challenge;
 
             public bool HasData(string mechanic)
             {
@@ -464,6 +467,7 @@ namespace CubeHaul.Levels
                     case Levels.Mechanics.StackedName: return Stacked != null;
                     case Levels.Mechanics.RoadsName: return Roads != null;
                     case Levels.Mechanics.BigTrucksName: return BigTrucks != null;
+                    case Levels.Mechanics.ChallengeName: return Challenge != null;
                     default: return false;
                 }
             }
@@ -541,7 +545,34 @@ namespace CubeHaul.Levels
             if (v.Has(Mechanics.StackedName)) info.Stacked = CheckStacked(c, v.Get(Mechanics.StackedName));
             if (v.Has(Mechanics.RoadsName)) info.Roads = CheckRoads(c, v.Get(Mechanics.RoadsName));
             if (v.Has(Mechanics.BigTrucksName)) info.BigTrucks = CheckBigTrucks(c, v.Get(Mechanics.BigTrucksName));
+            if (v.Has(Mechanics.ChallengeName)) info.Challenge = CheckChallenge(c, v.Get(Mechanics.ChallengeName));
             return c.Errors.Count == before ? info : null;
+        }
+
+        /// <summary>
+        /// The <c>rules.challenge</c> section (Task 49, docs/CHALLENGE.md): a budget of 0 to 99 tactic points and the tactics
+        /// allowed ("actions": tactic name → cost 1 to 99; an empty object allows none). A name that is no tactic is an
+        /// unknown field.
+        /// </summary>
+        static ChallengeRules CheckChallenge(Checker c, JsonValue v)
+        {
+            const string path = "/rules/" + Mechanics.ChallengeName;
+            if (!c.Object(v, path, ChallengeKeys, ChallengeKeys) || !v.Has("budget") || !v.Has("actions")) return null;
+            int? budget = c.Integer(v.Get("budget"), path + "/budget", ChallengeRules.MinBudget, ChallengeRules.MaxBudget);
+            JsonValue actions = v.Get("actions");
+            string[] known = new string[ChallengeActions.All.Count];
+            for (int k = 0; k < known.Length; k++) known[k] = ChallengeActions.All[k];
+            if (!c.Object(actions, path + "/actions", known, System.Array.Empty<string>())) return null;
+            var rules = new ChallengeRules { Budget = budget ?? 0 };
+            bool ok = budget.HasValue;
+            foreach (KeyValuePair<string, JsonValue> m in actions.Members)
+            {
+                if (!ChallengeActions.IsKnown(m.Key)) continue;
+                int? cost = c.Integer(m.Value, Pointer.At(path + "/actions", m.Key), ChallengeRules.MinCost, ChallengeRules.MaxCost);
+                if (cost.HasValue) rules.Actions[m.Key] = cost.Value;
+                else ok = false;
+            }
+            return ok ? rules : null;
         }
 
         /// <summary>The <c>rules.bigTrucks</c> section (Task 48): a cargo capacity of 2 to 4 cubes a truck.</summary>
@@ -763,6 +794,19 @@ namespace CubeHaul.Levels
                     c.Warn(IssueCodes.CargoCapacityUnused, "/rules/" + Mechanics.BigTrucksName + "/cargoCapacity",
                         "every tray crate has a count of 1: no truck can haul more than one cube");
             }
+            bool challengeOn = rules.Mechanics.Contains(Mechanics.ChallengeName);
+            if (rules.Challenge != null && !challengeOn)
+                c.Error(IssueCodes.MechanicNotEnabled, "/rules/" + Mechanics.ChallengeName,
+                    $"there is a \"{Mechanics.ChallengeName}\" section but rules.mechanics does not turn it on");
+            // A tactic that costs more than the whole budget can never be used (Task 49): allowed in name only.
+            if (rules.Challenge != null && challengeOn)
+                foreach (string a in ChallengeActions.All)
+                {
+                    int cost = rules.Challenge.CostOf(a);
+                    if (cost > rules.Challenge.Budget)
+                        c.Warn(IssueCodes.ChallengeActionUnaffordable, Pointer.At("/rules/" + Mechanics.ChallengeName + "/actions", a),
+                            $"\"{a}\" costs {cost} but the whole budget is {rules.Challenge.Budget}: it can never be used");
+                }
             if (!rules.Mechanics.Contains(Mechanics.MultiColorName))
                 foreach (CrateInfo k in multi)
                     c.Error(IssueCodes.MechanicNotEnabled, k.Path + "/colors",
@@ -1208,6 +1252,13 @@ namespace CubeHaul.Levels
                 }
                 if (r.Has(Mechanics.BigTrucksName))
                     rules.BigTrucks = new BigTruckRules((int)r.Get(Mechanics.BigTrucksName).Get("cargoCapacity").Number);
+                if (r.Has(Mechanics.ChallengeName))
+                {
+                    JsonValue ch = r.Get(Mechanics.ChallengeName);
+                    var challenge = new ChallengeRules { Budget = (int)ch.Get("budget").Number };
+                    foreach (KeyValuePair<string, JsonValue> a in ch.Get("actions").Members) challenge.Actions[a.Key] = (int)a.Value.Number;
+                    rules.Challenge = challenge;
+                }
                 level.Rules = rules;
             }
 
