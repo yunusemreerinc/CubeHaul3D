@@ -51,8 +51,8 @@ namespace CubeHaul.UI
         /// <summary>Lays the bar out now if a mode changed since the last time.</summary>
         public void Refresh()
         {
-            bool w = driver != null && driver.WildTruckEnabled;
-            bool s = driver != null && driver.ShuffleEnabled;
+            bool w = driver != null && driver.WildTruckAvailable;
+            bool s = driver != null && driver.ShuffleAvailable;
             if (laidOut && laidWild == w && laidShuffle == s) return;
             laidOut = true;
             laidWild = w;

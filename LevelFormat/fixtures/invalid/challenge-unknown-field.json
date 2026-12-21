@@ -1,0 +1,58 @@
+{
+  "$schema": "../../level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "challenge",
+  "themeId": "default",
+  "name": "Challenge Fixture",
+  "picture": {
+    "width": 3,
+    "height": 3,
+    "palette": [
+      "#ff0000",
+      "#0000ff"
+    ],
+    "cells": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "challenge"
+    ],
+    "challenge": {
+      "budget": 3,
+      "actions": {
+        "undo": 1
+      },
+      "limit": 2
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        {
+          "id": 0,
+          "color": 0,
+          "count": 8
+        }
+      ],
+      [
+        {
+          "id": 1,
+          "color": 1,
+          "count": 1
+        }
+      ]
+    ]
+  }
+}

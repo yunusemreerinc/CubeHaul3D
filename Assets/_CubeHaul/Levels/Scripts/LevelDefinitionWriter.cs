@@ -169,8 +169,9 @@ namespace CubeHaul.Levels
                     }
                     lines.Add("    }" + mc);
                 }
-                else if (key == Mechanics.BigTrucksName && v.IsObject)
-                    lines.Add("    " + Quote(key) + ": " + Inline(v).Replace("{", "{ ").Replace("}", " }") + mc); // Task 48, one line
+                else if ((key == Mechanics.BigTrucksName || key == Mechanics.ChallengeName) && v.IsObject)
+                    // Tasks 48 and 49: one line, "{ "budget": 3, "actions": { "undo": 1 } }" (an empty object stays "{}").
+                    lines.Add("    " + Quote(key) + ": " + Inline(v).Replace("{", "{ ").Replace("}", " }").Replace("{  }", "{}") + mc);
                 else lines.Add("    " + Quote(key) + ": " + Inline(v) + mc);
             }
             lines.Add("  }" + comma);
@@ -302,6 +303,23 @@ namespace CubeHaul.Levels
                 JsonValue big = JsonValue.NewObject();
                 big.Set("cargoCapacity", Number(rules.BigTrucks.CargoCapacity));
                 o.Set(Mechanics.BigTrucksName, big);
+            }
+            if (rules.Challenge != null)
+            {
+                // Task 49: { "budget", "actions": { tactic: cost } }, the tactics in ChallengeActions' order.
+                JsonValue challenge = JsonValue.NewObject();
+                challenge.Set("budget", Number(rules.Challenge.Budget));
+                JsonValue actions = JsonValue.NewObject();
+                if (rules.Challenge.Actions != null)
+                {
+                    foreach (string a in ChallengeActions.All)
+                        if (rules.Challenge.Actions.TryGetValue(a, out int cost)) actions.Set(a, Number(cost));
+                    // A name the format does not know (only a hand-built model has one) is kept, after the known ones.
+                    foreach (KeyValuePair<string, int> a in rules.Challenge.Actions)
+                        if (!ChallengeActions.IsKnown(a.Key)) actions.Set(a.Key, Number(a.Value));
+                }
+                challenge.Set("actions", actions);
+                o.Set(Mechanics.ChallengeName, challenge);
             }
             return o;
         }

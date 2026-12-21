@@ -3,10 +3,10 @@
  * the picture one row of cells per line, and one crate per line. The output is plain JSON, so any
  * reader (JSON.parse, the C# reader) sees the same values; the layout only helps people and diffs.
  */
-import { isMultiColor, type BlockDefinition, type LevelDefinition } from "./levelDefinition";
+import { CHALLENGE_ACTIONS, isMultiColor, type BlockDefinition, type LevelDefinition } from "./levelDefinition";
 
 const ROOT_ORDER = ["$schema", "schemaVersion", "levelId", "themeId", "name", "picture", "edges", "slotCount", "rules", "tray", "generation", "difficultyMetadata", "extensions"];
-const RULES_ORDER = ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks"];
+const RULES_ORDER = ["mechanics", "mystery", "ice", "keys", "stacked", "roads", "bigTrucks", "challenge"];
 const GENERATION_ORDER = ["seed", "shuffle", "targetWinRate", "columns", "bigChance", "minBlock", "maxBlock", "candidates"];
 const DIFFICULTY_ORDER = ["winRate", "label", "randomGames", "greedy"];
 
@@ -97,6 +97,15 @@ export function formatLevelDefinition(level: LevelDefinition): string {
         } else if (k === "bigTrucks" && section && typeof section === "object" && !Array.isArray(section)) {
           // Task 48: one line, as the C# writer.
           lines.push(`    ${JSON.stringify(k)}: ${inline(section).replace(/\{/g, "{ ").replace(/\}/g, " }")}${mc}`);
+        } else if (k === "challenge" && section && typeof section === "object" && !Array.isArray(section)) {
+          // Task 49: one line, "budget" then "actions" in CHALLENGE_ACTIONS' order (an empty object stays "{}").
+          const ch = section as Record<string, unknown>;
+          const acts = (ch.actions ?? {}) as Record<string, unknown>;
+          const actions: Record<string, unknown> = {};
+          for (const a of CHALLENGE_ACTIONS) if (acts[a] !== undefined) actions[a] = acts[a];
+          for (const a of Object.keys(acts)) if (!(CHALLENGE_ACTIONS as readonly string[]).includes(a)) actions[a] = acts[a];
+          const line = inline({ budget: ch.budget, actions }).replace(/\{/g, "{ ").replace(/\}/g, " }").replace(/\{ {2}\}/g, "{}");
+          lines.push(`    ${JSON.stringify(k)}: ${line}${mc}`);
         } else lines.push(`    ${JSON.stringify(k)}: ${inline(r[k])}${mc}`);
       });
       lines.push(`  }${comma}`);

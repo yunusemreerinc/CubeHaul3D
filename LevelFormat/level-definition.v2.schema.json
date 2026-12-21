@@ -113,7 +113,8 @@
               "multiColor",
               "stacked",
               "roads",
-              "bigTrucks"
+              "bigTrucks",
+              "challenge"
             ]
           }
         },
@@ -229,6 +230,55 @@
               "type": "integer",
               "minimum": 2,
               "maximum": 4
+            }
+          }
+        },
+        "challenge": {
+          "description": "Challenge budget (Task 49, docs/CHALLENGE.md): the tactics allowed (hint, undo, Wild Truck, shuffle, +1 Slot), each with a cost paid from a budget of tactic points for the whole play. Tapping crates is always free and the game is the classic one; coins, with the economy on, are paid as well. Combines with no other mechanic yet.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "budget",
+            "actions"
+          ],
+          "properties": {
+            "budget": {
+              "description": "Tactic points for the whole play: 0 to 99 (0 allows no tactic).",
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 99
+            },
+            "actions": {
+              "description": "The tactics allowed and what each costs, 1 to 99 points; a tactic not listed cannot be used in the level.",
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "hint": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "undo": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "wild-truck": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "shuffle": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                },
+                "add-slot": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 99
+                }
+              }
             }
           }
         }
@@ -392,6 +442,33 @@
             "not": {
               "required": [
                 "bigTrucks"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "mechanics"
+            ],
+            "properties": {
+              "mechanics": {
+                "type": "array",
+                "contains": {
+                  "const": "challenge"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "challenge"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "challenge"
               ]
             }
           }

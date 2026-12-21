@@ -49,6 +49,8 @@ namespace CubeHaul.Levels.Editing
         readonly List<RoadOpeningDefinition> roads = new List<RoadOpeningDefinition>();
         /// <summary>Cubes a truck hauls in one trip (Task 48): 1 is the classic game, 2 to 4 big trucks.</summary>
         int cargoCapacity = 1;
+        /// <summary>The challenge budget and tactics (Task 49), or null: a normal level.</summary>
+        ChallengeRules challenge;
         static readonly Regex KeyName = new Regex(@"^[a-z][a-z0-9-]{0,31}\z", RegexOptions.CultureInvariant);
 
         public string LevelId { get; set; } = "my-level";
@@ -204,6 +206,7 @@ namespace CubeHaul.Levels.Editing
                 foreach (RoadOpeningDefinition o in level.Rules.Roads.Openings)
                     if (o != null) draft.roads.Add(o.DeepCopy());
             draft.cargoCapacity = level.CargoCapacity();
+            draft.challenge = level.Challenge()?.DeepCopy();
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
             return draft;
@@ -283,7 +286,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked || HasRoads || HasBigTrucks)) return false; // not combined yet (docs/MECHANICS.md)
+            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked || HasRoads || HasBigTrucks || HasChallenge)) return false; // not combined yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -316,8 +319,8 @@ namespace CubeHaul.Levels.Editing
         /// </summary>
         public bool HasMultiColor => Tray != null && Tray.HasMultiColor;
 
-        /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates, stacked cubes, road openings or big trucks)?</summary>
-        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasBigTrucks;
+        /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates, stacked cubes, road openings, big trucks or a challenge)?</summary>
+        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasBigTrucks || HasChallenge;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -336,7 +339,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (layers < 0 || layers > IceCube.MaxLayers) return false;
-            if (layers > 0 && (HasMystery || HasKeys || HasStacked || HasRoads || HasBigTrucks)) return false;
+            if (layers > 0 && (HasMystery || HasKeys || HasStacked || HasRoads || HasBigTrucks || HasChallenge)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             IceCubeDefinition now = ice.Find(c => c.Cell == i);
@@ -392,7 +395,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetKey(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks)) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             KeyCubeDefinition now = keyCubes.Find(k => k.Cell == i);
@@ -417,7 +420,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetLock(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks)) return false;
+            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge)) return false;
             int i = y * picture.Width + x;
             LockDefinition now = locks.Find(l => l.Cell == i);
             if (key == null)
@@ -448,10 +451,48 @@ namespace CubeHaul.Levels.Editing
         public bool SetCargoCapacity(int capacity)
         {
             if (picture == null || capacity < 1 || capacity > BigTruckRules.MaxCargoCapacity || capacity == cargoCapacity) return false;
-            if (capacity > 1 && (HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads)) return false;
+            if (capacity > 1 && (HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasChallenge)) return false;
             cargoCapacity = capacity;
             Difficulty = null;
             LastBuild = null;
+            Version++;
+            return true;
+        }
+
+        // ---- Challenge budget (Task 49, docs/CHALLENGE.md) ----
+
+        /// <summary>The challenge (a copy), or null: a normal level.</summary>
+        public ChallengeRules Challenge => challenge?.DeepCopy();
+
+        /// <summary>Is the level a challenge (it is then written as schema version 2)?</summary>
+        public bool HasChallenge => challenge != null;
+
+        /// <summary>
+        /// Makes the level a challenge: a budget of 0 to 99 tactic points and the tactics allowed, each with a cost of 1 to
+        /// 99 (an unknown tactic is refused). Not in a level with another mechanic (not combined yet): false then, or for
+        /// anything out of range. The game itself does not change, so the tray and its difficulty stay.
+        /// </summary>
+        public bool SetChallenge(int budget, IEnumerable<KeyValuePair<string, int>> actions)
+        {
+            if (picture == null || budget < ChallengeRules.MinBudget || budget > ChallengeRules.MaxBudget) return false;
+            if (HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasBigTrucks) return false;
+            var rules = new ChallengeRules { Budget = budget };
+            if (actions != null)
+                foreach (KeyValuePair<string, int> a in actions)
+                {
+                    if (!ChallengeActions.IsKnown(a.Key) || a.Value < ChallengeRules.MinCost || a.Value > ChallengeRules.MaxCost) return false;
+                    rules.Actions[a.Key] = a.Value;
+                }
+            challenge = rules;
+            Version++;
+            return true;
+        }
+
+        /// <summary>Back to a normal level. False if it was not a challenge.</summary>
+        public bool ClearChallenge()
+        {
+            if (challenge == null) return false;
+            challenge = null;
             Version++;
             return true;
         }
@@ -483,7 +524,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (color < Cells.Empty || color >= picture.Palette.Length) return false;
-            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys || HasRoads || HasBigTrucks)) return false;
+            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys || HasRoads || HasBigTrucks || HasChallenge)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             StackedCubeDefinition now = stacked.Find(c => c.Cell == i);
@@ -546,7 +587,7 @@ namespace CubeHaul.Levels.Editing
         bool SetRoad(int x, int y, Side side, int? collect, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (HasMystery || HasIce || HasStacked || HasBigTrucks) return false; // combined with keys only (docs/MECHANICS.md)
+            if (HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge) return false; // combined with keys only (docs/MECHANICS.md)
             bool onEdge = side == Side.Top ? y == 0 : side == Side.Bottom ? y == picture.Height - 1 : side == Side.Left ? x == 0 : x == picture.Width - 1;
             bool openAlready = side == Side.Bottom || (side == Side.Top ? edges == OpenEdges.All : edges != OpenEdges.Bottom);
             if (!onEdge || openAlready) return false;
@@ -666,6 +707,8 @@ namespace CubeHaul.Levels.Editing
                     ? new LevelRules { Mechanics = new[] { Mechanics.BigTrucksName }, BigTrucks = new BigTruckRules(cargoCapacity) }
                     : HasStacked
                     ? new LevelRules { Mechanics = new[] { Mechanics.StackedName }, Stacked = new StackedRules(stacked.ToArray()) }
+                    : HasChallenge
+                    ? new LevelRules { Mechanics = new[] { Mechanics.ChallengeName }, Challenge = challenge.DeepCopy() }
                     : null,
                 Generation = generation.DeepCopy(),
                 Tray = Tray?.DeepCopy(),
@@ -700,7 +743,7 @@ namespace CubeHaul.Levels.Editing
             {
                 LevelDefinition level = ToDefinition();
                 MechanicCheck.Result dead = MechanicCheck.Analyze(level);
-                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasRoads ? "road openings" : HasKeys ? "locked cubes" : HasStacked ? "stacked cubes" : HasBigTrucks ? "big trucks" : "multi-color crates";
+                string what = HasMystery ? "mystery cubes" : HasIce ? "iced cubes" : HasRoads ? "road openings" : HasKeys ? "locked cubes" : HasStacked ? "stacked cubes" : HasBigTrucks ? "big trucks" : HasChallenge ? "challenge" : "multi-color crates";
                 if (!dead.AllClear)
                     problems.Add($"its {what} leave a dead end: {dead.Stranded} cubes can never be collected, whatever the tray");
                 else if (IsGenerated)

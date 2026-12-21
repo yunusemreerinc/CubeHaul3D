@@ -143,6 +143,114 @@
     ],
     "schemaRejects": true
   },
+  "challenge-actions-array.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/challenge/actions"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-budget-negative.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/challenge/budget"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-budget-string.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/challenge/budget"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-budget-too-big.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/challenge/budget"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-combined-bigtrucks.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "challenge-cost-fraction.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/rules/challenge/actions/shuffle"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-cost-zero.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/rules/challenge/actions/undo"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-missing-actions.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/rules/challenge/actions"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-not-enabled.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_NOT_ENABLED",
+        "path": "/rules/challenge"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-unknown-action.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/rules/challenge/actions/tap"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-unknown-field.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/rules/challenge/limit"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "challenge-without-data.json": {
+    "errors": [
+      {
+        "code": "MECHANIC_WITHOUT_DATA",
+        "path": "/rules/mechanics/0"
+      }
+    ],
+    "schemaRejects": true
+  },
   "column-count-mismatch.json": {
     "errors": [
       {

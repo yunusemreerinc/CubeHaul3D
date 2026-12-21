@@ -1,4 +1,5 @@
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Challenge;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Hints;
@@ -43,6 +44,8 @@ namespace CubeHaul.UI.Hints
 
         RectTransform root, card;
         Image ring;
+        // The last crate hint paid for (Task 49): asked again for the same game, it is shown again for nothing.
+        HintResult lastPaid;
         Text text;
         BoosterPolicy policy;
         HintSearch search;
@@ -109,12 +112,17 @@ namespace CubeHaul.UI.Hints
 
         void OnLevelStarted(GameSessionDriver d)
         {
+            lastPaid = null;
             Clear();
             Policy.NewLevel();
         }
 
-        /// <summary>A hint can be asked for now: a level being played, no menu over it, not the tutorial, uses left, coins.</summary>
-        public bool CanRequest => CanPress && driver.CanAfford(EconomyProducts.Hint);
+        /// <summary>
+        /// A hint can be asked for now: a level being played, no menu over it, not the tutorial, uses left, coins, and in
+        /// a challenge (Task 49) the hint allowed with tactic points for it.
+        /// </summary>
+        public bool CanRequest =>
+            CanPress && driver.CanAfford(EconomyProducts.Hint) && driver.ChallengeBlockerFor(EconomyProducts.Hint) == ChallengeBlock.None;
 
         /// <summary>The button answers a press: as <see cref="CanRequest"/>, coins or not (a press then says what is missing).</summary>
         bool CanPress =>
@@ -124,10 +132,24 @@ namespace CubeHaul.UI.Hints
         /// <summary>Starts a hint for the game as it is now (the one showing goes). False when none can be asked for.</summary>
         public bool Request()
         {
+            // In a challenge a second press asks for nothing new (Task 49): a search under way goes on, and the hint paid
+            // for the game as it is is shown again for nothing, so a double tap never pays twice for the same answer.
+            if (CanPress && driver.IsChallenge)
+            {
+                if (search != null && search.Session == driver.Session && !search.IsStale) return true;
+                HintResult paid = Showing ?? lastPaid;
+                if (paid != null && HintSearch.KeyOf(driver.Session.Game) == paid.StateKey)
+                {
+                    Showing = paid;
+                    ShowText(HintTexts.Get(paid.TextKey));
+                    hideAt = Time.unscaledTime + ShowSeconds;
+                    return true;
+                }
+            }
             if (CanPress && !CanRequest)
             {
                 Clear();
-                ShowNoCoins();
+                ShowRefusal();
                 return false;
             }
             if (!CanRequest) return false;
@@ -187,14 +209,27 @@ namespace CubeHaul.UI.Hints
             if (result.Kind == HintKind.Tap && driver != null && !driver.PayForHint())
             {
                 Showing = null;
-                ShowNoCoins();
+                ShowRefusal();
                 return;
             }
             Showing = result;
+            if (result.Kind == HintKind.Tap) lastPaid = result;
             ShowText(HintTexts.Get(result.TextKey));
             hideAt = Time.unscaledTime + ShowSeconds;
             // The play's help tally (its stars, Task 36) counts it too.
             if (result.Kind == HintKind.Tap && Policy.Spend(BoosterKind.Hint) && driver != null) driver.NoteHintUsed();
+        }
+
+        /// <summary>The card says why no hint: the challenge's no (Task 49) first, else not enough coins.</summary>
+        void ShowRefusal()
+        {
+            if (driver != null && driver.ChallengeBlockerFor(EconomyProducts.Hint) != ChallengeBlock.None)
+            {
+                ShowText(driver.ChallengeBlockText(EconomyProducts.Hint));
+                hideAt = Time.unscaledTime + ShowSeconds;
+                return;
+            }
+            ShowNoCoins();
         }
 
         /// <summary>The card says a hint costs more coins than there are.</summary>

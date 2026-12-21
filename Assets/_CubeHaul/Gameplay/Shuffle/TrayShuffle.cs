@@ -36,6 +36,10 @@ namespace CubeHaul.Gameplay.Shuffle
         NoneLeft,
         /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
         NoCoins,
+        /// <summary>A challenge level (Task 49, docs/CHALLENGE.md) that does not allow this tactic.</summary>
+        NotInChallenge,
+        /// <summary>A challenge level whose tactic budget cannot pay for it (Task 49); nothing is spent.</summary>
+        NoBudget,
     }
 
     /// <summary>How good the new order looked when it was chosen. Never a guarantee (see <see cref="WinFound"/>).</summary>
@@ -352,6 +356,8 @@ namespace CubeHaul.Gameplay.Shuffle
         public const string Locked = "shuffle.block.locked";
         public const string NoneLeft = "shuffle.block.none_left";
         public const string NoCoins = "shuffle.block.no_coins";
+        public const string NotInChallenge = "shuffle.block.not_in_challenge";
+        public const string NoBudget = "shuffle.block.no_budget";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -370,6 +376,8 @@ namespace CubeHaul.Gameplay.Shuffle
             [Locked] = "No Shuffle in the tutorial.",
             [NoneLeft] = "No Shuffles left for this level.",
             [NoCoins] = "Not enough coins for a Shuffle.",
+            [NotInChallenge] = "This challenge does not allow Shuffle.",
+            [NoBudget] = "Not enough tactic budget for a Shuffle.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -401,6 +409,8 @@ namespace CubeHaul.Gameplay.Shuffle
                 case ShuffleBlock.NotPlaying: return NotPlaying;
                 case ShuffleBlock.Locked: return Locked;
                 case ShuffleBlock.NoCoins: return NoCoins;
+                case ShuffleBlock.NotInChallenge: return NotInChallenge;
+                case ShuffleBlock.NoBudget: return NoBudget;
                 default: return NoneLeft;
             }
         }

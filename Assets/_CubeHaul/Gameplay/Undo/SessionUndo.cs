@@ -30,6 +30,10 @@ namespace CubeHaul.Gameplay.Undo
         ShuffleSince,
         /// <summary>Not enough coins for it (the economy on, Task 37, docs/ECONOMY.md); nothing is paid.</summary>
         NoCoins,
+        /// <summary>A challenge level (Task 49, docs/CHALLENGE.md) that does not allow this tactic.</summary>
+        NotInChallenge,
+        /// <summary>A challenge level whose tactic budget cannot pay for it (Task 49); nothing is spent.</summary>
+        NoBudget,
     }
 
     /// <summary>
@@ -208,6 +212,8 @@ namespace CubeHaul.Gameplay.Undo
         public const string WildTruckSince = "undo.block.wild_truck";
         public const string ShuffleSince = "undo.block.shuffle";
         public const string NoCoins = "undo.block.no_coins";
+        public const string NotInChallenge = "undo.block.not_in_challenge";
+        public const string NoBudget = "undo.block.no_budget";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -223,6 +229,8 @@ namespace CubeHaul.Gameplay.Undo
             [WildTruckSince] = "A Wild Truck was sent after that move, so it can't be undone.",
             [ShuffleSince] = "The tray was shuffled after that move, so it can't be undone.",
             [NoCoins] = "Not enough coins for an undo.",
+            [NotInChallenge] = "This challenge does not allow Undo.",
+            [NoBudget] = "Not enough tactic budget for an Undo.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -244,6 +252,8 @@ namespace CubeHaul.Gameplay.Undo
                 case UndoBlock.WildTruckSince: return WildTruckSince;
                 case UndoBlock.ShuffleSince: return ShuffleSince;
                 case UndoBlock.NoCoins: return NoCoins;
+                case UndoBlock.NotInChallenge: return NotInChallenge;
+                case UndoBlock.NoBudget: return NoBudget;
                 default: return NoneLeft;
             }
         }

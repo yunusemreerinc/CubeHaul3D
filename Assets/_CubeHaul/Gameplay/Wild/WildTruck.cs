@@ -41,6 +41,10 @@ namespace CubeHaul.Gameplay.Wild
         Frozen,
         /// <summary>A locked cube (Task 44): no truck may be sent for it until its key's cube has been collected.</summary>
         KeyLocked,
+        /// <summary>A challenge level (Task 49, docs/CHALLENGE.md) that does not allow this tactic.</summary>
+        NotInChallenge,
+        /// <summary>A challenge level whose tactic budget cannot pay for it (Task 49); nothing is spent.</summary>
+        NoBudget,
     }
 
     /// <summary>The Wild Truck's texts (English; keys for the localization to come).</summary>
@@ -64,6 +68,8 @@ namespace CubeHaul.Gameplay.Wild
         public const string Hidden = "wild.block.hidden";
         public const string Frozen = "wild.block.frozen";
         public const string KeyLocked = "wild.block.key_locked";
+        public const string NotInChallenge = "wild.block.not_in_challenge";
+        public const string NoBudget = "wild.block.no_budget";
 
         static readonly Dictionary<string, string> English = new Dictionary<string, string>(StringComparer.Ordinal)
         {
@@ -85,6 +91,8 @@ namespace CubeHaul.Gameplay.Wild
             [Hidden] = "That cube's color is still a mystery.",
             [Frozen] = "That cube is still frozen.",
             [KeyLocked] = "That cube is locked: collect its key first.",
+            [NotInChallenge] = "This challenge does not allow the Wild Truck.",
+            [NoBudget] = "Not enough tactic budget for a Wild Truck.",
         };
 
         public static IEnumerable<string> Keys => English.Keys;
@@ -111,6 +119,8 @@ namespace CubeHaul.Gameplay.Wild
                 case WildBlock.Hidden: return Hidden;
                 case WildBlock.Frozen: return Frozen;
                 case WildBlock.KeyLocked: return KeyLocked;
+                case WildBlock.NotInChallenge: return NotInChallenge;
+                case WildBlock.NoBudget: return NoBudget;
                 default: return NoneLeft;
             }
         }

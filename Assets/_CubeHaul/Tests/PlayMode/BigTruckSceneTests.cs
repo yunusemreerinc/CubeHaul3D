@@ -81,8 +81,9 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(v.Pips.Count(p => p.gameObject.activeSelf), Is.EqualTo(2), "a pip a cube it can haul");
             Assert.That((v.PipsFilled, v.CargoShown, v.Cargo.enabled), Is.EqualTo((0, 0, false)), "empty; the cargo is the stack");
 
-            // Up on the board: the body a little bigger than a classic truck's.
-            for (int f = 0; f < 3000 && !(big.State == TruckState.Out && big.Fade >= 1); f++) Frame(driver);
+            // Up on the board: the body a little bigger than a classic truck's. Fully up at both ends of the step drawn:
+            // the view draws between the last two steps, so with only the newest at 1 the scale could still be climbing.
+            for (int f = 0; f < 3000 && !(big.State == TruckState.Out && big.Fade >= 1 && big.PreviousFade >= 1); f++) Frame(driver);
             float expected = (float)(big.CarScale * CargoLook.BodyScale(2) * WorldMapper.UnitsPerDesign);
             Assert.That(v.transform.localScale.x, Is.EqualTo(expected).Within(expected * 1e-3f));
 

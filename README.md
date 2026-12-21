@@ -69,7 +69,7 @@ Sahnedeki geri alma PlayMode testlerinde (`UndoSceneTests`); bunlar yalnızca Un
 
 Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
-## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar, katmanlı küpler, yol açılmaları, büyük kamyonlar
+## Opsiyonel mekanikler: gizemli küpler, buzlu küpler, anahtar ve kilitler, çok renkli kasalar, katmanlı küpler, yol açılmaları, büyük kamyonlar, taktik bütçeli challenge
 
 Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
 görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
@@ -94,6 +94,12 @@ toplamadan sonra o an ulaşılabilir bir sonraki küpü claim eder, yoksa kısmi
 daha az kamyon gider, küp sayısı değişmez. Ekranda kasa göndereceği kamyon sayısını ve köşesinde "×N" rozetini gösterir
 (6 küp, kapasite 2 → "3" ve "×2"). Kasada yüksek kenarlar, kapasite pip'leri, küp başına ankraj. Örnek:
 `LevelFormat/examples/heavy-haul.level.json`, **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
+Sekizincisi **taktik bütçeli challenge** (Görev 49): tahta klasiktir, kasaya dokunmak ücretsizdir (klasik bölümde her
+kasa tam bir kez dokunulduğundan düz bir hamle sınırı anlamsızdır). Bölüm izin verdiği taktiklere (ipucu, undo, Wild
+Truck, Shuffle, +1 Slot) maliyet koyar ve hepsine yetmeyen bir bütçe verir; puan yalnızca işe yarayan taktikten düşer,
+undo geri vermez, restart dolu başlatır, bütçe bitince oyun normal sürer. Coin'den ayrıdır. Örnek:
+`LevelFormat/examples/tactic-budget.level.json`, **CubeHaul ▸ Levels ▸ Play Challenge Sample**. Ayrıntılar:
+[docs/CHALLENGE.md](docs/CHALLENGE.md).
 Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
 ```bash

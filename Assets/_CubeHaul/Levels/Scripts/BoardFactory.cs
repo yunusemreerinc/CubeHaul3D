@@ -22,5 +22,8 @@ namespace CubeHaul.Levels
 
         /// <summary>Cubes a truck hauls in one trip in this level (Task 48): 1 unless it turns big trucks on.</summary>
         public static int CargoCapacity(this LevelDefinition level) => level.Rules?.CargoCapacity() ?? 1;
+
+        /// <summary>The level's challenge budget and tactics (Task 49), or null: a normal level.</summary>
+        public static ChallengeRules Challenge(this LevelDefinition level) => level.Rules?.ActiveChallenge();
     }
 }

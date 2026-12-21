@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Challenge;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
 using CubeHaul.Gameplay.Flow;
@@ -82,6 +83,7 @@ namespace CubeHaul.Presentation.Session
         readonly GameFlow flow = new GameFlow();
         readonly SessionUndo undo = new SessionUndo();
         readonly LevelRunTally help = new LevelRunTally();
+        ChallengeBudget challenge;
         int retries;
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
@@ -515,6 +517,11 @@ namespace CubeHaul.Presentation.Session
             WildPolicy.NewLevel();
             ShufflePolicy.NewLevel();
             level = definition;
+            // The challenge's tactic budget (Task 49) starts full on every start, restart and leave; an undo never
+            // gives any back (it lives here, outside the session the undo restores). Null for every normal level.
+            if (challenge != null) challenge.Spent -= OnChallengeSpent;
+            challenge = ChallengeBudget.For(level);
+            if (challenge != null) challenge.Spent += OnChallengeSpent;
             var session = GameSession.For(level);
             // The Shuffle's numbers (Task 35): the same level gives the same orders on every device and every start.
             session.Seed = TrayShuffle.SeedFor(level.LevelId);
@@ -643,11 +650,13 @@ namespace CubeHaul.Presentation.Session
             {
                 if (loop == null) return UndoBlock.NotPlaying;
                 if (TapFilter != null) return UndoBlock.Locked;
+                if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NotAllowed) return UndoBlock.NotInChallenge;
                 UndoBlock b = undo.BlockerFor(loop.Session);
                 if (b == UndoBlock.Won) return b;
                 if (Paused || flow.Screen == FlowScreen.Start) return UndoBlock.NotPlaying;
                 if (b != UndoBlock.None) return b;
                 if (!UndoPolicy.CanUse(BoosterKind.Undo)) return UndoBlock.NoneLeft;
+                if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NoBudget) return UndoBlock.NoBudget;
                 return CanAfford(EconomyProducts.Undo) ? UndoBlock.None : UndoBlock.NoCoins;
             }
         }
@@ -674,6 +683,7 @@ namespace CubeHaul.Presentation.Session
                 help.Record(BoosterKind.Undo);
                 Adopt(restored, remainder);
                 Pay(purchase);
+                challenge?.Spend(EconomyProducts.Undo);
                 Undone?.Invoke(this);
                 return true;
             }
@@ -712,7 +722,7 @@ namespace CubeHaul.Presentation.Session
         {
             get
             {
-                if (!wildTruck) return WildBlock.Disabled;
+                if (!WildTruckAvailable) return challenge != null ? WildBlock.NotInChallenge : WildBlock.Disabled;
                 if (loop == null) return WildBlock.NotPlaying;
                 if (TapFilter != null) return WildBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
@@ -720,6 +730,7 @@ namespace CubeHaul.Presentation.Session
                 if (Paused || flow.Screen == FlowScreen.Start) return WildBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return WildBlock.Stuck;
                 if (!WildPolicy.CanUse(BoosterKind.WildTruck)) return WildBlock.NoneLeft;
+                if (ChallengeBlockerFor(EconomyProducts.WildTruck) == ChallengeBlock.NoBudget) return WildBlock.NoBudget;
                 return CanAfford(EconomyProducts.WildTruck) ? WildBlock.None : WildBlock.NoCoins;
             }
         }
@@ -750,6 +761,7 @@ namespace CubeHaul.Presentation.Session
                 WildPolicy.Spend(BoosterKind.WildTruck);
                 help.Record(BoosterKind.WildTruck);
                 Pay(purchase);
+                challenge?.Spend(EconomyProducts.WildTruck);
                 WildTruckSent?.Invoke(truck);
                 return truck;
             }
@@ -787,7 +799,7 @@ namespace CubeHaul.Presentation.Session
         {
             get
             {
-                if (!shuffle) return ShuffleBlock.Disabled;
+                if (!ShuffleAvailable) return challenge != null ? ShuffleBlock.NotInChallenge : ShuffleBlock.Disabled;
                 if (loop == null) return ShuffleBlock.NotPlaying;
                 if (TapFilter != null) return ShuffleBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
@@ -795,6 +807,7 @@ namespace CubeHaul.Presentation.Session
                 if (Paused || flow.Screen == FlowScreen.Start) return ShuffleBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return ShuffleBlock.Stuck;
                 if (!ShufflePolicy.CanUse(BoosterKind.Shuffle)) return ShuffleBlock.NoneLeft;
+                if (ChallengeBlockerFor(EconomyProducts.Shuffle) == ChallengeBlock.NoBudget) return ShuffleBlock.NoBudget;
                 return CanAfford(EconomyProducts.Shuffle) ? ShuffleBlock.None : ShuffleBlock.NoCoins;
             }
         }
@@ -830,6 +843,7 @@ namespace CubeHaul.Presentation.Session
                 ShufflePolicy.Spend(BoosterKind.Shuffle);
                 help.Record(BoosterKind.Shuffle);
                 Pay(purchase);
+                challenge?.Spend(EconomyProducts.Shuffle);
                 TrayShuffled?.Invoke(plan);
                 return plan;
             }
@@ -896,6 +910,12 @@ namespace CubeHaul.Presentation.Session
         public bool AddSlot()
         {
             if (loop == null || !loop.Session.CanAddSlot) return false;
+            ChallengeBlock tactic = ChallengeBlockerFor(EconomyProducts.AddSlot);
+            if (tactic != ChallengeBlock.None)
+            {
+                ChallengeRefused?.Invoke(EconomyProducts.AddSlot, tactic);
+                return false;
+            }
             CoinPurchase purchase = BeginPurchase(EconomyProducts.AddSlot);
             if (purchase != null && !purchase.Ok)
             {
@@ -907,6 +927,7 @@ namespace CubeHaul.Presentation.Session
                 if (!loop.Session.AddSlot()) return false;
                 help.RecordSlotAdd();
                 Pay(purchase);
+                challenge?.Spend(EconomyProducts.AddSlot);
                 return true;
             }
             finally
@@ -915,8 +936,11 @@ namespace CubeHaul.Presentation.Session
             }
         }
 
-        /// <summary>+1 Slot is still there this level (the game's rule; the coins are <see cref="CanAffordAddSlot"/>).</summary>
-        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot;
+        /// <summary>
+        /// +1 Slot is still there this level (the game's rule, and in a challenge its tactic allowed and affordable, Task
+        /// 49; the coins are <see cref="CanAffordAddSlot"/>).
+        /// </summary>
+        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot && ChallengeBlockerFor(EconomyProducts.AddSlot) == ChallengeBlock.None;
 
         /// <summary>The coins for +1 Slot are there (always, with the economy off).</summary>
         public bool CanAffordAddSlot => CanAfford(EconomyProducts.AddSlot);
@@ -1023,14 +1047,20 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public bool PayForHint()
         {
+            ChallengeBlock tactic = ChallengeBlockerFor(EconomyProducts.Hint);
+            if (tactic != ChallengeBlock.None)
+            {
+                ChallengeRefused?.Invoke(EconomyProducts.Hint, tactic);
+                return false;
+            }
             CoinPurchase purchase = BeginPurchase(EconomyProducts.Hint);
-            if (purchase == null) return true;
-            if (!purchase.Ok)
+            if (purchase != null && !purchase.Ok)
             {
                 PurchaseRefused?.Invoke(EconomyProducts.Hint);
                 return false;
             }
             Pay(purchase);
+            challenge?.Spend(EconomyProducts.Hint);
             return true;
         }
 
@@ -1054,6 +1084,38 @@ namespace CubeHaul.Presentation.Session
             if (purchase == null || !purchase.Commit()) return;
             if (purchase.Transaction != null) Save();
         }
+
+        // ---- Challenge levels (Task 49, docs/CHALLENGE.md) ----
+
+        /// <summary>
+        /// The tactic budget of the level being played when it is a challenge, else null (every normal level: nothing
+        /// below changes them). Crate taps are always free; the tactics the level allows cost tactic points, charged only
+        /// once the tactic worked. A new one, full, on every start and restart.
+        /// </summary>
+        public ChallengeBudget Challenge => challenge;
+
+        public bool IsChallenge => challenge != null;
+
+        /// <summary>A tactic was paid for from the challenge's budget (after it worked).</summary>
+        public event Action<ChallengeSpend> ChallengeSpent;
+
+        /// <summary>A tactic was refused by the challenge (not allowed, or not enough tactic points): nothing happened.</summary>
+        public event Action<string, ChallengeBlock> ChallengeRefused;
+
+        /// <summary>Why the challenge says no to the tactic now (None: no challenge, or it can be paid for).</summary>
+        public ChallengeBlock ChallengeBlockerFor(string action) => challenge?.BlockerFor(action) ?? ChallengeBlock.None;
+
+        /// <summary>Why the challenge says no, for the player: "Undo costs 2 tactic points; 1 left."</summary>
+        public string ChallengeBlockText(string action) =>
+            challenge == null ? "" : ChallengeTexts.BlockLine(challenge, action, challenge.BlockerFor(action));
+
+        /// <summary>The Wild Truck button is there: the mode on, or in a challenge the level allowing it (and only then).</summary>
+        public bool WildTruckAvailable => challenge != null ? challenge.Allows(EconomyProducts.WildTruck) : wildTruck;
+
+        /// <summary>The Shuffle button is there: the mode on, or in a challenge the level allowing it (and only then).</summary>
+        public bool ShuffleAvailable => challenge != null ? challenge.Allows(EconomyProducts.Shuffle) : shuffle;
+
+        void OnChallengeSpent(ChallengeSpend spend) => ChallengeSpent?.Invoke(spend);
 
         // ---- Truck skins (Task 38, docs/TRUCK_SKINS.md) ----
 

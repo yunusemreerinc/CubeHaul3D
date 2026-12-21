@@ -11,6 +11,7 @@ using CubeHaul.Presentation.Session;
 using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Challenge;
 using CubeHaul.UI.Economy;
 using CubeHaul.UI.Hints;
 using CubeHaul.UI.Shuffle;
@@ -71,6 +72,8 @@ namespace CubeHaul.UI
             public ShuffleController Shuffle;
             /// <summary>The coin economy's balance, prices and messages (Task 37); shows nothing unless the economy is on.</summary>
             public EconomyView Economy;
+            /// <summary>A challenge level's tactic budget, costs and warnings (Task 49); shows nothing in a normal level.</summary>
+            public ChallengeView Challenge;
             public BoosterBar BoosterBar;
             public GameSettings Settings;
             public GameFeedback Feedback;
@@ -341,6 +344,14 @@ namespace CubeHaul.UI
             RectTransform economyMessages = Rect("Economy Messages", canvasGo.transform);
             Stretch(economyMessages);
             c.Economy.Configure(c.Session, economyMessages, slot.GetComponent<Button>(), hint.GetComponent<Button>(), undoButton.GetComponent<Button>(),
+                wildButton.GetComponent<Button>(), shuffleButton.GetComponent<Button>());
+
+            // A challenge's tactic budget (Task 49, docs/CHALLENGE.md): the points left, each tactic's cost beside its coin
+            // price, and the warnings, on a layer of their own over the end panels.
+            RectTransform challengeLayer = Rect("Challenge", canvasGo.transform);
+            Stretch(challengeLayer);
+            c.Challenge = challengeLayer.gameObject.AddComponent<ChallengeView>();
+            c.Challenge.Configure(c.Session, null, slot.GetComponent<Button>(), hint.GetComponent<Button>(), undoButton.GetComponent<Button>(),
                 wildButton.GetComponent<Button>(), shuffleButton.GetComponent<Button>());
 
             // The tutorial over the game and its panels, under the menus (Task 31, docs/TUTORIAL.md).

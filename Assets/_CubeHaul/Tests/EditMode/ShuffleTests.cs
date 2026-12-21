@@ -433,7 +433,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((one.CanUse(BoosterKind.Shuffle), one.CanUse(BoosterKind.WildTruck)), Is.EqualTo((false, true)));
             foreach (ShuffleBlock b in Enum.GetValues(typeof(ShuffleBlock)))
                 Assert.That(ShuffleTexts.Get(ShuffleTexts.KeyOf(b)), Does.Not.StartWith("shuffle."), b.ToString());
-            Assert.That(ShuffleTexts.Keys.Count(), Is.EqualTo(15));
+            // Task 49 added the challenge's two (shuffle.block.not_in_challenge, shuffle.block.no_budget).
+            Assert.That(ShuffleTexts.Keys.Count(), Is.EqualTo(17));
             Assert.That(ShuffleTexts.Get(ShuffleTexts.Button), Is.EqualTo("Shuffle"));
             Assert.That(ShuffleTexts.Get(ShuffleTexts.DonePlayable), Does.Contain("no sure win"), "says when solvability was not shown");
         }
