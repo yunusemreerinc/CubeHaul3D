@@ -93,7 +93,9 @@ namespace CubeHaul.Tests.PlayMode
             int landings = trucks.Landings;
             for (int f = 0; f < 3000 && big.CargoShown < 1; f++) Frame(driver);
             Assert.That((v.CargoShown, v.Stack[0].enabled, v.Stack[1].enabled, v.PipsFilled), Is.EqualTo((1, true, false, 1)));
-            Assert.That(trucks.Landings, Is.EqualTo(landings + 1), "one puff");
+            // Counted for this truck: other trucks keep landing cubes meanwhile.
+            Assert.That(trucks.LandingsOf(big), Is.EqualTo(1), "one puff");
+            Assert.That(trucks.Landings, Is.GreaterThanOrEqualTo(landings + 1));
             Assert.That(v.Pips[0].sharedMaterial, Is.SameAs(v.Cargo.sharedMaterial), "the pip in the cube's color");
             Assert.That(v.Pips[1].sharedMaterial, Is.Not.SameAs(v.Cargo.sharedMaterial), "the room left");
 
@@ -108,7 +110,8 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(Flat(flying.transform.position, v.CargoAnchor(1).position), Is.LessThan(start), "toward its own place");
             for (int f = 0; f < 3000 && big.CargoShown < 2; f++) Frame(driver);
             Assert.That((v.CargoShown, v.Stack[0].enabled, v.Stack[1].enabled, v.PipsFilled), Is.EqualTo((2, true, true, 2)));
-            Assert.That(trucks.Landings, Is.EqualTo(landings + 2), "its own puff");
+            Assert.That(trucks.LandingsOf(big), Is.EqualTo(2), "its own puff");
+            Assert.That(trucks.Landings, Is.GreaterThanOrEqualTo(landings + 2));
             Assert.That(Vector3.Distance(v.CargoAnchor(0).position, v.CargoAnchor(1).position), Is.GreaterThan(0.01f), "two places");
         }
 
