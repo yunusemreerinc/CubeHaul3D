@@ -18,6 +18,16 @@
     {"levelId": "animal-woodpecker", "name": "Woodpecker", "themeId": "animals", "image": "animal-woodpecker.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 22, "shuffle": 0.2, "targetWinRate": 0.625},
     {"levelId": "animal-guinea-pig", "name": "Guinea Pig", "themeId": "animals", "image": "animal-guinea-pig.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 17, "shuffle": 2.0, "targetWinRate": 0.625},
     {"levelId": "animal-squirrel", "name": "Squirrel", "themeId": "animals", "image": "animal-squirrel.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.542},
-    {"levelId": "animal-toucan", "name": "Toucan", "themeId": "animals", "image": "animal-toucan.png", "gridSize": 44, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 1.0, "targetWinRate": 0.5}
+    {"levelId": "animal-toucan", "name": "Toucan", "themeId": "animals", "image": "animal-toucan.png", "gridSize": 44, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 23, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "animal-firefly", "name": "Firefly", "themeId": "animals", "image": "animal-firefly.png", "gridSize": 32, "maxColors": 3, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1.0},
+    {"levelId": "animal-dragonfly", "name": "Dragonfly", "themeId": "animals", "image": "animal-dragonfly.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-praying-mantis", "name": "Praying Mantis", "themeId": "animals", "image": "animal-praying-mantis.png", "gridSize": 44, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-stag-beetle", "name": "Stag Beetle", "themeId": "animals", "image": "animal-stag-beetle.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-flying-squirrel", "name": "Flying Squirrel", "themeId": "animals", "image": "animal-flying-squirrel.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-wombat", "name": "Wombat", "themeId": "animals", "image": "animal-wombat.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-sugar-glider", "name": "Sugar Glider", "themeId": "animals", "image": "animal-sugar-glider.png", "gridSize": 44, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-echidna", "name": "Echidna", "themeId": "animals", "image": "animal-echidna.png", "gridSize": 44, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-kingfisher", "name": "Kingfisher", "themeId": "animals", "image": "animal-kingfisher.png", "gridSize": 44, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "animal-shoebill", "name": "Shoebill", "themeId": "animals", "image": "animal-shoebill.png", "gridSize": 44, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
   ]
 }
