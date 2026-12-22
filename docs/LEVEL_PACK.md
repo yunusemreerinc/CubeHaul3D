@@ -76,6 +76,10 @@
   Numbers'a Roma rakamlarıyla 1–100. Oyundaki beş temaya 150, rafa 1630 bölüm. Her biri temasında eskilerin arasına
   zorluğuna göre yerleşti (§3'teki tablolar ve her bölümün "active-theme-expansion eklemesi" maddesi). 34 bölümlük
   temalar artık 64 (üçü 54), Traffic Signs 137, Numbers 200, Emojis 1683 bölüm. Eklenenlerin çoğu Easy.
+- **Bu iki eklemenin klasörleri silindi:** `LevelsToBeAdded/`'daki 57 tema klasörü ve `active-theme-expansion-2/3/4`
+  artık depoda yok; bu belgedeki ve testlerdeki yollar bölümlerin nereden geldiğini anlatıyor. Kaynak resimler ve
+  `pack.json` girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`). Henüz eklenmeyen
+  `active-theme-expansion-5` duruyor.
 
 Toplam 5655 bölüm var: oyunda 347'si (346'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5308'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
