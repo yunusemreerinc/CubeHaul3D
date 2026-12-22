@@ -4,7 +4,8 @@
 #
 # - quick: everything but the per-level cases in the Content category (a few minutes).
 # - content: the Content category, in three shards that run side by side.
-# - unity-nunit: every EditMode test again on Unity's NUnit (3.5), which asserts differently from the 3.14 above.
+# - unity-nunit: every EditMode test again on Unity's NUnit (3.5), which asserts differently from the 3.14 above, in
+#   four shards side by side: the same split as quick and content (all of it in one job takes over an hour).
 name: Tests
 
 on:
@@ -63,11 +64,24 @@ jobs:
 
   unity-nunit:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: quick
+            filter: TestCategory!=Content
+          - shard: difficulties
+            filter: TestCategory=Content&FullyQualifiedName~.DifficultyTests.
+          - shard: packs
+            filter: TestCategory=Content&FullyQualifiedName~.StarterPackTests.
+          - shard: rules
+            filter: TestCategory=Content&FullyQualifiedName!~.DifficultyTests.&FullyQualifiedName!~.StarterPackTests.
+    name: unity-nunit (${{ matrix.shard }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: EditMode tests on Unity's NUnit 3.5
-        run: dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun
+      - name: EditMode tests on Unity's NUnit 3.5 (${{ matrix.shard }})
+        run: dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun --filter "${{ matrix.filter }}"
