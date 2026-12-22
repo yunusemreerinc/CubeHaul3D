@@ -84,12 +84,14 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 5655 bölümün hepsinde (oyundaki 347'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
+**Sonuç:** 6225 bölümün hepsinde (oyundaki 397'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
 - University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
 - `active-theme-expansion-2/3/4`'ten 25 bölümün Medium'u bandın altında (%21–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
 - Bu 25 bölümün dördü oyunda: Food'un Bibimbap Bowl'u (Very Easy %79, Easy %71, Medium %21) ile Focaccia Tray'i (Medium %42), Fruits'in Black Sapote'u (%54) ile Cornelian Cherry'si (%50).
 - Bibimbap Bowl hangi ayarla olursa olsun zor: `tiers --redo food-bibimbap-bowl` aynı beş dosyayı veriyor, en hafif ayarları bile %79. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla tek istisnası.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
+
+`active-theme-expansion-5`'in 570 bölümünün hepsi bantlarda; istisnası yok.
 
 Very Easy, Bibimbap Bowl (%79) ile iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
@@ -142,7 +144,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 346 bölümün resmi (raftakilerinki `LevelShelf/docs/levels`'ta).
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 396 bölümün resmi (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,
