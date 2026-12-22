@@ -200,7 +200,8 @@ sırasında oyunda yalnızca altı tema (346 bölüm) var, diğerleri `LevelShel
 - **GitHub Actions (`.github/workflows/tests.yml`):** Her PR'da ve `main`'e her push'ta Unity'siz testler:
   - `quick` işi: `.meta` denetimi, `Content` dışı testler ve TypeScript testleri.
   - `content` işleri: `Content` kategorisi üç parçada yan yana (zorluklar, paketler, kurallar).
-  - `unity-nunit` işi: bütün EditMode testleri bir kez daha, Unity'nin NUnit 3.5'iyle (`CubeHaul.UnityNUnitRun`, §6).
+  - `unity-nunit` işleri: bütün EditMode testleri bir kez daha, Unity'nin NUnit 3.5'iyle (`CubeHaul.UnityNUnitRun`, §6);
+    aynı bölünmeyle dört parçada yan yana (hızlılar, zorluklar, paketler, kurallar), çünkü tek işte bir saati aşıyor.
 
   Depo açık olduğu için dakikalar ücretsiz. Unity'nin kendi EditMode/PlayMode koşusu yine Unity'li bir makinede.
 

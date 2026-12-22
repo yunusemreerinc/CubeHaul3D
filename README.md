@@ -320,7 +320,7 @@ adımda kesilirse kesilsin son geçerli kayıt geri yükleniyor. Ayrıntılar: [
 `dotnet test CubeHaul.Tests` EditMode testlerini NUnit 3.14 ile koşuyor; Unity ise NUnit 3.5 kullanıyor ve bazı
 assert'leri farklı değerlendiriyor. Örneğin tuple içindeki bir dizi Unity'de içeriğine göre değil referansa göre
 karşılaştırılıyor, bu yüzden 3.14'te geçen bir test Unity'de düşebiliyor. Aynı testler NUnit 3.5 ile de koşuyor; CI'da
-`unity-nunit` işi bu. Ayrıntılar: [docs/UNITY_PROJECT.md](docs/UNITY_PROJECT.md) §6.
+`unity-nunit` işleri bu. Ayrıntılar: [docs/UNITY_PROJECT.md](docs/UNITY_PROJECT.md) §6.
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.UnityNUnitRun
