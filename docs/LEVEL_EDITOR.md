@@ -116,6 +116,11 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - Oyun değişmediği için tepsi ve zorluk korunur. Önizleme açıklaması `· BUDGET N` ekler. Pencere aracı yok (Görev 59).
 - **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Challenge Sample** ([`CHALLENGE.md`](CHALLENGE.md)).
 
+### Boss (Görev 50)
+
+Boss aracı yok. Aşamalar normal bölüm olarak hazırlanır, `*.boss.json` içine konur ve `BossValidator` + `BossCheck` ile
+denetlenir. Örnek: **CubeHaul ▸ Levels ▸ Play Boss Sample** ([`BOSS.md`](BOSS.md)).
+
 ## 2. Pencere
 
 1. **Picture:**

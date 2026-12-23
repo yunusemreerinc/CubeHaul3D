@@ -99,9 +99,9 @@ namespace CubeHaul.Gameplay.Flow
 
         /// <summary>
         /// Leaving needs a yes only in a level being played: the start screen has nothing to lose and a result panel is
-        /// already saved.
+        /// already saved. A boss between two stages (Task 50) is still being played: leaving loses the stages cleared.
         /// </summary>
-        public static bool NeedsLeaveConfirm(FlowScreen flow) => flow == FlowScreen.Playing;
+        public static bool NeedsLeaveConfirm(FlowScreen flow) => flow == FlowScreen.Playing || flow == FlowScreen.StageCleared;
 
         /// <summary>
         /// The back key, topmost first: the leave dialog, then the settings, then the garage's purchase question, then

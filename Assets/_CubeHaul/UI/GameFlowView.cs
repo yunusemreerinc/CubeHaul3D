@@ -1,6 +1,7 @@
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Presentation.Session;
+using CubeHaul.UI.Boss;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Menu;
 using UnityEngine;
@@ -16,7 +17,8 @@ namespace CubeHaul.UI
     /// <item><b>Won</b> ("Picture complete!"): the stars of the play and why, and the level's best (Task 36,
     /// docs/STARS.md); Next level; after a theme's last level, All themes (the theme menu, Task 20), or Back to level 1
     /// without themes. A level from outside the catalog (the tutorial, a test level) records nothing and shows no stars.</item>
-    /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry.</item>
+    /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry (in a boss: this stage).</item>
+    /// <item><b>StageCleared</b> (a boss between two stages, Task 50): the dim layer only, under BossView's curtain.</item>
     /// </list>
     /// Which one shows is <see cref="GameSessionDriver.Screen"/>: the won and stuck panels open only once every truck
     /// is home (GameFlow). Listeners are added at run time; the composer saves only the objects and references.
@@ -37,6 +39,15 @@ namespace CubeHaul.UI
         StarRow wonStars;
         [SerializeField, Tooltip("The won panel's text: why these stars, and the best (Task 36).")]
         Text wonBody;
+
+        [SerializeField, Tooltip("The boss's own panels (Task 50); without them a boss ends on the won panel.")]
+        BossView bossView;
+
+        public BossView BossView
+        {
+            get => bossView;
+            set => bossView = value;
+        }
 
         /// <summary>The won panel's text when there are no stars to show (a level from outside the catalog).</summary>
         public const string PlainWonBody = "Every cube was hauled away.";
@@ -121,7 +132,7 @@ namespace CubeHaul.UI
         {
             FlowScreen screen = driver != null && driver.Session != null ? driver.Screen : FlowScreen.Playing;
             Show(startPanel, screen == FlowScreen.Start);
-            Show(wonPanel, screen == FlowScreen.Won);
+            Show(wonPanel, screen == FlowScreen.Won && !(driver.IsBoss && bossView != null)); // a boss has a panel of its own (Task 50)
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;

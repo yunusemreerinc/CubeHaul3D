@@ -124,6 +124,10 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   Diğerleri etkilenmiyor.
 - **Seçili bölüm artık yoksa ya da kilitliyse:** Açık ve tamamlanmamış ilk bölüm açılıyor.
 
+**Boss (Görev 50):** tamamlanan boss `completed` ve `stars` alanlarına `bossId` ile yazılır; aşama id'leri hiç yazılmaz,
+yarım boss kaydedilmez, şema değişmez. Katalogda olmayan id'ler gibi bölüm sayacını ve kilitleri etkilemez
+([BOSS.md](BOSS.md) §3).
+
 ## 6. Testler
 
 | Test | Nerede | Ne sınar |

@@ -392,11 +392,7 @@ namespace CubeHaul.Gameplay.Progress
                 if (!result.Won) throw new ArgumentException("only a win is recorded", nameof(result));
                 if (!string.Equals(result.LevelId, levelId, StringComparison.Ordinal)) throw new ArgumentException($"the result is for \"{result.LevelId}\", not \"{levelId}\"", nameof(result));
                 if (result.IsRecorded) throw new ArgumentException("the result was recorded already", nameof(result));
-                bool first = !Progress.IsCompleted(levelId);
-                int before = Progress.BestStars(levelId);
-                string id = Progress.IssueResultId(levelId);
-                int measured = Progress.RecordStars(levelId, result.Stars);
-                result.Stamp(id, before, Math.Max(before, measured), first);
+                Progress.Record(result);
             }
             Progress.MarkCompleted(levelId);
             if (Layout != null && Layout.ThemeOf(index) >= 0)

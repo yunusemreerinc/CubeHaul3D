@@ -1,0 +1,248 @@
+{
+  "syntax.json": {
+    "errors": [
+      {
+        "code": "JSON_SYNTAX",
+        "path": ""
+      }
+    ],
+    "schemaRejects": null
+  },
+  "not-an-object.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": ""
+      }
+    ],
+    "schemaRejects": true
+  },
+  "no-version.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/schemaVersion"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "newer-version.json": {
+    "errors": [
+      {
+        "code": "UNSUPPORTED_SCHEMA_VERSION",
+        "path": "/schemaVersion"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "version-string.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/schemaVersion"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "missing-fields.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/bossId"
+      },
+      {
+        "code": "MISSING_FIELD",
+        "path": "/themeId"
+      },
+      {
+        "code": "MISSING_FIELD",
+        "path": "/name"
+      },
+      {
+        "code": "MISSING_FIELD",
+        "path": "/stages"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "unknown-field.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/reward"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "bad-id.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/bossId"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "blank-name.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/name"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stages-object.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/stages"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "one-stage.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/stages"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "four-stages.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/stages"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stage-not-object.json": {
+    "errors": [
+      {
+        "code": "WRONG_TYPE",
+        "path": "/stages/1"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stage-without-goal.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/stages/0/goal"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stage-without-level.json": {
+    "errors": [
+      {
+        "code": "MISSING_FIELD",
+        "path": "/stages/1/level"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stage-unknown-field.json": {
+    "errors": [
+      {
+        "code": "UNKNOWN_FIELD",
+        "path": "/stages/1/coins"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "goal-too-long.json": {
+    "errors": [
+      {
+        "code": "INVALID_VALUE",
+        "path": "/stages/0/goal"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "stage-level-broken.json": {
+    "errors": [
+      {
+        "code": "CELLS_LENGTH",
+        "path": "/stages/1/level/picture/cells"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-tray-total.json": {
+    "errors": [
+      {
+        "code": "TRAY_TOTAL_MISMATCH",
+        "path": "/stages/1/level/picture/palette/1"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-slots.json": {
+    "errors": [
+      {
+        "code": "OUT_OF_RANGE",
+        "path": "/stages/0/level/slotCount"
+      }
+    ],
+    "schemaRejects": true
+  },
+  "same-stage-id.json": {
+    "errors": [
+      {
+        "code": "BOSS_STAGE_ID",
+        "path": "/stages/1/level/levelId"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-has-boss-id.json": {
+    "errors": [
+      {
+        "code": "BOSS_STAGE_ID",
+        "path": "/stages/0/level/levelId"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "other-theme.json": {
+    "errors": [
+      {
+        "code": "BOSS_STAGE_THEME",
+        "path": "/stages/1/level/themeId"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-without-tray.json": {
+    "errors": [
+      {
+        "code": "BOSS_STAGE_NEEDS_TRAY",
+        "path": "/stages/1/level/tray"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-challenge.json": {
+    "errors": [
+      {
+        "code": "BOSS_STAGE_MECHANIC",
+        "path": "/stages/0/level/rules/mechanics"
+      }
+    ],
+    "schemaRejects": false
+  },
+  "stage-mix.json": {
+    "errors": [
+      {
+        "code": "MECHANICS_NOT_COMBINABLE",
+        "path": "/stages/0/level/rules/mechanics/1"
+      }
+    ],
+    "schemaRejects": false
+  }
+}

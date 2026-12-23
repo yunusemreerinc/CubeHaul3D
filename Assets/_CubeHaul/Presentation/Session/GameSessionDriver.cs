@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Boss;
 using CubeHaul.Gameplay.Challenge;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
@@ -14,6 +15,7 @@ using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Gameplay.Undo;
 using CubeHaul.Gameplay.Wild;
 using CubeHaul.Levels;
+using CubeHaul.Levels.Boss;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Trucks;
 using UnityEngine;
@@ -48,6 +50,10 @@ namespace CubeHaul.Presentation.Session
     /// Themes (Task 20, docs/THEMES.md): with the library's themes file the catalog plays the levels theme by theme.
     /// The top bar's title counts within the theme ("2/3 · Rubber Duck"), Next and Previous stay in it, and a level or
     /// theme asked for by an id that does not exist (or is locked) is refused, not played.
+    ///
+    /// Bosses (Task 50, docs/BOSS.md): <see cref="PlayBoss"/> plays a boss's stages one after another through a
+    /// <see cref="BossRun"/>, each as a level of its own session. Between two stages nothing can be played, and only the
+    /// last stage's win is recorded and paid, once.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -84,6 +90,7 @@ namespace CubeHaul.Presentation.Session
         readonly SessionUndo undo = new SessionUndo();
         readonly LevelRunTally help = new LevelRunTally();
         ChallengeBudget challenge;
+        BossRun boss;
         int retries;
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
@@ -261,8 +268,10 @@ namespace CubeHaul.Presentation.Session
             catalog = null;
         }
 
-        /// <summary>The theme of the level being played (index into Catalog.Layout), or -1.</summary>
-        public int ThemeIndex => playing >= 0 && Catalog?.Layout != null ? Catalog.ThemeOf(playing) : -1;
+        /// <summary>The theme of the level being played (index into Catalog.Layout; a boss's own theme, Task 50), or -1.</summary>
+        public int ThemeIndex => Catalog?.Layout == null ? -1
+            : playing >= 0 ? Catalog.ThemeOf(playing)
+            : boss != null ? Catalog.Layout.IndexOfTheme(boss.Definition.ThemeId) : -1;
 
         /// <summary>The theme of the level being played, or null.</summary>
         public ThemeDefinition CurrentTheme => ThemeIndex >= 0 ? Catalog.Layout.Theme(ThemeIndex) : null;
@@ -339,6 +348,7 @@ namespace CubeHaul.Presentation.Session
             get
             {
                 if (level == null) return "";
+                if (boss != null) return $"{boss.StageIndex + 1}/{boss.StageCount} · {boss.Definition.Name}";
                 if (playing < 0) return level.Name;
                 int theme = ThemeIndex;
                 if (theme >= 0) return $"{Catalog.Layout.PositionOf(playing) + 1}/{Catalog.Layout.LevelsOf(theme).Count} · {level.Name}";
@@ -388,12 +398,14 @@ namespace CubeHaul.Presentation.Session
         }
 
         LevelDefinition editorTest;
+        BossLevelDefinition editorBoss;
 
         void Awake()
         {
             // A level sent from the level editor (Task 21) is taken here, before any Start, so the theme menu knows in
             // its Start that it stays closed; it is played in Start.
-            if (Application.isPlaying && Application.isEditor && EditorTestLevel.TryTake(out editorTest)) IsTestLevel = true;
+            if (!Application.isPlaying || !Application.isEditor) return;
+            if (EditorTestLevel.TryTake(out editorTest) || EditorTestLevel.TryTakeBoss(out editorBoss)) IsTestLevel = true;
         }
 
         void Start()
@@ -402,6 +414,12 @@ namespace CubeHaul.Presentation.Session
             {
                 Play(editorTest, showStartScreen);
                 editorTest = null;
+                return;
+            }
+            if (playOnStart && editorBoss != null)
+            {
+                PlayBoss(editorBoss, showStartScreen);
+                editorBoss = null;
                 return;
             }
             if (playOnStart && Levels != null) LoadLevel(ResumeIndex, showStartScreen);
@@ -427,6 +445,7 @@ namespace CubeHaul.Presentation.Session
             if (repo == null || repo.Count == 0) return false;
             levelIndex = ((index % repo.Count) + repo.Count) % repo.Count;
             retries = 0;
+            boss = null;
             Begin(repo.GetAt(levelIndex), levelIndex, showStart);
             if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
@@ -435,6 +454,7 @@ namespace CubeHaul.Presentation.Session
         /// <summary>The top bar's previous / next: the nearest open level that way, going round. False if there is none.</summary>
         public bool BrowseLevel(int step)
         {
+            if (boss != null) return false; // a boss has no neighbours in the list (Task 50)
             if (playing < 0 || Catalog == null) return step < 0 ? PreviousLevel() : NextLevel();
             int target = Catalog.Browse(playing, step);
             return target != playing && LoadLevel(target);
@@ -503,8 +523,90 @@ namespace CubeHaul.Presentation.Session
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             retries = 0;
+            boss = null;
             Begin(definition, -1, showStart);
             return true;
+        }
+
+        // ---- Bosses (Task 50, docs/BOSS.md) ----
+
+        /// <summary>The boss being played, or null (every normal level).</summary>
+        public BossRun Boss => boss;
+        public bool IsBoss => boss != null;
+
+        /// <summary>Between two stages of a boss: every tap, booster, restart and +1 Slot does nothing.</summary>
+        public bool IsStageChanging => boss != null && boss.IsChanging;
+
+        /// <summary>A stage of the boss is cleared and another follows. Nothing is recorded or paid.</summary>
+        public event Action<BossRun> StageCleared;
+        /// <summary>The stage change is over: the next stage can be played.</summary>
+        public event Action<BossRun> StageStarted;
+        /// <summary>
+        /// Every stage is cleared, once a run: recorded and saved with its reward under the boss's id, or, for a boss tried
+        /// from the Editor (<see cref="IsTestLevel"/>) or without levels, not recorded.
+        /// </summary>
+        public event Action<BossRun, LevelResult> BossFinished;
+
+        /// <summary>
+        /// Plays a boss from its first stage, on the start screen if <paramref name="showStart"/>. False, and nothing
+        /// changes, when its id or a stage's is one of the game's levels' (its progress would be that level's). Throws for a
+        /// boss that is not valid.
+        /// </summary>
+        public bool PlayBoss(BossLevelDefinition definition, bool showStart = false)
+        {
+            var run = new BossRun(definition);
+            if (Catalog != null)
+            {
+                bool taken = Catalog.IndexOf(run.BossId) >= 0;
+                foreach (BossStageDefinition s in run.Definition.Stages) taken |= Catalog.IndexOf(s.Level.LevelId) >= 0;
+                if (taken)
+                {
+                    Debug.LogWarning($"GameSessionDriver: the boss \"{run.BossId}\" or one of its stages has the id of a level.", this);
+                    return false;
+                }
+            }
+            retries = 0;
+            boss = run;
+            Begin(boss.StageLevel, -1, showStart);
+            return true;
+        }
+
+        /// <summary>The whole boss again from its first stage (the completion panel's Play again). False without a boss.</summary>
+        public bool RestartBoss()
+        {
+            if (boss == null) return false;
+            boss.Reset();
+            retries = 0;
+            Begin(boss.StageLevel, -1, false);
+            return true;
+        }
+
+        /// <summary>The stage change, a frame on: the next stage's board at the swap, play at its end.</summary>
+        void StepStageChange(float seconds)
+        {
+            switch (boss.Advance(seconds))
+            {
+                case StageChangeStep.Swap:
+                    Begin(boss.StageLevel, -1, false);
+                    break;
+                case StageChangeStep.Done:
+                    flow.EndStageChange();
+                    reported = flow.Screen;
+                    StageStarted?.Invoke(boss);
+                    break;
+            }
+        }
+
+        void FinishBoss()
+        {
+            LevelResult result = PreviewResult();
+            PlayerProgress progress = IsTestLevel ? null : Progress;
+            if (!boss.Finish(result, progress, progress != null ? Economy : null, out LevelReward reward)) return;
+            LastReward = reward;
+            flow.Finish(result);
+            if (progress != null) Save(); // the win and its coins in one snapshot
+            BossFinished?.Invoke(boss, result);
+            if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
         }
 
         void Begin(LevelDefinition definition, int index, bool showStart)
@@ -529,7 +631,9 @@ namespace CubeHaul.Presentation.Session
             session.SpeedChanged += OnSpeedChanged;
             loop = new SessionLoop(session) { AutoPlay = autoPlay };
             playing = index;
-            flow.Begin(showStart);
+            flow.MoreStages = boss != null && !boss.IsLastStage;
+            if (IsStageChanging) flow.BeginNextStage(); // the next stage's board, still behind the change
+            else flow.Begin(showStart);
             reported = flow.Screen;
             // The trucks first: cubes they are loading go back to the grid before it shows the new picture.
             if (trucks != null) trucks.Bind(session, grid);
@@ -541,10 +645,15 @@ namespace CubeHaul.Presentation.Session
             LevelStarted?.Invoke(this);
         }
 
-        /// <summary>The same level again, from the beginning (the top bar's restart, the stuck panel's Retry).</summary>
+        /// <summary>
+        /// The same level again, from the beginning (the top bar's restart, the stuck panel's Retry). In a boss (Task 50)
+        /// the stage being played: the stages cleared before it stay cleared. Not during a stage change; a boss already
+        /// won starts over at its first stage.
+        /// </summary>
         public bool Restart()
         {
-            if (level == null) return false;
+            if (level == null || IsStageChanging) return false;
+            if (boss != null && boss.IsFinished) return RestartBoss();
             retries++;
             Begin(level, playing, false);
             return true;
@@ -579,18 +688,36 @@ namespace CubeHaul.Presentation.Session
             GameSession s = loop.Session;
             // +1 Slot added by the auto player goes past the driver; a session undone to before it still counts the tally's.
             int slots = Math.Max(help.SlotAdds, s.SlotBoostUsed ? 1 : 0);
+            if (boss != null) return boss.ResultWith(StageHelp(), s.Game.Status == GameStatus.Won, retries, s.Speed, s.RealTime, StarRules);
             return new LevelResult(level.LevelId, s.Game.Status == GameStatus.Won, help.Hints, help.Undos, help.WildTrucks, help.Shuffles, slots,
                 retries, s.Speed, s.RealTime, StarRules);
+        }
+
+        /// <summary>The help of the boss's stage being played, with a +1 Slot the auto player added past the driver (as above).</summary>
+        LevelRunTally StageHelp()
+        {
+            var stage = new LevelRunTally();
+            stage.Add(help);
+            if (stage.SlotAdds == 0 && loop.Session.SlotBoostUsed) stage.RecordSlotAdd();
+            return stage;
         }
 
         /// <summary>
         /// Leaving the level for the menus (Task 30, docs/NAVIGATION.md): the same level back on its start screen, so
         /// nothing moves under the menus and the play left behind is not kept. The progress does not change (a level is
-        /// saved when it is won). False with no level.
+        /// saved when it is won). A boss goes back to its first stage: the stages cleared are not kept (Task 50). False
+        /// with no level.
         /// </summary>
         public bool Leave()
         {
             if (level == null) return false;
+            if (boss != null)
+            {
+                boss.Reset();
+                retries = 0;
+                Begin(boss.StageLevel, -1, true);
+                return true;
+            }
             Begin(level, playing, true);
             return true;
         }
@@ -620,7 +747,7 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public int Tap(int column)
         {
-            if (loop == null) return -1;
+            if (loop == null || IsStageChanging) return -1;
             if (TapFilter != null && !TapFilter(column))
             {
                 TapFiltered?.Invoke(column);
@@ -653,7 +780,7 @@ namespace CubeHaul.Presentation.Session
                 if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NotAllowed) return UndoBlock.NotInChallenge;
                 UndoBlock b = undo.BlockerFor(loop.Session);
                 if (b == UndoBlock.Won) return b;
-                if (Paused || flow.Screen == FlowScreen.Start) return UndoBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return UndoBlock.NotPlaying;
                 if (b != UndoBlock.None) return b;
                 if (!UndoPolicy.CanUse(BoosterKind.Undo)) return UndoBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NoBudget) return UndoBlock.NoBudget;
@@ -727,7 +854,7 @@ namespace CubeHaul.Presentation.Session
                 if (TapFilter != null) return WildBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
                 if (status == GameStatus.Won) return WildBlock.Won;
-                if (Paused || flow.Screen == FlowScreen.Start) return WildBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return WildBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return WildBlock.Stuck;
                 if (!WildPolicy.CanUse(BoosterKind.WildTruck)) return WildBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.WildTruck) == ChallengeBlock.NoBudget) return WildBlock.NoBudget;
@@ -804,7 +931,7 @@ namespace CubeHaul.Presentation.Session
                 if (TapFilter != null) return ShuffleBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
                 if (status == GameStatus.Won) return ShuffleBlock.Won;
-                if (Paused || flow.Screen == FlowScreen.Start) return ShuffleBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return ShuffleBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return ShuffleBlock.Stuck;
                 if (!ShufflePolicy.CanUse(BoosterKind.Shuffle)) return ShuffleBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.Shuffle) == ChallengeBlock.NoBudget) return ShuffleBlock.NoBudget;
@@ -909,7 +1036,7 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public bool AddSlot()
         {
-            if (loop == null || !loop.Session.CanAddSlot) return false;
+            if (loop == null || IsStageChanging || !loop.Session.CanAddSlot) return false;
             ChallengeBlock tactic = ChallengeBlockerFor(EconomyProducts.AddSlot);
             if (tactic != ChallengeBlock.None)
             {
@@ -940,7 +1067,7 @@ namespace CubeHaul.Presentation.Session
         /// +1 Slot is still there this level (the game's rule, and in a challenge its tactic allowed and affordable, Task
         /// 49; the coins are <see cref="CanAffordAddSlot"/>).
         /// </summary>
-        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot && ChallengeBlockerFor(EconomyProducts.AddSlot) == ChallengeBlock.None;
+        public bool CanAddSlot => loop != null && !IsStageChanging && loop.Session.CanAddSlot && ChallengeBlockerFor(EconomyProducts.AddSlot) == ChallengeBlock.None;
 
         /// <summary>The coins for +1 Slot are there (always, with the economy off).</summary>
         public bool CanAffordAddSlot => CanAfford(EconomyProducts.AddSlot);
@@ -1232,7 +1359,8 @@ namespace CubeHaul.Presentation.Session
                 if (trucks != null) trucks.Render((float)loop.Alpha);
                 return;
             }
-            if (flow.Screen != FlowScreen.Start)
+            if (flow.Screen == FlowScreen.StageCleared && IsStageChanging) StepStageChange(seconds);
+            else if (flow.Screen != FlowScreen.Start)
             {
                 loop.Frame(seconds);
                 flow.Update(loop.Session, seconds);
@@ -1242,6 +1370,9 @@ namespace CubeHaul.Presentation.Session
             {
                 reported = flow.Screen;
                 GameSession s = loop.Session;
+                // A boss (Task 50): a stage before the last only opens the way to the next; the last ends it, once.
+                if (reported == FlowScreen.StageCleared && boss != null && boss.ClearStage(StageHelp(), s.RealTime)) StageCleared?.Invoke(boss);
+                if (reported == FlowScreen.Won && boss != null) FinishBoss();
                 // Won: the level is completed with its result (stars, Task 36) and the next one opens, saved at once. The
                 // tutorial and levels from outside the catalog (playing < 0) record nothing.
                 if (reported == FlowScreen.Won && playing >= 0 && Catalog != null && flow.Result == null)

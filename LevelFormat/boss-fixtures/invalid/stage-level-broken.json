@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "bossId": "tiny-final",
+  "themeId": "animals",
+  "name": "Tiny Final",
+  "stages": [
+    {
+      "goal": "Clear board 1.",
+      "level": {
+        "schemaVersion": 1,
+        "levelId": "tiny-1",
+        "themeId": "animals",
+        "name": "Stage 1",
+        "picture": {
+          "width": 2,
+          "height": 1,
+          "palette": [
+            "#ff0000",
+            "#00ff00"
+          ],
+          "cells": [
+            0,
+            1
+          ]
+        },
+        "edges": "bottom",
+        "slotCount": 3,
+        "tray": {
+          "columns": [
+            [
+              {
+                "id": 0,
+                "color": 0,
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": 1,
+                "color": 1,
+                "count": 1
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "goal": "Clear board 2.",
+      "level": {
+        "schemaVersion": 1,
+        "levelId": "tiny-2",
+        "themeId": "animals",
+        "name": "Stage 2",
+        "picture": {
+          "width": 2,
+          "height": 1,
+          "palette": [
+            "#ff0000",
+            "#00ff00"
+          ],
+          "cells": [
+            0
+          ]
+        },
+        "edges": "bottom",
+        "slotCount": 3,
+        "tray": {
+          "columns": [
+            [
+              {
+                "id": 0,
+                "color": 0,
+                "count": 1
+              }
+            ],
+            [
+              {
+                "id": 1,
+                "color": 1,
+                "count": 1
+              }
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
