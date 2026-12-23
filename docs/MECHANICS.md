@@ -638,6 +638,8 @@ kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `Ope
   (`EditorTestLevel`).
 - **Yayın yok:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. Editörün
   **Add to catalog** düğmesi mekanikli bölümü reddeder.
+- **Boss (Görev 50):** farklı mekanikler aynı bölümde değil, ayrı aşamalarda buluşur ([BOSS.md](BOSS.md)). Aşamada challenge
+  desteklenmez.
 
 ## 13. Testler
 

@@ -102,6 +102,11 @@ undo geri vermez, restart dolu başlatır, bütçe bitince oyun normal sürer. C
 [docs/CHALLENGE.md](docs/CHALLENGE.md).
 Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
 
+**Boss** (Görev 50) bir temanın final bulmacasıdır: arka arkaya 2–3 hazır tahta, her aşamada başka bir mekanik. Aradaki
+kazanma yıldız ve coin vermez; ödül yalnız son aşamadan sonra, bir kez verilir. Boss'lar ayrı geliştirme kataloğundadır
+(`LevelFormat/bosses`), oyunun bölümleri arasında değildir. **CubeHaul ▸ Levels ▸ Play Boss Sample**. Ayrıntılar:
+[docs/BOSS.md](docs/BOSS.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

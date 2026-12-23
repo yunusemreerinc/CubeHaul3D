@@ -36,6 +36,17 @@ namespace CubeHaul.Gameplay.Progress
         /// <summary>Counts one +1 Slot that was added (it keeps its own classic rule, outside BoosterKind).</summary>
         public void RecordSlotAdd() => SlotAdds++;
 
+        /// <summary>Adds another tally's uses (a boss's cleared stage, Task 50).</summary>
+        public void Add(LevelRunTally other)
+        {
+            if (other == null) throw new ArgumentNullException(nameof(other));
+            Hints += other.Hints;
+            Undos += other.Undos;
+            WildTrucks += other.WildTrucks;
+            Shuffles += other.Shuffles;
+            SlotAdds += other.SlotAdds;
+        }
+
         /// <summary>A new play: nothing used yet.</summary>
         public void Clear() => Hints = Undos = WildTrucks = Shuffles = SlotAdds = 0;
 
@@ -84,7 +95,7 @@ namespace CubeHaul.Gameplay.Progress
         public int Undos { get; }
         public int WildTrucks { get; }
         public int Shuffles { get; }
-        /// <summary>+1 Slot added (0 or 1 under the classic rule).</summary>
+        /// <summary>+1 Slot added (0 or 1 under the classic rule; in a boss, once per stage).</summary>
         public int SlotAdds { get; }
         /// <summary>Every booster use, +1 Slot counting as one: what the stars are measured on.</summary>
         public int HelpUsed => Hints + Undos + WildTrucks + Shuffles + SlotAdds;

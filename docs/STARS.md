@@ -45,6 +45,9 @@ kilometre taşlarını bu kimlikle bir kez ödüyor ([ECONOMY.md](ECONOMY.md)).
   aynı kuralları kullanıyor.
 - Varsayılanlar `StarTests.TheDefaultRulesAreFixed` ile sabitlendi.
 
+**Boss (Görev 50):** yıldızlar bütün aşamalardaki yardımların toplamından, yalnız son aşamadan sonra hesaplanır
+([BOSS.md](BOSS.md) §3).
+
 ## 3. Sonucun kaydı
 
 Bölüm kazanılıp kazanma paneli açıldığında sürücü (`Frame`):

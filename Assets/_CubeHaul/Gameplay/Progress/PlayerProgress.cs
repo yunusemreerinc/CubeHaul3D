@@ -112,6 +112,23 @@ namespace CubeHaul.Gameplay.Progress
             return FormatResultId(ResultSequence, levelId);
         }
 
+        /// <summary>
+        /// Records a win: it takes the next result id, its level (or boss, Task 50) is completed, its stars become the
+        /// best if they beat it, and the result is stamped with the id and the best before and after. A result that is not
+        /// won or was recorded already is refused.
+        /// </summary>
+        public void Record(LevelResult result)
+        {
+            if (result == null) throw new ArgumentNullException(nameof(result));
+            if (!result.Won) throw new ArgumentException("only a win is recorded", nameof(result));
+            if (result.IsRecorded) throw new ArgumentException("the result was recorded already", nameof(result));
+            bool first = !IsCompleted(result.LevelId);
+            int before = BestStars(result.LevelId);
+            string id = IssueResultId(result.LevelId);
+            int measured = RecordStars(result.LevelId, result.Stars);
+            result.Stamp(id, before, Math.Max(before, measured), first);
+        }
+
         public static string FormatResultId(int sequence, string levelId) =>
             "result-" + sequence.ToString("D6", System.Globalization.CultureInfo.InvariantCulture) + "-" + levelId;
 

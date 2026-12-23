@@ -150,6 +150,12 @@ kontrol edilir: önce bütçe (`NoBudget` / izin yok `NotInChallenge`), sonra co
 ikisini de öder, yine yalnızca işe yaradıktan sonra. Ekranda coin fiyatı düğmenin sağ üstündeki altın rozette, taktik
 maliyeti sol üstteki turkuaz rozette; bakiye hapı solda, `Tactics n/m` hapı sağda. Kazanç ödülü normal yıldız ödülüdür.
 
+### Boss ödülü (Görev 50)
+
+Boss'un ara aşamaları coin vermez. Son aşamadan sonra boss'un kendi id'siyle normal yıldız ödülü ödenir: koşu başına bir
+kez (`BossRun.Finish`), yıldız başına bir kez (cüzdan), sonuçla aynı kayıtta. Aşamalardaki harcamalar normal harcamadır
+([`BOSS.md`](BOSS.md) §3).
+
 ## 5. Kayıt, commit sınırı ve çökme kurtarma
 
 Cüzdan, ilerleme kaydının içinde (`PlayerProgress.Wallet`). Coin ve ilerleme **tek sürümlü tek bir snapshot**:
