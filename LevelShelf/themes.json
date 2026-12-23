@@ -379,6 +379,13 @@
       "unlockAfter": 2,
       "levels": ["cmo-fuzzy-monster", "cmo-lanky-monster", "cu5-tail-driven-sewing-pedal", "cu5-three-ears-with-yarn-bows", "cu5-unicorn-two-air-pockets", "cu5-two-antenna-lights-stones", "cu5-sequins-follow-the-footsteps", "cu5-last-puzzle-piece-traveler", "cu5-gardener-tiniest-droplets-hat", "cmo-buck-toothed-monster", "cmo-three-eyed-monster", "cmo-fluffy-nightlight", "cmo-spring-feet", "cmo-cloud-fringe-child", "cmo-big-slippers", "cmo-cube-hat", "cmo-daisy-earring", "cmo-spinning-belly-pocket", "cmo-lantern-tail", "cmo-backpack-diagonal-walker", "cmo-yellow-striped-rain-boots", "cmo-zipper-pull-spines", "cmo-fogged-glasses-shrinker", "cmo-pencil-case-ears", "cmo-four-finger-fan-bearer", "cmo-little-belly-bell", "cmo-scarf-wrapped-kite-collector", "cu4-rainwater-three-cups", "cu4-suction-cup-cheeks", "cu4-triangle-cushion-hideout", "cu4-painting-its-shadow", "cu4-upside-down-bead-maze", "cu4-sock-busker-crescent", "cu4-paper-snow-clown", "cu4-balloon-ceiling-spots", "cu4-sticky-note-heart", "cu4-ribbon-cardboard-elevator", "cu5-accordion-neck-gum-box", "cu5-honeycomb-quilt-folds", "cu5-paper-cup-twin-tunnels", "cmo-little-horned-monster", "cmo-marble-eyes", "cmo-button-elbow", "cmo-striped-monster", "cmo-polka-dot-monster", "cmo-noodle-armed-monster", "cmo-bow-ears", "cmo-bubble-head-carrier", "cmo-pom-pom-monster", "cmo-tiny-winged-monster", "cmo-sock-monster", "cmo-puddle-monster", "cmo-grumpy-monster", "cmo-sleepy-monster", "cmo-bubblegum-monster", "cmo-shy-monster", "cmo-spiky-monster", "cmo-gumdrop-monster", "cmo-antenna-monster", "cmo-under-the-bed-monster", "cmo-closet-monster", "cmo-heart-hugging-monster", "cmo-flower-crown-monster", "cmo-patchwork-monster"],
       "visual": { "cover": "cmo-fuzzy-monster", "cardColor": "#a64ca6", "cardShade": "#723372", "boardColor": "#f8fbea", "tableTint": "#f1f6dc", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "valentines",
+      "name": "Valentine's Day",
+      "unlockAfter": 2,
+      "levels": ["val-cupids-arrow", "val-rose-in-a-vase", "val-love-potion", "val-valentine-teddy", "val-heart-cake", "val-toast-for-two", "val-swan-couple", "val-penguin-couple", "val-heart-lollipop", "val-tandem-ride", "val-heart-balloons", "val-rose-bouquet", "val-valentine-mailbox", "val-lovebirds", "val-february-fourteenth", "val-shared-umbrella", "val-heart-locket", "val-carved-heart-tree", "val-candlelight-dinner", "val-heart-latte", "val-candy-hearts", "val-love-lock", "val-dipped-strawberries", "val-tunnel-of-love"],
+      "visual": { "cover": "val-cupids-arrow", "cardColor": "#ff5d8f", "cardShade": "#b23a60", "boardColor": "#fdf2f5", "tableTint": "#faeaef", "truckVariant": "standard" }
     }
   ]
 }
