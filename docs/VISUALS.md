@@ -81,9 +81,9 @@ zemin serildi. Ekranda kalaslar yukarı doğru uzanıyor. Zemin tek bir quad ve 
   - Doku yukarı doğru dikişsiz tekrarlanıyor.
 - **Ölçek:** Kalaslar yaklaşık 60 tasarım birimi aralıklı (cube-hunt'taki gibi).
 - **Gölge:** Zemin tahtanın gölgesini alıyor.
-- **Başka zeminler (Görev 39):** Aynı zemin temanın ortamına göre `GroundPattern` ile çim (`grass`) ya da karo
-  (`tiles`) dokusu da giyebiliyor. Bunlar da kodla üretiliyor, açık renkli ve dikişsiz. Zemin değişince eski doku yok
-  ediliyor. Ayrıntılar [ENVIRONMENTS.md](ENVIRONMENTS.md)'de.
+- **Başka zeminler (Görev 39):** Aynı zemin temanın ortamına göre `GroundPattern` ile çim (`grass`), karo
+  (`tiles`) ya da raf temalarının 42 dokusundan birini de giyebiliyor. Bunlar da kodla üretiliyor, açık renkli ve
+  dikişsiz. Zemin değişince eski doku yok ediliyor. Ayrıntılar [ENVIRONMENTS.md](ENVIRONMENTS.md)'de.
 
 ## 5. Efektler (`ParticleFx`)
 

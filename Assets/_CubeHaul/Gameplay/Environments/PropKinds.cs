@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace CubeHaul.Gameplay.Environments
 {
@@ -28,8 +29,9 @@ namespace CubeHaul.Gameplay.Environments
     }
 
     /// <summary>
-    /// The kinds of decoration (Task 39): low-poly, original, built in code from boxes and cylinders (no imported model,
-    /// no texture, nothing to license). Grouped by the environment they were made for, but any environment may use any.
+    /// The kinds of decoration (Task 39): low-poly, original, built in code from simple solids (no imported model, no
+    /// texture, nothing to license). Grouped by the environment they were made for, but any environment may use any. The
+    /// shelf themes' kinds are data (<see cref="PropModels"/>) and go by their names there.
     /// </summary>
     public static class PropKinds
     {
@@ -56,22 +58,15 @@ namespace CubeHaul.Gameplay.Environments
             new PropShape(Jar, 8, 8, 9), new PropShape(Brush, 26, 4, 3),
         };
 
-        /// <summary>Every kind's box.</summary>
-        public static IReadOnlyList<PropShape> All => Shapes;
+        static readonly PropShape[] Every = Shapes.Concat(PropModels.Shapes).ToArray();
+        static readonly Dictionary<string, PropShape> ByKind = Every.ToDictionary(s => s.Kind, StringComparer.Ordinal);
+
+        /// <summary>Every kind's box: the kinds above, then the shelf themes' (<see cref="PropModels"/>, measured from their parts).</summary>
+        public static IReadOnlyList<PropShape> All => Every;
 
         public static bool IsKnown(string kind) => TryGet(kind, out _);
 
-        public static bool TryGet(string kind, out PropShape shape)
-        {
-            foreach (PropShape s in Shapes)
-                if (string.Equals(s.Kind, kind, StringComparison.Ordinal))
-                {
-                    shape = s;
-                    return true;
-                }
-            shape = default;
-            return false;
-        }
+        public static bool TryGet(string kind, out PropShape shape) => ByKind.TryGetValue(kind ?? "", out shape);
 
         public static PropShape Of(string kind) => TryGet(kind, out PropShape s) ? s : throw new ArgumentException($"unknown prop kind \"{kind}\"", nameof(kind));
     }

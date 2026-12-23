@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using CubeHaul.Gameplay.Environments;
 using UnityEngine;
 
@@ -6,8 +7,9 @@ namespace CubeHaul.Presentation.Scenery
 {
     /// <summary>
     /// Builds the theme environments' decoration (Task 39, docs/ENVIRONMENTS.md): original low-poly props made in code
-    /// from Unity's built-in cube and cylinder (no imported model, no texture, nothing to license), each inside its kind's
-    /// box (<see cref="PropKinds"/>, a PlayMode test measures it), standing on the ground at its design point, facing the
+    /// from Unity's built-in cube and cylinder and a few low-poly solids made here (no imported model, no texture,
+    /// nothing to license): the first environments' props below, the shelf themes' from <see cref="PropModels"/>. Each is
+    /// inside its kind's box (<see cref="PropKinds"/>, a PlayMode test measures it), standing on the ground at its design point, facing the
     /// camera. No colliders: decoration never takes a tap. Parts are in design units under a root scaled to the world.
     /// </summary>
     public static class PropBuilder
@@ -57,7 +59,10 @@ namespace CubeHaul.Presentation.Scenery
                 case PropKinds.Toolbox: Toolbox(b); break;
                 case PropKinds.Jar: Jar(b); break;
                 case PropKinds.Brush: Brush(b); break;
-                default: throw new ArgumentException($"unknown prop kind \"{p.Kind}\"");
+                default:
+                    if (!PropModels.TryGet(p.Kind, out IReadOnlyList<PropPart> parts)) throw new ArgumentException($"unknown prop kind \"{p.Kind}\"");
+                    foreach (PropPart part in parts) b.Add(part);
+                    break;
             }
             return root;
         }
@@ -77,6 +82,19 @@ namespace CubeHaul.Presentation.Scenery
 
             public Material Main { get; }
             public Material Of(string color) => materialFor(color);
+
+            /// <summary>A part of a <see cref="PropModels"/> model.</summary>
+            public void Add(PropPart p)
+            {
+                bool cylinder = p.Shape == PartShape.Cylinder;
+                GameObject go = Primitive(cylinder ? PrimitiveType.Cylinder : PrimitiveType.Cube, p.Shape.ToString(), root);
+                if (!cylinder && p.Shape != PartShape.Box) go.GetComponent<MeshFilter>().sharedMesh = Solid(p.Shape);
+                go.transform.localPosition = new Vector3((float)p.X, (float)p.Y, (float)p.Z);
+                go.transform.localRotation = Quaternion.Euler((float)p.Pitch, (float)p.Yaw, (float)p.Roll);
+                // Unity's cylinder is two units high.
+                go.transform.localScale = new Vector3((float)p.W, (float)(cylinder ? p.H / 2 : p.H), (float)p.D);
+                go.GetComponent<MeshRenderer>().sharedMaterial = p.Color == null ? Main : Of(p.Color);
+            }
 
             /// <summary>A box centered at (x, y, z), local design units: x across, y up, z = -design y (towards the far side).</summary>
             public void Box(string name, float x, float y, float z, float w, float h, float d, Material m, float yaw = 0)
@@ -106,6 +124,103 @@ namespace CubeHaul.Presentation.Scenery
                 go.transform.localScale = new Vector3(diameter, length / 2, diameter);
                 go.GetComponent<MeshRenderer>().sharedMaterial = m;
             }
+        }
+
+        /// <summary>
+        /// The models' round and pointed solids, a unit across like Unity's cube, centered (Unity has no cone, pyramid or
+        /// dome, and its sphere is 768 triangles: too many for a prop the size of a fingertip). Made once and shared by
+        /// every prop: the environment merges copies of them, so they are never drawn or destroyed themselves.
+        /// </summary>
+        static readonly Dictionary<PartShape, Mesh> Solids = new Dictionary<PartShape, Mesh>();
+
+        static Mesh Solid(PartShape shape)
+        {
+            if (Solids.TryGetValue(shape, out Mesh made) && made != null) return made;
+            const int Sides = 16;
+            var points = new List<Vector3>();
+            var normals = new List<Vector3>();
+            var triangles = new List<int>();
+            int Corner(Vector3 p, Vector3 n)
+            {
+                points.Add(p);
+                normals.Add(n.normalized);
+                return points.Count - 1;
+            }
+            // Unity's winding: clockwise seen from outside, the side the corners' normals are on.
+            void Face(int a, int b, int c)
+            {
+                bool outward = Vector3.Dot(Vector3.Cross(points[b] - points[a], points[c] - points[a]), normals[a] + normals[b] + normals[c]) >= 0;
+                triangles.Add(a);
+                triangles.Add(outward ? b : c);
+                triangles.Add(outward ? c : b);
+            }
+            Vector3 Rim(int side, float radius, float y)
+            {
+                float turn = side * 2 * Mathf.PI / Sides;
+                return new Vector3(radius * Mathf.Cos(turn), y, radius * Mathf.Sin(turn));
+            }
+            void Base()
+            {
+                int middle = Corner(new Vector3(0, -0.5f, 0), Vector3.down), first = points.Count;
+                for (int i = 0; i < Sides; i++) Corner(Rim(i, 0.5f, -0.5f), Vector3.down);
+                for (int i = 0; i < Sides; i++) Face(middle, first + i, first + (i + 1) % Sides);
+            }
+            // The rounded side from angle "from" to the top: circles of corners, the last one all at the top.
+            void Round(float from, int rings, Func<float, float> height, float lean)
+            {
+                int first = points.Count;
+                for (int j = 0; j <= rings; j++)
+                {
+                    float up = Mathf.Lerp(from, Mathf.PI / 2, j / (float)rings);
+                    for (int i = 0; i < Sides; i++) Corner(Rim(i, 0.5f * Mathf.Cos(up), height(up)), Rim(i, Mathf.Cos(up), Mathf.Sin(up) * lean));
+                }
+                for (int j = 0; j < rings; j++)
+                    for (int i = 0; i < Sides; i++)
+                    {
+                        int a = first + j * Sides + i, b = first + j * Sides + (i + 1) % Sides;
+                        if (j > 0 || from > -1) Face(a, b, b + Sides);
+                        if (j < rings - 1) Face(a, b + Sides, a + Sides);
+                    }
+            }
+            switch (shape)
+            {
+                case PartShape.Ball:
+                    Round(-Mathf.PI / 2, 10, up => 0.5f * Mathf.Sin(up), 1);
+                    break;
+                case PartShape.Dome:
+                    // As high as its box: the half ball stretched to twice its height, its normals to match.
+                    Base();
+                    Round(0, 5, up => Mathf.Sin(up) - 0.5f, 0.5f);
+                    break;
+                case PartShape.Cone:
+                    Base();
+                    for (int i = 0; i < Sides; i++)
+                    {
+                        // The side leans out by its radius over its height, a half.
+                        Vector3 n = Rim(i, 1, 0.5f), next = Rim(i + 1, 1, 0.5f);
+                        Face(Corner(Rim(i, 0.5f, -0.5f), n), Corner(Rim(i + 1, 0.5f, -0.5f), next), Corner(new Vector3(0, 0.5f, 0), n + next));
+                    }
+                    break;
+                case PartShape.Pyramid:
+                    var corners = new[] { new Vector3(-0.5f, -0.5f, -0.5f), new Vector3(0.5f, -0.5f, -0.5f), new Vector3(0.5f, -0.5f, 0.5f), new Vector3(-0.5f, -0.5f, 0.5f) };
+                    for (int i = 0; i < 4; i++)
+                    {
+                        Vector3 a = corners[i], b = corners[(i + 1) % 4], n = new Vector3(a.x + b.x, 0.5f, a.z + b.z);
+                        Face(Corner(a, n), Corner(b, n), Corner(new Vector3(0, 0.5f, 0), n));
+                        Face(Corner(a, Vector3.down), Corner(b, Vector3.down), Corner(new Vector3(0, -0.5f, 0), Vector3.down));
+                    }
+                    break;
+                default: throw new ArgumentOutOfRangeException(nameof(shape));
+            }
+            var mesh = new Mesh { name = "Prop " + shape, hideFlags = HideFlags.HideAndDontSave };
+            mesh.SetVertices(points);
+            mesh.SetNormals(normals);
+            // The built-in solids have them, and one merged mesh wants the same channels from every part.
+            mesh.SetUVs(0, new Vector2[points.Count]);
+            mesh.SetTriangles(triangles, 0);
+            mesh.RecalculateBounds();
+            Solids[shape] = mesh;
+            return mesh;
         }
 
         static GameObject Primitive(PrimitiveType type, string name, Transform parent)

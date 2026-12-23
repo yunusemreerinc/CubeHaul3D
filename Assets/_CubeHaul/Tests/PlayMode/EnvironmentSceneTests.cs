@@ -25,7 +25,7 @@ namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
     /// Task 39 acceptance in the game scene (docs/ENVIRONMENTS.md): the five themes' environments at Low, Medium and
-    /// High; every prop built inside its box, with no collider; nothing built covers the board, the ramp, the slots or
+    /// High, and every shelf theme's; every prop built inside its box, with no collider; nothing built covers the board, the ramp, the slots or
     /// the tray on phones, tablets and wide windows, with or without a safe area; changing themes again and again keeps
     /// the same number of objects, meshes, materials and textures; and the same level with the same input plays exactly
     /// the same game in every environment and at every quality level (the classic routes included).
@@ -68,6 +68,10 @@ namespace CubeHaul.Tests.PlayMode
 
         /// <summary>The theme of this id, in the game or on the shelf (Numbers).</summary>
         static ThemeDefinition Theme(string id) => Themes().Find(id) ?? ShelfThemes().Find(id);
+
+        /// <summary>Every theme with an environment: the five, then the rest of the shelf's.</summary>
+        static IEnumerable<ThemeDefinition> Dressed() =>
+            Themes().Themes.Concat(ShelfThemes().Themes).Where(t => t.Visual.Environment != null);
 
         GameSessionDriver Launch()
         {
@@ -191,6 +195,35 @@ namespace CubeHaul.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator EveryShelfThemeShowsItsOwnEnvironment()
+        {
+            Launch();
+            yield return null;
+            EnvironmentView view = scene.Environment;
+            var shown = new HashSet<string>();
+            foreach (ThemeDefinition theme in ShelfThemes().Themes.Where(t => t.Visual.Environment != null))
+            {
+                foreach (VisualProfile profile in Profiles)
+                {
+                    Dress(theme, profile);
+                    yield return null;
+                    EnvironmentDefinition e = view.Current;
+                    string at = $"{theme.ThemeId} on {profile.Tier}";
+                    Assert.That(e.Id, Is.EqualTo(theme.Visual.Environment), at);
+                    Assert.That(view.Props.Count, Is.EqualTo(e.PropsFor(profile.Tier).Count()), at);
+                    Assert.That(scene.Table.Ground, Is.EqualTo(e.Ground), at);
+                    Assert.That(view.AmbientParticles, Is.EqualTo(EnvironmentRules.AmbientParticles(e, profile)), at);
+                    Assert.That(view.Renderers.Count, Is.InRange(1, view.OwnedMaterials * 2), at + ": merged");
+                    Assert.That(view.Root.GetComponentsInChildren<Collider>(true), Is.Empty, at);
+                    // Small things: a whole environment stays light enough for a phone.
+                    long triangles = view.Renderers.Sum(r => (long)r.GetComponent<MeshFilter>().sharedMesh.GetIndexCount(0) / 3);
+                    Assert.That(triangles, Is.LessThan(profile.Tier == QualityTier.Low ? 25000 : 100000), at + ": triangles");
+                }
+                Assert.That(shown.Add(view.Current.Id), Is.True, theme.ThemeId + ": its own");
+            }
+        }
+
+        [UnityTest]
         public IEnumerator AThemesNextLevelBuildsNothingAndTheQualityLevelRebuilds()
         {
             GameSessionDriver driver = Launch();
@@ -262,9 +295,10 @@ namespace CubeHaul.Tests.PlayMode
             scene.Rig.FollowScreen = false;
             const double TruckTop = 40;
             int checks = 0;
-            foreach ((string themeId, string _) in Five)
+            foreach (ThemeDefinition theme in Dressed())
             {
-                Dress(Theme(themeId), VisualProfile.High);
+                string themeId = theme.ThemeId;
+                Dress(theme, VisualProfile.High);
                 yield return null;
                 foreach ((int w, int h, Rect safe) in Screens())
                 {

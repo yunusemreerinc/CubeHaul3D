@@ -17,6 +17,9 @@ namespace CubeHaul.Gameplay.Environments
         Leaves,
         Petals,
         Dust,
+        Snow,
+        Bubbles,
+        Confetti,
     }
 
     /// <summary>
@@ -281,7 +284,7 @@ namespace CubeHaul.Gameplay.Environments
                     P(PropKinds.Can, 478, 500, "paintRed", High),
                 });
 
-            return new EnvironmentCatalog(new[] { table, wild, garden, town, desk, workshop });
+            return new EnvironmentCatalog(new[] { table, wild, garden, town, desk, workshop }.Concat(ShelfEnvironments.All()));
         }
 
         // ---- The file ----
@@ -435,7 +438,7 @@ namespace CubeHaul.Gameplay.Environments
             Unknown(v, EnvironmentFields, where, problems);
             string name = v.Get("name")?.String;
             if (string.IsNullOrWhiteSpace(name)) problems.Add(where + " has no name");
-            if (!TryEnum(v.Get("ground")?.String, out GroundKind ground)) problems.Add($"{where}: ground must be one of wood, grass, tiles");
+            if (!TryEnum(v.Get("ground")?.String, out GroundKind ground)) problems.Add($"{where}: ground must be one of {string.Join(", ", Enum.GetNames(typeof(GroundKind))).ToLowerInvariant()}");
             PaletteColor tint = Color(v, "groundTint", where, problems);
             EnvironmentLight light = ReadLight(v.Get("light"), where, problems);
             AmbientKind ambient = AmbientKind.None;
@@ -445,7 +448,7 @@ namespace CubeHaul.Gameplay.Environments
             else
             {
                 Unknown(a, AmbientFields, where + " ambient", problems);
-                if (!TryEnum(a.Get("kind")?.String, out ambient)) problems.Add($"{where}: ambient kind must be one of none, leaves, petals, dust");
+                if (!TryEnum(a.Get("kind")?.String, out ambient)) problems.Add($"{where}: ambient kind must be one of {string.Join(", ", Enum.GetNames(typeof(AmbientKind))).ToLowerInvariant()}");
                 JsonValue c = a.Get("count");
                 if (c == null || !c.IsInteger || c.Number < 0 || c.Number > EnvironmentRules.MaxAmbient)
                     problems.Add($"{where}: ambient count must be 0..{EnvironmentRules.MaxAmbient}");
