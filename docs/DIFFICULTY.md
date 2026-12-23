@@ -84,7 +84,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 6225 bölümün hepsinde (oyundaki 397'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
+**Sonuç:** 6249 bölümün hepsinde (oyundaki 397'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
 - University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
 - `active-theme-expansion-2/3/4`'ten 25 bölümün Medium'u bandın altında (%21–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
 - Bu 25 bölümün dördü oyunda: Food'un Bibimbap Bowl'u (Very Easy %79, Easy %71, Medium %21) ile Focaccia Tray'i (Medium %42), Fruits'in Black Sapote'u (%54) ile Cornelian Cherry'si (%50).

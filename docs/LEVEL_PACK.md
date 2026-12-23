@@ -66,6 +66,7 @@
 - **Element Monsters:** altı elementten 24 uydurma canavar, lav yengecinden buz sarkıtı yarasasına, kolaydan uzmana;
   rafta (§3.56).
 - **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
+- **Valentine's Day:** Sevgililer Günü'nden 24 bölüm, Cupid'in okundan aşk tüneline, kolaydan uzmana; rafta (§3.58).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -84,7 +85,7 @@
   depoda yok; bu belgedeki ve testlerdeki yollar bölümlerin nereden geldiğini anlatıyor. Kaynak resimler ve `pack.json`
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`).
 
-Toplam 6225 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5828'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 6249 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5852'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -7477,6 +7478,48 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 63 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %38 | Expert |
 | 64 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
 
+### 3.58 Valentine's Day: Sevgililer Günü (rafta)
+
+Valentine's Day teması 24 bölüm: 14 Şubat'ın kalpleri, gülleri, tatlıları ve çiftleri, Cupid'in okundan aşk tüneline,
+kolaydan uzmana (`Tools/level-art/draw_valentines.py`, kaynaklar `LevelSources/valentines/`). Çizimlerin hepsi bu projenin
+kendi çizimi.
+
+- **Çizim:** 48×36 çizildi, `pad_to_48x48.py` ile üst ve alt satır tekrarlanarak 48×48'e tamamlandı; her hücre dolu
+  (2304 küp), 6–13 renk. Çoğunun zemini soluk pembe; sahnelerin (akşam yemeği, tünel, bisiklet, şemsiye) kendi zemini var.
+- **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil; emojilerin kalpleri ve Gifts'in
+  hediyeleri burada tekrarlanmıyor.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok iki bölüm
+  var. Dikkatli oyuncu 24 bölümü 1×, 2× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **Tema:** `valentines`, pembe kart, kapak Cupid's Arrow, iki Cute Monsters bölümünden sonra açılıyor. Rafta; oyuna
+  almak için `unshelve valentines` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Cupid's Arrow** | `level-6226-val-cupids-arrow.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 2 | **Red Rose in a Vase** | `level-6227-val-rose-in-a-vase.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 3 | **Love Potion** | `level-6228-val-love-potion.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 4 | **Valentine Teddy** | `level-6229-val-valentine-teddy.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
+| 5 | **Heart Cake** | `level-6230-val-heart-cake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 73 | %92 | Easy |
+| 6 | **Toast for Two** | `level-6231-val-toast-for-two.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %92 | Easy |
+| 7 | **Swan Couple** | `level-6232-val-swan-couple.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %88 | Medium |
+| 8 | **Penguin Couple** | `level-6233-val-penguin-couple.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %83 | Medium |
+| 9 | **Heart Lollipop** | `level-6234-val-heart-lollipop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
+| 10 | **Tandem Ride** | `level-6235-val-tandem-ride.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %79 | Medium |
+| 11 | **Heart Balloons** | `level-6236-val-heart-balloons.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %75 | Medium |
+| 12 | **Bouquet of Roses** | `level-6237-val-rose-bouquet.level.json` | 48×48 | 2304 | 8 | sides | 5 | 60 | %75 | Medium |
+| 13 | **Valentine Mailbox** | `level-6238-val-valentine-mailbox.level.json` | 48×48 | 2304 | 11 | sides | 5 | 73 | %71 | Medium |
+| 14 | **Two Lovebirds** | `level-6239-val-lovebirds.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %67 | Medium |
+| 15 | **February Fourteenth** | `level-6240-val-february-fourteenth.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %67 | Medium |
+| 16 | **Shared Umbrella** | `level-6241-val-shared-umbrella.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %62 | Hard |
+| 17 | **Heart Locket** | `level-6242-val-heart-locket.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %58 | Hard |
+| 18 | **Carved Heart Tree** | `level-6243-val-carved-heart-tree.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %58 | Hard |
+| 19 | **Candlelight Dinner** | `level-6244-val-candlelight-dinner.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %54 | Hard |
+| 20 | **Heart Latte** | `level-6245-val-heart-latte.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %50 | Hard |
+| 21 | **Candy Hearts** | `level-6246-val-candy-hearts.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %46 | Hard |
+| 22 | **Love Lock** | `level-6247-val-love-lock.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %42 | Expert |
+| 23 | **Dipped Strawberries** | `level-6248-val-dipped-strawberries.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %38 | Expert |
+| 24 | **Tunnel of Love** | `level-6249-val-tunnel-of-love.level.json` | 48×48 | 2304 | 13 | sides | 5 | 63 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -7532,7 +7575,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (396 bölüm; emekli Strawberry ile 397 bölüm ve 1985 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters ve Cute Monsters** (5828 bölüm, 29140 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters ve Valentine's Day** (5852 bölüm, 29260 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
