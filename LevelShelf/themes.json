@@ -386,6 +386,13 @@
       "unlockAfter": 2,
       "levels": ["val-cupids-arrow", "val-rose-in-a-vase", "val-love-potion", "val-valentine-teddy", "val-heart-cake", "val-toast-for-two", "val-swan-couple", "val-penguin-couple", "val-heart-lollipop", "val-tandem-ride", "val-heart-balloons", "val-rose-bouquet", "val-valentine-mailbox", "val-lovebirds", "val-february-fourteenth", "val-shared-umbrella", "val-heart-locket", "val-carved-heart-tree", "val-candlelight-dinner", "val-heart-latte", "val-candy-hearts", "val-love-lock", "val-dipped-strawberries", "val-tunnel-of-love"],
       "visual": { "cover": "val-cupids-arrow", "cardColor": "#ff5d8f", "cardShade": "#b23a60", "boardColor": "#fdf2f5", "tableTint": "#faeaef", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "birthday",
+      "name": "Birthday",
+      "unlockAfter": 2,
+      "levels": ["bday-three-tier-cake", "bday-musical-chairs", "bday-balloon-dog", "bday-present-stack", "bday-birthday-train", "bday-kitten-cupcake", "bday-birthday-sundae", "bday-party-balloons", "bday-make-a-wish", "bday-party-puppy", "bday-surprise-box", "bday-cake-slice", "bday-rabbit-in-the-hat", "bday-party-clown", "bday-punch-bowl", "bday-party-bunting", "bday-birthday-card", "bday-party-invitation", "bday-birthday-badge", "bday-paper-crown", "bday-number-ten", "bday-cake-pops", "bday-sweet-jar", "bday-pin-the-tail"],
+      "visual": { "cover": "bday-three-tier-cake", "cardColor": "#8a5cd6", "cardShade": "#573296", "boardColor": "#f6f1fd", "tableTint": "#f0e9fa", "truckVariant": "standard" }
     }
   ]
 }
