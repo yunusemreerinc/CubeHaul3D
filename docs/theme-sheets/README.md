@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 396 bölüm, rafta 55 tema / 5852 bölüm, toplam 6248. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 396 bölüm, rafta 56 tema / 5876 bölüm, toplam 6272. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -253,3 +253,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 61. Valentine's Day (rafta, 24 bölüm)
 
 ![Valentine's Day](61-raf-valentines.png)
+
+## 62. Birthday (rafta, 24 bölüm)
+
+![Birthday](62-raf-birthday.png)

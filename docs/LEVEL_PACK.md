@@ -67,6 +67,7 @@
   rafta (§3.56).
 - **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
 - **Valentine's Day:** Sevgililer Günü'nden 24 bölüm, Cupid'in okundan aşk tüneline, kolaydan uzmana; rafta (§3.58).
+- **Birthday:** doğum günü partisinden 24 bölüm, üç katlı pastadan eşeğe kuyruk takmaya, kolaydan uzmana; rafta (§3.59).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -85,7 +86,7 @@
   depoda yok; bu belgedeki ve testlerdeki yollar bölümlerin nereden geldiğini anlatıyor. Kaynak resimler ve `pack.json`
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`).
 
-Toplam 6249 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5852'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 6273 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5876'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -7520,6 +7521,48 @@ kendi çizimi.
 | 23 | **Dipped Strawberries** | `level-6248-val-dipped-strawberries.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %38 | Expert |
 | 24 | **Tunnel of Love** | `level-6249-val-tunnel-of-love.level.json` | 48×48 | 2304 | 13 | sides | 5 | 63 | %33 | Expert |
 
+### 3.59 Birthday: doğum günü (rafta)
+
+Birthday teması 24 bölüm: bir doğum günü partisinin pastaları, balonları, hediyeleri ve oyunları, üç katlı pastadan
+eşeğe kuyruk takmaya, kolaydan uzmana (`Tools/level-art/draw_birthday.py`, kaynaklar `LevelSources/birthday/`).
+Çizimlerin hepsi bu projenin kendi çizimi.
+
+- **Çizim:** 48×36 çizildi, `pad_to_48x48.py` ile üst ve alt satır tekrarlanarak 48×48'e tamamlandı; her hücre dolu
+  (2304 küp), 5–12 renk. Zeminler bölümden bölüme değişiyor: soluk limon, nane, gökyüzü, lila, lacivert.
+- **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Gifts'in parti şapkası ve pinyatası,
+  New Year'ın konfetisi ve parti düdüğü, emojilerin doğum günü pastası burada tekrarlanmıyor.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok iki bölüm
+  var. Dikkatli oyuncu 24 bölümü 1×, 2× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **Tema:** `birthday`, mor kart, kapak Three-Tier Birthday Cake, iki Valentine's Day bölümünden sonra açılıyor. Rafta;
+  oyuna almak için `unshelve birthday` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Three-Tier Birthday Cake** | `level-6250-bday-three-tier-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
+| 2 | **Musical Chairs** | `level-6251-bday-musical-chairs.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 3 | **Balloon Dog** | `level-6252-bday-balloon-dog.level.json` | 48×48 | 2304 | 5 | sides | 5 | 61 | %96 | Easy |
+| 4 | **Stack of Presents** | `level-6253-bday-present-stack.level.json` | 48×48 | 2304 | 9 | all | 5 | 79 | %96 | Easy |
+| 5 | **Birthday Train** | `level-6254-bday-birthday-train.level.json` | 48×48 | 2304 | 10 | sides | 5 | 75 | %92 | Easy |
+| 6 | **Kitten and Cupcake** | `level-6255-bday-kitten-cupcake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %92 | Easy |
+| 7 | **Birthday Sundae** | `level-6256-bday-birthday-sundae.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %88 | Medium |
+| 8 | **Bunch of Party Balloons** | `level-6257-bday-party-balloons.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %83 | Medium |
+| 9 | **Make a Wish** | `level-6258-bday-make-a-wish.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %83 | Medium |
+| 10 | **Puppy in a Party Hat** | `level-6259-bday-party-puppy.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
+| 11 | **Surprise in the Box** | `level-6260-bday-surprise-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %75 | Medium |
+| 12 | **Slice of Birthday Cake** | `level-6261-bday-cake-slice.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %75 | Medium |
+| 13 | **Rabbit in the Hat** | `level-6262-bday-rabbit-in-the-hat.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 14 | **Party Clown** | `level-6263-bday-party-clown.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %67 | Medium |
+| 15 | **Party Punch Bowl** | `level-6264-bday-punch-bowl.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
+| 16 | **Party Bunting** | `level-6265-bday-party-bunting.level.json` | 48×48 | 2304 | 10 | sides | 5 | 66 | %62 | Hard |
+| 17 | **Birthday Card** | `level-6266-bday-birthday-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 18 | **Party Invitation** | `level-6267-bday-party-invitation.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %58 | Hard |
+| 19 | **Birthday Badge** | `level-6268-bday-birthday-badge.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
+| 20 | **Paper Party Crown** | `level-6269-bday-paper-crown.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %50 | Hard |
+| 21 | **Number Ten Balloons** | `level-6270-bday-number-ten.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %46 | Hard |
+| 22 | **Cake Pops** | `level-6271-bday-cake-pops.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %42 | Expert |
+| 23 | **Jar of Party Sweets** | `level-6272-bday-sweet-jar.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %38 | Expert |
+| 24 | **Pin the Tail** | `level-6273-bday-pin-the-tail.level.json` | 48×48 | 2304 | 7 | sides | 5 | 71 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -7575,7 +7618,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (396 bölüm; emekli Strawberry ile 397 bölüm ve 1985 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters ve Valentine's Day** (5852 bölüm, 29260 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day ve Birthday** (5876 bölüm, 29380 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
