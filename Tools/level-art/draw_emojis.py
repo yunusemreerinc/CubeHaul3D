@@ -39,6 +39,11 @@ TEAR, BLUSH, RED, GREY, ORG, GRN, BLU, PUR, BRN = ('#4fb3f0', '#ff9e7a', '#e8283
                                                   '#2f6fd1', '#8e5bd0', '#8a5a2b')
 HOT, COLD, SICK = '#ff5a36', '#8fd0f5', '#9ad66a'
 FIRE = '#ff6a1f'                                                      # far enough from the face's rim
+# Skin that has a tone (hands, body parts, people) is painted in three colours of its own, a shade off the yellow ones,
+# so it can be told from what is just yellow (sparks, a hard hat, a star). TONE says what each becomes when a picture is
+# done: the emojis' yellow here, a skin tone in draw_emoji_skin_tones.py.
+SKN, SKNRIM, SKNNAIL = '#ffc83e', '#e0961b', '#ffe9a9'
+TONE = {SKN: YEL, SKNRIM: RIM, SKNNAIL: '#ffe9a8'}
 
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5)) + (255,)
@@ -68,6 +73,8 @@ class Pic:
         out.alpha_composite(layer)
         d = ImageDraw.Draw(out)
         for (pts, c, w) in self.after: d.line(pts, fill=rgb(c), width=w)
+        tone = {rgb(skin): rgb(c) for skin, c in TONE.items()}
+        out.putdata([tone.get(c, c) for c in out.get_flattened_data()])
         return out
 
 
@@ -685,7 +692,6 @@ def zzz(p):
 # A hand is a set of parts (round-ended fingers, the palm…), drawn first all a pixel larger in the rim colour, then all
 # in the hand's own colour, so they join into one outlined shape; the lines between fingers and the nails come last.
 
-NAIL = '#ffe9a8'
 TIPS = {'i': (19, 5), 'm': (23, 3), 'r': (27, 5), 'p': (31, 9)}         # where each finger's tip is, straight up
 BASE = 19                                                               # where the fingers leave the palm
 
@@ -695,8 +701,8 @@ class Hand:
     def cap(self, a, b, w=3): self.parts.append(('cap', a, b, w)); return self
     def box(self, box, r=3): self.parts.append(('box', box, r)); return self
     def oval(self, box): self.parts.append(('oval', box)); return self
-    def mark(self, pts, c=RIM, w=1): self.marks.append((pts, c, w)); return self
-    def nail(self, x, y): self.marks.append(([(x - 1, y), (x + 1, y)], NAIL, 1)); return self
+    def mark(self, pts, c=SKNRIM, w=1): self.marks.append((pts, c, w)); return self
+    def nail(self, x, y): self.marks.append(([(x - 1, y), (x + 1, y)], SKNNAIL, 1)); return self
     def finger(self, f, length=1.0, angle=0):
         """One of i, m, r, p: straight up (length 1), shorter, or turned by angle degrees (clockwise)."""
         x, tip = TIPS[f]; l = (BASE - tip) * length; a = math.radians(angle)
@@ -708,7 +714,7 @@ class Hand:
         if kind == 'in': return self.cap((17, 27), (15, 21), 4)
         return self
     def palm(self): return self.box((16, 17, 33, 32), 4)
-    def draw(self, p, col=YEL, rim=RIM):
+    def draw(self, p, col=SKN, rim=SKNRIM):
         for grow, c in ((1, rim), (0, col)):
             for part in self.parts:
                 if part[0] == 'cap':
@@ -719,7 +725,7 @@ class Hand:
                     _, (x0, y0, x1, y1), r = part; p.rrect((x0 - grow, y0 - grow, x1 + grow, y1 + grow), c, r)
                 else:
                     _, (x0, y0, x1, y1) = part; p.ell((x0 - grow, y0 - grow, x1 + grow, y1 + grow), c)
-        for pts, c, w in self.marks: p.line(pts, c if c != RIM else rim, w)
+        for pts, c, w in self.marks: p.line(pts, c if c != SKNRIM else rim, w)
 
 
 def open_palm(spread=0, back=False, together=False):
@@ -768,7 +774,7 @@ def ok_hand(p):
     h = Hand().palm().finger('m').finger('r').finger('p')
     h.cap((19, 20), (13, 12), 3).cap((17, 27), (11, 15), 4)              # index and thumb meet…
     h.draw(p); p.d.ellipse((10, 10, 17, 19), fill=rgb(BG))               # …round a hole
-    p.d.ellipse((9, 9, 18, 20), outline=rgb(RIM))
+    p.d.ellipse((9, 9, 18, 20), outline=rgb(SKNRIM))
 
 def pinched_fingers(p):
     h = Hand().box((17, 20, 31, 34), 4)
@@ -816,7 +822,7 @@ def index_pointing_up(p): curled(Hand().palm(), 'mrp').finger('i').thumb('across
 def index_pointing_at_the_viewer(p):
     h = Hand().box((12, 10, 36, 32), 6).oval((17, 12, 31, 26))
     for y in (27, 30): h.mark([(14, y), (34, y)])
-    h.draw(p); p.ell((21, 16, 27, 22), NAIL)                             # the fingertip, nail and all, coming at you
+    h.draw(p); p.ell((21, 16, 27, 22), SKNNAIL)                             # the fingertip, nail and all, coming at you
 
 def thumbs_up(p): fist_side().cap((15, 16), (15, 2), 5).draw(p)
 def thumbs_down(p): fist_side().cap((15, 16), (15, 2), 5).draw(p); p.flip = True
@@ -858,10 +864,10 @@ def raising_hands(p):
     for x in (3, 12, 35, 44): p.line([(x, 3), (x, 0)], YEL, 2)
 
 def heart_hands(p):
-    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], RIM, 7)  # two hands bent into a heart
-    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], YEL, 5)
-    for (x, y) in ((10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)): p.ell((x - 2, y - 2, x + 2, y + 2), YEL)
-    p.line([(24, 13), (24, 30)], RIM)
+    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], SKNRIM, 7)  # two hands bent into a heart
+    p.line([(24, 31), (10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)], SKN, 5)
+    for (x, y) in ((10, 16), (14, 6), (24, 12), (34, 6), (38, 16), (24, 31)): p.ell((x - 2, y - 2, x + 2, y + 2), SKN)
+    p.line([(24, 13), (24, 30)], SKNRIM)
 
 def open_hands(p):
     small_hand(2, -3).draw(p); small_hand(30, 3).draw(p)
@@ -880,8 +886,8 @@ def handshake(p):
 
 def folded_hands(p):
     h = Hand().cap((24, 4), (24, 26), 9).box((15, 18, 33, 33), 4)
-    h.draw(p); p.line([(24, 2), (24, 33)], RIM)
-    for y in (10, 14): p.line([(20, y), (28, y)], RIM)
+    h.draw(p); p.line([(24, 2), (24, 33)], SKNRIM)
+    for y in (10, 14): p.line([(20, y), (28, y)], SKNRIM)
     for (x, y) in ((10, 6), (38, 6), (8, 14), (40, 14)): p.line([(x, y), (x + (2 if x < 24 else -2), y - 2)], YEL, 2)
 
 
@@ -5490,7 +5496,7 @@ STYLE = {'person': 'medium', 'man': 'short', 'woman': 'long', 'boy': 'short', 'g
 WHO = ('person', 'man', 'woman')
 
 
-def head(p, cx, cy, r, style='short', hair=HAIR, skin=YEL, face=True, look='smile', beard=None):
+def head(p, cx, cy, r, style='short', hair=HAIR, skin=SKN, face=True, look='smile', beard=None):
     """A head; the hair's back part comes first, the cap over the forehead after the face."""
     if style == 'long': p.rrect((cx - r - 2, cy - r - 1, cx + r + 2, cy + r + r // 2 + 2), hair, max(2, r // 2))
     if style == 'bunches':
@@ -5520,7 +5526,7 @@ def head(p, cx, cy, r, style='short', hair=HAIR, skin=YEL, face=True, look='smil
 def shoulders(p, cx, cy, r, c):
     p.chord((cx - 2 * r + 2, cy + r - 2, cx + 2 * r - 2, cy + 4 * r), 180, 360, c)
 
-def bust(p, who='person', cx=24, cy=13, r=9, style=None, hair=HAIR, shirt=None, look='smile', beard=None, face=True, skin=YEL):
+def bust(p, who='person', cx=24, cy=13, r=9, style=None, hair=HAIR, shirt=None, look='smile', beard=None, face=True, skin=SKN):
     st = style or STYLE.get(who, 'short')
     if st == 'long': p.rrect((cx - r - 2, cy - r - 1, cx + r + 2, cy + r + r // 2 + 2), hair, max(2, r // 2))
     shoulders(p, cx, cy, r, shirt or SHIRT.get(who, TEAL))
@@ -5529,7 +5535,7 @@ def bust(p, who='person', cx=24, cy=13, r=9, style=None, hair=HAIR, shirt=None, 
         p.chord((cx - r - 1, cy - r - 2, cx + r + 1, cy + r // 2), 180, 360, hair)
         for s in (-1, 1): p.rect((cx + s * r - (2 if s > 0 else 0), cy - r // 3, cx + s * r + (0 if s > 0 else 2), cy + r + 1), hair)
 
-def hand_at(p, x, y, r=3, c=YEL): oval(p, x, y, r, r, c)
+def hand_at(p, x, y, r=3, c=SKN): oval(p, x, y, r, r, c)
 
 def arm(p, pts, shirt, hand=True, hr=3, w=4):
     p.line(pts, shirt, w)
@@ -5540,22 +5546,22 @@ def arm(p, pts, shirt, hand=True, hr=3, w=4):
 
 def b_writing_hand(p):
     diag_line(p, 6, 32, 30, 8, BLACK, 3); p.poly([(4, 34), (6, 30), (8, 33)], BLACK)
-    p.rrect((18, 10, 40, 28), YEL, 6); p.rrect((10, 20, 24, 26), YEL, 3); p.rrect((12, 14, 26, 20), YEL, 3)
-    p.line([(20, 22), (28, 22)], RIM); p.line([(22, 16), (30, 16)], RIM); p.rect((38, 14, 46, 28), TBLUE); p.rect((8, 33, 40, 35), DGREY)
+    p.rrect((18, 10, 40, 28), SKN, 6); p.rrect((10, 20, 24, 26), SKN, 3); p.rrect((12, 14, 26, 20), SKN, 3)
+    p.line([(20, 22), (28, 22)], SKNRIM); p.line([(22, 16), (30, 16)], SKNRIM); p.rect((38, 14, 46, 28), TBLUE); p.rect((8, 33, 40, 35), DGREY)
 
 def diag_line(p, x0, y0, x1, y1, c, w): p.line([(x0, y0), (x1, y1)], c, w)
 
 def b_nail_polish(p):
-    for (x, h) in ((8, 20), (16, 26), (24, 24), (32, 18)): p.rrect((x, 34 - h, x + 7, 35), YEL, 3); p.rrect((x + 1, 35 - h, x + 6, 41 - h), RED, 2)
+    for (x, h) in ((8, 20), (16, 26), (24, 24), (32, 18)): p.rrect((x, 34 - h, x + 7, 35), SKN, 3); p.rrect((x + 1, 35 - h, x + 6, 41 - h), RED, 2)
     p.rect((38, 14, 46, 32), PINKD); p.rect((40, 6, 44, 14), BLACK)
 
 def b_selfie(p):
     p.rrect((24, 2, 42, 34), BLACK, 3); p.rect((26, 6, 40, 30), SKY); head(p, 33, 18, 5, 'short'); p.rect((28, 25, 38, 30), TBLUE)
-    p.rrect((14, 14, 30, 32), YEL, 5); p.rrect((24, 6, 30, 16), YEL, 3); p.line([(16, 20), (28, 20)], RIM)
+    p.rrect((14, 14, 30, 32), SKN, 5); p.rrect((24, 6, 30, 16), SKN, 3); p.line([(16, 20), (28, 20)], SKNRIM)
 
 def b_flexed_biceps(p):
-    p.poly([(4, 34), (4, 22), (20, 20), (24, 12), (20, 4), (28, 2), (32, 10), (30, 22), (22, 30), (12, 34)], YEL)
-    oval(p, 18, 24, 8, 6, YEL); p.arc((10, 18, 26, 30), 200, 320, RIM, 2); p.line([(26, 6), (28, 10)], RIM)
+    p.poly([(4, 34), (4, 22), (20, 20), (24, 12), (20, 4), (28, 2), (32, 10), (30, 22), (22, 30), (12, 34)], SKN)
+    oval(p, 18, 24, 8, 6, SKN); p.arc((10, 18, 26, 30), 200, 320, SKNRIM, 2); p.line([(26, 6), (28, 10)], SKNRIM)
 
 def b_mechanical_arm(p):
     p.rect((2, 22, 20, 30), SILVER); oval(p, 20, 26, 4, 4, DGREY); p.line([(20, 26), (32, 12)], SILVER, 7)
@@ -5566,23 +5572,23 @@ def b_mechanical_leg(p):
     p.rect((16, 0, 26, 14), SILVER); oval(p, 21, 16, 4, 4, DGREY); p.line([(21, 18), (21, 30)], SILVER, 6); p.rrect((14, 29, 36, 35), STEEL, 2)
 
 def b_leg(p):
-    p.poly([(14, 0), (26, 0), (26, 16), (28, 24), (26, 30), (38, 30), (42, 34), (20, 35), (18, 26), (14, 16)], YEL)
-    p.line([(20, 16), (24, 18)], RIM)
+    p.poly([(14, 0), (26, 0), (26, 16), (28, 24), (26, 30), (38, 30), (42, 34), (20, 35), (18, 26), (14, 16)], SKN)
+    p.line([(20, 16), (24, 18)], SKNRIM)
 
 def b_foot(p):
-    p.poly([(14, 0), (26, 0), (28, 18), (40, 24), (44, 30), (40, 34), (14, 34), (12, 22)], YEL)
-    for x in (32, 36, 40): oval(p, x, 31, 2, 2, YEL)
-    p.line([(18, 28), (30, 28)], RIM)
+    p.poly([(14, 0), (26, 0), (28, 18), (40, 24), (44, 30), (40, 34), (14, 34), (12, 22)], SKN)
+    for x in (32, 36, 40): oval(p, x, 31, 2, 2, SKN)
+    p.line([(18, 28), (30, 28)], SKNRIM)
 
 def ear_shape(p):
-    p.ell((12, 2, 36, 34), YEL); p.arc((16, 6, 32, 28), 200, 60, RIM, 3); p.arc((20, 12, 28, 24), 220, 90, RIM, 2); p.rect((12, 22, 18, 30), BG)
+    p.ell((12, 2, 36, 34), SKN); p.arc((16, 6, 32, 28), 200, 60, SKNRIM, 3); p.arc((20, 12, 28, 24), 220, 90, SKNRIM, 2); p.rect((12, 22, 18, 30), BG)
 
 def b_ear(p): ear_shape(p)
 def b_ear_with_hearing_aid(p): ear_shape(p); p.rrect((30, 4, 38, 20), GREY, 3); p.line([(30, 16), (24, 20)], GREY, 2)
 
 def b_nose(p):
-    p.poly([(20, 2), (28, 2), (32, 22), (40, 28), (34, 34), (14, 34), (8, 28), (16, 22)], YEL)
-    oval(p, 17, 29, 3, 2, RIM); oval(p, 31, 29, 3, 2, RIM)
+    p.poly([(20, 2), (28, 2), (32, 22), (40, 28), (34, 34), (14, 34), (8, 28), (16, 22)], SKN)
+    oval(p, 17, 29, 3, 2, SKNRIM); oval(p, 31, 29, 3, 2, SKNRIM)
 
 def b_brain(p):
     oval(p, 24, 17, 20, 15, PINKA)
@@ -5648,7 +5654,7 @@ for kind, (st, hc) in HAIRS.items():
         globals()[f'b_{w}_{kind}'] = people_fn(w, s, hc)
 b_person_blond_hair = people_fn('person', None, BLOND)
 
-def wrinkles(p, who): p.line([(18, 7), (21, 7)], RIM); p.line([(27, 7), (30, 7)], RIM)
+def wrinkles(p, who): p.line([(18, 7), (21, 7)], SKNRIM); p.line([(27, 7), (30, 7)], SKNRIM)
 b_older_person = people_fn('person', 'medium', WHT, extra=wrinkles)
 b_old_man = people_fn('man', 'bald', WHT, beard=WHT, extra=wrinkles)
 b_old_woman = people_fn('woman', 'long', WHT, extra=wrinkles)
@@ -5657,23 +5663,23 @@ b_old_woman = people_fn('woman', 'long', WHT, extra=wrinkles)
 # gestures
 
 def g_no(p, who):
-    for (a, b) in (((10, 36), (34, 20)), ((38, 36), (14, 20))): p.line([a, b], YEL, 5)
-    p.line([(10, 36), (34, 20)], RIM, 1)
+    for (a, b) in (((10, 36), (34, 20)), ((38, 36), (14, 20))): p.line([a, b], SKN, 5)
+    p.line([(10, 36), (34, 20)], SKNRIM, 1)
 
 def g_ok(p, who):
-    s = SHIRT[who]; p.line([(12, 30), (6, 14)], s, 4); p.line([(36, 30), (42, 14)], s, 4); p.arc((5, 1, 43, 30), 190, 350, YEL, 4)
+    s = SHIRT[who]; p.line([(12, 30), (6, 14)], s, 4); p.line([(36, 30), (42, 14)], s, 4); p.arc((5, 1, 43, 30), 190, 350, SKN, 4)
 
-def g_tipping(p, who): arm(p, [(36, 30), (42, 22)], SHIRT[who]); p.poly([(36, 20), (46, 20), (44, 23), (38, 23)], YEL)
+def g_tipping(p, who): arm(p, [(36, 30), (42, 22)], SHIRT[who]); p.poly([(36, 20), (46, 20), (44, 23), (38, 23)], SKN)
 
-def g_raising(p, who): arm(p, [(36, 28), (42, 4)], SHIRT[who], False); p.rrect((38, 0, 46, 8), YEL, 3)
+def g_raising(p, who): arm(p, [(36, 28), (42, 4)], SHIRT[who], False); p.rrect((38, 0, 46, 8), SKN, 3)
 
-def g_facepalm(p, who): arm(p, [(10, 34), (18, 22)], SHIRT[who], False); p.rrect((15, 8, 30, 20), YEL, 4); p.rect((15, 8, 30, 9), RIM) ; p.line([(16, 12), (28, 12)], RIM)
+def g_facepalm(p, who): arm(p, [(10, 34), (18, 22)], SHIRT[who], False); p.rrect((15, 8, 30, 20), SKN, 4); p.rect((15, 8, 30, 9), SKNRIM) ; p.line([(16, 12), (28, 12)], SKNRIM)
 
 def g_shrug(p, who):
     s = SHIRT[who]
-    for sgn in (-1, 1): p.line([(24 + sgn * 12, 30), (24 + sgn * 18, 24), (24 + sgn * 20, 16)], s, 4); p.poly([(24 + sgn * 17, 14), (24 + sgn * 23, 14), (24 + sgn * 22, 17)], YEL)
+    for sgn in (-1, 1): p.line([(24 + sgn * 12, 30), (24 + sgn * 18, 24), (24 + sgn * 20, 16)], s, 4); p.poly([(24 + sgn * 17, 14), (24 + sgn * 23, 14), (24 + sgn * 22, 17)], SKN)
 
-def g_deaf(p, who): arm(p, [(38, 34), (38, 16)], SHIRT[who], False); p.rrect((34, 6, 40, 16), YEL, 2); p.line([(37, 6), (34, 10)], RIM)
+def g_deaf(p, who): arm(p, [(38, 34), (38, 16)], SHIRT[who], False); p.rrect((34, 6, 40, 16), SKN, 2); p.line([(37, 6), (34, 10)], SKNRIM)
 
 GESTURES = {'frowning': ('frown', None), 'pouting': ('pout', None), 'gesturing_no': ('flat', g_no), 'gesturing_ok': ('smile', g_ok),
             'tipping_hand': ('smile', g_tipping), 'raising_hand': ('smile', g_raising), 'facepalming': ('flat', g_facepalm),
@@ -5687,7 +5693,7 @@ def bow_fn(who):
         st = STYLE[who]; sh = SHIRT[who]
         p.chord((4, 20, 44, 52), 180, 360, sh)
         if st == 'long': p.rrect((12, 4, 36, 30), HAIR, 6)
-        oval(p, 24, 14, 10, 9, YEL); p.chord((13, 3, 35, 28), 180, 360, HAIR)
+        oval(p, 24, 14, 10, 9, SKN); p.chord((13, 3, 35, 28), 180, 360, HAIR)
         for x in (10, 38): hand_at(p, x, 32, 4)
         if who == 'man': p.rect((14, 12, 34, 14), HAIR)
         p.line([(20, 18), (22, 18)], BLACK); p.line([(26, 18), (28, 18)], BLACK)
@@ -5700,7 +5706,7 @@ def three(name, fn, person_prefix=''):
     """Defines b_<name> for the person (or b_person_<name>), b_man_<name> and b_woman_<name>."""
     for w in WHO: globals()[f"b_{(person_prefix if w == 'person' else w + '_')}{name}"] = fn(w)
 
-def role(back=None, front=None, shirt=None, style=None, hair=None, beard=None, look='smile', skin=YEL, cy=13, r=9):
+def role(back=None, front=None, shirt=None, style=None, hair=None, beard=None, look='smile', skin=SKN, cy=13, r=9):
     def make(who):
         def f(p):
             if back: back(p, who)
@@ -5784,7 +5790,7 @@ ROLES = {
 for name, mk in ROLES.items(): three(name, mk)
 
 def b_ninja(p):
-    shoulders(p, 24, 13, 9, BLACK); oval(p, 24, 13, 10, 10, BLACK); p.rect((15, 10, 33, 15), YEL)
+    shoulders(p, 24, 13, 9, BLACK); oval(p, 24, 13, 10, 10, BLACK); p.rect((15, 10, 33, 15), SKN)
     p.rect((18, 12, 20, 13), BLACK); p.rect((28, 12, 30, 13), BLACK); p.line([(33, 6), (42, 2)], BLACK, 2); p.line([(33, 8), (44, 8)], BLACK, 2)
 
 def crown_on(p, cx=24, y=-1, w=9, c=GOLD):
@@ -5805,7 +5811,7 @@ def b_person_with_skullcap(p): bust(p, 'person'); p.chord((16, 2, 32, 12), 180, 
 
 def b_woman_with_headscarf(p):
     p.chord((6, 4, 42, 40), 180, 360, TEAL); oval(p, 24, 13, 12, 12, TEAL); shoulders(p, 24, 13, 9, TEAL)
-    oval(p, 24, 14, 8, 8, YEL); p.rect((20, 14, 22, 15), BLACK); p.rect((26, 14, 28, 15), BLACK); p.arc((20, 15, 28, 20), 20, 160, BLACK, 1)
+    oval(p, 24, 14, 8, 8, SKN); p.rect((20, 14, 22, 15), BLACK); p.rect((26, 14, 28, 15), BLACK); p.arc((20, 15, 28, 20), 20, 160, BLACK, 1)
 
 def tux(p, who):
     p.poly([(18, 21), (24, 30), (30, 21)], WHT); p.poly([(20, 23), (24, 25), (20, 27)], BLACK); p.poly([(28, 23), (24, 25), (28, 27)], BLACK)
@@ -5829,7 +5835,7 @@ def figure(p, who, pose, style=None, hair=HAIR, shirt=None, pants=PANTS, skirt=F
         hx, hy = J['hip']; p.poly([(hx - 4, hy - 3), (hx + 4, hy - 3), (hx + 6, hy + 6), (hx - 6, hy + 6)], sh)
     hx, hy = J['head']
     if st == 'long': p.rrect((hx - 1, hy - hr - 1, hx + hr + 2, hy + hr + 4), hair, 2)
-    oval(p, hx, hy, hr, hr, YEL)
+    oval(p, hx, hy, hr, hr, SKN)
     if st in ('short', 'medium', 'long', 'curly', 'bunches'): p.chord((hx - hr - 1, hy - hr - 1, hx + hr + 1, hy + hr - 2), 180, 360, hair); p.rect((hx + 1, hy - 2, hx + hr + 1, hy + (2 if st != 'short' else 0)), hair)
     p.rect((hx - 2, hy - 1, hx - 1, hy), BLACK)
     if J.get('fa'): arm(p, [J['neck']] + J['fa'], sh, True, 2, 3)
@@ -5924,7 +5930,7 @@ b_merman = role(front=tail(TEAL), shirt=TEAL)('man')
 b_mermaid = role(front=lambda p, w: (tail(TEAL)(p, w), oval(p, 18, 26, 3, 2, PINKA), oval(p, 30, 26, 3, 2, PINKA)), shirt=TEAL)('woman')
 
 def elf_ears(p, who):
-    for s in (-1, 1): p.poly([(24 + s * 9, 10), (24 + s * 16, 4), (24 + s * 9, 16)], YEL)
+    for s in (-1, 1): p.poly([(24 + s * 9, 10), (24 + s * 16, 4), (24 + s * 9, 16)], SKN)
 three('elf', role(back=elf_ears, shirt=GRN, hair=BLOND))
 
 def genie_tail(p, who): p.poly([(12, 22), (36, 22), (30, 36), (20, 32)], SEA); oval(p, 24, 3, 2, 2, RED)
@@ -5946,7 +5952,7 @@ def b_hairy_creature(p):
 def massage(who):
     def f(p):
         p.rect((0, 26, 48, 36), WHT); head(p, 24, 20, 9, STYLE[who] if STYLE[who] != 'long' else 'medium', look='flat')
-        for x in (12, 36): p.rrect((x - 5, 6, x + 5, 16), YEL, 4)
+        for x in (12, 36): p.rrect((x - 5, 6, x + 5, 16), SKN, 4)
     return f
 for w in WHO: globals()[f'b_{w}_getting_massage'] = massage(w)
 
@@ -6021,7 +6027,7 @@ def b_horse_racing(p):
     p.ell((10, 14, 36, 26), BRN)
     for (x0, x1) in ((12, 10), (18, 17), (28, 31), (33, 38)): p.line([(x0, 23), (x1, 34)], BRN, 3)
     p.poly([(10, 18), (4, 8), (0, 10), (6, 22)], BRN); p.line([(36, 18), (42, 24)], DBRN, 3); p.poly([(5, 8), (11, 12), (9, 16)], DBRN)
-    p.line([(24, 14), (20, 6)], RED, 4); p.line([(24, 15), (22, 20)], WHT, 3); oval(p, 19, 4, 3, 3, YEL); p.chord((15, 0, 23, 6), 180, 360, GRN)
+    p.line([(24, 14), (20, 6)], RED, 4); p.line([(24, 15), (22, 20)], WHT, 3); oval(p, 19, 4, 3, 3, SKN); p.chord((15, 0, 23, 6), 180, 360, GRN)
     p.line([(19, 9), (12, 12)], RED, 2)
 
 def b_skier(p):
@@ -6106,7 +6112,7 @@ b_people_wrestling, b_men_wrestling, b_women_wrestling = wrestle('person', 'pers
 def polo(who):
     def f(p):
         p.rect((0, 20, 48, 36), WATER); head(p, 20, 18, 7, 'bald', look='flat'); p.chord((12, 9, 28, 21), 180, 360, SHIRT.get(who, TEAL))
-        p.rect((0, 21, 48, 36), WATER); p.line([(26, 20), (34, 12), (36, 6)], YEL, 3); oval(p, 38, 4, 4, 4, WHT); p.line([(34, 4), (42, 4)], RED, 1)
+        p.rect((0, 21, 48, 36), WATER); p.line([(26, 20), (34, 12), (36, 6)], SKN, 3); oval(p, 38, 4, 4, 4, WHT); p.line([(34, 4), (42, 4)], RED, 1)
         p.arc((6, 23, 34, 29), 200, 340, WHT, 1)
     return f
 each('playing_water_polo', polo)

@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Buildings theme: eleven kinds of building, the igloo to the stadium (Tools/level-art/draw_buildings.py).</item>
     /// <item>The Retro theme: twelve things from before smartphones, the floppy disk to the jukebox (Tools/level-art/draw_retro.py).</item>
     /// <item>The Spacecraft theme: twelve spacecraft, the capsule to the space dock (Tools/level-art/draw_spacecraft.py).</item>
-    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, all of People &amp; Body but the middle finger, all of Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities and Objects, and all 224 Symbols, 1643 emojis in their order of difficulty (Tools/level-art/draw_emojis.py).</item>
+    /// <item>The Emojis theme: all 171 Smileys &amp; Emotion emojis, all of People &amp; Body but the middle finger, all of Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities and Objects, and all 224 Symbols, 1643 emojis, and 329 of them (hands, body parts, people) in five skin tones, in their order of difficulty (Tools/level-art/draw_emojis.py, draw_emoji_skin_tones.py).</item>
     /// <item>The Architecture theme: twelve kinds of great structure, the obelisk to the amphitheater (Tools/level-art/draw_architecture.py).</item>
     /// <item>The Toys theme: twenty-four toys in a playroom, by difficulty (Tools/level-art/draw_toys.py).</item>
     /// <item>The Communication theme: twenty-four ways of sending a message, old and new, by difficulty (Tools/level-art/draw_communication.py).</item>
@@ -1883,6 +1883,81 @@ namespace CubeHaul.Tests.EditMode
                 "em5-umbrella-popcorn-cloud", "em5-bees-paint-yellow-path", "em5-panda-kettle-pinwheels",
                 "em5-robot-lentil-potato-freckles", "em5-flamingo-shades-a-flowerpot", "em5-finned-sock-in-gum-bubble" }).ToArray();
 
+        /// <summary>The People &amp; Body emojis Unicode gives skin tones (all it gives them, but the middle finger): each is a level in five tones.</summary>
+        public static readonly string[] EmojiToneBases =
+        {
+            "waving-hand", "raised-back-of-hand", "hand-with-fingers-splayed", "raised-hand", "vulcan-salute",
+            "rightwards-hand", "leftwards-hand", "palm-down-hand", "palm-up-hand", "leftwards-pushing-hand",
+            "rightwards-pushing-hand", "ok-hand", "pinched-fingers", "pinching-hand", "victory-hand", "crossed-fingers",
+            "hand-with-index-finger-and-thumb-crossed", "love-you-gesture", "sign-of-the-horns", "call-me-hand",
+            "backhand-index-pointing-left", "backhand-index-pointing-right", "backhand-index-pointing-up",
+            "backhand-index-pointing-down", "index-pointing-up", "index-pointing-at-the-viewer", "thumbs-up",
+            "thumbs-down", "raised-fist", "oncoming-fist", "left-facing-fist", "right-facing-fist", "clapping-hands",
+            "raising-hands", "heart-hands", "open-hands", "palms-up-together", "handshake", "folded-hands",
+            "writing-hand", "nail-polish", "selfie", "flexed-biceps", "leg", "foot", "ear", "ear-with-hearing-aid",
+            "nose", "baby", "child", "boy", "girl", "person", "person-blond-hair", "man", "person-beard", "man-beard",
+            "woman-beard", "man-red-hair", "man-curly-hair", "man-white-hair", "man-bald", "woman", "woman-red-hair",
+            "person-red-hair", "woman-curly-hair", "person-curly-hair", "woman-white-hair", "person-white-hair",
+            "woman-bald", "person-bald", "woman-blond-hair", "man-blond-hair", "older-person", "old-man", "old-woman",
+            "person-frowning", "man-frowning", "woman-frowning", "person-pouting", "man-pouting", "woman-pouting",
+            "person-gesturing-no", "man-gesturing-no", "woman-gesturing-no", "person-gesturing-ok", "man-gesturing-ok",
+            "woman-gesturing-ok", "person-tipping-hand", "man-tipping-hand", "woman-tipping-hand",
+            "person-raising-hand", "man-raising-hand", "woman-raising-hand", "deaf-person", "deaf-man", "deaf-woman",
+            "person-bowing", "man-bowing", "woman-bowing", "person-facepalming", "man-facepalming", "woman-facepalming",
+            "person-shrugging", "man-shrugging", "woman-shrugging", "health-worker", "man-health-worker",
+            "woman-health-worker", "student", "man-student", "woman-student", "teacher", "man-teacher", "woman-teacher",
+            "judge", "man-judge", "woman-judge", "farmer", "man-farmer", "woman-farmer", "cook", "man-cook",
+            "woman-cook", "mechanic", "man-mechanic", "woman-mechanic", "factory-worker", "man-factory-worker",
+            "woman-factory-worker", "office-worker", "man-office-worker", "woman-office-worker", "scientist",
+            "man-scientist", "woman-scientist", "technologist", "man-technologist", "woman-technologist", "singer",
+            "man-singer", "woman-singer", "artist", "man-artist", "woman-artist", "pilot", "man-pilot", "woman-pilot",
+            "astronaut", "man-astronaut", "woman-astronaut", "firefighter", "man-firefighter", "woman-firefighter",
+            "police-officer", "man-police-officer", "woman-police-officer", "detective", "man-detective",
+            "woman-detective", "guard", "man-guard", "woman-guard", "ninja", "construction-worker",
+            "man-construction-worker", "woman-construction-worker", "person-with-crown", "prince", "princess",
+            "person-wearing-turban", "man-wearing-turban", "woman-wearing-turban", "person-with-skullcap",
+            "woman-with-headscarf", "person-in-tuxedo", "man-in-tuxedo", "woman-in-tuxedo", "person-with-veil",
+            "man-with-veil", "woman-with-veil", "pregnant-woman", "pregnant-man", "pregnant-person", "breast-feeding",
+            "woman-feeding-baby", "man-feeding-baby", "person-feeding-baby", "baby-angel", "santa-claus", "mrs-claus",
+            "mx-claus", "superhero", "man-superhero", "woman-superhero", "supervillain", "man-supervillain",
+            "woman-supervillain", "mage", "man-mage", "woman-mage", "fairy", "man-fairy", "woman-fairy", "vampire",
+            "man-vampire", "woman-vampire", "merperson", "merman", "mermaid", "elf", "man-elf", "woman-elf",
+            "person-getting-massage", "man-getting-massage", "woman-getting-massage", "person-getting-haircut",
+            "man-getting-haircut", "woman-getting-haircut", "person-walking", "man-walking", "woman-walking",
+            "person-walking-facing-right", "woman-walking-facing-right", "man-walking-facing-right", "person-standing",
+            "man-standing", "woman-standing", "person-kneeling", "man-kneeling", "woman-kneeling",
+            "person-kneeling-facing-right", "woman-kneeling-facing-right", "man-kneeling-facing-right",
+            "person-with-white-cane", "person-with-white-cane-facing-right", "man-with-white-cane",
+            "man-with-white-cane-facing-right", "woman-with-white-cane", "woman-with-white-cane-facing-right",
+            "person-in-motorized-wheelchair", "person-in-motorized-wheelchair-facing-right",
+            "man-in-motorized-wheelchair", "man-in-motorized-wheelchair-facing-right", "woman-in-motorized-wheelchair",
+            "woman-in-motorized-wheelchair-facing-right", "person-in-manual-wheelchair",
+            "person-in-manual-wheelchair-facing-right", "man-in-manual-wheelchair",
+            "man-in-manual-wheelchair-facing-right", "woman-in-manual-wheelchair",
+            "woman-in-manual-wheelchair-facing-right", "person-running", "man-running", "woman-running",
+            "person-running-facing-right", "woman-running-facing-right", "man-running-facing-right", "ballet-dancer",
+            "woman-dancing", "man-dancing", "person-in-suit-levitating", "people-with-bunny-ears",
+            "men-with-bunny-ears", "women-with-bunny-ears", "person-in-steamy-room", "man-in-steamy-room",
+            "woman-in-steamy-room", "person-climbing", "man-climbing", "woman-climbing", "horse-racing", "snowboarder",
+            "person-golfing", "man-golfing", "woman-golfing", "person-surfing", "man-surfing", "woman-surfing",
+            "person-rowing-boat", "man-rowing-boat", "woman-rowing-boat", "person-swimming", "man-swimming",
+            "woman-swimming", "person-bouncing-ball", "man-bouncing-ball", "woman-bouncing-ball",
+            "person-lifting-weights", "man-lifting-weights", "woman-lifting-weights", "person-biking", "man-biking",
+            "woman-biking", "person-mountain-biking", "man-mountain-biking", "woman-mountain-biking",
+            "person-cartwheeling", "man-cartwheeling", "woman-cartwheeling", "people-wrestling", "men-wrestling",
+            "women-wrestling", "person-playing-water-polo", "man-playing-water-polo", "woman-playing-water-polo",
+            "person-playing-handball", "man-playing-handball", "woman-playing-handball", "person-juggling",
+            "man-juggling", "woman-juggling", "person-in-lotus-position", "man-in-lotus-position",
+            "woman-in-lotus-position", "person-taking-bath", "person-in-bed", "people-holding-hands",
+            "women-holding-hands", "woman-and-man-holding-hands", "men-holding-hands", "kiss", "kiss-woman-man",
+            "kiss-man-man", "kiss-woman-woman", "couple-with-heart", "couple-with-heart-woman-man",
+            "couple-with-heart-man-man", "couple-with-heart-woman-woman",
+        };
+
+        /// <summary>Those emojis' levels in the five skin tones, -t1 (light) to -t5 (dark) (docs/LEVEL_PACK.md §3.34, Tools/level-art/draw_emoji_skin_tones.py).</summary>
+        public static readonly string[] EmojiToneIds =
+            EmojiToneBases.SelectMany(b => Enumerable.Range(1, 5).Select(t => $"emoji-{b}-t{t}")).ToArray();
+
         /// <summary>
         /// The 2920 levels added from LevelsToBeAdded (docs/LEVEL_PACK.md §3): its theme folders' 570, ten to a theme,
         /// active-theme-expansion-2, -3 and -4's 1780 and active-theme-expansion-5's 570, ten to a theme again, each among
@@ -2885,7 +2960,7 @@ namespace CubeHaul.Tests.EditMode
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the library things, the museum things, the hotel things, the puzzles, the mythical creatures, the element monsters, the cute monsters, the added animals, sights of nature and vehicles.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);

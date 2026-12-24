@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.RegularExpressions;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Session;
 using CubeHaul.Gameplay.Themes;
@@ -76,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, and the 570 from -5, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 24 + 24 + 1645), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, and the 570 from -5, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
         }
 
         [Test]
@@ -3185,7 +3186,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelPack pack = StarterPack.ReadEmojis();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
-            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EquivalentTo(StarterPack.EmojiIds), "every Smileys & Emotion emoji, every People & Body emoji but the middle finger, every Animals & Nature emoji, every Food & Drink emoji, every Travel & Places emoji, every Activities emoji, every Object and every Symbol, once");
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EquivalentTo(StarterPack.EmojiIds.Concat(StarterPack.EmojiToneIds)), "every Smileys & Emotion emoji, every People & Body emoji but the middle finger, every Animals & Nature emoji, every Food & Drink emoji, every Travel & Places emoji, every Activities emoji, every Object and every Symbol, once, and the skin tones");
             Assert.That(pack.Find("emoji-middle-finger"), Is.Null, "the one hand gesture left out");
             ThemeDefinition emojis = Themes().Find("emojis");
             Assert.That(emojis.Name, Is.EqualTo("Emojis"));
@@ -3256,6 +3257,39 @@ namespace CubeHaul.Tests.EditMode
                 last = level.DifficultyMetadata.WinRate;
             }
         }
+
+        [Test]
+        public void TheEmojisWithASkinToneAreLevelsInAllFive()
+        {
+            LevelPack pack = StarterPack.ReadEmojis();
+            LevelRepository repo = Repo();
+            string[] tones = { "Light", "Medium-Light", "Medium", "Medium-Dark", "Dark" };
+            string[] skins = { "#fbdcc4", "#edbf94", "#cf9a66", "#a86c42", "#7a4a32" };
+            Assert.That(StarterPack.EmojiToneBases.Length, Is.EqualTo(329));
+            Assert.That(pack.Levels.Count(e => Regex.IsMatch(e.LevelId, "-t[1-5]$")), Is.EqualTo(329 * 5));
+            Assert.That((pack.Find("emoji-thumbs-up-t1").Name, pack.Find("emoji-teacher-t5").Name, pack.Find("emoji-kiss-woman-man-t3").Name),
+                Is.EqualTo(("Thumbs Up: Light Skin", "Teacher: Dark Skin", "Kiss: Woman, Man, Medium Skin")));
+            foreach (string b in StarterPack.EmojiToneBases)
+            {
+                LevelDefinition yellow = repo.Get("emoji-" + b);
+                Assert.That(yellow, Is.Not.Null, b + ": the yellow one is a level too");
+                var trays = new HashSet<string> { Tray(yellow) };
+                for (int t = 0; t < 5; t++)
+                {
+                    string id = $"emoji-{b}-t{t + 1}";
+                    LevelDefinition level = repo.Get(id);
+                    Assert.That(level.Name, Does.EndWith(" " + tones[t] + " Skin"), id);
+                    Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((yellow.Picture.Width, yellow.Picture.Height)), id + ": the same drawing");
+                    Assert.That(level.Picture.Palette, Does.Contain(skins[t]), id + ": in its tone");
+                    Assert.That(skins.Count(c => level.Picture.Palette.Contains(c)), Is.EqualTo(1), id + ": and in no other");
+                    Assert.That(trays.Add(Tray(level)), Is.True, id + ": a puzzle of its own, not another tone's in other colours");
+                }
+            }
+        }
+
+        /// <summary>The crates of a level's tray, column by column (colour numbers and counts).</summary>
+        static string Tray(LevelDefinition level) =>
+            string.Join("|", level.Tray.Columns.Select(c => string.Join(" ", c.Select(x => $"{x.Color}:{x.Count}"))));
 
         [Test]
         public void TheLettersAToZAreLevelsInAlphabeticalOrder()
@@ -3411,7 +3445,7 @@ namespace CubeHaul.Tests.EditMode
                 case "numbers": return 100;
                 case "letters": return 26;
                 case "elements": return 118;
-                case "emojis": return 1643;
+                case "emojis": return 1643 + 1645;
                 case "fruits": return 23;
                 case "food": return 23;
                 case "animals": case "cars": return 21;
