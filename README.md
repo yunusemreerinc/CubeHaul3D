@@ -260,7 +260,8 @@ Sahnedeki garaj testleri PlayMode'da (`GarageSceneTests`); bunlar yalnızca Unit
 
 Beş tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`), Nature bahçe
 (`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Numbers renkli atölye
-(`workshop`). Fruits ve Food düz ahşap masada kalıyor.
+(`workshop`). Fruits ve Food düz ahşap masada kalıyor. Raftaki öteki 55 temanın da kendi ortamı hazır (deniz tabanı,
+ay üssü, kış, sınıf…).
 
 - **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
   değişmiyor.

@@ -7,7 +7,7 @@ namespace CubeHaul.Gameplay.Environments
     /// The one palette every theme environment paints its decoration with (Task 39, docs/ENVIRONMENTS.md): soft, chalky
     /// colors, never as saturated as a picture's cubes (<see cref="MaxSaturation"/>), never near black, so the board and
     /// its cubes stay the most colorful thing on screen and two similar cube colors are never set off against a loud
-    /// background. Props name their colors from here ("leaf", "paintBlue"), so all five environments share one look.
+    /// background. Props name their colors from here ("leaf", "paintBlue"), so every environment shares one look.
     /// Engine-free.
     /// </summary>
     public static class EnvironmentPalette
@@ -30,6 +30,11 @@ namespace CubeHaul.Gameplay.Environments
             // Desk and workshop.
             ("paper", "#f3eee3"), ("graphite", "#7d818a"), ("eraserPink", "#e9b7b0"), ("woodLight", "#d8b88f"), ("woodDark", "#a98461"),
             ("paintRed", "#d98f86"), ("paintBlue", "#8fb0d6"), ("paintYellow", "#e6cf86"), ("paintGreen", "#9cc79a"), ("paintLilac", "#b9a9d6"),
+            // The shelf themes.
+            ("snow", "#f1f4f7"), ("ice", "#bfdce8"), ("sky", "#b4d3e8"), ("glass", "#cfe3ea"), ("sand", "#dfcda3"), ("gold", "#dcc07e"),
+            ("teal", "#86b8b4"), ("mint", "#b5d9c5"), ("lime", "#c3d68c"), ("chalk", "#6f9080"), ("navy", "#6f7da3"), ("night", "#6b6f8c"),
+            ("plum", "#9a83b0"), ("rose", "#dd8fa0"), ("coral", "#e3a391"), ("pumpkin", "#dfa87c"), ("brick", "#bd8573"), ("skin", "#ecc9a8"),
+            ("cocoa", "#8a6a55"), ("charcoal", "#6c6f76"),
         };
 
         static Dictionary<string, PaletteColor> colors;
