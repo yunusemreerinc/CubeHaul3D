@@ -13,8 +13,8 @@ namespace CubeHaul.Presentation.Scenery
 {
     /// <summary>
     /// Dresses the ground around the play area in a theme's environment (Task 39, docs/ENVIRONMENTS.md): the table's
-    /// ground (wood, grass or tiles) and tint, the sun's color and strength and the ambient light, the decoration around
-    /// the board, and a few ambient particles beside it on wide screens. Only a look: nothing here touches the session, the routes, the
+    /// ground (wood, grass, tiles or one of the shelf themes' own) and tint, the sun's color and strength and the ambient
+    /// light, the decoration around the board, and a few ambient particles beside it on wide screens. Only a look: nothing here touches the session, the routes, the
     /// board's coordinates or the taps (props have no colliders; the rules keep them out of the play area).
     ///
     /// The props the quality level draws (<see cref="EnvironmentRules.Draws"/>) are built by <see cref="PropBuilder"/>,
@@ -409,6 +409,9 @@ namespace CubeHaul.Presentation.Scenery
             {
                 case AmbientKind.Leaves: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("leaf")), ToColor(EnvironmentPalette.Of("savanna")));
                 case AmbientKind.Petals: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("petalPink")), ToColor(EnvironmentPalette.Of("petalWhite")));
+                case AmbientKind.Snow: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("snow")), ToColor(EnvironmentPalette.Of("ice")));
+                case AmbientKind.Bubbles: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("glass")), ToColor(EnvironmentPalette.Of("snow")));
+                case AmbientKind.Confetti: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("rose")), ToColor(EnvironmentPalette.Of("paintYellow")));
                 default: return new ParticleSystem.MinMaxGradient(ToColor(EnvironmentPalette.Of("paper")), ToColor(EnvironmentPalette.Of("petalYellow")));
             }
         }

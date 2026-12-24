@@ -11,6 +11,11 @@ namespace CubeHaul.Gameplay.Visual
         Grass,
         /// <summary>Square pale slabs with thin grout lines (a pavement, a workshop floor).</summary>
         Tiles,
+
+        // The shelf themes' grounds (GroundPattern.Themes.cs).
+        Sand, Snow, Water, Seabed, Moon, Stars, Clouds, Rain, Soil, Meadow, Moss, Turf, Gravel, Cobble, Brick, Asphalt,
+        Concrete, Metal, Panels, Circuit, Hex, Cells, Paper, Lined, Triangles, Map, Staves, Parquet, Carpet, Marble, Terrazzo,
+        Checker, Stripes, Candy, Foam, Jigsaw, Dots, Zigzag, Waves, Hearts, Confetti, Cracked,
     }
 
     /// <summary>
@@ -19,7 +24,7 @@ namespace CubeHaul.Gameplay.Visual
     /// cubes stay the brightest, most colorful thing on screen. RGBA bytes, row 0 at the bottom as Unity's Texture2D.
     /// Engine-free.
     /// </summary>
-    public static class GroundPattern
+    public static partial class GroundPattern
     {
         /// <summary>Slabs across a tile of <see cref="Tiles"/> (the texture repeats every 240 design units: 60-unit slabs).</summary>
         public const int Slabs = 4;
@@ -34,7 +39,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Wood: return WoodPattern.Pixels(size);
                 case GroundKind.Grass: return Grass(size);
                 case GroundKind.Tiles: return Tiles(size);
-                default: throw new ArgumentOutOfRangeException(nameof(kind));
+                default: return Themed(kind, size);
             }
         }
 

@@ -18,7 +18,8 @@ Ortam yalnızca bir görünüş:
 
 - Fruits ve Food ortam adlandırmıyor, ortamı olmayan her tema da öyle. Bunlar bugüne kadarki düz ahşap masayı
   (`table`) gösteriyor. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Numbers teması rafta (`LevelShelf/themes.json`). Bölümleri oyuna alındığında ortamı hazır.
+- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 55'i
+  [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
 
@@ -33,12 +34,14 @@ duruyor; bir test dosyanın onun bayt bayt yazılmış hali olduğunu denetliyor
       "props": [ { "kind": "tree", "x": 40, "y": 506, "color": "leaf", "detail": "low" }, … ] } ] }
 ```
 
-- **Zemin (`ground`):** `wood`, `grass` ya da `tiles`.
+- **Zemin (`ground`):** `wood`, `grass`, `tiles` ya da raf temalarının 42 zemininden biri (Bölüm 1.3).
 - **Zemin tonu (`groundTint`):** Zemin dokusunu çarpıyor. Temanın kendi `tableTint` değeri de üstüne çarpıyor.
 - **Işık (`light`):** Güneşin rengi ve gücü ile üç ortam rengi. Güneşin yönü her ortamda aynı: sol üstten.
-- **Ortam parçacığı (`ambient`):** `none`, `leaves`, `petals` ya da `dust`, aynı anda yaşayan en fazla sayıyla.
+- **Ortam parçacığı (`ambient`):** `none`, `leaves`, `petals`, `dust`, `snow`, `bubbles` ya da `confetti`, aynı anda
+  yaşayan en fazla sayıyla.
 - **Dekor (`props`):**
-  - Her prop'un bir türü var: `PropKinds`, 29 tür.
+  - Her prop'un bir türü var: `PropKinds`, 267 tür. İlk 29'unu `PropBuilder` kuruyor, raf temalarının 238'i veri
+    (`PropModels`, Bölüm 1.4).
   - Merkezi tasarım koordinatıyla veriliyor (420×900 tasarım ekranı, y aşağı doğru).
   - İsteğe bağlı alanlar: `yaw` (derece) ve `scale` (0,5–2,5).
   - `color` ortak paletten bir isim.
@@ -76,6 +79,24 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 - **Değişen dosyalar:** İki tema dosyası yeniden yazıldı (`Levels/themes.json` ve `LevelShelf/themes.json`).
   Yalnızca `schemaVersion` satırı ve beş temanın `environment` alanı değişti; bölüm listeleri ve level id'leri
   aynen duruyor.
+
+### 1.3 Zeminler: `GroundPattern`
+
+- 45 zemin var: ahşap, çim, karo ve raf temaları için 42 desen (`GroundPattern.Themes.cs`).
+- Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
+- Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
+  üstünde.
+- Yeni zemin: `GroundKind`'a bir isim, `GroundPattern.Themed`'e bir desen. Testler onu kendiliğinden kapsıyor.
+
+### 1.4 Prop modelleri: `PropModels`
+
+- Raf temalarının dekoru veri: her model birkaç katı cisim (kutu, silindir, küre, koni, piramit, yarım küre), her
+  cismin yeri, boyu, dönüşü ve rengi var. Renk verilmemişse prop'un kendi rengi kullanılıyor.
+- Model kendini ortalıyor, yere oturtuyor ve kutusunu ölçüyor; `PropKinds.All` bu ölçüyü kullanıyor. Kutu elle
+  yazılmıyor, dolayısıyla modelle uyuşmaması mümkün değil.
+- Küre, koni, piramit ve yarım küre `PropBuilder`'da az üçgenle bir kez kuruluyor ve paylaşılıyor. Unity'nin küresi 768
+  üçgen, buradaki 288. Raftaki en ağır ortam High'da yaklaşık 88 bin, Low'da yaklaşık 17 bin üçgen.
+- Yeni tür: `PropModels`'a bir `Add(...)` satırı.
 
 ## 2. Oyun alanı korunuyor: `EnvironmentRules`
 
@@ -120,7 +141,7 @@ Dekor yalnızca şu yerlere yerleşiyor:
 
 **Palet (`EnvironmentPalette`)**
 
-- 31 isimli, tebeşirimsi renk.
+- 51 isimli, tebeşirimsi renk.
 - Hiçbiri küplerdeki kadar doygun değil (HSV doygunluğu ≤ 0,45) ve hiçbiri siyaha yakın değil (V ≥ 0,4).
 - Tahta ve küpleri ekrandaki en renkli şey olarak kalıyor. Birbirine yakın iki küp rengi gürültülü bir arka planla
   karışmıyor.
@@ -137,13 +158,14 @@ Dekor yalnızca şu yerlere yerleşiyor:
 
 | | Low | Medium | High |
 |---|---|---|---|
-| Prop | yalnız `low` olanlar (5–7, rampanın yanında) | + `medium` | hepsi (22–26) |
+| Prop | yalnız `low` olanlar (5–8, rampanın yanında) | + `medium` | hepsi (22–27; raf temalarında 33–36) |
 | Prop gölgesi | yok (gölge haritası yok) | yalnız büyük prop'lar (≥ 24 birim) | hepsi |
 | Ortam parçacığı | yok | sayının %75'i | tam sayı |
 
 - Efektler kapalıyken (Görev 23) ortam parçacığı yok.
-- Low her temada en az 5 prop gösteriyor. Low prop türleri ortamlar arasında hiç ortak değil, zeminler de farklı;
-  böylece Low'da bile her tema ayırt ediliyor.
+- Low her temada en az 5 prop gösteriyor. İlk beş ortamın Low prop türleri hiç ortak değil. Raftakilerle birlikte her
+  ortamın zemini (tonuyla) kendine ait ve Low'da en az bir prop türü başka hiçbir ortamda yok; böylece Low'da bile her
+  tema ayırt ediliyor.
 
 ## 5. Sunum: `EnvironmentView`
 
@@ -154,8 +176,8 @@ gösteriyor.
    ediliyor.
 2. **Işık:** Sahnenin güneşi ve `RenderSettings` ortam renkleri ayarlanıyor.
 3. **Dekor:**
-   - Kalite seviyesinin çizdiği prop'ları `PropBuilder` kuruyor. Her prop Unity'nin hazır küp ve silindirinden,
-     türünün kutusunun içinde kuruluyor; bir PlayMode testi her türü ölçüyor.
+   - Kalite seviyesinin çizdiği prop'ları `PropBuilder` kuruyor. Her prop Unity'nin hazır küp ve silindirinden
+     ve birkaç az üçgenli cisimden (Bölüm 1.4), türünün kutusunun içinde kuruluyor; bir PlayMode testi her türü ölçüyor.
    - Parçalar renk ve gölge ayarına göre tek mesh'te birleştiriliyor. Bütün bir ortam birkaç draw call.
    - Materyaller renk başına bir tane ve instancing açık.
 4. **Parçacık:** Ortam parçacıkları tahtanın iki yanında, tasarım ekranının dışındaki iki bantta doğuyor (iki küçük
@@ -185,7 +207,7 @@ gösteriyor.
 
 Yeni asset yok. Ortamlardaki her şey kodla üretiliyor:
 
-- prop'lar Unity'nin hazır küp ve silindir mesh'lerinden
+- prop'lar Unity'nin hazır küp ve silindir mesh'lerinden ve kodla kurulan küre, koni, piramit ve yarım kürelerden
 - zemin dokuları `GroundPattern` ile, deterministik
 
 Tasarımlar bu proje için özgün. İçe aktarılmış model, doku, ses ya da üçüncü taraf içerik yok, dolayısıyla lisans
@@ -193,24 +215,28 @@ yükümlülüğü de yok.
 
 ## 7. Testler
 
-- **EditMode — `EnvironmentTests`, 36 test:**
+- **EditMode — `EnvironmentTests`, 81 test:**
   - dosya = Builtin, bayt bayt
   - beş tema → beş ortam; Fruits ve Food masada kalıyor
   - Low'da bile ayırt edilme
+  - her ortam tek bir temanın: iki tema aynı ortamı paylaşmıyor, sahipsiz ortam yok; zemin ve Low'da en az bir prop
+    türü yalnız onda (rafa eklenen yeni bir tema ortamsız kalabilir, masayı gösterir)
+  - her prop modeli yerde ve kutusunun içinde, renkleri paletten, kullanılmayan model yok
   - her prop oyun alanının dışında; 11 ekran × 4 açı ekran izdüşümü
   - telefonda Low prop'ları görünüyor
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler
+  - dikişsiz, deterministik, açık renk zeminler: 45'inin hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
-- **PlayMode — `EnvironmentSceneTests`, 8 test:**
+- **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
   - 5 tema × Low/Medium/High
+  - raftaki 56 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
-  - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor
+  - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
   - 6 tur × 6 tema × 3 kalite boyunca bellek sabit
   - Mushroom (klasik bölüm) aynı girdiyle 16 koşuda kare kare aynı iz ve aynı rotalar: masa + 5 ortam × 3 kalite,
     kalite oyunun ortasında da değişiyor
@@ -233,5 +259,83 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Envir
    - Üst çubuğun (başlık ve düğmeler) arkasında hiçbir dekor olmamalı.
 4. Game penceresinde farklı oranlar dene: 9:16, 9:19.5, 3:4 ve 16:9. Dekor tahtayı, rampayı, slotları ve tepsiyi
    hiçbir zaman kapatmamalı.
-5. Numbers ortamını görmek için: **Window ▸ General ▸ Test Runner ▸ PlayMode ▸ EnvironmentSceneTests**. Ya da Numbers
-   temasını oyuna alıp Play'e bas.
+5. Raftaki ortamları görmek için: **Window ▸ General ▸ Test Runner ▸ PlayMode ▸ EnvironmentSceneTests**. Ya da
+   temayı oyuna alıp Play'e bas. Play modunda tek tek bakmak için `EnvironmentView.Show("reef", Color.white)`.
+
+## 9. Raftaki temaların ortamları
+
+Tanımlar `ShelfEnvironments.cs`'de, her tema için bir blok. Bir prop'un yerini, rengini ya da türünü değiştirmek için
+satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(EnvironmentCatalog.Builtin)` çıktısıyla yenile ve
+`EnvironmentTests`'i çalıştır.
+
+- **Low** (6 kadar) rampanın yanında, her telefonda görünüyor.
+- **Medium** aynı yere ve tahtanın iki yanındaki şeride 10 küçük prop ekliyor.
+- **High** tabletlerde ve geniş pencerelerde iki yanı dolduruyor.
+- **Işık** nötre yakın ve temanın kart rengine hafifçe dönük; kart renkleri yakın birkaç tema aynı ışığı paylaşıyor.
+
+| Tema | Ortam | Zemin | Rampanın yanında (Low'da da) | Parçacık |
+|---|---|---|---|---|
+| Math | `math-class` | kareli kâğıt (`paper`) | abaküs, işlem işaretleri, zar, yazı tahtası | toz |
+| Geometry | `shapes` | üçgen döşeme (`triangles`) | piramit, koni, küre, yıldız, küpler, pergel | — |
+| Elements | `chemistry-lab` | altıgen karo (`hex`) | deney şişeleri, tüpler, element karoları, atom | kabarcık |
+| Planets | `orrery` | yıldız haritası (`stars`) | halkalı ve küçük gezegenler, güneş, teleskop | toz |
+| Traffic Signs | `crossroads` | asfalt (`asphalt`) | dur ve uyarı levhaları, trafik lambası, bariyer, koni | — |
+| Construction | `building-site` | çakıl (`gravel`) | ekskavatör, kule vinç, beton mikseri, tuğla | toz |
+| Sea Life | `reef` | deniz tabanı (`seabed`) | mercanlar, deniz yıldızı, yosun, kabuk | kabarcık |
+| Space | `moon-base` | kraterli ay yüzeyi (`moon`) | roket, ay kubbesi, çanak anten, bayrak, göktaşı | toz |
+| Vegetables | `farm` | fidanlı tarla (`soil`) | havuç, lahana, korkuluk, sebze kasası | yaprak |
+| Amusement Park | `funfair` | parke taşı (`cobble`) | dönme dolap, sirk çadırı, balonlar, patlamış mısır arabası | konfeti |
+| Boats | `harbour` | açık su (`water`) | yelkenli, şamandıra, deniz feneri, çapa | — |
+| Aircraft | `airfield` | biçilmiş pist çimi (`turf`) | pervaneli uçak, rüzgâr tulumu, bayrak | — |
+| Land Vehicles | `railway` | demiryolu çakılı (`gravel`) | buharlı lokomotif, otobüs, sinyal, bariyer | — |
+| Instruments | `stage` | nota kâğıdı (`staves`) | davul, nota, hoparlör, sehpa, piyano | — |
+| Sports | `stadium` | çizgili saha (`turf`) | futbol topu, kale, basket potası, kupa | — |
+| New Year | `winter` | kar (`snow`) | süslü çam, hediye, baston şeker, kardan adam | kar |
+| Halloween | `graveyard` | mor parke taşı (`cobble`) | oyma kabak, mezar taşı, hayalet, cadı şapkası, kuru ağaç | yaprak |
+| Zoo | `zoo` | çim (`grass`) | zürafa, fil, palmiye, hayvanat bahçesi kapısı | yaprak |
+| Sky | `sky-high` | bulutların üstü (`clouds`) | bulut, sıcak hava balonu, uçurtma, gökkuşağı | — |
+| Robots | `robot-lab` | metal levha (`metal`) | robot, robot köpek, dişliler, kontrol paneli | — |
+| Dinosaurs | `jurassic` | dalgalı kum (`sand`) | dinozor, yumurta, eğrelti, yanardağ, kemik | toz |
+| Weather | `weather-station` | yağmur halkaları (`rain`) | şemsiye, yağmur bulutu, rüzgârgülü, anemometre, güneş | — |
+| Continents | `atlas` | harita (`map`) | yerküre, harita iğnesi, pusula gülü, yön tabelası | — |
+| Clocks | `clock-shop` | parke (`parquet`) | çalar saat, sarkaçlı saat, kum saati, dişli | — |
+| Professions | `job-fair` | kaldırım karosu (`tiles`) | aşçı şapkası, baret, şövale, örs, evrak çantası | — |
+| Energy | `power-park` | çim (`grass`) | rüzgâr türbini, güneş paneli, pil, elektrik direği | — |
+| Buildings | `old-town` | beton (`concrete`) | gökdelen, hisar, dükkân, ağaç | — |
+| Retro | `arcade` | yetmişler deseni (`stripes`) | atari kabini, kaset, teyp, eski televizyon | — |
+| Spacecraft | `hangar-bay` | hangar panelleri (`panels`) | uzay kapsülü, mekik, uydu, uçan daire | — |
+| Emojis | `emoji-square` | puantiye (`dots`) | gülen yüz, kalp, yıldız, konuşma balonu | konfeti |
+| Architecture | `ancient-ruins` | mermer (`marble`) | sütun, kırık sütun, dikilitaş, taş kemer | toz |
+| Toys | `playroom` | köpük oyun matı (`foam`) | oyuncak ayı, halka kulesi, topaç, sallanan at, blok | — |
+| Communication | `signal-street` | dalga deseni (`waves`) | telefon kulübesi, posta kutusu, telefon, radyo kulesi | — |
+| Computers | `circuit-board` | devre kartı (`circuit`) | monitör, mikroçip, sunucu, klavye, fare | — |
+| Kitchenware | `kitchen` | damalı karo (`checker`) | tencere, çaydanlık, tuzluk, ocak, oklava | — |
+| Garden Tools | `potting-yard` | tuğla döşeme (`brick`) | sulama kabı, saksı, kürek, el arabası | yaprak |
+| Flowers | `meadow` | çiçekli çayır (`meadow`) | lale, ayçiçeği, papatya, arı kovanı | taç yaprağı |
+| Plants | `greenhouse` | ahşap (`wood`) | monstera, kaktüs, bonsai | yaprak |
+| Gifts | `gift-wrap` | çizgili hediye kâğıdı (`candy`) | hediye çantası, kurdele, hediye kutusu | konfeti |
+| Cells | `microscope-slide` | hücre dokusu (`cells`) | hücre modeli, mikroskop, virüs, petri kabı | kabarcık |
+| Organs | `anatomy-room` | altıgen karo (pembe) (`hex`) | kalp, beyin, kemik, anatomi modeli | — |
+| Hospital | `hospital-ward` | yeşil karo (`tiles`) | ambulans, ilk yardım çantası, serum askısı, yatak | — |
+| School | `classroom` | çizgili defter (`lined`) | okul otobüsü, sırt çantası, yazı tahtası, elma | — |
+| University | `campus` | parke (kızıl) (`parquet`) | kep, diploma, kitaplar, kampüs binası | — |
+| Factory | `factory-floor` | metal levha (sıcak ton) (`metal`) | bacalı fabrika, varil, forklift, sandık | — |
+| Airport | `terminal` | terrazzo (`terrazzo`) | valiz, kontrol kulesi, bagaj arabası, bariyer şeridi | — |
+| Library | `reading-room` | desenli halı (`carpet`) | kitaplık, okuma lambası, açık kitap | toz |
+| Museum | `museum-hall` | mermer (pembe) (`marble`) | vazo, zırh, vitrin, tablo | — |
+| Hotel | `hotel-lobby` | desenli halı (kızıl) (`carpet`) | resepsiyon zili, oda kapısı, anahtarlık, yatak | — |
+| Puzzles | `puzzle-table` | yapboz (`jigsaw`) | yapboz parçası, zekâ küpü, satranç taşları, zar | — |
+| Mythical Creatures | `enchanted-wood` | yosun (`moss`) | dev mantar, kristal, ejderha yumurtası, büyücü kulesi, dolmen | taç yaprağı |
+| Element Monsters | `elemental-rift` | çatlak zemin (`cracked`) | alev, buz kristali, kaya golemi, yıldırım | toz |
+| Cute Monsters | `monster-den` | zikzak (`zigzag`) | tüylü, saplı gözlü ve boynuzlu canavarlar, canavar kapısı | kabarcık |
+| Valentine's Day | `love-garden` | kalpler (`hearts`) | kalp ağacı, güller, aşk mektubu, kalp balon | taç yaprağı |
+| Birthday | `party` | konfeti (`confetti`) | pasta, parti şapkası, kek, hediye, balonlar | konfeti |
+
+### Önizleme
+
+Geniş pencere, High. Bu resimler oyunun verisini (zemin, tonlar, ışık, modeller, yerler) aynı kamera açısıyla çizen
+küçük bir yazılım çizicisinden; Unity ekran görüntüsü değil. Unity'de gölge ve parlaklık biraz farklı görünebilir.
+
+![Raf ortamları, 1](environments/shelf-1.jpg)
+![Raf ortamları, 2](environments/shelf-2.jpg)
+![Raf ortamları, 3](environments/shelf-3.jpg)
