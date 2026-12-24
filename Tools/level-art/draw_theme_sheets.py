@@ -61,6 +61,7 @@ def sheet(theme, lv, where, index, total):
     ids = theme['levels']; vis = theme['visual']
     n = len(ids); cols = 6 if n > 12 else (4 if n <= 8 else 6)
     if n > 40: cols = 10
+    if n > 2000: cols = 20                                              # the Emojis: wide, or the sheet is too tall to open
     tile, pad, lab = (220 if cols <= 6 else 170), 18, 44
     rows = math.ceil(n / cols)
     W = cols * (tile + pad) + pad

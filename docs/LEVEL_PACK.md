@@ -82,11 +82,13 @@
   Letters ve Elements dışındaki her temaya 10 bölüm. Oyundaki beş temaya 50, rafa 520 bölüm; yerleşme kuralı aynı
   (§3'teki tablolar ve her bölümün "active-theme-expansion-5 eklemesi" maddesi). 64 bölümlük temalar artık 74 (üçü 64),
   Traffic Signs 147, Emojis 1693 bölüm. 570'in 558'i Easy.
+- **Emojis'e ten renkleri:** Emojis'in eli, vücut parçası ya da insanı olan 329 emojisi beşer ten tonunda, 1645 bölüm
+  (§3.34'teki "Ten renkleri" maddesi). Emojis artık 3338 bölüm; hepsi rafta.
 - **Bu eklemelerin klasörleri silindi:** `LevelsToBeAdded/` (57 tema klasörü ve `active-theme-expansion-2/3/4/5`) artık
   depoda yok; bu belgedeki ve testlerdeki yollar bölümlerin nereden geldiğini anlatıyor. Kaynak resimler ve `pack.json`
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`).
 
-Toplam 6273 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 5876'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 7918 bölüm var: oyunda 397'si (396'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 7521'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -4576,8 +4578,8 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
 - **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
   Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
   Face aynı yüzün döndürülmüşü. Eller parçalardan (avuç, yuvarlak uçlu parmaklar, başparmak) kuruluyor: parçalar önce
-  bir piksel büyük kenar renginde, sonra kendi renginde çiziliyor, böylece tek bir kenarlı el oluyor. Emoji ten rengi
-  çeşitleri yok; eller yüzler gibi sarı. Hayvanlar ve bitkiler de ortak parçalarla çiziliyor: önden hayvan yüzleri,
+  bir piksel büyük kenar renginde, sonra kendi renginde çiziliyor, böylece tek bir kenarlı el oluyor. Eller
+  yüzler gibi sarı; ten renkleri ayrı bölümler (aşağıda). Hayvanlar ve bitkiler de ortak parçalarla çiziliyor: önden hayvan yüzleri,
   yandan (sola bakan) dört ayaklı gövde, kuş, balık, böcek gövdeleri, sivri yaprak, taç yaprak, sarmal. Yiyecek ve
   içecekler de öyle: sap ve yaprak, tabak, kase, buhar, bardak çizgisi, kupa, çatal ve bıçak. Seyahat ve yerler
   için: dağ, ev, pencere sırası, yandan ve önden araba, tekerlek, tren, gövde, bulut, güneş, ay evresi ve saat
@@ -4587,7 +4589,7 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
   kilit, anahtar, ataç, zincir halkası, alev. İnsanlar için: baş (saç biçimi, sakal, ifade), omuzlar ve göğüs,
   kol ve el; tam boy figürler yandan, eklem noktalarıyla (baş, boyun, kalça, dirsek, el, diz, ayak) bir pozdan
   çiziliyor; sağa bakanlar aynadaki hali. Kadın, erkek ve kişi saç biçimi ve giysi rengiyle ayrılıyor; meslekler ve
-  masal kişileri şapka, giysi ve elde tutulan şeyle. Ten rengi çeşitleri yok; insanlar da sarı. Sembollerin çoğu, emojilerdeki gibi yuvarlak köşeli bir karonun üstünde bir
+  masal kişileri şapka, giysi ve elde tutulan şeyle. İnsanlar da sarı; ten renkleri ayrı bölümler (aşağıda). Sembollerin çoğu, emojilerdeki gibi yuvarlak köşeli bir karonun üstünde bir
   işaret. Harfler, rakamlar ve karakter olan işaretler (oklar, burçlar, dini semboller, ©, ™…) sistemdeki yazı
   tiplerinden, sığdıkları en büyük boyutta piksele çevrilerek alınıyor: DejaVu Sans ve Serif, FreeFont, Japonca
   düğmeler için WenQuanYi Zen Hei. Tabelaların resimleri, medya düğmeleri ve şekiller burada çiziliyor. Betik bu yazı
@@ -4639,6 +4641,27 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
   paketinden: aynı tarzda sahneler (Lamb Muting a Bell, Crab and Sunflower Lighthouse, Finned Sock Inside a Bubble…),
   48×36, hepsi Easy (%100–%96). Eskilerin arasına zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi
   aralarındaki sıraları değişmedi. Tema artık 1693 bölüm.
+- **Ten renkleri:** Unicode'un ten tonu verdiği People & Body emojilerinden orta parmak dışında hepsi (329: el hareketleri,
+  vücut parçaları, insanlar, jestler, meslekler, masal kişileri, sporcular, çiftler), her biri beş tonda: açık,
+  orta-açık, orta, orta-koyu, koyu; 1645 bölüm (`Tools/level-art/draw_emoji_skin_tones.py`; dosyalar `level-6274-…` –
+  `level-7918-…`). Sarı emojiler olduğu gibi duruyor.
+  - **Adlar ve kimlikler:** **Thumbs Up: Light Skin**, **… Medium-Light Skin**, **… Medium Skin**, **… Medium-Dark
+    Skin**, **… Dark Skin**; adında iki nokta olanlarda virgülle (**Kiss: Woman, Man, Dark Skin**). "Emoji" eki yok
+    (**Teacher: Light Skin**), çünkü tonuyla başka temadaki adla karışmıyor. Kimlikler `emoji-thumbs-up-t1` (açık) …
+    `-t5` (koyu): bölüm kimliği zorluk ekiyle (`-very-easy`) birlikte en çok 64 karakter, ad da en çok 64.
+  - **Çizim:** `draw_emojis.py`'nin aynı resimleri; o betik teni artık sarıdan ayrı renklerle boyuyor, bu yüzden baret,
+    yıldız, kıvılcım gibi sarılar sarı kalıyor (kendi 1643 resmi piksel piksel aynı çıkıyor). Koyu iki tonda saç siyah.
+    Tene fazla yakın düşen başka bir renk (kahverengi şapka, hasır şapka, at, sarı saç) ayrılana kadar açılıyor ya da
+    koyulaşıyor. Fabrika işçisinin yüzü maskeyle kapalı olduğundan, tonlu olanlarda çalışan eli de görünüyor.
+  - **Olmayanlar:** Unicode'un ton vermedikleri (yüzler, aileler, cin, zombi, trol, kayakçı, eskrimci) ve iki kişinin
+    farklı tonda olduğu karışık çiftler. İki kişili resimlerde ikisi aynı tonda.
+  - **Tahta:** 595'i 48×48, 1050'si 48×36 (sarı eşiyle aynı).
+  - **Zorluk:** Hedefler sarı emojinin ölçülen kazanma oranı ve onun bir, iki basamak altı ile üstü; hangi tonun daha
+    kolay olduğu emojiden emojiye değişiyor, bu yüzden beş tonun ortalaması aynı (%70). Her ton kendi seed'iyle kuruldu:
+    aynı resmin beş tonu ve sarısı altı ayrı bulmaca. Dikkatli oyuncu hepsini 1×, 2× ve 3× hızda ek slotsuz kazanıyor.
+    Eski bölümlerin arasına zorluklarına göre, aynı emojinin tonları yan yana gelmeyecek şekilde dağıtıldı; eski
+    bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi. Tema artık 3338 bölüm, %100'den %29'a (Person
+    Mountain Biking: Dark Skin).
 
 ### 3.35 Architecture: mimari yapılar (rafta)
 
@@ -7618,7 +7641,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (396 bölüm; emekli Strawberry ile 397 bölüm ve 1985 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day ve Birthday** (5876 bölüm, 29380 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day ve Birthday** (7521 bölüm, 37605 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
