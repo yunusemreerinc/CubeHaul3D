@@ -64,6 +64,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(file.ContentEquals(EconomyConfig.Default), Is.True, "economy.json and EconomyConfig.Default are the same draft");
             Assert.That(EconomyProducts.All.Select(Config.PriceOf), Is.EqualTo(new[] { 10, 5, 30, 20, 25 }));
             Assert.That((Config.StartingCoins, Config.FirstWinCoins, Config.SecondStarCoins, Config.ThirdStarCoins), Is.EqualTo((100, 20, 10, 15)));
+            Assert.That(Config.DailyCoins, Is.EqualTo(30), "a day's first Daily Puzzle win (Task 51)");
             Assert.That(Config.MaxCoinsPerLevel, Is.EqualTo(45));
             Assert.That(EconomyProducts.All.Select(EconomyProducts.NameOf), Is.EqualTo(new[] { "Hint", "Undo", "Wild Truck", "Shuffle", "+1 Slot" }));
         }
@@ -79,6 +80,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(EconomyProducts.All.Select(c.PriceOf), Is.EqualTo(new[] { 1, 2, 3, 4, 5 }));
             Assert.That(Enumerable.Range(0, 5).Select(c.CoinsForStar), Is.EqualTo(new[] { 0, 7, 8, 9, 0 }));
             Assert.That(c.StartingCoins, Is.EqualTo(6));
+            Assert.That(c.DailyCoins, Is.EqualTo(0), "a file from before Task 51 pays nothing for a day");
+            Assert.That(EconomyConfig.Read(Good.Replace("\"thirdStar\":9", "\"thirdStar\":9,\"daily\":12"), out _).DailyCoins, Is.EqualTo(12));
         }
 
         [TestCase("\"hint\":1,", "\"hint\":-1,", "price of hint")]
@@ -89,7 +92,8 @@ namespace CubeHaul.Tests.EditMode
         [TestCase("\"hint\":1,", "\"hint\":1,\"gems\":5,", "unknown product \"gems\"")]
         [TestCase("\"starting\":6,", "\"starting\":-6,", "reward starting")]
         [TestCase("\"starting\":6,", "", "no reward \"starting\"")]
-        [TestCase("\"starting\":6,", "\"starting\":6,\"daily\":5,", "unknown reward \"daily\"")]
+        [TestCase("\"starting\":6,", "\"starting\":6,\"weekly\":5,", "unknown reward \"weekly\"")]
+        [TestCase("\"starting\":6,", "\"starting\":6,\"daily\":-5,", "reward daily")]
         [TestCase("\"schemaVersion\":1", "\"schemaVersion\":2", "schemaVersion")]
         [TestCase("cubehaul.economy", "cubehaul.other", "not a CubeHaul economy config")]
         public void ABadConfigIsRefused(string from, string to, string problem)
@@ -384,7 +388,7 @@ namespace CubeHaul.Tests.EditMode
             e.Reward("a");
             e.TryBuy(EconomyProducts.Hint, out _);
             string text = ProgressCodec.Write(catalog.Progress);
-            StringAssert.Contains("\"schemaVersion\": 5", text); // the garage since Task 38
+            StringAssert.Contains("\"schemaVersion\": 6", text); // the garage since Task 38
             StringAssert.Contains("\"wallet\": { \"balance\": 120, \"transactionSequence\": 3, \"starterGranted\": true, \"rewardedStars\": { \"a\": 2 } }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -458,7 +462,7 @@ namespace CubeHaul.Tests.EditMode
 
             // Written as the current schema (5 since Task 38) and read back the same.
             string v4 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 5", v4);
+            StringAssert.Contains("\"schemaVersion\": 6", v4);
             Assert.That(ProgressCodec.Read(v4).Progress.ContentEquals(p), Is.True);
             // Schema 1 and 2 saves read with an empty wallet too.
             string v1 = "{ \"format\": \"cubehaul.progress\", \"schemaVersion\": 1, \"selectedLevelId\": null, \"completedLevelIds\": [\"a\"], \"checksum\": \"" +
@@ -470,7 +474,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ASaveFromANewerGameIsNotUsed()
         {
-            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 5", "\"schemaVersion\": 6");
+            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 6", "\"schemaVersion\": 7");
             Assert.That(ProgressCodec.Read(text).Status, Is.EqualTo(ProgressReadStatus.NewerVersion));
         }
 

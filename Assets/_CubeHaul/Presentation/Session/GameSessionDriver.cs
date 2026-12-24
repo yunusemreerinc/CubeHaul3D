@@ -3,6 +3,7 @@ using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Boss;
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Challenge;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
@@ -54,6 +55,9 @@ namespace CubeHaul.Presentation.Session
     /// Bosses (Task 50, docs/BOSS.md): <see cref="PlayBoss"/> plays a boss's stages one after another through a
     /// <see cref="BossRun"/>, each as a level of its own session. Between two stages nothing can be played, and only the
     /// last stage's win is recorded and paid, once.
+    ///
+    /// The Daily Puzzle (Task 51, docs/DAILY.md): <see cref="OpenDaily"/> plays today's puzzle under an id of its own,
+    /// outside the catalog. A win is kept in the save's daily ledger and changes nothing of the levels' progress.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -91,6 +95,11 @@ namespace CubeHaul.Presentation.Session
         readonly LevelRunTally help = new LevelRunTally();
         ChallengeBudget challenge;
         BossRun boss;
+        DailyRun dailyRun;
+        DailyService daily;
+        DailyPool dailyPool;
+        bool dailyPoolRead;
+        Func<DateTime> utcNow;
         int retries;
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
@@ -349,6 +358,7 @@ namespace CubeHaul.Presentation.Session
             {
                 if (level == null) return "";
                 if (boss != null) return $"{boss.StageIndex + 1}/{boss.StageCount} · {boss.Definition.Name}";
+                if (dailyRun != null) return DailyTexts.Title(dailyRun.Day);
                 if (playing < 0) return level.Name;
                 int theme = ThemeIndex;
                 if (theme >= 0) return $"{Catalog.Layout.PositionOf(playing) + 1}/{Catalog.Layout.LevelsOf(theme).Count} · {level.Name}";
@@ -433,6 +443,7 @@ namespace CubeHaul.Presentation.Session
         {
             levels = repository;
             catalog = null;
+            DropDaily();
         }
 
         /// <summary>
@@ -446,6 +457,7 @@ namespace CubeHaul.Presentation.Session
             levelIndex = ((index % repo.Count) + repo.Count) % repo.Count;
             retries = 0;
             boss = null;
+            dailyRun = null;
             Begin(repo.GetAt(levelIndex), levelIndex, showStart);
             if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
@@ -454,7 +466,7 @@ namespace CubeHaul.Presentation.Session
         /// <summary>The top bar's previous / next: the nearest open level that way, going round. False if there is none.</summary>
         public bool BrowseLevel(int step)
         {
-            if (boss != null) return false; // a boss has no neighbours in the list (Task 50)
+            if (boss != null || dailyRun != null) return false; // a boss (Task 50) and a daily puzzle (Task 51) have no neighbours in the list
             if (playing < 0 || Catalog == null) return step < 0 ? PreviousLevel() : NextLevel();
             int target = Catalog.Browse(playing, step);
             return target != playing && LoadLevel(target);
@@ -524,6 +536,7 @@ namespace CubeHaul.Presentation.Session
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             retries = 0;
             boss = null;
+            dailyRun = null;
             Begin(definition, -1, showStart);
             return true;
         }
@@ -566,6 +579,7 @@ namespace CubeHaul.Presentation.Session
                 }
             }
             retries = 0;
+            dailyRun = null;
             boss = run;
             Begin(boss.StageLevel, -1, showStart);
             return true;
@@ -606,6 +620,95 @@ namespace CubeHaul.Presentation.Session
             flow.Finish(result);
             if (progress != null) Save(); // the win and its coins in one snapshot
             BossFinished?.Invoke(boss, result);
+            if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+        }
+
+        // ---- The Daily Puzzle (Task 51, docs/DAILY.md) ----
+
+        /// <summary>The daily puzzle being played, or null. It keeps the day it was opened on past midnight.</summary>
+        public DailyRun DailyRun => dailyRun;
+        public bool IsDaily => dailyRun != null;
+
+        /// <summary>
+        /// A daily puzzle was won: recorded in the daily ledger and saved with its coins, or, without levels or in a level
+        /// editor test (<see cref="IsTestLevel"/>), not recorded.
+        /// </summary>
+        public event Action<DailyRun, LevelResult> DailyFinished;
+
+        /// <summary>Today's puzzle and the time to the next; null without levels or the pool (then there is no daily puzzle).</summary>
+        public DailyService Daily
+        {
+            get
+            {
+                if (daily != null) return daily;
+                if (!dailyPoolRead)
+                {
+                    dailyPoolRead = true;
+                    dailyPool = library != null ? library.LoadDailyPool() : null;
+                }
+                LevelRepository repo = Levels; // read here, on the main thread; the worker only copies levels from it
+                if (dailyPool == null || repo == null || repo.Count == 0) return null;
+                return daily = new DailyService(dailyPool, id => repo.TryGet(id, out LevelDefinition found) ? found : null, utcNow);
+            }
+        }
+
+        /// <summary>Uses these pictures and this clock (tests, tools); null: none, and the device's clock.</summary>
+        public void UseDaily(DailyPool pool, Func<DateTime> clock = null)
+        {
+            DropDaily();
+            dailyPool = pool;
+            dailyPoolRead = true;
+            utcNow = clock;
+        }
+
+        void DropDaily()
+        {
+            daily?.Dispose();
+            daily = null;
+        }
+
+        /// <summary>
+        /// Plays today's puzzle, on the start screen if <paramref name="showStart"/>. False while it is not made yet: it
+        /// begins to be made in the background, ask again (<see cref="DailyService.IsPreparing"/>).
+        /// </summary>
+        public bool OpenDaily(bool showStart = false)
+        {
+            DailyService service = Daily;
+            if (service == null) return false;
+            DailyPuzzle puzzle = service.Ready;
+            if (puzzle != null) return PlayDaily(puzzle, showStart);
+            service.Prepare();
+            return false;
+        }
+
+        /// <summary>
+        /// Plays this daily puzzle from the beginning. False, and nothing changes, when its id is one of the game's levels'
+        /// (its progress would be that level's).
+        /// </summary>
+        public bool PlayDaily(DailyPuzzle puzzle, bool showStart = false)
+        {
+            var run = new DailyRun(puzzle);
+            if (Catalog != null && Catalog.IndexOf(puzzle.Level.LevelId) >= 0)
+            {
+                Debug.LogWarning($"GameSessionDriver: the daily puzzle \"{puzzle.Level.LevelId}\" has the id of a level.", this);
+                return false;
+            }
+            retries = 0;
+            boss = null;
+            dailyRun = run;
+            Begin(puzzle.Level, -1, showStart);
+            return true;
+        }
+
+        void FinishDaily()
+        {
+            LevelResult result = PreviewResult();
+            PlayerProgress progress = IsTestLevel ? null : Progress;
+            if (!dailyRun.Finish(result, progress, progress != null ? Economy : null, out LevelReward reward)) return;
+            LastReward = reward;
+            flow.Finish(result);
+            if (progress != null) Save(); // the win and its coins in one snapshot
+            DailyFinished?.Invoke(dailyRun, result);
             if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
         }
 
@@ -1373,6 +1476,7 @@ namespace CubeHaul.Presentation.Session
                 // A boss (Task 50): a stage before the last only opens the way to the next; the last ends it, once.
                 if (reported == FlowScreen.StageCleared && boss != null && boss.ClearStage(StageHelp(), s.RealTime)) StageCleared?.Invoke(boss);
                 if (reported == FlowScreen.Won && boss != null) FinishBoss();
+                if (reported == FlowScreen.Won && dailyRun != null && flow.Result == null) FinishDaily();
                 // Won: the level is completed with its result (stars, Task 36) and the next one opens, saved at once. The
                 // tutorial and levels from outside the catalog (playing < 0) record nothing.
                 if (reported == FlowScreen.Won && playing >= 0 && Catalog != null && flow.Result == null)
@@ -1405,6 +1509,7 @@ namespace CubeHaul.Presentation.Session
 
         void OnDestroy()
         {
+            DropDaily();
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             if (trucks != null) trucks.Bind(null, null);
         }

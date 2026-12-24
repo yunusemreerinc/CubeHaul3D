@@ -5,6 +5,7 @@ Oyun artık doğrudan tema kartlarında değil, **Home** (ana menü) ekranında 
 ```
 Home ──Play/Continue──────────────► Bölüm (başlangıç ekranı) ─► Oynanıyor ─► Sonuç (Won / Stuck)
   │                                    ▲
+  ├──Daily Puzzle──► Günün bulmacası (başlangıç ekranı) ─► … ─► Home (Görev 51)
   └──Themes──► Tema kartları ─► Temanın bölümleri ─► (Zorluklar) ─┘
   └──Settings (her ekranın üstünde açılabilir)
 ```
@@ -32,6 +33,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | Başlık | "CubeHaul" |
 | İlerleme satırı ve çubuk | `12/146 levels · 3/6 themes open`. Temasız oyunda yalnızca `12/146 levels` |
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
+| **Daily Puzzle** | Günün bulmacası (Görev 51, [DAILY.md](DAILY.md)). İkinci satırı: kazanıldı mı ve 00:00 UTC'ye kalan süre. İlk açılışta "Preparing…". Havuzu olmayan oyunda gizli |
 | **Themes** | Tema kartları. Temasız oyunda gizli |
 | **Garage** | Kamyon garajı (Görev 41, [GARAGE.md](GARAGE.md)). Bölümsüz oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |

@@ -12,6 +12,7 @@
     "starting": 100,
     "firstWin": 20,
     "secondStar": 10,
-    "thirdStar": 15
+    "thirdStar": 15,
+    "daily": 30
   }
 }

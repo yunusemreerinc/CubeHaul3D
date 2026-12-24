@@ -360,7 +360,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((reopened.IsCompleted(run.BossId), reopened.BestStars(run.BossId)), Is.EqualTo((true, 3)));
             EconomyService after = OpenEconomy(reopened);
             Assert.That((after.Reconcile(), after.Balance), Is.EqualTo((0, economy.Balance)));
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(5), "bosses need no new save field");
+            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(6), "bosses need no new save field (6 is the Daily Puzzle's, Task 51)");
         }
 
         [Test]

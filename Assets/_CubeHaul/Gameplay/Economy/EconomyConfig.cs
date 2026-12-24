@@ -64,7 +64,7 @@ namespace CubeHaul.Gameplay.Economy
 
         readonly Dictionary<string, int> prices;
 
-        public EconomyConfig(IReadOnlyDictionary<string, int> prices, int startingCoins, int firstWinCoins, int secondStarCoins, int thirdStarCoins)
+        public EconomyConfig(IReadOnlyDictionary<string, int> prices, int startingCoins, int firstWinCoins, int secondStarCoins, int thirdStarCoins, int dailyCoins = 0)
         {
             if (prices == null) throw new ArgumentNullException(nameof(prices));
             this.prices = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -79,6 +79,7 @@ namespace CubeHaul.Gameplay.Economy
             FirstWinCoins = CheckAmount(firstWinCoins, nameof(firstWinCoins));
             SecondStarCoins = CheckAmount(secondStarCoins, nameof(secondStarCoins));
             ThirdStarCoins = CheckAmount(thirdStarCoins, nameof(thirdStarCoins));
+            DailyCoins = CheckAmount(dailyCoins, nameof(dailyCoins));
         }
 
         static int CheckAmount(int value, string what)
@@ -98,7 +99,7 @@ namespace CubeHaul.Gameplay.Economy
             [EconomyProducts.WildTruck] = 30,
             [EconomyProducts.Shuffle] = 20,
             [EconomyProducts.AddSlot] = 25,
-        }, startingCoins: 100, firstWinCoins: 20, secondStarCoins: 10, thirdStarCoins: 15);
+        }, startingCoins: 100, firstWinCoins: 20, secondStarCoins: 10, thirdStarCoins: 15, dailyCoins: 30);
 
         /// <summary>Coins a player gets once, when the economy first opens for them.</summary>
         public int StartingCoins { get; }
@@ -108,6 +109,8 @@ namespace CubeHaul.Gameplay.Economy
         public int SecondStarCoins { get; }
         /// <summary>Coins the first time a level reaches 3 stars.</summary>
         public int ThirdStarCoins { get; }
+        /// <summary>Coins for a day's first Daily Puzzle win (Task 51, docs/DAILY.md); 0 in a file that does not name it.</summary>
+        public int DailyCoins { get; }
 
         /// <summary>The price of a product; throws for an unknown one.</summary>
         public int PriceOf(string productId)
@@ -140,7 +143,7 @@ namespace CubeHaul.Gameplay.Economy
         public bool ContentEquals(EconomyConfig other)
         {
             if (other == null || StartingCoins != other.StartingCoins || FirstWinCoins != other.FirstWinCoins || SecondStarCoins != other.SecondStarCoins ||
-                ThirdStarCoins != other.ThirdStarCoins) return false;
+                ThirdStarCoins != other.ThirdStarCoins || DailyCoins != other.DailyCoins) return false;
             foreach (string id in EconomyProducts.All)
                 if (PriceOf(id) != other.PriceOf(id)) return false;
             return true;
@@ -153,10 +156,10 @@ namespace CubeHaul.Gameplay.Economy
         /// <code>
         /// { "format": "cubehaul.economy", "schemaVersion": 1,
         ///   "prices": { "hint": 10, "undo": 5, "wild-truck": 30, "shuffle": 20, "add-slot": 25 },
-        ///   "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15 } }
+        ///   "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15, "daily": 30 } }
         /// </code>
         /// Every product must have a price; an unknown product, a negative, fractional or too large amount, or a missing
-        /// field is a problem, and a config with problems is not used (null).
+        /// field (only "daily", added in Task 51, may be left out: 0) is a problem, and a config with problems is not used (null).
         /// </summary>
         public static EconomyConfig Read(string text, out IReadOnlyList<string> problems)
         {
@@ -192,19 +195,20 @@ namespace CubeHaul.Gameplay.Economy
                 }
             foreach (string id in EconomyProducts.All)
                 if (p != null && p.IsObject && p.Get(id) == null) list.Add($"no price for \"{id}\"");
-            int starting = 0, first = 0, second = 0, third = 0;
+            int starting = 0, first = 0, second = 0, third = 0, daily = 0;
             JsonValue r = root.Get("rewards");
             if (r == null || !r.IsObject) list.Add("no rewards object");
             else
             {
                 foreach (KeyValuePair<string, JsonValue> m in r.Members)
-                    if (m.Key != "starting" && m.Key != "firstWin" && m.Key != "secondStar" && m.Key != "thirdStar") list.Add($"unknown reward \"{m.Key}\"");
+                    if (m.Key != "starting" && m.Key != "firstWin" && m.Key != "secondStar" && m.Key != "thirdStar" && m.Key != "daily") list.Add($"unknown reward \"{m.Key}\"");
                 Reward(r, "starting", list, ref starting);
                 Reward(r, "firstWin", list, ref first);
                 Reward(r, "secondStar", list, ref second);
                 Reward(r, "thirdStar", list, ref third);
+                if (r.Get("daily") != null) Reward(r, "daily", list, ref daily);
             }
-            return list.Count == 0 ? new EconomyConfig(prices, starting, first, second, third) : null;
+            return list.Count == 0 ? new EconomyConfig(prices, starting, first, second, third, daily) : null;
         }
 
         static void Reward(JsonValue rewards, string key, List<string> problems, ref int value)
