@@ -358,7 +358,7 @@ namespace CubeHaul.Tests.EditMode
             ledger.Unlock("x", 1, true);
             Assert.That(ProgressCodec.Checksum(7, "b2", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily, p.Gift, ledger), Is.EqualTo(checksum), "not before schema 8");
             string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 7");
-            old = Regex.Replace(old, "  \"(achievements|weekly)\": .*\n", "");
+            old = Regex.Replace(old, "  \"(achievements|weekly|endless)\": .*\n", "");
             old = Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"", "\"checksum\": \"" + checksum + "\"");
             StringAssert.DoesNotContain("achievements", old);
             ProgressReadResult read = ProgressCodec.Read(old);

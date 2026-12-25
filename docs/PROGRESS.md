@@ -68,7 +68,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 9,
+  "schemaVersion": 10,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -82,6 +82,8 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   "weekly": { "week": "2026-W52",
     "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
     "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"], "owed": [] },
+  "endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated" },
+    "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800 } },
   "checksum": "…"
 }
 ```
@@ -109,12 +111,13 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     ([ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Şema 1–7 kayıtlar başarımsız okunuyor; bilinen kazanmaların hak ettikleri oyun
     açılınca açılıyor.
   - Şema 9 (Görev 54) haftalık görevleri (`weekly`: hafta, seçilen görevler, o hafta kazanılanlar, eski haftalardan
-    bekleyen ödüller) ekledi ([WEEKLY.md](WEEKLY.md)). Şema 1–8 kayıtlar haftasız okunuyor. Bir sonraki kayıt şema 9
-    yazıyor.
+    bekleyen ödüller) ekledi ([WEEKLY.md](WEEKLY.md)). Şema 1–8 kayıtlar haftasız okunuyor.
+  - Şema 10 (Görev 55) Endless modunu (`endless`: süren koşu, en iyi aşama ve puan, coin'i ödenen aşama, son koşunun
+    sonucu) ekledi ([ENDLESS.md](ENDLESS.md)). Şema 1–9 kayıtlar koşusuz okunuyor. Bir sonraki kayıt şema 10 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
   itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan, (şema 5'ten itibaren) garaj,
-  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül, (şema 8'den itibaren) başarımlar ve (şema 9'dan itibaren) haftalık görevler
+  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül, (şema 8'den itibaren) başarımlar, (şema 9'dan itibaren) haftalık görevler ve (şema 10'dan itibaren) Endless
   üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**

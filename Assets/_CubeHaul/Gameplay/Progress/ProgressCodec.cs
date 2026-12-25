@@ -7,6 +7,7 @@ using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Levels.Json;
@@ -48,7 +49,7 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 9, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 10, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
     ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
     ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
@@ -60,6 +61,8 @@ namespace CubeHaul.Gameplay.Progress
     ///     "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
     ///     "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"],
     ///     "owed": [{ "id": "weekly-2026-W51-themes-2", "coins": 30 }] },
+    ///   "endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated" },
+    ///     "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800 } },
     ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
@@ -68,7 +71,7 @@ namespace CubeHaul.Gameplay.Progress
     /// unlocked and the one chosen; and (from schema 6, Task 51, docs/DAILY.md) the daily puzzles won; and (from
     /// schema 7, Task 52, docs/DAILY_GIFT.md) the daily gifts collected; and (from schema 8, Task 53,
     /// docs/ACHIEVEMENTS.md) the achievements unlocked; and (from schema 9, Task 54, docs/WEEKLY.md) the weekly
-    /// tasks. Schema 1 to 8 have no week. Schema 1 to 7 have none unlocked. Schema 1 to 6 have none collected. Schema 1 to 5 have
+    /// tasks; and (from schema 10, Task 55, docs/ENDLESS.md) the Endless mode. Schema 1 to 9 have no run. Schema 1 to 8 have no week. Schema 1 to 7 have none unlocked. Schema 1 to 6 have none collected. Schema 1 to 5 have
     /// no daily puzzles: none won. Schema 1 to 4 have no garage: none unlocked, none chosen (the default skin). Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
     /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
@@ -160,9 +163,10 @@ namespace CubeHaul.Gameplay.Progress
             }
             sb.Append(unlocked.Count > 0 ? " }" : "}");
             WriteWeekly(sb, progress.Weekly);
+            WriteEndless(sb, progress.Endless);
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence, w, g, progress.Daily, gift, progress.Achievements, progress.Weekly));
+                stars, progress.ResultSequence, w, g, progress.Daily, gift, progress.Achievements, progress.Weekly, progress.Endless));
             sb.Append("\n}\n");
             return sb.ToString();
         }
@@ -196,6 +200,24 @@ namespace CubeHaul.Gameplay.Progress
             }
             sb.Append("] }");
         }
+
+        static void WriteEndless(StringBuilder sb, EndlessState endless)
+        {
+            sb.Append(FormattableString.Invariant($",\n  \"endless\": {{ \"runs\": {endless.Runs}, \"run\": "));
+            if (endless.Run == null) sb.Append("null");
+            else
+            {
+                EndlessRun r = endless.Run;
+                sb.Append(FormattableString.Invariant($"{{ \"number\": {r.Number}, \"seed\": {r.Seed}, \"stage\": {r.Stage}, \"score\": {r.Score}, \"retries\": {r.Retries}, \"source\": "));
+                WriteStringOrNull(sb, SourceName(r.Source));
+                sb.Append(" }");
+            }
+            sb.Append(FormattableString.Invariant($", \"bestStage\": {endless.BestStage}, \"bestScore\": {endless.BestScore}, \"paidStage\": {endless.PaidStage}, \"last\": "));
+            sb.Append(endless.HasLast ? FormattableString.Invariant($"{{ \"stages\": {endless.LastStages}, \"score\": {endless.LastScore} }}") : "null").Append(" }");
+        }
+
+        static string SourceName(EndlessSource source) =>
+            source == EndlessSource.Generated ? "generated" : source == EndlessSource.Baked ? "baked" : null;
 
         static void WriteStrings(StringBuilder sb, string key, IReadOnlyList<string> values)
         {
@@ -318,12 +340,19 @@ namespace CubeHaul.Gameplay.Progress
                 string problem = ReadWeekly(root.Get("weekly"), out weekly);
                 if (problem != null) return Corrupt(problem, v);
             }
+            // Version 10 adds the Endless mode (Task 55); older saves read with no run and no best.
+            EndlessState endless = new EndlessState();
+            if (v >= 10)
+            {
+                string problem = ReadEndless(root.Get("endless"), out endless);
+                if (problem != null) return Corrupt(problem, v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift, achievements, weekly), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift, achievements, weekly, endless), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift, Achievements = achievements, Weekly = weekly };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift, Achievements = achievements, Weekly = weekly, Endless = endless };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
@@ -504,17 +533,51 @@ namespace CubeHaul.Gameplay.Progress
             return problem;
         }
 
+        /// <summary>
+        /// The Endless mode of a schema 10 save (<see cref="EndlessState.Restore"/> checks that its numbers belong
+        /// together). Null when it is right, else the problem.
+        /// </summary>
+        static string ReadEndless(JsonValue e, out EndlessState endless)
+        {
+            endless = null;
+            if (e == null || !e.IsObject) return "no endless object";
+            if (!TryInt(e, "runs", int.MaxValue, out int runs, 0) || !TryInt(e, "bestStage", int.MaxValue, out int bestStage, 0) ||
+                !TryInt(e, "bestScore", int.MaxValue, out int bestScore, 0) || !TryInt(e, "paidStage", int.MaxValue, out int paid, 0)) return "an endless number is not valid";
+            JsonValue r = e.Get("run"), last = e.Get("last");
+            if (r == null || last == null) return "no endless run or last result";
+            EndlessRun run = null;
+            if (r.Kind != JsonKind.Null)
+            {
+                JsonValue from = r.IsObject ? r.Get("source") : null;
+                EndlessSource source = EndlessSource.Unknown;
+                bool known = from != null && (from.Kind == JsonKind.Null || from.Kind == JsonKind.String);
+                if (known && from.Kind == JsonKind.String)
+                {
+                    source = from.String == "generated" ? EndlessSource.Generated : EndlessSource.Baked;
+                    known = SourceName(source) == from.String;
+                }
+                if (!known || !TryInt(r, "number", int.MaxValue, out int number) || !TryInt(r, "seed", int.MaxValue, out int seed, 0) || !TryInt(r, "stage", int.MaxValue, out int stage) ||
+                    !TryInt(r, "score", int.MaxValue, out int score, 0) || !TryInt(r, "retries", int.MaxValue, out int retries, 0)) return "the endless run is not valid";
+                run = new EndlessRun(number, seed, stage, score, retries, source);
+            }
+            int lastStages = -1, lastScore = 0;
+            if (last.Kind != JsonKind.Null && (!TryInt(last, "stages", int.MaxValue, out lastStages, 0) || !TryInt(last, "score", int.MaxValue, out lastScore, 0)))
+                return "the last endless run is not valid";
+            endless = EndlessState.Restore(runs, run, bestStage, bestScore, paid, lastStages, lastScore, out string problem);
+            return problem;
+        }
+
         static string StringOf(JsonValue o, string key)
         {
             JsonValue v = o.IsObject ? o.Get(key) : null;
             return v != null && v.Kind == JsonKind.String ? v.String : null;
         }
 
-        /// <summary>A whole number from 1 to <paramref name="max"/>.</summary>
-        static bool TryInt(JsonValue o, string key, int max, out int value)
+        /// <summary>A whole number from <paramref name="min"/> to <paramref name="max"/>.</summary>
+        static bool TryInt(JsonValue o, string key, int max, out int value, int min = 1)
         {
             JsonValue v = o.IsObject ? o.Get(key) : null;
-            bool ok = v != null && v.IsInteger && v.Number >= 1 && v.Number <= max;
+            bool ok = v != null && v.IsInteger && v.Number >= min && v.Number <= max;
             value = ok ? (int)v.Number : 0;
             return ok;
         }
@@ -525,15 +588,16 @@ namespace CubeHaul.Gameplay.Progress
         /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on) and "|skin,skin,…|selected" (schema 5 on) and
         /// "|day:stars:coins,…" (schema 6 on) and "|last day|step|gift id" (schema 7 on) and
         /// "|id:version:paid(0/1),…" (schema 8 on) and
-        /// "|week|id:kind:target:coins:claimed(0/1),…|level,…|theme,…|perfect,…|owed id:coins,…" (schema 9 on), as
+        /// "|week|id:kind:target:coins:claimed(0/1),…|level,…|theme,…|perfect,…|owed id:coins,…" (schema 9 on) and
+        /// "|runs|bestStage|bestScore|paidStage|lastStages|lastScore|number:seed:stage:score:retries:source" (schema 10 on), as
         /// 8 lower-case hex digits. The stars and result count do not count before schema 3, the wallet not before schema 4,
         /// the garage not before schema 5, the daily puzzles not before schema 6, the
         /// daily gifts not before schema 7, the achievements not before schema 8, the weekly tasks
-        /// not before schema 9.
+        /// not before schema 9, the Endless mode not before schema 10.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
             IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null, DailyLedger daily = null,
-            DailyGiftState gift = null, AchievementLedger achievements = null, WeeklyState weekly = null)
+            DailyGiftState gift = null, AchievementLedger achievements = null, WeeklyState weekly = null, EndlessState endless = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -656,6 +720,13 @@ namespace CubeHaul.Gameplay.Progress
                 MixAll(w.Themes);
                 MixAll(w.Perfect);
                 MixAll(w.Owed.Select(o => FormattableString.Invariant($"{o.GrantId}:{o.Coins}")));
+            }
+            if (schemaVersion >= 10)
+            {
+                EndlessState e = endless ?? new EndlessState();
+                EndlessRun r = e.Run;
+                Mix(FormattableString.Invariant($"|{e.Runs}|{e.BestStage}|{e.BestScore}|{e.PaidStage}|{e.LastStages}|{e.LastScore}|"));
+                if (r != null) Mix(FormattableString.Invariant($"{r.Number}:{r.Seed}:{r.Stage}:{r.Score}:{r.Retries}:{SourceName(r.Source)}"));
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

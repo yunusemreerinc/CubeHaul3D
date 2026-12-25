@@ -15,7 +15,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 ## 1. Rotalar
 
-`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`, `Weekly`.
+`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`, `Weekly`, `Endless`.
 
 - `ScreenNavigation.IsAvailable(route)`: `Gallery` henüz yapılmadığı için `false`; ona giden **hiçbir düğme yok**.
   Çalışmayan düğme gösterilmiyor. `Garage` Görev 41'de eklendi ve artık `true` (Home'da **Garage** düğmesi,
@@ -39,6 +39,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | **Weekly** | Haftalık görevler sayfası, Home'un üstünde (Görev 54, [WEEKLY.md](WEEKLY.md)). Themes'in yanında; altında ilerleme ya da `Reward ready`. Görev dosyası olmayan oyunda gizli |
 | **Garage** | Kamyon garajı (Görev 41, [GARAGE.md](GARAGE.md)). Bölümsüz oyunda gizli |
 | **Achievements** | Başarımlar sayfası, Home'un üstünde (Görev 53, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Garage'ın yanında; başarım dosyası olmayan oyunda gizli |
+| **Endless** | Endless sayfası, Home'un üstünde (Görev 55, [ENDLESS.md](ENDLESS.md)). Settings'in yanında; altında bekleyen aşama ya da en iyi. Dosyası ya da resim havuzu olmayan oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
 | **How to play** | Öğretici, baştan (Görev 31, [TUTORIAL.md](TUTORIAL.md)). Yeni oyuncuda öğretici Home'dan önce kendiliğinden açılıyor |
 
@@ -53,7 +54,8 @@ ilk açık ve bitmemiş bölüm. **Kilitli bölüm asla açılmıyor**; kayıt k
 
 Home ilerlemeyi okuyor ama kendiliğinden **hiçbir şey yazmıyor**; yalnız oyuncu günlük ya da haftalık bir
 ödülü alınca (Görev 52, 54), önceki bir kayıt başarısız olduysa, eski bir kaydın hak ettiği başarımlar ilk kez açılınca
-(Görev 53) ya da yeni bir hafta başlayınca (Görev 54) yazıyor. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
+(Görev 53) ya da yeni bir hafta başlayınca (Görev 54) yazıyor. Endless sayfası koşu başlarken ve
+biterken yazıyor (Görev 55). Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
 
 ## 3. Geri tuşu (ESC / Android geri)
 
@@ -69,11 +71,12 @@ katmandan başlıyor:**
 | Garaj | Home'a (`GarageToHome`, Görev 41) |
 | Başarımlar | Sayfayı kapatıyor, altında Home var (`CloseAchievements`, Görev 53) |
 | Haftalık görevler | Sayfayı kapatıyor, altında Home var (`CloseWeekly`, Görev 54) |
+| Endless sayfası | Kapatıyor, altında Home var (`CloseEndless`, Görev 55) |
 | Zorluklar / Bölümler | Bir sayfa geri |
 | Tema kartları | Home'a. Home'suz bir sahnede (testler) alttaki bölüme ya da hiçbir yere |
 | Home | Hiçbir şey. Oyun kendini kapatmıyor |
 | Bölüm **oynanıyor** | "Leave this level?" soruluyor |
-| Bölüm başlangıç ekranında / Won / Stuck | Sormadan temanın bölümlerine (temasızsa Home'a) |
+| Bölüm başlangıç ekranında / Won / Stuck | Sormadan temanın bölümlerine (temasızsa Home'a; Endless aşamasında Endless sayfasına) |
 
 **Çıkış onayı yalnızca aktif oyunda** (`FlowScreen.Playing`) gösteriliyor
 (`ScreenNavigation.NeedsLeaveConfirm`). Başlangıç ekranında kaybedilecek bir şey yok. Won ve Stuck'ta deneme zaten
