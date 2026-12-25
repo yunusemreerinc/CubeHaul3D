@@ -28,10 +28,13 @@ namespace CubeHaul.Gameplay.Daily
         public static int SeedFor(DailyDay day, int attempt = 0) => (int)(Hash($"day|{day.Id}|{Text(attempt)}") >> 1);
 
         /// <summary>FNV-1a over "cubehaul.daily|v1|" and the text.</summary>
-        public static uint Hash(string text)
+        public static uint Hash(string text) => Fnv($"{Namespace}|v{Text(Version)}|{text}");
+
+        /// <summary>FNV-1a, 32 bits, over the text alone (the weekly tasks have a namespace of their own, Task 54).</summary>
+        internal static uint Fnv(string text)
         {
             uint h = 2166136261;
-            foreach (char c in $"{Namespace}|v{Text(Version)}|{text}")
+            foreach (char c in text)
             {
                 h ^= c;
                 h *= 16777619;

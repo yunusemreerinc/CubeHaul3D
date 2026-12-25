@@ -15,7 +15,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 ## 1. Rotalar
 
-`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`.
+`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`, `Weekly`.
 
 - `ScreenNavigation.IsAvailable(route)`: `Gallery` henüz yapılmadığı için `false`; ona giden **hiçbir düğme yok**.
   Çalışmayan düğme gösterilmiyor. `Garage` Görev 41'de eklendi ve artık `true` (Home'da **Garage** düğmesi,
@@ -36,6 +36,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
 | **Daily Puzzle** | Günün bulmacası (Görev 51, [DAILY.md](DAILY.md)). İkinci satırı: kazanıldı mı ve 00:00 UTC'ye kalan süre. İlk açılışta "Preparing…". Havuzu olmayan oyunda gizli |
 | **Themes** | Tema kartları. Temasız oyunda gizli |
+| **Weekly** | Haftalık görevler sayfası, Home'un üstünde (Görev 54, [WEEKLY.md](WEEKLY.md)). Themes'in yanında; altında ilerleme ya da `Reward ready`. Görev dosyası olmayan oyunda gizli |
 | **Garage** | Kamyon garajı (Görev 41, [GARAGE.md](GARAGE.md)). Bölümsüz oyunda gizli |
 | **Achievements** | Başarımlar sayfası, Home'un üstünde (Görev 53, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Garage'ın yanında; başarım dosyası olmayan oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
@@ -50,8 +51,9 @@ ilk açık ve bitmemiş bölüm. **Kilitli bölüm asla açılmıyor**; kayıt k
   ve bölüm **olduğu gibi** sürüyor. Yeni oturum açılmıyor, hiçbir şey kaybolmuyor.
 - Değilse bölüm başlangıç ekranında açılıyor (`GameSessionDriver.OpenLevel(index, true)`).
 
-Home ilerlemeyi okuyor ama kendiliğinden **hiçbir şey yazmıyor**; yalnız oyuncu günlük ödülü alınca (Görev 52),
-önceki bir kayıt başarısız olduysa ya da eski bir kaydın hak ettiği başarımlar ilk kez açılınca (Görev 53) yazıyor. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
+Home ilerlemeyi okuyor ama kendiliğinden **hiçbir şey yazmıyor**; yalnız oyuncu günlük ya da haftalık bir
+ödülü alınca (Görev 52, 54), önceki bir kayıt başarısız olduysa, eski bir kaydın hak ettiği başarımlar ilk kez açılınca
+(Görev 53) ya da yeni bir hafta başlayınca (Görev 54) yazıyor. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
 
 ## 3. Geri tuşu (ESC / Android geri)
 
@@ -66,6 +68,7 @@ katmandan başlıyor:**
 | Garajın satın alma sorusu açık | Soruyu kapatıyor, hiçbir şey ödenmiyor (`CloseGarageConfirm`, Görev 41) |
 | Garaj | Home'a (`GarageToHome`, Görev 41) |
 | Başarımlar | Sayfayı kapatıyor, altında Home var (`CloseAchievements`, Görev 53) |
+| Haftalık görevler | Sayfayı kapatıyor, altında Home var (`CloseWeekly`, Görev 54) |
 | Zorluklar / Bölümler | Bir sayfa geri |
 | Tema kartları | Home'a. Home'suz bir sahnede (testler) alttaki bölüme ya da hiçbir yere |
 | Home | Hiçbir şey. Oyun kendini kapatmıyor |

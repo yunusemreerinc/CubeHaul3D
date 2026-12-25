@@ -413,6 +413,7 @@ MonoBehaviour:
   themes: {fileID: 4900000, guid: e2f6cea771574b16b04aacc8122f3021, type: 3}
   dailyPool: {fileID: 4900000, guid: 83b7fda6a7664e628cb42c9933d7dd76, type: 3}
   achievements: {fileID: 4900000, guid: f14b790a614c431a95c3e581c893f462, type: 3}
+  weekly: {fileID: 4900000, guid: f87cc3fd6e8f4ecda381ba382e3149e0, type: 3}
   tierLevels:
   - {fileID: 4900000, guid: 421438e3d9ef438b7a542590d28e36ea, type: 3}
   - {fileID: 4900000, guid: dd6742083d87994555f7f85cead0939c, type: 3}

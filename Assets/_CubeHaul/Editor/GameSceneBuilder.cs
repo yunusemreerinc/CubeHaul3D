@@ -25,6 +25,7 @@ namespace CubeHaul.EditorTools
         const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
         const string DailyPoolPath = "Assets/_CubeHaul/Levels/daily-pool.json";
         const string AchievementsPath = "Assets/_CubeHaul/Gameplay/Achievements/achievements.json";
+        const string WeeklyPath = "Assets/_CubeHaul/Gameplay/Weekly/weekly.json";
         const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
         const string SkinsPath = "Assets/_CubeHaul/Gameplay/Garage/skins.json";
         const string EnvironmentsPath = "Assets/_CubeHaul/Gameplay/Environments/environments.json";
@@ -182,6 +183,8 @@ namespace CubeHaul.EditorTools
             so.FindProperty("dailyPool").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DailyPoolPath);
             // The achievements (Task 53).
             so.FindProperty("achievements").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(AchievementsPath);
+            // The weekly tasks (Task 54).
+            so.FindProperty("weekly").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(WeeklyPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();

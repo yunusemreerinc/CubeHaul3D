@@ -1,0 +1,13 @@
+{
+  "format": "cubehaul.weekly",
+  "schemaVersion": 1,
+  "tasks": 3,
+  "pool": [
+    { "id": "levels-3", "kind": "levels", "target": 3, "coins": 30 },
+    { "id": "levels-6", "kind": "levels", "target": 6, "coins": 50 },
+    { "id": "themes-2", "kind": "themes", "target": 2, "coins": 30 },
+    { "id": "themes-3", "kind": "themes", "target": 3, "coins": 40 },
+    { "id": "perfect-2", "kind": "perfect-levels", "target": 2, "coins": 40 },
+    { "id": "perfect-4", "kind": "perfect-levels", "target": 4, "coins": 60 }
+  ]
+}

@@ -116,6 +116,9 @@ yoktur. Ayrıntılar: [docs/DAILY_GIFT.md](docs/DAILY_GIFT.md).
 **Başarımlar** (Görev 53) kazanılan bölümlerden hesaplanır, bir kez açılır ve bir kez coin verir; Home'dan görülür.
 Ayrıntılar: [docs/ACHIEVEMENTS.md](docs/ACHIEVEMENTS.md).
 
+**Haftalık görevler** (Görev 54) her ISO haftası (Pazartesi 00:00 UTC) oyuncunun yapabileceği 2–3 hedef seçer; ödülleri
+bir kez alınır, alınmayan ödül kaybolmaz. Ayrıntılar: [docs/WEEKLY.md](docs/WEEKLY.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

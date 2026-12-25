@@ -17,6 +17,7 @@ using CubeHaul.Gameplay.Shuffle;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Gameplay.Undo;
+using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Gameplay.Wild;
 using CubeHaul.Levels;
 using CubeHaul.Levels.Boss;
@@ -62,6 +63,7 @@ namespace CubeHaul.Presentation.Session
     /// The Daily Puzzle (Task 51, docs/DAILY.md): <see cref="OpenDaily"/> plays today's puzzle under an id of its own,
     /// outside the catalog. A win is kept in the save's daily ledger and changes nothing of the levels' progress.
     /// Achievements (Task 53, docs/ACHIEVEMENTS.md): unlocked by the levels won, saved in the win's own save.
+    /// Weekly tasks (Task 54, docs/WEEKLY.md): a level won counts for the week it is won in, in the same save.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -669,7 +671,10 @@ namespace CubeHaul.Presentation.Session
         // ---- The daily gift (Task 52, docs/DAILY_GIFT.md) ----
 
         /// <summary>Today's UTC day by the clock (<see cref="UseDaily"/>'s, else the device's).</summary>
-        public DailyDay Today => DailyDay.Of(utcNow != null ? utcNow() : DateTime.UtcNow);
+        public DailyDay Today => DailyDay.Of(Now);
+
+        /// <summary>Now, in UTC, by the same clock.</summary>
+        public DateTime Now => utcNow != null ? utcNow() : DateTime.UtcNow;
 
         /// <summary>The daily gifts over the economy's wallet, or null without levels. Off (no gifts) while the economy is off.</summary>
         public DailyGiftService Gift
@@ -750,6 +755,63 @@ namespace CubeHaul.Presentation.Session
             if (cubeCounts == null || cubeCounts.Length != repo.Count) cubeCounts = new int[repo.Count];
             if (cubeCounts[index] == 0) cubeCounts[index] = repo.GetAt(index).CubeCount;
             return cubeCounts[index];
+        }
+
+        // ---- Weekly tasks (Task 54, docs/WEEKLY.md) ----
+
+        WeeklyConfig weeklyConfig;
+        bool weeklyRead;
+        WeeklyChallengeService weeklyService;
+
+        /// <summary>
+        /// The weekly tasks, with the week of the clock opened (and saved when it is a new one), or null without levels or
+        /// the weekly file.
+        /// </summary>
+        public WeeklyChallengeService Weekly
+        {
+            get
+            {
+                WeeklyChallengeService w = OpenWeek(out bool rolled);
+                if (rolled) Save();
+                return w;
+            }
+        }
+
+        WeeklyChallengeService OpenWeek(out bool rolled)
+        {
+            rolled = false;
+            if (!weeklyRead)
+            {
+                weeklyRead = true;
+                weeklyConfig = library != null ? library.LoadWeekly() : null;
+            }
+            if (weeklyConfig == null) return null;
+            EconomyService e = Economy;
+            if (e == null) return null;
+            if (weeklyService == null || weeklyService.Economy != e) weeklyService = new WeeklyChallengeService(weeklyConfig, e.Progress, e);
+            rolled = weeklyService.Roll(IsoWeek.Of(Now), () => WeeklyAccess.From(Catalog));
+            return weeklyService;
+        }
+
+        /// <summary>Uses these weekly tasks (tests, tools); null: none. The clock is <see cref="UseDaily"/>'s.</summary>
+        public void UseWeekly(WeeklyConfig config)
+        {
+            weeklyConfig = config;
+            weeklyRead = true;
+            weeklyService = null;
+        }
+
+        /// <summary>
+        /// Collects a finished weekly task's coins, or with null those kept from earlier weeks: saved once with the wallet.
+        /// Refused (a second tap), nothing changes and nothing is written.
+        /// </summary>
+        public WeeklyClaim CollectWeekly(string taskId)
+        {
+            WeeklyChallengeService w = Weekly;
+            if (w == null) return new WeeklyClaim(WeeklyRefusal.Off, 0);
+            WeeklyClaim claim = taskId != null ? w.Claim(taskId) : w.ClaimOwed();
+            if (claim.Ok) Save();
+            return claim;
         }
 
         void DropDaily()
@@ -1574,11 +1636,13 @@ namespace CubeHaul.Presentation.Session
                 {
                     LevelResult result = PreviewResult();
                     AchievementService achievements = Achievements; // opened before the win: what it unlocks is news
+                    WeeklyChallengeService weekly = OpenWeek(out _); // the week the win falls in, chosen from what was open before it
                     Catalog.Complete(playing, result);
                     // The coins for its new stars (Task 37), from the progress just recorded: paid once, saved with the win.
                     EconomyService e = Economy;
                     LastReward = e != null ? e.Reward(result.LevelId, result.ResultId) : LevelReward.Nothing;
                     AchievementUpdate earned = achievements?.Update(AchievementFacts);
+                    weekly?.Record(Catalog, result);
                     flow.Finish(result);
                     Save();
                     LevelFinished?.Invoke(result);

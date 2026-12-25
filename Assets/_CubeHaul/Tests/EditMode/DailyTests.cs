@@ -423,7 +423,7 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = WithDays();
             var stars = new[] { new KeyValuePair<string, int>("fish", 2) };
             string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 5");
-            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(daily|gift|achievements)\": .*\n", "");
+            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(daily|gift|achievements|weekly)\": .*\n", "");
             old = System.Text.RegularExpressions.Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"",
                 "\"checksum\": \"" + ProgressCodec.Checksum(5, "cat", new[] { "fish" }, 0, stars, 3, p.Wallet, p.Garage) + "\"");
             Assert.That(ProgressCodec.Checksum(5, "cat", new[] { "fish" }, 0, stars, 3, p.Wallet, p.Garage, p.Daily),
