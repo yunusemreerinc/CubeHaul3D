@@ -76,17 +76,23 @@ namespace CubeHaul.Gameplay.Daily
         /// <summary>The day's picture. <paramref name="skip"/> &gt; 0: the ones after it in the round, for one the game does not have.</summary>
         public string PictureFor(DailyDay day, int skip = 0)
         {
+            return Deal(day.Number, skip, round => DailyAlgorithm.Hash("round|" + round.ToString(CultureInfo.InvariantCulture)));
+        }
+
+        /// <summary>The picture at a place (from 0) of the pool dealt round after round, each in the order its seed gives.</summary>
+        internal string Deal(int number, int skip, Func<int, uint> seedOfRound)
+        {
             if (skip < 0) throw new ArgumentOutOfRangeException(nameof(skip));
-            int n = pictures.Length, round = day.Number / n;
+            int n = pictures.Length, round = number / n;
             var order = new int[n];
             for (int i = 0; i < n; i++) order[i] = i;
-            var rng = new Mulberry32(DailyAlgorithm.Hash("round|" + round.ToString(CultureInfo.InvariantCulture)));
+            var rng = new Mulberry32(seedOfRound(round));
             for (int i = n - 1; i > 0; i--)
             {
                 int j = rng.NextIndex(i + 1);
                 (order[i], order[j]) = (order[j], order[i]);
             }
-            return pictures[order[(day.Number % n + skip) % n]];
+            return pictures[order[(number % n + skip) % n]];
         }
 
         /// <summary>

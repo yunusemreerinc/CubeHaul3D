@@ -1,4 +1,5 @@
 using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Presentation.Session;
@@ -137,9 +138,25 @@ namespace CubeHaul.UI
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
-            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = driver.IsDaily ? (DailyHome != null ? DailyTexts.Home : "Play again") : !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
+            bool stage = screen == FlowScreen.Won && driver.IsEndless;
+            EndlessService endless = stage ? driver.Endless : null;
+            // The next endless stage may still be being made (Task 55): the button waits for it.
+            bool waits = endless != null && endless.IsPreparing;
+            if (nextButton != null && nextButton.interactable == waits) nextButton.interactable = !waits;
+            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = stage ? (waits ? EndlessTexts.Preparing : endless != null && endless.HasFailed ? EndlessTexts.TryAgain : EndlessTexts.NextStage) : driver.IsDaily ? (DailyHome != null ? DailyTexts.Home : "Play again") : !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
             if (screen == FlowScreen.Won) ShowStars(driver.LastResult);
+            if (screen == FlowScreen.Stuck) ShowRetryLabel();
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
+        }
+
+        /// <summary>"Retry"; in an endless run how many are left, or "End run" (Task 55).</summary>
+        void ShowRetryLabel()
+        {
+            Text label = retryButton != null ? retryButton.GetComponentInChildren<Text>(true) : null;
+            if (label == null) return;
+            EndlessRun run = driver.IsEndless ? driver.Endless?.Run : null;
+            string text = run != null ? EndlessTexts.RetryLabel(run.Retries) : "Retry";
+            if (label.text != text) label.text = text;
         }
 
         void ShowStars(LevelResult result)
@@ -151,7 +168,7 @@ namespace CubeHaul.UI
             }
             if (wonBody != null)
             {
-                string text = driver.IsDaily ? DailyTexts.WonBody(driver.DailyRun, result) : result != null ? StarTexts.WonBody(result) : PlainWonBody;
+                string text = driver.IsDaily ? DailyTexts.WonBody(driver.DailyRun, result) : driver.IsEndless && driver.Progress != null ? EndlessTexts.WonBody(driver.EndlessStage, result, driver.Progress.Endless) : result != null ? StarTexts.WonBody(result) : PlainWonBody;
                 if (wonBody.text != text) wonBody.text = text;
             }
         }
@@ -199,7 +216,7 @@ namespace CubeHaul.UI
         /// <summary>After a theme's last level the won panel leads to the theme menu.</summary>
         bool ShowsThemes => menu != null && driver != null && driver.ThemeIndex >= 0;
 
-        /// <summary>Where the won panel of a daily puzzle leads (Task 51), or null: it is played again.</summary>
+        /// <summary>Where the won panel of a daily puzzle (Task 51) and the end of an endless run (Task 55) lead, or null: the puzzle is played again.</summary>
         HomeView DailyHome => menu != null ? menu.Home : null;
 
         void OnNext()
@@ -222,7 +239,16 @@ namespace CubeHaul.UI
 
         void OnRetry()
         {
-            if (On(FlowScreen.Stuck)) driver.Retry();
+            if (On(FlowScreen.Stuck) && !driver.Retry() && driver.IsEndless && driver.EndEndless())
+            {
+                // No retry left: the run's result, on the Endless page (Task 55).
+                HomeView home = DailyHome;
+                if (home != null)
+                {
+                    home.Show();
+                    home.OpenEndless();
+                }
+            }
             Refresh();
         }
     }

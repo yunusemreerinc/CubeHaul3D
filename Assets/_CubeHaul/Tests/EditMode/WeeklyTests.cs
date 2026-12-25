@@ -414,7 +414,6 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheSaveKeepsItAll()
         {
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(9));
             var p = new PlayerProgress();
             StringAssert.Contains("\"weekly\": { \"week\": null, \"tasks\": [], \"levels\": [], \"themes\": [], \"perfect\": [], \"owed\": [] },", ProgressCodec.Write(p));
             WeeklyChallengeService s = Service(p);
@@ -468,7 +467,7 @@ namespace CubeHaul.Tests.EditMode
             WeeklyChallengeService s = Service(p.Clone());
             Roll(s, "2026-W52");
             Assert.That(Sum(s.State), Is.EqualTo(Sum(null)), "not before schema 9");
-            string old = Regex.Replace(ProgressCodec.Write(p).Replace("\"schemaVersion\": 9", "\"schemaVersion\": 8"), "  \"weekly\": .*\n", "");
+            string old = Regex.Replace(ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 8"), "  \"(weekly|endless)\": .*\n", "");
             old = Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"", "\"checksum\": \"" + Sum(null) + "\"");
             StringAssert.DoesNotContain("weekly", old);
             ProgressReadResult read = ProgressCodec.Read(old);

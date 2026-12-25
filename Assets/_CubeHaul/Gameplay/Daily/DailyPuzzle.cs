@@ -71,43 +71,49 @@ namespace CubeHaul.Gameplay.Daily
                 for (int attempt = 0; attempt < DailyAlgorithm.Attempts; attempt++)
                 {
                     int seed = DailyAlgorithm.SeedFor(day, attempt);
-                    LevelDefinition made = TryMake(ForDay(source, day, seed), bake ?? Bake, cancel);
+                    LevelDefinition made = TryMake(WithoutTray(source, day.LevelId, ThemeId, seed, DailyAlgorithm.Shuffle, DailyAlgorithm.TargetWinRate, DailyAlgorithm.Candidates), bake, cancel);
                     if (made != null) return new DailyPuzzle(day, made, id, DailySource.Generated, seed);
                 }
-                LevelDefinition baked = source.DeepCopy();
-                baked.LevelId = day.LevelId;
-                baked.ThemeId = ThemeId;
+                LevelDefinition baked = WithItsOwnTray(source, day.LevelId, ThemeId);
                 if (IsWinnable(baked, cancel)) return new DailyPuzzle(day, baked, id, DailySource.Baked, DailyAlgorithm.SeedFor(day));
             }
             return null;
         }
 
-        /// <summary>The picture's level under the day's id, with the daily settings and no tray yet.</summary>
-        static LevelDefinition ForDay(LevelDefinition source, DailyDay day, int seed)
+        /// <summary>The picture's level under another id, with the settings to make a tray from and no tray yet.</summary>
+        internal static LevelDefinition WithoutTray(LevelDefinition source, string levelId, string themeId, int seed, double shuffle, double targetWinRate, int candidates)
         {
-            LevelDefinition level = source.DeepCopy();
-            level.LevelId = day.LevelId;
-            level.ThemeId = ThemeId;
+            LevelDefinition level = WithItsOwnTray(source, levelId, themeId);
             level.Tray = null;
             level.DifficultyMetadata = null;
             level.Generation = new GenerationSettings
             {
                 Seed = seed,
-                Shuffle = DailyAlgorithm.Shuffle,
-                TargetWinRate = DailyAlgorithm.TargetWinRate,
-                Candidates = DailyAlgorithm.Candidates,
+                Shuffle = shuffle,
+                TargetWinRate = targetWinRate,
+                Candidates = candidates,
                 Columns = source.Generation?.Columns,
                 BigChance = source.Generation?.BigChance,
             };
             return level;
         }
 
+        /// <summary>The picture's level as it ships, under another id.</summary>
+        internal static LevelDefinition WithItsOwnTray(LevelDefinition source, string levelId, string themeId)
+        {
+            LevelDefinition level = source.DeepCopy();
+            level.LevelId = levelId;
+            level.ThemeId = themeId;
+            return level;
+        }
+
         /// <summary>The level with its tray, or null: none was made, it cannot be won, or making it threw.</summary>
-        static LevelDefinition TryMake(LevelDefinition level, Func<LevelDefinition, CancellationToken, LevelDefinition> bake, CancellationToken cancel)
+        /// <param name="bake">Null: the game's generator.</param>
+        internal static LevelDefinition TryMake(LevelDefinition level, Func<LevelDefinition, CancellationToken, LevelDefinition> bake, CancellationToken cancel)
         {
             try
             {
-                LevelDefinition made = bake(level, cancel);
+                LevelDefinition made = (bake ?? Bake)(level, cancel);
                 return made != null && made.LevelId == level.LevelId && IsWinnable(made, cancel) ? made : null;
             }
             catch (Exception) when (!cancel.IsCancellationRequested)

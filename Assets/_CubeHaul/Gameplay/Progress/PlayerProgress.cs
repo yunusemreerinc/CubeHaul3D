@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Garage;
 using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Weekly;
@@ -20,12 +21,13 @@ namespace CubeHaul.Gameplay.Progress
     /// from schema 6 (Task 51, docs/DAILY.md) the daily puzzles won (<see cref="Daily"/>);
     /// from schema 7 (Task 52, docs/DAILY_GIFT.md) the daily gifts collected (<see cref="Gift"/>);
     /// from schema 8 (Task 53, docs/ACHIEVEMENTS.md) the achievements unlocked (<see cref="Achievements"/>);
-    /// from schema 9 (Task 54, docs/WEEKLY.md) the weekly tasks (<see cref="Weekly"/>). Engine-free.
+    /// from schema 9 (Task 54, docs/WEEKLY.md) the weekly tasks (<see cref="Weekly"/>);
+    /// from schema 10 (Task 55, docs/ENDLESS.md) the Endless mode's run and best (<see cref="Endless"/>). Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 9;
+        public const int CurrentSchemaVersion = 10;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -230,9 +232,24 @@ namespace CubeHaul.Gameplay.Progress
             set => weekly = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        // ---- Endless (schema 10, Task 55) ----
+
+        EndlessState endless = new EndlessState();
+
+        /// <summary>
+        /// The Endless mode's run, best stage and score (Task 55, docs/ENDLESS.md), apart from the levels' progress. Kept in
+        /// this save with the wallet, so a stage cleared and its coins are written in the same snapshot. A save from before
+        /// schema 10 reads with none.
+        /// </summary>
+        public EndlessState Endless
+        {
+            get => endless;
+            set => endless = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone(), Daily = daily.Clone(), Gift = gift.Clone(), Achievements = achievements.Clone(), Weekly = weekly.Clone() };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone(), Daily = daily.Clone(), Gift = gift.Clone(), Achievements = achievements.Clone(), Weekly = weekly.Clone(), Endless = endless.Clone() };
             foreach (string id in completed) copy.MarkCompleted(id);
             foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
@@ -243,7 +260,7 @@ namespace CubeHaul.Gameplay.Progress
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
                 TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count ||
                 !wallet.ContentEquals(other.wallet) || !garage.ContentEquals(other.garage) || !daily.ContentEquals(other.daily) || !gift.ContentEquals(other.gift) ||
-                !achievements.ContentEquals(other.achievements) || !weekly.ContentEquals(other.weekly)) return false;
+                !achievements.ContentEquals(other.achievements) || !weekly.ContentEquals(other.weekly) || !endless.ContentEquals(other.endless)) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
             for (int i = 0; i < starred.Count; i++)
@@ -252,6 +269,6 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         public override string ToString() =>
-            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}, {daily}, {gift}, {achievements}, {weekly}";
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}, {daily}, {gift}, {achievements}, {weekly}, {endless}";
     }
 }

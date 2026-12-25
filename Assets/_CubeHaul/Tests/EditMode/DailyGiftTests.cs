@@ -229,7 +229,7 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = Collected(2);
             p.Daily.Record(Day("2026-12-24"), 3, 30);
             string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 6");
-            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(gift|achievements|weekly)\": .*\n", "");
+            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(gift|achievements|weekly|endless)\": .*\n", "");
             var none = new KeyValuePair<string, int>[0];
             string checksum = ProgressCodec.Checksum(6, "cat", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily);
             Assert.That(ProgressCodec.Checksum(6, "cat", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily, p.Gift), Is.EqualTo(checksum), "not before schema 7");

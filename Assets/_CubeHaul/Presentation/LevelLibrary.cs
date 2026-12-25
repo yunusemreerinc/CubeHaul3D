@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Levels;
@@ -29,6 +30,8 @@ namespace CubeHaul.Presentation
         TextAsset achievements;
         [SerializeField, Tooltip("Gameplay/Weekly/weekly.json (Task 54). None: no weekly tasks.")]
         TextAsset weekly;
+        [SerializeField, Tooltip("Gameplay/Endless/endless.json (Task 55; it also needs the daily pool). None: no Endless mode.")]
+        TextAsset endless;
 
         public TextAsset ThemesFile
         {
@@ -90,6 +93,21 @@ namespace CubeHaul.Presentation
             if (weekly == null) return null;
             WeeklyConfig config = WeeklyConfig.Read(weekly.text, out IReadOnlyList<string> problems);
             if (config == null) Debug.LogWarning("LevelLibrary: the weekly tasks are not used:\n" + string.Join("\n", problems), this);
+            return config;
+        }
+
+        public TextAsset EndlessFile
+        {
+            get => endless;
+            set => endless = value;
+        }
+
+        /// <summary>The Endless mode's numbers, or null without the file or when it is not valid.</summary>
+        public EndlessConfig LoadEndless()
+        {
+            if (endless == null) return null;
+            EndlessConfig config = EndlessConfig.Read(endless.text, out string problem);
+            if (config == null) Debug.LogWarning("LevelLibrary: the Endless mode is not used: " + problem, this);
             return config;
         }
 

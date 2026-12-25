@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Presentation.Session;
 using UnityEngine;
@@ -11,7 +12,7 @@ namespace CubeHaul.UI.Menu
     /// One place for the screen flow (Task 30, docs/NAVIGATION.md): Home → Themes → Levels → a level → its result, and
     /// back. Reads the back key (Escape; Android's back button arrives as Escape) and does what
     /// <see cref="ScreenNavigation.OnBack"/> says, topmost first: the leave dialog, the settings, the garage's purchase
-    /// question, the menu page, the garage (Task 41: back to Home), the achievements (Task 53) or the weekly tasks (Task 54), the level.
+    /// question, the menu page, the garage (Task 41: back to Home), the achievements (Task 53), the weekly tasks (Task 54) or the Endless page (Task 55), the level.
     /// Leaving a level being played asks first ("Leave this level?"); the dialog takes every touch while it is open and
     /// the game waits. Leaving goes to the level's theme (its levels), or Home without themes.
     /// </summary>
@@ -35,6 +36,7 @@ namespace CubeHaul.UI.Menu
 
         RectTransform dialog;
         Button leaveButton, stayButton;
+        Text leaveHint;
         bool pausedBefore;
 
         public GameSessionDriver Driver => driver;
@@ -49,6 +51,8 @@ namespace CubeHaul.UI.Menu
         public bool LeaveDialogOpen => dialog != null && dialog.gameObject.activeSelf;
         public Button LeaveButton => leaveButton;
         public Button StayButton => stayButton;
+        /// <summary>What leaving costs: the try, or in an endless run a retry (Task 55).</summary>
+        public Text LeaveHint => leaveHint;
         public GameObject LeaveDialog => dialog != null ? dialog.gameObject : null;
 
         public bool ReadBackKey
@@ -81,7 +85,7 @@ namespace CubeHaul.UI.Menu
             {
                 if (garage != null && garage.IsOpen) return ScreenRoute.Garage;
                 if (home != null && home.IsOpen)
-                    return home.Achievements.IsOpen ? ScreenRoute.Achievements : home.Weekly.IsOpen ? ScreenRoute.Weekly : ScreenRoute.Home;
+                    return home.Achievements.IsOpen ? ScreenRoute.Achievements : home.Weekly.IsOpen ? ScreenRoute.Weekly : home.Endless.IsOpen ? ScreenRoute.Endless : ScreenRoute.Home;
                 if (menu != null)
                     switch (menu.Page)
                     {
@@ -120,6 +124,7 @@ namespace CubeHaul.UI.Menu
                 case BackAction.GarageToHome: garage.Close(); break;
                 case BackAction.CloseAchievements: home.Achievements.Close(); break;
                 case BackAction.CloseWeekly: home.Weekly.Close(); break;
+                case BackAction.CloseEndless: home.Endless.Close(); break;
             }
             return action;
         }
@@ -130,6 +135,7 @@ namespace CubeHaul.UI.Menu
             if (LeaveDialogOpen || driver == null || driver.Session == null) return false;
             pausedBefore = driver.Paused;
             driver.Paused = true;
+            leaveHint.text = driver.StageCostsRetry ? EndlessTexts.LeaveHint(driver.Endless.Run.Retries) : "This try is not kept.";
             dialog.gameObject.SetActive(true);
             return true;
         }
@@ -154,17 +160,20 @@ namespace CubeHaul.UI.Menu
 
         /// <summary>
         /// Leaves the level (<see cref="GameSessionDriver.Leave"/>: back on its start screen, the progress as saved) for
-        /// its theme's levels; without themes, Home (or the theme cards). False with no level.
+        /// its theme's levels; without themes, Home (or the theme cards); an endless
+        /// stage for the Endless page. False with no level.
         /// </summary>
         public bool LeaveLevel()
         {
             if (driver == null || driver.Session == null) return false;
             int theme = driver.ThemeIndex;
+            bool endless = driver.IsEndless;
             driver.Leave();
             if (theme >= 0 && menu != null && menu.ShowLevels(theme)) return true;
             if (home != null)
             {
                 home.Show();
+                if (endless) home.OpenEndless();
                 return true;
             }
             return menu != null && menu.ShowThemes();
@@ -183,7 +192,7 @@ namespace CubeHaul.UI.Menu
             Image body = Rounded(card, "Body", Card, 22);
             Stretch(body.rectTransform);
             Label(card, "Title", "Leave this level?", 26, Ink, new Vector2(0.5f, 1), new Vector2(0, -42), new Vector2(280, 36));
-            Label(card, "Hint", "This try is not kept.", 16, new Color(Ink.r, Ink.g, Ink.b, 0.7f), new Vector2(0.5f, 1), new Vector2(0, -80), new Vector2(280, 24));
+            leaveHint = Label(card, "Hint", "This try is not kept.", 16, new Color(Ink.r, Ink.g, Ink.b, 0.7f), new Vector2(0.5f, 1), new Vector2(0, -80), new Vector2(280, 24));
             leaveButton = Pill(card, "Leave", "Leave", new Vector2(0.5f, 0), new Vector2(-73, 52), new Vector2(130, 58), Red, 24);
             leaveButton.onClick.AddListener(() => ConfirmLeave());
             stayButton = Pill(card, "Stay", "Stay", new Vector2(0.5f, 0), new Vector2(73, 52), new Vector2(130, 58), Green, 24);
