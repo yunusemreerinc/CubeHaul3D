@@ -128,8 +128,18 @@ namespace CubeHaul.Tests.EditMode
         /// <summary>One case a key (level id, difficulty id or file name), in the Content category unless in the sample.</summary>
         public static IEnumerable<TestCaseData> Cases(IEnumerable<string> keys) => keys.Select(k => Tag(new TestCaseData(k), k));
 
-        /// <summary>A case of the level <paramref name="key"/>, put in the Content category unless the level is in the sample.</summary>
-        public static TestCaseData Tag(TestCaseData data, string key) => InSample(key) ? data : data.SetCategory(ContentCategory);
+        /// <summary>A case of the level <paramref name="key"/>, put in the Content category unless the level is in the sample.
+        /// Also in one of the categories Part1 to Part4, for CI to run side by side (Tools/dotnet/test-content.sh).</summary>
+        public static TestCaseData Tag(TestCaseData data, string key) =>
+            InSample(key) ? data : data.SetCategory(ContentCategory).SetCategory("Part" + PartOf(key));
+
+        /// <summary>1 to 4, the same on every run and machine (FNV-1a; string.GetHashCode is not).</summary>
+        static int PartOf(string key)
+        {
+            uint h = 2166136261;
+            foreach (char c in key) h = unchecked((h ^ c) * 16777619);
+            return (int)((h ^ (h >> 16)) % 4) + 1;
+        }
 
         public static void Forget()
         {

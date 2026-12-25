@@ -3,9 +3,10 @@
 # Unity.
 #
 # - quick: everything but the per-level cases in the Content category (a few minutes).
-# - content: the Content category, in three shards that run side by side.
-# - unity-nunit: every EditMode test again on Unity's NUnit (3.5), which asserts differently from the 3.14 above, in
-#   four shards side by side: the same split as quick and content (all of it in one job takes over an hour).
+# - content: the Content category, in four processes side by side (Tools/dotnet/test-content.sh).
+# - unity-nunit: every EditMode test again on Unity's NUnit (3.5), which asserts differently from the 3.14 above, in the
+#   same two halves.
+# All in Release: the same tests, more than twice as fast as in Debug.
 name: Tests
 
 on:
@@ -33,7 +34,7 @@ jobs:
       - name: .meta files
         run: node Tools/unity/metas.mjs --check
       - name: Tests (no Content category)
-        run: dotnet test Tools/dotnet/CubeHaul.Tests --filter "TestCategory!=Content"
+        run: dotnet test Tools/dotnet/CubeHaul.Tests -c Release --filter "TestCategory!=Content"
       - name: TypeScript reference tests
         working-directory: Tools/ts-reference
         run: |
@@ -42,46 +43,31 @@ jobs:
 
   content:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - shard: difficulties
-            filter: TestCategory=Content&FullyQualifiedName~.DifficultyTests.
-          - shard: packs
-            filter: TestCategory=Content&FullyQualifiedName~.StarterPackTests.
-          - shard: rules
-            filter: TestCategory=Content&FullyQualifiedName!~.DifficultyTests.&FullyQualifiedName!~.StarterPackTests.
-    name: content (${{ matrix.shard }})
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: Tests (Content category, ${{ matrix.shard }})
-        run: dotnet test Tools/dotnet/CubeHaul.Tests --filter "${{ matrix.filter }}"
+      - name: Tests (Content category)
+        run: Tools/dotnet/test-content.sh CubeHaul.Tests
 
   unity-nunit:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
-          - shard: quick
-            filter: TestCategory!=Content
-          - shard: difficulties
-            filter: TestCategory=Content&FullyQualifiedName~.DifficultyTests.
-          - shard: packs
-            filter: TestCategory=Content&FullyQualifiedName~.StarterPackTests.
-          - shard: rules
-            filter: TestCategory=Content&FullyQualifiedName!~.DifficultyTests.&FullyQualifiedName!~.StarterPackTests.
-    name: unity-nunit (${{ matrix.shard }})
+          - half: quick
+            run: dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun -c Release --filter "TestCategory!=Content"
+          - half: content
+            run: Tools/dotnet/test-content.sh CubeHaul.UnityNUnitRun
+    name: unity-nunit (${{ matrix.half }})
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
-      - name: EditMode tests on Unity's NUnit 3.5 (${{ matrix.shard }})
-        run: dotnet test Tools/dotnet/CubeHaul.UnityNUnitRun --filter "${{ matrix.filter }}"
+      - name: EditMode tests on Unity's NUnit 3.5 (${{ matrix.half }})
+        run: ${{ matrix.run }}
