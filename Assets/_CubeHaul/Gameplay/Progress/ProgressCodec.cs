@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
@@ -45,20 +46,22 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 7, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 8, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
     ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
     ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
     ///   "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
     ///   "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
     ///   "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
+    ///   "achievements": { "levels-1": { "version": 1, "paid": true } },
     ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
     /// tutorial version, (from schema 3) the best stars and the result count and (from schema 4, Task 37,
     /// docs/ECONOMY.md) the wallet and (from schema 5, Task 38, docs/TRUCK_SKINS.md) the garage: the truck skins
     /// unlocked and the one chosen; and (from schema 6, Task 51, docs/DAILY.md) the daily puzzles won; and (from
-    /// schema 7, Task 52, docs/DAILY_GIFT.md) the daily gifts collected. Schema 1 to 6 have none collected. Schema 1 to 5 have
+    /// schema 7, Task 52, docs/DAILY_GIFT.md) the daily gifts collected; and (from schema 8, Task 53,
+    /// docs/ACHIEVEMENTS.md) the achievements unlocked. Schema 1 to 7 have none unlocked. Schema 1 to 6 have none collected. Schema 1 to 5 have
     /// no daily puzzles: none won. Schema 1 to 4 have no garage: none unlocked, none chosen (the default skin). Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
     /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
@@ -139,9 +142,19 @@ namespace CubeHaul.Gameplay.Progress
             sb.Append(", \"step\": ").Append(gift.Step.ToString(CultureInfo.InvariantCulture)).Append(", \"lastGrantId\": ");
             WriteStringOrNull(sb, gift.LastGrantId);
             sb.Append(" }");
+            sb.Append(",\n  \"achievements\": {");
+            IReadOnlyList<AchievementRecord> unlocked = progress.Achievements.Records;
+            for (int i = 0; i < unlocked.Count; i++)
+            {
+                sb.Append(i > 0 ? ", " : " ");
+                JsonWriter.WriteString(sb, unlocked[i].Id);
+                sb.Append(": { \"version\": ").Append(unlocked[i].Version.ToString(CultureInfo.InvariantCulture));
+                sb.Append(", \"paid\": ").Append(unlocked[i].Paid ? "true" : "false").Append(" }");
+            }
+            sb.Append(unlocked.Count > 0 ? " }" : "}");
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence, w, g, progress.Daily, gift));
+                stars, progress.ResultSequence, w, g, progress.Daily, gift, progress.Achievements));
             sb.Append("\n}\n");
             return sb.ToString();
         }
@@ -242,12 +255,19 @@ namespace CubeHaul.Gameplay.Progress
                 gift = ReadGift(root.Get("gift"));
                 if (gift == null) return Corrupt("no valid gift object", v);
             }
+            // Version 8 adds the achievements (Task 53); older saves read with none unlocked.
+            AchievementLedger achievements = new AchievementLedger();
+            if (v >= 8)
+            {
+                string problem = ReadAchievements(root.Get("achievements"), out achievements);
+                if (problem != null) return Corrupt(problem, v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift, achievements), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift, Achievements = achievements };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
@@ -357,17 +377,40 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         /// <summary>
+        /// The achievements of a schema 8 save: each id once, with the version it was unlocked at (1 or more) and whether
+        /// its coins were given. Ids this game does not know are kept. Null when it is right, else the problem.
+        /// </summary>
+        static string ReadAchievements(JsonValue a, out AchievementLedger ledger)
+        {
+            ledger = null;
+            if (a == null || !a.IsObject) return "no achievements object";
+            var read = new AchievementLedger();
+            foreach (KeyValuePair<string, JsonValue> m in a.Members)
+            {
+                if (!AchievementCatalog.IsValidId(m.Key)) return $"achievement \"{m.Key}\" is not an id";
+                JsonValue version = m.Value.IsObject ? m.Value.Get("version") : null;
+                if (version == null || !version.IsInteger || version.Number < 1 || version.Number > int.MaxValue) return $"achievement \"{m.Key}\" has no valid version";
+                JsonValue paid = m.Value.Get("paid");
+                if (paid == null || paid.Kind != JsonKind.Boolean) return $"achievement \"{m.Key}\" has no valid paid";
+                if (!read.Unlock(m.Key, (int)version.Number, paid.Boolean)) return $"achievement \"{m.Key}\" is listed twice";
+            }
+            ledger = read;
+            return null;
+        }
+
+        /// <summary>
         /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
         /// (schema 2), "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3) or that and
         /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on) and "|skin,skin,…|selected" (schema 5 on) and
-        /// "|day:stars:coins,…" (schema 6 on) and "|last day|step|gift id" (schema 7 on), as
+        /// "|day:stars:coins,…" (schema 6 on) and "|last day|step|gift id" (schema 7 on) and
+        /// "|id:version:paid(0/1),…" (schema 8 on), as
         /// 8 lower-case hex digits. The stars and result count do not count before schema 3, the wallet not before schema 4,
         /// the garage not before schema 5, the daily puzzles not before schema 6, the
-        /// daily gifts not before schema 7.
+        /// daily gifts not before schema 7, the achievements not before schema 8.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
             IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null, DailyLedger daily = null,
-            DailyGiftState gift = null)
+            DailyGiftState gift = null, AchievementLedger achievements = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -461,6 +504,19 @@ namespace CubeHaul.Gameplay.Progress
                 Mix(g.Step.ToString(CultureInfo.InvariantCulture));
                 Mix("|");
                 Mix(g.LastGrantId ?? "");
+            }
+            if (schemaVersion >= 8)
+            {
+                Mix("|");
+                IReadOnlyList<AchievementRecord> records = (achievements ?? new AchievementLedger()).Records;
+                for (int i = 0; i < records.Count; i++)
+                {
+                    if (i > 0) Mix(",");
+                    Mix(records[i].Id);
+                    Mix(":");
+                    Mix(records[i].Version.ToString(CultureInfo.InvariantCulture));
+                    Mix(records[i].Paid ? ":1" : ":0");
+                }
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

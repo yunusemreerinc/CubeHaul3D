@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using CubeHaul.Domain;
+using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Boss;
 using CubeHaul.Gameplay.Daily;
@@ -59,6 +61,7 @@ namespace CubeHaul.Presentation.Session
     ///
     /// The Daily Puzzle (Task 51, docs/DAILY.md): <see cref="OpenDaily"/> plays today's puzzle under an id of its own,
     /// outside the catalog. A win is kept in the save's daily ledger and changes nothing of the levels' progress.
+    /// Achievements (Task 53, docs/ACHIEVEMENTS.md): unlocked by the levels won, saved in the win's own save.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -444,6 +447,7 @@ namespace CubeHaul.Presentation.Session
         {
             levels = repository;
             catalog = null;
+            cubeCounts = null;
             DropDaily();
         }
 
@@ -691,6 +695,61 @@ namespace CubeHaul.Presentation.Session
             Save();
             GiftCollected?.Invoke(claim);
             return claim;
+        }
+
+        // ---- Achievements (Task 53, docs/ACHIEVEMENTS.md) ----
+
+        AchievementCatalog achievementCatalog;
+        bool achievementsRead;
+        AchievementService achievementService;
+        int[] cubeCounts;
+
+        /// <summary>Achievements a level just won unlocked, saved with the win. Not raised for those an older save had earned already.</summary>
+        public event Action<IReadOnlyList<AchievementUnlock>> AchievementsUnlocked;
+
+        /// <summary>
+        /// The achievements over the progress loaded, or null without levels or the achievements file. When first used, and
+        /// when the economy is turned on, what the levels won before have earned is unlocked, and coins owed are given.
+        /// </summary>
+        public AchievementService Achievements
+        {
+            get
+            {
+                if (!achievementsRead)
+                {
+                    achievementsRead = true;
+                    achievementCatalog = library != null ? library.LoadAchievements() : null;
+                }
+                if (achievementCatalog == null) return null;
+                EconomyService e = Economy;
+                if (e == null) return null;
+                if (achievementService == null || achievementService.Economy != e)
+                {
+                    achievementService = new AchievementService(achievementCatalog, e.Progress, e);
+                    if (achievementService.Update(AchievementFacts).Changed) Save();
+                }
+                return achievementService;
+            }
+        }
+
+        /// <summary>The counts the achievements are measured on now (none without levels).</summary>
+        public AchievementFacts AchievementFacts => Catalog != null ? AchievementFacts.From(Catalog, CubesOf) : default;
+
+        /// <summary>Uses these achievements (tests, tools); null: none.</summary>
+        public void UseAchievements(AchievementCatalog achievements)
+        {
+            achievementCatalog = achievements;
+            achievementsRead = true;
+            achievementService = null;
+        }
+
+        // Counted once a level: the repository hands out copies.
+        int CubesOf(int index)
+        {
+            LevelRepository repo = Levels;
+            if (cubeCounts == null || cubeCounts.Length != repo.Count) cubeCounts = new int[repo.Count];
+            if (cubeCounts[index] == 0) cubeCounts[index] = repo.GetAt(index).CubeCount;
+            return cubeCounts[index];
         }
 
         void DropDaily()
@@ -1514,14 +1573,17 @@ namespace CubeHaul.Presentation.Session
                 if (reported == FlowScreen.Won && playing >= 0 && Catalog != null && flow.Result == null)
                 {
                     LevelResult result = PreviewResult();
+                    AchievementService achievements = Achievements; // opened before the win: what it unlocks is news
                     Catalog.Complete(playing, result);
                     // The coins for its new stars (Task 37), from the progress just recorded: paid once, saved with the win.
                     EconomyService e = Economy;
                     LastReward = e != null ? e.Reward(result.LevelId, result.ResultId) : LevelReward.Nothing;
+                    AchievementUpdate earned = achievements?.Update(AchievementFacts);
                     flow.Finish(result);
                     Save();
                     LevelFinished?.Invoke(result);
                     if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+                    if (earned != null && earned.Unlocked.Count > 0) AchievementsUnlocked?.Invoke(earned.Unlocked);
                 }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +

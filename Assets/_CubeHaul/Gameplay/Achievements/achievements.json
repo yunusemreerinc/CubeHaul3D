@@ -1,0 +1,14 @@
+{
+  "format": "cubehaul.achievements",
+  "schemaVersion": 1,
+  "achievements": [
+    { "id": "levels-1", "version": 1, "name": "First Haul", "text": "Win your first level.", "kind": "levels", "target": 1, "coins": 10 },
+    { "id": "levels-10", "version": 1, "name": "Regular Driver", "text": "Win 10 levels.", "kind": "levels", "target": 10, "coins": 25 },
+    { "id": "levels-25", "version": 1, "name": "Long Hauler", "text": "Win 25 levels.", "kind": "levels", "target": 25, "coins": 50 },
+    { "id": "theme-1", "version": 1, "name": "Theme Master", "text": "Win every level of a theme.", "kind": "themes", "target": 1, "coins": 100 },
+    { "id": "cubes-5000", "version": 1, "name": "Cube Collector", "text": "Collect 5000 cubes in levels you win.", "kind": "cubes", "target": 5000, "coins": 25 },
+    { "id": "cubes-25000", "version": 1, "name": "Cube Mountain", "text": "Collect 25000 cubes in levels you win.", "kind": "cubes", "target": 25000, "coins": 75 },
+    { "id": "three-stars-1", "version": 1, "name": "Spotless", "text": "Win a level with 3 stars.", "kind": "perfect-levels", "target": 1, "coins": 10 },
+    { "id": "no-boosters-10", "version": 1, "name": "On Your Own", "text": "Win 10 levels without boosters.", "kind": "perfect-levels", "target": 10, "coins": 50 }
+  ]
+}

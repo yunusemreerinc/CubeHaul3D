@@ -68,7 +68,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 7,
+  "schemaVersion": 8,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -78,6 +78,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
   "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
   "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
+  "achievements": { "levels-1": { "version": 1, "paid": true } },
   "checksum": "…"
 }
 ```
@@ -100,11 +101,15 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     olmadan okunuyor.
   - Şema 7 (Görev 52) günlük giriş ödülünü (`gift`: son alınan gün, sıradaki adım, son ödülün kimliği) ekledi
     ([DAILY_GIFT.md](DAILY_GIFT.md)). Coin'iyle aynı snapshot'ta yazılıyor. Şema 1–6 kayıtlar hiç alınmamış olarak
-    okunuyor. Bir sonraki kayıt şema 7 yazıyor.
+    okunuyor.
+  - Şema 8 (Görev 53) açılan başarımları (`achievements`: ID, açıldığı sürüm, coin'i verildi mi) ekledi
+    ([ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Şema 1–7 kayıtlar başarımsız okunuyor; bilinen kazanmaların hak ettikleri oyun
+    açılınca açılıyor. Bir sonraki kayıt şema 8 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
   itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan, (şema 5'ten itibaren) garaj,
-  (şema 6'dan itibaren) günlük bulmacalar ve (şema 7'den itibaren) günlük ödül üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
+  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül ve (şema 8'den itibaren) başarımlar
+  üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
   1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.
