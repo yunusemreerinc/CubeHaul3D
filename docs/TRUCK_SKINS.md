@@ -67,7 +67,7 @@ Skinler ilerleme kaydında, cüzdanın yanında tutuluyor (`PlayerProgress.Garag
   - id boş;
   - `selectedSkinId` boş metin ya da sayı.
 - **Göç:** Şema 1–4 kayıtlar boş garajla okunuyor; oyuncu varsayılan kamyonla devam ediyor. Bir sonraki kayıt
-  güncel şemayı (şema 6, Görev 51) yazıyor. Eski şemaların sağlama toplamı değişmedi.
+  güncel şemayı (şema 7, Görev 52) yazıyor. Eski şemaların sağlama toplamı değişmedi.
 - **Coin ile alım tek snapshot'ta:** Ödenen coin'ler ve satın alınan skin aynı snapshot'ta yazılıyor. Kayıt
   başarısız olursa ikisi birden yazılmamış oluyor, biri olmadan diğeri kayda geçmiyor.
 

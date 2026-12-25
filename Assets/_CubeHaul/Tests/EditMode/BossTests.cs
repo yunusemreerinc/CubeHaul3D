@@ -353,14 +353,13 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress reopened = new ProgressStore(storage).Load();
             Assert.That((reopened.IsCompleted(run.BossId), reopened.Wallet.Balance), Is.EqualTo((false, start)));
 
-            // Saved: both are there, no schema change, and opening the economy again pays nothing more.
+            // Saved: both are there, and opening the economy again pays nothing more.
             Assert.That(store.Save(progress), Is.True);
             reopened = new ProgressStore(storage).Load();
             Assert.That(reopened.ContentEquals(progress), Is.True);
             Assert.That((reopened.IsCompleted(run.BossId), reopened.BestStars(run.BossId)), Is.EqualTo((true, 3)));
             EconomyService after = OpenEconomy(reopened);
             Assert.That((after.Reconcile(), after.Balance), Is.EqualTo((0, economy.Balance)));
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(6), "bosses need no new save field (6 is the Daily Puzzle's, Task 51)");
         }
 
         [Test]

@@ -64,6 +64,8 @@ namespace CubeHaul.Gameplay.Daily
         public static bool operator !=(DailyDay a, DailyDay b) => a.Number != b.Number;
         public static bool operator <(DailyDay a, DailyDay b) => a.Number < b.Number;
         public static bool operator >(DailyDay a, DailyDay b) => a.Number > b.Number;
+        public static bool operator <=(DailyDay a, DailyDay b) => a.Number <= b.Number;
+        public static bool operator >=(DailyDay a, DailyDay b) => a.Number >= b.Number;
         public override string ToString() => Id;
     }
 }

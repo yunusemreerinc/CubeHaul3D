@@ -278,11 +278,22 @@ namespace CubeHaul.Gameplay.Economy
         public LevelReward RewardDaily(string levelId, int stars, string sourceResultId)
         {
             if (!Enabled || !Wallet.StarterGranted || Config.DailyCoins == 0) return LevelReward.Nothing;
-            WalletRefusal r = Wallet.TryCredit(Config.DailyCoins, levelId, sourceResultId, out CoinTransaction t);
+            WalletRefusal r = Grant(Config.DailyCoins, levelId, sourceResultId, out CoinTransaction t);
             if (r != WalletRefusal.None) return new LevelReward(levelId, 0, 0, 0, null, r);
-            journal.Add(t);
-            Changed?.Invoke(this);
             return new LevelReward(levelId, 0, stars, Config.DailyCoins, t, WalletRefusal.None);
+        }
+
+        /// <summary>
+        /// Adds coins that are not a level's stars (a daily puzzle, a daily gift). That they are given once is the caller's to
+        /// keep, in the same progress (its ledger). Refused, nothing changes, when they do not fit.
+        /// </summary>
+        internal WalletRefusal Grant(int amount, string subject, string source, out CoinTransaction transaction)
+        {
+            WalletRefusal r = Wallet.TryCredit(amount, subject, source, out transaction);
+            if (r != WalletRefusal.None) return r;
+            journal.Add(transaction);
+            Changed?.Invoke(this);
+            return r;
         }
 
         /// <summary>

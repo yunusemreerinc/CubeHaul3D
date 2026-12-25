@@ -405,7 +405,7 @@ namespace CubeHaul.Tests.EditMode
         {
             PlayerProgress p = WithDays();
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 6", text);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text);
             StringAssert.Contains("\"daily\": { \"2026-12-23\": { \"stars\": 1, \"coins\": 30 }, \"2026-12-24\": { \"stars\": 3, \"coins\": 0 } }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -422,8 +422,8 @@ namespace CubeHaul.Tests.EditMode
         {
             PlayerProgress p = WithDays();
             var stars = new[] { new KeyValuePair<string, int>("fish", 2) };
-            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": 6", "\"schemaVersion\": 5");
-            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"daily\": .*\n", "");
+            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 5");
+            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(daily|gift)\": .*\n", "");
             old = System.Text.RegularExpressions.Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"",
                 "\"checksum\": \"" + ProgressCodec.Checksum(5, "cat", new[] { "fish" }, 0, stars, 3, p.Wallet, p.Garage) + "\"");
             Assert.That(ProgressCodec.Checksum(5, "cat", new[] { "fish" }, 0, stars, 3, p.Wallet, p.Garage, p.Daily),

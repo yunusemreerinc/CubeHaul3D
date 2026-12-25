@@ -149,7 +149,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(flow.WonBody.text, Is.EqualTo("No help used: 3 stars.\nBest: 3 of 3 stars."));
             // Saved at once: the level, its stars, the result count; the next level opens as before.
             string saved = File.ReadAllText(SavePath);
-            StringAssert.Contains("\"schemaVersion\": 6", saved);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, saved);
             StringAssert.Contains("\"bestStars\": { \"star-a\": 3 }", saved);
             StringAssert.Contains("\"resultSequence\": 1", saved);
             Assert.That(driver.Catalog.IsUnlocked(1), Is.True);

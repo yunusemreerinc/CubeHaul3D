@@ -51,7 +51,7 @@ yardımla 20 coin ediyor.
 {
   "format": "cubehaul.economy", "schemaVersion": 1,
   "prices": { "hint": 10, "undo": 5, "wild-truck": 30, "shuffle": 20, "add-slot": 25 },
-  "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15, "daily": 30 }
+  "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15, "daily": 30, "calendar": [10, 15, 20, 25, 30, 35, 50] }
 }
 ```
 
@@ -156,6 +156,11 @@ Bir günün Daily Puzzle'ı ilk kazanıldığında `rewards.daily` (30 coin) bir
 günlük defter karar verir (son kazanılan günden yeni olmalı), cüzdanın `rewardedStars` alanına yazılmaz ve
 `Reconcile` bu ödülü sonradan ödemez. `daily` alanı olmayan eski bir ekonomi dosyası 0 sayılır ([`DAILY.md`](DAILY.md) §3).
 
+### Günlük giriş ödülü (Görev 52)
+
+Ekonomi açıkken oyuncu her UTC günü Home'dan `rewards.calendar`'ın sıradaki adımını alır. Coin ve alınan gün aynı
+kayıtta birlikte değişir; gün atlamak adımı sıfırlamaz ([`DAILY_GIFT.md`](DAILY_GIFT.md)).
+
 ### Boss ödülü (Görev 50)
 
 Boss'un ara aşamaları coin vermez. Son aşamadan sonra boss'un kendi id'siyle normal yıldız ödülü ödenir: koşu başına bir
@@ -170,7 +175,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 6,
+  "schemaVersion": 7,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -205,7 +210,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 - Şema 1–3 kayıtlar kayıpsız okunuyor; cüzdan boş geliyor (0 coin, başlangıç verilmedi, ödenmiş yıldız yok). Bir
   sonraki kayıt güncel şemayı yazıyor (Görev 38'den beri 5: kamyon skinleri, [TRUCK_SKINS.md](TRUCK_SKINS.md)). Eski
   sağlama toplamları değişmedi.
-- Daha yeni bir oyunun kaydı (şema 7+) kullanılmıyor.
+- Daha yeni bir oyunun kaydı (şema 8+) kullanılmıyor.
 - Görev 38: `EconomyService.TrySpend(amount, subject)` booster olmayan bir şeye (bir kamyon skinine) coin harcıyor.
   Yalnızca ekonomi açıkken ve tutulan coin'ler dışında yeterli coin varsa çalışıyor; reddedilirse hiçbir şey
   ödenmiyor (`EconomyOff`, `NotEnoughCoins`, `InvalidAmount`).

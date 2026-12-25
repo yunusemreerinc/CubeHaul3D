@@ -7,6 +7,7 @@ using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Challenge;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
+using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
@@ -659,6 +660,37 @@ namespace CubeHaul.Presentation.Session
             dailyPool = pool;
             dailyPoolRead = true;
             utcNow = clock;
+        }
+
+        // ---- The daily gift (Task 52, docs/DAILY_GIFT.md) ----
+
+        /// <summary>Today's UTC day by the clock (<see cref="UseDaily"/>'s, else the device's).</summary>
+        public DailyDay Today => DailyDay.Of(utcNow != null ? utcNow() : DateTime.UtcNow);
+
+        /// <summary>The daily gifts over the economy's wallet, or null without levels. Off (no gifts) while the economy is off.</summary>
+        public DailyGiftService Gift
+        {
+            get
+            {
+                EconomyService e = Economy;
+                return e != null ? new DailyGiftService(e) : null;
+            }
+        }
+
+        /// <summary>A daily gift was collected, and saved with its coins (<see cref="LastSaveOk"/>).</summary>
+        public event Action<GiftClaim> GiftCollected;
+
+        /// <summary>
+        /// Collects today's gift: the coins and the day change together and are saved once. Refused (a second tap, the
+        /// clock turned back), nothing changes and nothing is written. Null without levels.
+        /// </summary>
+        public GiftClaim CollectGift()
+        {
+            GiftClaim claim = Gift?.Claim(Today);
+            if (claim == null || !claim.Ok) return claim;
+            Save();
+            GiftCollected?.Invoke(claim);
+            return claim;
         }
 
         void DropDaily()

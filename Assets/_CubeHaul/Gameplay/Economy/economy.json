@@ -13,6 +13,7 @@
     "firstWin": 20,
     "secondStar": 10,
     "thirdStar": 15,
-    "daily": 30
+    "daily": 30,
+    "calendar": [10, 15, 20, 25, 30, 35, 50]
   }
 }

@@ -65,6 +65,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(EconomyProducts.All.Select(Config.PriceOf), Is.EqualTo(new[] { 10, 5, 30, 20, 25 }));
             Assert.That((Config.StartingCoins, Config.FirstWinCoins, Config.SecondStarCoins, Config.ThirdStarCoins), Is.EqualTo((100, 20, 10, 15)));
             Assert.That(Config.DailyCoins, Is.EqualTo(30), "a day's first Daily Puzzle win (Task 51)");
+            Assert.That(Enumerable.Range(0, 7).Select(Config.Calendar.CoinsAt), Is.EqualTo(new[] { 10, 15, 20, 25, 30, 35, 50 }), "the daily gifts (Task 52)");
             Assert.That(Config.MaxCoinsPerLevel, Is.EqualTo(45));
             Assert.That(EconomyProducts.All.Select(EconomyProducts.NameOf), Is.EqualTo(new[] { "Hint", "Undo", "Wild Truck", "Shuffle", "+1 Slot" }));
         }
@@ -388,7 +389,7 @@ namespace CubeHaul.Tests.EditMode
             e.Reward("a");
             e.TryBuy(EconomyProducts.Hint, out _);
             string text = ProgressCodec.Write(catalog.Progress);
-            StringAssert.Contains("\"schemaVersion\": 6", text); // the garage since Task 38
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text); // the garage since Task 38
             StringAssert.Contains("\"wallet\": { \"balance\": 120, \"transactionSequence\": 3, \"starterGranted\": true, \"rewardedStars\": { \"a\": 2 } }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -462,7 +463,7 @@ namespace CubeHaul.Tests.EditMode
 
             // Written as the current schema (5 since Task 38) and read back the same.
             string v4 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 6", v4);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, v4);
             Assert.That(ProgressCodec.Read(v4).Progress.ContentEquals(p), Is.True);
             // Schema 1 and 2 saves read with an empty wallet too.
             string v1 = "{ \"format\": \"cubehaul.progress\", \"schemaVersion\": 1, \"selectedLevelId\": null, \"completedLevelIds\": [\"a\"], \"checksum\": \"" +
@@ -474,7 +475,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void ASaveFromANewerGameIsNotUsed()
         {
-            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": 6", "\"schemaVersion\": 7");
+            string text = ProgressCodec.Write(new PlayerProgress()).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": " + (PlayerProgress.CurrentSchemaVersion + 1));
             Assert.That(ProgressCodec.Read(text).Status, Is.EqualTo(ProgressReadStatus.NewerVersion));
         }
 
