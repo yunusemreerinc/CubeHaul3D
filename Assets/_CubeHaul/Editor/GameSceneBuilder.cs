@@ -27,6 +27,7 @@ namespace CubeHaul.EditorTools
         const string AchievementsPath = "Assets/_CubeHaul/Gameplay/Achievements/achievements.json";
         const string WeeklyPath = "Assets/_CubeHaul/Gameplay/Weekly/weekly.json";
         const string EndlessPath = "Assets/_CubeHaul/Gameplay/Endless/endless.json";
+        const string DifficultyBandsPath = "Assets/_CubeHaul/Gameplay/Difficulty/difficulty-bands.json";
         const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
         const string SkinsPath = "Assets/_CubeHaul/Gameplay/Garage/skins.json";
         const string EnvironmentsPath = "Assets/_CubeHaul/Gameplay/Environments/environments.json";
@@ -188,6 +189,8 @@ namespace CubeHaul.EditorTools
             so.FindProperty("weekly").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(WeeklyPath);
             // The Endless mode (Task 55).
             so.FindProperty("endless").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(EndlessPath);
+            // The difficulties an Endless run can have (Task 56).
+            so.FindProperty("difficultyBands").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DifficultyBandsPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();

@@ -5,6 +5,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Difficulty;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Levels;
@@ -15,7 +16,8 @@ namespace CubeHaul.Gameplay.Endless
     /// The Endless mode over the player's progress (Task 55, docs/ENDLESS.md): one run at a time, its stages made on a
     /// worker thread, the one to play and the one after it (so the next is there when a stage is cleared). Everything a
     /// run does (start, a stage begun, a retry, a stage cleared with its coins, the end) changes the progress, and the
-    /// caller saves once after it. The levels' progress is never touched. Used from one thread. Engine-free.
+    /// caller saves once after it. A difficulty can be chosen for the next run (Task 56, docs/DIFFICULTY_BANDS.md); the one
+    /// being played keeps its own. The levels' progress is never touched. Used from one thread. Engine-free.
     /// </summary>
     public sealed class EndlessService : IDisposable
     {
@@ -34,13 +36,19 @@ namespace CubeHaul.Gameplay.Endless
         readonly Func<string, LevelDefinition> find;
         readonly Func<int> newSeed;
         readonly Func<LevelDefinition, CancellationToken, LevelDefinition> bake;
+        readonly Func<string, IReadOnlyList<string>> variantsOf;
+        readonly Dictionary<string, Lazy<DailyPool>> bandPools = new Dictionary<string, Lazy<DailyPool>>(StringComparer.Ordinal);
         readonly List<Making> made = new List<Making>();
 
         /// <param name="find">A copy of the game's level with this id, or null. Called from the worker thread.</param>
+        /// <param name="bands">The difficulties to choose from, or null: every run's rises.</param>
+        /// <param name="variantsOf">The ids of a picture's levels in other difficulties, or null. Called from the worker thread.</param>
         /// <param name="newSeed">A new run's seed, 0 or more (null: random).</param>
         public EndlessService(EndlessConfig config, DailyPool pool, Func<string, LevelDefinition> find, PlayerProgress progress, EconomyService economy = null,
-            Func<int> newSeed = null, Func<LevelDefinition, CancellationToken, LevelDefinition> bake = null)
+            Func<int> newSeed = null, Func<LevelDefinition, CancellationToken, LevelDefinition> bake = null, DifficultyBands bands = null, Func<string, IReadOnlyList<string>> variantsOf = null)
         {
+            Bands = bands;
+            this.variantsOf = variantsOf;
             Config = config ?? throw new ArgumentNullException(nameof(config));
             this.pool = pool ?? throw new ArgumentNullException(nameof(pool));
             this.find = find ?? throw new ArgumentNullException(nameof(find));
@@ -52,6 +60,24 @@ namespace CubeHaul.Gameplay.Endless
         }
 
         public EndlessConfig Config { get; }
+        /// <summary>The difficulties to choose from, or null.</summary>
+        public DifficultyBands Bands { get; }
+        /// <summary>The difficulty the next run will have, or null: it rises stage by stage (also when the game has the chosen one no more).</summary>
+        public DifficultyBand Selected => Bands?.Find(State.Selected);
+        /// <summary>The difficulty of the run being played, or null: it rises, or there is no run.</summary>
+        public DifficultyBand RunBand => Bands?.Find(Run?.Difficulty);
+
+        /// <summary>
+        /// Chooses the difficulty of the next run (null: it rises). The run being played, its stage and what is being made
+        /// stay as they are. True when it changed: the caller saves. False too for one the game does not have.
+        /// </summary>
+        public bool Select(string difficulty)
+        {
+            if (State.Selected == difficulty || (difficulty != null && Bands?.Find(difficulty) == null)) return false;
+            State.Select(difficulty);
+            return true;
+        }
+
         public PlayerProgress Progress { get; }
         public EconomyService Economy { get; }
         public EndlessState State => Progress.Endless;
@@ -92,13 +118,29 @@ namespace CubeHaul.Gameplay.Endless
             // Only the stage to play and the next are kept.
             foreach (Making old in made.Where(m => m.Run != Run.Number || m.Stage < Run.Stage || m.Stage > Run.Stage + 1).ToArray()) Drop(old);
             int run = Run.Number, seed = Run.Seed;
+            string difficulty = Run.Difficulty;
+            DifficultyBand band = RunBand;
+            Lazy<DailyPool> pictures = band != null ? PoolOf(band) : null;
             var cancel = new CancellationTokenSource();
             CancellationToken token = cancel.Token;
             made.Add(new Making
             {
                 Run = run, Stage = stage, Cancel = cancel,
-                Task = Task.Run(() => EndlessGenerator.Create(run, seed, stage, Config, pool, find, source, token, bake), token),
+                Task = Task.Run(() =>
+                {
+                    if (difficulty != null && band == null) return null; // the game has it no more: the run can only be ended
+                    DailyPool from = band != null ? pictures.Value : pool;
+                    return from == null ? null : EndlessGenerator.Create(run, seed, stage, Config, from, find, source, token, bake, Bands, band, variantsOf);
+                }, token),
             });
+        }
+
+        /// <summary>The band's pictures, looked for once, on the worker thread (a failure is not kept).</summary>
+        Lazy<DailyPool> PoolOf(DifficultyBand band)
+        {
+            if (!bandPools.TryGetValue(band.Id, out Lazy<DailyPool> pictures))
+                bandPools[band.Id] = pictures = new Lazy<DailyPool>(() => EndlessGenerator.PoolFor(band, pool, find), LazyThreadSafetyMode.PublicationOnly);
+            return pictures;
         }
 
         void Drop(Making m)
@@ -124,10 +166,11 @@ namespace CubeHaul.Gameplay.Endless
 
         // ---- The run ----
 
-        /// <summary>A new run at stage 1. False while one is being played: it is ended first.</summary>
+        /// <summary>A new run at stage 1, of the chosen difficulty. False while one is being played: it is ended first.</summary>
         public bool Start()
         {
             if (Run != null) return false;
+            if (Selected == null) State.Select(null); // one the game does not have any more
             State.Start(newSeed() & int.MaxValue, Config.Retries);
             return true;
         }
@@ -168,7 +211,7 @@ namespace CubeHaul.Gameplay.Endless
         }
 
         /// <summary>
-        /// The coins of every stage cleared and not paid before, by any run: each stage pays once ever, and only the
+        /// The coins of every stage cleared and not paid before, by any run of any difficulty: each stage pays once ever, and only the
         /// first <see cref="EndlessConfig.PaidStages"/>. What cannot be paid now (economy off, wallet full) is paid with a
         /// later stage.
         /// </summary>
@@ -177,7 +220,7 @@ namespace CubeHaul.Gameplay.Endless
             if (!CoinsOn || Config.StageCoins == 0) return LevelReward.Nothing;
             int coins = 0;
             CoinTransaction last = null;
-            for (int s = State.PaidStage + 1; s <= Math.Min(State.BestStage, Config.PaidStages); s++)
+            for (int s = State.PaidStage + 1; s <= Math.Min(State.MostStages, Config.PaidStages); s++)
             {
                 WalletRefusal r = Economy.Grant(Config.StageCoins, CoinSubject, GrantIdFor(s), out CoinTransaction t);
                 if (r != WalletRefusal.None)
@@ -225,24 +268,44 @@ namespace CubeHaul.Gameplay.Endless
         public const string Preparing = "Preparing...";
         public const string TryAgain = "Try again";
         public const string Failed = "Could not prepare the stage.";
-        public const string Rules = "Stage after stage, each a little harder.\nRestarting or leaving a stage you started costs a retry.\nWith none left, a stuck stage ends the run.";
+        public const string Rules = "Stage after stage, as far as you can go.\nRestarting or leaving a stage you started costs a retry.\nWith none left, a stuck stage ends the run.";
+
+        /// <summary>The choice that is none of the bands: Task 55's curve.</summary>
+        public const string Rising = "Rising";
+        public const string RisingDescription = "Starts easy and gets a little harder every stage.";
+        public const string DifficultyGone = "This difficulty is no longer in the game.\nEnd the run to start another.";
+
+        /// <summary>What the chosen difficulty is; while a run is being played, that the choice is not for it.</summary>
+        public static string Describe(EndlessService endless)
+        {
+            DifficultyBand band = endless.Selected;
+            return (endless.Run != null ? "Next run · " : "") + (band != null ? $"{band.Name}: {band.Description}" : $"{Rising}: {RisingDescription}");
+        }
 
         /// <summary>The top bar: "Stage 7 · Mushroom".</summary>
         public static string StageTitle(EndlessStage stage) => $"Stage {N(stage.Stage)} · {stage.Level.Name}";
 
-        /// <summary>Home's second line: the stage that waits, else the best.</summary>
-        public static string HomeLine(EndlessState state) =>
-            state.Run != null ? $"Stage {N(state.Run.Stage)}" : state.BestStage > 0 ? $"Best: {N(state.BestStage)}" : "New";
+        /// <summary>Home's second line: the stage that waits, else the best of the chosen difficulty.</summary>
+        public static string HomeLine(EndlessState state)
+        {
+            int best = state.BestOf(state.Selected).Stage;
+            return state.Run != null ? $"Stage {N(state.Run.Stage)}" : best > 0 ? $"Best: {N(best)}" : "New";
+        }
 
-        public static string Best(EndlessState state) =>
-            state.BestStage == 0 ? "No stage cleared yet" : $"Best: {Stages(state.BestStage)} · {N(state.BestScore)} points";
+        /// <summary>The best of the run's difficulty, or without a run of the chosen one.</summary>
+        public static string Best(EndlessState state)
+        {
+            EndlessBest best = state.BestOf(state.Run != null ? state.Run.Difficulty : state.Selected);
+            return best.Stage == 0 ? "No stage cleared yet" : $"Best: {Stages(best.Stage)} · {N(best.Score)} points";
+        }
 
-        public static string RunLine(EndlessRun run, EndlessConfig config) =>
-            $"Stage {N(run.Stage)} · {DifficultyLabels.ToJson(config.For(run.Stage).Band)}\n{N(run.Score)} points · {Retries(run.Retries)}";
+        /// <param name="band">The run's difficulty, or null: it rises.</param>
+        public static string RunLine(EndlessRun run, EndlessConfig config, DifficultyBand band = null) =>
+            $"Stage {N(run.Stage)} · {band?.Name ?? (run.Difficulty != null ? run.Difficulty : DifficultyLabels.ToJson(config.For(run.Stage).Band))}\n{N(run.Score)} points · {Retries(run.Retries)}";
 
         /// <summary>How the last run ended.</summary>
         public static string LastRun(EndlessState state) =>
-            $"Last run: {Stages(state.LastStages)} · {N(state.LastScore)} points" + (state.LastStages > 0 && state.LastScore == state.BestScore ? "\nYour best score!" : "");
+            $"Last run: {Stages(state.LastStages)} · {N(state.LastScore)} points" + (state.LastStages > 0 && state.LastScore == state.BestOf(state.LastDifficulty).Score ? "\nYour best score!" : "");
 
         /// <summary>The coins still to be had: "+10 coins for each new stage, up to stage 30"; empty when there are none.</summary>
         public static string Reward(EndlessService endless) =>

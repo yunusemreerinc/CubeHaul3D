@@ -415,6 +415,7 @@ MonoBehaviour:
   achievements: {fileID: 4900000, guid: f14b790a614c431a95c3e581c893f462, type: 3}
   weekly: {fileID: 4900000, guid: f87cc3fd6e8f4ecda381ba382e3149e0, type: 3}
   endless: {fileID: 4900000, guid: 082ea6aad0bf42c791e3ca9dff85a3fa, type: 3}
+  difficultyBands: {fileID: 4900000, guid: ae56580981ed4c5d925d5a9681ab621f, type: 3}
   tierLevels:
   - {fileID: 4900000, guid: 421438e3d9ef438b7a542590d28e36ea, type: 3}
   - {fileID: 4900000, guid: dd6742083d87994555f7f85cead0939c, type: 3}

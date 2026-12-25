@@ -22,12 +22,13 @@ namespace CubeHaul.Gameplay.Progress
     /// from schema 7 (Task 52, docs/DAILY_GIFT.md) the daily gifts collected (<see cref="Gift"/>);
     /// from schema 8 (Task 53, docs/ACHIEVEMENTS.md) the achievements unlocked (<see cref="Achievements"/>);
     /// from schema 9 (Task 54, docs/WEEKLY.md) the weekly tasks (<see cref="Weekly"/>);
-    /// from schema 10 (Task 55, docs/ENDLESS.md) the Endless mode's run and best (<see cref="Endless"/>). Engine-free.
+    /// from schema 10 (Task 55, docs/ENDLESS.md) the Endless mode's run and best (<see cref="Endless"/>);
+    /// from schema 11 (Task 56, docs/DIFFICULTY_BANDS.md) its difficulties. Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 10;
+        public const int CurrentSchemaVersion = 11;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -239,7 +240,7 @@ namespace CubeHaul.Gameplay.Progress
         /// <summary>
         /// The Endless mode's run, best stage and score (Task 55, docs/ENDLESS.md), apart from the levels' progress. Kept in
         /// this save with the wallet, so a stage cleared and its coins are written in the same snapshot. A save from before
-        /// schema 10 reads with none.
+        /// schema 10 reads with none; one from before schema 11 with no difficulty chosen.
         /// </summary>
         public EndlessState Endless
         {

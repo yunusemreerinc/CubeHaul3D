@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Difficulty;
 using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
@@ -53,7 +54,7 @@ namespace CubeHaul.Tests.PlayMode
   ""tray"": { ""columns"": [ [ { ""id"": 0, ""color"": 1, ""count"": 1 } ], [ { ""id"": 1, ""color"": 0, ""count"": 1 } ] ] }
 }";
 
-        GameSessionDriver Launch(int retries = 1, bool endless = true)
+        GameSessionDriver Launch(int retries = 1, bool endless = true, DifficultyBands bands = null)
         {
             if (scene != null) UnityEngine.Object.DestroyImmediate(scene.Root);
             scene = GameSceneComposer.Compose();
@@ -69,7 +70,7 @@ namespace CubeHaul.Tests.PlayMode
             driver.UseProgressFile(SavePath);
             driver.UseDaily(new DailyPool(new[] { "small-a", "small-b" }));
             driver.EconomyEnabled = true;
-            if (endless) driver.UseEndless(new EndlessConfig(retries: retries), () => 7);
+            if (endless) driver.UseEndless(new EndlessConfig(retries: retries), () => 7, bands);
             scene.Home.ShowOnStart = true;
             scene.Navigation.ReadBackKey = false;
             return driver;
@@ -208,6 +209,42 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(Saved.Endless.Run, Is.Not.Null, "asked first");
             view.EndButton.onClick.Invoke();
             Assert.That((Saved.Endless.Run, view.EndButton.gameObject.activeSelf), Is.EqualTo(((EndlessRun)null, false)));
+        }
+
+        static DifficultyBand Band(string id, string name, double min, double max)
+        {
+            var any = new BandRange(1, 1000);
+            return new DifficultyBand(id, name, "About it.", new BandRange(min, max), min, any, any, any, new[] { OpenEdges.Bottom }, new BandRange(0, 1), new BandRange(1, 1), new BandRange(0, 0));
+        }
+
+        [UnityTest]
+        public IEnumerator TheChosenDifficultyIsForTheNextRun()
+        {
+            // Task 56 (docs/DIFFICULTY_BANDS.md).
+            yield return null;
+            var bands = new DifficultyBands(new[] { Band("easy", "Easy", 0.2, 1), Band("hard", "Hard", 0, 0.2) });
+            GameSessionDriver driver = Launch(bands: bands);
+            yield return null;
+            Assert.That(scene.Home.OpenEndless(), Is.True);
+            yield return null;
+            EndlessView view = scene.Home.Endless;
+            Assert.That((view.Choices.Count, view.Description.text), Is.EqualTo((3, "Rising: " + EndlessTexts.RisingDescription)));
+            foreach (EndlessView.Choice c in view.Choices) Assert.That(Pressed((RectTransform)c.Button.transform), Is.SameAs(c.Button), c.Button.name);
+            view.Choices[1].Button.onClick.Invoke();
+            Assert.That((view.Description.text, Saved.Endless.Selected), Is.EqualTo(("Easy: About it.", "easy")));
+
+            yield return OpenStage(driver);
+            Assert.That((driver.EndlessStage.Band.Id, Saved.Endless.Run.Difficulty), Is.EqualTo(("easy", "easy")));
+            string level = LevelDefinitionWriter.ToJson(driver.Level);
+            GameSession session = driver.Session;
+            Assert.That(driver.SelectEndlessDifficulty("hard"), Is.True);
+            Assert.That((driver.Session == session, LevelDefinitionWriter.ToJson(driver.Level) == level, driver.Endless.Run.Difficulty, Saved.Endless.Selected), Is.EqualTo((true, true, "easy", "hard")), "the game being played does not change");
+
+            driver = Launch(bands: bands);
+            yield return null;
+            Assert.That(scene.Home.OpenEndless(), Is.True);
+            Assert.That(scene.Home.Endless.Description.text, Is.EqualTo("Next run · Hard: About it."));
+            StringAssert.StartsWith("Stage 1 · Easy", scene.Home.Endless.Body.text);
         }
 
         [UnityTest]

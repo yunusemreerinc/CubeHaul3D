@@ -43,7 +43,7 @@ doğrulandı, dikkatli oyuncu hepsini 1x, 2x ve 3x'te kazandı ve rastgele oyunc
 arasında kaldı. Resimler henüz kilitli temalardan da gelebilir; oynamak o temayı açmaz.
 
 Bir tema rafa kaldırılırsa havuzdaki resimleri atlanır, ama `DailyTests` bunu hata sayar: havuz yeni bir algoritma
-sürümüyle güncellenmelidir. Endless ([ENDLESS.md](ENDLESS.md)) aynı havuzu kullanır: havuz değişirse onun sürümü de artmalıdır.
+sürümüyle güncellenmelidir. Endless ([ENDLESS.md](ENDLESS.md)) aynı havuzu kullanır: havuz değişirse onun ve zorluk bantlarının ([DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md)) sürümü de artmalıdır.
 
 ## 3. Kazanma, ödül ve saat
 

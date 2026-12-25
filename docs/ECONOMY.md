@@ -190,7 +190,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -225,7 +225,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 - Şema 1–3 kayıtlar kayıpsız okunuyor; cüzdan boş geliyor (0 coin, başlangıç verilmedi, ödenmiş yıldız yok). Bir
   sonraki kayıt güncel şemayı yazıyor (Görev 38'den beri 5: kamyon skinleri, [TRUCK_SKINS.md](TRUCK_SKINS.md)). Eski
   sağlama toplamları değişmedi.
-- Daha yeni bir oyunun kaydı (şema 11+) kullanılmıyor.
+- Daha yeni bir oyunun kaydı (şema 12+) kullanılmıyor.
 - Görev 38: `EconomyService.TrySpend(amount, subject)` booster olmayan bir şeye (bir kamyon skinine) coin harcıyor.
   Yalnızca ekonomi açıkken ve tutulan coin'ler dışında yeterli coin varsa çalışıyor; reddedilirse hiçbir şey
   ödenmiyor (`EconomyOff`, `NotEnoughCoins`, `InvalidAmount`).
