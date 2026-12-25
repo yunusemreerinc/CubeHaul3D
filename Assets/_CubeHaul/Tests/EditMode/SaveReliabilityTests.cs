@@ -378,7 +378,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(storage.Main, Is.EqualTo(ProgressV1), "loading does not touch the file");
             // The next save writes it as the current schema (5 since Task 38), with the same content.
             string v2 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 5", v2);
+            StringAssert.Contains("\"schemaVersion\": 6", v2);
             StringAssert.Contains("\"tutorialVersion\": 0", v2);
             Assert.That(ProgressCodec.Read(v2).Progress.ContentEquals(p), Is.True);
 

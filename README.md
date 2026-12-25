@@ -107,6 +107,9 @@ kazanma yıldız ve coin vermez; ödül yalnız son aşamadan sonra, bir kez ver
 (`LevelFormat/bosses`), oyunun bölümleri arasında değildir. **CubeHaul ▸ Levels ▸ Play Boss Sample**. Ayrıntılar:
 [docs/BOSS.md](docs/BOSS.md).
 
+**Daily Puzzle** (Görev 51) her UTC günü için, tarihten üretilip doğrulanan offline bir bulmacadır. Kaydı klasik
+bölümlerden ayrıdır, ödülü günde bir kezdir. Home'dan açılır. Ayrıntılar: [docs/DAILY.md](docs/DAILY.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

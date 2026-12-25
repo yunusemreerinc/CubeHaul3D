@@ -79,7 +79,7 @@ durumda durmuyor. `FromBackup`, `FromUnfinishedWrite` ve `Reset` durumlarında C
 |---|---|
 | Bozuk ana kayıt, geçerli yedek | Yedek yükleniyor. Sonraki kayıtta bozuk dosya `.unreadable` oluyor, yedek değişmiyor |
 | Daha yeni bir oyunun kaydı (ilerlemede `schemaVersion` > 4, ayarlarda > 1) | Kullanılmıyor, `.unreadable`'a alınıyor, yedek olmuyor. Oyun yedekten ya da sıfırdan devam ediyor |
-| `schemaVersion` 1 | Olduğu gibi okunuyor; yükleme dosyayı değiştirmiyor. Ayarlar aynı içeriği byte byte aynı yazıyor. İlerleme `tutorialVersion` 0 alıyor ve bir sonraki kayıt aynı içeriği güncel şemayla (şema 5, Görev 38) yazıyor |
+| `schemaVersion` 1 | Olduğu gibi okunuyor; yükleme dosyayı değiştirmiyor. Ayarlar aynı içeriği byte byte aynı yazıyor. İlerleme `tutorialVersion` 0 alıyor ve bir sonraki kayıt aynı içeriği güncel şemayla (şema 6, Görev 51) yazıyor |
 | Tam `.tmp`, ana kayıt yok ya da bozuk | Yükleniyor (`FromUnfinishedWrite`); bir sonraki kayıtta önce ana kayıt yapılıyor |
 | Yarım `.tmp` | Yok sayılıyor, sonraki kayıtta siliniyor |
 | Disk dolu | `.tmp` yazılamıyor ya da yarım kalıyor: siliniyor, ana kayıt ve yedek değişmiyor. `Save` false döndürüyor, `LastProblem` nedeni söylüyor, oyun sürüyor. Sonraki kayıt yeniden deniyor |

@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Presentation.Session;
@@ -136,7 +137,7 @@ namespace CubeHaul.UI
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
-            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
+            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = driver.IsDaily ? (DailyHome != null ? DailyTexts.Home : "Play again") : !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
             if (screen == FlowScreen.Won) ShowStars(driver.LastResult);
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
         }
@@ -150,7 +151,7 @@ namespace CubeHaul.UI
             }
             if (wonBody != null)
             {
-                string text = result != null ? StarTexts.WonBody(result) : PlainWonBody;
+                string text = driver.IsDaily ? DailyTexts.WonBody(driver.DailyRun, result) : result != null ? StarTexts.WonBody(result) : PlainWonBody;
                 if (wonBody.text != text) wonBody.text = text;
             }
         }
@@ -198,10 +199,18 @@ namespace CubeHaul.UI
         /// <summary>After a theme's last level the won panel leads to the theme menu.</summary>
         bool ShowsThemes => menu != null && driver != null && driver.ThemeIndex >= 0;
 
+        /// <summary>Where the won panel of a daily puzzle leads (Task 51), or null: it is played again.</summary>
+        HomeView DailyHome => menu != null ? menu.Home : null;
+
         void OnNext()
         {
             if (!On(FlowScreen.Won) || (menu != null && menu.IsOpen)) return;
-            if (driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
+            if (driver.IsDaily && DailyHome != null)
+            {
+                driver.Leave();
+                DailyHome.Show();
+            }
+            else if (driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
             else driver.NextLevel();
             Refresh();
         }

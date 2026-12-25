@@ -1,3 +1,4 @@
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
@@ -14,7 +15,8 @@ namespace CubeHaul.UI.Menu
 {
     /// <summary>
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
-    /// Play (a new player) or Continue (the level the player was on, the last open one), the themes, the truck garage
+    /// Play (a new player) or Continue (the level the player was on, the last open one), the Daily Puzzle with the time
+    /// to the next (Task 51, docs/DAILY.md), the themes, the truck garage
     /// (Task 41, docs/GARAGE.md), the settings and How to play (the tutorial again, Task 31).
     /// Nothing that is not built yet (a gallery) has a button. Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
@@ -29,6 +31,7 @@ namespace CubeHaul.UI.Menu
         static readonly Color Purple = new Color32(0x8f, 0x7c, 0xf0, 0xff);
         static readonly Color Blue = new Color32(0x3f, 0xb6, 0xf2, 0xff);
         static readonly Color Teal = new Color32(0x2f, 0xb8, 0xa4, 0xff);
+        static readonly Color Gold = new Color32(0xc9, 0x7a, 0x12, 0xff);
         static readonly Color Soft = new Color(1, 1, 1, 0.8f);
 
         [SerializeField] GameSessionDriver driver;
@@ -41,9 +44,11 @@ namespace CubeHaul.UI.Menu
         bool showOnStart;
 
         RectTransform root;
-        Text title, progressLine, continueDetail;
-        Button playButton, themesButton, garageButton, settingsButton, tutorialButton;
+        Text title, progressLine, continueDetail, dailyLine;
+        Button playButton, dailyButton, themesButton, garageButton, settingsButton, tutorialButton;
         Image progressFill;
+        bool dailyWaiting;
+        float dailyNextRefresh;
 
         public bool IsOpen { get; private set; }
         /// <summary>What Home showed when it last opened.</summary>
@@ -52,6 +57,10 @@ namespace CubeHaul.UI.Menu
         public Text PlayLabel => playButton != null ? LabelOf(playButton) : null;
         public Text ProgressLine => progressLine;
         public Text ContinueDetail => continueDetail;
+        /// <summary>The Daily Puzzle's button (Task 51), shown only when the game has one.</summary>
+        public Button DailyButton => dailyButton;
+        /// <summary>Its second line: solved or not, and the time to the next at 00:00 UTC.</summary>
+        public Text DailyLine => dailyLine;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
         public Button GarageButton => garageButton;
@@ -134,6 +143,8 @@ namespace CubeHaul.UI.Menu
             LabelOf(playButton).text = Summary.PlayLabel;
             continueDetail.text = Summary.ContinueTitle;
             playButton.interactable = Summary.ContinueIndex >= 0 || (driver != null && driver.Session != null);
+            dailyButton.gameObject.SetActive(driver != null && driver.Daily != null);
+            RefreshDaily();
             // Themes only where there are themes (one list of levels has none).
             themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
             garageButton.gameObject.SetActive(garage != null && driver != null && driver.Garage != null);
@@ -162,6 +173,54 @@ namespace CubeHaul.UI.Menu
             if (driver.OpenLevel(target, true)) return true;
             Show(); // cannot happen for the resume level (always open); Home stays rather than an empty screen
             return false;
+        }
+
+        /// <summary>
+        /// Daily Puzzle (Task 51): today's, on its start screen. The first time it is asked for a day it is made in the
+        /// background, and opens by itself when it is ready if Home is still open. False when nothing opened yet.
+        /// </summary>
+        public bool OpenDaily()
+        {
+            if (!IsOpen || driver == null || driver.Daily == null) return false;
+            dailyWaiting = true;
+            driver.Daily.Prepare();
+            return StepDaily();
+        }
+
+        bool StepDaily()
+        {
+            DailyService daily = driver.Daily;
+            if (daily == null) return dailyWaiting = false;
+            DailyPuzzle puzzle = daily.Ready;
+            if (puzzle != null)
+            {
+                Hide();
+                if (driver.PlayDaily(puzzle, true)) return true;
+                Show();
+                return false;
+            }
+            if (daily.HasFailed) dailyWaiting = false;
+            else if (!daily.IsPreparing) daily.Prepare(); // midnight passed while it was being made
+            RefreshDaily();
+            return false;
+        }
+
+        void Update()
+        {
+            if (!IsOpen || dailyButton == null || !dailyButton.gameObject.activeSelf) return;
+            if (dailyWaiting) StepDaily();
+            else if (Time.unscaledTime >= dailyNextRefresh) RefreshDaily(); // the minutes, and a new day at midnight
+        }
+
+        void RefreshDaily()
+        {
+            dailyNextRefresh = Time.unscaledTime + 5;
+            DailyService daily = driver != null ? driver.Daily : null;
+            if (daily == null) return;
+            string line = dailyWaiting ? DailyTexts.Preparing
+                : daily.HasFailed ? DailyTexts.Failed
+                : DailyTexts.HomeLine(driver.Progress?.Daily, daily.Today, daily.UntilNext);
+            if (dailyLine.text != line) dailyLine.text = line;
         }
 
         /// <summary>Themes: the theme cards. False when Home is not open or there are no themes.</summary>
@@ -202,6 +261,7 @@ namespace CubeHaul.UI.Menu
         void SetVisible(bool visible)
         {
             IsOpen = visible;
+            dailyWaiting = false;
             // The root stays active (its Start must run); its children carry the screen.
             foreach (Transform child in root)
                 if (child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
@@ -234,16 +294,20 @@ namespace CubeHaul.UI.Menu
             progressFill.raycastTarget = false;
 
             var middle = new Vector2(0.5f, 0.5f);
-            playButton = Pill(safe, "Play", "Play", middle, new Vector2(0, 40), new Vector2(300, 84), Green, 34);
+            playButton = Pill(safe, "Play", "Play", middle, new Vector2(0, 78), new Vector2(300, 84), Green, 34);
             playButton.onClick.AddListener(() => Continue());
-            continueDetail = Label(safe, "Continue Detail", "", 16, Soft, middle, new Vector2(0, -20), new Vector2(360, 24));
-            themesButton = Pill(safe, "Themes", "Themes", middle, new Vector2(0, -86), new Vector2(300, 64), Purple, 26);
+            continueDetail = Label(safe, "Continue Detail", "", 16, Soft, middle, new Vector2(0, 20), new Vector2(360, 24));
+            dailyButton = Pill(safe, "Daily", DailyTexts.Button, middle, new Vector2(0, -40), new Vector2(300, 72), Gold, 24);
+            ((RectTransform)LabelOf(dailyButton).transform).anchoredPosition = new Vector2(0, 12);
+            dailyLine = Label((RectTransform)dailyButton.transform, "Line", "", 14, Color.white, middle, new Vector2(0, -17), new Vector2(290, 20));
+            dailyButton.onClick.AddListener(() => OpenDaily());
+            themesButton = Pill(safe, "Themes", "Themes", middle, new Vector2(0, -118), new Vector2(300, 60), Purple, 26);
             themesButton.onClick.AddListener(() => OpenThemes());
-            garageButton = Pill(safe, "Garage", "Garage", middle, new Vector2(0, -164), new Vector2(300, 64), Teal, 26);
+            garageButton = Pill(safe, "Garage", "Garage", middle, new Vector2(0, -188), new Vector2(300, 60), Teal, 26);
             garageButton.onClick.AddListener(() => OpenGarage());
-            settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -242), new Vector2(300, 64), Blue, 26);
+            settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -258), new Vector2(300, 60), Blue, 26);
             settingsButton.onClick.AddListener(() => OpenSettings());
-            tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -316), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
+            tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -324), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
             tutorialButton.onClick.AddListener(() => PlayTutorial());
         }
     }

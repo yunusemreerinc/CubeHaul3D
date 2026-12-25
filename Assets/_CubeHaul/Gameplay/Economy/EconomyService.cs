@@ -271,6 +271,21 @@ namespace CubeHaul.Gameplay.Economy
         }
 
         /// <summary>
+        /// Pays a daily puzzle's coins (Task 51, docs/DAILY.md; economy on and open). Which day pays, and that it pays once,
+        /// is the daily ledger's to say (DailyRun.Finish): this only adds the coins. They are not a level's stars, so
+        /// nothing is owed for them later.
+        /// </summary>
+        public LevelReward RewardDaily(string levelId, int stars, string sourceResultId)
+        {
+            if (!Enabled || !Wallet.StarterGranted || Config.DailyCoins == 0) return LevelReward.Nothing;
+            WalletRefusal r = Wallet.TryCredit(Config.DailyCoins, levelId, sourceResultId, out CoinTransaction t);
+            if (r != WalletRefusal.None) return new LevelReward(levelId, 0, 0, 0, null, r);
+            journal.Add(t);
+            Changed?.Invoke(this);
+            return new LevelReward(levelId, 0, stars, Config.DailyCoins, t, WalletRefusal.None);
+        }
+
+        /// <summary>
         /// Pays every star milestone owed (economy on and open): a level won while the economy was off after it opened, or
         /// a reward that could not be added. Each is paid once. Returns the coins paid.
         /// </summary>

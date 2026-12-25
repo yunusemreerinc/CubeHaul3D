@@ -301,6 +301,8 @@ namespace CubeHaul.Tests.Project
             string[] tiers = Directory.GetFiles(Path.Combine(Root, "Levels", "Content", "Tiers"), "*.level.json").OrderBy(f => Path.GetFileName(f), StringComparer.Ordinal).ToArray();
             CollectionAssert.AreEqual(tiers.Select(f => Guid(f + ".meta")), Listed("  tierLevels"));
             StringAssert.Contains("  difficulties: {fileID: 4900000, guid: " + Guid(Path.Combine(Root, "Levels", "difficulties.json.meta")) + ", type: 3}", text);
+            // The Daily Puzzle's pictures (Task 51).
+            StringAssert.Contains("  dailyPool: {fileID: 4900000, guid: " + Guid(Path.Combine(Root, "Levels", "daily-pool.json.meta")) + ", type: 3}", text);
         }
 
         /// <summary>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using UnityEngine;
@@ -20,6 +21,8 @@ namespace CubeHaul.Presentation
         TextAsset[] tierLevels = new TextAsset[0];
         [SerializeField, Tooltip("Levels/difficulties.json: which files are each level's Easy, Medium, Hard and Extreme.")]
         TextAsset difficulties;
+        [SerializeField, Tooltip("Levels/daily-pool.json: the pictures of the Daily Puzzle (Task 51). None: no daily puzzle.")]
+        TextAsset dailyPool;
 
         public TextAsset ThemesFile
         {
@@ -38,6 +41,21 @@ namespace CubeHaul.Presentation
 
         /// <summary>Which files are each level's four difficulties, or null without the file.</summary>
         public DifficultyTiers LoadDifficulties() => difficulties != null ? DifficultyTiers.Read(difficulties.text) : null;
+
+        public TextAsset DailyPoolFile
+        {
+            get => dailyPool;
+            set => dailyPool = value;
+        }
+
+        /// <summary>The Daily Puzzle's pictures, or null without the file or when it is not valid.</summary>
+        public DailyPool LoadDailyPool()
+        {
+            if (dailyPool == null) return null;
+            DailyPool pool = DailyPool.Read(dailyPool.text, out string problem);
+            if (pool == null) Debug.LogWarning("LevelLibrary: the daily pool is not used: " + problem, this);
+            return pool;
+        }
 
         /// <summary>Reads and validates every level. Check <see cref="LevelRepository.Errors"/>, or call ThrowIfErrors().</summary>
         public LevelRepository Load()

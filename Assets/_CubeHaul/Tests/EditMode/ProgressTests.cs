@@ -35,7 +35,7 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = Progress("sunset", "strawberry", "mushroom");
             string text = ProgressCodec.Write(p);
             StringAssert.Contains("\"format\": \"cubehaul.progress\"", text);
-            StringAssert.Contains("\"schemaVersion\": 5", text); // the version this game writes (5 from Task 38)
+            StringAssert.Contains("\"schemaVersion\": 6", text); // the version this game writes (6 from Task 51)
             StringAssert.Contains("\"tutorialVersion\": 0", text);
             StringAssert.Contains("\"checksum\": ", text);
             ProgressReadResult r = ProgressCodec.Read(text);
