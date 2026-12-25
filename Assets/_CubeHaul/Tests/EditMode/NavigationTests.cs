@@ -25,7 +25,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(all.Where(ScreenNavigation.IsAvailable), Is.EqualTo(new[]
             {
                 ScreenRoute.Home, ScreenRoute.Themes, ScreenRoute.Levels, ScreenRoute.Difficulties, ScreenRoute.Gameplay, ScreenRoute.Settings,
-                ScreenRoute.Garage,
+                ScreenRoute.Garage, ScreenRoute.Achievements,
             }));
             Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Garage), Is.True, "built in Task 41: Home leads there");
             Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.False, "not built yet: no button leads there");
@@ -41,6 +41,15 @@ namespace CubeHaul.Tests.EditMode
             // Settings and the leave dialog over it still close first.
             Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Garage, FlowScreen.Start, settingsOpen: true, garageConfirmOpen: true)), Is.EqualTo(BackAction.CloseSettings));
             Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage, dialog: true)), Is.EqualTo(BackAction.CloseLeaveDialog));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheAchievementsForHome()
+        {
+            // Task 53: Home is under them, whatever level is under Home.
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Achievements)), Is.EqualTo(BackAction.CloseAchievements));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Achievements, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseAchievements));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Achievements), Is.EqualTo(ScreenRoute.Home));
         }
 
         [Test]

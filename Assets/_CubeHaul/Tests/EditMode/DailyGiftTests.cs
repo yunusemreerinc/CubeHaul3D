@@ -211,10 +211,9 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheSaveKeepsTheGifts()
         {
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(7));
             PlayerProgress p = Collected(3);
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 7", text);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text);
             StringAssert.Contains("\"gift\": { \"lastDay\": \"2026-12-27\", \"step\": 3, \"lastGrantId\": \"gift-2026-12-27\" }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -229,8 +228,8 @@ namespace CubeHaul.Tests.EditMode
         {
             PlayerProgress p = Collected(2);
             p.Daily.Record(Day("2026-12-24"), 3, 30);
-            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": 7", "\"schemaVersion\": 6");
-            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"gift\": .*\n", "");
+            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 6");
+            old = System.Text.RegularExpressions.Regex.Replace(old, "  \"(gift|achievements)\": .*\n", "");
             var none = new KeyValuePair<string, int>[0];
             string checksum = ProgressCodec.Checksum(6, "cat", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily);
             Assert.That(ProgressCodec.Checksum(6, "cat", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily, p.Gift), Is.EqualTo(checksum), "not before schema 7");

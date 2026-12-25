@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
@@ -23,6 +24,8 @@ namespace CubeHaul.Presentation
         TextAsset difficulties;
         [SerializeField, Tooltip("Levels/daily-pool.json: the pictures of the Daily Puzzle (Task 51). None: no daily puzzle.")]
         TextAsset dailyPool;
+        [SerializeField, Tooltip("Gameplay/Achievements/achievements.json (Task 53). None: no achievements.")]
+        TextAsset achievements;
 
         public TextAsset ThemesFile
         {
@@ -55,6 +58,21 @@ namespace CubeHaul.Presentation
             DailyPool pool = DailyPool.Read(dailyPool.text, out string problem);
             if (pool == null) Debug.LogWarning("LevelLibrary: the daily pool is not used: " + problem, this);
             return pool;
+        }
+
+        public TextAsset AchievementsFile
+        {
+            get => achievements;
+            set => achievements = value;
+        }
+
+        /// <summary>The achievements, or null without the file or when it is not valid.</summary>
+        public AchievementCatalog LoadAchievements()
+        {
+            if (achievements == null) return null;
+            AchievementCatalog catalog = AchievementCatalog.Read(achievements.text, out IReadOnlyList<string> problems);
+            if (catalog == null) Debug.LogWarning("LevelLibrary: the achievements are not used:\n" + string.Join("\n", problems), this);
+            return catalog;
         }
 
         /// <summary>Reads and validates every level. Check <see cref="LevelRepository.Errors"/>, or call ThrowIfErrors().</summary>

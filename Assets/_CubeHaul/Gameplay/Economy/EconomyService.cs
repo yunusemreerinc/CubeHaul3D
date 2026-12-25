@@ -284,7 +284,7 @@ namespace CubeHaul.Gameplay.Economy
         }
 
         /// <summary>
-        /// Adds coins that are not a level's stars (a daily puzzle, a daily gift). That they are given once is the caller's to
+        /// Adds coins that are not a level's stars (a daily puzzle, a daily gift, an achievement). That they are given once is the caller's to
         /// keep, in the same progress (its ledger). Refused, nothing changes, when they do not fit.
         /// </summary>
         internal WalletRefusal Grant(int amount, string subject, string source, out CoinTransaction transaction)

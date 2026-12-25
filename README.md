@@ -113,6 +113,9 @@ bölümlerden ayrıdır, ödülü günde bir kezdir. Home'dan açılır. Ayrınt
 **Günlük giriş ödülü** (Görev 52) ekonomi açıkken Home'da her UTC günü bir kez alınan coin'dir; gün atlamanın cezası
 yoktur. Ayrıntılar: [docs/DAILY_GIFT.md](docs/DAILY_GIFT.md).
 
+**Başarımlar** (Görev 53) kazanılan bölümlerden hesaplanır, bir kez açılır ve bir kez coin verir; Home'dan görülür.
+Ayrıntılar: [docs/ACHIEVEMENTS.md](docs/ACHIEVEMENTS.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```
