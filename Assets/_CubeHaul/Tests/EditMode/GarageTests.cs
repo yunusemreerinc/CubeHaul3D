@@ -293,7 +293,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(g.Unlock("retro").Ok, Is.True);
             Assert.That(g.Equip("retro"), Is.EqualTo(SkinRefusal.None));
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 6", text);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text);
             StringAssert.Contains("\"garage\": { \"ownedSkinIds\": [\"mini\", \"retro\"], \"selectedSkinId\": \"retro\" }", text);
             StringAssert.Contains("\"balance\": 50", text);
             ProgressReadResult read = ProgressCodec.Read(text);
@@ -360,10 +360,10 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((p.SelectedLevelId, p.CompletedCount, p.BestStars("a"), p.Wallet.Balance, p.Wallet.TransactionSequence), Is.EqualTo(("b", 1, 3, 130, 2)), "nothing lost");
             Assert.That((p.Garage.OwnedSkinIds.Count, p.Garage.SelectedSkinId), Is.EqualTo((0, (string)null)), "an empty garage");
             Assert.That(new GarageService(p, SkinCatalog.Builtin).EquippedId, Is.EqualTo("classic"));
-            // Written again as schema 6, the same content.
-            string v6 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 6", v6);
-            Assert.That(ProgressCodec.Read(v6).Progress.ContentEquals(p), Is.True);
+            // Written again in this version, the same content.
+            string now = ProgressCodec.Write(p);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, now);
+            Assert.That(ProgressCodec.Read(now).Progress.ContentEquals(p), Is.True);
         }
 
         // ---- The same game whatever the truck ----

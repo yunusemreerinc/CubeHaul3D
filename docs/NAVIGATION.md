@@ -30,6 +30,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 | Öğe | Ne gösteriyor / ne yapıyor |
 |---|---|
+| **Günlük ödül kartı** | Günün ödülü ve **Collect** (Görev 52, [DAILY_GIFT.md](DAILY_GIFT.md)). Yalnız ekonomi açıkken; en üstte |
 | Başlık | "CubeHaul" |
 | İlerleme satırı ve çubuk | `12/146 levels · 3/6 themes open`. Temasız oyunda yalnızca `12/146 levels` |
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
@@ -48,7 +49,8 @@ ilk açık ve bitmemiş bölüm. **Kilitli bölüm asla açılmıyor**; kayıt k
   ve bölüm **olduğu gibi** sürüyor. Yeni oturum açılmıyor, hiçbir şey kaybolmuyor.
 - Değilse bölüm başlangıç ekranında açılıyor (`GameSessionDriver.OpenLevel(index, true)`).
 
-Home ilerlemeyi okuyor ama **hiçbir şey yazmıyor**. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
+Home ilerlemeyi okuyor ama kendiliğinden **hiçbir şey yazmıyor**; yalnız oyuncu günlük ödülü alınca (Görev 52) ya da
+önceki bir kayıt başarısız olduysa yazıyor. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
 
 ## 3. Geri tuşu (ESC / Android geri)
 

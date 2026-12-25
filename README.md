@@ -110,6 +110,9 @@ kazanma yıldız ve coin vermez; ödül yalnız son aşamadan sonra, bir kez ver
 **Daily Puzzle** (Görev 51) her UTC günü için, tarihten üretilip doğrulanan offline bir bulmacadır. Kaydı klasik
 bölümlerden ayrıdır, ödülü günde bir kezdir. Home'dan açılır. Ayrıntılar: [docs/DAILY.md](docs/DAILY.md).
 
+**Günlük giriş ödülü** (Görev 52) ekonomi açıkken Home'da her UTC günü bir kez alınan coin'dir; gün atlamanın cezası
+yoktur. Ayrıntılar: [docs/DAILY_GIFT.md](docs/DAILY_GIFT.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

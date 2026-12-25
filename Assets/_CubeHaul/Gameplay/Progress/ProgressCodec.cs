@@ -5,6 +5,7 @@ using System.Text;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
+using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Progress
@@ -44,18 +45,20 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 6, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 7, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
     ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
     ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
     ///   "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
     ///   "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
+    ///   "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
     ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
     /// tutorial version, (from schema 3) the best stars and the result count and (from schema 4, Task 37,
     /// docs/ECONOMY.md) the wallet and (from schema 5, Task 38, docs/TRUCK_SKINS.md) the garage: the truck skins
-    /// unlocked and the one chosen; and (from schema 6, Task 51, docs/DAILY.md) the daily puzzles won. Schema 1 to 5 have
+    /// unlocked and the one chosen; and (from schema 6, Task 51, docs/DAILY.md) the daily puzzles won; and (from
+    /// schema 7, Task 52, docs/DAILY_GIFT.md) the daily gifts collected. Schema 1 to 6 have none collected. Schema 1 to 5 have
     /// no daily puzzles: none won. Schema 1 to 4 have no garage: none unlocked, none chosen (the default skin). Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
     /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
@@ -130,11 +133,23 @@ namespace CubeHaul.Gameplay.Progress
                 sb.Append(", \"coins\": ").Append(days[i].Coins.ToString(CultureInfo.InvariantCulture)).Append(" }");
             }
             sb.Append(days.Count > 0 ? " }" : "}");
+            DailyGiftState gift = progress.Gift;
+            sb.Append(",\n  \"gift\": { \"lastDay\": ");
+            WriteStringOrNull(sb, gift.LastDay?.Id);
+            sb.Append(", \"step\": ").Append(gift.Step.ToString(CultureInfo.InvariantCulture)).Append(", \"lastGrantId\": ");
+            WriteStringOrNull(sb, gift.LastGrantId);
+            sb.Append(" }");
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence, w, g, progress.Daily));
+                stars, progress.ResultSequence, w, g, progress.Daily, gift));
             sb.Append("\n}\n");
             return sb.ToString();
+        }
+
+        static void WriteStringOrNull(StringBuilder sb, string value)
+        {
+            if (value == null) sb.Append("null");
+            else JsonWriter.WriteString(sb, value);
         }
 
         public static ProgressReadResult Read(string text)
@@ -220,12 +235,19 @@ namespace CubeHaul.Gameplay.Progress
                 string problem = ReadDaily(root.Get("daily"), out daily);
                 if (problem != null) return Corrupt(problem, v);
             }
+            // Version 7 adds the daily gifts (Task 52); older saves read with none collected.
+            DailyGiftState gift = new DailyGiftState();
+            if (v >= 7)
+            {
+                gift = ReadGift(root.Get("gift"));
+                if (gift == null) return Corrupt("no valid gift object", v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
@@ -321,15 +343,31 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         /// <summary>
+        /// The daily gifts of a schema 7 save: the last day ("yyyy-MM-dd") with its gift's id, or null for both (then step
+        /// 0), and the next step, 0 to 6. Null when it is not right.
+        /// </summary>
+        static DailyGiftState ReadGift(JsonValue g)
+        {
+            if (g == null || !g.IsObject) return null;
+            JsonValue last = g.Get("lastDay"), step = g.Get("step"), id = g.Get("lastGrantId");
+            if (last == null || step == null || !step.IsInteger || step.Number < 0 || step.Number >= RewardCalendar.Steps || id == null) return null;
+            if (last.Kind == JsonKind.Null && id.Kind == JsonKind.Null) return DailyGiftState.Restore(null, (int)step.Number, null);
+            if (last.Kind != JsonKind.String || id.Kind != JsonKind.String || !DailyDay.TryParse(last.String, out DailyDay day)) return null;
+            return DailyGiftState.Restore(day, (int)step.Number, id.String);
+        }
+
+        /// <summary>
         /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
         /// (schema 2), "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3) or that and
         /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on) and "|skin,skin,…|selected" (schema 5 on) and
-        /// "|day:stars:coins,…" (schema 6 on), as
+        /// "|day:stars:coins,…" (schema 6 on) and "|last day|step|gift id" (schema 7 on), as
         /// 8 lower-case hex digits. The stars and result count do not count before schema 3, the wallet not before schema 4,
-        /// the garage not before schema 5, the daily puzzles not before schema 6.
+        /// the garage not before schema 5, the daily puzzles not before schema 6, the
+        /// daily gifts not before schema 7.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
-            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null, DailyLedger daily = null)
+            IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null, DailyLedger daily = null,
+            DailyGiftState gift = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -413,6 +451,16 @@ namespace CubeHaul.Gameplay.Progress
                     Mix(":");
                     Mix(days[i].Coins.ToString(CultureInfo.InvariantCulture));
                 }
+            }
+            if (schemaVersion >= 7)
+            {
+                DailyGiftState g = gift ?? new DailyGiftState();
+                Mix("|");
+                Mix(g.LastDay?.Id ?? "");
+                Mix("|");
+                Mix(g.Step.ToString(CultureInfo.InvariantCulture));
+                Mix("|");
+                Mix(g.LastGrantId ?? "");
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

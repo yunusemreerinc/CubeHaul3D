@@ -1,5 +1,6 @@
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
 using CubeHaul.Gameplay.Progress;
@@ -16,7 +17,7 @@ namespace CubeHaul.UI.Menu
     /// <summary>
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
     /// Play (a new player) or Continue (the level the player was on, the last open one), the Daily Puzzle with the time
-    /// to the next (Task 51, docs/DAILY.md), the themes, the truck garage
+    /// to the next (Task 51, docs/DAILY.md), the daily gift (Task 52, docs/DAILY_GIFT.md), the themes, the truck garage
     /// (Task 41, docs/GARAGE.md), the settings and How to play (the tutorial again, Task 31).
     /// Nothing that is not built yet (a gallery) has a button. Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
@@ -47,6 +48,7 @@ namespace CubeHaul.UI.Menu
         Text title, progressLine, continueDetail, dailyLine;
         Button playButton, dailyButton, themesButton, garageButton, settingsButton, tutorialButton;
         Image progressFill;
+        DailyGiftCard giftCard;
         bool dailyWaiting;
         float dailyNextRefresh;
 
@@ -61,6 +63,8 @@ namespace CubeHaul.UI.Menu
         public Button DailyButton => dailyButton;
         /// <summary>Its second line: solved or not, and the time to the next at 00:00 UTC.</summary>
         public Text DailyLine => dailyLine;
+        /// <summary>The daily gift (Task 52), shown only while the economy is on.</summary>
+        public DailyGiftCard GiftCard => giftCard;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
         public Button GarageButton => garageButton;
@@ -121,8 +125,9 @@ namespace CubeHaul.UI.Menu
         public void Show()
         {
             if (root == null) return;
-            Refresh();
+            if (driver != null) driver.RetrySave(); // only after a save that failed (a gift's coins, Task 52)
             SetVisible(true);
+            Refresh();
         }
 
         /// <summary>Closes Home (the screen it leads to opens after).</summary>
@@ -145,6 +150,7 @@ namespace CubeHaul.UI.Menu
             playButton.interactable = Summary.ContinueIndex >= 0 || (driver != null && driver.Session != null);
             dailyButton.gameObject.SetActive(driver != null && driver.Daily != null);
             RefreshDaily();
+            giftCard.Refresh(driver);
             // Themes only where there are themes (one list of levels has none).
             themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
             garageButton.gameObject.SetActive(garage != null && driver != null && driver.Garage != null);
@@ -207,9 +213,25 @@ namespace CubeHaul.UI.Menu
 
         void Update()
         {
-            if (!IsOpen || dailyButton == null || !dailyButton.gameObject.activeSelf) return;
+            if (!IsOpen || dailyButton == null) return;
             if (dailyWaiting) StepDaily();
-            else if (Time.unscaledTime >= dailyNextRefresh) RefreshDaily(); // the minutes, and a new day at midnight
+            else if (Time.unscaledTime >= dailyNextRefresh)
+            {
+                RefreshDaily(); // the minutes, and a new day at midnight
+                giftCard.Refresh(driver);
+            }
+        }
+
+        /// <summary>
+        /// The gift card's Collect (Task 52): today's gift, once. False when nothing was collected: Home not open, a second
+        /// tap, no gifts.
+        /// </summary>
+        public bool CollectGift()
+        {
+            if (!IsOpen || driver == null) return false;
+            GiftClaim claim = driver.CollectGift();
+            giftCard.Refresh(driver);
+            return claim != null && claim.Ok;
         }
 
         void RefreshDaily()
@@ -281,6 +303,7 @@ namespace CubeHaul.UI.Menu
             Stretch(safe);
             safe.gameObject.AddComponent<SafeAreaFitter>();
 
+            giftCard = DailyGiftCard.Build(safe, () => CollectGift());
             title = Label(safe, "Title", "CubeHaul", 52, Color.white, new Vector2(0.5f, 1), new Vector2(0, -170), new Vector2(380, 70));
             title.gameObject.AddComponent<CountLabelEffect>().Style(PaletteColor.Parse("#5cc464"), 52, false);
             progressLine = Label(safe, "Progress", "", 18, Soft, new Vector2(0.5f, 1), new Vector2(0, -232), new Vector2(380, 26));
