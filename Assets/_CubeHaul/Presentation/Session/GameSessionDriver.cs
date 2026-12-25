@@ -7,6 +7,7 @@ using CubeHaul.Gameplay.Boosters;
 using CubeHaul.Gameplay.Boss;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Challenge;
+using CubeHaul.Gameplay.Difficulty;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Garage;
@@ -840,6 +841,7 @@ namespace CubeHaul.Presentation.Session
         // ---- Endless (Task 55, docs/ENDLESS.md) ----
 
         EndlessConfig endlessConfig;
+        DifficultyBands bands;
         bool endlessRead;
         Func<int> endlessSeed;
         EndlessService endlessService;
@@ -862,6 +864,7 @@ namespace CubeHaul.Presentation.Session
                 {
                     endlessRead = true;
                     endlessConfig = library != null ? library.LoadEndless() : null;
+                    bands = library != null ? library.LoadDifficultyBands() : null;
                 }
                 if (endlessConfig == null) return null;
                 EconomyService e = Economy;
@@ -870,13 +873,17 @@ namespace CubeHaul.Presentation.Session
                 Func<string, LevelDefinition> find = PoolLevels();
                 if (find == null) return null;
                 DropEndless();
-                return endlessService = new EndlessService(endlessConfig, dailyPool, find, e.Progress, e, endlessSeed);
+                DifficultyTiers difficulties = Tiers; // read here, on the main thread, as the levels
+                return endlessService = new EndlessService(endlessConfig, dailyPool, find, e.Progress, e, endlessSeed, null, bands,
+                    difficulties != null ? difficulties.TiersOf : (Func<string, IReadOnlyList<string>>)null);
             }
         }
 
         /// <summary>Uses these numbers and seeds (tests, tools); null: no Endless mode. The pictures are <see cref="UseDaily"/>'s.</summary>
-        public void UseEndless(EndlessConfig config, Func<int> newSeed = null)
+        /// <param name="difficulties">The difficulties to choose from (Task 56), or null.</param>
+        public void UseEndless(EndlessConfig config, Func<int> newSeed = null, DifficultyBands difficulties = null)
         {
+            bands = difficulties;
             DropEndless();
             endlessConfig = config;
             endlessRead = true;
@@ -887,6 +894,18 @@ namespace CubeHaul.Presentation.Session
         {
             endlessService?.Dispose();
             endlessService = null;
+        }
+
+        /// <summary>
+        /// Chooses the difficulty of the next endless run (Task 56; null: it rises) and saves. The run and the level being
+        /// played stay as they are. False when nothing changed.
+        /// </summary>
+        public bool SelectEndlessDifficulty(string difficulty)
+        {
+            EndlessService service = Endless;
+            if (service == null || !service.Select(difficulty)) return false;
+            Save();
+            return true;
         }
 
         /// <summary>A new run (saved), its first stage begun to be made. False while a run is being played, or without the mode.</summary>

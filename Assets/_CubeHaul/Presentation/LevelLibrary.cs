@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Difficulty;
 using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Gameplay.Weekly;
@@ -32,6 +33,8 @@ namespace CubeHaul.Presentation
         TextAsset weekly;
         [SerializeField, Tooltip("Gameplay/Endless/endless.json (Task 55; it also needs the daily pool). None: no Endless mode.")]
         TextAsset endless;
+        [SerializeField, Tooltip("Gameplay/Difficulty/difficulty-bands.json (Task 56): the difficulties an Endless run can have. None: its difficulty rises, with no choice.")]
+        TextAsset difficultyBands;
 
         public TextAsset ThemesFile
         {
@@ -109,6 +112,21 @@ namespace CubeHaul.Presentation
             EndlessConfig config = EndlessConfig.Read(endless.text, out string problem);
             if (config == null) Debug.LogWarning("LevelLibrary: the Endless mode is not used: " + problem, this);
             return config;
+        }
+
+        public TextAsset DifficultyBandsFile
+        {
+            get => difficultyBands;
+            set => difficultyBands = value;
+        }
+
+        /// <summary>The difficulties a player can choose, or null without the file or when it is not valid.</summary>
+        public DifficultyBands LoadDifficultyBands()
+        {
+            if (difficultyBands == null) return null;
+            DifficultyBands bands = DifficultyBands.Read(difficultyBands.text, out string problem);
+            if (bands == null) Debug.LogWarning("LevelLibrary: the difficulty bands are not used: " + problem, this);
+            return bands;
         }
 
         /// <summary>Reads and validates every level. Check <see cref="LevelRepository.Errors"/>, or call ThrowIfErrors().</summary>

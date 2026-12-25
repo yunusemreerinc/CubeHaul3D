@@ -428,14 +428,13 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheSaveKeepsItAll()
         {
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(10));
             var p = new PlayerProgress();
-            StringAssert.Contains("\"endless\": { \"runs\": 0, \"run\": null, \"bestStage\": 0, \"bestScore\": 0, \"paidStage\": 0, \"last\": null },", ProgressCodec.Write(p));
+            StringAssert.Contains("\"endless\": { \"runs\": 0, \"run\": null, \"bestStage\": 0, \"bestScore\": 0, \"paidStage\": 0, \"last\": null, \"selected\": null, \"bests\": [] },", ProgressCodec.Write(p));
             p.Endless = EndlessState.Restore(3, new EndlessRun(3, 1234, 5, 1290, 2, EndlessSource.Baked), 9, 2800, 9, 9, 2800, out string problem);
             Assert.That(problem, Is.Null);
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"run\": { \"number\": 3, \"seed\": 1234, \"stage\": 5, \"score\": 1290, \"retries\": 2, \"source\": \"baked\" }", text);
-            StringAssert.Contains("\"last\": { \"stages\": 9, \"score\": 2800 } }", text);
+            StringAssert.Contains("\"run\": { \"number\": 3, \"seed\": 1234, \"stage\": 5, \"score\": 1290, \"retries\": 2, \"source\": \"baked\", \"difficulty\": null }", text);
+            StringAssert.Contains("\"last\": { \"stages\": 9, \"score\": 2800, \"difficulty\": null }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
             Assert.That((read.Progress.ContentEquals(p), p.Clone().ContentEquals(p), p.ContentEquals(new PlayerProgress())), Is.EqualTo((true, true, false)));
@@ -472,7 +471,7 @@ namespace CubeHaul.Tests.EditMode
             var none = new KeyValuePair<string, int>[0];
             string Sum(EndlessState e) => ProgressCodec.Checksum(9, "b2", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily, p.Gift, p.Achievements, p.Weekly, e);
             Assert.That(Sum(EndlessState.Restore(1, null, 1, 310, 0, 1, 310, out _)), Is.EqualTo(Sum(null)), "not before schema 10");
-            string old = Regex.Replace(ProgressCodec.Write(p).Replace("\"schemaVersion\": 10", "\"schemaVersion\": 9"), "  \"endless\": .*\n", "");
+            string old = Regex.Replace(ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 9"), "  \"endless\": .*\n", "");
             old = Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"", "\"checksum\": \"" + Sum(null) + "\"");
             StringAssert.DoesNotContain("endless", old);
             ProgressReadResult read = ProgressCodec.Read(old);

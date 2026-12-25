@@ -1,5 +1,8 @@
 # Zorluk seçimi: Very Easy, Easy, Medium, Hard, Extreme
 
+> Bu sayfa oyunun kendi bölümlerinin beş **sabit** zorluğunu anlatır. Endless koşusu için seçilen, seed'den üretilen zorluklar
+> ayrıdır: [DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md) (Görev 56).
+
 Her bölüm beş zorlukta oynanıyor: **Very Easy**, **Easy**, **Medium**, **Hard** ve **Extreme**. Zorluk arttıkça hem tepsi, kenarlar
 ve karışıklık sertleşiyor hem de **resmin zemini kalabalıklaşıyor**. Resmin kendisi (rakam, harf, balık…) aynı kalıyor;
 çevresi artık tek renk olmuyor.

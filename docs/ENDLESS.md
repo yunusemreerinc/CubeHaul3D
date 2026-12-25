@@ -18,9 +18,12 @@ Art arda, giderek zorlaşan bölümler. Offline üretilir; klasik bölümlerden 
 | `seed` | Koşu başlarken rastgele seçilir, kayda yazılır |
 | `stage` | 1'den başlar. Bölüm kimliği `endless-000012-s7`; hiçbir oyun bölümü `endless-` ile başlamaz (test) |
 | `score` | Geçilen her aşama: yıldız × 100 + aşama × 10. Süre ve hız sayılmaz |
-| En iyi | En çok geçilen aşama ve en yüksek puan. Aşama geçilir geçilmez yazılır, koşunun bitmesi beklenmez |
+| En iyi | En çok geçilen aşama ve en yüksek puan, her zorluk için ayrı. Aşama geçilir geçilmez yazılır, koşunun bitmesi beklenmez |
 
 ## 2. Zorluk
+
+Koşudan önce zorluk seçilir (Görev 56, [DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md)): **Rising** (varsayılan, aşağıdaki eğri) ya da
+Easy, Medium, Hard, Expert. Seçilen bantta her aşama o banttandır.
 
 Her aşama bir adım zorlaşır, sınırda durur (`endless.json`):
 
@@ -72,7 +75,7 @@ Aynı anda tek koşu olur; yenisi ancak eskisi bitince başlar. Güçlendiricile
 
 ## 5. Coin
 
-- 1–30. aşamaların her biri **bir kez** 10 coin verir (`rewards`), hangi koşuda geçilirse geçilsin. Kimliği
+- 1–30. aşamaların her biri **bir kez** 10 coin verir (`rewards`), hangi koşuda ve zorlukta geçilirse geçilsin. Kimliği
   `endless-stage-7`'dir. Bu modun verebileceği toplam 300 coin'dir; ilk aşamaları tekrarlamak kazandırmaz.
 - Aşama, en iyi skor ve coin **tek `Save()`** ile yazılır. Aynı sonucun ikinci bildirimi reddedilir.
 - Ekonomi kapalıyken (varsayılan) ya da cüzdan doluyken aşama sayılır, coin bekler ve sonraki geçilen aşamada ödenir.
@@ -81,11 +84,12 @@ Aynı anda tek koşu olur; yenisi ancak eskisi bitince başlar. Güçlendiricile
 ## 6. Kayıt
 
 ```json
-"endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated" },
-  "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800 } }
+"endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated", "difficulty": null },
+  "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800, "difficulty": null },
+  "selected": "hard", "bests": [{ "difficulty": "hard", "stage": 4, "score": 1290 }] }
 ```
 
-Şema 1–9 kayıtlar koşusuz ve skorsuz okunur. Kaydın boyu koşuyla büyümez.
+Şema 1–9 kayıtlar koşusuz ve skorsuz, şema 10 kayıtlar zorluk seçimsiz okunur. `bestStage` ve `bestScore` Rising koşularınındır. Kaydın boyu koşuyla büyümez.
 
 ## 7. Elle doğrulama (Unity)
 

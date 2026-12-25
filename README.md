@@ -122,6 +122,9 @@ bir kez alınır, alınmayan ödül kaybolmaz. Ayrıntılar: [docs/WEEKLY.md](do
 **Endless** (Görev 55) aynı resimlerden seed'li, doğrulanmış ve giderek zorlaşan aşamalar üretir; koşu, en iyi skor ve coin
 klasik ilerlemeden ayrıdır. Ayrıntılar: [docs/ENDLESS.md](docs/ENDLESS.md).
 
+**Zorluk seçimi** (Görev 56) Endless koşusunun zorluğunu belirler: Rising, Easy, Medium, Hard ya da Expert. Bantların ölçütleri
+`difficulty-bands.json`'dadır; oyunun kendi bölümleri değişmez. Ayrıntılar: [docs/DIFFICULTY_BANDS.md](docs/DIFFICULTY_BANDS.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

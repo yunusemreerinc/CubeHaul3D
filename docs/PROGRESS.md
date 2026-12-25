@@ -68,7 +68,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 10,
+  "schemaVersion": 11,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -82,8 +82,9 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   "weekly": { "week": "2026-W52",
     "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
     "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"], "owed": [] },
-  "endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated" },
-    "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800 } },
+  "endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated", "difficulty": "hard" },
+    "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800, "difficulty": null },
+    "selected": "hard", "bests": [{ "difficulty": "hard", "stage": 4, "score": 1290 }] },
   "checksum": "…"
 }
 ```
@@ -113,7 +114,10 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   - Şema 9 (Görev 54) haftalık görevleri (`weekly`: hafta, seçilen görevler, o hafta kazanılanlar, eski haftalardan
     bekleyen ödüller) ekledi ([WEEKLY.md](WEEKLY.md)). Şema 1–8 kayıtlar haftasız okunuyor.
   - Şema 10 (Görev 55) Endless modunu (`endless`: süren koşu, en iyi aşama ve puan, coin'i ödenen aşama, son koşunun
-    sonucu) ekledi ([ENDLESS.md](ENDLESS.md)). Şema 1–9 kayıtlar koşusuz okunuyor. Bir sonraki kayıt şema 10 yazıyor.
+    sonucu) ekledi ([ENDLESS.md](ENDLESS.md)). Şema 1–9 kayıtlar koşusuz okunuyor.
+  - Şema 11 (Görev 56) `endless`'a seçilen zorluğu (`selected`), koşuların zorluğunu (`difficulty`) ve her zorluğun en
+    iyisini (`bests`) ekledi ([DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md)). Şema 10'daki koşu ve skorlar olduğu gibi kalıyor. Bir
+    sonraki kayıt şema 11 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
   itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan, (şema 5'ten itibaren) garaj,
