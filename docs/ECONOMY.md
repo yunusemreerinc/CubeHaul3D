@@ -166,6 +166,11 @@ kayıtta birlikte değişir; gün atlamak adımı sıfırlamaz ([`DAILY_GIFT.md`
 Bir başarımın coin'i, onu açan kazanmayla aynı kayıtta bir kez verilir (`achievement-<id>`). Verilemezse (cüzdan dolu,
 ekonomi kapalı) borç kalır ve sonra bir kez ödenir ([`ACHIEVEMENTS.md`](ACHIEVEMENTS.md) §3).
 
+### Haftalık görev ödülü (Görev 54)
+
+Biten bir haftalık görevin coin'ini oyuncu bir kez alır (`weekly-<hafta>-<görev>`); coin ve işaret aynı kayıttadır. Hafta
+geçse de alınmayan ödül bekler ([`WEEKLY.md`](WEEKLY.md) §4).
+
 ### Boss ödülü (Görev 50)
 
 Boss'un ara aşamaları coin vermez. Son aşamadan sonra boss'un kendi id'siyle normal yıldız ödülü ödenir: koşu başına bir
@@ -180,7 +185,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -215,7 +220,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 - Şema 1–3 kayıtlar kayıpsız okunuyor; cüzdan boş geliyor (0 coin, başlangıç verilmedi, ödenmiş yıldız yok). Bir
   sonraki kayıt güncel şemayı yazıyor (Görev 38'den beri 5: kamyon skinleri, [TRUCK_SKINS.md](TRUCK_SKINS.md)). Eski
   sağlama toplamları değişmedi.
-- Daha yeni bir oyunun kaydı (şema 9+) kullanılmıyor.
+- Daha yeni bir oyunun kaydı (şema 10+) kullanılmıyor.
 - Görev 38: `EconomyService.TrySpend(amount, subject)` booster olmayan bir şeye (bir kamyon skinine) coin harcıyor.
   Yalnızca ekonomi açıkken ve tutulan coin'ler dışında yeterli coin varsa çalışıyor; reddedilirse hiçbir şey
   ödenmiyor (`EconomyOff`, `NotEnoughCoins`, `InvalidAmount`).

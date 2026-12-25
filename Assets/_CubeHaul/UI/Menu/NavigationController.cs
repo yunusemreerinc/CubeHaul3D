@@ -11,7 +11,7 @@ namespace CubeHaul.UI.Menu
     /// One place for the screen flow (Task 30, docs/NAVIGATION.md): Home → Themes → Levels → a level → its result, and
     /// back. Reads the back key (Escape; Android's back button arrives as Escape) and does what
     /// <see cref="ScreenNavigation.OnBack"/> says, topmost first: the leave dialog, the settings, the garage's purchase
-    /// question, the menu page, the garage (Task 41: back to Home) or the achievements (Task 53), the level.
+    /// question, the menu page, the garage (Task 41: back to Home), the achievements (Task 53) or the weekly tasks (Task 54), the level.
     /// Leaving a level being played asks first ("Leave this level?"); the dialog takes every touch while it is open and
     /// the game waits. Leaving goes to the level's theme (its levels), or Home without themes.
     /// </summary>
@@ -80,7 +80,8 @@ namespace CubeHaul.UI.Menu
             get
             {
                 if (garage != null && garage.IsOpen) return ScreenRoute.Garage;
-                if (home != null && home.IsOpen) return home.Achievements.IsOpen ? ScreenRoute.Achievements : ScreenRoute.Home;
+                if (home != null && home.IsOpen)
+                    return home.Achievements.IsOpen ? ScreenRoute.Achievements : home.Weekly.IsOpen ? ScreenRoute.Weekly : ScreenRoute.Home;
                 if (menu != null)
                     switch (menu.Page)
                     {
@@ -118,6 +119,7 @@ namespace CubeHaul.UI.Menu
                 case BackAction.CloseGarageConfirm: garage.CancelPurchase(); break;
                 case BackAction.GarageToHome: garage.Close(); break;
                 case BackAction.CloseAchievements: home.Achievements.Close(); break;
+                case BackAction.CloseWeekly: home.Weekly.Close(); break;
             }
             return action;
         }

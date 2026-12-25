@@ -7,7 +7,7 @@ namespace CubeHaul.Gameplay.Flow
     /// <summary>
     /// The game's screens (Task 30, docs/NAVIGATION.md): Home → Themes → Levels (→ a level's Difficulties) → Gameplay,
     /// whose result is the won or stuck panel (<see cref="FlowScreen"/>). Settings opens over any of them. Home also leads
-    /// to the Garage (Task 41, docs/GARAGE.md) and the Achievements (Task 53, docs/ACHIEVEMENTS.md). The Gallery has its place in the routes but is not built yet, so nothing
+    /// to the Garage (Task 41, docs/GARAGE.md), the Achievements (Task 53, docs/ACHIEVEMENTS.md) and the weekly tasks (Task 54, docs/WEEKLY.md). The Gallery has its place in the routes but is not built yet, so nothing
     /// leads to it.
     /// </summary>
     public enum ScreenRoute
@@ -21,6 +21,7 @@ namespace CubeHaul.Gameplay.Flow
         Garage,
         Gallery,
         Achievements,
+        Weekly,
     }
 
     /// <summary>What the back key (Escape, Android's back) does, decided by <see cref="ScreenNavigation.OnBack"/>.</summary>
@@ -48,6 +49,8 @@ namespace CubeHaul.Gameplay.Flow
         GarageToHome,
         /// <summary>The achievements close: Home is under them (Task 53).</summary>
         CloseAchievements,
+        /// <summary>The weekly tasks close: Home is under them (Task 54).</summary>
+        CloseWeekly,
     }
 
     /// <summary>What is showing, for <see cref="ScreenNavigation.OnBack"/>.</summary>
@@ -88,7 +91,7 @@ namespace CubeHaul.Gameplay.Flow
         /// <summary>Whether a route is built: the Gallery is not yet, and nothing may lead to it.</summary>
         public static bool IsAvailable(ScreenRoute route) => route != ScreenRoute.Gallery;
 
-        /// <summary>The screen a route goes back to; Home for Home, the Garage, the Achievements and the routes not built yet.</summary>
+        /// <summary>The screen a route goes back to; Home for Home, the Garage, the Achievements, the weekly tasks and the routes not built yet.</summary>
         public static ScreenRoute Parent(ScreenRoute route)
         {
             switch (route)
@@ -108,7 +111,7 @@ namespace CubeHaul.Gameplay.Flow
 
         /// <summary>
         /// The back key, topmost first: the leave dialog, then the settings, then the garage's purchase question, then
-        /// the menu page, the garage or the achievements, then the level. Home does nothing (the game does not close itself).
+        /// the menu page, the garage, the achievements or the weekly tasks, then the level. Home does nothing (the game does not close itself).
         /// </summary>
         public static BackAction OnBack(NavigationState s)
         {
@@ -123,6 +126,8 @@ namespace CubeHaul.Gameplay.Flow
                     return s.GarageConfirmOpen ? BackAction.CloseGarageConfirm : BackAction.GarageToHome;
                 case ScreenRoute.Achievements:
                     return BackAction.CloseAchievements;
+                case ScreenRoute.Weekly:
+                    return BackAction.CloseWeekly;
                 case ScreenRoute.Themes:
                     return s.HasHome ? BackAction.MenuToHome : s.HasGame ? BackAction.MenuToGame : BackAction.None;
                 case ScreenRoute.Gameplay:

@@ -79,7 +79,7 @@ namespace CubeHaul.Tests.EditMode
 
         static Kind KindOf(string name) => name == "progress" ? ProgressKind : SettingsKind;
         static string Cut(string text) => text.Substring(0, text.Length / 2);
-        static string Newer(string text) => System.Text.RegularExpressions.Regex.Replace(text, "\"schemaVersion\": [0-9]+", "\"schemaVersion\": 9");
+        static string Newer(string text) => System.Text.RegularExpressions.Regex.Replace(text, "\"schemaVersion\": [0-9]+", "\"schemaVersion\": 999");
 
         // ---- The states a write can start from: the files there are (by suffix) and the last good value ----
 

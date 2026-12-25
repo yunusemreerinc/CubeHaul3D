@@ -6,6 +6,7 @@ using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Tutorial;
+using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Presentation.Session;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Tutorial;
@@ -19,7 +20,7 @@ namespace CubeHaul.UI.Menu
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
     /// Play (a new player) or Continue (the level the player was on, the last open one), the Daily Puzzle with the time
     /// to the next (Task 51, docs/DAILY.md), the daily gift (Task 52, docs/DAILY_GIFT.md), the themes, the truck garage
-    /// (Task 41, docs/GARAGE.md), the achievements (Task 53, docs/ACHIEVEMENTS.md), the settings and How to play (the tutorial again, Task 31).
+    /// (Task 41, docs/GARAGE.md), the achievements (Task 53, docs/ACHIEVEMENTS.md), the weekly tasks (Task 54, docs/WEEKLY.md), the settings and How to play (the tutorial again, Task 31).
     /// Nothing that is not built yet (a gallery) has a button. Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
     /// opens, so it always shows the saved progress.
@@ -35,6 +36,7 @@ namespace CubeHaul.UI.Menu
         static readonly Color Teal = new Color32(0x2f, 0xb8, 0xa4, 0xff);
         static readonly Color Gold = new Color32(0xc9, 0x7a, 0x12, 0xff);
         static readonly Color Orange = new Color32(0xd0, 0x62, 0x3a, 0xff);
+        static readonly Color Pink = new Color32(0xc4, 0x4f, 0x8e, 0xff);
         static readonly Color Soft = new Color(1, 1, 1, 0.8f);
 
         [SerializeField] GameSessionDriver driver;
@@ -48,11 +50,12 @@ namespace CubeHaul.UI.Menu
 
         RectTransform root;
         Text title, progressLine, continueDetail, dailyLine;
-        Button playButton, dailyButton, themesButton, garageButton, achievementsButton, settingsButton, tutorialButton;
+        Button playButton, dailyButton, themesButton, garageButton, achievementsButton, weeklyButton, settingsButton, tutorialButton;
         Image progressFill;
         DailyGiftCard giftCard;
         AchievementsView achievements;
-        Text achievementsLine;
+        WeeklyView weekly;
+        Text achievementsLine, weeklyLine;
         bool dailyWaiting;
         float dailyNextRefresh;
 
@@ -73,6 +76,12 @@ namespace CubeHaul.UI.Menu
         public AchievementsView Achievements => achievements;
         /// <summary>Opens them; shown only when the game has achievements.</summary>
         public Button AchievementsButton => achievementsButton;
+        /// <summary>The weekly tasks' page (Task 54).</summary>
+        public WeeklyView Weekly => weekly;
+        /// <summary>Opens it; shown only when the game has weekly tasks.</summary>
+        public Button WeeklyButton => weeklyButton;
+        /// <summary>Its second line: "1 / 3", or that a reward is ready.</summary>
+        public Text WeeklyLine => weeklyLine;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
         public Button GarageButton => garageButton;
@@ -165,6 +174,7 @@ namespace CubeHaul.UI.Menu
             themesButton.gameObject.SetActive(menu != null && catalog?.Layout != null);
             garageButton.gameObject.SetActive(garage != null && driver != null && driver.Garage != null);
             RefreshAchievements();
+            RefreshWeekly();
             settingsButton.gameObject.SetActive(settings != null);
             tutorialButton.gameObject.SetActive(tutorial != null);
         }
@@ -230,6 +240,8 @@ namespace CubeHaul.UI.Menu
             {
                 RefreshDaily(); // the minutes, and a new day at midnight
                 giftCard.Refresh(driver);
+                RefreshWeekly();
+                weekly.Refresh();
             }
         }
 
@@ -277,7 +289,7 @@ namespace CubeHaul.UI.Menu
         }
 
         /// <summary>The achievements, over Home (Task 53). False when Home is not open or there are none.</summary>
-        public bool OpenAchievements() => IsOpen && !achievements.IsOpen && achievements.Open();
+        public bool OpenAchievements() => IsOpen && !achievements.IsOpen && !weekly.IsOpen && achievements.Open();
 
         // Beside the garage; the one there is alone takes the whole row.
         void RefreshAchievements()
@@ -286,9 +298,31 @@ namespace CubeHaul.UI.Menu
             bool both = service != null && garageButton.gameObject.activeSelf;
             achievementsButton.gameObject.SetActive(service != null);
             if (service != null) achievementsLine.text = AchievementTexts.Progress(service.UnlockedCount, service.Catalog.Count);
+            Share(garageButton, achievementsButton, both, -188);
+        }
+
+        /// <summary>The weekly tasks, over Home (Task 54). False when Home is not open or there are none.</summary>
+        public bool OpenWeekly() => IsOpen && !weekly.IsOpen && !achievements.IsOpen && weekly.Open();
+
+        // Beside the themes, as above.
+        internal void RefreshWeekly()
+        {
+            WeeklyChallengeService service = driver != null ? driver.Weekly : null;
+            weeklyButton.gameObject.SetActive(service != null);
+            if (service != null)
+            {
+                string line = WeeklyTexts.HomeLine(service);
+                if (weeklyLine.text != line) weeklyLine.text = line;
+            }
+            Share(themesButton, weeklyButton, service != null && themesButton.gameObject.activeSelf, -118);
+        }
+
+        static void Share(Button left, Button right, bool both, float y)
+        {
             var middle = new Vector2(0.5f, 0.5f);
-            Place((RectTransform)garageButton.transform, middle, new Vector2(both ? -77 : 0, -188), new Vector2(both ? 146 : 300, 60));
-            Place((RectTransform)achievementsButton.transform, middle, new Vector2(both ? 77 : 0, -188), new Vector2(both ? 146 : 300, 60));
+            var size = new Vector2(both ? 146 : 300, 60);
+            Place((RectTransform)left.transform, middle, new Vector2(both ? -77 : 0, y), size);
+            Place((RectTransform)right.transform, middle, new Vector2(both ? 77 : 0, y), size);
         }
 
         /// <summary>Settings, over Home.</summary>
@@ -312,7 +346,8 @@ namespace CubeHaul.UI.Menu
             dailyWaiting = false;
             // The root stays active (its Start must run); its children carry the screen.
             foreach (Transform child in root)
-                if (child != achievements.transform && child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
+                if (child != achievements.transform && child != weekly.transform && child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
+            weekly.Close();
             achievements.Close(); // its layer stays active: the note shows over the game too
             if (driver != null) driver.Paused = visible;
         }
@@ -353,6 +388,10 @@ namespace CubeHaul.UI.Menu
             dailyButton.onClick.AddListener(() => OpenDaily());
             themesButton = Pill(safe, "Themes", "Themes", middle, new Vector2(0, -118), new Vector2(300, 60), Purple, 26);
             themesButton.onClick.AddListener(() => OpenThemes());
+            weeklyButton = Pill(safe, "Weekly", WeeklyTexts.Button, middle, new Vector2(0, -118), new Vector2(300, 60), Pink, 20);
+            ((RectTransform)LabelOf(weeklyButton).transform).anchoredPosition = new Vector2(0, 9);
+            weeklyLine = Label((RectTransform)weeklyButton.transform, "Line", "", 14, Color.white, middle, new Vector2(0, -14), new Vector2(140, 20));
+            weeklyButton.onClick.AddListener(() => OpenWeekly());
             garageButton = Pill(safe, "Garage", "Garage", middle, new Vector2(0, -188), new Vector2(300, 60), Teal, 26);
             garageButton.onClick.AddListener(() => OpenGarage());
             achievementsButton = Pill(safe, "Achievements", AchievementTexts.Title, middle, new Vector2(0, -188), new Vector2(300, 60), Orange, 18);
@@ -363,6 +402,7 @@ namespace CubeHaul.UI.Menu
             settingsButton.onClick.AddListener(() => OpenSettings());
             tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -324), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
             tutorialButton.onClick.AddListener(() => PlayTutorial());
+            weekly = WeeklyView.Build(root, this);
             achievements = AchievementsView.Build(root); // last: over the rest
         }
     }

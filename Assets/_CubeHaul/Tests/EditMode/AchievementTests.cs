@@ -305,13 +305,12 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheSaveKeepsThemWithTheirCoins()
         {
-            Assert.That(PlayerProgress.CurrentSchemaVersion, Is.EqualTo(8));
             var p = new PlayerProgress();
             StringAssert.Contains("\"achievements\": {},", ProgressCodec.Write(p));
             p.Achievements.Unlock("levels-1", 1, true);
             p.Achievements.Unlock("theme-1", 3, false);
             string text = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 8", text);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text);
             StringAssert.Contains("\"achievements\": { \"levels-1\": { \"version\": 1, \"paid\": true }, \"theme-1\": { \"version\": 3, \"paid\": false } }", text);
             ProgressReadResult read = ProgressCodec.Read(text);
             Assert.That(read.Ok, Is.True, read.Problem);
@@ -358,7 +357,8 @@ namespace CubeHaul.Tests.EditMode
             var ledger = new AchievementLedger();
             ledger.Unlock("x", 1, true);
             Assert.That(ProgressCodec.Checksum(7, "b2", new string[0], 0, none, 0, p.Wallet, p.Garage, p.Daily, p.Gift, ledger), Is.EqualTo(checksum), "not before schema 8");
-            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": 8", "\"schemaVersion\": 7").Replace("  \"achievements\": {},\n", "");
+            string old = ProgressCodec.Write(p).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 7");
+            old = Regex.Replace(old, "  \"(achievements|weekly)\": .*\n", "");
             old = Regex.Replace(old, "\"checksum\": \"[0-9a-f]{8}\"", "\"checksum\": \"" + checksum + "\"");
             StringAssert.DoesNotContain("achievements", old);
             ProgressReadResult read = ProgressCodec.Read(old);

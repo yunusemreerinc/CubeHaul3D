@@ -5,6 +5,7 @@ using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
 using CubeHaul.Gameplay.Gifts;
+using CubeHaul.Gameplay.Weekly;
 
 namespace CubeHaul.Gameplay.Progress
 {
@@ -18,12 +19,13 @@ namespace CubeHaul.Gameplay.Progress
     /// (Task 38, docs/TRUCK_SKINS.md) the truck skins unlocked and chosen (<see cref="Garage"/>);
     /// from schema 6 (Task 51, docs/DAILY.md) the daily puzzles won (<see cref="Daily"/>);
     /// from schema 7 (Task 52, docs/DAILY_GIFT.md) the daily gifts collected (<see cref="Gift"/>);
-    /// from schema 8 (Task 53, docs/ACHIEVEMENTS.md) the achievements unlocked (<see cref="Achievements"/>). Engine-free.
+    /// from schema 8 (Task 53, docs/ACHIEVEMENTS.md) the achievements unlocked (<see cref="Achievements"/>);
+    /// from schema 9 (Task 54, docs/WEEKLY.md) the weekly tasks (<see cref="Weekly"/>). Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 8;
+        public const int CurrentSchemaVersion = 9;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -213,9 +215,24 @@ namespace CubeHaul.Gameplay.Progress
             set => achievements = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        // ---- Weekly tasks (schema 9, Task 54) ----
+
+        WeeklyState weekly = new WeeklyState();
+
+        /// <summary>
+        /// The week's tasks, what was won in it and the rewards not collected yet (Task 54, docs/WEEKLY.md). Kept in this
+        /// save with the wallet, so a win, its tasks and their coins are written in the same snapshot. A save from before
+        /// schema 9 reads with none.
+        /// </summary>
+        public WeeklyState Weekly
+        {
+            get => weekly;
+            set => weekly = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone(), Daily = daily.Clone(), Gift = gift.Clone(), Achievements = achievements.Clone() };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone(), Daily = daily.Clone(), Gift = gift.Clone(), Achievements = achievements.Clone(), Weekly = weekly.Clone() };
             foreach (string id in completed) copy.MarkCompleted(id);
             foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
@@ -226,7 +243,7 @@ namespace CubeHaul.Gameplay.Progress
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
                 TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count ||
                 !wallet.ContentEquals(other.wallet) || !garage.ContentEquals(other.garage) || !daily.ContentEquals(other.daily) || !gift.ContentEquals(other.gift) ||
-                !achievements.ContentEquals(other.achievements)) return false;
+                !achievements.ContentEquals(other.achievements) || !weekly.ContentEquals(other.weekly)) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
             for (int i = 0; i < starred.Count; i++)
@@ -235,6 +252,6 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         public override string ToString() =>
-            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}, {daily}, {gift}, {achievements}";
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}, {daily}, {gift}, {achievements}, {weekly}";
     }
 }

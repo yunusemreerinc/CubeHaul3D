@@ -1,12 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 using System.Text;
 using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
 using CubeHaul.Gameplay.Garage;
 using CubeHaul.Gameplay.Gifts;
+using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Progress
@@ -46,7 +48,7 @@ namespace CubeHaul.Gameplay.Progress
     /// The save's text (Task 19, docs/PROGRESS.md): versioned JSON with a checksum, so a file cut short or edited by hand
     /// is recognised and never half-used.
     /// <code>
-    /// { "format": "cubehaul.progress", "schemaVersion": 8, "selectedLevelId": "mushroom",
+    /// { "format": "cubehaul.progress", "schemaVersion": 9, "selectedLevelId": "mushroom",
     ///   "completedLevelIds": ["strawberry"], "tutorialVersion": 1,
     ///   "bestStars": { "strawberry": 3 }, "resultSequence": 1,
     ///   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
@@ -54,6 +56,10 @@ namespace CubeHaul.Gameplay.Progress
     ///   "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
     ///   "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
     ///   "achievements": { "levels-1": { "version": 1, "paid": true } },
+    ///   "weekly": { "week": "2026-W52",
+    ///     "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
+    ///     "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"],
+    ///     "owed": [{ "id": "weekly-2026-W51-themes-2", "coins": 30 }] },
     ///   "checksum": "1f0c55ab" }
     /// </code>
     /// The checksum is FNV-1a (32 bits) over the schema version, the selected id, the completed ids, (from schema 2) the
@@ -61,7 +67,8 @@ namespace CubeHaul.Gameplay.Progress
     /// docs/ECONOMY.md) the wallet and (from schema 5, Task 38, docs/TRUCK_SKINS.md) the garage: the truck skins
     /// unlocked and the one chosen; and (from schema 6, Task 51, docs/DAILY.md) the daily puzzles won; and (from
     /// schema 7, Task 52, docs/DAILY_GIFT.md) the daily gifts collected; and (from schema 8, Task 53,
-    /// docs/ACHIEVEMENTS.md) the achievements unlocked. Schema 1 to 7 have none unlocked. Schema 1 to 6 have none collected. Schema 1 to 5 have
+    /// docs/ACHIEVEMENTS.md) the achievements unlocked; and (from schema 9, Task 54, docs/WEEKLY.md) the weekly
+    /// tasks. Schema 1 to 8 have no week. Schema 1 to 7 have none unlocked. Schema 1 to 6 have none collected. Schema 1 to 5 have
     /// no daily puzzles: none won. Schema 1 to 4 have no garage: none unlocked, none chosen (the default skin). Schema 1 to 3 have no wallet: it reads empty (0 coins, no starting coins given, no
     /// stars paid for), and the levels already won are never paid for afterwards (see EconomyService.Open). A save with a lower schema version is
     /// migrated when read, losing nothing: schema 1 (Task 19) has no tutorialVersion and reads as 0; schema 1 and 2 have
@@ -152,11 +159,53 @@ namespace CubeHaul.Gameplay.Progress
                 sb.Append(", \"paid\": ").Append(unlocked[i].Paid ? "true" : "false").Append(" }");
             }
             sb.Append(unlocked.Count > 0 ? " }" : "}");
+            WriteWeekly(sb, progress.Weekly);
             sb.Append(",\n  \"checksum\": ");
             JsonWriter.WriteString(sb, Checksum(PlayerProgress.CurrentSchemaVersion, progress.SelectedLevelId, progress.CompletedLevelIds, progress.TutorialVersion,
-                stars, progress.ResultSequence, w, g, progress.Daily, gift, progress.Achievements));
+                stars, progress.ResultSequence, w, g, progress.Daily, gift, progress.Achievements, progress.Weekly));
             sb.Append("\n}\n");
             return sb.ToString();
+        }
+
+        static void WriteWeekly(StringBuilder sb, WeeklyState weekly)
+        {
+            sb.Append(",\n  \"weekly\": { \"week\": ");
+            WriteStringOrNull(sb, weekly.Week?.Id);
+            sb.Append(", \"tasks\": [");
+            for (int i = 0; i < weekly.Tasks.Count; i++)
+            {
+                WeeklyTask t = weekly.Tasks[i];
+                sb.Append(i > 0 ? ", " : "").Append("{ \"id\": ");
+                JsonWriter.WriteString(sb, t.Id);
+                sb.Append(", \"kind\": ");
+                JsonWriter.WriteString(sb, WeeklyTask.KindName(t.Kind));
+                sb.Append(", \"target\": ").Append(t.Target.ToString(CultureInfo.InvariantCulture));
+                sb.Append(", \"coins\": ").Append(t.Coins.ToString(CultureInfo.InvariantCulture));
+                sb.Append(", \"claimed\": ").Append(weekly.IsClaimed(t) ? "true" : "false").Append(" }");
+            }
+            sb.Append(']');
+            WriteStrings(sb, "levels", weekly.Levels);
+            WriteStrings(sb, "themes", weekly.Themes);
+            WriteStrings(sb, "perfect", weekly.Perfect);
+            sb.Append(", \"owed\": [");
+            for (int i = 0; i < weekly.Owed.Count; i++)
+            {
+                sb.Append(i > 0 ? ", " : "").Append("{ \"id\": ");
+                JsonWriter.WriteString(sb, weekly.Owed[i].GrantId);
+                sb.Append(", \"coins\": ").Append(weekly.Owed[i].Coins.ToString(CultureInfo.InvariantCulture)).Append(" }");
+            }
+            sb.Append("] }");
+        }
+
+        static void WriteStrings(StringBuilder sb, string key, IReadOnlyList<string> values)
+        {
+            sb.Append(", \"").Append(key).Append("\": [");
+            for (int i = 0; i < values.Count; i++)
+            {
+                if (i > 0) sb.Append(", ");
+                JsonWriter.WriteString(sb, values[i]);
+            }
+            sb.Append(']');
         }
 
         static void WriteStringOrNull(StringBuilder sb, string value)
@@ -262,12 +311,19 @@ namespace CubeHaul.Gameplay.Progress
                 string problem = ReadAchievements(root.Get("achievements"), out achievements);
                 if (problem != null) return Corrupt(problem, v);
             }
+            // Version 9 adds the weekly tasks (Task 54); older saves read with no week.
+            WeeklyState weekly = new WeeklyState();
+            if (v >= 9)
+            {
+                string problem = ReadWeekly(root.Get("weekly"), out weekly);
+                if (problem != null) return Corrupt(problem, v);
+            }
             JsonValue checksum = root.Get("checksum");
             if (checksum == null || checksum.Kind != JsonKind.String) return Corrupt("no checksum", v);
-            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift, achievements), StringComparison.Ordinal))
+            if (!string.Equals(checksum.String, Checksum(v, selectedId, ids, tutorial, stars, sequence, wallet, garage, daily, gift, achievements, weekly), StringComparison.Ordinal))
                 return Corrupt("checksum does not match: cut short or edited", v);
 
-            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift, Achievements = achievements };
+            var progress = new PlayerProgress { SelectedLevelId = selectedId, TutorialVersion = tutorial, ResultSequence = sequence, Wallet = wallet, Garage = garage, Daily = daily, Gift = gift, Achievements = achievements, Weekly = weekly };
             foreach (string id in ids) progress.MarkCompleted(id);
             foreach (KeyValuePair<string, int> s in stars) progress.RecordStars(s.Key, s.Value);
             return new ProgressReadResult(ProgressReadStatus.Ok, progress, v, null);
@@ -399,18 +455,85 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         /// <summary>
+        /// The weekly tasks of a schema 9 save: the week ("2026-W52", or null for none yet), its tasks as they were chosen,
+        /// the ids won in it and the rewards owed from earlier weeks (<see cref="WeeklyState.Restore"/> checks that they
+        /// belong together). Null when it is right, else the problem.
+        /// </summary>
+        static string ReadWeekly(JsonValue w, out WeeklyState weekly)
+        {
+            weekly = null;
+            if (w == null || !w.IsObject) return "no weekly object";
+            JsonValue id = w.Get("week");
+            IsoWeek? week = null;
+            if (id != null && id.Kind == JsonKind.String && IsoWeek.TryParse(id.String, out IsoWeek parsed)) week = parsed;
+            else if (id == null || id.Kind != JsonKind.Null) return "no valid weekly week";
+            JsonValue list = w.Get("tasks"), owedList = w.Get("owed");
+            if (list == null || !list.IsArray || owedList == null || !owedList.IsArray) return "no weekly tasks or owed list";
+            var tasks = new List<WeeklyTask>();
+            var claimed = new List<string>();
+            foreach (JsonValue t in list.Items)
+            {
+                string taskId = StringOf(t, "id");
+                JsonValue done = t.IsObject ? t.Get("claimed") : null;
+                if (!AchievementCatalog.IsValidId(taskId) || !WeeklyTask.TryKind(StringOf(t, "kind"), out WeeklyKind kind) || !TryInt(t, "target", WeeklyTask.MaxTarget, out int target) ||
+                    !TryInt(t, "coins", EconomyConfig.MaxAmount, out int coins) || done == null || done.Kind != JsonKind.Boolean) return "a weekly task is not valid";
+                tasks.Add(new WeeklyTask(taskId, kind, target, coins));
+                if (done.Boolean) claimed.Add(taskId);
+            }
+            var owed = new List<WeeklyOwed>();
+            foreach (JsonValue o in owedList.Items)
+            {
+                string grant = StringOf(o, "id");
+                if (grant == null || !TryInt(o, "coins", EconomyConfig.MaxAmount, out int coins)) return "a weekly reward owed is not valid";
+                owed.Add(new WeeklyOwed(grant, coins));
+            }
+            var ids = new List<string>[3];
+            string[] keys = { "levels", "themes", "perfect" };
+            for (int i = 0; i < keys.Length; i++)
+            {
+                ids[i] = new List<string>();
+                JsonValue values = w.Get(keys[i]);
+                if (values == null || !values.IsArray) return $"no weekly {keys[i]} list";
+                foreach (JsonValue item in values.Items)
+                {
+                    if (item.Kind != JsonKind.String || item.String.Length == 0) return $"a weekly {keys[i]} id is not a non-empty string";
+                    ids[i].Add(item.String);
+                }
+            }
+            weekly = WeeklyState.Restore(week, tasks, claimed, ids[0], ids[1], ids[2], owed, out string problem);
+            return problem;
+        }
+
+        static string StringOf(JsonValue o, string key)
+        {
+            JsonValue v = o.IsObject ? o.Get(key) : null;
+            return v != null && v.Kind == JsonKind.String ? v.String : null;
+        }
+
+        /// <summary>A whole number from 1 to <paramref name="max"/>.</summary>
+        static bool TryInt(JsonValue o, string key, int max, out int value)
+        {
+            JsonValue v = o.IsObject ? o.Get(key) : null;
+            bool ok = v != null && v.IsInteger && v.Number >= 1 && v.Number <= max;
+            value = ok ? (int)v.Number : 0;
+            return ok;
+        }
+
+        /// <summary>
         /// FNV-1a, 32 bits, over the UTF-16 code units of "v|selected|id,id,…" (schema 1), "v|selected|id,id,…|tutorial"
         /// (schema 2), "v|selected|id,id,…|tutorial|id:stars,id:stars,…|results" (schema 3) or that and
         /// "|balance|transactions|starter(0/1)|id:paid,id:paid,…" (schema 4 on) and "|skin,skin,…|selected" (schema 5 on) and
         /// "|day:stars:coins,…" (schema 6 on) and "|last day|step|gift id" (schema 7 on) and
-        /// "|id:version:paid(0/1),…" (schema 8 on), as
+        /// "|id:version:paid(0/1),…" (schema 8 on) and
+        /// "|week|id:kind:target:coins:claimed(0/1),…|level,…|theme,…|perfect,…|owed id:coins,…" (schema 9 on), as
         /// 8 lower-case hex digits. The stars and result count do not count before schema 3, the wallet not before schema 4,
         /// the garage not before schema 5, the daily puzzles not before schema 6, the
-        /// daily gifts not before schema 7, the achievements not before schema 8.
+        /// daily gifts not before schema 7, the achievements not before schema 8, the weekly tasks
+        /// not before schema 9.
         /// </summary>
         public static string Checksum(int schemaVersion, string selectedLevelId, IReadOnlyList<string> completedLevelIds, int tutorialVersion = 0,
             IReadOnlyList<KeyValuePair<string, int>> bestStars = null, int resultSequence = 0, Wallet wallet = null, GarageState garage = null, DailyLedger daily = null,
-            DailyGiftState gift = null, AchievementLedger achievements = null)
+            DailyGiftState gift = null, AchievementLedger achievements = null, WeeklyState weekly = null)
         {
             uint h = 2166136261;
             void Mix(string s)
@@ -517,6 +640,22 @@ namespace CubeHaul.Gameplay.Progress
                     Mix(records[i].Version.ToString(CultureInfo.InvariantCulture));
                     Mix(records[i].Paid ? ":1" : ":0");
                 }
+            }
+            if (schemaVersion >= 9)
+            {
+                WeeklyState w = weekly ?? new WeeklyState();
+                void MixAll(IEnumerable<string> parts)
+                {
+                    Mix("|");
+                    Mix(string.Join(",", parts));
+                }
+                Mix("|");
+                Mix(w.Week?.Id ?? "");
+                MixAll(w.Tasks.Select(t => FormattableString.Invariant($"{t.Id}:{WeeklyTask.KindName(t.Kind)}:{t.Target}:{t.Coins}:{(w.IsClaimed(t) ? 1 : 0)}")));
+                MixAll(w.Levels);
+                MixAll(w.Themes);
+                MixAll(w.Perfect);
+                MixAll(w.Owed.Select(o => FormattableString.Invariant($"{o.GrantId}:{o.Coins}")));
             }
             return h.ToString("x8", CultureInfo.InvariantCulture);
         }

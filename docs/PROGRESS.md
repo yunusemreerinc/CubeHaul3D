@@ -68,7 +68,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 8,
+  "schemaVersion": 9,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -79,6 +79,9 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
   "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
   "achievements": { "levels-1": { "version": 1, "paid": true } },
+  "weekly": { "week": "2026-W52",
+    "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
+    "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"], "owed": [] },
   "checksum": "…"
 }
 ```
@@ -104,11 +107,14 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     okunuyor.
   - Şema 8 (Görev 53) açılan başarımları (`achievements`: ID, açıldığı sürüm, coin'i verildi mi) ekledi
     ([ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Şema 1–7 kayıtlar başarımsız okunuyor; bilinen kazanmaların hak ettikleri oyun
-    açılınca açılıyor. Bir sonraki kayıt şema 8 yazıyor.
+    açılınca açılıyor.
+  - Şema 9 (Görev 54) haftalık görevleri (`weekly`: hafta, seçilen görevler, o hafta kazanılanlar, eski haftalardan
+    bekleyen ödüller) ekledi ([WEEKLY.md](WEEKLY.md)). Şema 1–8 kayıtlar haftasız okunuyor. Bir sonraki kayıt şema 9
+    yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
   itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan, (şema 5'ten itibaren) garaj,
-  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül ve (şema 8'den itibaren) başarımlar
+  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül, (şema 8'den itibaren) başarımlar ve (şema 9'dan itibaren) haftalık görevler
   üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Themes;
+using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Levels;
 using UnityEngine;
 
@@ -26,6 +27,8 @@ namespace CubeHaul.Presentation
         TextAsset dailyPool;
         [SerializeField, Tooltip("Gameplay/Achievements/achievements.json (Task 53). None: no achievements.")]
         TextAsset achievements;
+        [SerializeField, Tooltip("Gameplay/Weekly/weekly.json (Task 54). None: no weekly tasks.")]
+        TextAsset weekly;
 
         public TextAsset ThemesFile
         {
@@ -73,6 +76,21 @@ namespace CubeHaul.Presentation
             AchievementCatalog catalog = AchievementCatalog.Read(achievements.text, out IReadOnlyList<string> problems);
             if (catalog == null) Debug.LogWarning("LevelLibrary: the achievements are not used:\n" + string.Join("\n", problems), this);
             return catalog;
+        }
+
+        public TextAsset WeeklyFile
+        {
+            get => weekly;
+            set => weekly = value;
+        }
+
+        /// <summary>The weekly tasks to choose from, or null without the file or when it is not valid.</summary>
+        public WeeklyConfig LoadWeekly()
+        {
+            if (weekly == null) return null;
+            WeeklyConfig config = WeeklyConfig.Read(weekly.text, out IReadOnlyList<string> problems);
+            if (config == null) Debug.LogWarning("LevelLibrary: the weekly tasks are not used:\n" + string.Join("\n", problems), this);
+            return config;
         }
 
         /// <summary>Reads and validates every level. Check <see cref="LevelRepository.Errors"/>, or call ThrowIfErrors().</summary>
