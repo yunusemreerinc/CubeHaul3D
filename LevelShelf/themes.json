@@ -414,6 +414,27 @@
       "unlockAfter": 2,
       "levels": ["sidewalk", "grit-bin", "bollard", "street-lamp", "planter-barrier", "recycling-bin", "street-name-sign", "bench", "dog-waste-bin", "cat-shelter", "fire-hydrant", "traffic-camera", "signpost", "storm-drain", "manhole-cover", "advertising-column", "pedestrian-light", "street-cabinet", "utility-pole", "newsstand", "parking-meter", "convex-mirror", "vending-machine", "billboard"],
       "visual": { "cover": "street-lamp", "cardColor": "#5f7a61", "cardShade": "#3a4d3c", "boardColor": "#f2f5f1", "tableTint": "#e9eee8", "truckVariant": "standard", "environment": "street-corner" }
+    },
+    {
+      "themeId": "neighborhood",
+      "name": "Neighborhood Shops",
+      "unlockAfter": 2,
+      "levels": ["nbh-corner-shop", "nbh-shoeshine-box", "nbh-greengrocer", "nbh-florist", "nbh-butcher-shop", "nbh-pharmacy", "nbh-bookshop", "nbh-toy-shop", "nbh-bike-shop", "nbh-locksmith", "nbh-optician", "nbh-stationery-shop", "nbh-hair-salon", "nbh-tea-house", "nbh-doner-shop", "nbh-nut-shop", "nbh-dry-cleaner", "nbh-glassware-shop", "nbh-phone-shop", "nbh-hardware-store", "nbh-haberdashery", "nbh-herbalist", "nbh-print-shop", "nbh-diner"],
+      "visual": { "cover": "nbh-corner-shop", "cardColor": "#c75b39", "cardShade": "#8a3e27", "boardColor": "#f9f1ea", "tableTint": "#f4ebe2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "bazaar",
+      "name": "Bazaar",
+      "unlockAfter": 2,
+      "levels": ["bzr-seed-cone", "bzr-plastic-stool", "bzr-produce-crate", "bzr-paper-bag", "bzr-scale-weights", "bzr-string-bag", "bzr-parsley-bunch", "bzr-tea-tray", "bzr-tarp", "bzr-lace-stall", "bzr-pottery-stall", "bzr-spice-sacks", "bzr-awning", "bzr-hanging-stall-lamp", "bzr-sapling-stall", "bzr-tasting-slice", "bzr-shopping-trolley", "bzr-gozleme-griddle", "bzr-cash-tin", "bzr-market-setup", "bzr-closing-time-sale", "bzr-cookware-stall", "bzr-shouting-vendor", "bzr-headscarf-stall"],
+      "visual": { "cover": "bzr-awning", "cardColor": "#d9822b", "cardShade": "#94561a", "boardColor": "#f8f0de", "tableTint": "#f3e9d4", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "social",
+      "name": "Social Media",
+      "unlockAfter": 2,
+      "levels": ["soc-read-receipts", "soc-typing-indicator", "soc-trending-arrow", "soc-notification-badge", "soc-follow-button", "soc-voice-message", "soc-story-ring", "soc-profile-picture", "soc-sticker", "soc-last-seen", "soc-poll", "soc-floating-hearts", "soc-photo-filter", "soc-live-stream", "soc-emoji-reaction", "soc-gif", "soc-verification-code", "soc-photo-carousel", "soc-video-call", "soc-group-chat", "soc-timeline", "soc-audio-room", "soc-post-grid", "soc-spoiler-blur"],
+      "visual": { "cover": "soc-notification-badge", "cardColor": "#5b8def", "cardShade": "#345aa6", "boardColor": "#f0f3fd", "tableTint": "#e6ebfa", "truckVariant": "standard" }
     }
   ]
 }

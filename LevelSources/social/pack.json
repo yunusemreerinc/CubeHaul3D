@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Social Media (read receipts to the spoiler blur)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "soc-read-receipts", "name": "Read Receipts", "themeId": "social", "image": "soc-read-receipts.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "soc-typing-indicator", "name": "Typing Indicator", "themeId": "social", "image": "soc-typing-indicator.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "soc-trending-arrow", "name": "Trending Arrow", "themeId": "social", "image": "soc-trending-arrow.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "soc-notification-badge", "name": "Notification Badge", "themeId": "social", "image": "soc-notification-badge.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.917},
+    {"levelId": "soc-follow-button", "name": "Follow Button", "themeId": "social", "image": "soc-follow-button.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "soc-voice-message", "name": "Voice Message", "themeId": "social", "image": "soc-voice-message.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "soc-story-ring", "name": "Story Ring", "themeId": "social", "image": "soc-story-ring.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "soc-profile-picture", "name": "Profile Picture", "themeId": "social", "image": "soc-profile-picture.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "soc-sticker", "name": "Sticker", "themeId": "social", "image": "soc-sticker.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "soc-last-seen", "name": "Last Seen", "themeId": "social", "image": "soc-last-seen.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "soc-poll", "name": "Poll", "themeId": "social", "image": "soc-poll.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "soc-floating-hearts", "name": "Floating Hearts", "themeId": "social", "image": "soc-floating-hearts.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "soc-photo-filter", "name": "Photo Filter", "themeId": "social", "image": "soc-photo-filter.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "soc-live-stream", "name": "Live Stream", "themeId": "social", "image": "soc-live-stream.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "soc-emoji-reaction", "name": "Emoji Reaction", "themeId": "social", "image": "soc-emoji-reaction.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "soc-gif", "name": "GIF", "themeId": "social", "image": "soc-gif.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "soc-verification-code", "name": "Verification Code", "themeId": "social", "image": "soc-verification-code.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "soc-photo-carousel", "name": "Photo Carousel", "themeId": "social", "image": "soc-photo-carousel.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "soc-video-call", "name": "Video Call", "themeId": "social", "image": "soc-video-call.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "soc-group-chat", "name": "Group Chat", "themeId": "social", "image": "soc-group-chat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "soc-timeline", "name": "Timeline", "themeId": "social", "image": "soc-timeline.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "soc-audio-room", "name": "Audio Room", "themeId": "social", "image": "soc-audio-room.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "soc-post-grid", "name": "Post Grid", "themeId": "social", "image": "soc-post-grid.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "soc-spoiler-blur", "name": "Spoiler Blur", "themeId": "social", "image": "soc-spoiler-blur.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

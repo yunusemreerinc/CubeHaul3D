@@ -71,6 +71,9 @@
 - **Mother's Day:** anneler gününden 24 bölüm, ördek ailesinden sallanan sandalyeye, kolaydan uzmana; rafta (§3.60).
 - **Father's Day:** babalar gününden 24 bölüm, penguen babadan çalışma tezgâhına, kolaydan uzmana; rafta (§3.61).
 - **Street:** sokaktan 24 bölüm, kaldırımdan reklam panosuna, kolaydan uzmana; rafta (§3.62).
+- **Neighborhood Shops:** mahalleden 24 dükkân, bakkaldan lokantaya, kolaydan uzmana; rafta (§3.63).
+- **Bazaar:** semt pazarından 24 görüntü, çekirdek külahından yazma tezgâhına, kolaydan uzmana; rafta (§3.64).
+- **Social Media:** sosyal medyadan 24 öğe, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana; rafta (§3.65).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -101,7 +104,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9190 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8633'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9262 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8705'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9589,6 +9592,153 @@ hepsi bu projenin kendi çizimi.
 | 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 12 | sides | 5 | 68 | %38 | Expert |
 | 24 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
 
+### 3.63 Neighborhood Shops: mahalle dükkânları (rafta)
+
+Neighborhood Shops teması 24 bölüm: bir mahalle sokağının dükkânları, bakkaldan lokantaya, kolaydan uzmana
+(`Tools/level-art/draw_neighborhood.py`, kaynaklar `LevelSources/neighborhood/`). Lostra sandığı dışında her resim bir
+dükkân cephesi: tabelada ne satıldığını söyleyen bir resim, tente, vitrinde satılanlar, kapı ve kaldırım. Hiçbir
+dükkânın adı, logosu ya da yazısı yok. Mesleklerdeki fırıncı ve terzi, emojilerdeki berber direği ve binalardaki
+dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkânları topluyor; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×48. Açık gök mavisi (`#cddff2`) altında bir dükkân; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst satırı (gök) ve alt satırı (kaldırım) tek renk olduğu için
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Bakkal, lostra sandığı, manav, çiçekçi, kasap, eczane, kitapçı, oyuncakçı, bisikletçi, anahtarcı,
+  gözlükçü, kırtasiye, kuaför, çay ocağı, döner büfesi, kuruyemişçi, kuru temizlemeci, zücaciye, telefoncu, nalbur,
+  tuhafiye, aktar, matbaa ve lokanta.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Lostra sandığı az küplü ve kolay çıktığı
+  için ikinci sırada. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve neighborhood`; tema oyunun temalarının sonuna
+  eklenir, 2 bölümle açılır, kapağı Corner Shop. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Corner Shop** | `level-9191-nbh-corner-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Shoeshine Box** | `level-9192-nbh-shoeshine-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %96 | Easy |
+| 3 | **Greengrocer** | `level-9193-nbh-greengrocer.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 4 | **Florist** | `level-9194-nbh-florist.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 5 | **Butcher Shop** | `level-9195-nbh-butcher-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
+| 6 | **Pharmacy** | `level-9196-nbh-pharmacy.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %88 | Medium |
+| 7 | **Bookshop** | `level-9197-nbh-bookshop.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %83 | Medium |
+| 8 | **Toy Shop** | `level-9198-nbh-toy-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 9 | **Bike Shop** | `level-9199-nbh-bike-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 10 | **Locksmith** | `level-9200-nbh-locksmith.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %79 | Medium |
+| 11 | **Optician** | `level-9201-nbh-optician.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %75 | Medium |
+| 12 | **Stationery Shop** | `level-9202-nbh-stationery-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 13 | **Hair Salon** | `level-9203-nbh-hair-salon.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 14 | **Tea House** | `level-9204-nbh-tea-house.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
+| 15 | **Doner Shop** | `level-9205-nbh-doner-shop.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %62 | Hard |
+| 16 | **Nut Shop** | `level-9206-nbh-nut-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 17 | **Dry Cleaner** | `level-9207-nbh-dry-cleaner.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %58 | Hard |
+| 18 | **Glassware Shop** | `level-9208-nbh-glassware-shop.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %54 | Hard |
+| 19 | **Phone Shop** | `level-9209-nbh-phone-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 20 | **Hardware Store** | `level-9210-nbh-hardware-store.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 21 | **Haberdashery** | `level-9211-nbh-haberdashery.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 22 | **Herbalist** | `level-9212-nbh-herbalist.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
+| 23 | **Print Shop** | `level-9213-nbh-print-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %38 | Expert |
+| 24 | **Diner** | `level-9214-nbh-diner.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %33 | Expert |
+
+### 3.64 Bazaar: semt pazarı (rafta)
+
+Bazaar teması 24 bölüm: haftalık semt pazarından görüntüler, çekirdek külahından yazma tezgâhına, kolaydan uzmana
+(`Tools/level-art/draw_bazaar.py`, kaynaklar `LevelSources/bazaar/`). Pazarın eşyaları (tente, terazi ağırlıkları, pazar
+arabası, file, kese kağıdı, bozuk para kutusu), tezgâhları (fidan, dantel, çömlek, yazma, tencere tava) ve anları
+(pazar kurulumu, bağıran pazarcı, akşamüstü indirimi). Hiçbir tezgâhta yazı, marka ya da fiyat yok; indirim aşağı oklu
+bir etiketle gösteriliyor. Emojilerdeki alışveriş arabası ve terazi ile, henüz eklenmeyen paketlerdeki balık pazarı ve
+yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×48. Açık saman rengi (`#f4e9d3`) üzerinde bir pazar görüntüsü; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Çekirdek külahı, plastik tabure, meyve kasası, kese kağıdı, terazi ağırlıkları, file, maydanoz demeti,
+  çay tepsisi, branda, dantel tezgâhı, çömlek tezgâhı, baharat çuvalları, tente, seyyar lamba, fidan tezgâhı, tadımlık
+  dilim, pazar arabası, gözleme sacı, bozuk para kutusu, pazar kurulumu, akşamüstü indirimi, tencere tava tezgâhı,
+  bağıran pazarcı ve yazma tezgâhı.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Az ayrıntılı resimler (külah, tabure, kasa)
+  kolay uçta. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve bazaar`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Awning. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Seed Cone** | `level-9215-bzr-seed-cone.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
+| 2 | **Plastic Stool** | `level-9216-bzr-plastic-stool.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %96 | Easy |
+| 3 | **Produce Crate** | `level-9217-bzr-produce-crate.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 4 | **Paper Bag** | `level-9218-bzr-paper-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 5 | **Scale Weights** | `level-9219-bzr-scale-weights.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
+| 6 | **String Bag** | `level-9220-bzr-string-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %88 | Medium |
+| 7 | **Parsley Bunch** | `level-9221-bzr-parsley-bunch.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %83 | Medium |
+| 8 | **Tea Tray** | `level-9222-bzr-tea-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %83 | Medium |
+| 9 | **Tarp** | `level-9223-bzr-tarp.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
+| 10 | **Lace Stall** | `level-9224-bzr-lace-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %79 | Medium |
+| 11 | **Pottery Stall** | `level-9225-bzr-pottery-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
+| 12 | **Spice Sacks** | `level-9226-bzr-spice-sacks.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
+| 13 | **Awning** | `level-9227-bzr-awning.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 14 | **Hanging Stall Lamp** | `level-9228-bzr-hanging-stall-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 15 | **Sapling Stall** | `level-9229-bzr-sapling-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 16 | **Tasting Slice** | `level-9230-bzr-tasting-slice.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
+| 17 | **Shopping Trolley** | `level-9231-bzr-shopping-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
+| 18 | **Gozleme Griddle** | `level-9232-bzr-gozleme-griddle.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %54 | Hard |
+| 19 | **Cash Tin** | `level-9233-bzr-cash-tin.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
+| 20 | **Market Setup** | `level-9234-bzr-market-setup.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
+| 21 | **Closing Time Sale** | `level-9235-bzr-closing-time-sale.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 22 | **Cookware Stall** | `level-9236-bzr-cookware-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %42 | Expert |
+| 23 | **Shouting Vendor** | `level-9237-bzr-shouting-vendor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %38 | Expert |
+| 24 | **Headscarf Stall** | `level-9238-bzr-headscarf-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %33 | Expert |
+
+### 3.65 Social Media: sosyal medya (rafta)
+
+Social Media teması 24 bölüm: telefonda her gün görülenler, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana
+(`Tools/level-art/draw_social.py`, kaynaklar `LevelSources/social/`). Hepsi bütün uygulamaların ortak fikirleri;
+hiçbiri belirli bir uygulamanın ekranı değil: logo, uygulama adı, uygulamaya özgü renk ya da simge yok (hikaye halkası
+turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayacında ve uydurma doğrulama kodunda rakam var.
+
+- **Tahta:** 48×48. Açık mor-mavi (`#d9e1fa`) üzerinde bir sosyal medya öğesi; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Okundu tikleri, yazıyor balonu, trend oku, bildirim sayacı, takip et butonu, sesli mesaj, hikaye halkası,
+  profil fotoğrafı, çıkartma, son görülme, anket, canlı yayın kalpleri, filtre, canlı yayın, emoji tepkisi, GIF,
+  doğrulama kodu, fotoğraf karuseli, görüntülü arama, grup sohbeti, zaman tüneli, sesli oda, gönderi ızgarası ve
+  bulanık spoiler.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve social`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Notification Badge. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Read Receipts** | `level-9239-soc-read-receipts.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %100 | Easy |
+| 2 | **Typing Indicator** | `level-9240-soc-typing-indicator.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
+| 3 | **Trending Arrow** | `level-9241-soc-trending-arrow.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %96 | Easy |
+| 4 | **Notification Badge** | `level-9242-soc-notification-badge.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
+| 5 | **Follow Button** | `level-9243-soc-follow-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
+| 6 | **Voice Message** | `level-9244-soc-voice-message.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
+| 7 | **Story Ring** | `level-9245-soc-story-ring.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 8 | **Profile Picture** | `level-9246-soc-profile-picture.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 9 | **Sticker** | `level-9247-soc-sticker.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
+| 10 | **Last Seen** | `level-9248-soc-last-seen.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 11 | **Poll** | `level-9249-soc-poll.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 12 | **Floating Hearts** | `level-9250-soc-floating-hearts.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 13 | **Photo Filter** | `level-9251-soc-photo-filter.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %71 | Medium |
+| 14 | **Live Stream** | `level-9252-soc-live-stream.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 15 | **Emoji Reaction** | `level-9253-soc-emoji-reaction.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 16 | **GIF** | `level-9254-soc-gif.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
+| 17 | **Verification Code** | `level-9255-soc-verification-code.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %58 | Hard |
+| 18 | **Photo Carousel** | `level-9256-soc-photo-carousel.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 19 | **Video Call** | `level-9257-soc-video-call.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
+| 20 | **Group Chat** | `level-9258-soc-group-chat.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
+| 21 | **Timeline** | `level-9259-soc-timeline.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %46 | Hard |
+| 22 | **Audio Room** | `level-9260-soc-audio-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 23 | **Post Grid** | `level-9261-soc-post-grid.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
+| 24 | **Spoiler Blur** | `level-9262-soc-spoiler-blur.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9653,7 +9803,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day ve Street** (8633 bölüm, 43165 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar ve Social Media** (8705 bölüm, 43525 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
