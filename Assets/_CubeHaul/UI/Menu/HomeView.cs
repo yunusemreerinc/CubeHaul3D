@@ -2,6 +2,7 @@ using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Flow;
+using CubeHaul.Gameplay.Gallery;
 using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Grid;
 using CubeHaul.Gameplay.Hud;
@@ -21,8 +22,8 @@ namespace CubeHaul.UI.Menu
     /// The main menu (Task 30, docs/NAVIGATION.md), where the game opens: the progress so far (<see cref="HomeSummary"/>),
     /// Play (a new player) or Continue (the level the player was on, the last open one), the Daily Puzzle with the time
     /// to the next (Task 51, docs/DAILY.md), the daily gift (Task 52, docs/DAILY_GIFT.md), the themes, the truck garage
-    /// (Task 41, docs/GARAGE.md), the achievements (Task 53, docs/ACHIEVEMENTS.md), the weekly tasks (Task 54, docs/WEEKLY.md), the Endless mode (Task 55, docs/ENDLESS.md), the settings and How to play (the tutorial again, Task 31).
-    /// Nothing that is not built yet (a gallery) has a button. Built at run time over the game, which waits
+    /// (Task 41, docs/GARAGE.md), the achievements (Task 53, docs/ACHIEVEMENTS.md), the weekly tasks (Task 54, docs/WEEKLY.md), the Endless mode (Task 55, docs/ENDLESS.md), the settings, the gallery (Task 57, docs/GALLERY.md) and How to play (the tutorial again, Task 31).
+    /// Built at run time over the game, which waits
     /// while Home shows; its background takes every touch. The summary is read from the driver's catalog every time Home
     /// opens, so it always shows the saved progress.
     /// </summary>
@@ -39,6 +40,7 @@ namespace CubeHaul.UI.Menu
         static readonly Color Orange = new Color32(0xd0, 0x62, 0x3a, 0xff);
         static readonly Color Pink = new Color32(0xc4, 0x4f, 0x8e, 0xff);
         static readonly Color Indigo = new Color32(0x5a, 0x55, 0xc8, 0xff);
+        static readonly Color Olive = new Color32(0x5f, 0x7f, 0x2c, 0xff);
         static readonly Color Soft = new Color(1, 1, 1, 0.8f);
 
         [SerializeField] GameSessionDriver driver;
@@ -52,13 +54,14 @@ namespace CubeHaul.UI.Menu
 
         RectTransform root;
         Text title, progressLine, continueDetail, dailyLine;
-        Button playButton, dailyButton, themesButton, garageButton, achievementsButton, weeklyButton, endlessButton, settingsButton, tutorialButton;
+        Button playButton, dailyButton, themesButton, garageButton, achievementsButton, weeklyButton, endlessButton, settingsButton, galleryButton, tutorialButton;
         Image progressFill;
         DailyGiftCard giftCard;
         AchievementsView achievements;
         WeeklyView weekly;
         EndlessView endless;
-        Text achievementsLine, weeklyLine, endlessLine;
+        GalleryView gallery;
+        Text achievementsLine, weeklyLine, endlessLine, galleryLine;
         bool dailyWaiting;
         float dailyNextRefresh;
 
@@ -91,6 +94,12 @@ namespace CubeHaul.UI.Menu
         public Button EndlessButton => endlessButton;
         /// <summary>Its second line: the stage that waits, or the best.</summary>
         public Text EndlessLine => endlessLine;
+        /// <summary>The gallery of finished pictures (Task 57).</summary>
+        public GalleryView Gallery => gallery;
+        /// <summary>Opens it; shown only when the game has levels.</summary>
+        public Button GalleryButton => galleryButton;
+        /// <summary>Its second line: the pictures collected.</summary>
+        public Text GalleryLine => galleryLine;
         public Button ThemesButton => themesButton;
         public Button SettingsButton => settingsButton;
         public Button GarageButton => garageButton;
@@ -187,6 +196,7 @@ namespace CubeHaul.UI.Menu
             settingsButton.gameObject.SetActive(settings != null);
             RefreshEndless();
             tutorialButton.gameObject.SetActive(tutorial != null);
+            RefreshGallery();
         }
 
         /// <summary>
@@ -317,7 +327,18 @@ namespace CubeHaul.UI.Menu
         /// <summary>The Endless page, over Home (Task 55). False when Home is not open or there is no such mode.</summary>
         public bool OpenEndless() => IsOpen && !PageOpen && endless.Open();
 
-        bool PageOpen => achievements.IsOpen || weekly.IsOpen || endless.IsOpen;
+        /// <summary>The gallery, over Home (Task 57). False when Home is not open or there are no levels.</summary>
+        public bool OpenGallery() => IsOpen && !PageOpen && gallery.Open();
+
+        bool PageOpen => achievements.IsOpen || weekly.IsOpen || endless.IsOpen || gallery.IsOpen;
+
+        // Beside How to play, as above.
+        void RefreshGallery()
+        {
+            galleryButton.gameObject.SetActive(Summary.TotalLevels > 0);
+            galleryLine.text = GalleryTexts.HomeLine(Summary.CompletedLevels, Summary.TotalLevels);
+            Share(galleryButton, tutorialButton, Summary.TotalLevels > 0 && tutorialButton.gameObject.activeSelf, -324, 220, 52);
+        }
 
         // Beside the settings, as above.
         internal void RefreshEndless()
@@ -341,10 +362,10 @@ namespace CubeHaul.UI.Menu
             Share(themesButton, weeklyButton, service != null && themesButton.gameObject.activeSelf, -118);
         }
 
-        static void Share(Button left, Button right, bool both, float y)
+        static void Share(Button left, Button right, bool both, float y, float alone = 300, float height = 60)
         {
             var middle = new Vector2(0.5f, 0.5f);
-            var size = new Vector2(both ? 146 : 300, 60);
+            var size = new Vector2(both ? 146 : alone, height);
             Place((RectTransform)left.transform, middle, new Vector2(both ? -77 : 0, y), size);
             Place((RectTransform)right.transform, middle, new Vector2(both ? 77 : 0, y), size);
         }
@@ -370,9 +391,10 @@ namespace CubeHaul.UI.Menu
             dailyWaiting = false;
             // The root stays active (its Start must run); its children carry the screen.
             foreach (Transform child in root)
-                if (child != achievements.transform && child != weekly.transform && child != endless.transform && child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
+                if (child != achievements.transform && child != weekly.transform && child != endless.transform && child != gallery.transform && child.gameObject.activeSelf != visible) child.gameObject.SetActive(visible);
             weekly.Close();
             endless.Close();
+            gallery.Close();
             achievements.Close(); // its layer stays active: the note shows over the game too
             if (driver != null) driver.Paused = visible;
         }
@@ -429,10 +451,15 @@ namespace CubeHaul.UI.Menu
             endlessButton.onClick.AddListener(() => OpenEndless());
             settingsButton = Pill(safe, "Settings", "Settings", middle, new Vector2(0, -258), new Vector2(300, 60), Blue, 26);
             settingsButton.onClick.AddListener(() => OpenSettings());
+            galleryButton = Pill(safe, "Gallery", GalleryTexts.Title, middle, new Vector2(0, -324), new Vector2(220, 52), Olive, 19);
+            ((RectTransform)LabelOf(galleryButton).transform).anchoredPosition = new Vector2(0, 8);
+            galleryLine = Label((RectTransform)galleryButton.transform, "Line", "", 14, Color.white, middle, new Vector2(0, -13), new Vector2(140, 20));
+            galleryButton.onClick.AddListener(() => OpenGallery());
             tutorialButton = Pill(safe, "How To Play", TutorialTexts.Get(TutorialTexts.HomeButton), middle, new Vector2(0, -324), new Vector2(220, 52), new Color32(0xf2, 0x9a, 0x3a, 0xff), 20);
             tutorialButton.onClick.AddListener(() => PlayTutorial());
             weekly = WeeklyView.Build(root, this);
             endless = EndlessView.Build(root, this);
+            gallery = GalleryView.Build(root, this);
             achievements = AchievementsView.Build(root); // last: over the rest
         }
     }

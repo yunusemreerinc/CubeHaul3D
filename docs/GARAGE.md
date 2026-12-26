@@ -118,7 +118,7 @@ Bu kararlar motordan bağımsız `GaragePreviewLook.For(tier, reducedMotion)` i�
 
 ## 7. Navigasyon
 
-- `ScreenNavigation.IsAvailable(Garage)` artık `true`. `Gallery` hâlâ yapılmadı ve ona giden düğme yok.
+- `ScreenNavigation.IsAvailable(Garage)` artık `true`. `Gallery` Görev 57'de eklendi ([GALLERY.md](GALLERY.md)).
 - `Parent(Garage)` = Home.
 - Geri tuşu (en üstteki önce): ayrılma diyaloğu → ayarlar → **garajın satın alma sorusu** (`CloseGarageConfirm`,
   hiçbir şey ödenmez) → **garaj** (`GarageToHome`).

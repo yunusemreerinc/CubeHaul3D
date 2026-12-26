@@ -12,7 +12,7 @@ namespace CubeHaul.UI.Menu
     /// One place for the screen flow (Task 30, docs/NAVIGATION.md): Home → Themes → Levels → a level → its result, and
     /// back. Reads the back key (Escape; Android's back button arrives as Escape) and does what
     /// <see cref="ScreenNavigation.OnBack"/> says, topmost first: the leave dialog, the settings, the garage's purchase
-    /// question, the menu page, the garage (Task 41: back to Home), the achievements (Task 53), the weekly tasks (Task 54) or the Endless page (Task 55), the level.
+    /// question, the menu page, the garage (Task 41: back to Home), the achievements (Task 53), the weekly tasks (Task 54), the Endless page (Task 55) or the gallery (Task 57), the level.
     /// Leaving a level being played asks first ("Leave this level?"); the dialog takes every touch while it is open and
     /// the game waits. Leaving goes to the level's theme (its levels), or Home without themes.
     /// </summary>
@@ -85,7 +85,8 @@ namespace CubeHaul.UI.Menu
             {
                 if (garage != null && garage.IsOpen) return ScreenRoute.Garage;
                 if (home != null && home.IsOpen)
-                    return home.Achievements.IsOpen ? ScreenRoute.Achievements : home.Weekly.IsOpen ? ScreenRoute.Weekly : home.Endless.IsOpen ? ScreenRoute.Endless : ScreenRoute.Home;
+                    return home.Achievements.IsOpen ? ScreenRoute.Achievements : home.Weekly.IsOpen ? ScreenRoute.Weekly : home.Endless.IsOpen ? ScreenRoute.Endless
+                        : home.Gallery.IsOpen ? ScreenRoute.Gallery : ScreenRoute.Home;
                 if (menu != null)
                     switch (menu.Page)
                     {
@@ -103,7 +104,7 @@ namespace CubeHaul.UI.Menu
             {
                 bool game = driver != null && driver.Session != null;
                 return new NavigationState(Current, game ? driver.Screen : FlowScreen.Start, settings != null && settings.IsOpen,
-                    LeaveDialogOpen, home != null, game, garage != null && garage.ConfirmOpen);
+                    LeaveDialogOpen, home != null, game, garage != null && garage.ConfirmOpen, home != null && home.Gallery.CardOpen);
             }
         }
 
@@ -125,6 +126,8 @@ namespace CubeHaul.UI.Menu
                 case BackAction.CloseAchievements: home.Achievements.Close(); break;
                 case BackAction.CloseWeekly: home.Weekly.Close(); break;
                 case BackAction.CloseEndless: home.Endless.Close(); break;
+                case BackAction.CloseGalleryCard: home.Gallery.CloseCard(); break;
+                case BackAction.CloseGallery: home.Gallery.Close(); break;
             }
             return action;
         }
