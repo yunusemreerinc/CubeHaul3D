@@ -435,6 +435,13 @@
       "unlockAfter": 2,
       "levels": ["soc-read-receipts", "soc-typing-indicator", "soc-trending-arrow", "soc-notification-badge", "soc-follow-button", "soc-voice-message", "soc-story-ring", "soc-profile-picture", "soc-sticker", "soc-last-seen", "soc-poll", "soc-floating-hearts", "soc-photo-filter", "soc-live-stream", "soc-emoji-reaction", "soc-gif", "soc-verification-code", "soc-photo-carousel", "soc-video-call", "soc-group-chat", "soc-timeline", "soc-audio-room", "soc-post-grid", "soc-spoiler-blur"],
       "visual": { "cover": "soc-notification-badge", "cardColor": "#5b8def", "cardShade": "#345aa6", "boardColor": "#f0f3fd", "tableTint": "#e6ebfa", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "indoor-signs",
+      "name": "Indoor Signs",
+      "unlockAfter": 2,
+      "levels": ["ins-emergency-exit", "ins-push-sign", "ins-pull-sign", "ins-stairs-sign", "ins-open-sign", "ins-closed-sign", "ins-fire-alarm", "ins-wet-floor", "ins-no-pets", "ins-no-food-or-drink", "ins-no-photography", "ins-remove-shoes", "ins-do-not-touch", "ins-staff-only", "ins-assembly-point", "ins-nursing-room", "ins-wash-your-hands", "ins-cctv-sign", "ins-take-a-number", "ins-prayer-room", "ins-mind-the-step", "ins-occupied-vacant", "ins-opening-hours", "ins-you-are-here-map"],
+      "visual": { "cover": "ins-emergency-exit", "cardColor": "#00936b", "cardShade": "#00634a", "boardColor": "#eef8f3", "tableTint": "#e1f1e9", "truckVariant": "standard" }
     }
   ]
 }

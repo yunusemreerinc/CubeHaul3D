@@ -80,6 +80,8 @@ namespace CubeHaul.Tests.EditMode
     /// (Tools/level-art/draw_bazaar.py).</item>
     /// <item>The Social Media theme: twenty-four things of social media and chats, by difficulty
     /// (Tools/level-art/draw_social.py).</item>
+    /// <item>The Indoor Signs theme: twenty-four signs seen inside a building, by difficulty
+    /// (Tools/level-art/draw_indoor_signs.py).</item>
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
@@ -2098,6 +2100,15 @@ namespace CubeHaul.Tests.EditMode
                 "video-call", "group-chat", "timeline", "audio-room", "post-grid", "spoiler-blur" }
                 .Select(s => "soc-" + s).ToArray();
 
+        /// <summary>The Indoor Signs theme's levels, the easiest first.</summary>
+        public static readonly string[] IndoorSignIds =
+            new[] { "emergency-exit", "push-sign", "pull-sign", "stairs-sign", "open-sign", "closed-sign",
+                "fire-alarm", "wet-floor", "no-pets", "no-food-or-drink", "no-photography", "remove-shoes",
+                "do-not-touch", "staff-only", "assembly-point", "nursing-room", "wash-your-hands", "cctv-sign",
+                "take-a-number", "prayer-room", "mind-the-step", "occupied-vacant", "opening-hours",
+                "you-are-here-map" }
+                .Select(s => "ins-" + s).ToArray();
+
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
             new[] {
@@ -3983,7 +3994,7 @@ namespace CubeHaul.Tests.EditMode
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the library things, the museum things, the hotel things, the puzzles, the mythical creatures, the element monsters, the cute monsters, the added animals, sights of nature and vehicles.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(MothersDayIds).Concat(FathersDayIds).Concat(StreetIds).Concat(NeighborhoodIds).Concat(BazaarIds).Concat(SocialIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(MothersDayIds).Concat(FathersDayIds).Concat(StreetIds).Concat(NeighborhoodIds).Concat(BazaarIds).Concat(SocialIds).Concat(IndoorSignIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -4126,6 +4137,8 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadBazaar() => LevelPack.Read(File.ReadAllText(Path.Combine(BazaarFolder, "pack.json")));
         public static string SocialFolder => ProjectPaths.Of("LevelSources/social");
         public static LevelPack ReadSocial() => LevelPack.Read(File.ReadAllText(Path.Combine(SocialFolder, "pack.json")));
+        public static string IndoorSignFolder => ProjectPaths.Of("LevelSources/indoor-signs");
+        public static LevelPack ReadIndoorSigns() => LevelPack.Read(File.ReadAllText(Path.Combine(IndoorSignFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -4270,6 +4283,8 @@ namespace CubeHaul.Tests.EditMode
             if (e != null) return (e, BazaarFolder);
             e = ReadSocial().Find(levelId);
             if (e != null) return (e, SocialFolder);
+            e = ReadIndoorSigns().Find(levelId);
+            if (e != null) return (e, IndoorSignFolder);
             e = ReadAnimals().Find(levelId);
             if (e != null) return (e, AnimalsFolder);
             e = ReadNature().Find(levelId);

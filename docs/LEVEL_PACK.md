@@ -74,6 +74,7 @@
 - **Neighborhood Shops:** mahalleden 24 dükkân, bakkaldan lokantaya, kolaydan uzmana; rafta (§3.63).
 - **Bazaar:** semt pazarından 24 görüntü, çekirdek külahından yazma tezgâhına, kolaydan uzmana; rafta (§3.64).
 - **Social Media:** sosyal medyadan 24 öğe, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana; rafta (§3.65).
+- **Indoor Signs:** bina içinden 24 tabela, acil çıkıştan "buradasınız" haritasına, kolaydan uzmana; rafta (§3.66).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -104,7 +105,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9262 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8705'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9286 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8729'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9739,6 +9740,53 @@ turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayac�
 | 23 | **Post Grid** | `level-9261-soc-post-grid.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
 | 24 | **Spoiler Blur** | `level-9262-soc-spoiler-blur.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
 
+### 3.66 Indoor Signs: bina içi tabelalar (rafta)
+
+Indoor Signs teması 24 bölüm: bir binanın içinde görülen tabelalar, acil çıkıştan "buradasınız" haritasına, kolaydan
+uzmana (`Tools/level-art/draw_indoor_signs.py`, kaynaklar `LevelSources/indoor-signs/`). Renkler böyle tabelaların her
+yerde ortak dili: yeşil güvenlik, sarı uyarı, kırmızı halka yasak. Piktogramlar bu projenin kendi çizimi. Yazı yok,
+her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); yalnızca sıra fişinde ve ekranında rakam var.
+
+- **Tahta:** 48×48. Açık nane yeşili duvar (`#d6ebe0`) üzerinde bir tabela; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Acil çıkış, itiniz, çekiniz, merdiven, açık, kapalı, yangın alarmı, kaygan zemin, evcil hayvan giremez,
+  yiyecek içecek yasak, fotoğraf çekmek yasak, ayakkabıyla girmeyin, dokunmayınız, personel dışında girilmez, toplanma
+  alanı, emzirme odası, elinizi yıkayınız, kamera ile izlenmektedir, numara alınız, mescit, dikkat basamak, dolu boş
+  tabelası, çalışma saatleri ve buradasınız haritası.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve indoor-signs`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Emergency Exit. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Emergency Exit** | `level-9263-ins-emergency-exit.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %100 | Easy |
+| 2 | **Push Sign** | `level-9264-ins-push-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
+| 3 | **Pull Sign** | `level-9265-ins-pull-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 4 | **Stairs Sign** | `level-9266-ins-stairs-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %92 | Easy |
+| 5 | **Open Sign** | `level-9267-ins-open-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
+| 6 | **Closed Sign** | `level-9268-ins-closed-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
+| 7 | **Fire Alarm** | `level-9269-ins-fire-alarm.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 8 | **Wet Floor** | `level-9270-ins-wet-floor.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %83 | Medium |
+| 9 | **No Pets** | `level-9271-ins-no-pets.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %79 | Medium |
+| 10 | **No Food or Drink** | `level-9272-ins-no-food-or-drink.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 11 | **No Photography** | `level-9273-ins-no-photography.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %75 | Medium |
+| 12 | **Remove Shoes** | `level-9274-ins-remove-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 13 | **Do Not Touch** | `level-9275-ins-do-not-touch.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %71 | Medium |
+| 14 | **Staff Only** | `level-9276-ins-staff-only.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 15 | **Assembly Point** | `level-9277-ins-assembly-point.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %62 | Hard |
+| 16 | **Nursing Room** | `level-9278-ins-nursing-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %62 | Hard |
+| 17 | **Wash Your Hands** | `level-9279-ins-wash-your-hands.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %58 | Hard |
+| 18 | **CCTV Sign** | `level-9280-ins-cctv-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %54 | Hard |
+| 19 | **Take a Number** | `level-9281-ins-take-a-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
+| 20 | **Prayer Room** | `level-9282-ins-prayer-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
+| 21 | **Mind the Step** | `level-9283-ins-mind-the-step.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %46 | Hard |
+| 22 | **Occupied or Vacant** | `level-9284-ins-occupied-vacant.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 23 | **Opening Hours** | `level-9285-ins-opening-hours.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
+| 24 | **You Are Here Map** | `level-9286-ins-you-are-here-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9803,7 +9851,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar ve Social Media** (8705 bölüm, 43525 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media ve Indoor Signs** (8729 bölüm, 43645 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
