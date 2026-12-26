@@ -92,12 +92,11 @@
 - **active-theme-expansion-7 eklemesi:** `LevelsToBeAdded/active-theme-expansion-7`'nin 57 paketi, 570 bölüm: yine
   Numbers, Letters ve Elements dışındaki her temaya 10 bölüm (Valentine's Day ve Birthday'e yok). Oyundaki beş temaya 50,
   rafa 520 bölüm; yerleşme kuralı aynı (§3'teki tablolar ve her bölümün "active-theme-expansion-7 eklemesi" maddesi). 84
-  bölümlük temalar artık 94 (üçü 84), Traffic Signs 167, Emojis 3358 bölüm. 570'in 561'i Easy, 9'u Medium. Klasör
-  duruyor.
-- **Önceki eklemelerin klasörleri silindi:** `LevelsToBeAdded/`'in 57 tema klasörü ve `active-theme-expansion-2/3/4/5/6`'sı artık
+  bölümlük temalar artık 94 (üçü 84), Traffic Signs 167, Emojis 3358 bölüm. 570'in 561'i Easy, 9'u Medium.
+- **Bu eklemelerin klasörleri silindi:** `LevelsToBeAdded/` (57 tema klasörü ve `active-theme-expansion-2/3/4/5/6/7`) artık
   depoda yok; bu belgedeki ve testlerdeki yollar bölümlerin nereden geldiğini anlatıyor. Kaynak resimler ve `pack.json`
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
-  `-6` için `5690067b0`).
+  `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
 Toplam 9058 bölüm var: oyunda 497'si (496'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8561'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
