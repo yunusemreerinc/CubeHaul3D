@@ -1,7 +1,12 @@
 using System;
 using System.Collections.Generic;
+using CubeHaul.Gameplay.Achievements;
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Garage;
+using CubeHaul.Gameplay.Gifts;
+using CubeHaul.Gameplay.Weekly;
 
 namespace CubeHaul.Gameplay.Progress
 {
@@ -12,12 +17,18 @@ namespace CubeHaul.Gameplay.Progress
     /// know are kept as they are (a level taken out and put back keeps its completion). From schema 3 (Task 36,
     /// docs/STARS.md) it also keeps each level's best stars and the count of results recorded; from schema 4 (Task 37,
     /// docs/ECONOMY.md) the coin <see cref="Wallet"/>, so coins and progress are always saved together; from schema 5
-    /// (Task 38, docs/TRUCK_SKINS.md) the truck skins unlocked and chosen (<see cref="Garage"/>). Engine-free.
+    /// (Task 38, docs/TRUCK_SKINS.md) the truck skins unlocked and chosen (<see cref="Garage"/>);
+    /// from schema 6 (Task 51, docs/DAILY.md) the daily puzzles won (<see cref="Daily"/>);
+    /// from schema 7 (Task 52, docs/DAILY_GIFT.md) the daily gifts collected (<see cref="Gift"/>);
+    /// from schema 8 (Task 53, docs/ACHIEVEMENTS.md) the achievements unlocked (<see cref="Achievements"/>);
+    /// from schema 9 (Task 54, docs/WEEKLY.md) the weekly tasks (<see cref="Weekly"/>);
+    /// from schema 10 (Task 55, docs/ENDLESS.md) the Endless mode's run and best (<see cref="Endless"/>);
+    /// from schema 11 (Task 56, docs/DIFFICULTY_BANDS.md) its difficulties. Engine-free.
     /// </summary>
     public sealed class PlayerProgress
     {
         /// <summary>The save's schema version this build writes (ProgressCodec reads it and every older one).</summary>
-        public const int CurrentSchemaVersion = 5;
+        public const int CurrentSchemaVersion = 11;
 
         readonly List<string> completed = new List<string>();
         readonly HashSet<string> completedSet = new HashSet<string>(StringComparer.Ordinal);
@@ -112,6 +123,23 @@ namespace CubeHaul.Gameplay.Progress
             return FormatResultId(ResultSequence, levelId);
         }
 
+        /// <summary>
+        /// Records a win: it takes the next result id, its level (or boss, Task 50) is completed, its stars become the
+        /// best if they beat it, and the result is stamped with the id and the best before and after. A result that is not
+        /// won or was recorded already is refused.
+        /// </summary>
+        public void Record(LevelResult result)
+        {
+            if (result == null) throw new ArgumentNullException(nameof(result));
+            if (!result.Won) throw new ArgumentException("only a win is recorded", nameof(result));
+            if (result.IsRecorded) throw new ArgumentException("the result was recorded already", nameof(result));
+            bool first = !IsCompleted(result.LevelId);
+            int before = BestStars(result.LevelId);
+            string id = IssueResultId(result.LevelId);
+            int measured = RecordStars(result.LevelId, result.Stars);
+            result.Stamp(id, before, Math.Max(before, measured), first);
+        }
+
         public static string FormatResultId(int sequence, string levelId) =>
             "result-" + sequence.ToString("D6", System.Globalization.CultureInfo.InvariantCulture) + "-" + levelId;
 
@@ -145,9 +173,84 @@ namespace CubeHaul.Gameplay.Progress
             set => garage = value ?? throw new ArgumentNullException(nameof(value));
         }
 
+        // ---- Daily puzzles (schema 6, Task 51) ----
+
+        DailyLedger daily = new DailyLedger();
+
+        /// <summary>
+        /// The daily puzzles won, by day (Task 51, docs/DAILY.md): apart from the levels, so a day completes, stars and
+        /// opens nothing. Kept in this save with the wallet, so a day and its coins are written in the same snapshot. A
+        /// save from before schema 6 reads with none.
+        /// </summary>
+        public DailyLedger Daily
+        {
+            get => daily;
+            set => daily = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        // ---- Daily gifts (schema 7, Task 52) ----
+
+        DailyGiftState gift = new DailyGiftState();
+
+        /// <summary>
+        /// The daily gifts collected (Task 52, docs/DAILY_GIFT.md): the last day, the step of the round and the last gift's
+        /// id. Kept in this save with the wallet, so a gift and its coins are written in the same snapshot. A save from
+        /// before schema 7 reads with none.
+        /// </summary>
+        public DailyGiftState Gift
+        {
+            get => gift;
+            set => gift = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        // ---- Achievements (schema 8, Task 53) ----
+
+        AchievementLedger achievements = new AchievementLedger();
+
+        /// <summary>
+        /// The achievements unlocked, and whether their coins were given (Task 53, docs/ACHIEVEMENTS.md). Kept in this save
+        /// with the wallet, so an achievement and its coins are written in the same snapshot. A save from before schema 8
+        /// reads with none; those its levels have already earned unlock when the game opens.
+        /// </summary>
+        public AchievementLedger Achievements
+        {
+            get => achievements;
+            set => achievements = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        // ---- Weekly tasks (schema 9, Task 54) ----
+
+        WeeklyState weekly = new WeeklyState();
+
+        /// <summary>
+        /// The week's tasks, what was won in it and the rewards not collected yet (Task 54, docs/WEEKLY.md). Kept in this
+        /// save with the wallet, so a win, its tasks and their coins are written in the same snapshot. A save from before
+        /// schema 9 reads with none.
+        /// </summary>
+        public WeeklyState Weekly
+        {
+            get => weekly;
+            set => weekly = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
+        // ---- Endless (schema 10, Task 55) ----
+
+        EndlessState endless = new EndlessState();
+
+        /// <summary>
+        /// The Endless mode's run, best stage and score (Task 55, docs/ENDLESS.md), apart from the levels' progress. Kept in
+        /// this save with the wallet, so a stage cleared and its coins are written in the same snapshot. A save from before
+        /// schema 10 reads with none; one from before schema 11 with no difficulty chosen.
+        /// </summary>
+        public EndlessState Endless
+        {
+            get => endless;
+            set => endless = value ?? throw new ArgumentNullException(nameof(value));
+        }
+
         public PlayerProgress Clone()
         {
-            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone() };
+            var copy = new PlayerProgress { SelectedLevelId = SelectedLevelId, TutorialVersion = TutorialVersion, ResultSequence = ResultSequence, Wallet = wallet.Clone(), Garage = garage.Clone(), Daily = daily.Clone(), Gift = gift.Clone(), Achievements = achievements.Clone(), Weekly = weekly.Clone(), Endless = endless.Clone() };
             foreach (string id in completed) copy.MarkCompleted(id);
             foreach (string id in starred) copy.RecordStars(id, bestStars[id]);
             return copy;
@@ -157,7 +260,8 @@ namespace CubeHaul.Gameplay.Progress
         {
             if (other == null || !string.Equals(SelectedLevelId, other.SelectedLevelId, StringComparison.Ordinal) || completed.Count != other.completed.Count ||
                 TutorialVersion != other.TutorialVersion || ResultSequence != other.ResultSequence || starred.Count != other.starred.Count ||
-                !wallet.ContentEquals(other.wallet) || !garage.ContentEquals(other.garage)) return false;
+                !wallet.ContentEquals(other.wallet) || !garage.ContentEquals(other.garage) || !daily.ContentEquals(other.daily) || !gift.ContentEquals(other.gift) ||
+                !achievements.ContentEquals(other.achievements) || !weekly.ContentEquals(other.weekly) || !endless.ContentEquals(other.endless)) return false;
             for (int i = 0; i < completed.Count; i++)
                 if (!string.Equals(completed[i], other.completed[i], StringComparison.Ordinal)) return false;
             for (int i = 0; i < starred.Count; i++)
@@ -166,6 +270,6 @@ namespace CubeHaul.Gameplay.Progress
         }
 
         public override string ToString() =>
-            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}";
+            $"on {SelectedLevelId ?? "(none)"}, {completed.Count} completed, {starred.Count} with stars, {ResultSequence} results, tutorial {TutorialVersion}, {wallet}, {garage}, {daily}, {gift}, {achievements}, {weekly}, {endless}";
     }
 }

@@ -1,0 +1,109 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "keys-money-truck",
+  "themeId": "cars",
+  "name": "Money Truck, Triple Locked",
+  "picture": {
+    "width": 24,
+    "height": 16,
+    "palette": ["#b4e07a", "#7f8894", "#2e7d4f", "#ffffff", "#17101f", "#bfe3f7", "#ffd23f", "#aab3c0", "#e0394a"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 1, 1, 1, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 0,
+       0, 1, 1, 1, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 1, 1, 1, 4, 5, 5, 5, 5, 4, 0,
+       0, 1, 1, 1, 1, 1, 2, 2, 3, 3, 2, 2, 1, 1, 1, 1, 1, 4, 5, 5, 5, 5, 4, 0,
+       0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 1, 1, 1, 1, 1, 4, 5, 5, 5, 5, 4, 0,
+       0, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 0,
+       0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 0,
+       0, 1, 1, 1, 4, 4, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 4, 4, 4, 4, 4, 4, 0,
+       0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 4, 0, 0, 0, 0,
+       7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+       7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 8, 7, 7, 7, 7, 7, 7, 7, 7, 8, 7, 7, 7,
+       7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["keys"],
+    "keys": {
+      "cubes": [
+        { "cell": 339, "key": "gold" },
+        { "cell": 356, "key": "silver" },
+        { "cell": 234, "key": "copper" }
+      ],
+      "locks": [
+        { "cell": 220, "key": "gold" },
+        { "cell": 224, "key": "gold" },
+        { "cell": 228, "key": "gold" },
+        { "cell": 233, "key": "silver" },
+        { "cell": 238, "key": "silver" },
+        { "cell": 151, "key": "copper" },
+        { "cell": 154, "key": "copper" },
+        { "cell": 104, "key": "copper" }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 31, "color": 7, "count": 14 },
+        { "id": 20, "color": 4, "count": 6 },
+        { "id": 7, "color": 1, "count": 7 },
+        { "id": 17, "color": 2, "count": 11 },
+        { "id": 19, "color": 3, "count": 6 },
+        { "id": 18, "color": 2, "count": 13 },
+        { "id": 16, "color": 1, "count": 9 },
+        { "id": 6, "color": 0, "count": 14 }
+      ],
+      [
+        { "id": 32, "color": 8, "count": 3 },
+        { "id": 30, "color": 7, "count": 25 },
+        { "id": 21, "color": 4, "count": 8 },
+        { "id": 26, "color": 6, "count": 8 },
+        { "id": 11, "color": 1, "count": 7 },
+        { "id": 10, "color": 1, "count": 14 },
+        { "id": 13, "color": 1, "count": 13 },
+        { "id": 15, "color": 1, "count": 8 }
+      ],
+      [
+        { "id": 29, "color": 7, "count": 10 },
+        { "id": 27, "color": 7, "count": 14 },
+        { "id": 9, "color": 1, "count": 24 },
+        { "id": 22, "color": 4, "count": 7 },
+        { "id": 1, "color": 0, "count": 12 },
+        { "id": 24, "color": 5, "count": 12 },
+        { "id": 14, "color": 1, "count": 9 },
+        { "id": 4, "color": 0, "count": 14 },
+        { "id": 5, "color": 0, "count": 11 }
+      ],
+      [
+        { "id": 28, "color": 7, "count": 6 },
+        { "id": 0, "color": 0, "count": 27 },
+        { "id": 8, "color": 1, "count": 8 },
+        { "id": 23, "color": 4, "count": 12 },
+        { "id": 25, "color": 6, "count": 14 },
+        { "id": 12, "color": 1, "count": 12 },
+        { "id": 2, "color": 0, "count": 13 },
+        { "id": 3, "color": 0, "count": 13 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 4,
+    "shuffle": 0.2,
+    "targetWinRate": 0.62,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.5416666666666666,
+    "label": "Hard",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 87, "taps": 33}
+  }
+}

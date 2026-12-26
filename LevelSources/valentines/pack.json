@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Valentine's Day (Cupid's arrow to the tunnel of love)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "val-cupids-arrow", "name": "Cupid's Arrow", "themeId": "valentines", "image": "val-cupids-arrow.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "val-rose-in-a-vase", "name": "Red Rose in a Vase", "themeId": "valentines", "image": "val-rose-in-a-vase.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "val-love-potion", "name": "Love Potion", "themeId": "valentines", "image": "val-love-potion.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "val-valentine-teddy", "name": "Valentine Teddy", "themeId": "valentines", "image": "val-valentine-teddy.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "val-heart-cake", "name": "Heart Cake", "themeId": "valentines", "image": "val-heart-cake.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.917},
+    {"levelId": "val-toast-for-two", "name": "Toast for Two", "themeId": "valentines", "image": "val-toast-for-two.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "val-swan-couple", "name": "Swan Couple", "themeId": "valentines", "image": "val-swan-couple.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "val-penguin-couple", "name": "Penguin Couple", "themeId": "valentines", "image": "val-penguin-couple.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "val-heart-lollipop", "name": "Heart Lollipop", "themeId": "valentines", "image": "val-heart-lollipop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.833},
+    {"levelId": "val-tandem-ride", "name": "Tandem Ride", "themeId": "valentines", "image": "val-tandem-ride.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "val-heart-balloons", "name": "Heart Balloons", "themeId": "valentines", "image": "val-heart-balloons.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "val-rose-bouquet", "name": "Bouquet of Roses", "themeId": "valentines", "image": "val-rose-bouquet.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "val-valentine-mailbox", "name": "Valentine Mailbox", "themeId": "valentines", "image": "val-valentine-mailbox.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "val-lovebirds", "name": "Two Lovebirds", "themeId": "valentines", "image": "val-lovebirds.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "val-february-fourteenth", "name": "February Fourteenth", "themeId": "valentines", "image": "val-february-fourteenth.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.667},
+    {"levelId": "val-shared-umbrella", "name": "Shared Umbrella", "themeId": "valentines", "image": "val-shared-umbrella.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 2, "targetWinRate": 0.625},
+    {"levelId": "val-heart-locket", "name": "Heart Locket", "themeId": "valentines", "image": "val-heart-locket.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "val-carved-heart-tree", "name": "Carved Heart Tree", "themeId": "valentines", "image": "val-carved-heart-tree.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "val-candlelight-dinner", "name": "Candlelight Dinner", "themeId": "valentines", "image": "val-candlelight-dinner.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "val-heart-latte", "name": "Heart Latte", "themeId": "valentines", "image": "val-heart-latte.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "val-candy-hearts", "name": "Candy Hearts", "themeId": "valentines", "image": "val-candy-hearts.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "val-love-lock", "name": "Love Lock", "themeId": "valentines", "image": "val-love-lock.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.417},
+    {"levelId": "val-dipped-strawberries", "name": "Dipped Strawberries", "themeId": "valentines", "image": "val-dipped-strawberries.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "val-tunnel-of-love", "name": "Tunnel of Love", "themeId": "valentines", "image": "val-tunnel-of-love.png", "gridSize": 48, "maxColors": 13, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.333}
+  ]
+}

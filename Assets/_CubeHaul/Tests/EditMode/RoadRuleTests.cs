@@ -80,7 +80,7 @@ namespace CubeHaul.Tests.EditMode
             GameEngine g = level.CreateGame();
             RoadPathPlanner roads = RoadPathPlanner.ForBoard(g.Board);
             var sent = new List<Dispatch>();
-            int checkedRoutes = 0;
+            int checkedRoutes = 0, onTheWay = 0;
             for (int guard = 0; g.Status != GameStatus.Won && guard < 100_000; guard++)
             {
                 if (g.Status == GameStatus.Stuck) g.AddSlot();
@@ -101,10 +101,20 @@ namespace CubeHaul.Tests.EditMode
                     Check(roads, roads.PlanTruck(d.Cell), levelId);
                     checkedRoutes++;
                 }
-                foreach (Dispatch d in sent) g.Collect(d.Cell);
+                foreach (Dispatch d in sent)
+                {
+                    if (d.Haul < 0)
+                    {
+                        g.Collect(d.Cell);
+                        continue;
+                    }
+                    // A big truck (Task 48) goes on from cube to cube; BigTruckTests has those legs.
+                    int cell = g.CollectHaul(d.Haul, d.Cell, out _);
+                    for (; cell >= 0; cell = g.CollectHaul(d.Haul, cell, out _)) onTheWay++;
+                }
             }
             Assert.That(g.Status, Is.EqualTo(GameStatus.Won));
-            Assert.That(checkedRoutes, Is.EqualTo(level.Picture.CubeCount), "one route per cube");
+            Assert.That(checkedRoutes + onTheWay, Is.EqualTo(level.CubeCount), "one route per cube, but for those a big truck took on its way");
         }
 
         static IEnumerable<TestCaseData> States()
@@ -202,7 +212,9 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(t.WayInCell, Is.GreaterThanOrEqualTo(0), at + ": has a way in");
             bool allowed = t.WayInSide == Side.Bottom
                 || (t.WayInSide == Side.Left || t.WayInSide == Side.Right) && b.Edges != OpenEdges.Bottom
-                || t.WayInSide == Side.Top && b.Edges == OpenEdges.All;
+                || t.WayInSide == Side.Top && b.Edges == OpenEdges.All
+                // Or where the level opened one (Task 47).
+                || Enumerable.Range(0, b.RoadOpeningCount).Any(k => b.IsRoadOpen(k) && b.RoadOpeningAt(k).Cell == t.WayInCell && b.RoadOpeningAt(k).Side == t.WayInSide);
             Assert.That(allowed, Is.True, $"{at}: entered through the {t.WayInSide} edge, closed with {b.Edges} edges");
             bool onThatEdge = t.WayInSide == Side.Bottom ? y == b.Height - 1 : t.WayInSide == Side.Top ? y == 0 : t.WayInSide == Side.Left ? x == 0 : x == b.Width - 1;
             Assert.That(onThatEdge, Is.True, at + ": the way-in cell is on that edge");

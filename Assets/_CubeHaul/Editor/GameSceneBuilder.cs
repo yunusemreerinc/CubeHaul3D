@@ -23,6 +23,11 @@ namespace CubeHaul.EditorTools
         const string LevelsFolder = "Assets/_CubeHaul/Levels/Content";
         const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
         const string DifficultiesPath = "Assets/_CubeHaul/Levels/difficulties.json";
+        const string DailyPoolPath = "Assets/_CubeHaul/Levels/daily-pool.json";
+        const string AchievementsPath = "Assets/_CubeHaul/Gameplay/Achievements/achievements.json";
+        const string WeeklyPath = "Assets/_CubeHaul/Gameplay/Weekly/weekly.json";
+        const string EndlessPath = "Assets/_CubeHaul/Gameplay/Endless/endless.json";
+        const string DifficultyBandsPath = "Assets/_CubeHaul/Gameplay/Difficulty/difficulty-bands.json";
         const string EconomyPath = "Assets/_CubeHaul/Gameplay/Economy/economy.json";
         const string SkinsPath = "Assets/_CubeHaul/Gameplay/Garage/skins.json";
         const string EnvironmentsPath = "Assets/_CubeHaul/Gameplay/Environments/environments.json";
@@ -176,6 +181,16 @@ namespace CubeHaul.EditorTools
             tiers.arraySize = tierFiles.Length;
             for (int i = 0; i < tierFiles.Length; i++) tiers.GetArrayElementAtIndex(i).objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(tierFiles[i]);
             so.FindProperty("difficulties").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DifficultiesPath);
+            // The Daily Puzzle's pictures (Task 51).
+            so.FindProperty("dailyPool").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DailyPoolPath);
+            // The achievements (Task 53).
+            so.FindProperty("achievements").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(AchievementsPath);
+            // The weekly tasks (Task 54).
+            so.FindProperty("weekly").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(WeeklyPath);
+            // The Endless mode (Task 55).
+            so.FindProperty("endless").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(EndlessPath);
+            // The difficulties an Endless run can have (Task 56).
+            so.FindProperty("difficultyBands").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(DifficultyBandsPath);
             so.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             AssetDatabase.SaveAssets();

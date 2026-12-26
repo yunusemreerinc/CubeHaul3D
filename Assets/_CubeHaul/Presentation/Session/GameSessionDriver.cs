@@ -1,10 +1,17 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using CubeHaul.Domain;
+using CubeHaul.Gameplay.Achievements;
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Boss;
+using CubeHaul.Gameplay.Daily;
 using CubeHaul.Gameplay.Challenge;
+using CubeHaul.Gameplay.Difficulty;
 using CubeHaul.Gameplay.Economy;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Garage;
+using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Gameplay.Session;
@@ -12,8 +19,10 @@ using CubeHaul.Gameplay.Shuffle;
 using CubeHaul.Gameplay.Themes;
 using CubeHaul.Gameplay.Trucks;
 using CubeHaul.Gameplay.Undo;
+using CubeHaul.Gameplay.Weekly;
 using CubeHaul.Gameplay.Wild;
 using CubeHaul.Levels;
+using CubeHaul.Levels.Boss;
 using CubeHaul.Presentation.Grid;
 using CubeHaul.Presentation.Trucks;
 using UnityEngine;
@@ -48,6 +57,17 @@ namespace CubeHaul.Presentation.Session
     /// Themes (Task 20, docs/THEMES.md): with the library's themes file the catalog plays the levels theme by theme.
     /// The top bar's title counts within the theme ("2/3 · Rubber Duck"), Next and Previous stay in it, and a level or
     /// theme asked for by an id that does not exist (or is locked) is refused, not played.
+    ///
+    /// Bosses (Task 50, docs/BOSS.md): <see cref="PlayBoss"/> plays a boss's stages one after another through a
+    /// <see cref="BossRun"/>, each as a level of its own session. Between two stages nothing can be played, and only the
+    /// last stage's win is recorded and paid, once.
+    ///
+    /// The Daily Puzzle (Task 51, docs/DAILY.md): <see cref="OpenDaily"/> plays today's puzzle under an id of its own,
+    /// outside the catalog. A win is kept in the save's daily ledger and changes nothing of the levels' progress.
+    /// Achievements (Task 53, docs/ACHIEVEMENTS.md): unlocked by the levels won, saved in the win's own save.
+    /// Endless (Task 55, docs/ENDLESS.md): <see cref="PlayEndless"/> plays the stage a run is at, outside the catalog as
+    /// the Daily Puzzle; a started stage given up costs the run a retry.
+    /// Weekly tasks (Task 54, docs/WEEKLY.md): a level won counts for the week it is won in, in the same save.
     /// </summary>
     public sealed class GameSessionDriver : MonoBehaviour
     {
@@ -84,6 +104,12 @@ namespace CubeHaul.Presentation.Session
         readonly SessionUndo undo = new SessionUndo();
         readonly LevelRunTally help = new LevelRunTally();
         ChallengeBudget challenge;
+        BossRun boss;
+        DailyRun dailyRun;
+        DailyService daily;
+        DailyPool dailyPool;
+        bool dailyPoolRead;
+        Func<DateTime> utcNow;
         int retries;
         BoosterPolicy undoPolicy;
         BoosterPolicy wildPolicy;
@@ -261,8 +287,10 @@ namespace CubeHaul.Presentation.Session
             catalog = null;
         }
 
-        /// <summary>The theme of the level being played (index into Catalog.Layout), or -1.</summary>
-        public int ThemeIndex => playing >= 0 && Catalog?.Layout != null ? Catalog.ThemeOf(playing) : -1;
+        /// <summary>The theme of the level being played (index into Catalog.Layout; a boss's own theme, Task 50), or -1.</summary>
+        public int ThemeIndex => Catalog?.Layout == null ? -1
+            : playing >= 0 ? Catalog.ThemeOf(playing)
+            : boss != null ? Catalog.Layout.IndexOfTheme(boss.Definition.ThemeId) : -1;
 
         /// <summary>The theme of the level being played, or null.</summary>
         public ThemeDefinition CurrentTheme => ThemeIndex >= 0 ? Catalog.Layout.Theme(ThemeIndex) : null;
@@ -339,6 +367,9 @@ namespace CubeHaul.Presentation.Session
             get
             {
                 if (level == null) return "";
+                if (boss != null) return $"{boss.StageIndex + 1}/{boss.StageCount} · {boss.Definition.Name}";
+                if (dailyRun != null) return DailyTexts.Title(dailyRun.Day);
+                if (endless != null) return EndlessTexts.StageTitle(endless);
                 if (playing < 0) return level.Name;
                 int theme = ThemeIndex;
                 if (theme >= 0) return $"{Catalog.Layout.PositionOf(playing) + 1}/{Catalog.Layout.LevelsOf(theme).Count} · {level.Name}";
@@ -388,12 +419,14 @@ namespace CubeHaul.Presentation.Session
         }
 
         LevelDefinition editorTest;
+        BossLevelDefinition editorBoss;
 
         void Awake()
         {
             // A level sent from the level editor (Task 21) is taken here, before any Start, so the theme menu knows in
             // its Start that it stays closed; it is played in Start.
-            if (Application.isPlaying && Application.isEditor && EditorTestLevel.TryTake(out editorTest)) IsTestLevel = true;
+            if (!Application.isPlaying || !Application.isEditor) return;
+            if (EditorTestLevel.TryTake(out editorTest) || EditorTestLevel.TryTakeBoss(out editorBoss)) IsTestLevel = true;
         }
 
         void Start()
@@ -402,6 +435,12 @@ namespace CubeHaul.Presentation.Session
             {
                 Play(editorTest, showStartScreen);
                 editorTest = null;
+                return;
+            }
+            if (playOnStart && editorBoss != null)
+            {
+                PlayBoss(editorBoss, showStartScreen);
+                editorBoss = null;
                 return;
             }
             if (playOnStart && Levels != null) LoadLevel(ResumeIndex, showStartScreen);
@@ -415,6 +454,8 @@ namespace CubeHaul.Presentation.Session
         {
             levels = repository;
             catalog = null;
+            cubeCounts = null;
+            DropDaily();
         }
 
         /// <summary>
@@ -427,7 +468,11 @@ namespace CubeHaul.Presentation.Session
             if (repo == null || repo.Count == 0) return false;
             levelIndex = ((index % repo.Count) + repo.Count) % repo.Count;
             retries = 0;
-            Begin(repo.GetAt(levelIndex), levelIndex, showStart);
+            boss = null;
+            dailyRun = null;
+            LeaveStage();
+            // A rule the player has not won with yet is introduced on the start screen (Task 60), however the level was reached.
+            Begin(repo.GetAt(levelIndex), levelIndex, showStart || NewMechanicOf(repo.GetAt(levelIndex)) != null);
             if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
         }
@@ -435,6 +480,7 @@ namespace CubeHaul.Presentation.Session
         /// <summary>The top bar's previous / next: the nearest open level that way, going round. False if there is none.</summary>
         public bool BrowseLevel(int step)
         {
+            if (boss != null || dailyRun != null || endless != null) return false; // a boss (Task 50), a daily puzzle (Task 51) and an endless stage (Task 55) have no neighbours in the list
             if (playing < 0 || Catalog == null) return step < 0 ? PreviousLevel() : NextLevel();
             int target = Catalog.Browse(playing, step);
             return target != playing && LoadLevel(target);
@@ -468,6 +514,7 @@ namespace CubeHaul.Presentation.Session
         /// <summary>The next level of the library (after the last, the first); a level from outside it is played again.</summary>
         public bool NextLevel()
         {
+            if (endless != null) return NextStage();
             if (playing < 0) return Restart();
             if (ThemeIndex >= 0)
             {
@@ -481,6 +528,7 @@ namespace CubeHaul.Presentation.Session
 
         public bool PreviousLevel()
         {
+            if (endless != null) return false;
             if (playing < 0) return Restart();
             int theme = ThemeIndex;
             if (theme >= 0)
@@ -503,15 +551,511 @@ namespace CubeHaul.Presentation.Session
         {
             if (definition == null) throw new ArgumentNullException(nameof(definition));
             retries = 0;
+            boss = null;
+            dailyRun = null;
+            LeaveStage();
             Begin(definition, -1, showStart);
             return true;
         }
 
+        // ---- Bosses (Task 50, docs/BOSS.md) ----
+
+        /// <summary>The boss being played, or null (every normal level).</summary>
+        public BossRun Boss => boss;
+        public bool IsBoss => boss != null;
+
+        /// <summary>Between two stages of a boss: every tap, booster, restart and +1 Slot does nothing.</summary>
+        public bool IsStageChanging => boss != null && boss.IsChanging;
+
+        /// <summary>A stage of the boss is cleared and another follows. Nothing is recorded or paid.</summary>
+        public event Action<BossRun> StageCleared;
+        /// <summary>The stage change is over: the next stage can be played.</summary>
+        public event Action<BossRun> StageStarted;
+        /// <summary>
+        /// Every stage is cleared, once a run: recorded and saved with its reward under the boss's id, or, for a boss tried
+        /// from the Editor (<see cref="IsTestLevel"/>) or without levels, not recorded.
+        /// </summary>
+        public event Action<BossRun, LevelResult> BossFinished;
+
+        /// <summary>
+        /// Plays a boss from its first stage, on the start screen if <paramref name="showStart"/>. False, and nothing
+        /// changes, when its id or a stage's is one of the game's levels' (its progress would be that level's). Throws for a
+        /// boss that is not valid.
+        /// </summary>
+        public bool PlayBoss(BossLevelDefinition definition, bool showStart = false)
+        {
+            var run = new BossRun(definition);
+            if (Catalog != null)
+            {
+                bool taken = Catalog.IndexOf(run.BossId) >= 0;
+                foreach (BossStageDefinition s in run.Definition.Stages) taken |= Catalog.IndexOf(s.Level.LevelId) >= 0;
+                if (taken)
+                {
+                    Debug.LogWarning($"GameSessionDriver: the boss \"{run.BossId}\" or one of its stages has the id of a level.", this);
+                    return false;
+                }
+            }
+            retries = 0;
+            dailyRun = null;
+            LeaveStage();
+            boss = run;
+            Begin(boss.StageLevel, -1, showStart);
+            return true;
+        }
+
+        /// <summary>The whole boss again from its first stage (the completion panel's Play again). False without a boss.</summary>
+        public bool RestartBoss()
+        {
+            if (boss == null) return false;
+            boss.Reset();
+            retries = 0;
+            Begin(boss.StageLevel, -1, false);
+            return true;
+        }
+
+        /// <summary>The stage change, a frame on: the next stage's board at the swap, play at its end.</summary>
+        void StepStageChange(float seconds)
+        {
+            switch (boss.Advance(seconds))
+            {
+                case StageChangeStep.Swap:
+                    Begin(boss.StageLevel, -1, false);
+                    break;
+                case StageChangeStep.Done:
+                    flow.EndStageChange();
+                    reported = flow.Screen;
+                    StageStarted?.Invoke(boss);
+                    break;
+            }
+        }
+
+        void FinishBoss()
+        {
+            LevelResult result = PreviewResult();
+            PlayerProgress progress = IsTestLevel ? null : Progress;
+            if (!boss.Finish(result, progress, progress != null ? Economy : null, out LevelReward reward)) return;
+            LastReward = reward;
+            flow.Finish(result);
+            if (progress != null) Save(); // the win and its coins in one snapshot
+            BossFinished?.Invoke(boss, result);
+            if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+        }
+
+        // ---- The Daily Puzzle (Task 51, docs/DAILY.md) ----
+
+        /// <summary>The daily puzzle being played, or null. It keeps the day it was opened on past midnight.</summary>
+        public DailyRun DailyRun => dailyRun;
+        public bool IsDaily => dailyRun != null;
+
+        /// <summary>
+        /// A daily puzzle was won: recorded in the daily ledger and saved with its coins, or, without levels or in a level
+        /// editor test (<see cref="IsTestLevel"/>), not recorded.
+        /// </summary>
+        public event Action<DailyRun, LevelResult> DailyFinished;
+
+        /// <summary>Today's puzzle and the time to the next; null without levels or the pool (then there is no daily puzzle).</summary>
+        public DailyService Daily
+        {
+            get
+            {
+                if (daily != null) return daily;
+                Func<string, LevelDefinition> find = PoolLevels();
+                return find != null ? daily = new DailyService(dailyPool, find, utcNow) : null;
+            }
+        }
+
+        /// <summary>Copies of the levels, for the workers that make puzzles from the daily pool's pictures; null without levels or the pool.</summary>
+        Func<string, LevelDefinition> PoolLevels()
+        {
+            if (!dailyPoolRead)
+            {
+                dailyPoolRead = true;
+                dailyPool = library != null ? library.LoadDailyPool() : null;
+            }
+            LevelRepository repo = Levels; // read here, on the main thread; the worker only copies levels from it
+            if (dailyPool == null || repo == null || repo.Count == 0) return null;
+            return id => repo.TryGet(id, out LevelDefinition found) ? found : null;
+        }
+
+        /// <summary>Uses these pictures and this clock (tests, tools); null: none, and the device's clock.</summary>
+        public void UseDaily(DailyPool pool, Func<DateTime> clock = null)
+        {
+            DropDaily();
+            dailyPool = pool;
+            dailyPoolRead = true;
+            utcNow = clock;
+        }
+
+        // ---- The daily gift (Task 52, docs/DAILY_GIFT.md) ----
+
+        /// <summary>Today's UTC day by the clock (<see cref="UseDaily"/>'s, else the device's).</summary>
+        public DailyDay Today => DailyDay.Of(Now);
+
+        /// <summary>Now, in UTC, by the same clock.</summary>
+        public DateTime Now => utcNow != null ? utcNow() : DateTime.UtcNow;
+
+        /// <summary>The daily gifts over the economy's wallet, or null without levels. Off (no gifts) while the economy is off.</summary>
+        public DailyGiftService Gift
+        {
+            get
+            {
+                EconomyService e = Economy;
+                return e != null ? new DailyGiftService(e) : null;
+            }
+        }
+
+        /// <summary>A daily gift was collected, and saved with its coins (<see cref="LastSaveOk"/>).</summary>
+        public event Action<GiftClaim> GiftCollected;
+
+        /// <summary>
+        /// Collects today's gift: the coins and the day change together and are saved once. Refused (a second tap, the
+        /// clock turned back), nothing changes and nothing is written. Null without levels.
+        /// </summary>
+        public GiftClaim CollectGift()
+        {
+            GiftClaim claim = Gift?.Claim(Today);
+            if (claim == null || !claim.Ok) return claim;
+            Save();
+            GiftCollected?.Invoke(claim);
+            return claim;
+        }
+
+        // ---- Achievements (Task 53, docs/ACHIEVEMENTS.md) ----
+
+        AchievementCatalog achievementCatalog;
+        bool achievementsRead;
+        AchievementService achievementService;
+        int[] cubeCounts;
+
+        /// <summary>Achievements a level just won unlocked, saved with the win. Not raised for those an older save had earned already.</summary>
+        public event Action<IReadOnlyList<AchievementUnlock>> AchievementsUnlocked;
+
+        /// <summary>
+        /// The achievements over the progress loaded, or null without levels or the achievements file. When first used, and
+        /// when the economy is turned on, what the levels won before have earned is unlocked, and coins owed are given.
+        /// </summary>
+        public AchievementService Achievements
+        {
+            get
+            {
+                if (!achievementsRead)
+                {
+                    achievementsRead = true;
+                    achievementCatalog = library != null ? library.LoadAchievements() : null;
+                }
+                if (achievementCatalog == null) return null;
+                EconomyService e = Economy;
+                if (e == null) return null;
+                if (achievementService == null || achievementService.Economy != e)
+                {
+                    achievementService = new AchievementService(achievementCatalog, e.Progress, e);
+                    if (achievementService.Update(AchievementFacts).Changed) Save();
+                }
+                return achievementService;
+            }
+        }
+
+        /// <summary>The counts the achievements are measured on now (none without levels).</summary>
+        public AchievementFacts AchievementFacts => Catalog != null ? AchievementFacts.From(Catalog, CubesOf) : default;
+
+        /// <summary>Uses these achievements (tests, tools); null: none.</summary>
+        public void UseAchievements(AchievementCatalog achievements)
+        {
+            achievementCatalog = achievements;
+            achievementsRead = true;
+            achievementService = null;
+        }
+
+        // Counted once a level: the repository hands out copies.
+        int CubesOf(int index)
+        {
+            LevelRepository repo = Levels;
+            if (cubeCounts == null || cubeCounts.Length != repo.Count) cubeCounts = new int[repo.Count];
+            if (cubeCounts[index] == 0) cubeCounts[index] = repo.GetAt(index).CubeCount;
+            return cubeCounts[index];
+        }
+
+        // ---- Weekly tasks (Task 54, docs/WEEKLY.md) ----
+
+        WeeklyConfig weeklyConfig;
+        bool weeklyRead;
+        WeeklyChallengeService weeklyService;
+
+        /// <summary>
+        /// The weekly tasks, with the week of the clock opened (and saved when it is a new one), or null without levels or
+        /// the weekly file.
+        /// </summary>
+        public WeeklyChallengeService Weekly
+        {
+            get
+            {
+                WeeklyChallengeService w = OpenWeek(out bool rolled);
+                if (rolled) Save();
+                return w;
+            }
+        }
+
+        WeeklyChallengeService OpenWeek(out bool rolled)
+        {
+            rolled = false;
+            if (!weeklyRead)
+            {
+                weeklyRead = true;
+                weeklyConfig = library != null ? library.LoadWeekly() : null;
+            }
+            if (weeklyConfig == null) return null;
+            EconomyService e = Economy;
+            if (e == null) return null;
+            if (weeklyService == null || weeklyService.Economy != e) weeklyService = new WeeklyChallengeService(weeklyConfig, e.Progress, e);
+            rolled = weeklyService.Roll(IsoWeek.Of(Now), () => WeeklyAccess.From(Catalog));
+            return weeklyService;
+        }
+
+        /// <summary>Uses these weekly tasks (tests, tools); null: none. The clock is <see cref="UseDaily"/>'s.</summary>
+        public void UseWeekly(WeeklyConfig config)
+        {
+            weeklyConfig = config;
+            weeklyRead = true;
+            weeklyService = null;
+        }
+
+        /// <summary>
+        /// Collects a finished weekly task's coins, or with null those kept from earlier weeks: saved once with the wallet.
+        /// Refused (a second tap), nothing changes and nothing is written.
+        /// </summary>
+        public WeeklyClaim CollectWeekly(string taskId)
+        {
+            WeeklyChallengeService w = Weekly;
+            if (w == null) return new WeeklyClaim(WeeklyRefusal.Off, 0);
+            WeeklyClaim claim = taskId != null ? w.Claim(taskId) : w.ClaimOwed();
+            if (claim.Ok) Save();
+            return claim;
+        }
+
+        void DropDaily()
+        {
+            daily?.Dispose();
+            daily = null;
+            DropEndless(); // it is made from the same pictures
+        }
+
+        // ---- Endless (Task 55, docs/ENDLESS.md) ----
+
+        EndlessConfig endlessConfig;
+        DifficultyBands bands;
+        bool endlessRead;
+        Func<int> endlessSeed;
+        EndlessService endlessService;
+        EndlessStage endless;
+        bool stageTouched;
+
+        /// <summary>The endless stage being played (or just cleared), or null.</summary>
+        public EndlessStage EndlessStage => endless;
+        public bool IsEndless => endless != null;
+
+        /// <summary>A stage was cleared: saved with the run, the best and its coins, once.</summary>
+        public event Action<EndlessStage, LevelResult> EndlessStageFinished;
+
+        /// <summary>The Endless mode over the progress, or null without levels, the daily pool or the endless file.</summary>
+        public EndlessService Endless
+        {
+            get
+            {
+                if (!endlessRead)
+                {
+                    endlessRead = true;
+                    endlessConfig = library != null ? library.LoadEndless() : null;
+                    bands = library != null ? library.LoadDifficultyBands() : null;
+                }
+                if (endlessConfig == null) return null;
+                EconomyService e = Economy;
+                if (e == null) return null;
+                if (endlessService != null && endlessService.Economy == e) return endlessService;
+                Func<string, LevelDefinition> find = PoolLevels();
+                if (find == null) return null;
+                DropEndless();
+                DifficultyTiers difficulties = Tiers; // read here, on the main thread, as the levels
+                return endlessService = new EndlessService(endlessConfig, dailyPool, find, e.Progress, e, endlessSeed, null, bands,
+                    difficulties != null ? difficulties.TiersOf : (Func<string, IReadOnlyList<string>>)null);
+            }
+        }
+
+        /// <summary>Uses these numbers and seeds (tests, tools); null: no Endless mode. The pictures are <see cref="UseDaily"/>'s.</summary>
+        /// <param name="difficulties">The difficulties to choose from (Task 56), or null.</param>
+        public void UseEndless(EndlessConfig config, Func<int> newSeed = null, DifficultyBands difficulties = null)
+        {
+            bands = difficulties;
+            DropEndless();
+            endlessConfig = config;
+            endlessRead = true;
+            endlessSeed = newSeed;
+        }
+
+        void DropEndless()
+        {
+            endlessService?.Dispose();
+            endlessService = null;
+        }
+
+        /// <summary>
+        /// Chooses the difficulty of the next endless run (Task 56; null: it rises) and saves. The run and the level being
+        /// played stay as they are. False when nothing changed.
+        /// </summary>
+        public bool SelectEndlessDifficulty(string difficulty)
+        {
+            EndlessService service = Endless;
+            if (service == null || !service.Select(difficulty)) return false;
+            Save();
+            return true;
+        }
+
+        /// <summary>A new run (saved), its first stage begun to be made. False while a run is being played, or without the mode.</summary>
+        public bool StartEndless()
+        {
+            EndlessService service = Endless;
+            if (service == null || !service.Start()) return false;
+            Save();
+            service.Prepare();
+            return true;
+        }
+
+        /// <summary>
+        /// Plays the run's stage once it is made (<see cref="EndlessService.Ready"/>), from the beginning. False, and
+        /// nothing changes, for any other stage. The one after it begins to be made.
+        /// </summary>
+        public bool PlayEndless(EndlessStage stage, bool showStart = false)
+        {
+            EndlessService service = Endless;
+            if (service == null || stage == null || stage != service.Ready) return false;
+            LeaveStage();
+            if (!service.IsCurrent(stage)) return false; // giving it up was the last retry: the run is over
+            retries = 0;
+            boss = null;
+            dailyRun = null;
+            endless = stage;
+            if (service.Begin(stage)) Save(); // before it is played: the same level when the game is opened again
+            Begin(stage.Level, -1, showStart);
+            service.PrepareNext();
+            return true;
+        }
+
+        /// <summary>After a stage is cleared, the next one. False while it is not made yet (it begins to be): ask again.</summary>
+        public bool NextStage()
+        {
+            EndlessService service = Endless;
+            if (service == null || endless == null || service.Run == null || service.IsCurrent(endless)) return false;
+            if (service.Ready != null) return PlayEndless(service.Ready);
+            service.Prepare();
+            return false;
+        }
+
+        /// <summary>Ends the run (its result is kept) and saves. Its stage is no longer played. False without a run.</summary>
+        public bool EndEndless()
+        {
+            EndlessService service = Endless;
+            if (service == null || !service.End()) return false;
+            Save();
+            if (endless == null) return true;
+            endless = null;
+            Begin(level, -1, true);
+            return true;
+        }
+
+        /// <summary>The endless stage has had a crate sent and is not cleared: giving it up costs a retry.</summary>
+        public bool StageCostsRetry => endless != null && stageTouched && Endless != null && Endless.IsCurrent(endless);
+
+        /// <summary>The level can be started again: always, but for an endless stage cleared, or begun with no retry left.</summary>
+        public bool CanRestart => endless == null || (Endless != null && Endless.IsCurrent(endless) && (!stageTouched || Endless.Run.Retries > 0));
+
+        /// <summary>The endless stage is given up as it stands: a retry is spent, or, with none left, the run ends. Saved.</summary>
+        void GiveUpStage()
+        {
+            if (!StageCostsRetry) return;
+            stageTouched = false;
+            if (!Endless.UseRetry(endless)) Endless.End();
+            Save();
+        }
+
+        /// <summary>Another level takes the place of the endless stage.</summary>
+        void LeaveStage()
+        {
+            GiveUpStage();
+            endless = null;
+        }
+
+        void FinishEndless()
+        {
+            LevelResult result = PreviewResult();
+            if (Endless == null || !Endless.Clear(endless, result, out LevelReward reward)) return;
+            LastReward = reward;
+            flow.Finish(result);
+            Save(); // the run, the best and the coins in one snapshot
+            Endless.Prepare();
+            EndlessStageFinished?.Invoke(endless, result);
+            if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+        }
+
+        /// <summary>
+        /// Plays today's puzzle, on the start screen if <paramref name="showStart"/>. False while it is not made yet: it
+        /// begins to be made in the background, ask again (<see cref="DailyService.IsPreparing"/>).
+        /// </summary>
+        public bool OpenDaily(bool showStart = false)
+        {
+            DailyService service = Daily;
+            if (service == null) return false;
+            DailyPuzzle puzzle = service.Ready;
+            if (puzzle != null) return PlayDaily(puzzle, showStart);
+            service.Prepare();
+            return false;
+        }
+
+        /// <summary>
+        /// Plays this daily puzzle from the beginning. False, and nothing changes, when its id is one of the game's levels'
+        /// (its progress would be that level's).
+        /// </summary>
+        public bool PlayDaily(DailyPuzzle puzzle, bool showStart = false)
+        {
+            var run = new DailyRun(puzzle);
+            if (Catalog != null && Catalog.IndexOf(puzzle.Level.LevelId) >= 0)
+            {
+                Debug.LogWarning($"GameSessionDriver: the daily puzzle \"{puzzle.Level.LevelId}\" has the id of a level.", this);
+                return false;
+            }
+            retries = 0;
+            boss = null;
+            LeaveStage();
+            dailyRun = run;
+            Begin(puzzle.Level, -1, showStart);
+            return true;
+        }
+
+        void FinishDaily()
+        {
+            LevelResult result = PreviewResult();
+            PlayerProgress progress = IsTestLevel ? null : Progress;
+            if (!dailyRun.Finish(result, progress, progress != null ? Economy : null, out LevelReward reward)) return;
+            LastReward = reward;
+            flow.Finish(result);
+            if (progress != null) Save(); // the win and its coins in one snapshot
+            DailyFinished?.Invoke(dailyRun, result);
+            if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+        }
+
+        /// <summary>
+        /// The mechanic this level introduces (its JSON name), or null: the player has not won a level with it yet (Task 60,
+        /// <see cref="MechanicIntros"/>). Only for the game's own levels.
+        /// </summary>
+        public string NewMechanic { get; private set; }
+
+        string NewMechanicOf(LevelDefinition definition) => MechanicIntros.NewIn(definition, Levels, Catalog?.Progress);
+
         void Begin(LevelDefinition definition, int index, bool showStart)
         {
+            NewMechanic = index >= 0 ? NewMechanicOf(definition) : null;
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             undo.Clear();
             help.Clear();
+            stageTouched = false;
             LastReward = LevelReward.Nothing;
             UndoPolicy.NewLevel();
             WildPolicy.NewLevel();
@@ -529,7 +1073,9 @@ namespace CubeHaul.Presentation.Session
             session.SpeedChanged += OnSpeedChanged;
             loop = new SessionLoop(session) { AutoPlay = autoPlay };
             playing = index;
-            flow.Begin(showStart);
+            flow.MoreStages = boss != null && !boss.IsLastStage;
+            if (IsStageChanging) flow.BeginNextStage(); // the next stage's board, still behind the change
+            else flow.Begin(showStart);
             reported = flow.Screen;
             // The trucks first: cubes they are loading go back to the grid before it shows the new picture.
             if (trucks != null) trucks.Bind(session, grid);
@@ -541,10 +1087,17 @@ namespace CubeHaul.Presentation.Session
             LevelStarted?.Invoke(this);
         }
 
-        /// <summary>The same level again, from the beginning (the top bar's restart, the stuck panel's Retry).</summary>
+        /// <summary>
+        /// The same level again, from the beginning (the top bar's restart, the stuck panel's Retry). In a boss (Task 50)
+        /// the stage being played: the stages cleared before it stay cleared. Not during a stage change; a boss already
+        /// won starts over at its first stage. An endless stage begun (Task 55) costs a retry: false with none left.
+        /// </summary>
         public bool Restart()
         {
-            if (level == null) return false;
+            if (level == null || IsStageChanging) return false;
+            if (boss != null && boss.IsFinished) return RestartBoss();
+            if (!CanRestart) return false;
+            GiveUpStage();
             retries++;
             Begin(level, playing, false);
             return true;
@@ -579,18 +1132,38 @@ namespace CubeHaul.Presentation.Session
             GameSession s = loop.Session;
             // +1 Slot added by the auto player goes past the driver; a session undone to before it still counts the tally's.
             int slots = Math.Max(help.SlotAdds, s.SlotBoostUsed ? 1 : 0);
+            if (boss != null) return boss.ResultWith(StageHelp(), s.Game.Status == GameStatus.Won, retries, s.Speed, s.RealTime, StarRules);
             return new LevelResult(level.LevelId, s.Game.Status == GameStatus.Won, help.Hints, help.Undos, help.WildTrucks, help.Shuffles, slots,
                 retries, s.Speed, s.RealTime, StarRules);
+        }
+
+        /// <summary>The help of the boss's stage being played, with a +1 Slot the auto player added past the driver (as above).</summary>
+        LevelRunTally StageHelp()
+        {
+            var stage = new LevelRunTally();
+            stage.Add(help);
+            if (stage.SlotAdds == 0 && loop.Session.SlotBoostUsed) stage.RecordSlotAdd();
+            return stage;
         }
 
         /// <summary>
         /// Leaving the level for the menus (Task 30, docs/NAVIGATION.md): the same level back on its start screen, so
         /// nothing moves under the menus and the play left behind is not kept. The progress does not change (a level is
-        /// saved when it is won). False with no level.
+        /// saved when it is won). A boss goes back to its first stage: the stages cleared are not kept (Task 50). An
+        /// endless stage begun costs a retry, or, with none left, ends the run (Task 55). False with no level.
         /// </summary>
         public bool Leave()
         {
             if (level == null) return false;
+            if (boss != null)
+            {
+                boss.Reset();
+                retries = 0;
+                Begin(boss.StageLevel, -1, true);
+                return true;
+            }
+            GiveUpStage();
+            if (endless != null && (Endless == null || !Endless.IsCurrent(endless))) endless = null; // cleared, or the run is over
             Begin(level, playing, true);
             return true;
         }
@@ -620,14 +1193,16 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public int Tap(int column)
         {
-            if (loop == null) return -1;
+            if (loop == null || IsStageChanging) return -1;
             if (TapFilter != null && !TapFilter(column))
             {
                 TapFiltered?.Invoke(column);
                 return -1;
             }
             // Through the undo (Task 33): the session is frozen just before a tap that goes through.
-            return undo.Tap(loop.Session, column, loop.Clock.Remainder);
+            int slot = undo.Tap(loop.Session, column, loop.Clock.Remainder);
+            if (slot >= 0) stageTouched = true;
+            return slot;
         }
 
         /// <summary>
@@ -653,7 +1228,7 @@ namespace CubeHaul.Presentation.Session
                 if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NotAllowed) return UndoBlock.NotInChallenge;
                 UndoBlock b = undo.BlockerFor(loop.Session);
                 if (b == UndoBlock.Won) return b;
-                if (Paused || flow.Screen == FlowScreen.Start) return UndoBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return UndoBlock.NotPlaying;
                 if (b != UndoBlock.None) return b;
                 if (!UndoPolicy.CanUse(BoosterKind.Undo)) return UndoBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.Undo) == ChallengeBlock.NoBudget) return UndoBlock.NoBudget;
@@ -727,7 +1302,7 @@ namespace CubeHaul.Presentation.Session
                 if (TapFilter != null) return WildBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
                 if (status == GameStatus.Won) return WildBlock.Won;
-                if (Paused || flow.Screen == FlowScreen.Start) return WildBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return WildBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return WildBlock.Stuck;
                 if (!WildPolicy.CanUse(BoosterKind.WildTruck)) return WildBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.WildTruck) == ChallengeBlock.NoBudget) return WildBlock.NoBudget;
@@ -804,7 +1379,7 @@ namespace CubeHaul.Presentation.Session
                 if (TapFilter != null) return ShuffleBlock.Locked;
                 GameStatus status = loop.Session.Game.Status;
                 if (status == GameStatus.Won) return ShuffleBlock.Won;
-                if (Paused || flow.Screen == FlowScreen.Start) return ShuffleBlock.NotPlaying;
+                if (Paused || flow.Screen == FlowScreen.Start || IsStageChanging) return ShuffleBlock.NotPlaying;
                 if (status == GameStatus.Stuck) return ShuffleBlock.Stuck;
                 if (!ShufflePolicy.CanUse(BoosterKind.Shuffle)) return ShuffleBlock.NoneLeft;
                 if (ChallengeBlockerFor(EconomyProducts.Shuffle) == ChallengeBlock.NoBudget) return ShuffleBlock.NoBudget;
@@ -909,7 +1484,7 @@ namespace CubeHaul.Presentation.Session
         /// </summary>
         public bool AddSlot()
         {
-            if (loop == null || !loop.Session.CanAddSlot) return false;
+            if (loop == null || IsStageChanging || !loop.Session.CanAddSlot) return false;
             ChallengeBlock tactic = ChallengeBlockerFor(EconomyProducts.AddSlot);
             if (tactic != ChallengeBlock.None)
             {
@@ -940,7 +1515,7 @@ namespace CubeHaul.Presentation.Session
         /// +1 Slot is still there this level (the game's rule, and in a challenge its tactic allowed and affordable, Task
         /// 49; the coins are <see cref="CanAffordAddSlot"/>).
         /// </summary>
-        public bool CanAddSlot => loop != null && loop.Session.CanAddSlot && ChallengeBlockerFor(EconomyProducts.AddSlot) == ChallengeBlock.None;
+        public bool CanAddSlot => loop != null && !IsStageChanging && loop.Session.CanAddSlot && ChallengeBlockerFor(EconomyProducts.AddSlot) == ChallengeBlock.None;
 
         /// <summary>The coins for +1 Slot are there (always, with the economy off).</summary>
         public bool CanAffordAddSlot => CanAfford(EconomyProducts.AddSlot);
@@ -1232,7 +1807,8 @@ namespace CubeHaul.Presentation.Session
                 if (trucks != null) trucks.Render((float)loop.Alpha);
                 return;
             }
-            if (flow.Screen != FlowScreen.Start)
+            if (flow.Screen == FlowScreen.StageCleared && IsStageChanging) StepStageChange(seconds);
+            else if (flow.Screen != FlowScreen.Start)
             {
                 loop.Frame(seconds);
                 flow.Update(loop.Session, seconds);
@@ -1242,19 +1818,29 @@ namespace CubeHaul.Presentation.Session
             {
                 reported = flow.Screen;
                 GameSession s = loop.Session;
+                // A boss (Task 50): a stage before the last only opens the way to the next; the last ends it, once.
+                if (reported == FlowScreen.StageCleared && boss != null && boss.ClearStage(StageHelp(), s.RealTime)) StageCleared?.Invoke(boss);
+                if (reported == FlowScreen.Won && boss != null) FinishBoss();
+                if (reported == FlowScreen.Won && dailyRun != null && flow.Result == null) FinishDaily();
+                if (reported == FlowScreen.Won && endless != null && flow.Result == null) FinishEndless();
                 // Won: the level is completed with its result (stars, Task 36) and the next one opens, saved at once. The
                 // tutorial and levels from outside the catalog (playing < 0) record nothing.
                 if (reported == FlowScreen.Won && playing >= 0 && Catalog != null && flow.Result == null)
                 {
                     LevelResult result = PreviewResult();
+                    AchievementService achievements = Achievements; // opened before the win: what it unlocks is news
+                    WeeklyChallengeService weekly = OpenWeek(out _); // the week the win falls in, chosen from what was open before it
                     Catalog.Complete(playing, result);
                     // The coins for its new stars (Task 37), from the progress just recorded: paid once, saved with the win.
                     EconomyService e = Economy;
                     LastReward = e != null ? e.Reward(result.LevelId, result.ResultId) : LevelReward.Nothing;
+                    AchievementUpdate earned = achievements?.Update(AchievementFacts);
+                    weekly?.Record(Catalog, result);
                     flow.Finish(result);
                     Save();
                     LevelFinished?.Invoke(result);
                     if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
+                    if (earned != null && earned.Unlocked.Count > 0) AchievementsUnlocked?.Invoke(earned.Unlocked);
                 }
                 if (reported == FlowScreen.Won || reported == FlowScreen.Stuck)
                     Debug.Log($"{level.Name}: {(reported == FlowScreen.Won ? "won" : "stuck")} after {s.RealTime:0.0} s at {s.Speed}x, " +
@@ -1274,6 +1860,7 @@ namespace CubeHaul.Presentation.Session
 
         void OnDestroy()
         {
+            DropDaily();
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             if (trucks != null) trucks.Bind(null, null);
         }

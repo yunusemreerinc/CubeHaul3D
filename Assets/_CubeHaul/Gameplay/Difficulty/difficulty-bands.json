@@ -1,0 +1,33 @@
+{
+  "format": "cubehaul.difficulty-bands",
+  "schemaVersion": 1,
+  "algorithm": 1,
+  "attempts": 3,
+  "candidates": 4,
+  "bands": [
+    {
+      "id": "easy", "name": "Easy", "description": "Crates arrive in a handy order. Almost any order works.",
+      "winRate": { "min": 0.9, "max": 1, "target": 1 },
+      "grid": [28, 48], "cubes": [800, 2304], "colors": [2, 11],
+      "edges": ["all", "sides"], "shuffle": [0.2, 0.8], "slots": [5, 6], "mechanics": [0, 0]
+    },
+    {
+      "id": "medium", "name": "Medium", "description": "A little mixed up. Look before you tap.",
+      "winRate": { "min": 0.65, "max": 0.9, "target": 0.78 },
+      "grid": [28, 48], "cubes": [800, 2304], "colors": [3, 18],
+      "edges": ["all", "sides"], "shuffle": [0.4, 1.6], "slots": [5, 5], "mechanics": [0, 0]
+    },
+    {
+      "id": "hard", "name": "Hard", "description": "Well mixed, sometimes with fewer open sides. Plan ahead.",
+      "winRate": { "min": 0.45, "max": 0.65, "target": 0.55 },
+      "grid": [28, 48], "cubes": [800, 2304], "colors": [4, 20],
+      "edges": ["all", "sides", "bottom"], "shuffle": [1, 2.2], "slots": [5, 5], "mechanics": [0, 0]
+    },
+    {
+      "id": "expert", "name": "Expert", "description": "Fully mixed, now and then with one slot less. Every crate counts.",
+      "winRate": { "min": 0.1, "max": 0.45, "target": 0.3 },
+      "grid": [28, 48], "cubes": [800, 2304], "colors": [5, 24],
+      "edges": ["all", "sides"], "shuffle": [1.8, 3], "slots": [4, 5], "mechanics": [0, 0]
+    }
+  ]
+}

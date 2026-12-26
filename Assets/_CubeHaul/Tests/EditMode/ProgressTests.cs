@@ -35,7 +35,7 @@ namespace CubeHaul.Tests.EditMode
             PlayerProgress p = Progress("sunset", "strawberry", "mushroom");
             string text = ProgressCodec.Write(p);
             StringAssert.Contains("\"format\": \"cubehaul.progress\"", text);
-            StringAssert.Contains("\"schemaVersion\": 5", text); // the version this game writes (5 from Task 38)
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, text); // the version this game writes
             StringAssert.Contains("\"tutorialVersion\": 0", text);
             StringAssert.Contains("\"checksum\": ", text);
             ProgressReadResult r = ProgressCodec.Read(text);
@@ -131,7 +131,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(storage.Aside, Has.Member("garbage"));
 
             // A newer game's save is kept aside too before this game writes its own.
-            var newer = new MemoryProgressStorage { Main = ProgressCodec.Write(Progress("cat")).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": 7") };
+            var newer = new MemoryProgressStorage { Main = ProgressCodec.Write(Progress("cat")).Replace("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, "\"schemaVersion\": " + (PlayerProgress.CurrentSchemaVersion + 1)) };
             var s2 = new ProgressStore(newer);
             s2.Load();
             Assert.That(s2.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Reset));

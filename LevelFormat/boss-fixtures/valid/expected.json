@@ -1,0 +1,19 @@
+{
+  "two-stages.json": {
+    "warnings": []
+  },
+  "three-stages.json": {
+    "warnings": []
+  },
+  "mechanic-stage.json": {
+    "warnings": []
+  },
+  "stage-warning.json": {
+    "warnings": [
+      {
+        "code": "UNUSED_PALETTE_COLOR",
+        "path": "/stages/0/level/picture/palette/2"
+      }
+    ]
+  }
+}

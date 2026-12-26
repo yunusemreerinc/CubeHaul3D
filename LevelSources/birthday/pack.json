@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Birthday (three-tier cake to pin the tail)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "bday-three-tier-cake", "name": "Three-Tier Birthday Cake", "themeId": "birthday", "image": "bday-three-tier-cake.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "bday-musical-chairs", "name": "Musical Chairs", "themeId": "birthday", "image": "bday-musical-chairs.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "bday-balloon-dog", "name": "Balloon Dog", "themeId": "birthday", "image": "bday-balloon-dog.png", "gridSize": 48, "maxColors": 5, "edges": "sides", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "bday-present-stack", "name": "Stack of Presents", "themeId": "birthday", "image": "bday-present-stack.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.958},
+    {"levelId": "bday-birthday-train", "name": "Birthday Train", "themeId": "birthday", "image": "bday-birthday-train.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 5, "shuffle": 2, "targetWinRate": 0.917},
+    {"levelId": "bday-kitten-cupcake", "name": "Kitten and Cupcake", "themeId": "birthday", "image": "bday-kitten-cupcake.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.917},
+    {"levelId": "bday-birthday-sundae", "name": "Birthday Sundae", "themeId": "birthday", "image": "bday-birthday-sundae.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "bday-party-balloons", "name": "Bunch of Party Balloons", "themeId": "birthday", "image": "bday-party-balloons.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "bday-make-a-wish", "name": "Make a Wish", "themeId": "birthday", "image": "bday-make-a-wish.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.833},
+    {"levelId": "bday-party-puppy", "name": "Puppy in a Party Hat", "themeId": "birthday", "image": "bday-party-puppy.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.792},
+    {"levelId": "bday-surprise-box", "name": "Surprise in the Box", "themeId": "birthday", "image": "bday-surprise-box.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "bday-cake-slice", "name": "Slice of Birthday Cake", "themeId": "birthday", "image": "bday-cake-slice.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "bday-rabbit-in-the-hat", "name": "Rabbit in the Hat", "themeId": "birthday", "image": "bday-rabbit-in-the-hat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.708},
+    {"levelId": "bday-party-clown", "name": "Party Clown", "themeId": "birthday", "image": "bday-party-clown.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "bday-punch-bowl", "name": "Party Punch Bowl", "themeId": "birthday", "image": "bday-punch-bowl.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.667},
+    {"levelId": "bday-party-bunting", "name": "Party Bunting", "themeId": "birthday", "image": "bday-party-bunting.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "bday-birthday-card", "name": "Birthday Card", "themeId": "birthday", "image": "bday-birthday-card.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "bday-party-invitation", "name": "Party Invitation", "themeId": "birthday", "image": "bday-party-invitation.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "bday-birthday-badge", "name": "Birthday Badge", "themeId": "birthday", "image": "bday-birthday-badge.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "bday-paper-crown", "name": "Paper Party Crown", "themeId": "birthday", "image": "bday-paper-crown.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.5},
+    {"levelId": "bday-number-ten", "name": "Number Ten Balloons", "themeId": "birthday", "image": "bday-number-ten.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "bday-cake-pops", "name": "Cake Pops", "themeId": "birthday", "image": "bday-cake-pops.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.417},
+    {"levelId": "bday-sweet-jar", "name": "Jar of Party Sweets", "themeId": "birthday", "image": "bday-sweet-jar.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.375},
+    {"levelId": "bday-pin-the-tail", "name": "Pin the Tail", "themeId": "birthday", "image": "bday-pin-the-tail.png", "gridSize": 48, "maxColors": 7, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

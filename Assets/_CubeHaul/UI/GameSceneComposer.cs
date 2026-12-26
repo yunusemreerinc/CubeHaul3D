@@ -11,6 +11,7 @@ using CubeHaul.Presentation.Session;
 using CubeHaul.Presentation.Settings;
 using CubeHaul.Presentation.Themes;
 using CubeHaul.UI.Hud;
+using CubeHaul.UI.Boss;
 using CubeHaul.UI.Challenge;
 using CubeHaul.UI.Economy;
 using CubeHaul.UI.Hints;
@@ -74,6 +75,8 @@ namespace CubeHaul.UI
             public EconomyView Economy;
             /// <summary>A challenge level's tactic budget, costs and warnings (Task 49); shows nothing in a normal level.</summary>
             public ChallengeView Challenge;
+            /// <summary>A boss's badge, stage changes and completion panel (Task 50); shows nothing in a normal level.</summary>
+            public BossView Boss;
             public BoosterBar BoosterBar;
             public GameSettings Settings;
             public GameFeedback Feedback;
@@ -322,6 +325,13 @@ namespace CubeHaul.UI
 
             BuildOverlay(c, canvasGo.transform);
 
+            // A boss (Task 50, docs/BOSS.md): over the end panels' dim layer, under the menus and the leave dialog.
+            RectTransform bossLayer = Rect("Boss", canvasGo.transform);
+            Stretch(bossLayer);
+            c.Boss = bossLayer.gameObject.AddComponent<BossView>();
+            c.Boss.Configure(c.Session, c.Quality, c.Settings);
+            c.Flow.BossView = c.Boss;
+
             // Undo's reason card, over the end panels (its stuck panel button is one of them), Task 33, docs/UNDO.md.
             RectTransform undoLayer = Rect("Undo", canvasGo.transform);
             Stretch(undoLayer);
@@ -396,6 +406,7 @@ namespace CubeHaul.UI
             c.Navigation = navigation.gameObject.AddComponent<NavigationController>();
             c.Navigation.Configure(c.Session, c.Home, c.Menu, c.SettingsPanel);
             c.Navigation.Garage = c.Garage;
+            c.Boss.Navigation = c.Navigation;
         }
 
         static readonly Color PanelCard = new Color32(0xfb, 0xf4, 0xe8, 0xff);

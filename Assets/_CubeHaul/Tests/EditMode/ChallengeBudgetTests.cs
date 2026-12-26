@@ -217,6 +217,7 @@ namespace CubeHaul.Tests.EditMode
             for (int i = 0; i < repo.Count; i++)
             {
                 LevelDefinition level = repo.GetAt(i);
+                if (level.HasMechanics) continue; // Task 60's challenges have one (ContentPackTests)
                 Assert.That(level.Challenge(), Is.Null, level.LevelId);
                 Assert.That(ChallengeBudget.For(level), Is.Null, level.LevelId + ": no budget, every tactic as before");
             }

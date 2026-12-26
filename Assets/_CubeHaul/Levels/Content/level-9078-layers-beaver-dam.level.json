@@ -1,0 +1,150 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "layers-beaver-dam",
+  "themeId": "nature",
+  "name": "Beaver Dam, Stick on Stick",
+  "picture": {
+    "width": 22,
+    "height": 18,
+    "palette": ["#2e7d4f", "#17101f", "#b5471b", "#bfe3f7", "#7a4a21", "#ffffff", "#d9a066", "#2a93b8", "#e8c98a"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+       3, 3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3,
+       3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 1, 2, 1, 2, 2, 3, 3, 3, 3, 3, 3, 3,
+       3, 3, 3, 3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3,
+       3, 3, 3, 3, 3, 3, 4, 4, 4, 2, 2, 5, 2, 2, 4, 4, 3, 3, 3, 3, 3, 3,
+       3, 3, 3, 3, 3, 6, 4, 4, 4, 6, 2, 2, 2, 6, 4, 4, 4, 6, 3, 3, 3, 3,
+       7, 7, 7, 7, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 7, 7, 7, 7,
+       7, 7, 7, 7, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 7, 7, 7, 7,
+       7, 7, 7, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 7, 7, 7,
+       7, 7, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 6, 4, 4, 4, 4, 4, 7, 7,
+       7, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 7,
+       7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 5, 7, 7, 7, 7,
+       7, 7, 7, 5, 7, 7, 7, 7, 7, 7, 5, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7,
+       8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8,
+       8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8
+    ]
+  },
+  "edges": "sides",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["stacked"],
+    "stacked": {
+      "cubes": [
+        { "cell": 203, "color": 6 },
+        { "cell": 204, "color": 6 },
+        { "cell": 205, "color": 6 },
+        { "cell": 207, "color": 6 },
+        { "cell": 208, "color": 6 },
+        { "cell": 209, "color": 6 },
+        { "cell": 211, "color": 6 },
+        { "cell": 212, "color": 6 },
+        { "cell": 213, "color": 6 },
+        { "cell": 215, "color": 6 },
+        { "cell": 225, "color": 6 },
+        { "cell": 226, "color": 6 },
+        { "cell": 227, "color": 6 },
+        { "cell": 229, "color": 6 },
+        { "cell": 230, "color": 6 },
+        { "cell": 231, "color": 6 },
+        { "cell": 233, "color": 6 },
+        { "cell": 234, "color": 6 },
+        { "cell": 235, "color": 6 },
+        { "cell": 237, "color": 6 },
+        { "cell": 246, "color": 6 },
+        { "cell": 247, "color": 6 },
+        { "cell": 248, "color": 6 },
+        { "cell": 250, "color": 6 },
+        { "cell": 251, "color": 6 },
+        { "cell": 252, "color": 6 },
+        { "cell": 254, "color": 6 },
+        { "cell": 255, "color": 6 },
+        { "cell": 256, "color": 6 },
+        { "cell": 258, "color": 6 },
+        { "cell": 259, "color": 6 },
+        { "cell": 260, "color": 6 },
+        { "cell": 267, "color": 6 },
+        { "cell": 268, "color": 6 },
+        { "cell": 269, "color": 6 },
+        { "cell": 271, "color": 6 },
+        { "cell": 272, "color": 6 },
+        { "cell": 273, "color": 6 },
+        { "cell": 275, "color": 6 },
+        { "cell": 276, "color": 6 },
+        { "cell": 277, "color": 6 },
+        { "cell": 279, "color": 6 },
+        { "cell": 280, "color": 6 },
+        { "cell": 281, "color": 6 },
+        { "cell": 282, "color": 6 }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 27, "color": 7, "count": 12 },
+        { "id": 1, "color": 0, "count": 12 },
+        { "id": 23, "color": 4, "count": 12 },
+        { "id": 20, "color": 4, "count": 13 },
+        { "id": 24, "color": 5, "count": 4 },
+        { "id": 31, "color": 8, "count": 12 },
+        { "id": 15, "color": 3, "count": 13 },
+        { "id": 9, "color": 2, "count": 8 },
+        { "id": 5, "color": 0, "count": 12 },
+        { "id": 36, "color": 6, "count": 9 }
+      ],
+      [
+        { "id": 16, "color": 4, "count": 8 },
+        { "id": 22, "color": 4, "count": 11 },
+        { "id": 11, "color": 3, "count": 11 },
+        { "id": 25, "color": 6, "count": 6 },
+        { "id": 30, "color": 7, "count": 6 },
+        { "id": 26, "color": 6, "count": 14 },
+        { "id": 29, "color": 7, "count": 24 },
+        { "id": 6, "color": 1, "count": 4 },
+        { "id": 3, "color": 0, "count": 27 },
+        { "id": 37, "color": 6, "count": 9 }
+      ],
+      [
+        { "id": 2, "color": 0, "count": 8 },
+        { "id": 7, "color": 2, "count": 12 },
+        { "id": 32, "color": 8, "count": 8 },
+        { "id": 21, "color": 4, "count": 6 },
+        { "id": 19, "color": 4, "count": 12 },
+        { "id": 33, "color": 8, "count": 14 },
+        { "id": 12, "color": 3, "count": 10 },
+        { "id": 4, "color": 0, "count": 10 },
+        { "id": 35, "color": 6, "count": 9 },
+        { "id": 38, "color": 6, "count": 9 }
+      ],
+      [
+        { "id": 10, "color": 3, "count": 11 },
+        { "id": 17, "color": 4, "count": 7 },
+        { "id": 0, "color": 0, "count": 14 },
+        { "id": 13, "color": 3, "count": 14 },
+        { "id": 28, "color": 7, "count": 27 },
+        { "id": 34, "color": 8, "count": 10 },
+        { "id": 18, "color": 4, "count": 8 },
+        { "id": 14, "color": 3, "count": 9 },
+        { "id": 8, "color": 2, "count": 7 },
+        { "id": 39, "color": 6, "count": 9 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 1.5,
+    "targetWinRate": 0.6,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.5833333333333334,
+    "label": "Hard",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 124, "taps": 40}
+  }
+}

@@ -158,12 +158,19 @@ namespace CubeHaul.Tests.EditMode
             Board b = s.Game.Board;
             var trucks = new int[b.ColorCount];
             var cubes = new int[b.ColorCount];
+            void Add(Crate crate) // every color of a mixed one (Task 45)
+            {
+                for (int color = 0; color < trucks.Length; color++) trucks[color] += crate.CountOf(color);
+            }
             for (int k = 0; k < st.SlotCount; k++)
-                if (st.SlotAt(k) is Crate c) trucks[c.Color] += c.Count;
+                if (st.SlotAt(k) is Crate c) Add(c);
             for (int col = 0; col < st.ColumnCount; col++)
-                for (int r = 0; r < st.ColumnLength(col); r++) trucks[st.CrateAt(col, r).Color] += st.CrateAt(col, r).Count;
+                for (int r = 0; r < st.ColumnLength(col); r++) Add(st.CrateAt(col, r));
             for (int i = 0; i < b.CellCount; i++)
+            {
                 if (b.Cell(i) >= 0 && !b.IsClaimed(i)) cubes[b.Cell(i)]++;
+                if (b.UnderOf(i) >= 0) cubes[b.UnderOf(i)]++; // the one below a stacked cube (Task 46)
+            }
             Assert.That(trucks, Is.EqualTo(cubes), $"{where}: trucks to come = unclaimed cubes, per color");
         }
 

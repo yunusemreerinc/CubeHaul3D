@@ -73,7 +73,7 @@ Ayrıntılar: [docs/WILD_TRUCK.md](docs/WILD_TRUCK.md).
 
 Şema v2 bölümleri `rules` ile mekanik açabiliyor; ilki **gizemli küp** (Görev 42). Gerçek rengi bölüm verisinde,
 görünümü gizli: açılana kadar gri bir soru işareti, yolu kapatır ve kamyon hedefi olmaz. Klasik 44 bölüm v1 olarak
-değişmeden kalıyor; örnek bölüm (`LevelFormat/examples/mystery-gift.level.json`) yayında değil, Editor'de
+değişmeden kalıyor. Oyunda 60 mekanikli bölüm var (aşağıda, Görev 60). Örnek bölüm (`LevelFormat/examples/mystery-gift.level.json`) yayında değil, Editor'de
 **CubeHaul ▸ Levels ▸ Play Mystery Sample** ile oynanıyor. İkincisi **buzlu küp** (Görev 43): 1–3 katman buz, her
 ortogonal komşu toplanışında bir katman incelir; eriyene kadar yolu kapatır, sonra normal kamyonla toplanır. Örnek:
 `LevelFormat/examples/ice-window.level.json`, **CubeHaul ▸ Levels ▸ Play Ice Sample**. Üçüncüsü **anahtar ve kilit**
@@ -101,6 +101,44 @@ undo geri vermez, restart dolu başlatır, bütçe bitince oyun normal sürer. C
 `LevelFormat/examples/tactic-budget.level.json`, **CubeHaul ▸ Levels ▸ Play Challenge Sample**. Ayrıntılar:
 [docs/CHALLENGE.md](docs/CHALLENGE.md).
 Mekanikler şimdilik aynı bölümde birleşmez; tek istisna anahtar + yol. Ayrıntılar: [docs/MECHANICS.md](docs/MECHANICS.md).
+
+**Boss** (Görev 50) bir temanın final bulmacasıdır: arka arkaya 2–3 hazır tahta, her aşamada başka bir mekanik. Aradaki
+kazanma yıldız ve coin vermez; ödül yalnız son aşamadan sonra, bir kez verilir. Boss'lar ayrı geliştirme kataloğundadır
+(`LevelFormat/bosses`), oyunun bölümleri arasında değildir. **CubeHaul ▸ Levels ▸ Play Boss Sample**. Ayrıntılar:
+[docs/BOSS.md](docs/BOSS.md).
+
+**Daily Puzzle** (Görev 51) her UTC günü için, tarihten üretilip doğrulanan offline bir bulmacadır. Kaydı klasik
+bölümlerden ayrıdır, ödülü günde bir kezdir. Home'dan açılır. Ayrıntılar: [docs/DAILY.md](docs/DAILY.md).
+
+**Günlük giriş ödülü** (Görev 52) ekonomi açıkken Home'da her UTC günü bir kez alınan coin'dir; gün atlamanın cezası
+yoktur. Ayrıntılar: [docs/DAILY_GIFT.md](docs/DAILY_GIFT.md).
+
+**Başarımlar** (Görev 53) kazanılan bölümlerden hesaplanır, bir kez açılır ve bir kez coin verir; Home'dan görülür.
+Ayrıntılar: [docs/ACHIEVEMENTS.md](docs/ACHIEVEMENTS.md).
+
+**Haftalık görevler** (Görev 54) her ISO haftası (Pazartesi 00:00 UTC) oyuncunun yapabileceği 2–3 hedef seçer; ödülleri
+bir kez alınır, alınmayan ödül kaybolmaz. Ayrıntılar: [docs/WEEKLY.md](docs/WEEKLY.md).
+
+**Endless** (Görev 55) aynı resimlerden seed'li, doğrulanmış ve giderek zorlaşan aşamalar üretir; koşu, en iyi skor ve coin
+klasik ilerlemeden ayrıdır. Ayrıntılar: [docs/ENDLESS.md](docs/ENDLESS.md).
+
+**Zorluk seçimi** (Görev 56) Endless koşusunun zorluğunu belirler: Rising, Easy, Medium, Hard ya da Expert. Bantların ölçütleri
+`difficulty-bands.json`'dadır; oyunun kendi bölümleri değişmez. Ayrıntılar: [docs/DIFFICULTY_BANDS.md](docs/DIFFICULTY_BANDS.md).
+
+**Galeri** (Görev 57) kazanılan bölümlerin resimlerini yıldızlarıyla gösterir; kazanılmayanlar yer tutucudur. Home'dan açılır,
+yalnız okur. Ayrıntılar: [docs/GALLERY.md](docs/GALLERY.md).
+
+**Bölüm editörü** (Görev 21, 59; **CubeHaul ▸ Level Editor**) her mekaniğin bölümünü ve boss'u kod yazmadan yapar, doğrular,
+çözümünü gösterir ve dener; kataloğa yalnız doğrulanmış yeni bölüm girer. Ayrıntılar: [docs/LEVEL_EDITOR.md](docs/LEVEL_EDITOR.md).
+
+**İçerik paketi** (Görev 60): oyunda 6 temada **556 bölüm** var, 496'sı klasik, 60'ı mekanikli. Mekanikliler beş temanın
+sonunda; yeni kural ilk karşılaşmada başlangıç ekranında kısaca anlatılır, hepsi boostersız kazanılır. Ayrıntılar:
+[docs/CONTENT_PACK_100.md](docs/CONTENT_PACK_100.md), sayılar: [docs/CONTENT_REPORT.md](docs/CONTENT_REPORT.md), son test
+sonuçları: [docs/REGRESSION_REPORT.md](docs/REGRESSION_REPORT.md).
+
+```bash
+cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~ContentPackTests"
+```
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
@@ -253,9 +291,10 @@ Sahnedeki garaj testleri PlayMode'da (`GarageSceneTests`); bunlar yalnızca Unit
 
 ## Tema ortamları
 
-Beş tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`), Nature bahçe
-(`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Numbers renkli atölye
-(`workshop`). Fruits ve Food düz ahşap masada kalıyor.
+Oyundaki ve raftaki her tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`),
+Nature bahçe (`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Fruits meyve bahçesi
+(`orchard`), Food piknik (`picnic`). Raftaki 56 temanın da kendi ortamı hazır (atölye, deniz tabanı, ay üssü, kış,
+sınıf…).
 
 - **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
   değişmiyor.
@@ -320,7 +359,7 @@ adımda kesilirse kesilsin son geçerli kayıt geri yükleniyor. Ayrıntılar: [
 `dotnet test CubeHaul.Tests` EditMode testlerini NUnit 3.14 ile koşuyor; Unity ise NUnit 3.5 kullanıyor ve bazı
 assert'leri farklı değerlendiriyor. Örneğin tuple içindeki bir dizi Unity'de içeriğine göre değil referansa göre
 karşılaştırılıyor, bu yüzden 3.14'te geçen bir test Unity'de düşebiliyor. Aynı testler NUnit 3.5 ile de koşuyor; CI'da
-`unity-nunit` işi bu. Ayrıntılar: [docs/UNITY_PROJECT.md](docs/UNITY_PROJECT.md) §6.
+`unity-nunit` işleri bu. Ayrıntılar: [docs/UNITY_PROJECT.md](docs/UNITY_PROJECT.md) §6.
 
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.UnityNUnitRun

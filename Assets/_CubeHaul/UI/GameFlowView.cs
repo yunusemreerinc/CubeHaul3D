@@ -1,6 +1,9 @@
+using CubeHaul.Gameplay.Daily;
+using CubeHaul.Gameplay.Endless;
 using CubeHaul.Gameplay.Flow;
 using CubeHaul.Gameplay.Progress;
 using CubeHaul.Presentation.Session;
+using CubeHaul.UI.Boss;
 using CubeHaul.UI.Hud;
 using CubeHaul.UI.Menu;
 using UnityEngine;
@@ -16,7 +19,8 @@ namespace CubeHaul.UI
     /// <item><b>Won</b> ("Picture complete!"): the stars of the play and why, and the level's best (Task 36,
     /// docs/STARS.md); Next level; after a theme's last level, All themes (the theme menu, Task 20), or Back to level 1
     /// without themes. A level from outside the catalog (the tutorial, a test level) records nothing and shows no stars.</item>
-    /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry.</item>
+    /// <item><b>Stuck</b> ("Out of moves"): +1 Slot while the booster is left (free), Retry (in a boss: this stage).</item>
+    /// <item><b>StageCleared</b> (a boss between two stages, Task 50): the dim layer only, under BossView's curtain.</item>
     /// </list>
     /// Which one shows is <see cref="GameSessionDriver.Screen"/>: the won and stuck panels open only once every truck
     /// is home (GameFlow). Listeners are added at run time; the composer saves only the objects and references.
@@ -37,6 +41,15 @@ namespace CubeHaul.UI
         StarRow wonStars;
         [SerializeField, Tooltip("The won panel's text: why these stars, and the best (Task 36).")]
         Text wonBody;
+
+        [SerializeField, Tooltip("The boss's own panels (Task 50); without them a boss ends on the won panel.")]
+        BossView bossView;
+
+        public BossView BossView
+        {
+            get => bossView;
+            set => bossView = value;
+        }
 
         /// <summary>The won panel's text when there are no stars to show (a level from outside the catalog).</summary>
         public const string PlainWonBody = "Every cube was hauled away.";
@@ -85,6 +98,7 @@ namespace CubeHaul.UI
             driver = gameDriver;
             blocker = dim;
             startPanel = start;
+            startBody = null;
             wonPanel = won;
             stuckPanel = stuck;
             startTitle = startTitleText;
@@ -121,13 +135,56 @@ namespace CubeHaul.UI
         {
             FlowScreen screen = driver != null && driver.Session != null ? driver.Screen : FlowScreen.Playing;
             Show(startPanel, screen == FlowScreen.Start);
-            Show(wonPanel, screen == FlowScreen.Won);
+            Show(wonPanel, screen == FlowScreen.Won && !(driver.IsBoss && bossView != null)); // a boss has a panel of its own (Task 50)
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
-            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
+            if (screen == FlowScreen.Start) ShowIntro(driver.NewMechanic);
+            bool stage = screen == FlowScreen.Won && driver.IsEndless;
+            EndlessService endless = stage ? driver.Endless : null;
+            // The next endless stage may still be being made (Task 55): the button waits for it.
+            bool waits = endless != null && endless.IsPreparing;
+            if (nextButton != null && nextButton.interactable == waits) nextButton.interactable = !waits;
+            if (screen == FlowScreen.Won && nextLabel != null) nextLabel.text = stage ? (waits ? EndlessTexts.Preparing : endless != null && endless.HasFailed ? EndlessTexts.TryAgain : EndlessTexts.NextStage) : driver.IsDaily ? (DailyHome != null ? DailyTexts.Home : "Play again") : !driver.IsLastLevel ? "Next level" : ShowsThemes ? "All themes" : "Back to level 1";
             if (screen == FlowScreen.Won) ShowStars(driver.LastResult);
+            if (screen == FlowScreen.Stuck) ShowRetryLabel();
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
+        }
+
+        Text startBody;
+        string plainStartBody;
+
+        /// <summary>The start panel's text.</summary>
+        public Text StartBody
+        {
+            get
+            {
+                if (startBody == null && startPanel != null)
+                {
+                    Transform body = startPanel.transform.Find("Body");
+                    startBody = body != null ? body.GetComponent<Text>() : null;
+                    if (startBody != null) plainStartBody = startBody.text;
+                }
+                return startBody;
+            }
+        }
+
+        /// <summary>The start panel says what a rule new to the player does (Task 60), else its usual text.</summary>
+        void ShowIntro(string mechanic)
+        {
+            if (StartBody == null) return;
+            string text = MechanicIntros.TextOf(mechanic) ?? plainStartBody;
+            if (startBody.text != text) startBody.text = text;
+        }
+
+        /// <summary>"Retry"; in an endless run how many are left, or "End run" (Task 55).</summary>
+        void ShowRetryLabel()
+        {
+            Text label = retryButton != null ? retryButton.GetComponentInChildren<Text>(true) : null;
+            if (label == null) return;
+            EndlessRun run = driver.IsEndless ? driver.Endless?.Run : null;
+            string text = run != null ? EndlessTexts.RetryLabel(run.Retries) : "Retry";
+            if (label.text != text) label.text = text;
         }
 
         void ShowStars(LevelResult result)
@@ -139,7 +196,7 @@ namespace CubeHaul.UI
             }
             if (wonBody != null)
             {
-                string text = result != null ? StarTexts.WonBody(result) : PlainWonBody;
+                string text = driver.IsDaily ? DailyTexts.WonBody(driver.DailyRun, result) : driver.IsEndless && driver.Progress != null ? EndlessTexts.WonBody(driver.EndlessStage, result, driver.Progress.Endless) : result != null ? StarTexts.WonBody(result) : PlainWonBody;
                 if (wonBody.text != text) wonBody.text = text;
             }
         }
@@ -187,10 +244,18 @@ namespace CubeHaul.UI
         /// <summary>After a theme's last level the won panel leads to the theme menu.</summary>
         bool ShowsThemes => menu != null && driver != null && driver.ThemeIndex >= 0;
 
+        /// <summary>Where the won panel of a daily puzzle (Task 51) and the end of an endless run (Task 55) lead, or null: the puzzle is played again.</summary>
+        HomeView DailyHome => menu != null ? menu.Home : null;
+
         void OnNext()
         {
             if (!On(FlowScreen.Won) || (menu != null && menu.IsOpen)) return;
-            if (driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
+            if (driver.IsDaily && DailyHome != null)
+            {
+                driver.Leave();
+                DailyHome.Show();
+            }
+            else if (driver.IsLastLevel && ShowsThemes) menu.ShowThemes();
             else driver.NextLevel();
             Refresh();
         }
@@ -202,7 +267,16 @@ namespace CubeHaul.UI
 
         void OnRetry()
         {
-            if (On(FlowScreen.Stuck)) driver.Retry();
+            if (On(FlowScreen.Stuck) && !driver.Retry() && driver.IsEndless && driver.EndEndless())
+            {
+                // No retry left: the run's result, on the Endless page (Task 55).
+                HomeView home = DailyHome;
+                if (home != null)
+                {
+                    home.Show();
+                    home.OpenEndless();
+                }
+            }
             Refresh();
         }
     }

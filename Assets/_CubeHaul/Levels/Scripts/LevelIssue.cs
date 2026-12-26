@@ -55,7 +55,14 @@ namespace CubeHaul.Levels
         public const string RoadCollectCell = "ROAD_COLLECT_CELL";
         public const string RoadUnknownKey = "ROAD_UNKNOWN_KEY";
         public const string RoadNeverOpens = "ROAD_NEVER_OPENS";
+        // boss files (Task 50, docs/BOSS.md)
+        public const string BossStageId = "BOSS_STAGE_ID";
+        public const string BossStageTheme = "BOSS_STAGE_THEME";
+        public const string BossStageNeedsTray = "BOSS_STAGE_NEEDS_TRAY";
+        public const string BossStageMechanic = "BOSS_STAGE_MECHANIC";
         // repository (C# only: a set of level files, not one file)
+        /// <summary>A boss stage the greedy solver does not win (BossCatalog, Task 50).</summary>
+        public const string BossStageUnsolved = "BOSS_STAGE_UNSOLVED";
         public const string DuplicateLevelId = "DUPLICATE_LEVEL_ID";
         // warnings
         public const string UnusedPaletteColor = "UNUSED_PALETTE_COLOR";

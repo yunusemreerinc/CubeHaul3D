@@ -1,0 +1,95 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "keys-patrol-car",
+  "themeId": "cars",
+  "name": "Patrol Car Keys",
+  "picture": {
+    "width": 22,
+    "height": 14,
+    "palette": ["#cde6c8", "#e0394a", "#2a93b8", "#2f6fe0", "#ffffff", "#ffd23f", "#17101f", "#7f8894"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0,
+       0, 0, 0, 0, 3, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 0, 0, 0, 0,
+       0, 0, 0, 3, 3, 4, 4, 4, 4, 4, 4, 3, 4, 4, 4, 4, 4, 3, 3, 0, 0, 0,
+       0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0,
+       0, 5, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 5, 0,
+       0, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 0,
+       0, 3, 3, 6, 6, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 6, 6, 3, 3, 0,
+       0, 0, 0, 6, 6, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 0, 0, 0,
+       7, 7, 7, 5, 7, 7, 7, 7, 7, 7, 5, 7, 7, 7, 7, 7, 7, 5, 7, 7, 7, 7,
+       7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["keys"],
+    "keys": {
+      "cubes": [
+        { "cell": 274, "key": "gold" }
+      ],
+      "locks": [
+        { "cell": 183, "key": "gold" },
+        { "cell": 186, "key": "gold" },
+        { "cell": 189, "key": "gold" },
+        { "cell": 208, "key": "gold" }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 24, "color": 7, "count": 13 },
+        { "id": 0, "color": 0, "count": 14 },
+        { "id": 10, "color": 1, "count": 2 },
+        { "id": 18, "color": 4, "count": 10 },
+        { "id": 16, "color": 3, "count": 14 },
+        { "id": 8, "color": 0, "count": 14 },
+        { "id": 9, "color": 0, "count": 10 }
+      ],
+      [
+        { "id": 22, "color": 5, "count": 5 },
+        { "id": 2, "color": 0, "count": 9 },
+        { "id": 15, "color": 3, "count": 10 },
+        { "id": 14, "color": 3, "count": 24 },
+        { "id": 7, "color": 0, "count": 10 },
+        { "id": 20, "color": 4, "count": 8 },
+        { "id": 5, "color": 0, "count": 27 }
+      ],
+      [
+        { "id": 26, "color": 7, "count": 14 },
+        { "id": 1, "color": 0, "count": 13 },
+        { "id": 3, "color": 0, "count": 10 },
+        { "id": 19, "color": 4, "count": 13 },
+        { "id": 13, "color": 3, "count": 7 },
+        { "id": 6, "color": 0, "count": 12 }
+      ],
+      [
+        { "id": 25, "color": 7, "count": 14 },
+        { "id": 23, "color": 6, "count": 8 },
+        { "id": 12, "color": 3, "count": 12 },
+        { "id": 21, "color": 4, "count": 11 },
+        { "id": 4, "color": 0, "count": 13 },
+        { "id": 17, "color": 3, "count": 9 },
+        { "id": 11, "color": 2, "count": 2 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 1,
+    "targetWinRate": 0.9,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.9166666666666666,
+    "label": "Easy",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 71, "taps": 27}
+  }
+}

@@ -30,6 +30,7 @@ namespace CubeHaul.Tests.EditMode
         static ThemeSet themes, shelfThemes, allThemes;
         static string difficultiesText;
         static HashSet<string> sample;
+        static Dictionary<string, string> files;
 
         public static string ContentDir => ProjectPaths.Of("Assets/_CubeHaul/Levels/Content");
         public static string TiersDir => Path.Combine(ContentDir, "Tiers");
@@ -40,6 +41,10 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The levels (Levels/Content), in file order.</summary>
         public static LevelRepository Content => content ?? (content = LevelRepository.LoadDirectory(ContentDir).ThrowIfErrors());
+
+        /// <summary>The name of a level's file in Levels/Content.</summary>
+        public static string FileOf(string levelId) =>
+            (files ?? (files = Directory.GetFiles(ContentDir, "*.level.json").Select(Path.GetFileName).ToDictionary(f => LevelFile.Match(f).Groups[1].Value)))[levelId];
 
         /// <summary>Every level's five difficulties (Levels/Content/Tiers).</summary>
         public static LevelRepository Tiers => tiers ?? (tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors());
@@ -93,7 +98,18 @@ namespace CubeHaul.Tests.EditMode
         public static string DifficultiesText =>
             difficultiesText ?? (difficultiesText = File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/difficulties.json")));
 
-        /// <summary>The levels a quick run keeps: cube-hunt's ten and the first and last level of every theme.</summary>
+        /// <summary>The levels with the classic rules only, in file order: every one before Task 60's.</summary>
+        public static IEnumerable<string> ClassicIds => Content.LevelIds.Where(IsClassic);
+
+        /// <summary>The levels with a mechanic (Task 60, docs/CONTENT_PACK_100.md): one tray each and no difficulties.</summary>
+        public static IEnumerable<string> MechanicIds => Content.LevelIds.Where(id => !IsClassic(id));
+
+        public static bool IsClassic(string levelId) => !Content.Get(levelId).HasMechanics;
+
+        /// <summary>A theme's classic levels, as it played them before Task 60 put its new ones after them.</summary>
+        public static List<string> ClassicOf(string themeId) => Themes.Find(themeId).LevelIds.Where(IsClassic).ToList();
+
+        /// <summary>The levels a quick run keeps: cube-hunt's ten and every theme's first, last classic and last level.</summary>
         public static IReadOnlyCollection<string> Sample
         {
             get
@@ -104,6 +120,7 @@ namespace CubeHaul.Tests.EditMode
                     if (t.LevelIds.Count > 0)
                     {
                         s.Add(t.LevelIds[0]);
+                        s.Add(t.LevelIds.Last(IsClassic));
                         s.Add(t.LevelIds[t.LevelIds.Count - 1]);
                     }
                 return sample = s;
@@ -128,8 +145,18 @@ namespace CubeHaul.Tests.EditMode
         /// <summary>One case a key (level id, difficulty id or file name), in the Content category unless in the sample.</summary>
         public static IEnumerable<TestCaseData> Cases(IEnumerable<string> keys) => keys.Select(k => Tag(new TestCaseData(k), k));
 
-        /// <summary>A case of the level <paramref name="key"/>, put in the Content category unless the level is in the sample.</summary>
-        public static TestCaseData Tag(TestCaseData data, string key) => InSample(key) ? data : data.SetCategory(ContentCategory);
+        /// <summary>A case of the level <paramref name="key"/>, put in the Content category unless the level is in the sample.
+        /// Also in one of the categories Part1 to Part4, for CI to run side by side (Tools/dotnet/test-content.sh).</summary>
+        public static TestCaseData Tag(TestCaseData data, string key) =>
+            InSample(key) ? data : data.SetCategory(ContentCategory).SetCategory("Part" + PartOf(key));
+
+        /// <summary>1 to 4, the same on every run and machine (FNV-1a; string.GetHashCode is not).</summary>
+        static int PartOf(string key)
+        {
+            uint h = 2166136261;
+            foreach (char c in key) h = unchecked((h ^ c) * 16777619);
+            return (int)((h ^ (h >> 16)) % 4) + 1;
+        }
 
         public static void Forget()
         {

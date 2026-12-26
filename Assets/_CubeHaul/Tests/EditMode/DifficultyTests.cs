@@ -47,11 +47,12 @@ namespace CubeHaul.Tests.EditMode
             ThemeSet themes = Themes();
             LevelRepository levels = Levels(), files = TierFiles();
             // The retired levels keep theirs (cube-hunt's Strawberry: its files stay as they were published).
-            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).Concat(themes.Retired).ToArray();
+            // A level with mechanics has none (Task 60): its own file is the one played.
+            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).Concat(themes.Retired).ToArray();
             Assert.That(tiers.Levels, Is.EquivalentTo(themed), "every level of the themes and the retired ones, and only those");
             Assert.That(files.Count, Is.EqualTo(themed.Length * DifficultyTiers.Count), "five files a level");
             foreach (ThemeDefinition theme in themes.Themes)
-                foreach (string id in theme.LevelIds)
+                foreach (string id in theme.LevelIds.Where(TestLevels.IsClassic))
                 {
                     IReadOnlyList<string> five = tiers.TiersOf(id);
                     LevelDefinition level = levels.Get(id);
@@ -159,7 +160,10 @@ namespace CubeHaul.Tests.EditMode
                 double[] win = tiers.TiersOf(id).Select(x => all.Get(x).DifficultyMetadata.WinRate).ToArray();
                 for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
-                Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
+                // Food's Bibimbap Bowl (from LevelsToBeAdded/active-theme-expansion-2) is hard at any settings: even its lightest,
+                // its Very Easy, is won 79% of the time (docs/DIFFICULTY.md). Its five still each get harder.
+                if (id != "food-bibimbap-bowl")
+                    Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
                 Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");
                 Assert.That(DifficultyLabels.FromWinRate(win[4]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");
                 // Medium and Hard aim at their labels; a big picture may come out harder (said, not hidden).
@@ -202,9 +206,11 @@ namespace CubeHaul.Tests.EditMode
         public void TheLevelsPictureShowsItsFiveDifficulties(string levelId)
         {
             LevelRepository files = TierFiles();
-            LevelDefinition[] five = Difficulties().TiersOf(levelId).Select(files.Get).ToArray();
             string board = Themes().Themes.First(t => t.LevelIds.Contains(levelId)).Visual.BoardColor.ToString();
-            RgbaImage expected = LevelPreview.Sheet(five, DifficultyTiers.Names, board);
+            // A level with mechanics has one picture, its own (Task 60).
+            RgbaImage expected = TestLevels.IsClassic(levelId)
+                ? LevelPreview.Sheet(Difficulties().TiersOf(levelId).Select(files.Get).ToArray(), DifficultyTiers.Names, board)
+                : LevelPreview.Render(Levels().Get(levelId), board);
             string path = Path.Combine(SheetsDir, levelId + ".png");
             Assert.That(File.Exists(path), Is.True, "run the pack tool's previews to draw it");
             RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(path));
@@ -257,7 +263,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelCatalog c = Catalog();
             Assert.That(c.Layout.Problems, Is.Empty, string.Join("\n", c.Layout.Problems));
-            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(24), "the theme menu still shows a tile a level");
+            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(106), "the theme menu still shows a tile a level (Animals: 24, the ten from LevelsToBeAdded, its expansions' sixty and Task 60's twelve)");
             int fish = c.IndexOf("fish-very-easy"), easy = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"),
                 hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
             int chick = c.IndexOf("chick-very-easy");

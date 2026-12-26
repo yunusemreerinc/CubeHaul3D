@@ -58,6 +58,8 @@ dokunuştan sonra hız değiştirildiyse geri alma eski hızı da geri getiriyor
 - Yeniden başlatma, başka bölüm, Leave: geri alınacak bir şey yok.
 - Başlangıç ekranında, menü açıkken, duraklatılmışken ve **öğreticide** yok.
 
+**Boss (Görev 50):** undo aşamanın başından geriye gitmez; aşama geçişinde kapalıdır ([BOSS.md](BOSS.md) §3).
+
 ## 4. Geri alırken
 
 `GameSessionDriver.Undo()`:

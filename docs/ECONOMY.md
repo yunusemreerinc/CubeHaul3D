@@ -51,7 +51,7 @@ yardımla 20 coin ediyor.
 {
   "format": "cubehaul.economy", "schemaVersion": 1,
   "prices": { "hint": 10, "undo": 5, "wild-truck": 30, "shuffle": 20, "add-slot": 25 },
-  "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15 }
+  "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15, "daily": 30, "calendar": [10, 15, 20, 25, 30, 35, 50] }
 }
 ```
 
@@ -150,6 +150,38 @@ kontrol edilir: önce bütçe (`NoBudget` / izin yok `NotInChallenge`), sonra co
 ikisini de öder, yine yalnızca işe yaradıktan sonra. Ekranda coin fiyatı düğmenin sağ üstündeki altın rozette, taktik
 maliyeti sol üstteki turkuaz rozette; bakiye hapı solda, `Tactics n/m` hapı sağda. Kazanç ödülü normal yıldız ödülüdür.
 
+### Günlük bulmaca ödülü (Görev 51)
+
+Bir günün Daily Puzzle'ı ilk kazanıldığında `rewards.daily` (30 coin) bir kez ödenir. Hangi günün ödeyeceğine kayıttaki
+günlük defter karar verir (son kazanılan günden yeni olmalı), cüzdanın `rewardedStars` alanına yazılmaz ve
+`Reconcile` bu ödülü sonradan ödemez. `daily` alanı olmayan eski bir ekonomi dosyası 0 sayılır ([`DAILY.md`](DAILY.md) §3).
+
+### Günlük giriş ödülü (Görev 52)
+
+Ekonomi açıkken oyuncu her UTC günü Home'dan `rewards.calendar`'ın sıradaki adımını alır. Coin ve alınan gün aynı
+kayıtta birlikte değişir; gün atlamak adımı sıfırlamaz ([`DAILY_GIFT.md`](DAILY_GIFT.md)).
+
+### Başarım ödülü (Görev 53)
+
+Bir başarımın coin'i, onu açan kazanmayla aynı kayıtta bir kez verilir (`achievement-<id>`). Verilemezse (cüzdan dolu,
+ekonomi kapalı) borç kalır ve sonra bir kez ödenir ([`ACHIEVEMENTS.md`](ACHIEVEMENTS.md) §3).
+
+### Haftalık görev ödülü (Görev 54)
+
+Biten bir haftalık görevin coin'ini oyuncu bir kez alır (`weekly-<hafta>-<görev>`); coin ve işaret aynı kayıttadır. Hafta
+geçse de alınmayan ödül bekler ([`WEEKLY.md`](WEEKLY.md) §4).
+
+### Endless ödülü (Görev 55)
+
+Endless'ın ilk 30 aşamasının her biri, hangi koşuda geçilirse geçilsin, bir kez 10 coin verir (`endless-stage-<n>`;
+değerler `endless.json`'da). Verilemezse sonraki geçilen aşamada ödenir ([`ENDLESS.md`](ENDLESS.md) §5).
+
+### Boss ödülü (Görev 50)
+
+Boss'un ara aşamaları coin vermez. Son aşamadan sonra boss'un kendi id'siyle normal yıldız ödülü ödenir: koşu başına bir
+kez (`BossRun.Finish`), yıldız başına bir kez (cüzdan), sonuçla aynı kayıtta. Aşamalardaki harcamalar normal harcamadır
+([`BOSS.md`](BOSS.md) §3).
+
 ## 5. Kayıt, commit sınırı ve çökme kurtarma
 
 Cüzdan, ilerleme kaydının içinde (`PlayerProgress.Wallet`). Coin ve ilerleme **tek sürümlü tek bir snapshot**:
@@ -158,7 +190,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 5,
+  "schemaVersion": 11,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -193,7 +225,7 @@ aynı dosyada, aynı sağlama toplamıyla, aynı atomik yazmayla (Görev 29) kay
 - Şema 1–3 kayıtlar kayıpsız okunuyor; cüzdan boş geliyor (0 coin, başlangıç verilmedi, ödenmiş yıldız yok). Bir
   sonraki kayıt güncel şemayı yazıyor (Görev 38'den beri 5: kamyon skinleri, [TRUCK_SKINS.md](TRUCK_SKINS.md)). Eski
   sağlama toplamları değişmedi.
-- Daha yeni bir oyunun kaydı (şema 6+) kullanılmıyor.
+- Daha yeni bir oyunun kaydı (şema 12+) kullanılmıyor.
 - Görev 38: `EconomyService.TrySpend(amount, subject)` booster olmayan bir şeye (bir kamyon skinine) coin harcıyor.
   Yalnızca ekonomi açıkken ve tutulan coin'ler dışında yeterli coin varsa çalışıyor; reddedilirse hiçbir şey
   ödenmiyor (`EconomyOff`, `NotEnoughCoins`, `InvalidAmount`).

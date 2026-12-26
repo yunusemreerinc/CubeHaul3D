@@ -73,7 +73,6 @@ namespace CubeHaul.UI
             set
             {
                 locked = value;
-                if (restartButton != null) restartButton.interactable = !value;
                 Update();
             }
         }
@@ -113,15 +112,18 @@ namespace CubeHaul.UI
         void Update()
         {
             if (driver == null || driver.Session == null) return;
-            // Previous / next go only to open levels (Task 19); with nowhere to go they are off.
+            // Off in an endless stage begun with no retry left (Task 55).
+            bool restart = !locked && driver.CanRestart;
+            if (restartButton != null && restartButton.interactable != restart) restartButton.interactable = restart;
+            // Previous / next go only to open levels (Task 19); with nowhere to go, or in a boss (Task 50), a daily puzzle (Task 51) or an endless stage (Task 55), they are off.
             if (previousButton != null)
             {
-                bool back = !locked && (driver.PlayingIndex < 0 || driver.CanBrowse(-1));
+                bool back = !locked && !driver.IsBoss && !driver.IsDaily && !driver.IsEndless && (driver.PlayingIndex < 0 || driver.CanBrowse(-1));
                 if (previousButton.interactable != back) previousButton.interactable = back;
             }
             if (nextButton != null)
             {
-                bool forward = !locked && (driver.PlayingIndex < 0 || driver.CanBrowse(+1));
+                bool forward = !locked && !driver.IsBoss && !driver.IsDaily && !driver.IsEndless && (driver.PlayingIndex < 0 || driver.CanBrowse(+1));
                 if (nextButton.interactable != forward) nextButton.interactable = forward;
             }
             if (addSlotButton == null) return;

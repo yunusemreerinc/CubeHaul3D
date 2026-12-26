@@ -79,7 +79,7 @@ namespace CubeHaul.Tests.EditMode
 
         static Kind KindOf(string name) => name == "progress" ? ProgressKind : SettingsKind;
         static string Cut(string text) => text.Substring(0, text.Length / 2);
-        static string Newer(string text) => System.Text.RegularExpressions.Regex.Replace(text, "\"schemaVersion\": [0-9]+", "\"schemaVersion\": 9");
+        static string Newer(string text) => System.Text.RegularExpressions.Regex.Replace(text, "\"schemaVersion\": [0-9]+", "\"schemaVersion\": 999");
 
         // ---- The states a write can start from: the files there are (by suffix) and the last good value ----
 
@@ -378,7 +378,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(storage.Main, Is.EqualTo(ProgressV1), "loading does not touch the file");
             // The next save writes it as the current schema (5 since Task 38), with the same content.
             string v2 = ProgressCodec.Write(p);
-            StringAssert.Contains("\"schemaVersion\": 5", v2);
+            StringAssert.Contains("\"schemaVersion\": " + PlayerProgress.CurrentSchemaVersion, v2);
             StringAssert.Contains("\"tutorialVersion\": 0", v2);
             Assert.That(ProgressCodec.Read(v2).Progress.ContentEquals(p), Is.True);
 

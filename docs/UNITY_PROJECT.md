@@ -170,7 +170,7 @@ EditMode testleri proje kökünü çalışma dizininden bulur (`ProjectPaths`). 
 
 EditMode testleri Unity'nin ana iş parçacığında koşar; testler sürerken editörün yanıt vermemesi bundandır. Bölümler
 çoğaldıkça (307 bölüm, 1535 zorluk dosyası) bölüm başına testler çok uzadı. En büyük kazanç **raf**: geliştirme
-sırasında oyunda yalnızca altı tema (146 bölüm) var, diğerleri `LevelShelf/`'te ve test edilmiyor
+sırasında oyunda yalnızca altı tema (556 bölüm) var, diğerleri `LevelShelf/`'te ve test edilmiyor
 ([LEVEL_PACK.md §6](LEVEL_PACK.md)); tam `dotnet test` 46 dakikadan 5 dakikaya indi. Ayrıca:
 
 - **Önbellek (`Tests/EditMode/TestLevels.cs`):** Bölümler, zorlukları, temalar ve `difficulties.json` bir test koşusunda
@@ -199,8 +199,18 @@ sırasında oyunda yalnızca altı tema (146 bölüm) var, diğerleri `LevelShel
   ```
 - **GitHub Actions (`.github/workflows/tests.yml`):** Her PR'da ve `main`'e her push'ta Unity'siz testler:
   - `quick` işi: `.meta` denetimi, `Content` dışı testler ve TypeScript testleri.
-  - `content` işleri: `Content` kategorisi üç parçada yan yana (zorluklar, paketler, kurallar).
-  - `unity-nunit` işi: bütün EditMode testleri bir kez daha, Unity'nin NUnit 3.5'iyle (`CubeHaul.UnityNUnitRun`, §6).
+  - `content` işi: `Content` kategorisi, aynı makinede dört süreçte yan yana (`Tools/dotnet/test-content.sh`).
+    `TestLevels.Tag` her vakayı `Part1`–`Part4` kategorilerinden birine koyar. Son süreç ilk üçte olmayan her şeyi
+    koşar; parçası olmayan bir `Content` testi de dışarıda kalmaz.
+  - `unity-nunit` işleri: bütün EditMode testleri bir kez daha, Unity'nin NUnit 3.5'iyle (`CubeHaul.UnityNUnitRun`, §6);
+    iki işte (`quick` ve `content`).
+  - Hepsi **Release** derlemesiyle: aynı testler, Debug'ın iki katından hızlı.
+
+  Yerelde aynı ağır testler:
+
+  ```bash
+  Tools/dotnet/test-content.sh CubeHaul.Tests
+  ```
 
   Depo açık olduğu için dakikalar ücretsiz. Unity'nin kendi EditMode/PlayMode koşusu yine Unity'li bir makinede.
 

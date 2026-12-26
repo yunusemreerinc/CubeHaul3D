@@ -24,7 +24,8 @@ Aşağıdaki kurallar temasız (tek liste) kullanım için geçerli. Kayıt biç
 ## 2. Bölümler çalışma anında yükleniyor, üretilmiyor
 
 - Bölümler `LevelLibrary` asset'inden `TextAsset` JSON olarak çalışma anında okunuyor (`LevelRepository`).
-- Her bölüm dosyasında resim, tepsi ve slot sayısı hazır (bake edilmiş). Oyun hiçbir zaman seed'den bölüm üretmiyor:
+- Her bölüm dosyasında resim, tepsi ve slot sayısı hazır (bake edilmiş). Oyun bir bölümü hiçbir zaman seed'den üretmiyor
+  (tek istisna katalog dışındaki günlük bulmaca, [DAILY.md](DAILY.md)):
   - Tepsisi olmayan bir bölüm oynanamıyor; `CreateGame` hata veriyor.
   - Her açılışta aynı bölümler aynı sırayla geliyor.
 - **Yayın kilidi:** `Levels/published-levels.json` yayınlanan her bölümün sırasını, temasını ve içeriğinin SHA-256
@@ -67,7 +68,7 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 ```json
 {
   "format": "cubehaul.progress",
-  "schemaVersion": 5,
+  "schemaVersion": 11,
   "selectedLevelId": "mushroom",
   "completedLevelIds": ["strawberry"],
   "tutorialVersion": 1,
@@ -75,6 +76,15 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
   "resultSequence": 1,
   "wallet": { "balance": 145, "transactionSequence": 2, "starterGranted": true, "rewardedStars": { "strawberry": 3 } },
   "garage": { "ownedSkinIds": ["mini"], "selectedSkinId": "mini" },
+  "daily": { "2026-12-24": { "stars": 3, "coins": 30 } },
+  "gift": { "lastDay": "2026-12-25", "step": 1, "lastGrantId": "gift-2026-12-25" },
+  "achievements": { "levels-1": { "version": 1, "paid": true } },
+  "weekly": { "week": "2026-W52",
+    "tasks": [{ "id": "levels-3", "kind": "levels", "target": 3, "coins": 30, "claimed": false }],
+    "levels": ["strawberry"], "themes": ["fruits"], "perfect": ["strawberry"], "owed": [] },
+  "endless": { "runs": 3, "run": { "number": 3, "seed": 1234, "stage": 5, "score": 1290, "retries": 2, "source": "generated", "difficulty": "hard" },
+    "bestStage": 9, "bestScore": 2800, "paidStage": 9, "last": { "stages": 9, "score": 2800, "difficulty": null },
+    "selected": "hard", "bests": [{ "difficulty": "hard", "stage": 4, "score": 1290 }] },
   "checksum": "…"
 }
 ```
@@ -91,10 +101,28 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
     okunuyor; önceden kazanılan bölümler sonradan coin üretmiyor.
   - Şema 5 (Görev 38) kamyon skinlerini (`garage`: açılan skin id'leri ve seçili skin) ekledi
     ([TRUCK_SKINS.md](TRUCK_SKINS.md)). Coin ile alınan skin ve ödenen coin aynı snapshot'ta yazılıyor. Şema 1–4 kayıtlar
-    boş garajla (varsayılan kamyon) okunuyor. Bir sonraki kayıt şema 5 yazıyor.
+    boş garajla (varsayılan kamyon) okunuyor.
+  - Şema 6 (Görev 51) kazanılan günlük bulmacaları (`daily`: UTC tarihi → en iyi yıldız ve ödenen coin, eskiden yeniye)
+    ekledi ([DAILY.md](DAILY.md)). `completedLevelIds` ve `bestStars`'a girmiyorlar. Şema 1–5 kayıtlar kazanılmış gün
+    olmadan okunuyor.
+  - Şema 7 (Görev 52) günlük giriş ödülünü (`gift`: son alınan gün, sıradaki adım, son ödülün kimliği) ekledi
+    ([DAILY_GIFT.md](DAILY_GIFT.md)). Coin'iyle aynı snapshot'ta yazılıyor. Şema 1–6 kayıtlar hiç alınmamış olarak
+    okunuyor.
+  - Şema 8 (Görev 53) açılan başarımları (`achievements`: ID, açıldığı sürüm, coin'i verildi mi) ekledi
+    ([ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Şema 1–7 kayıtlar başarımsız okunuyor; bilinen kazanmaların hak ettikleri oyun
+    açılınca açılıyor.
+  - Şema 9 (Görev 54) haftalık görevleri (`weekly`: hafta, seçilen görevler, o hafta kazanılanlar, eski haftalardan
+    bekleyen ödüller) ekledi ([WEEKLY.md](WEEKLY.md)). Şema 1–8 kayıtlar haftasız okunuyor.
+  - Şema 10 (Görev 55) Endless modunu (`endless`: süren koşu, en iyi aşama ve puan, coin'i ödenen aşama, son koşunun
+    sonucu) ekledi ([ENDLESS.md](ENDLESS.md)). Şema 1–9 kayıtlar koşusuz okunuyor.
+  - Şema 11 (Görev 56) `endless`'a seçilen zorluğu (`selected`), koşuların zorluğunu (`difficulty`) ve her zorluğun en
+    iyisini (`bests`) ekledi ([DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md)). Şema 10'daki koşu ve skorlar olduğu gibi kalıyor. Bir
+    sonraki kayıt şema 11 yazıyor.
   - Daha yeni bir oyunun kaydı kullanılmıyor, kenara kopyalanıyor.
 - **Sağlama toplamı:** Şema sürümü, seçili bölüm, tamamlananlar, (şema 2'den itibaren) öğretici sürümü ve (şema 3'ten
-  itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan ve (şema 5'ten itibaren) garaj üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
+  itibaren) en iyi yıldızlar ile sonuç sayısı, (şema 4'ten itibaren) cüzdan, (şema 5'ten itibaren) garaj,
+  (şema 6'dan itibaren) günlük bulmacalar, (şema 7'den itibaren) günlük ödül, (şema 8'den itibaren) başarımlar, (şema 9'dan itibaren) haftalık görevler ve (şema 10'dan itibaren) Endless
+  üzerinden FNV-1a (32 bit). Eski şemaların sağlama toplamı değişmedi. Yarım kalmış ya da
   elle değiştirilmiş kayıt tanınıyor; bir kısmı bile kullanılmıyor.
 - **Güvenli yazma (Görev 29, [SAVE_RELIABILITY.md](SAVE_RELIABILITY.md)):**
   1. Yeni metin önce `progress.json.tmp`'ye tam olarak yazılıyor, diske yazdırılıyor ve geri okunuyor.
@@ -123,6 +151,10 @@ Oyun sahnesi (`GameSessionDriver.SaveProgress`, sahne kurucusu açıyor) kaydı
 - **Çıkarılan bölüm:** Tamamlanma bilgisi kayıtta saklanıyor (bölüm geri gelirse yine tamamlanmış görünüyor).
   Diğerleri etkilenmiyor.
 - **Seçili bölüm artık yoksa ya da kilitliyse:** Açık ve tamamlanmamış ilk bölüm açılıyor.
+
+**Boss (Görev 50):** tamamlanan boss `completed` ve `stars` alanlarına `bossId` ile yazılır; aşama id'leri hiç yazılmaz,
+yarım boss kaydedilmez, şema değişmez. Katalogda olmayan id'ler gibi bölüm sayacını ve kilitleri etkilemez
+([BOSS.md](BOSS.md) §3).
 
 ## 6. Testler
 

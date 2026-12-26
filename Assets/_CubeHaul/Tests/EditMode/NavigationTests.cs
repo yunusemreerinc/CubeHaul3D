@@ -25,10 +25,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(all.Where(ScreenNavigation.IsAvailable), Is.EqualTo(new[]
             {
                 ScreenRoute.Home, ScreenRoute.Themes, ScreenRoute.Levels, ScreenRoute.Difficulties, ScreenRoute.Gameplay, ScreenRoute.Settings,
-                ScreenRoute.Garage,
+                ScreenRoute.Garage, ScreenRoute.Gallery, ScreenRoute.Achievements, ScreenRoute.Weekly, ScreenRoute.Endless,
             }));
             Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Garage), Is.True, "built in Task 41: Home leads there");
-            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.False, "not built yet: no button leads there");
+            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.True, "built in Task 57: Home leads there");
+            Assert.That(ScreenNavigation.IsAvailable((ScreenRoute)99), Is.False);
         }
 
         [Test]
@@ -41,6 +42,41 @@ namespace CubeHaul.Tests.EditMode
             // Settings and the leave dialog over it still close first.
             Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Garage, FlowScreen.Start, settingsOpen: true, garageConfirmOpen: true)), Is.EqualTo(BackAction.CloseSettings));
             Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage, dialog: true)), Is.EqualTo(BackAction.CloseLeaveDialog));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheOpenedPictureThenTheGallery()
+        {
+            // Task 57.
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Gallery, FlowScreen.Playing, galleryCardOpen: true)), Is.EqualTo(BackAction.CloseGalleryCard));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Gallery, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseGallery));
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Gallery, FlowScreen.Start, settingsOpen: true, galleryCardOpen: true)), Is.EqualTo(BackAction.CloseSettings));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Gallery), Is.EqualTo(ScreenRoute.Home));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheEndlessPageForHome()
+        {
+            // Task 55.
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Endless, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseEndless));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Endless), Is.EqualTo(ScreenRoute.Home));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheWeeklyTasksForHome()
+        {
+            // Task 54.
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Weekly, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseWeekly));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Weekly), Is.EqualTo(ScreenRoute.Home));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheAchievementsForHome()
+        {
+            // Task 53: Home is under them, whatever level is under Home.
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Achievements)), Is.EqualTo(BackAction.CloseAchievements));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Achievements, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseAchievements));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Achievements), Is.EqualTo(ScreenRoute.Home));
         }
 
         [Test]

@@ -5,6 +5,7 @@ Oyun artık doğrudan tema kartlarında değil, **Home** (ana menü) ekranında 
 ```
 Home ──Play/Continue──────────────► Bölüm (başlangıç ekranı) ─► Oynanıyor ─► Sonuç (Won / Stuck)
   │                                    ▲
+  ├──Daily Puzzle──► Günün bulmacası (başlangıç ekranı) ─► … ─► Home (Görev 51)
   └──Themes──► Tema kartları ─► Temanın bölümleri ─► (Zorluklar) ─┘
   └──Settings (her ekranın üstünde açılabilir)
 ```
@@ -14,11 +15,10 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 ## 1. Rotalar
 
-`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`.
+`ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`, `Weekly`, `Endless`.
 
-- `ScreenNavigation.IsAvailable(route)`: `Gallery` henüz yapılmadığı için `false`; ona giden **hiçbir düğme yok**.
-  Çalışmayan düğme gösterilmiyor. `Garage` Görev 41'de eklendi ve artık `true` (Home'da **Garage** düğmesi,
-  [GARAGE.md](GARAGE.md)).
+- `ScreenNavigation.IsAvailable(route)`: rotanın ekranı yapıldı mı. Son eksik olan `Gallery` Görev 57'de eklendi
+  ([GALLERY.md](GALLERY.md)); artık hepsi `true`. Çalışmayan düğme gösterilmiyor.
 - `ScreenNavigation.Parent(route)`: her rotanın geri gittiği yer. Zorluklar → Bölümler → Temalar → Home. Bölüm →
   temanın bölümleri. Her rota en çok dört adımda Home'a varıyor, döngü yok.
 
@@ -29,12 +29,18 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 | Öğe | Ne gösteriyor / ne yapıyor |
 |---|---|
+| **Günlük ödül kartı** | Günün ödülü ve **Collect** (Görev 52, [DAILY_GIFT.md](DAILY_GIFT.md)). Yalnız ekonomi açıkken; en üstte |
 | Başlık | "CubeHaul" |
 | İlerleme satırı ve çubuk | `12/146 levels · 3/6 themes open`. Temasız oyunda yalnızca `12/146 levels` |
 | **Play / Continue** | Yeni oyuncuda (hiç kazanılmış bölüm ve kayıtlı seçim yok) "Play", sonra "Continue". Altında açılacak bölüm yazıyor, ör. `Animals · 3/24 · Frog` |
+| **Daily Puzzle** | Günün bulmacası (Görev 51, [DAILY.md](DAILY.md)). İkinci satırı: kazanıldı mı ve 00:00 UTC'ye kalan süre. İlk açılışta "Preparing…". Havuzu olmayan oyunda gizli |
 | **Themes** | Tema kartları. Temasız oyunda gizli |
+| **Weekly** | Haftalık görevler sayfası, Home'un üstünde (Görev 54, [WEEKLY.md](WEEKLY.md)). Themes'in yanında; altında ilerleme ya da `Reward ready`. Görev dosyası olmayan oyunda gizli |
 | **Garage** | Kamyon garajı (Görev 41, [GARAGE.md](GARAGE.md)). Bölümsüz oyunda gizli |
+| **Achievements** | Başarımlar sayfası, Home'un üstünde (Görev 53, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Garage'ın yanında; başarım dosyası olmayan oyunda gizli |
+| **Endless** | Endless sayfası, Home'un üstünde (Görev 55, [ENDLESS.md](ENDLESS.md)). Settings'in yanında; altında bekleyen aşama ya da en iyi. Dosyası ya da resim havuzu olmayan oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
+| **Gallery** | Kazanılan resimlerin galerisi, Home'un üstünde (Görev 57, [GALLERY.md](GALLERY.md)). How to play'in yanında; altında toplanan resim sayısı. Bölümsüz oyunda gizli |
 | **How to play** | Öğretici, baştan (Görev 31, [TUTORIAL.md](TUTORIAL.md)). Yeni oyuncuda öğretici Home'dan önce kendiliğinden açılıyor |
 
 Özet `HomeSummary.For(catalog)` ile, Home her açıldığında katalogdan yeniden okunuyor.
@@ -46,7 +52,10 @@ ilk açık ve bitmemiş bölüm. **Kilitli bölüm asla açılmıyor**; kayıt k
   ve bölüm **olduğu gibi** sürüyor. Yeni oturum açılmıyor, hiçbir şey kaybolmuyor.
 - Değilse bölüm başlangıç ekranında açılıyor (`GameSessionDriver.OpenLevel(index, true)`).
 
-Home ilerlemeyi okuyor ama **hiçbir şey yazmıyor**. Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
+Home ilerlemeyi okuyor ama kendiliğinden **hiçbir şey yazmıyor**; yalnız oyuncu günlük ya da haftalık bir
+ödülü alınca (Görev 52, 54), önceki bir kayıt başarısız olduysa, eski bir kaydın hak ettiği başarımlar ilk kez açılınca
+(Görev 53) ya da yeni bir hafta başlayınca (Görev 54) yazıyor. Endless sayfası koşu başlarken ve
+biterken yazıyor (Görev 55). Kayıt ve bölüm davranışı Görev 19, 20 ve 29'daki gibi.
 
 ## 3. Geri tuşu (ESC / Android geri)
 
@@ -60,11 +69,16 @@ katmandan başlıyor:**
 | Ayarlar açık | Ayarları kapatıyor. Altındaki ekran neyse ona dönülüyor |
 | Garajın satın alma sorusu açık | Soruyu kapatıyor, hiçbir şey ödenmiyor (`CloseGarageConfirm`, Görev 41) |
 | Garaj | Home'a (`GarageToHome`, Görev 41) |
+| Başarımlar | Sayfayı kapatıyor, altında Home var (`CloseAchievements`, Görev 53) |
+| Haftalık görevler | Sayfayı kapatıyor, altında Home var (`CloseWeekly`, Görev 54) |
+| Endless sayfası | Kapatıyor, altında Home var (`CloseEndless`, Görev 55) |
+| Galeride açılmış resim | Resmi kapatıyor, galeri kalıyor (`CloseGalleryCard`, Görev 57) |
+| Galeri | Kapatıyor, altında Home var (`CloseGallery`, Görev 57) |
 | Zorluklar / Bölümler | Bir sayfa geri |
 | Tema kartları | Home'a. Home'suz bir sahnede (testler) alttaki bölüme ya da hiçbir yere |
 | Home | Hiçbir şey. Oyun kendini kapatmıyor |
 | Bölüm **oynanıyor** | "Leave this level?" soruluyor |
-| Bölüm başlangıç ekranında / Won / Stuck | Sormadan temanın bölümlerine (temasızsa Home'a) |
+| Bölüm başlangıç ekranında / Won / Stuck | Sormadan temanın bölümlerine (temasızsa Home'a; Endless aşamasında Endless sayfasına) |
 
 **Çıkış onayı yalnızca aktif oyunda** (`FlowScreen.Playing`) gösteriliyor
 (`ScreenNavigation.NeedsLeaveConfirm`). Başlangıç ekranında kaybedilecek bir şey yok. Won ve Stuck'ta deneme zaten

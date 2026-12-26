@@ -17,6 +17,9 @@ namespace CubeHaul.Gameplay.Environments
         Leaves,
         Petals,
         Dust,
+        Snow,
+        Bubbles,
+        Confetti,
     }
 
     /// <summary>
@@ -281,7 +284,43 @@ namespace CubeHaul.Gameplay.Environments
                     P(PropKinds.Can, 478, 500, "paintRed", High),
                 });
 
-            return new EnvironmentCatalog(new[] { table, wild, garden, town, desk, workshop });
+            // Fruits: an orchard in clover: laden trees, a fruit stall, baskets and big ripe fruit.
+            var orchard = new EnvironmentDefinition("orchard", "Orchard", GroundKind.Clover, PaletteColor.Parse("#ffffff"),
+                Light("#fcf5ef", 1.15, "#dcd5d1", "#b5a8a1", "#7c6b64"), AmbientKind.Petals, 14, new[]
+                {
+                    P("fruit-tree", 29.3, 509, "paintRed", scale: 1.15), P("strawberry", 70.6, 503, "paintRed", scale: 1.75), P("pineapple", 108.8, 511.8, "gold", scale: 1.55),
+                    P("fruit-basket", 306.3, 509, "paintRed", scale: 1.45), P("watermelon", 351.1, 507.2, "paintRed", scale: 1.7), P("cherries", 397.3, 509, "paintRed", scale: 1.7),
+                    P("cherries", 46.2, 479.9, "paintRed", Medium, scale: 0.8), P("grapes", 90.4, 478.9, "plum", Medium, scale: 0.75), P("strawberry", 332.2, 479.8, "paintRed", Medium, scale: 0.8),
+                    P("cherries", 376.4, 479.9, "paintRed", Medium, scale: 0.8), P("cherries", 4.8, 140, "paintRed", Medium, 90), P("grapes", 414.6, 175, "plum", Medium, 90),
+                    P("strawberry", 4.6, 255, "paintRed", Medium, scale: 0.7), P("cherries", 415.2, 290, "paintRed", Medium, 90), P("grapes", 5.4, 370, "plum", Medium, 90),
+                    P("strawberry", 415.4, 405, "paintRed", Medium, scale: 0.7),
+                    P("fruit-tree", -35, 170, "pumpkin", High, scale: 1.6), P("fruit-stall", -100, 215, "paintRed", High, scale: 1.6), P("watermelon", -41, 262, "paintRed", High, scale: 1.85),
+                    P("fruit-basket", -98.5, 320, "coral", High, scale: 1.9), P("banana", -39.5, 352, "paintYellow", High, scale: 1.9), P("fruit-tree", -97, 420, "rose", High, scale: 1.6),
+                    P("pineapple", -38, 440, "gold", High, scale: 1.9), P("grapes", -105, 510, "plum", High, scale: 1.9), P("ladder", -34.5, 512, "woodLight", High, scale: 1.9),
+                    P("banana", 459.5, 170, "paintYellow", High, scale: 1.9), P("grapes", 517, 215, "plum", High, scale: 1.9), P("fruit-tree", 458, 262, "pumpkin", High, scale: 1.6),
+                    P("fruit-basket", 523, 320, "coral", High, scale: 1.9), P("pineapple", 456.5, 352, "gold", High, scale: 1.9), P("citrus-slice", 521.5, 420, "paintYellow", High, scale: 1.9),
+                    P("watermelon", 455, 440, "paintRed", High, scale: 1.85), P("fruit-tree", 522, 506.8, "rose", High, scale: 1.6), P("ladder", 459, 512, "woodLight", High, scale: 1.9),
+                });
+
+            // Food: a picnic on a checked cloth: a basket, pizza, burgers and something sweet.
+            var picnic = new EnvironmentDefinition("picnic", "Picnic", GroundKind.Gingham, PaletteColor.Parse("#ffffff"),
+                Light("#fcf6ef", 1.15, "#dbd5d0", "#b4a9a0", "#7a6d62"), AmbientKind.None, 0, new[]
+                {
+                    P("burger", 30.8, 508.7, "paintRed", scale: 1.5), P("soda-cup", 71.4, 512.3, "paintRed", scale: 1.7), P("fries", 108.1, 511.5, "paintRed", scale: 1.75),
+                    P("ice-cream-cone", 300, 512.7, "petalPink", scale: 1.35), P("pizza", 344.2, 501.2, "paintRed", scale: 1.7), P("donut", 396.7, 508, "rose", scale: 1.7),
+                    P("sauce-bottle", 46.2, 478.8, "paintRed", Medium, scale: 0.7), P("donut", 90.4, 477.7, "petalPink", Medium), P("soda-cup", 298.4, 479, "paintBlue", Medium, scale: 0.6),
+                    P("sauce-bottle", 407.6, 478.8, "gold", Medium, scale: 0.7), P("sauce-bottle", 5.5, 140, "paintRed", Medium), P("donut", 415.3, 175, "petalPink", Medium, scale: 0.5),
+                    P("soda-cup", 4.8, 255, "paintBlue", Medium, scale: 0.8), P("sauce-bottle", 414.5, 290, "gold", Medium), P("sauce-bottle", 5.5, 370, "paintRed", Medium),
+                    P("donut", 415.3, 405, "petalPink", Medium, scale: 0.5),
+                    P("picnic-basket", -35, 170, "paintRed", High, scale: 1.9), P("pizza", -100, 215, "coral", High, scale: 1.5), P("ice-cream-cone", -41, 262, "mint", High, scale: 1.75),
+                    P("burger", -98.5, 320, "paintRed", High, scale: 1.9), P("fries", -39.5, 352, "paintBlue", High, scale: 1.9), P("donut", -97, 420, "rose", High, scale: 1.9),
+                    P("hot-dog", -38, 440, "coral", High, scale: 1.75), P("soda-cup", -105, 510, "teal", High, scale: 1.9), P("picnic-basket", -34.5, 508.8, "paintRed", High, scale: 1.9),
+                    P("fries", 459.5, 170, "paintBlue", High, scale: 1.9), P("soda-cup", 517, 215, "teal", High, scale: 1.9), P("ice-cream-cone", 458, 262, "mint", High, scale: 1.75),
+                    P("donut", 523, 320, "rose", High, scale: 1.9), P("picnic-basket", 456.5, 352, "paintRed", High, scale: 1.9), P("burger", 521.5, 420, "paintRed", High, scale: 1.9),
+                    P("hot-dog", 455, 440, "coral", High, scale: 1.75), P("pizza", 522, 504, "coral", High, scale: 1.5), P("fries", 459, 512, "paintBlue", High, scale: 1.9),
+                });
+
+            return new EnvironmentCatalog(new[] { table, wild, garden, town, desk, workshop, orchard, picnic }.Concat(ShelfEnvironments.All()));
         }
 
         // ---- The file ----
@@ -435,7 +474,7 @@ namespace CubeHaul.Gameplay.Environments
             Unknown(v, EnvironmentFields, where, problems);
             string name = v.Get("name")?.String;
             if (string.IsNullOrWhiteSpace(name)) problems.Add(where + " has no name");
-            if (!TryEnum(v.Get("ground")?.String, out GroundKind ground)) problems.Add($"{where}: ground must be one of wood, grass, tiles");
+            if (!TryEnum(v.Get("ground")?.String, out GroundKind ground)) problems.Add($"{where}: ground must be one of {string.Join(", ", Enum.GetNames(typeof(GroundKind))).ToLowerInvariant()}");
             PaletteColor tint = Color(v, "groundTint", where, problems);
             EnvironmentLight light = ReadLight(v.Get("light"), where, problems);
             AmbientKind ambient = AmbientKind.None;
@@ -445,7 +484,7 @@ namespace CubeHaul.Gameplay.Environments
             else
             {
                 Unknown(a, AmbientFields, where + " ambient", problems);
-                if (!TryEnum(a.Get("kind")?.String, out ambient)) problems.Add($"{where}: ambient kind must be one of none, leaves, petals, dust");
+                if (!TryEnum(a.Get("kind")?.String, out ambient)) problems.Add($"{where}: ambient kind must be one of {string.Join(", ", Enum.GetNames(typeof(AmbientKind))).ToLowerInvariant()}");
                 JsonValue c = a.Get("count");
                 if (c == null || !c.IsInteger || c.Number < 0 || c.Number > EnvironmentRules.MaxAmbient)
                     problems.Add($"{where}: ambient count must be 0..{EnvironmentRules.MaxAmbient}");

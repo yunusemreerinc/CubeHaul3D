@@ -16,6 +16,11 @@ namespace CubeHaul.Gameplay.Flow
         Won,
         /// <summary>"Out of moves": +1 Slot while it is left, Retry.</summary>
         Stuck,
+        /// <summary>
+        /// A boss's stage is cleared and the next one is on its way (Task 50, docs/BOSS.md): not a win, nothing is
+        /// recorded, and nothing can be played until the next stage is there.
+        /// </summary>
+        StageCleared,
     }
 
     /// <summary>
@@ -59,6 +64,25 @@ namespace CubeHaul.Gameplay.Flow
         public static int VisualPending(GameSession session) =>
             session == null ? 0 : session.TrucksOut + session.Scheduler.FlightCount;
 
+        /// <summary>
+        /// The game being played is a boss's stage with another after it (Task 50): winning it opens
+        /// <see cref="FlowScreen.StageCleared"/> instead of the won panel. False in every normal level.
+        /// </summary>
+        public bool MoreStages { get; set; }
+
+        /// <summary>The next stage's board is in place behind the stage change (Task 50): still <see cref="FlowScreen.StageCleared"/>.</summary>
+        public void BeginNextStage()
+        {
+            Settled = 0;
+            Result = null;
+        }
+
+        /// <summary>The stage change is over: the next stage is played.</summary>
+        public void EndStageChange()
+        {
+            if (Screen == FlowScreen.StageCleared) Set(FlowScreen.Playing);
+        }
+
         /// <summary>A new level: on the start screen, or straight into play.</summary>
         public void Begin(bool showStart)
         {
@@ -76,7 +100,7 @@ namespace CubeHaul.Gameplay.Flow
         /// <summary>After the session's frame: opens the end panel when the game is over and everything is home, or closes it when +1 Slot un-stuck the game.</summary>
         public void Update(GameSession session, double realSeconds)
         {
-            if (session == null || Screen == FlowScreen.Start) return;
+            if (session == null || Screen == FlowScreen.Start || Screen == FlowScreen.StageCleared) return;
             GameStatus status = session.Game.Status;
             if (status == GameStatus.Playing)
             {
@@ -91,7 +115,7 @@ namespace CubeHaul.Gameplay.Flow
                 return;
             }
             Settled += Math.Max(0, realSeconds);
-            if (Settled >= PanelDelay) Set(status == GameStatus.Won ? FlowScreen.Won : FlowScreen.Stuck);
+            if (Settled >= PanelDelay) Set(status != GameStatus.Won ? FlowScreen.Stuck : MoreStages ? FlowScreen.StageCleared : FlowScreen.Won);
         }
 
         /// <summary>The level after <paramref name="index"/>; after the last one, the first again (main.ts goToLevel).</summary>

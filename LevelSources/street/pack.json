@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Street (sidewalk to billboard)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "sidewalk", "name": "Sidewalk", "themeId": "street", "image": "sidewalk.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "grit-bin", "name": "Grit Bin", "themeId": "street", "image": "grit-bin.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "bollard", "name": "Bollard", "themeId": "street", "image": "bollard.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "street-lamp", "name": "Street Lamp", "themeId": "street", "image": "street-lamp.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "planter-barrier", "name": "Planter Barrier", "themeId": "street", "image": "planter-barrier.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "recycling-bin", "name": "Recycling Bin", "themeId": "street", "image": "recycling-bin.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "street-name-sign", "name": "Street Name Sign", "themeId": "street", "image": "street-name-sign.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "bench", "name": "Bench", "themeId": "street", "image": "bench.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "dog-waste-bin", "name": "Dog Waste Bin", "themeId": "street", "image": "dog-waste-bin.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "cat-shelter", "name": "Cat Shelter", "themeId": "street", "image": "cat-shelter.png", "gridSize": 48, "maxColors": 15, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.791},
+    {"levelId": "fire-hydrant", "name": "Fire Hydrant", "themeId": "street", "image": "fire-hydrant.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "traffic-camera", "name": "Traffic Camera", "themeId": "street", "image": "traffic-camera.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.75},
+    {"levelId": "signpost", "name": "Signpost", "themeId": "street", "image": "signpost.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.708},
+    {"levelId": "storm-drain", "name": "Storm Drain", "themeId": "street", "image": "storm-drain.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "manhole-cover", "name": "Manhole Cover", "themeId": "street", "image": "manhole-cover.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "advertising-column", "name": "Advertising Column", "themeId": "street", "image": "advertising-column.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "pedestrian-light", "name": "Pedestrian Light", "themeId": "street", "image": "pedestrian-light.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "street-cabinet", "name": "Street Cabinet", "themeId": "street", "image": "street-cabinet.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "utility-pole", "name": "Utility Pole", "themeId": "street", "image": "utility-pole.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.541},
+    {"levelId": "newsstand", "name": "Newsstand", "themeId": "street", "image": "newsstand.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "parking-meter", "name": "Parking Meter", "themeId": "street", "image": "parking-meter.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.458},
+    {"levelId": "convex-mirror", "name": "Convex Mirror", "themeId": "street", "image": "convex-mirror.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "vending-machine", "name": "Vending Machine", "themeId": "street", "image": "vending-machine.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "billboard", "name": "Billboard", "themeId": "street", "image": "billboard.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

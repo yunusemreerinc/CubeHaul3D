@@ -13,11 +13,13 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Task 39 acceptance, engine-free (docs/ENVIRONMENTS.md): the five themes get five environments told apart even on
-    /// Low; no decoration, nor anything the camera shows of it, covers the board, the ramp, the slots or the tray on any
+    /// Task 39 acceptance, engine-free (docs/ENVIRONMENTS.md): the first themes (and Fruits and Food after them) get
+    /// environments told apart even on Low; no decoration, nor anything the camera shows of it, covers the board, the
+    /// ramp, the slots or the tray on any
     /// screen shape or safe area; Low draws fewer props, no prop shadows and no ambient particles; every environment
     /// keeps to the shared palette and light; the file is the built-in catalog and anything wrong or unknown in it is
-    /// refused; themes.json names the environments in a versioned, backward compatible field.
+    /// refused; themes.json names the environments in a versioned, backward compatible field. The shelf's themes have
+    /// environments of their own, held to the same rules, each with something only it has beside the ramp even on Low.
     /// </summary>
     public class EnvironmentTests
     {
@@ -25,10 +27,11 @@ namespace CubeHaul.Tests.EditMode
         static EnvironmentCatalog Builtin => EnvironmentCatalog.Builtin;
         static IEnumerable<EnvironmentDefinition> Themed => Builtin.Environments.Where(e => e.Id != EnvironmentCatalog.DefaultId);
 
-        /// <summary>The task's five themes and the environment each wears.</summary>
-        static readonly (string theme, string environment)[] Five =
+        /// <summary>The task's five themes, then Fruits and Food, and the environment each wears.</summary>
+        static readonly (string theme, string environment)[] First =
         {
             ("animals", "wild"), ("nature", "garden"), ("cars", "town"), ("letters", "desk"), ("numbers", "workshop"),
+            ("fruits", "orchard"), ("food", "picnic"),
         };
 
         // ---- The file and the themes ----
@@ -48,18 +51,18 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheFiveThemesWearFiveEnvironments()
+        public void TheFirstThemesWearTheirEnvironments()
         {
             ThemeSet all = TestLevels.AllThemes;
-            foreach ((string theme, string environment) in Five)
+            foreach ((string theme, string environment) in First)
             {
                 ThemeDefinition t = all.Find(theme);
                 Assert.That(t, Is.Not.Null, theme);
                 Assert.That(t.Visual.Environment, Is.EqualTo(environment), theme);
                 Assert.That(Builtin.Find(environment), Is.Not.Null, environment);
             }
-            Assert.That(Five.Select(f => f.environment).Distinct().Count(), Is.EqualTo(5));
-            // Numbers is on the shelf (its levels are not in the game yet); the other four are played.
+            Assert.That(First.Select(f => f.environment).Distinct().Count(), Is.EqualTo(First.Length));
+            // Numbers is on the shelf (its levels are not in the game yet); the others are played.
             Assert.That(TestLevels.Themes.Find("numbers"), Is.Null);
             Assert.That(TestLevels.ShelfThemes.Find("numbers"), Is.Not.Null);
             // Every environment a theme names exists; a theme naming none shows the table.
@@ -69,28 +72,87 @@ namespace CubeHaul.Tests.EditMode
                 if (id != null) Assert.That(Builtin.Find(id), Is.Not.Null, $"{t.ThemeId}: \"{id}\"");
                 else Assert.That(Builtin.Resolve(id), Is.SameAs(Builtin.Default), t.ThemeId);
             }
-            Assert.That(TestLevels.Themes.Find("fruits").Visual.Environment, Is.Null, "Fruits keeps the table");
-            Assert.That(TestLevels.Themes.Find("food").Visual.Environment, Is.Null, "Food keeps the table");
+            Assert.That(Builtin.Resolve(null), Is.SameAs(Builtin.Default), "a theme naming none: the table");
             Assert.That(Builtin.Resolve("castle"), Is.SameAs(Builtin.Default), "an unknown environment: the table");
         }
 
         [Test]
         public void EveryEnvironmentIsToldApartEvenOnLow()
         {
-            var five = Five.Select(f => Builtin.Find(f.environment)).ToArray();
-            foreach (EnvironmentDefinition e in five)
+            var first = First.Select(f => Builtin.Find(f.environment)).ToArray();
+            foreach (EnvironmentDefinition e in first)
                 Assert.That(e.PropsFor(QualityTier.Low).Count(), Is.GreaterThanOrEqualTo(5), e.Id + ": enough to see on Low");
-            for (int i = 0; i < five.Length; i++)
-                for (int j = i + 1; j < five.Length; j++)
+            for (int i = 0; i < first.Length; i++)
+                for (int j = i + 1; j < first.Length; j++)
                 {
-                    EnvironmentDefinition a = five[i], b = five[j];
+                    EnvironmentDefinition a = first[i], b = first[j];
                     var kindsA = new HashSet<string>(a.PropsFor(QualityTier.Low).Select(p => p.Kind));
                     var kindsB = new HashSet<string>(b.PropsFor(QualityTier.Low).Select(p => p.Kind));
                     Assert.That(kindsA.Overlaps(kindsB), Is.False, $"{a.Id} and {b.Id}: different things around the ramp");
                     Assert.That(a.Ground == b.Ground && a.GroundTint.Equals(b.GroundTint), Is.False, $"{a.Id} and {b.Id}: different ground");
                     Assert.That(a.Light.ContentEquals(b.Light), Is.False, $"{a.Id} and {b.Id}: their own light");
                 }
-            Assert.That(five.Select(e => e.Ground).Distinct().Count(), Is.EqualTo(3), "grass, tiles and wood");
+            Assert.That(first.Select(e => e.Ground).Distinct().Count(), Is.EqualTo(5), "grass, tiles, wood, clover and gingham");
+        }
+
+        // ---- The shelf's themes ----
+
+        [Test]
+        public void EveryEnvironmentIsOneThemesOwn()
+        {
+            // In the game or on the shelf. A new theme may still name none: it shows the table until it gets one.
+            string[] named = TestLevels.AllThemes.Themes.Select(t => t.Visual.Environment).Where(id => id != null).ToArray();
+            Assert.That(named.Length, Is.GreaterThanOrEqualTo(62), "the six played, Numbers and the shelf's other 55");
+            Assert.That(named, Is.Unique, "no two themes share one");
+            Assert.That(Themed.Select(e => e.Id), Is.EquivalentTo(named), "every environment is some theme's, and there is one for every name");
+        }
+
+        [Test]
+        public void EveryEnvironmentHasItsOwnGroundAndThingsBesideTheRamp()
+        {
+            EnvironmentDefinition[] all = Themed.ToArray();
+            for (int i = 0; i < all.Length; i++)
+                for (int j = i + 1; j < all.Length; j++)
+                {
+                    EnvironmentDefinition a = all[i], b = all[j];
+                    Assert.That(a.Ground == b.Ground && a.GroundTint.Equals(b.GroundTint), Is.False, $"{a.Id} and {b.Id}: different ground");
+                }
+            // What a phone on Low shows of it is seen in no other environment.
+            var users = all.SelectMany(e => e.PropsFor(QualityTier.Low).Select(p => p.Kind).Distinct()).GroupBy(k => k).ToDictionary(g => g.Key, g => g.Count());
+            foreach (EnvironmentDefinition e in all)
+                Assert.That(e.PropsFor(QualityTier.Low).Any(p => users[p.Kind] == 1), Is.True, e.Id + ": something only it has, on Low");
+        }
+
+        [Test]
+        public void EveryPropModelFitsItsBoxAndStandsOnTheGround()
+        {
+            Assert.That(PropKinds.All.Select(s => s.Kind), Is.Unique);
+            var used = new HashSet<string>(Builtin.Environments.SelectMany(e => e.Props).Select(p => p.Kind));
+            foreach (PropShape shape in PropModels.Shapes)
+            {
+                Assert.That(used, Does.Contain(shape.Kind), "a model no environment uses");
+                Assert.That(PropModels.TryGet(shape.Kind, out IReadOnlyList<PropPart> parts), Is.True, shape.Kind);
+                Assert.That(parts, Is.Not.Empty, shape.Kind);
+                double x0 = double.MaxValue, x1 = double.MinValue, z0 = double.MaxValue, z1 = double.MinValue, y0 = double.MaxValue, y1 = double.MinValue;
+                foreach (PropPart p in parts)
+                {
+                    if (p.Color != null) Assert.That(EnvironmentPalette.IsKnown(p.Color), Is.True, $"{shape.Kind}: {p.Color}");
+                    Assert.That(Math.Min(p.W, Math.Min(p.H, p.D)), Is.GreaterThan(0), shape.Kind + ": a flat or inside-out part");
+                    (double x, double y, double z) = p.Reach();
+                    x0 = Math.Min(x0, p.X - x);
+                    x1 = Math.Max(x1, p.X + x);
+                    y0 = Math.Min(y0, p.Y - y);
+                    y1 = Math.Max(y1, p.Y + y);
+                    z0 = Math.Min(z0, p.Z - z);
+                    z1 = Math.Max(z1, p.Z + z);
+                }
+                const double near = 1e-3;
+                Assert.That(y0, Is.EqualTo(0).Within(near), shape.Kind + ": stands on the ground");
+                Assert.That(y1, Is.LessThanOrEqualTo(shape.Height + near), shape.Kind + ": height");
+                Assert.That(Math.Max(-x0, x1) * 2, Is.LessThanOrEqualTo(shape.Width + near), shape.Kind + ": width");
+                Assert.That(Math.Max(-z0, z1) * 2, Is.LessThanOrEqualTo(shape.Depth + near), shape.Kind + ": depth");
+            }
+            Assert.That(PropModels.TryGet("castle", out _), Is.False);
         }
 
         // ---- The play area stays clear ----
@@ -279,10 +341,8 @@ namespace CubeHaul.Tests.EditMode
 
         // ---- Ground textures ----
 
-        [TestCase(GroundKind.Wood)]
-        [TestCase(GroundKind.Grass)]
-        [TestCase(GroundKind.Tiles)]
-        public void EveryGroundIsALightSeamlessDeterministicTexture(GroundKind kind)
+        [Test]
+        public void EveryGroundIsALightSeamlessDeterministicTexture([Values] GroundKind kind)
         {
             const int n = 256;
             byte[] px = GroundPattern.Pixels(kind, n);
@@ -293,17 +353,20 @@ namespace CubeHaul.Tests.EditMode
                 int i = (y * n + x) * 4;
                 return (0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2]) / 255;
             }
-            double sum = 0, inner = 0, seam = 0;
+            double sum = 0, across = 0, up = 0, seamAcross = 0, seamUp = 0;
             for (int y = 0; y < n; y++)
                 for (int x = 0; x < n; x++)
                 {
                     sum += Lum(x, y);
-                    if (x > 0) inner = Math.Max(inner, Math.Abs(Lum(x, y) - Lum(x - 1, y)));
+                    if (x > 0) across = Math.Max(across, Math.Abs(Lum(x, y) - Lum(x - 1, y)));
+                    if (y > 0) up = Math.Max(up, Math.Abs(Lum(x, y) - Lum(x, y - 1)));
                 }
-            for (int y = 0; y < n; y++) seam = Math.Max(seam, Math.Abs(Lum(0, y) - Lum(n - 1, y)));
-            for (int x = 0; x < n; x++) seam = Math.Max(seam, Math.Abs(Lum(x, 0) - Lum(x, n - 1)));
+            for (int y = 0; y < n; y++) seamAcross = Math.Max(seamAcross, Math.Abs(Lum(0, y) - Lum(n - 1, y)));
+            for (int x = 0; x < n; x++) seamUp = Math.Max(seamUp, Math.Abs(Lum(x, 0) - Lum(x, n - 1)));
             Assert.That(sum / (n * n), Is.GreaterThan(0.7), kind + ": light, so the board stands out");
-            Assert.That(seam, Is.LessThanOrEqualTo(inner + 1e-9), kind + ": no seam where it repeats");
+            // Each way against its own steps: a pattern of rows (furrows, waves) changes faster upwards than across.
+            Assert.That(seamAcross, Is.LessThanOrEqualTo(across + 1e-9), kind + ": no seam where it repeats across");
+            Assert.That(seamUp, Is.LessThanOrEqualTo(up + 1e-9), kind + ": no seam where it repeats upwards");
             if (kind == GroundKind.Wood) Assert.That(px, Is.EqualTo(WoodPattern.Pixels(n)), "the table's own planks");
             Assert.Throws<ArgumentOutOfRangeException>(() => GroundPattern.Pixels(kind, 30));
         }

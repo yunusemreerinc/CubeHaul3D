@@ -24,8 +24,8 @@ using UnityEngine.TestTools;
 namespace CubeHaul.Tests.PlayMode
 {
     /// <summary>
-    /// Task 39 acceptance in the game scene (docs/ENVIRONMENTS.md): the five themes' environments at Low, Medium and
-    /// High; every prop built inside its box, with no collider; nothing built covers the board, the ramp, the slots or
+    /// Task 39 acceptance in the game scene (docs/ENVIRONMENTS.md): the first themes' environments at Low, Medium and
+    /// High, and then every theme's; every prop built inside its box, with no collider; nothing built covers the board, the ramp, the slots or
     /// the tray on phones, tablets and wide windows, with or without a safe area; changing themes again and again keeps
     /// the same number of objects, meshes, materials and textures; and the same level with the same input plays exactly
     /// the same game in every environment and at every quality level (the classic routes included).
@@ -34,9 +34,10 @@ namespace CubeHaul.Tests.PlayMode
     {
         const float Dt = 1 / 60f;
 
-        static readonly (string theme, string environment)[] Five =
+        static readonly (string theme, string environment)[] First =
         {
             ("animals", "wild"), ("nature", "garden"), ("cars", "town"), ("letters", "desk"), ("numbers", "workshop"),
+            ("fruits", "orchard"), ("food", "picnic"),
         };
 
         GameSceneComposer.Composition scene;
@@ -66,8 +67,20 @@ namespace CubeHaul.Tests.PlayMode
         static ThemeSet Themes() => ThemeSet.Read(File.ReadAllText("Assets/_CubeHaul/Levels/themes.json"));
         static ThemeSet ShelfThemes() => ThemeSet.Read(File.ReadAllText("LevelShelf/themes.json"));
 
+        /// <summary>A theme that names no environment.</summary>
+        static ThemeDefinition Plain()
+        {
+            var theme = new ThemeDefinition { ThemeId = "plain", Name = "Plain", LevelIds = new[] { "mushroom" } };
+            theme.Visual.TableTint = CubeHaul.Gameplay.Grid.PaletteColor.Parse("#fbefe6");
+            return theme;
+        }
+
         /// <summary>The theme of this id, in the game or on the shelf (Numbers).</summary>
         static ThemeDefinition Theme(string id) => Themes().Find(id) ?? ShelfThemes().Find(id);
+
+        /// <summary>Every theme with an environment: the played ones, then the shelf's.</summary>
+        static IEnumerable<ThemeDefinition> Dressed() =>
+            Themes().Themes.Concat(ShelfThemes().Themes).Where(t => t.Visual.Environment != null);
 
         GameSessionDriver Launch()
         {
@@ -128,17 +141,17 @@ namespace CubeHaul.Tests.PlayMode
             }
         }
 
-        // ---- Five themes at every quality level ----
+        // ---- The themes at every quality level ----
 
         [UnityTest]
-        public IEnumerator FiveThemesAtLowMediumAndHigh()
+        public IEnumerator TheFirstThemesAtLowMediumAndHigh()
         {
             Launch();
             yield return null;
             EnvironmentView view = scene.Environment;
             Assert.That(view, Is.Not.Null);
             Assert.That(scene.ThemeVisuals.Environment, Is.SameAs(view));
-            foreach ((string themeId, string envId) in Five)
+            foreach ((string themeId, string envId) in First)
             {
                 ThemeDefinition theme = Theme(themeId);
                 EnvironmentDefinition e = view.Catalog.Find(envId);
@@ -180,14 +193,43 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(drawn[1], Is.LessThan(drawn[2]), themeId);
             }
 
-            // A theme without an environment (Fruits): the plain table, its light, nothing around.
-            Dress(Theme("fruits"), VisualProfile.High);
+            // A theme without an environment: the plain table, its light, nothing around.
+            Dress(Plain(), VisualProfile.High);
             Assert.That(view.Current.Id, Is.EqualTo(EnvironmentCatalog.DefaultId));
             Assert.That(view.Props, Is.Empty);
             Assert.That(view.AmbientParticles, Is.Zero);
             Assert.That(scene.Table.Ground, Is.EqualTo(GroundKind.Wood));
             Color32 tint = scene.Table.Tint;
-            Assert.That($"#{tint.r:x2}{tint.g:x2}{tint.b:x2}", Is.EqualTo(Theme("fruits").Visual.TableTint.ToString()), "the theme's own table tint");
+            Assert.That($"#{tint.r:x2}{tint.g:x2}{tint.b:x2}", Is.EqualTo(Plain().Visual.TableTint.ToString()), "the theme's own table tint");
+        }
+
+        [UnityTest]
+        public IEnumerator EveryThemeShowsItsOwnEnvironment()
+        {
+            Launch();
+            yield return null;
+            EnvironmentView view = scene.Environment;
+            var shown = new HashSet<string>();
+            foreach (ThemeDefinition theme in Dressed())
+            {
+                foreach (VisualProfile profile in Profiles)
+                {
+                    Dress(theme, profile);
+                    yield return null;
+                    EnvironmentDefinition e = view.Current;
+                    string at = $"{theme.ThemeId} on {profile.Tier}";
+                    Assert.That(e.Id, Is.EqualTo(theme.Visual.Environment), at);
+                    Assert.That(view.Props.Count, Is.EqualTo(e.PropsFor(profile.Tier).Count()), at);
+                    Assert.That(scene.Table.Ground, Is.EqualTo(e.Ground), at);
+                    Assert.That(view.AmbientParticles, Is.EqualTo(EnvironmentRules.AmbientParticles(e, profile)), at);
+                    Assert.That(view.Renderers.Count, Is.InRange(1, view.OwnedMaterials * 2), at + ": merged");
+                    Assert.That(view.Root.GetComponentsInChildren<Collider>(true), Is.Empty, at);
+                    // Small things: a whole environment stays light enough for a phone.
+                    long triangles = view.Renderers.Sum(r => (long)r.GetComponent<MeshFilter>().sharedMesh.GetIndexCount(0) / 3);
+                    Assert.That(triangles, Is.LessThan(profile.Tier == QualityTier.Low ? 25000 : 100000), at + ": triangles");
+                }
+                Assert.That(shown.Add(view.Current.Id), Is.True, theme.ThemeId + ": its own");
+            }
         }
 
         [UnityTest]
@@ -262,9 +304,10 @@ namespace CubeHaul.Tests.PlayMode
             scene.Rig.FollowScreen = false;
             const double TruckTop = 40;
             int checks = 0;
-            foreach ((string themeId, string _) in Five)
+            foreach (ThemeDefinition theme in Dressed())
             {
-                Dress(Theme(themeId), VisualProfile.High);
+                string themeId = theme.ThemeId;
+                Dress(theme, VisualProfile.High);
                 yield return null;
                 foreach ((int w, int h, Rect safe) in Screens())
                 {
@@ -303,7 +346,7 @@ namespace CubeHaul.Tests.PlayMode
         {
             Launch();
             yield return null;
-            ThemeDefinition[] themes = Five.Select(f => Theme(f.theme)).Concat(new[] { Theme("fruits") }).ToArray();
+            ThemeDefinition[] themes = First.Select(f => Theme(f.theme)).Concat(new[] { Plain() }).ToArray();
             var censuses = new List<(int, int, int, int)>();
             for (int round = 0; round < 6; round++)
             {
@@ -365,11 +408,11 @@ namespace CubeHaul.Tests.PlayMode
         public IEnumerator TheSameLevelAndInputPlayTheSameGameInEveryEnvironment()
         {
             // cube-hunt's Mushroom (a classic level: its routes are cube-hunt's, docs/PARITY.md), in no environment and in
-            // each of the five, at each quality level, the quality changing in the middle of the game too: a minute of
+            // each of the first themes', at each quality level, the quality changing in the middle of the game too: a minute of
             // play at speed 3, a few hundred cubes carried.
             string reference = null;
             var runs = new List<(string env, VisualProfile profile)> { (null, VisualProfile.Medium) };
-            foreach ((string _, string env) in Five)
+            foreach ((string _, string env) in First)
                 foreach (VisualProfile profile in Profiles) runs.Add((env, profile));
             foreach ((string env, VisualProfile profile) in runs)
             {

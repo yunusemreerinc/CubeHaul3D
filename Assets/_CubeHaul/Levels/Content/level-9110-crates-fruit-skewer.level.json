@@ -1,0 +1,98 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "crates-fruit-skewer",
+  "themeId": "fruits",
+  "name": "Rainbow Fruit Skewer",
+  "picture": {
+    "width": 16,
+    "height": 24,
+    "palette": ["#cde6c8", "#7a4a21", "#e0394a", "#17101f", "#ff9ec4", "#ff8c1a", "#ffd23f", "#6cbf4a", "#2e7d4f", "#7b4bb3", "#c4a3e8"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 2, 2, 3, 3, 2, 2, 2, 2, 0, 0, 0, 0,
+       0, 0, 0, 2, 2, 2, 3, 3, 2, 2, 2, 2, 2, 0, 0, 0,
+       0, 4, 0, 0, 2, 2, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 5, 5, 6, 6, 5, 5, 5, 5, 0, 0, 0, 0,
+       0, 0, 0, 5, 5, 5, 6, 6, 5, 5, 5, 5, 5, 0, 0, 0,
+       0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 5, 5, 0, 0, 4, 0,
+       0, 0, 0, 0, 0, 5, 5, 5, 5, 5, 5, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 7, 7, 8, 8, 7, 7, 7, 7, 0, 0, 0, 0,
+       0, 0, 0, 7, 7, 7, 8, 8, 7, 7, 7, 7, 7, 0, 0, 0,
+       0, 4, 0, 0, 7, 7, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 7, 7, 7, 7, 7, 7, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 9, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 9, 9,10,10, 9, 9, 9, 9, 0, 0, 0, 0,
+       0, 0, 0, 9, 9, 9,10,10, 9, 9, 9, 9, 9, 0, 0, 0,
+       0, 0, 0, 0, 9, 9, 9, 9, 9, 9, 9, 9, 0, 0, 4, 0,
+       0, 0, 0, 0, 0, 9, 9, 9, 9, 9, 9, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0
+    ]
+  },
+  "edges": "sides",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["multiColor"]
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 4, "colors": [{ "color": 0, "count": 25 }, { "color": 1, "count": 4 }] },
+        { "id": 28, "colors": [{ "color": 9, "count": 5 }, { "color": 0, "count": 4 }] },
+        { "id": 30, "colors": [{ "color": 10, "count": 2 }, { "color": 0, "count": 2 }] },
+        { "id": 27, "colors": [{ "color": 9, "count": 4 }, { "color": 0, "count": 3 }] },
+        { "id": 10, "color": 0, "count": 13 },
+        { "id": 19, "color": 5, "count": 13 },
+        { "id": 7, "color": 0, "count": 14 },
+        { "id": 12, "color": 0, "count": 29 }
+      ],
+      [
+        { "id": 14, "colors": [{ "color": 1, "count": 4 }, { "color": 0, "count": 4 }] },
+        { "id": 5, "colors": [{ "color": 0, "count": 7 }, { "color": 7, "count": 6 }] },
+        { "id": 23, "colors": [{ "color": 7, "count": 19 }, { "color": 0, "count": 6 }] },
+        { "id": 6, "color": 0, "count": 10 },
+        { "id": 29, "color": 9, "count": 8 },
+        { "id": 22, "color": 6, "count": 4 },
+        { "id": 15, "color": 2, "count": 27 },
+        { "id": 20, "color": 5, "count": 12 }
+      ],
+      [
+        { "id": 9, "colors": [{ "color": 0, "count": 24 }, { "color": 9, "count": 4 }] },
+        { "id": 13, "colors": [{ "color": 0, "count": 11 }, { "color": 4, "count": 2 }] },
+        { "id": 18, "colors": [{ "color": 4, "count": 2 }, { "color": 0, "count": 2 }] },
+        { "id": 11, "color": 0, "count": 7 },
+        { "id": 21, "color": 5, "count": 9 },
+        { "id": 16, "color": 2, "count": 7 },
+        { "id": 25, "color": 8, "count": 4 }
+      ],
+      [
+        { "id": 2, "colors": [{ "color": 0, "count": 6 }, { "color": 10, "count": 2 }] },
+        { "id": 0, "colors": [{ "color": 0, "count": 11 }, { "color": 9, "count": 3 }] },
+        { "id": 1, "color": 0, "count": 11 },
+        { "id": 26, "color": 9, "count": 10 },
+        { "id": 8, "color": 0, "count": 6 },
+        { "id": 3, "color": 0, "count": 25 },
+        { "id": 17, "color": 3, "count": 4 },
+        { "id": 24, "color": 7, "count": 9 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 8,
+    "shuffle": 1.5,
+    "targetWinRate": 0.8,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.8333333333333334,
+    "label": "Medium",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 106, "taps": 31}
+  }
+}

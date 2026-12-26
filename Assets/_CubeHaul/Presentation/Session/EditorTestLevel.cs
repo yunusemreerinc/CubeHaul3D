@@ -1,5 +1,6 @@
 using System.IO;
 using CubeHaul.Levels;
+using CubeHaul.Levels.Boss;
 using UnityEngine;
 
 namespace CubeHaul.Presentation.Session
@@ -18,10 +19,39 @@ namespace CubeHaul.Presentation.Session
         /// <summary>True in the Editor while a level waits to be played.</summary>
         public static bool IsPending => Application.isEditor && File.Exists(FilePath);
 
+        /// <summary>Project/Temp/CubeHaul/test-boss.json: a boss handed over the same way (Task 50, docs/BOSS.md).</summary>
+        public static string BossFilePath => Path.Combine(Path.GetDirectoryName(FilePath), "test-boss.json");
+
+        /// <summary>Writes the boss for the next Play Mode (the Play Boss Sample menu).</summary>
+        public static void PutBoss(string bossJson)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(BossFilePath));
+            File.Delete(FilePath); // one thing waits at a time
+            File.WriteAllText(BossFilePath, bossJson);
+        }
+
+        /// <summary>The waiting boss, once (the file is deleted); false if there is none or it cannot be read.</summary>
+        public static bool TryTakeBoss(out BossLevelDefinition boss)
+        {
+            boss = null;
+            if (!Application.isEditor || !File.Exists(BossFilePath)) return false;
+            string text = File.ReadAllText(BossFilePath);
+            File.Delete(BossFilePath);
+            BossReadResult read = BossValidator.Read(text);
+            if (!read.Ok)
+            {
+                Debug.LogWarning("CubeHaul: the boss could not be played: " + read.Describe());
+                return false;
+            }
+            boss = read.Boss;
+            return true;
+        }
+
         /// <summary>Writes the level for the next Play Mode (the editor).</summary>
         public static void Put(string levelJson)
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath));
+            File.Delete(BossFilePath);
             File.WriteAllText(FilePath, levelJson);
         }
 

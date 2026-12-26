@@ -479,6 +479,9 @@ cd Tools/dotnet/CubeHaul.Tests && dotnet test
 
 ---
 
+Boss dosyaları (`*.boss.json`, Görev 50) ayrı bir biçimdir: her aşaması buradaki kurallara uyan bütün bir bölümdür.
+Alanlar ve kodlar: [`BOSS.md`](BOSS.md) §1.
+
 ## 9. C# veri modeli (Görev 06)
 
 TypeScript `src/core/types.ts` → C# (`CubeHaul.Domain`, `CubeHaul.Levels`; TS kodu C#'ta çalıştırılmaz, kurallar

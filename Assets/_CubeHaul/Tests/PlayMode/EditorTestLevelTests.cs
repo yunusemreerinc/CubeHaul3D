@@ -15,7 +15,7 @@ namespace CubeHaul.Tests.PlayMode
     /// <summary>
     /// Task 21 (docs/LEVEL_EDITOR.md): the level editor's "Test in Play Mode". A level sent to Play Mode is what the game
     /// scene plays on start, on the start screen, with the theme menu closed; it is taken once; an unplayable one is
-    /// refused with a warning and the game starts as usual.
+    /// refused with a warning and the game starts as usual. Task 59: the same for a level of every mechanic, and a boss.
     /// </summary>
     public class EditorTestLevelTests
     {
@@ -27,6 +27,7 @@ namespace CubeHaul.Tests.PlayMode
             if (scene != null) Object.DestroyImmediate(scene.Root);
             scene = null;
             if (File.Exists(EditorTestLevel.FilePath)) File.Delete(EditorTestLevel.FilePath);
+            if (File.Exists(EditorTestLevel.BossFilePath)) File.Delete(EditorTestLevel.BossFilePath);
         }
 
         GameSessionDriver Launch()
@@ -63,6 +64,39 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(scene.Home.IsOpen, Is.False, "Home too: the level plays at once");
             Assert.That(EditorTestLevel.IsPending, Is.False, "taken once");
             Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(draft.CubeCount));
+        }
+
+        static readonly string[] EveryMechanic = { "mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks", "challenge" };
+
+        /// <summary>Task 59: a level of every mechanic, made with the editor's own tools, plays in the game scene.</summary>
+        [UnityTest]
+        public IEnumerator ALevelOfEveryMechanicMadeInTheEditorIsPlayed([ValueSource(nameof(EveryMechanic))] string mechanic)
+        {
+            LevelDraft draft = MechanicTemplates.Create(mechanic);
+            draft.ThemeId = "animals";
+            EditorTestLevel.Put(draft.ToJson());
+            GameSessionDriver driver = Launch();
+            yield return null;
+            yield return null;
+            Assert.That(driver.IsTestLevel, Is.True);
+            Assert.That(driver.Level.LevelId, Is.EqualTo(draft.LevelId));
+            Assert.That(driver.Level.Rules.Has(mechanic), Is.True);
+            Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(draft.CubeCount + draft.StackedCubes.Count), "both layers");
+        }
+
+        [UnityTest]
+        public IEnumerator ABossMadeInTheEditorIsPlayed()
+        {
+            var boss = new BossDraft { BossId = "editor-boss", Name = "Editor Boss" };
+            boss.SetTheme("animals");
+            boss.AddStage(MechanicTemplates.Create("ice"), "Melt the ice.");
+            boss.AddStage(MechanicTemplates.Create("keys"), "Open the locks.");
+            EditorTestLevel.PutBoss(boss.ToJson());
+            GameSessionDriver driver = Launch();
+            yield return null;
+            yield return null;
+            Assert.That(File.Exists(EditorTestLevel.BossFilePath), Is.False, "taken once");
+            Assert.That(driver.Level.LevelId, Is.EqualTo("my-ice-level"), "its first stage");
         }
 
         [UnityTest]

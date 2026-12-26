@@ -69,8 +69,9 @@ namespace CubeHaul.Tests.EditMode
         public void EveryColorHasOneTruckPerCube(string file)
         {
             LevelDefinition level = Read(file);
+            CubeHaul.Domain.Board board = level.CreateBoard();
             for (int color = 0; color < level.Picture.Palette.Length; color++)
-                Assert.That(level.Tray.TrucksOf(color), Is.EqualTo(level.Picture.CountOf(color)), file + " color " + color);
+                Assert.That(level.Tray.TrucksOf(color), Is.EqualTo(board.RemainingOf(color)), file + " color " + color);
             Assert.That(level.Picture.Cells.Length, Is.EqualTo(level.Picture.Width * level.Picture.Height));
         }
 

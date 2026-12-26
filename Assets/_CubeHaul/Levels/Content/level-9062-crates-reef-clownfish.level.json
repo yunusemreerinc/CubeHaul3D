@@ -1,0 +1,88 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "crates-reef-clownfish",
+  "themeId": "animals",
+  "name": "Clownfish at the Reef",
+  "picture": {
+    "width": 20,
+    "height": 16,
+    "palette": ["#2a93b8", "#ffffff", "#ff8c1a", "#17101f", "#ff9ec4", "#e8c98a"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 1, 0, 0, 0, 0, 0, 2, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 0, 0, 2, 0,
+       0, 0, 0, 0, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 0, 0, 0, 2, 2, 0,
+       0, 0, 0, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 0, 2, 2, 2, 0,
+       0, 0, 2, 2, 3, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 0,
+       0, 0, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 0,
+       0, 0, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 0,
+       0, 0, 2, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 2, 2, 2, 2, 0,
+       4, 4, 0, 2, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 2, 0, 2, 2, 2, 0,
+       4, 4, 0, 0, 2, 2, 1, 1, 2, 2, 2, 1, 1, 2, 0, 0, 4, 4, 2, 0,
+       4, 4, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 0, 0, 0, 0, 4, 4, 2, 0,
+       4, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0,
+       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["multiColor"]
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 13, "colors": [{ "color": 2, "count": 8 }, { "color": 5, "count": 5 }] },
+        { "id": 28, "colors": [{ "color": 5, "count": 8 }, { "color": 2, "count": 3 }] },
+        { "id": 11, "color": 1, "count": 29 },
+        { "id": 1, "color": 0, "count": 10 },
+        { "id": 23, "color": 3, "count": 1 },
+        { "id": 10, "color": 0, "count": 7 },
+        { "id": 19, "color": 2, "count": 10 },
+        { "id": 12, "color": 1, "count": 9 }
+      ],
+      [
+        { "id": 14, "colors": [{ "color": 2, "count": 4 }, { "color": 5, "count": 3 }] },
+        { "id": 17, "color": 2, "count": 7 },
+        { "id": 27, "color": 5, "count": 12 },
+        { "id": 2, "color": 0, "count": 10 },
+        { "id": 20, "color": 2, "count": 11 },
+        { "id": 4, "color": 0, "count": 9 },
+        { "id": 21, "color": 2, "count": 11 }
+      ],
+      [
+        { "id": 15, "colors": [{ "color": 2, "count": 4 }, { "color": 0, "count": 3 }] },
+        { "id": 3, "colors": [{ "color": 0, "count": 21 }, { "color": 2, "count": 3 }] },
+        { "id": 24, "color": 4, "count": 14 },
+        { "id": 6, "color": 0, "count": 12 },
+        { "id": 7, "color": 0, "count": 11 },
+        { "id": 5, "color": 0, "count": 14 },
+        { "id": 22, "color": 2, "count": 13 }
+      ],
+      [
+        { "id": 26, "colors": [{ "color": 5, "count": 5 }, { "color": 2, "count": 5 }] },
+        { "id": 18, "color": 2, "count": 11 },
+        { "id": 0, "color": 0, "count": 8 },
+        { "id": 16, "color": 2, "count": 13 },
+        { "id": 25, "color": 5, "count": 7 },
+        { "id": 9, "color": 0, "count": 8 },
+        { "id": 8, "color": 0, "count": 11 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 5,
+    "shuffle": 1,
+    "targetWinRate": 0.88,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.875,
+    "label": "Medium",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 68, "taps": 29}
+  }
+}

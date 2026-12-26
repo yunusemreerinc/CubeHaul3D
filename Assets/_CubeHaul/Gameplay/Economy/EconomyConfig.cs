@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using CubeHaul.Gameplay.Boosters;
+using CubeHaul.Gameplay.Gifts;
 using CubeHaul.Levels.Json;
 
 namespace CubeHaul.Gameplay.Economy
@@ -64,7 +65,7 @@ namespace CubeHaul.Gameplay.Economy
 
         readonly Dictionary<string, int> prices;
 
-        public EconomyConfig(IReadOnlyDictionary<string, int> prices, int startingCoins, int firstWinCoins, int secondStarCoins, int thirdStarCoins)
+        public EconomyConfig(IReadOnlyDictionary<string, int> prices, int startingCoins, int firstWinCoins, int secondStarCoins, int thirdStarCoins, int dailyCoins = 0, RewardCalendar calendar = null)
         {
             if (prices == null) throw new ArgumentNullException(nameof(prices));
             this.prices = new Dictionary<string, int>(StringComparer.Ordinal);
@@ -79,6 +80,8 @@ namespace CubeHaul.Gameplay.Economy
             FirstWinCoins = CheckAmount(firstWinCoins, nameof(firstWinCoins));
             SecondStarCoins = CheckAmount(secondStarCoins, nameof(secondStarCoins));
             ThirdStarCoins = CheckAmount(thirdStarCoins, nameof(thirdStarCoins));
+            DailyCoins = CheckAmount(dailyCoins, nameof(dailyCoins));
+            Calendar = calendar;
         }
 
         static int CheckAmount(int value, string what)
@@ -98,7 +101,7 @@ namespace CubeHaul.Gameplay.Economy
             [EconomyProducts.WildTruck] = 30,
             [EconomyProducts.Shuffle] = 20,
             [EconomyProducts.AddSlot] = 25,
-        }, startingCoins: 100, firstWinCoins: 20, secondStarCoins: 10, thirdStarCoins: 15);
+        }, startingCoins: 100, firstWinCoins: 20, secondStarCoins: 10, thirdStarCoins: 15, dailyCoins: 30, calendar: new RewardCalendar(new[] { 10, 15, 20, 25, 30, 35, 50 }));
 
         /// <summary>Coins a player gets once, when the economy first opens for them.</summary>
         public int StartingCoins { get; }
@@ -108,6 +111,10 @@ namespace CubeHaul.Gameplay.Economy
         public int SecondStarCoins { get; }
         /// <summary>Coins the first time a level reaches 3 stars.</summary>
         public int ThirdStarCoins { get; }
+        /// <summary>Coins for a day's first Daily Puzzle win (Task 51, docs/DAILY.md); 0 in a file that does not name it.</summary>
+        public int DailyCoins { get; }
+        /// <summary>The daily gift's seven amounts (Task 52, docs/DAILY_GIFT.md); null in a file that does not name them: no gifts.</summary>
+        public RewardCalendar Calendar { get; }
 
         /// <summary>The price of a product; throws for an unknown one.</summary>
         public int PriceOf(string productId)
@@ -140,7 +147,8 @@ namespace CubeHaul.Gameplay.Economy
         public bool ContentEquals(EconomyConfig other)
         {
             if (other == null || StartingCoins != other.StartingCoins || FirstWinCoins != other.FirstWinCoins || SecondStarCoins != other.SecondStarCoins ||
-                ThirdStarCoins != other.ThirdStarCoins) return false;
+                ThirdStarCoins != other.ThirdStarCoins || DailyCoins != other.DailyCoins ||
+                !(Calendar == null ? other.Calendar == null : Calendar.ContentEquals(other.Calendar))) return false;
             foreach (string id in EconomyProducts.All)
                 if (PriceOf(id) != other.PriceOf(id)) return false;
             return true;
@@ -153,10 +161,11 @@ namespace CubeHaul.Gameplay.Economy
         /// <code>
         /// { "format": "cubehaul.economy", "schemaVersion": 1,
         ///   "prices": { "hint": 10, "undo": 5, "wild-truck": 30, "shuffle": 20, "add-slot": 25 },
-        ///   "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15 } }
+        ///   "rewards": { "starting": 100, "firstWin": 20, "secondStar": 10, "thirdStar": 15, "daily": 30,
+        ///                "calendar": [10, 15, 20, 25, 30, 35, 50] } }
         /// </code>
         /// Every product must have a price; an unknown product, a negative, fractional or too large amount, or a missing
-        /// field is a problem, and a config with problems is not used (null).
+        /// field (only "daily", added in Task 51, and "calendar", in Task 52, may be left out: 0 and no gifts) is a problem, and a config with problems is not used (null).
         /// </summary>
         public static EconomyConfig Read(string text, out IReadOnlyList<string> problems)
         {
@@ -192,19 +201,22 @@ namespace CubeHaul.Gameplay.Economy
                 }
             foreach (string id in EconomyProducts.All)
                 if (p != null && p.IsObject && p.Get(id) == null) list.Add($"no price for \"{id}\"");
-            int starting = 0, first = 0, second = 0, third = 0;
+            int starting = 0, first = 0, second = 0, third = 0, daily = 0;
+            RewardCalendar calendar = null;
             JsonValue r = root.Get("rewards");
             if (r == null || !r.IsObject) list.Add("no rewards object");
             else
             {
                 foreach (KeyValuePair<string, JsonValue> m in r.Members)
-                    if (m.Key != "starting" && m.Key != "firstWin" && m.Key != "secondStar" && m.Key != "thirdStar") list.Add($"unknown reward \"{m.Key}\"");
+                    if (m.Key != "starting" && m.Key != "firstWin" && m.Key != "secondStar" && m.Key != "thirdStar" && m.Key != "daily" && m.Key != "calendar") list.Add($"unknown reward \"{m.Key}\"");
                 Reward(r, "starting", list, ref starting);
                 Reward(r, "firstWin", list, ref first);
                 Reward(r, "secondStar", list, ref second);
                 Reward(r, "thirdStar", list, ref third);
+                if (r.Get("daily") != null) Reward(r, "daily", list, ref daily);
+                if (r.Get("calendar") != null) calendar = ReadCalendar(r.Get("calendar"), list);
             }
-            return list.Count == 0 ? new EconomyConfig(prices, starting, first, second, third) : null;
+            return list.Count == 0 ? new EconomyConfig(prices, starting, first, second, third, daily, calendar) : null;
         }
 
         static void Reward(JsonValue rewards, string key, List<string> problems, ref int value)
@@ -212,6 +224,27 @@ namespace CubeHaul.Gameplay.Economy
             JsonValue v = rewards.Get(key);
             if (v == null) problems.Add($"no reward \"{key}\"");
             else Amount(v, "reward " + key, problems, out value);
+        }
+
+        static RewardCalendar ReadCalendar(JsonValue v, List<string> problems)
+        {
+            if (!v.IsArray || v.Items.Count != RewardCalendar.Steps)
+            {
+                problems.Add($"reward calendar must be a list of {RewardCalendar.Steps} amounts");
+                return null;
+            }
+            var coins = new List<int>();
+            foreach (JsonValue item in v.Items)
+            {
+                if (!Amount(item, "reward calendar", problems, out int n)) return null;
+                if (n == 0)
+                {
+                    problems.Add("reward calendar has a day with no coins");
+                    return null;
+                }
+                coins.Add(n);
+            }
+            return new RewardCalendar(coins);
         }
 
         static bool Amount(JsonValue v, string what, List<string> problems, out int value)

@@ -26,6 +26,8 @@ namespace CubeHaul.Levels.Images
         static readonly byte[] Edge = { 0xff, 0xd1, 0x66 };
         /// <summary>A road opening (Task 47): a dashed strip in brick, a wall that opens during play.</summary>
         static readonly byte[] Opening = { 0xd9, 0x5f, 0x3b };
+        /// <summary>The outline of a mechanic's letter, so it reads on every color.</summary>
+        static readonly byte[] MarkLine = { 0x1c, 0x22, 0x2c };
         static readonly byte[] SlotLine = { 0x8a, 0xa0, 0xb8 };
 
         /// <summary>The cell size: big pictures get smaller cells, so the board is about 300 to 460 pixels wide.</summary>
@@ -93,6 +95,7 @@ namespace CubeHaul.Levels.Images
                     Cube(c, x0, y0, cs, Shade(Rgb(p.Palette[below]), -25));
                     Cube(c, x0 + inset, y0 + inset, cs - 2 * inset, Rgb(p.Palette[cell]));
                 }
+            Marks(c, level, boardX, boardY, cs);
             int gap = 3;
             // The bottom is open in every layout.
             c.Fill(boardX, boardY + boardH + gap, boardW, EdgeStrip, Edge);
@@ -212,6 +215,44 @@ namespace CubeHaul.Levels.Images
         {
             if (level.Rules == null || !level.Rules.Has(Mechanics.RoadsName) || level.Rules.Roads?.Openings == null) return 0;
             return level.Rules.Roads.Openings.Length;
+        }
+
+        /// <summary>
+        /// The mechanics' cells (Task 59): '?' on a mystery cube, its layers on an iced one, 'K' on a key cube, 'L' on a locked
+        /// cube, a frame with 'L' on a gate. Cells too small for a letter get a dot. Nothing on a classic level.
+        /// </summary>
+        static void Marks(Canvas c, LevelDefinition level, int boardX, int boardY, int cs)
+        {
+            LevelRules rules = level.Rules;
+            if (rules == null) return;
+            int width = level.Picture.Width, cells = level.Picture.Cells.Length;
+            void Mark(int cell, string letter)
+            {
+                if (cell < 0 || cell >= cells) return;
+                int x = boardX + cell % width * cs, y = boardY + cell / width * cs;
+                int scale = cs / (PixelFont.GlyphHeight + 2);
+                if (scale < 1)
+                {
+                    int d = Math.Max(2, cs / 3);
+                    c.Fill(x + (cs - d) / 2 - 1, y + (cs - d) / 2 - 1, d + 2, d + 2, MarkLine);
+                    c.Fill(x + (cs - d) / 2, y + (cs - d) / 2, d, d, Title);
+                    return;
+                }
+                c.Text(letter, x + (cs - PixelFont.GlyphWidth * scale) / 2, y + (cs - PixelFont.GlyphHeight * scale) / 2, scale, Title, MarkLine);
+            }
+            if (rules.Has(Mechanics.MysteryName) && rules.Mystery?.Cubes != null)
+                foreach (MysteryCubeDefinition m in rules.Mystery.Cubes) if (m != null) Mark(m.Cell, "?");
+            if (rules.Has(Mechanics.IceName) && rules.Ice?.Cubes != null)
+                foreach (IceCubeDefinition m in rules.Ice.Cubes) if (m != null) Mark(m.Cell, m.Layers.ToString(CultureInfo.InvariantCulture));
+            if (!rules.Has(Mechanics.KeysName) || rules.Keys == null) return;
+            foreach (LockDefinition m in rules.Keys.Locks ?? new LockDefinition[0])
+            {
+                if (m == null || m.Cell < 0 || m.Cell >= cells) continue;
+                if (level.Picture.Cells[m.Cell] == Cells.Empty)
+                    c.Frame(boardX + m.Cell % width * cs, boardY + m.Cell / width * cs, cs, cs, Math.Max(1, cs / 8), MarkLine);
+                if (rules.Keys.KeyAt(m.Cell) == null) Mark(m.Cell, "L");
+            }
+            foreach (KeyCubeDefinition m in rules.Keys.Cubes ?? new KeyCubeDefinition[0]) if (m != null) Mark(m.Cell, "K");
         }
 
         static void Cube(Canvas c, int x, int y, int cs, byte[] color)
