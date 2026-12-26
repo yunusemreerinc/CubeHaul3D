@@ -93,7 +93,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.True, "the game waits under the menu");
             Assert.That(menu.Cards.Select(c => c.Name.text), Is.EqualTo(new[] { "Animals", "Nature", "Cars", "Letters", "Fruits", "Food" }));
             Assert.That(menu.Cards.Select(c => c.Locked), Is.EqualTo(new[] { false, true, true, true, true, true }));
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/96 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("0/106 levels"));
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 2 more Animals levels"));
             Assert.That(menu.Cards.All(c => c.Cover.texture != null), Is.True, "every card shows a picture");
             Assert.That(menu.Cards[0].Cover.texture.width, Is.EqualTo(44), "Fish's picture, a texel per cube");
@@ -103,8 +103,8 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
             menu.Cards[0].Button.onClick.Invoke();
             Assert.That((menu.Page, menu.ShownTheme, menu.Title.text), Is.EqualTo((MenuPage.Levels, 0, "Animals")));
-            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 96).Select(n => n.ToString())));
-            Assert.That(menu.Tiles.Select(t => t.Locked), Is.EqualTo(new[] { false }.Concat(Enumerable.Repeat(true, 95))));
+            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 106).Select(n => n.ToString())));
+            Assert.That(menu.Tiles.Select(t => t.Locked), Is.EqualTo(new[] { false }.Concat(Enumerable.Repeat(true, 105))));
             Assert.That(menu.Tiles[1].Lock, Is.Not.Null);
             menu.Tiles[1].Button.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Levels), "a locked level does nothing");
@@ -115,7 +115,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.False);
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/96 · Fish"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/106 · Fish"));
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("fish"), "the choice is saved");
 
             yield return Win(driver);
@@ -123,12 +123,12 @@ namespace CubeHaul.Tests.PlayMode
 
             // The menu shows the progress: one animal done, the next open.
             menu.ShowThemes();
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/96 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("1/106 levels"));
             Assert.That(menu.Cards[0].Fill.gameObject.activeSelf, Is.True);
             Assert.That(menu.Cards[1].Hint.text, Is.EqualTo("Win 1 more Animals level"));
             Assert.That(menu.CloseButton.gameObject.activeSelf, Is.True, "back to the game in progress");
             menu.Cards[0].Button.onClick.Invoke();
-            Assert.That(menu.Tiles.Select(t => (t.Completed, t.Locked)), Is.EqualTo(new[] { (true, false), (false, false) }.Concat(Enumerable.Repeat((false, true), 94))));
+            Assert.That(menu.Tiles.Select(t => (t.Completed, t.Locked)), Is.EqualTo(new[] { (true, false), (false, false) }.Concat(Enumerable.Repeat((false, true), 104))));
             Assert.That(menu.Tiles[0].Badge, Is.Not.Null, "a completed level is marked");
             menu.BackButton.onClick.Invoke();
             Assert.That(menu.Page, Is.EqualTo(MenuPage.Themes));
@@ -142,7 +142,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
             Assert.That(driver.ResumeIndex, Is.EqualTo(driver.Catalog.IndexOf("chick")));
             scene.Menu.ShowThemes();
-            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/96 levels"));
+            Assert.That(scene.Menu.Cards[0].Progress.text, Is.EqualTo("1/106 levels"));
             Assert.That(scene.Menu.CloseButton.gameObject.activeSelf, Is.False, "no game to go back to");
             scene.Menu.Cards[0].Button.onClick.Invoke();
             Assert.That(scene.Menu.Tiles[0].Completed, Is.True);
@@ -173,7 +173,7 @@ namespace CubeHaul.Tests.PlayMode
                 Assert.That(Pressed((RectTransform)card.Button.transform), Is.SameAs(card.Button), card.Name.text);
             menu.ShowLevels(0);
             yield return null;
-            // Animals' 96 tiles are many screens tall: the ones on screen at the top, then scrolled down half a screen at a
+            // Animals' 106 tiles are many screens tall: the ones on screen at the top, then scrolled down half a screen at a
             // time to the bottom, so each tile is wholly on screen at some stop.
             float page = menu.LevelScroll.viewport.rect.height, travel = menu.LevelScroll.content.rect.height - page;
             int stops = Mathf.Max(1, Mathf.CeilToInt(travel / (page / 2)));
@@ -257,15 +257,15 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(Within(ScreenRectOf(last), view), Is.True, "Z scrolled into view");
             Assert.That(Pressed(last), Is.SameAs(menu.Tiles[25].Button));
             Assert.That(Within(ScreenRectOf(first), view), Is.False, "A scrolled out");
-            // Animals (96 tiles, thirty-two rows) scrolls too, and opens at its top: Fish on screen, Fox further down.
+            // Animals (106 tiles, thirty-six rows) scrolls too, and opens at its top: Fish on screen, Fox further down.
             menu.BackButton.onClick.Invoke();
             Assert.That(menu.ShowLevels(0), Is.True);
             yield return null;
-            Assert.That(menu.Tiles.Count, Is.EqualTo(96));
+            Assert.That(menu.Tiles.Count, Is.EqualTo(106));
             Assert.That(menu.LevelScroll.content.rect.height, Is.GreaterThan(menu.LevelScroll.viewport.rect.height));
             Rect animals = ScreenRectOf(menu.LevelScroll.viewport);
             Assert.That(Within(ScreenRectOf((RectTransform)menu.Tiles[0].Button.transform), animals), Is.True, "Fish at the top");
-            Assert.That(Within(ScreenRectOf((RectTransform)menu.Tiles[83].Button.transform), animals), Is.False, "Fox further down");
+            Assert.That(Within(ScreenRectOf((RectTransform)menu.Tiles[93].Button.transform), animals), Is.False, "Fox further down");
         }
 
         [UnityTest]

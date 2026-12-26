@@ -28,7 +28,7 @@ namespace CubeHaul.Tests.EditMode
     {
         const double Dt = 1.0 / 60;
         /// <summary>The levels published before Task 60: cube-hunt's, the themes' and the retired Strawberry.</summary>
-        const int Earlier = 447;
+        const int Earlier = 497;
 
         sealed class Planned
         {
@@ -86,7 +86,7 @@ namespace CubeHaul.Tests.EditMode
         {
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/published-levels.json")));
             string text = string.Join("\n", published.Take(Earlier).Select(p => p.LevelId + "|" + p.ThemeId + "|" + p.Sha256));
-            Assert.That(Sha256(text), Is.EqualTo("d4b953df92107db5dea20e2e9bd6d5fef22e80ba3231ca8a469b0c9f879356c5"));
+            Assert.That(Sha256(text), Is.EqualTo("108a036536bcd76deab18b40ee5ae73218ed4be143737e553f3d5652ac8492fa"));
             Assert.That(published.Take(Earlier).Any(p => PlannedIds.Contains(p.LevelId)), Is.False);
         }
 
@@ -239,7 +239,7 @@ namespace CubeHaul.Tests.EditMode
             {
                 new string[0], new[] { "fish" }, new[] { "fish", "chick" }, TestLevels.ClassicOf("animals").ToArray(), classic,
             };
-            for (int k = 0; k < 6; k++) players.Add(TestLevels.Themes.Themes.SelectMany(t => TestLevels.ClassicOf(t.ThemeId).Take(random.Next(85))).ToArray());
+            for (int k = 0; k < 6; k++) players.Add(TestLevels.Themes.Themes.SelectMany(t => TestLevels.ClassicOf(t.ThemeId).Take(random.Next(95))).ToArray());
             ThemeSet earlier = EarlierThemes();
             foreach (string[] won in players)
             {

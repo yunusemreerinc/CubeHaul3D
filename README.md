@@ -131,7 +131,7 @@ yalnız okur. Ayrıntılar: [docs/GALLERY.md](docs/GALLERY.md).
 **Bölüm editörü** (Görev 21, 59; **CubeHaul ▸ Level Editor**) her mekaniğin bölümünü ve boss'u kod yazmadan yapar, doğrular,
 çözümünü gösterir ve dener; kataloğa yalnız doğrulanmış yeni bölüm girer. Ayrıntılar: [docs/LEVEL_EDITOR.md](docs/LEVEL_EDITOR.md).
 
-**İçerik paketi** (Görev 60): oyunda 6 temada **506 bölüm** var, 446'sı klasik, 60'ı mekanikli. Mekanikliler beş temanın
+**İçerik paketi** (Görev 60): oyunda 6 temada **556 bölüm** var, 496'sı klasik, 60'ı mekanikli. Mekanikliler beş temanın
 sonunda; yeni kural ilk karşılaşmada başlangıç ekranında kısaca anlatılır, hepsi boostersız kazanılır. Ayrıntılar:
 [docs/CONTENT_PACK_100.md](docs/CONTENT_PACK_100.md), sayılar: [docs/CONTENT_REPORT.md](docs/CONTENT_REPORT.md), son test
 sonuçları: [docs/REGRESSION_REPORT.md](docs/REGRESSION_REPORT.md).

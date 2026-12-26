@@ -92,307 +92,347 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Crested Porcupine Quills](an6-crested-porcupine-quills.png)
 
-### 21. Armadillo
+### 21. Solenodon and its Jointed Snout
+
+![Solenodon and its Jointed Snout](an7-solenodon-long-snout.png)
+
+### 22. Blesbok with a White Blaze
+
+![Blesbok with a White Blaze](an7-blesbok-white-blaze.png)
+
+### 23. North American Fisher on a Log
+
+![North American Fisher on a Log](an7-fisher-long-tail.png)
+
+### 24. Silky Anteater and its Curled Tail
+
+![Silky Anteater and its Curled Tail](an7-silky-anteater-curled-tail.png)
+
+### 25. Kagu with a Crested Head and Striped Wing
+
+![Kagu with a Crested Head and Striped Wing](an7-kagu-striped-wing.png)
+
+### 26. Duiker with a Dark Forelock
+
+![Duiker with a Dark Forelock](an7-duiker-forelock.png)
+
+### 27. Four-Eyed Opossum and Pale Eye Spots
+
+![Four-Eyed Opossum and Pale Eye Spots](an7-four-eyed-opossum.png)
+
+### 28. Armadillo
 
 ![Armadillo](animal-armadillo.png)
 
-### 22. Corgi
+### 29. Corgi
 
 ![Corgi](animal-corgi.png)
 
-### 23. Dragonfly
+### 30. Dragonfly
 
 ![Dragonfly](animal-dragonfly.png)
 
-### 24. Stag Beetle
+### 31. Stag Beetle
 
 ![Stag Beetle](animal-stag-beetle.png)
 
-### 25. Sugar Glider
+### 32. Sugar Glider
 
 ![Sugar Glider](animal-sugar-glider.png)
 
-### 26. Kingfisher
+### 33. Kingfisher
 
 ![Kingfisher](animal-kingfisher.png)
 
-### 27. Shoebill
+### 34. Shoebill
 
 ![Shoebill](animal-shoebill.png)
 
-### 28. Aardvark
+### 35. Aardvark
 
 ![Aardvark](animal-aardvark.png)
 
-### 29. Spectacled Bear
+### 36. Spectacled Bear
 
 ![Spectacled Bear](animal-spectacled-bear.png)
 
-### 30. Indian Peafowl
+### 37. Indian Peafowl
 
 ![Indian Peafowl](animal-peacock.png)
 
-### 31. Striped Skunk
+### 38. Striped Skunk
 
 ![Striped Skunk](animal-striped-skunk.png)
 
-### 32. Long-Tailed Chinchilla
+### 39. Long-Tailed Chinchilla
 
 ![Long-Tailed Chinchilla](animal-long-tailed-chinchilla.png)
 
-### 33. Scarlet Ibis
+### 40. Scarlet Ibis
 
 ![Scarlet Ibis](animal-scarlet-ibis.png)
 
-### 34. Millipede
+### 41. Millipede
 
 ![Millipede](animal-millipede.png)
 
-### 35. Leaf-Tailed Gecko
+### 42. Leaf-Tailed Gecko
 
 ![Leaf-Tailed Gecko](animal-leaf-tailed-gecko.png)
 
-### 36. White-Tufted Marmoset
+### 43. White-Tufted Marmoset
 
 ![White-Tufted Marmoset](an3-marmoset-ear-tufts.png)
 
-### 37. Long-Legged Jerboa
+### 44. Long-Legged Jerboa
 
 ![Long-Legged Jerboa](an3-jerboa-leap.png)
 
-### 38. Kakapo Face Disc
+### 45. Kakapo Face Disc
 
 ![Kakapo Face Disc](an3-kakapo-face-disc.png)
 
-### 39. Flying Fox Wing Cape
+### 46. Flying Fox Wing Cape
 
 ![Flying Fox Wing Cape](an3-flying-fox-wing-cape.png)
 
-### 40. Long-Billed Kiwi
+### 47. Long-Billed Kiwi
 
 ![Long-Billed Kiwi](an3-kiwi-long-bill.png)
 
-### 41. Leaf Insect Wing Veins
+### 48. Leaf Insect Wing Veins
 
 ![Leaf Insect Wing Veins](an3-leaf-insect-veins.png)
 
-### 42. Honey Badger with a Silver Mantle
+### 49. Honey Badger with a Silver Mantle
 
 ![Honey Badger with a Silver Mantle](an4-honey-badger-silver-mantle.png)
 
-### 43. Gharial's Long Snout and Tip
+### 50. Gharial's Long Snout and Tip
 
 ![Gharial's Long Snout and Tip](an4-gharial-snout-bulb.png)
 
-### 44. Giant Anteater with a Sweeping Tail
+### 51. Giant Anteater with a Sweeping Tail
 
 ![Giant Anteater with a Sweeping Tail](an4-giant-anteater-sweep-tail.png)
 
-### 45. Dik-Dik with a Pointed Nose
+### 52. Dik-Dik with a Pointed Nose
 
 ![Dik-Dik with a Pointed Nose](an4-dik-dik-pointed-nose.png)
 
-### 46. White-Spotted Quoll
+### 53. White-Spotted Quoll
 
 ![White-Spotted Quoll](an4-spotted-quoll.png)
 
-### 47. Dormouse with a Bushy Tail
+### 54. Dormouse with a Bushy Tail
 
 ![Dormouse with a Bushy Tail](an4-dormouse-branch-tail.png)
 
-### 48. Flying Dragon Lizard's Fan
+### 55. Flying Dragon Lizard's Fan
 
 ![Flying Dragon Lizard's Fan](an4-draco-fanned-patagium.png)
 
-### 49. Common Adder's Dorsal Zigzag
+### 56. Common Adder's Dorsal Zigzag
 
 ![Common Adder's Dorsal Zigzag](an4-viper-dorsal-zigzag.png)
 
-### 50. Greater Bilby with a Two-Tone Tail
+### 57. Greater Bilby with a Two-Tone Tail
 
 ![Greater Bilby with a Two-Tone Tail](an5-long-eared-bilby.png)
 
-### 51. Spotted Linsang with a Banded Tail
+### 58. Spotted Linsang with a Banded Tail
 
 ![Spotted Linsang with a Banded Tail](an5-spotted-linsang.png)
 
-### 52. Sengi with a Flexible Snout
+### 59. Sengi with a Flexible Snout
 
 ![Sengi with a Flexible Snout](an5-sengi-flexible-snout.png)
 
-### 53. Male Hammer-Headed Bat
+### 60. Male Hammer-Headed Bat
 
 ![Male Hammer-Headed Bat](an5-hammer-headed-bat.png)
 
-### 54. Cassowary with Casque and Red Wattles
+### 61. Cassowary with Casque and Red Wattles
 
 ![Cassowary with Casque and Red Wattles](an5-cassowary-casque.png)
 
-### 55. Mole Cricket with Shovel Forelegs
+### 62. Mole Cricket with Shovel Forelegs
 
 ![Mole Cricket with Shovel Forelegs](an5-mole-cricket-shovels.png)
 
-### 56. Bagworm Caterpillar with a Pyramidal Case
+### 63. Bagworm Caterpillar with a Pyramidal Case
 
 ![Bagworm Caterpillar with a Pyramidal Case](an5-bagworm-case.png)
 
-### 57. Bornean Bearded Pig
+### 64. Bornean Bearded Pig
 
 ![Bornean Bearded Pig](an6-borneo-bearded-pig.png)
 
-### 58. Pronghorn and Forked Horns
+### 65. Pronghorn and Forked Horns
 
 ![Pronghorn and Forked Horns](an6-pronghorn-forked-horns.png)
 
-### 59. Crested Gecko Lashes and Toepads
+### 66. Crested Gecko Lashes and Toepads
 
 ![Crested Gecko Lashes and Toepads](an6-crested-gecko-lashes.png)
 
-### 60. Markhor with Two Spiral Horns
+### 67. Markhor with Two Spiral Horns
 
 ![Markhor with Two Spiral Horns](an6-markhor-double-spiral-horns.png)
 
-### 61. Sun Bear and the Crescent Bib
+### 68. Sun Bear and the Crescent Bib
 
 ![Sun Bear and the Crescent Bib](an6-sun-bear-bib-and-long-tongue.png)
 
-### 62. Frog
+### 69. Pika Carrying a Bundle of Grass
+
+![Pika Carrying a Bundle of Grass](an7-pika-hay-bundle.png)
+
+### 70. Thorny Devil and False Head
+
+![Thorny Devil and False Head](an7-thorny-devil-false-head.png)
+
+### 71. Ringtail and Long Banded Tail
+
+![Ringtail and Long Banded Tail](an7-ringtail-striped-tail.png)
+
+### 72. Frog
 
 ![Frog](frog.png)
 
-### 63. Axolotl
+### 73. Axolotl
 
 ![Axolotl](animal-axolotl.png)
 
-### 64. Sun Moth
+### 74. Sun Moth
 
 ![Sun Moth](animal-sun-moth.png)
 
-### 65. Long-Eared Desert Hedgehog
+### 75. Long-Eared Desert Hedgehog
 
 ![Long-Eared Desert Hedgehog](an3-long-eared-hedgehog.png)
 
-### 66. Aye-Aye Reaching into a Branch
+### 76. Aye-Aye Reaching into a Branch
 
 ![Aye-Aye Reaching into a Branch](an5-aye-aye-foraging-finger.png)
 
-### 67. Meerkat
+### 77. Meerkat
 
 ![Meerkat](animal-meerkat.png)
 
-### 68. Chameleon
+### 78. Chameleon
 
 ![Chameleon](animal-chameleon.png)
 
-### 69. Platypus
+### 79. Platypus
 
 ![Platypus](animal-platypus.png)
 
-### 70. Pelican
+### 80. Pelican
 
 ![Pelican](animal-pelican.png)
 
-### 71. Puffin
+### 81. Puffin
 
 ![Puffin](animal-puffin.png)
 
-### 72. Turtle
+### 82. Turtle
 
 ![Turtle](turtle.png)
 
-### 73. Red Panda
+### 83. Red Panda
 
 ![Red Panda](animal-red-panda.png)
 
-### 74. Rubber Duck
+### 84. Rubber Duck
 
 ![Rubber Duck](rubber-duck.png)
 
-### 75. Lemur
+### 85. Lemur
 
 ![Lemur](animal-lemur.png)
 
-### 76. Narwhal
+### 86. Narwhal
 
 ![Narwhal](animal-narwhal.png)
 
-### 77. Hummingbird
+### 87. Hummingbird
 
 ![Hummingbird](animal-hummingbird.png)
 
-### 78. Woodpecker
+### 88. Woodpecker
 
 ![Woodpecker](animal-woodpecker.png)
 
-### 79. Guinea Pig
+### 89. Guinea Pig
 
 ![Guinea Pig](animal-guinea-pig.png)
 
-### 80. Penguin
+### 90. Penguin
 
 ![Penguin](penguin.png)
 
-### 81. Squirrel
+### 91. Squirrel
 
 ![Squirrel](animal-squirrel.png)
 
-### 82. Toucan
+### 92. Toucan
 
 ![Toucan](animal-toucan.png)
 
-### 83. Cat
+### 93. Cat
 
 ![Cat](cat.png)
 
-### 84. Fox
+### 94. Fox
 
 ![Fox](fox.png)
 
-### 85. Spotted Ladybug
+### 95. Spotted Ladybug
 
 ![Spotted Ladybug](mystery-ladybug.png)
 
-### 86. Owl on a Night Watch
+### 96. Owl on a Night Watch
 
 ![Owl on a Night Watch](mystery-night-owl.png)
 
-### 87. Bumblebee in Stripes
+### 97. Bumblebee in Stripes
 
 ![Bumblebee in Stripes](crates-bumble-bee.png)
 
-### 88. Clownfish at the Reef
+### 98. Clownfish at the Reef
 
 ![Clownfish at the Reef](crates-reef-clownfish.png)
 
-### 89. Turtle with a Secret Shell
+### 99. Turtle with a Secret Shell
 
 ![Turtle with a Secret Shell](mystery-pond-turtle.png)
 
-### 90. Zebra in Black and White
+### 100. Zebra in Black and White
 
 ![Zebra in Black and White](crates-zebra-portrait.png)
 
-### 91. Hen Hiding Her Eggs
+### 101. Hen Hiding Her Eggs
 
 ![Hen Hiding Her Eggs](mystery-nesting-hen.png)
 
-### 92. Parrot of Many Feathers
+### 102. Parrot of Many Feathers
 
 ![Parrot of Many Feathers](crates-parrot-feathers.png)
 
-### 93. Moth by the Lantern
+### 103. Moth by the Lantern
 
 ![Moth by the Lantern](mystery-lantern-moth.png)
 
-### 94. Tiger Gaze
+### 104. Tiger Gaze
 
 ![Tiger Gaze](crates-tiger-gaze.png)
 
-### 95. Hedgehog in Its Burrow
+### 105. Hedgehog in Its Burrow
 
 ![Hedgehog in Its Burrow](mystery-hedgehog-burrow.png)
 
-### 96. Grand Peacock Fan
+### 106. Grand Peacock Fan
 
 ![Grand Peacock Fan](mystery-peacock-fan.png)
 
@@ -498,287 +538,327 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Anticline and Syncline Folded Strata](na6-anticline-syncline-strata.png)
 
-### 26. Glacier
+### 26. Alluvial Fan with Three Channels
+
+![Alluvial Fan with Three Channels](na7-alluvial-fan-three-branches.png)
+
+### 27. Sharp Arête Between Two Valleys
+
+![Sharp Arête Between Two Valleys](na7-sharp-arete-two-valleys.png)
+
+### 28. Sunlit Penitente Ice Blades
+
+![Sunlit Penitente Ice Blades](na7-sunlit-penitentes.png)
+
+### 29. Two Barchan Sand Dunes
+
+![Two Barchan Sand Dunes](na7-paired-barchan-dunes.png)
+
+### 30. Pressure Ridge in Dry Salt Crust
+
+![Pressure Ridge in Dry Salt Crust](na7-salt-pressure-ridge.png)
+
+### 31. Pingo with a Split Crest
+
+![Pingo with a Split Crest](na7-pingo-split-crest.png)
+
+### 32. River Pebbles Tilted by a Flood
+
+![River Pebbles Tilted by a Flood](na7-flood-imbricated-pebbles.png)
+
+### 33. Glacier
 
 ![Glacier](nature-glacier.png)
 
-### 27. Canyon
+### 34. Canyon
 
 ![Canyon](nature-canyon.png)
 
-### 28. Tide Pool
+### 35. Tide Pool
 
 ![Tide Pool](nature-tide-pool.png)
 
-### 29. Sea Arch
+### 36. Sea Arch
 
 ![Sea Arch](nature-sea-arch.png)
 
-### 30. Blue Hole
+### 37. Blue Hole
 
 ![Blue Hole](nature-blue-hole.png)
 
-### 31. Salt Flat
+### 38. Salt Flat
 
 ![Salt Flat](nature-salt-flat.png)
 
-### 32. Meander
+### 39. Meander
 
 ![Meander](nature-meander.png)
 
-### 33. Wind-Sculpted Dunes
+### 40. Wind-Sculpted Dunes
 
 ![Wind-Sculpted Dunes](nature-wind-sculpted-dunes.png)
 
-### 34. Coral Atoll
+### 41. Coral Atoll
 
 ![Coral Atoll](nature-coral-atoll.png)
 
-### 35. Hoodoo Spires
+### 42. Hoodoo Spires
 
 ![Hoodoo Spires](nature-hoodoo-spires.png)
 
-### 36. Glacial Striations
+### 43. Glacial Striations
 
 ![Glacial Striations](nature-glacial-striations.png)
 
-### 37. Limestone Pavement
+### 44. Limestone Pavement
 
 ![Limestone Pavement](nature-limestone-pavement.png)
 
-### 38. Petrified Wood Section
+### 45. Petrified Wood Section
 
 ![Petrified Wood Section](nature-petrified-wood.png)
 
-### 39. Subsidence Lake
+### 46. Subsidence Lake
 
 ![Subsidence Lake](nature-subsidence-lake.png)
 
-### 40. Tundra Stone Polygons
+### 47. Tundra Stone Polygons
 
 ![Tundra Stone Polygons](nature-tundra-stone-polygons.png)
 
-### 41. Glacial Terminal Moraine Arc
+### 48. Glacial Terminal Moraine Arc
 
 ![Glacial Terminal Moraine Arc](na3-ring-moraine.png)
 
-### 42. Rock Glacier Tongue
+### 49. Rock Glacier Tongue
 
 ![Rock Glacier Tongue](na3-rock-glacier-tongue.png)
 
-### 43. Spring-Fed Travertine Terraces
+### 50. Spring-Fed Travertine Terraces
 
 ![Spring-Fed Travertine Terraces](na3-travertine-terraces.png)
 
-### 44. Cliff-Foot Debris Cone
+### 51. Cliff-Foot Debris Cone
 
 ![Cliff-Foot Debris Cone](na3-cliff-debris-cone.png)
 
-### 45. Snow Crescent Behind a Rock
+### 52. Snow Crescent Behind a Rock
 
 ![Snow Crescent Behind a Rock](na4-snow-crescent-behind-rock.png)
 
-### 46. Desert Varnish on Stone Islands
+### 53. Desert Varnish on Stone Islands
 
 ![Desert Varnish on Stone Islands](na4-dark-desert-varnish.png)
 
-### 47. Crescent Oxbow Lake
+### 54. Crescent Oxbow Lake
 
 ![Crescent Oxbow Lake](na4-oxbow-lake-cutoff.png)
 
-### 48. Underwater Pillow Lavas
+### 55. Underwater Pillow Lavas
 
 ![Underwater Pillow Lavas](na4-underwater-pillow-lavas.png)
 
-### 49. Horseshoe Glacial Cirque
+### 56. Horseshoe Glacial Cirque
 
 ![Horseshoe Glacial Cirque](na4-glacial-cirque.png)
 
-### 50. Sandstone Cross-Bedding
+### 57. Sandstone Cross-Bedding
 
 ![Sandstone Cross-Bedding](na4-sandstone-cross-beds.png)
 
-### 51. Branched Fulgurite in Dark Sand
+### 58. Branched Fulgurite in Dark Sand
 
 ![Branched Fulgurite in Dark Sand](na5-fulgurite-dark-sand.png)
 
-### 52. Soil Rings in a Circular Sinkhole
+### 59. Soil Rings in a Circular Sinkhole
 
 ![Soil Rings in a Circular Sinkhole](na5-sinkhole-soil-rings.png)
 
-### 53. Tombolo Linking Island and Coast
+### 60. Tombolo Linking Island and Coast
 
 ![Tombolo Linking Island and Coast](na5-tombolo-sand-link.png)
 
-### 54. Braided River around Gravel Bars
+### 61. Braided River around Gravel Bars
 
 ![Braided River around Gravel Bars](na5-braided-river-bars.png)
 
-### 55. Glowing Mycelium Around a Log
+### 62. Glowing Mycelium Around a Log
 
 ![Glowing Mycelium Around a Log](na5-glowing-mycelium.png)
 
-### 56. Wind-Exposed Desert Pavement
+### 63. Wind-Exposed Desert Pavement
 
 ![Wind-Exposed Desert Pavement](na5-desert-stone-pavement.png)
 
-### 57. Rocky Karst Spring Fan
+### 64. Rocky Karst Spring Fan
 
 ![Rocky Karst Spring Fan](na6-karst-spring-fan.png)
 
-### 58. Sea Stack and Foam Ring
+### 65. Sea Stack and Foam Ring
 
 ![Sea Stack and Foam Ring](na6-sea-stack-foam-ring.png)
 
-### 59. Esker Ridge Across the Plain
+### 66. Esker Ridge Across the Plain
 
 ![Esker Ridge Across the Plain](na6-esker-gravel-snake.png)
 
-### 60. River Rock Pothole with a Pebble
+### 67. River Rock Pothole with a Pebble
 
 ![River Rock Pothole with a Pebble](na6-river-rock-pothole.png)
 
-### 61. Lake Ice-Push Ridge
+### 68. Lake Ice-Push Ridge
 
 ![Lake Ice-Push Ridge](na6-ice-push-lake-ridge.png)
 
-### 62. Marsh Channel and Natural Levees
+### 69. Marsh Channel and Natural Levees
 
 ![Marsh Channel and Natural Levees](na6-marsh-channel-natural-levees.png)
 
-### 63. Waterfall
+### 70. Limestone Grooves and a Shared Hollow
+
+![Limestone Grooves and a Shared Hollow](na7-limestone-runoff-grooves.png)
+
+### 71. Three Wave Ridges on a Lakeshore
+
+![Three Wave Ridges on a Lakeshore](na7-lake-parallel-wave-ridges.png)
+
+### 72. Submerged Forest Stumps
+
+![Submerged Forest Stumps](na7-submerged-forest-stumps.png)
+
+### 73. Waterfall
 
 ![Waterfall](nature-waterfall.png)
 
-### 64. Iceberg
+### 74. Iceberg
 
 ![Iceberg](nature-iceberg.png)
 
-### 65. Wave-Cut Platform
+### 75. Wave-Cut Platform
 
 ![Wave-Cut Platform](nature-wave-cut-platform.png)
 
-### 66. Sandstone Tafoni Cavities
+### 76. Sandstone Tafoni Cavities
 
 ![Sandstone Tafoni Cavities](na3-sandstone-tafoni.png)
 
-### 67. Tulip
+### 77. Tulip
 
 ![Tulip](tulip.png)
 
-### 68. Cave
+### 78. Cave
 
 ![Cave](nature-cave.png)
 
-### 69. Mushroom
+### 79. Mushroom
 
 ![Mushroom](mushroom.png)
 
-### 70. Acorn
+### 80. Acorn
 
 ![Acorn](nature-acorn.png)
 
-### 71. Cactus
+### 81. Cactus
 
 ![Cactus](cactus.png)
 
-### 72. Pinecone
+### 82. Pinecone
 
 ![Pinecone](nature-pinecone.png)
 
-### 73. Pine Tree
+### 83. Pine Tree
 
 ![Pine Tree](pine-tree.png)
 
-### 74. Cocoon
+### 84. Cocoon
 
 ![Cocoon](nature-cocoon.png)
 
-### 75. Oasis
+### 85. Oasis
 
 ![Oasis](nature-oasis.png)
 
-### 76. Hot Spring
+### 86. Hot Spring
 
 ![Hot Spring](nature-hot-spring.png)
 
-### 77. Tree Stump
+### 87. Tree Stump
 
 ![Tree Stump](nature-tree-stump.png)
 
-### 78. Geode
+### 88. Geode
 
 ![Geode](nature-geode.png)
 
-### 79. Rainbow
+### 89. Rainbow
 
 ![Rainbow](rainbow.png)
 
-### 80. Pebbles
+### 90. Pebbles
 
 ![Pebbles](nature-pebbles.png)
 
-### 81. Sunset
+### 91. Sunset
 
 ![Sunset](sunset.png)
 
-### 82. Ringed Planet
+### 92. Ringed Planet
 
 ![Ringed Planet](ringed-planet.png)
 
-### 83. Honeycomb
+### 93. Honeycomb
 
 ![Honeycomb](nature-honeycomb.png)
 
-### 84. Sunflower
+### 94. Sunflower
 
 ![Sunflower](sunflower.png)
 
-### 85. Feather Caught in Ice
+### 95. Feather Caught in Ice
 
 ![Feather Caught in Ice](ice-lost-feather.png)
 
-### 86. Reeds in a Frozen Pond
+### 96. Reeds in a Frozen Pond
 
 ![Reeds in a Frozen Pond](ice-winter-reeds.png)
 
-### 87. River Pebble Tower
+### 97. River Pebble Tower
 
 ![River Pebble Tower](layers-river-pebbles.png)
 
-### 88. Rolling Hills in Layers
+### 98. Rolling Hills in Layers
 
 ![Rolling Hills in Layers](layers-rolling-hills.png)
 
-### 89. Snowed-In Cabin
+### 99. Snowed-In Cabin
 
 ![Snowed-In Cabin](ice-snowed-cabin.png)
 
-### 90. Autumn Leaf Pile
+### 100. Autumn Leaf Pile
 
 ![Autumn Leaf Pile](layers-autumn-pile.png)
 
-### 91. Fish Under the Ice Hole
+### 101. Fish Under the Ice Hole
 
 ![Fish Under the Ice Hole](ice-fishing-hole.png)
 
-### 92. Beaver Dam, Stick on Stick
+### 102. Beaver Dam, Stick on Stick
 
 ![Beaver Dam, Stick on Stick](layers-beaver-dam.png)
 
-### 93. Aurora Over a Frozen Lake
+### 103. Aurora Over a Frozen Lake
 
 ![Aurora Over a Frozen Lake](ice-aurora-lake.png)
 
-### 94. Coral Shelf
+### 104. Coral Shelf
 
 ![Coral Shelf](layers-coral-shelf.png)
 
-### 95. Giant Snow Crystal
+### 105. Giant Snow Crystal
 
 ![Giant Snow Crystal](ice-snow-crystal.png)
 
-### 96. Volcano Down to Its Heart
+### 106. Volcano Down to Its Heart
 
 ![Volcano Down to Its Heart](layers-volcano-heart.png)
 
@@ -804,367 +884,407 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Saloon with a Half Rear Fender Skirt](ca6-rear-fender-skirt.png)
 
-### 6. Bus
+### 6. Compact Car with Opposed Doors
+
+![Compact Car with Opposed Doors](ca7-opposed-rear-doors.png)
+
+### 7. Bus
 
 ![Bus](bus.png)
 
-### 7. Dune Buggy
+### 8. Dune Buggy
 
 ![Dune Buggy](vehicle-dune-buggy.png)
 
-### 8. City Microcar
+### 9. City Microcar
 
 ![City Microcar](vehicle-city-microcar.png)
 
-### 9. Gullwing Coupe
+### 10. Gullwing Coupe
 
 ![Gullwing Coupe](vehicle-gullwing-coupe.png)
 
-### 10. Fastback Coupe
+### 11. Fastback Coupe
 
 ![Fastback Coupe](vehicle-fastback-coupe.png)
 
-### 11. Pop-Up Headlight Sports Car
+### 12. Pop-Up Headlight Sports Car
 
 ![Pop-Up Headlight Sports Car](vehicle-popup-headlight-sportscar.png)
 
-### 12. Targa-Top Sports Car
+### 13. Targa-Top Sports Car
 
 ![Targa-Top Sports Car](vehicle-targa-sportscar.png)
 
-### 13. Panoramic Roof EV Hatchback
+### 14. Panoramic Roof EV Hatchback
 
 ![Panoramic Roof EV Hatchback](vehicle-glass-roof-ev-hatchback.png)
 
-### 14. Open-Top Beach Van
+### 15. Open-Top Beach Van
 
 ![Open-Top Beach Van](vehicle-open-top-beach-van.png)
 
-### 15. Car with Roof-Rack Skis
+### 16. Car with Roof-Rack Skis
 
 ![Car with Roof-Rack Skis](vehicle-ski-roof-car.png)
 
-### 16. Teardrop Car with Skirted Wheels
+### 17. Teardrop Car with Skirted Wheels
 
 ![Teardrop Car with Skirted Wheels](ca3-teardrop-fender-car.png)
 
-### 17. Exposed Engine Hot Rod
+### 18. Exposed Engine Hot Rod
 
 ![Exposed Engine Hot Rod](ca3-exposed-engine-hot-rod.png)
 
-### 18. Front-Entry Cabin Car
+### 19. Front-Entry Cabin Car
 
 ![Front-Entry Cabin Car](ca3-front-entry-cabin-car.png)
 
-### 19. Split Rear Window Sports Coupe
+### 20. Split Rear Window Sports Coupe
 
 ![Split Rear Window Sports Coupe](ca3-split-rear-window-coupe.png)
 
-### 20. Slide-Out Camp Kitchen Car
+### 21. Slide-Out Camp Kitchen Car
 
 ![Slide-Out Camp Kitchen Car](ca3-camp-kitchen-car.png)
 
-### 21. Salt-Flat Streamliner
+### 22. Salt-Flat Streamliner
 
 ![Salt-Flat Streamliner](ca3-salt-flat-streamliner.png)
 
-### 22. Vintage Half-Track Car
+### 23. Vintage Half-Track Car
 
 ![Vintage Half-Track Car](ca3-vintage-half-track.png)
 
-### 23. Tandem Two-Seat Car
+### 24. Tandem Two-Seat Car
 
 ![Tandem Two-Seat Car](ca3-tandem-two-seat-car.png)
 
-### 24. Exoskeleton Track Car
+### 25. Exoskeleton Track Car
 
 ![Exoskeleton Track Car](ca3-exoskeleton-track-car.png)
 
-### 25. EV Cutaway with a Sliding Battery Tray
+### 26. EV Cutaway with a Sliding Battery Tray
 
 ![EV Cutaway with a Sliding Battery Tray](ca4-sliding-ev-battery-tray.png)
 
-### 26. Off-Road Wagon with Split Tailgate
+### 27. Off-Road Wagon with Split Tailgate
 
 ![Off-Road Wagon with Split Tailgate](ca4-split-tailgate-wagon.png)
 
-### 27. City EV with Reversible Rear Seats
+### 28. City EV with Reversible Rear Seats
 
 ![City EV with Reversible Rear Seats](ca4-reversible-ev-rear-seats.png)
 
-### 28. Rally Car with Roof Spare-Wheel Cradle
+### 29. Rally Car with Roof Spare-Wheel Cradle
 
 ![Rally Car with Roof Spare-Wheel Cradle](ca4-rally-roof-spare-cradle.png)
 
-### 29. Bidirectional Driver Cabin Concept
+### 30. Bidirectional Driver Cabin Concept
 
 ![Bidirectional Driver Cabin Concept](ca4-two-way-driver-cabin.png)
 
-### 30. Open Barchetta with Twin Racing Screens
+### 31. Open Barchetta with Twin Racing Screens
 
 ![Open Barchetta with Twin Racing Screens](ca4-barchetta-twin-racing-screens.png)
 
-### 31. Low-Floor Car with Side Platform
+### 32. Low-Floor Car with Side Platform
 
 ![Low-Floor Car with Side Platform](ca4-low-floor-access-platform.png)
 
-### 32. Liftback with a Raised Rear Hatch
+### 33. Liftback with a Raised Rear Hatch
 
 ![Liftback with a Raised Rear Hatch](ca4-raised-liftback-hatch.png)
 
-### 33. Early Car with Side-Hinged Bonnet
+### 34. Early Car with Side-Hinged Bonnet
 
 ![Early Car with Side-Hinged Bonnet](ca5-side-hinged-bonnet.png)
 
-### 34. Classic Sedan with Fender-Mounted Spare
+### 35. Classic Sedan with Fender-Mounted Spare
 
 ![Classic Sedan with Fender-Mounted Spare](ca5-fender-mounted-spare.png)
 
-### 35. Sedan with a Reverse-Rake Rear Window
+### 36. Sedan with a Reverse-Rake Rear Window
 
 ![Sedan with a Reverse-Rake Rear Window](ca5-reverse-rake-rear-window.png)
 
-### 36. Pillarless Four-Door Two-Tone Hardtop
+### 37. Pillarless Four-Door Two-Tone Hardtop
 
 ![Pillarless Four-Door Two-Tone Hardtop](ca5-pillarless-two-tone-hardtop.png)
 
-### 37. City Car with a Forward-Folding Canvas Roof
+### 38. City Car with a Forward-Folding Canvas Roof
 
 ![City Car with a Forward-Folding Canvas Roof](ca5-forward-folding-canvas-roof.png)
 
-### 38. Rear Seat with an Underfloor Engine
+### 39. Rear Seat with an Underfloor Engine
 
 ![Rear Seat with an Underfloor Engine](ca5-rear-seat-engine-cutaway.png)
 
-### 39. Long Bonnet with Exposed Side Exhausts
+### 40. Long Bonnet with Exposed Side Exhausts
 
 ![Long Bonnet with Exposed Side Exhausts](ca5-exposed-side-exhausts.png)
 
-### 40. Fifties Car with Horizontal Tailfins
+### 41. Fifties Car with Horizontal Tailfins
 
 ![Fifties Car with Horizontal Tailfins](ca5-horizontal-tailfins.png)
 
-### 41. Classic Japanese Coupe with Fender Mirrors
+### 42. Classic Japanese Coupe with Fender Mirrors
 
 ![Classic Japanese Coupe with Fender Mirrors](ca5-fender-mirror-coupe.png)
 
-### 42. Classic Car with Three-Part Rear Glass
+### 43. Classic Car with Three-Part Rear Glass
 
 ![Classic Car with Three-Part Rear Glass](ca6-three-piece-rear-glass.png)
 
-### 43. Rear-Engine Coupe with Exposed Radiator
+### 44. Rear-Engine Coupe with Exposed Radiator
 
 ![Rear-Engine Coupe with Exposed Radiator](ca6-rear-engine-exposed-radiator.png)
 
-### 44. Hidden Headlamps Open and Closed
+### 45. Hidden Headlamps Open and Closed
 
 ![Hidden Headlamps Open and Closed](ca6-hidden-headlamp-sedan-pair.png)
 
-### 45. Classic Coupe with Open Rumble Seat
+### 46. Classic Coupe with Open Rumble Seat
 
 ![Classic Coupe with Open Rumble Seat](ca6-rumble-seat-open-coupe.png)
 
-### 46. Cutback Coupe with a Low Hatch Seam
+### 47. Cutback Coupe with a Low Hatch Seam
 
 ![Cutback Coupe with a Low Hatch Seam](ca6-cutback-city-coupe-hatch.png)
 
-### 47. Picnic Car with Raised Roof Hatch
+### 48. Picnic Car with Raised Roof Hatch
 
 ![Picnic Car with Raised Roof Hatch](ca6-picnic-car-upright-hatch-canopy.png)
 
-### 48. Family Car with Split Front Lights
+### 49. Family Car with Split Front Lights
 
 ![Family Car with Split Front Lights](ca6-split-front-family-car.png)
 
-### 49. Taxi
+### 50. Classic Sedan with Opposed Wipers
+
+![Classic Sedan with Opposed Wipers](ca7-opposed-wiper-sedan.png)
+
+### 51. Hatchback with Hinged Quarter Glass
+
+![Hatchback with Hinged Quarter Glass](ca7-hinged-quarter-glass.png)
+
+### 52. City SUV with Split Headlamps
+
+![City SUV with Split Headlamps](ca7-split-lamp-city-suv.png)
+
+### 53. Vintage Car Spring-Loaded Fuel Cover
+
+![Vintage Car Spring-Loaded Fuel Cover](ca7-spring-fuel-cover.png)
+
+### 54. Family Car and Trailer Tow Ball
+
+![Family Car and Trailer Tow Ball](ca7-rear-tow-ball.png)
+
+### 55. Electric Car with Four Solar Roof Panels
+
+![Electric Car with Four Solar Roof Panels](ca7-four-panel-solar-roof.png)
+
+### 56. Two Positions of Flush Door Handles
+
+![Two Positions of Flush Door Handles](ca7-flush-door-handles.png)
+
+### 57. Taxi
 
 ![Taxi](taxi.png)
 
-### 50. Snowmobile
+### 58. Snowmobile
 
 ![Snowmobile](vehicle-snowmobile.png)
 
-### 51. EV Front Trunk
+### 59. EV Front Trunk
 
 ![EV Front Trunk](vehicle-ev-front-trunk.png)
 
-### 52. Short-Bed Crew-Cab Pickup
+### 60. Short-Bed Crew-Cab Pickup
 
 ![Short-Bed Crew-Cab Pickup](vehicle-short-bed-crew-cab.png)
 
-### 53. Touring Car with a Vertical Rear Spare
+### 61. Touring Car with a Vertical Rear Spare
 
 ![Touring Car with a Vertical Rear Spare](ca4-rear-spare-touring-car.png)
 
-### 54. Electric City Car with Colored Cabin Trim
+### 62. Electric City Car with Colored Cabin Trim
 
 ![Electric City Car with Colored Cabin Trim](ca6-electric-city-car-colored-trim.png)
 
-### 55. Quad Bike
+### 63. Aerodynamic Sedan with Camera Arms
+
+![Aerodynamic Sedan with Camera Arms](ca7-camera-mirror-sedan.png)
+
+### 64. Quad Bike
 
 ![Quad Bike](vehicle-quad-bike.png)
 
-### 56. Jeep
+### 65. Jeep
 
 ![Jeep](vehicle-jeep.png)
 
-### 57. Test Car with a Roof Observation Bubble
+### 66. Test Car with a Roof Observation Bubble
 
 ![Test Car with a Roof Observation Bubble](ca4-roof-observation-bubble.png)
 
-### 58. Homologation Coupe with Split Bumper
+### 67. Homologation Coupe with Split Bumper
 
 ![Homologation Coupe with Split Bumper](ca5-split-bumper-air-intakes.png)
 
-### 59. Mail Truck
+### 68. Adventure Car and Folding Rear Step
+
+![Adventure Car and Folding Rear Step](ca7-folding-rear-bumper-step.png)
+
+### 69. Mail Truck
 
 ![Mail Truck](vehicle-mail-truck.png)
 
-### 60. School Bus
+### 70. School Bus
 
 ![School Bus](vehicle-school-bus.png)
 
-### 61. Glass Canopy Ceremonial Car
+### 71. Glass Canopy Ceremonial Car
 
 ![Glass Canopy Ceremonial Car](vehicle-glass-canopy-ceremonial-car.png)
 
-### 62. Tractor
+### 72. Tractor
 
 ![Tractor](tractor.png)
 
-### 63. Tanker Truck
+### 73. Tanker Truck
 
 ![Tanker Truck](vehicle-tanker-truck.png)
 
-### 64. Double-Decker Bus
+### 74. Double-Decker Bus
 
 ![Double-Decker Bus](vehicle-double-decker-bus.png)
 
-### 65. Golf Cart
+### 75. Golf Cart
 
 ![Golf Cart](vehicle-golf-cart.png)
 
-### 66. Rocket
+### 76. Rocket
 
 ![Rocket](rocket.png)
 
-### 67. Vintage Car
+### 77. Vintage Car
 
 ![Vintage Car](vehicle-vintage-car.png)
 
-### 68. Classic Station Wagon
+### 78. Classic Station Wagon
 
 ![Classic Station Wagon](vehicle-classic-station-wagon.png)
 
-### 69. Street Sweeper
+### 79. Street Sweeper
 
 ![Street Sweeper](vehicle-street-sweeper.png)
 
-### 70. Limousine
+### 80. Limousine
 
 ![Limousine](vehicle-limousine.png)
 
-### 71. Ice Cream Truck
+### 81. Ice Cream Truck
 
 ![Ice Cream Truck](vehicle-ice-cream-truck.png)
 
-### 72. Sidecar Motorcycle
+### 82. Sidecar Motorcycle
 
 ![Sidecar Motorcycle](vehicle-sidecar-motorcycle.png)
 
-### 73. Fire Truck
+### 83. Fire Truck
 
 ![Fire Truck](fire-truck.png)
 
-### 74. Tow Truck
+### 84. Tow Truck
 
 ![Tow Truck](vehicle-tow-truck.png)
 
-### 75. Convertible
+### 85. Convertible
 
 ![Convertible](vehicle-convertible.png)
 
-### 76. Racing Service Van
+### 86. Racing Service Van
 
 ![Racing Service Van](vehicle-racing-service-van.png)
 
-### 77. Car Transporter
+### 87. Car Transporter
 
 ![Car Transporter](vehicle-car-transporter.png)
 
-### 78. Long-Nose Semi
+### 88. Long-Nose Semi
 
 ![Long-Nose Semi](vehicle-long-nose-semi.png)
 
-### 79. Pickup and Trailer
+### 89. Pickup and Trailer
 
 ![Pickup and Trailer](vehicle-pickup-and-trailer.png)
 
-### 80. Road Line Painter
+### 90. Road Line Painter
 
 ![Road Line Painter](vehicle-road-line-painter.png)
 
-### 81. Race Car
+### 91. Race Car
 
 ![Race Car](race-car.png)
 
-### 82. Three-Wheel Delivery Truck
+### 92. Three-Wheel Delivery Truck
 
 ![Three-Wheel Delivery Truck](vehicle-three-wheel-delivery-truck.png)
 
-### 83. Amphibious Car
+### 93. Amphibious Car
 
 ![Amphibious Car](vehicle-amphibious-car.png)
 
-### 84. Single-Cab Track Maintainer
+### 94. Single-Cab Track Maintainer
 
 ![Single-Cab Track Maintainer](vehicle-single-cab-track-maintainer.png)
 
-### 85. Little Locked Garage
+### 95. Little Locked Garage
 
 ![Little Locked Garage](keys-little-garage.png)
 
-### 86. Toll Booth Opens
+### 96. Toll Booth Opens
 
 ![Toll Booth Opens](roads-toll-booth.png)
 
-### 87. Patrol Car Keys
+### 97. Patrol Car Keys
 
 ![Patrol Car Keys](keys-patrol-car.png)
 
-### 88. Van Out of the Tunnel
+### 98. Van Out of the Tunnel
 
 ![Van Out of the Tunnel](roads-tunnel-van.png)
 
-### 89. Tow Yard Gate
+### 99. Tow Yard Gate
 
 ![Tow Yard Gate](keys-tow-yard.png)
 
-### 90. Bus on the River Bridge
+### 100. Bus on the River Bridge
 
 ![Bus on the River Bridge](roads-river-bridge.png)
 
-### 91. Money Truck, Triple Locked
+### 101. Money Truck, Triple Locked
 
 ![Money Truck, Triple Locked](keys-money-truck.png)
 
-### 92. Ferry Deck Loading
+### 102. Ferry Deck Loading
 
 ![Ferry Deck Loading](roads-ferry-deck.png)
 
-### 93. Parking Barrier
+### 103. Parking Barrier
 
 ![Parking Barrier](crossing-parking-barrier.png)
 
-### 94. Taxi at the Drawbridge
+### 104. Taxi at the Drawbridge
 
 ![Taxi at the Drawbridge](crossing-drawbridge-taxi.png)
 
-### 95. Pit Stop
+### 105. Pit Stop
 
 ![Pit Stop](crossing-pit-stop.png)
 
-### 96. Grand Garage
+### 106. Grand Garage
 
 ![Grand Garage](crossing-grand-garage.png)
 
@@ -1336,375 +1456,415 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Rambutan](fruit-rambutan.png)
 
-### 4. Apple
+### 4. Salal Berries with Calyx Stars
+
+![Salal Berries with Calyx Stars](fr7-salal-calyx-stars.png)
+
+### 5. Apple
 
 ![Apple](fruit-apple.png)
 
-### 5. Pomegranate
+### 6. Pomegranate
 
 ![Pomegranate](fruit-pomegranate.png)
 
-### 6. Starfruit
+### 7. Starfruit
 
 ![Starfruit](fruit-starfruit.png)
 
-### 7. Quince
+### 8. Quince
 
 ![Quince](fruit-quince.png)
 
-### 8. Loquat
+### 9. Loquat
 
 ![Loquat](fruit-loquat.png)
 
-### 9. Mangosteen
+### 10. Mangosteen
 
 ![Mangosteen](fruit-mangosteen.png)
 
-### 10. Cherimoya
+### 11. Cherimoya
 
 ![Cherimoya](fruit-cherimoya.png)
 
-### 11. Tamarind
+### 12. Tamarind
 
 ![Tamarind](fruit-tamarind.png)
 
-### 12. Salak
+### 13. Salak
 
 ![Salak](fruit-salak.png)
 
-### 13. Black Mulberry
+### 14. Black Mulberry
 
 ![Black Mulberry](fruit-black-mulberry.png)
 
-### 14. Indian Jujube Cluster
+### 15. Indian Jujube Cluster
 
 ![Indian Jujube Cluster](fruit-indian-jujube.png)
 
-### 15. Rosehip Branch
+### 16. Rosehip Branch
 
 ![Rosehip Branch](fruit-rosehip-branch.png)
 
-### 16. Kumquat
+### 17. Kumquat
 
 ![Kumquat](fruit-kumquat.png)
 
-### 17. Jackfruit Wedge
+### 18. Jackfruit Wedge
 
 ![Jackfruit Wedge](fruit-jackfruit-wedge.png)
 
-### 18. Buddha's Hand Citron
+### 19. Buddha's Hand Citron
 
 ![Buddha's Hand Citron](fruit-buddhas-hand-citron.png)
 
-### 19. Feijoa Section
+### 20. Feijoa Section
 
 ![Feijoa Section](fruit-feijoa-section.png)
 
-### 20. Pepino Melon Cross-Section
+### 21. Pepino Melon Cross-Section
 
 ![Pepino Melon Cross-Section](fr3-pepino-cut.png)
 
-### 21. Longan with an Exposed Dark Seed
+### 22. Longan with an Exposed Dark Seed
 
 ![Longan with an Exposed Dark Seed](fr3-longan-dark-seed.png)
 
-### 22. Mamey Sapote with Salmon Flesh
+### 23. Mamey Sapote with Salmon Flesh
 
 ![Mamey Sapote with Salmon Flesh](fr3-mamey-sapote.png)
 
-### 23. Jabuticaba on the Trunk
+### 24. Jabuticaba on the Trunk
 
 ![Jabuticaba on the Trunk](fr3-jabuticaba-tree.png)
 
-### 24. Spiny Gac Fruit in Cross-Section
+### 25. Spiny Gac Fruit in Cross-Section
 
 ![Spiny Gac Fruit in Cross-Section](fr3-gac-spiny-cut.png)
 
-### 25. Bell-Shaped Red Water Apple
+### 26. Bell-Shaped Red Water Apple
 
 ![Bell-Shaped Red Water Apple](fr3-rose-apple.png)
 
-### 26. Cupuacu Fruit and Creamy Pulp
+### 27. Cupuacu Fruit and Creamy Pulp
 
 ![Cupuacu Fruit and Creamy Pulp](fr3-cupuacu-split.png)
 
-### 27. Pebbled Noni Fruit
+### 28. Pebbled Noni Fruit
 
 ![Pebbled Noni Fruit](fr3-noni-pebbled-skin.png)
 
-### 28. Strawberry Tree Fruit Cluster
+### 29. Strawberry Tree Fruit Cluster
 
 ![Strawberry Tree Fruit Cluster](fr3-arbutus-cluster.png)
 
-### 29. Goldenberry with an Open Husk
+### 30. Goldenberry with an Open Husk
 
 ![Goldenberry with an Open Husk](fr3-goldenberry-husk.png)
 
-### 30. Santol with White Segments
+### 31. Santol with White Segments
 
 ![Santol with White Segments](fr4-santol-white-segments.png)
 
-### 31. Safou with a Green Inner Rim
+### 32. Safou with a Green Inner Rim
 
 ![Safou with a Green Inner Rim](fr4-safou-green-rim.png)
 
-### 32. Sapodilla with Glossy Black Seeds
+### 33. Sapodilla with Glossy Black Seeds
 
 ![Sapodilla with Glossy Black Seeds](fr4-sapodilla-glossy-seeds.png)
 
-### 33. Bilimbi with Its Star-Shaped Cross-Section
+### 34. Bilimbi with Its Star-Shaped Cross-Section
 
 ![Bilimbi with Its Star-Shaped Cross-Section](fr4-bilimbi-ridged-star-cut.png)
 
-### 34. Pawpaw with Broad Dark Seeds
+### 35. Pawpaw with Broad Dark Seeds
 
 ![Pawpaw with Broad Dark Seeds](fr4-pawpaw-dark-seeds.png)
 
-### 35. Bacuri's Thick Shell and White Sections
+### 36. Bacuri's Thick Shell and White Sections
 
 ![Bacuri's Thick Shell and White Sections](fr4-bacuri-thick-shell.png)
 
-### 36. Pitomba with a Cracked Shell
+### 37. Pitomba with a Cracked Shell
 
 ![Pitomba with a Cracked Shell](fr4-pitomba-cracking-shell.png)
 
-### 37. Acai Berry Cluster
+### 38. Acai Berry Cluster
 
 ![Acai Berry Cluster](fr4-acai-berry-branch.png)
 
-### 38. Breadfruit with Its Long Core
+### 39. Breadfruit with Its Long Core
 
 ![Breadfruit with Its Long Core](fr4-breadfruit-long-core.png)
 
-### 39. Tamarillo with Two Dark Seed Chambers
+### 40. Tamarillo with Two Dark Seed Chambers
 
 ![Tamarillo with Two Dark Seed Chambers](fr4-tamarillo-seed-chambers.png)
 
-### 40. Kiwano with Horned Skin and Green Jelly
+### 41. Kiwano with Horned Skin and Green Jelly
 
 ![Kiwano with Horned Skin and Green Jelly](fr5-kiwano-horned-jelly.png)
 
-### 41. Blue Sausage Fruit Pods
+### 42. Blue Sausage Fruit Pods
 
 ![Blue Sausage Fruit Pods](fr5-blue-sausage-pods.png)
 
-### 42. Split Purple Akebia Pod
+### 43. Split Purple Akebia Pod
 
 ![Split Purple Akebia Pod](fr5-split-akebia-pod.png)
 
-### 43. Red Aronia with Star-Shaped Tips
+### 44. Red Aronia with Star-Shaped Tips
 
 ![Red Aronia with Star-Shaped Tips](fr5-red-aronia-cluster.png)
 
-### 44. Monstera Fruit with Lifting Scales
+### 45. Monstera Fruit with Lifting Scales
 
 ![Monstera Fruit with Lifting Scales](fr5-monstera-open-scales.png)
 
-### 45. Pandan Fruit with Interlocking Keys
+### 46. Pandan Fruit with Interlocking Keys
 
 ![Pandan Fruit with Interlocking Keys](fr5-pandan-fruit-keys.png)
 
-### 46. African Monkey Orange with Thick Rind
+### 47. African Monkey Orange with Thick Rind
 
 ![African Monkey Orange with Thick Rind](fr5-monkey-orange-sections.png)
 
-### 47. Amla with Six Pale Green Grooves
+### 48. Amla with Six Pale Green Grooves
 
 ![Amla with Six Pale Green Grooves](fr5-amla-six-grooves.png)
 
-### 48. Date Cluster with Two Ripening Stages
+### 49. Date Cluster with Two Ripening Stages
 
 ![Date Cluster with Two Ripening Stages](fr5-date-cluster-two-stages.png)
 
-### 49. Ripe Bitter Melon with Red Arils
+### 50. Ripe Bitter Melon with Red Arils
 
 ![Ripe Bitter Melon with Red Arils](fr6-ripe-bitter-melon-red-arils.png)
 
-### 50. Guabiroba with a Cluster of Seeds
+### 51. Guabiroba with a Cluster of Seeds
 
 ![Guabiroba with a Cluster of Seeds](fr6-guabiroba-orange-seed-cluster.png)
 
-### 51. Natal Plum with a White Sap Line
+### 52. Natal Plum with a White Sap Line
 
 ![Natal Plum with a White Sap Line](fr6-natal-plum-milk-line.png)
 
-### 52. Sea Grape Cluster from Green to Purple
+### 53. Sea Grape Cluster from Green to Purple
 
 ![Sea Grape Cluster from Green to Purple](fr6-sea-grapes-green-to-purple.png)
 
-### 53. Duku and Translucent Segments
+### 54. Duku and Translucent Segments
 
 ![Duku and Translucent Segments](fr6-duku-translucent-segments.png)
 
-### 54. White Mulberries on the Branch
+### 55. White Mulberries on the Branch
 
 ![White Mulberries on the Branch](fr6-white-mulberry-cluster.png)
 
-### 55. Two Freckled Mirabelle Halves
+### 56. Two Freckled Mirabelle Halves
 
 ![Two Freckled Mirabelle Halves](fr6-mirabelle-freckled-halves.png)
 
-### 56. Korean Melon with White Grooves
+### 57. Korean Melon with White Grooves
 
 ![Korean Melon with White Grooves](fr6-korean-melon-white-grooves.png)
 
-### 57. Mamey Sapote and Its Glossy Seed
+### 58. Mamey Sapote and Its Glossy Seed
 
 ![Mamey Sapote and Its Glossy Seed](fr6-mamey-sapote-glossy-seed.png)
 
-### 58. Miracle Berry and Its Single Dark Seed
+### 59. Miracle Berry and Its Single Dark Seed
 
 ![Miracle Berry and Its Single Dark Seed](fr6-miracle-berry-single-seed.png)
 
-### 59. Cherry
+### 60. Kepel with Two Large Seeds
+
+![Kepel with Two Large Seeds](fr7-kepel-two-seeds.png)
+
+### 61. Uvaia with a Golden Taper
+
+![Uvaia with a Golden Taper](fr7-uvaia-golden-fruit.png)
+
+### 62. Arazá with a Cluster of Large Seeds
+
+![Arazá with a Cluster of Large Seeds](fr7-araza-seed-cluster.png)
+
+### 63. Dried Monk Fruit and Inner Fibers
+
+![Dried Monk Fruit and Inner Fibers](fr7-dried-monk-fruit-fibers.png)
+
+### 64. Atemoya and its Lobed Skin
+
+![Atemoya and its Lobed Skin](fr7-atemoya-lobed-skin.png)
+
+### 65. Tamarillo with Red Seed Rows
+
+![Tamarillo with Red Seed Rows](fr7-tamarillo-long-cut.png)
+
+### 66. Pequi Shell with Yellow Fruit Pockets
+
+![Pequi Shell with Yellow Fruit Pockets](fr7-pequi-open-shell.png)
+
+### 67. White Sapote and its Long Seed
+
+![White Sapote and its Long Seed](fr7-white-sapote-seed.png)
+
+### 68. Cocona with Small Seed Chambers
+
+![Cocona with Small Seed Chambers](fr7-cocona-orange-seed-chambers.png)
+
+### 69. Cherry
 
 ![Cherry](fruit-cherry.png)
 
-### 60. Redcurrant
+### 70. Redcurrant
 
 ![Redcurrant](fruit-redcurrant.png)
 
-### 61. Marula Fruit
+### 71. Marula Fruit
 
 ![Marula Fruit](fruit-marula.png)
 
-### 62. Bergamot with a Pebbled Rind
+### 72. Bergamot with a Pebbled Rind
 
 ![Bergamot with a Pebbled Rind](fr5-bergamot-bumpy-rind.png)
 
-### 63. Lemon
+### 73. Lemon
 
 ![Lemon](fruit-lemon.png)
 
-### 64. Grapefruit
+### 74. Grapefruit
 
 ![Grapefruit](fruit-grapefruit.png)
 
-### 65. Orange
+### 75. Orange
 
 ![Orange](fruit-orange.png)
 
-### 66. Pear
+### 76. Pear
 
 ![Pear](fruit-pear.png)
 
-### 67. Papaya
+### 77. Papaya
 
 ![Papaya](fruit-papaya.png)
 
-### 68. Banana
+### 78. Banana
 
 ![Banana](fruit-banana.png)
 
-### 69. Cornelian Cherry
+### 79. Cornelian Cherry
 
 ![Cornelian Cherry](fruit-cornelian-cherry.png)
 
-### 70. Raspberry
+### 80. Raspberry
 
 ![Raspberry](fruit-raspberry.png)
 
-### 71. Persimmon
+### 81. Persimmon
 
 ![Persimmon](fruit-persimmon.png)
 
-### 72. Black Sapote
+### 82. Black Sapote
 
 ![Black Sapote](fruit-black-sapote.png)
 
-### 73. Peach
+### 83. Peach
 
 ![Peach](fruit-peach.png)
 
-### 74. Dragon Fruit
+### 84. Dragon Fruit
 
 ![Dragon Fruit](fruit-dragon-fruit.png)
 
-### 75. Blackberry
+### 85. Blackberry
 
 ![Blackberry](fruit-blackberry.png)
 
-### 76. Kiwi
+### 86. Kiwi
 
 ![Kiwi](fruit-kiwi.png)
 
-### 77. Lychee
+### 87. Lychee
 
 ![Lychee](fruit-lychee.png)
 
-### 78. Plum
+### 88. Plum
 
 ![Plum](fruit-plum.png)
 
-### 79. Grapes
+### 89. Grapes
 
 ![Grapes](fruit-grapes.png)
 
-### 80. Fig
+### 90. Fig
 
 ![Fig](fruit-fig.png)
 
-### 81. Passion Fruit
+### 91. Passion Fruit
 
 ![Passion Fruit](fruit-passion-fruit.png)
 
-### 82. Pineapple
+### 92. Pineapple
 
 ![Pineapple](fruit-pineapple.png)
 
-### 83. Apricot
+### 93. Apricot
 
 ![Apricot](fruit-apricot.png)
 
-### 84. Watermelon
+### 94. Watermelon
 
 ![Watermelon](watermelon.png)
 
-### 85. Jar of Fruit Gumballs
+### 95. Jar of Fruit Gumballs
 
 ![Jar of Fruit Gumballs](mystery-gumball-jar.png)
 
-### 86. Berries on Ice
+### 96. Berries on Ice
 
 ![Berries on Ice](ice-berry-bowl.png)
 
-### 87. Melon Slice in Layers
+### 97. Melon Slice in Layers
 
 ![Melon Slice in Layers](layers-melon-slice.png)
 
-### 88. Rainbow Fruit Skewer
+### 98. Rainbow Fruit Skewer
 
 ![Rainbow Fruit Skewer](crates-fruit-skewer.png)
 
-### 89. Orchard Behind the Gate
+### 99. Orchard Behind the Gate
 
 ![Orchard Behind the Gate](keys-orchard-gate.png)
 
-### 90. Juice Stand Rush
+### 100. Juice Stand Rush
 
 ![Juice Stand Rush](roads-juice-stand.png)
 
-### 91. Fruit Vending Machine
+### 101. Fruit Vending Machine
 
 ![Fruit Vending Machine](mystery-fruit-vending.png)
 
-### 92. Kiwi Ice Pops
+### 102. Kiwi Ice Pops
 
 ![Kiwi Ice Pops](ice-kiwi-pops.png)
 
-### 93. Fruit Tart, Two Deep
+### 103. Fruit Tart, Two Deep
 
 ![Fruit Tart, Two Deep](layers-fruit-tart.png)
 
-### 94. Picnic Fruit Basket
+### 104. Picnic Fruit Basket
 
 ![Picnic Fruit Basket](crates-picnic-basket.png)
 
-### 95. Crates in the Fruit Cellar
+### 105. Crates in the Fruit Cellar
 
 ![Crates in the Fruit Cellar](crossing-cellar-crates.png)
 
-### 96. Harvest Market Day
+### 106. Harvest Market Day
 
 ![Harvest Market Day](crossing-harvest-market.png)
 
@@ -1726,322 +1886,362 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Msemen with an Open Layered Corner](fo6-msemen-open-layered-corner.png)
 
-### 5. Donut
+### 5. Ondeh-Ondeh with Palm Sugar Filling
+
+![Ondeh-Ondeh with Palm Sugar Filling](fo7-ondeh-ondeh-palm-sugar.png)
+
+### 6. Donut
 
 ![Donut](food-donut.png)
 
-### 6. Cinnamon Roll
+### 7. Cinnamon Roll
 
 ![Cinnamon Roll](food-cinnamon-roll.png)
 
-### 7. Baklava
+### 8. Baklava
 
 ![Baklava](food-baklava.png)
 
-### 8. Mantı Bowl
+### 9. Mantı Bowl
 
 ![Mantı Bowl](food-manti-bowl.png)
 
-### 9. Belgian Waffle
+### 10. Belgian Waffle
 
 ![Belgian Waffle](food-belgian-waffle.png)
 
-### 10. Cheese Ravioli
+### 11. Cheese Ravioli
 
 ![Cheese Ravioli](food-cheese-ravioli.png)
 
-### 11. Samosa
+### 12. Samosa
 
 ![Samosa](food-samosa.png)
 
-### 12. Gyoza Fan
+### 13. Gyoza Fan
 
 ![Gyoza Fan](food-gyoza-fan.png)
 
-### 13. Marble Cake
+### 14. Marble Cake
 
 ![Marble Cake](food-marble-cake.png)
 
-### 14. Paella Pan
+### 15. Paella Pan
 
 ![Paella Pan](food-paella-pan.png)
 
-### 15. Onigiri
+### 16. Onigiri
 
 ![Onigiri](food-onigiri.png)
 
-### 16. Kumpir
+### 17. Kumpir
 
 ![Kumpir](food-kumpir.png)
 
-### 17. Churros Cone
+### 18. Churros Cone
 
 ![Churros Cone](food-churros-cone.png)
 
-### 18. Lemon Tart
+### 19. Lemon Tart
 
 ![Lemon Tart](food-lemon-tart.png)
 
-### 19. Tres Leches Slices
+### 20. Tres Leches Slices
 
 ![Tres Leches Slices](food-tres-leches-slices.png)
 
-### 20. Cracked Creme Brulee
+### 21. Cracked Creme Brulee
 
 ![Cracked Creme Brulee](fo3-creme-brulee-crust.png)
 
-### 21. Omurice with a Ketchup Stripe
+### 22. Omurice with a Ketchup Stripe
 
 ![Omurice with a Ketchup Stripe](fo3-omurice-ketchup.png)
 
-### 22. Three-Egg Shakshuka
+### 23. Three-Egg Shakshuka
 
 ![Three-Egg Shakshuka](fo3-shakshuka-three-eggs.png)
 
-### 23. Purple Potato Causa Stack
+### 24. Purple Potato Causa Stack
 
 ![Purple Potato Causa Stack](fo3-purple-potato-causa.png)
 
-### 24. Cold Beet Saltibarsciai
+### 25. Cold Beet Saltibarsciai
 
 ![Cold Beet Saltibarsciai](fo3-beet-saltibarsciai.png)
 
-### 25. Fish-Shaped Taiyaki
+### 26. Fish-Shaped Taiyaki
 
 ![Fish-Shaped Taiyaki](fo3-fish-shaped-taiyaki.png)
 
-### 26. Boat-Shaped Khachapuri
+### 27. Boat-Shaped Khachapuri
 
 ![Boat-Shaped Khachapuri](fo3-boat-shaped-khachapuri.png)
 
-### 27. Layered Mille-Feuille Slice
+### 28. Layered Mille-Feuille Slice
 
 ![Layered Mille-Feuille Slice](fo3-mille-feuille-slice.png)
 
-### 28. Nasi Lemak on a Banana Leaf
+### 29. Nasi Lemak on a Banana Leaf
 
 ![Nasi Lemak on a Banana Leaf](fo3-banana-leaf-nasi-lemak.png)
 
-### 29. Folded Spinach Gozleme
+### 30. Folded Spinach Gozleme
 
 ![Folded Spinach Gozleme](fo4-spinach-gozleme-fold.png)
 
-### 30. Three Colorful Mochi Halves
+### 31. Three Colorful Mochi Halves
 
 ![Three Colorful Mochi Halves](fo4-three-color-mochi-halves.png)
 
-### 31. Purple Sticky Rice with Mango
+### 32. Purple Sticky Rice with Mango
 
 ![Purple Sticky Rice with Mango](fo4-purple-sticky-rice-mango.png)
 
-### 32. Freekeh Pilaf with a Vegetable Ring
+### 33. Freekeh Pilaf with a Vegetable Ring
 
 ![Freekeh Pilaf with a Vegetable Ring](fo4-freekeh-vegetable-ring.png)
 
-### 33. White Idli in a Perforated Tray
+### 34. White Idli in a Perforated Tray
 
 ![White Idli in a Perforated Tray](fo4-idli-perforated-tray.png)
 
-### 34. Griddled Arepa with Avocado Filling
+### 35. Griddled Arepa with Avocado Filling
 
 ![Griddled Arepa with Avocado Filling](fo4-avocado-filled-arepa.png)
 
-### 35. Medovik with Thin Honey Layers
+### 36. Medovik with Thin Honey Layers
 
 ![Medovik with Thin Honey Layers](fo4-medovik-thin-layers.png)
 
-### 36. Satay Skewers on a Banana Leaf
+### 37. Satay Skewers on a Banana Leaf
 
 ![Satay Skewers on a Banana Leaf](fo5-satay-banana-leaf-fan.png)
 
-### 37. Spanish Tortilla with Potato Layers
+### 38. Spanish Tortilla with Potato Layers
 
 ![Spanish Tortilla with Potato Layers](fo5-spanish-tortilla-wedge.png)
 
-### 38. Tequeño with a Spiral Wrap and White Cheese
+### 39. Tequeño with a Spiral Wrap and White Cheese
 
 ![Tequeño with a Spiral Wrap and White Cheese](fo5-tequeno-spiral-seam.png)
 
-### 39. Brigadeiros in Colorful Paper Cups
+### 40. Brigadeiros in Colorful Paper Cups
 
 ![Brigadeiros in Colorful Paper Cups](fo5-brigadeiro-paper-cups.png)
 
-### 40. Lancashire Hotpot in a Crock
+### 41. Lancashire Hotpot in a Crock
 
 ![Lancashire Hotpot in a Crock](fo5-lancashire-hotpot.png)
 
-### 41. Georgian Lobiani with Bean Filling
+### 42. Georgian Lobiani with Bean Filling
 
 ![Georgian Lobiani with Bean Filling](fo6-georgian-lobiani-bean-cross-section.png)
 
-### 42. Pão de Queijo with Cracked Crusts
+### 43. Pão de Queijo with Cracked Crusts
 
 ![Pão de Queijo with Cracked Crusts](fo6-pao-de-queijo-cracked-buns.png)
 
-### 43. Khao Soi with Crispy Noodles
+### 44. Khao Soi with Crispy Noodles
 
 ![Khao Soi with Crispy Noodles](fo6-khao-soi-crunchy-noodles.png)
 
-### 44. Bobotie with an Egg Custard Top
+### 45. Bobotie with an Egg Custard Top
 
 ![Bobotie with an Egg Custard Top](fo6-bobotie-egg-custard-top.png)
 
-### 45. Oyakodon with Egg and Scallions
+### 46. Oyakodon with Egg and Scallions
 
 ![Oyakodon with Egg and Scallions](fo6-oyakodon-egg-and-scallions.png)
 
-### 46. Pastel de Nata with Caramel Spots
+### 47. Pastel de Nata with Caramel Spots
 
 ![Pastel de Nata with Caramel Spots](fo6-pasteis-de-nata-caramel-top.png)
 
-### 47. Haleem with Fried Onions and Lemon
+### 48. Haleem with Fried Onions and Lemon
 
 ![Haleem with Fried Onions and Lemon](fo6-haleem-with-fried-onions-and-lemon.png)
 
-### 48. Spanakopita with a Spinach Corner
+### 49. Spanakopita with a Spinach Corner
 
 ![Spanakopita with a Spinach Corner](fo6-spanakopita-spinach-corner.png)
 
-### 49. Fries
+### 50. Ethiopian Firfir on Injera
+
+![Ethiopian Firfir on Injera](fo7-ethiopian-firfir-injera.png)
+
+### 51. Esquites with Corn, Cheese and Lime
+
+![Esquites with Corn, Cheese and Lime](fo7-esquites-corn-cup.png)
+
+### 52. Icelandic Kleinur with a Twisted Knot
+
+![Icelandic Kleinur with a Twisted Knot](fo7-kleinur-loop-knot.png)
+
+### 53. Belgian Stoemp with Vegetable Pieces
+
+![Belgian Stoemp with Vegetable Pieces](fo7-stoemp-vegetable-mash.png)
+
+### 54. Prebranac with Baked Beans and Onions
+
+![Prebranac with Baked Beans and Onions](fo7-prebranac-bean-casserole.png)
+
+### 55. Serabi Pancake and its Toasted Rim
+
+![Serabi Pancake and its Toasted Rim](fo7-serabi-pancake-bowl.png)
+
+### 56. Maultaschen with Crimped Edges
+
+![Maultaschen with Crimped Edges](fo7-maultaschen-crimped-seams.png)
+
+### 57. Sukuma Wiki with Tomato Strips
+
+![Sukuma Wiki with Tomato Strips](fo7-sukuma-wiki-greens.png)
+
+### 58. Kroppkakor and Onion Filling
+
+![Kroppkakor and Onion Filling](fo7-kroppkakor-potato-dumpling.png)
+
+### 59. Fries
 
 ![Fries](food-fries.png)
 
-### 50. Hummus Plate
+### 60. Hummus Plate
 
 ![Hummus Plate](food-hummus-plate.png)
 
-### 51. Imam Bayildi
+### 61. Imam Bayildi
 
 ![Imam Bayildi](food-imam-bayildi.png)
 
-### 52. Preserved-Lemon Chicken Tagine
+### 62. Preserved-Lemon Chicken Tagine
 
 ![Preserved-Lemon Chicken Tagine](fo3-lemon-chicken-tagine.png)
 
-### 53. Flammkuchen Slice with Onions
+### 63. Flammkuchen Slice with Onions
 
 ![Flammkuchen Slice with Onions](fo4-onion-flammkuchen-slice.png)
 
-### 54. Olive Khobz with Cross Scores
+### 64. Olive Khobz with Cross Scores
 
 ![Olive Khobz with Cross Scores](fo4-olive-khobz-cross-score.png)
 
-### 55. Circassian Chicken with Paprika Oil
+### 65. Circassian Chicken with Paprika Oil
 
 ![Circassian Chicken with Paprika Oil](fo5-circassian-chicken.png)
 
-### 56. Split Scone with Butter and Jam
+### 66. Split Scone with Butter and Jam
 
 ![Split Scone with Butter and Jam](fo5-scone-jam-butter.png)
 
-### 57. Karaage with a Lemon Wedge
+### 67. Karaage with a Lemon Wedge
 
 ![Karaage with a Lemon Wedge](fo5-karaage-lemon.png)
 
-### 58. Almond Pastilla with Cinnamon Lattice
+### 68. Almond Pastilla with Cinnamon Lattice
 
 ![Almond Pastilla with Cinnamon Lattice](fo5-pastilla-cinnamon-crosshatch.png)
 
-### 59. Cupcake
+### 69. Cupcake
 
 ![Cupcake](food-cupcake.png)
 
-### 60. Onion Rings
+### 70. Onion Rings
 
 ![Onion Rings](food-onion-rings.png)
 
-### 61. Okonomiyaki with Zigzag Sauce
+### 71. Okonomiyaki with Zigzag Sauce
 
 ![Okonomiyaki with Zigzag Sauce](fo4-okonomiyaki-zigzag-sauce.png)
 
-### 62. Layered Halo-Halo with Ube
+### 72. Layered Halo-Halo with Ube
 
 ![Layered Halo-Halo with Ube](fo6-halo-halo-ube-layered-glass.png)
 
-### 63. Sandwich
+### 73. Sandwich
 
 ![Sandwich](food-sandwich.png)
 
-### 64. Hot Dog
+### 74. Hot Dog
 
 ![Hot Dog](food-hot-dog.png)
 
-### 65. Cheesecake
+### 75. Cheesecake
 
 ![Cheesecake](food-cheesecake.png)
 
-### 66. Cilbir Poached Eggs
+### 76. Cilbir Poached Eggs
 
 ![Cilbir Poached Eggs](food-cilbir.png)
 
-### 67. Burger
+### 77. Burger
 
 ![Burger](food-burger.png)
 
-### 68. Brownie
+### 78. Brownie
 
 ![Brownie](food-brownie.png)
 
-### 69. Milkshake
+### 79. Milkshake
 
 ![Milkshake](food-milkshake.png)
 
-### 70. Tarhana Soup
+### 80. Tarhana Soup
 
 ![Tarhana Soup](food-tarhana-soup.png)
 
-### 71. Pizza
+### 81. Pizza
 
 ![Pizza](food-pizza.png)
 
-### 72. Macaron
+### 82. Macaron
 
 ![Macaron](food-macaron.png)
 
-### 73. Muffin
+### 83. Muffin
 
 ![Muffin](food-muffin.png)
 
-### 74. Taco
+### 84. Taco
 
 ![Taco](food-taco.png)
 
-### 75. Nachos
+### 85. Nachos
 
 ![Nachos](food-nachos.png)
 
-### 76. Kebab
+### 86. Kebab
 
 ![Kebab](food-kebab.png)
 
-### 77. Ice Cream
+### 87. Ice Cream
 
 ![Ice Cream](ice-cream.png)
 
-### 78. Simit
+### 88. Simit
 
 ![Simit](food-simit.png)
 
-### 79. Lasagna
+### 89. Lasagna
 
 ![Lasagna](food-lasagna.png)
 
-### 80. Pancakes
+### 90. Pancakes
 
 ![Pancakes](food-pancakes.png)
 
-### 81. Sushi
+### 91. Sushi
 
 ![Sushi](food-sushi.png)
 
-### 82. Focaccia Tray
+### 92. Focaccia Tray
 
 ![Focaccia Tray](food-focaccia-tray.png)
 
-### 83. Omelette
+### 93. Omelette
 
 ![Omelette](food-omelette.png)
 
-### 84. Bibimbap Bowl
+### 94. Bibimbap Bowl
 
 ![Bibimbap Bowl](food-bibimbap-bowl.png)

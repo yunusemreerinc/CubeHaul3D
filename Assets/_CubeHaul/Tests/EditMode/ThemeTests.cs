@@ -91,7 +91,7 @@ namespace CubeHaul.Tests.EditMode
             // Animals: Fish, Chick, ... Fox (Task 22's starter pack placed by difficulty); Nature: Leaf, Tulip, ...
             int fish = Index(c, "fish"), chick = Index(c, "chick"), fox = Index(c, "fox"), leaf = Index(c, "leaf");
             Assert.That(c.Layout.LevelsOf(0).First(), Is.EqualTo(fish));
-            Assert.That(c.Layout.LevelsOf(0)[83], Is.EqualTo(fox), "the last classic one, before Task 60's twelve");
+            Assert.That(c.Layout.LevelsOf(0)[93], Is.EqualTo(fox), "the last classic one, before Task 60's twelve");
             Assert.That(c.Layout.LevelsOf(0).Last(), Is.EqualTo(Index(c, "mystery-peacock-fan")));
             Assert.That(Enumerable.Range(0, 5).Select(c.IsThemeUnlocked), Is.EqualTo(new[] { true, false, false, false, false }));
             Assert.That(c.ResumeIndex, Is.EqualTo(fish), "the game opens on Fish");

@@ -1,6 +1,6 @@
 # 100+ bölümlük içerik paketi (Görev 60)
 
-Oyunda **506 oynanan bölüm** var: 446 klasik ve bu görevle gelen **60 mekanikli bölüm**. Görev en az 56 yeni bölüm istiyordu.
+Oyunda **556 oynanan bölüm** var: 496 klasik ve bu görevle gelen **60 mekanikli bölüm**. Görev en az 56 yeni bölüm istiyordu.
 Sayılar, dağılımlar ve bölüm bölüm ölçümler üretilen raporda: [CONTENT_REPORT.md](CONTENT_REPORT.md).
 
 Bu belge aynı zamanda mekanikli içeriğin **onaylı içerik planıdır** ([MECHANICS.md](MECHANICS.md) §12). Planın makine
@@ -12,11 +12,11 @@ Beş temanın her birinin **sonuna** 12 bölüm eklendi. Altıncı tema Food old
 
 | Tema | Tanıtılan mekanik | Sonra | Final |
 |---|---|---|---|
-| Animals (85–96) | Gizemli küp, çok renkli kasa | İkisi sırayla, zorlaşarak | Grand Peacock Fan |
-| Nature (85–96) | Buz, katmanlı küp | İkisi sırayla | Volcano Down to Its Heart |
-| Cars (85–96) | Anahtar ve kilit, yol açılması | 93–95: ikisi birlikte | Grand Garage (anahtar + yol) |
+| Animals (95–106) | Gizemli küp, çok renkli kasa | İkisi sırayla, zorlaşarak | Grand Peacock Fan |
+| Nature (95–106) | Buz, katmanlı küp | İkisi sırayla | Volcano Down to Its Heart |
+| Cars (95–106) | Anahtar ve kilit, yol açılması | 103–105: ikisi birlikte | Grand Garage (anahtar + yol) |
 | Letters (27–38) | Büyük kamyon, taktik bütçeli challenge | a–k küçük harfleri | a b c on the Shelf |
-| Fruits (85–96) | Yeni kural yok | Altı mekanikten birer ikişer, 95: anahtar + yol | Harvest Market Day (anahtar + yol) |
+| Fruits (95–106) | Yeni kural yok | Altı mekanikten birer ikişer, 105: anahtar + yol | Harvest Market Day (anahtar + yol) |
 
 - **Her mekanik önce tek başına** ve kolay bir bölümde görülür (24 rastgele oyunun en az %90'ı kazanılır). Birleşim, iki kuralın
   ikisi de o temada tek başına oynandıktan sonra gelir.
@@ -88,10 +88,10 @@ olamaz (12×12 küçük resimlerin ortalama farkı). İkisi de testte. Konu tekr
 
 ## 6. Eski oyuncular
 
-- 447 eski bölümün dosyası, sırası, kimliği ve hash'i aynı. Yeni bölümler temaların ve `published-levels.json`'ın sonunda.
+- 497 eski bölümün dosyası, sırası, kimliği ve hash'i aynı. Yeni bölümler temaların ve `published-levels.json`'ın sonunda.
 - Eski kayıtta açık olan hiçbir bölüm ya da tema kilitlenmez; coin, yıldız, skin, başarım korunur (`ContentPackTests`).
-- Temayı bitirmiş oyuncuda 85. bölüm (Letters'ta 27.) hemen açılır.
-- Tema ilerlemesi artık 96 üzerinden: 84/84 gören oyuncu 84/96 görür.
+- Temayı bitirmiş oyuncuda 95. bölüm (Letters'ta 27.) hemen açılır.
+- Tema ilerlemesi artık 106 üzerinden: 94/94 gören oyuncu 94/106 görür.
 - **Theme Master** başarımı bir temanın *bütün* bölümlerini ister. Açılmışsa açık kalır ve bir daha ödenmez. Henüz
   açılmamışsa artık yeni bölümler de gerekir.
 

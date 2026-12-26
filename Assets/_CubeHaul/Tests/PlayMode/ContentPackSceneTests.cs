@@ -156,31 +156,31 @@ namespace CubeHaul.Tests.PlayMode
             File.WriteAllText(SavePath, ProgressCodec.Write(old));
 
             GameSessionDriver driver = Launch();
-            Assert.That((driver.Catalog.CompletedCount, driver.Coins), Is.EqualTo((84, 777)));
+            Assert.That((driver.Catalog.CompletedCount, driver.Coins), Is.EqualTo((94, 777)));
             ThemeMenuView menu = scene.Menu;
             menu.ShowThemes();
-            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("84/96 levels"));
+            Assert.That(menu.Cards[0].Progress.text, Is.EqualTo("94/106 levels"));
             Assert.That(menu.Cards[1].Locked, Is.False, "what was open stays open");
             menu.ShowLevels(0);
             yield return null;
-            Assert.That(menu.Tiles.Take(84).All(t => t.Completed && !t.Locked), Is.True);
-            Assert.That(menu.Tiles.Skip(84).Select(t => t.Locked), Is.EqualTo(new[] { false }.Concat(Enumerable.Repeat(true, 11))));
-            menu.Tiles[84].Button.onClick.Invoke();
+            Assert.That(menu.Tiles.Take(94).All(t => t.Completed && !t.Locked), Is.True);
+            Assert.That(menu.Tiles.Skip(94).Select(t => t.Locked), Is.EqualTo(new[] { false }.Concat(Enumerable.Repeat(true, 11))));
+            menu.Tiles[94].Button.onClick.Invoke();
             Assert.That(menu.IsOpen, Is.False);
             Assert.That((driver.Level.LevelId, driver.NewMechanic), Is.EqualTo(("mystery-ladybug", "mystery")));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("85/96 · Spotted Ladybug"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("95/106 · Spotted Ladybug"));
             driver.StartPlaying();
             yield return Win(driver);
             Assert.That(driver.Coins, Is.GreaterThan(777), "a new level pays as every level does");
-            Assert.That(Saved().CompletedCount, Is.EqualTo(85));
+            Assert.That(Saved().CompletedCount, Is.EqualTo(95));
 
             scene.Home.Show();
             yield return null;
-            Assert.That(scene.Home.GalleryLine.text, Is.EqualTo("85/506 pictures"));
+            Assert.That(scene.Home.GalleryLine.text, Is.EqualTo("95/556 pictures"));
             Assert.That(scene.Home.OpenGallery(), Is.True);
             yield return null;
-            Assert.That(scene.Home.Gallery.Listed.Count, Is.EqualTo(506));
-            Assert.That(scene.Home.Gallery.Listed.Count(e => e.IsCollected), Is.EqualTo(85));
+            Assert.That(scene.Home.Gallery.Listed.Count, Is.EqualTo(556));
+            Assert.That(scene.Home.Gallery.Listed.Count(e => e.IsCollected), Is.EqualTo(95));
         }
     }
 }
