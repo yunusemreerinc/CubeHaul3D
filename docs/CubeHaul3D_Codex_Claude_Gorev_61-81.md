@@ -1,20 +1,22 @@
-# CubeHaul3D — Claude Code / Codex geliştirme görevleri 61–80
+# CubeHaul3D — Claude Code / Codex geliştirme görevleri 61–81
 
-**Dayandığı durum:** `main`, `0099ba5ba` (26 Aralık 2026)  
+**Dayandığı durum:** `main`, `9a41f6b48` (26 Aralık 2026)  
 **Önceki liste:** [Görev 29–60](CubeHaul3D_Codex_Claude_Gorev_29-60.md)
 
-Numaralar önerilen sırayı izliyor: 61–69 ilk sürümün işleri, 70–74 yayın, 75–80 yayından sonraya kalabilir.
+Tablo önerilen sırayla dizili: 61–69 ve 81 ilk sürümün işleri, 70–74 yayın, 75–80 yayından sonraya kalabilir. 81 sonradan
+eklendi; öteki numaralar değişmesin diye son numarayı aldı.
 
 ## 1. Nerede duruyoruz
 
-- **Biten:** Görev 29–57, 59 ve 60 `main`'de. Görev 58 (Türkçe ve İngilizce) atlandı; burada Görev 69.
+- **Biten:** Görev 29–57, 59 ve 60 `main`'de. Fruits ve Food'un 3D ortamları da geldi (PR #224); artık altı temanın hepsinin
+  ortamı var. Görev 58 (Türkçe ve İngilizce) atlandı; burada Görev 69.
 - **Bekleyen:** Görev 24–28 (mobil build, cihaz performansı, mağaza). Burada Görev 70–74.
 - **İçerik:** Oyunda 6 tema, 556 bölüm ve 2.485 zorluk dosyası var. Rafta 56 tema ve 8.561 bölüm duruyor.
 
 | Kontrol (26 Aralık 2026) | Sonuç |
 |---|---|
 | CI, `main` | geçti |
-| .NET hızlı testler, NUnit 3.14 / Unity'nin NUnit 3.5'i | 2.685 / 2.296 geçti |
+| .NET hızlı testler, NUnit 3.14 / Unity'nin NUnit 3.5'i | 2.687 / 2.298 geçti |
 | `Tools/level-format` / `Tools/ts-reference` | 440 / 260 geçti |
 | `mechanics report`, `previews`, `tiers` (`--check`) | güncel |
 | Unity EditMode ve PlayMode | **çalıştırılmadı** (bu ortamda Unity yok) |
@@ -34,14 +36,15 @@ Numaralar önerilen sırayı izliyor: 61–69 ilk sürümün işleri, 70–74 ya
 | **66** | Kare hızı ve ekran kararması | Ajan | |
 | **67** | Yarım kalan bölüme devam | Ajan | |
 | **68** | İlk dakikalar: bölüm sırası, adlar ve **Next** | Karar sende, sonra ajan | |
-| **69** | Türkçe ve İngilizce (eski Görev 58) | Ajan | 65, 68 |
+| **81** | Bölüm listesi oyuncunun yerinden açılsın, uzun adlar taşmasın | Ajan | |
+| **69** | Türkçe ve İngilizce (eski Görev 58) | Ajan | 65, 68, 81 |
 | **70** | Uygulama kimliği, ikon ve paket ayarları | Karar sende, sonra ajan | |
 | **71** | Build betiği ve ilk Android/iOS build'i | Ajan, sonra Unity'de sen | 70 |
 | **72** | Telefonda performans | Telefonla sen, sonra ajan | 62, 66, 71 |
 | **73** | İnsanla denge testi | Oyuncularla sen, sonra ajan | 68, 71 |
 | **74** | Mağaza hazırlığı | Sen; metinlerde ajan | 69–73 |
 | **75** | Boss'ları menüye bağla | Ajan | 61 |
-| **76** | Food'a mekanikli bölümler, Fruits ve Food'a ortam | Ajan | |
+| **76** | Food'a mekanikli bölümler | Ajan | |
 | **77** | expansion-8'i ekle | Ajan | 62, 68 |
 | **78** | Depo boyutu | Karar sende, sonra ajan | |
 | **79** | Level Editor'e geri alma | Ajan, sonra Unity'de sen | |
@@ -49,7 +52,7 @@ Numaralar önerilen sırayı izliyor: 61–69 ilk sürümün işleri, 70–74 ya
 
 ## 3. Senden beklenen kararlar
 
-61, 62 ve 63 hiçbir karar beklemiyor.
+İlk sürümde 61, 62, 63, 66, 67 ve 81 hiçbir karar beklemiyor.
 
 | Görev | Karar | Öneri |
 |---|---|---|
@@ -66,7 +69,7 @@ Numaralar önerilen sırayı izliyor: 61–69 ilk sürümün işleri, 70–74 ya
 Yeni bir oturumda tek görev iste:
 
 ```text
-docs/CubeHaul3D_Codex_Claude_Gorev_61-80.md dosyasındaki Görev 61'i uygula. Yalnızca bu görevi yap.
+docs/CubeHaul3D_Codex_Claude_Gorev_61-81.md dosyasındaki Görev 61'i uygula. Yalnızca bu görevi yap.
 ```
 
 [29–60 listesindeki](CubeHaul3D_Codex_Claude_Gorev_29-60.md) ortak çalışma talimatı ve sonuç raporu şablonu geçerli. İki yeri
@@ -102,7 +105,8 @@ geçiyor.
 **Neden:** Sahne açılırken `LevelLibrary.Load()` üç kez çalışıyor: `GridPresenter.OnEnable`, `RoadView.OnEnable` ve
 `GameSessionDriver.Levels`. Her seferinde 3.042 dosyanın hepsi (27,7 MB JSON) okunup doğrulanıyor. İlk ikisi bunu yalnızca ilk
 bölümü göstermek için yapıyor. .NET ile bu konteynerde bir okuma 1,35 sn sürdü ve 1,7 GB geçici bellek ayırdı; açılışta
-toplam yaklaşık 4 sn ve 5 GB. Telefonda ölçülmedi. Her içerik dalgası 300 dosya daha ekliyor.
+toplam yaklaşık 4 sn ve 5 GB. Telefonda ölçülmedi. Okumadan sonraki işler ucuz: katalog 15–60 ms, her sayfanın hesabı en
+çok 35 ms. Her içerik dalgası 300 dosya daha ekliyor.
 
 **Yapılacaklar:**
 - Bölümler tek yerde, bir kez okunsun; ızgara ve yol ilk bölümü oradan alsın.
@@ -131,10 +135,12 @@ derleme hatası ancak Unity açılınca görülür.
 ### Görev 64 — Unity'de doğrulama
 
 **Neden:** Yaklaşık 186 PlayMode testi CI'de hiç koşmuyor. Görev 53–57, 59 ve 60'ın sahne testlerinin sonucu bildirilmedi.
-Elle doğrulama adımları 27 belgeye dağılmış durumda, tek liste yok.
+Fruits ve Food'un yeni ortamları da Unity'de hiç açılmadı. Elle doğrulama adımları 27 belgeye dağılmış durumda, tek liste
+yok.
 
 **Yapılacaklar:**
 - Sen: **Test Runner ▸ PlayMode ▸ Run All**. Kalan testlerin adını ve iletisini ajana ver.
+- Sen: Fruits'ten ve Food'dan birer bölüm aç; ağaçlar, tezgâh ve masalar resmi ya da yolu kapatmıyor mu, bak.
 - Ajan: kalanları düzeltsin; 27 belgedeki adımları ekran sırasıyla, tekrarsız tek bir `docs/MANUAL_CHECKLIST.md`'de toplasın.
 - Karara bağlı: CI'de Unity. Projenin sürümü için hazır imaj var (`unityci/editor`, 6000.3.29f1). Lisans bilgisi GitHub
   secret'ı olarak girilir; güncel adımlar [GameCI belgelerinde](https://game.ci/docs/github/activation).
@@ -195,7 +201,7 @@ açılıyor.
 - **Sıra:** Bölümler asıl dosyalarının kazanma oranına göre dizili, ama artık hepsi Very Easy ile başlıyor. Tanınması zor
   resimler başa geliyor: Cars'ın 3. bölümü "Short-Wheelbase Car with Forward-Opening Doors", Fruits'in 4. bölümü "Salal
   Berries with Calyx Stars". Taxi 57., Banana 78., Pizza 81., Fire Truck 83. sırada.
-- **Adlar:** 556 adın 156'sı 28 karakterden uzun.
+- **Adlar:** 556 adın 156'sı 28 karakterden uzun ve ekranda taşıyor (Görev 81).
 
 **Yapılacaklar:**
 - Next'i karara göre değiştir.
@@ -208,9 +214,31 @@ açılıyor.
 
 **Kabul:** 28 karakterden uzun ad yok (test). İlk 20'ler onaylı. Eski kayıtlardaki yıldızlar ve kazanılan bölümler yerinde.
 
+### Görev 81 — Bölüm listesi oyuncunun yerinden açılsın, uzun adlar taşmasın
+
+**Neden:**
+- **Liste hep baştan açılıyor:** Temaya girince, zorluk sayfasından dönünce ve bölümden çıkınca liste en üste gidiyor. 106
+  bölümlük temada liste 6,6 ekran boyunda; 60. bölümün satırı 3,5 ekran aşağıda.
+- **Her açılışta bütün kareler kuruluyor:** 106 karenin her biri en az 10 nesne. Galeri aynı işi yalnızca görünen kartlarla
+  yapıyor.
+- **Uzun adlar taşıyor:** Zorluk sayfası olan 496 bölümün 114'ünde ad üç ya da dört satır tutuyor; ilk satır ekranın üstünden
+  taşıyor, son satır resmin üstüne biniyor. Ana ekrandaki devam satırı 556 bölümün 161'inde iki satır olup **Continue**
+  düğmesine değiyor. Bunlar yazı tipinin ölçüleriyle hesaplandı, Unity'de bakılmadı.
+
+**Yapılacaklar:**
+- Liste, oyuncunun o temadaki yerinden açılsın (`LevelCatalog.ResumeIndexIn` bunu zaten buluyor). Zorluk sayfasından ya da
+  bölümden dönünce o bölümün satırı görünsün.
+- Yalnızca görünen satırların kareleri kurulsun; örnek `GalleryView` ve `GalleryGrid`.
+- Başlık ve devam satırı kutusuna sığana kadar küçülsün, yine sığmazsa "…" ile kısalsın. Görev 68 adları kısaltsa da gerekli:
+  28 karakteri geçmeyen 17 ad bile devam satırına sığmıyor, çeviriler daha da uzun olabilir.
+
+**Kabul:** 60. bölümden çıkan oyuncu 60. bölümün satırını görüyor; konum hesabı .NET'te testli. PlayMode testi, 106 bölümlük
+temada kurulan kare sayısının ekrana sığanla sınırlı olduğunu ve en uzun adın iki yerde de kutusunda kaldığını gösteriyor.
+
 ### Görev 69 — Türkçe ve İngilizce (eski Görev 58)
 
-**Neden:** Oyundaki bütün metinler İngilizce ve koda gömülü. Metinler değişmesin diye 65 ve 68'den sonra yapılmalı.
+**Neden:** Oyundaki bütün metinler İngilizce ve koda gömülü. Metinler değişmesin diye 65 ve 68'den, uzun
+çeviriler taşmasın diye 81'den sonra yapılmalı.
 
 **Yapılacaklar:** [Görev 58'in metni](CubeHaul3D_Codex_Claude_Gorev_29-60.md) geçerli. Ek bilgiler:
 - Metinler Gameplay'deki 15 `*Texts` sınıfında, `MechanicIntros`'ta ve `GarageScreen`, `ScreenNavigation`, `DifficultyTiers`,
@@ -241,22 +269,33 @@ okuma, seed ve golden sonuçları aynı.
 
 ### Görev 71 — Build betiği ve ilk Android/iOS build'i
 
-**Neden:** Projede build betiği yok ve kayıtlı bir build sonucu yok.
+**Neden:** Projede build betiği yok ve kayıtlı bir build sonucu yok. İki şey Editor'de doğru görünüp telefonda bozulabilir:
+- **Eksik görünüm:** Kod, oyun çalışırken materyallere saydamlık (buz) ve parıltı (Wild Truck, tünel lambası) ekliyor. Unity
+  build'e yalnızca materyal dosyalarında gördüğü görünümleri koyar;
+  [çalışırken kurulan materyalleri bilmez](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@14.0/manual/shader-stripping.html).
+  Depodaki 9 URP/Lit materyalinin hiçbirinde bu ikisi açık değil. Buz saydam çıkmazsa oyuncu altındaki rengi göremez.
+- **Geri hareketi:** Oyun Android'in geri tuşunu klavyenin Escape'i olarak okuyor ve
+  [predictive back](https://docs.unity3d.com/ScriptReference/PlayerSettings.Android-predictiveBackSupport.html) açık. Hedef
+  API 36 olunca Android 16 eski geri tuşu olayını göndermiyor; yeni hareketi Unity'nin Escape'e çevirip çevirmediği belli
+  değil.
 
 **Yapılacaklar:**
 - Menüden ve komut satırından çalışan build betiği: Android APK ve AAB, iOS için Xcode projesi.
 - İmza anahtarı ve parolalar depoya girmesin; nereden okunduğu belgelensin.
+- `_SURFACE_TYPE_TRANSPARENT` ve `_EMISSION` açık birer URP/Lit materyali ekle ve sahneye bağla. .NET testi: kodun
+  `EnableKeyword` ile açtığı her özellik, aynı gölgelendiriciyi kullanan bir materyal dosyasında da açık olsun.
 - CI'de Unity varsa Android build'i elle başlatılan bir iş olsun. iOS'un son adımı Mac ve Xcode ister.
 
-**Kabul:** APK gerçek bir telefonda açılıyor ve öğretici bitiyor. Rapor paket boyutunu ve en büyük dosyaları veriyor.
+**Kabul:** APK gerçek bir telefonda açılıyor ve öğretici bitiyor. Buzun altındaki renk görünüyor. Geri hareketi Android
+16'da bir önceki sayfaya dönüyor. Rapor paket boyutunu ve en büyük dosyaları veriyor.
 
 ### Görev 72 — Telefonda performans
 
 **Neden:** Bugüne kadar telefonda hiçbir ölçüm yapılmadı.
 
 **Yapılacaklar:**
-- Biri zayıf, biri orta sınıf iki telefonda ölç: soğuk açılış, 48×48 ve Extreme bölümlerde 1x ve 3x kare hızı, bellek, 20
-  dakikalık oyunda ısınma ve pil.
+- Biri zayıf, biri orta sınıf iki telefonda ölç: soğuk açılış, 48×48 ve Extreme bölümlerde 1x ve 3x kare hızı, altı
+  temanın ortamlarının yükü, bellek, 20 dakikalık oyunda ısınma ve pil.
 - En pahalı noktaları düzelt, aynı telefonda yeniden ölç.
 
 **Kabul (önerilen eşikler):** Açılış 5 sn'nin altında. Zayıf telefonda Low ile 30, orta sınıfta Medium ile 60 FPS. 20
@@ -302,13 +341,13 @@ dakikada çökme yok. Sonuçlar telefon modeliyle birlikte belgede.
 
 **Kabul:** Boss menüden açılıyor, bitince bir kez ödül veriyor. Yayın kilidi ve bölüm sırası değişmiyor.
 
-### Görev 76 — Food'a mekanikli bölümler, Fruits ve Food'a ortam
+### Görev 76 — Food'a mekanikli bölümler
 
-**Neden:** Öteki beş temanın 12'şer mekanikli bölümü var, Food'un hiç yok. Fruits ve Food hâlâ düz ahşap masada oynanıyor.
+**Neden:** Öteki beş temanın 12'şer mekanikli bölümü var, Food'un hiç yok.
 
-**Yapılacaklar:** Food için 12 mekanikli bölüm; Fruits ve Food için birer 3D ortam. Yeni mekanik birleşimi bu göreve dahil değil.
+**Yapılacaklar:** Food için 12 mekanikli bölüm. Yeni mekanik birleşimi bu göreve dahil değil.
 
-**Kabul:** Yeni bölümler `mechanics report --check`'ten geçiyor. Ortamlar Low kalitede de çalışıyor.
+**Kabul:** Yeni bölümler `mechanics report --check`'ten geçiyor. Var olan bölümler ve kilitleri değişmiyor.
 
 ### Görev 77 — expansion-8'i ekle
 
@@ -323,8 +362,8 @@ henüz almamış oyuncunun hedefini de uzatıyor.
 
 ### Görev 78 — Depo boyutu
 
-**Neden:** Depo GitHub'da 1,7 GB ve 94.995 dosya. `LevelShelf` tek başına diskte 2,2 GB; bunun 1,6 GB'si önizleme resmi. Her CI
-işi depoyu çekmeye yaklaşık 55 sn harcıyor ve her koşuda dört iş var.
+**Neden:** Depo GitHub'da 1,7 GB ve yaklaşık 95.000 dosya. `LevelShelf` tek başına diskte 2,2 GB; bunun 1,6 GB'si önizleme
+resmi. Her CI işi depoyu çekmeye yaklaşık 55 sn harcıyor ve her koşuda dört iş var.
 
 **Seçenekler:**
 - **Ayrı depo (öneri):** `LevelShelf` ve bekleyen paketler ikinci bir depoya taşınır. `shelve` ve `unshelve` oradan çalışır.
@@ -351,7 +390,7 @@ Silinen dosyalar git geçmişinde kalır. Geçmişi de küçültmek force-push i
 G-10'u "Henüz yok" gösteriyor, oysa `quantize.json` var. Depo herkese açık ve LICENSE dosyası yok.
 
 **Yapılacaklar:** README'ye giriş, kurulum, test ve belge dizini. Eskiyen sayılar güncellensin ya da kaldırılsın. Lisans
-kararına göre LICENSE.
+kararına göre LICENSE. GitHub'da `main`'e birleşmiş 25 dal duruyor; onaylarsan silinsin.
 
 **Kabul:** Projeyi ilk kez gören biri README ile oyunu açıp testleri koşabiliyor.
 
