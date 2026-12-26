@@ -23,6 +23,8 @@ namespace CubeHaul.Gameplay.Visual
         Gingham,
         /// <summary>Mother's Day's printed carnations and daisies.</summary>
         Posies,
+        /// <summary>Father's Day's argyle, as knitted into a sweater.</summary>
+        Argyle,
     }
 
     /// <summary>

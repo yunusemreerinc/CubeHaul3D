@@ -400,6 +400,13 @@
       "unlockAfter": 2,
       "levels": ["mom-duck-family", "mom-hand-in-hand", "mom-pram-in-the-park", "mom-cat-and-kittens", "mom-crib-mobile", "mom-mom-cake", "mom-moms-mug", "mom-hen-and-chicks", "mom-tea-for-mom", "mom-breakfast-in-bed", "mom-nestlings", "mom-macaroni-necklace", "mom-elephant-calf", "mom-bear-cub", "mom-moms-apron", "mom-knitting-basket", "mom-kangaroo-joey", "mom-carnations", "mom-handprint-flowers", "mom-crayon-card", "mom-bedtime-story", "mom-fridge-drawing", "mom-second-sunday", "mom-rocking-chair"],
       "visual": { "cover": "mom-carnations", "cardColor": "#e8697d", "cardShade": "#a13a50", "boardColor": "#fdf1f2", "tableTint": "#faeaec", "truckVariant": "standard", "environment": "mothers-garden" }
+    },
+    {
+      "themeId": "fathers-day",
+      "name": "Father's Day",
+      "unlockAfter": 2,
+      "levels": ["dad-penguin-father", "dad-little-hand", "dad-barbecue", "dad-tree-house", "dad-game-of-catch", "dad-lion-cub", "dad-mustache-mug", "dad-camping-night", "dad-evening-paper", "dad-pancake-stack", "dad-wolf-and-pup", "dad-car-wash", "dad-shaving-shelf", "dad-fishing-trip", "dad-watch-gift", "dad-shirt-card", "dad-kite-day", "dad-seahorse-father", "dad-first-bike-ride", "dad-two-pairs-of-boots", "dad-shoulder-ride", "dad-third-sunday", "dad-dad-cup", "dad-workbench"],
+      "visual": { "cover": "dad-shirt-card", "cardColor": "#2f74a8", "cardShade": "#1c4a70", "boardColor": "#eff5fa", "tableTint": "#e6eff6", "truckVariant": "standard", "environment": "dads-backyard" }
     }
   ]
 }

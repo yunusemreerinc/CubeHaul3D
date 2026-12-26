@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Father's Day (penguin father to workbench)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "dad-penguin-father", "name": "Penguin Father and Chick", "themeId": "fathers-day", "image": "dad-penguin-father.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "dad-little-hand", "name": "Little Hand, Big Hand", "themeId": "fathers-day", "image": "dad-little-hand.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "dad-barbecue", "name": "Backyard Barbecue", "themeId": "fathers-day", "image": "dad-barbecue.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "dad-tree-house", "name": "Building a Tree House", "themeId": "fathers-day", "image": "dad-tree-house.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "dad-game-of-catch", "name": "Game of Catch", "themeId": "fathers-day", "image": "dad-game-of-catch.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "dad-lion-cub", "name": "Lion and His Cub", "themeId": "fathers-day", "image": "dad-lion-cub.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "dad-mustache-mug", "name": "Mustache Mug", "themeId": "fathers-day", "image": "dad-mustache-mug.png", "gridSize": 48, "maxColors": 7, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "dad-camping-night", "name": "Camping with Dad", "themeId": "fathers-day", "image": "dad-camping-night.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "dad-evening-paper", "name": "Dad's Evening Paper", "themeId": "fathers-day", "image": "dad-evening-paper.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "dad-pancake-stack", "name": "Pancake Stack for Dad", "themeId": "fathers-day", "image": "dad-pancake-stack.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.791},
+    {"levelId": "dad-wolf-and-pup", "name": "Wolf and Pup at Moonrise", "themeId": "fathers-day", "image": "dad-wolf-and-pup.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "dad-car-wash", "name": "Washing Dad's Car", "themeId": "fathers-day", "image": "dad-car-wash.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.75},
+    {"levelId": "dad-shaving-shelf", "name": "Dad's Shaving Shelf", "themeId": "fathers-day", "image": "dad-shaving-shelf.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "dad-fishing-trip", "name": "Fishing with Dad", "themeId": "fathers-day", "image": "dad-fishing-trip.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "dad-watch-gift", "name": "Watch in a Gift Box", "themeId": "fathers-day", "image": "dad-watch-gift.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.666},
+    {"levelId": "dad-shirt-card", "name": "Shirt and Tie Card", "themeId": "fathers-day", "image": "dad-shirt-card.png", "gridSize": 48, "maxColors": 8, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "dad-kite-day", "name": "Flying a Kite with Dad", "themeId": "fathers-day", "image": "dad-kite-day.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "dad-seahorse-father", "name": "Seahorse Father and Babies", "themeId": "fathers-day", "image": "dad-seahorse-father.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "dad-first-bike-ride", "name": "First Bike Ride", "themeId": "fathers-day", "image": "dad-first-bike-ride.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.541},
+    {"levelId": "dad-two-pairs-of-boots", "name": "Big Boots, Little Boots", "themeId": "fathers-day", "image": "dad-two-pairs-of-boots.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "dad-shoulder-ride", "name": "Ride on Dad's Shoulders", "themeId": "fathers-day", "image": "dad-shoulder-ride.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "dad-third-sunday", "name": "Third Sunday of June", "themeId": "fathers-day", "image": "dad-third-sunday.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.416},
+    {"levelId": "dad-dad-cup", "name": "Golden Cup for Dad", "themeId": "fathers-day", "image": "dad-dad-cup.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "dad-workbench", "name": "Dad's Workbench", "themeId": "fathers-day", "image": "dad-workbench.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}
