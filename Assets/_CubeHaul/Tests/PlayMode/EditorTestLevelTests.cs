@@ -66,9 +66,11 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Session.Game.Board.Remaining, Is.EqualTo(draft.CubeCount));
         }
 
+        static readonly string[] EveryMechanic = { "mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks", "challenge" };
+
         /// <summary>Task 59: a level of every mechanic, made with the editor's own tools, plays in the game scene.</summary>
         [UnityTest]
-        public IEnumerator ALevelOfEveryMechanicMadeInTheEditorIsPlayed([Values("mystery", "ice", "keys", "multiColor", "stacked", "roads", "bigTrucks", "challenge")] string mechanic)
+        public IEnumerator ALevelOfEveryMechanicMadeInTheEditorIsPlayed([ValueSource(nameof(EveryMechanic))] string mechanic)
         {
             LevelDraft draft = MechanicTemplates.Create(mechanic);
             draft.ThemeId = "animals";
