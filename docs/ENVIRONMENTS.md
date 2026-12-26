@@ -23,7 +23,7 @@ Ortam yalnızca bir görünüş:
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
 - Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 56'sı
+- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 57'si
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
@@ -87,8 +87,8 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.3 Zeminler: `GroundPattern`
 
-- 48 zemin var: ahşap, çim, karo, raf temaları için 43 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
-  (`gingham`). Son 45'i `GroundPattern.Themes.cs`'de.
+- 49 zemin var: ahşap, çim, karo, raf temaları için 44 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
+  (`gingham`). Son 46'sı `GroundPattern.Themes.cs`'de.
 - Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
 - Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
   üstünde.
@@ -233,14 +233,14 @@ yükümlülüğü de yok.
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler: 48'inin hepsi
+  - dikişsiz, deterministik, açık renk zeminler: 49'unun hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
 - **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
   - 7 tema × Low/Medium/High
-  - ortamı olan 63 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
+  - ortamı olan 64 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
   - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
   - 6 tur × 8 tema × 3 kalite boyunca bellek sabit
@@ -337,8 +337,11 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 | Valentine's Day | `love-garden` | kalpler (`hearts`) | kalp ağacı, güller, aşk mektubu, kalp balon | taç yaprağı |
 | Birthday | `party` | konfeti (`confetti`) | pasta, parti şapkası, kek, hediye, balonlar | konfeti |
 | Mother's Day | `mothers-garden` | karanfil ve papatya desenli örtü (`posies`) | karanfil saksısı, kahvaltı tepsisi, bebek arabası, ördek ailesi, kalpli kupa; geniş ekranda sallanan sandalye, örgü sepeti | taç yaprağı |
+| Father's Day | `dads-backyard` | ekose (baklava) kazak örgüsü (`argyle`) | mangal, balık kovası ve olta, gömlek ve kravat, bıyıklı kupa, çadır, penguen baba ve yavrusu; geniş ekranda kamp ateşi, koltuk, kupa | yaprak |
 
 ![Mother's Day](environments/mothers-day.jpg)
+
+![Father's Day](environments/fathers-day.jpg)
 
 ### Önizleme
 

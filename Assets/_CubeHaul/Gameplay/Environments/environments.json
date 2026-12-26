@@ -2535,6 +2535,47 @@
         { "kind": "pram", "x": 522, "y": 510, "color": "rose", "detail": "high", "scale": 1.9 },
         { "kind": "rocking-chair", "x": 459, "y": 500, "color": "paintBlue", "detail": "high", "yaw": -25, "scale": 1.8 }
       ]
+    },
+    {
+      "id": "dads-backyard", "name": "Dad's Backyard", "ground": "argyle", "groundTint": "#ffffff",
+      "light": { "sun": "#fbf7f0", "intensity": 1.15, "sky": "#d8d7d3", "equator": "#b0aba4", "ground": "#746e66" },
+      "ambient": { "kind": "leaves", "count": 14 },
+      "props": [
+        { "kind": "fishing-bucket", "x": 26, "y": 511, "color": "paintBlue", "detail": "low", "scale": 1.2 },
+        { "kind": "barbecue-grill", "x": 68, "y": 508.5, "color": "paintRed", "detail": "low", "scale": 0.95 },
+        { "kind": "shirt-and-tie", "x": 111, "y": 510, "color": "sky", "detail": "low", "scale": 1.25 },
+        { "kind": "mustache-mug", "x": 312, "y": 509, "color": "pumpkin", "detail": "low", "scale": 1.4 },
+        { "kind": "camp-tent", "x": 352, "y": 507, "color": "teal", "detail": "low", "scale": 1.15 },
+        { "kind": "penguin-pair", "x": 394, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.35 },
+        { "kind": "mustache-mug", "x": 46.2, "y": 479, "color": "teal", "detail": "medium", "scale": 0.65 },
+        { "kind": "campfire", "x": 90.4, "y": 478.5, "color": "paintRed", "detail": "medium", "scale": 0.75 },
+        { "kind": "trophy", "x": 332.2, "y": 479.5, "color": "gold", "detail": "medium", "scale": 0.6 },
+        { "kind": "campfire", "x": 376.4, "y": 478.5, "color": "paintRed", "detail": "medium", "scale": 0.75 },
+        { "kind": "football", "x": 4.8, "y": 140, "color": "paper", "detail": "medium", "scale": 0.6 },
+        { "kind": "chess-pawn", "x": 415.2, "y": 175, "color": "woodDark", "detail": "medium", "scale": 0.6 },
+        { "kind": "chess-pawn", "x": 4.8, "y": 255, "color": "navy", "detail": "medium", "scale": 0.6 },
+        { "kind": "football", "x": 415.2, "y": 290, "color": "paper", "detail": "medium", "scale": 0.6 },
+        { "kind": "chess-pawn", "x": 4.8, "y": 370, "color": "woodDark", "detail": "medium", "scale": 0.6 },
+        { "kind": "chess-pawn", "x": 415.2, "y": 405, "color": "navy", "detail": "medium", "scale": 0.6 },
+        { "kind": "camp-tent", "x": -38, "y": 170, "color": "pumpkin", "detail": "high", "scale": 1.6 },
+        { "kind": "trophy", "x": -100, "y": 215, "color": "gold", "detail": "high", "scale": 1.9 },
+        { "kind": "barbecue-grill", "x": -41, "y": 262, "color": "teal", "detail": "high", "scale": 1.45 },
+        { "kind": "shirt-and-tie", "x": -98.5, "y": 320, "color": "paintLilac", "detail": "high", "scale": 1.8 },
+        { "kind": "penguin-pair", "x": -39.5, "y": 352, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "campfire", "x": -97, "y": 420, "color": "paintRed", "detail": "high", "scale": 1.9 },
+        { "kind": "armchair", "x": -38, "y": 440, "color": "brick", "detail": "high", "scale": 1.7 },
+        { "kind": "fishing-bucket", "x": -105, "y": 508, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "mustache-mug", "x": -34.5, "y": 502, "color": "coral", "detail": "high", "scale": 1.8 },
+        { "kind": "shirt-and-tie", "x": 459.5, "y": 170, "color": "sky", "detail": "high", "scale": 1.8 },
+        { "kind": "campfire", "x": 517, "y": 215, "color": "paintRed", "detail": "high", "scale": 1.9 },
+        { "kind": "armchair", "x": 458, "y": 262, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "camp-tent", "x": 519, "y": 320, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "fishing-bucket", "x": 456.5, "y": 352, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "trophy", "x": 521.5, "y": 420, "color": "gold", "detail": "high", "scale": 1.9 },
+        { "kind": "mustache-mug", "x": 455, "y": 428, "color": "pumpkin", "detail": "high", "scale": 1.8 },
+        { "kind": "barbecue-grill", "x": 522, "y": 505, "color": "paintRed", "detail": "high", "scale": 1.45 },
+        { "kind": "penguin-pair", "x": 459, "y": 502, "color": "paintYellow", "detail": "high", "scale": 1.7 }
+      ]
     }
   ]
 }

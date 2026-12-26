@@ -79,6 +79,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Clover: return Clover;
                 case GroundKind.Gingham: return Gingham;
                 case GroundKind.Posies: return Posies;
+                case GroundKind.Argyle: return Argyle;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -717,6 +718,20 @@ namespace CubeHaul.Gameplay.Visual
                 c = Mix(c, Rgb(0xedd48c), Cover(d - 2.1));
             }
             return Mix(c, Rgb(0xf3c9cf), Cover(Dist(20 - u, dy) - 1.3));
+        }
+
+        static (byte, byte, byte) Argyle(double x, double y)
+        {
+            // Diamonds 40 wide and 60 high: every other one pale, the rest blue and sand by turns, a stitched cross over all.
+            double u = x / 40 + y / 60, v = x / 40 - y / 60 + 4, across = Math.Sqrt(1 / 1600.0 + 1 / 3600.0);
+            int i = (int)Math.Floor(u), j = (int)Math.Floor(v);
+            double fu = u - i, fv = v - j;
+            (byte, byte, byte) pale = Rgb(0xeff2f3), c = (i + j) % 2 == 0 ? pale : i % 2 == 0 ? Rgb(0xc6d8e6) : Rgb(0xe2dac6);
+            c = Mix(c, pale, Cover(Math.Min(Math.Min(fu, 1 - fu), Math.Min(fv, 1 - fv)) / across - 0.8));
+            // The stitches: short dashes along both middles.
+            double dash(double off, double along) => Math.Max(Math.Abs(off - 0.5) / across - 0.7, Math.Abs(along * 8 % 1 - 0.5) / (8 * across) - 1.2);
+            c = Mix(c, Rgb(0xe2c3bc), Cover(Math.Min(dash(fu, fv), dash(fv, fu))));
+            return Shade(c, ((int)(x / texel) + (int)(y / texel)) % 2 == 0 ? 0 : -0.012);
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

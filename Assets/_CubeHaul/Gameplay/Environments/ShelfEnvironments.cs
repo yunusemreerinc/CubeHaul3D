@@ -923,6 +923,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("pram", 459.5, 170, "teal", High, scale: 1.9), P("carnation-pot", 517, 215, "rose", High, scale: 1.9), P("duck-family", 458, 262, "coral", High, scale: 1.8),
                 P("rocking-chair", 523, 320, "rose", High, -25, 1.8), P("breakfast-tray", 456.5, 352, "paintYellow", High, scale: 1.7), P("heart-mug", 521.5, 420, "rose", High, scale: 1.9),
                 P("knitting-basket", 455, 424, "paintLilac", High, scale: 1.9), P("pram", 522, 510, "rose", High, scale: 1.9), P("rocking-chair", 459, 500, "paintBlue", High, -25, 1.8));
+
+            // Father's Day. A knitted argyle, a barbecue, a shirt with its tie, the day's catch, a tent and a penguin father.
+            yield return Make("dads-backyard", "Dad's Backyard", GroundKind.Argyle, "#ffffff",
+                Light("#fbf7f0", 1.15, "#d8d7d3", "#b0aba4", "#746e66"), AmbientKind.Leaves, 14,
+                P("fishing-bucket", 26, 511, "paintBlue", scale: 1.2), P("barbecue-grill", 68, 508.5, "paintRed", scale: 0.95), P("shirt-and-tie", 111, 510, "sky", scale: 1.25),
+                P("mustache-mug", 312, 509, "pumpkin", scale: 1.4), P("camp-tent", 352, 507, "teal", scale: 1.15), P("penguin-pair", 394, 510, "paintRed", scale: 1.35),
+                P("mustache-mug", 46.2, 479, "teal", Medium, scale: 0.65), P("campfire", 90.4, 478.5, "paintRed", Medium, scale: 0.75), P("trophy", 332.2, 479.5, "gold", Medium, scale: 0.6),
+                P("campfire", 376.4, 478.5, "paintRed", Medium, scale: 0.75), P("football", 4.8, 140, "paper", Medium, scale: 0.6), P("chess-pawn", 415.2, 175, "woodDark", Medium, scale: 0.6),
+                P("chess-pawn", 4.8, 255, "navy", Medium, scale: 0.6), P("football", 415.2, 290, "paper", Medium, scale: 0.6), P("chess-pawn", 4.8, 370, "woodDark", Medium, scale: 0.6),
+                P("chess-pawn", 415.2, 405, "navy", Medium, scale: 0.6),
+                P("camp-tent", -38, 170, "pumpkin", High, scale: 1.6), P("trophy", -100, 215, "gold", High, scale: 1.9), P("barbecue-grill", -41, 262, "teal", High, scale: 1.45),
+                P("shirt-and-tie", -98.5, 320, "paintLilac", High, scale: 1.8), P("penguin-pair", -39.5, 352, "paintBlue", High, scale: 1.8), P("campfire", -97, 420, "paintRed", High, scale: 1.9),
+                P("armchair", -38, 440, "brick", High, scale: 1.7), P("fishing-bucket", -105, 508, "teal", High, scale: 1.6), P("mustache-mug", -34.5, 502, "coral", High, scale: 1.8),
+                P("shirt-and-tie", 459.5, 170, "sky", High, scale: 1.8), P("campfire", 517, 215, "paintRed", High, scale: 1.9), P("armchair", 458, 262, "teal", High, scale: 1.7),
+                P("camp-tent", 519, 320, "paintBlue", High, scale: 1.6), P("fishing-bucket", 456.5, 352, "coral", High, scale: 1.6), P("trophy", 521.5, 420, "gold", High, scale: 1.9),
+                P("mustache-mug", 455, 428, "pumpkin", High, scale: 1.8), P("barbecue-grill", 522, 505, "paintRed", High, scale: 1.45), P("penguin-pair", 459, 502, "paintYellow", High, scale: 1.7));
         }
     }
 }

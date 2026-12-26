@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 57 tema / 8585 bölüm, toplam 9141. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 58 tema / 8609 bölüm, toplam 9165. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -261,3 +261,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 63. Mother's Day (rafta, 24 bölüm)
 
 ![Mother's Day](63-raf-mothers-day.png)
+
+## 64. Father's Day (rafta, 24 bölüm)
+
+![Father's Day](64-raf-fathers-day.png)

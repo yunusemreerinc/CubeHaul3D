@@ -69,6 +69,7 @@
 - **Valentine's Day:** Sevgililer Günü'nden 24 bölüm, Cupid'in okundan aşk tüneline, kolaydan uzmana; rafta (§3.58).
 - **Birthday:** doğum günü partisinden 24 bölüm, üç katlı pastadan eşeğe kuyruk takmaya, kolaydan uzmana; rafta (§3.59).
 - **Mother's Day:** anneler gününden 24 bölüm, ördek ailesinden sallanan sandalyeye, kolaydan uzmana; rafta (§3.60).
+- **Father's Day:** babalar gününden 24 bölüm, penguen babadan çalışma tezgâhına, kolaydan uzmana; rafta (§3.61).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -99,7 +100,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9142 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8585'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9166 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8609'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9503,6 +9504,48 @@ kolye ve yavrularıyla anne hayvanlar, ördek ailesinden sallanan sandalyeye, ko
 | 23 | **Second Sunday of May** | `level-9141-mom-second-sunday.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %38 | Expert |
 | 24 | **Grandma's Rocking Chair** | `level-9142-mom-rocking-chair.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %33 | Expert |
 
+### 3.61 Father's Day: babalar günü (rafta)
+
+Father's Day teması 24 bölüm: babanın omzunda gezinti, balık avı, mangal, gömlek ve kravat biçiminde kart, bıyıklı kupa,
+ilk bisiklet turu, ağaç ev, çadırda bir gece ve yavrularıyla baba hayvanlar, penguen babadan çalışma tezgâhına, kolaydan
+uzmana (`Tools/level-art/draw_fathers_day.py`, kaynaklar `LevelSources/fathers-day/`). Çizimlerin hepsi bu projenin kendi
+çizimi.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 7–15 renk.
+- **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Emojilerin kravatı, kupası, tıraş
+  bıçağı, alet çantası ve uçurtması burada tek başına tekrarlanmıyor.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `fathers-day`, mavi kart, kapak Shirt and Tie Card, iki Mother's Day bölümünden sonra açılıyor. Kendi
+  ortamı var: `dads-backyard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve fathers-day` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Penguin Father and Chick** | `level-9143-dad-penguin-father.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
+| 2 | **Little Hand, Big Hand** | `level-9144-dad-little-hand.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 3 | **Backyard Barbecue** | `level-9145-dad-barbecue.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %96 | Easy |
+| 4 | **Building a Tree House** | `level-9146-dad-tree-house.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %96 | Easy |
+| 5 | **Game of Catch** | `level-9147-dad-game-of-catch.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 6 | **Lion and His Cub** | `level-9148-dad-lion-cub.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
+| 7 | **Mustache Mug** | `level-9149-dad-mustache-mug.level.json` | 48×48 | 2304 | 7 | sides | 5 | 70 | %88 | Medium |
+| 8 | **Camping with Dad** | `level-9150-dad-camping-night.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %83 | Medium |
+| 9 | **Dad's Evening Paper** | `level-9151-dad-evening-paper.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %83 | Medium |
+| 10 | **Pancake Stack for Dad** | `level-9152-dad-pancake-stack.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %79 | Medium |
+| 11 | **Wolf and Pup at Moonrise** | `level-9153-dad-wolf-and-pup.level.json` | 48×48 | 2304 | 9 | sides | 5 | 65 | %75 | Medium |
+| 12 | **Washing Dad's Car** | `level-9154-dad-car-wash.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %75 | Medium |
+| 13 | **Dad's Shaving Shelf** | `level-9155-dad-shaving-shelf.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %71 | Medium |
+| 14 | **Fishing with Dad** | `level-9156-dad-fishing-trip.level.json` | 48×48 | 2304 | 14 | all | 5 | 78 | %67 | Medium |
+| 15 | **Watch in a Gift Box** | `level-9157-dad-watch-gift.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %67 | Medium |
+| 16 | **Shirt and Tie Card** | `level-9158-dad-shirt-card.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 68 | %62 | Hard |
+| 17 | **Flying a Kite with Dad** | `level-9159-dad-kite-day.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %58 | Hard |
+| 18 | **Seahorse Father and Babies** | `level-9160-dad-seahorse-father.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %58 | Hard |
+| 19 | **First Bike Ride** | `level-9161-dad-first-bike-ride.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %54 | Hard |
+| 20 | **Big Boots, Little Boots** | `level-9162-dad-two-pairs-of-boots.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %50 | Hard |
+| 21 | **Ride on Dad's Shoulders** | `level-9163-dad-shoulder-ride.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %46 | Hard |
+| 22 | **Third Sunday of June** | `level-9164-dad-third-sunday.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %42 | Expert |
+| 23 | **Golden Cup for Dad** | `level-9165-dad-dad-cup.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
+| 24 | **Dad's Workbench** | `level-9166-dad-workbench.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9567,7 +9610,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday ve Mother's Day** (8585 bölüm, 42925 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day ve Father's Day** (8609 bölüm, 43045 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
