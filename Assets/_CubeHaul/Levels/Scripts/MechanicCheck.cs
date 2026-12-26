@@ -27,7 +27,7 @@ namespace CubeHaul.Levels
             readonly bool[] lockLeft;
             readonly bool[] roadLeft;
 
-            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, bool[] keyLeft, bool[] lockLeft, bool[] roadLeft, int stranded)
+            internal Result(bool[] neverRevealed, bool[] revealedAtStart, int[] iceLeft, bool[] keyLeft, bool[] lockLeft, bool[] roadLeft, int stranded, int firstStranded)
             {
                 this.roadLeft = roadLeft;
                 this.neverRevealed = neverRevealed;
@@ -36,6 +36,7 @@ namespace CubeHaul.Levels
                 this.keyLeft = keyLeft;
                 this.lockLeft = lockLeft;
                 Stranded = stranded;
+                FirstStranded = firstStranded;
             }
 
             /// <summary>A mystery cube whose color would never be shown.</summary>
@@ -61,6 +62,9 @@ namespace CubeHaul.Levels
 
             /// <summary>Cubes that could never be collected (the hidden, iced and locked ones, and every cube only they open the way to).</summary>
             public int Stranded { get; }
+
+            /// <summary>The first cell (row-major) whose cube could never be collected, or -1.</summary>
+            public int FirstStranded { get; }
 
             /// <summary>Every cube can be collected: the rules leave no dead end.</summary>
             public bool AllClear => Stranded == 0;
@@ -101,8 +105,10 @@ namespace CubeHaul.Levels
             var ice = new int[n];
             var keyLeft = new bool[n];
             var lockLeft = new bool[n];
+            int first = -1;
             for (int i = 0; i < n; i++)
             {
+                if (first < 0 && board.Cell(i) != Cells.Empty) first = i;
                 never[i] = board.IsHidden(i);
                 ice[i] = board.IceLayers(i);
                 keyLeft[i] = board.KeyOf(i) >= 0;
@@ -110,7 +116,7 @@ namespace CubeHaul.Levels
             }
             var roadLeft = new bool[board.RoadOpeningCount];
             for (int k = 0; k < roadLeft.Length; k++) roadLeft[k] = !board.IsRoadOpen(k);
-            return new Result(never, atStart, ice, keyLeft, lockLeft, roadLeft, board.Remaining);
+            return new Result(never, atStart, ice, keyLeft, lockLeft, roadLeft, board.Remaining, first);
         }
     }
 }

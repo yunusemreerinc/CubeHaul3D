@@ -1,4 +1,4 @@
-# Bölüm editörü (Görev 21)
+# Bölüm editörü (Görev 21, 59)
 
 **CubeHaul ▸ Level Editor** penceresiyle, kod yazmadan yeni bir resimden oynanabilir bir bölüm dosyası yapılıyor.
 Pencerede şunlar var:
@@ -9,6 +9,8 @@ Pencerede şunlar var:
 - JSON dışa/içe aktarma
 - kataloğa ekleme
 - Play Mode'da hemen deneme
+- mekanik araçları, elle tepsi, tıklanabilir sorun listesi, çözüm tekrarı (Görev 59)
+- boss ve toplu iş sekmeleri (Görev 59)
 
 Önizleme ve düzenleme Play Mode gerektirmiyor. Pencere yalnızca gösteriyor ve tıklamaları iletiyor. Bütün kurallar
 motordan bağımsız `LevelDraft`'ta ve oyunun kullandığı algoritmalarla çalışıyor.
@@ -23,7 +25,13 @@ motordan bağımsız `LevelDraft`'ta ve oyunun kullandığı algoritmalarla çal
 | Levels | `LevelFiles` | Yeni dosya adı: `level-NN-id.level.json`, son numaradan sonra |
 | Gameplay | `ThemeSet.Write`, `ThemeSet.WithLevel` | `themes.json`'ı bugünkü biçimiyle (okuyup yazınca bayt bayt aynı) yazıyor; bölümü bir temanın sonuna ekliyor |
 | Presentation | `EditorTestLevel` | "Test in Play Mode": bölüm `Temp/CubeHaul/test-level.json`'a yazılıyor. Oyun sürücüsü onu `Awake`'te alıyor, `Start`'ta başlangıç ekranında oynatıyor; tema menüsü kapalı kalıyor. Yalnızca editörde, bir kez |
-| Editor | `LevelEditorWindow` | **CubeHaul ▸ Level Editor** (IMGUI) |
+| Levels (Görev 59) | `DraftIssue`, `IssueLocation` | Bölümde yanlış olan her şey, yeriyle: hücre, yol kenarı, kasa, renk ya da ayar. `LevelDraft.Issues()` bölümü oynatmaz, bu yüzden her değişiklikten sonra çalışır |
+| Levels | `LevelVerifier`, `SolutionReplay` | Bölüm kazanılabilir mi (§2.2); bulunan çözümün oyunun motorunda adım adım tekrarı |
+| Levels | `SupportMatrix` | Üretici ve çözücünün mekanik mekanik ne yaptığı (§2.3). Kodun kendisine sorulur, elle yazılmaz |
+| Levels | `MechanicTemplates` | Her mekanik için küçük, oynanabilir başlangıç bölümü (**Start from…**) |
+| Levels | `BossDraft`, `LevelBatch` | Boss taslağı; bir klasörün toplu okunması, üretimi ve kontrolü |
+| Gameplay | `CatalogState`, `CatalogPublisher` | Yayınlanmış içeriğin durumu; taslağın onunla karşılaştırılması; kataloğa giren tek kapı (§2.4) |
+| Editor | `LevelEditorWindow` (`.Tools`, `.Tray`, `.Checks`, `.Publish`, `.Boss`, `.Batch`) | **CubeHaul ▸ Level Editor** (IMGUI) |
 
 Ortak algoritmalar oyunun ve araçların kullandıklarıyla aynı:
 
@@ -33,9 +41,10 @@ Ortak algoritmalar oyunun ve araçların kullandıklarıyla aynı:
 - **JSON:** `LevelDefinitionWriter` / `LevelDefinitionReader`.
 - **Doğrulayıcı:** `LevelValidator`.
 
-### Gizemli küpler (Görev 42, temel destek)
+Aşağıdaki başlıklar her mekaniğin `LevelDraft` işlevleridir; pencerenin araçları (§2.1) bunları çağırır. Bir mekaniğin neden
+eklenemediğini `BlockedBy(mekanik)` söyler. Mekanikli bölüm kataloğa yalnızca onaylı içerik planıyla girer (§2.4).
 
-Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yazım için şunları sunuyor:
+### Gizemli küpler (Görev 42)
 
 - `SetMystery(x, y, reveal)`: küpü `Exposed` ya da `NeighborCollected` kuralıyla gizemli yapar; `None` geri alır. Boş
   hücrede olmaz. Tepsi kalır (küpler ve renkleri aynı), zorluk düşer.
@@ -44,10 +53,9 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `Problems()`: gizemli küpler varken açgözlü çözücü kurallarla tahtayı bitiremiyorsa bunu söyler. Bu editör
   doğrulamasıdır ve renkleri bilir; oyuncu ipucu bilmez ([`MECHANICS.md`](MECHANICS.md) §11).
 - Üretim (`LevelBaker`) tepsiyi klasik resim için kurar, zorluğu bölümün kurallarıyla ölçer.
-- **Add to catalog**, gizemli küplü bölümü eklemez (onaylı içerik planı olmadan yayın yok); **Export** ve **Test in
-  Play Mode** çalışır. Örnek bölüm için: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Mystery Sample**.
 
-### Buzlu küpler (Görev 43, temel destek)
+### Buzlu küpler (Görev 43)
 
 - `SetIce(x, y, layers)`: küpü 1–3 katman buzla kaplar; `0` buzu kaldırır. Boş hücrede, 3'ten fazla katmanla ve
   gizemli küplü taslakta olmaz (birleşim henüz yok); gizemli küp de buzlu taslağa eklenmez. Tepsi kalır, zorluk düşer.
@@ -56,9 +64,9 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `Problems()`: doğrulayıcı hiç erimeyecek buzu (`ICE_NEVER_MELTS`) zaten bildirir; ardından kurallı çıkmaz analizi ve
   açgözlü çözücü (`GreedySolver.Check`). Çözücü bir kuralı bilmiyorsa "cannot be verified: …" der, asla "çözülebilir"
   demez. **Generate** mesajı mekanikli bölümde "Verified solvable with its mechanics" olur.
-- **Add to catalog** mekanikli bölümü eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Ice Sample**.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Ice Sample**.
 
-### Anahtar ve kilitler (Görev 44, temel destek)
+### Anahtar ve kilitler (Görev 44)
 
 - `SetKey(x, y, ad)`: küpe adı verilen anahtarı verir; `null` geri alır. Boş hücrede, geçersiz adla, başka küpün tuttuğu
   adla ve gizemli/buzlu taslakta olmaz.
@@ -69,21 +77,21 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
   ya da kilit varsa şema v2 + `rules.keys`.
 - `Problems()`: doğrulayıcı hiç toplanamayan anahtarı ve hiç açılmayan kilidi (`KEY_NEVER_COLLECTED`,
   `LOCK_NEVER_OPENS`), bilinmeyen anahtarı (`UNKNOWN_KEY`) bildirir; ardından kurallı çıkmaz analizi ve açgözlü çözücü.
-- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Keys Sample**.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Keys Sample**.
 
-### Katmanlı küpler (Görev 46, temel destek)
+### Katmanlı küpler (Görev 46)
 
 - `SetUnder(x, y, renk)`: hücrenin küpünün altına o renkte bir küp koyar (resmin küpü üstteki olur); `-1` kaldırır.
   Boş hücrede, paletin dışındaki renkle ve gizemli/buzlu/anahtarlı taslakta olmaz; bunlar da katmanlı taslağa eklenmez.
 - `UnderAt`, `StackedCubes`, `HasStacked`; `HasMechanics` katmanları da sayar. `SetCell(..., Empty)` o hücrenin alt
   küpünü siler, yeniden kantizasyon listeyi temizler. Renk birleştirme/silme alt küpleri de taşır. `ToDefinition`: alt
   küp varsa şema v2 + `rules.stacked`.
-- Alt küp eklemek tepsiyi değiştirmez: üretici katman bilmez (`LevelBaker` reddeder), tepsi elle yazılır. `Problems()`
+- Alt küp eklemek elle yapılmış tepsiyi değiştirmez: üretici katman bilmez (`LevelBaker` reddeder), tepsi elle yapılır (§2.1; `StartTray` başlangıç verir). `Problems()`
   hangi rengin kamyonunun eksik olduğunu söyler (`TRAY_TOTAL_MISMATCH` alt küpleri de sayar).
 - Önizleme (`LevelPreview`) alt küpü koyu bir çerçeve olarak, üst küpü içinde çizer; açıklama `· N STACKED` ekler.
-- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Stacked Sample**.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Stacked Sample**.
 
-### Yol açılmaları (Görev 47, temel destek)
+### Yol açılmaları (Görev 47)
 
 - `SetRoadOnCollect(x, y, kenar, toplanacakX, toplanacakY)`: (x, y) sınır hücresinin o kenarını, toplanacak hücrenin
   küpü toplanınca açılacak bir giriş yapar. `SetRoadOnKey(x, y, kenar, ad)`: anahtar kazanılınca. Aynı hücre + kenar
@@ -94,9 +102,9 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
 - `Problems()` hiç açılmayacak yolu (`ROAD_NEVER_OPENS`) ve anahtarı tutulmayan yolu söyler. Tepsi elle yazılır
   (üretici yol açılmalarını bilmez).
 - Önizleme açılma kenarına kesikli tuğla şerit çizer; açıklama `· N ROADS` ekler.
-- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Road Sample**.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Road Sample**.
 
-### Büyük kapasiteli kamyonlar (Görev 48, temel destek)
+### Büyük kapasiteli kamyonlar (Görev 48)
 
 - `SetCargoCapacity(1..4)`: 1 klasik kamyon, 2–4 büyük kamyon (bir turda o kadar küp). Başka bir mekaniği olan taslakta
   reddedilir; büyük kamyonlu taslağa da gizem, buz, anahtar/kilit, katman ve yol eklenmez. Çok renkli tepsiyle birleşmez.
@@ -104,22 +112,22 @@ Pencerede henüz araç yok (Görev 59). `LevelDraft` şimdilik test ve basit yaz
   `rules.bigTrucks`; 1'e dönünce bölüm yine klasik (v1).
 - Küpler değişmediği için tepsi korunur, zorluk düşer (aynı tepsi büyük kamyonla farklı oynar). Üretici klasik tepsi
   üretir; zorluk bölümün kapasitesiyle ölçülür. `Problems()` açgözlü çözücüyü kapasiteyle oynatır.
-- Önizleme açıklaması `· CARGO xN` ekler. Pencere aracı yok (Görev 59).
-- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
+- Önizleme açıklaması `· CARGO xN` ekler.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Big Truck Sample**.
 
-### Taktik bütçeli challenge (Görev 49, temel destek)
+### Taktik bütçeli challenge (Görev 49)
 
 - `SetChallenge(bütçe 0..99, taktikler)`: izin verilen taktikler ve maliyetleri (1..99; `hint`, `undo`, `wild-truck`,
   `shuffle`, `add-slot`). Bilinmeyen taktik ya da aralık dışı değer reddedilir; başka bir mekaniği olan taslakta
   reddedilir, challenge taslağına da başka mekanik eklenmez. `ClearChallenge()` bölümü klasiğe (v1) döndürür.
 - `Challenge`, `HasChallenge`; `HasMechanics` challenge'ı da sayar. `ToDefinition`: şema v2 + `rules.challenge`.
-- Oyun değişmediği için tepsi ve zorluk korunur. Önizleme açıklaması `· BUDGET N` ekler. Pencere aracı yok (Görev 59).
-- **Add to catalog** eklemez. Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Challenge Sample** ([`CHALLENGE.md`](CHALLENGE.md)).
+- Oyun değişmediği için tepsi ve zorluk korunur. Önizleme açıklaması `· BUDGET N` ekler.
+- Örnek bölüm: **CubeHaul ▸ Levels ▸ Play Challenge Sample** ([`CHALLENGE.md`](CHALLENGE.md)).
 
 ### Boss (Görev 50)
 
-Boss aracı yok. Aşamalar normal bölüm olarak hazırlanır, `*.boss.json` içine konur ve `BossValidator` + `BossCheck` ile
-denetlenir. Örnek: **CubeHaul ▸ Levels ▸ Play Boss Sample** ([`BOSS.md`](BOSS.md)).
+**Boss** sekmesi (§2.5). Aşamalar normal bölüm taslağıdır; `BossDraft` onları `BossValidator` ile denetler, `*.boss.json`
+olarak yazar. Örnek: **CubeHaul ▸ Levels ▸ Play Boss Sample** ([`BOSS.md`](BOSS.md)).
 
 ## 2. Pencere
 
@@ -139,10 +147,9 @@ denetlenir. Örnek: **CubeHaul ▸ Levels ▸ Play Boss Sample** ([`BOSS.md`](BO
    - Tema: `themes.json`'daki temalar.
    - Açık kenarlar (All / Sides / Bottom) ve slot sayısı (1–6).
    - Üretici ayarları: **seed**, **shuffle**, **target win rate**, tepsi kolonları, aday sayısı.
-5. **Generate and check:**
+5. **Generate and verify** (§2.2):
    - **Generate tray** tepsiyi ve zorluğu üretiyor. Sonuç: çözülebilir olarak doğrulandı mı, kolon ve kasa sayısı, kazanma oranı ve etiket, greedy sonucu.
-   - **solveGreedy** basit oyuncunun tahtayı bitirip bitirmediğini söylüyor.
-   - **randomWinRate** verilen sayıda rastgele oyunun kazanma oranını ve yaklaşık zorluğu veriyor.
+   - **Verify** `solveGreedy` ile çözüyor, `randomWinRate` ile zorluğu ölçüyor; sonucu ve çözümü gösteriyor.
 6. **Sorunlar:** Bölümü oynanamaz yapan her şey listeleniyor:
    - geçersiz kimlik,
    - küp yok,
@@ -157,17 +164,102 @@ denetlenir. Örnek: **CubeHaul ▸ Levels ▸ Play Boss Sample** ([`BOSS.md`](BO
      - yayın kilidine sona ekliyor (`published-levels.json`),
      - `LevelLibrary.asset`'i yeniden kuruyor.
 
-     Aynı kimlikte bir bölüm varsa reddediyor.
+     Ne zaman reddettiği §2.4'te.
    - **Test in Play Mode** oyun sahnesini açıp bölümü hemen oynatıyor.
 
 Play Mode'a girip çıkmak Unity'de script'leri yeniden yüklüyor. Pencere düzenlenen bölümü bu sırada JSON olarak
 saklayıp geri okuyor; ızgara, palet, ayarlar ve üretilmiş tepsi korunuyor. Kaynak resim dosyası hâlâ yerindeyse
-yeniden bağlanıyor, böylece **Read the image again** de çalışmaya devam ediyor. Kimliği ya da ayarları henüz geçersiz
-olan bir taslak JSON'dan geri okunamıyorsa pencere bunu bir uyarıyla söylüyor.
+yeniden bağlanıyor, böylece **Read the image again** de çalışmaya devam ediyor. Yarım kalmış, hatalı bir taslak da (dolmamış
+tepsi, bilinmeyen anahtar) olduğu gibi geri geliyor; Boss sekmesindeki boss da öyle.
 
 Varsayılanlar: ızgara 32, en çok 6 renk, alfa 128, tüm kenarlar açık, 5 slot, seed 1, shuffle 0,2, hedef kazanma
 oranı 1 (kolay). cube-hunt'ın "Your image" ayarları (40 küp, seed 1234, shuffle 0,7, alt kenar, hedef 0,6) pencerede
 elle seçilebilir.
+
+### 2.1 Mekanik araçları ve tepsi (Görev 59)
+
+**Grid tools:** sol tık aracı uygular, sağ tık kaldırır.
+
+| Araç | Ne yapar |
+|---|---|
+| Paint | Fırça rengiyle küp; sağ tık siler |
+| Mystery | Gizemli küp; rengi ne zaman görünür: açığa çıkınca ya da komşusu toplanınca |
+| Ice | 1–3 katman buz |
+| Key | Küp, adı yazılan anahtarı tutar |
+| Lock / gate | Küpte kilit, boş hücrede kapı |
+| Under layer | Küpün altına fırça renginde ikinci küp |
+| Road | Kenar hücresine, sonra yolu açacak küpe tıklanır; ya da bir anahtar seçilir |
+
+- Bölümdeki bir mekanikle birleşmeyen araç kapalıdır ve hangisi yüzünden olduğunu söyler.
+- Izgarada `?`, buz katmanı sayısı, `K` ve `L` harfleri görünür; anahtar, kilidi ve kapısı aynı renktedir. **Top / Under
+  layer** gösterilen katmanı seçer.
+- **Cargo capacity** ve **Challenge budget** (puan ve taktiklerin maliyeti) **Level** bölümündedir.
+
+**Tray:** kasalar kolon kolon, öndeki üstte.
+
+- **Start from the generator** klasik resmin tepsisini verir ve iki katmana göre tamamlar. **New empty tray** boş başlar.
+- Bir kasaya tıklayınca renk renk kamyon sayısı yazılır: tek renk klasik kasa, 2–4 renk çok renkli kasa. Kasa taşınır, silinir.
+- Her rengin kamyonu küpüyle karşılaştırılır; tutmayan renk yazılır. **Balance** fazlayı arkadan alır, eksiği arkaya ekler.
+- Elle değiştirilen tepsi yazarındır: resim ya da ayar değişince silinmez, yalnızca ölçülmüş zorluğu düşer. Üretilmiş tepsi
+  eskisi gibi düşer.
+
+### 2.2 Sorunlar ve doğrulama
+
+**Problems** her değişiklikten sonra, kaydetmeden yenilenir. Bir satıra tıklayınca pencere o hücreye, kenara, kasaya, renge ya
+da ayara gider ve onu işaretler.
+
+**Verify** arka planda çalışır; **Time limit** ve **Cancel** vardır. Sonuç altı durumdan biridir:
+
+| Durum | Anlamı |
+|---|---|
+| SOLVED | Kazanan bir oyun, bölümün kendi kurallarıyla ve booster'sız baştan sona oynandı |
+| NOT VERIFIED | Açgözlü oyuncu da rastgele oyunlar da kazanamadı. Bölümün çözülemez olduğunun kanıtı **değildir** |
+| UNSUPPORTED | Oyunun oynatmadığı bir kural ya da birleşim: iki yönde de iddia yok |
+| HAS ERRORS | Bölümde hata var, oynatılmadı |
+| OUT OF TIME / CANCELLED | Süre doldu ya da durduruldu |
+
+- Önce açgözlü oyuncu dener. Kazanamazsa **Random tries** kadar rastgele oyun, **Solver seed**'den başlayarak çözüm arar; aynı
+  seed aynı çözümü bulur.
+- **Replay the solution on the grid** çözümü adım adım gösterir: ızgara, alt katman, buz, kilitler, yollar, slotlar.
+- Sonuç yalnızca o andaki bölüm içindir; bölüm değişince "verify it again" yazar.
+
+### 2.3 Destek matrisi
+
+Pencerede **What the generator and the solver support** altında da görünür.
+
+| Mekanik | Üretici | Çözücü | Birleşir | Boss aşaması |
+|---|---|---|---|---|
+| (klasik) | Tam | Tam | – | Evet |
+| mystery, ice, bigTrucks | Kısmi: klasik resmin tepsisi, sonra kurallarla kontrol | Tam | – | Evet |
+| keys | Kısmi | Tam | roads | Evet |
+| roads | Kısmi | Tam | keys | Evet |
+| multiColor, stacked | Yok: tepsi elle | Tam | – | Evet |
+| challenge | Tam | Tam | – | Hayır |
+
+### 2.4 Taslak ve yayın
+
+"Yayın" burada oyunun kendi içerik kataloğuna eklemektir; mağazayla ilgisi yoktur.
+
+- Pencerenin başında durum yazar: **DRAFT** (yeni kimlik), **PUBLISHED** (oyundakiyle aynı) ya da oyundakinden farklı bir
+  kopya ve farkları (`name`, `picture: 12 cells`, `tray`…). **New id** boş bir kimlik önerir (`fox-2`).
+- Kimlik; oyunda, rafta, bir bölümün zorluklarında ya da emekli bölümlerde varsa alınmış sayılır.
+- Dışa aktarma `LevelDrafts/` klasöründen başlar. `Assets/_CubeHaul/Levels` ve `LevelShelf` altına elle yazılamaz.
+- **Add to catalog** yalnızca şunların hepsi doğruysa ekler: hata yok; bölüm **bu haliyle** doğrulandı ve açgözlü oyuncu
+  kazandı; zorluğu ölçüldü; kimlik boş; tema var; yayınlanmış bölümler kilitle uyuşuyor. Mekanikli bölümde ayrıca "content plan
+  is approved" kutusu işaretlenmeli ([`MECHANICS.md`](MECHANICS.md)).
+- Yalnızca ekler: yeni dosya, temanın sonu, kilidin sonu. Var olan dosya, kimlik ve hash değişmez.
+
+### 2.5 Boss sekmesi
+
+Kimlik, ad, tema ve 2–3 aşama. **Add the level of the Level tab as a stage** açık bölümün kopyasını ekler; **Edit in the Level
+tab** aşamayı açar, **Put back** geri koyar. Sorunlar aşamasıyla listelenir; **Verify every stage**, **Test in Play Mode**,
+**Save boss JSON…**. Boss buradan yayınlanmaz ([`BOSS.md`](BOSS.md)).
+
+### 2.6 Batch sekmesi
+
+Bir klasördeki `*.level.json` ve `*.png` dosyalarını okur, istenirse hepsine bir tema verir, tepsisi olmayana üretir, doğrular
+ve ölçer. Her dosya için sonuç, önizleme ve **Edit** vardır; hazır olanlar birlikte dışa aktarılır ya da kataloğa eklenir (biri
+reddedilirse hiçbiri eklenmez). Kaynak dosyalar değişmez.
 
 ## 3. Yeni bir resimden bölüm
 
@@ -175,7 +267,7 @@ elle seçilebilir.
    **Read the image again** ile deneyin.
 2. Gerekirse hücreleri boyayın ya da silin, benzer renkleri birleştirin.
 3. Kimlik, ad ve tema seçin; kenarları, slotları, seed'i ve hedef kazanma oranını ayarlayın.
-4. **Generate tray**. "Verified solvable" görünmeli. **solveGreedy** ve **randomWinRate** ile kontrol edin.
+4. **Generate tray**. Ardından kendiliğinden doğrulanır; "SOLVED" görünmeli.
 5. **Test in Play Mode**: bölüm oyun sahnesinde başlangıç ekranında açılır.
 6. **Add to catalog**. Ardından yeni dosyayı (`.meta`'sıyla), `themes.json`, `published-levels.json` ve
    `LevelLibrary.asset`'i commit edin.
@@ -194,7 +286,8 @@ klasöründe yalnızca cube-hunt'tan dışa aktarılan `level-01` … `level-10`
 | Test | Nerede | Ne sınar |
 |---|---|---|
 | `LevelEditorTests` (8) | EditMode + `dotnet test` | Kantizasyon TS ile birebir (25 durum: saydam pikseller, birbirine çok yakın renkler, k = 1…8, tek renk, tamamen saydam). Ölçekleyici: oranlar, en az 4, alfa ağırlıklı ortalama, alttan yukarı satırlar. **Kabul:** kodla çizilmiş bir resim → taslak → üretim (doğrulandı) → solveGreedy ve randomWinRate oyunun fonksiyonlarıyla aynı sonucu veriyor → JSON → oyunun deposu okuyor → oyun kuruluyor ve kazanılabiliyor; JSON geri okunuyor, aynı ayarlar aynı tepsiyi veriyor. Düzenlemeler eski tepsiyi düşürüyor, palet tutarlı kalıyor. Sorunlar anlatılıyor. `themes.json` okuyup yazınca aynı; yeni bölüm temaya ekleniyor. Dosya numarası sonuncudan sonra. JSON'dan geri okunan taslak düzenlemelerini koruyor; resim yeniden bağlanınca yeniden okuma, resimden yeni açılmış taslakla aynı ızgarayı veriyor |
-| `EditorTestLevelTests` (2) | **PlayMode** | Editörden gönderilen bölüm sahnede başlangıç ekranında oynanıyor, tema menüsü kapalı, dosya bir kez alınıyor. Oynanamaz bölüm uyarıyla reddediliyor, oyun her zamanki gibi açılıyor |
+| `LevelAuthoringTests` (50) | EditMode + `dotnet test` | Görev 59. Her mekanik: bölüm yapılıyor, çözülüyor, yazılıp aynen okunuyor, çözümü tekrar oynatılınca kazanıyor. Oyundaki 447 bölüm açılıp yazılınca bayt bayt aynı. Sorunların yeri (bozuk anahtar, erimeyen buz, açık yol, tutmayan renk, imkânsız kapı). Birleşmeyen mekanik eklenmiyor. Elle tepsi ve renk dengesi. Çözüldü, doğrulanamadı, desteklenmiyor, iptal ve süre ayrı. Yayın kapısı: doğrulanmamış, değişmiş, kimliği alınmış ya da plansız mekanikli bölüm girmiyor; yayınlanmış dosya ve hash değişmiyor. Boss ve toplu iş |
+| `EditorTestLevelTests` (11) | **PlayMode** | Editörden gönderilen bölüm sahnede başlangıç ekranında oynanıyor, tema menüsü kapalı, dosya bir kez alınıyor. Oynanamaz bölüm uyarıyla reddediliyor, oyun her zamanki gibi açılıyor. Görev 59: her mekaniğin editörde yapılmış bölümü ve bir boss sahnede açılıyor |
 
 ## 6. Elle doğrulama
 
@@ -203,3 +296,8 @@ klasöründe yalnızca cube-hunt'tan dışa aktarılan `level-01` … `level-10`
    ayarlar yerinde kalmalı.
 3. **Add to catalog** → **CubeHaul ▸ Validate Level Files**: Console'da hata olmamalı. Play'de bölüm, seçilen temanın
    son bölümü olarak görünmeli.
+4. **Start from… ▸ Keys** → bir kilidi **Lock / gate** aracıyla `silver` anahtarına bağlayın: **Problems**'ta anahtarı
+   olmayan kilit yazmalı, tıklayınca hücre işaretlenmeli. Sağ tıkla kaldırın.
+5. **Verify** → **Replay the solution on the grid**: tahta adım adım boşalmalı. **Test in Play Mode** ile oynayın.
+6. **Boss** sekmesi: iki **Start from…** bölümünü aşama yapın, **Verify every stage**, **Test in Play Mode**.
+7. **Batch** sekmesi: birkaç PNG'li bir klasör seçip **Read, bake and check**; pencere bu sırada donmamalı, **Cancel** durdurmalı.

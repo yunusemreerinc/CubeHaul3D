@@ -46,15 +46,28 @@ namespace CubeHaul.Levels.Generation
     /// </summary>
     public static class LevelBaker
     {
+        /// <summary>
+        /// Why the generator makes no tray for a level with this mechanic, or null when it does (for the classic picture;
+        /// <see cref="Bake"/> then checks it with the level's rules).
+        /// </summary>
+        public static string Refusal(string mechanic)
+        {
+            // The generator makes classic crates only: a multi-color tray (Task 45) is written by hand, never replaced.
+            if (mechanic == Mechanics.MultiColorName) return "the generator does not make multi-color crates (Task 45): such a tray is written by hand";
+            // Nor does it count cubes under others (Task 46): its tray would leave their trucks out.
+            if (mechanic == Mechanics.StackedName) return "the generator does not count stacked cubes (Task 46): such a tray is written by hand";
+            return null;
+        }
+
         public static BakeResult Bake(LevelDefinition level, CancellationToken cancel = default)
         {
             if (level == null) throw new ArgumentNullException(nameof(level));
-            // The generator makes classic crates only: a multi-color tray (Task 45) is written by hand, never replaced.
-            if (level.Rules != null && level.Rules.Has(Mechanics.MultiColorName))
-                throw new NotSupportedException("the generator does not make multi-color crates (Task 45): such a tray is written by hand");
-            // Nor does it count cubes under others (Task 46): its tray would leave their trucks out.
-            if (level.Rules != null && level.Rules.Has(Mechanics.StackedName))
-                throw new NotSupportedException("the generator does not count stacked cubes (Task 46): such a tray is written by hand");
+            if (level.Rules?.Mechanics != null)
+                foreach (string mechanic in level.Rules.Mechanics)
+                {
+                    string refusal = Refusal(mechanic);
+                    if (refusal != null) throw new NotSupportedException(refusal);
+                }
             GenerationOptions options = GenerationOptions.For(level);
             BuildResult build = LevelBuilder.Build(level.Picture, options, cancel);
             LevelDefinition baked = level.DeepCopy();

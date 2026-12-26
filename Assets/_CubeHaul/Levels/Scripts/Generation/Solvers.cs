@@ -25,6 +25,24 @@ namespace CubeHaul.Levels.Generation
         public override string ToString() => $"solved {Solved}, {Ticks} ticks, {Taps} taps";
     }
 
+    /// <summary>One tap of a recorded game (Task 59): the column, once this many steps had been played.</summary>
+    public readonly struct SolutionTap : IEquatable<SolutionTap>
+    {
+        public SolutionTap(int tick, int column)
+        {
+            Tick = tick;
+            Column = column;
+        }
+
+        public int Tick { get; }
+        public int Column { get; }
+
+        public bool Equals(SolutionTap other) => Tick == other.Tick && Column == other.Column;
+        public override bool Equals(object obj) => obj is SolutionTap o && Equals(o);
+        public override int GetHashCode() => Tick * 31 + Column;
+        public override string ToString() => $"{Tick}: column {Column + 1}";
+    }
+
     /// <summary>What a solver can say about a level (Task 43): it is solved, it is not, or the solver cannot tell.</summary>
     public enum SolveVerdict
     {
@@ -82,16 +100,19 @@ namespace CubeHaul.Levels.Generation
             Solve(GameFactory.CreateGame(picture, edges, slotCount, tray), maxTicks);
 
         /// <summary>Plays this fresh game to the end (or <paramref name="maxTicks"/> steps).</summary>
-        public static SolveResult Solve(GameEngine g, int maxTicks = DefaultMaxTicks)
+        /// <param name="record">If given, receives every tap, in order (Task 59: the sample solution).</param>
+        public static SolveResult Solve(GameEngine g, int maxTicks = DefaultMaxTicks, List<SolutionTap> record = null, CancellationToken cancel = default)
         {
             int ticks = 0, taps = 0;
             while (g.Status == GameStatus.Playing && ticks < maxTicks)
             {
+                cancel.ThrowIfCancellationRequested();
                 // Fill free slots with crates that can eat right away.
                 while (g.State.HasFreeSlot())
                 {
                     int col = ChooseTap(g.State, false);
                     if (col < 0) break;
+                    record?.Add(new SolutionTap(ticks, col));
                     g.Tap(col);
                     taps++;
                 }
@@ -103,6 +124,7 @@ namespace CubeHaul.Levels.Generation
                     // Nothing is eating: something has to be tapped, even a blocked color.
                     int col = ChooseTap(g.State, true);
                     if (col < 0) break;
+                    record?.Add(new SolutionTap(ticks, col));
                     g.Tap(col);
                     taps++;
                 }
@@ -188,9 +210,11 @@ namespace CubeHaul.Levels.Generation
         }
 
         /// <summary>One careless game. True if won.</summary>
-        public static bool Play(GameEngine g, Mulberry32 rng)
+        /// <param name="record">If given, receives every tap, in order (Task 59).</param>
+        public static bool Play(GameEngine g, Mulberry32 rng, List<SolutionTap> record = null)
         {
             GameState s = g.State;
+            int ticks = 0;
             var columns = new int[s.ColumnCount];
             while (g.Status == GameStatus.Playing)
             {
@@ -201,13 +225,16 @@ namespace CubeHaul.Levels.Generation
                     for (int c = 0; c < s.ColumnCount; c++)
                         if (s.ColumnLength(c) > 0) columns[n++] = c;
                     if (n == 0) break;
-                    g.Tap(columns[rng.NextIndex(n)]);
+                    int column = columns[rng.NextIndex(n)];
+                    record?.Add(new SolutionTap(ticks, column));
+                    g.Tap(column);
                     taps++;
                 }
                 if (g.Status != GameStatus.Playing) break;
                 // TypeScript would loop forever here: no tap, nothing sent, so the next round is the same. Only a tray
                 // whose truck counts do not match the picture can get here (I-01); the generator never makes one.
                 if (g.StepQuietly() == 0 && taps == 0 && g.Status == GameStatus.Playing) break;
+                ticks++;
             }
             return g.Status == GameStatus.Won;
         }
