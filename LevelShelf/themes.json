@@ -456,6 +456,13 @@
       "unlockAfter": 2,
       "levels": ["eid-al-adha", "wish-tree", "youth-day-torch", "wedding-dress", "henna-night", "holiday-shoes", "number-candles", "iftar-table", "kandil-simit", "housewarming-bread-salt", "nowruz-bonfire", "davul-zurna", "wedding-gold", "dis-bugdayi", "hand-kissing", "bridal-car", "ramadan-pide", "wedding-favor", "promise-ribbon-cutting", "salty-coffee", "lohusa-sherbet", "ashure", "halay-handkerchief", "engagement-tray"],
       "visual": { "cover": "wedding-gold", "cardColor": "#b8336a", "cardShade": "#731c40", "boardColor": "#fdf2f6", "tableTint": "#f7e4ec", "truckVariant": "standard", "environment": "festive-courtyard" }
+    },
+    {
+      "themeId": "barbershop",
+      "name": "Barbershop",
+      "unlockAfter": 2,
+      "levels": ["shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading", "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame", "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer", "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster"],
+      "visual": { "cover": "barber-chair", "cardColor": "#1f6f8b", "cardShade": "#12445a", "boardColor": "#eff7fa", "tableTint": "#e0eef4", "truckVariant": "standard", "environment": "barber-corner" }
     }
   ]
 }

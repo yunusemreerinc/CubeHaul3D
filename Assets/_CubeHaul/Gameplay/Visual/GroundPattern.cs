@@ -39,6 +39,8 @@ namespace CubeHaul.Gameplay.Visual
         Mended,
         /// <summary>Celebrations' courtyard: a pale kilim, rows of stepped diamonds between bands of little triangles.</summary>
         Kilim,
+        /// <summary>The barbershop's floor: pale octagon tiles with small red and blue squares between them, a few snips of hair on top.</summary>
+        Octagons,
     }
 
     /// <summary>

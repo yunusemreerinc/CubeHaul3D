@@ -87,6 +87,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Quilt: return Quilt;
                 case GroundKind.Mended: return Mended;
                 case GroundKind.Kilim: return Kilim;
+                case GroundKind.Octagons: return Octagons;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -910,6 +911,31 @@ namespace CubeHaul.Gameplay.Visual
                 if (hook < 6) c = Mix(c, dyes[(i + j + 1) & 3], 0.6);
             }
             return Shade(c, Grain(x, y, 84, -0.03));
+        }
+
+        // An old barbershop's floor: octagons, a small square on its point where four of them meet, and snips of hair here and there.
+        static (byte, byte, byte) Octagons(double x, double y)
+        {
+            const double cell = 30;
+            int i = (int)Math.Floor(x / cell), j = (int)Math.Floor(y / cell);
+            double u = x - i * cell - cell / 2, v = y - j * cell - cell / 2, a = Math.Abs(u), b = Math.Abs(v);
+            double cut = (a + b - 21.5) * 0.7071, side = Math.Max(a, b) - 14.4;
+            (byte, byte, byte) grout = Rgb(0xd3d9dc);
+            (byte, byte, byte) c = Mix(grout, Mix(Rgb(0xf3f1ea), Rgb(0xe9edec), Rnd(i & 7, j & 7, 221)), Cover(Math.Max(cut + 0.5, side)));
+            int corner = (int)Math.Floor(x / cell + 0.5) + (int)Math.Floor(y / cell + 0.5);
+            c = Mix(c, (corner & 1) == 0 ? Rgb(0xdfa9a4) : Rgb(0xa9bed6), Cover(0.7 - cut));
+            int kind = (i * 3 + j * 5) & 7;
+            if (kind == 1 || kind == 6)
+            {
+                // Three short curls, each half a ring turned its own way.
+                for (int k = 0; k < 3; k++)
+                {
+                    double px = u + 6 - 6 * k + 3 * Rnd(i & 7, j & 7, 222 + k), py = v - 5 + 5 * ((k * 2 + j) % 3), ring = Math.Abs(Dist(px, py) - 3.4) - 0.5;
+                    double turn = 0.6 + 1.9 * k + 1.2 * Rnd(i & 7, j & 7, 225 + k), open = px * Math.Cos(turn) + py * Math.Sin(turn);
+                    c = Mix(c, kind == 1 ? Rgb(0xb59a83) : Rgb(0xa9a39d), 0.85 * Cover(Math.Max(ring, open)));
+                }
+            }
+            return Shade(c, Grain(x, y, 85, -0.025));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

@@ -1051,6 +1051,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("pide-basket", 461, 170, "coral", High, scale: 1.6), P("wish-tree", 519, 215, "paintLilac", High, scale: 1.6), P("sugar-almonds", 459, 262, "paintBlue", High, scale: 1.7),
                 P("drum", 522, 320, "paintBlue", High, scale: 1.6), P("coffee-tray", 460, 352, "paintGreen", High, scale: 1.6), P("bridal-car", 520, 420, "petalPink", High, scale: 1.7),
                 P("festive-torch", 458, 432, "coral", High, scale: 1.7), P("henna-tray", 520, 506, "paintLilac", High, scale: 1.6), P("sugar-almonds", 463, 506, "coral", High, scale: 1.7));
+
+            // The barbershop. Octagon tiles with snips of hair, the striped pole, combs in their jar, foam in its bowl, rolled towels and the big chair.
+            yield return Make("barber-corner", "Barber Corner", GroundKind.Octagons, "#ffffff",
+                Light("#fdf7ec", 1.15, "#dcdee2", "#b0b2b4", "#74746e"), AmbientKind.Dust, 8,
+                P("shaving-set", 28, 510, "paintBlue", scale: 1.15), P("comb-jar", 72, 511, "paintRed", scale: 1.2), P("towel-stack", 111, 510, "paintBlue", scale: 1.0),
+                P("towel-stack", 311, 510, "coral", scale: 1.0), P("comb-jar", 353, 511, "petalYellow", scale: 1.2), P("shaving-set", 397, 510, "teal", scale: 1.15),
+                P("barber-pole", 50, 478.5, "gold", Medium, scale: 0.55), P("water-spray", 90.4, 479, "paintBlue", Medium, scale: 0.7), P("water-spray", 332.2, 479, "coral", Medium, scale: 0.7),
+                P("barber-pole", 376.4, 478.5, "gold", Medium, scale: 0.55), P("barber-pole", 4.8, 140, "gold", Medium, scale: 0.55), P("water-spray", 415.2, 175, "teal", Medium, scale: 0.6),
+                P("comb-jar", 4.8, 255, "coral", Medium, scale: 0.55), P("barber-pole", 415.2, 290, "gold", Medium, scale: 0.55), P("water-spray", 4.8, 370, "paintLilac", Medium, scale: 0.6),
+                P("comb-jar", 415.2, 405, "paintRed", Medium, scale: 0.55),
+                P("barber-seat", -41, 170, "paintRed", High, scale: 1.6), P("salon-dryer", -102, 215, "petalPink", High, scale: 1.6), P("barber-pole", -40, 262, "gold", High, scale: 1.7),
+                P("towel-stack", -100, 320, "teal", High, scale: 1.5), P("comb-jar", -37, 350, "paintRed", High, scale: 1.7), P("barber-seat", -100, 420, "paintBlue", High, scale: 1.6),
+                P("water-spray", -40, 436, "coral", High, scale: 1.8), P("barber-pole", -102, 508, "gold", High, scale: 1.7), P("shaving-set", -40, 503, "paintGreen", High, scale: 1.6),
+                P("salon-dryer", 461, 170, "paintBlue", High, scale: 1.6), P("barber-seat", 519, 215, "teal", High, scale: 1.6), P("water-spray", 459, 262, "paintLilac", High, scale: 1.8),
+                P("shaving-set", 522, 320, "paintRed", High, scale: 1.6), P("barber-pole", 460, 352, "gold", High, scale: 1.7), P("towel-stack", 520, 420, "petalYellow", High, scale: 1.5),
+                P("comb-jar", 458, 432, "paintBlue", High, scale: 1.7), P("salon-dryer", 520, 508, "coral", High, scale: 1.6), P("barber-seat", 463, 506, "paintRed", High, scale: 1.5));
         }
     }
 }

@@ -2863,6 +2863,47 @@
         { "kind": "henna-tray", "x": 520, "y": 506, "color": "paintLilac", "detail": "high", "scale": 1.6 },
         { "kind": "sugar-almonds", "x": 463, "y": 506, "color": "coral", "detail": "high", "scale": 1.7 }
       ]
+    },
+    {
+      "id": "barber-corner", "name": "Barber Corner", "ground": "octagons", "groundTint": "#ffffff",
+      "light": { "sun": "#fdf7ec", "intensity": 1.15, "sky": "#dcdee2", "equator": "#b0b2b4", "ground": "#74746e" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "shaving-set", "x": 28, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.15 },
+        { "kind": "comb-jar", "x": 72, "y": 511, "color": "paintRed", "detail": "low", "scale": 1.2 },
+        { "kind": "towel-stack", "x": 111, "y": 510, "color": "paintBlue", "detail": "low" },
+        { "kind": "towel-stack", "x": 311, "y": 510, "color": "coral", "detail": "low" },
+        { "kind": "comb-jar", "x": 353, "y": 511, "color": "petalYellow", "detail": "low", "scale": 1.2 },
+        { "kind": "shaving-set", "x": 397, "y": 510, "color": "teal", "detail": "low", "scale": 1.15 },
+        { "kind": "barber-pole", "x": 50, "y": 478.5, "color": "gold", "detail": "medium", "scale": 0.55 },
+        { "kind": "water-spray", "x": 90.4, "y": 479, "color": "paintBlue", "detail": "medium", "scale": 0.7 },
+        { "kind": "water-spray", "x": 332.2, "y": 479, "color": "coral", "detail": "medium", "scale": 0.7 },
+        { "kind": "barber-pole", "x": 376.4, "y": 478.5, "color": "gold", "detail": "medium", "scale": 0.55 },
+        { "kind": "barber-pole", "x": 4.8, "y": 140, "color": "gold", "detail": "medium", "scale": 0.55 },
+        { "kind": "water-spray", "x": 415.2, "y": 175, "color": "teal", "detail": "medium", "scale": 0.6 },
+        { "kind": "comb-jar", "x": 4.8, "y": 255, "color": "coral", "detail": "medium", "scale": 0.55 },
+        { "kind": "barber-pole", "x": 415.2, "y": 290, "color": "gold", "detail": "medium", "scale": 0.55 },
+        { "kind": "water-spray", "x": 4.8, "y": 370, "color": "paintLilac", "detail": "medium", "scale": 0.6 },
+        { "kind": "comb-jar", "x": 415.2, "y": 405, "color": "paintRed", "detail": "medium", "scale": 0.55 },
+        { "kind": "barber-seat", "x": -41, "y": 170, "color": "paintRed", "detail": "high", "scale": 1.6 },
+        { "kind": "salon-dryer", "x": -102, "y": 215, "color": "petalPink", "detail": "high", "scale": 1.6 },
+        { "kind": "barber-pole", "x": -40, "y": 262, "color": "gold", "detail": "high", "scale": 1.7 },
+        { "kind": "towel-stack", "x": -100, "y": 320, "color": "teal", "detail": "high", "scale": 1.5 },
+        { "kind": "comb-jar", "x": -37, "y": 350, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "barber-seat", "x": -100, "y": 420, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "water-spray", "x": -40, "y": 436, "color": "coral", "detail": "high", "scale": 1.8 },
+        { "kind": "barber-pole", "x": -102, "y": 508, "color": "gold", "detail": "high", "scale": 1.7 },
+        { "kind": "shaving-set", "x": -40, "y": 503, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "salon-dryer", "x": 461, "y": 170, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "barber-seat", "x": 519, "y": 215, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "water-spray", "x": 459, "y": 262, "color": "paintLilac", "detail": "high", "scale": 1.8 },
+        { "kind": "shaving-set", "x": 522, "y": 320, "color": "paintRed", "detail": "high", "scale": 1.6 },
+        { "kind": "barber-pole", "x": 460, "y": 352, "color": "gold", "detail": "high", "scale": 1.7 },
+        { "kind": "towel-stack", "x": 520, "y": 420, "color": "petalYellow", "detail": "high", "scale": 1.5 },
+        { "kind": "comb-jar", "x": 458, "y": 432, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "salon-dryer", "x": 520, "y": 508, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "barber-seat", "x": 463, "y": 506, "color": "paintRed", "detail": "high", "scale": 1.5 }
+      ]
     }
   ]
 }

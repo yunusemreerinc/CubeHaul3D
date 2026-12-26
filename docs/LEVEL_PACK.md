@@ -77,6 +77,7 @@
 - **Morning:** bir sabahın 24 anı, erteleme tuşundan servise, kolaydan uzmana; rafta (§3.66).
 - **Little Troubles:** gün içinde ters giden 24 küçük şey, kolaydan uzmana; rafta (§3.67).
 - **Celebrations:** bayramlardan, düğünlerden ve aile günlerinden 24 şey, kolaydan uzmana; rafta (§3.68).
+- **Barbershop:** berberden ve kuaförden 24 şey, kolaydan uzmana; rafta (§3.69).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -107,7 +108,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9334 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8777'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9358 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8801'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9856,6 +9857,49 @@ süslü bir koç; temada bayrak yok.
 | 23 | **Halay Handkerchief** | `level-9333-halay-handkerchief.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %38 | Expert |
 | 24 | **Engagement Tray** | `level-9334-engagement-tray.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %33 | Expert |
 
+### 3.69 Barbershop: berber ve kuaför (rafta)
+
+Barbershop teması 24 bölüm: berber koltuğu, tıraş makinesi, tıraş köpüğü, saç boyası kasesi, önlük, lavabo koltuğu, sıcak
+havlu, ense fırçası, kesilmiş saç tutamı, sakal şekillendirme, kulak kılı yakma, iple alma, ağda, röfle folyosu, kurutma
+kaskı, saç modeli posteri, sakal yağı, tıraş kasesi, ustura kayışı, çocuk koltuğu, boyun kağıdı, saç örgüsü, topuz ve tarak
+başlıkları; kolaydan uzmana (`Tools/level-art/draw_barbershop.py`, kaynaklar `LevelSources/barbershop/`). Çizimlerin hepsi
+bu projenin kendi çizimi; insanlar belirli kişiler değil, şişelerde ve makinede marka yok.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 9–13 renk.
+- **Kimlikler:** öneksiz (`barber-chair`, `hot-towel` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
+  bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+  bölüm var. Beş zorluğun hepsi bandında.
+- **Tema:** `barbershop`, petrol mavisi kart, kapak Barber Chair, iki Celebrations bölümünden sonra açılıyor. Kendi ortamı
+  var: `barber-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve barbershop` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Shaving Foam** | `level-9335-shaving-foam.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
+| 2 | **Neck Strip** | `level-9336-neck-strip.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
+| 3 | **Neck Duster** | `level-9337-neck-duster.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %96 | Easy |
+| 4 | **Lock of Cut Hair** | `level-9338-cut-hair.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 5 | **Barber Cape** | `level-9339-barber-cape.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 6 | **Threading** | `level-9340-threading.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %92 | Easy |
+| 7 | **Hot Towel** | `level-9341-hot-towel.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %88 | Medium |
+| 8 | **Braid** | `level-9342-braid.level.json` | 48×48 | 2304 | 10 | sides | 5 | 62 | %83 | Medium |
+| 9 | **Beard Trim** | `level-9343-beard-trim.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %83 | Medium |
+| 10 | **Kids Barber Seat** | `level-9344-kids-barber-seat.level.json` | 48×48 | 2304 | 12 | sides | 5 | 69 | %79 | Medium |
+| 11 | **Barber Chair** | `level-9345-barber-chair.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 12 | **Ear Hair Flame** | `level-9346-ear-hair-flame.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %75 | Medium |
+| 13 | **Highlight Foils** | `level-9347-highlight-foils.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %71 | Medium |
+| 14 | **Waxing** | `level-9348-waxing.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %67 | Medium |
+| 15 | **Razor Strop** | `level-9349-razor-strop.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %67 | Medium |
+| 16 | **Shaving Bowl** | `level-9350-shaving-bowl.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %62 | Hard |
+| 17 | **Hair Clipper** | `level-9351-hair-clipper.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %58 | Hard |
+| 18 | **Hood Dryer** | `level-9352-hood-dryer.level.json` | 48×48 | 2304 | 12 | sides | 5 | 72 | %58 | Hard |
+| 19 | **Shampoo Chair** | `level-9353-shampoo-chair.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %54 | Hard |
+| 20 | **Beard Oil** | `level-9354-beard-oil.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %50 | Hard |
+| 21 | **Hair Bun** | `level-9355-hair-bun.level.json` | 48×48 | 2304 | 9 | sides | 5 | 75 | %46 | Hard |
+| 22 | **Clipper Guards** | `level-9356-clipper-guards.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
+| 23 | **Hair Dye Bowl** | `level-9357-hair-dye-bowl.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %38 | Expert |
+| 24 | **Hairstyle Poster** | `level-9358-hairstyle-poster.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9920,7 +9964,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning, Little Troubles ve Celebrations** (8777 bölüm, 43885 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations ve Barbershop** (8801 bölüm, 44005 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

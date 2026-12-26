@@ -23,7 +23,7 @@ Ortam yalnızca bir görünüş:
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
 - Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 64'ü
+- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 65'i
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
@@ -87,8 +87,8 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.3 Zeminler: `GroundPattern`
 
-- 56 zemin var: ahşap, çim, karo, raf temaları için 51 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
-  (`gingham`). Son 53'ü `GroundPattern.Themes.cs`'de.
+- 57 zemin var: ahşap, çim, karo, raf temaları için 52 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
+  (`gingham`). Son 54'ü `GroundPattern.Themes.cs`'de.
 - Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
 - Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
   üstünde.
@@ -233,14 +233,14 @@ yükümlülüğü de yok.
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler: 56'sının hepsi
+  - dikişsiz, deterministik, açık renk zeminler: 57'sinin hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
 - **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
   - 7 tema × Low/Medium/High
-  - ortamı olan 71 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
+  - ortamı olan 72 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
   - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
   - 6 tur × 8 tema × 3 kalite boyunca bellek sabit
@@ -345,6 +345,7 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 | Morning | `morning-bedroom` | güneşli, aylı, çizgili yamalardan dikilmiş açık renk yorgan (`quilt`) | dağınık yatak, komodin, terlik, ekmek kızartma makinesi, perdeli pencere, boy aynası, mama kabı; geniş ekranda ütü masası, çalar saat | toz |
 | Little Troubles | `mishap-corner` | çatlak, yara bantlı, kahve lekeli açık renk karo (`mended`) | sıkışmış yazıcı, devrilmiş kupa, mumluk, patlak lastik, yırtık poşet, damlayan musluk, kaygan zemin levhası; geniş ekranda ters dönmüş şemsiye | toz |
 | Celebrations | `festive-courtyard` | soluk renkli, basamaklı baklavalı kilim (`kilim`) | tuzlu kahve tepsisi, nikah şekeri, kına tepsisi, pide sepeti, şenlik meşalesi; geniş ekranda gelin arabası, dilek ağacı, davul | toz |
+| Barbershop | `barber-corner` | kırmızı ve mavi küçük karolu, üstünde saç telleri olan sekizgen karo (`octagons`) | köpüklü tıraş takımı, taraklı kavanoz, rulo havlu, berber direği, su spreyi; geniş ekranda berber koltuğu, kurutma kaskı | toz |
 
 ![Mother's Day](environments/mothers-day.jpg)
 
@@ -363,6 +364,8 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 ![Little Troubles](environments/little-troubles.jpg)
 
 ![Celebrations](environments/celebrations.jpg)
+
+![Barbershop](environments/barbershop.jpg)
 
 ### Önizleme
 
