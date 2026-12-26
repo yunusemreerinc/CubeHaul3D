@@ -47,7 +47,7 @@ karışıklaşıyor.
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 2485 (emekli Strawberry'ninkiler dahil; rafta 42805 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 45290
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 2485 (emekli Strawberry'ninkiler dahil; rafta 42925 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 45410
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
 - **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
@@ -87,7 +87,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 9058 klasik bölümün hepsinde (oyundaki 497'si ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
+**Sonuç:** 9082 klasik bölümün hepsinde (oyundaki 497'si ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
 - University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
 - `active-theme-expansion-2/3/4`'ten 25 bölümün Medium'u bandın altında (%21–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
 - Bu 25 bölümün dördü oyunda: Food'un Bibimbap Bowl'u (Very Easy %79, Easy %71, Medium %21) ile Focaccia Tray'i (Medium %42), Fruits'in Black Sapote'u (%54) ile Cornelian Cherry'si (%50).

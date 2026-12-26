@@ -393,6 +393,13 @@
       "unlockAfter": 2,
       "levels": ["bday-three-tier-cake", "bday-musical-chairs", "bday-balloon-dog", "bday-present-stack", "bday-birthday-train", "bday-kitten-cupcake", "bday-birthday-sundae", "bday-party-balloons", "bday-make-a-wish", "bday-party-puppy", "bday-surprise-box", "bday-cake-slice", "bday-rabbit-in-the-hat", "bday-party-clown", "bday-punch-bowl", "bday-party-bunting", "bday-birthday-card", "bday-party-invitation", "bday-birthday-badge", "bday-paper-crown", "bday-number-ten", "bday-cake-pops", "bday-sweet-jar", "bday-pin-the-tail"],
       "visual": { "cover": "bday-three-tier-cake", "cardColor": "#8a5cd6", "cardShade": "#573296", "boardColor": "#f6f1fd", "tableTint": "#f0e9fa", "truckVariant": "standard", "environment": "party" }
+    },
+    {
+      "themeId": "mothers-day",
+      "name": "Mother's Day",
+      "unlockAfter": 2,
+      "levels": ["mom-duck-family", "mom-hand-in-hand", "mom-pram-in-the-park", "mom-cat-and-kittens", "mom-crib-mobile", "mom-mom-cake", "mom-moms-mug", "mom-hen-and-chicks", "mom-tea-for-mom", "mom-breakfast-in-bed", "mom-nestlings", "mom-macaroni-necklace", "mom-elephant-calf", "mom-bear-cub", "mom-moms-apron", "mom-knitting-basket", "mom-kangaroo-joey", "mom-carnations", "mom-handprint-flowers", "mom-crayon-card", "mom-bedtime-story", "mom-fridge-drawing", "mom-second-sunday", "mom-rocking-chair"],
+      "visual": { "cover": "mom-carnations", "cardColor": "#e8697d", "cardShade": "#a13a50", "boardColor": "#fdf1f2", "tableTint": "#faeaec", "truckVariant": "standard", "environment": "mothers-garden" }
     }
   ]
 }

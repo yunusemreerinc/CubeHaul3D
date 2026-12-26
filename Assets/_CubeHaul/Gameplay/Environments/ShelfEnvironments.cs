@@ -907,6 +907,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("cake", 459.5, 170, "petalLilac", High, scale: 1.7), P("cupcake", 517, 215, "rose", High, scale: 1.9), P("present", 458, 262, "paintLilac", High, scale: 1.9),
                 P("balloons", 523, 320, "coral", High, scale: 1.9), P("cake", 456.5, 352, "mint", High, scale: 1.7), P("party-hat", 521.5, 420, "gold", High, scale: 1.9),
                 P("present", 455, 440, "teal", High, scale: 1.9), P("balloons", 522, 510, "paintGreen", High, scale: 1.9), P("cake", 459, 502.9, "petalLilac", High, scale: 1.7));
+
+            // Mother's Day. A printed flower cloth, carnations, breakfast on a tray, a pram, a duck with her ducklings.
+            yield return Make("mothers-garden", "Mother's Garden", GroundKind.Posies, "#ffffff",
+                Light("#fcf6ef", 1.15, "#dbd6cf", "#b4a99f", "#7a6d62"), AmbientKind.Petals, 18,
+                P("carnation-pot", 24, 509, "paintRed", scale: 1.5), P("breakfast-tray", 67, 507, "paintBlue", scale: 1.4), P("pram", 111, 510, "rose", scale: 1.3),
+                P("duck-family", 312, 510, "rose", scale: 1.4), P("heart-mug", 353, 509, "teal", scale: 1.45), P("carnation-pot", 394, 509, "rose", scale: 1.5),
+                P("heart-mug", 46.2, 479, "coral", Medium, scale: 0.65), P("carnation-pot", 90.4, 479, "petalPink", Medium, scale: 0.65), P("knitting-basket", 332.2, 479.2, "rose", Medium, scale: 0.55),
+                P("carnation-pot", 376.4, 479, "paintRed", Medium, scale: 0.65), P("tulip", 4.8, 140, "rose", Medium, scale: 0.7), P("daisy", 415.2, 175, "snow", Medium, scale: 0.7),
+                P("daisy", 4.8, 255, "snow", Medium, scale: 0.7), P("tulip", 415.2, 290, "rose", Medium, scale: 0.7), P("tulip", 4.8, 370, "petalPink", Medium, scale: 0.7),
+                P("daisy", 415.2, 405, "snow", Medium, scale: 0.7),
+                P("rocking-chair", -38, 170, "coral", High, 25, 1.8), P("knitting-basket", -100, 215, "rose", High, scale: 1.9), P("breakfast-tray", -41, 262, "teal", High, scale: 1.7),
+                P("carnation-pot", -98.5, 320, "paintRed", High, scale: 1.9), P("pram", -39.5, 352, "paintBlue", High, scale: 1.9), P("rose-vase", -97, 420, "petalPink", High, scale: 1.9),
+                P("duck-family", -38, 440, "paintBlue", High, scale: 1.8), P("rocking-chair", -105, 505, "teal", High, 25, 1.8), P("knitting-basket", -34.5, 502, "coral", High, scale: 1.9),
+                P("pram", 459.5, 170, "teal", High, scale: 1.9), P("carnation-pot", 517, 215, "rose", High, scale: 1.9), P("duck-family", 458, 262, "coral", High, scale: 1.8),
+                P("rocking-chair", 523, 320, "rose", High, -25, 1.8), P("breakfast-tray", 456.5, 352, "paintYellow", High, scale: 1.7), P("heart-mug", 521.5, 420, "rose", High, scale: 1.9),
+                P("knitting-basket", 455, 424, "paintLilac", High, scale: 1.9), P("pram", 522, 510, "rose", High, scale: 1.9), P("rocking-chair", 459, 500, "paintBlue", High, -25, 1.8));
         }
     }
 }

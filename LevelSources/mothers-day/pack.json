@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Mother's Day (duck family to rocking chair)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "mom-duck-family", "name": "Mother Duck and Ducklings", "themeId": "mothers-day", "image": "mom-duck-family.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "mom-hand-in-hand", "name": "Walking Hand in Hand", "themeId": "mothers-day", "image": "mom-hand-in-hand.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "mom-pram-in-the-park", "name": "Pram in the Park", "themeId": "mothers-day", "image": "mom-pram-in-the-park.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "mom-cat-and-kittens", "name": "Cat and Her Kittens", "themeId": "mothers-day", "image": "mom-cat-and-kittens.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "mom-crib-mobile", "name": "Crib Under a Mobile", "themeId": "mothers-day", "image": "mom-crib-mobile.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "mom-mom-cake", "name": "Cake for Mom", "themeId": "mothers-day", "image": "mom-mom-cake.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.916},
+    {"levelId": "mom-moms-mug", "name": "Mom's Morning Mug", "themeId": "mothers-day", "image": "mom-moms-mug.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "mom-hen-and-chicks", "name": "Mother Hen and Chicks", "themeId": "mothers-day", "image": "mom-hen-and-chicks.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "mom-tea-for-mom", "name": "Tea for Mom and Me", "themeId": "mothers-day", "image": "mom-tea-for-mom.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "mom-breakfast-in-bed", "name": "Breakfast in Bed", "themeId": "mothers-day", "image": "mom-breakfast-in-bed.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.791},
+    {"levelId": "mom-nestlings", "name": "Feeding the Nestlings", "themeId": "mothers-day", "image": "mom-nestlings.png", "gridSize": 48, "maxColors": 14, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "mom-macaroni-necklace", "name": "Macaroni Necklace", "themeId": "mothers-day", "image": "mom-macaroni-necklace.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "mom-elephant-calf", "name": "Elephant and Her Calf", "themeId": "mothers-day", "image": "mom-elephant-calf.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "mom-bear-cub", "name": "Mother Bear and Cub", "themeId": "mothers-day", "image": "mom-bear-cub.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "mom-moms-apron", "name": "Mom's Pocket Apron", "themeId": "mothers-day", "image": "mom-moms-apron.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.666},
+    {"levelId": "mom-knitting-basket", "name": "Knitting Basket", "themeId": "mothers-day", "image": "mom-knitting-basket.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.625},
+    {"levelId": "mom-kangaroo-joey", "name": "Kangaroo and Joey", "themeId": "mothers-day", "image": "mom-kangaroo-joey.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "mom-carnations", "name": "Carnations in Paper", "themeId": "mothers-day", "image": "mom-carnations.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "mom-handprint-flowers", "name": "Handprint Flowers", "themeId": "mothers-day", "image": "mom-handprint-flowers.png", "gridSize": 48, "maxColors": 9, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.541},
+    {"levelId": "mom-crayon-card", "name": "Crayon Card for Mom", "themeId": "mothers-day", "image": "mom-crayon-card.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "mom-bedtime-story", "name": "Bedtime Story", "themeId": "mothers-day", "image": "mom-bedtime-story.png", "gridSize": 48, "maxColors": 13, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "mom-fridge-drawing", "name": "Drawing on the Fridge", "themeId": "mothers-day", "image": "mom-fridge-drawing.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.416},
+    {"levelId": "mom-second-sunday", "name": "Second Sunday of May", "themeId": "mothers-day", "image": "mom-second-sunday.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "mom-rocking-chair", "name": "Grandma's Rocking Chair", "themeId": "mothers-day", "image": "mom-rocking-chair.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

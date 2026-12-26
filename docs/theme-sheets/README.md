@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 496 bölüm, rafta 56 tema / 8561 bölüm, toplam 9057. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 57 tema / 8585 bölüm, toplam 9141. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -10,23 +10,23 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Bütün temalar](00-butun-temalar.png)
 
-## 1. Animals (oyunda, 94 bölüm)
+## 1. Animals (oyunda, 106 bölüm)
 
 ![Animals](01-oyun-animals.png)
 
-## 2. Nature (oyunda, 94 bölüm)
+## 2. Nature (oyunda, 106 bölüm)
 
 ![Nature](02-oyun-nature.png)
 
-## 3. Cars (oyunda, 94 bölüm)
+## 3. Cars (oyunda, 106 bölüm)
 
 ![Cars](03-oyun-cars.png)
 
-## 4. Letters (oyunda, 26 bölüm)
+## 4. Letters (oyunda, 38 bölüm)
 
 ![Letters](04-oyun-letters.png)
 
-## 5. Fruits (oyunda, 94 bölüm)
+## 5. Fruits (oyunda, 106 bölüm)
 
 ![Fruits](05-oyun-fruits.png)
 
@@ -257,3 +257,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 62. Birthday (rafta, 24 bölüm)
 
 ![Birthday](62-raf-birthday.png)
+
+## 63. Mother's Day (rafta, 24 bölüm)
+
+![Mother's Day](63-raf-mothers-day.png)
