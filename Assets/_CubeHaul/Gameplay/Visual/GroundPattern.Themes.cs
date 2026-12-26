@@ -80,6 +80,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Gingham: return Gingham;
                 case GroundKind.Posies: return Posies;
                 case GroundKind.Argyle: return Argyle;
+                case GroundKind.Pavers: return Pavers;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -732,6 +733,28 @@ namespace CubeHaul.Gameplay.Visual
             double dash(double off, double along) => Math.Max(Math.Abs(off - 0.5) / across - 0.7, Math.Abs(along * 8 % 1 - 0.5) / (8 * across) - 1.2);
             c = Mix(c, Rgb(0xe2c3bc), Cover(Math.Min(dash(fu, fv), dash(fv, fu))));
             return Shade(c, ((int)(x / texel) + (int)(y / texel)) % 2 == 0 ? 0 : -0.012);
+        }
+
+        static (byte, byte, byte) Pavers(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40, v = y - j * 40, edge = Math.Min(Math.Min(u, 40 - u), Math.Min(v, 40 - v));
+            if (j == 5)
+            {
+                // The guide strip: a yellow slab to a square, sixteen studs on each.
+                double stud = Dist(u % 10 - 5, v % 10 - 5) - 2.4;
+                (byte, byte, byte) slab = Shade(Rgb(0xecdca6), 0.02 * Rnd(i, j, 171));
+                slab = Shade(Mix(slab, Rgb(0xdcc887), Cover(stud)), stud < 0 && v % 10 < 5 ? 0.05 : 0);
+                return Mix(slab, Rgb(0xc9bd98), Cover(edge - 0.8));
+            }
+            // Two pavers to a square, lying and standing by turns.
+            bool lying = (i + j) % 2 == 0;
+            double across = lying ? v : u;
+            int half = across < 20 ? 0 : 1;
+            edge = Math.Min(edge, Math.Abs(across - 20));
+            double tone = Rnd(i * 2 + half, j, 172);
+            (byte, byte, byte) c = tone > 0.8 ? Rgb(0xe3cfc4) : Mix(Rgb(0xd8d6d2), Rgb(0xe8e6e1), tone);
+            return Shade(Mix(c, Rgb(0xb9b5ae), Cover(edge - 0.9)), Grain(x, y, 173, -0.04));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

@@ -25,6 +25,8 @@ namespace CubeHaul.Gameplay.Visual
         Posies,
         /// <summary>Father's Day's argyle, as knitted into a sweater.</summary>
         Argyle,
+        /// <summary>Street's pavement: pavers laid crosswise in pairs, a yellow guide strip with studs along it.</summary>
+        Pavers,
     }
 
     /// <summary>
