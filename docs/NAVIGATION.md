@@ -17,9 +17,8 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 
 `ScreenRoute`: `Home`, `Themes`, `Levels`, `Difficulties`, `Gameplay`, `Settings`, `Garage`, `Gallery`, `Achievements`, `Weekly`, `Endless`.
 
-- `ScreenNavigation.IsAvailable(route)`: `Gallery` henüz yapılmadığı için `false`; ona giden **hiçbir düğme yok**.
-  Çalışmayan düğme gösterilmiyor. `Garage` Görev 41'de eklendi ve artık `true` (Home'da **Garage** düğmesi,
-  [GARAGE.md](GARAGE.md)).
+- `ScreenNavigation.IsAvailable(route)`: rotanın ekranı yapıldı mı. Son eksik olan `Gallery` Görev 57'de eklendi
+  ([GALLERY.md](GALLERY.md)); artık hepsi `true`. Çalışmayan düğme gösterilmiyor.
 - `ScreenNavigation.Parent(route)`: her rotanın geri gittiği yer. Zorluklar → Bölümler → Temalar → Home. Bölüm →
   temanın bölümleri. Her rota en çok dört adımda Home'a varıyor, döngü yok.
 
@@ -41,6 +40,7 @@ Böylece kurallar EditMode'da Unity olmadan test ediliyor.
 | **Achievements** | Başarımlar sayfası, Home'un üstünde (Görev 53, [ACHIEVEMENTS.md](ACHIEVEMENTS.md)). Garage'ın yanında; başarım dosyası olmayan oyunda gizli |
 | **Endless** | Endless sayfası, Home'un üstünde (Görev 55, [ENDLESS.md](ENDLESS.md)). Settings'in yanında; altında bekleyen aşama ya da en iyi. Dosyası ya da resim havuzu olmayan oyunda gizli |
 | **Settings** | Ayarlar paneli, Home'un üstünde |
+| **Gallery** | Kazanılan resimlerin galerisi, Home'un üstünde (Görev 57, [GALLERY.md](GALLERY.md)). How to play'in yanında; altında toplanan resim sayısı. Bölümsüz oyunda gizli |
 | **How to play** | Öğretici, baştan (Görev 31, [TUTORIAL.md](TUTORIAL.md)). Yeni oyuncuda öğretici Home'dan önce kendiliğinden açılıyor |
 
 Özet `HomeSummary.For(catalog)` ile, Home her açıldığında katalogdan yeniden okunuyor.
@@ -72,6 +72,8 @@ katmandan başlıyor:**
 | Başarımlar | Sayfayı kapatıyor, altında Home var (`CloseAchievements`, Görev 53) |
 | Haftalık görevler | Sayfayı kapatıyor, altında Home var (`CloseWeekly`, Görev 54) |
 | Endless sayfası | Kapatıyor, altında Home var (`CloseEndless`, Görev 55) |
+| Galeride açılmış resim | Resmi kapatıyor, galeri kalıyor (`CloseGalleryCard`, Görev 57) |
+| Galeri | Kapatıyor, altında Home var (`CloseGallery`, Görev 57) |
 | Zorluklar / Bölümler | Bir sayfa geri |
 | Tema kartları | Home'a. Home'suz bir sahnede (testler) alttaki bölüme ya da hiçbir yere |
 | Home | Hiçbir şey. Oyun kendini kapatmıyor |

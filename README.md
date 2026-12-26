@@ -125,6 +125,9 @@ klasik ilerlemeden ayrıdır. Ayrıntılar: [docs/ENDLESS.md](docs/ENDLESS.md).
 **Zorluk seçimi** (Görev 56) Endless koşusunun zorluğunu belirler: Rising, Easy, Medium, Hard ya da Expert. Bantların ölçütleri
 `difficulty-bands.json`'dadır; oyunun kendi bölümleri değişmez. Ayrıntılar: [docs/DIFFICULTY_BANDS.md](docs/DIFFICULTY_BANDS.md).
 
+**Galeri** (Görev 57) kazanılan bölümlerin resimlerini yıldızlarıyla gösterir; kazanılmayanlar yer tutucudur. Home'dan açılır,
+yalnız okur. Ayrıntılar: [docs/GALLERY.md](docs/GALLERY.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

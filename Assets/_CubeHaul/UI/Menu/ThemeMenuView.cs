@@ -609,7 +609,7 @@ namespace CubeHaul.UI.Menu
             return circle.gameObject;
         }
 
-        GameObject LockIcon(RectTransform parent, Vector2 anchor, Vector2 center)
+        internal static GameObject LockIcon(RectTransform parent, Vector2 anchor, Vector2 center)
         {
             RectTransform icon = Child("Lock", parent);
             Place(icon, anchor, center, new Vector2(34, 40));

@@ -25,10 +25,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(all.Where(ScreenNavigation.IsAvailable), Is.EqualTo(new[]
             {
                 ScreenRoute.Home, ScreenRoute.Themes, ScreenRoute.Levels, ScreenRoute.Difficulties, ScreenRoute.Gameplay, ScreenRoute.Settings,
-                ScreenRoute.Garage, ScreenRoute.Achievements, ScreenRoute.Weekly, ScreenRoute.Endless,
+                ScreenRoute.Garage, ScreenRoute.Gallery, ScreenRoute.Achievements, ScreenRoute.Weekly, ScreenRoute.Endless,
             }));
             Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Garage), Is.True, "built in Task 41: Home leads there");
-            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.False, "not built yet: no button leads there");
+            Assert.That(ScreenNavigation.IsAvailable(ScreenRoute.Gallery), Is.True, "built in Task 57: Home leads there");
+            Assert.That(ScreenNavigation.IsAvailable((ScreenRoute)99), Is.False);
         }
 
         [Test]
@@ -41,6 +42,16 @@ namespace CubeHaul.Tests.EditMode
             // Settings and the leave dialog over it still close first.
             Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Garage, FlowScreen.Start, settingsOpen: true, garageConfirmOpen: true)), Is.EqualTo(BackAction.CloseSettings));
             Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Garage, dialog: true)), Is.EqualTo(BackAction.CloseLeaveDialog));
+        }
+
+        [Test]
+        public void TheBackKeyClosesTheOpenedPictureThenTheGallery()
+        {
+            // Task 57.
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Gallery, FlowScreen.Playing, galleryCardOpen: true)), Is.EqualTo(BackAction.CloseGalleryCard));
+            Assert.That(ScreenNavigation.OnBack(At(ScreenRoute.Gallery, FlowScreen.Playing)), Is.EqualTo(BackAction.CloseGallery));
+            Assert.That(ScreenNavigation.OnBack(new NavigationState(ScreenRoute.Gallery, FlowScreen.Start, settingsOpen: true, galleryCardOpen: true)), Is.EqualTo(BackAction.CloseSettings));
+            Assert.That(ScreenNavigation.Parent(ScreenRoute.Gallery), Is.EqualTo(ScreenRoute.Home));
         }
 
         [Test]
