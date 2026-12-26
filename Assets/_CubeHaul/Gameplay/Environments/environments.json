@@ -2699,6 +2699,47 @@
         { "kind": "speech-bubble", "x": 519, "y": 505, "color": "coral", "detail": "high", "scale": 1.6 },
         { "kind": "power-key", "x": 459, "y": 508, "color": "paintRed", "detail": "high", "scale": 1.7 }
       ]
+    },
+    {
+      "id": "packing-room", "name": "Packing Room", "ground": "cardboard", "groundTint": "#ffffff",
+      "light": { "sun": "#fdf6ea", "intensity": 1.15, "sky": "#dedad2", "equator": "#b5ab9d", "ground": "#786e62" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "parcel", "x": 27, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.3 },
+        { "kind": "label-roll", "x": 69, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.3 },
+        { "kind": "hazard-stand", "x": 112, "y": 511, "color": "paintRed", "detail": "low", "scale": 1.15 },
+        { "kind": "tape-gun", "x": 312, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.15 },
+        { "kind": "pallet-stack", "x": 354, "y": 509, "color": "paintYellow", "detail": "low", "scale": 1.2 },
+        { "kind": "open-box", "x": 397, "y": 508, "color": "paintLilac", "detail": "low", "scale": 1.05 },
+        { "kind": "spray-can", "x": 48, "y": 478.5, "color": "teal", "detail": "medium", "scale": 0.8 },
+        { "kind": "milk-carton", "x": 90.4, "y": 479, "color": "paintBlue", "detail": "medium", "scale": 0.75 },
+        { "kind": "milk-carton", "x": 332.2, "y": 478.5, "color": "paintGreen", "detail": "medium", "scale": 0.75 },
+        { "kind": "spray-can", "x": 376.4, "y": 478.5, "color": "coral", "detail": "medium", "scale": 0.8 },
+        { "kind": "spray-can", "x": 4.8, "y": 140, "color": "paintBlue", "detail": "medium", "scale": 0.8 },
+        { "kind": "milk-carton", "x": 415.2, "y": 175, "color": "paintBlue", "detail": "medium", "scale": 0.75 },
+        { "kind": "milk-carton", "x": 4.8, "y": 255, "color": "rose", "detail": "medium", "scale": 0.75 },
+        { "kind": "spray-can", "x": 415.2, "y": 290, "color": "paintLilac", "detail": "medium", "scale": 0.8 },
+        { "kind": "spray-can", "x": 4.8, "y": 370, "color": "paintGreen", "detail": "medium", "scale": 0.8 },
+        { "kind": "milk-carton", "x": 415.2, "y": 405, "color": "teal", "detail": "medium", "scale": 0.75 },
+        { "kind": "pallet-stack", "x": -40, "y": 170, "color": "paintRed", "detail": "high", "scale": 1.6 },
+        { "kind": "hazard-stand", "x": -102, "y": 215, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "tape-gun", "x": -41, "y": 262, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "open-box", "x": -98.5, "y": 320, "color": "teal", "detail": "high", "scale": 1.4 },
+        { "kind": "milk-carton", "x": -40, "y": 352, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "parcel", "x": -100, "y": 420, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "label-roll", "x": -38, "y": 440, "color": "teal", "detail": "high", "scale": 1.8 },
+        { "kind": "forklift", "x": -103, "y": 508, "color": "paintYellow", "detail": "high", "scale": 1.6 },
+        { "kind": "spray-can", "x": -36, "y": 508, "color": "coral", "detail": "high", "scale": 1.8 },
+        { "kind": "parcel", "x": 461, "y": 170, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "label-roll", "x": 517, "y": 215, "color": "paintLilac", "detail": "high", "scale": 1.8 },
+        { "kind": "spray-can", "x": 457, "y": 262, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "pallet-stack", "x": 520, "y": 320, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "hazard-stand", "x": 458, "y": 352, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "tape-gun", "x": 520, "y": 420, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "open-box", "x": 461, "y": 428, "color": "paintYellow", "detail": "high", "scale": 1.4 },
+        { "kind": "milk-carton", "x": 520, "y": 505, "color": "paintGreen", "detail": "high", "scale": 1.8 },
+        { "kind": "parcel", "x": 459, "y": 508, "color": "coral", "detail": "high", "scale": 1.6 }
+      ]
     }
   ]
 }

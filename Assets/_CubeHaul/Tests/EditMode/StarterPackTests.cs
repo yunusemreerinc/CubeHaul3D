@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four of Commute, and the twenty-four of UI Icons");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels");
         }
 
         [Test]
@@ -3868,7 +3868,6 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(icons.LevelIds, Is.EqualTo(StarterPack.UiIconIds), "the theme is the twenty-four, the easiest first");
             Assert.That(icons.Visual.Cover, Is.EqualTo("cursor"));
             Assert.That(icons.Visual.Environment, Is.EqualTo("home-screen"));
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("ui-icons"), "on the shelf, after Commute");
             Assert.That(ThemeBefore("ui-icons"), Is.EqualTo("commute"));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Fullscreen", "Upload", "Hotspot", "Dark Mode", "Undo", "Screen Rotation",
                 "Download", "Copy", "Share", "Loading Spinner", "Redo", "Cursor",
@@ -3883,6 +3882,39 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("ui-icons", e.Name)));
+                // Every picture was drawn 48 x 48, every cell filled.
+                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
+                Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 13), e.LevelId);
+            }
+        }
+
+        [Test]
+        public void TheLabelsAreTwentyFourLabelsOfBoxesFoodAndBottlesByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadLabels();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LabelIds));
+            ThemeDefinition labels = Themes().Find("labels");
+            Assert.That(labels.Name, Is.EqualTo("Labels"));
+            Assert.That(labels.LevelIds, Is.EqualTo(StarterPack.LabelIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(labels.Visual.Cover, Is.EqualTo("fragile"));
+            Assert.That(labels.Visual.Environment, Is.EqualTo("packing-room"));
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("labels"), "on the shelf, after UI Icons");
+            Assert.That(ThemeBefore("labels"), Is.EqualTo("ui-icons"));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Expiry Date", "Dishwasher Safe", "Organic Badge", "Keep Out of the Sun", "Green Dot", "Gluten Free",
+                "Health Hazard", "This Side Up", "Explosive", "Flammable", "Food Safe", "Stacking Limit",
+                "Energy Label", "Vegan Badge", "Freezer Safe", "Fragile", "Battery Disposal", "Lactose Free",
+                "Gas Under Pressure", "Corrosive", "Environmental Hazard", "Keep Dry", "Period After Opening", "Electronic Waste" }));
+            // None of them is a level of another theme (the emojis' label and recycling symbol, the museum's and the library's labels are).
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "labels").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others, StringComparer.OrdinalIgnoreCase), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("labels", e.Name)));
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
@@ -4142,7 +4174,7 @@ namespace CubeHaul.Tests.EditMode
         static readonly HashSet<string> StepByStep = new HashSet<string>
         {
             "letters", "animals", "nature", "cars", "fruits", "food", "toys", "communication", "computers", "kitchen", "garden", "flowers",
-            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "commute", "ui-icons", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
+            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "commute", "ui-icons", "labels", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
             "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports", "zoo", "sky", "robots", "clocks", "professions", "energy", "retro", "buildings", "dinosaurs", "weather", "spacecraft", "continents", "architecture",
         };
 

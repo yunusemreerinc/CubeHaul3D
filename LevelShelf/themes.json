@@ -428,6 +428,13 @@
       "unlockAfter": 2,
       "levels": ["fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation", "download", "copy", "share", "loading-spinner", "redo", "cursor", "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch", "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button"],
       "visual": { "cover": "cursor", "cardColor": "#6c4ee3", "cardShade": "#3f2c94", "boardColor": "#f4f2fd", "tableTint": "#ebe8f8", "truckVariant": "standard", "environment": "home-screen" }
+    },
+    {
+      "themeId": "labels",
+      "name": "Labels",
+      "unlockAfter": 2,
+      "levels": ["expiry-date", "dishwasher-safe", "organic-badge", "keep-out-of-sun", "green-dot", "gluten-free", "health-hazard", "this-side-up", "explosive", "flammable", "food-safe", "stacking-limit", "energy-label", "vegan-badge", "freezer-safe", "fragile", "battery-disposal", "lactose-free", "gas-under-pressure", "corrosive", "environmental-hazard", "keep-dry", "period-after-opening", "weee-bin"],
+      "visual": { "cover": "fragile", "cardColor": "#c2571a", "cardShade": "#7a340d", "boardColor": "#fcf4ee", "tableTint": "#f6ebe2", "truckVariant": "standard", "environment": "packing-room" }
     }
   ]
 }

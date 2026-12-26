@@ -73,6 +73,7 @@
 - **Street:** sokaktan 24 bölüm, kaldırımdan reklam panosuna, kolaydan uzmana; rafta (§3.62).
 - **Commute:** toplu taşımadan 24 bölüm, para uzatmadan kart dolum makinesine, kolaydan uzmana; rafta (§3.63).
 - **UI Icons:** bir ekranın 24 ikonu, tam ekrandan güç düğmesine, kolaydan uzmana; rafta (§3.64).
+- **Labels:** kutuların, gıdaların ve şişelerin 24 etiketi, kolaydan uzmana; rafta (§3.65).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -103,7 +104,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9238 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8681'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9262 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8705'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9675,6 +9676,51 @@ programın ya da üreticinin ikonu kopyalanmadı. QR kod okunmayan bir desen; `f
 | 23 | **Face Recognition** | `level-9237-face-id.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %38 | Expert |
 | 24 | **Power Button** | `level-9238-power-button.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %33 | Expert |
 
+### 3.65 Labels: ürün etiketleri (rafta)
+
+Labels teması 24 bölüm: kırılacak eşya, bu taraf yukarı, kuru tut, güneşten koru, istifleme sınırı, enerji sınıfı etiketi,
+son kullanma tarihi, organik rozeti, vegan rozeti, glütensiz, laktozsuz, bulaşık makinesine uygun, dondurucuya uygun,
+gıdaya uygun, pil atmayın, yanıcı madde, aşındırıcı, açtıktan sonra 12 ay, elektronik atık, yeşil nokta, patlayıcı,
+çevreye zararlı, basınçlı kap ve sağlığa zararlı; kolaydan uzmana (`Tools/level-art/draw_labels.py`, kaynaklar
+`LevelSources/labels/`). Çizimlerin hepsi bu projenin kendi çizimi; rozetler bir kurumun tescilli sertifika işareti değil
+(yeşil nokta, çevresinde tek ok dönen bir kutu; glütensiz, üstü çizili bir başak). `weee-bin` bölümünün adı Electronic
+Waste.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–13 renk.
+- **Kimlikler:** öneksiz (`fragile`, `keep-dry` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
+  değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `labels`, yanık turuncu kart, kapak Fragile, iki UI Icons bölümünden sonra açılıyor. Kendi ortamı var:
+  `packing-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve labels` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Expiry Date** | `level-9239-expiry-date.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
+| 2 | **Dishwasher Safe** | `level-9240-dishwasher-safe.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
+| 3 | **Organic Badge** | `level-9241-organic-badge.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
+| 4 | **Keep Out of the Sun** | `level-9242-keep-out-of-sun.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 5 | **Green Dot** | `level-9243-green-dot.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %92 | Easy |
+| 6 | **Gluten Free** | `level-9244-gluten-free.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %92 | Easy |
+| 7 | **Health Hazard** | `level-9245-health-hazard.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
+| 8 | **This Side Up** | `level-9246-this-side-up.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
+| 9 | **Explosive** | `level-9247-explosive.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %83 | Medium |
+| 10 | **Flammable** | `level-9248-flammable.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %79 | Medium |
+| 11 | **Food Safe** | `level-9249-food-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %75 | Medium |
+| 12 | **Stacking Limit** | `level-9250-stacking-limit.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %75 | Medium |
+| 13 | **Energy Label** | `level-9251-energy-label.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %71 | Medium |
+| 14 | **Vegan Badge** | `level-9252-vegan-badge.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %67 | Medium |
+| 15 | **Freezer Safe** | `level-9253-freezer-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %67 | Medium |
+| 16 | **Fragile** | `level-9254-fragile.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %62 | Hard |
+| 17 | **Battery Disposal** | `level-9255-battery-disposal.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %58 | Hard |
+| 18 | **Lactose Free** | `level-9256-lactose-free.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 19 | **Gas Under Pressure** | `level-9257-gas-under-pressure.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %54 | Hard |
+| 20 | **Corrosive** | `level-9258-corrosive.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %50 | Hard |
+| 21 | **Environmental Hazard** | `level-9259-environmental-hazard.level.json` | 48×48 | 2304 | 10 | sides | 5 | 63 | %46 | Hard |
+| 22 | **Keep Dry** | `level-9260-keep-dry.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %42 | Expert |
+| 23 | **Period After Opening** | `level-9261-period-after-opening.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
+| 24 | **Electronic Waste** | `level-9262-weee-bin.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9739,7 +9785,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute ve UI Icons** (8681 bölüm, 43405 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons ve Labels** (8705 bölüm, 43525 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

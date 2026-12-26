@@ -83,6 +83,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Pavers: return Pavers;
                 case GroundKind.Routes: return Routes;
                 case GroundKind.Apps: return Apps;
+                case GroundKind.Cardboard: return Cardboard;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -797,6 +798,32 @@ namespace CubeHaul.Gameplay.Visual
                 default: sign = Math.Max(Math.Abs(Math.Abs(u) - 3.6), Math.Abs(Math.Abs(v) - 3.6)) - 2.2; break;
             }
             return Mix(c, Rgb(0xf4f3f7), Cover(sign));
+        }
+
+        static (byte, byte, byte) Cardboard(double x, double y)
+        {
+            int i = (int)(x / 80), j = (int)(y / 80);
+            double u = x - i * 80 - 40, v = y - j * 80 - 40, edge = 40 - Math.Max(Math.Abs(u), Math.Abs(v));
+            // The flutes show through, up and down on one sheet, across on the next.
+            bool upright = (i + j) % 2 == 0;
+            (byte, byte, byte) c = Mix(Rgb(0xe6d3b6), Rgb(0xecdcc3), Rnd(i, j, 201));
+            c = Shade(c, 0.012 * Math.Sin((upright ? x : y) * Math.PI / 2.5) + Grain(x, y, 61, -0.04));
+            // Clear tape down the middle of a sheet; the sheets' cut edges.
+            double tape = Math.Abs(upright ? u : v) - 7;
+            c = Mix(c, Rgb(0xf0e6d0), 0.75 * Cover(tape));
+            c = Mix(c, Rgb(0xcdb58f), Cover(edge - 0.8));
+            // A print beside the tape: two arrows up, a ring with a bar, or a warning diamond.
+            double a = upright ? u - 24 : u - 20, b = upright ? v - 18 : v - 24, mark;
+            switch ((i * 2 + j) % 3)
+            {
+                case 0:
+                    double s = Math.Abs(a) - 5, stem = Math.Max(Math.Abs(s) - 1.3, Math.Abs(b) - 7);
+                    mark = Math.Min(stem, Math.Max(Math.Abs(s) * 0.8 + (b - 9) * 0.6, 3 - b));
+                    break;
+                case 1: mark = Math.Min(Math.Abs(Dist(a, b) - 7.4) - 1.2, Math.Max(Math.Abs(a - b) * 0.7071 - 1.1, Dist(a, b) - 7)); break;
+                default: mark = Math.Min(Math.Abs((Math.Abs(a) + Math.Abs(b)) * 0.7071 - 6.6) - 1.1, Math.Max(Math.Abs(a) - 1, Math.Abs(b) - 3.4)); break;
+            }
+            return Mix(c, Rgb((i + 2 * j) % 3 == 1 ? 0xd9a999 : 0xc9b08a), 0.9 * Cover(mark));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

@@ -31,6 +31,8 @@ namespace CubeHaul.Gameplay.Visual
         Routes,
         /// <summary>UI Icons' home screen: rows of pale, rounded app tiles with a simple sign on each.</summary>
         Apps,
+        /// <summary>Labels' packing room: sheets of pale cardboard, taped, with the signs of a box printed on them.</summary>
+        Cardboard,
     }
 
     /// <summary>

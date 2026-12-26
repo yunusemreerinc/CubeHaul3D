@@ -987,6 +987,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("file-folder", 461, 170, "paintYellow", High, scale: 1.7), P("power-key", 517, 215, "paintBlue", High, scale: 1.7), P("smartphone", 458, 262, "paintLilac", High, scale: 1.7),
                 P("download-tray", 520, 320, "paintLilac", High, scale: 1.6), P("toggle", 458, 352, "coral", High, scale: 1.9), P("wifi-router", 520, 420, "sky", High, scale: 1.7),
                 P("cursor-arrow", 458, 428, "teal", High, scale: 1.8), P("speech-bubble", 519, 505, "coral", High, scale: 1.6), P("power-key", 459, 508, "paintRed", High, scale: 1.7));
+
+            // Labels. A packing room: cardboard underfoot, parcels with their signs, tape, a roll of labels and what the warnings are for.
+            yield return Make("packing-room", "Packing Room", GroundKind.Cardboard, "#ffffff",
+                Light("#fdf6ea", 1.15, "#dedad2", "#b5ab9d", "#786e62"), AmbientKind.Dust, 8,
+                P("parcel", 27, 510, "paintRed", scale: 1.3), P("label-roll", 69, 510, "paintBlue", scale: 1.3), P("hazard-stand", 112, 511, "paintRed", scale: 1.15),
+                P("tape-gun", 312, 510, "paintBlue", scale: 1.15), P("pallet-stack", 354, 509, "paintYellow", scale: 1.2), P("open-box", 397, 508, "paintLilac", scale: 1.05),
+                P("spray-can", 48, 478.5, "teal", Medium, scale: 0.8), P("milk-carton", 90.4, 479, "paintBlue", Medium, scale: 0.75), P("milk-carton", 332.2, 478.5, "paintGreen", Medium, scale: 0.75),
+                P("spray-can", 376.4, 478.5, "coral", Medium, scale: 0.8), P("spray-can", 4.8, 140, "paintBlue", Medium, scale: 0.8), P("milk-carton", 415.2, 175, "paintBlue", Medium, scale: 0.75),
+                P("milk-carton", 4.8, 255, "rose", Medium, scale: 0.75), P("spray-can", 415.2, 290, "paintLilac", Medium, scale: 0.8), P("spray-can", 4.8, 370, "paintGreen", Medium, scale: 0.8),
+                P("milk-carton", 415.2, 405, "teal", Medium, scale: 0.75),
+                P("pallet-stack", -40, 170, "paintRed", High, scale: 1.6), P("hazard-stand", -102, 215, "paintRed", High, scale: 1.7), P("tape-gun", -41, 262, "coral", High, scale: 1.7),
+                P("open-box", -98.5, 320, "teal", High, scale: 1.4), P("milk-carton", -40, 352, "paintBlue", High, scale: 1.8), P("parcel", -100, 420, "paintBlue", High, scale: 1.7),
+                P("label-roll", -38, 440, "teal", High, scale: 1.8), P("forklift", -103, 508, "paintYellow", High, scale: 1.6), P("spray-can", -36, 508, "coral", High, scale: 1.8),
+                P("parcel", 461, 170, "paintGreen", High, scale: 1.7), P("label-roll", 517, 215, "paintLilac", High, scale: 1.8), P("spray-can", 457, 262, "paintBlue", High, scale: 1.8),
+                P("pallet-stack", 520, 320, "paintBlue", High, scale: 1.6), P("hazard-stand", 458, 352, "paintRed", High, scale: 1.7), P("tape-gun", 520, 420, "paintGreen", High, scale: 1.7),
+                P("open-box", 461, 428, "paintYellow", High, scale: 1.4), P("milk-carton", 520, 505, "paintGreen", High, scale: 1.8), P("parcel", 459, 508, "coral", High, scale: 1.6));
         }
     }
 }
