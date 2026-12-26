@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 67 tema / 8825 bölüm, toplam 9381. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 68 tema / 8849 bölüm, toplam 9405. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -301,3 +301,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 73. Seasonal Chores (rafta, 24 bölüm)
 
 ![Seasonal Chores](73-raf-seasonal-chores.png)
+
+## 74. Cafe (rafta, 24 bölüm)
+
+![Cafe](74-raf-cafe.png)

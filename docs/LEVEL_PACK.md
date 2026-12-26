@@ -79,6 +79,7 @@
 - **Chores:** evden 24 iş, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana; rafta (§3.68).
 - **Weekend:** hafta sonundan 24 an, sahilde yürüyüşten sokak festivaline, kolaydan uzmana; rafta (§3.69).
 - **Seasonal Chores:** yılda bir yapılan 24 iş, ceviz silkmeden üzüm sermeye, kolaydan uzmana; rafta (§3.70).
+- **Cafe:** kafede görülen 24 şey, kağıt bardaktan masa numarasına, kolaydan uzmana; rafta (§3.71).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -109,7 +110,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9382 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8825'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9406 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8849'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9980,6 +9981,53 @@ erişte, pekmez, reçel), hasatlar, soba ile odun, kömür, kar ve bahar işleri
 | 23 | **Rolling Yufka** | `level-9381-szn-rolling-yufka.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
 | 24 | **Drying Grapes** | `level-9382-szn-drying-grapes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
 
+### 3.71 Cafe: kafe (rafta)
+
+Cafe teması 24 bölüm: kafede masada, tezgâhta ve kasada görülenler, kağıt bardaktan masa numarasına, kolaydan uzmana
+(`Tools/level-art/draw_cafe.py`, kaynaklar `LevelSources/cafe/`). Çizimlerin hepsi bu projenin kendi çizimi; marka,
+gerçek kişi ve yazı yok: isimli bardaktaki ad bir karalama, V60 demlemenin adı Pour Over. Tek rakam masa
+numarasındaki 7.
+
+- **Tahta:** 48×48. Açık latte rengi (`#f5e2cb`) her resimde var; 2304 küp, 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Kağıt bardak, barista, masa çiçeği, menü, şeker küpü, karıştırıcı çubuk, bahşiş kutusu, V60 demleme,
+  moka pot, bardak kapağı, peçetelik, bardak kılıfı, kahve çekirdeği, süt köpürtücü, garson tepsisi, titreşimli çağrı
+  cihazı, kek fanusu, bar taburesi, isimli bardak, kahve torbası, kahve lekesi, çikolata sosu, fincan tabağı ve masa
+  numarası.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve cafe`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Moka Pot. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Paper Cup** | `level-9383-caf-paper-cup.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %100 | Easy |
+| 2 | **Barista** | `level-9384-caf-barista.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %96 | Easy |
+| 3 | **Table Flower** | `level-9385-caf-table-flower.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
+| 4 | **Cafe Menu** | `level-9386-caf-cafe-menu.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %92 | Easy |
+| 5 | **Sugar Cube** | `level-9387-caf-sugar-cube.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
+| 6 | **Coffee Stirrer** | `level-9388-caf-coffee-stirrer.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
+| 7 | **Tip Jar** | `level-9389-caf-tip-jar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 8 | **Pour Over** | `level-9390-caf-pour-over.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
+| 9 | **Moka Pot** | `level-9391-caf-moka-pot.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %79 | Medium |
+| 10 | **Cup Lid** | `level-9392-caf-cup-lid.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 11 | **Napkin Holder** | `level-9393-caf-napkin-holder.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 12 | **Cup Sleeve** | `level-9394-caf-cup-sleeve.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
+| 13 | **Coffee Beans** | `level-9395-caf-coffee-beans.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %71 | Medium |
+| 14 | **Milk Frother** | `level-9396-caf-milk-frother.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %67 | Medium |
+| 15 | **Serving Tray** | `level-9397-caf-serving-tray.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
+| 16 | **Order Pager** | `level-9398-caf-order-pager.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
+| 17 | **Cake Dome** | `level-9399-caf-cake-dome.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
+| 18 | **Bar Stool** | `level-9400-caf-bar-stool.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
+| 19 | **Named Cup** | `level-9401-caf-named-cup.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 20 | **Coffee Bag** | `level-9402-caf-coffee-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
+| 21 | **Coffee Ring Stain** | `level-9403-caf-coffee-ring-stain.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
+| 22 | **Chocolate Syrup** | `level-9404-caf-chocolate-syrup.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %42 | Expert |
+| 23 | **Saucer** | `level-9405-caf-saucer.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
+| 24 | **Table Number** | `level-9406-caf-table-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -10044,7 +10092,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend ve Seasonal Chores** (8825 bölüm, 44125 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores ve Cafe** (8849 bölüm, 44245 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

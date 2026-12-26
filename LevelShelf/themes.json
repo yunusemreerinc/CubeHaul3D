@@ -470,6 +470,13 @@
       "unlockAfter": 2,
       "levels": ["szn-walnut-harvest", "szn-tea-picking", "szn-shoveling-snow", "szn-making-tomato-paste", "szn-pickling", "szn-making-jam", "szn-cutting-noodles", "szn-highland-migration", "szn-boiling-molasses", "szn-chopping-firewood", "szn-grape-harvest", "szn-sheep-shearing", "szn-olive-harvest", "szn-hazelnut-picking", "szn-hay-bale", "szn-sun-drying-tomatoes", "szn-pepper-string", "szn-setting-up-stove", "szn-winter-coal", "szn-spring-cleaning", "szn-carpet-washing", "szn-sorting-beans", "szn-rolling-yufka", "szn-drying-grapes"],
       "visual": { "cover": "szn-pepper-string", "cardColor": "#7f9b3c", "cardShade": "#566b26", "boardColor": "#f3f6e6", "tableTint": "#e9eed7", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "cafe",
+      "name": "Cafe",
+      "unlockAfter": 2,
+      "levels": ["caf-paper-cup", "caf-barista", "caf-table-flower", "caf-cafe-menu", "caf-sugar-cube", "caf-coffee-stirrer", "caf-tip-jar", "caf-pour-over", "caf-moka-pot", "caf-cup-lid", "caf-napkin-holder", "caf-cup-sleeve", "caf-coffee-beans", "caf-milk-frother", "caf-serving-tray", "caf-order-pager", "caf-cake-dome", "caf-bar-stool", "caf-named-cup", "caf-coffee-bag", "caf-coffee-ring-stain", "caf-chocolate-syrup", "caf-saucer", "caf-table-number"],
+      "visual": { "cover": "caf-moka-pot", "cardColor": "#a9744a", "cardShade": "#744b2b", "boardColor": "#fbf2e7", "tableTint": "#f7e9d8", "truckVariant": "standard" }
     }
   ]
 }
