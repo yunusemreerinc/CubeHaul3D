@@ -100,8 +100,8 @@ Editörden denenen boss (Play Boss Sample) hiçbir şey kaydetmez ve ödemez; pa
 
 Oyunda boss'a götüren bir menü yok; boss yalnızca geliştirme kataloğundan oynanır. Yayımlamak için içerik planı, temanın
 sonunda bir giriş noktası ve açılma kuralı gerekir. Boss ayrı dosyada kaldığı için `published-levels.json`'daki bölüm
-hash'leri ve sırası değişmez. Editör penceresinde boss aracı yok (Görev 59); örnek, bölüm editörünün ürettiği aşamalarla
-elle de yazılabilir.
+hash'leri ve sırası değişmez. Boss, bölüm editörünün **Boss** sekmesinde yapılır, doğrulanır ve denenir (Görev 59, [LEVEL_EDITOR.md](LEVEL_EDITOR.md) §2.5);
+oradan yayınlanmaz, dosya olarak kaydedilir.
 
 ## 6. Testler
 

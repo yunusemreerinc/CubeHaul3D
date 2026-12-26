@@ -1167,6 +1167,22 @@ namespace CubeHaul.Levels
 
         // ---- the model, from a document known to be valid ----
 
+        /// <summary>
+        /// The level in this JSON whatever its errors, or null when it cannot even be built: only for a draft the editor wrote
+        /// itself (<see cref="Editing.LevelDraft.Reopen"/>), never for a file.
+        /// </summary>
+        internal static LevelDefinition BuildUnchecked(JsonValue root)
+        {
+            try
+            {
+                return Build(root);
+            }
+            catch (Exception e) when (e is InvalidOperationException || e is NullReferenceException || e is ArgumentException || e is KeyNotFoundException || e is InvalidCastException || e is FormatException)
+            {
+                return null;
+            }
+        }
+
         static LevelDefinition Build(JsonValue root)
         {
             JsonValue p = root.Get("picture");

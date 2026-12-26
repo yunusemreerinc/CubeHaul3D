@@ -128,6 +128,9 @@ klasik ilerlemeden ayrıdır. Ayrıntılar: [docs/ENDLESS.md](docs/ENDLESS.md).
 **Galeri** (Görev 57) kazanılan bölümlerin resimlerini yıldızlarıyla gösterir; kazanılmayanlar yer tutucudur. Home'dan açılır,
 yalnız okur. Ayrıntılar: [docs/GALLERY.md](docs/GALLERY.md).
 
+**Bölüm editörü** (Görev 21, 59; **CubeHaul ▸ Level Editor**) her mekaniğin bölümünü ve boss'u kod yazmadan yapar, doğrular,
+çözümünü gösterir ve dener; kataloğa yalnız doğrulanmış yeni bölüm girer. Ayrıntılar: [docs/LEVEL_EDITOR.md](docs/LEVEL_EDITOR.md).
+
 ```bash
 cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~MysteryCubeTests"
 ```

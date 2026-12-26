@@ -19,9 +19,10 @@ namespace CubeHaul.Levels.Editing
     /// it can be solved and <see cref="RandomPlayer"/> (randomWinRate) estimates how hard it is; JSON goes through
     /// <see cref="LevelDefinitionWriter"/> / <see cref="LevelDefinitionReader"/>, so what it writes is a level file the
     /// game reads. Any change to the picture or the settings drops the generated tray: a level is playable only once
-    /// it is generated again.
+    /// it is generated again. A tray made or changed by hand (Task 59, LevelDraft.Tray.cs) is the author's: it is kept, and what
+    /// no longer adds up is listed in <see cref="Issues"/>.
     /// </summary>
-    public sealed class LevelDraft
+    public sealed partial class LevelDraft
     {
         public const int DefaultMaxSide = 32;
         public const int DefaultMaxColors = 6;
@@ -51,6 +52,14 @@ namespace CubeHaul.Levels.Editing
         int cargoCapacity = 1;
         /// <summary>The challenge budget and tactics (Task 49), or null: a normal level.</summary>
         ChallengeRules challenge;
+        /// <summary>What a level file held that the editor does not edit; written back as it was.</summary>
+        string schemaUri;
+        Json.JsonValue extensions;
+        /// <summary>
+        /// Are the generation settings part of the level? Not for a file that had a tray and no settings, until they are
+        /// used: opening and saving such a file changes nothing in it.
+        /// </summary>
+        bool writesGeneration = true;
         static readonly Regex KeyName = new Regex(@"^[a-z][a-z0-9-]{0,31}\z", RegexOptions.CultureInvariant);
 
         public string LevelId { get; set; } = "my-level";
@@ -77,43 +86,56 @@ namespace CubeHaul.Levels.Editing
         public OpenEdges Edges
         {
             get => edges;
-            set => Change(ref edges, value);
+            set
+            {
+                if (edges == value) return;
+                edges = value;
+                PlayChanged();
+            }
         }
 
         public int SlotCount
         {
             get => slotCount;
-            set => Change(ref slotCount, Math.Max(LevelValidator.MinSlots, Math.Min(LevelValidator.MaxSlots, value)));
+            set
+            {
+                int v = Math.Max(LevelValidator.MinSlots, Math.Min(LevelValidator.MaxSlots, value));
+                if (slotCount == v) return;
+                slotCount = v;
+                PlayChanged();
+            }
         }
 
         public int Seed
         {
             get => generation.Seed;
-            set { if (generation.Seed != value) { generation.Seed = value; Invalidate(); } }
+            set { if (generation.Seed != value) { generation.Seed = value; GeneratorChanged(); } }
         }
 
         public double Shuffle
         {
             get => generation.Shuffle;
-            set { double v = Math.Max(0, Math.Min(LevelValidator.MaxShuffle, value)); if (generation.Shuffle != v) { generation.Shuffle = v; Invalidate(); } }
+            set { double v = Math.Max(0, Math.Min(LevelValidator.MaxShuffle, value)); if (generation.Shuffle != v) { generation.Shuffle = v; GeneratorChanged(); } }
         }
 
+        // A setting the file leaves out has its default: setting it to that is no change (the window only showing it is not one).
         public double TargetWinRate
         {
             get => generation.TargetWinRate ?? GenerationSettings.DefaultTargetWinRate;
-            set { double v = Math.Max(0, Math.Min(1, value)); if (generation.TargetWinRate != v) { generation.TargetWinRate = v; Invalidate(); } }
+            set { double v = Math.Max(0, Math.Min(1, value)); if (TargetWinRate != v) { generation.TargetWinRate = v; GeneratorChanged(); } }
         }
 
+        /// <summary>The generator's tray columns. A tray made by hand has the columns it has: they are changed there, not here.</summary>
         public int Columns
         {
             get => generation.Columns ?? GenerationSettings.DefaultColumns;
-            set { int v = Math.Max(LevelValidator.MinColumns, Math.Min(LevelValidator.MaxColumns, value)); if (generation.Columns != v) { generation.Columns = v; Invalidate(); } }
+            set { int v = Math.Max(LevelValidator.MinColumns, Math.Min(LevelValidator.MaxColumns, value)); if (Columns != v && !TrayIsHandMade) { generation.Columns = v; GeneratorChanged(); } }
         }
 
         public int Candidates
         {
             get => generation.Candidates ?? GenerationSettings.DefaultCandidates;
-            set { int v = Math.Max(LevelValidator.MinCandidates, Math.Min(LevelValidator.MaxCandidates, value)); if (generation.Candidates != v) { generation.Candidates = v; Invalidate(); } }
+            set { int v = Math.Max(LevelValidator.MinCandidates, Math.Min(LevelValidator.MaxCandidates, value)); if (Candidates != v) { generation.Candidates = v; GeneratorChanged(); } }
         }
 
         // ---- Making a draft ----
@@ -163,7 +185,7 @@ namespace CubeHaul.Levels.Editing
             locks.Clear();
             stacked.Clear();
             roads.Clear();
-            Invalidate();
+            DropTray(); // a tray made by hand too: its colors were the old picture's
         }
 
         /// <summary>A draft of an existing level (its tray and difficulty kept while nothing changes).</summary>
@@ -178,6 +200,9 @@ namespace CubeHaul.Levels.Editing
                 picture = level.Picture.DeepCopy(),
                 edges = level.Edges,
                 slotCount = level.SlotCount,
+                schemaUri = level.SchemaUri,
+                extensions = level.Extensions,
+                writesGeneration = level.Generation != null || level.Tray == null,
             };
             if (level.Generation != null) draft.generation = level.Generation.DeepCopy();
             // A tray written by hand with no generation settings (a multi-color tray, Task 45): the settings written back
@@ -209,6 +234,8 @@ namespace CubeHaul.Levels.Editing
             draft.challenge = level.Challenge()?.DeepCopy();
             draft.Tray = level.Tray?.DeepCopy();
             draft.Difficulty = level.DifficultyMetadata?.DeepCopy();
+            // The generator did not make a tray it could not make again: no settings, or crates and cubes it does not know.
+            draft.TrayIsHandMade = draft.Tray != null && (level.Generation == null || draft.HasMultiColor || draft.HasStacked);
             return draft;
         }
 
@@ -218,6 +245,23 @@ namespace CubeHaul.Levels.Editing
             LevelReadResult r = LevelDefinitionReader.Read(text ?? "");
             errors = r.Errors;
             return r.Ok ? FromDefinition(r.Level) : null;
+        }
+
+        /// <summary>
+        /// A draft the editor put aside itself (<see cref="ToJson"/>), back as it was with whatever is still wrong with it: a
+        /// tray half made is not lost when the scripts reload. Null when it is no level at all. Files go through <see cref="FromJson"/>.
+        /// </summary>
+        public static LevelDraft Reopen(string text)
+        {
+            try
+            {
+                LevelDefinition level = LevelValidator.BuildUnchecked(Json.JsonParser.Parse(text ?? ""));
+                return level?.Picture?.Cells == null ? null : FromDefinition(level);
+            }
+            catch (Json.JsonParseException)
+            {
+                return null;
+            }
         }
 
         /// <summary>A level id from a name: lower case letters and digits, other runs of characters as one dash.</summary>
@@ -257,11 +301,11 @@ namespace CubeHaul.Levels.Editing
                 keyCubes.RemoveAll(k => k.Cell == i);
                 stacked.RemoveAll(c => c.Cell == i);
             }
-            Invalidate();
+            PlayChanged();
             return true;
         }
 
-        // ---- Mystery cubes (Task 42, docs/MECHANICS.md): basic authoring; the editor window gets its tools in Task 59 ----
+        // ---- Mystery cubes (Task 42, docs/MECHANICS.md) ----
 
         /// <summary>The mystery cubes marked so far (copies), in order.</summary>
         public IReadOnlyList<MysteryCubeDefinition> MysteryCubes => mystery.Select(m => m.DeepCopy()).ToList();
@@ -286,7 +330,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetMystery(int x, int y, MysteryReveal reveal)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (reveal != MysteryReveal.None && (HasIce || HasKeys || HasStacked || HasRoads || HasBigTrucks || HasChallenge)) return false; // not combined yet (docs/MECHANICS.md)
+            if (reveal != MysteryReveal.None && !CanAdd(Mechanics.MysteryName)) return false; // not combined yet (docs/MECHANICS.md)
             if (reveal != MysteryReveal.None && reveal != MysteryReveal.Exposed && reveal != MysteryReveal.NeighborCollected) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
@@ -305,7 +349,7 @@ namespace CubeHaul.Levels.Editing
             return true;
         }
 
-        // ---- Iced cubes (Task 43, docs/MECHANICS.md): basic authoring, like the mystery cubes ----
+        // ---- Iced cubes (Task 43, docs/MECHANICS.md) ----
 
         /// <summary>The iced cubes marked so far (copies), in order.</summary>
         public IReadOnlyList<IceCubeDefinition> IceCubes => ice.Select(c => c.DeepCopy()).ToList();
@@ -320,7 +364,39 @@ namespace CubeHaul.Levels.Editing
         public bool HasMultiColor => Tray != null && Tray.HasMultiColor;
 
         /// <summary>Has the level any mechanic (mystery, ice, keys, multi-color crates, stacked cubes, road openings, big trucks or a challenge)?</summary>
-        public bool HasMechanics => HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasBigTrucks || HasChallenge;
+        public bool HasMechanics => ActiveMechanics.Count > 0;
+
+        /// <summary>The mechanics the level uses, by JSON name, in the order of <see cref="Mechanics.All"/>.</summary>
+        public IReadOnlyList<string> ActiveMechanics
+        {
+            get
+            {
+                var list = new List<string>();
+                if (HasMystery) list.Add(Mechanics.MysteryName);
+                if (HasIce) list.Add(Mechanics.IceName);
+                if (HasKeys) list.Add(Mechanics.KeysName);
+                if (HasMultiColor) list.Add(Mechanics.MultiColorName);
+                if (HasStacked) list.Add(Mechanics.StackedName);
+                if (HasRoads) list.Add(Mechanics.RoadsName);
+                if (HasBigTrucks) list.Add(Mechanics.BigTrucksName);
+                if (HasChallenge) list.Add(Mechanics.ChallengeName);
+                return list;
+            }
+        }
+
+        /// <summary>
+        /// The mechanic already in the level that <paramref name="mechanic"/> does not combine with
+        /// (<see cref="Mechanics.CanCombine"/>), or null when it can be added.
+        /// </summary>
+        public string BlockedBy(string mechanic)
+        {
+            foreach (string active in ActiveMechanics)
+                if (active != mechanic && !Mechanics.CanCombine(active, mechanic)) return active;
+            return null;
+        }
+
+        /// <summary>May this mechanic be added to the level as it is?</summary>
+        public bool CanAdd(string mechanic) => BlockedBy(mechanic) == null;
 
         /// <summary>This cell's cube's layers of ice (0 = not iced).</summary>
         public int IceAt(int x, int y)
@@ -339,7 +415,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (layers < 0 || layers > IceCube.MaxLayers) return false;
-            if (layers > 0 && (HasMystery || HasKeys || HasStacked || HasRoads || HasBigTrucks || HasChallenge)) return false;
+            if (layers > 0 && !CanAdd(Mechanics.IceName)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             IceCubeDefinition now = ice.Find(c => c.Cell == i);
@@ -357,7 +433,7 @@ namespace CubeHaul.Levels.Editing
             return true;
         }
 
-        // ---- Keys and locks (Task 44, docs/MECHANICS.md): basic authoring, like the iced cubes ----
+        // ---- Keys and locks (Task 44, docs/MECHANICS.md) ----
 
         /// <summary>The key cubes marked so far (copies), in order.</summary>
         public IReadOnlyList<KeyCubeDefinition> KeyCubes => keyCubes.Select(k => k.DeepCopy()).ToList();
@@ -395,7 +471,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetKey(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge)) return false;
+            if (key != null && (!IsKeyName(key) || !CanAdd(Mechanics.KeysName))) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             KeyCubeDefinition now = keyCubes.Find(k => k.Cell == i);
@@ -420,7 +496,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetLock(int x, int y, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (key != null && (!IsKeyName(key) || HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge)) return false;
+            if (key != null && (!IsKeyName(key) || !CanAdd(Mechanics.KeysName))) return false;
             int i = y * picture.Width + x;
             LockDefinition now = locks.Find(l => l.Cell == i);
             if (key == null)
@@ -451,7 +527,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetCargoCapacity(int capacity)
         {
             if (picture == null || capacity < 1 || capacity > BigTruckRules.MaxCargoCapacity || capacity == cargoCapacity) return false;
-            if (capacity > 1 && (HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasChallenge)) return false;
+            if (capacity > 1 && !CanAdd(Mechanics.BigTrucksName)) return false;
             cargoCapacity = capacity;
             Difficulty = null;
             LastBuild = null;
@@ -475,7 +551,7 @@ namespace CubeHaul.Levels.Editing
         public bool SetChallenge(int budget, IEnumerable<KeyValuePair<string, int>> actions)
         {
             if (picture == null || budget < ChallengeRules.MinBudget || budget > ChallengeRules.MaxBudget) return false;
-            if (HasMystery || HasIce || HasKeys || HasMultiColor || HasStacked || HasRoads || HasBigTrucks) return false;
+            if (!CanAdd(Mechanics.ChallengeName)) return false;
             var rules = new ChallengeRules { Budget = budget };
             if (actions != null)
                 foreach (KeyValuePair<string, int> a in actions)
@@ -497,7 +573,7 @@ namespace CubeHaul.Levels.Editing
             return true;
         }
 
-        // ---- Stacked cubes (Task 46, docs/MECHANICS.md): basic authoring, like the iced cubes ----
+        // ---- Stacked cubes (Task 46, docs/MECHANICS.md) ----
 
         /// <summary>The cubes put under others so far (copies), in order.</summary>
         public IReadOnlyList<StackedCubeDefinition> StackedCubes => stacked.Select(c => c.DeepCopy()).ToList();
@@ -524,7 +600,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
             if (color < Cells.Empty || color >= picture.Palette.Length) return false;
-            if (color != Cells.Empty && (HasMystery || HasIce || HasKeys || HasRoads || HasBigTrucks || HasChallenge)) return false;
+            if (color != Cells.Empty && !CanAdd(Mechanics.StackedName)) return false;
             int i = y * picture.Width + x;
             if (picture.Cells[i] == Cells.Empty) return false;
             StackedCubeDefinition now = stacked.Find(c => c.Cell == i);
@@ -540,7 +616,7 @@ namespace CubeHaul.Levels.Editing
             return true;
         }
 
-        // ---- Road openings (Task 47, docs/ROADS.md): basic authoring; they combine with keys ----
+        // ---- Road openings (Task 47, docs/ROADS.md): they combine with keys ----
 
         /// <summary>The road openings so far (copies), in order.</summary>
         public IReadOnlyList<RoadOpeningDefinition> RoadOpenings => roads.Select(o => o.DeepCopy()).ToList();
@@ -587,7 +663,7 @@ namespace CubeHaul.Levels.Editing
         bool SetRoad(int x, int y, Side side, int? collect, string key)
         {
             if (picture == null || x < 0 || y < 0 || x >= picture.Width || y >= picture.Height) return false;
-            if (HasMystery || HasIce || HasStacked || HasBigTrucks || HasChallenge) return false; // combined with keys only (docs/MECHANICS.md)
+            if (!CanAdd(Mechanics.RoadsName)) return false; // combined with keys only (docs/MECHANICS.md)
             bool onEdge = side == Side.Top ? y == 0 : side == Side.Bottom ? y == picture.Height - 1 : side == Side.Left ? x == 0 : x == picture.Width - 1;
             bool openAlready = side == Side.Bottom || (side == Side.Top ? edges == OpenEdges.All : edges != OpenEdges.Bottom);
             if (!onEdge || openAlready) return false;
@@ -621,7 +697,7 @@ namespace CubeHaul.Levels.Editing
             hex = hex.ToLowerInvariant();
             if (picture.Palette[index] == hex) return false;
             picture.Palette[index] = hex;
-            Invalidate();
+            PlayChanged();
             return true;
         }
 
@@ -630,7 +706,7 @@ namespace CubeHaul.Levels.Editing
         {
             if (picture == null || !IsColor(hex) || picture.Palette.Length >= LevelValidator.MaxPalette) return -1;
             picture.Palette = picture.Palette.Concat(new[] { hex.ToLowerInvariant() }).ToArray();
-            Invalidate();
+            PlayChanged();
             return picture.Palette.Length - 1;
         }
 
@@ -642,8 +718,9 @@ namespace CubeHaul.Levels.Editing
                 if (picture.Cells[i] == from) picture.Cells[i] = into;
             foreach (StackedCubeDefinition c in stacked)
                 if (c.Color == from) c.Color = into;
+            if (TrayIsHandMade) RecolorTray(c => c == from ? into : c);
             RemoveColor(from);
-            Invalidate();
+            PlayChanged();
             return true;
         }
 
@@ -653,12 +730,13 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) return 0;
             int removed = 0;
             for (int c = picture.Palette.Length - 1; c >= 0; c--)
-                if (!picture.Cells.Contains(c) && !stacked.Exists(s => s.Color == c))
+                // A crate made by hand still carries the color: dropping it would break the crate.
+                if (!picture.Cells.Contains(c) && !stacked.Exists(s => s.Color == c) && !(TrayIsHandMade && Tray.TrucksOf(c) > 0))
                 {
                     RemoveColor(c);
                     removed++;
                 }
-            if (removed > 0) Invalidate();
+            if (removed > 0) PlayChanged();
             return removed;
         }
 
@@ -669,6 +747,7 @@ namespace CubeHaul.Levels.Editing
                 if (picture.Cells[i] > color) picture.Cells[i]--;
             foreach (StackedCubeDefinition c in stacked)
                 if (c.Color > color) c.Color--;
+            if (TrayIsHandMade) RecolorTray(c => c > color ? c - 1 : c);
         }
 
         // ---- The level ----
@@ -679,6 +758,7 @@ namespace CubeHaul.Levels.Editing
             if (picture == null) throw new InvalidOperationException("no picture yet: import an image or a level");
             return new LevelDefinition
             {
+                SchemaUri = SchemaFor(HasMechanics),
                 // Mechanics need schema version 2 and its rules (Tasks 42–48); a classic level stays version 1.
                 SchemaVersion = HasMechanics ? LevelDefinition.MechanicsSchemaVersion : LevelDefinition.CurrentSchemaVersion,
                 LevelId = LevelId,
@@ -687,33 +767,39 @@ namespace CubeHaul.Levels.Editing
                 Picture = picture.DeepCopy(),
                 Edges = edges,
                 SlotCount = slotCount,
-                Rules = HasMystery
-                    ? new LevelRules { Mechanics = new[] { Mechanics.MysteryName }, Mystery = new MysteryRules(mystery.ToArray()) }
-                    : HasIce
-                    ? new LevelRules { Mechanics = new[] { Mechanics.IceName }, Ice = new IceRules(ice.ToArray()) }
-                    : HasRoads
-                    ? new LevelRules
-                    {
-                        // Road openings combine with keys (Task 47).
-                        Mechanics = HasKeys ? new[] { Mechanics.KeysName, Mechanics.RoadsName } : new[] { Mechanics.RoadsName },
-                        Keys = HasKeys ? new KeyRules(keyCubes.ToArray(), locks.ToArray()) : null,
-                        Roads = new RoadRules(roads.ToArray()),
-                    }
-                    : HasKeys
-                    ? new LevelRules { Mechanics = new[] { Mechanics.KeysName }, Keys = new KeyRules(keyCubes.ToArray(), locks.ToArray()) }
-                    : HasMultiColor
-                    ? new LevelRules { Mechanics = new[] { Mechanics.MultiColorName } }
-                    : HasBigTrucks
-                    ? new LevelRules { Mechanics = new[] { Mechanics.BigTrucksName }, BigTrucks = new BigTruckRules(cargoCapacity) }
-                    : HasStacked
-                    ? new LevelRules { Mechanics = new[] { Mechanics.StackedName }, Stacked = new StackedRules(stacked.ToArray()) }
-                    : HasChallenge
-                    ? new LevelRules { Mechanics = new[] { Mechanics.ChallengeName }, Challenge = challenge.DeepCopy() }
-                    : null,
-                Generation = generation.DeepCopy(),
+                Rules = Rules(),
+                Generation = writesGeneration ? generation.DeepCopy() : null,
                 Tray = Tray?.DeepCopy(),
                 DifficultyMetadata = Difficulty?.DeepCopy(),
+                Extensions = extensions,
             };
+        }
+
+        /// <summary>The level's rules: every mechanic it uses with its data, or null for a classic level.</summary>
+        LevelRules Rules()
+        {
+            IReadOnlyList<string> active = ActiveMechanics;
+            if (active.Count == 0) return null;
+            return new LevelRules
+            {
+                Mechanics = active.ToArray(),
+                Mystery = HasMystery ? new MysteryRules(mystery.ToArray()) : null,
+                Ice = HasIce ? new IceRules(ice.ToArray()) : null,
+                Keys = HasKeys ? new KeyRules(keyCubes.ToArray(), locks.ToArray()) : null,
+                Stacked = HasStacked ? new StackedRules(stacked.ToArray()) : null,
+                Roads = HasRoads ? new RoadRules(roads.ToArray()) : null,
+                BigTrucks = HasBigTrucks ? new BigTruckRules(cargoCapacity) : null,
+                Challenge = challenge?.DeepCopy(),
+            };
+        }
+
+        /// <summary>The file's "$schema" as it was, pointed at the version the level is now written in.</summary>
+        string SchemaFor(bool mechanics)
+        {
+            const string v1 = "level-definition.v1.schema.json", v2 = "level-definition.v2.schema.json";
+            if (schemaUri == null) return null;
+            string from = mechanics ? v1 : v2;
+            return schemaUri.EndsWith(from, StringComparison.Ordinal) ? schemaUri.Substring(0, schemaUri.Length - from.Length) + (mechanics ? v2 : v1) : schemaUri;
         }
 
         /// <summary>
@@ -723,21 +809,10 @@ namespace CubeHaul.Levels.Editing
         public List<string> Problems()
         {
             var problems = new List<string>();
-            if (picture == null)
-            {
-                problems.Add("no picture yet: import an image or a level");
-                return problems;
-            }
-            if (!IsValidId(LevelId)) problems.Add($"level id \"{LevelId}\" must be lower-case letters, digits, '-' or '_' (up to 64)");
-            if (!IsValidId(ThemeId)) problems.Add($"theme id \"{ThemeId}\" must be lower-case letters, digits, '-' or '_'");
-            if (picture.Palette.Length == 0 || CubeCount == 0) problems.Add("the picture has no cubes (every pixel was see-through?)");
-            if (problems.Count == 0)
-            {
-                LevelReadResult read = LevelDefinitionReader.Read(LevelDefinitionWriter.ToJson(ToDefinition()));
-                foreach (LevelIssue e in read.Errors) problems.Add($"{e.Path}: {e.Message}");
-            }
-            if (!IsGenerated) problems.Add("no tray yet: generate one");
-            else if (LastBuild != null && !LastBuild.Verified) problems.Add("the generated tray could not be verified solvable: try another seed or shuffle");
+            foreach (DraftIssue i in Issues())
+                if (i.IsError && i.Code != DraftIssue.DeadEnd) problems.Add(i.Path.Length > 0 ? $"{i.Path}: {i.Message}" : i.Message);
+            if (picture == null) return problems;
+            if (IsGenerated && LastBuild != null && !LastBuild.Verified) problems.Add("the generated tray could not be verified solvable: try another seed or shuffle");
             // The editor's own check plays with every color known (the player's hints never do, Task 42).
             if (HasMechanics && problems.Count == 0)
             {
@@ -762,15 +837,31 @@ namespace CubeHaul.Levels.Editing
         /// </summary>
         public BakeResult Generate(CancellationToken cancel = default)
         {
+            BakeResult baked = LevelBaker.Bake(ForGenerator(), cancel);
+            Take(baked);
+            return baked;
+        }
+
+        /// <summary>The level the generator is given: as it stands, with no tray. For baking it on another thread.</summary>
+        public LevelDefinition ForGenerator()
+        {
             LevelDefinition level = ToDefinition();
+            level.Generation = generation.DeepCopy();
             level.Tray = null;
             level.DifficultyMetadata = null;
-            BakeResult baked = LevelBaker.Bake(level, cancel);
-            Tray = baked.Level.Tray;
-            Difficulty = baked.Level.DifficultyMetadata;
+            return level;
+        }
+
+        /// <summary>Takes the tray and difficulty baked from <see cref="ForGenerator"/> (the draft must not have changed since).</summary>
+        public void Take(BakeResult baked)
+        {
+            if (baked == null) throw new ArgumentNullException(nameof(baked));
+            Tray = baked.Level.Tray.DeepCopy();
+            Difficulty = baked.Level.DifficultyMetadata?.DeepCopy();
             LastBuild = baked.Build;
+            TrayIsHandMade = false;
+            writesGeneration = true;
             Version++;
-            return baked;
         }
 
         /// <summary>solveGreedy on the generated tray: does the simple player clear the board? Null before a tray.</summary>
@@ -783,18 +874,37 @@ namespace CubeHaul.Levels.Editing
         /// <summary>The level file's text (canonical, as the game and the tools write it).</summary>
         public string ToJson() => LevelDefinitionWriter.ToJson(ToDefinition());
 
-        void Change<T>(ref T field, T value)
+        /// <summary>
+        /// The picture, the edges or the slots changed. A generated tray no longer fits and is dropped; one made by hand is
+        /// the author's and stays, with only its measured difficulty gone.
+        /// </summary>
+        void PlayChanged()
         {
-            if (EqualityComparer<T>.Default.Equals(field, value)) return;
-            field = value;
-            Invalidate();
-        }
-
-        void Invalidate()
-        {
-            Tray = null;
+            if (!TrayIsHandMade)
+            {
+                DropTray();
+                return;
+            }
             Difficulty = null;
             LastBuild = null;
+            Version++;
+        }
+
+        /// <summary>A setting only the generator reads changed: a tray made by hand does not depend on it.</summary>
+        void GeneratorChanged()
+        {
+            writesGeneration = true;
+            if (TrayIsHandMade) Version++;
+            else DropTray();
+        }
+
+        void DropTray()
+        {
+            Tray = null;
+            TrayIsHandMade = false;
+            Difficulty = null;
+            LastBuild = null;
+            writesGeneration = true; // without a tray the settings are the level's only way to one
             Version++;
         }
 

@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using CubeHaul.Domain;
-using CubeHaul.Gameplay.Themes;
+using CubeHaul.Gameplay.Publishing;
 using CubeHaul.Levels;
 using CubeHaul.Levels.Editing;
-using CubeHaul.Levels.Generation;
 using CubeHaul.Levels.Images;
-using CubeHaul.Presentation.Session;
 using UnityEditor;
 using UnityEngine;
 
@@ -21,35 +19,41 @@ namespace CubeHaul.EditorTools
     /// result is a level file: exported, imported, added to the catalog (Levels/Content, the level library, a theme and
     /// the published-levels lock) or played at once in the game scene. Every rule lives in the engine-free
     /// <see cref="LevelDraft"/>; this window only shows it and passes the clicks on.
+    ///
+    /// Task 59: tools for every mechanic on the grid, the tray by hand, what is wrong as a list to click, checks that run in
+    /// the background with a time limit and a solution to replay, draft against published, and two more tabs for bosses and
+    /// for whole folders. In parts: this file (the level, its picture and settings), .Tools (the grid), .Tray, .Checks,
+    /// .Publish, .Boss and .Batch.
     /// </summary>
-    public sealed class LevelEditorWindow : EditorWindow, ISerializationCallbackReceiver
+    public sealed partial class LevelEditorWindow : EditorWindow, ISerializationCallbackReceiver
     {
-        const string ContentFolder = "Assets/_CubeHaul/Levels/Content";
-        const string ThemesPath = "Assets/_CubeHaul/Levels/themes.json";
-        const string LockPath = "Assets/_CubeHaul/Levels/published-levels.json";
-        const string ShelfFolder = "LevelShelf/Content";
+        /// <summary>Where drafts are saved unless told otherwise: in the project, outside Assets and the published folders.</summary>
+        const string DraftsFolder = "LevelDrafts";
+        static readonly string[] Tabs = { "Level", "Boss", "Batch" };
 
         LevelDraft draft;
         string sourcePath;
         int maxSide = LevelDraft.DefaultMaxSide, maxColors = LevelDraft.DefaultMaxColors, alphaThreshold = ImageQuantizer.DefaultAlphaThreshold;
         int brush;
         int mergeFrom = -1;
-        int randomGames = RandomPlayer.DefaultGames;
-        string generateResult, greedyResult, winRateResult, message;
+        string message;
         MessageType messageType = MessageType.Info;
         Vector2 scroll;
-        Texture2D checker;
+        [SerializeField] int tab;
         // Entering and leaving Play Mode reloads the scripts: the draft is kept as its JSON through the reload.
-        [SerializeField] string draftJson;
+        [SerializeField] string draftJson, bossJson;
+        [SerializeField] int editedStage = -1;
 
         [MenuItem("CubeHaul/Level Editor")]
-        public static void Open() => GetWindow<LevelEditorWindow>("Level Editor").minSize = new Vector2(420, 560);
+        public static void Open() => GetWindow<LevelEditorWindow>("Level Editor").minSize = new Vector2(460, 600);
 
         public LevelDraft Draft => draft;
 
         void OnDisable()
         {
-            if (checker != null) DestroyImmediate(checker);
+            StopWork();
+            if (preview != null) DestroyImmediate(preview);
+            previewKey = null;
         }
 
         public void OnBeforeSerialize()
@@ -62,13 +66,26 @@ namespace CubeHaul.EditorTools
             {
                 draftJson = null;
             }
+            try
+            {
+                bossJson = boss != null ? boss.ToJson() : null;
+            }
+            catch (Exception)
+            {
+                bossJson = null;
+            }
         }
 
         public void OnAfterDeserialize()
         {
+            if (boss == null && !string.IsNullOrEmpty(bossJson))
+            {
+                boss = BossDraft.Reopen(bossJson);
+                if (boss == null) editedStage = -1;
+            }
             if (draft != null || string.IsNullOrEmpty(draftJson)) return;
-            draft = LevelDraft.FromJson(draftJson, out _);
-            if (draft == null) Say("The level being edited could not be kept through the script reload (its id or settings were not valid yet).", MessageType.Warning);
+            draft = LevelDraft.Reopen(draftJson);
+            if (draft == null) message = ("The level being edited could not be kept through the script reload (its settings were not valid yet).");
         }
 
         void OnEnable()
@@ -108,19 +125,45 @@ namespace CubeHaul.EditorTools
 
         void OnGUI()
         {
+            // The number of controls must not change between a frame's Layout and its other events: work that finished
+            // meanwhile is taken at Layout only.
+            if (Event.current.type == EventType.Layout)
+            {
+                TakeFinishedWork();
+                Look();
+            }
+            int chosen = GUILayout.Toolbar(tab, Tabs);
+            if (chosen != tab)
+            {
+                tab = chosen;
+                GUIUtility.keyboardControl = 0;
+            }
+            DrawWork();
             scroll = EditorGUILayout.BeginScrollView(scroll);
+            if (tab == 1) DrawBoss();
+            else if (tab == 2) DrawBatch();
+            else DrawLevel();
+            if (!string.IsNullOrEmpty(message)) EditorGUILayout.HelpBox(message, messageType);
+            EditorGUILayout.EndScrollView();
+        }
+
+        void DrawLevel()
+        {
             DrawSource();
             if (draft != null)
             {
+                DrawStatus();
+                DrawTools();
                 DrawGrid();
                 DrawPalette();
                 DrawSettings();
+                DrawTray();
                 DrawChecks();
-                DrawProblems();
+                DrawIssues();
+                DrawPreview();
             }
             DrawFiles();
-            if (!string.IsNullOrEmpty(message)) EditorGUILayout.HelpBox(message, messageType);
-            EditorGUILayout.EndScrollView();
+            DrawMatrix();
         }
 
         // ---- Source ----
@@ -130,8 +173,9 @@ namespace CubeHaul.EditorTools
             EditorGUILayout.LabelField("Picture", EditorStyles.boldLabel);
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("Import PNG…")) ImportPng();
-                if (GUILayout.Button("Import level JSON…")) ImportJson();
+                if (GUILayout.Button("Import PNG…")) Later(ImportPng);
+                if (GUILayout.Button("Import level JSON…")) Later(ImportJson);
+                if (GUILayout.Button(new GUIContent("Start from…", "A small playable level of one mechanic, tray included, to change."), EditorStyles.popup)) StartMenu();
             }
             using (new EditorGUI.DisabledScope(draft == null || !draft.HasSource))
             {
@@ -156,14 +200,13 @@ namespace CubeHaul.EditorTools
             // Texture2D rows run bottom to top.
             draft = LevelDraft.FromImage(rgba, w, h, bottomUp: true, name: Path.GetFileNameWithoutExtension(path), maxSide, maxColors, alphaThreshold);
             sourcePath = path;
-            brush = 0;
-            generateResult = greedyResult = winRateResult = null;
+            Opened();
             Say($"Imported {w} x {h} as {draft.Width} x {draft.Height} cells, {draft.Palette.Count} colors.", MessageType.Info);
         }
 
         void ImportJson()
         {
-            string path = EditorUtility.OpenFilePanel("Import level", ContentFolder, "json");
+            string path = EditorUtility.OpenFilePanel("Import level", Directory.Exists(DraftsFolder) ? DraftsFolder : CatalogState.ContentFolder, "json");
             if (string.IsNullOrEmpty(path)) return;
             LevelDraft read = LevelDraft.FromJson(File.ReadAllText(path), out IReadOnlyList<LevelIssue> errors);
             if (read == null)
@@ -173,48 +216,39 @@ namespace CubeHaul.EditorTools
             }
             draft = read;
             sourcePath = null;
-            brush = 0;
-            ClearResults();
+            Opened();
             Say($"Imported {draft}.", MessageType.Info);
         }
 
-        // ---- Grid: preview and painting, no Play Mode ----
-
-        void DrawGrid()
+        void StartMenu()
         {
-            EditorGUILayout.LabelField($"Grid {draft.Width} x {draft.Height}, {draft.CubeCount} cubes   (left: paint with the brush, right: erase)", EditorStyles.miniBoldLabel);
-            float available = Mathf.Max(100, position.width - 30);
-            float cell = Mathf.Clamp(Mathf.Floor(available / Mathf.Max(1, draft.Width)), 3, 16);
-            Rect area = GUILayoutUtility.GetRect(cell * draft.Width, cell * draft.Height, GUILayout.ExpandWidth(false));
-            if (Event.current.type == EventType.Repaint)
+            var menu = new GenericMenu();
+            void Add(string label, string mechanic) => menu.AddItem(new GUIContent(label), false, () =>
             {
-                Color[] palette = draft.Palette.Select(ToColor).ToArray();
-                for (int y = 0; y < draft.Height; y++)
-                    for (int x = 0; x < draft.Width; x++)
-                    {
-                        var r = new Rect(area.x + x * cell, area.y + y * cell, cell, cell);
-                        int c = draft.CellAt(x, y);
-                        if (c < 0) DrawEmpty(r);
-                        else EditorGUI.DrawRect(new Rect(r.x, r.y, cell - (cell >= 6 ? 1 : 0), cell - (cell >= 6 ? 1 : 0)), palette[c]);
-                    }
-            }
-            Event e = Event.current;
-            if ((e.type == EventType.MouseDown || e.type == EventType.MouseDrag) && area.Contains(e.mousePosition))
-            {
-                int x = Mathf.FloorToInt((e.mousePosition.x - area.x) / cell), y = Mathf.FloorToInt((e.mousePosition.y - area.y) / cell);
-                int color = e.button == 1 ? Cells.Empty : brush;
-                if (draft.SetCell(x, y, color)) ClearResults();
-                e.Use();
-                Repaint();
-            }
-            EditorGUILayout.Space();
+                draft = MechanicTemplates.Create(mechanic);
+                sourcePath = null;
+                Opened();
+                Say($"A small level to start from: {draft}.", MessageType.Info);
+            });
+            Add("Classic", null);
+            menu.AddSeparator("");
+            foreach (MechanicDefinition m in Mechanics.All) Add(ObjectNames.NicifyVariableName(m.Name), m.Name);
+            menu.ShowAsContext();
         }
 
-        void DrawEmpty(Rect r)
+        /// <summary>Another level is being edited: nothing found out about the last one holds.</summary>
+        void Opened()
         {
-            // A light checkerboard: see-through, no cube.
-            bool dark = ((int)(r.x / r.width) + (int)(r.y / r.height)) % 2 == 0;
-            EditorGUI.DrawRect(r, dark ? new Color(0.78f, 0.78f, 0.78f) : new Color(0.9f, 0.9f, 0.9f));
+            StopWork();
+            brush = 0;
+            mergeFrom = -1;
+            editedStage = -1;
+            crateColumn = crateRow = -1;
+            pendingRoad = null;
+            marked = IssueLocation.Level;
+            report = null;
+            replay = null;
+            workResult = null;
         }
 
         // ---- Palette ----
@@ -222,6 +256,8 @@ namespace CubeHaul.EditorTools
         void DrawPalette()
         {
             EditorGUILayout.LabelField("Palette", EditorStyles.boldLabel);
+            MarkSection(IssuePlace.Color);
+            IReadOnlyList<ColorBalance> balance = draft.TrayBalance();
             for (int c = 0; c < draft.Palette.Count; c++)
             {
                 using (new EditorGUILayout.HorizontalScope())
@@ -230,8 +266,9 @@ namespace CubeHaul.EditorTools
                     if (chosen) brush = c;
                     Color before = ToColor(draft.Palette[c]);
                     Color after = EditorGUILayout.ColorField(GUIContent.none, before, false, false, false, GUILayout.Width(60));
-                    if (after != before && draft.SetPaletteColor(c, "#" + ColorUtility.ToHtmlStringRGB(after).ToLowerInvariant())) ClearResults();
-                    GUILayout.Label(draft.Palette[c], GUILayout.Width(70));
+                    if (after != before) draft.SetPaletteColor(c, "#" + ColorUtility.ToHtmlStringRGB(after).ToLowerInvariant());
+                    GUILayout.Label((marked.Place == IssuePlace.Color && marked.Color == c ? "► " : "") + draft.Palette[c], GUILayout.Width(76));
+                    GUILayout.Label(new GUIContent(draft.IsGenerated && !balance[c].Even ? $"{balance[c].Cubes} / {balance[c].Trucks} !" : balance[c].Cubes.ToString(), "Cubes of the color (both layers) / its trucks in the tray, when they differ."), GUILayout.Width(66));
                     if (GUILayout.Button(mergeFrom == c ? "Pick target…" : "Merge into…", GUILayout.Width(90))) mergeFrom = mergeFrom == c ? -1 : c;
                     if (mergeFrom >= 0 && mergeFrom != c && GUILayout.Button("Here", GUILayout.Width(44)))
                     {
@@ -256,195 +293,67 @@ namespace CubeHaul.EditorTools
         void DrawSettings()
         {
             EditorGUILayout.LabelField("Level", EditorStyles.boldLabel);
+            MarkSection(IssuePlace.Setting);
             draft.LevelId = EditorGUILayout.TextField(new GUIContent("Level id", "Lower-case letters, digits, '-' or '_'. Unique in the catalog."), draft.LevelId);
             draft.Name = EditorGUILayout.TextField("Name", draft.Name);
-            string[] themes = ThemeIds();
-            int theme = Array.IndexOf(themes, draft.ThemeId);
-            int chosen = EditorGUILayout.Popup("Theme", Mathf.Max(0, theme), themes);
-            if (themes.Length > 0) draft.ThemeId = themes[chosen];
-            int v = draft.Version;
+            draft.ThemeId = ThemePopup("Theme", draft.ThemeId);
             draft.Edges = (OpenEdges)EditorGUILayout.EnumPopup(new GUIContent("Open edges", "Where the trucks reach the picture: all four sides, three, or only the bottom."), draft.Edges);
             draft.SlotCount = EditorGUILayout.IntSlider("Slots", draft.SlotCount, LevelValidator.MinSlots, LevelValidator.MaxSlots);
             draft.Seed = EditorGUILayout.IntField(new GUIContent("Seed", "The generator's seed: the same settings always give the same tray."), draft.Seed);
-            draft.Shuffle = EditorGUILayout.Slider(new GUIContent("Shuffle", "How much the tray's order is mixed up (0: in peel order)."), (float)draft.Shuffle, 0, 3);
-            draft.TargetWinRate = EditorGUILayout.Slider(new GUIContent("Target win rate", "The share of random games the generator aims to be won (1: easy)."), (float)draft.TargetWinRate, 0, 1);
-            draft.Columns = EditorGUILayout.IntSlider("Tray columns", draft.Columns, LevelValidator.MinColumns, LevelValidator.MaxColumns);
-            draft.Candidates = EditorGUILayout.IntSlider(new GUIContent("Candidates", "Trays tried to get near the target."), draft.Candidates, 1, 64);
-            if (draft.Version != v) ClearResults();
+            draft.Shuffle = Slider(new GUIContent("Shuffle", "How much the tray's order is mixed up (0: in peel order)."), draft.Shuffle, 3);
+            draft.TargetWinRate = Slider(new GUIContent("Target win rate", "The share of random games the generator aims to be won (1: easy)."), draft.TargetWinRate, 1);
+            using (new EditorGUI.DisabledScope(draft.TrayIsHandMade)) // a tray made by hand has the columns it has
+                draft.Columns = EditorGUILayout.IntSlider("Tray columns", draft.Columns, LevelValidator.MinColumns, LevelValidator.MaxColumns);
+            draft.Candidates = EditorGUILayout.IntSlider(new GUIContent("Candidates", "Trays tried to get near the target."), draft.Candidates, 1, Mathf.Max(64, draft.Candidates));
+            DrawMechanicSettings();
             EditorGUILayout.Space();
-        }
-
-        // ---- Generate and check ----
-
-        void DrawChecks()
-        {
-            EditorGUILayout.LabelField("Generate and check", EditorStyles.boldLabel);
-            if (GUILayout.Button("Generate tray")) Generate();
-            if (generateResult != null) EditorGUILayout.HelpBox(generateResult, draft.IsGenerated && draft.LastBuild != null && !draft.LastBuild.Verified ? MessageType.Warning : MessageType.None);
-            using (new EditorGUI.DisabledScope(!draft.IsGenerated))
-            {
-                using (new EditorGUILayout.HorizontalScope())
-                {
-                    if (GUILayout.Button(new GUIContent("solveGreedy", "Does the simple player clear the board?")))
-                    {
-                        SolveResult g = draft.CheckGreedy().Value;
-                        greedyResult = g.Solved ? $"Solved by the greedy player: {g.Taps} taps, {g.Ticks} ticks." : $"Not solved by the greedy player (gave up after {g.Ticks} ticks).";
-                    }
-                    randomGames = EditorGUILayout.IntField(randomGames, GUILayout.Width(50));
-                    if (GUILayout.Button(new GUIContent("randomWinRate", "The share of random games won: an estimate of the difficulty.")))
-                    {
-                        double rate = draft.RandomWinRate(Mathf.Clamp(randomGames, 1, 2000)).Value;
-                        winRateResult = $"{rate:P0} of {randomGames} random games won: about {DifficultyLabels.ToJson(DifficultyLabels.FromWinRate(rate))}.";
-                    }
-                }
-            }
-            if (greedyResult != null) EditorGUILayout.LabelField(greedyResult, EditorStyles.wordWrappedMiniLabel);
-            if (winRateResult != null) EditorGUILayout.LabelField(winRateResult, EditorStyles.wordWrappedMiniLabel);
-            EditorGUILayout.Space();
-        }
-
-        void Generate()
-        {
-            try
-            {
-                EditorUtility.DisplayProgressBar("Level Editor", "Generating the tray…", 0.5f);
-                BakeResult baked = draft.Generate();
-                DifficultyMetadata d = draft.Difficulty;
-                // With mechanics the generator's own check is for the classic picture; the verdict is the solver's, with the rules.
-                string verdict = baked.RulesCheck.HasValue
-                    ? (baked.Verified ? "Verified solvable with its mechanics" : "NOT verified solvable with its mechanics")
-                    : (baked.Verified ? "Verified solvable" : "NOT verified solvable");
-                generateResult = $"{verdict}: {draft.Tray.Columns.Length} columns, {draft.Tray.BlockCount} crates. " +
-                                 $"Win rate {d.WinRate:P0} ({DifficultyLabels.ToJson(d.Label)}), greedy {(d.Greedy != null && d.Greedy.Solved ? "solves it" : "does not solve it")}.";
-                greedyResult = winRateResult = null;
-            }
-            catch (Exception e)
-            {
-                Say("Could not generate: " + e.Message, MessageType.Error);
-            }
-            finally
-            {
-                EditorUtility.ClearProgressBar();
-            }
-        }
-
-        void DrawProblems()
-        {
-            List<string> problems = draft.Problems();
-            if (CatalogThemes()?.Find(draft.ThemeId) == null) problems.Add($"theme \"{draft.ThemeId}\" is not in themes.json: it cannot be added to the catalog");
-            if (problems.Count > 0) EditorGUILayout.HelpBox(string.Join("\n", problems), MessageType.Warning);
-            else EditorGUILayout.HelpBox("Ready: a playable level.", MessageType.Info);
-        }
-
-        // ---- Files ----
-
-        void DrawFiles()
-        {
-            EditorGUILayout.LabelField("Level file", EditorStyles.boldLabel);
-            bool ready = draft != null && draft.Problems().Count == 0;
-            using (new EditorGUILayout.HorizontalScope())
-            {
-                using (new EditorGUI.DisabledScope(draft == null))
-                    if (GUILayout.Button("Export JSON…")) ExportJson();
-                using (new EditorGUI.DisabledScope(!ready))
-                {
-                    if (GUILayout.Button("Add to catalog")) AddToCatalog();
-                    if (GUILayout.Button("Test in Play Mode")) TestInPlayMode();
-                }
-            }
-        }
-
-        void ExportJson()
-        {
-            string path = EditorUtility.SaveFilePanel("Export level", ContentFolder, draft.LevelId + LevelFiles.Extension, "json");
-            if (string.IsNullOrEmpty(path)) return;
-            File.WriteAllText(path, draft.ToJson());
-            AssetDatabase.Refresh();
-            Say("Exported " + path + (draft.IsGenerated ? "." : " (no tray yet: the game cannot play it until it is generated)."), draft.IsGenerated ? MessageType.Info : MessageType.Warning);
-        }
-
-        /// <summary>
-        /// Writes the level into Levels/Content (the next number), lists it last in its theme, rebuilds the level library
-        /// and publishes it in the published-levels lock.
-        /// </summary>
-        void AddToCatalog()
-        {
-            if (draft.HasMechanics)
-            {
-                // Levels with mechanics (Tasks 42–47) are published only with an approved content plan (docs/MECHANICS.md).
-                Say("A level with mystery, iced, locked or stacked cubes, multi-color crates or road openings is not added to the catalog yet: export it, or test it in Play Mode.", MessageType.Warning);
-                return;
-            }
-            string[] files = Directory.GetFiles(ContentFolder, "*" + LevelFiles.Extension);
-            LevelRepository repo = LevelRepository.LoadDirectory(ContentFolder);
-            if (repo.IndexOf(draft.LevelId) >= 0)
-            {
-                Say($"The catalog already has a level \"{draft.LevelId}\"; give this one another id.", MessageType.Error);
-                return;
-            }
-            ThemeSet themes = CatalogThemes();
-            if (themes?.Find(draft.ThemeId) == null)
-            {
-                Say($"No theme \"{draft.ThemeId}\" in themes.json.", MessageType.Error);
-                return;
-            }
-            // Numbered after the shelved levels too (LevelShelf/, docs/LEVEL_PACK.md §6): a theme brought back keeps its files' names.
-            string[] shelved = Directory.Exists(ShelfFolder) ? Directory.GetFiles(ShelfFolder, "*" + LevelFiles.Extension) : new string[0];
-            string fileName = LevelFiles.NextFileName(files.Concat(shelved), draft.LevelId);
-            if (!EditorUtility.DisplayDialog("Add to catalog", $"Write {fileName}, play it last in {themes.Find(draft.ThemeId).Name}, and publish it?", "Add", "Cancel")) return;
-            string path = ContentFolder + "/" + fileName;
-            File.WriteAllText(path, draft.ToJson());
-            File.WriteAllText(ThemesPath, ThemeSet.Write(themes.WithLevel(draft.ThemeId, draft.LevelId)));
-            // Published: new levels go at the end of the lock, the published ones untouched.
-            LevelRepository all = LevelRepository.LoadDirectory(ContentFolder);
-            List<PublishedLevel> published = File.Exists(LockPath) ? PublishedLevels.Read(File.ReadAllText(LockPath)) : new List<PublishedLevel>();
-            PublishedLevels.Compare(published, PublishedLevels.Of(all), out List<PublishedLevel> added);
-            File.WriteAllText(LockPath, PublishedLevels.Write(published.Concat(added).ToList()));
-            AssetDatabase.Refresh();
-            GameSceneBuilder.EnsureLevelLibrary();
-            Say($"Added {fileName} to {draft.ThemeId}. Commit it with its .meta, themes.json, published-levels.json and LevelLibrary.asset.", MessageType.Info);
-        }
-
-        void TestInPlayMode()
-        {
-            EditorTestLevel.Put(draft.ToJson());
-            if (EditorApplication.isPlaying)
-            {
-                Say("Stop Play Mode first, then test again.", MessageType.Warning);
-                return;
-            }
-            if (UnityEngine.SceneManagement.SceneManager.GetActiveScene().path != GameSceneBuilder.ScenePath) GameSceneBuilder.Open();
-            EditorApplication.EnterPlaymode();
         }
 
         // ---- Helpers ----
 
-        static ThemeSet CatalogThemes() => File.Exists(ThemesPath) ? ThemeSet.Read(File.ReadAllText(ThemesPath)) : null;
-
-        static string[] ThemeIds()
+        /// <summary>A slider that leaves the value exactly as it is until it is moved (0.2 is not the float's 0.2), then in hundredths.</summary>
+        static double Slider(GUIContent label, double value, float max)
         {
-            ThemeSet set = CatalogThemes();
-            return set == null ? new[] { "default" } : set.Themes.Select(t => t.ThemeId).ToArray();
+            float shown = (float)value, moved = EditorGUILayout.Slider(label, shown, 0, max);
+            return moved == shown ? value : Math.Round(moved, 2);
         }
+
+        /// <summary>Runs after this GUI event, outside the layout: for what opens a dialog or takes a while.</summary>
+        void Later(Action action) => EditorApplication.delayCall += () =>
+        {
+            if (this == null) return; // closed meanwhile
+            try
+            {
+                action();
+            }
+            catch (Exception e)
+            {
+                Say(e.Message, MessageType.Error);
+            }
+            Repaint();
+        };
+
+        /// <summary>The theme to choose, with the draft's own first when themes.json does not have it: showing it changes nothing.</summary>
+        string ThemePopup(string label, string themeId)
+        {
+            string[] themes = ThemeIds();
+            if (Array.IndexOf(themes, themeId) < 0) themes = new[] { themeId }.Concat(themes).ToArray();
+            return themes[EditorGUILayout.Popup(label, Array.IndexOf(themes, themeId), themes)];
+        }
+
+        string[] ThemeIds() => Catalog == null ? new string[0] : Catalog.Themes.Themes.Select(t => t.ThemeId).ToArray();
 
         void Run(Action change, string done)
         {
             try
             {
                 change();
-                ClearResults();
                 Say(done, MessageType.Info);
             }
             catch (Exception e)
             {
                 Say(e.Message, MessageType.Error);
             }
-        }
-
-        void ClearResults()
-        {
-            if (draft != null && draft.IsGenerated) return;
-            generateResult = greedyResult = winRateResult = null;
         }
 
         void Say(string text, MessageType type)

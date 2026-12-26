@@ -637,7 +637,8 @@ kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `Ope
 - **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample** / **Play Multi-Color Sample** / **Play Stacked Sample** / **Play Road Sample** / **Play Big Truck Sample** / **Play Challenge Sample**: örnek bölümü oyun sahnesinde oynatır
   (`EditorTestLevel`).
 - **Yayın yok:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. Editörün
-  **Add to catalog** düğmesi mekanikli bölümü reddeder.
+  **Add to catalog** düğmesi, planın onaylandığı açıkça işaretlenmedikçe mekanikli bölümü reddeder
+  ([LEVEL_EDITOR.md](LEVEL_EDITOR.md) §2.4).
 - **Boss (Görev 50):** farklı mekanikler aynı bölümde değil, ayrı aşamalarda buluşur ([BOSS.md](BOSS.md)). Aşamada challenge
   desteklenmez.
 
