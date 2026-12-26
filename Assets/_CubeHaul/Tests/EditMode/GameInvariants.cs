@@ -18,6 +18,8 @@ namespace CubeHaul.Tests.EditMode
             int n = b.CellCount, colors = b.ColorCount;
             var neighbors = new int[4];
 
+            // Under a stacked cube (Task 46) one more waits for its truck.
+            var below = new int[colors];
             var onBoard = new int[colors];
             var claimedOf = new int[colors];
             var reachableOf = new int[colors];
@@ -36,6 +38,11 @@ namespace CubeHaul.Tests.EditMode
                     continue;
                 }
                 remaining++;
+                if (b.UnderOf(i) != Cells.Empty)
+                {
+                    remaining++;
+                    below[b.UnderOf(i)]++;
+                }
                 if (b.IsOpen(i)) output.Add($"I-04 open cell {i} holds a cube");
                 if (c < 0 || c >= colors)
                 {
@@ -48,7 +55,8 @@ namespace CubeHaul.Tests.EditMode
                 bool exposed = b.OpenSides(i) != SideMask.None;
                 int k = b.Neighbors(i, neighbors);
                 for (int m = 0; m < k && !exposed; m++) exposed = b.IsOpen(neighbors[m]);
-                bool expected = exposed && !b.IsClaimed(i);
+                // A mystery, iced or locked cube (Tasks 42 to 44) waits for its rule first.
+                bool expected = exposed && !b.IsClaimed(i) && !b.IsHidden(i) && !b.IsIced(i) && !b.IsLocked(i);
                 if (expected) reachableOf[c]++;
                 if (b.IsReachable(i) != expected) output.Add($"I-06 reachable[{i}] is {b.IsReachable(i)}");
             }
@@ -60,7 +68,7 @@ namespace CubeHaul.Tests.EditMode
             var stack = new Stack<int>();
             for (int i = 0; i < n; i++)
             {
-                if (b.Cell(i) != Cells.Empty || b.OpenSides(i) == SideMask.None) continue;
+                if (b.Cell(i) != Cells.Empty || b.IsGate(i) || b.OpenSides(i) == SideMask.None) continue;
                 seen[i] = true;
                 stack.Push(i);
             }
@@ -71,7 +79,7 @@ namespace CubeHaul.Tests.EditMode
                 for (int m = 0; m < k; m++)
                 {
                     int x = neighbors[m];
-                    if (seen[x] || b.Cell(x) != Cells.Empty) continue;
+                    if (seen[x] || b.Cell(x) != Cells.Empty || b.IsGate(x)) continue;
                     seen[x] = true;
                     stack.Push(x);
                 }
@@ -84,20 +92,20 @@ namespace CubeHaul.Tests.EditMode
                 for (int r = 0; r < g.ColumnLength(c); r++)
                 {
                     Crate k = g.CrateAt(c, r);
-                    trucks[k.Color] += k.Count;
+                    for (int color = 0; color < colors; color++) trucks[color] += k.CountOf(color);
                 }
             for (int s = 0; s < g.SlotCount; s++)
             {
                 Crate k = g.SlotAt(s);
                 if (k == null) continue;
-                trucks[k.Color] += k.Count;
+                for (int color = 0; color < colors; color++) trucks[color] += k.CountOf(color);
                 if (k.Count < 1) output.Add($"I-11 slot {s} with count {k.Count}");
             }
             for (int c = 0; c < colors; c++)
             {
                 // I-01: trucks still to go + trucks on their way = cubes of that color on the board.
-                if (trucks[c] + claimedOf[c] != onBoard[c]) output.Add($"I-01 color {c}: {trucks[c]} + {claimedOf[c]} != {onBoard[c]}");
-                if (b.RemainingOf(c) != onBoard[c]) output.Add($"I-02 remainingOf({c})");
+                if (trucks[c] + claimedOf[c] != onBoard[c] + below[c]) output.Add($"I-01 color {c}: {trucks[c]} + {claimedOf[c]} != {onBoard[c]} + {below[c]}");
+                if (b.RemainingOf(c) != onBoard[c] + below[c]) output.Add($"I-02 remainingOf({c})");
                 if (b.ReachableCount(c) != reachableOf[c]) output.Add($"I-06 reachableCount({c})");
                 // I-07: PickTarget is -1 exactly when nothing is reachable, else a reachable cube of that color.
                 int t = b.PickTarget(c);

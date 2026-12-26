@@ -261,7 +261,7 @@ namespace CubeHaul.Tests.EditMode
         }
 
         static IEnumerable<TestCaseData> ShippedFiles() =>
-            TestLevels.Cases(Directory.GetFiles(ProjectPaths.Of(Content), "*.level.json").Select(Path.GetFileName).OrderBy(f => f, LevelFileOrder.Instance));
+            TestLevels.Cases(TestLevels.ClassicIds.Select(TestLevels.FileOf));
 
         /// <summary>The bake menu leaves an up-to-date shipped file alone (a file a test).</summary>
         [TestCaseSource(nameof(ShippedFiles))]

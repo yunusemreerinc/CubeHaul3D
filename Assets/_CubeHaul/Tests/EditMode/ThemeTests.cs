@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
                 {
                     LevelDefinition level = repo.GetAt(i);
                     CubeHaul.Domain.GameEngine game = level.CreateGame();
-                    Assert.That(game.Board.Remaining, Is.EqualTo(level.Picture.CubeCount), level.LevelId);
+                    Assert.That(game.Board.Remaining, Is.EqualTo(level.CubeCount), level.LevelId);
                 }
         }
 
@@ -91,7 +91,8 @@ namespace CubeHaul.Tests.EditMode
             // Animals: Fish, Chick, ... Fox (Task 22's starter pack placed by difficulty); Nature: Leaf, Tulip, ...
             int fish = Index(c, "fish"), chick = Index(c, "chick"), fox = Index(c, "fox"), leaf = Index(c, "leaf");
             Assert.That(c.Layout.LevelsOf(0).First(), Is.EqualTo(fish));
-            Assert.That(c.Layout.LevelsOf(0).Last(), Is.EqualTo(fox));
+            Assert.That(c.Layout.LevelsOf(0)[93], Is.EqualTo(fox), "the last classic one, before Task 60's twelve");
+            Assert.That(c.Layout.LevelsOf(0).Last(), Is.EqualTo(Index(c, "mystery-peacock-fan")));
             Assert.That(Enumerable.Range(0, 5).Select(c.IsThemeUnlocked), Is.EqualTo(new[] { true, false, false, false, false }));
             Assert.That(c.ResumeIndex, Is.EqualTo(fish), "the game opens on Fish");
             Assert.That((c.IsUnlocked(fish), c.IsUnlocked(chick), c.IsUnlocked(leaf)), Is.EqualTo((true, false, false)));
@@ -119,17 +120,17 @@ namespace CubeHaul.Tests.EditMode
         public void TheTopBarStaysWithinTheTheme()
         {
             LevelCatalog c = Catalog();
-            int fish = Index(c, "fish"), chick = Index(c, "chick"), firefly = Index(c, "animal-firefly"), fox = Index(c, "fox");
+            int fish = Index(c, "fish"), chick = Index(c, "chick"), firefly = Index(c, "animal-firefly"), last = Index(c, "mystery-peacock-fan");
             c.Complete(fish);
             Assert.That(c.Browse(fish, +1), Is.EqualTo(chick));
             Assert.That(c.Browse(chick, +1), Is.EqualTo(fish), "the Firefly (from LevelsToBeAdded, after Chick) is locked: round to Fish");
             Assert.That(c.Browse(fish, -1), Is.EqualTo(chick));
             c.UnlockAll = true;
             Assert.That(c.Browse(chick, +1), Is.EqualTo(firefly));
-            Assert.That(c.Browse(fish, -1), Is.EqualTo(fox), "round to the theme's last");
-            Assert.That(c.Browse(fox, +1), Is.EqualTo(fish), "not into Nature");
+            Assert.That(c.Browse(fish, -1), Is.EqualTo(last), "round to the theme's last");
+            Assert.That(c.Browse(last, +1), Is.EqualTo(fish), "not into Nature");
             Assert.That(Enumerable.Range(0, c.Layout.ThemeCount).All(c.IsThemeUnlocked), Is.True);
-            Assert.That(c[fox].NextIndex, Is.EqualTo(-1), "Fox is the last animal");
+            Assert.That(c[last].NextIndex, Is.EqualTo(-1), "the Peacock Fan is the last animal");
             Assert.That(c[fish].NextIndex, Is.EqualTo(chick));
         }
 

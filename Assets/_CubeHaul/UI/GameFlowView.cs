@@ -98,6 +98,7 @@ namespace CubeHaul.UI
             driver = gameDriver;
             blocker = dim;
             startPanel = start;
+            startBody = null;
             wonPanel = won;
             stuckPanel = stuck;
             startTitle = startTitleText;
@@ -138,6 +139,7 @@ namespace CubeHaul.UI
             Show(stuckPanel, screen == FlowScreen.Stuck);
             Show(blocker, screen != FlowScreen.Playing);
             if (screen == FlowScreen.Start && startTitle != null) startTitle.text = driver.LevelTitle;
+            if (screen == FlowScreen.Start) ShowIntro(driver.NewMechanic);
             bool stage = screen == FlowScreen.Won && driver.IsEndless;
             EndlessService endless = stage ? driver.Endless : null;
             // The next endless stage may still be being made (Task 55): the button waits for it.
@@ -147,6 +149,32 @@ namespace CubeHaul.UI
             if (screen == FlowScreen.Won) ShowStars(driver.LastResult);
             if (screen == FlowScreen.Stuck) ShowRetryLabel();
             if (screen == FlowScreen.Stuck) LayOutStuckButtons(driver.CanAddSlot, undoButton != null && driver.CanUndo);
+        }
+
+        Text startBody;
+        string plainStartBody;
+
+        /// <summary>The start panel's text.</summary>
+        public Text StartBody
+        {
+            get
+            {
+                if (startBody == null && startPanel != null)
+                {
+                    Transform body = startPanel.transform.Find("Body");
+                    startBody = body != null ? body.GetComponent<Text>() : null;
+                    if (startBody != null) plainStartBody = startBody.text;
+                }
+                return startBody;
+            }
+        }
+
+        /// <summary>The start panel says what a rule new to the player does (Task 60), else its usual text.</summary>
+        void ShowIntro(string mechanic)
+        {
+            if (StartBody == null) return;
+            string text = MechanicIntros.TextOf(mechanic) ?? plainStartBody;
+            if (startBody.text != text) startBody.text = text;
         }
 
         /// <summary>"Retry"; in an endless run how many are left, or "End run" (Task 55).</summary>

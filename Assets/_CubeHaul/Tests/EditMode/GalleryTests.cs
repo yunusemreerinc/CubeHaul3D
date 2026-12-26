@@ -196,7 +196,7 @@ namespace CubeHaul.Tests.EditMode
         [TestCase(0)]
         [TestCase(1)]
         [TestCase(44)]
-        [TestCase(446)]
+        [TestCase(496)]
         [TestCase(10_000)]
         public void OnlyTheCardsOnScreenExistAndEachPictureHasItsOwn(int count)
         {

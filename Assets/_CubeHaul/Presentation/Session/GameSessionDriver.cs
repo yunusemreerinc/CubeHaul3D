@@ -471,7 +471,8 @@ namespace CubeHaul.Presentation.Session
             boss = null;
             dailyRun = null;
             LeaveStage();
-            Begin(repo.GetAt(levelIndex), levelIndex, showStart);
+            // A rule the player has not won with yet is introduced on the start screen (Task 60), however the level was reached.
+            Begin(repo.GetAt(levelIndex), levelIndex, showStart || NewMechanicOf(repo.GetAt(levelIndex)) != null);
             if (Catalog != null && Catalog.Select(levelIndex)) Save();
             return true;
         }
@@ -1040,8 +1041,17 @@ namespace CubeHaul.Presentation.Session
             if (LastReward.Paid) RewardPaid?.Invoke(LastReward);
         }
 
+        /// <summary>
+        /// The mechanic this level introduces (its JSON name), or null: the player has not won a level with it yet (Task 60,
+        /// <see cref="MechanicIntros"/>). Only for the game's own levels.
+        /// </summary>
+        public string NewMechanic { get; private set; }
+
+        string NewMechanicOf(LevelDefinition definition) => MechanicIntros.NewIn(definition, Levels, Catalog?.Progress);
+
         void Begin(LevelDefinition definition, int index, bool showStart)
         {
+            NewMechanic = index >= 0 ? NewMechanicOf(definition) : null;
             if (loop != null) loop.Session.SpeedChanged -= OnSpeedChanged;
             undo.Clear();
             help.Clear();
