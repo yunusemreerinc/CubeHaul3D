@@ -66,8 +66,9 @@
 - **Element Monsters:** altı elementten 24 uydurma canavar, lav yengecinden buz sarkıtı yarasasına, kolaydan uzmana;
   rafta (§3.56).
 - **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
+- **Neighborhood Shops:** mahalleden 24 dükkân, bakkaldan lokantaya, kolaydan uzmana; rafta (§3.58).
 
-Toplam 3305 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3158'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3329 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3182'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3326,6 +3327,56 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 23 | **Flower-Crown Monster** | `level-3304-cmo-flower-crown-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %38 | Expert |
 | 24 | **Patchwork Monster** | `level-3305-cmo-patchwork-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
 
+### 3.58 Neighborhood Shops: mahalle dükkânları (rafta)
+
+Neighborhood Shops teması 24 bölüm: bir mahalle sokağının dükkânları, bakkaldan lokantaya, kolaydan uzmana
+(`Tools/level-art/draw_neighborhood.py`, kaynaklar `LevelSources/neighborhood/`). Lostra sandığı dışında her resim bir
+dükkân cephesi: tabelada ne satıldığını söyleyen bir resim, tente, vitrinde satılanlar, kapı ve kaldırım. Hiçbir
+dükkânın adı, logosu ya da yazısı yok. Mesleklerdeki fırıncı ve terzi, emojilerdeki berber direği ve binalardaki
+dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkânları topluyor; bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×48. Açık gök mavisi (`#cddff2`) altında bir dükkân; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst satırı (gök) ve alt satırı (kaldırım) tek renk olduğu için
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Bakkal, lostra sandığı, manav, çiçekçi, kasap, eczane, kitapçı, oyuncakçı, bisikletçi, anahtarcı,
+  gözlükçü, kırtasiye, kuaför, çay ocağı, döner büfesi, kuruyemişçi, kuru temizlemeci, zücaciye, telefoncu, nalbur,
+  tuhafiye, aktar, matbaa ve lokanta.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Lostra sandığı az küplü ve kolay çıktığı
+  için ikinci sırada. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve neighborhood`; tema oyunun temalarının sonuna
+  eklenir, 2 bölümle açılır, kapağı Corner Shop.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Corner Shop** | `level-3306-nbh-corner-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Shoeshine Box** | `level-3307-nbh-shoeshine-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %96 | Easy |
+| 3 | **Greengrocer** | `level-3308-nbh-greengrocer.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 4 | **Florist** | `level-3309-nbh-florist.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 5 | **Butcher Shop** | `level-3310-nbh-butcher-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
+| 6 | **Pharmacy** | `level-3311-nbh-pharmacy.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %88 | Medium |
+| 7 | **Bookshop** | `level-3312-nbh-bookshop.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %83 | Medium |
+| 8 | **Toy Shop** | `level-3313-nbh-toy-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 9 | **Bike Shop** | `level-3314-nbh-bike-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 10 | **Locksmith** | `level-3315-nbh-locksmith.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %79 | Medium |
+| 11 | **Optician** | `level-3316-nbh-optician.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %75 | Medium |
+| 12 | **Stationery Shop** | `level-3317-nbh-stationery-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 13 | **Hair Salon** | `level-3318-nbh-hair-salon.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 14 | **Tea House** | `level-3319-nbh-tea-house.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
+| 15 | **Doner Shop** | `level-3320-nbh-doner-shop.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %62 | Hard |
+| 16 | **Nut Shop** | `level-3321-nbh-nut-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 17 | **Dry Cleaner** | `level-3322-nbh-dry-cleaner.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %58 | Hard |
+| 18 | **Glassware Shop** | `level-3323-nbh-glassware-shop.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %54 | Hard |
+| 19 | **Phone Shop** | `level-3324-nbh-phone-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 20 | **Hardware Store** | `level-3325-nbh-hardware-store.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 21 | **Haberdashery** | `level-3326-nbh-haberdashery.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 22 | **Herbalist** | `level-3327-nbh-herbalist.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
+| 23 | **Print Shop** | `level-3328-nbh-print-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %38 | Expert |
+| 24 | **Diner** | `level-3329-nbh-diner.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %33 | Expert |
+
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -3338,7 +3389,7 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3305 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3329 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -3361,7 +3412,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters ve Cute Monsters** (3158 bölüm, 15790 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters ve Neighborhood Shops** (3182 bölüm, 15910 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

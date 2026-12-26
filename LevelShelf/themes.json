@@ -379,6 +379,13 @@
       "unlockAfter": 2,
       "levels": ["cmo-fuzzy-monster", "cmo-lanky-monster", "cmo-buck-toothed-monster", "cmo-three-eyed-monster", "cmo-little-horned-monster", "cmo-striped-monster", "cmo-polka-dot-monster", "cmo-noodle-armed-monster", "cmo-pom-pom-monster", "cmo-tiny-winged-monster", "cmo-sock-monster", "cmo-puddle-monster", "cmo-grumpy-monster", "cmo-sleepy-monster", "cmo-bubblegum-monster", "cmo-shy-monster", "cmo-spiky-monster", "cmo-gumdrop-monster", "cmo-antenna-monster", "cmo-under-the-bed-monster", "cmo-closet-monster", "cmo-heart-hugging-monster", "cmo-flower-crown-monster", "cmo-patchwork-monster"],
       "visual": { "cover": "cmo-fuzzy-monster", "cardColor": "#a64ca6", "cardShade": "#723372", "boardColor": "#f8fbea", "tableTint": "#f1f6dc", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "neighborhood",
+      "name": "Neighborhood Shops",
+      "unlockAfter": 2,
+      "levels": ["nbh-corner-shop", "nbh-shoeshine-box", "nbh-greengrocer", "nbh-florist", "nbh-butcher-shop", "nbh-pharmacy", "nbh-bookshop", "nbh-toy-shop", "nbh-bike-shop", "nbh-locksmith", "nbh-optician", "nbh-stationery-shop", "nbh-hair-salon", "nbh-tea-house", "nbh-doner-shop", "nbh-nut-shop", "nbh-dry-cleaner", "nbh-glassware-shop", "nbh-phone-shop", "nbh-hardware-store", "nbh-haberdashery", "nbh-herbalist", "nbh-print-shop", "nbh-diner"],
+      "visual": { "cover": "nbh-corner-shop", "cardColor": "#c75b39", "cardShade": "#8a3e27", "boardColor": "#f9f1ea", "tableTint": "#f4ebe2", "truckVariant": "standard" }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 54 tema / 3158 bölüm, toplam 3304. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 146 bölüm, rafta 55 tema / 3182 bölüm, toplam 3328. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -249,3 +249,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 60. Cute Monsters (rafta, 24 bölüm)
 
 ![Cute Monsters](60-raf-cute-monsters.png)
+
+## 61. Neighborhood Shops (rafta, 24 bölüm)
+
+![Neighborhood Shops](61-raf-neighborhood.png)
