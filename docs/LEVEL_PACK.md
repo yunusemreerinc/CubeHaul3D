@@ -70,6 +70,7 @@
 - **Birthday:** doğum günü partisinden 24 bölüm, üç katlı pastadan eşeğe kuyruk takmaya, kolaydan uzmana; rafta (§3.59).
 - **Mother's Day:** anneler gününden 24 bölüm, ördek ailesinden sallanan sandalyeye, kolaydan uzmana; rafta (§3.60).
 - **Father's Day:** babalar gününden 24 bölüm, penguen babadan çalışma tezgâhına, kolaydan uzmana; rafta (§3.61).
+- **Street:** sokaktan 24 bölüm, kaldırımdan reklam panosuna, kolaydan uzmana; rafta (§3.62).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -100,7 +101,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9166 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8609'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9190 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8633'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9546,6 +9547,48 @@ uzmana (`Tools/level-art/draw_fathers_day.py`, kaynaklar `LevelSources/fathers-d
 | 23 | **Golden Cup for Dad** | `level-9165-dad-dad-cup.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
 | 24 | **Dad's Workbench** | `level-9166-dad-workbench.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %33 | Expert |
 
+### 3.62 Street: sokak (rafta)
+
+Street teması 24 bölüm: yaya lambası, bank, sokak lambası, geri dönüşüm kumbarası, yangın musluğu, rögar kapağı, otomat,
+gazete standı, bolard, reklam panosu, park sayacı, sokak tabelası, elektrik direği, kaldırım, saksı bariyer, trafik
+kamerası, trafik aynası, sokak dağıtım kutusu, köpek dışkı kutusu, kedi kulübesi, yağmur ızgarası, afiş direği, tuzlama
+kutusu ve yön tabelası; kolaydan uzmana (`Tools/level-art/draw_street.py`, kaynaklar `LevelSources/street/`). Çizimlerin
+hepsi bu projenin kendi çizimi.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 9–15 renk.
+- **Kimlikler:** öneksiz (`bench`, `street-lamp` …), başlangıç paketindeki gibi. Adların hiçbiri başka bir bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `street`, gri yeşil kart, kapak Street Lamp, iki Father's Day bölümünden sonra açılıyor. Kendi ortamı var:
+  `street-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve street` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Sidewalk** | `level-9167-sidewalk.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %100 | Easy |
+| 2 | **Grit Bin** | `level-9168-grit-bin.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 3 | **Bollard** | `level-9169-bollard.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %96 | Easy |
+| 4 | **Street Lamp** | `level-9170-street-lamp.level.json` | 48×48 | 2304 | 9 | all | 5 | 61 | %96 | Easy |
+| 5 | **Planter Barrier** | `level-9171-planter-barrier.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
+| 6 | **Recycling Bin** | `level-9172-recycling-bin.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %92 | Easy |
+| 7 | **Street Name Sign** | `level-9173-street-name-sign.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %88 | Medium |
+| 8 | **Model Bridge and Center Load** | `level-8391-uv6-model-bridge-test-bench.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %100 | Easy |
+| 9 | **Dog Waste Bin** | `level-9175-dog-waste-bin.level.json` | 48×48 | 2304 | 11 | sides | 5 | 67 | %83 | Medium |
+| 10 | **Cat Shelter** | `level-9176-cat-shelter.level.json` | 48×48 | 2304 | 15 | sides | 5 | 72 | %79 | Medium |
+| 11 | **Fire Hydrant** | `level-9177-fire-hydrant.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
+| 12 | **Traffic Camera** | `level-9178-traffic-camera.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %75 | Medium |
+| 13 | **Signpost** | `level-9179-signpost.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %71 | Medium |
+| 14 | **Storm Drain** | `level-9180-storm-drain.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 15 | **Manhole Cover** | `level-9181-manhole-cover.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %67 | Medium |
+| 16 | **Advertising Column** | `level-9182-advertising-column.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %62 | Hard |
+| 17 | **Pedestrian Light** | `level-9183-pedestrian-light.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %58 | Hard |
+| 18 | **Street Cabinet** | `level-9184-street-cabinet.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
+| 19 | **Utility Pole** | `level-9185-utility-pole.level.json` | 48×48 | 2304 | 12 | all | 5 | 78 | %54 | Hard |
+| 20 | **Newsstand** | `level-9186-newsstand.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %50 | Hard |
+| 21 | **Parking Meter** | `level-9187-parking-meter.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 22 | **Convex Mirror** | `level-9188-convex-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %42 | Expert |
+| 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 12 | sides | 5 | 68 | %38 | Expert |
+| 24 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9610,7 +9653,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day ve Father's Day** (8609 bölüm, 43045 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day ve Street** (8633 bölüm, 43165 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

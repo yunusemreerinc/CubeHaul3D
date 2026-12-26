@@ -2576,6 +2576,47 @@
         { "kind": "barbecue-grill", "x": 522, "y": 505, "color": "paintRed", "detail": "high", "scale": 1.45 },
         { "kind": "penguin-pair", "x": 459, "y": 502, "color": "paintYellow", "detail": "high", "scale": 1.7 }
       ]
+    },
+    {
+      "id": "street-corner", "name": "Street Corner", "ground": "pavers", "groundTint": "#ffffff",
+      "light": { "sun": "#fbf7ef", "intensity": 1.15, "sky": "#d9d7d2", "equator": "#b1aba3", "ground": "#756f66" },
+      "ambient": { "kind": "none", "count": 0 },
+      "props": [
+        { "kind": "parking-meter", "x": 22, "y": 512, "color": "paintBlue", "detail": "low", "scale": 1.3 },
+        { "kind": "newsstand", "x": 62, "y": 509, "color": "paintGreen", "detail": "low", "scale": 1.15 },
+        { "kind": "ad-column", "x": 111, "y": 511, "color": "teal", "detail": "low", "scale": 1.15 },
+        { "kind": "vending-machine", "x": 311, "y": 511, "color": "paintRed", "detail": "low", "scale": 1.2 },
+        { "kind": "cat-house", "x": 353, "y": 507, "color": "teal", "detail": "low", "scale": 1.2 },
+        { "kind": "bottle-bank", "x": 396, "y": 510, "color": "paintGreen", "detail": "low", "scale": 1.2 },
+        { "kind": "hydrant", "x": 46.2, "y": 479, "color": "paintRed", "detail": "medium" },
+        { "kind": "walk-light", "x": 90.4, "y": 480.5, "color": "paintYellow", "detail": "medium", "scale": 0.55 },
+        { "kind": "hydrant", "x": 332.2, "y": 479, "color": "paintYellow", "detail": "medium" },
+        { "kind": "parking-meter", "x": 376.4, "y": 479.5, "color": "coral", "detail": "medium", "scale": 0.65 },
+        { "kind": "parking-meter", "x": 4.8, "y": 140, "color": "paintBlue", "detail": "medium", "scale": 0.8 },
+        { "kind": "hydrant", "x": 415.2, "y": 175, "color": "paintRed", "detail": "medium" },
+        { "kind": "hydrant", "x": 4.8, "y": 255, "color": "paintYellow", "detail": "medium" },
+        { "kind": "parking-meter", "x": 415.2, "y": 290, "color": "coral", "detail": "medium", "scale": 0.8 },
+        { "kind": "walk-light", "x": 4.8, "y": 370, "color": "paintYellow", "detail": "medium", "scale": 0.7 },
+        { "kind": "hydrant", "x": 415.2, "y": 405, "color": "paintRed", "detail": "medium" },
+        { "kind": "newsstand", "x": -38, "y": 170, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "ad-column", "x": -100, "y": 215, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "bench", "x": -41, "y": 262, "color": "woodDark", "detail": "high", "scale": 1.9 },
+        { "kind": "vending-machine", "x": -98.5, "y": 320, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "bottle-bank", "x": -39.5, "y": 352, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "lamp", "x": -97, "y": 420, "color": "graphite", "detail": "high", "scale": 1.7 },
+        { "kind": "cat-house", "x": -38, "y": 440, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "mailbox", "x": -105, "y": 508, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "walk-light", "x": -34.5, "y": 508, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "cat-house", "x": 459.5, "y": 170, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "lamp", "x": 517, "y": 215, "color": "graphite", "detail": "high", "scale": 1.7 },
+        { "kind": "bottle-bank", "x": 458, "y": 262, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "newsstand", "x": 519, "y": 320, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "walk-light", "x": 456.5, "y": 352, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "vending-machine", "x": 521.5, "y": 420, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "bench", "x": 458, "y": 428, "color": "woodLight", "detail": "high", "scale": 1.9 },
+        { "kind": "ad-column", "x": 522, "y": 505, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "parking-meter", "x": 459, "y": 508, "color": "paintBlue", "detail": "high", "scale": 1.8 }
+      ]
     }
   ]
 }

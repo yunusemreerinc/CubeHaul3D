@@ -195,6 +195,7 @@ namespace CubeHaul.Gameplay.Environments
             Treats();
             Family();
             Fathers();
+            Street();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -678,6 +679,32 @@ namespace CubeHaul.Gameplay.Environments
             Add("penguin-pair", Ball(-3, 9.4, 1, 14, "navy", 19, 12), Ball(-3, 8.6, -1.6, 10.4, "snow", 15, 9), Ball(-3, 20.4, 1, 9.6, "navy"), Row(2, k => Ball(-4.8 + 3.6 * k, 21.4, -3, 1.4, "snow")),
                 Cone(-3, 19.8, -4.6, 2.4, 3.6, "coneOrange", 0, -90), Row(2, k => Box(-6 + 6 * k, 0.6, -4.4, 4.2, 1.2, 4, "coneOrange")), Row(2, k => One(PartShape.Ball, k == 0 ? -10 : 4, 11, 1, 2.6, 12, 6, "navy", 0, 0, k == 0 ? -18 : 18)),
                 Box(-3, 14.9, -5.2, 6.4, 2.4, 1.4), Ball(8, 5.2, -3, 8.4, "graphite", 10, 7.4), Ball(8, 11.4, -3, 6.2, "snow"), Ball(8, 12.6, -2.6, 6, "charcoal", 4.6), Row(2, k => Ball(6.7 + 2.6 * k, 11.6, -5.8, 0.9, "charcoal")), Cone(8, 10.6, -6.2, 1.6, 2, "coneOrange", 0, -90));
+        }
+
+        // ---- Street ----
+
+        static void Street()
+        {
+            Add("newsstand", Box(0, 1, 0, 26, 2, 15, "stone"), Box(0, 13, 3, 24, 22, 8), Both(Box(11, 14, -4, 2, 24, 7)), Box(0, 8, -4, 22, 12, 6), Box(0, 14.6, -4.6, 24, 1.4, 8, "woodLight"), Box(0, 20, -1.2, 20, 9, 0.8, "wallCream"),
+                Row(6, k => Box(-11.25 + 4.5 * k, 26.4, -5.4, 4.5, 1.4, 11, k % 2 == 0 ? "paintRed" : "paper", 0, 0, -24)), Box(0, 29.6, 3, 24, 5, 7), Box(0, 29.8, -0.8, 17, 2.6, 0.6, "gold"),
+                Row(4, k => Box(-8.1 + 5.4 * k, 8.2, -7.3, 4.4, 8, 0.6, "paper")), Row(4, k => Box(-8.1 + 5.4 * k, 11, -7.7, 3.4, 1.2, 0.4, "charcoal")), Row(4, k => Box(-8.1 + 5.4 * k, 7.4, -7.7, 3.4, 3.4, 0.4, k % 2 == 0 ? "sky" : "coral")),
+                Row(4, k => Box(-7.5 + 5 * k, 15.8, -4.6, 3.8, 1.2, 5, k % 2 == 0 ? "paintYellow" : "paintBlue")));
+            Add("parking-meter", Cyl(0, 0.6, 0, 6, 1.2, "charcoal"), Cyl(0, 9, 0, 1.8, 17, "graphite"), Box(0, 21, 0, 8, 9, 5), Disc(0, 25.4, 0, 8, 5), Disc(0, 25.4, -2.7, 6.2, 0.6, "paper"), Box(0.8, 26.4, -3.2, 0.8, 3, 0.4, "paintRed", 0, -30),
+                Box(-1.7, 20, -2.7, 3, 4.4, 0.6, "paper"), Box(2, 21.4, -2.7, 2.4, 1, 0.6, "charcoal"), Disc(2, 18.8, -2.7, 2, 0.8, "gold"));
+            Add("ad-column", Cyl(0, 1.6, 0, 15, 3.2, "stoneDark"), Cyl(0, 15, 0, 13, 25, "wallCream"), Cyl(0, 28, 0, 16, 2, null), One(PartShape.Dome, 0, 29, 0, 15, 9, 15, null, 0, 0, 0), Ball(0, 34.4, 0, 2.6, "gold"),
+                Row(3, k => Box(6.4 * Math.Sin((k - 1) * 0.95), 20.4, -6.4 * Math.Cos((k - 1) * 0.95), 5.4, 8.4, 0.8, k == 0 ? "paintYellow" : k == 1 ? "paintRed" : "teal", 54.4 * (1 - k))),
+                Row(3, k => Box(6.4 * Math.Sin((k - 1) * 0.95), 10, -6.4 * Math.Cos((k - 1) * 0.95), 5.4, 9, 0.8, k == 0 ? "paintLilac" : k == 1 ? "sky" : "coral", 54.4 * (1 - k))),
+                Disc(0, 21.2, -7, 3.4, 0.6, "paper"), Box(0, 7.4, -7, 3.6, 1, 0.6, "paper"));
+            Add("vending-machine", Box(0, 15, 0, 17, 29, 11), Box(0, 0.8, 0, 15, 1.6, 10, "charcoal"), Box(-2.2, 17, -5.6, 11, 18, 0.8, "night"), Box(0, 28, -5.7, 15, 2.6, 0.8, "paper"), Row(3, k => Box(-2.2, 9.6 + 5.8 * k, -6.2, 11, 0.7, 1, "metal")),
+                Row(12, k => Box(-6.2 + 2.7 * (k % 4), 11.8 + 5.8 * (k / 4), -6.2, 1.7, 3.6, 1, new[] { "coneOrange", "paintGreen", "paintYellow", "sky", "rose" }[k * 3 % 5])), Box(5.8, 19.6, -5.8, 2.6, 6, 0.8, "metal"), Box(5.8, 14.6, -5.8, 2.6, 1, 0.8, "gold"), Box(-2.2, 4.6, -5.7, 9, 3.4, 0.8, "charcoal"));
+            Add("cat-house", Both(Box(8, 1, 2, 2, 2, 9, "woodDark")), Box(0, 9.6, 2, 20, 15, 10, "woodLight"), Row(3, k => Box(0, 6 + 3.6 * k, -3.2, 20, 0.6, 0.5, "woodDark")), Box(0, 19.6, -0.9, 23, 1.4, 7.6, null, 0, 0, -38), Box(0, 19.6, 4.9, 23, 1.4, 7.6, null, 0, 0, 38), Box(0, 22, 2, 23, 1.4, 1.6, "woodDark"),
+                Box(-4, 7.4, -3.4, 8.8, 9.6, 0.8, "charcoal"), Disc(-4, 12.2, -3.4, 8.8, 0.8, "charcoal"), Disc(5.4, 11, -3.4, 5, 0.8, "lampLight"), Box(5.4, 11, -3.9, 0.7, 5, 0.4, "woodDark"), Box(5.4, 11, -3.9, 5, 0.7, 0.4, "woodDark"),
+                Ball(-4, 3.6, -8, 6.4, "pumpkin", 7.2, 5.4), Ball(-4, 8.6, -9, 5.6, "pumpkin", 5), Row(2, k => Cone(-5.8 + 3.6 * k, 11.4, -8.8, 2.2, 2.8, "pumpkin")), Row(2, k => Box(-5.2 + 2.4 * k, 9.2, -11.6, 0.9, 1, 0.5, "charcoal")), Box(-4, 7.9, -11.7, 0.9, 0.7, 0.5, "petalPink"),
+                Row(2, k => Ball(-5.6 + 3.2 * k, 0.9, -10.8, 2, "paper", 1.6)), Rod(-0.4, 1, -7, 5, 1.4, "pumpkin"), Cyl(6.6, 1, -8.6, 5, 2, "paintBlue"), Cyl(6.6, 2, -8.6, 4, 0.4, "water"));
+            Add("bottle-bank", Cyl(0, 6.6, 0, 18, 13.2), One(PartShape.Dome, 0, 13.2, 0, 18, 18, 18, null, 0, 0, 0), Cyl(0, 0.9, 0, 18.8, 1.8, "charcoal"), Cyl(0, 13.2, 0, 18.6, 1.2, "charcoal"), Cyl(0, 22.8, 0, 2.6, 2.4, "charcoal"), Disc(0, 16.8, -7.2, 5, 1.8, "charcoal"),
+                Row(3, k => Box(3 * Math.Sin(k * 2.0944), 6.8 + 3 * Math.Cos(k * 2.0944), -9.1, 5, 1.6, 0.7, "paper", 0, -120 * k)), Row(3, k => Pyr(3 * Math.Sin(k * 2.0944) + 2.8 * Math.Cos(k * 2.0944), 6.8 + 3 * Math.Cos(k * 2.0944) - 2.8 * Math.Sin(k * 2.0944), -9.1, 3, 2.2, 0.8, "paper", 0, -90 - 120 * k)));
+            Add("walk-light", Cyl(0, 0.8, 0, 6, 1.6, "charcoal"), Cyl(0, 9, 0, 1.8, 17, "graphite"), Box(0, 24, 0, 9, 16, 6, "charcoal"), Disc(0, 28, -3.1, 6, 0.8, "paintRed"), Disc(0, 20, -3.1, 6, 0.8, "paintGreen"), Box(0, 28, -3.7, 1.4, 3.4, 0.5, "paper"),
+                Box(0, 20.2, -3.7, 1.4, 2.6, 0.5, "paper"), Both(Box(0.8, 18.4, -3.7, 0.7, 2, 0.5, "paper", 0, 26)), Both(Box(1.1, 20.6, -3.7, 0.6, 2, 0.5, "paper", 0, 34)), Box(0, 32.2, -1.6, 9, 0.8, 4, "charcoal"), Box(0, 24, -3.6, 8, 0.8, 1.2, "graphite"), Box(0, 11, -1.4, 3.6, 5, 2.4), Disc(0, 11.6, -2.8, 1.6, 0.6, "paper"));
         }
     }
 }

@@ -939,6 +939,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("shirt-and-tie", 459.5, 170, "sky", High, scale: 1.8), P("campfire", 517, 215, "paintRed", High, scale: 1.9), P("armchair", 458, 262, "teal", High, scale: 1.7),
                 P("camp-tent", 519, 320, "paintBlue", High, scale: 1.6), P("fishing-bucket", 456.5, 352, "coral", High, scale: 1.6), P("trophy", 521.5, 420, "gold", High, scale: 1.9),
                 P("mustache-mug", 455, 428, "pumpkin", High, scale: 1.8), P("barbecue-grill", 522, 505, "paintRed", High, scale: 1.45), P("penguin-pair", 459, 502, "paintYellow", High, scale: 1.7));
+
+            // Street. A pavement of pavers with its guide strip, a newsstand, a vending machine, a house for the street's cats.
+            yield return Make("street-corner", "Street Corner", GroundKind.Pavers, "#ffffff",
+                Light("#fbf7ef", 1.15, "#d9d7d2", "#b1aba3", "#756f66"), AmbientKind.None, 0,
+                P("parking-meter", 22, 512, "paintBlue", scale: 1.3), P("newsstand", 62, 509, "paintGreen", scale: 1.15), P("ad-column", 111, 511, "teal", scale: 1.15),
+                P("vending-machine", 311, 511, "paintRed", scale: 1.2), P("cat-house", 353, 507, "teal", scale: 1.2), P("bottle-bank", 396, 510, "paintGreen", scale: 1.2),
+                P("hydrant", 46.2, 479, "paintRed", Medium), P("walk-light", 90.4, 480.5, "paintYellow", Medium, scale: 0.55), P("hydrant", 332.2, 479, "paintYellow", Medium),
+                P("parking-meter", 376.4, 479.5, "coral", Medium, scale: 0.65), P("parking-meter", 4.8, 140, "paintBlue", Medium, scale: 0.8), P("hydrant", 415.2, 175, "paintRed", Medium),
+                P("hydrant", 4.8, 255, "paintYellow", Medium), P("parking-meter", 415.2, 290, "coral", Medium, scale: 0.8), P("walk-light", 4.8, 370, "paintYellow", Medium, scale: 0.7),
+                P("hydrant", 415.2, 405, "paintRed", Medium),
+                P("newsstand", -38, 170, "paintBlue", High, scale: 1.6), P("ad-column", -100, 215, "paintGreen", High, scale: 1.7), P("bench", -41, 262, "woodDark", High, scale: 1.9),
+                P("vending-machine", -98.5, 320, "teal", High, scale: 1.7), P("bottle-bank", -39.5, 352, "paintYellow", High, scale: 1.7), P("lamp", -97, 420, "graphite", High, scale: 1.7),
+                P("cat-house", -38, 440, "coral", High, scale: 1.6), P("mailbox", -105, 508, "paintYellow", High, scale: 1.7), P("walk-light", -34.5, 508, "paintYellow", High, scale: 1.7),
+                P("cat-house", 459.5, 170, "paintBlue", High, scale: 1.6), P("lamp", 517, 215, "graphite", High, scale: 1.7), P("bottle-bank", 458, 262, "paintBlue", High, scale: 1.7),
+                P("newsstand", 519, 320, "coral", High, scale: 1.6), P("walk-light", 456.5, 352, "paintYellow", High, scale: 1.7), P("vending-machine", 521.5, 420, "paintRed", High, scale: 1.7),
+                P("bench", 458, 428, "woodLight", High, scale: 1.9), P("ad-column", 522, 505, "teal", High, scale: 1.7), P("parking-meter", 459, 508, "paintBlue", High, scale: 1.8));
         }
     }
 }

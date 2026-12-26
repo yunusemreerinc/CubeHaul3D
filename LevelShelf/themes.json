@@ -407,6 +407,13 @@
       "unlockAfter": 2,
       "levels": ["dad-penguin-father", "dad-little-hand", "dad-barbecue", "dad-tree-house", "dad-game-of-catch", "dad-lion-cub", "dad-mustache-mug", "dad-camping-night", "dad-evening-paper", "dad-pancake-stack", "dad-wolf-and-pup", "dad-car-wash", "dad-shaving-shelf", "dad-fishing-trip", "dad-watch-gift", "dad-shirt-card", "dad-kite-day", "dad-seahorse-father", "dad-first-bike-ride", "dad-two-pairs-of-boots", "dad-shoulder-ride", "dad-third-sunday", "dad-dad-cup", "dad-workbench"],
       "visual": { "cover": "dad-shirt-card", "cardColor": "#2f74a8", "cardShade": "#1c4a70", "boardColor": "#eff5fa", "tableTint": "#e6eff6", "truckVariant": "standard", "environment": "dads-backyard" }
+    },
+    {
+      "themeId": "street",
+      "name": "Street",
+      "unlockAfter": 2,
+      "levels": ["sidewalk", "grit-bin", "bollard", "street-lamp", "planter-barrier", "recycling-bin", "street-name-sign", "bench", "dog-waste-bin", "cat-shelter", "fire-hydrant", "traffic-camera", "signpost", "storm-drain", "manhole-cover", "advertising-column", "pedestrian-light", "street-cabinet", "utility-pole", "newsstand", "parking-meter", "convex-mirror", "vending-machine", "billboard"],
+      "visual": { "cover": "street-lamp", "cardColor": "#5f7a61", "cardShade": "#3a4d3c", "boardColor": "#f2f5f1", "tableTint": "#e9eee8", "truckVariant": "standard", "environment": "street-corner" }
     }
   ]
 }
