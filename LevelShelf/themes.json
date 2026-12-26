@@ -449,6 +449,13 @@
       "unlockAfter": 2,
       "levels": ["lau-bleach-allowed", "lau-wash-30", "lau-line-dry", "lau-iron-low", "lau-dry-flat", "lau-non-chlorine-bleach", "lau-wash-40", "lau-drip-dry", "lau-gentle-wash", "lau-hand-wash-symbol", "lau-iron-medium", "lau-tumble-dry-low", "lau-do-not-wash", "lau-wash-90", "lau-do-not-iron", "lau-wet-clean", "lau-tumble-dry-normal", "lau-wash-60", "lau-do-not-bleach", "lau-dry-in-shade", "lau-iron-high", "lau-do-not-dry-clean", "lau-dry-clean", "lau-do-not-tumble-dry"],
       "visual": { "cover": "lau-wash-30", "cardColor": "#c9638a", "cardShade": "#8c3f5e", "boardColor": "#fcf1f4", "tableTint": "#f8e6eb", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "chores",
+      "name": "Chores",
+      "unlockAfter": 2,
+      "levels": ["cho-taking-out-trash", "cho-washing-balcony", "cho-kneading-dough", "cho-repotting-plant", "cho-folding-laundry", "cho-duvet-cover-struggle", "cho-fluffing-pillows", "cho-sewing-a-button", "cho-polishing-shoes", "cho-chopping-vegetables", "cho-washing-dishes", "cho-hanging-laundry", "cho-shopping-list", "cho-clearing-the-table", "cho-seasonal-wardrobe-swap", "cho-pet-bath", "cho-tidying-toys", "cho-setting-the-table", "cho-hanging-curtains", "cho-sorting-laundry", "cho-drying-dishes", "cho-cleaning-oven", "cho-organizing-closet", "cho-organizing-pantry"],
+      "visual": { "cover": "cho-washing-dishes", "cardColor": "#e08a5b", "cardShade": "#9c5935", "boardColor": "#fdf3ec", "tableTint": "#fae9de", "truckVariant": "standard" }
     }
   ]
 }

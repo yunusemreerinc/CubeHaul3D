@@ -76,6 +76,7 @@
 - **Social Media:** sosyal medyadan 24 öğe, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana; rafta (§3.65).
 - **Indoor Signs:** bina içinden 24 tabela, acil çıkıştan "buradasınız" haritasına, kolaydan uzmana; rafta (§3.66).
 - **Laundry Symbols:** bakım etiketlerinden 24 sembol, ağartılabilirden kurutma makinesine atılmaza, kolaydan uzmana; rafta (§3.67).
+- **Chores:** evden 24 iş, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana; rafta (§3.68).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -106,7 +107,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9310 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8753'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9334 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8777'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9836,6 +9837,53 @@ kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yaln�
 | 23 | **Dry Clean** | `level-9309-lau-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %38 | Expert |
 | 24 | **Do Not Tumble Dry** | `level-9310-lau-do-not-tumble-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %33 | Expert |
 
+### 3.68 Chores: ev işleri (rafta)
+
+Chores teması 24 bölüm: evde her gün yapılan işler, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana
+(`Tools/level-art/draw_chores.py`, kaynaklar `LevelSources/chores/`). Her resim yalnızca aletleri değil, işin yapılışını
+gösteriyor: köpüklü tabağı tutan eldivenli eller, yorgan kılıfının içinde kaybolmuş biri. Çizimlerin hepsi bu projenin
+kendi çizimi; marka ve yazı yok.
+
+- **Tahta:** 48×48. Açık şeftali rengi (`#fbe1cf`) üzerinde bir ev işi; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Çöp çıkarma, balkon yıkama, hamur yoğurma, saksı değiştirme, çamaşır katlama, yorgan kılıfı geçirme,
+  yastık kabartma, düğme dikme, ayakkabı boyama, sebze doğrama, bulaşık yıkama, çamaşır asma, market listesi, sofra
+  toplama, yazlık kışlık değişimi, evcil hayvan banyosu, oyuncak toplama, sofra kurma, perde takma, çamaşır ayırma,
+  bulaşık kurulama, fırın temizliği, dolap düzenleme ve kiler düzenleme.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Washing Dishes. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Taking Out Trash** | `level-9311-cho-taking-out-trash.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Washing Balcony** | `level-9312-cho-washing-balcony.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
+| 3 | **Kneading Dough** | `level-9313-cho-kneading-dough.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
+| 4 | **Repotting Plant** | `level-9314-cho-repotting-plant.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 5 | **Folding Laundry** | `level-9315-cho-folding-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
+| 6 | **Duvet Cover Struggle** | `level-9316-cho-duvet-cover-struggle.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
+| 7 | **Fluffing Pillows** | `level-9317-cho-fluffing-pillows.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 8 | **Sewing a Button** | `level-9318-cho-sewing-a-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
+| 9 | **Polishing Shoes** | `level-9319-cho-polishing-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %79 | Medium |
+| 10 | **Chopping Vegetables** | `level-9320-cho-chopping-vegetables.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 11 | **Washing Dishes** | `level-9321-cho-washing-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 12 | **Hanging Laundry** | `level-9322-cho-hanging-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 13 | **Shopping List** | `level-9323-cho-shopping-list.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 14 | **Clearing the Table** | `level-9324-cho-clearing-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 15 | **Seasonal Wardrobe Swap** | `level-9325-cho-seasonal-wardrobe-swap.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 16 | **Pet Bath** | `level-9326-cho-pet-bath.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 17 | **Tidying Toys** | `level-9327-cho-tidying-toys.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %58 | Hard |
+| 18 | **Setting the Table** | `level-9328-cho-setting-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Hanging Curtains** | `level-9329-cho-hanging-curtains.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %54 | Hard |
+| 20 | **Sorting Laundry** | `level-9330-cho-sorting-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %50 | Hard |
+| 21 | **Drying Dishes** | `level-9331-cho-drying-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 22 | **Cleaning Oven** | `level-9332-cho-cleaning-oven.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 23 | **Organizing Closet** | `level-9333-cho-organizing-closet.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %38 | Expert |
+| 24 | **Organizing Pantry** | `level-9334-cho-organizing-pantry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9900,7 +9948,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs ve Laundry Symbols** (8753 bölüm, 43765 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols ve Chores** (8777 bölüm, 43885 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

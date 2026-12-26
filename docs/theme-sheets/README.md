@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 64 tema / 8753 bölüm, toplam 9309. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 65 tema / 8777 bölüm, toplam 9333. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -289,3 +289,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 70. Laundry Symbols (rafta, 24 bölüm)
 
 ![Laundry Symbols](70-raf-laundry-symbols.png)
+
+## 71. Chores (rafta, 24 bölüm)
+
+![Chores](71-raf-chores.png)
