@@ -1,0 +1,225 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-night-owl",
+  "themeId": "animals",
+  "name": "Owl on a Night Watch",
+  "picture": {
+    "width": 18,
+    "height": 18,
+    "palette": [
+      "#25305c",
+      "#7a4a21",
+      "#ffd23f",
+      "#17101f",
+      "#ff8c1a",
+      "#d9a066",
+      "#b5471b"
+    ],
+    "cells": [
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  0,  1,  1,  1,  1,  0,  1,  1,  1,  0,  0,  0,
+       0,  2,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  2,  2,  2,  1,  1,  2,  2,  2,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  0,  0,  0,
+       0,  0,  0,  1,  2,  2,  3,  2,  2,  2,  2,  3,  2,  2,  1,  0,  0,  0,
+       0,  0,  0,  1,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  2,  2,  2,  4,  4,  2,  2,  2,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  1,  4,  1,  1,  1,  1,  1,  0,  2,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  5,  5,  1,  1,  1,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  5,  5,  5,  5,  1,  1,  1,  1,  0,  0,  0,
+       0,  2,  0,  0,  1,  1,  5,  5,  5,  5,  5,  5,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  1,  5,  5,  5,  5,  5,  5,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  1,  1,  5,  5,  5,  5,  1,  1,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  1,  1,  5,  5,  1,  1,  0,  0,  0,  0,  0,  0,
+       6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,
+       6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 77,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 78,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 79,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 82,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 83,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 84,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 94,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 95,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 96,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 97,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 98,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 99,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 100,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 101,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 102,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 103,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 112,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 113,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 114,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 115,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 116,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 117,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 118,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 119,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 120,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 121,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 130,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 131,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 132,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 133,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 134,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 135,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 136,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 137,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 138,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 139,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 149,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 150,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 151,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 154,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 155,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 156,
+          "reveal": "exposed"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.2,
+    "targetWinRate": 0.95,
+    "columns": 4
+  }
+}

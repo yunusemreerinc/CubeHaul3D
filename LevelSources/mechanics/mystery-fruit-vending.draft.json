@@ -1,0 +1,457 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-fruit-vending",
+  "themeId": "fruits",
+  "name": "Fruit Vending Machine",
+  "picture": {
+    "width": 24,
+    "height": 22,
+    "palette": [
+      "#25305c",
+      "#ffd23f",
+      "#e0394a",
+      "#ffffff",
+      "#7f8894",
+      "#2e7d4f",
+      "#7b4bb3",
+      "#ff8c1a",
+      "#6cbf4a",
+      "#17101f",
+      "#7a4a21"
+    ],
+    "cells": [
+       0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  2,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  2,  0,  0,  0,
+       0,  2,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  3,  3,  3,  3,  4,  3,  3,  3,  3,  4,  3,  3,  3,  3,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  3,  3,  5,  3,  4,  3,  3,  5,  3,  4,  3,  3,  5,  3,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  3,  6,  6,  3,  4,  3,  7,  7,  3,  4,  3,  8,  8,  3,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  6,  6,  6,  6,  4,  7,  7,  7,  7,  4,  8,  8,  8,  8,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  6,  6,  6,  6,  4,  7,  7,  7,  7,  4,  8,  8,  8,  8,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  3,  6,  6,  3,  4,  3,  7,  7,  3,  4,  3,  8,  8,  3,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  3,  3,  3,  3,  3,  4,  3,  3,  3,  3,  4,  3,  3,  3,  3,  3,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  9,  9,  9,  9,  9,  9,  9,  9,  9,  9,  2,  2,  1,  1,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  9,  9,  9,  9,  9,  9,  9,  9,  9,  9,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  9,  9,  9,  9,  9,  9,  9,  9,  9,  9,  2,  2,  4,  4,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+      10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10,
+      10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10
+    ]
+  },
+  "edges": "sides",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 147,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 148,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 149,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 150,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 151,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 153,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 154,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 155,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 156,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 158,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 159,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 160,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 161,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 162,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 171,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 172,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 173,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 174,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 175,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 177,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 178,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 179,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 180,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 182,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 183,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 184,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 185,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 186,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 195,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 196,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 197,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 198,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 199,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 201,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 202,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 203,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 204,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 206,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 207,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 208,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 209,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 210,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 219,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 220,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 221,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 222,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 223,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 225,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 226,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 227,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 228,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 230,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 231,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 232,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 233,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 234,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 243,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 244,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 245,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 246,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 247,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 249,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 250,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 251,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 252,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 254,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 255,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 256,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 257,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 258,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 267,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 268,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 269,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 270,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 271,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 273,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 274,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 275,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 276,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 278,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 279,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 280,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 281,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 282,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 291,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 292,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 293,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 294,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 295,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 297,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 298,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 299,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 300,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 302,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 303,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 304,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 305,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 306,
+          "reveal": "exposed"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "seed": 4,
+    "shuffle": 0.2,
+    "targetWinRate": 0.58,
+    "columns": 4
+  }
+}

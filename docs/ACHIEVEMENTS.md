@@ -33,7 +33,7 @@ o anda hesaplanır (`AchievementFacts.From`):
 | `kind` | Sayılan |
 |---|---|
 | `levels` | Farklı bölümler. Bir bölümün zorlukları tek bölüm sayılır |
-| `themes` | Bütün bölümleri kazanılmış temalar (her bölümün bir zorluğu yeter) |
+| `themes` | Bütün bölümleri kazanılmış temalar (her bölümün bir zorluğu yeter; temaya sonradan eklenenler de sayılır, açılmış başarım kapanmaz) |
 | `cubes` | Kazanılan bölümlerin küpleri. Her bölüm **ve her zorluğu** bir kez; kazanmak bütün küpleri toplamak demektir |
 | `perfect-levels` | 3 yıldızla kazanılmış farklı bölümler. Yıldız kuralında 3 yıldız tam olarak "hiç booster kullanmadan" demektir ([STARS.md](STARS.md)); booster'sız başarım da bunu sayar |
 

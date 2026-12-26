@@ -44,7 +44,8 @@ namespace CubeHaul.Tests.EditMode
             var field = new CubeField(level.Picture);
             Board board = level.CreateBoard();
             Assert.That(field.CellCount, Is.EqualTo(board.CellCount));
-            Assert.That(field.VisibleCount, Is.EqualTo(board.Remaining));
+            Assert.That(field.VisibleCount, Is.EqualTo(level.Picture.CubeCount));
+            Assert.That(board.Remaining, Is.EqualTo(level.CubeCount), "with the cubes under others (Task 46)");
             double cs = DesignLayout.CellSize(field.Width, field.Height);
             Assert.That(field.CellSize, Is.EqualTo(cs).Within(1e-9));
             for (int i = 0; i < field.CellCount; i++)

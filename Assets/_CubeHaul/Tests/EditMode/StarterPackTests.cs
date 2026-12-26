@@ -50,7 +50,7 @@ namespace CubeHaul.Tests.EditMode
 
         static string FileText(string levelId)
         {
-            string file = Directory.GetFiles(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content"), "level-*-" + levelId + ".level.json").Single();
+            string file = Path.Combine(TestLevels.ContentDir, TestLevels.FileOf(levelId));
             return File.ReadAllText(file).Replace("\r\n", "\n");
         }
 
@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
         }
 
         [Test]
@@ -593,7 +593,7 @@ namespace CubeHaul.Tests.EditMode
             // A 36 x 36 strawberry first, in the place of cube-hunt's 29 x 29 one (retired: its file stays, no theme plays it),
             // and cube-hunt's Watermelon last, moved from Nature (its file unchanged: themes.json places it); the 22 fruits
             // between them by difficulty, the twelve added later LevelsToBeAdded's ten and its expansions' sixty among them (94 in all).
-            Assert.That(fruits.LevelIds, Is.EqualTo(new[] { "fruit-strawberry", "fruit-gooseberry", "fruit-rambutan",
+            Assert.That(TestLevels.ClassicOf("fruits"), Is.EqualTo(new[] { "fruit-strawberry", "fruit-gooseberry", "fruit-rambutan",
                 "fr7-salal-calyx-stars", "fruit-apple", "fruit-pomegranate", "fruit-starfruit", "fruit-quince",
                 "fruit-loquat", "fruit-mangosteen", "fruit-cherimoya", "fruit-tamarind", "fruit-salak",
                 "fruit-black-mulberry", "fruit-indian-jujube", "fruit-rosehip-branch", "fruit-kumquat",
@@ -866,7 +866,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(TestLevels.Themes.Themes.First().ThemeId, Is.EqualTo("animals"), "in the game, first");
             // The first eight (cube-hunt's Fish, Rubber Duck and Cat, the starter pack's five; their files unchanged) and
             // the sixteen added animals and LevelsToBeAdded's ten and its expansions' sixty among them by difficulty (94 in all); the Fox still closes the theme.
-            Assert.That(animals.LevelIds, Is.EqualTo(new[] { "fish", "chick", "animal-firefly",
+            Assert.That(TestLevels.ClassicOf("animals"), Is.EqualTo(new[] { "fish", "chick", "animal-firefly",
                 "animal-praying-mantis", "animal-flying-squirrel", "animal-wombat", "animal-echidna",
                 "animal-winter-stoat", "an3-star-nosed-mole", "an3-tasmanian-devil-chest-stripe",
                 "an3-blue-footed-booby", "an4-numbat-tapered-stripes", "an4-secretary-bird-quills",
@@ -942,7 +942,7 @@ namespace CubeHaul.Tests.EditMode
             // The first nine (cube-hunt's Mushroom, Sunset and Ringed Planet, the starter pack's five, Tulip among them;
             // their files unchanged) and the fifteen added sights and LevelsToBeAdded's ten and its expansions' sixty among them by difficulty (94 in all); the Leaf still opens
             // the theme and the Sunflower closes it.
-            Assert.That(TestLevels.Themes.Find("nature").LevelIds, Is.EqualTo(new[] { "leaf", "nature-geyser",
+            Assert.That(TestLevels.ClassicOf("nature"), Is.EqualTo(new[] { "leaf", "nature-geyser",
                 "nature-basalt-columns", "nature-ice-cave", "nature-obsidian-flow", "nature-avalanche-fan",
                 "nature-living-root-bridge", "nature-inclined-shale", "na3-sinking-stream",
                 "na3-solifluction-terraces", "na3-coastal-blowhole", "na3-freshwater-tufa", "na3-polygonal-mudcracks",
@@ -1026,7 +1026,7 @@ namespace CubeHaul.Tests.EditMode
             // The first eight (cube-hunt's Car, Bus and Rocket, the starter pack's five; their files unchanged) and the
             // sixteen added vehicles and LevelsToBeAdded's ten and its expansions' sixty among them by difficulty (94 in all); the Race Car closes the
             // earlier ones, LevelsToBeAdded's Single-Cab Track Maintainer (harder still) the theme.
-            Assert.That(TestLevels.Themes.Find("cars").LevelIds, Is.EqualTo(new[] { "car", "scooter",
+            Assert.That(TestLevels.ClassicOf("cars"), Is.EqualTo(new[] { "car", "scooter",
                 "ca3-short-wheelbase-forward-doors", "ca6-forward-sliding-city-door", "ca6-rear-fender-skirt",
                 "ca7-opposed-rear-doors", "bus", "vehicle-dune-buggy", "vehicle-city-microcar",
                 "vehicle-gullwing-coupe", "vehicle-fastback-coupe", "vehicle-popup-headlight-sportscar",
@@ -3838,7 +3838,7 @@ namespace CubeHaul.Tests.EditMode
             LevelPack pack = StarterPack.ReadLetters();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LetterIds));
-            Assert.That(Themes().Find("letters").LevelIds, Is.EqualTo(StarterPack.LetterIds), "the Letters theme is the English alphabet, A first");
+            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo(StarterPack.LetterIds), "the Letters theme is the English alphabet, A first");
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -4002,9 +4002,11 @@ namespace CubeHaul.Tests.EditMode
             LevelRepository repo = Repo();
             foreach (ThemeDefinition theme in Themes().Themes)
             {
-                double[] win = theme.LevelIds.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // Task 60's levels start easy again with each new rule, after these: ContentPackTests has their curve.
+                string[] classic = theme.LevelIds.Where(id => !repo.Get(id).HasMechanics).ToArray();
+                double[] win = classic.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 for (int i = 1; i < win.Length; i++)
-                    Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {theme.LevelIds[i]} is not easier than {theme.LevelIds[i - 1]}");
+                    Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {classic[i]} is not easier than {classic[i - 1]}");
                 // A pack's levels (the starter pack's five, the twelve robots…): each harder than the one before, up to Expert.
                 // The 26 letters and the themes of 24 cannot each be harder (24 random games measure about 16 steps): never
                 // easier, and at most two levels in a row on the same step.
@@ -4025,7 +4027,7 @@ namespace CubeHaul.Tests.EditMode
             }
             // Letters and numbers keep their natural order.
             ThemeSet themes = Themes();
-            Assert.That(themes.Find("letters").LevelIds, Is.EqualTo("abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c)));
+            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo("abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c)));
             Assert.That(themes.Find("numbers").LevelIds.Where(id => !StarterPack.RomanIds.Contains(id)), Is.EqualTo(Enumerable.Range(0, 100).Select(n => "number-" + n)));
         }
 

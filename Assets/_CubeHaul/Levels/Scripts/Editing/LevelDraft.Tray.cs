@@ -210,6 +210,39 @@ namespace CubeHaul.Levels.Editing
             return changed;
         }
 
+        /// <summary>
+        /// Makes multi-color crates (Task 45) of the tray's classic ones: up to this many pairs of different colors, the front
+        /// ones first, each swapping half of the smaller one's trucks. The tray's totals stay the same. How many pairs it
+        /// mixed; whether the tray can still be won is the solver's question.
+        /// </summary>
+        public int MixCrates(int pairs)
+        {
+            if (Tray == null) return 0;
+            int mixed = 0;
+            for (; mixed < pairs; mixed++)
+                if (!MixOnePair()) break;
+            return mixed;
+        }
+
+        bool MixOnePair()
+        {
+            var crates = new List<(int column, int row, BlockDefinition crate)>();
+            for (int c = 0; c < Tray.Columns.Length; c++)
+                for (int r = 0; r < Tray.Columns[c].Length; r++)
+                    if (Tray.Columns[c][r].Quota == null && Tray.Columns[c][r].Count >= 2) crates.Add((c, r, CrateAt(c, r)));
+            crates.Sort((x, y) => x.row != y.row ? x.row - y.row : x.column - y.column); // the front ones first
+            for (int j = 1; j < crates.Count; j++)
+                for (int i = 0; i < j; i++)
+                {
+                    BlockDefinition a = crates[i].crate, b = crates[j].crate;
+                    if (a.Color == b.Color) continue;
+                    int swap = Math.Min(a.Count, b.Count) / 2;
+                    return SetCrateQuota(crates[i].column, crates[i].row, new[] { new ColorQuota(a.Color, a.Count - swap), new ColorQuota(b.Color, swap) }) &&
+                           SetCrateQuota(crates[j].column, crates[j].row, new[] { new ColorQuota(b.Color, b.Count - swap), new ColorQuota(a.Color, swap) });
+                }
+            return false;
+        }
+
         void TakeOff(int color, int trucks)
         {
             int deepest = Tray.Columns.Max(c => c.Length);

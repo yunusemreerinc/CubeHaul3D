@@ -1,0 +1,188 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-gumball-jar",
+  "themeId": "fruits",
+  "name": "Jar of Fruit Gumballs",
+  "picture": {
+    "width": 18,
+    "height": 20,
+    "palette": [
+      "#c4a3e8",
+      "#e0394a",
+      "#bfe3f7",
+      "#6cbf4a",
+      "#ffd23f",
+      "#ff8c1a",
+      "#7b4bb3",
+      "#7a4a21"
+    ],
+    "cells": [
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  1,  1,  2,  2,  2,  2,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,
+       0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  0,  0,  2,  2,  2,  2,  3,  3,  2,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  0,  2,  2,  4,  4,  2,  3,  3,  2,  5,  5,  2,  2,  2,  2,  0,  0,
+       0,  0,  2,  2,  4,  4,  2,  2,  2,  2,  5,  5,  2,  2,  2,  2,  0,  0,
+       0,  0,  2,  2,  2,  2,  2,  2,  6,  6,  2,  2,  6,  6,  2,  2,  0,  0,
+       0,  0,  2,  2,  2,  5,  5,  2,  6,  6,  2,  2,  6,  6,  2,  2,  0,  0,
+       0,  0,  0,  2,  2,  5,  5,  2,  2,  2,  3,  3,  2,  2,  2,  0,  0,  0,
+       0,  0,  0,  2,  2,  2,  2,  4,  4,  2,  3,  3,  2,  2,  2,  0,  0,  0,
+       0,  0,  0,  0,  2,  2,  2,  4,  4,  2,  2,  2,  2,  2,  0,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  4,  4,  1,  1,  1,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  4,  4,  1,  1,  1,  1,  1,  0,  0,  0,
+       0,  0,  0,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  1,  0,  0,  0,
+       7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 133,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 134,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 148,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 149,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 151,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 152,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 154,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 155,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 166,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 167,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 172,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 173,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 188,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 189,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 192,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 193,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 203,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 204,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 206,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 207,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 210,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 211,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 221,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 222,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 226,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 227,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 241,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 242,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 244,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 245,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 259,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 260,
+          "reveal": "exposed"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.2,
+    "targetWinRate": 1,
+    "columns": 4
+  }
+}

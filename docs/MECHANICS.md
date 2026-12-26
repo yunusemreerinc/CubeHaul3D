@@ -622,21 +622,22 @@ kapıları bilir. İpucunun tahtası (`CopyAsSeen`) aynı kilitlerle oynar, `Ope
 
 - `LevelDraft`: `SetMystery`, `MysteryAt`, `MysteryCubes`; `SetIce(x, y, katman 0..3)`, `IceAt`, `IceCubes`;
   `SetKey(x, y, ad|null)`, `SetLock(x, y, ad|null)` (küpte kilitli küp, boşta kapı), `KeyAt`, `LockAt`, `KeyCubes`,
-  `Locks`, `HasKeys`; `HasMechanics` ([`LEVEL_EDITOR.md`](LEVEL_EDITOR.md)). Pencere araçları Görev 59'da.
+  `Locks`, `HasKeys`; `HasMechanics` ([`LEVEL_EDITOR.md`](LEVEL_EDITOR.md)). Pencere araçları: [`LEVEL_EDITOR.md`](LEVEL_EDITOR.md).
 - `LevelDraft.HasMultiColor`: çok renkli tepsi dosyadan gelir ve olduğu gibi korunur; resim değişince tepsi her tepsi
-  gibi silinir, yeniden üretim klasik kasa verir. Kasa kotalarını düzenleyen pencere aracı yok (Görev 59).
+  gibi silinir, yeniden üretim klasik kasa verir. `MixCrates(n)` n kez iki kasanın yarısını takas eder (Görev 60).
 - `LevelDraft`: `SetUnder(x, y, renk|-1)`, `UnderAt`, `StackedCubes`, `HasStacked` (Görev 46). Alt küp eklemek tepsiyi
-  değiştirmez; `Problems` eksik kamyonu söyler. Pencere aracı yok (Görev 59).
+  değiştirmez; `Problems` eksik kamyonu söyler.
 - `LevelDraft`: `SetRoadOnCollect(x, y, kenar, toplanacakX, toplanacakY)`, `SetRoadOnKey(x, y, kenar, ad)`,
   `ClearRoad`, `RoadAt`, `RoadOpenings`, `HasRoads` (Görev 47). Yol açılması anahtarlarla birleşir; gizem, buz ve katman
-  eklenmez. Pencere aracı yok (Görev 59).
+  eklenmez.
 - `LevelDraft`: `SetCargoCapacity(1..4)`, `CargoCapacity`, `HasBigTrucks` (Görev 48). Başka mekanikle birleşmez; tepsi
-  korunur, zorluk düşer. Pencere aracı yok (Görev 59).
+  korunur, zorluk düşer.
 - `LevelDraft`: `SetChallenge(bütçe, taktikler)`, `ClearChallenge`, `Challenge`, `HasChallenge` (Görev 49). Başka
-  mekanikle birleşmez; tepsi ve zorluk korunur (oyun değişmez). Pencere aracı yok (Görev 59).
+  mekanikle birleşmez; tepsi ve zorluk korunur (oyun değişmez).
 - **CubeHaul ▸ Levels ▸ Play Mystery Sample** / **Play Ice Sample** / **Play Keys Sample** / **Play Multi-Color Sample** / **Play Stacked Sample** / **Play Road Sample** / **Play Big Truck Sample** / **Play Challenge Sample**: örnek bölümü oyun sahnesinde oynatır
   (`EditorTestLevel`).
-- **Yayın yok:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. Editörün
+- **Yayın:** `published-levels.json`'a mekanikli içerik ancak onaylı bir içerik planıyla eklenir. İlk plan Görev 60'ın 60 bölümü
+  ([CONTENT_PACK_100.md](CONTENT_PACK_100.md)). Editörün
   **Add to catalog** düğmesi, planın onaylandığı açıkça işaretlenmedikçe mekanikli bölümü reddeder
   ([LEVEL_EDITOR.md](LEVEL_EDITOR.md) §2.4).
 - **Boss (Görev 50):** farklı mekanikler aynı bölümde değil, ayrı aşamalarda buluşur ([BOSS.md](BOSS.md)). Aşamada challenge

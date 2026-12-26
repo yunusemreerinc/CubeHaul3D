@@ -1,0 +1,155 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-nesting-hen",
+  "themeId": "animals",
+  "name": "Hen Hiding Her Eggs",
+  "picture": {
+    "width": 20,
+    "height": 18,
+    "palette": [
+      "#bfe3f7",
+      "#e0394a",
+      "#ffffff",
+      "#17101f",
+      "#ff8c1a",
+      "#f6deb0",
+      "#7a4a21",
+      "#d9a066",
+      "#6cbf4a"
+    ],
+    "cells": [
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2,  2,  2,  0,  0,  0,
+       0,  2,  0,  0,  0,  0,  0,  0,  0,  0,  0,  2,  2,  2,  2,  3,  2,  2,  0,  0,
+       0,  2,  2,  0,  0,  0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  4,  4,  4,
+       0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  4,  0,  0,
+       0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  0,  0,
+       0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  1,  1,  0,  0,
+       0,  0,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  2,  0,  0,  0,  0,
+       0,  0,  0,  2,  2,  2,  5,  2,  2,  2,  5,  2,  2,  2,  5,  2,  0,  0,  0,  0,
+       0,  0,  0,  2,  2,  5,  5,  5,  2,  5,  5,  5,  2,  5,  5,  5,  0,  0,  0,  0,
+       0,  6,  6,  6,  6,  5,  5,  5,  6,  5,  5,  5,  6,  5,  5,  5,  6,  6,  6,  0,
+       0,  0,  6,  6,  6,  6,  5,  6,  6,  6,  5,  6,  6,  6,  5,  6,  6,  6,  0,  0,
+       0,  0,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  7,  0,  0,
+       0,  0,  0,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  0,  0,  0,
+       8,  8,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  8,  8,
+       8,  8,  8,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  8,  8,  8,
+       8,  8,  8,  8,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  6,  8,  8,  8,  8
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 186,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 190,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 194,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 205,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 206,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 207,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 209,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 210,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 211,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 213,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 214,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 215,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 225,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 226,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 227,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 229,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 230,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 231,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 233,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 234,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 235,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 246,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 250,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 254,
+          "reveal": "neighborCollected"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "seed": 3,
+    "shuffle": 0.6,
+    "targetWinRate": 0.68,
+    "columns": 4
+  }
+}

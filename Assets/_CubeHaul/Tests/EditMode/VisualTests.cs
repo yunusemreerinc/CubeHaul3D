@@ -31,7 +31,9 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelDefinition level = Repo.Get(id);
             PictureDefinition p = level.Picture;
-            List<RoadPiece> pieces = RoadGeometry.Build(p.Width, p.Height, level.Edges);
+            Board board = level.CreateBoard();
+            RoadOpening[] openings = Enumerable.Range(0, board.RoadOpeningCount).Select(board.RoadOpeningAt).ToArray();
+            List<RoadPiece> pieces = RoadGeometry.Build(p.Width, p.Height, level.Edges, openings);
             RectD field = DesignLayout.Field(p.Width, p.Height);
             RoadPiece[] asphalt = pieces.Where(x => x.Kind == RoadPieceKind.Asphalt).ToArray();
             double tunnelTop = SimConstants.TunnelY - SimConstants.TunnelHeight / 2;
@@ -41,8 +43,6 @@ namespace CubeHaul.Tests.EditMode
             // there either); and no truck ever drives through a wall.
             double margin = RoadLayout.RoadGap - RoadLayout.RoadWidth / 2;
             RectD approach = RectD.FromMinMax(field.XMin - margin, field.YMin - margin, field.XMax + margin, field.YMax + margin);
-            RectD[] walls = pieces.Where(x => x.Kind == RoadPieceKind.Wall).Select(x => x.Rect).ToArray();
-            Board board = level.CreateBoard();
             var roads = RoadPathPlanner.ForBoard(board);
             int checkedPoints = 0;
             for (int round = 0; round < 40; round++)
@@ -51,6 +51,8 @@ namespace CubeHaul.Tests.EditMode
                 {
                     int cell = board.PickTarget(c);
                     if (cell < 0) continue;
+                    // The walls as they stand: a way in that opened (Task 47) has sunk its own.
+                    RectD[] walls = pieces.Where(x => x.Kind == RoadPieceKind.Wall && (x.Opening < 0 || !board.IsRoadOpen(x.Opening))).Select(x => x.Rect).ToArray();
                     TruckRoute route = roads.PlanTruck(cell);
                     var points = route.Out.ToList();
                     for (int k = 1; k < points.Count; k++)
