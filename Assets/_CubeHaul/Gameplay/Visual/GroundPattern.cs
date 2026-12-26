@@ -29,6 +29,8 @@ namespace CubeHaul.Gameplay.Visual
         Pavers,
         /// <summary>Commute's station floor: pale slabs with a metro map's lines and stops inlaid.</summary>
         Routes,
+        /// <summary>UI Icons' home screen: rows of pale, rounded app tiles with a simple sign on each.</summary>
+        Apps,
     }
 
     /// <summary>

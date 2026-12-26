@@ -72,6 +72,7 @@
 - **Father's Day:** babalar gününden 24 bölüm, penguen babadan çalışma tezgâhına, kolaydan uzmana; rafta (§3.61).
 - **Street:** sokaktan 24 bölüm, kaldırımdan reklam panosuna, kolaydan uzmana; rafta (§3.62).
 - **Commute:** toplu taşımadan 24 bölüm, para uzatmadan kart dolum makinesine, kolaydan uzmana; rafta (§3.63).
+- **UI Icons:** bir ekranın 24 ikonu, tam ekrandan güç düğmesine, kolaydan uzmana; rafta (§3.64).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -102,7 +103,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9214 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8657'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9238 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8681'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9632,6 +9633,48 @@ kaynaklar `LevelSources/commute/`). Çizimlerin hepsi bu projenin kendi çizimi;
 | 23 | **Platform Screen Door** | `level-9213-platform-screen-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %38 | Expert |
 | 24 | **Card Top-Up Machine** | `level-9214-card-top-up-machine.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %33 | Expert |
 
+### 3.64 UI Icons: arayüz ikonları (rafta)
+
+UI Icons teması 24 bölüm: bluetooth, şarj oluyor, yükleniyor halkası, imleç, QR kod, indir, yükle, hamburger menü,
+kopyala, yapıştır, geri al, ileri al, paylaş, ekran kaydı, yüz tanıma, karanlık mod, ekran döndürme, NFC, hotspot, tam
+ekran, bulut senkronizasyon, ekran görüntüsü, açma kapama düğmesi ve güç düğmesi; kolaydan uzmana
+(`Tools/level-art/draw_ui_icons.py`, kaynaklar `LevelSources/ui-icons/`). Çizimlerin hepsi bu projenin kendi çizimi; bir
+programın ya da üreticinin ikonu kopyalanmadı. QR kod okunmayan bir desen; `face-id` bölümünün adı Face Recognition.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–13 renk.
+- **Kimlikler:** öneksiz (`cursor`, `qr-code` …), Street ve Commute'taki gibi. Adların hiçbiri başka bir bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `ui-icons`, mor kart, kapak Cursor, iki Commute bölümünden sonra açılıyor. Kendi ortamı var:
+  `home-screen` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve ui-icons` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Fullscreen** | `level-9215-fullscreen.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %100 | Easy |
+| 2 | **Upload** | `level-9216-upload.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
+| 3 | **Hotspot** | `level-9217-hotspot.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 4 | **Dark Mode** | `level-9218-dark-mode.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %96 | Easy |
+| 5 | **Undo** | `level-9219-undo.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %92 | Easy |
+| 6 | **Screen Rotation** | `level-9220-screen-rotation.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %92 | Easy |
+| 7 | **Download** | `level-9221-download.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %88 | Medium |
+| 8 | **Copy** | `level-9222-copy.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %83 | Medium |
+| 9 | **Share** | `level-9223-share.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %83 | Medium |
+| 10 | **Loading Spinner** | `level-9224-loading-spinner.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %79 | Medium |
+| 11 | **Redo** | `level-9225-redo.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %75 | Medium |
+| 12 | **Cursor** | `level-9226-cursor.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %75 | Medium |
+| 13 | **Paste** | `level-9227-paste.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %71 | Medium |
+| 14 | **QR Code** | `level-9228-qr-code.level.json` | 48×48 | 2304 | 8 | sides | 5 | 66 | %67 | Medium |
+| 15 | **Hamburger Menu** | `level-9229-hamburger-menu.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %67 | Medium |
+| 16 | **NFC** | `level-9230-nfc.level.json` | 48×48 | 2304 | 13 | sides | 5 | 76 | %62 | Hard |
+| 17 | **Charging** | `level-9231-charging-icon.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %58 | Hard |
+| 18 | **Toggle Switch** | `level-9232-toggle-switch.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %58 | Hard |
+| 19 | **Bluetooth** | `level-9233-bluetooth.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %54 | Hard |
+| 20 | **Cloud Sync** | `level-9234-cloud-sync.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %50 | Hard |
+| 21 | **Screenshot** | `level-9235-screenshot.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %46 | Hard |
+| 22 | **Screen Record** | `level-9236-screen-record.level.json` | 48×48 | 2304 | 11 | sides | 5 | 61 | %42 | Expert |
+| 23 | **Face Recognition** | `level-9237-face-id.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %38 | Expert |
+| 24 | **Power Button** | `level-9238-power-button.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9696,7 +9739,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street ve Commute** (8657 bölüm, 43285 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute ve UI Icons** (8681 bölüm, 43405 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

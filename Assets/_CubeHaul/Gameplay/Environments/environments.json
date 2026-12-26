@@ -2658,6 +2658,47 @@
         { "kind": "turnstile", "x": 520, "y": 505, "color": "paintLilac", "detail": "high", "scale": 1.7 },
         { "kind": "token-stack", "x": 459, "y": 508, "color": "gold", "detail": "high", "scale": 1.9 }
       ]
+    },
+    {
+      "id": "home-screen", "name": "Home Screen", "ground": "apps", "groundTint": "#ffffff",
+      "light": { "sun": "#f8f7fb", "intensity": 1.15, "sky": "#d8d8e4", "equator": "#adacba", "ground": "#72717f" },
+      "ambient": { "kind": "none", "count": 0 },
+      "props": [
+        { "kind": "smartphone", "x": 24, "y": 511, "color": "graphite", "detail": "low", "scale": 1.2 },
+        { "kind": "file-folder", "x": 67, "y": 510, "color": "paintYellow", "detail": "low", "scale": 1.25 },
+        { "kind": "power-key", "x": 111, "y": 511, "color": "paintRed", "detail": "low", "scale": 1.25 },
+        { "kind": "wifi-router", "x": 311, "y": 510, "color": "snow", "detail": "low", "scale": 1.15 },
+        { "kind": "download-tray", "x": 353, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.25 },
+        { "kind": "cursor-arrow", "x": 398, "y": 511, "color": "paintLilac", "detail": "low", "scale": 1.35 },
+        { "kind": "toggle", "x": 46.2, "y": 479, "color": "graphite", "detail": "medium", "scale": 0.7 },
+        { "kind": "cursor-arrow", "x": 90.4, "y": 480.5, "color": "coral", "detail": "medium", "scale": 0.65 },
+        { "kind": "toggle", "x": 332.2, "y": 479, "color": "paintLilac", "detail": "medium", "scale": 0.7 },
+        { "kind": "power-key", "x": 376.4, "y": 479.5, "color": "teal", "detail": "medium", "scale": 0.6 },
+        { "kind": "cursor-arrow", "x": 4.8, "y": 140, "color": "paintBlue", "detail": "medium", "scale": 0.65 },
+        { "kind": "smartphone", "x": 415.2, "y": 175, "color": "paintRed", "detail": "medium", "scale": 0.5 },
+        { "kind": "smartphone", "x": 4.8, "y": 255, "color": "paintGreen", "detail": "medium", "scale": 0.5 },
+        { "kind": "cursor-arrow", "x": 415.2, "y": 290, "color": "coral", "detail": "medium", "scale": 0.65 },
+        { "kind": "cursor-arrow", "x": 4.8, "y": 370, "color": "paintLilac", "detail": "medium", "scale": 0.65 },
+        { "kind": "smartphone", "x": 415.2, "y": 405, "color": "paintBlue", "detail": "medium", "scale": 0.5 },
+        { "kind": "wifi-router", "x": -40, "y": 170, "color": "snow", "detail": "high", "scale": 1.7 },
+        { "kind": "smartphone", "x": -102, "y": 215, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "toggle", "x": -41, "y": 262, "color": "teal", "detail": "high", "scale": 1.9 },
+        { "kind": "file-folder", "x": -98.5, "y": 320, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "cursor-arrow", "x": -40, "y": 352, "color": "paintYellow", "detail": "high", "scale": 1.8 },
+        { "kind": "download-tray", "x": -100, "y": 420, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "power-key", "x": -38, "y": 440, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "speech-bubble", "x": -103, "y": 508, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "smartphone", "x": -38, "y": 508, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "file-folder", "x": 461, "y": 170, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "power-key", "x": 517, "y": 215, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "smartphone", "x": 458, "y": 262, "color": "paintLilac", "detail": "high", "scale": 1.7 },
+        { "kind": "download-tray", "x": 520, "y": 320, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "toggle", "x": 458, "y": 352, "color": "coral", "detail": "high", "scale": 1.9 },
+        { "kind": "wifi-router", "x": 520, "y": 420, "color": "sky", "detail": "high", "scale": 1.7 },
+        { "kind": "cursor-arrow", "x": 458, "y": 428, "color": "teal", "detail": "high", "scale": 1.8 },
+        { "kind": "speech-bubble", "x": 519, "y": 505, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "power-key", "x": 459, "y": 508, "color": "paintRed", "detail": "high", "scale": 1.7 }
+      ]
     }
   ]
 }

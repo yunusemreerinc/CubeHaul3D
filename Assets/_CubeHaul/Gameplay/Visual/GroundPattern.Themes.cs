@@ -82,6 +82,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Argyle: return Argyle;
                 case GroundKind.Pavers: return Pavers;
                 case GroundKind.Routes: return Routes;
+                case GroundKind.Apps: return Apps;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -773,6 +774,29 @@ namespace CubeHaul.Gameplay.Visual
             double stop = Math.Min(Dist(Near(x, 120), Near(y, 60)), Math.Min(Dist(Near(x, 180), Near(y, 120)), Math.Min(Dist(Near(x, 120), Near(y, 120)), Dist(Near(x, 0), Near(y, 0)))));
             c = Mix(Mix(c, Rgb(0xa9adb6), Cover(change - 8)), Rgb(0xf3f2ee), Cover(change - 5.4));
             return Mix(c, Rgb(0xf3f2ee), Cover(stop - 2));
+        }
+
+        static (byte, byte, byte) Apps(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20;
+            (byte, byte, byte) c = Mix(Rgb(0xe3e4ee), Rgb(0xebeaf1), 0.5 + 0.5 * Wave(x, y, 1, 1));
+            // A rounded square to a cell, its corner a circle of 7; one soft color of six.
+            double qx = Math.Max(Math.Abs(u) - 7, 0), qy = Math.Max(Math.Abs(v) - 7, 0), tile = Dist(qx, qy) - 7;
+            int[] colors = { 0xcfdcef, 0xd3e5d2, 0xefdcd2, 0xddd4ec, 0xf0e6c8, 0xcfe5e3 };
+            (byte, byte, byte) app = Rgb(colors[Mod(i + j * 2 + (int)(Rnd(i, j, 191) * 3), 6)]);
+            c = Mix(c, Shade(app, v > 8 ? 0.03 : 0), Cover(tile));
+            // Its sign, paler than the tile: three lines, a ring, a play sign, a plus or four small squares.
+            double sign;
+            switch ((int)(Rnd(i, j, 192) * 5))
+            {
+                case 0: sign = Math.Max(Math.Abs(u) - 7, Math.Abs(Math.Abs(v) < 2.5 ? v : Math.Abs(v) - 5) - 1.2); break;
+                case 1: sign = Math.Abs(Dist(u, v) - 5.6) - 1.4; break;
+                case 2: sign = Math.Max(-4.5 - u, Math.Abs(v) * 0.86 + (u - 5.5) * 0.5); break;
+                case 3: sign = Math.Min(Math.Max(Math.Abs(u) - 6.5, Math.Abs(v) - 1.4), Math.Max(Math.Abs(v) - 6.5, Math.Abs(u) - 1.4)); break;
+                default: sign = Math.Max(Math.Abs(Math.Abs(u) - 3.6), Math.Abs(Math.Abs(v) - 3.6)) - 2.2; break;
+            }
+            return Mix(c, Rgb(0xf4f3f7), Cover(sign));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

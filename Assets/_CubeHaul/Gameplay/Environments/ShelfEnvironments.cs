@@ -971,6 +971,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("escalator", 461, 170, "teal", High, scale: 1.6), P("platform-clock", 517, 215, "paintYellow", High, scale: 1.8), P("ticket-machine", 458, 262, "paintBlue", High, scale: 1.8),
                 P("metro-car", 520, 320, "paintGreen", High, scale: 1.7), P("suitcase", 456.5, 352, "paintLilac", High, scale: 1.7), P("route-map", 521.5, 420, "coral", High, scale: 1.7),
                 P("bench", 458, 428, "teal", High, scale: 1.9), P("turnstile", 520, 505, "paintLilac", High, scale: 1.7), P("token-stack", 459, 508, "gold", High, scale: 1.9));
+
+            // UI Icons. A phone's home screen: rows of app tiles, a phone, a switch, a cursor and the other signs standing on it.
+            yield return Make("home-screen", "Home Screen", GroundKind.Apps, "#ffffff",
+                Light("#f8f7fb", 1.15, "#d8d8e4", "#adacba", "#72717f"), AmbientKind.None, 0,
+                P("smartphone", 24, 511, "graphite", scale: 1.2), P("file-folder", 67, 510, "paintYellow", scale: 1.25), P("power-key", 111, 511, "paintRed", scale: 1.25),
+                P("wifi-router", 311, 510, "snow", scale: 1.15), P("download-tray", 353, 510, "paintBlue", scale: 1.25), P("cursor-arrow", 398, 511, "paintLilac", scale: 1.35),
+                P("toggle", 46.2, 479, "graphite", Medium, scale: 0.7), P("cursor-arrow", 90.4, 480.5, "coral", Medium, scale: 0.65), P("toggle", 332.2, 479, "paintLilac", Medium, scale: 0.7),
+                P("power-key", 376.4, 479.5, "teal", Medium, scale: 0.6), P("cursor-arrow", 4.8, 140, "paintBlue", Medium, scale: 0.65), P("smartphone", 415.2, 175, "paintRed", Medium, scale: 0.5),
+                P("smartphone", 4.8, 255, "paintGreen", Medium, scale: 0.5), P("cursor-arrow", 415.2, 290, "coral", Medium, scale: 0.65), P("cursor-arrow", 4.8, 370, "paintLilac", Medium, scale: 0.65),
+                P("smartphone", 415.2, 405, "paintBlue", Medium, scale: 0.5),
+                P("wifi-router", -40, 170, "snow", High, scale: 1.7), P("smartphone", -102, 215, "coral", High, scale: 1.7), P("toggle", -41, 262, "teal", High, scale: 1.9),
+                P("file-folder", -98.5, 320, "paintBlue", High, scale: 1.7), P("cursor-arrow", -40, 352, "paintYellow", High, scale: 1.8), P("download-tray", -100, 420, "coral", High, scale: 1.6),
+                P("power-key", -38, 440, "paintGreen", High, scale: 1.7), P("speech-bubble", -103, 508, "paintGreen", High, scale: 1.6), P("smartphone", -38, 508, "teal", High, scale: 1.6),
+                P("file-folder", 461, 170, "paintYellow", High, scale: 1.7), P("power-key", 517, 215, "paintBlue", High, scale: 1.7), P("smartphone", 458, 262, "paintLilac", High, scale: 1.7),
+                P("download-tray", 520, 320, "paintLilac", High, scale: 1.6), P("toggle", 458, 352, "coral", High, scale: 1.9), P("wifi-router", 520, 420, "sky", High, scale: 1.7),
+                P("cursor-arrow", 458, 428, "teal", High, scale: 1.8), P("speech-bubble", 519, 505, "coral", High, scale: 1.6), P("power-key", 459, 508, "paintRed", High, scale: 1.7));
         }
     }
 }

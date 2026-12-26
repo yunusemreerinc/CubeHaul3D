@@ -197,6 +197,7 @@ namespace CubeHaul.Gameplay.Environments
             Fathers();
             Street();
             Commute();
+            Icons();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -732,6 +733,22 @@ namespace CubeHaul.Gameplay.Environments
             Add("platform-clock", Cyl(0, 0.8, 0, 7, 1.6, "charcoal"), Cyl(0, 11, 0, 1.8, 20, "graphite"), Disc(0, 25, 0, 13, 4), Disc(0, 25, -2.1, 10.6, 0.6, "snow"), Ring(4, 0, 25, 4.2, (x, y, a) => Box(x, y, -2.5, 1, 1, 0.4, "charcoal")), Box(0, 26.7, -2.6, 0.9, 3.8, 0.4, "charcoal"), Box(1.2, 25, -2.6, 2.8, 0.9, 0.4, "charcoal"), Disc(0, 25, -2.9, 1.2, 0.4, "paintRed"),
                 Box(0, 14.4, -1, 13, 4, 1.6), Box(-1, 14.4, -1.9, 7, 0.9, 0.4, "paper"), Pyr(3.6, 14.4, -1.9, 2.8, 2.6, 0.4, "paper", 0, -90));
             Add("token-stack", Row(4, k => Cyl(-3.4 + (k % 2) * 0.6, 0.8 + 1.6 * k, 0, 8, 1.4)), Row(2, k => Cyl(5 - 0.5 * k, 0.8 + 1.6 * k, 1, 8, 1.4)), Cyl(-2.8, 6.4, 0, 5.4, 0.4, "paper"), Cyl(4.5, 3.2, 1, 5.4, 0.4, "paper"), Box(-2.8, 6.8, 0, 3.2, 0.4, 1.8, "charcoal"), Box(4.5, 3.6, 1, 3.2, 0.4, 1.8, "charcoal"));
+        }
+
+        // ---- The signs of a screen ----
+
+        static void Icons()
+        {
+            Add("smartphone", Box(0, 1.2, 1, 12, 2.4, 9, "charcoal"), Box(0, 16.4, 0, 16, 29, 2.6), Box(0, 16.8, -1.2, 14, 24.6, 0.8, "night"), Box(0, 27.6, -1.8, 4, 0.9, 0.4, "charcoal"), Box(0, 25, -1.8, 9, 1.4, 0.4, "paper"),
+                Row(9, k => Box(-4.2 + 4.2 * (k % 3), 21.4 - 4.4 * (k / 3), -1.9, 3.1, 3.1, 0.6, new[] { "paintRed", "paintYellow", "paintGreen", "sky", "paintLilac", "coneOrange", "teal", "rose", "lime" }[k])), Box(0, 7.6, -1.9, 11.4, 3.4, 0.6, "graphite"), Row(3, k => Box(-3.4 + 3.4 * k, 7.6, -2.3, 2.2, 2.2, 0.4, k == 1 ? "leafLight" : "paper")));
+            Add("toggle", Both(Disc(6, 7, 0, 14, 5)), Box(0, 7, 0, 12, 14, 5), Both(Disc(6, 7, -1.6, 11.6, 3, "leafLight")), Box(0, 7, -1.6, 12, 11.6, 3, "leafLight"), Disc(6, 7, -3.4, 10, 2.4, "snow"), Box(-5, 7, -3.2, 1.4, 5, 0.6, "snow"));
+            Add("cursor-arrow", Cyl(0, 0.7, 0, 10, 1.4, "charcoal"), Row(8, k => Box(-6.5 + (8.4 - 1.05 * k) * 0.5 + 0.55 * k * 0.5 - 0.25 * k + 3, 9 + 2 * k, 0, 13.4 - 1.7 * k, 2.1, 3)), Box(1.6, 5.4, 0, 3.6, 9, 3, null, 0, 24),
+                Row(6, k => Box(-3.4 - 0.12 * k, 11 + 2 * k, -1.7, 1.6, 2.1, 0.5, "snow")));
+            Add("download-tray", Both(Box(11.4, 6, 0, 3, 10, 12)), Box(0, 2, 0, 25.8, 4, 12), Both(Box(11.4, 11.4, 0, 3.6, 1, 12.6, "paper")), Box(0, 2.2, -6.2, 8, 1.4, 0.6, "paper"), Box(0, 21, 0, 6, 11, 4, "paintGreen"), Pyr(0, 11.4, 0, 16, 9, 4, "paintGreen", 0, 180), Box(-2, 21, -2.2, 1.2, 9, 0.5, "snow"));
+            Add("power-key", Cyl(0, 1.2, 0, 14, 2.4, "charcoal"), Disc(0, 13.4, 0, 22, 4, "graphite"), Disc(0, 13.4, -1.4, 18.6, 3), Ring(20, 0, 13, 5.6, (x, y, a) => a > 55 && a < 125 ? new PropPart[0] : Box(x, y, -3.2, 1.6, 2.1, 0.8, "snow", 0, a)), Box(0, 17, -3.2, 1.8, 7.4, 0.8, "snow"));
+            Add("wifi-router", Box(0, 3, 0, 24, 5, 13), Box(0, 0.4, 0, 20, 0.8, 11, "charcoal"), Row(4, k => Box(-7.5 + 5 * k, 3.4, -6.6, 1.8, 1, 0.5, k == 3 ? "coral" : "leafLight")), Both(Cyl(10, 13, 4, 1.7, 16, "charcoal")), Both(Ball(10, 21, 4, 2.4, "charcoal")),
+                Ball(0, 10, 0, 3, "paintBlue"), Row(2, r => Row(7, k => Box((6 + 4.6 * r) * Math.Sin((k - 3) * 0.26), 10 + (6 + 4.6 * r) * Math.Cos((k - 3) * 0.26), 0, 1.6 + 1.2 * (r + 0.4), 1.7, 1.7, "paintBlue", 0, -(k - 3) * 14.9))));
+            Add("file-folder", Box(-6.4, 18.6, 1.6, 10, 4, 1.4), Box(0, 9.4, 1.6, 26, 17, 1.4), Box(1, 12.4, 0.2, 22, 14, 0.8, "snow", 0, 3), Box(2, 11.4, -0.8, 22, 14, 0.8, "paper", 0, -3), Row(3, k => Box(0, 17 - 2.2 * k, -1.3, 14 - 3 * k, 0.8, 0.4, "graphite")), Box(0, 6.6, -2.4, 27, 13, 1.4, null, 0, 0, -10), Box(-7, 7.6, -3.4, 7, 3, 0.6, "paper", 0, 0, -10));
         }
     }
 }

@@ -421,6 +421,13 @@
       "unlockAfter": 2,
       "levels": ["passing-the-fare", "stop-request-button", "bus-host-service", "sleeping-passenger", "emergency-hammer", "transit-card", "hand-strap", "transit-token", "tactile-paving", "metro-map", "bus-luggage-hold", "timetable", "pier", "turnstile", "escalator", "standing-passengers", "priority-seat", "train-platform", "bike-share-dock", "route-number-sign", "emergency-brake-handle", "door-open-button", "platform-screen-door", "card-top-up-machine"],
       "visual": { "cover": "metro-map", "cardColor": "#3949ab", "cardShade": "#232d6b", "boardColor": "#f1f3fa", "tableTint": "#e8ebf6", "truckVariant": "standard", "environment": "metro-station" }
+    },
+    {
+      "themeId": "ui-icons",
+      "name": "UI Icons",
+      "unlockAfter": 2,
+      "levels": ["fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation", "download", "copy", "share", "loading-spinner", "redo", "cursor", "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch", "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button"],
+      "visual": { "cover": "cursor", "cardColor": "#6c4ee3", "cardShade": "#3f2c94", "boardColor": "#f4f2fd", "tableTint": "#ebe8f8", "truckVariant": "standard", "environment": "home-screen" }
     }
   ]
 }

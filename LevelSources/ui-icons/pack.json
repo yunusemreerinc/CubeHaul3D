@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "UI Icons (fullscreen to power button)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "fullscreen", "name": "Fullscreen", "themeId": "ui-icons", "image": "fullscreen.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "upload", "name": "Upload", "themeId": "ui-icons", "image": "upload.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "hotspot", "name": "Hotspot", "themeId": "ui-icons", "image": "hotspot.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "dark-mode", "name": "Dark Mode", "themeId": "ui-icons", "image": "dark-mode.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "undo", "name": "Undo", "themeId": "ui-icons", "image": "undo.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "screen-rotation", "name": "Screen Rotation", "themeId": "ui-icons", "image": "screen-rotation.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "download", "name": "Download", "themeId": "ui-icons", "image": "download.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.875},
+    {"levelId": "copy", "name": "Copy", "themeId": "ui-icons", "image": "copy.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "share", "name": "Share", "themeId": "ui-icons", "image": "share.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "loading-spinner", "name": "Loading Spinner", "themeId": "ui-icons", "image": "loading-spinner.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.791},
+    {"levelId": "redo", "name": "Redo", "themeId": "ui-icons", "image": "redo.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "cursor", "name": "Cursor", "themeId": "ui-icons", "image": "cursor.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "paste", "name": "Paste", "themeId": "ui-icons", "image": "paste.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "qr-code", "name": "QR Code", "themeId": "ui-icons", "image": "qr-code.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.666},
+    {"levelId": "hamburger-menu", "name": "Hamburger Menu", "themeId": "ui-icons", "image": "hamburger-menu.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "nfc", "name": "NFC", "themeId": "ui-icons", "image": "nfc.png", "gridSize": 48, "maxColors": 13, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "charging-icon", "name": "Charging", "themeId": "ui-icons", "image": "charging-icon.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "toggle-switch", "name": "Toggle Switch", "themeId": "ui-icons", "image": "toggle-switch.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "bluetooth", "name": "Bluetooth", "themeId": "ui-icons", "image": "bluetooth.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.541},
+    {"levelId": "cloud-sync", "name": "Cloud Sync", "themeId": "ui-icons", "image": "cloud-sync.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "screenshot", "name": "Screenshot", "themeId": "ui-icons", "image": "screenshot.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "screen-record", "name": "Screen Record", "themeId": "ui-icons", "image": "screen-record.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.416},
+    {"levelId": "face-id", "name": "Face Recognition", "themeId": "ui-icons", "image": "face-id.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.375},
+    {"levelId": "power-button", "name": "Power Button", "themeId": "ui-icons", "image": "power-button.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.333}
+  ]
+}
