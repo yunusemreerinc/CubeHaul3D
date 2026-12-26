@@ -94,6 +94,9 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Valentine's Day | Cupid's Arrow, Red Rose in a Vase, Love Potion, Valentine Teddy, Heart Cake, Toast for Two, Swan Couple, Penguin Couple, Heart Lollipop, Tandem Ride, Heart Balloons, Bouquet of Roses, Valentine Mailbox, Two Lovebirds, February Fourteenth, Shared Umbrella, Heart Locket, Carved Heart Tree, Candlelight Dinner, Heart Latte, Candy Hearts, Love Lock, Dipped Strawberries, Tunnel of Love (Sevgililer Günü'nden 24 bölüm, rafta; [LEVEL_PACK.md §3.58](LEVEL_PACK.md)) | 2 Cute Monsters bölümü |
 | Birthday | Three-Tier Birthday Cake, Musical Chairs, Balloon Dog, Stack of Presents, Birthday Train, Kitten and Cupcake, Birthday Sundae, Bunch of Party Balloons, Make a Wish, Puppy in a Party Hat, Surprise in the Box, Slice of Birthday Cake, Rabbit in the Hat, Party Clown, Party Punch Bowl, Party Bunting, Birthday Card, Party Invitation, Birthday Badge, Paper Party Crown, Number Ten Balloons, Cake Pops, Jar of Party Sweets, Pin the Tail (doğum günü partisinden 24 bölüm, rafta; [LEVEL_PACK.md §3.59](LEVEL_PACK.md)) | 2 Valentine's Day bölümü |
 
+Görev 60'tan beri Animals, Nature, Cars, Letters ve Fruits'in sonunda on ikişer mekanikli bölüm daha var; liste ve ölçümler
+[CONTENT_REPORT.md](CONTENT_REPORT.md)'de. Bu bölümlerin beş zorluğu yoktur, menüde doğrudan açılırlar.
+
 Görev 22'nin başlangıç paketi her temaya beş bölüm ekledi ve bölümleri zorluk sırasına yerleştirdi
 ([LEVEL_PACK.md](LEVEL_PACK.md)).
 

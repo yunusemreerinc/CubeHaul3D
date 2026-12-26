@@ -338,13 +338,17 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(launched.Where(t => !before.Any(o => o.truck == t.truck)).All(t => t.route.RoadVersion >= 1), Is.True, "every later truck on the new network");
         }
 
-        [Test]
-        public void NoTruckDrivesThroughAWallOrAFullCell()
+        /// <summary>The sample (null) and the game's own levels with roads (Task 60).</summary>
+        static IEnumerable<TestCaseData> RoadLevels() => new[] { new TestCaseData((string)null) }
+            .Concat(TestLevels.Cases(TestLevels.MechanicIds.Where(id => TestLevels.Content.Get(id).Rules.Has(Mechanics.RoadsName))));
+
+        [TestCaseSource(nameof(RoadLevels))]
+        public void NoTruckDrivesThroughAWallOrAFullCell(string levelId)
         {
             // Every reachable cube, every so often while the sample is played: the board says it is reachable, and the
             // planner finds a way in through an open side and open cells only.
             // Nobody listens for RoadOpened here: the session must still count the openings it tells (no endless loop).
-            GameSession s = GameSession.For(Sample());
+            GameSession s = GameSession.For(levelId == null ? Sample() : TestLevels.Content.Get(levelId));
             int checkedRoutes = 0;
             s.TruckLaunched += t => checkedRoutes += Check(s, t.Route);
             int frame = 0;

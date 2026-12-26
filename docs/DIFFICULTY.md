@@ -87,7 +87,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 8488 bölümün hepsinde (oyundaki 447'si ve raftakiler) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
+**Sonuç:** 8488 klasik bölümün hepsinde (oyundaki 447'si ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
 - University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
 - `active-theme-expansion-2/3/4`'ten 25 bölümün Medium'u bandın altında (%21–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
 - Bu 25 bölümün dördü oyunda: Food'un Bibimbap Bowl'u (Very Easy %79, Easy %71, Medium %21) ile Focaccia Tray'i (Medium %42), Fruits'in Black Sapote'u (%54) ile Cornelian Cherry'si (%50).
@@ -147,7 +147,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 446 bölümün resmi (raftakilerinki `LevelShelf/docs/levels`'ta).
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 506 bölümün resmi (Görev 60'ın 60 mekanikli bölümünde zorluk yok: tek resim) (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,

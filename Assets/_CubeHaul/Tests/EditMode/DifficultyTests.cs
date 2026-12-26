@@ -47,11 +47,12 @@ namespace CubeHaul.Tests.EditMode
             ThemeSet themes = Themes();
             LevelRepository levels = Levels(), files = TierFiles();
             // The retired levels keep theirs (cube-hunt's Strawberry: its files stay as they were published).
-            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).Concat(themes.Retired).ToArray();
+            // A level with mechanics has none (Task 60): its own file is the one played.
+            string[] themed = themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).Concat(themes.Retired).ToArray();
             Assert.That(tiers.Levels, Is.EquivalentTo(themed), "every level of the themes and the retired ones, and only those");
             Assert.That(files.Count, Is.EqualTo(themed.Length * DifficultyTiers.Count), "five files a level");
             foreach (ThemeDefinition theme in themes.Themes)
-                foreach (string id in theme.LevelIds)
+                foreach (string id in theme.LevelIds.Where(TestLevels.IsClassic))
                 {
                     IReadOnlyList<string> five = tiers.TiersOf(id);
                     LevelDefinition level = levels.Get(id);
@@ -205,9 +206,11 @@ namespace CubeHaul.Tests.EditMode
         public void TheLevelsPictureShowsItsFiveDifficulties(string levelId)
         {
             LevelRepository files = TierFiles();
-            LevelDefinition[] five = Difficulties().TiersOf(levelId).Select(files.Get).ToArray();
             string board = Themes().Themes.First(t => t.LevelIds.Contains(levelId)).Visual.BoardColor.ToString();
-            RgbaImage expected = LevelPreview.Sheet(five, DifficultyTiers.Names, board);
+            // A level with mechanics has one picture, its own (Task 60).
+            RgbaImage expected = TestLevels.IsClassic(levelId)
+                ? LevelPreview.Sheet(Difficulties().TiersOf(levelId).Select(files.Get).ToArray(), DifficultyTiers.Names, board)
+                : LevelPreview.Render(Levels().Get(levelId), board);
             string path = Path.Combine(SheetsDir, levelId + ".png");
             Assert.That(File.Exists(path), Is.True, "run the pack tool's previews to draw it");
             RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(path));
@@ -260,7 +263,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelCatalog c = Catalog();
             Assert.That(c.Layout.Problems, Is.Empty, string.Join("\n", c.Layout.Problems));
-            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(84), "the theme menu still shows a tile a level (Animals: 24, the ten from LevelsToBeAdded and its expansions' fifty)");
+            Assert.That(c.Layout.LevelsOf(0).Count, Is.EqualTo(96), "the theme menu still shows a tile a level (Animals: 24, the ten from LevelsToBeAdded, its expansions' fifty and Task 60's twelve)");
             int fish = c.IndexOf("fish-very-easy"), easy = c.IndexOf("fish-easy"), medium = c.IndexOf("fish-medium"),
                 hard = c.IndexOf("fish-hard"), extreme = c.IndexOf("fish-extreme");
             int chick = c.IndexOf("chick-very-easy");

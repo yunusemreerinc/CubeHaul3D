@@ -57,10 +57,12 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.NatureIds.Skip(65))
                 .Concat(StarterPack.VehicleIds.Skip(66))
                 .Concat(StarterPack.FruitIds.Skip(73))
-                .Concat(StarterPack.FoodIds.Skip(73)), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (446 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.FoodIds.Skip(73))
+                // And last Task 60's sixty with mechanics, in its plan's order.
+                .Concat(ContentPackTests.PlannedIds), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (506 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(447));
+            Assert.That(repo.Count, Is.EqualTo(507));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

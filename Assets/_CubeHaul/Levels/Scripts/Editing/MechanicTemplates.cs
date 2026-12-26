@@ -70,7 +70,7 @@ namespace CubeHaul.Levels.Editing
                     return d;
                 case Mechanics.MultiColorName:
                     d.StartTray(cancel);
-                    Do(MixTwoCrates(d), "mix two crates");
+                    Do(d.MixCrates(1) == 1, "mix two crates");
                     return d;
                 default:
                     throw new ArgumentException($"\"{mechanic}\" is not a mechanic", nameof(mechanic));
@@ -98,26 +98,6 @@ namespace CubeHaul.Levels.Editing
                 SlotCount = 5,
                 Generation = new GenerationSettings { Seed = 1, Shuffle = 0.2, TargetWinRate = 1, Columns = 3, BigChance = GenerationSettings.DefaultBigChance, Candidates = GenerationSettings.DefaultCandidates },
             });
-        }
-
-        /// <summary>The first two crates of different colors swap part of their trucks: two multi-color crates, the same totals.</summary>
-        static bool MixTwoCrates(LevelDraft d)
-        {
-            var crates = new List<(int column, int row, BlockDefinition crate)>();
-            for (int c = 0; c < d.Tray.Columns.Length; c++)
-                for (int r = 0; r < d.Tray.Columns[c].Length; r++)
-                    if (d.CrateAt(c, r).Count >= 2) crates.Add((c, r, d.CrateAt(c, r)));
-            crates.Sort((x, y) => x.row != y.row ? x.row - y.row : x.column - y.column); // the front ones first
-            for (int j = 1; j < crates.Count; j++)
-                for (int i = 0; i < j; i++)
-                {
-                    BlockDefinition a = crates[i].crate, b = crates[j].crate;
-                    if (a.Color == b.Color) continue;
-                    int swap = Math.Min(a.Count, b.Count) / 2;
-                    return d.SetCrateQuota(crates[i].column, crates[i].row, new[] { new ColorQuota(a.Color, a.Count - swap), new ColorQuota(b.Color, swap) }) &&
-                           d.SetCrateQuota(crates[j].column, crates[j].row, new[] { new ColorQuota(b.Color, b.Count - swap), new ColorQuota(a.Color, swap) });
-                }
-            return false;
         }
     }
 }

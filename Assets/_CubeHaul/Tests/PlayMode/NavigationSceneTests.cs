@@ -104,7 +104,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Paused, Is.True, "nothing moves under Home");
             Assert.That(scene.Navigation.Current, Is.EqualTo(ScreenRoute.Home));
             Assert.That(home.PlayLabel.text, Is.EqualTo("Play"), "a new player");
-            Assert.That(home.ContinueDetail.text, Is.EqualTo("Animals · 1/84 · Fish"));
+            Assert.That(home.ContinueDetail.text, Is.EqualTo("Animals · 1/96 · Fish"));
             StringAssert.StartsWith("0/", home.ProgressLine.text);
             StringAssert.EndsWith("· 1/6 themes open", home.ProgressLine.text);
             Assert.That(home.ThemesButton.gameObject.activeInHierarchy && home.SettingsButton.gameObject.activeInHierarchy, Is.True);
@@ -140,7 +140,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(home.IsOpen, Is.True);
             Assert.That(driver.Level, Is.Null, "nothing is played before a choice");
             Assert.That(home.PlayLabel.text, Is.EqualTo("Continue"));
-            Assert.That(home.ContinueDetail.text, Is.EqualTo("Animals · 2/84 · Chick"));
+            Assert.That(home.ContinueDetail.text, Is.EqualTo("Animals · 2/96 · Chick"));
             StringAssert.StartsWith("1/", home.ProgressLine.text);
             Assert.That(home.Continue(), Is.True);
             Assert.That(driver.Level.LevelId, Is.EqualTo("chick"));

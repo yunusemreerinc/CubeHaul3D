@@ -1,0 +1,649 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-peacock-fan",
+  "themeId": "animals",
+  "name": "Grand Peacock Fan",
+  "picture": {
+    "width": 28,
+    "height": 24,
+    "palette": [
+      "#cde6c8",
+      "#1fa38a",
+      "#ffd23f",
+      "#7b4bb3",
+      "#2f6fe0",
+      "#2e7d4f",
+      "#ffffff",
+      "#ff8c1a",
+      "#6cbf4a"
+    ],
+    "cells": [
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  1,  1,  1,  1,  1,  1,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  0,  0,  1,  2,  2,  2,  2,  1,  1,  2,  2,  2,  2,  1,  0,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  0,  0,  1,  1,  2,  3,  3,  2,  1,  1,  2,  3,  3,  2,  1,  1,  0,  0,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  0,  2,  2,  2,  2,  2,  3,  3,  2,  4,  4,  2,  3,  3,  2,  2,  2,  2,  2,  0,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  2,  3,  3,  2,  2,  2,  4,  2,  4,  4,  2,  4,  2,  2,  2,  3,  3,  2,  1,  0,  0,  0,  0,
+       0,  0,  0,  0,  1,  2,  3,  3,  2,  5,  5,  5,  4,  4,  4,  4,  5,  5,  5,  2,  3,  3,  2,  1,  0,  0,  0,  0,
+       0,  0,  0,  1,  1,  2,  2,  2,  2,  5,  5,  5,  4,  4,  4,  4,  5,  5,  5,  2,  2,  2,  2,  1,  1,  0,  0,  0,
+       0,  0,  1,  2,  2,  2,  2,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  2,  2,  2,  2,  1,  0,  0,
+       0,  0,  1,  2,  3,  3,  2,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  2,  3,  3,  2,  1,  0,  0,
+       0,  0,  1,  2,  3,  3,  2,  5,  5,  5,  4,  4,  6,  4,  4,  6,  4,  4,  5,  5,  5,  2,  3,  3,  2,  1,  0,  0,
+       0,  1,  1,  2,  2,  2,  2,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  2,  2,  2,  2,  1,  1,  0,
+       0,  1,  2,  2,  2,  2,  5,  5,  5,  5,  4,  4,  4,  7,  7,  4,  4,  4,  5,  5,  5,  5,  2,  2,  2,  2,  1,  0,
+       0,  1,  2,  3,  3,  2,  5,  5,  5,  5,  5,  4,  4,  7,  7,  4,  4,  5,  5,  5,  5,  5,  2,  3,  3,  2,  1,  0,
+       0,  1,  2,  3,  3,  2,  5,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  5,  2,  3,  3,  2,  1,  0,
+       0,  1,  2,  2,  2,  2,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  2,  2,  2,  2,  1,  0,
+       0,  1,  1,  1,  5,  5,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  5,  5,  1,  1,  1,  0,
+       0,  0,  1,  1,  5,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  5,  1,  1,  0,  0,
+       0,  0,  1,  1,  5,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  5,  1,  1,  0,  0,
+       0,  0,  1,  1,  1,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  1,  1,  1,  0,  0,
+       0,  0,  0,  1,  1,  5,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  5,  1,  1,  0,  0,  0,
+       0,  0,  0,  0,  1,  1,  5,  5,  5,  4,  4,  4,  4,  4,  4,  4,  4,  4,  4,  5,  5,  5,  1,  1,  0,  0,  0,  0,
+       8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,
+       8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8,  8
+    ]
+  },
+  "edges": "all",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": [
+      "mystery"
+    ],
+    "mystery": {
+      "cubes": [
+        {
+          "cell": 65,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 66,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 67,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 68,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 71,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 72,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 73,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 74,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 93,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 94,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 95,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 96,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 99,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 100,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 101,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 102,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 117,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 118,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 119,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 120,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 121,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 122,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 123,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 124,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 127,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 128,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 129,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 130,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 131,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 132,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 133,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 134,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 145,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 146,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 147,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 148,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 149,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 150,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 152,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 155,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 157,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 158,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 159,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 160,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 161,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 162,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 173,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 174,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 175,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 176,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 187,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 188,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 189,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 190,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 201,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 202,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 203,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 204,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 215,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 216,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 217,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 218,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 227,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 228,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 229,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 230,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 245,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 246,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 247,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 248,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 255,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 256,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 257,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 258,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 273,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 274,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 275,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 276,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 283,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 284,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 285,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 286,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 301,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 302,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 303,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 304,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 311,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 312,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 313,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 314,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 329,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 330,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 331,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 332,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 338,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 339,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 340,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 341,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 358,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 359,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 360,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 361,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 366,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 367,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 368,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 369,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 386,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 387,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 388,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 389,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 394,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 395,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 396,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 397,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 414,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 415,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 416,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 417,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 422,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 423,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 424,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 425,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 442,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 443,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 444,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 445,
+          "reveal": "neighborCollected"
+        },
+        {
+          "cell": 460,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 461,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 462,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 463,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 488,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 489,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 490,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 491,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 516,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 517,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 518,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 519,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 544,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 545,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 546,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 547,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 572,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 573,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 574,
+          "reveal": "exposed"
+        },
+        {
+          "cell": 575,
+          "reveal": "exposed"
+        }
+      ]
+    }
+  },
+  "generation": {
+    "seed": 3,
+    "shuffle": 1,
+    "targetWinRate": 0.33,
+    "columns": 4
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "../../../../LevelFormat/level-definition.v2.schema.json",
+  "schemaVersion": 2,
+  "levelId": "mystery-pond-turtle",
+  "themeId": "animals",
+  "name": "Turtle with a Secret Shell",
+  "picture": {
+    "width": 20,
+    "height": 16,
+    "palette": ["#bfe3f7", "#2e7d4f", "#ff8c1a", "#b4e07a", "#17101f", "#e8c98a"],
+    "cells": [
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0,
+       0, 0, 0, 1, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 1, 0, 3, 3, 0, 0,
+       0, 0, 1, 1, 1, 2, 2, 1, 1, 1, 1, 2, 2, 1, 1, 1, 3, 3, 3, 0,
+       0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 4, 3, 3,
+       0, 0, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 3, 3, 3, 3,
+       0, 0, 1, 1, 1, 1, 2, 2, 1, 1, 2, 2, 1, 1, 1, 1, 3, 3, 3, 0,
+       0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 3, 3, 0, 0,
+       0, 0, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0, 0, 0, 0,
+       5, 5, 5, 5, 1, 1, 1, 5, 5, 5, 5, 1, 1, 1, 5, 5, 5, 5, 5, 5,
+       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5,
+       5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5
+    ]
+  },
+  "edges": "bottom",
+  "slotCount": 5,
+  "rules": {
+    "mechanics": ["mystery"],
+    "mystery": {
+      "cubes": [
+        { "cell": 108, "reveal": "exposed" },
+        { "cell": 109, "reveal": "exposed" },
+        { "cell": 125, "reveal": "exposed" },
+        { "cell": 126, "reveal": "exposed" },
+        { "cell": 127, "reveal": "exposed" },
+        { "cell": 128, "reveal": "exposed" },
+        { "cell": 129, "reveal": "exposed" },
+        { "cell": 130, "reveal": "exposed" },
+        { "cell": 131, "reveal": "exposed" },
+        { "cell": 132, "reveal": "exposed" },
+        { "cell": 145, "reveal": "exposed" },
+        { "cell": 146, "reveal": "exposed" },
+        { "cell": 147, "reveal": "exposed" },
+        { "cell": 148, "reveal": "exposed" },
+        { "cell": 149, "reveal": "exposed" },
+        { "cell": 150, "reveal": "exposed" },
+        { "cell": 151, "reveal": "exposed" },
+        { "cell": 152, "reveal": "exposed" },
+        { "cell": 167, "reveal": "exposed" },
+        { "cell": 168, "reveal": "exposed" },
+        { "cell": 169, "reveal": "exposed" },
+        { "cell": 170, "reveal": "exposed" },
+        { "cell": 186, "reveal": "exposed" },
+        { "cell": 187, "reveal": "exposed" },
+        { "cell": 188, "reveal": "exposed" },
+        { "cell": 189, "reveal": "exposed" },
+        { "cell": 190, "reveal": "exposed" },
+        { "cell": 191, "reveal": "exposed" },
+        { "cell": 206, "reveal": "exposed" },
+        { "cell": 207, "reveal": "exposed" },
+        { "cell": 210, "reveal": "exposed" },
+        { "cell": 211, "reveal": "exposed" }
+      ]
+    }
+  },
+  "tray": {
+    "columns": [
+      [
+        { "id": 8, "color": 1, "count": 9 },
+        { "id": 25, "color": 5, "count": 7 },
+        { "id": 14, "color": 1, "count": 10 },
+        { "id": 15, "color": 1, "count": 11 },
+        { "id": 19, "color": 2, "count": 9 },
+        { "id": 23, "color": 4, "count": 1 },
+        { "id": 6, "color": 0, "count": 6 }
+      ],
+      [
+        { "id": 9, "color": 1, "count": 6 },
+        { "id": 12, "color": 1, "count": 9 },
+        { "id": 27, "color": 5, "count": 13 },
+        { "id": 26, "color": 5, "count": 10 },
+        { "id": 10, "color": 1, "count": 10 },
+        { "id": 16, "color": 1, "count": 10 },
+        { "id": 4, "color": 0, "count": 25 }
+      ],
+      [
+        { "id": 20, "color": 3, "count": 10 },
+        { "id": 11, "color": 1, "count": 9 },
+        { "id": 21, "color": 3, "count": 9 },
+        { "id": 3, "color": 0, "count": 30 },
+        { "id": 2, "color": 0, "count": 14 },
+        { "id": 13, "color": 1, "count": 8 },
+        { "id": 5, "color": 0, "count": 13 }
+      ],
+      [
+        { "id": 24, "color": 5, "count": 24 },
+        { "id": 0, "color": 0, "count": 13 },
+        { "id": 22, "color": 3, "count": 12 },
+        { "id": 1, "color": 0, "count": 7 },
+        { "id": 18, "color": 2, "count": 11 },
+        { "id": 17, "color": 1, "count": 10 },
+        { "id": 7, "color": 0, "count": 14 }
+      ]
+    ]
+  },
+  "generation": {
+    "seed": 1,
+    "shuffle": 0.6,
+    "targetWinRate": 0.8,
+    "columns": 4
+  },
+  "difficultyMetadata": {
+    "winRate": 0.8333333333333334,
+    "label": "Medium",
+    "randomGames": 24,
+    "greedy": {"solved": true, "ticks": 97, "taps": 28}
+  }
+}

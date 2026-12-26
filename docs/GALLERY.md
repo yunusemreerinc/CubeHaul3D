@@ -7,12 +7,12 @@ kaydı yoktur, ilerlemeyi, seçili bölümü ve altta bekleyen oyunu değiştirm
 
 | Öğe | Ne gösterir |
 |---|---|
-| Özet | `12/446 pictures · 30/1338 stars`; tema seçiliyse o temanınki |
-| Tema düğmeleri | **All** ve her tema, altında toplanan/toplam (`12/84`). Sığmayanlar yana kayar. Temasız oyunda yok |
+| Özet | `12/506 pictures · 30/1518 stars`; tema seçiliyse o temanınki |
+| Tema düğmeleri | **All** ve her tema, altında toplanan/toplam (`12/96`). Sığmayanlar yana kayar. Temasız oyunda yok |
 | Süzgeç | **All**, **Collected** (kazanılanlar), **To find** (kazanılmayanlar) |
 | Kazanılmış kart | Resim, bölümün adı, en iyi yıldızlar. Dokununca açılır |
 | Kazanılmamış kart | Yer tutucu ve `Level 12`. Bölüm açıksa `?`, kilitliyse kilit. Dokununca bir şey olmaz |
-| Açılan resim | Büyük resim, ad, `Animals · 12/84`, en iyi yıldızlar, **Close** ve **Replay** |
+| Açılan resim | Büyük resim, ad, `Animals · 12/96`, en iyi yıldızlar, **Close** ve **Replay** |
 | Boş liste | Ne yapılacağını söyleyen kısa bir yazı |
 
 ## 2. Kurallar
@@ -33,7 +33,7 @@ kaydı yoktur, ilerlemeyi, seçili bölümü ve altta bekleyen oyunu değiştirm
 ## 3. Bellek ve hız
 
 - **Kart yeniden kullanımı** (`GalleryGrid`): yalnız ekrandaki kartlar ve üstte/altta birer yedek satır vardır. 420×900
-  tuvalde 24 kart, 446 resimde de 10 000 resimde de. Geniş ekranda 5 sütuna kadar çıkar.
+  tuvalde 24 kart, 506 resimde de 10 000 resimde de. Geniş ekranda 5 sütuna kadar çıkar.
 - **Geç yükleme:** resim, kartı ekrana gelince ve karede en çok 4 tane yapılır. Bekleyen kart yoksa hiçbir karede texture
   yapılmaz.
 - **Sınırlı önbellek** (`PictureCache`): en çok 48 resim; dolunca en uzun süredir kullanılmayan yok edilir. Ekranda duran
@@ -47,7 +47,7 @@ kaydı yoktur, ilerlemeyi, seçili bölümü ve altta bekleyen oyunu değiştirm
 |---|---|---|
 | Bir resim | en çok 9 KB | 48×48 texel × 4 bayt; oyundaki en büyük resim |
 | Önbellek | en çok 432 KB | 48 × 9 KB; hesap, cihazda ölçülmedi |
-| Bütün resimler tutulsaydı | 2,9 MB | 446 resim, gerçek boyutlarından hesaplandı |
+| Bütün resimler tutulsaydı | 3,0 MB | 506 resim, gerçek boyutlarından hesaplandı |
 | Koleksiyonu okumak (açılışta bir kez) | 0,5–8,6 ms, ~50 KB | .NET 8 Release, bu geliştirme makinesi; en yavaşı her temada 2 bölüm kazanılmışken |
 
 Unity'de ve telefonda kare süresi ile gerçek GPU belleği ölçülmedi; §6'daki adımlarla bakılmalı.
@@ -70,7 +70,7 @@ Sayfayı Home çalışma anında kurar; sahneyi yeniden kurmak gerekmez.
 
 | Test | Tür | Ne |
 |---|---|---|
-| `GalleryTests` | EditMode | Boş koleksiyon, kazanılmış bölüm ve yıldızı, eski kayıt, kaldırılmış id, süzgeç, temasız oyun, gerçek oyunun 446 resmi, replay ve ödül, kart yeniden kullanımı (0–10 000 kayıt), önbellek sınırı ve temizliği |
+| `GalleryTests` | EditMode | Boş koleksiyon, kazanılmış bölüm ve yıldızı, eski kayıt, kaldırılmış id, süzgeç, temasız oyun, gerçek oyunun 506 resmi, replay ve ödül, kart yeniden kullanımı (0–10 000 kayıt), önbellek sınırı ve temizliği |
 | `NavigationTests` | EditMode | Rota ve geri tuşu |
 | `GallerySceneTests` | **PlayMode** | Boş sayfa, 120 resimde kaydırma ve kapanınca texture temizliği, açılan resim, Replay ve ödül |
 
@@ -82,7 +82,7 @@ PlayMode testleri yalnız Unity Test Runner'da çalışır (CI'da çalışmaz).
 
 ## 6. Elle doğrulama (Unity)
 
-1. `GameScene` → Play. Home'da **How to play**'in yanında **Gallery** ve altında `n/446 pictures` görünmeli.
+1. `GameScene` → Play. Home'da **How to play**'in yanında **Gallery** ve altında `n/506 pictures` görünmeli.
 2. Gallery → kazanılmış resimler renkli, diğerleri `?` ya da kilit. Kilitliye dokunun: bir şey olmamalı.
 3. Bir tema ve **To find** seçin; sayılar ve liste değişmeli. Listeyi hızla en alta ve geri kaydırın; takılma olmamalı.
 4. Bir resme dokunun → **Replay** → zorluk sayfası. Daha önce kazanılmış bir zorluğu aynı yıldızla kazanın: coin artmamalı.

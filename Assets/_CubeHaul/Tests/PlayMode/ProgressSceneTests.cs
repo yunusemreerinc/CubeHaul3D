@@ -90,7 +90,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(driver.ProgressStore.LastOutcome, Is.EqualTo(ProgressLoadOutcome.Loaded));
             Assert.That(driver.PlayingIndex, Is.EqualTo(chick));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/84 · Chick"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/96 · Chick"));
             Assert.That(driver.Screen, Is.EqualTo(FlowScreen.Start), "on the start screen");
             LevelCatalog catalog = driver.Catalog;
             Assert.That((catalog[fish].IsCompleted, catalog[chick].IsCompleted, catalog[chick].IsLocked, catalog[frog].IsLocked), Is.EqualTo((true, false, false, true)));
@@ -125,15 +125,15 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(bar.NextButton.interactable, Is.True);
             bar.NextButton.onClick.Invoke();
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/84 · Chick"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("2/96 · Chick"));
             bar.NextButton.onClick.Invoke();
             Assert.That(driver.PlayingIndex, Is.EqualTo(fish), "past the last open level of the theme, round to its first");
 
             // Unlock All (testing): every level, still within the theme.
             driver.UnlockAllLevels = true;
             bar.PreviousButton.onClick.Invoke();
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("84/84 · Fox"));
-            Assert.That(driver.Catalog.Progress.IsCompleted("fox"), Is.False, "opening is not completing");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("96/96 · Grand Peacock Fan"));
+            Assert.That(driver.Catalog.Progress.IsCompleted("mystery-peacock-fan"), Is.False, "opening is not completing");
         }
 
         [UnityTest]

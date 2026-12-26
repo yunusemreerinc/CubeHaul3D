@@ -23,7 +23,7 @@ namespace CubeHaul.LevelPack
     /// the published-levels lock, lists them in LevelLibrary.asset and draws their previews. <c>tune</c> tries seeds
     /// for one level and prints what each gives.
     /// </summary>
-    static class Program
+    static partial class Program
     {
         static string root;
         static string Content => Path.Combine(root, "Assets/_CubeHaul/Levels/Content");
@@ -55,6 +55,8 @@ namespace CubeHaul.LevelPack
                     }
                     case "previews":
                         return Previews(args.Contains("--check"));
+                    case "mechanics":
+                        return MechanicPack(args.Skip(1).ToArray());
                     case "shelve":
                     case "unshelve":
                         if (args.Length < 2) break;
@@ -69,7 +71,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | mechanics tune [id,id] | mechanics build | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -237,7 +239,15 @@ namespace CubeHaul.LevelPack
             var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t, id))).ToList();
             System.Threading.Tasks.Parallel.ForEach(bases, b =>
             {
-                IReadOnlyList<string> ids = tiers.TiersOf(b.id) ?? throw new FormatException($"\"{b.id}\" has no difficulties: run tiers first");
+                IReadOnlyList<string> ids = tiers.TiersOf(b.id);
+                if (ids == null)
+                {
+                    // A level with mechanics has one tray, its own (docs/CONTENT_PACK_100.md); a classic one has its five.
+                    LevelDefinition own = repo.Get(b.id);
+                    if (own == null || !own.HasMechanics) throw new FormatException($"\"{b.id}\" has no difficulties: run tiers first");
+                    expected[b.id + ".png"] = PngCodec.Encode(LevelPreview.Render(own, b.theme.Visual?.BoardColor.ToString()));
+                    return;
+                }
                 LevelDefinition[] levels = ids.Select(id => tierFiles.Get(id) ?? throw new FormatException($"no level file \"{id}\"")).ToArray();
                 expected[b.id + ".png"] = PngCodec.Encode(LevelPreview.Sheet(levels, DifficultyTiers.Names, b.theme.Visual?.BoardColor.ToString()));
             });
@@ -268,7 +278,8 @@ namespace CubeHaul.LevelPack
             var sb = new StringBuilder();
             sb.Append("# Bölümler\n\n");
             sb.Append("Her bölüm beş zorluğuyla yan yana: Very Easy, Easy, Medium, Hard, Extreme (docs/DIFFICULTY.md). Resimler oyunun\n");
-            sb.Append("motorsuz önizlemesi: tahta, açık kenarlar (sarı), slotlar ve tepsideki bütün kasalar.\n\n");
+            sb.Append("motorsuz önizlemesi: tahta, açık kenarlar (sarı), slotlar ve tepsideki bütün kasalar. Mekanikli bölümlerin tek\n");
+            sb.Append("tepsisi vardır (docs/CONTENT_PACK_100.md).\n\n");
             sb.Append("Yeniden çizmek için:\n\n```bash\ndotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews\n```\n");
             foreach (ThemeDefinition t in themes.Themes)
             {
@@ -372,7 +383,8 @@ namespace CubeHaul.LevelPack
                     foreach (string f in new[] { id + "-" + key + LevelFiles.Extension, id + "-" + key + LevelFiles.Extension + ".meta" })
                         if (File.Exists(Path.Combine(TiersDir, f))) File.Delete(Path.Combine(TiersDir, f));
             // The retired levels keep their difficulties (they are never made again: their files stay as published).
-            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id)))
+            // A level with mechanics has no difficulties: its rules sit on one picture and one checked tray (Task 60).
+            var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).Where(b => repo.Get(b.id)?.HasMechanics != true)
                 .Concat(themes.Retired.Select(id => (theme: ThemeLayout.UnassignedTheme, id))).ToList();
             var result = new System.Collections.Concurrent.ConcurrentDictionary<string, string[]>();
             var log = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();

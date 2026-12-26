@@ -184,12 +184,13 @@ namespace CubeHaul.Tests.EditMode
         public void TheLevelsTrayMatchesItsPictureAndGreedyPlayWinsIt(string id)
         {
             LevelDefinition level = Level(id);
+            Board board = level.CreateBoard();
             for (int c = 0; c < level.Picture.Palette.Length; c++)
-                Assert.That(level.Tray.TrucksOf(c), Is.EqualTo(level.Picture.CountOf(c)), id + " color " + c);
+                Assert.That(level.Tray.TrucksOf(c), Is.EqualTo(board.RemainingOf(c)), id + " color " + c);
             SolveResult greedy = GreedySolver.Solve(level);
             Assert.That(greedy.Solved, Is.True, id);
             Assert.That((greedy.Ticks, greedy.Taps), Is.EqualTo((level.DifficultyMetadata.Greedy.Ticks, level.DifficultyMetadata.Greedy.Taps)), id);
-            Assert.That(RandomPlayer.WinRate(level, 24, level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
+            Assert.That(RandomPlayer.WinRate(level, 24, level.HasMechanics ? 1 : level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
         }
 
         [Test]
@@ -202,7 +203,8 @@ namespace CubeHaul.Tests.EditMode
 
         static IEnumerable<TestCaseData> TrayRuleCases()
         {
-            foreach (string id in TestLevels.Content.LevelIds)
+            // The generator's rules: a level with mechanics may have a tray of its own kind (stacked, multi-color).
+            foreach (string id in TestLevels.ClassicIds)
             {
                 yield return TestLevels.Tag(new TestCaseData(id, 0, -1.0, null).SetName($"TrayRules({id}, own settings)"), id);
                 yield return TestLevels.Tag(new TestCaseData(id, 1, 0.0, null).SetName($"TrayRules({id}, seed + 1, shuffle 0)"), id);

@@ -75,10 +75,14 @@ namespace CubeHaul.Tests.EditMode
         static int[] TrucksToCome(GameState st, int colors)
         {
             var n = new int[colors];
+            void Add(Crate crate) // every color of a mixed one (Task 45)
+            {
+                for (int color = 0; color < colors; color++) n[color] += crate.CountOf(color);
+            }
             for (int k = 0; k < st.SlotCount; k++)
-                if (st.SlotAt(k) is Crate c) n[c.Color] += c.Count;
+                if (st.SlotAt(k) is Crate c) Add(c);
             for (int col = 0; col < st.ColumnCount; col++)
-                for (int r = 0; r < st.ColumnLength(col); r++) n[st.CrateAt(col, r).Color] += st.CrateAt(col, r).Count;
+                for (int r = 0; r < st.ColumnLength(col); r++) Add(st.CrateAt(col, r));
             return n;
         }
 
@@ -87,7 +91,10 @@ namespace CubeHaul.Tests.EditMode
         {
             var n = new int[b.ColorCount];
             for (int i = 0; i < b.CellCount; i++)
+            {
                 if (b.Cell(i) >= 0 && !b.IsClaimed(i)) n[b.Cell(i)]++;
+                if (b.UnderOf(i) >= 0) n[b.UnderOf(i)]++; // the one below a stacked cube (Task 46)
+            }
             return n;
         }
 
