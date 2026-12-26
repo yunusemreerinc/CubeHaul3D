@@ -955,6 +955,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("cat-house", 459.5, 170, "paintBlue", High, scale: 1.6), P("lamp", 517, 215, "graphite", High, scale: 1.7), P("bottle-bank", 458, 262, "paintBlue", High, scale: 1.7),
                 P("newsstand", 519, 320, "coral", High, scale: 1.6), P("walk-light", 456.5, 352, "paintYellow", High, scale: 1.7), P("vending-machine", 521.5, 420, "paintRed", High, scale: 1.7),
                 P("bench", 458, 428, "woodLight", High, scale: 1.9), P("ad-column", 522, 505, "teal", High, scale: 1.7), P("parking-meter", 459, 508, "paintBlue", High, scale: 1.8));
+
+            // Commute. A metro station: its map laid into the floor, a turnstile, a ticket machine, a train and the escalator up.
+            yield return Make("metro-station", "Metro Station", GroundKind.Routes, "#ffffff",
+                Light("#f8f8f6", 1.15, "#d6d9de", "#abadb4", "#70727a"), AmbientKind.None, 0,
+                P("turnstile", 27, 510, "paintBlue", scale: 1.25), P("ticket-machine", 70, 511, "teal", scale: 1.25), P("platform-clock", 112, 511, "paintBlue", scale: 1.25),
+                P("escalator", 311, 510, "paintRed", scale: 1.05), P("route-map", 353, 511, "paintBlue", scale: 1.25), P("metro-car", 396, 508, "coral", scale: 1.25),
+                P("token-stack", 50, 478, "gold", Medium), P("suitcase", 90.4, 480.5, "coral", Medium, scale: 0.6), P("token-stack", 339, 478, "gold", Medium),
+                P("suitcase", 376.4, 479.5, "paintGreen", Medium, scale: 0.6), P("platform-clock", 4.8, 140, "paintRed", Medium, scale: 0.7), P("token-stack", 415.2, 175, "gold", Medium, 90, 0.8),
+                P("token-stack", 4.8, 255, "gold", Medium, 90, 0.8), P("platform-clock", 415.2, 290, "paintBlue", Medium, scale: 0.7), P("platform-clock", 4.8, 370, "paintGreen", Medium, scale: 0.7),
+                P("token-stack", 415.2, 405, "gold", Medium, 90, 0.8),
+                P("metro-car", -40, 170, "paintBlue", High, scale: 1.7), P("route-map", -102, 215, "paintGreen", High, scale: 1.7), P("bench", -41, 262, "paintYellow", High, scale: 1.9),
+                P("ticket-machine", -98.5, 320, "coral", High, scale: 1.8), P("turnstile", -40, 352, "teal", High, scale: 1.7), P("escalator", -100, 420, "paintBlue", High, scale: 1.6),
+                P("platform-clock", -38, 440, "paintRed", High, scale: 1.8), P("suitcase", -105, 508, "paintBlue", High, scale: 1.7), P("luggage-cart", -38, 508, "gold", High, scale: 1.5),
+                P("escalator", 461, 170, "teal", High, scale: 1.6), P("platform-clock", 517, 215, "paintYellow", High, scale: 1.8), P("ticket-machine", 458, 262, "paintBlue", High, scale: 1.8),
+                P("metro-car", 520, 320, "paintGreen", High, scale: 1.7), P("suitcase", 456.5, 352, "paintLilac", High, scale: 1.7), P("route-map", 521.5, 420, "coral", High, scale: 1.7),
+                P("bench", 458, 428, "teal", High, scale: 1.9), P("turnstile", 520, 505, "paintLilac", High, scale: 1.7), P("token-stack", 459, 508, "gold", High, scale: 1.9));
         }
     }
 }

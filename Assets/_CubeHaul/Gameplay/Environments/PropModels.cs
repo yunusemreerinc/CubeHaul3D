@@ -196,6 +196,7 @@ namespace CubeHaul.Gameplay.Environments
             Family();
             Fathers();
             Street();
+            Commute();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -705,6 +706,32 @@ namespace CubeHaul.Gameplay.Environments
                 Row(3, k => Box(3 * Math.Sin(k * 2.0944), 6.8 + 3 * Math.Cos(k * 2.0944), -9.1, 5, 1.6, 0.7, "paper", 0, -120 * k)), Row(3, k => Pyr(3 * Math.Sin(k * 2.0944) + 2.8 * Math.Cos(k * 2.0944), 6.8 + 3 * Math.Cos(k * 2.0944) - 2.8 * Math.Sin(k * 2.0944), -9.1, 3, 2.2, 0.8, "paper", 0, -90 - 120 * k)));
             Add("walk-light", Cyl(0, 0.8, 0, 6, 1.6, "charcoal"), Cyl(0, 9, 0, 1.8, 17, "graphite"), Box(0, 24, 0, 9, 16, 6, "charcoal"), Disc(0, 28, -3.1, 6, 0.8, "paintRed"), Disc(0, 20, -3.1, 6, 0.8, "paintGreen"), Box(0, 28, -3.7, 1.4, 3.4, 0.5, "paper"),
                 Box(0, 20.2, -3.7, 1.4, 2.6, 0.5, "paper"), Both(Box(0.8, 18.4, -3.7, 0.7, 2, 0.5, "paper", 0, 26)), Both(Box(1.1, 20.6, -3.7, 0.6, 2, 0.5, "paper", 0, 34)), Box(0, 32.2, -1.6, 9, 0.8, 4, "charcoal"), Box(0, 24, -3.6, 8, 0.8, 1.2, "graphite"), Box(0, 11, -1.4, 3.6, 5, 2.4), Disc(0, 11.6, -2.8, 1.6, 0.6, "paper"));
+        }
+
+        // ---- Public transport ----
+
+        static void Commute()
+        {
+            Add("turnstile", Both(Box(10, 9, 0, 6, 18, 15)), Both(Box(10, 18.4, 0, 6.6, 1.2, 15.6, "metal")), Both(Box(10, 1, 0, 6.6, 2, 15.6, "charcoal")), Both(Box(10, 11.6, -7.7, 4, 5, 0.6, "charcoal")),
+                Box(-10, 11.6, -8.1, 3, 1.2, 0.4, "leafLight"), Pyr(-10, 12.9, -8.1, 3, 1.8, 0.4, "leafLight"), Box(10, 11.6, -8.1, 3.4, 1, 0.4, "paintRed", 0, 45), Box(10, 11.6, -8.1, 3.4, 1, 0.4, "paintRed", 0, -45), Both(Disc(10, 6, -7.7, 3, 0.6, "gold")),
+                Ball(-6.4, 13, -2, 4.4, "graphite"), Rod(-0.4, 13, -2, 11.6, 1.5, "metal"), Box(-4.6, 17.4, -2, 1.5, 8, 1.5, "metal", 0, -22), Box(-4.6, 8.6, -2, 1.5, 8, 1.5, "metal", 0, 22));
+            Add("ticket-machine", Box(0, 14, 0, 16, 28, 10), Box(0, 1, 0, 16.8, 2, 10.8, "charcoal"), Box(0, 29.4, 0, 17, 3, 11, "paintYellow"), Box(-5.4, 29.4, -5.7, 3.4, 2, 0.5, "paper"), Box(2, 29.4, -5.7, 8, 0.9, 0.5, "charcoal"),
+                Box(-2, 20.6, -5.2, 10, 9, 0.8, "charcoal"), Box(-2, 20.6, -5.6, 8.8, 7.8, 0.6, "sky"), Row(2, k => Box(-4.2 + 4.4 * k, 18.4, -6, 3.4, 1.8, 0.4, k == 0 ? "paintGreen" : "coral")), Box(-2, 22.4, -6, 6.6, 1, 0.4, "paper"),
+                Row(9, k => Box(4.6 + 1.3 * (k % 3), 20.4 + 1.5 * (k / 3), -5.3, 0.9, 1, 0.8, "paper")), Box(5.9, 16.4, -5.3, 2.4, 1, 0.8, "charcoal"),
+                Box(-3.6, 11, -5.3, 7, 1.4, 0.8, "charcoal"), Box(-3.6, 9.6, -6.2, 5.4, 3, 0.4, "leafLight"), Box(4.4, 11, -5.3, 4.6, 1.4, 0.8, "charcoal"), Box(4.4, 9.4, -6.2, 3.4, 3.4, 0.4, "paintBlue"), Box(0, 4.6, -5.3, 9, 3, 0.8, "charcoal"));
+            Add("escalator", Row(7, k => Box(-10.5 + 3.5 * k, 1.5 + 1.5 * k, 0, 3.5, 3 + 3 * k, 9, "graphite")), Row(7, k => Box(-10.5 + 3.5 * k, 3.3 + 3 * k, 0, 3.5, 0.7, 9, "paintYellow")),
+                Box(14.6, 11, 0, 4, 22, 9, "graphite"), Box(14.6, 22.3, 0, 4, 0.7, 9, "paintYellow"),
+                Row(2, z => Box(0.4, 12.6, -5.4 + 10.8 * z, 27, 10, 1.6, null, 0, 40.6)), Row(2, z => Box(-0.6, 17.4, -5.4 + 10.8 * z, 29, 1.6, 2.2, "charcoal", 0, 40.6)), Row(2, z => Box(14.4, 26.8, -5.4 + 10.8 * z, 6.6, 1.6, 2.2, "charcoal")), Row(2, z => Box(14.8, 15, -5.4 + 10.8 * z, 4.6, 23, 1.6)),
+                Disc(12.4, 7, -6.4, 8, 0.8, "paper"), Box(12.4, 6, -6.9, 1.6, 3.4, 0.5, "paintGreen"), Pyr(12.4, 8.8, -6.9, 4.6, 2.8, 0.5, "paintGreen"));
+            Add("metro-car", Box(0, 12.4, 2, 22, 19, 14), Rod(0, 21.4, 2, 21, 5, "metal"), Box(0, 21.2, 2, 21, 2, 13.6, "metal"), Box(0, 15.8, -5.2, 18, 8, 0.8, "charcoal"), Both(Box(4.5, 15.8, -5.6, 7.8, 6.6, 0.6, "glass")), Box(0, 21, -5.2, 11, 2.2, 0.8, "charcoal"), Box(0, 21, -5.7, 6.4, 0.9, 0.4, "lampLight"),
+                Box(0, 9.6, -5.2, 22, 1.8, 0.8, "paper"), Both(Disc(7.6, 6.6, -5.2, 3.6, 1.2, "lampLight")), Box(0, 5.6, -5.4, 6, 3, 1.4, "charcoal"), Box(0, 2.4, 2, 19, 2, 13, "charcoal"),
+                Both(Box(7, 1.2, -1, 1.4, 1.2, 21, "metal")), Row(4, k => Box(0, 0.5, -9 + 6 * k, 19, 1, 2.4, "woodDark")));
+            Add("route-map", Both(Box(12, 12, 1, 1.8, 24, 1.8, "graphite")), Both(Box(12, 0.6, 1, 5, 1.2, 6, "charcoal")), Box(0, 18, 0, 26, 19, 1.8), Box(0, 17.2, -1, 23.6, 15, 0.6, "snow"), Box(0, 26, -1, 9, 1.2, 0.5, "paper"),
+                Box(0, 18, -1.5, 20, 1.3, 0.5, "paintGreen"), Box(-3, 17.4, -1.6, 1.3, 12.6, 0.5, "paintBlue"), Box(3, 17.4, -1.7, 1.3, 16.4, 0.5, "paintRed", 0, -45), Row(3, k => Disc(-9 + 9.2 * k + (k == 1 ? 3 : 0), 18, -2, 2.4, 0.6, "charcoal")), Disc(-3, 18, -2, 2.8, 0.6, "charcoal"), Disc(-3, 18, -2.4, 1.6, 0.4, "paper"),
+                Disc(3.2, 18, -2.4, 1.6, 0.4, "paper"), Disc(-3, 12.4, -2, 2.2, 0.6, "charcoal"), Disc(-3, 22.8, -2, 2.2, 0.6, "charcoal"), Disc(7.6, 22.4, -2, 2.2, 0.6, "charcoal"));
+            Add("platform-clock", Cyl(0, 0.8, 0, 7, 1.6, "charcoal"), Cyl(0, 11, 0, 1.8, 20, "graphite"), Disc(0, 25, 0, 13, 4), Disc(0, 25, -2.1, 10.6, 0.6, "snow"), Ring(4, 0, 25, 4.2, (x, y, a) => Box(x, y, -2.5, 1, 1, 0.4, "charcoal")), Box(0, 26.7, -2.6, 0.9, 3.8, 0.4, "charcoal"), Box(1.2, 25, -2.6, 2.8, 0.9, 0.4, "charcoal"), Disc(0, 25, -2.9, 1.2, 0.4, "paintRed"),
+                Box(0, 14.4, -1, 13, 4, 1.6), Box(-1, 14.4, -1.9, 7, 0.9, 0.4, "paper"), Pyr(3.6, 14.4, -1.9, 2.8, 2.6, 0.4, "paper", 0, -90));
+            Add("token-stack", Row(4, k => Cyl(-3.4 + (k % 2) * 0.6, 0.8 + 1.6 * k, 0, 8, 1.4)), Row(2, k => Cyl(5 - 0.5 * k, 0.8 + 1.6 * k, 1, 8, 1.4)), Cyl(-2.8, 6.4, 0, 5.4, 0.4, "paper"), Cyl(4.5, 3.2, 1, 5.4, 0.4, "paper"), Box(-2.8, 6.8, 0, 3.2, 0.4, 1.8, "charcoal"), Box(4.5, 3.6, 1, 3.2, 0.4, 1.8, "charcoal"));
         }
     }
 }

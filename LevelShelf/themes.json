@@ -414,6 +414,13 @@
       "unlockAfter": 2,
       "levels": ["sidewalk", "grit-bin", "bollard", "street-lamp", "planter-barrier", "recycling-bin", "street-name-sign", "bench", "dog-waste-bin", "cat-shelter", "fire-hydrant", "traffic-camera", "signpost", "storm-drain", "manhole-cover", "advertising-column", "pedestrian-light", "street-cabinet", "utility-pole", "newsstand", "parking-meter", "convex-mirror", "vending-machine", "billboard"],
       "visual": { "cover": "street-lamp", "cardColor": "#5f7a61", "cardShade": "#3a4d3c", "boardColor": "#f2f5f1", "tableTint": "#e9eee8", "truckVariant": "standard", "environment": "street-corner" }
+    },
+    {
+      "themeId": "commute",
+      "name": "Commute",
+      "unlockAfter": 2,
+      "levels": ["passing-the-fare", "stop-request-button", "bus-host-service", "sleeping-passenger", "emergency-hammer", "transit-card", "hand-strap", "transit-token", "tactile-paving", "metro-map", "bus-luggage-hold", "timetable", "pier", "turnstile", "escalator", "standing-passengers", "priority-seat", "train-platform", "bike-share-dock", "route-number-sign", "emergency-brake-handle", "door-open-button", "platform-screen-door", "card-top-up-machine"],
+      "visual": { "cover": "metro-map", "cardColor": "#3949ab", "cardShade": "#232d6b", "boardColor": "#f1f3fa", "tableTint": "#e8ebf6", "truckVariant": "standard", "environment": "metro-station" }
     }
   ]
 }

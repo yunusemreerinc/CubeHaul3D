@@ -71,6 +71,7 @@
 - **Mother's Day:** anneler gününden 24 bölüm, ördek ailesinden sallanan sandalyeye, kolaydan uzmana; rafta (§3.60).
 - **Father's Day:** babalar gününden 24 bölüm, penguen babadan çalışma tezgâhına, kolaydan uzmana; rafta (§3.61).
 - **Street:** sokaktan 24 bölüm, kaldırımdan reklam panosuna, kolaydan uzmana; rafta (§3.62).
+- **Commute:** toplu taşımadan 24 bölüm, para uzatmadan kart dolum makinesine, kolaydan uzmana; rafta (§3.63).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -101,7 +102,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9190 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8633'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9214 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8657'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9589,6 +9590,48 @@ hepsi bu projenin kendi çizimi.
 | 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 12 | sides | 5 | 68 | %38 | Expert |
 | 24 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
 
+### 3.63 Commute: toplu taşıma (rafta)
+
+Commute teması 24 bölüm: turnike, ulaşım kartı, kart dolum makinesi, tutunma halkası, yürüyen merdiven, peron, metro
+haritası, iskele, jeton, bisiklet paylaşım istasyonu, öncelikli koltuk, durak düğmesi, hat numarası tabelası, peron
+kapısı, hissedilebilir yol, acil fren kolu, cam kırma çekici, kapı açma düğmesi, dolmuşta para uzatma, ayakta yolculuk,
+uyuyan yolcu, sefer çizelgesi, bagaj bölmesi ve otobüs ikramı; kolaydan uzmana (`Tools/level-art/draw_commute.py`,
+kaynaklar `LevelSources/commute/`). Çizimlerin hepsi bu projenin kendi çizimi; gerçek bir hattın adı ya da logosu yok.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 6–15 renk.
+- **Kimlikler:** öneksiz (`turnstile`, `metro-map` …), Street'teki gibi. Adların hiçbiri başka bir bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `commute`, çivit mavisi kart, kapak Metro Map, iki Street bölümünden sonra açılıyor. Kendi ortamı var:
+  `metro-station` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve commute` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Passing the Fare** | `level-9191-passing-the-fare.level.json` | 48×48 | 2304 | 15 | all | 5 | 75 | %100 | Easy |
+| 2 | **Stop Request Button** | `level-9192-stop-request-button.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %100 | Easy |
+| 3 | **Bus Host Service** | `level-9193-bus-host-service.level.json` | 48×48 | 2304 | 15 | all | 5 | 75 | %96 | Easy |
+| 4 | **Sleeping Passenger** | `level-9194-sleeping-passenger.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %96 | Easy |
+| 5 | **Emergency Hammer** | `level-9195-emergency-hammer.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
+| 6 | **Transit Card** | `level-9196-transit-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
+| 7 | **Hand Strap** | `level-9197-hand-strap.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %88 | Medium |
+| 8 | **Transit Token** | `level-9198-transit-token.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 9 | **Tactile Paving** | `level-9199-tactile-paving.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
+| 10 | **Metro Map** | `level-9200-metro-map.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %79 | Medium |
+| 11 | **Bus Luggage Hold** | `level-9201-bus-luggage-hold.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %75 | Medium |
+| 12 | **Timetable** | `level-9202-timetable.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %75 | Medium |
+| 13 | **Pier** | `level-9203-pier.level.json` | 48×48 | 2304 | 15 | all | 5 | 63 | %71 | Medium |
+| 14 | **Turnstile** | `level-9204-turnstile.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 15 | **Escalator** | `level-9205-escalator.level.json` | 48×48 | 2304 | 15 | all | 5 | 65 | %67 | Medium |
+| 16 | **Standing Passengers** | `level-9206-standing-passengers.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %62 | Hard |
+| 17 | **Priority Seat** | `level-9207-priority-seat.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %58 | Hard |
+| 18 | **Train Platform** | `level-9208-train-platform.level.json` | 48×48 | 2304 | 15 | all | 5 | 74 | %58 | Hard |
+| 19 | **Bike Share Dock** | `level-9209-bike-share-dock.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %54 | Hard |
+| 20 | **Route Number Sign** | `level-9210-route-number-sign.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %50 | Hard |
+| 21 | **Emergency Brake Handle** | `level-9211-emergency-brake-handle.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %46 | Hard |
+| 22 | **Door Open Button** | `level-9212-door-open-button.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %42 | Expert |
+| 23 | **Platform Screen Door** | `level-9213-platform-screen-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %38 | Expert |
+| 24 | **Card Top-Up Machine** | `level-9214-card-top-up-machine.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9653,7 +9696,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day ve Street** (8633 bölüm, 43165 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street ve Commute** (8657 bölüm, 43285 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

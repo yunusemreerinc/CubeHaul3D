@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Commute (passing the fare to card top-up machine)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "passing-the-fare", "name": "Passing the Fare", "themeId": "commute", "image": "passing-the-fare.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "stop-request-button", "name": "Stop Request Button", "themeId": "commute", "image": "stop-request-button.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "bus-host-service", "name": "Bus Host Service", "themeId": "commute", "image": "bus-host-service.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "sleeping-passenger", "name": "Sleeping Passenger", "themeId": "commute", "image": "sleeping-passenger.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "emergency-hammer", "name": "Emergency Hammer", "themeId": "commute", "image": "emergency-hammer.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "transit-card", "name": "Transit Card", "themeId": "commute", "image": "transit-card.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "hand-strap", "name": "Hand Strap", "themeId": "commute", "image": "hand-strap.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "transit-token", "name": "Transit Token", "themeId": "commute", "image": "transit-token.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "tactile-paving", "name": "Tactile Paving", "themeId": "commute", "image": "tactile-paving.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "metro-map", "name": "Metro Map", "themeId": "commute", "image": "metro-map.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.791},
+    {"levelId": "bus-luggage-hold", "name": "Bus Luggage Hold", "themeId": "commute", "image": "bus-luggage-hold.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "timetable", "name": "Timetable", "themeId": "commute", "image": "timetable.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "pier", "name": "Pier", "themeId": "commute", "image": "pier.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "turnstile", "name": "Turnstile", "themeId": "commute", "image": "turnstile.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.666},
+    {"levelId": "escalator", "name": "Escalator", "themeId": "commute", "image": "escalator.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.666},
+    {"levelId": "standing-passengers", "name": "Standing Passengers", "themeId": "commute", "image": "standing-passengers.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "priority-seat", "name": "Priority Seat", "themeId": "commute", "image": "priority-seat.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "train-platform", "name": "Train Platform", "themeId": "commute", "image": "train-platform.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "bike-share-dock", "name": "Bike Share Dock", "themeId": "commute", "image": "bike-share-dock.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.541},
+    {"levelId": "route-number-sign", "name": "Route Number Sign", "themeId": "commute", "image": "route-number-sign.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "emergency-brake-handle", "name": "Emergency Brake Handle", "themeId": "commute", "image": "emergency-brake-handle.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.458},
+    {"levelId": "door-open-button", "name": "Door Open Button", "themeId": "commute", "image": "door-open-button.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.416},
+    {"levelId": "platform-screen-door", "name": "Platform Screen Door", "themeId": "commute", "image": "platform-screen-door.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "card-top-up-machine", "name": "Card Top-Up Machine", "themeId": "commute", "image": "card-top-up-machine.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

@@ -27,6 +27,8 @@ namespace CubeHaul.Gameplay.Visual
         Argyle,
         /// <summary>Street's pavement: pavers laid crosswise in pairs, a yellow guide strip with studs along it.</summary>
         Pavers,
+        /// <summary>Commute's station floor: pale slabs with a metro map's lines and stops inlaid.</summary>
+        Routes,
     }
 
     /// <summary>

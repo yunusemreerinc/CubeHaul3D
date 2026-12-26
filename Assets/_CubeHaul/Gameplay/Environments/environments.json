@@ -2617,6 +2617,47 @@
         { "kind": "ad-column", "x": 522, "y": 505, "color": "teal", "detail": "high", "scale": 1.7 },
         { "kind": "parking-meter", "x": 459, "y": 508, "color": "paintBlue", "detail": "high", "scale": 1.8 }
       ]
+    },
+    {
+      "id": "metro-station", "name": "Metro Station", "ground": "routes", "groundTint": "#ffffff",
+      "light": { "sun": "#f8f8f6", "intensity": 1.15, "sky": "#d6d9de", "equator": "#abadb4", "ground": "#70727a" },
+      "ambient": { "kind": "none", "count": 0 },
+      "props": [
+        { "kind": "turnstile", "x": 27, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.25 },
+        { "kind": "ticket-machine", "x": 70, "y": 511, "color": "teal", "detail": "low", "scale": 1.25 },
+        { "kind": "platform-clock", "x": 112, "y": 511, "color": "paintBlue", "detail": "low", "scale": 1.25 },
+        { "kind": "escalator", "x": 311, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.05 },
+        { "kind": "route-map", "x": 353, "y": 511, "color": "paintBlue", "detail": "low", "scale": 1.25 },
+        { "kind": "metro-car", "x": 396, "y": 508, "color": "coral", "detail": "low", "scale": 1.25 },
+        { "kind": "token-stack", "x": 50, "y": 478, "color": "gold", "detail": "medium" },
+        { "kind": "suitcase", "x": 90.4, "y": 480.5, "color": "coral", "detail": "medium", "scale": 0.6 },
+        { "kind": "token-stack", "x": 339, "y": 478, "color": "gold", "detail": "medium" },
+        { "kind": "suitcase", "x": 376.4, "y": 479.5, "color": "paintGreen", "detail": "medium", "scale": 0.6 },
+        { "kind": "platform-clock", "x": 4.8, "y": 140, "color": "paintRed", "detail": "medium", "scale": 0.7 },
+        { "kind": "token-stack", "x": 415.2, "y": 175, "color": "gold", "detail": "medium", "yaw": 90, "scale": 0.8 },
+        { "kind": "token-stack", "x": 4.8, "y": 255, "color": "gold", "detail": "medium", "yaw": 90, "scale": 0.8 },
+        { "kind": "platform-clock", "x": 415.2, "y": 290, "color": "paintBlue", "detail": "medium", "scale": 0.7 },
+        { "kind": "platform-clock", "x": 4.8, "y": 370, "color": "paintGreen", "detail": "medium", "scale": 0.7 },
+        { "kind": "token-stack", "x": 415.2, "y": 405, "color": "gold", "detail": "medium", "yaw": 90, "scale": 0.8 },
+        { "kind": "metro-car", "x": -40, "y": 170, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "route-map", "x": -102, "y": 215, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "bench", "x": -41, "y": 262, "color": "paintYellow", "detail": "high", "scale": 1.9 },
+        { "kind": "ticket-machine", "x": -98.5, "y": 320, "color": "coral", "detail": "high", "scale": 1.8 },
+        { "kind": "turnstile", "x": -40, "y": 352, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "escalator", "x": -100, "y": 420, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "platform-clock", "x": -38, "y": 440, "color": "paintRed", "detail": "high", "scale": 1.8 },
+        { "kind": "suitcase", "x": -105, "y": 508, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "luggage-cart", "x": -38, "y": 508, "color": "gold", "detail": "high", "scale": 1.5 },
+        { "kind": "escalator", "x": 461, "y": 170, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "platform-clock", "x": 517, "y": 215, "color": "paintYellow", "detail": "high", "scale": 1.8 },
+        { "kind": "ticket-machine", "x": 458, "y": 262, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "metro-car", "x": 520, "y": 320, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "suitcase", "x": 456.5, "y": 352, "color": "paintLilac", "detail": "high", "scale": 1.7 },
+        { "kind": "route-map", "x": 521.5, "y": 420, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "bench", "x": 458, "y": 428, "color": "teal", "detail": "high", "scale": 1.9 },
+        { "kind": "turnstile", "x": 520, "y": 505, "color": "paintLilac", "detail": "high", "scale": 1.7 },
+        { "kind": "token-stack", "x": 459, "y": 508, "color": "gold", "detail": "high", "scale": 1.9 }
+      ]
     }
   ]
 }

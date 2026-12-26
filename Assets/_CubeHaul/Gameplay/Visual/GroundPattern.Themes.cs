@@ -81,6 +81,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Posies: return Posies;
                 case GroundKind.Argyle: return Argyle;
                 case GroundKind.Pavers: return Pavers;
+                case GroundKind.Routes: return Routes;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -755,6 +756,23 @@ namespace CubeHaul.Gameplay.Visual
             double tone = Rnd(i * 2 + half, j, 172);
             (byte, byte, byte) c = tone > 0.8 ? Rgb(0xe3cfc4) : Mix(Rgb(0xd8d6d2), Rgb(0xe8e6e1), tone);
             return Shade(Mix(c, Rgb(0xb9b5ae), Cover(edge - 0.9)), Grain(x, y, 173, -0.04));
+        }
+
+        static (byte, byte, byte) Routes(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40, v = y - j * 40, edge = Math.Min(Math.Min(u, 40 - u), Math.Min(v, 40 - v));
+            (byte, byte, byte) c = Mix(Rgb(0xdfe1e4), Rgb(0xeae9e6), Rnd(i, j, 181));
+            c = Shade(Mix(c, Rgb(0xc6c8cc), Cover(edge - 0.7)), Grain(x, y, 97, -0.05));
+            // Three lines, one across, one up and one aslant, all of them going on into the next tile.
+            c = Mix(c, Rgb(0xdfb9b0), Cover(Math.Abs(Near(x, y)) * 0.7071 - 3));
+            c = Mix(c, Rgb(0xb4cbdf), Cover(Math.Abs(Near(x, 180)) - 3));
+            c = Mix(c, Rgb(0xbdd6b8), Cover(Math.Abs(Near(y, 60)) - 3));
+            // The stops: big where two lines meet, small along the way.
+            double change = Math.Min(Dist(Near(x, 180), Near(y, 60)), Math.Min(Dist(Near(x, 60), Near(y, 60)), Dist(Near(x, 180), Near(y, 180))));
+            double stop = Math.Min(Dist(Near(x, 120), Near(y, 60)), Math.Min(Dist(Near(x, 180), Near(y, 120)), Math.Min(Dist(Near(x, 120), Near(y, 120)), Dist(Near(x, 0), Near(y, 0)))));
+            c = Mix(Mix(c, Rgb(0xa9adb6), Cover(change - 8)), Rgb(0xf3f2ee), Cover(change - 5.4));
+            return Mix(c, Rgb(0xf3f2ee), Cover(stop - 2));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)
