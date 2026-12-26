@@ -386,6 +386,13 @@
       "unlockAfter": 2,
       "levels": ["nbh-corner-shop", "nbh-shoeshine-box", "nbh-greengrocer", "nbh-florist", "nbh-butcher-shop", "nbh-pharmacy", "nbh-bookshop", "nbh-toy-shop", "nbh-bike-shop", "nbh-locksmith", "nbh-optician", "nbh-stationery-shop", "nbh-hair-salon", "nbh-tea-house", "nbh-doner-shop", "nbh-nut-shop", "nbh-dry-cleaner", "nbh-glassware-shop", "nbh-phone-shop", "nbh-hardware-store", "nbh-haberdashery", "nbh-herbalist", "nbh-print-shop", "nbh-diner"],
       "visual": { "cover": "nbh-corner-shop", "cardColor": "#c75b39", "cardShade": "#8a3e27", "boardColor": "#f9f1ea", "tableTint": "#f4ebe2", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "bazaar",
+      "name": "Bazaar",
+      "unlockAfter": 2,
+      "levels": ["bzr-seed-cone", "bzr-plastic-stool", "bzr-produce-crate", "bzr-paper-bag", "bzr-scale-weights", "bzr-string-bag", "bzr-parsley-bunch", "bzr-tea-tray", "bzr-tarp", "bzr-lace-stall", "bzr-pottery-stall", "bzr-spice-sacks", "bzr-awning", "bzr-hanging-stall-lamp", "bzr-sapling-stall", "bzr-tasting-slice", "bzr-shopping-trolley", "bzr-gozleme-griddle", "bzr-cash-tin", "bzr-market-setup", "bzr-closing-time-sale", "bzr-cookware-stall", "bzr-shouting-vendor", "bzr-headscarf-stall"],
+      "visual": { "cover": "bzr-awning", "cardColor": "#d9822b", "cardShade": "#94561a", "boardColor": "#f8f0de", "tableTint": "#f3e9d4", "truckVariant": "standard" }
     }
   ]
 }

@@ -67,8 +67,9 @@
   rafta (§3.56).
 - **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
 - **Neighborhood Shops:** mahalleden 24 dükkân, bakkaldan lokantaya, kolaydan uzmana; rafta (§3.58).
+- **Bazaar:** semt pazarından 24 görüntü, çekirdek külahından yazma tezgâhına, kolaydan uzmana; rafta (§3.59).
 
-Toplam 3329 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3182'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 3353 bölüm var: oyunda 147'si (146'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor; cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 3206'sı (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3377,6 +3378,57 @@ dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkâ
 | 24 | **Diner** | `level-3329-nbh-diner.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %33 | Expert |
 
 
+### 3.59 Bazaar: semt pazarı (rafta)
+
+Bazaar teması 24 bölüm: haftalık semt pazarından görüntüler, çekirdek külahından yazma tezgâhına, kolaydan uzmana
+(`Tools/level-art/draw_bazaar.py`, kaynaklar `LevelSources/bazaar/`). Pazarın eşyaları (tente, terazi ağırlıkları, pazar
+arabası, file, kese kağıdı, bozuk para kutusu), tezgâhları (fidan, dantel, çömlek, yazma, tencere tava) ve anları
+(pazar kurulumu, bağıran pazarcı, akşamüstü indirimi). Hiçbir tezgâhta yazı, marka ya da fiyat yok; indirim aşağı oklu
+bir etiketle gösteriliyor. Emojilerdeki alışveriş arabası ve terazi ile, henüz eklenmeyen paketlerdeki balık pazarı ve
+yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek.
+
+- **Tahta:** 48×48. Açık saman rengi (`#f4e9d3`) üzerinde bir pazar görüntüsü; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Çekirdek külahı, plastik tabure, meyve kasası, kese kağıdı, terazi ağırlıkları, file, maydanoz demeti,
+  çay tepsisi, branda, dantel tezgâhı, çömlek tezgâhı, baharat çuvalları, tente, seyyar lamba, fidan tezgâhı, tadımlık
+  dilim, pazar arabası, gözleme sacı, bozuk para kutusu, pazar kurulumu, akşamüstü indirimi, tencere tava tezgâhı,
+  bağıran pazarcı ve yazma tezgâhı.
+- **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Az ayrıntılı resimler (külah, tabure, kasa)
+  kolay uçta. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve bazaar`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Awning.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Seed Cone** | `level-3330-bzr-seed-cone.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
+| 2 | **Plastic Stool** | `level-3331-bzr-plastic-stool.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %96 | Easy |
+| 3 | **Produce Crate** | `level-3332-bzr-produce-crate.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 4 | **Paper Bag** | `level-3333-bzr-paper-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 5 | **Scale Weights** | `level-3334-bzr-scale-weights.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
+| 6 | **String Bag** | `level-3335-bzr-string-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %88 | Medium |
+| 7 | **Parsley Bunch** | `level-3336-bzr-parsley-bunch.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %83 | Medium |
+| 8 | **Tea Tray** | `level-3337-bzr-tea-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %83 | Medium |
+| 9 | **Tarp** | `level-3338-bzr-tarp.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
+| 10 | **Lace Stall** | `level-3339-bzr-lace-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %79 | Medium |
+| 11 | **Pottery Stall** | `level-3340-bzr-pottery-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
+| 12 | **Spice Sacks** | `level-3341-bzr-spice-sacks.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
+| 13 | **Awning** | `level-3342-bzr-awning.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 14 | **Hanging Stall Lamp** | `level-3343-bzr-hanging-stall-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 15 | **Sapling Stall** | `level-3344-bzr-sapling-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 16 | **Tasting Slice** | `level-3345-bzr-tasting-slice.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
+| 17 | **Shopping Trolley** | `level-3346-bzr-shopping-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
+| 18 | **Gozleme Griddle** | `level-3347-bzr-gozleme-griddle.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %54 | Hard |
+| 19 | **Cash Tin** | `level-3348-bzr-cash-tin.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
+| 20 | **Market Setup** | `level-3349-bzr-market-setup.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
+| 21 | **Closing Time Sale** | `level-3350-bzr-closing-time-sale.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 22 | **Cookware Stall** | `level-3351-bzr-cookware-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %42 | Expert |
+| 23 | **Shouting Vendor** | `level-3352-bzr-shouting-vendor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %38 | Expert |
+| 24 | **Headscarf Stall** | `level-3353-bzr-headscarf-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -3389,7 +3441,7 @@ dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkâ
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-3329 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
+3353 bölümün hepsini kazanıyor (testler oyundaki 147'sini sınıyor). Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
 bazı bölümlerde takılıyor; dikkatli oyuncu bu yüzden eklendi.
 
@@ -3412,7 +3464,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (146 bölüm; emekli Strawberry ile 147 bölüm ve 735 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters ve Neighborhood Shops** (3182 bölüm, 15910 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Neighborhood Shops ve Bazaar** (3206 bölüm, 16030 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

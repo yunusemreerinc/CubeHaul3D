@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Bazaar (the seed cone to the headscarf stall)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "bzr-seed-cone", "name": "Seed Cone", "themeId": "bazaar", "image": "bzr-seed-cone.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "bzr-plastic-stool", "name": "Plastic Stool", "themeId": "bazaar", "image": "bzr-plastic-stool.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "bzr-produce-crate", "name": "Produce Crate", "themeId": "bazaar", "image": "bzr-produce-crate.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "bzr-paper-bag", "name": "Paper Bag", "themeId": "bazaar", "image": "bzr-paper-bag.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.6, "targetWinRate": 0.917},
+    {"levelId": "bzr-scale-weights", "name": "Scale Weights", "themeId": "bazaar", "image": "bzr-scale-weights.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "bzr-string-bag", "name": "String Bag", "themeId": "bazaar", "image": "bzr-string-bag.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "bzr-parsley-bunch", "name": "Parsley Bunch", "themeId": "bazaar", "image": "bzr-parsley-bunch.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "bzr-tea-tray", "name": "Tea Tray", "themeId": "bazaar", "image": "bzr-tea-tray.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "bzr-tarp", "name": "Tarp", "themeId": "bazaar", "image": "bzr-tarp.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "bzr-lace-stall", "name": "Lace Stall", "themeId": "bazaar", "image": "bzr-lace-stall.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 27, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "bzr-pottery-stall", "name": "Pottery Stall", "themeId": "bazaar", "image": "bzr-pottery-stall.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "bzr-spice-sacks", "name": "Spice Sacks", "themeId": "bazaar", "image": "bzr-spice-sacks.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 32, "shuffle": 1.0, "targetWinRate": 0.708},
+    {"levelId": "bzr-awning", "name": "Awning", "themeId": "bazaar", "image": "bzr-awning.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "bzr-hanging-stall-lamp", "name": "Hanging Stall Lamp", "themeId": "bazaar", "image": "bzr-hanging-stall-lamp.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "bzr-sapling-stall", "name": "Sapling Stall", "themeId": "bazaar", "image": "bzr-sapling-stall.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 16, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "bzr-tasting-slice", "name": "Tasting Slice", "themeId": "bazaar", "image": "bzr-tasting-slice.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "bzr-shopping-trolley", "name": "Shopping Trolley", "themeId": "bazaar", "image": "bzr-shopping-trolley.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 30, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "bzr-gozleme-griddle", "name": "Gozleme Griddle", "themeId": "bazaar", "image": "bzr-gozleme-griddle.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "bzr-cash-tin", "name": "Cash Tin", "themeId": "bazaar", "image": "bzr-cash-tin.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "bzr-market-setup", "name": "Market Setup", "themeId": "bazaar", "image": "bzr-market-setup.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "bzr-closing-time-sale", "name": "Closing Time Sale", "themeId": "bazaar", "image": "bzr-closing-time-sale.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "bzr-cookware-stall", "name": "Cookware Stall", "themeId": "bazaar", "image": "bzr-cookware-stall.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "bzr-shouting-vendor", "name": "Shouting Vendor", "themeId": "bazaar", "image": "bzr-shouting-vendor.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "bzr-headscarf-stall", "name": "Headscarf Stall", "themeId": "bazaar", "image": "bzr-headscarf-stall.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}
