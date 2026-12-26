@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Seasonal Chores (the walnut harvest to laying out grapes)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "szn-walnut-harvest", "name": "Walnut Harvest", "themeId": "seasonal-chores", "image": "szn-walnut-harvest.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "szn-tea-picking", "name": "Tea Picking", "themeId": "seasonal-chores", "image": "szn-tea-picking.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "szn-shoveling-snow", "name": "Shoveling Snow", "themeId": "seasonal-chores", "image": "szn-shoveling-snow.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.958},
+    {"levelId": "szn-making-tomato-paste", "name": "Making Tomato Paste", "themeId": "seasonal-chores", "image": "szn-making-tomato-paste.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.917},
+    {"levelId": "szn-pickling", "name": "Pickling", "themeId": "seasonal-chores", "image": "szn-pickling.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "szn-making-jam", "name": "Making Jam", "themeId": "seasonal-chores", "image": "szn-making-jam.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "szn-cutting-noodles", "name": "Cutting Noodles", "themeId": "seasonal-chores", "image": "szn-cutting-noodles.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "szn-highland-migration", "name": "Highland Migration", "themeId": "seasonal-chores", "image": "szn-highland-migration.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "szn-boiling-molasses", "name": "Boiling Molasses", "themeId": "seasonal-chores", "image": "szn-boiling-molasses.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "szn-chopping-firewood", "name": "Chopping Firewood", "themeId": "seasonal-chores", "image": "szn-chopping-firewood.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "szn-grape-harvest", "name": "Grape Harvest", "themeId": "seasonal-chores", "image": "szn-grape-harvest.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "szn-sheep-shearing", "name": "Sheep Shearing", "themeId": "seasonal-chores", "image": "szn-sheep-shearing.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "szn-olive-harvest", "name": "Olive Harvest", "themeId": "seasonal-chores", "image": "szn-olive-harvest.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "szn-hazelnut-picking", "name": "Hazelnut Picking", "themeId": "seasonal-chores", "image": "szn-hazelnut-picking.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.667},
+    {"levelId": "szn-hay-bale", "name": "Hay Bale", "themeId": "seasonal-chores", "image": "szn-hay-bale.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 3.0, "targetWinRate": 0.625},
+    {"levelId": "szn-sun-drying-tomatoes", "name": "Sun Drying Tomatoes", "themeId": "seasonal-chores", "image": "szn-sun-drying-tomatoes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "szn-pepper-string", "name": "Pepper String", "themeId": "seasonal-chores", "image": "szn-pepper-string.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "szn-setting-up-stove", "name": "Setting Up Stove", "themeId": "seasonal-chores", "image": "szn-setting-up-stove.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "szn-winter-coal", "name": "Winter Coal", "themeId": "seasonal-chores", "image": "szn-winter-coal.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 2.0, "targetWinRate": 0.542},
+    {"levelId": "szn-spring-cleaning", "name": "Spring Cleaning", "themeId": "seasonal-chores", "image": "szn-spring-cleaning.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "szn-carpet-washing", "name": "Carpet Washing", "themeId": "seasonal-chores", "image": "szn-carpet-washing.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.458},
+    {"levelId": "szn-sorting-beans", "name": "Sorting Beans", "themeId": "seasonal-chores", "image": "szn-sorting-beans.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.417},
+    {"levelId": "szn-rolling-yufka", "name": "Rolling Yufka", "themeId": "seasonal-chores", "image": "szn-rolling-yufka.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "szn-drying-grapes", "name": "Drying Grapes", "themeId": "seasonal-chores", "image": "szn-drying-grapes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

@@ -78,6 +78,7 @@
 - **Laundry Symbols:** bakım etiketlerinden 24 sembol, ağartılabilirden kurutma makinesine atılmaza, kolaydan uzmana; rafta (§3.67).
 - **Chores:** evden 24 iş, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana; rafta (§3.68).
 - **Weekend:** hafta sonundan 24 an, sahilde yürüyüşten sokak festivaline, kolaydan uzmana; rafta (§3.69).
+- **Seasonal Chores:** yılda bir yapılan 24 iş, ceviz silkmeden üzüm sermeye, kolaydan uzmana; rafta (§3.70).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -108,7 +109,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9358 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8801'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9382 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8825'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9932,6 +9933,53 @@ projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
 | 23 | **Game Night** | `level-9357-wkd-game-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
 | 24 | **Street Festival** | `level-9358-wkd-street-festival.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %33 | Expert |
 
+### 3.70 Seasonal Chores: mevsimlik işler (rafta)
+
+Seasonal Chores teması 24 bölüm: yılda bir gelen işler, ceviz silkmeden üzüm sermeye, kolaydan uzmana
+(`Tools/level-art/draw_seasonal_chores.py`, kaynaklar `LevelSources/seasonal-chores/`). Kışlık hazırlığı (salça, turşu,
+erişte, pekmez, reçel), hasatlar, soba ile odun, kömür, kar ve bahar işleri. Çizimlerin hepsi bu projenin kendi
+çizimi; marka, gerçek kişi ve yazı yok.
+
+- **Tahta:** 48×48. Açık adaçayı yeşili (`#e2e8cb`) her resimde var; 2304 küp, 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Ceviz silkme, çay toplama, kar küreme, salça kaynatma, turşu kurma, reçel kaynatma, erişte kesme,
+  yayla göçü, pekmez kaynatma, odun kırma, bağ bozumu, koyun kırkma, zeytin hasadı, fındık toplama, saman balyası,
+  domates kurutma, biber dizisi, soba kurma, kışlık kömür, bahar temizliği, halı yıkama, kuru fasulye ayıklama, yufka
+  açma ve üzüm serme.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve seasonal-chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Pepper String. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Walnut Harvest** | `level-9359-szn-walnut-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %100 | Easy |
+| 2 | **Tea Picking** | `level-9360-szn-tea-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
+| 3 | **Shoveling Snow** | `level-9361-szn-shoveling-snow.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 4 | **Making Tomato Paste** | `level-9362-szn-making-tomato-paste.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Pickling** | `level-9363-szn-pickling.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
+| 6 | **Making Jam** | `level-9364-szn-making-jam.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
+| 7 | **Cutting Noodles** | `level-9365-szn-cutting-noodles.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
+| 8 | **Highland Migration** | `level-9366-szn-highland-migration.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 9 | **Boiling Molasses** | `level-9367-szn-boiling-molasses.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %79 | Medium |
+| 10 | **Chopping Firewood** | `level-9368-szn-chopping-firewood.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 11 | **Grape Harvest** | `level-9369-szn-grape-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
+| 12 | **Sheep Shearing** | `level-9370-szn-sheep-shearing.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
+| 13 | **Olive Harvest** | `level-9371-szn-olive-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
+| 14 | **Hazelnut Picking** | `level-9372-szn-hazelnut-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %67 | Medium |
+| 15 | **Hay Bale** | `level-9373-szn-hay-bale.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %62 | Hard |
+| 16 | **Sun Drying Tomatoes** | `level-9374-szn-sun-drying-tomatoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
+| 17 | **Pepper String** | `level-9375-szn-pepper-string.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %58 | Hard |
+| 18 | **Setting Up Stove** | `level-9376-szn-setting-up-stove.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 19 | **Winter Coal** | `level-9377-szn-winter-coal.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 20 | **Spring Cleaning** | `level-9378-szn-spring-cleaning.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 21 | **Carpet Washing** | `level-9379-szn-carpet-washing.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 22 | **Sorting Beans** | `level-9380-szn-sorting-beans.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 23 | **Rolling Yufka** | `level-9381-szn-rolling-yufka.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
+| 24 | **Drying Grapes** | `level-9382-szn-drying-grapes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9996,7 +10044,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores ve Weekend** (8801 bölüm, 44005 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend ve Seasonal Chores** (8825 bölüm, 44125 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

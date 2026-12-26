@@ -463,6 +463,13 @@
       "unlockAfter": 2,
       "levels": ["wkd-seaside-walk", "wkd-friends-meetup", "wkd-forest-hike", "wkd-tree-planting", "wkd-sleeping-in", "wkd-coffee-fortune", "wkd-movie-night", "wkd-beach-cleanup", "wkd-tea-time", "wkd-birdwatching", "wkd-afternoon-nap", "wkd-gardening-day", "wkd-tea-garden", "wkd-shelter-visit", "wkd-concert", "wkd-pajama-day", "wkd-flea-market", "wkd-karaoke-night", "wkd-rainy-day-in", "wkd-family-sunday-dinner", "wkd-long-breakfast", "wkd-balcony-coffee", "wkd-game-night", "wkd-street-festival"],
       "visual": { "cover": "wkd-balcony-coffee", "cardColor": "#e3b341", "cardShade": "#9c7620", "boardColor": "#fdf8e2", "tableTint": "#faf1cf", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "seasonal-chores",
+      "name": "Seasonal Chores",
+      "unlockAfter": 2,
+      "levels": ["szn-walnut-harvest", "szn-tea-picking", "szn-shoveling-snow", "szn-making-tomato-paste", "szn-pickling", "szn-making-jam", "szn-cutting-noodles", "szn-highland-migration", "szn-boiling-molasses", "szn-chopping-firewood", "szn-grape-harvest", "szn-sheep-shearing", "szn-olive-harvest", "szn-hazelnut-picking", "szn-hay-bale", "szn-sun-drying-tomatoes", "szn-pepper-string", "szn-setting-up-stove", "szn-winter-coal", "szn-spring-cleaning", "szn-carpet-washing", "szn-sorting-beans", "szn-rolling-yufka", "szn-drying-grapes"],
+      "visual": { "cover": "szn-pepper-string", "cardColor": "#7f9b3c", "cardShade": "#566b26", "boardColor": "#f3f6e6", "tableTint": "#e9eed7", "truckVariant": "standard" }
     }
   ]
 }
