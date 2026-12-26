@@ -16,6 +16,11 @@ namespace CubeHaul.Gameplay.Visual
         Sand, Snow, Water, Seabed, Moon, Stars, Clouds, Rain, Soil, Meadow, Moss, Turf, Gravel, Cobble, Brick, Asphalt,
         Concrete, Metal, Panels, Circuit, Hex, Cells, Paper, Lined, Triangles, Map, Staves, Parquet, Carpet, Marble, Terrazzo,
         Checker, Stripes, Candy, Foam, Jigsaw, Dots, Zigzag, Waves, Hearts, Confetti, Cracked,
+
+        /// <summary>A clover field under fruit trees.</summary>
+        Clover,
+        /// <summary>A checked picnic cloth.</summary>
+        Gingham,
     }
 
     /// <summary>

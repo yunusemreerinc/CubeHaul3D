@@ -13,8 +13,9 @@ using NUnit.Framework;
 namespace CubeHaul.Tests.EditMode
 {
     /// <summary>
-    /// Task 39 acceptance, engine-free (docs/ENVIRONMENTS.md): the five themes get five environments told apart even on
-    /// Low; no decoration, nor anything the camera shows of it, covers the board, the ramp, the slots or the tray on any
+    /// Task 39 acceptance, engine-free (docs/ENVIRONMENTS.md): the first themes (and Fruits and Food after them) get
+    /// environments told apart even on Low; no decoration, nor anything the camera shows of it, covers the board, the
+    /// ramp, the slots or the tray on any
     /// screen shape or safe area; Low draws fewer props, no prop shadows and no ambient particles; every environment
     /// keeps to the shared palette and light; the file is the built-in catalog and anything wrong or unknown in it is
     /// refused; themes.json names the environments in a versioned, backward compatible field. The shelf's themes have
@@ -26,10 +27,11 @@ namespace CubeHaul.Tests.EditMode
         static EnvironmentCatalog Builtin => EnvironmentCatalog.Builtin;
         static IEnumerable<EnvironmentDefinition> Themed => Builtin.Environments.Where(e => e.Id != EnvironmentCatalog.DefaultId);
 
-        /// <summary>The task's five themes and the environment each wears.</summary>
-        static readonly (string theme, string environment)[] Five =
+        /// <summary>The task's five themes, then Fruits and Food, and the environment each wears.</summary>
+        static readonly (string theme, string environment)[] First =
         {
             ("animals", "wild"), ("nature", "garden"), ("cars", "town"), ("letters", "desk"), ("numbers", "workshop"),
+            ("fruits", "orchard"), ("food", "picnic"),
         };
 
         // ---- The file and the themes ----
@@ -49,18 +51,18 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void TheFiveThemesWearFiveEnvironments()
+        public void TheFirstThemesWearTheirEnvironments()
         {
             ThemeSet all = TestLevels.AllThemes;
-            foreach ((string theme, string environment) in Five)
+            foreach ((string theme, string environment) in First)
             {
                 ThemeDefinition t = all.Find(theme);
                 Assert.That(t, Is.Not.Null, theme);
                 Assert.That(t.Visual.Environment, Is.EqualTo(environment), theme);
                 Assert.That(Builtin.Find(environment), Is.Not.Null, environment);
             }
-            Assert.That(Five.Select(f => f.environment).Distinct().Count(), Is.EqualTo(5));
-            // Numbers is on the shelf (its levels are not in the game yet); the other four are played.
+            Assert.That(First.Select(f => f.environment).Distinct().Count(), Is.EqualTo(First.Length));
+            // Numbers is on the shelf (its levels are not in the game yet); the others are played.
             Assert.That(TestLevels.Themes.Find("numbers"), Is.Null);
             Assert.That(TestLevels.ShelfThemes.Find("numbers"), Is.Not.Null);
             // Every environment a theme names exists; a theme naming none shows the table.
@@ -70,28 +72,27 @@ namespace CubeHaul.Tests.EditMode
                 if (id != null) Assert.That(Builtin.Find(id), Is.Not.Null, $"{t.ThemeId}: \"{id}\"");
                 else Assert.That(Builtin.Resolve(id), Is.SameAs(Builtin.Default), t.ThemeId);
             }
-            Assert.That(TestLevels.Themes.Find("fruits").Visual.Environment, Is.Null, "Fruits keeps the table");
-            Assert.That(TestLevels.Themes.Find("food").Visual.Environment, Is.Null, "Food keeps the table");
+            Assert.That(Builtin.Resolve(null), Is.SameAs(Builtin.Default), "a theme naming none: the table");
             Assert.That(Builtin.Resolve("castle"), Is.SameAs(Builtin.Default), "an unknown environment: the table");
         }
 
         [Test]
         public void EveryEnvironmentIsToldApartEvenOnLow()
         {
-            var five = Five.Select(f => Builtin.Find(f.environment)).ToArray();
-            foreach (EnvironmentDefinition e in five)
+            var first = First.Select(f => Builtin.Find(f.environment)).ToArray();
+            foreach (EnvironmentDefinition e in first)
                 Assert.That(e.PropsFor(QualityTier.Low).Count(), Is.GreaterThanOrEqualTo(5), e.Id + ": enough to see on Low");
-            for (int i = 0; i < five.Length; i++)
-                for (int j = i + 1; j < five.Length; j++)
+            for (int i = 0; i < first.Length; i++)
+                for (int j = i + 1; j < first.Length; j++)
                 {
-                    EnvironmentDefinition a = five[i], b = five[j];
+                    EnvironmentDefinition a = first[i], b = first[j];
                     var kindsA = new HashSet<string>(a.PropsFor(QualityTier.Low).Select(p => p.Kind));
                     var kindsB = new HashSet<string>(b.PropsFor(QualityTier.Low).Select(p => p.Kind));
                     Assert.That(kindsA.Overlaps(kindsB), Is.False, $"{a.Id} and {b.Id}: different things around the ramp");
                     Assert.That(a.Ground == b.Ground && a.GroundTint.Equals(b.GroundTint), Is.False, $"{a.Id} and {b.Id}: different ground");
                     Assert.That(a.Light.ContentEquals(b.Light), Is.False, $"{a.Id} and {b.Id}: their own light");
                 }
-            Assert.That(five.Select(e => e.Ground).Distinct().Count(), Is.EqualTo(3), "grass, tiles and wood");
+            Assert.That(first.Select(e => e.Ground).Distinct().Count(), Is.EqualTo(5), "grass, tiles, wood, clover and gingham");
         }
 
         // ---- The shelf's themes ----
@@ -101,7 +102,7 @@ namespace CubeHaul.Tests.EditMode
         {
             // In the game or on the shelf. A new theme may still name none: it shows the table until it gets one.
             string[] named = TestLevels.AllThemes.Themes.Select(t => t.Visual.Environment).Where(id => id != null).ToArray();
-            Assert.That(named.Length, Is.GreaterThanOrEqualTo(60), "the first four, Numbers and the shelf's other 55");
+            Assert.That(named.Length, Is.GreaterThanOrEqualTo(62), "the six played, Numbers and the shelf's other 55");
             Assert.That(named, Is.Unique, "no two themes share one");
             Assert.That(Themed.Select(e => e.Id), Is.EquivalentTo(named), "every environment is some theme's, and there is one for every name");
         }
