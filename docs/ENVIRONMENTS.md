@@ -15,9 +15,14 @@ Ortam yalnızca bir görünüş:
 | Cars | `town`: minyatür şehir/garaj | açık renk kaldırım | sokak lambası, yangın musluğu, koniler, bank | rampanın yanında bank, koni, musluk, kenarlarda metal çit; geniş ekranda evler ve garajlar |
 | Letters | `desk`: oyuncak/çalışma masası | masanın kendi ahşabı | harf blokları, kalem, silgi, pastel boya, kupa | cetvel, defter, blok, silgi; geniş ekranda daha fazlası |
 | Numbers | `workshop`: renkli atölye | sıcak tonlu karo | boya kutuları, kavanoz, alet kutusu, fırça | rampanın yanında alet kutusu, kutu, kavanoz ve fırça, kenarlarda pastel boyalar |
+| Fruits | `orchard`: meyve bahçesi | yonca tarlası | meyve ağacı, çilek, ananas, meyve sepeti, karpuz, kiraz | kiraz, üzüm, çilek; geniş ekranda manav tezgâhı, muz, merdiven, ağaçlar |
+| Food | `picnic`: piknik | kareli piknik örtüsü | hamburger, içecek, patates kızartması, dondurma, pizza, donut | sos şişeleri, donut; geniş ekranda piknik sepeti, sosisli, pizza |
 
-- Fruits ve Food ortam adlandırmıyor, ortamı olmayan her tema da öyle. Bunlar bugüne kadarki düz ahşap masayı
-  (`table`) gösteriyor. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
+![Fruits ve Food](environments/fruits-food.jpg)
+
+(Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
+
+- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
 - Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 55'i
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
@@ -34,14 +39,14 @@ duruyor; bir test dosyanın onun bayt bayt yazılmış hali olduğunu denetliyor
       "props": [ { "kind": "tree", "x": 40, "y": 506, "color": "leaf", "detail": "low" }, … ] } ] }
 ```
 
-- **Zemin (`ground`):** `wood`, `grass`, `tiles` ya da raf temalarının 42 zemininden biri (Bölüm 1.3).
+- **Zemin (`ground`):** `wood`, `grass`, `tiles` ya da `GroundPattern.Themes.cs`'deki 44 zeminden biri (Bölüm 1.3).
 - **Zemin tonu (`groundTint`):** Zemin dokusunu çarpıyor. Temanın kendi `tableTint` değeri de üstüne çarpıyor.
 - **Işık (`light`):** Güneşin rengi ve gücü ile üç ortam rengi. Güneşin yönü her ortamda aynı: sol üstten.
 - **Ortam parçacığı (`ambient`):** `none`, `leaves`, `petals`, `dust`, `snow`, `bubbles` ya da `confetti`, aynı anda
   yaşayan en fazla sayıyla.
 - **Dekor (`props`):**
-  - Her prop'un bir türü var: `PropKinds`, 267 tür. İlk 29'unu `PropBuilder` kuruyor, raf temalarının 238'i veri
-    (`PropModels`, Bölüm 1.4).
+  - Her prop'un bir türü var: `PropKinds`, 287 tür. İlk 29'unu `PropBuilder` kuruyor, raf temalarının, Fruits'in ve Food'un
+    258'i veri (`PropModels`, Bölüm 1.4).
   - Merkezi tasarım koordinatıyla veriliyor (420×900 tasarım ekranı, y aşağı doğru).
   - İsteğe bağlı alanlar: `yaw` (derece) ve `scale` (0,5–2,5).
   - `color` ortak paletten bir isim.
@@ -82,7 +87,8 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.3 Zeminler: `GroundPattern`
 
-- 45 zemin var: ahşap, çim, karo ve raf temaları için 42 desen (`GroundPattern.Themes.cs`).
+- 47 zemin var: ahşap, çim, karo, raf temaları için 42 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
+  (`gingham`). Son 44'ü `GroundPattern.Themes.cs`'de.
 - Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
 - Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
   üstünde.
@@ -90,12 +96,12 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.4 Prop modelleri: `PropModels`
 
-- Raf temalarının dekoru veri: her model birkaç katı cisim (kutu, silindir, küre, koni, piramit, yarım küre), her
+- Raf temalarının, Fruits'in ve Food'un dekoru veri: her model birkaç katı cisim (kutu, silindir, küre, koni, piramit, yarım küre), her
   cismin yeri, boyu, dönüşü ve rengi var. Renk verilmemişse prop'un kendi rengi kullanılıyor.
 - Model kendini ortalıyor, yere oturtuyor ve kutusunu ölçüyor; `PropKinds.All` bu ölçüyü kullanıyor. Kutu elle
   yazılmıyor, dolayısıyla modelle uyuşmaması mümkün değil.
 - Küre, koni, piramit ve yarım küre `PropBuilder`'da az üçgenle bir kez kuruluyor ve paylaşılıyor. Unity'nin küresi 768
-  üçgen, buradaki 288. Raftaki en ağır ortam High'da yaklaşık 88 bin, Low'da yaklaşık 17 bin üçgen.
+  üçgen, buradaki 288. En ağır ortam High'da yaklaşık 90 bin, Low'da yaklaşık 17 bin üçgen.
 - Yeni tür: `PropModels`'a bir `Add(...)` satırı.
 
 ## 2. Oyun alanı korunuyor: `EnvironmentRules`
@@ -158,12 +164,12 @@ Dekor yalnızca şu yerlere yerleşiyor:
 
 | | Low | Medium | High |
 |---|---|---|---|
-| Prop | yalnız `low` olanlar (5–8, rampanın yanında) | + `medium` | hepsi (22–27; raf temalarında 33–36) |
+| Prop | yalnız `low` olanlar (5–8, rampanın yanında) | + `medium` | hepsi (22–27; raf temalarında, Fruits ve Food'da 33–36) |
 | Prop gölgesi | yok (gölge haritası yok) | yalnız büyük prop'lar (≥ 24 birim) | hepsi |
 | Ortam parçacığı | yok | sayının %75'i | tam sayı |
 
 - Efektler kapalıyken (Görev 23) ortam parçacığı yok.
-- Low her temada en az 5 prop gösteriyor. İlk beş ortamın Low prop türleri hiç ortak değil. Raftakilerle birlikte her
+- Low her temada en az 5 prop gösteriyor. İlk beş ortamla `orchard` ve `picnic`'in Low prop türleri hiç ortak değil. Raftakilerle birlikte her
   ortamın zemini (tonuyla) kendine ait ve Low'da en az bir prop türü başka hiçbir ortamda yok; böylece Low'da bile her
   tema ayırt ediliyor.
 
@@ -190,7 +196,7 @@ gösteriyor.
 - **Ne zaman kuruluyor:** Aynı ortam aynı kalitede yeniden kurulmuyor; bir temanın sonraki bölümü bedava. Kalite
   seviyesi ya da efekt ayarı değişince ortam kendiliğinden yeniden kuruluyor.
 - **Temizlik:** Yeni ortamdan önce eskisinin her şeyi yok ediliyor: nesneler, birleşik mesh'ler, materyaller ve
-  masanın eski dokusu. Art arda 108 tema ve kalite değişiminde nesne, mesh, materyal ve doku sayısı sabit kalıyor; bir
+  masanın eski dokusu. Art arda 144 tema ve kalite değişiminde nesne, mesh, materyal ve doku sayısı sabit kalıyor; bir
   PlayMode testi bunu denetliyor.
 - **Pooling:** Gerekmedi. Ortam her bölümde değil, yalnız tema ya da kalite değişince kuruluyor. Kurulum birkaç
   milisaniye ve sonunda birkaç birleşik mesh bırakıyor.
@@ -215,9 +221,9 @@ yükümlülüğü de yok.
 
 ## 7. Testler
 
-- **EditMode — `EnvironmentTests`, 81 test:**
+- **EditMode — `EnvironmentTests`, 83 test:**
   - dosya = Builtin, bayt bayt
-  - beş tema → beş ortam; Fruits ve Food masada kalıyor
+  - ilk temalar, Fruits ve Food → kendi ortamları; ortamsız tema masada kalıyor
   - Low'da bile ayırt edilme
   - her ortam tek bir temanın: iki tema aynı ortamı paylaşmıyor, sahipsiz ortam yok; zemin ve Low'da en az bir prop
     türü yalnız onda (rafa eklenen yeni bir tema ortamsız kalabilir, masayı gösterir)
@@ -227,18 +233,18 @@ yükümlülüğü de yok.
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler: 45'inin hepsi
+  - dikişsiz, deterministik, açık renk zeminler: 47'sinin hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
 - **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
-  - 5 tema × Low/Medium/High
-  - raftaki 56 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
+  - 7 tema × Low/Medium/High
+  - ortamı olan 62 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
   - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
-  - 6 tur × 6 tema × 3 kalite boyunca bellek sabit
-  - Mushroom (klasik bölüm) aynı girdiyle 16 koşuda kare kare aynı iz ve aynı rotalar: masa + 5 ortam × 3 kalite,
+  - 6 tur × 8 tema × 3 kalite boyunca bellek sabit
+  - Mushroom (klasik bölüm) aynı girdiyle 22 koşuda kare kare aynı iz ve aynı rotalar: masa + 7 ortam × 3 kalite,
     kalite oyunun ortasında da değişiyor
   - bozuk dosya Builtin'e dönüyor; prefab prop'ların yerini alıyor
   - Görev 39 öncesi sahneye ortam ekleniyor
@@ -251,8 +257,8 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Envir
 
 1. **CubeHaul ▸ Setup ▸ Create Game Scene** ile sahneyi yeniden kur. Table nesnesinde `Environment View` olmalı ve
    Catalog Asset'i `environments.json` göstermeli.
-2. Play'e bas. Animals, Nature, Cars ve Letters temalarından birer bölüm aç. Zemin, ışık ve rampanın yanındaki dekor
-   değişmeli; Fruits ve Food düz masada kalmalı.
+2. Play'e bas. Oyundaki altı temadan birer bölüm aç. Zemin, ışık ve rampanın yanındaki dekor her birinde
+   değişmeli.
 3. **Edit ▸ Project Settings ▸ Quality** ile Low, Medium ve High arasında geç:
    - Low'da prop sayısı azalmalı, gölge ve parçacık olmamalı.
    - High'da daha fazla dekor görünmeli; tabletlerde ve geniş pencerelerde iki yanda da.
