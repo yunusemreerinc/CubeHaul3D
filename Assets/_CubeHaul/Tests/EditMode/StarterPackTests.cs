@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 24 + 24 + 1645), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, and the 570 from -5, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 24 + 24 + 1645), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party");
         }
 
         [Test]
@@ -117,14 +117,14 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.MathIds));
             ThemeDefinition math = Themes().Find("math");
             Assert.That(math.Name, Is.EqualTo("Math"));
-            Assert.That(math.LevelIds, Is.EqualTo(StarterPack.MathIds), "the Math theme is the 74 signs, plus first");
+            Assert.That(math.LevelIds, Is.EqualTo(StarterPack.MathIds), "the Math theme is the 84 signs, plus first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "numbers").Skip(1).First(), Is.EqualTo("math"), "after Numbers");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Plus", "Less Than or Equal",
-                "Proportional To", "Union", "Subset", "Logical Not", "Five Evenly Spaced Dot-Plot Values", "Minus",
-                "Therefore", "Greater Than or Equal", "Cube Root", "Product Operator", "Element Of", "Intersection",
-                "Absolute Value Bars", "Per Mille Sign", "Nabla", "Partial Derivative", "Floor and Ceiling Brackets",
-                "Universal Quantifier", "Existential Quantifier", "Directed Vector Arrow",
-                "Coordinate Plane Parabola", "Function Composition Circle",
+                "Proportional To", "Union", "Subset", "Logical Not", "Five Evenly Spaced Dot-Plot Values",
+                "Catalan Staircase Paths", "Minus", "Therefore", "Greater Than or Equal", "Cube Root",
+                "Product Operator", "Element Of", "Intersection", "Absolute Value Bars", "Per Mille Sign", "Nabla",
+                "Partial Derivative", "Floor and Ceiling Brackets", "Universal Quantifier", "Existential Quantifier",
+                "Directed Vector Arrow", "Coordinate Plane Parabola", "Function Composition Circle",
                 "Open and Closed Points on a Piecewise Graph", "A Linear Equation on a Balanced Scale",
                 "Two Equal Manhattan Paths", "Area Rectangles Under a Curve", "Forked Probability Tree",
                 "Equal-Area Histogram Bars", "Ten Modulo Seven on a Clock", "Quartiles and a Median in a Box Plot",
@@ -134,12 +134,16 @@ namespace CubeHaul.Tests.EditMode
                 "Coin-Toss Probabilities Summing to One", "Three-Value Moving Average Window",
                 "Quarter, Half and Whole on a Shared Scale", "Three Fractions in Equal Rings",
                 "One-to-One Arrow Mapping", "Two Permutations of Three Colored Cards", "Odd L of Consecutive Squares",
-                "Negative Slope with Rise and Run", "Times", "Plus-Minus", "Disjoint Prime-Factor Sets",
-                "Four Areas in a Binomial Product", "Five Equal Steps Between 3 and 8", "Divide", "Not Equal",
-                "Three Strokes of an Identity Sign", "AND and OR Truth Tables", "Equals", "Less Than",
-                "Odd and Even Sequences", "Three-Dot Because Symbol", "Percent", "Greater Than", "Square Root",
-                "Fraction", "Parentheses", "Approximately Equal", "Pi", "Exponent", "Infinity", "Angle", "Factorial",
-                "Sigma", "Empty Set", "Integral", "Derivative" }));
+                "Negative Slope with Rise and Run", "Euclidean Tiling of a 13 by 8 Rectangle",
+                "Natural Log Curve and Two Tangents", "Scatter Plot and a Mean Shift",
+                "Three to Two in Two Equal Rows", "Minimum Spanning Tree with Short Edges",
+                "Equal Area under an Inverse Curve", "Sliding Window with Three Weights", "Times", "Plus-Minus",
+                "Disjoint Prime-Factor Sets", "Four Areas in a Binomial Product", "Five Equal Steps Between 3 and 8",
+                "Set Difference as a Left Crescent", "Divide", "Not Equal", "Three Strokes of an Identity Sign",
+                "AND and OR Truth Tables", "Equals", "Less Than", "Odd and Even Sequences",
+                "Three-Dot Because Symbol", "Percent", "Greater Than", "Square Root", "Fraction", "Parentheses",
+                "Approximately Equal", "Two Dice Sums Along Diagonals", "Pi", "Exponent", "Infinity", "Angle",
+                "Factorial", "Sigma", "Empty Set", "Integral", "Derivative" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -164,7 +168,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GeometryIds));
             ThemeDefinition geometry = Themes().Find("geometry");
             Assert.That(geometry.Name, Is.EqualTo("Geometry"));
-            Assert.That(geometry.LevelIds, Is.EqualTo(StarterPack.GeometryIds), "the Geometry theme is the 74 shapes, the circle first");
+            Assert.That(geometry.LevelIds, Is.EqualTo(StarterPack.GeometryIds), "the Geometry theme is the 84 shapes, the circle first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "math").Skip(1).First(), Is.EqualTo("geometry"), "after Math");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Circle", "Color-Coded Square Cupola",
                 "Square", "Semicircle", "Nonagon", "Dodecagon", "Annulus", "Three-Petal Rose", "Cube Net",
@@ -181,7 +185,12 @@ namespace CubeHaul.Tests.EditMode
                 "Eight-Triangle Octahedron Net", "Diagonals from One Convex Vertex",
                 "Hexagons and Triangles of a Truncated Tetrahedron", "Recoloring One of Three Rhombi",
                 "Opposite Angles in a Cyclic Quadrilateral", "Two Trapezoids Form a Parallelogram",
-                "Star Gaps in a Regular Pentagon", "Interior Angles: Convex and Concave", "Triangle", "Trapezoid",
+                "Star Gaps in a Regular Pentagon", "Interior Angles: Convex and Concave",
+                "Cavalieri and Equal Horizontal Slices", "Cube Section Perpendicular to its Body Diagonal",
+                "Two Tangents from One Point to a Parabola", "Six Sites in a Voronoi Diagram",
+                "Pentagon Exterior Angles Make a Full Turn", "Inscribed Sphere and Face Centers",
+                "Archimedean Spiral and Equal Radial Spacing", "Pedal Triangle and Perpendicular Feet",
+                "Four Arcs Forming a Concave Star", "Radical Axis through the Common Chord", "Triangle", "Trapezoid",
                 "Regular Dodecahedron", "Concentric Squares", "Stereographic Sphere Projection",
                 "Apollonian Circle Gaps", "Threefold Triskele Rotation", "Circular Cross-Section of a Double Cone",
                 "Rectangle", "Parallelogram", "Diamond", "Cross Shape", "Oval", "Heptagon", "Pentagon", "Decagon",
@@ -269,8 +278,12 @@ namespace CubeHaul.Tests.EditMode
                 "Ryugu's Equatorial Ridge and Boulder", "Chariklo's Two Narrow Rings",
                 "Psyche Radar-Based Shape Model", "Despina and Its Shadow over Neptune",
                 "Elongated 624 Hektor and Its Moon", "Shackleton Crater's Permanent Shadow",
-                "Occator Crater and Its Bright Salt Deposits", "Venus", "Haumea", "Iapetus",
-                "Gonggong Schematic Portrait", "Telesto Leading Tethys", "Earth", "Makemake",
+                "Occator Crater and Its Bright Salt Deposits", "Margaret at Uranus Periapsis",
+                "Polydeuces Trailing Dione", "Naiad Above and Below Thalassa", "Sao in an Inclined Retrograde Orbit",
+                "Sedna at a Distant Elongated Orbit", "Quaoar and its Distant Ring",
+                "Cloud Bands over Acidalia Planitia", "Mercury and Rembrandt Basin Ridges",
+                "Jupiter and Its Four Galilean Moons", "Pluto and Wright Mons Depression", "Venus", "Haumea",
+                "Iapetus", "Gonggong Schematic Portrait", "Telesto Leading Tethys", "Earth", "Makemake",
                 "Didymos and Dimorphos in Relative Scale", "Methone's Smooth Egg Profile", "Moon", "Charon", "Quaoar",
                 "Callisto", "Phobos", "Mars", "Europa", "Ceres", "Io", "Jupiter", "Titan", "Triton", "Saturn",
                 "Ganymede", "Enceladus", "Uranus", "Neptune", "Pluto" }));
@@ -298,31 +311,35 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SignIds));
             ThemeDefinition signs = Themes().Find("traffic-signs");
             Assert.That(signs.Name, Is.EqualTo("Traffic Signs"));
-            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 147 signs, stop first");
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 157 signs, stop first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "planets").Skip(1).First(), Is.EqualTo("traffic-signs"), "after Planets");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Stop", "No Vehicles", "Priority Road",
-                "General Danger", "Crossroads", "Australian Koala Crossing", "Yield", "One Way", "Hospital Sign",
-                "Straight Ahead Only", "T-Junction", "End of Loose Gravel", "Left Lane Ends", "End of Road Works",
-                "Emergency Escape Ramp", "Avalanche Zone", "Advance Cycle Box", "Motorway Diversion Board",
-                "EV Charging Direction", "Variable Speed Display", "Shared Cycle and Pedestrian Path",
-                "Cycle Path Ends", "Accessible Ramp Direction", "Recycling Point Direction", "Rest Area Direction",
-                "Car Ferry Direction", "Pedestrian Zone Start", "Park and Ride", "Amphibian Crossing",
-                "Shallow Water Crossing", "Mountain Goat Crossing", "Step-Free Tram Platform Direction",
-                "Carpool Meeting Point", "Fog Following-Distance Markers", "Road Transitions to Stone Paving",
-                "Emergency Phone Bay", "Road Without a Shoulder", "Blind Intersection Road Mirror",
-                "Truck Bypass at a Roundabout", "Cycle Bridge Direction", "Double Bus Stop Panel",
-                "Drifting Sand Road Warning", "Multi-Track Grade Crossing", "Transit Card Top-Up Point",
-                "Dutch Woonerf Entrance", "Canadian High-Occupancy Vehicle Lane", "Norwegian Chain-Fitting Bay",
-                "Scenic Lookout Direction Panel", "Italian ZTL Access Zone", "Underground Parking Availability",
-                "French Voie Verte Entrance", "No Entry", "Dead End", "Side Road", "No Stopping", "First Aid",
-                "Road Checkpoint Direction", "Time Zone Border Change", "Tsunami Uphill Evacuation",
-                "Bicycle Repair Pump Direction", "School Entrance Direction Panel", "Parking", "No Parking",
-                "Tourist Information", "Keep Right", "End of Priority Road", "Time-Restricted Turn Intersection",
-                "Pedestrian Crossing", "Narrow Road", "Minimum Speed", "Speed Limit 30", "Turn Right Only",
-                "Speed Limit 50", "Two-Way Traffic", "Ahead or Right", "Dangerous Bend", "Road Narrows Right",
-                "No Left Turn", "Roundabout", "Crossing Countdown", "Speed Bump", "Give Way to Oncoming",
-                "Steep Hill", "Railroad Crossing", "Priority over Oncoming", "Pass Either Side", "No Right Turn",
-                "Swedish Snowmobile Route", "No U-Turn", "Width Limit", "Height Limit", "Weight Limit", "Double Bend",
+                "General Danger", "Crossroads", "Australian Koala Crossing", "Japanese Stop in an Inverted Triangle",
+                "Yield", "One Way", "Hospital Sign", "Straight Ahead Only", "T-Junction", "End of Loose Gravel",
+                "Left Lane Ends", "End of Road Works", "Emergency Escape Ramp", "Avalanche Zone", "Advance Cycle Box",
+                "Motorway Diversion Board", "EV Charging Direction", "Variable Speed Display",
+                "Shared Cycle and Pedestrian Path", "Cycle Path Ends", "Accessible Ramp Direction",
+                "Recycling Point Direction", "Rest Area Direction", "Car Ferry Direction", "Pedestrian Zone Start",
+                "Park and Ride", "Amphibian Crossing", "Shallow Water Crossing", "Mountain Goat Crossing",
+                "Step-Free Tram Platform Direction", "Carpool Meeting Point", "Fog Following-Distance Markers",
+                "Road Transitions to Stone Paving", "Emergency Phone Bay", "Road Without a Shoulder",
+                "Blind Intersection Road Mirror", "Truck Bypass at a Roundabout", "Cycle Bridge Direction",
+                "Double Bus Stop Panel", "Drifting Sand Road Warning", "Multi-Track Grade Crossing",
+                "Transit Card Top-Up Point", "Dutch Woonerf Entrance", "Canadian High-Occupancy Vehicle Lane",
+                "Norwegian Chain-Fitting Bay", "Scenic Lookout Direction Panel", "Italian ZTL Access Zone",
+                "Underground Parking Availability", "French Voie Verte Entrance", "Italian Mandatory Roundabout",
+                "Norwegian Moose Crossing Warning", "Turkish Priority Road Diamond", "Spanish Minimum Speed Sign",
+                "American School Crossing Pentagon", "German Bicycle Street Entrance",
+                "British Oncoming Traffic Priority", "French Steep Descent Warning", "Irish Railway Barrier Warning",
+                "No Entry", "Dead End", "Side Road", "No Stopping", "First Aid", "Road Checkpoint Direction",
+                "Time Zone Border Change", "Tsunami Uphill Evacuation", "Bicycle Repair Pump Direction",
+                "School Entrance Direction Panel", "Parking", "No Parking", "Tourist Information", "Keep Right",
+                "End of Priority Road", "Time-Restricted Turn Intersection", "Pedestrian Crossing", "Narrow Road",
+                "Minimum Speed", "Speed Limit 30", "Turn Right Only", "Speed Limit 50", "Two-Way Traffic",
+                "Ahead or Right", "Dangerous Bend", "Road Narrows Right", "No Left Turn", "Roundabout",
+                "Crossing Countdown", "Speed Bump", "Give Way to Oncoming", "Steep Hill", "Railroad Crossing",
+                "Priority over Oncoming", "Pass Either Side", "No Right Turn", "Swedish Snowmobile Route",
+                "No U-Turn", "Width Limit", "Height Limit", "Weight Limit", "Double Bend",
                 "British Low Emission Area Entrance", "Bicycle Lane", "No Overtaking", "Motorway Start",
                 "End of Motorway", "Campsite", "School Crossing", "Gated Crossing", "Tunnel", "Low-Flying Aircraft",
                 "End of Restrictions", "Dead-End Cycle Route", "Falling Rocks", "No Motor Vehicles", "No Buses",
@@ -357,30 +374,34 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ConstructionIds));
             ThemeDefinition construction = Themes().Find("construction");
             Assert.That(construction.Name, Is.EqualTo("Construction"));
-            Assert.That(construction.LevelIds, Is.EqualTo(StarterPack.ConstructionIds), "the theme is the 74 machines, the dump truck first");
+            Assert.That(construction.LevelIds, Is.EqualTo(StarterPack.ConstructionIds), "the theme is the 84 machines, the dump truck first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "traffic-signs").Skip(1).First(), Is.EqualTo("construction"), "after Traffic Signs");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Dump Truck", "Plate Compactor",
                 "Articulated Facade Lift", "Scissor Stone Block Grab", "Shotcrete Spray along a Curved Tunnel Wall",
-                "Brick Joint Finishing Roller", "Bulldozer", "Hard Hat", "Crawler Crane", "Motor Scraper",
-                "Mobile Rock Crusher", "Hydraulic Concrete Wall Saw", "Asphalt Milling Machine",
-                "Ride-On Power Trowel", "Site Compressor Trailer", "Tripod Total Station", "Rotary Laser Level",
-                "Mini Concrete Carrier", "Trench Compaction Roller", "Slipform Paver", "Mortar Silo and Pump Line",
-                "Light Panel Scaffold Cart", "Diaphragm Wall Grab", "Ribbed Steel Tunnel Portal",
-                "Temporary Sandbag Cofferdam Section", "Concrete Specimen Compression Press",
-                "Roof Insulation Roll Cart", "Foundation Corner Waterstop", "Spreader Beam over a Precast Girder",
-                "Spiral Reinforcement Cage", "Temporary Underpinning Needle Beams",
-                "Concrete Shell over Inflated Form", "Modular Pipe Trench Box", "Bolted Formwork Corner",
-                "Mobile Panel Storage A-Frame", "Wall Formwork with Opposing Tie Rods", "Excavation Marks and Stakes",
-                "Extending Corridor Scaffold", "Floating Floor with Felt Underlay", "Glass Blocks in a Mortar Panel",
-                "Crane-Hung Conical Concrete Bucket", "Floor Seam Press with Two Rollers",
-                "Bridge Girder Travelling Erection Frame", "Drill Core Samples in Depth Order",
-                "Microtunnelling Cutter and Lining Pipes", "Portable Foundation Dewatering Pump",
-                "Standing-Seam Roof Crimper", "Road Roller", "Jackhammer", "Tunnel Boring Machine",
-                "Vacuum Panel Lifter", "Rebar Tying Tool", "Sod Roll Laying Machine",
-                "Four-Corner Roof Tile Pallet Grab", "Forklift", "Scissor Lift", "Cement Mixer", "Motor Grader",
-                "Wheel Loader", "Pile Driver", "Pile Load Test Press", "Excavator", "Trencher", "Telehandler",
-                "Concrete Pump", "Backhoe Loader", "Drill Rig", "Wrecking Ball", "Skid Steer", "Cherry Picker",
-                "Asphalt Paver", "Scaffolding", "Mobile Crane", "Tower Crane" }));
+                "Brick Joint Finishing Roller", "Pile Cap and Three Concrete Supports",
+                "Precast Stairs Lowered onto a Landing", "Retaining Wall and Drainage Section", "Bulldozer",
+                "Hard Hat", "Crawler Crane", "Motor Scraper", "Mobile Rock Crusher", "Hydraulic Concrete Wall Saw",
+                "Asphalt Milling Machine", "Ride-On Power Trowel", "Site Compressor Trailer", "Tripod Total Station",
+                "Rotary Laser Level", "Mini Concrete Carrier", "Trench Compaction Roller", "Slipform Paver",
+                "Mortar Silo and Pump Line", "Light Panel Scaffold Cart", "Diaphragm Wall Grab",
+                "Ribbed Steel Tunnel Portal", "Temporary Sandbag Cofferdam Section",
+                "Concrete Specimen Compression Press", "Roof Insulation Roll Cart", "Foundation Corner Waterstop",
+                "Spreader Beam over a Precast Girder", "Spiral Reinforcement Cage",
+                "Temporary Underpinning Needle Beams", "Concrete Shell over Inflated Form", "Modular Pipe Trench Box",
+                "Bolted Formwork Corner", "Mobile Panel Storage A-Frame", "Wall Formwork with Opposing Tie Rods",
+                "Excavation Marks and Stakes", "Extending Corridor Scaffold", "Floating Floor with Felt Underlay",
+                "Glass Blocks in a Mortar Panel", "Crane-Hung Conical Concrete Bucket",
+                "Floor Seam Press with Two Rollers", "Bridge Girder Travelling Erection Frame",
+                "Drill Core Samples in Depth Order", "Microtunnelling Cutter and Lining Pipes",
+                "Portable Foundation Dewatering Pump", "Standing-Seam Roof Crimper",
+                "Steel Roof Truss on Low Supports", "Open Column Form and Rebar Cage", "Braced Basement Excavation",
+                "Sliding Wall Form and Guide Rails", "Composite Column Wrap and Open Corner",
+                "Concrete Boom and S-Shaped Hose", "Crane Spreader and Two Horizontal Pipes", "Road Roller",
+                "Jackhammer", "Tunnel Boring Machine", "Vacuum Panel Lifter", "Rebar Tying Tool",
+                "Sod Roll Laying Machine", "Four-Corner Roof Tile Pallet Grab", "Forklift", "Scissor Lift",
+                "Cement Mixer", "Motor Grader", "Wheel Loader", "Pile Driver", "Pile Load Test Press", "Excavator",
+                "Trencher", "Telehandler", "Concrete Pump", "Backhoe Loader", "Drill Rig", "Wrecking Ball",
+                "Skid Steer", "Cherry Picker", "Asphalt Paver", "Scaffolding", "Mobile Crane", "Tower Crane" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -405,7 +426,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SeaIds));
             ThemeDefinition sea = Themes().Find("sea-life");
             Assert.That(sea.Name, Is.EqualTo("Sea Life"));
-            Assert.That(sea.LevelIds, Is.EqualTo(StarterPack.SeaIds), "the theme is the 74 creatures, the starfish first");
+            Assert.That(sea.LevelIds, Is.EqualTo(StarterPack.SeaIds), "the theme is the 84 creatures, the starfish first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "construction").Skip(1).First(), Is.EqualTo("sea-life"), "after Construction");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Starfish", "Jellyfish",
                 "Leafy Seadragon", "Sea Angel", "Marine Tube Worm", "Sea Fan Coral", "Atlantic Flying Fish",
@@ -421,8 +442,13 @@ namespace CubeHaul.Tests.EditMode
                 "Sea Grape Tunicates with Two Siphons", "Glass Squid in Transparent Profile",
                 "Wolf Eel at Its Rock Den", "Red King Crab with Spiny Shell",
                 "Mandarinfish with Blue, Orange and Green Swirls", "Striped Marlin with Raised Dorsal Fin",
-                "Spider Conch with Long Shell Fingers", "Sea Butterfly with Translucent Shell", "Sea Slug",
-                "Horseshoe Crab", "Blue Rings on an Octopus", "Purple Sea Pen and Its Slender Stalk",
+                "Spider Conch with Long Shell Fingers", "Sea Butterfly with Translucent Shell",
+                "Giant Clam with Turquoise Mantle", "Garden Eels in a Seagrass Meadow",
+                "Red Scorpionfish and Dorsal Spines", "Lemon Shark with Two Similar Dorsal Fins",
+                "Sea Butterfly with a Clear Shell", "Blue Dragon Sea Slug and Cerata",
+                "Golden Jellyfish and Frilled Arms", "Red-Lipped Batfish on the Sand", "Black Coral and White Polyps",
+                "Deep-Sea Armored Shrimp and Clear Antennae", "Sea Slug", "Horseshoe Crab",
+                "Blue Rings on an Octopus", "Purple Sea Pen and Its Slender Stalk",
                 "Many-Armed Yellow and Pink Sun Star", "Seahorse", "Clam", "Ruby Seadragon with a Curling Tail",
                 "Pufferfish", "Manatee", "Octopus", "Walrus", "Dolphin", "Sea Turtle", "Iridescent Comb Jelly",
                 "Anglerfish", "Swordfish", "Whale", "Sea Otter", "Sea Anemone", "Shark", "Hermit Crab", "Stingray",
@@ -456,26 +482,30 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "sea-life").Skip(1).First(), Is.EqualTo("space"), "after Sea Life");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Shooting Star",
                 "Brown Dwarf Cloud Bands", "Barred Spiral Galaxy", "Solar Coronal Hole in Ultraviolet",
-                "Hot Gas Cavities in a Galaxy Cluster", "Comet", "Asteroid", "Binary Star", "Ring Nebula Shell",
-                "Spiral Galaxy Pair", "Binary Asteroid", "Galactic Arm Gaps", "Double Shadow Transit",
-                "Wolf–Rayet Wind Bubble", "White Dwarf Cooling Track", "Supernova Remnant Shock Shell",
-                "Tidal-Tail Galaxy", "Edge-On Dust-Lane Galaxy", "Galaxy Cluster Filament Network",
-                "Hertzsprung–Russell Main Sequence", "Stellar Stream from a Globular Cluster",
-                "Oblate Fast-Rotating Star", "Stellar Spot Rotation Sequence", "Herbig-Haro Glowing Knots",
-                "X-Shaped Radio Galaxy Lobes", "Cellular Solar Granulation", "Chromospheric Prominence Loop",
-                "Two Minima of an Eclipsing Binary", "Kilonova Ejecta Layers", "Crab Nebula Filaments",
-                "Radial Filaments of a Sunspot", "Microwave Background Temperature Map",
-                "Omega Centauri Globular Cluster", "Bok Globule Against an Emission Nebula",
-                "Microlensing Single-Peak Light Curve", "Small Magellanic Cloud Irregular Star Field",
-                "Dust Disk in Two Wavelengths", "Space Rocket", "Black Hole", "Star Formation Ring",
+                "Hot Gas Cavities in a Galaxy Cluster", "HH 30 Edge-On Disk and Jets", "Comet", "Asteroid",
+                "Binary Star", "Ring Nebula Shell", "Spiral Galaxy Pair", "Binary Asteroid", "Galactic Arm Gaps",
+                "Double Shadow Transit", "Wolf–Rayet Wind Bubble", "White Dwarf Cooling Track",
+                "Supernova Remnant Shock Shell", "Tidal-Tail Galaxy", "Edge-On Dust-Lane Galaxy",
+                "Galaxy Cluster Filament Network", "Hertzsprung–Russell Main Sequence",
+                "Stellar Stream from a Globular Cluster", "Oblate Fast-Rotating Star",
+                "Stellar Spot Rotation Sequence", "Herbig-Haro Glowing Knots", "X-Shaped Radio Galaxy Lobes",
+                "Cellular Solar Granulation", "Chromospheric Prominence Loop", "Two Minima of an Eclipsing Binary",
+                "Kilonova Ejecta Layers", "Crab Nebula Filaments", "Radial Filaments of a Sunspot",
+                "Microwave Background Temperature Map", "Omega Centauri Globular Cluster",
+                "Bok Globule Against an Emission Nebula", "Microlensing Single-Peak Light Curve",
+                "Small Magellanic Cloud Irregular Star Field", "Dust Disk in Two Wavelengths",
+                "Hubble Galaxy Tuning Fork", "Pulsar Timing and a Planet Shift", "Sun on the Main Sequence",
+                "Jet Cavities in a Galaxy Cluster", "Space Rocket", "Black Hole", "Star Formation Ring",
                 "Interstellar Dust Pillars", "Magnetar Magnetic Field Arcs", "Interstellar Absorption Spectrum",
                 "Cat's Eye Nebula Shells", "Lyman-Alpha Absorption Forest", "Three Asteroid Occultation Chords",
                 "Saturn Nebula NGC 7009 and Its Knots", "X-Ray Binary Stream and Accretion Disk",
-                "Pulsar Beam Sweeping the Observer", "UFO", "Solar Eclipse", "Cepheid Brightness Curve", "Satellite",
-                "Nebula", "Alien", "Pulsar", "Telescope", "Supernova", "Gaps in a Protoplanetary Disk", "Wormhole",
-                "Star Cluster", "Gravitational Lens", "Polar Orbits", "Astronaut", "Space Helmet", "Radio Telescope",
-                "Interstellar Bow Shock", "Rover", "Exoplanet", "Space Shuttle", "Moon Base",
-                "Protostar Bipolar Outflow", "Space Station", "Galaxy" }));
+                "Pulsar Beam Sweeping the Observer", "Mira and Its Trailing Tail",
+                "Stellar Parallax from Two Viewpoints", "White Dwarf with Hot and Cool Dust Rings",
+                "Depth Map of Local Group Galaxies", "UFO", "Solar Eclipse", "Cepheid Brightness Curve",
+                "Cartwheel Galaxy and Its Spokes", "Satellite", "Nebula", "Alien", "Pulsar", "Telescope", "Supernova",
+                "Gaps in a Protoplanetary Disk", "Wormhole", "Star Cluster", "Gravitational Lens", "Polar Orbits",
+                "Astronaut", "Space Helmet", "Radio Telescope", "Interstellar Bow Shock", "Rover", "Exoplanet",
+                "Space Shuttle", "Moon Base", "Protostar Bipolar Outflow", "Space Station", "Galaxy" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -516,7 +546,11 @@ namespace CubeHaul.Tests.EditMode
                 "Red Aronia with Star-Shaped Tips", "Monstera Fruit with Lifting Scales",
                 "Pandan Fruit with Interlocking Keys", "African Monkey Orange with Thick Rind",
                 "Bergamot with a Pebbled Rind", "Amla with Six Pale Green Grooves",
-                "Date Cluster with Two Ripening Stages" }));
+                "Date Cluster with Two Ripening Stages", "Ripe Bitter Melon with Red Arils",
+                "Guabiroba with a Cluster of Seeds", "Natal Plum with a White Sap Line",
+                "Sea Grape Cluster from Green to Purple", "Duku and Translucent Segments",
+                "White Mulberries on the Branch", "Two Freckled Mirabelle Halves", "Korean Melon with White Grooves",
+                "Mamey Sapote and Its Glossy Seed", "Miracle Berry and Its Single Dark Seed" }));
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
@@ -524,7 +558,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(fruits.Visual.Cover, Is.EqualTo("fruit-strawberry"));
             // A 36 x 36 strawberry first, in the place of cube-hunt's 29 x 29 one (retired: its file stays, no theme plays it),
             // and cube-hunt's Watermelon last, moved from Nature (its file unchanged: themes.json places it); the 22 fruits
-            // between them by difficulty, the twelve added later LevelsToBeAdded's ten and its expansions' forty among them (74 in all).
+            // between them by difficulty, the twelve added later LevelsToBeAdded's ten and its expansions' fifty among them (84 in all).
             Assert.That(fruits.LevelIds, Is.EqualTo(new[] { "fruit-strawberry", "fruit-gooseberry", "fruit-rambutan",
                 "fruit-apple", "fruit-pomegranate", "fruit-starfruit", "fruit-quince", "fruit-loquat",
                 "fruit-mangosteen", "fruit-cherimoya", "fruit-tamarind", "fruit-salak", "fruit-black-mulberry",
@@ -537,12 +571,15 @@ namespace CubeHaul.Tests.EditMode
                 "fr4-acai-berry-branch", "fr4-breadfruit-long-core", "fr4-tamarillo-seed-chambers",
                 "fr5-kiwano-horned-jelly", "fr5-blue-sausage-pods", "fr5-split-akebia-pod", "fr5-red-aronia-cluster",
                 "fr5-monstera-open-scales", "fr5-pandan-fruit-keys", "fr5-monkey-orange-sections",
-                "fr5-amla-six-grooves", "fr5-date-cluster-two-stages", "fruit-cherry", "fruit-redcurrant",
-                "fruit-marula", "fr5-bergamot-bumpy-rind", "fruit-lemon", "fruit-grapefruit", "fruit-orange",
-                "fruit-pear", "fruit-papaya", "fruit-banana", "fruit-cornelian-cherry", "fruit-raspberry",
-                "fruit-persimmon", "fruit-black-sapote", "fruit-peach", "fruit-dragon-fruit", "fruit-blackberry",
-                "fruit-kiwi", "fruit-lychee", "fruit-plum", "fruit-grapes", "fruit-fig", "fruit-passion-fruit",
-                "fruit-pineapple", "fruit-apricot", "watermelon" }));
+                "fr5-amla-six-grooves", "fr5-date-cluster-two-stages", "fr6-ripe-bitter-melon-red-arils",
+                "fr6-guabiroba-orange-seed-cluster", "fr6-natal-plum-milk-line", "fr6-sea-grapes-green-to-purple",
+                "fr6-duku-translucent-segments", "fr6-white-mulberry-cluster", "fr6-mirabelle-freckled-halves",
+                "fr6-korean-melon-white-grooves", "fr6-mamey-sapote-glossy-seed", "fr6-miracle-berry-single-seed",
+                "fruit-cherry", "fruit-redcurrant", "fruit-marula", "fr5-bergamot-bumpy-rind", "fruit-lemon",
+                "fruit-grapefruit", "fruit-orange", "fruit-pear", "fruit-papaya", "fruit-banana",
+                "fruit-cornelian-cherry", "fruit-raspberry", "fruit-persimmon", "fruit-black-sapote", "fruit-peach",
+                "fruit-dragon-fruit", "fruit-blackberry", "fruit-kiwi", "fruit-lychee", "fruit-plum", "fruit-grapes",
+                "fruit-fig", "fruit-passion-fruit", "fruit-pineapple", "fruit-apricot", "watermelon" }));
             Assert.That(themes.Retired, Is.EqualTo(new[] { "strawberry" }), "cube-hunt's Strawberry is kept, not played");
             Assert.That(themes.Themes.SelectMany(t => t.LevelIds), Does.Not.Contain("strawberry"));
             Assert.That(themes.Find("nature").LevelIds, Does.Not.Contain("watermelon"));
@@ -578,19 +615,23 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "space").Skip(1).First(), Is.EqualTo("vegetables"), "on the shelf, after Space");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Tomato", "Okra", "Purple Sweet Potato",
                 "Purple Asparagus Tips", "Samphire", "Komatsuna Leaf Bunch", "Striped Melothria Fruits",
-                "Deeply Toothed Mizuna Leaf", "Gai Lan with Thick Stems and Bud Clusters", "Carrot", "Asparagus",
-                "Kohlrabi", "Romanesco", "Swiss Chard", "Fennel Bulb", "Jerusalem Artichoke", "Watercress",
-                "Celeriac Cross-Section", "Turnip Greens Bunch", "Purple Yam", "Asparagus Pea", "Speckled Dry Beans",
-                "Red Endive", "Baby Bok Choy", "Winter Melon Wedge", "Bamboo Shoot", "Chioggia Beet Rings",
-                "Luffa Fiber Window", "Winged Bean Four-Ridged Pods", "Bitter Melon Scalloped Section",
-                "Long Black Radish White Core", "Star-Shaped Pattypan Squash", "Fresh Lotus Root Air Channels",
-                "Red-Stem Vegetable Amaranth", "Fresh Fava Beans and White Skins", "Chayote Half with a Flat Seed",
-                "Water Chestnut with a Dark Rim", "Spaghetti Squash and Pulled Strands",
-                "Wasabi Rhizome with Leaf Scars", "Two Layered Tatsoi Rosettes",
-                "Indigo Potato Slice with Yellow Flesh", "Forked Salsify Roots",
+                "Deeply Toothed Mizuna Leaf", "Gai Lan with Thick Stems and Bud Clusters",
+                "Field Peas in an Open Pod", "Jícama Root and White Section", "Water Spinach and Hollow Stems",
+                "Gai Lan Leaves and Pale Buds", "Bunch of Curved Yardlong Beans", "Bengal Eggplant and Striped Skin",
+                "Carrot", "Asparagus", "Kohlrabi", "Romanesco", "Swiss Chard", "Fennel Bulb", "Jerusalem Artichoke",
+                "Watercress", "Celeriac Cross-Section", "Turnip Greens Bunch", "Purple Yam", "Asparagus Pea",
+                "Speckled Dry Beans", "Red Endive", "Baby Bok Choy", "Winter Melon Wedge", "Bamboo Shoot",
+                "Chioggia Beet Rings", "Luffa Fiber Window", "Winged Bean Four-Ridged Pods",
+                "Bitter Melon Scalloped Section", "Long Black Radish White Core", "Star-Shaped Pattypan Squash",
+                "Fresh Lotus Root Air Channels", "Red-Stem Vegetable Amaranth", "Fresh Fava Beans and White Skins",
+                "Chayote Half with a Flat Seed", "Water Chestnut with a Dark Rim",
+                "Spaghetti Squash and Pulled Strands", "Wasabi Rhizome with Leaf Scars",
+                "Two Layered Tatsoi Rosettes", "Indigo Potato Slice with Yellow Flesh", "Forked Salsify Roots",
                 "Open Cowpea Pod with Black-Eyed Peas", "Daikon in Longitudinal Section", "Jicama with a White Wedge",
-                "Roasted Piquillo Peppers with Curved Tips", "Portuguese Collard with a Wide Rib", "Potato",
-                "Cabbage", "Squash Blossom Bunch", "Purple Tomatillo Open Husk", "Radicchio with a White Vein Star",
+                "Roasted Piquillo Peppers with Curved Tips", "Portuguese Collard with a Wide Rib",
+                "Delicata Squash with Green Stripes", "Tatsoi Rosette with Spoon Leaves",
+                "White Endive with Yellow Tips", "Bamboo Shoot with Open Brown Sheaths", "Potato", "Cabbage",
+                "Squash Blossom Bunch", "Purple Tomatillo Open Husk", "Radicchio with a White Vein Star",
                 "Round Lemon Cucumber and Seed Furrows", "Taro with Purple Flecks and Ringed Skin", "Onion",
                 "Zucchini", "Watermelon Radish with Contrasting Rings", "Radish", "Beetroot", "Pepper", "Lettuce",
                 "Cucumber", "Cauliflower", "Brussels Sprouts", "Artichoke", "Eggplant", "Celery", "Leek", "Corn",
@@ -636,12 +677,15 @@ namespace CubeHaul.Tests.EditMode
                 "Animal Height Marker by a Wheel", "Rotary Exit Gate", "Mechanical Fairground Organ Face",
                 "Low-Speed Kart Ramp Through Foam", "Double-Deck Park Viewing Cabin", "Wire Loop Skill Game",
                 "Vertical Disc Target Wall", "Chain Claw and Soft Toys", "Sea-Animal Shadows in a Dark Water Ride",
-                "Popcorn", "Candy Apple", "Rotating Drum Room", "Paired Mirror Infinity Tunnel",
-                "Bell and Weight Strength Tester", "Pedal Animal Seats around a Hub", "Ticket", "Ring Toss",
-                "Circus Tent", "Mini Train", "Bumper Car", "Pendulum Ride", "Wristband Check Stand", "Swing Ride",
-                "Hall of Mirrors", "Teacup Ride", "Pulley Prize Cabinet", "Fair Poster Photo Booth", "Drop Tower",
-                "Ticket Booth", "Water Slide", "Pirate Ship", "Hook-a-Duck", "Carousel", "Sky Ride", "Ferris Wheel",
-                "Roller Coaster" }));
+                "Swinging Gondola on an Oval Track", "Rotating Direction Arrows", "Chair Swing with Unequal Hangers",
+                "Park Train Entering the Station", "Glass Observation Elevator at Two Heights",
+                "Carousel Music Box Horse", "Two Adjustable Queue Gates", "Walkway through Rotating Colored Rings",
+                "Rope Rings and Lit Targets", "Night Train Ticket Booth and Paper Roll", "Popcorn", "Candy Apple",
+                "Rotating Drum Room", "Paired Mirror Infinity Tunnel", "Bell and Weight Strength Tester",
+                "Pedal Animal Seats around a Hub", "Ticket", "Ring Toss", "Circus Tent", "Mini Train", "Bumper Car",
+                "Pendulum Ride", "Wristband Check Stand", "Swing Ride", "Hall of Mirrors", "Teacup Ride",
+                "Pulley Prize Cabinet", "Fair Poster Photo Booth", "Drop Tower", "Ticket Booth", "Water Slide",
+                "Pirate Ship", "Hook-a-Duck", "Carousel", "Sky Ride", "Ferris Wheel", "Roller Coaster" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -680,32 +724,41 @@ namespace CubeHaul.Tests.EditMode
                 "Stroopwafel with a Caramel Seam", "Split Scone with Butter and Jam", "Karaage with a Lemon Wedge",
                 "Satay Skewers on a Banana Leaf", "Spanish Tortilla with Potato Layers",
                 "Almond Pastilla with Cinnamon Lattice", "Tequeño with a Spiral Wrap and White Cheese",
-                "Brigadeiros in Colorful Paper Cups", "Lancashire Hotpot in a Crock" }));
+                "Brigadeiros in Colorful Paper Cups", "Lancashire Hotpot in a Crock",
+                "Georgian Lobiani with Bean Filling", "Pão de Queijo with Cracked Crusts",
+                "Khao Soi with Crispy Noodles", "Bobotie with an Egg Custard Top", "Oyakodon with Egg and Scallions",
+                "Pastel de Nata with Caramel Spots", "Msemen with an Open Layered Corner",
+                "Haleem with Fried Onions and Lemon", "Spanakopita with a Spinach Corner",
+                "Layered Halo-Halo with Ube" }));
             ThemeDefinition food = TestLevels.Themes.Find("food");
             Assert.That(food.Name, Is.EqualTo("Food"));
             Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("food"), "in the game, after Fruits");
             Assert.That(food.Visual.Cover, Is.EqualTo("food-pizza"));
             // cube-hunt's Ice Cream, moved from Nature (its file unchanged: themes.json places it), among the 23 dishes by
-            // its difficulty; the twelve added later LevelsToBeAdded's ten and its expansions' forty among them (74 in all), the Omelette last.
+            // its difficulty; the twelve added later LevelsToBeAdded's ten and its expansions' fifty among them (84 in all), the Omelette last.
             Assert.That(food.LevelIds, Is.EqualTo(new[] { "food-cookie", "food-kol-boregi",
-                "fo5-stroopwafel-caramel-seam", "food-donut", "food-cinnamon-roll", "food-baklava", "food-manti-bowl",
-                "food-belgian-waffle", "food-cheese-ravioli", "food-samosa", "food-gyoza-fan", "food-marble-cake",
-                "food-paella-pan", "food-onigiri", "food-kumpir", "food-churros-cone", "food-lemon-tart",
-                "food-tres-leches-slices", "fo3-creme-brulee-crust", "fo3-omurice-ketchup",
-                "fo3-shakshuka-three-eggs", "fo3-purple-potato-causa", "fo3-beet-saltibarsciai",
-                "fo3-fish-shaped-taiyaki", "fo3-boat-shaped-khachapuri", "fo3-mille-feuille-slice",
-                "fo3-banana-leaf-nasi-lemak", "fo4-spinach-gozleme-fold", "fo4-three-color-mochi-halves",
-                "fo4-purple-sticky-rice-mango", "fo4-freekeh-vegetable-ring", "fo4-idli-perforated-tray",
-                "fo4-avocado-filled-arepa", "fo4-medovik-thin-layers", "fo5-satay-banana-leaf-fan",
-                "fo5-spanish-tortilla-wedge", "fo5-tequeno-spiral-seam", "fo5-brigadeiro-paper-cups",
-                "fo5-lancashire-hotpot", "food-fries", "food-hummus-plate", "food-imam-bayildi",
-                "fo3-lemon-chicken-tagine", "fo4-onion-flammkuchen-slice", "fo4-olive-khobz-cross-score",
-                "fo5-circassian-chicken", "fo5-scone-jam-butter", "fo5-karaage-lemon",
+                "fo5-stroopwafel-caramel-seam", "fo6-msemen-open-layered-corner", "food-donut", "food-cinnamon-roll",
+                "food-baklava", "food-manti-bowl", "food-belgian-waffle", "food-cheese-ravioli", "food-samosa",
+                "food-gyoza-fan", "food-marble-cake", "food-paella-pan", "food-onigiri", "food-kumpir",
+                "food-churros-cone", "food-lemon-tart", "food-tres-leches-slices", "fo3-creme-brulee-crust",
+                "fo3-omurice-ketchup", "fo3-shakshuka-three-eggs", "fo3-purple-potato-causa",
+                "fo3-beet-saltibarsciai", "fo3-fish-shaped-taiyaki", "fo3-boat-shaped-khachapuri",
+                "fo3-mille-feuille-slice", "fo3-banana-leaf-nasi-lemak", "fo4-spinach-gozleme-fold",
+                "fo4-three-color-mochi-halves", "fo4-purple-sticky-rice-mango", "fo4-freekeh-vegetable-ring",
+                "fo4-idli-perforated-tray", "fo4-avocado-filled-arepa", "fo4-medovik-thin-layers",
+                "fo5-satay-banana-leaf-fan", "fo5-spanish-tortilla-wedge", "fo5-tequeno-spiral-seam",
+                "fo5-brigadeiro-paper-cups", "fo5-lancashire-hotpot", "fo6-georgian-lobiani-bean-cross-section",
+                "fo6-pao-de-queijo-cracked-buns", "fo6-khao-soi-crunchy-noodles", "fo6-bobotie-egg-custard-top",
+                "fo6-oyakodon-egg-and-scallions", "fo6-pasteis-de-nata-caramel-top",
+                "fo6-haleem-with-fried-onions-and-lemon", "fo6-spanakopita-spinach-corner", "food-fries",
+                "food-hummus-plate", "food-imam-bayildi", "fo3-lemon-chicken-tagine", "fo4-onion-flammkuchen-slice",
+                "fo4-olive-khobz-cross-score", "fo5-circassian-chicken", "fo5-scone-jam-butter", "fo5-karaage-lemon",
                 "fo5-pastilla-cinnamon-crosshatch", "food-cupcake", "food-onion-rings",
-                "fo4-okonomiyaki-zigzag-sauce", "food-sandwich", "food-hot-dog", "food-cheesecake", "food-cilbir",
-                "food-burger", "food-brownie", "food-milkshake", "food-tarhana-soup", "food-pizza", "food-macaron",
-                "food-muffin", "food-taco", "food-nachos", "food-kebab", "ice-cream", "food-simit", "food-lasagna",
-                "food-pancakes", "food-sushi", "food-focaccia-tray", "food-omelette", "food-bibimbap-bowl" }));
+                "fo4-okonomiyaki-zigzag-sauce", "fo6-halo-halo-ube-layered-glass", "food-sandwich", "food-hot-dog",
+                "food-cheesecake", "food-cilbir", "food-burger", "food-brownie", "food-milkshake",
+                "food-tarhana-soup", "food-pizza", "food-macaron", "food-muffin", "food-taco", "food-nachos",
+                "food-kebab", "ice-cream", "food-simit", "food-lasagna", "food-pancakes", "food-sushi",
+                "food-focaccia-tray", "food-omelette", "food-bibimbap-bowl" }));
             Assert.That(TestLevels.Themes.Find("nature").LevelIds, Does.Not.Contain("ice-cream"));
             LevelRepository repo = Repo();
             Assert.That(repo.Get("ice-cream").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
@@ -746,26 +799,33 @@ namespace CubeHaul.Tests.EditMode
                 "Sengi with a Flexible Snout", "Striped Tenrec with Yellow Quills", "Male Hammer-Headed Bat",
                 "Cassowary with Casque and Red Wattles", "Umbrellabird with a Hanging Wattle",
                 "Aye-Aye Reaching into a Branch", "Mole Cricket with Shovel Forelegs",
-                "Bagworm Caterpillar with a Pyramidal Case" }));
+                "Bagworm Caterpillar with a Pyramidal Case", "Chinese Water Deer and Curved Tusks",
+                "Maned Wolf and Long Black Legs", "Bornean Bearded Pig", "Greater Kudu with Spiral Horns",
+                "Pronghorn and Forked Horns", "Crested Gecko Lashes and Toepads", "Bharal on a Rocky Ledge",
+                "Crested Porcupine Quills", "Markhor with Two Spiral Horns", "Sun Bear and the Crescent Bib" }));
             ThemeDefinition animals = TestLevels.Themes.Find("animals");
             Assert.That(TestLevels.Themes.Themes.First().ThemeId, Is.EqualTo("animals"), "in the game, first");
             // The first eight (cube-hunt's Fish, Rubber Duck and Cat, the starter pack's five; their files unchanged) and
-            // the sixteen added animals and LevelsToBeAdded's ten and its expansions' forty among them by difficulty (74 in all); the Fox still closes the theme.
+            // the sixteen added animals and LevelsToBeAdded's ten and its expansions' fifty among them by difficulty (84 in all); the Fox still closes the theme.
             Assert.That(animals.LevelIds, Is.EqualTo(new[] { "fish", "chick", "animal-firefly",
                 "animal-praying-mantis", "animal-flying-squirrel", "animal-wombat", "animal-echidna",
                 "animal-winter-stoat", "an3-star-nosed-mole", "an3-tasmanian-devil-chest-stripe",
                 "an3-blue-footed-booby", "an4-numbat-tapered-stripes", "an4-secretary-bird-quills",
-                "an5-striped-tenrec", "an5-umbrellabird-wattle", "animal-armadillo", "animal-corgi",
-                "animal-dragonfly", "animal-stag-beetle", "animal-sugar-glider", "animal-kingfisher",
-                "animal-shoebill", "animal-aardvark", "animal-spectacled-bear", "animal-peacock",
-                "animal-striped-skunk", "animal-long-tailed-chinchilla", "animal-scarlet-ibis", "animal-millipede",
+                "an5-striped-tenrec", "an5-umbrellabird-wattle", "an6-chinese-water-deer-tusks",
+                "an6-maned-wolf-long-legs", "an6-greater-kudu-body-stripes", "an6-bharal-blue-sheep",
+                "an6-crested-porcupine-quills", "animal-armadillo", "animal-corgi", "animal-dragonfly",
+                "animal-stag-beetle", "animal-sugar-glider", "animal-kingfisher", "animal-shoebill",
+                "animal-aardvark", "animal-spectacled-bear", "animal-peacock", "animal-striped-skunk",
+                "animal-long-tailed-chinchilla", "animal-scarlet-ibis", "animal-millipede",
                 "animal-leaf-tailed-gecko", "an3-marmoset-ear-tufts", "an3-jerboa-leap", "an3-kakapo-face-disc",
                 "an3-flying-fox-wing-cape", "an3-kiwi-long-bill", "an3-leaf-insect-veins",
                 "an4-honey-badger-silver-mantle", "an4-gharial-snout-bulb", "an4-giant-anteater-sweep-tail",
                 "an4-dik-dik-pointed-nose", "an4-spotted-quoll", "an4-dormouse-branch-tail",
                 "an4-draco-fanned-patagium", "an4-viper-dorsal-zigzag", "an5-long-eared-bilby", "an5-spotted-linsang",
                 "an5-sengi-flexible-snout", "an5-hammer-headed-bat", "an5-cassowary-casque",
-                "an5-mole-cricket-shovels", "an5-bagworm-case", "frog", "animal-axolotl", "animal-sun-moth",
+                "an5-mole-cricket-shovels", "an5-bagworm-case", "an6-borneo-bearded-pig",
+                "an6-pronghorn-forked-horns", "an6-crested-gecko-lashes", "an6-markhor-double-spiral-horns",
+                "an6-sun-bear-bib-and-long-tongue", "frog", "animal-axolotl", "animal-sun-moth",
                 "an3-long-eared-hedgehog", "an5-aye-aye-foraging-finger", "animal-meerkat", "animal-chameleon",
                 "animal-platypus", "animal-pelican", "animal-puffin", "turtle", "animal-red-panda", "rubber-duck",
                 "animal-lemur", "animal-narwhal", "animal-hummingbird", "animal-woodpecker", "animal-guinea-pig",
@@ -808,9 +868,13 @@ namespace CubeHaul.Tests.EditMode
                 "Exposed Tidal Sand Ridges", "Branched Fulgurite in Dark Sand", "Soil Rings in a Circular Sinkhole",
                 "Tombolo Linking Island and Coast", "Braided River around Gravel Bars",
                 "Glowing Mycelium Around a Log", "Wind-Exposed Desert Pavement", "Joined Stalactite and Stalagmite",
-                "Medial Moraine at Two Joining Glaciers", "Converging Gullies on a Clay Slope" }));
+                "Medial Moraine at Two Joining Glaciers", "Converging Gullies on a Clay Slope",
+                "Wind-Carved Yardang Ridges", "Rocky Karst Spring Fan", "Sea Stack and Foam Ring",
+                "Esker Ridge Across the Plain", "River Rock Pothole with a Pebble",
+                "Lagoon and Three-Armed Tidal Delta", "Weathered Corestone and Loose Fragments",
+                "Anticline and Syncline Folded Strata", "Lake Ice-Push Ridge", "Marsh Channel and Natural Levees" }));
             // The first nine (cube-hunt's Mushroom, Sunset and Ringed Planet, the starter pack's five, Tulip among them;
-            // their files unchanged) and the fifteen added sights and LevelsToBeAdded's ten and its expansions' forty among them by difficulty (74 in all); the Leaf still opens
+            // their files unchanged) and the fifteen added sights and LevelsToBeAdded's ten and its expansions' fifty among them by difficulty (84 in all); the Leaf still opens
             // the theme and the Sunflower closes it.
             Assert.That(TestLevels.Themes.Find("nature").LevelIds, Is.EqualTo(new[] { "leaf", "nature-geyser",
                 "nature-basalt-columns", "nature-ice-cave", "nature-obsidian-flow", "nature-avalanche-fan",
@@ -818,18 +882,21 @@ namespace CubeHaul.Tests.EditMode
                 "na3-solifluction-terraces", "na3-coastal-blowhole", "na3-freshwater-tufa", "na3-polygonal-mudcracks",
                 "na4-layered-lava-tube", "na4-striped-slot-canyon", "na4-beach-sand-cusps",
                 "na4-raised-fossil-shore-terrace", "na5-tidal-sand-ridges", "na5-stalactite-stalagmite-column",
-                "na5-medial-moraine-confluence", "na5-clay-slope-gullies", "nature-glacier", "nature-canyon",
-                "nature-tide-pool", "nature-sea-arch", "nature-blue-hole", "nature-salt-flat", "nature-meander",
-                "nature-wind-sculpted-dunes", "nature-coral-atoll", "nature-hoodoo-spires",
-                "nature-glacial-striations", "nature-limestone-pavement", "nature-petrified-wood",
-                "nature-subsidence-lake", "nature-tundra-stone-polygons", "na3-ring-moraine",
+                "na5-medial-moraine-confluence", "na5-clay-slope-gullies", "na6-yardang-tapering-ridges",
+                "na6-lagoon-flood-tide-delta", "na6-weathered-corestone-colluvium", "na6-anticline-syncline-strata",
+                "nature-glacier", "nature-canyon", "nature-tide-pool", "nature-sea-arch", "nature-blue-hole",
+                "nature-salt-flat", "nature-meander", "nature-wind-sculpted-dunes", "nature-coral-atoll",
+                "nature-hoodoo-spires", "nature-glacial-striations", "nature-limestone-pavement",
+                "nature-petrified-wood", "nature-subsidence-lake", "nature-tundra-stone-polygons", "na3-ring-moraine",
                 "na3-rock-glacier-tongue", "na3-travertine-terraces", "na3-cliff-debris-cone",
                 "na4-snow-crescent-behind-rock", "na4-dark-desert-varnish", "na4-oxbow-lake-cutoff",
                 "na4-underwater-pillow-lavas", "na4-glacial-cirque", "na4-sandstone-cross-beds",
                 "na5-fulgurite-dark-sand", "na5-sinkhole-soil-rings", "na5-tombolo-sand-link",
-                "na5-braided-river-bars", "na5-glowing-mycelium", "na5-desert-stone-pavement", "nature-waterfall",
-                "nature-iceberg", "nature-wave-cut-platform", "na3-sandstone-tafoni", "tulip", "nature-cave",
-                "mushroom", "nature-acorn", "cactus", "nature-pinecone", "pine-tree", "nature-cocoon", "nature-oasis",
+                "na5-braided-river-bars", "na5-glowing-mycelium", "na5-desert-stone-pavement", "na6-karst-spring-fan",
+                "na6-sea-stack-foam-ring", "na6-esker-gravel-snake", "na6-river-rock-pothole",
+                "na6-ice-push-lake-ridge", "na6-marsh-channel-natural-levees", "nature-waterfall", "nature-iceberg",
+                "nature-wave-cut-platform", "na3-sandstone-tafoni", "tulip", "nature-cave", "mushroom",
+                "nature-acorn", "cactus", "nature-pinecone", "pine-tree", "nature-cocoon", "nature-oasis",
                 "nature-hot-spring", "nature-tree-stump", "nature-geode", "rainbow", "nature-pebbles", "sunset",
                 "ringed-planet", "nature-honeycomb", "sunflower" }));
             LevelRepository repo = Repo();
@@ -875,32 +942,40 @@ namespace CubeHaul.Tests.EditMode
                 "Pillarless Four-Door Two-Tone Hardtop", "City Car with a Forward-Folding Canvas Roof",
                 "Rear Seat with an Underfloor Engine", "Long Bonnet with Exposed Side Exhausts",
                 "Homologation Coupe with Split Bumper", "Fifties Car with Horizontal Tailfins",
-                "Classic Japanese Coupe with Fender Mirrors" }));
+                "Classic Japanese Coupe with Fender Mirrors", "City Car with Forward-Sliding Door",
+                "Classic Car with Three-Part Rear Glass", "Saloon with a Half Rear Fender Skirt",
+                "Rear-Engine Coupe with Exposed Radiator", "Electric City Car with Colored Cabin Trim",
+                "Hidden Headlamps Open and Closed", "Classic Coupe with Open Rumble Seat",
+                "Cutback Coupe with a Low Hatch Seam", "Picnic Car with Raised Roof Hatch",
+                "Family Car with Split Front Lights" }));
             // The first eight (cube-hunt's Car, Bus and Rocket, the starter pack's five; their files unchanged) and the
-            // sixteen added vehicles and LevelsToBeAdded's ten and its expansions' forty among them by difficulty (74 in all); the Race Car closes the
+            // sixteen added vehicles and LevelsToBeAdded's ten and its expansions' fifty among them by difficulty (84 in all); the Race Car closes the
             // earlier ones, LevelsToBeAdded's Single-Cab Track Maintainer (harder still) the theme.
             Assert.That(TestLevels.Themes.Find("cars").LevelIds, Is.EqualTo(new[] { "car", "scooter",
-                "ca3-short-wheelbase-forward-doors", "bus", "vehicle-dune-buggy", "vehicle-city-microcar",
-                "vehicle-gullwing-coupe", "vehicle-fastback-coupe", "vehicle-popup-headlight-sportscar",
-                "vehicle-targa-sportscar", "vehicle-glass-roof-ev-hatchback", "vehicle-open-top-beach-van",
-                "vehicle-ski-roof-car", "ca3-teardrop-fender-car", "ca3-exposed-engine-hot-rod",
-                "ca3-front-entry-cabin-car", "ca3-split-rear-window-coupe", "ca3-camp-kitchen-car",
-                "ca3-salt-flat-streamliner", "ca3-vintage-half-track", "ca3-tandem-two-seat-car",
-                "ca3-exoskeleton-track-car", "ca4-sliding-ev-battery-tray", "ca4-split-tailgate-wagon",
-                "ca4-reversible-ev-rear-seats", "ca4-rally-roof-spare-cradle", "ca4-two-way-driver-cabin",
-                "ca4-barchetta-twin-racing-screens", "ca4-low-floor-access-platform", "ca4-raised-liftback-hatch",
-                "ca5-side-hinged-bonnet", "ca5-fender-mounted-spare", "ca5-reverse-rake-rear-window",
-                "ca5-pillarless-two-tone-hardtop", "ca5-forward-folding-canvas-roof", "ca5-rear-seat-engine-cutaway",
-                "ca5-exposed-side-exhausts", "ca5-horizontal-tailfins", "ca5-fender-mirror-coupe", "taxi",
-                "vehicle-snowmobile", "vehicle-ev-front-trunk", "vehicle-short-bed-crew-cab",
-                "ca4-rear-spare-touring-car", "vehicle-quad-bike", "vehicle-jeep", "ca4-roof-observation-bubble",
-                "ca5-split-bumper-air-intakes", "vehicle-mail-truck", "vehicle-school-bus",
-                "vehicle-glass-canopy-ceremonial-car", "tractor", "vehicle-tanker-truck", "vehicle-double-decker-bus",
-                "vehicle-golf-cart", "rocket", "vehicle-vintage-car", "vehicle-classic-station-wagon",
-                "vehicle-street-sweeper", "vehicle-limousine", "vehicle-ice-cream-truck",
-                "vehicle-sidecar-motorcycle", "fire-truck", "vehicle-tow-truck", "vehicle-convertible",
-                "vehicle-racing-service-van", "vehicle-car-transporter", "vehicle-long-nose-semi",
-                "vehicle-pickup-and-trailer", "vehicle-road-line-painter", "race-car",
+                "ca3-short-wheelbase-forward-doors", "ca6-forward-sliding-city-door", "ca6-rear-fender-skirt", "bus",
+                "vehicle-dune-buggy", "vehicle-city-microcar", "vehicle-gullwing-coupe", "vehicle-fastback-coupe",
+                "vehicle-popup-headlight-sportscar", "vehicle-targa-sportscar", "vehicle-glass-roof-ev-hatchback",
+                "vehicle-open-top-beach-van", "vehicle-ski-roof-car", "ca3-teardrop-fender-car",
+                "ca3-exposed-engine-hot-rod", "ca3-front-entry-cabin-car", "ca3-split-rear-window-coupe",
+                "ca3-camp-kitchen-car", "ca3-salt-flat-streamliner", "ca3-vintage-half-track",
+                "ca3-tandem-two-seat-car", "ca3-exoskeleton-track-car", "ca4-sliding-ev-battery-tray",
+                "ca4-split-tailgate-wagon", "ca4-reversible-ev-rear-seats", "ca4-rally-roof-spare-cradle",
+                "ca4-two-way-driver-cabin", "ca4-barchetta-twin-racing-screens", "ca4-low-floor-access-platform",
+                "ca4-raised-liftback-hatch", "ca5-side-hinged-bonnet", "ca5-fender-mounted-spare",
+                "ca5-reverse-rake-rear-window", "ca5-pillarless-two-tone-hardtop", "ca5-forward-folding-canvas-roof",
+                "ca5-rear-seat-engine-cutaway", "ca5-exposed-side-exhausts", "ca5-horizontal-tailfins",
+                "ca5-fender-mirror-coupe", "ca6-three-piece-rear-glass", "ca6-rear-engine-exposed-radiator",
+                "ca6-hidden-headlamp-sedan-pair", "ca6-rumble-seat-open-coupe", "ca6-cutback-city-coupe-hatch",
+                "ca6-picnic-car-upright-hatch-canopy", "ca6-split-front-family-car", "taxi", "vehicle-snowmobile",
+                "vehicle-ev-front-trunk", "vehicle-short-bed-crew-cab", "ca4-rear-spare-touring-car",
+                "ca6-electric-city-car-colored-trim", "vehicle-quad-bike", "vehicle-jeep",
+                "ca4-roof-observation-bubble", "ca5-split-bumper-air-intakes", "vehicle-mail-truck",
+                "vehicle-school-bus", "vehicle-glass-canopy-ceremonial-car", "tractor", "vehicle-tanker-truck",
+                "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car",
+                "vehicle-classic-station-wagon", "vehicle-street-sweeper", "vehicle-limousine",
+                "vehicle-ice-cream-truck", "vehicle-sidecar-motorcycle", "fire-truck", "vehicle-tow-truck",
+                "vehicle-convertible", "vehicle-racing-service-van", "vehicle-car-transporter",
+                "vehicle-long-nose-semi", "vehicle-pickup-and-trailer", "vehicle-road-line-painter", "race-car",
                 "vehicle-three-wheel-delivery-truck", "vehicle-amphibious-car", "vehicle-single-cab-track-maintainer" }));
             var others = Themes().Find("land-vehicles").LevelIds.Concat(Themes().Find("construction").LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty, "none of them is a Land Vehicles or Construction level");
@@ -935,7 +1010,9 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Canoe", "Polynesian Outrigger Canoe",
                 "Harbor Fireboat", "Baltic Three-Runner Ice Yacht", "Titicaca Reed Boat",
                 "Coastal Freighter with Deck Cranes", "North Sea Lightship with Lantern Tower",
-                "Bonito Fishing Boat with Spray Pipes", "Irish Currach with Parallel Oars", "Rowboat", "Kayak",
+                "Bonito Fishing Boat with Spray Pipes", "Irish Currach with Parallel Oars",
+                "Vaporetto with Open Boarding Deck", "Surf Kayak and Its Raised Bow",
+                "Kerala Vallam with a High Stern", "Wing-Sail Catamaran and Open Net", "Rowboat", "Kayak",
                 "Hydrofoil", "Twin-Hull River Barge", "Cable-Laying Ship", "Floating Crane Vessel",
                 "Three-Masted Schooner", "Oceanographic Vessel", "Sidewheel Canal Service Boat", "Sailing Trimaran",
                 "Offshore Rescue Vessel", "Seabed Dredger", "Bow-Ramp Ro-Ro Ship", "Double-Ended Car Ferry",
@@ -949,7 +1026,10 @@ namespace CubeHaul.Tests.EditMode
                 "Local Post Boat and Aft Mail Cabinet", "Indonesian Pinisi with Overlapping Sails",
                 "Nile Dahabiya with a Long Open Terrace", "Buoy Inspection Boat with a Foldout Lab Deck",
                 "Split-Hull Hopper Barge", "Finnish Double-Ended Church Rowboat",
-                "Venetian Topo with a Low Cargo Deck", "Sailboat", "Rubber Dinghy",
+                "Venetian Topo with a Low Cargo Deck", "Lake Sailing Kayak with an Outrigger",
+                "Egyptian Felucca with Lateen Sail", "Lighthouse Service Boat and Open Deck",
+                "Round Harbor Line-Handling Boat", "Double Scull and Crossed Oars",
+                "Electric Fjord Ferry and Charge Port", "Sailboat", "Rubber Dinghy",
                 "Semi-Submersible Observation Boat", "Black Sea Taka High Stem", "Jet Ski", "Catamaran", "Speedboat",
                 "Icebreaker", "Fishing Boat", "Lifeboat", "Tugboat", "Hovercraft", "Aircraft Carrier", "Gondola",
                 "Submarine", "Houseboat", "Paddle Steamer", "Ferry", "Viking Longship", "Dragon Boat", "Yacht",
@@ -990,11 +1070,12 @@ namespace CubeHaul.Tests.EditMode
                 "Twin-Boom Panoramic Survey Plane", "Three-Surface Test Aircraft",
                 "Tailless Electric Glider from Above", "Research Drone with Solar Cowl", "Glider with a Red Tow Rope",
                 "STOL Utility Plane Landing on Grass", "V-Tail Propeller Touring Plane", "Dornier Do X Flying Boat",
-                "Glider with Raised Wing Airbrakes", "Hot Air Balloon", "Supersonic Jet", "Motor Glider",
-                "Uncrewed Cargo Wing", "Twin-Fuselage Carrier", "Scientific Observation Aircraft",
-                "Solar-Powered Aircraft", "Stratospheric Research Balloon", "Vertical Tail-Sitter",
-                "Tandem-Rotor Heavy Helicopter", "Amphibious Ultralight", "Three-Blade Propeller Plane",
-                "Asymmetric Experimental Aircraft", "Round-Wing Experimental Aircraft",
+                "Glider with Raised Wing Airbrakes", "Parasol Monoplane and Open Struts",
+                "Twin-Boom Survey Aircraft from Behind", "Trainer Aircraft with Close-Mounted Float",
+                "Hot Air Balloon", "Supersonic Jet", "Motor Glider", "Uncrewed Cargo Wing", "Twin-Fuselage Carrier",
+                "Scientific Observation Aircraft", "Solar-Powered Aircraft", "Stratospheric Research Balloon",
+                "Vertical Tail-Sitter", "Tandem-Rotor Heavy Helicopter", "Amphibious Ultralight",
+                "Three-Blade Propeller Plane", "Asymmetric Experimental Aircraft", "Round-Wing Experimental Aircraft",
                 "Delta-Wing Research Aircraft", "Pusher-Propeller Cabin Sport Aircraft",
                 "Rear-Engine Trijet Airliner", "Nose-Loading Cargo Plane", "Bubble-Cockpit Observation Helicopter",
                 "Civil Coaxial Rotor Helicopter", "Wingless Lifting Body Test Aircraft",
@@ -1004,12 +1085,15 @@ namespace CubeHaul.Tests.EditMode
                 "Ground-Effect Twin-Fan Prototype", "Airbag Landing for a Weather Probe Carrier",
                 "Human-Powered Plane with a Canoe Cabin", "Civil Cargo Plane with Two Upper Aft Props",
                 "High-Altitude Observation Aircraft with Infrared Pod", "Open-Seat Sightseeing Biplane",
-                "Self-Launching Glider with Folding Propeller", "Beluga-Type Bulbous Cargo Aircraft", "Blimp",
-                "Business Jet", "Annular-Wing Aircraft Concept", "Glider", "Air Ambulance",
-                "Four-Rotor Cyclocopter Concept", "Biplane", "Gyrocopter", "Propeller Plane", "Paraglider",
-                "Seaplane", "Tiltrotor", "Hang Glider", "Crop Duster", "Helicopter", "Stunt Plane", "Water Bomber",
-                "Drone", "Control Tower", "Fighter Jet", "Tethered Balloon with Camera Ring", "Airport",
-                "Cargo Plane", "Airliner" }));
+                "Self-Launching Glider with Folding Propeller", "Beluga-Type Bulbous Cargo Aircraft",
+                "Powered Paraglider and Pilot Harness", "Blended-Wing Passenger Aircraft",
+                "Box-Wing Aircraft Front View", "Research Aircraft with Pusher Props",
+                "Aerobatic Biplane with N Struts", "Flying-Wing Glider and Tip Fins",
+                "Square Test Airframe with Three Props", "Blimp", "Business Jet", "Annular-Wing Aircraft Concept",
+                "Glider", "Air Ambulance", "Four-Rotor Cyclocopter Concept", "Biplane", "Gyrocopter",
+                "Propeller Plane", "Paraglider", "Seaplane", "Tiltrotor", "Hang Glider", "Crop Duster", "Helicopter",
+                "Stunt Plane", "Water Bomber", "Drone", "Control Tower", "Fighter Jet",
+                "Tethered Balloon with Camera Ring", "Airport", "Cargo Plane", "Airliner" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1053,13 +1137,17 @@ namespace CubeHaul.Tests.EditMode
                 "Articulated Tracked Forest Carrier", "Balloon-Tire Coastal Survey Vehicle",
                 "Low Recumbent Tadpole Trike", "Glass-Roof Panoramic Rail Coach",
                 "Rural Train Door with Two Boarding Steps", "Hillside Handcart with Brake Shoes",
-                "Vineyard Straddle Harvester", "Rubber-Guided Tunnel Maintenance Vehicle", "Motorcycle",
-                "Armored Truck", "Articulated City Bus", "Rubber-Tyred Metro",
-                "Narrow-Street Dual-Station Service Vehicle", "Go-Kart", "Unicycle", "Tunnel Wall Washing Bus",
-                "Delivery Van", "Cable Car", "Ambulance", "Tandem Bicycle", "Police Car", "Snowplow",
-                "Travel Trailer", "Horse Carriage", "Subway Train", "Camper Van", "Rickshaw", "Funicular",
-                "Garbage Truck", "Food Truck", "Freight Train", "Monster Truck", "Tram", "Steam Train",
-                "Mobile Library" }));
+                "Vineyard Straddle Harvester", "Rubber-Guided Tunnel Maintenance Vehicle",
+                "Snowplow V Blade from the Front", "Road-Rail Maintenance Pickup and Guide Wheels",
+                "Forest Forwarder with an Open Grapple", "Six-Wheel Amphibious Terrain Vehicle",
+                "Mountain Rack Railway and Center Gear", "Low-Floor Shuttle with Side Ramp",
+                "High-Clearance Vineyard Harvester", "Motorcycle", "Armored Truck", "Articulated City Bus",
+                "Rubber-Tyred Metro", "Narrow-Street Dual-Station Service Vehicle",
+                "Warehouse Order Picker and Raised Platform", "Rubber-Tired Tram with a Single Guide Rail", "Go-Kart",
+                "Unicycle", "Tunnel Wall Washing Bus", "Delivery Van", "Cable Car", "Ambulance", "Tandem Bicycle",
+                "Police Car", "Snowplow", "Travel Trailer", "Horse Carriage", "Subway Train",
+                "Orchard Train and Fruit Crates from Above", "Camper Van", "Rickshaw", "Funicular", "Garbage Truck",
+                "Food Truck", "Freight Train", "Monster Truck", "Tram", "Steam Train", "Mobile Library" }));
             // None of them is a Cars or Construction level.
             var others = Themes().Find("cars").LevelIds.Concat(Themes().Find("construction").LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -1094,20 +1182,24 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Music Triangle", "Oud",
                 "Alphorn and Wooden Stand", "Double-Bend Bass Clarinet", "Two-Antenna Theremin",
                 "Rebab with Hide Soundboard", "Seated Wooden Cajón", "Jaw Harp and Vibrating Reed",
-                "Serpent with Large Finger Holes", "Maracas", "Harmonica", "Kalimba", "Ocarina", "Baglama",
-                "Ney Flute", "Qanun", "Kemence", "Steelpan", "Hurdy-Gurdy", "Glass Harmonica", "Double-Reed Duduk",
-                "Bandoneon", "Balafon", "Hang Drum", "Bodhrán", "Erhu", "Nyckelharpa", "Vibraphone",
-                "Dizi Flute Membrane Window", "Seated Pedal Harmonium", "Single-Resonator Berimbau",
-                "Polished Sousaphone", "Two-Tongued Teponaztli", "Copper Orchestral Timpani",
-                "Two Rows of an Andean Siku", "Theorbo's Extended Bass Strings", "Santur and Two Mallets",
-                "Floor-Resting Didgeridoo", "Gourd Kora with Split String Fans", "Taiko with Two Large Sticks",
-                "Jouhikko with a Bowed Frame", "Cuíca Friction Drum", "Tibetan Singing Bowl and Wooden Striker",
-                "Angklung with Bamboo Tubes", "Korean Moktak and Its Resonant Slot", "Shekere with a Beaded Net",
-                "Koto Strings and Bridges", "Paired Musical Spoons on a Strap", "Bowed Saw and Curved Steel Blade",
-                "Indian Ghatam Clay Percussion Pot", "Tambourine", "French Horn", "Sheng Mouth Organ",
-                "Horsehead Morin Khuur", "Drum", "Cymbals", "Trumpet", "Clarinet", "Sitar", "Xylophone", "Tuba",
-                "Guitar", "Ukulele", "Oboe", "Violin", "Cello", "Double Bass", "Bongo Drums", "Saxophone", "Bagpipes",
-                "Harp", "Pipe Organ", "Accordion", "Piano" }));
+                "Serpent with Large Finger Holes", "Bansuri Wraps and Finger Holes", "Ghatam Rim and Playing Hands",
+                "Japanese Shō and Bamboo Pipes", "Maracas", "Harmonica", "Kalimba", "Ocarina", "Baglama", "Ney Flute",
+                "Qanun", "Kemence", "Steelpan", "Hurdy-Gurdy", "Glass Harmonica", "Double-Reed Duduk", "Bandoneon",
+                "Balafon", "Hang Drum", "Bodhrán", "Erhu", "Nyckelharpa", "Vibraphone", "Dizi Flute Membrane Window",
+                "Seated Pedal Harmonium", "Single-Resonator Berimbau", "Polished Sousaphone",
+                "Two-Tongued Teponaztli", "Copper Orchestral Timpani", "Two Rows of an Andean Siku",
+                "Theorbo's Extended Bass Strings", "Santur and Two Mallets", "Floor-Resting Didgeridoo",
+                "Gourd Kora with Split String Fans", "Taiko with Two Large Sticks", "Jouhikko with a Bowed Frame",
+                "Cuíca Friction Drum", "Tibetan Singing Bowl and Wooden Striker", "Angklung with Bamboo Tubes",
+                "Korean Moktak and Its Resonant Slot", "Shekere with a Beaded Net", "Koto Strings and Bridges",
+                "Paired Musical Spoons on a Strap", "Bowed Saw and Curved Steel Blade",
+                "Indian Ghatam Clay Percussion Pot", "Estonian Kannel and Fanned Strings",
+                "Bendir Rim and Two Buzzing Strings", "Bombo Legüero with V Lacing",
+                "Didgeridoo with a Flared Wooden Bell", "Alphorn with Upturned Bell",
+                "Kendang with Two Unequal Heads", "Peruvian Cajón Panel and Rear Sound Hole", "Tambourine",
+                "French Horn", "Sheng Mouth Organ", "Horsehead Morin Khuur", "Drum", "Cymbals", "Trumpet", "Clarinet",
+                "Sitar", "Xylophone", "Tuba", "Guitar", "Ukulele", "Oboe", "Violin", "Cello", "Double Bass",
+                "Bongo Drums", "Saxophone", "Bagpipes", "Harp", "Pipe Organ", "Accordion", "Piano" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1141,17 +1233,22 @@ namespace CubeHaul.Tests.EditMode
                 "Sailing Race with Two Buoys", "Squash Front-Wall Target Stripes", "Banked Ice Luge Bend",
                 "Wheelchair Basketball Tire Tracks", "Rhythmic Gymnastics Ribbon Spiral",
                 "Wheelchair Rugby Hub Guards", "Downhill Bike Wooden Berm", "Bandy Ball and Crossed Sticks",
-                "Soccer Ball", "Archery Target Lane", "Fencing Piste", "Rowing Race Lane", "Cricket Wickets",
-                "Baseball Diamond", "Badminton Doubles Court", "Rhythmic Gymnastics Disc Podium", "Disc Golf Basket",
-                "Bocce Lanes", "Field Hockey Shooting Circle", "Competition Trampoline", "Handball Goal Area",
-                "Weightlifting Platform Plates", "Air Hockey Perforated Surface", "Six-Pocket Billiards Table",
-                "Futsal Goal with Three Target Zones", "Floorball Goal and Perforated Ball",
-                "Two-Lane Speed Climbing Wall", "Paddleboard with Grip Foot Zones", "Dartboard Triple-Ring Sectors",
-                "Unicycle Cone Slalom", "Double Dutch Crossing Ropes", "Pickleball Paddle and Ball Serve Grid",
+                "Jai Alai Cesta and Wall Rebound", "Cross-Country Relay Exchange Gate",
+                "Teqball and the Curved Table", "Soccer Ball", "Archery Target Lane", "Fencing Piste",
+                "Rowing Race Lane", "Cricket Wickets", "Baseball Diamond", "Badminton Doubles Court",
+                "Rhythmic Gymnastics Disc Podium", "Disc Golf Basket", "Bocce Lanes", "Field Hockey Shooting Circle",
+                "Competition Trampoline", "Handball Goal Area", "Weightlifting Platform Plates",
+                "Air Hockey Perforated Surface", "Six-Pocket Billiards Table", "Futsal Goal with Three Target Zones",
+                "Floorball Goal and Perforated Ball", "Two-Lane Speed Climbing Wall",
+                "Paddleboard with Grip Foot Zones", "Dartboard Triple-Ring Sectors", "Unicycle Cone Slalom",
+                "Double Dutch Crossing Ropes", "Pickleball Paddle and Ball Serve Grid",
                 "Discus Ring and Throw Sector", "High-Jump Bar and Landing Mat", "Pole Vault with Bent Pole",
                 "Goalball Court and Tactile Lines", "Netball Hoop and Court Arc",
-                "Roller Derby Oval and Numbered Helmets", "Basketball", "Rugby Ball", "Climbing Wall",
+                "Roller Derby Oval and Numbered Helmets", "Futnet with Two Ball Arcs",
+                "Orienteering Control and Three Routes", "Bocce Pallino and Three Balls",
+                "High Jump Mat and Curved Approach", "Basketball", "Rugby Ball", "Climbing Wall",
                 "Figure Skating Ice Patterns", "Artistic Swimming Circle", "Gymnastics Rings on Two Straps",
+                "Korfball Basket and Raised Arm", "Speed Skating Lane Crossover", "Table Tennis Diagonal Short Serve",
                 "Shuttlecock", "Baseball", "Tennis", "Ping-Pong", "Table Tennis", "Cricket Bat", "Cycle Velodrome",
                 "Golf", "Surfboard", "Tennis Court", "Bowling", "Archery Target", "Soccer Goal", "Boxing Glove",
                 "Basketball Hoop", "Hockey", "Roller Skate", "Soccer Field", "Beach Volleyball", "Swimming Pool",
@@ -1190,7 +1287,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Bauble", "New Year Concert Balconies",
                 "Japanese Kadomatsu Decoration", "New Year Pomegranate-Breaking Tradition",
                 "Midnight Harbor Light Boats", "First Ski Tracks of the Year", "Two Date Stamps at Midnight",
-                "Snow Signs and Their Long Shadows", "Suspension Bridge with Two-Color Lights", "Candy Cane",
+                "Snow Signs and Their Long Shadows", "Suspension Bridge with Two-Color Lights",
+                "Rooftop Paper Numeral Shadows", "Painted Cardboard Stars on a Garland", "Candy Cane",
                 "Calendar Page", "Paper Snowflake Chain", "New Year Market Stall", "Snowy Window Lights",
                 "Cookie Cutter Collection", "Year-End Calendar Turn", "Ice-Rink Clock", "Rooftop String Lights",
                 "Twelve Grapes Plate", "Pop-Up New Year Card", "Illuminated Street Year Numerals",
@@ -1201,14 +1299,18 @@ namespace CubeHaul.Tests.EditMode
                 "Desktop Month and Year Rings", "Letters Sealed for Next Year", "Kagami Mochi with a Citrus Fruit",
                 "Georgian Chichilaki Wood Shavings", "Catalan L’Home dels Nassos Parade Puppet",
                 "First Walk Trail Sign and Fabric Ribbon", "Midnight Celebration Paper Sorting Cart",
-                "Rosh Hashanah Apple Slices and Honey", "Songkran Silver Bowl with Floating Petals", "Gift",
-                "Hot Cocoa", "Snowy Village", "Midnight Confetti Scene", "First Sunrise Binocular Stand",
-                "First New Year Breads from the Night Bakery", "Bell", "Ice Skates", "New Year Postage Stamp",
-                "Hogmanay First-Foot Gift", "Santa Hat", "Mistletoe", "Lighted Door Wreath", "Stocking", "Party Horn",
-                "Lunar New Year Eight-Compartment Sweets", "Gingerbread", "Ice Castle", "New Year Wish Wall",
-                "Wreath", "Silent Midnight Celebration Signs", "Snowman", "Paper Lantern", "Cozy Winter Picnic",
-                "Woolly Scarf", "Confetti", "Reindeer", "Countdown Clock", "Sleigh", "Garland", "New Year Tree",
-                "Fireworks" }));
+                "Rosh Hashanah Apple Slices and Honey", "Songkran Silver Bowl with Floating Petals",
+                "New Year Time Capsule and Rolled Letter", "Three Lanterns over a Snowy Bridge",
+                "First Breakfast and Three Tea Glasses", "Three Handmade Ornaments on a Lit Tree",
+                "Midnight Drawer with Little Wishes", "City Lantern with an Asymmetric Year Halo",
+                "New Year Bells and Rooftop Motion Rings", "Gift", "Hot Cocoa", "Snowy Village",
+                "Midnight Confetti Scene", "First Sunrise Binocular Stand",
+                "First New Year Breads from the Night Bakery", "Countdown on Fogged Door Glass", "Bell", "Ice Skates",
+                "New Year Postage Stamp", "Hogmanay First-Foot Gift", "Santa Hat", "Mistletoe", "Lighted Door Wreath",
+                "Stocking", "Party Horn", "Lunar New Year Eight-Compartment Sweets", "Gingerbread", "Ice Castle",
+                "New Year Wish Wall", "Wreath", "Silent Midnight Celebration Signs", "Snowman", "Paper Lantern",
+                "Cozy Winter Picnic", "Woolly Scarf", "Confetti", "Reindeer", "Countdown Clock", "Sleigh", "Garland",
+                "New Year Tree", "Fireworks" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1239,25 +1341,30 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Candy", "Bat Corridor",
                 "Black Cat Shadow on Stairs", "Caped Paper Puppet", "Oversized Soft Monster Costume Feet",
                 "Glowing Skeleton Gloves on a Stage Line", "Orange Monster Tracks in Fog",
-                "Paper Werewolf and Its Staircase Paw Prints", "Ghost", "Skeleton", "Pumpkin Mask Workshop",
-                "Shadowy Greenhouse", "Candy Corn Jar", "Foggy Gate Arch", "Ghost in the Mirror",
-                "Orange Glass Lantern", "Costume Shop Window", "Toy Skeleton Band", "Witch Broom Parking Rack",
-                "Glowing-Tooth Doorway", "Pet Costume Parade", "Rubber-Eye Candy Dispenser",
-                "Monster Costume Fitting", "Glow Chalk Labyrinth", "Bat-Wing Shadow Fan",
-                "Bubbles with Spider Silhouettes", "Creaking Crooked Stage Stairs", "Foam Monster Jaw Costume Mold",
-                "Ghost Radio Theatre Stage", "Toy Train Leaving Ghost Station", "Dried-Leaf Ghosts in a Jar",
-                "Caramel Apple Stall Reflections", "Four Frames of a Ghost Animation",
+                "Paper Werewolf and Its Staircase Paw Prints", "Leaf-Litter Lantern and Fringed Shadow",
+                "Cardboard Hands and Staircase Ribbon", "Overturned Costume Basket and Striped Socks", "Ghost",
+                "Skeleton", "Pumpkin Mask Workshop", "Shadowy Greenhouse", "Candy Corn Jar", "Foggy Gate Arch",
+                "Ghost in the Mirror", "Orange Glass Lantern", "Costume Shop Window", "Toy Skeleton Band",
+                "Witch Broom Parking Rack", "Glowing-Tooth Doorway", "Pet Costume Parade",
+                "Rubber-Eye Candy Dispenser", "Monster Costume Fitting", "Glow Chalk Labyrinth",
+                "Bat-Wing Shadow Fan", "Bubbles with Spider Silhouettes", "Creaking Crooked Stage Stairs",
+                "Foam Monster Jaw Costume Mold", "Ghost Radio Theatre Stage", "Toy Train Leaving Ghost Station",
+                "Dried-Leaf Ghosts in a Jar", "Caramel Apple Stall Reflections", "Four Frames of a Ghost Animation",
                 "Accordion Paper Cat at a Window", "Candy Jar with Ribbon and Skull Label", "Carved Turnip Lantern",
                 "Cardboard Witch Shoe with a Striped Sock", "Tombstone Candy Boxes with Clasps",
                 "Candy Brooms Tied with a Black Ribbon", "Cardboard Door with a Hanging Monster Tongue",
-                "Witch Hat with Fold-Out Candy Steps", "Three Half Masks in a Drawer", "Bat", "Candy Corn",
-                "Paper Hands Behind the Curtain", "Folded Paper Eye Lampshade",
-                "Scarecrow Invitation with a Fold-Out Corn Leaf", "Five Translucent Jelly Ghosts",
-                "Four Pumpkin Eyes in a Front Window", "Witch Hat", "Tombstone", "Witch’s Bookshelf",
-                "Translucent Orange Cat Buttons", "Jack-o'-Lantern", "Mummy", "Spider-Pattern Window Curtain",
-                "Colorful Potion Labels", "Spider Web", "Magic Potion", "Glowing Door Knocker", "Candle",
-                "Pumpkin Patch", "Vampire Cape", "Raven", "Cauldron", "Pumpkin Wall Clock", "Scarecrow",
-                "Monster Mask", "Black Cat", "Spell Book", "Broomstick", "Treat Bag", "Owl", "Haunted House" }));
+                "Witch Hat with Fold-Out Candy Steps", "Three Half Masks in a Drawer",
+                "Glass Jar with Three Paper Ghosts", "Spider Puppet and Giant Cardboard Shadow",
+                "Cracked Wooden Mask and Orange Lining", "Perforated Cloth with Potato Prints",
+                "Spooky Story Cards in Dark Envelopes", "Bat", "Candy Corn", "Paper Hands Behind the Curtain",
+                "Folded Paper Eye Lampshade", "Scarecrow Invitation with a Fold-Out Corn Leaf",
+                "Five Translucent Jelly Ghosts", "Four Pumpkin Eyes in a Front Window",
+                "Bat Costume and Broken Umbrella", "Witch Hat", "Tombstone", "Witch’s Bookshelf",
+                "Translucent Orange Cat Buttons", "Cat Shadow and a Two-Tone Paper Moon", "Jack-o'-Lantern", "Mummy",
+                "Spider-Pattern Window Curtain", "Colorful Potion Labels", "Spider Web", "Magic Potion",
+                "Glowing Door Knocker", "Candle", "Pumpkin Patch", "Vampire Cape", "Raven", "Cauldron",
+                "Pumpkin Wall Clock", "Scarecrow", "Monster Mask", "Black Cat", "Spell Book", "Broomstick",
+                "Treat Bag", "Owl", "Haunted House" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1290,18 +1397,23 @@ namespace CubeHaul.Tests.EditMode
                 "Red-Legged Seriema", "High-Shouldered Nile Lechwe", "Southern Tamandua with a Dark Vest",
                 "Black Cockatoo with Red Tail Bars", "Andean Condor with White Neck Ruff",
                 "Sitatunga with Splayed Hooves", "Black-Necked Swan and Three Cygnets",
-                "New Zealand Wrybill with an Asymmetric Bill", "Hoatzin with Blue Face and Spiky Crest", "Panda",
-                "Tapir", "Bongo Antelope", "Silverback Gorilla", "White Rhinoceros", "Musk Ox", "Saiga Antelope",
-                "Dhole", "Arctic Wolf", "Fossa", "Gerenuk", "Pygmy Hippopotamus", "Short-Antlered Pudu",
-                "Greater Kudu Horns", "Red-Nosed Mandrill", "Rhinoceros Hornbill", "Black-and-White Colobus",
-                "Sable Antelope", "Golden Takin", "White-Handed Gibbon", "Babirusa Upcurved Tusks",
-                "Inflated Siamang Throat Sac", "Crowned Pigeon Fan Crest", "Red River Hog Facial Stripes",
-                "Spiral-Horned Addax", "Prehensile-Tailed Binturong", "Pesquet Parrot Bare Face",
-                "Hirola with a White Eye Rim", "Desert Monitor Tail Bands", "Female Eclectus Red and Purple Plumage",
-                "Tayra with a Pale Head", "Proboscis Monkey's Long Nose", "Golden Lion Tamarin on a Branch",
-                "Klipspringer on a Rocky Perch", "Malayan Sun Bear with a Pale Chest Mark",
-                "Caracal with Long Ear Tufts", "Northern Bald Ibis with Curved Bill",
-                "American Bison with High Shoulders", "Gemsbok with Straight Horns and Face Mask", "Elephant",
+                "New Zealand Wrybill with an Asymmetric Bill", "Hoatzin with Blue Face and Spiky Crest",
+                "Arctic Fox Burrow and Cool Stone Pocket", "Panda", "Tapir", "Bongo Antelope", "Silverback Gorilla",
+                "White Rhinoceros", "Musk Ox", "Saiga Antelope", "Dhole", "Arctic Wolf", "Fossa", "Gerenuk",
+                "Pygmy Hippopotamus", "Short-Antlered Pudu", "Greater Kudu Horns", "Red-Nosed Mandrill",
+                "Rhinoceros Hornbill", "Black-and-White Colobus", "Sable Antelope", "Golden Takin",
+                "White-Handed Gibbon", "Babirusa Upcurved Tusks", "Inflated Siamang Throat Sac",
+                "Crowned Pigeon Fan Crest", "Red River Hog Facial Stripes", "Spiral-Horned Addax",
+                "Prehensile-Tailed Binturong", "Pesquet Parrot Bare Face", "Hirola with a White Eye Rim",
+                "Desert Monitor Tail Bands", "Female Eclectus Red and Purple Plumage", "Tayra with a Pale Head",
+                "Proboscis Monkey's Long Nose", "Golden Lion Tamarin on a Branch", "Klipspringer on a Rocky Perch",
+                "Malayan Sun Bear with a Pale Chest Mark", "Caracal with Long Ear Tufts",
+                "Northern Bald Ibis with Curved Bill", "American Bison with High Shoulders",
+                "Gemsbok with Straight Horns and Face Mask", "Pygmy Goat Platform with Two Ramps",
+                "Jaguar under a Horizontal Viewing Window", "Rhino Mud Wall and Rubbing Log",
+                "Sloth Rope and Side Shelter", "Otter Pool and Half-Submerged Tunnel",
+                "Primate Enclosure and Rotating Feed Drums", "Crane Nesting Platform by Shallow Water",
+                "Nocturnal Exhibit with Amber Entrance", "Zebra Paddock with a Wide Sliding Gate", "Elephant",
                 "Gazelle", "Hippo", "Warthog", "Lion", "Ostrich", "Monkey", "Okapi", "Giraffe", "Komodo Dragon",
                 "Hyena", "Lynx", "Zebra", "Pangolin", "Koala", "Snow Leopard", "Kangaroo", "Capybara", "Crocodile",
                 "Tiger" }));
@@ -1343,15 +1455,18 @@ namespace CubeHaul.Tests.EditMode
                 "Five Stars of the Northern Cross", "Triangle of a Mountain Shadow at Twilight",
                 "Diffraction Corona in Thin Cloud", "Red Sprites above a Distant Storm",
                 "Five Twinkling Horizon Stars", "Aircraft Shadow over a Cloud Field", "Three Lakeside Tree Shadows",
-                "City Light Pillars in Ice Crystals", "Horizontal Arc of a Parhelic Circle", "Raindrop", "Sunbeams",
-                "Sun Dogs", "Winged Seed Shower", "Lunar Halo", "Crescent Venus Near the Moon",
-                "Orion's Three Belt Stars", "Zodiacal Light", "Gegenschein Night Glow",
-                "Overlapping Eclipse Shadow Bands", "Refracted and Flattened Moon Disc",
+                "City Light Pillars in Ice Crystals", "Horizontal Arc of a Parhelic Circle",
+                "Daytime Moon through a Cloud Gap", "Two Bright Gaps in a Dust Band", "Alpenglow on a Single Summit",
+                "Crossed Contrails at Two Heights", "Water Light under a Low Cloud", "Matte Blue Inland Horizon",
+                "Boötes and Arcturus", "Raindrop", "Sunbeams", "Sun Dogs", "Winged Seed Shower", "Lunar Halo",
+                "Crescent Venus Near the Moon", "Orion's Three Belt Stars", "Zodiacal Light",
+                "Gegenschein Night Glow", "Overlapping Eclipse Shadow Bands", "Refracted and Flattened Moon Disc",
                 "Three Planets at Equal Altitude", "Circumhorizontal Arc Near the Horizon", "Moonbow Over Night Rain",
                 "Naked-Eye Pleiades", "Upper Tangent Arc from Ice Crystals", "Color Dispersion at the Solar Rim",
                 "Regulus at the Dark Lunar Limb", "Ursa Minor around Polaris", "Mars and Blue Spica",
                 "Omega-Shaped Sunset Mirage", "Earthshine Beside the Crescent", "Penumbral Lunar Eclipse",
-                "Snowflake", "Rain Shower", "Red Horizon at Moonrise", "Big Dipper Pond Reflection",
+                "Orange City Light Dome", "Migrating Birds across the Moon", "Corona Borealis Star Arc", "Snowflake",
+                "Rain Shower", "Red Horizon at Moonrise", "Big Dipper Pond Reflection",
                 "The Summer Triangle above the Horizon", "Cassiopeia W Pattern", "Crescent Moon", "Mackerel Sky",
                 "Brocken Spectre and Glory", "Lightning", "Contrail", "Kite", "Half Moon", "Birds", "Moonrise",
                 "Night Sky", "Star Trail Arc", "Umbrella", "Sky Lantern", "Sun Halo", "Lenticular Cloud",
@@ -1394,7 +1509,8 @@ namespace CubeHaul.Tests.EditMode
                 "Maintenance Arm Pair", "Robot Pincer Patching a Sail", "Wheelless Educational Spring Robot",
                 "Magnetic Table-Edge Climber", "Practice Arm with Joint Tracking", "Two-Finger Block Sorting Robot",
                 "Vacuum Robot Sorting Hanging Tags", "Robot Felt Arm and Coffee Cups",
-                "Algae Sample Robot at a Light Panel", "Garden Robot Lighting a Tulip", "Wheel Bot", "Toy Robot",
+                "Algae Sample Robot at a Light Panel", "Garden Robot Lighting a Tulip",
+                "Low Robot Delivering One Ball", "Book Scanner and Air Page Turner", "Wheel Bot", "Toy Robot",
                 "Snake Robot", "Walking-Frame Robot", "Undersea Exploration Rover", "Window-Cleaning Robot",
                 "Robot Insect Group", "Folding Exploration Robot", "Rail Camera Robot", "Robot Chess Table",
                 "Rug Fringe Straightening Robot", "Seedling Placement Row Robot", "Follower Luggage Robot",
@@ -1405,7 +1521,11 @@ namespace CubeHaul.Tests.EditMode
                 "Robot Foot on a Piano Pedal", "Inverted-U Seedling Rover", "Soft Robot with Flexing Triangles",
                 "Pendulum Orientation Helper Robot", "Warp-Separating Loom Robot", "Birdsong Recorder Robot",
                 "Desktop Robot with a Clear Crumb Tube", "Rolling Cube Robot with Shifting Mass",
-                "Soft Pipe Inspection Robot", "Soft Climbing Robot with Splayed Feet", "Vacuum Robot", "Robot Cat",
+                "Soft Pipe Inspection Robot", "Soft Climbing Robot with Splayed Feet",
+                "Shore Cleanup Robot and Twin Floats", "Terrace Plant Scanner and UV Sensor",
+                "Six-Leg Field Robot on a Log", "Seed Sorting Robot and Air Nozzle",
+                "Robot Hand with Open and Closed Grips", "Laundry Robot Folding Opposite Corners",
+                "Paper Robots Sharing an Aisle", "Stage Robot and Tilting Puppet Head", "Vacuum Robot", "Robot Cat",
                 "Two-Motor String Drawing Robot", "Rubber-Wheel Tile Texture Robot", "Low Shelf Charging Dock Robot",
                 "Two-Arm Curtain Helper Robot", "Wind-Up Robot", "Drone Bot", "Vertical-Rail Library Robot",
                 "Robot Dog", "Robot Butler", "Ladder Sign Installation Robot", "Robot Arm", "Delivery Bot",
@@ -1446,22 +1566,27 @@ namespace CubeHaul.Tests.EditMode
                 "Kentrosaurus Shoulder Spikes", "Borealopelta Armor and Shoulder Spike",
                 "Mononykus Single Forelimb Claw", "Concavenator's Tall Back Hump", "Sauropelta's Long Neck Spikes",
                 "Masiakasaurus Forward Teeth", "Baryonyx Long Snout and Thumb Claw",
-                "Pelecanimimus with Pelican-Like Throat", "Eustreptospondylus with Small Forelimbs", "Dinosaur Skull",
-                "Dinosaur Footprint", "Compsognathus", "Therizinosaurus", "Carnotaurus", "Megalosaurus",
-                "Protoceratops", "Ouranosaurus", "Oviraptor Nest Cross-Section", "Corythosaurus", "Amargasaurus",
-                "Mamenchisaurus", "Plateosaurus", "Pachyrhinosaurus", "Nigersaurus", "Dinosaur Vertebrae Row",
-                "Crown-Horned Kosmoceratops", "Muttaburrasaurus Nasal Bulge", "Yi Qi Membrane Wings",
-                "Herrerasaurus Hind-Leg Silhouette", "Caudipteryx Tail Fan", "Feathered Sinosauropteryx",
-                "Yutyrannus Feathered to the Crown", "Shunosaurus Round Tail Club", "Udanoceratops Deep Lower Jaw",
-                "Heterodontosaurus Varied Teeth", "Edmontosaurus with Broad Bill and Fossil Skin",
-                "Tsintaosaurus with a Tubular Crest", "Scelidosaurus with Lateral Armor Rows",
-                "Beipiaosaurus with Broad Primitive Feathers", "Chasmosaurus Fossil Frill with Two Openings",
-                "Pinacosaurus with Two Oval Tail-Club Knobs", "Leptoceratops with a Small Hornless Frill",
-                "Bajadasaurus with Forward-Curving Neck Spines", "Ammonite", "Dinosaur Nest", "Oviraptor",
-                "Microraptor", "Twin-Crested Dilophosaurus", "Psittacosaurus Tail Bristles", "Stegosaurus",
-                "Iguanodon", "Brachiosaurus", "Diplodocus", "Triceratops", "Velociraptor", "Pteranodon",
-                "Pachycephalosaurus", "Parasaurolophus", "Archaeopteryx", "T. Rex", "Plesiosaur", "Spinosaurus",
-                "Ankylosaurus", "Hatchling", "Mosasaur", "Fossil Dig", "Volcano", "Prehistoric Valley" }));
+                "Pelecanimimus with Pelican-Like Throat", "Eustreptospondylus with Small Forelimbs",
+                "Vallibonavenatrix and Tall Spines", "Leaellynasaura and Its Long Tail",
+                "Wiehenvenator and Heavy Hind Limbs", "Austroraptor and Its Shallow Jaw",
+                "Miragaia Neck and Raised Plate Line", "Dinosaur Skull", "Dinosaur Footprint", "Compsognathus",
+                "Therizinosaurus", "Carnotaurus", "Megalosaurus", "Protoceratops", "Ouranosaurus",
+                "Oviraptor Nest Cross-Section", "Corythosaurus", "Amargasaurus", "Mamenchisaurus", "Plateosaurus",
+                "Pachyrhinosaurus", "Nigersaurus", "Dinosaur Vertebrae Row", "Crown-Horned Kosmoceratops",
+                "Muttaburrasaurus Nasal Bulge", "Yi Qi Membrane Wings", "Herrerasaurus Hind-Leg Silhouette",
+                "Caudipteryx Tail Fan", "Feathered Sinosauropteryx", "Yutyrannus Feathered to the Crown",
+                "Shunosaurus Round Tail Club", "Udanoceratops Deep Lower Jaw", "Heterodontosaurus Varied Teeth",
+                "Edmontosaurus with Broad Bill and Fossil Skin", "Tsintaosaurus with a Tubular Crest",
+                "Scelidosaurus with Lateral Armor Rows", "Beipiaosaurus with Broad Primitive Feathers",
+                "Chasmosaurus Fossil Frill with Two Openings", "Pinacosaurus with Two Oval Tail-Club Knobs",
+                "Leptoceratops with a Small Hornless Frill", "Bajadasaurus with Forward-Curving Neck Spines",
+                "Stegouros and Fanned Tail Plates", "Rugops Skull and Rough Nasal Plate",
+                "Mahakala Curved Claw and Three Toes", "Suskityrannus with a Rounded Snout",
+                "Minmi with Low Head and Narrow Plates", "Ammonite", "Dinosaur Nest", "Oviraptor", "Microraptor",
+                "Twin-Crested Dilophosaurus", "Psittacosaurus Tail Bristles", "Stegosaurus", "Iguanodon",
+                "Brachiosaurus", "Diplodocus", "Triceratops", "Velociraptor", "Pteranodon", "Pachycephalosaurus",
+                "Parasaurolophus", "Archaeopteryx", "T. Rex", "Plesiosaur", "Spinosaurus", "Ankylosaurus",
+                "Hatchling", "Mosasaur", "Fossil Dig", "Volcano", "Prehistoric Valley" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1499,19 +1624,23 @@ namespace CubeHaul.Tests.EditMode
                 "Kelvin–Helmholtz Cloud Waves", "Cloud Streets in an Arctic Outbreak", "Layered Valley Fog Islands",
                 "Daytime Sea-Breeze Circulation", "Lake-Effect Snow Band above the Shore",
                 "Shelf Cloud at a Squall Line", "Nighttime Katabatic Valley Flow", "Convective Mixing-Layer Height",
-                "Partly Cloudy", "Overcast", "Doppler Radar", "Cold Front Map", "Warm Front Map",
-                "Wind Direction Map", "Meeting Fronts", "Cloud Base Profile", "Cup Anemometer",
-                "Precipitation Disdrometer", "Thermograph Paper Drum", "Maximum and Minimum Temperatures",
-                "Virga from a Cloud", "Mountain Snowline", "Hailstone Cross-Section",
-                "Freezing Rain Glaze on a Branch", "Foehn Wind Descending a Valley", "Dust Devil over Dry Ground",
-                "Occluded Front Map", "Freezing Fog Rime on a Wire Fence", "Raindrop Marks on Dry Ground",
-                "Glider Thermal Lift Gauge", "Five-Day Forecast Model Spread",
+                "Haboob across the Desert", "Sea Fog Moving Inland", "Cloud Levels Ahead of a Warm Front",
+                "Stationary Rain Band along the Coast", "Partly Cloudy", "Overcast", "Doppler Radar",
+                "Cold Front Map", "Warm Front Map", "Wind Direction Map", "Meeting Fronts", "Cloud Base Profile",
+                "Cup Anemometer", "Precipitation Disdrometer", "Thermograph Paper Drum",
+                "Maximum and Minimum Temperatures", "Virga from a Cloud", "Mountain Snowline",
+                "Hailstone Cross-Section", "Freezing Rain Glaze on a Branch", "Foehn Wind Descending a Valley",
+                "Dust Devil over Dry Ground", "Occluded Front Map", "Freezing Fog Rime on a Wire Fence",
+                "Raindrop Marks on Dry Ground", "Glider Thermal Lift Gauge", "Five-Day Forecast Model Spread",
                 "Cold Pool Spreading in Three Directions", "Wind Shear at Three Heights",
                 "Tipping-Bucket Rain Gauge Positions", "Cyclone Eyewall and Outer Rainbands",
-                "Dry-Air Notch in a Thunderstorm", "Thermometer", "Drizzle", "Stevenson Screen",
-                "Isobaric Pressure Ridge", "Windsock", "Frost", "Rain Boots", "Rainbow After Rain", "Sleet",
-                "Thunderstorm", "Rain Gauge", "Weather Balloon", "Hail", "Dust Storm", "Icicles", "Windy Day", "Fog",
-                "Weather Station", "Hurricane", "Barometer", "Blizzard", "Heat Wave", "Weather Map" }));
+                "Dry-Air Notch in a Thunderstorm", "Snowfall Merging with a Cloud Base",
+                "Pyrocumulus above a Smoke Column", "Polar Low over Open Sea", "Sleet at a Layer Boundary",
+                "Freezing Rain Glazing Exposed Rock", "Thermometer", "Drizzle", "Stevenson Screen",
+                "Isobaric Pressure Ridge", "Radar Rain Bridge between Showers", "Windsock", "Frost", "Rain Boots",
+                "Rainbow After Rain", "Sleet", "Thunderstorm", "Rain Gauge", "Weather Balloon", "Hail", "Dust Storm",
+                "Icicles", "Windy Day", "Fog", "Weather Station", "Hurricane", "Barometer", "Blizzard", "Heat Wave",
+                "Weather Map" }));
             // None of them is a Sky, Nature, Planets or New Year level.
             var others = new[] { "sky", "nature", "planets", "new-year" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -1546,25 +1675,29 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "weather").Skip(1).First(), Is.EqualTo("continents"), "on the shelf, after Weather");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Australia", "Pacific Ocean",
                 "Alps to the Adriatic", "Great Lakes", "Mekong Delta", "Himalayan Arc", "Zagros Parallel Ridges",
-                "The Narrow Dover Strait", "Indian Ocean", "Mediterranean Sea", "Nile Delta", "Andes Belt",
-                "New Zealand’s Two Islands", "Greenland Fjords", "Madagascar’s East Coast", "Indonesian Archipelago",
-                "Baltic Sea Coasts", "Red Sea Rift", "Bay of Bengal", "Gulf of California", "Yucatan Peninsula",
-                "Four Main Islands of Japan", "Caucasus Mountain Belt", "Danube Basin", "Lake Titicaca Basin",
-                "Great Dividing Range of Australia", "Horn of Africa Coastal Chart", "Strait of Hormuz",
-                "Bering Strait and Facing Headlands", "Canadian Arctic Archipelago Straits",
-                "Patagonian Icefields and Fjords", "East Coast of the Korean Peninsula",
-                "Sicily and the Strait of Messina", "Congo Basin Rainforest", "Papua New Guinea and Torres Strait",
-                "Antarctic Peninsula and South Shetland Islands", "Strait of Gibraltar", "Suez Passage",
-                "Tibesti Mountains Relief", "Aral Sea in Two Periods", "Atacama Coastal Belt",
-                "Marajó at the Amazon Mouth", "Rhine Delta and North Sea", "Betsiboka Estuary",
-                "Drake Passage and the Two Facing Shores", "Northwestern Lake Victoria and Islands",
-                "Bass Strait Between Australia and Tasmania", "Lakes Managua and Nicaragua", "Maldives Atoll Chain",
-                "Great Barrier Reef Lagoon and Outer Reef", "Lake Malawi in the Rift Valley",
-                "Isthmus of Tehuantepec", "Antarctica", "Caribbean Sea", "California Channel Islands",
-                "Atlantic Ocean", "Madagascar", "Caspian Sea Shallows and Deep Basin", "Africa", "Greenland",
-                "Iceland", "South America", "Pacific Islands", "Southern Ocean", "Arctic Ocean", "Europe",
-                "Scandinavia", "Iberian Peninsula", "Borneo", "North America", "Arabian Peninsula", "Asia", "Globe",
-                "World Map" }));
+                "The Narrow Dover Strait", "Gibraltar Between Europe and Africa", "Indian Ocean", "Mediterranean Sea",
+                "Nile Delta", "Andes Belt", "New Zealand’s Two Islands", "Greenland Fjords",
+                "Madagascar’s East Coast", "Indonesian Archipelago", "Baltic Sea Coasts", "Red Sea Rift",
+                "Bay of Bengal", "Gulf of California", "Yucatan Peninsula", "Four Main Islands of Japan",
+                "Caucasus Mountain Belt", "Danube Basin", "Lake Titicaca Basin", "Great Dividing Range of Australia",
+                "Horn of Africa Coastal Chart", "Strait of Hormuz", "Bering Strait and Facing Headlands",
+                "Canadian Arctic Archipelago Straits", "Patagonian Icefields and Fjords",
+                "East Coast of the Korean Peninsula", "Sicily and the Strait of Messina", "Congo Basin Rainforest",
+                "Papua New Guinea and Torres Strait", "Antarctic Peninsula and South Shetland Islands",
+                "Strait of Gibraltar", "Suez Passage", "Tibesti Mountains Relief", "Aral Sea in Two Periods",
+                "Atacama Coastal Belt", "Marajó at the Amazon Mouth", "Rhine Delta and North Sea",
+                "Betsiboka Estuary", "Drake Passage and the Two Facing Shores",
+                "Northwestern Lake Victoria and Islands", "Bass Strait Between Australia and Tasmania",
+                "Lakes Managua and Nicaragua", "Maldives Atoll Chain", "Great Barrier Reef Lagoon and Outer Reef",
+                "Lake Malawi in the Rift Valley", "Isthmus of Tehuantepec", "Mackenzie Delta and Five Channels",
+                "Three Glacial Fjords of Western Patagonia", "Øresund and Saltholm Island",
+                "Shark Bay and Its Long Peninsula", "Amery Ice Shelf and Prydz Bay",
+                "Yucatán Channel and Western Cuba", "Guiana Shield between the Orinoco and the Amazon", "Antarctica",
+                "Caribbean Sea", "California Channel Islands", "Caspian Sea and Aral Remnants",
+                "Bab el-Mandeb and Perim Island", "Atlantic Ocean", "Madagascar",
+                "Caspian Sea Shallows and Deep Basin", "Africa", "Greenland", "Iceland", "South America",
+                "Pacific Islands", "Southern Ocean", "Arctic Ocean", "Europe", "Scandinavia", "Iberian Peninsula",
+                "Borneo", "North America", "Arabian Peninsula", "Asia", "Globe", "World Map" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1608,15 +1741,21 @@ namespace CubeHaul.Tests.EditMode
                 "Radio Clock and Window Antenna", "Single Hand with Two-Tone Quarter Marks",
                 "Solar Dial and Translucent Cell Ring", "Quarter-Hour Mantel Clock with Three Bells",
                 "Vertical Moving Light Time Display", "Atmos Clock and Metal Bellows",
-                "Tactile Watch with Raised Hands and Dots", "Mean and Apparent Solar-Time Dial", "Alarm Clock",
-                "Candle Clock", "Ring Dial Clock", "Binary LED Clock", "Open Seconds-Wheel Chronograph",
-                "Marble Clock Ramps", "Rising Liquid Digit Clock Concept", "Nocturnal Star Dial",
-                "Single-Hand Weekday Dial", "Portable World-Time City Ring", "Pocket Hourglass with Cycle Beads",
-                "Ship Pilot Chronometer on Three Supports", "Wristwatch", "Metronome", "Chain and Weight Clock",
-                "Stopwatch", "Water Clock", "Half-Hour Mechanical Work Counter", "Digital Clock", "Flip Clock",
-                "Swim Split Start Clock", "Pocket Watch", "Chess Clock", "Mantel Clock", "Clock Radio", "Sundial",
-                "Station Clock", "Calendar Clock", "Cuckoo Clock", "Linear Strip Clock", "Atomic Clock",
-                "Grandfather Clock", "Astronomical Clock", "Clock Tower", "Clock Shop" }));
+                "Tactile Watch with Raised Hands and Dots", "Mean and Apparent Solar-Time Dial",
+                "Gridiron Pendulum with Two Metals", "Two Time Zones on Sliding Bars",
+                "Horizontal Sundial with Seasonal Lines", "Hook Escapement in Two Steps",
+                "Cuckoo Clock with Pull Weight and Door", "Twin Alarm Bells and a Side Key",
+                "Digital Clock with Four Display Faces", "Alarm Clock", "Candle Clock", "Ring Dial Clock",
+                "Binary LED Clock", "Open Seconds-Wheel Chronograph", "Marble Clock Ramps",
+                "Rising Liquid Digit Clock Concept", "Nocturnal Star Dial", "Single-Hand Weekday Dial",
+                "Portable World-Time City Ring", "Pocket Hourglass with Cycle Beads",
+                "Ship Pilot Chronometer on Three Supports", "Hourglass with a Sand Bridge",
+                "Ship Watch Clock and Uneven Sectors", "Vertical Water Clock and Float", "Wristwatch", "Metronome",
+                "Chain and Weight Clock", "Stopwatch", "Water Clock", "Half-Hour Mechanical Work Counter",
+                "Digital Clock", "Flip Clock", "Swim Split Start Clock", "Pocket Watch", "Chess Clock",
+                "Mantel Clock", "Clock Radio", "Sundial", "Station Clock", "Calendar Clock", "Cuckoo Clock",
+                "Linear Strip Clock", "Atomic Clock", "Grandfather Clock", "Astronomical Clock", "Clock Tower",
+                "Clock Shop" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1650,11 +1789,12 @@ namespace CubeHaul.Tests.EditMode
                 "Library Bookbinding Bench", "Numbered Weld Inspection Samples", "Zookeeper's Track Sand Tray",
                 "Half-Mannequin Costume Fitting", "Elevator Technician Button Test Panel",
                 "Urban Forester Diameter Tape", "Farrier Bench and Two Horseshoe Sizes", "Roof Tile Spacing Template",
-                "Doctor", "Dentist", "Pastry Counter", "Glassmaker’s Furnace", "Potter’s Wheel",
-                "Cartographer’s Desk", "Naval Engineer’s Desk", "Stage Lighting Console", "Watchmaker’s Tray",
-                "Museum Conservator’s Table", "Beekeeper's Comb Inspection Bench", "Cobbler's Shoe Lasts",
-                "Urban Planner's Model Table", "Papermaker's Fiber Screen", "Translator's Bilingual Desk",
-                "Florist's Stem Arranging Table", "Sound Engineer's Studio Patch Panel", "Screen Printer's Frame",
+                "Sign Painter and an Open Letter Stencil", "Doctor", "Dentist", "Pastry Counter",
+                "Glassmaker’s Furnace", "Potter’s Wheel", "Cartographer’s Desk", "Naval Engineer’s Desk",
+                "Stage Lighting Console", "Watchmaker’s Tray", "Museum Conservator’s Table",
+                "Beekeeper's Comb Inspection Bench", "Cobbler's Shoe Lasts", "Urban Planner's Model Table",
+                "Papermaker's Fiber Screen", "Translator's Bilingual Desk", "Florist's Stem Arranging Table",
+                "Sound Engineer's Studio Patch Panel", "Screen Printer's Frame",
                 "Physiotherapist's Balance Equipment", "Cheesemaker's Ripening Racks",
                 "Dendrochronologist Sample Holder", "Voice Actor's Marked Dialogue Script",
                 "Soil Scientist Colour Swatches", "Archaeologist's String Grid", "Ice Sculptor's Block",
@@ -1664,7 +1804,11 @@ namespace CubeHaul.Tests.EditMode
                 "Restoration Mortar Texture Cards", "Three Wooden Hat Blocks", "Sign Language Studio Framing",
                 "Clarinet Repair Leak Light", "Agronomy Seed Sample Drawer",
                 "Museum Graphic Designer Wall-Type Mockup", "Sign Painter Reflective Samples",
-                "Voice Director Cue Screen", "Pool Technician Color Comparison Card", "Builder", "Baker",
+                "Voice Director Cue Screen", "Pool Technician Color Comparison Card", "Watermark Maker’s Wire Mesh",
+                "Upholsterer Setting Four Tuft Buttons", "Piano Technician’s Tuning Hammer",
+                "Foley Footsteps in Sand and Gravel", "Tin Embossing and a Wave Pattern",
+                "Felt Maker and Layered Roll", "Shoemaker’s Last and Measuring Tape",
+                "Soil Researcher’s Profile and Sample Tray", "Field Recorder by a Stream", "Builder", "Baker",
                 "Police Officer", "Electrician", "Radio Presenter's Acoustic Booth", "Firefighter", "Plumber",
                 "Farmer", "Musician", "Painter", "Veterinarian", "Nurse", "Tailor", "Mail Carrier", "Photographer",
                 "Lifeguard", "Pilot", "Carpenter", "Teacher", "Scientist", "Gardener", "Librarian" }));
@@ -1702,7 +1846,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "professions").Skip(1).First(), Is.EqualTo("energy"), "on the shelf, after Professions");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Battery", "Thermoelectric Panel",
                 "Thin-Film Solar Cell Layers", "Offshore Turbine Tripod Foundation",
-                "Oscillating Tidal Hydrofoil and Piston", "Solar Panel", "Power Plug", "Rooftop Solar Collector",
+                "Oscillating Tidal Hydrofoil and Piston", "Solar Chimney and Glazed Collector",
+                "Piezoelectric Tile and Electrode Light", "Solar Panel", "Power Plug", "Rooftop Solar Collector",
                 "Parabolic Solar Trough", "Pumped Storage Cross-Section", "Fuel Cell Cutaway", "Floating Solar Farm",
                 "Neighborhood Microgrid", "Gravity Storage Tower", "Vertical-Axis Wind Turbine",
                 "Underground Hot-Water Storage", "Molten-Salt Solar Tower", "Shoreline Oscillating Water Column",
@@ -1716,7 +1861,11 @@ namespace CubeHaul.Tests.EditMode
                 "Facade Shade Panels and Sun Angles", "Counterbalanced Funicular Cars",
                 "Air and Vapor in a Cooling Tower", "Induction Generator Rotor Cross-Section",
                 "Battery Charge and Local Demand Dashboard", "Bidirectional Airflow through Rock Storage",
-                "Roof Daylight Tube and Ceiling Diffuser", "Wind Turbine", "Fuel Tank", "Heat Pump Cycle",
+                "Roof Daylight Tube and Ceiling Diffuser", "Thermophotovoltaic Cell and Returned Radiation",
+                "Reverse Electrodialysis Membrane Stack", "Potential Energy at Two Heights",
+                "Thermal Storage and Packed-Bed Flow", "Triboelectric Charge on Separated Surfaces",
+                "Ocean Thermal Energy Intakes", "Compressed Air Storage and Two Gauges",
+                "Regenerative Braking between Metro Trains", "Wind Turbine", "Fuel Tank", "Heat Pump Cycle",
                 "Four Stages of an Organic Rankine Cycle", "Campus Cogeneration Flow",
                 "Single-Axis Solar Tracker Through a Day", "Thermally Stratified Water Tank",
                 "Visible and Infrared Spectral Split", "Oil Pump", "Electric Pylon",
@@ -1754,11 +1903,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(buildings.LevelIds, Is.EqualTo(StarterPack.BuildingIds), "the theme is the 64, the igloo first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "energy").Skip(1).First(), Is.EqualTo("buildings"), "on the shelf, after Energy");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Igloo",
-                "Coastal Lifeguard Station Balcony", "Tent", "Bungalow", "Lantern Greenhouse",
-                "Covered Market Passage", "Canal House", "Coastal Hangar", "Ice-Rink Dome", "Water Tower",
-                "Arched Bank Facade", "Timber Opera House", "Public Bath Domes", "Alpine A-Frame Shelter",
-                "Terraced Fish Market", "Coastal Weather Station", "Fire Lookout Hut", "Grain Silos",
-                "Old River Customs House", "Arcaded Bakery Building", "North-Light Brick Art Studio",
+                "Coastal Lifeguard Station Balcony", "Gymnasium with Four Asymmetrical Porticos", "Tent", "Bungalow",
+                "Lantern Greenhouse", "Covered Market Passage", "Canal House", "Coastal Hangar", "Ice-Rink Dome",
+                "Water Tower", "Arched Bank Facade", "Timber Opera House", "Public Bath Domes",
+                "Alpine A-Frame Shelter", "Terraced Fish Market", "Coastal Weather Station", "Fire Lookout Hut",
+                "Grain Silos", "Old River Customs House", "Arcaded Bakery Building", "North-Light Brick Art Studio",
                 "Aviary Facade with Colorful Bays", "Mountain Observatory Rotating Dome",
                 "Earth-Covered Cellar Entrance", "Urban Pumping Station and Tubes",
                 "Indoor Riding Arena Opening Facade", "Fruit Workshop with Roof Drying Racks",
@@ -1771,12 +1920,17 @@ namespace CubeHaul.Tests.EditMode
                 "City Garden Honey House Canopy", "Outdoor Pool Office with a Facade Clock",
                 "School Kitchen Greenhouse and Rain Tank", "Historic Fish Auction Hall and Awning",
                 "Trail Shelter Between Two Slopes", "Communal Bread Oven Built Into a Wall",
-                "Citrus Packing Building with Opening Sun Windows", "Log Cabin", "Barn", "Striped-Facade City Hall",
-                "Low-Slit Bird Hide with External Stair", "Lighthouse", "Apartment Block", "Library Reading Room",
-                "Colorful Station Facade", "Dormitory with Crossing Staircases", "Windmill", "Clinic",
-                "Round-Roof Fishing Cooperative", "Museum", "Greenhouse", "Skyscraper", "Library", "Schoolhouse",
-                "Thatched Cottage", "Treehouse", "Train Station", "Fire Station", "Castle", "Workshop",
-                "Shopping Mall", "Pagoda", "Suspension Bridge", "Stadium" }));
+                "Citrus Packing Building with Opening Sun Windows", "Icelandic Turf House on a Slope",
+                "Wetland Center and Glass Observation Cube", "Neighborhood Workshops with Colored Awnings",
+                "Seafront Pavilion with Fan-Shaped Eaves", "Textile Mill with Red Sawtooth Roof",
+                "Student Residence around an Oval Courtyard", "Adobe Guesthouse with Vent Tower",
+                "Sloped City Greenhouse and Open Court", "Harbor Customs House and Stacked Arches", "Log Cabin",
+                "Barn", "Striped-Facade City Hall", "Low-Slit Bird Hide with External Stair", "Lighthouse",
+                "Apartment Block", "Library Reading Room", "Colorful Station Facade",
+                "Dormitory with Crossing Staircases", "Windmill", "Clinic", "Round-Roof Fishing Cooperative",
+                "Museum", "Greenhouse", "Skyscraper", "Library", "Schoolhouse", "Thatched Cottage", "Treehouse",
+                "Train Station", "Fire Station", "Castle", "Workshop", "Shopping Mall", "Pagoda", "Suspension Bridge",
+                "Stadium" }));
             // None of them is a Halloween, Clocks, Geometry or Amusement Park level (the haunted house, the clock tower,
             // the pyramid, the circus tent).
             var others = new[] { "halloween", "clocks", "geometry", "amusement-park" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
@@ -1811,7 +1965,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "buildings").Skip(1).First(), Is.EqualTo("retro"), "on the shelf, after Buildings");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Floppy Disk", "Fold-Out Film Viewer",
                 "Portable Darkroom Photo Enlarger", "Hand-Crank Mimeograph and Ink Tray",
-                "Acetate Slide Case with Hinged Glass", "Two-Color Knitting Row Counter", "Cassette Tape",
+                "Acetate Slide Case with Hinged Glass", "Two-Color Knitting Row Counter",
+                "Paper Tape Reader and Twin Spools", "Modular Player with Cassette Spring Lid", "Cassette Tape",
                 "Video Cassette", "Stereo Cartridge", "Mechanical Lever Calculator", "Hand-Crank Film Projector",
                 "Vintage Picnic Radio", "Square Pixel Watch Game", "Wooden Slide Rule", "Telephone Index Box",
                 "Chrome-Lever Kitchen Scale", "Folding Desktop Stereoscope", "Dashboard Rolling Road Map Reader",
@@ -1824,14 +1979,18 @@ namespace CubeHaul.Tests.EditMode
                 "Super Eight Camera and Leather Case", "Shortwave Receiver with Accordion Antenna",
                 "Pocket Television with a Brightness Slider", "Mechanical Page Number Stamp",
                 "Hand-Crank Payroll Slip Printer", "Pocket Compass with Folding Sight", "Green VFD Pocket Calculator",
-                "Lava Lamp", "Beeper", "Portable Writing Tablet", "Vinyl Brush and Felt Mat",
-                "Pushbutton Light Meter", "Flexible Vinyl Single", "Tube Radio Mirrored Channel Scale",
+                "Moving Tape Timer and Sliding Needle", "Green Portable Word Processor",
+                "Slide Viewer and Translucent Film", "Analog Detector Gauge with Needle",
+                "Embossing Label Maker and Tape", "Electronic Chessboard and Four Move Lights", "Lava Lamp", "Beeper",
+                "Portable Writing Tablet", "Vinyl Brush and Felt Mat", "Pushbutton Light Meter",
+                "Flexible Vinyl Single", "Tube Radio Mirrored Channel Scale", "Mechanical Taximeter with Three Drums",
                 "Rotary Phone", "Game Cartridge", "Portable CD Player", "Melodic Wall Doorbell", "Film Camera",
-                "Virtual Pet", "Pocket Handheld Console", "Analog Audio Mixer", "Retro TV", "Disco Ball",
-                "Fabric-Covered Wire Recorder", "Joystick", "Roller Disco", "Pocket Calculator", "Phone Booth",
-                "Tabletop Token Changer", "Typewriter", "Instant Camera", "Pinball Machine", "Record Player",
-                "Antique Coin Ticket Machine", "Overhead Projector", "Boombox", "Slide Projector",
-                "Pocket LCD Address Book", "Arcade Machine", "Jukebox" }));
+                "Virtual Pet", "Pocket Handheld Console", "Analog Audio Mixer",
+                "Pocket Dictionary and Side Cartridge", "Retro TV", "Disco Ball", "Fabric-Covered Wire Recorder",
+                "Joystick", "Roller Disco", "Pocket Calculator", "Phone Booth", "Tabletop Token Changer",
+                "Typewriter", "Instant Camera", "Pinball Machine", "Record Player", "Antique Coin Ticket Machine",
+                "Overhead Projector", "Boombox", "Slide Projector", "Pocket LCD Address Book", "Arcade Machine",
+                "Jukebox" }));
             // None of them is a Land Vehicles or Sports level (the skateboard, the roller skate).
             var others = new[] { "land-vehicles", "sports" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
@@ -1865,11 +2024,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(spacecraft.LevelIds, Is.EqualTo(StarterPack.SpacecraftIds), "the theme is the 64, the capsule first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "retro").Skip(1).First(), Is.EqualTo("spacecraft"), "on the shelf, after Retro");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Capsule", "Sample Return Capsule",
-                "Lunar Telescope Carrier Concept", "Gaia Circular Sunshield", "Lunar Lander", "Space Tug",
-                "Lunar Orbit Ring", "Deep-Space Antenna Craft", "Gas Giant Atmosphere Probe",
-                "Orbital Maintenance Platform", "Briny-Ice Moon Surface Robot", "Solar Probe Heat Shield",
-                "Asteroid-Anchored Sampling Arm", "Orbital Fuel Depot Module",
-                "Radar Array Earth Observation Satellite", "Deep-Space Laser Relay",
+                "Lunar Telescope Carrier Concept", "Gaia Circular Sunshield", "SLIM and Round Lunar Landing Pads",
+                "Pioneer Venus Multiprobe and Four Capsules", "Huygens under Its Main Parachute",
+                "Solar Orbiter and Heat Shield Apertures", "Lunar Lander", "Space Tug", "Lunar Orbit Ring",
+                "Deep-Space Antenna Craft", "Gas Giant Atmosphere Probe", "Orbital Maintenance Platform",
+                "Briny-Ice Moon Surface Robot", "Solar Probe Heat Shield", "Asteroid-Anchored Sampling Arm",
+                "Orbital Fuel Depot Module", "Radar Array Earth Observation Satellite", "Deep-Space Laser Relay",
                 "Winged Mars Weather Station Concept", "Stardust Open Aerogel Collector",
                 "Juno Three Solar Panel Arms", "Two Separating Observation Spacecraft", "Lander Periscope Camera",
                 "Deployable Reflective Membrane Antenna", "Uncrewed Capsule Under Parafoil",
@@ -1879,16 +2039,19 @@ namespace CubeHaul.Tests.EditMode
                 "NEAR Shoemaker and Eros", "New Horizons Dish and Side Power Unit",
                 "Solar Orbiter and Heat Shield Windows", "Chang’e 4 Rover Deployment Ramp",
                 "Lunar Reconnaissance Orbiter Side Panel and Dish", "Euclid Optical Aperture and Sunshield",
-                "BepiColombo Stacked Orbiters and Transfer Panel", "Space Probe", "Space Taxi",
-                "Space Telescope Mirror", "Lunar Polar Landing Base", "Flower Starshade Concept",
-                "Cargo Tug with Deployable Radiators", "Sliding Microgravity Sample Cabinet",
-                "Spacecraft Star Tracker Baffle", "Hayabusa2 Open Rover Carrier",
-                "Pioneer 10 Dish and Long Power Booms", "SOHO with Articulated Solar Panels",
-                "Deep Impact Separating Its Science Modules", "Solar Sail", "Cargo Capsule", "CubeSat",
-                "Rotating Habitat Module", "Cassini Dish and Short Antennas", "Escape Pod", "Orbital Hotel",
-                "Mars Helicopter", "Rocket Booster", "Space Plane", "Lunar Rover", "Ground Station", "Space Elevator",
-                "Space Freighter", "Interplanetary Spherical Landing Balloon Concept", "Ion Drive Probe", "Space Ark",
-                "Starfighter", "Mars Base", "Asteroid Miner", "Comet Lander", "Launch Pad", "Space Dock" }));
+                "BepiColombo Stacked Orbiters and Transfer Panel", "JUICE Radar Boom and Solar Arrays",
+                "LISA Pathfinder and Two Free Masses", "TanDEM-X Pair and Shared Radar Swath",
+                "Landsat 8 Long Solar Panel and Scanner", "Hayabusa2 and Ryugu Sampling Horn",
+                "GRACE-FO Pair and Ranging Beam", "Space Probe", "Space Taxi", "Space Telescope Mirror",
+                "Lunar Polar Landing Base", "Flower Starshade Concept", "Cargo Tug with Deployable Radiators",
+                "Sliding Microgravity Sample Cabinet", "Spacecraft Star Tracker Baffle",
+                "Hayabusa2 Open Rover Carrier", "Pioneer 10 Dish and Long Power Booms",
+                "SOHO with Articulated Solar Panels", "Deep Impact Separating Its Science Modules", "Solar Sail",
+                "Cargo Capsule", "CubeSat", "Rotating Habitat Module", "Cassini Dish and Short Antennas",
+                "Escape Pod", "Orbital Hotel", "Mars Helicopter", "Rocket Booster", "Space Plane", "Lunar Rover",
+                "Ground Station", "Space Elevator", "Space Freighter",
+                "Interplanetary Spherical Landing Balloon Concept", "Ion Drive Probe", "Space Ark", "Starfighter",
+                "Mars Base", "Asteroid Miner", "Comet Lander", "Launch Pad", "Space Dock" }));
             // None of them is a level of Space (its rocket, UFO, satellite, rover, shuttle, station and telescope),
             // Planets or Aircraft.
             var others = new[] { "space", "planets", "aircraft" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
@@ -1922,11 +2085,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "emojis").Skip(1).First(), Is.EqualTo("architecture"), "on the shelf, after Emojis");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Obelisk", "Spire",
                 "Cantilever Staircase", "Shell Roof", "Ribbed Dome Crown", "Window Daylight Shelf Section",
-                "Stone Circle", "Watchtower", "Pendentive Vault", "Flying Buttress", "Two-Storey Arcade Courtyard",
-                "Conical Tomb Cross-Section", "Square-Plan Portico", "Louvered Facade Module", "Muqarnas Niche",
-                "Sawtooth Beam Roof", "Timber Lattice Truss", "Perforated Brick Sun Screen",
-                "Freestanding Spiral Ramp", "Clerestory Basilica Section", "Double-Skin Facade",
-                "Inverted Foundation Arch Section", "Suspended Tensile Membrane",
+                "Stone Gargoyle Drain Outlet", "Stone Circle", "Watchtower", "Pendentive Vault", "Flying Buttress",
+                "Two-Storey Arcade Courtyard", "Conical Tomb Cross-Section", "Square-Plan Portico",
+                "Louvered Facade Module", "Muqarnas Niche", "Sawtooth Beam Roof", "Timber Lattice Truss",
+                "Perforated Brick Sun Screen", "Freestanding Spiral Ramp", "Clerestory Basilica Section",
+                "Double-Skin Facade", "Inverted Foundation Arch Section", "Suspended Tensile Membrane",
                 "Timber Centering for a Pointed Arch", "Interlocking Reciprocal Timber Beams", "Beam Bearing Corbel",
                 "Separated Blocks at a Seismic Joint", "Layered Flexible Base Isolator", "Radial Arch and Keystone",
                 "Alternating Brick and Limestone Courses", "Diagonal Timber Floor on Joists",
@@ -1936,13 +2099,16 @@ namespace CubeHaul.Tests.EditMode
                 "Segmental Arch and Unequal Upper Piers", "Masonry Relieving Arch above a Flat Lintel",
                 "Alternating Courses of a Corbelled Dome", "Exposed Timber Wall Tenon Joint",
                 "Corner Squinches to an Octagonal Drum", "Split Stair Shared Landing",
-                "Stone Baluster Drip Edge Profile", "Colonnade", "Rotunda", "Fluted Column Order", "Groin Vault",
-                "Two-Story Courtyard Light Well", "Zigzag Folded Concrete Plate Roof",
-                "Colored Rammed-Earth Wall Layers", "Overlapping Canopy Roof Tiles", "Step Pyramid", "Minaret",
-                "Freestanding Hyperbolic Paraboloid Roof", "Triumphal Arch", "Stone Bridge", "Aqueduct",
-                "Coffered Ceiling", "Stilt House", "Drawbridge", "Greek Temple", "Castle Keep", "Bell Tower",
-                "Ziggurat", "Cave Dwelling", "Forum Ruins", "Onion Domes", "Gothic Cathedral", "Glass Dome",
-                "Geodesic Dome", "Amphitheater" }));
+                "Stone Baluster Drip Edge Profile", "Low Arch with Herringbone Brickwork",
+                "Turning Stair with Fan Treads", "Butterfly Roof with an Internal Gutter",
+                "Folding Timber Scissor Frame", "Muqarnas Under a Porch Niche", "Semicircular Apse and Two Windows",
+                "Three-Hinged Timber Arch", "Arch Impost Block and Stone Jamb", "Plaza Slopes and a Linear Drain",
+                "Colonnade", "Rotunda", "Fluted Column Order", "Groin Vault", "Two-Story Courtyard Light Well",
+                "Zigzag Folded Concrete Plate Roof", "Colored Rammed-Earth Wall Layers",
+                "Overlapping Canopy Roof Tiles", "Step Pyramid", "Minaret", "Freestanding Hyperbolic Paraboloid Roof",
+                "Triumphal Arch", "Stone Bridge", "Aqueduct", "Coffered Ceiling", "Stilt House", "Drawbridge",
+                "Greek Temple", "Castle Keep", "Bell Tower", "Ziggurat", "Cave Dwelling", "Forum Ruins",
+                "Onion Domes", "Gothic Cathedral", "Glass Dome", "Geodesic Dome", "Amphitheater" }));
             // None of them is a level of Buildings (its castle, pagoda, lighthouse, bridge, stadium…), Geometry (its
             // pyramid) or Clocks (its clock tower).
             var others = new[] { "buildings", "geometry", "clocks" }.SelectMany(t => Themes().Find(t).LevelIds).Select(id => Repo().Get(id).Name);
@@ -1971,7 +2137,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ToyIds));
             ThemeDefinition toys = Themes().Find("toys");
             Assert.That(toys.Name, Is.EqualTo("Toys"));
-            Assert.That(toys.LevelIds, Is.EqualTo(StarterPack.ToyIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(toys.LevelIds, Is.EqualTo(StarterPack.ToyIds), "the theme is the eighty-four, the easiest first");
             Assert.That(toys.LevelIds.Count, Is.GreaterThan(12), "a theme is not held to twelve levels");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "architecture").Skip(1).First(), Is.EqualTo("toys"), "on the shelf, after Architecture");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Building Blocks", "Spinning Top",
@@ -1994,7 +2160,12 @@ namespace CubeHaul.Tests.EditMode
                 "Squeeze Dinosaur with Inflating Cheeks", "Bead Snake around a Post", "Stacked Wooden Star Plates",
                 "Wind-Up Bee with Two Wooden Jaws", "Jointed Rod Dancing Puppet",
                 "Rolling Paper Flower with Three Wheels", "Pocket Toy with Sliding Pattern Discs",
-                "Rolling Wood Caterpillar and Bell", "Striped Table Game with a Paper Bird" }));
+                "Rolling Wood Caterpillar and Bell", "Striped Table Game with a Paper Bird",
+                "Bath Toy with Waterwheel and Three Gears", "Children’s Weaving Frame and Loose Strips",
+                "Wooden Balance Toy on Two Rings", "Toy Dragon Eggs in Sun and Shade",
+                "Toy Camera and Pressable Ring", "Push Frog and Arm-Lifting Cam",
+                "Clear Spiral Tunnel and Large Marble", "Spinning Snow Chamber Toy", "Spring Ball and Upper Ring",
+                "Toy Stage and Three Shadow Discs" }));
             // None of them is a level of another theme (the emojis' teddy bear, kite, yo-yo and nesting dolls, Robots'
             // wind-up robot, Amusement Park's carousel horse, the first levels' rubber duck…): every level name is its own.
             LevelRepository repo = Repo();
@@ -2024,7 +2195,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CommunicationIds));
             ThemeDefinition communication = Themes().Find("communication");
             Assert.That(communication.Name, Is.EqualTo("Communication"));
-            Assert.That(communication.LevelIds, Is.EqualTo(StarterPack.CommunicationIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(communication.LevelIds, Is.EqualTo(StarterPack.CommunicationIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "toys").Skip(1).First(), Is.EqualTo("communication"), "on the shelf, after Toys");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Tin Can Phone", "Smoke Signal",
                 "Carrier Pigeon", "Signal Flags", "Telegraph Key", "Signal Lamp", "Walkie-Talkie", "Smartphone",
@@ -2048,7 +2219,11 @@ namespace CubeHaul.Tests.EditMode
                 "Silent Dance Rehearsal with Light Marks", "Colored Cycling Lap Cards",
                 "Hotel Drop-Shutter Signal Row", "Playground Speaking Tube", "Seat Caption Display in a Cinema",
                 "Rural Mailbox with Raised Red Flag", "Hand-Rolled Bus Destination Blind",
-                "Accessible Voice and Light Call Buttons" }));
+                "Accessible Voice and Light Call Buttons", "Coastal Signal Flags in Two Directions",
+                "Postal Money Order and Tear-Off Edge", "Hand Signal Seen from a Crane Cab",
+                "Video Call and Muted Speaker Box", "Four-State Call Tower", "Waveform and Aligned Transcript",
+                "Bike Courier and Document Satchel", "Telephone Panel with Two Connected Jacks",
+                "Noticeboard Photo and Caption Clips", "Open Palm Greeting and Motion Marks" }));
             // None of them is a level of another theme (the emojis' telephone, mobile phone, pager, fax machine,
             // satellite antenna and radio, Retro's rotary phone…): every level name is its own.
             LevelRepository repo = Repo();
@@ -2077,7 +2252,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ComputerIds));
             ThemeDefinition computers = Themes().Find("computers");
             Assert.That(computers.Name, Is.EqualTo("Computers"));
-            Assert.That(computers.LevelIds, Is.EqualTo(StarterPack.ComputerIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(computers.LevelIds, Is.EqualTo(StarterPack.ComputerIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "communication").Skip(1).First(), Is.EqualTo("computers"), "on the shelf, after Communication");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Punch Card", "USB Stick",
                 "RAM Stick", "CPU Chip", "Cooling Fan", "Hard Drive", "Solid State Drive", "Graphics Card",
@@ -2100,7 +2275,11 @@ namespace CubeHaul.Tests.EditMode
                 "Magneto-Optical Disk in a Clear Case", "CPU Temperature Dashboard", "Two NVMe Module Edge Lengths",
                 "Mini PC under a Sliding Desk", "Pen Display Stand Ratchet", "Touch Display Shortcut Arc",
                 "Proof and Print Color Matching", "Six-Key Controller with Scroll Ring", "Under-Desk U Cable Channel",
-                "Double-Shot Keycap Cutaway" }));
+                "Double-Shot Keycap Cutaway", "RAM Riser with Four Modules", "Mini Computer and Sliding Mesh Filter",
+                "Keyboard Matrix Row and Column", "Zoomed Pointer and Three Corner Pixels", "Window Focus Route Map",
+                "Monitor Dock with Angled Plugs", "Page Layout and Shared Alignment Guides",
+                "Three Process Context-Switch Timeline", "Optical Encoder and Two Reflections",
+                "Memory Pages in Three States" }));
             // None of them is a level of another theme (the emojis' desktop computer, laptop, keyboard, computer mouse,
             // printer and computer disk, Retro's floppy disk, Communication's webcam…): every level name is its own.
             LevelRepository repo = Repo();
@@ -2130,7 +2309,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.KitchenIds));
             ThemeDefinition kitchen = Themes().Find("kitchen");
             Assert.That(kitchen.Name, Is.EqualTo("Kitchenware"));
-            Assert.That(kitchen.LevelIds, Is.EqualTo(StarterPack.KitchenIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(kitchen.LevelIds, Is.EqualTo(StarterPack.KitchenIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "computers").Skip(1).First(), Is.EqualTo("kitchen"), "on the shelf, after Computers");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Rolling Pin", "Whisk", "Spatula",
                 "Ladle", "Colander", "Grater", "Frying Pan", "Saucepan", "Kettle", "Toaster", "Blender",
@@ -2151,7 +2330,11 @@ namespace CubeHaul.Tests.EditMode
                 "Wooden Bread Box with Tambour Slats", "Triangular Rice Mold and Insert", "Pot Lid Spacing Clip",
                 "Glass Pitcher and Double-Wire Frother", "Metal Crescent Ice Mold",
                 "Wooden Sushi Plate with Utensil Slots", "Divided Oil and Vinegar Pitcher",
-                "Folding Mesh Toast Basket", "Mushroom Brush and Drip Stand" }));
+                "Folding Mesh Toast Basket", "Mushroom Brush and Drip Stand", "Rotary Grater and Cheese Ribbons",
+                "Tilting Carafe with Two Tea Chambers", "Bottle Brush with Helical Bristles",
+                "Pastry Wheel and Dashed Cut", "French Press and Descending Filter",
+                "Recessed Scale and Square Platform", "Dish Rack, Spoon Cup and Drip Tray",
+                "Butter Box and Press Wire", "Thermos Double Wall and Narrow Gap", "Knife Block with Two Slot Depths" }));
             // None of them is a level of another theme (the emojis' teapot, kitchen knife, spoon, jar and cooking pan…):
             // every level name is its own.
             LevelRepository repo = Repo();
@@ -2181,7 +2364,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GardenIds));
             ThemeDefinition garden = Themes().Find("garden");
             Assert.That(garden.Name, Is.EqualTo("Garden Tools"));
-            Assert.That(garden.LevelIds, Is.EqualTo(StarterPack.GardenIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(garden.LevelIds, Is.EqualTo(StarterPack.GardenIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "kitchen").Skip(1).First(), Is.EqualTo("garden"), "on the shelf, after Kitchenware");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Garden Spade", "Rake", "Hoe",
                 "Trowel", "Hand Fork", "Pitchfork", "Pruning Shears", "Hedge Shears", "Loppers", "Watering Can",
@@ -2203,7 +2386,12 @@ namespace CubeHaul.Tests.EditMode
                 "Wheelbarrow with Seedling Divider Rack", "Long Pruning Hook with a Guard",
                 "Garden Hose Corner Guide", "Grafting Tape Bench Dispenser", "Rotary Seed Label Date Stamp",
                 "Rain Gutter Strainer and Drain Tail", "Four-Jaw Flowerpot Clamp", "Hinged Stem Measuring Ring",
-                "Soil Photo Color Reference Cards", "Folding Stand for a Mower Bag" }));
+                "Soil Photo Color Reference Cards", "Folding Stand for a Mower Bag",
+                "Sowing Line with Three Spacing Beads", "Soil Corer and Layered Sample",
+                "Root Ball Fork and Narrow Trowel", "Garden Nozzle with Three Water Fans",
+                "Orchard Branch Spreader and Notches", "Two-State Leaf Moisture Stakes",
+                "Soft Figure-Eight Plant Tie", "Seedling Ring with a Two-Ear Latch", "Half-Moon Lawn Edger and Step",
+                "Hose Guide Stake and Soft Roller" }));
             // None of them is a level of another theme (the emojis' shovel, gloves, axe, ladder, bucket, pick, broom and
             // potted plant): every level name is its own.
             LevelRepository repo = Repo();
@@ -2233,7 +2421,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FlowerIds));
             ThemeDefinition flowers = Themes().Find("flowers");
             Assert.That(flowers.Name, Is.EqualTo("Flowers"));
-            Assert.That(flowers.LevelIds, Is.EqualTo(StarterPack.FlowerIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(flowers.LevelIds, Is.EqualTo(StarterPack.FlowerIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "garden").Skip(1).First(), Is.EqualTo("flowers"), "on the shelf, after Garden Tools");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Daisy", "Poppy", "Lavender", "Iris",
                 "Daffodil", "Dandelion", "Carnation", "Peony", "Marigold", "Lilac", "Magnolia", "Bluebell",
@@ -2255,7 +2443,12 @@ namespace CubeHaul.Tests.EditMode
                 "Five-Spotted Nemophila", "Red Japanese Quince on Bare Branches",
                 "Moroccan Lantern Flower with a Petal Cage", "Yellow Erythronium and Hanging Anthers",
                 "Algerian Iris with Bright Yellow Stripe", "Flame Lily with Red and Yellow Reflexed Petals",
-                "Coral Tree with an Upright Red Raceme", "Dombeya with a Hanging Pink Flower Head" }));
+                "Coral Tree with an Upright Red Raceme", "Dombeya with a Hanging Pink Flower Head",
+                "Snake’s Head Fritillary with a Checkered Bell", "Tigridia with Three Petals and a Speckled Center",
+                "Cardinal Lobelia’s One-Sided Red Flowers", "Epimedium and Four Backward Spurs",
+                "Pompon Dahlia and Nested Petal Rings", "Osteospermum with Purple Spoon Petals",
+                "White Calla and Its Upright Spadix", "Black-Eyed Susan Vine and Dark Eye",
+                "Scabiosa and Its Pincushion Center", "Three Dicentra Hearts on an Arch" }));
             // None of them is a level of another theme (the emojis' rose, tulip, sunflower, lotus, hyacinth, hibiscus,
             // blossom, cherry blossom and bouquet): every level name is its own.
             LevelRepository repo = Repo();
@@ -2285,7 +2478,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.PlantIds));
             ThemeDefinition plants = Themes().Find("plants");
             Assert.That(plants.Name, Is.EqualTo("Plants"));
-            Assert.That(plants.LevelIds, Is.EqualTo(StarterPack.PlantIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(plants.LevelIds, Is.EqualTo(StarterPack.PlantIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "flowers").Skip(1).First(), Is.EqualTo("plants"), "on the shelf, after Flowers");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Fern", "Moss", "Ivy", "Bamboo",
                 "Aloe Vera", "Succulent", "Monstera", "Snake Plant", "Bonsai", "Venus Flytrap", "Pitcher Plant",
@@ -2307,7 +2500,12 @@ namespace CubeHaul.Tests.EditMode
                 "Arrowhead Leaves above the Water", "Darmera and Its Scalloped Umbrella Leaves",
                 "Rhaphidophora with Even Leaf Splits", "Desert Rose with a Swollen Trunk",
                 "Japanese Umbrella Pine Needle Whorls", "Four-Leaf Marsilea Rosettes",
-                "Dwarf Umbrella Sedge with Fan Tips", "Purple Perilla with Deep Leaf Veins" }));
+                "Dwarf Umbrella Sedge with Fan Tips", "Purple Perilla with Deep Leaf Veins",
+                "Australian Grass Tree and Its Fanned Crown", "Spiral Aloe and Five Leaf Arms",
+                "Lycopodium with Creeping Stems and Two Cones", "Huperzia with Overlapping Leaf Tips",
+                "Water Hyacinth Floats and Hanging Roots", "Araucaria and Horizontal Branch Whorls",
+                "Spanish Moss Hanging from a Dark Branch", "Silk Tree and Opposite Leaflets",
+                "Sundew and Droplets along a Round Leaf", "Brahmi with Opposite Fleshy Leaves" }));
             // None of them is a level of another theme (the emojis' cactus, potted plant, seedling, herb, shamrock, trees,
             // leaves and mushrooms, or a flower of the Flowers theme): every level name is its own.
             LevelRepository repo = Repo();
@@ -2337,7 +2535,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GiftIds));
             ThemeDefinition gifts = Themes().Find("gifts");
             Assert.That(gifts.Name, Is.EqualTo("Gifts"));
-            Assert.That(gifts.LevelIds, Is.EqualTo(StarterPack.GiftIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(gifts.LevelIds, Is.EqualTo(StarterPack.GiftIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "plants").Skip(1).First(), Is.EqualTo("gifts"), "on the shelf, after Plants");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Gift Box", "Gift Bag", "Gift Card",
                 "Gift Tag", "Greeting Card", "Wrapping Paper", "Ribbon Bow", "Chocolate Box", "Jewelry Box",
@@ -2359,7 +2557,12 @@ namespace CubeHaul.Tests.EditMode
                 "Wire Card Holder Gift", "Fringed Kilim Name Charm", "Wooden Spoons with Ingredient Names",
                 "Folded Bead Bracelet and Star Clasp", "Wave Rack for Three Envelopes",
                 "Translucent Porcelain Portrait", "Travel Keepsake Card with Date Windows",
-                "Embroidered Bike Seat Cover Pouch", "Pull-String Puppet Theater Ticket", "Green-Glass Candle Display" }));
+                "Embroidered Bike Seat Cover Pouch", "Pull-String Puppet Theater Ticket",
+                "Green-Glass Candle Display", "Stone Box with Three Sky Photos", "Pull-Tab Gift Card Window",
+                "Recycled Paper and Ribbon Reels", "Pull-Apart Candy Wrapper Box", "Birthday Flags from an Envelope",
+                "Pressed Flower Bookmark Case", "Print Tube and Wide Cardboard Handle",
+                "Stitched Cloth Envelope with Wooden Button", "Gift Box with a Cut-Out Initial",
+                "Music Box with a Seasonal Panorama" }));
             // None of them is a level of another theme (the emojis' wrapped gift, ribbon, balloon, party popper, teddy bear
             // and ring, the New Year theme's gift, bauble and stocking, or a toy): every level name is its own.
             LevelRepository repo = Repo();
@@ -2389,7 +2592,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CellIds));
             ThemeDefinition cells = Themes().Find("cells");
             Assert.That(cells.Name, Is.EqualTo("Cells"));
-            Assert.That(cells.LevelIds, Is.EqualTo(StarterPack.CellIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(cells.LevelIds, Is.EqualTo(StarterPack.CellIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "gifts").Skip(1).First(), Is.EqualTo("cells"), "on the shelf, after Gifts");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Animal Cell", "Plant Cell",
                 "Bacterium", "Red Blood Cell", "White Blood Cell", "Platelets", "Neuron", "Muscle Cell", "Fat Cell",
@@ -2413,7 +2616,11 @@ namespace CubeHaul.Tests.EditMode
                 "Renal Mesangial Support around Capillaries", "Pancreatic Acinar Cells and Secretory Granules",
                 "Stellate Pericyte around a Capillary", "Lymph Node Germinal Center and Mantle",
                 "Bone Marrow Erythroblastic Island", "Fish Gill Lamella and Capillary Network",
-                "Stinging Nettle Trichome" }));
+                "Stinging Nettle Trichome", "Plant Cell Junction and Middle Lamella",
+                "Diatom and Overlapping Shell Valves", "Euglena Eyespot and Flagellum",
+                "Storage Cell and Central Vacuole", "Two Layers of Smooth Muscle",
+                "Chloroplast Mosaic in a Moss Leaf", "Yeast Budding Neck and Scar", "Plant Cell Wall and Plasmodesma",
+                "Sensory Neuron with a T Junction", "Adipocyte and a Peripheral Nucleus" }));
             // None of them is a level of another theme (the emojis' microbe, DNA and drop of blood): every level name is its own.
             LevelRepository repo = Repo();
             var others = Themes().Themes.Where(t => t.ThemeId != "cells").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
@@ -2441,7 +2648,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.OrganIds));
             ThemeDefinition organs = Themes().Find("organs");
             Assert.That(organs.Name, Is.EqualTo("Organs"));
-            Assert.That(organs.LevelIds, Is.EqualTo(StarterPack.OrganIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(organs.LevelIds, Is.EqualTo(StarterPack.OrganIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "cells").Skip(1).First(), Is.EqualTo("organs"), "on the shelf, after Cells");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Heart", "Human Brain",
                 "Lungs and Windpipe", "Liver", "Stomach", "Kidneys", "Small Intestine", "Large Intestine", "Pancreas",
@@ -2464,7 +2671,12 @@ namespace CubeHaul.Tests.EditMode
                 "Crossed Knee Cruciate Ligaments", "Descending and Ascending Limbs of Henle",
                 "Oblique Section of the Eustachian Tube", "Alveolar Sac and Capillary Network",
                 "Temporomandibular Joint and Articular Disc", "Thumb Saddle Joint Contact Surfaces",
-                "Inferior Oblique Eye Muscle", "Cerebellar Arbor Vitae" }));
+                "Inferior Oblique Eye Muscle", "Cerebellar Arbor Vitae", "Carpal Tunnel and Tendon Bundle",
+                "Larynx with Open and Closed Vocal Folds", "Pancreas and the Duodenal Loop",
+                "Kidney Calyces and Renal Pelvis", "Mesentery Fan and Vessel Branches",
+                "Eye Anterior Chamber and Iris Angle", "Rotator Cuff and Four Tendon Zones",
+                "Diaphragm Dome during Breathing", "Jaw Joint Disc in Two Positions",
+                "Cochlea and Three Fluid Chambers" }));
             // None of them is a level of another theme (the emojis' brain, lungs, eye and tooth): every level name is its own.
             LevelRepository repo = Repo();
             var others = Themes().Themes.Where(t => t.ThemeId != "organs").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
@@ -2492,7 +2704,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.HospitalIds));
             ThemeDefinition hospital = Themes().Find("hospital");
             Assert.That(hospital.Name, Is.EqualTo("Hospital"));
-            Assert.That(hospital.LevelIds, Is.EqualTo(StarterPack.HospitalIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(hospital.LevelIds, Is.EqualTo(StarterPack.HospitalIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "organs").Skip(1).First(), Is.EqualTo("hospital"), "on the shelf, after Organs");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Hospital Bed", "Wheelchair",
                 "Stretcher", "Drip Stand", "Heart Monitor", "First Aid Kit", "Medicine Bottle", "Scalpel",
@@ -2516,7 +2728,12 @@ namespace CubeHaul.Tests.EditMode
                 "Adjustable Physio Foot Platform", "Wrist Motion Angle Training Model",
                 "Raised Cable Bridge beside an ICU Bed", "Toy X-Ray Hand Model", "Pediatric Queue Number Board",
                 "Breathing Exercise Device with Three Indicators", "Two-Pocket Room Name and Visiting Card",
-                "Radiology Apron Flat Storage Rack" }));
+                "Radiology Apron Flat Storage Rack", "Wristband Printer and Color Bins",
+                "Pediatric Height Chart and Animal Slider", "Two Waiting Chairs and Shaded Armrests",
+                "Ward Courtyard Window and Low Reading Bench", "Ward Corridor with Three Guide Stripes",
+                "Supply Cabinet and Color Cards", "Bedside Panel and Indicator Buttons",
+                "Ward Laundry Cart with Two Bags", "Exam Stool with Five-Spoke Base",
+                "Rehab Parallel Bars and Floor Markings" }));
             // None of them is a level of another theme (the emojis' stethoscope, syringe and hospital, the ambulance, the
             // nurse and the doctor): every level name is its own.
             LevelRepository repo = Repo();
@@ -2545,7 +2762,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SchoolIds));
             ThemeDefinition school = Themes().Find("school");
             Assert.That(school.Name, Is.EqualTo("School"));
-            Assert.That(school.LevelIds, Is.EqualTo(StarterPack.SchoolIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(school.LevelIds, Is.EqualTo(StarterPack.SchoolIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "hospital").Skip(1).First(), Is.EqualTo("school"), "on the shelf, after Hospital");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Chalkboard", "School Desk",
                 "School Bell", "Pencil Case", "Eraser", "Pencil Sharpener", "Ruler", "Protractor", "Set Square",
@@ -2568,7 +2785,12 @@ namespace CubeHaul.Tests.EditMode
                 "Classroom Spring Extension Demonstration", "Teacher Wheel with Clock and Fractions",
                 "Fold-Out Color Matching Foil", "Separable Earth-Layer Halves", "Clay Tablet Impression in Sand",
                 "Paper Pointer Tracing a Vibration", "Daily Homework Cubbies", "Two L-Shaped Art Viewfinder Cards",
-                "Three Object Silhouette Memory Cards", "Tabletop Water Cycle Model" }));
+                "Three Object Silhouette Memory Cards", "Tabletop Water Cycle Model",
+                "Classroom Cubby and Backpack Hook", "Magnetic Coastline Template", "Two Thermal Expansion Models",
+                "School Rain Gauge and Record Card", "Four Rows of Sliding Task Cards",
+                "Portable Stage and Interlocking Stairs", "Pinned Drawing on a Rail",
+                "Rotating Picture and Word Board", "Fold-Out Study Desk Divider",
+                "Ceramics Class and Three Clay Impressions" }));
             // None of them is a level of another theme (the emojis' pencil, backpack and books, the globe, the school bus,
             // the schoolhouse and the teacher): every level name is its own.
             LevelRepository repo = Repo();
@@ -2597,7 +2819,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.UniversityIds));
             ThemeDefinition university = Themes().Find("university");
             Assert.That(university.Name, Is.EqualTo("University"));
-            Assert.That(university.LevelIds, Is.EqualTo(StarterPack.UniversityIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(university.LevelIds, Is.EqualTo(StarterPack.UniversityIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "school").Skip(1).First(), Is.EqualTo("university"), "on the shelf, after School");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Diploma", "Lecture Hall", "Lectern",
                 "Graduation Gown", "Campus Gate", "Dormitory", "Student ID Card", "Thesis", "Erlenmeyer Flask",
@@ -2622,7 +2844,12 @@ namespace CubeHaul.Tests.EditMode
                 "Headphones and Frequency Lesson Chart", "Campus Workshop Tool Loan Boxes",
                 "Architecture Studio Solar Shadow Model", "Nested Shared Presentation File Racks",
                 "Folding Field Rain Cover and Notebook Desk", "Historic Audio Route Classroom Map",
-                "Two-Layer Bend Test in a Clear Form" }));
+                "Two-Layer Bend Test in a Clear Form", "Experimental Forest and Diameter Tags",
+                "Archaeology Sample Windows and Grid Strings", "Model Bridge and Center Load",
+                "Student Club Stalls in the Courtyard", "Course Registration and Two Queues",
+                "Campus Radio and Round Microphone", "Geology Thin Sections and Lightbox",
+                "Flat Files for Fine Arts Paper", "Lecture Hall Stairs and Central Stage",
+                "Residence Study Tables around a Courtyard" }));
             // None of them is a level of another theme (the emojis' graduation cap, microscope, lab coat, petri dish and
             // goggles, Space's telescope, the clocks' clock tower, the library and School's easel): every level name is its own.
             LevelRepository repo = Repo();
@@ -2651,7 +2878,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FactoryIds));
             ThemeDefinition factory = Themes().Find("factory");
             Assert.That(factory.Name, Is.EqualTo("Factory"));
-            Assert.That(factory.LevelIds, Is.EqualTo(StarterPack.FactoryIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(factory.LevelIds, Is.EqualTo(StarterPack.FactoryIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "university").Skip(1).First(), Is.EqualTo("factory"), "on the shelf, after University");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Conveyor Belt", "Bottling Line",
                 "Smokestack", "Pulley", "Pallet Jack", "Oil Can", "Cardboard Box", "Lathe", "Drill Press", "Anvil",
@@ -2674,7 +2901,12 @@ namespace CubeHaul.Tests.EditMode
                 "Circular Cord Braider with Bobbins", "Carton Divider Grid Inserter", "Glass Bottle Annealing Tunnel",
                 "Optical Glass Sorting Gate", "Vertical Hose Extrusion Cooling Bath",
                 "Film Web Guide with Three Edge Sensors", "Double-Groove Carton Creasing Rollers",
-                "Vibrating Screen for Foundry Sand", "Bakery Tray Turnover Hook" }));
+                "Vibrating Screen for Foundry Sand", "Bakery Tray Turnover Hook",
+                "Rubber Sheet through De-Airing Rollers", "Chocolate Enrober and Twin Curtains",
+                "Paper Pulp on a Draining Mesh", "Float Glass on a Molten Tin Bath", "Ceramics on a Sintering Tray",
+                "Cold Wire Drawing through Three Dies", "Tin Can Seam and Roller Table",
+                "Pallet Inspection between Light Gates", "Glass Line and Air-Cushion Nozzles",
+                "Oil-Water Separator and Single Baffle" }));
             // None of them is a level of another theme (the emojis' factory, gear, wrench, oil drum and safety vest, the
             // construction forklift and hard hat, the robot arm and the punch card): every level name is its own.
             LevelRepository repo = Repo();
@@ -2703,7 +2935,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.AirportIds));
             ThemeDefinition airport = Themes().Find("airport");
             Assert.That(airport.Name, Is.EqualTo("Airport"));
-            Assert.That(airport.LevelIds, Is.EqualTo(StarterPack.AirportIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(airport.LevelIds, Is.EqualTo(StarterPack.AirportIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "factory").Skip(1).First(), Is.EqualTo("airport"), "on the shelf, after Factory");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Boarding Pass", "Departure Board",
                 "Passport", "X-Ray Scanner", "Metal Detector", "Jet Bridge", "Runway", "Baggage Tractor",
@@ -2729,7 +2961,12 @@ namespace CubeHaul.Tests.EditMode
                 "Rebooking Desks and Queue Number Board", "Oversize Baggage Belt for Bicycle Boxes",
                 "Aircraft Wash Bay with Water Recovery", "Snowy Taxiway Reflector Posts",
                 "Arrivals Item Pickup under One Light Strip", "Windsock and Semicircular Service Road",
-                "Two-Level Air Cargo Pallet Transfer", "Three Runway-View Windows from a Small Terminal" }));
+                "Two-Level Air Cargo Pallet Transfer", "Three Runway-View Windows from a Small Terminal",
+                "Controlled Service Road Crossing", "Second Taxi Exit near the Far End",
+                "Belt Loader at an Aircraft Hold", "Night Runway Stop Bar",
+                "Transfer Corridor between Terminal Piers", "Aircraft Potable Water Service Stand",
+                "Four Marked Light-Aircraft Tiedowns", "Terminal Bus Route to a Remote Stand",
+                "Night Stand and Two Apron Floodlights", "Arrivals with Baggage Carousel and Bridge" }));
             // None of them is a level of another theme (the emojis' luggage, baggage claim, passport control, customs and
             // airplane, the aircraft's control tower and airliner and the weather's windsock): every level name is its own.
             LevelRepository repo = Repo();
@@ -2759,7 +2996,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LibraryIds));
             ThemeDefinition library = Themes().Find("library");
             Assert.That(library.Name, Is.EqualTo("Library"));
-            Assert.That(library.LevelIds, Is.EqualTo(StarterPack.LibraryIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(library.LevelIds, Is.EqualTo(StarterPack.LibraryIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "airport").Skip(1).First(), Is.EqualTo("library"), "on the shelf, after Airport");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Library Card", "Atlas",
                 "Date Stamp", "Reading Chair", "Study Carrel", "Quiet Sign", "Bookworm", "Bean Bag", "Card Catalog",
@@ -2782,7 +3019,12 @@ namespace CubeHaul.Tests.EditMode
                 "Double-Sided Loan Number Marker", "V-Cradle Book Scanner and Two Cameras",
                 "Garden Book Swap with a Rain Guard", "Reading Club Window Bookmark Tabs",
                 "Slanted Magazine Catalog Drawer", "Watermark Viewing Table", "Quiet-Study Headphone Stand",
-                "Reading Light Panel and Usage Card" }));
+                "Reading Light Panel and Usage Card", "Open Locker Cubby with a Book",
+                "Periodicals Rack and Bound Issues", "Page Order Bench and Magnifier",
+                "Three-Tier Reserved Book Cart", "Hexagonal Reading Nook and Low Lamp",
+                "Map Cabinet Opening into a Work Surface", "Shelf Mirror and Two Narrow Lights",
+                "Illuminated Shelf Sign and Two Marks", "Subject Color Plates at a Shelf End",
+                "Shaded Reading Carrel and Shared Table" }));
             // None of them is a level of another theme (the emojis' books, open book, bookmark, scroll, glasses, newspaper
             // and card index, the buildings' library, the university's desk lamp and the retro typewriter): every level
             // name is its own.
@@ -2812,7 +3054,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.MuseumIds));
             ThemeDefinition museum = Themes().Find("museum");
             Assert.That(museum.Name, Is.EqualTo("Museum"));
-            Assert.That(museum.LevelIds, Is.EqualTo(StarterPack.MuseumIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(museum.LevelIds, Is.EqualTo(StarterPack.MuseumIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "library").Skip(1).First(), Is.EqualTo("museum"), "on the shelf, after Library");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Cuneiform Tablet",
                 "Armillary Sphere", "Velvet Rope", "Suit of Armor", "Sarcophagus", "Audio Guide", "Hanging Mobile",
@@ -2837,7 +3079,12 @@ namespace CubeHaul.Tests.EditMode
                 "Rotating Light on a Solar Barge Relief", "Two Lute Soundboard Thicknesses",
                 "Six Ceramic Glaze Color Tiles", "Painting Restoration Transparent Overlays",
                 "Museum Rivet and New Joint Models", "Textile Warp Display Frame",
-                "Kinetic Sculpture and Three Leaf Shadows" }));
+                "Kinetic Sculpture and Three Leaf Shadows", "Mechanical Visitor Counter Drums",
+                "Fish Fossil and Contrasting Stone Layers", "Three Audio Guide Headphone Docks",
+                "Travel Display Case on Springs", "Glass Bead Restoration Pattern",
+                "Rotating Model and Service Hatch", "Archaeological Wood in a Conservation Tank",
+                "Plaster Mask and Clear Damage Overlay", "Historic Textile on a Light Support",
+                "Place-Name Display and Opening Flap" }));
             // None of them is a level of another theme (the emojis' amphora, admission tickets, framed picture, treasure
             // chest and mirror, Halloween's mummy and skeleton, the dinosaurs' ammonite, architecture's Greek temple and
             // triumphal arch, the buildings' museum, the clocks' pocket watch, the gifts' music box, the school's easel,
@@ -2868,7 +3115,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.HotelIds));
             ThemeDefinition hotel = Themes().Find("hotel");
             Assert.That(hotel.Name, Is.EqualTo("Hotel"));
-            Assert.That(hotel.LevelIds, Is.EqualTo(StarterPack.HotelIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(hotel.LevelIds, Is.EqualTo(StarterPack.HotelIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "museum").Skip(1).First(), Is.EqualTo("hotel"), "on the shelf, after Museum");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Room Number", "Revolving Door",
                 "Bathrobe", "Slippers", "Rolled Towels", "Sun Lounger", "Pillow Mint", "Room Service Tray",
@@ -2891,7 +3138,12 @@ namespace CubeHaul.Tests.EditMode
                 "Two-Sided Lobby Weather Board", "Two-Tier Window Breakfast Tray",
                 "Room Numbers with Two Wall Stripes", "Bouquet Pickup Box with Rolled Wrap",
                 "Two-Level Low Reading Lamp", "Flip-Open Restaurant Hours Board", "Color-Matched Valet Key Box",
-                "Fabric Phone Nook with Two Lights", "Hotel Picnic Kit Drawer for Children" }));
+                "Fabric Phone Nook with Two Lights", "Hotel Picnic Kit Drawer for Children",
+                "Folding Luggage Rack and Straps", "Night Corridor and Single Niche Lamp",
+                "Reversible Door Service Hanger", "Garden Room with Double Glass Opening",
+                "Small Linen Cart with Two Baskets", "Reception Bike Helmet Rack",
+                "Breakfast Jam Rack and Angled Trays", "Fold-Down Wall Bed and Low Seat",
+                "Suite Closet and Sliding Luggage Tray", "Breakfast Card in a Low Door Tray" }));
             // None of them is a level of another theme (the emojis' hotel, bellhop bell, bed, door, key, elevator, shower,
             // soap and swimming pool, the road signs' hotel sign, the airport's luggage trolley and check-in desk, the
             // library's circulation desk and the kitchen's kettle): every level name is its own.
@@ -2921,7 +3173,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.PuzzleIds));
             ThemeDefinition puzzles = Themes().Find("puzzles");
             Assert.That(puzzles.Name, Is.EqualTo("Puzzles"));
-            Assert.That(puzzles.LevelIds, Is.EqualTo(StarterPack.PuzzleIds), "the theme is the sixty-four, the easiest first");
+            Assert.That(puzzles.LevelIds, Is.EqualTo(StarterPack.PuzzleIds), "the theme is the seventy-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "hotel").Skip(1).First(), Is.EqualTo("puzzles"), "on the shelf, after Hotel");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Crossword", "Nonogram",
                 "Matchstick Puzzle", "Coin Triangle", "Bridges Puzzle", "Sudoku", "Maze", "Sliding Tile Puzzle",
@@ -2941,7 +3193,12 @@ namespace CubeHaul.Tests.EditMode
                 "Magnets with Opposite Poles and Totals", "Dosun-Fuwari Balloons and Iron Balls",
                 "Choco Banana Rectangles and Open Cells", "Nawabari Cells Touching Region Boundaries",
                 "Lighthouses Counting Ships in Sight", "Snake Path with Row and Column Totals",
-                "Binairo Balanced Zeros and Ones" }));
+                "Binairo Balanced Zeros and Ones", "Kurotto Adjacent Cluster Totals",
+                "Shimaguni Shaded Islands by Room", "Mochikoro White Regions and Corner Links",
+                "Sashigane Elbows and Inward Arrows", "Putteria with One Area per Room",
+                "Yajisan-Kazusan and a Covered Clue", "Barns Loop and a Crossing on Ice",
+                "Tatamibari Squares and Oriented Rectangles", "Sukoro Connected Number Neighbors",
+                "Shugaku Futons and Pillow Counts" }));
             // None of them is a level of another theme (the emojis' puzzle piece and question marks, the toys' puzzle
             // cube): every level name is its own.
             LevelRepository repo = Repo();
@@ -2970,7 +3227,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.MythIds));
             ThemeDefinition myths = Themes().Find("mythical-creatures");
             Assert.That(myths.Name, Is.EqualTo("Mythical Creatures"));
-            Assert.That(myths.LevelIds, Is.EqualTo(StarterPack.MythIds), "the theme is the seventy-four, the easiest first");
+            Assert.That(myths.LevelIds, Is.EqualTo(StarterPack.MythIds), "the theme is the eighty-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "puzzles").Skip(1).First(), Is.EqualTo("mythical-creatures"), "on the shelf, after Puzzles");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Hydra", "Basilisk", "Pegasus",
                 "Centaur", "Cerberus", "Yeti", "Kitsune", "Kraken", "Roc", "Golem", "Griffin", "Minotaur",
@@ -2990,7 +3247,12 @@ namespace CubeHaul.Tests.EditMode
                 "Bronze Talos on the Cretan Shore", "Lagarfljot Worm and the Tiny Ring",
                 "Basque Lamia with Comb and Webbed Feet", "Simurgh with Peacock Wings and Lion Paws",
                 "Aitvaras Above a Chimney", "Sang Kancil and the Crocodile Bridge", "Umibozu Rising from the Sea",
-                "Balor and the Giant Eye", "Qalupalik with Seaweed Hair", "Rusalka and the Linen Reflection" }));
+                "Balor and the Giant Eye", "Qalupalik with Seaweed Hair", "Rusalka and the Linen Reflection",
+                "Basajaun and the Forest Footprint", "Afanc and the Heavy Tail", "Serpopard Relief and Twined Necks",
+                "Amemasu and the Spotted Lake Fish", "Púca Horse and Hare Shadows",
+                "Tatzelwurm and Its Trail on an Alpine Slope", "Hiisi Elk, Branching Antlers and Ski Tracks",
+                "Tsuchinoko and the Barrel-Shaped Body", "Camahueto and Its Single Bright Horn",
+                "Iara and the Two-Tone River Hair" }));
             // None of them is a level of another theme (the emojis' dragon, unicorn, mermaid, phoenix, genie, fairy,
             // vampire, zombie, troll, ogre, goblin and elf, Halloween's ghost): every level name is its own.
             LevelRepository repo = Repo();
@@ -3019,7 +3281,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ElementMonsterIds));
             ThemeDefinition monsters = Themes().Find("element-monsters");
             Assert.That(monsters.Name, Is.EqualTo("Element Monsters"));
-            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.ElementMonsterIds), "the theme is the sixty-four, the easiest first");
+            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.ElementMonsterIds), "the theme is the seventy-four, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "mythical-creatures").Skip(1).First(), Is.EqualTo("element-monsters"), "on the shelf, after Mythical Creatures");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Lava Crab", "Wave Ray",
                 "Cloud Whale", "Spark Orb", "Lightning Lizard", "Snowflake Sprite", "Ember Imp", "Flame Moth",
@@ -3037,7 +3299,12 @@ namespace CubeHaul.Tests.EditMode
                 "Pollen Resin Umbrella Giant", "Moss Rock Lizard with an Emerald Beam", "Striped Smoke Shell Chimney",
                 "Quartz Mirror Pill Bug", "Sand Monster Antennae and Quartz Pebbles",
                 "Blue Tuff Troll with Colored Dust", "Shark Fin with a Spiral of Foam",
-                "Pink Garnet Elephant Ear Monster", "Arctic Hare and Glowing Mud Paw Prints" }));
+                "Pink Garnet Elephant Ear Monster", "Arctic Hare and Glowing Mud Paw Prints",
+                "Mountain Pangolin with Opening Mica Plates", "Three-Armed Flint Creature with Honey Veins",
+                "Water Giant with Cracked Clay Ears", "Limestone Whisker Seal and Two Bowls",
+                "Quartzite Starfish with Violet Joints", "Sand Sentry with a Pyrite Cube Head",
+                "Hematite Turtle and Hinged Silver Plates", "Ice Violin Monster and Three Frozen Strings",
+                "Pumice Dragonfly with Floating Wing Tips", "Feldspar Ears and Striped Moonlight" }));
             // None of them is a level of another theme (the plain crab, snail, seal, clam, beetle, hippo, hedgehog, owl,
             // whale, eel, lizard, bat, walrus and snowflake are): every level name is its own.
             LevelRepository repo = Repo();
@@ -3066,7 +3333,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CuteMonsterIds));
             ThemeDefinition monsters = Themes().Find("cute-monsters");
             Assert.That(monsters.Name, Is.EqualTo("Cute Monsters"));
-            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.CuteMonsterIds), "the theme is the sixty-four, the easiest first");
+            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.CuteMonsterIds), "the theme is the seventy-four, the easiest first");
             Assert.That(ThemeBefore("valentines"), Is.EqualTo("cute-monsters"), "on the shelf, after Element Monsters");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Fuzzy Monster", "Lanky Monster",
                 "Buck-Toothed Monster", "Three-Eyed Monster", "Little Horned Monster", "Striped Monster",
@@ -3087,7 +3354,12 @@ namespace CubeHaul.Tests.EditMode
                 "Three Ears and Yarn Bows", "Small Unicorn and Two Air Pockets",
                 "Two Antenna Lamps and the Missing Stones", "The Fluffy Sequin Collector",
                 "Little Traveler with the Last Puzzle Piece", "Two Paper Cup Tunnels",
-                "Gardener and the Tiniest Droplet Hat" }));
+                "Gardener and the Tiniest Droplet Hat", "Big-Nosed Monster Sorting the Mail",
+                "Upside-Down Lampshade Hat", "Six-Fingered Monster with Jam on Its Nose",
+                "Turtle Backpack and Spring-Arm Rain Boot", "Three Kite Knots around the Horns",
+                "Numbered Pebbles and a Soft Cushion", "A Bell and the Paper Shadow Puppeteer",
+                "Big Ears Signaling to Open a Lid", "Little Helper and the Kiwi Basket Wheel",
+                "One-Eyed Collector and a Paper Fish Magnet" }));
             // None of them is a level of another theme (the emojis' alien monster and Halloween's monster mask are):
             // every level name is its own.
             LevelRepository repo = Repo();
@@ -3467,7 +3739,7 @@ namespace CubeHaul.Tests.EditMode
                 // A pack's levels (the starter pack's five, the twelve robots…): each harder than the one before, up to Expert.
                 // The 26 letters and the themes of 24 cannot each be harder (24 random games measure about 16 steps): never
                 // easier, and at most two levels in a row on the same step.
-                // The 2920 levels added from LevelsToBeAdded (mostly Easy, ten, then forty more, to a theme) are left out
+                // The 3490 levels added from LevelsToBeAdded (mostly Easy, ten, then fifty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step.
                 double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
