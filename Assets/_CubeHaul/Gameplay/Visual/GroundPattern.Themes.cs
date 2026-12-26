@@ -78,6 +78,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Cracked: return Cracked;
                 case GroundKind.Clover: return Clover;
                 case GroundKind.Gingham: return Gingham;
+                case GroundKind.Posies: return Posies;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -691,6 +692,31 @@ namespace CubeHaul.Gameplay.Visual
             (byte, byte, byte) c = Mix(Rgb(0xf9e4e9), Rgb(0xf6dbe2), 0.5 + 0.5 * Wave(x, y, 1, 1));
             c = Mix(c, row % 2 == 0 ? Rgb(0xeeb5c4) : Rgb(0xfdf4f5), Cover(Heart(dx, dy, 15)));
             return Mix(c, Rgb(0xf0c6d0), Cover(Dist(Math.Abs(dx) - 20, dy) - 1.2));
+        }
+
+        static (byte, byte, byte) Posies(double x, double y)
+        {
+            // A flower in every other place of a half-drop print, carnations and daisies by turns, each with two leaves.
+            int row = (int)(y / 40);
+            double sx = (x + (row % 2) * 20) % 40, dx = sx - 20, dy = y - (row + 0.5) * 40;
+            int column = Mod((int)Math.Floor((x + (row % 2) * 20) / 40), 6);
+            (byte, byte, byte) c = Mix(Rgb(0xf0f3e4), Rgb(0xe8eeda), 0.5 + 0.5 * Wave(x, y, 1, -1));
+            double u = Math.Abs(dx), up = dy - 3, d = Dist(dx, up), a = Math.Atan2(up, dx);
+            c = Mix(c, Rgb(0xb9cf9f), Cover(Math.Max(u - 0.7, Math.Abs(dy + 8) - 6)));
+            c = Mix(c, Rgb(0xc3d7ab), Cover(Dist((u - 5) * 0.55, dy + 9 - (u - 5) * 0.45) - 2.1));
+            if ((column + row) % 2 == 0)
+            {
+                // A carnation: a notched edge, two paler folds inside.
+                c = Mix(c, Rgb(0xefb3c0), Cover(d - 7.6 - 0.8 * Math.Cos(11 * a)));
+                c = Mix(c, Rgb(0xf8d5dc), Cover(Math.Abs(d - 4.4 - 0.7 * Math.Cos(7 * a)) - 0.6));
+                c = Mix(c, Rgb(0xe59aac), Cover(d - 1.5));
+            }
+            else
+            {
+                c = Mix(c, Rgb(0xfdfaf2), Cover(d - 4.6 - 2.4 * Math.Cos(8 * a)));
+                c = Mix(c, Rgb(0xedd48c), Cover(d - 2.1));
+            }
+            return Mix(c, Rgb(0xf3c9cf), Cover(Dist(20 - u, dy) - 1.3));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

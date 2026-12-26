@@ -2494,6 +2494,47 @@
         { "kind": "balloons", "x": 522, "y": 510, "color": "paintGreen", "detail": "high", "scale": 1.9 },
         { "kind": "cake", "x": 459, "y": 502.9, "color": "petalLilac", "detail": "high", "scale": 1.7 }
       ]
+    },
+    {
+      "id": "mothers-garden", "name": "Mother's Garden", "ground": "posies", "groundTint": "#ffffff",
+      "light": { "sun": "#fcf6ef", "intensity": 1.15, "sky": "#dbd6cf", "equator": "#b4a99f", "ground": "#7a6d62" },
+      "ambient": { "kind": "petals", "count": 18 },
+      "props": [
+        { "kind": "carnation-pot", "x": 24, "y": 509, "color": "paintRed", "detail": "low", "scale": 1.5 },
+        { "kind": "breakfast-tray", "x": 67, "y": 507, "color": "paintBlue", "detail": "low", "scale": 1.4 },
+        { "kind": "pram", "x": 111, "y": 510, "color": "rose", "detail": "low", "scale": 1.3 },
+        { "kind": "duck-family", "x": 312, "y": 510, "color": "rose", "detail": "low", "scale": 1.4 },
+        { "kind": "heart-mug", "x": 353, "y": 509, "color": "teal", "detail": "low", "scale": 1.45 },
+        { "kind": "carnation-pot", "x": 394, "y": 509, "color": "rose", "detail": "low", "scale": 1.5 },
+        { "kind": "heart-mug", "x": 46.2, "y": 479, "color": "coral", "detail": "medium", "scale": 0.65 },
+        { "kind": "carnation-pot", "x": 90.4, "y": 479, "color": "petalPink", "detail": "medium", "scale": 0.65 },
+        { "kind": "knitting-basket", "x": 332.2, "y": 479.2, "color": "rose", "detail": "medium", "scale": 0.55 },
+        { "kind": "carnation-pot", "x": 376.4, "y": 479, "color": "paintRed", "detail": "medium", "scale": 0.65 },
+        { "kind": "tulip", "x": 4.8, "y": 140, "color": "rose", "detail": "medium", "scale": 0.7 },
+        { "kind": "daisy", "x": 415.2, "y": 175, "color": "snow", "detail": "medium", "scale": 0.7 },
+        { "kind": "daisy", "x": 4.8, "y": 255, "color": "snow", "detail": "medium", "scale": 0.7 },
+        { "kind": "tulip", "x": 415.2, "y": 290, "color": "rose", "detail": "medium", "scale": 0.7 },
+        { "kind": "tulip", "x": 4.8, "y": 370, "color": "petalPink", "detail": "medium", "scale": 0.7 },
+        { "kind": "daisy", "x": 415.2, "y": 405, "color": "snow", "detail": "medium", "scale": 0.7 },
+        { "kind": "rocking-chair", "x": -38, "y": 170, "color": "coral", "detail": "high", "yaw": 25, "scale": 1.8 },
+        { "kind": "knitting-basket", "x": -100, "y": 215, "color": "rose", "detail": "high", "scale": 1.9 },
+        { "kind": "breakfast-tray", "x": -41, "y": 262, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "carnation-pot", "x": -98.5, "y": 320, "color": "paintRed", "detail": "high", "scale": 1.9 },
+        { "kind": "pram", "x": -39.5, "y": 352, "color": "paintBlue", "detail": "high", "scale": 1.9 },
+        { "kind": "rose-vase", "x": -97, "y": 420, "color": "petalPink", "detail": "high", "scale": 1.9 },
+        { "kind": "duck-family", "x": -38, "y": 440, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "rocking-chair", "x": -105, "y": 505, "color": "teal", "detail": "high", "yaw": 25, "scale": 1.8 },
+        { "kind": "knitting-basket", "x": -34.5, "y": 502, "color": "coral", "detail": "high", "scale": 1.9 },
+        { "kind": "pram", "x": 459.5, "y": 170, "color": "teal", "detail": "high", "scale": 1.9 },
+        { "kind": "carnation-pot", "x": 517, "y": 215, "color": "rose", "detail": "high", "scale": 1.9 },
+        { "kind": "duck-family", "x": 458, "y": 262, "color": "coral", "detail": "high", "scale": 1.8 },
+        { "kind": "rocking-chair", "x": 523, "y": 320, "color": "rose", "detail": "high", "yaw": -25, "scale": 1.8 },
+        { "kind": "breakfast-tray", "x": 456.5, "y": 352, "color": "paintYellow", "detail": "high", "scale": 1.7 },
+        { "kind": "heart-mug", "x": 521.5, "y": 420, "color": "rose", "detail": "high", "scale": 1.9 },
+        { "kind": "knitting-basket", "x": 455, "y": 424, "color": "paintLilac", "detail": "high", "scale": 1.9 },
+        { "kind": "pram", "x": 522, "y": 510, "color": "rose", "detail": "high", "scale": 1.9 },
+        { "kind": "rocking-chair", "x": 459, "y": 500, "color": "paintBlue", "detail": "high", "yaw": -25, "scale": 1.8 }
+      ]
     }
   ]
 }

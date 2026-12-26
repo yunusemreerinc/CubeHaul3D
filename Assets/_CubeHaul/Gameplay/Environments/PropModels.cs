@@ -193,6 +193,7 @@ namespace CubeHaul.Gameplay.Environments
             Parties();
             Indoors();
             Treats();
+            Family();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -616,6 +617,41 @@ namespace CubeHaul.Gameplay.Environments
             Add("picnic-basket", Box(0, 6, 0, 26, 12, 16, "woodLight"), Row(3, k => Box(0, 2.4 + 3.6 * k, 0, 26.6, 1, 16.6, "woodDark")), Row(5, k => Box(-10 + 5 * k, 6, -8.1, 1.2, 12, 0.6, "woodDark")), Box(0, 12.6, 3.4, 27.4, 1.4, 9.6, "woodLight"),
                 Box(0, 12.8, -3.4, 25, 1.6, 8), Box(0, 10.8, -8.5, 25, 3, 0.6), Hoop(12, 12.4, 12, 1.7, "woodDark"));
             Add("sauce-bottle", Cyl(0, 6.6, 0, 8.6, 13.2), Dome(0, 14.8, 0, 8.6, 3.4), Cone(0, 19, 0, 4, 6.4, "paper"), Box(0, 6.4, -4.3, 5.4, 5.4, 0.6, "paper"), Ball(0, 6.4, -4.6, 3, null, 3, 0.8));
+        }
+
+        // ---- Mother's Day ----
+
+        /// <summary>A carnation's head: ruffled petals (boxes, few triangles) round a ball, a paler tuft on top.</summary>
+        static PropPart[] Carnation(double x, double y, double z, string color = null, string middle = "petalPink") =>
+            Ball(x, y, z, 7.4, color, 5.4).Concat(Around(9, 3.3, (dx, dz, a) => Box(x + dx, y + 0.3, z + dz, 2.7, 2.7, 2.7, color, 45 - a, 45)))
+                .Concat(Around(6, 1.7, (dx, dz, a) => Box(x + dx, y + 2.3, z + dz, 1.7, 1.7, 1.7, middle, 45 - a, 45))).ToArray();
+
+        /// <summary>A ball of yarn with two strands wound round it.</summary>
+        static PropPart[] Yarn(double x, double y, double z, double w, string color, string strand) =>
+            Ball(x, y, z, w, color).Concat(Row(3, k => One(PartShape.Ball, x, y, z, w * 1.03, w * 1.03, w * 0.12, strand, 20, -40 + 40 * k, 30))).ToArray();
+
+        static void Family()
+        {
+            Add("pram", Row(2, k => Both(Disc(7, 3.8, k == 0 ? -5.4 : 5.4, 7.6, 1.4, "charcoal"))), Both(Disc(7, 3.8, -6.3, 4.6, 0.6, "paper")), Box(0, 5, 0, 15, 1.2, 9, "metal"),
+                Ball(0, 9.4, 0, 20, null, 8, 12), Box(0, 11.6, 0, 21, 6.2, 12), Box(0, 15, 0, 21.8, 1.2, 12.8, "paper"), Ball(-5.6, 15.4, 0, 11.4, null, 15, 12.6), Row(2, k => One(PartShape.Ball, -5.6, 15.4, 0, 1.2, 15.6, 13.2, "paper", 0, 0, -14 + 40 * k)),
+                Ball(5, 15.2, 0, 10, "petalYellow", 3.6, 10), Ball(1.4, 17.4, -1.4, 4.6, "skin"), Row(2, k => Box(12.6, 17.6, k == 0 ? -5 : 5, 1.1, 8.4, 1.1, "metal", 0, -42)), Disc(15.4, 20.6, 0, 1.7, 12, "woodDark"),
+                HeartShape(0, 11, -6.4, 4.4, 0.8, "paper"));
+            Add("carnation-pot", Cyl(0, 4, 0, 11.6, 8, "fenceWhite"), Cyl(0, 8.4, 0, 13.4, 1.6, "fenceWhite"), Cyl(0, 9, 0, 11.6, 0.8, "soil"), HeartShape(0, 4.2, -6, 4.4, 0.9, "rose"),
+                Cyl(0, 14, 1, 1, 11, "leafDark"), Both(Cyl(3.2, 13, 0, 1, 10, "leafDark", -28)), Cyl(0, 12, -3, 1, 6, "leafDark", 0, -18), Both(Ball(4.4, 10.6, -2, 7, "leaf", 2, 3)),
+                Carnation(0, 20.4, 1), Carnation(-6, 18, 0, "petalPink", "paper"), Carnation(6, 18, 0, "petalPink", "paper"), Carnation(0, 15.4, -4.4, "paper"));
+            Add("breakfast-tray", Both(Box(11, 1.4, 0, 1.6, 2.8, 15, "woodDark")), Box(0, 3.4, 0, 28, 1.4, 18, "woodLight"), Both(Box(13.6, 5, 0, 1.4, 2.6, 18.6, "woodDark")), Row(2, k => Box(0, 4.6, k == 0 ? -8.8 : 8.8, 28, 1.6, 1, "woodDark")),
+                Cyl(-5.4, 4.6, -1.6, 12.4, 1), Cyl(-5.4, 5.2, -1.6, 9.6, 0.6, "snow"), Ball(-4.8, 5.6, -2, 4, "gold", 2.8), Row(2, k => Box(-7 + 5 * k, 7, 6, 4.6, 5, 1.6, "pumpkin", 0, 0, 14)),
+                Cyl(7, 7.4, -4, 6.4, 6), Cyl(7, 10.4, -4, 5.2, 0.6, "cocoa"), Box(11, 7.6, -4, 2.4, 3.2, 1.2), Cyl(7, 7.4, 4.6, 3.6, 6.6, "glass"), Cyl(7, 12, 4.6, 0.8, 5, "leafDark"), Carnation(7, 15.4, 4.6, "rose"));
+            Add("heart-mug", Cyl(0, 0.7, 0, 20, 1.4, "paper"), Cyl(0, 8.6, 0, 14, 15), Cyl(0, 16.2, 0, 14.8, 1.2, "paper"), Cyl(0, 16.7, 0, 12, 0.8, "cocoa"),
+                Row(7, k => Box(6.8 + 4.8 * Math.Cos((-75 + 25 * k) * Math.PI / 180), 8.8 + 4.8 * Math.Sin((-75 + 25 * k) * Math.PI / 180), 0, 1.9, 2.8, 2.2, null, 0, -75 + 25 * k)), HeartShape(0, 9, -7, 7.6, 1.2, "paper"));
+            Add("duck-family", Ball(-2, 6.4, 3, 18, "snow", 11.6, 12), Cone(-11, 9.6, 3, 5, 7, "snow", 52), Cyl(5, 12.6, 3, 5, 9, "snow", -10), Ball(6.2, 18.4, 3, 8, "snow"), Cyl(5, 12.2, 3, 6.2, 2, null, -10), Box(11, 17.6, 3, 5, 1.5, 3.8, "coneOrange"),
+                Ball(8.4, 19.6, -0.4, 1.3, "charcoal"), Ball(-3, 7.4, -2.4, 11, "stone", 6.4, 2.6), Row(3, k => Ball(-9.4 + 9 * k, 2.8, -7, 6.6, "petalYellow", 5.6, 5.4)), Row(3, k => Ball(-7.2 + 9 * k, 6.4, -7, 4, "petalYellow")),
+                Row(3, k => Box(-4.8 + 9 * k, 6.2, -7, 2, 0.9, 1.6, "coneOrange")), Row(3, k => Ball(-6.6 + 9 * k, 7, -8.8, 0.8, "charcoal")));
+            Add("knitting-basket", Cyl(0, 4.6, 0, 19, 9.2, "woodLight"), Row(3, k => Cyl(0, 1.2 + 3 * k, 0, 19.8, 1, "woodDark")), Cyl(0, 9.4, 0, 21, 1.6, "woodDark"),
+                Yarn(-5, 12, -1.6, 9, null, "paper"), Yarn(5, 12, -1.6, 9, "teal", "paper"), Yarn(0, 13, 4, 9.6, "petalYellow", "gold"), Both(Cyl(5.4, 19, 1, 0.9, 17, "metal", -26)), Both(Ball(9.2, 26.8, 1, 2.2, "paintRed")));
+            Add("rocking-chair", Both(Row(9, k => Box(6.6, 1 + 0.032 * Math.Pow(-10 + 2.5 * k, 2), -10 + 2.5 * k, 1.5, 1.3, 3, "woodDark", 0, 0, -Math.Atan(0.064 * (-10 + 2.5 * k)) * 180 / Math.PI))), Both(Box(6.6, 5.4, -5, 1.4, 8, 1.4, "woodDark")), Both(Box(6.6, 5.4, 5, 1.4, 8, 1.4, "woodDark")),
+                Box(0, 9.4, 0, 15.4, 1.6, 14, "woodDark"), Box(0, 11, -0.6, 13, 2, 12), Both(Box(6.8, 18, 6.6, 1.5, 18, 1.5, "woodDark")), Row(3, k => Box(-3.6 + 3.6 * k, 18, 6.8, 1.2, 16, 1, "woodLight")), Box(0, 27, 6.6, 16.4, 3.4, 1.8, "woodDark"),
+                Box(0, 17, 5.2, 10, 9, 1.6), HeartShape(0, 16.6, 4.2, 4.6, 0.8, "paper"), Both(Box(7, 15.4, 0, 2, 1.2, 13, "woodDark")), Both(Box(7, 12.6, -5.4, 1.3, 5, 1.3, "woodDark")));
         }
     }
 }

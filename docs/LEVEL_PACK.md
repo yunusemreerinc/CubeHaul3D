@@ -68,6 +68,7 @@
 - **Cute Monsters:** 24 sevimli uydurma canavar, tüylü canavardan yamalı canavara, kolaydan uzmana; rafta (§3.57).
 - **Valentine's Day:** Sevgililer Günü'nden 24 bölüm, Cupid'in okundan aşk tüneline, kolaydan uzmana; rafta (§3.58).
 - **Birthday:** doğum günü partisinden 24 bölüm, üç katlı pastadan eşeğe kuyruk takmaya, kolaydan uzmana; rafta (§3.59).
+- **Mother's Day:** anneler gününden 24 bölüm, ördek ailesinden sallanan sandalyeye, kolaydan uzmana; rafta (§3.60).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -98,7 +99,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9118 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8561'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9142 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8585'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9461,6 +9462,47 @@ eşeğe kuyruk takmaya, kolaydan uzmana (`Tools/level-art/draw_birthday.py`, kay
 | 23 | **Jar of Party Sweets** | `level-6272-bday-sweet-jar.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %38 | Expert |
 | 24 | **Pin the Tail** | `level-6273-bday-pin-the-tail.level.json` | 48×48 | 2304 | 7 | sides | 5 | 71 | %33 | Expert |
 
+### 3.60 Mother's Day: anneler günü (rafta)
+
+Mother's Day teması 24 bölüm: karanfiller, yatakta kahvaltı, boya kalemiyle yapılmış kart, el izinden çiçekler, makarna
+kolye ve yavrularıyla anne hayvanlar, ördek ailesinden sallanan sandalyeye, kolaydan uzmana
+(`Tools/level-art/draw_mothers_day.py`, kaynaklar `LevelSources/mothers-day/`). Çizimlerin hepsi bu projenin kendi çizimi.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–14 renk.
+- **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Valentine's Day'in gül buketi, Gifts'in
+  seramik kupası ve parfümü, emojilerin ailesi ve çaydanlığı burada tekrarlanmıyor.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+  var. Beş zorluğun hepsi bandında.
+- **Tema:** `mothers-day`, gül kurusu kart, kapak Carnations in Paper, iki Birthday bölümünden sonra açılıyor. Kendi
+  ortamı var: `mothers-garden` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve mothers-day` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Mother Duck and Ducklings** | `level-9119-mom-duck-family.level.json` | 48×48 | 2304 | 10 | all | 5 | 76 | %100 | Easy |
+| 2 | **Walking Hand in Hand** | `level-9120-mom-hand-in-hand.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %100 | Easy |
+| 3 | **Pram in the Park** | `level-9121-mom-pram-in-the-park.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
+| 4 | **Cat and Her Kittens** | `level-9122-mom-cat-and-kittens.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %96 | Easy |
+| 5 | **Crib Under a Mobile** | `level-9123-mom-crib-mobile.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 6 | **Cake for Mom** | `level-9124-mom-mom-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 7 | **Mom's Morning Mug** | `level-9125-mom-moms-mug.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %88 | Medium |
+| 8 | **Mother Hen and Chicks** | `level-9126-mom-hen-and-chicks.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %83 | Medium |
+| 9 | **Tea for Mom and Me** | `level-9127-mom-tea-for-mom.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %83 | Medium |
+| 10 | **Breakfast in Bed** | `level-9128-mom-breakfast-in-bed.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %79 | Medium |
+| 11 | **Feeding the Nestlings** | `level-9129-mom-nestlings.level.json` | 48×48 | 2304 | 14 | sides | 5 | 72 | %75 | Medium |
+| 12 | **Macaroni Necklace** | `level-9130-mom-macaroni-necklace.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %75 | Medium |
+| 13 | **Elephant and Her Calf** | `level-9131-mom-elephant-calf.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %71 | Medium |
+| 14 | **Mother Bear and Cub** | `level-9132-mom-bear-cub.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %67 | Medium |
+| 15 | **Mom's Pocket Apron** | `level-9133-mom-moms-apron.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %67 | Medium |
+| 16 | **Knitting Basket** | `level-9134-mom-knitting-basket.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %62 | Hard |
+| 17 | **Kangaroo and Joey** | `level-9135-mom-kangaroo-joey.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %58 | Hard |
+| 18 | **Carnations in Paper** | `level-9136-mom-carnations.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %58 | Hard |
+| 19 | **Handprint Flowers** | `level-9137-mom-handprint-flowers.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 70 | %54 | Hard |
+| 20 | **Crayon Card for Mom** | `level-9138-mom-crayon-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %50 | Hard |
+| 21 | **Bedtime Story** | `level-9139-mom-bedtime-story.level.json` | 48×48 | 2304 | 13 | sides | 5 | 66 | %46 | Hard |
+| 22 | **Drawing on the Fridge** | `level-9140-mom-fridge-drawing.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %42 | Expert |
+| 23 | **Second Sunday of May** | `level-9141-mom-second-sunday.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %38 | Expert |
+| 24 | **Grandma's Rocking Chair** | `level-9142-mom-rocking-chair.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9525,7 +9567,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day ve Birthday** (8561 bölüm, 40205 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday ve Mother's Day** (8585 bölüm, 42925 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

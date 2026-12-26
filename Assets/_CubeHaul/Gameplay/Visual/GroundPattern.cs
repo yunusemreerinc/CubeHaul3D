@@ -21,6 +21,8 @@ namespace CubeHaul.Gameplay.Visual
         Clover,
         /// <summary>A checked picnic cloth.</summary>
         Gingham,
+        /// <summary>Mother's Day's printed carnations and daisies.</summary>
+        Posies,
     }
 
     /// <summary>
