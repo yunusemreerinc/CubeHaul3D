@@ -75,6 +75,7 @@
 - **Bazaar:** semt pazarından 24 görüntü, çekirdek külahından yazma tezgâhına, kolaydan uzmana; rafta (§3.64).
 - **Social Media:** sosyal medyadan 24 öğe, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana; rafta (§3.65).
 - **Indoor Signs:** bina içinden 24 tabela, acil çıkıştan "buradasınız" haritasına, kolaydan uzmana; rafta (§3.66).
+- **Laundry Symbols:** bakım etiketlerinden 24 sembol, ağartılabilirden kurutma makinesine atılmaza, kolaydan uzmana; rafta (§3.67).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -105,7 +106,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9286 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8729'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9310 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8753'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9787,6 +9788,54 @@ her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); 
 | 23 | **Opening Hours** | `level-9285-ins-opening-hours.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
 | 24 | **You Are Here Map** | `level-9286-ins-you-are-here-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
 
+### 3.67 Laundry Symbols: yıkama sembolleri (rafta)
+
+Laundry Symbols teması 24 bölüm: kıyafetlerin bakım etiketinde yazanlar, ağartılabilirden kurutma makinesine atılmaza,
+kolaydan uzmana (`Tools/level-art/draw_laundry_symbols.py`, kaynaklar `LevelSources/laundry-symbols/`). Her resimde
+kenarı dikişli bir etiket ve yanında öyle bakılan bir şey var: 60 derecede havlular, kurutma makinesinden uzak duran yün
+bere. Semboller basit şekillerden, renkli olarak bu projede çizildi; hiçbir etiketin çizimi kopyalanmadı. Harf yok:
+kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yalnızca dört yıkama sıcaklığı rakam.
+
+- **Tahta:** 48×48. Açık gül rengi (`#f3d7df`) üzerinde etiket ve eşyası; 2304 küp, 4–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Ağartılabilir, 30 derece yıkama, ipte kurutma, düşük ısıda ütü, düz kurutma, klorsuz ağartma, 40 derece
+  yıkama, sıkmadan asarak kurutma, hassas yıkama, elde yıkama, orta ısıda ütü, düşük ısıda kurutma, yıkanmaz, 90 derece
+  yıkama, ütülenmez, profesyonel ıslak temizleme, normal kurutma, 60 derece yıkama, ağartılmaz, gölgede kurutma, yüksek
+  ısıda ütü, kuru temizleme yapılmaz, kuru temizleme ve kurutma makinesine atılmaz.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve laundry-symbols`; tema oyunun temalarının sonuna eklenir, 2
+  bölümle açılır, kapağı Wash at 30. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Bleach Allowed** | `level-9287-lau-bleach-allowed.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %100 | Easy |
+| 2 | **Wash at 30** | `level-9288-lau-wash-30.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %96 | Easy |
+| 3 | **Line Dry** | `level-9289-lau-line-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
+| 4 | **Iron Low** | `level-9290-lau-iron-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 5 | **Dry Flat** | `level-9291-lau-dry-flat.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 6 | **Non-Chlorine Bleach** | `level-9292-lau-non-chlorine-bleach.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 7 | **Wash at 40** | `level-9293-lau-wash-40.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 8 | **Drip Dry** | `level-9294-lau-drip-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %83 | Medium |
+| 9 | **Gentle Wash** | `level-9295-lau-gentle-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %79 | Medium |
+| 10 | **Hand Wash Symbol** | `level-9296-lau-hand-wash-symbol.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 11 | **Iron Medium** | `level-9297-lau-iron-medium.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 12 | **Tumble Dry Low** | `level-9298-lau-tumble-dry-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 13 | **Do Not Wash** | `level-9299-lau-do-not-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 14 | **Wash at 90** | `level-9300-lau-wash-90.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
+| 15 | **Do Not Iron** | `level-9301-lau-do-not-iron.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
+| 16 | **Wet Clean** | `level-9302-lau-wet-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
+| 17 | **Tumble Dry Normal** | `level-9303-lau-tumble-dry-normal.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %58 | Hard |
+| 18 | **Wash at 60** | `level-9304-lau-wash-60.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %54 | Hard |
+| 19 | **Do Not Bleach** | `level-9305-lau-do-not-bleach.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 20 | **Dry in Shade** | `level-9306-lau-dry-in-shade.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
+| 21 | **Iron High** | `level-9307-lau-iron-high.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %46 | Hard |
+| 22 | **Do Not Dry Clean** | `level-9308-lau-do-not-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
+| 23 | **Dry Clean** | `level-9309-lau-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %38 | Expert |
+| 24 | **Do Not Tumble Dry** | `level-9310-lau-do-not-tumble-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9851,7 +9900,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media ve Indoor Signs** (8729 bölüm, 43645 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs ve Laundry Symbols** (8753 bölüm, 43765 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

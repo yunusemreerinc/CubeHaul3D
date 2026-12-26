@@ -442,6 +442,13 @@
       "unlockAfter": 2,
       "levels": ["ins-emergency-exit", "ins-push-sign", "ins-pull-sign", "ins-stairs-sign", "ins-open-sign", "ins-closed-sign", "ins-fire-alarm", "ins-wet-floor", "ins-no-pets", "ins-no-food-or-drink", "ins-no-photography", "ins-remove-shoes", "ins-do-not-touch", "ins-staff-only", "ins-assembly-point", "ins-nursing-room", "ins-wash-your-hands", "ins-cctv-sign", "ins-take-a-number", "ins-prayer-room", "ins-mind-the-step", "ins-occupied-vacant", "ins-opening-hours", "ins-you-are-here-map"],
       "visual": { "cover": "ins-emergency-exit", "cardColor": "#00936b", "cardShade": "#00634a", "boardColor": "#eef8f3", "tableTint": "#e1f1e9", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "laundry-symbols",
+      "name": "Laundry Symbols",
+      "unlockAfter": 2,
+      "levels": ["lau-bleach-allowed", "lau-wash-30", "lau-line-dry", "lau-iron-low", "lau-dry-flat", "lau-non-chlorine-bleach", "lau-wash-40", "lau-drip-dry", "lau-gentle-wash", "lau-hand-wash-symbol", "lau-iron-medium", "lau-tumble-dry-low", "lau-do-not-wash", "lau-wash-90", "lau-do-not-iron", "lau-wet-clean", "lau-tumble-dry-normal", "lau-wash-60", "lau-do-not-bleach", "lau-dry-in-shade", "lau-iron-high", "lau-do-not-dry-clean", "lau-dry-clean", "lau-do-not-tumble-dry"],
+      "visual": { "cover": "lau-wash-30", "cardColor": "#c9638a", "cardShade": "#8c3f5e", "boardColor": "#fcf1f4", "tableTint": "#f8e6eb", "truckVariant": "standard" }
     }
   ]
 }
