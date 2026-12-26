@@ -76,6 +76,8 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Hearts: return Hearts;
                 case GroundKind.Confetti: return Confetti;
                 case GroundKind.Cracked: return Cracked;
+                case GroundKind.Clover: return Clover;
+                case GroundKind.Gingham: return Gingham;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -275,6 +277,38 @@ namespace CubeHaul.Gameplay.Visual
                     double d = Dist(dx, dy), petals = d - 3 - 1.1 * Math.Cos(5 * Math.Atan2(dy, dx));
                     c = Mix(c, kind < 0.35 ? Rgb(0xf6f1e8) : kind < 0.65 ? Rgb(0xf0c3cf) : kind < 0.85 ? Rgb(0xd3c4e8) : Rgb(0xf2e0a0), Cover(petals));
                     c = Mix(c, Rgb(0xe9cd7c), Cover(d - 1.3));
+                }
+            return c;
+        }
+
+        static (byte, byte, byte) Clover(double x, double y)
+        {
+            (byte, byte, byte) c = Mix(Rgb(0xd0dfae), Rgb(0xc3d79f), 0.5 + 0.5 * Wave(x, y, 1, 1) * Wave(x, y, 1, -2, 0.2));
+            // A clover reaches less than a cell: only the nine cells around the point can show here.
+            for (int cj = (int)(y / 30) - 1, lastJ = cj + 2; cj <= lastJ; cj++)
+                for (int ci = (int)(x / 30) - 1, lastI = ci + 2; ci <= lastI; ci++)
+                {
+                    int i = Mod(ci, 8), j = Mod(cj, 8);
+                    double dx = Near(x, (i + 0.15 + 0.7 * Rnd(i, j, 201)) * 30), dy = Near(y, (j + 0.15 + 0.7 * Rnd(i, j, 202)) * 30), kind = Rnd(i, j, 203);
+                    double r = 5 + 2.4 * Rnd(i, j, 204);
+                    if (Math.Abs(dx) > r + 4 || Math.Abs(dy) > r + 4) continue;
+                    double turn = Rnd(i, j, 205) * 2 * Math.PI, leaves = double.MaxValue, veins = double.MaxValue;
+                    for (int k = 0; k < 3; k++)
+                    {
+                        double a = turn + k * 2 * Math.PI / 3, u = dx * Math.Cos(a) + dy * Math.Sin(a), v = dy * Math.Cos(a) - dx * Math.Sin(a);
+                        // A leaflet is a heart with its point at the stem; its pale mark crosses the middle.
+                        leaves = Math.Min(leaves, Math.Min(Dist(u - r * 0.62, v - r * 0.24), Dist(u - r * 0.62, v + r * 0.24)) - r * 0.36);
+                        if (u > 0) veins = Math.Min(veins, Math.Abs(u - r * 0.5 + 0.5 * Math.Abs(v)) - 0.45);
+                    }
+                    if (kind > 0.86)
+                    {
+                        // Now and then a flower: a round pale head.
+                        c = Mix(c, Rgb(0xf5efe6), Cover(Dist(dx, dy) - 3.6 - 0.5 * Math.Cos(9 * Math.Atan2(dy, dx))));
+                        c = Mix(c, Rgb(0xf0ccd3), Cover(Dist(dx, dy) - 1.8));
+                        continue;
+                    }
+                    c = Mix(c, kind < 0.4 ? Rgb(0xaccb8d) : Rgb(0xb8d397), Cover(leaves));
+                    c = Mix(c, Rgb(0xd6e5ba), Cover(Math.Max(leaves + 0.8, veins)));
                 }
             return c;
         }
@@ -550,6 +584,18 @@ namespace CubeHaul.Gameplay.Visual
             int i = (int)(x / 30), j = (int)(y / 30);
             double edge = Math.Min(Math.Min(x - i * 30, (i + 1) * 30 - x), Math.Min(y - j * 30, (j + 1) * 30 - y));
             return Mix((i + j) % 2 == 0 ? Rgb(0xf4efe4) : Rgb(0xcdddd6), Rgb(0xe3e0d6), Cover(edge - 0.5));
+        }
+
+        static (byte, byte, byte) Gingham(double x, double y)
+        {
+            // Woven bands both ways: pale where none passes, half where one does, full where two cross.
+            double band(double v)
+            {
+                double at = v % 40, edge = Math.Min(Math.Abs(at - 20), Math.Min(at, 40 - at));
+                return at < 20 ? Cover(-edge) : 1 - Cover(-edge);
+            }
+            double across = band(x), up = band(y), thread = ((int)(x / texel) + (int)(y / texel)) % 2 == 0 ? 0.03 : -0.03;
+            return Mix(Rgb(0xfbf5ea), Rgb(0xe9ab9d), Math.Max(0, 0.34 * (across + up) + (across + up > 0.5 ? thread : 0)));
         }
 
         static (byte, byte, byte) Stripes(double x, double y)

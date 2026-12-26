@@ -65,7 +65,7 @@ namespace CubeHaul.Gameplay.Environments
     }
 
     /// <summary>
-    /// The shelf themes' decoration as plain data (docs/ENVIRONMENTS.md §1.4): each kind a short list of solids, original
+    /// The decoration of the shelf themes, Fruits and Food as plain data (docs/ENVIRONMENTS.md §1.4): each kind a short list of solids, original
     /// to this game, built by the presentation's PropBuilder. A kind's box (<see cref="PropShape"/>) is measured from its
     /// parts, so a model can never stick out of it, and the model is moved to stand on the ground in its middle. Models face
     /// the camera (-z). Engine-free.
@@ -192,6 +192,7 @@ namespace CubeHaul.Gameplay.Environments
             Creatures();
             Parties();
             Indoors();
+            Treats();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -558,6 +559,63 @@ namespace CubeHaul.Gameplay.Environments
             Add("puzzle-cube", Box(0, 8, 0, 15, 15, 15, "charcoal"), Row(3, i => Row(3, j => Box(-4.9 + 4.9 * i, 3.1 + 4.9 * j, -7.6, 4.3, 4.3, 0.6, new[] { "paintRed", "paintBlue", "paintYellow", "paintGreen", "snow" }[(i * 2 + j * 3) % 5]))), Row(3, i => Row(3, j => Box(-4.9 + 4.9 * i, 15.6, -4.9 + 4.9 * j, 4.3, 0.6, 4.3, new[] { "snow", "coneOrange", "paintGreen", "paintYellow", "paintBlue" }[(i + j * 2) % 5]))), Box(0, 0.4, 0, 13, 0.8, 13, "charcoal"));
             Add("chess-pawn", Cyl(0, 1.2, 0, 12, 2.4), Cyl(0, 3.4, 0, 9.6, 2), Cone(0, 10, 0, 8, 14), Cyl(0, 14.4, 0, 6.6, 1.4), Ball(0, 18, 0, 7.4));
             Add("chess-rook", Cyl(0, 1.2, 0, 13, 2.4), Cyl(0, 3.4, 0, 10.6, 2), Cyl(0, 11, 0, 7.6, 14), Cyl(0, 19, 0, 10.4, 3), Around(6, 4.2, (x, z, a) => Box(x, 21.8, z, 2.6, 2.8, 2.6, null, 90 - a)));
+        }
+
+        // ---- Fruits and food ----
+
+        /// <summary>A handle from side to side: short boxes along half a circle.</summary>
+        static PropPart[] Hoop(double y, double radius, double height, double thick, string color) =>
+            Row(7, k =>
+            {
+                double a = Math.PI * (k + 0.5) / 7;
+                return Box(radius * Math.Cos(a), y + height * Math.Sin(a), 0, thick, radius * 0.5, thick, color, 0, Math.Atan2(height * Math.Sin(a), radius * Math.Cos(a)) * 180 / Math.PI);
+            });
+
+        /// <summary>A banana hanging in an arc in front of the plane z, its ends up.</summary>
+        static PropPart[] Banana(double x, double y, double z, double r) =>
+            Row(7, k =>
+            {
+                double t = k / 6.0, a = Math.PI * (1.12 + 0.76 * t), w = 2.8 + 2.4 * Math.Sin(Math.PI * t);
+                return One(PartShape.Ball, x + r * Math.Cos(a), y + r * Math.Sin(a), z, w, r * 0.72, w, null, 0, 0, a * 180 / Math.PI);
+            }).Concat(Row(2, k => Ball(x + (k == 0 ? -0.98 : 0.98) * r, y - 0.2 * r, z, 1.8, "cocoa", 2.4))).ToArray();
+
+        static void Treats()
+        {
+            Add("fruit-tree", Cyl(0, 6, 0, 4, 12, "bark"), Ball(0, 21, 0, 21, "leaf", 18), Both(Ball(7, 17, 0, 14, "leafDark", 12)), Ball(-5, 22.6, -8.6, 4.4), Ball(4.4, 25, -7.4, 4.4), Ball(8.6, 17.6, -6.4, 4.4), Ball(-9.6, 16.6, -5.4, 4.4),
+                Ball(0.4, 17, -10, 4.4), Ball(-1.6, 29, -4.4, 4.4), Ball(7.4, 2, -3, 4.4), Cyl(0, 0.8, 0, 13, 1.6, "leafLight"));
+            Add("fruit-basket", Cyl(0, 4.6, 0, 19, 9.2, "woodLight"), Row(3, k => Cyl(0, 1 + 3 * k, 0, 19.8, 1, "woodDark")), Cyl(0, 9.4, 0, 21, 1.6, "woodLight"), Both(Ball(5.4, 11.4, -2.6, 8)), Ball(0, 12, -4.6, 7.4, "pumpkin"), Ball(-3, 12, 4, 8, "leafLight"),
+                Ball(4, 12, 4, 7.6, "paintYellow"), Ball(0, 15, 0, 7.4), Hoop(9.6, 9.6, 12, 1.5, "woodDark"));
+            Add("watermelon", Ball(0, 8.5, 0, 17, "leafDark"), Row(5, k => One(PartShape.Ball, 0, 8.5, 0, 2.8, 17.4, 17.5, "leafLight", 0, 18 + 36 * k, 0)), Cyl(0, 18, 0, 1.2, 3, "bark", 20),
+                Box(13, 1.2, -6, 14, 2.4, 5, "leafDark"), Box(13, 2.8, -6, 13.4, 1.2, 4.9, "paper"), Pyr(13, 9.6, -6, 13, 12.6, 4.8), Ball(11, 5.6, -8.1, 1.1, "charcoal", 1.8), Ball(15, 5.6, -8.1, 1.1, "charcoal", 1.8), Ball(13, 8.8, -7.6, 1.1, "charcoal", 1.8));
+            Add("pineapple", Ball(0, 9, 0, 13, null, 18), Row(3, j => Around(7, 5.9 - Math.Abs(j - 1) * 0.7, (x, z, a) => Box(x, 4.8 + 4.2 * j, z, 1.7, 1.7, 1.7, "pumpkin", 90 - a, 45))), Cone(0, 22, 0, 4.4, 11, "leafDark"), Both(Cone(2.8, 20.4, 0, 3.8, 9.6, "leaf", -30)),
+                Cone(0, 19.8, -2.6, 3.8, 8.6, "leafLight", 0, -34), Both(Cone(4.6, 18, -0.8, 3, 7, "leafDark", -58)));
+            // Lying down, its tip to the camera.
+            Add("strawberry", Cone(0, 6.6, -3.4, 13.4, 14, null, 0, -90), Ball(0, 6.6, 4, 13.4, null, 13.4, 9), Row(5, k => Box(-4.8 + 2.4 * k, 12.4 - Math.Abs(k - 2) * 1.6, 6, 2.6, 1.2, 7, "leaf", -24 + 12 * k)), Cyl(0, 11, 9.4, 1.5, 6, "leafDark", 0, 60),
+                Row(3, k => Ball(-3.6 + 3.6 * k, 11.6 - Math.Abs(k - 1) * 1.1, 0.4, 1.2, "petalYellow", 1, 1.8)), Both(Ball(2, 10.4, -3.2, 1.2, "petalYellow", 1, 1.8)), Ball(0, 9.2, -6.2, 1.2, "petalYellow", 1, 1.8));
+            Add("banana", Banana(0, 13, 1.6, 11), Banana(0, 14.4, -2.4, 10));
+            Add("cherries", Both(Ball(5, 5, 0, 10)), Cyl(-2.8, 13.6, 0, 0.9, 10, "leafDark", -18), Cyl(2.8, 13.6, 0, 0.9, 10, "leafDark", 18), Ball(0, 18.4, 0, 2.2, "bark"), Ball(4.8, 18.8, 0, 8.4, "leaf", 2.2, 4.4), Both(Ball(3.6, 7.2, -3.6, 2, "paper", 1.6)));
+            Add("citrus-slice", Disc(0, 9, 0, 18, 3.6), Disc(0, 9, 0, 15.6, 4.2, "paper"), Ring(8, 0, 9, 4.6, (x, y, a) => Ball(x, y, -2, 4.2, null, 4.2, 1.4)), Dome(9, 0, 2.4, 13, 6), Box(0, 0.6, 0, 9, 1.2, 6, "leaf"));
+            Add("grapes", Row(4, k => Ball(-6.6 + 4.4 * k, 15, 0, 5.6)), Row(3, k => Ball(-4.4 + 4.4 * k, 11.4, -1.6, 5.6)), Row(2, k => Ball(-2.2 + 4.4 * k, 7.6, -1, 5.6)), Row(3, k => Ball(-4.4 + 4.4 * k, 14, -3.4, 5.2)), Ball(0, 3.8, 0, 5.4),
+                Cyl(0, 19.4, 0, 1.4, 5, "bark"), Ball(4.4, 18.6, -0.6, 8, "leaf", 2.4, 6), Ball(-4, 18.4, -0.6, 6, "leafDark", 2.2, 5));
+            Add("fruit-stall", Both(Box(15, 13, 6, 1.6, 26, 1.6, "woodDark")), Both(Box(15, 10, -7, 1.6, 20, 1.6, "woodDark")), Box(0, 5, -1, 30, 10, 13, "woodLight"), Box(0, 9.6, -7.8, 31, 1.4, 1, "woodDark"), Box(0, 3.6, -7.7, 31, 1, 0.6, "woodDark"),
+                Row(5, k => Ball(-11.6 + 5.8 * k, 11.6, -4, 5.6, new[] { null, "pumpkin", "leafLight", "paintYellow", null }[k])), Row(5, k => Ball(-11.6 + 5.8 * k, 12.6, 1.4, 5.6, new[] { "paintYellow", null, "plum", "pumpkin", "leafLight" }[k])),
+                Row(6, k => Box(-14 + 5.6 * k, 24, -0.6, 5.6, 1.2, 18, k % 2 == 0 ? null : "snow", 0, 0, -20)));
+            Add("ladder", Both(Cyl(5, 15, 0, 1.5, 31, "woodLight", 5, 16)), Row(6, k => Rod(0, 3.6 + 4.8 * k, -3.4 + 1.38 * k, 12 - 0.8 * k, 1.3, "woodDark")));
+
+            Add("pizza", Cyl(0, 0.8, 0, 28, 1.6, "woodDark"), Box(17, 0.8, 0, 9, 1.6, 4.4, "woodDark"), Cyl(0, 2.4, 0, 25, 1.8, "pumpkin"), Cyl(0, 3.1, 0, 21.6, 1.4, "petalYellow"), Around(6, 7, (x, z, a) => Cyl(x, 3.9, z, 4.8, 0.8)), Cyl(0, 3.9, 0, 4.8, 0.8),
+                Around(6, 3.8, (x, z, a) => Ball(z, 4, x, 2.6, "leaf", 0.9, 1.4)), Row(3, k => Box(0, 3.95, 0, 23.4, 0.3, 0.5, "sand", 15 + 60 * k)));
+            Add("burger", Cyl(0, 2, 0, 19, 4, "pumpkin"), Around(9, 7.8, (x, z, a) => Ball(x, 5, z, 5.6, "leafLight", 2)), Cyl(0, 7, 0, 19.6, 3, "cocoa"), Box(0, 8.9, 0, 15.4, 0.8, 15.4, "petalYellow", 45), Cyl(0, 10.2, 0, 18.4, 1.8), Dome(0, 15.6, 0, 20, 9, "pumpkin"),
+                Ball(0, 20.2, 0, 1.6, "paper", 0.9), Both(Ball(4.4, 19, -2, 1.6, "paper", 0.9)), Both(Ball(2.2, 19, -5, 1.6, "paper", 0.9)), Ball(0, 17.4, -7.4, 1.6, "paper", 1));
+            Add("hot-dog", Row(2, k => Ball(0, 4, k == 0 ? -3.6 : 3.6, 26, "sand", 7, 6.4)), Rod(0, 6.4, 0, 25, 5.4), Both(Ball(12.5, 6.4, 0, 5.4)), Row(8, k => Box(-8.8 + 2.5 * k, 9.2, 0, 3.4, 0.9, 1, "gold", k % 2 == 0 ? 42 : -42)), Box(0, 0.5, 0, 30, 1, 15, "paper"));
+            Add("ice-cream-cone", Cone(0, 7.4, 0, 9.6, 14.8, "sand", 180), Cyl(0, 14.8, 0, 10.6, 1.8, "pumpkin"), Ball(0, 18.4, 0, 12), Around(6, 4.6, (x, z, a) => Ball(x, 15.6, z, 4.4, null, 3)), Ball(0, 25, 0, 9.6, "petalWhite"), Ball(0, 30, 0, 4, "paintRed"),
+                Box(3.4, 29.4, 1, 1.4, 9, 1.4, "cocoa", 0, -20), Cyl(0, 1.4, 0, 8, 2.8, "metal"));
+            Add("donut", Around(10, 6.4, (x, z, a) => Ball(x, 3.4, z, 7.8, "sand", 6.8)), Around(10, 6.4, (x, z, a) => Ball(x, 5, z, 7.2, null, 5)), Around(9, 6.4, (x, z, a) => Box(x, 7.4, z, 2, 0.7, 0.8, new[] { "paper", "gold", "paintBlue" }[(int)(a / 40) % 3], a * 2)));
+            Add("fries", Box(0, 6.5, 0, 14, 13, 8), Box(0, 13, 3.6, 14, 5, 1), Both(Box(6.6, 13.4, 0.6, 1, 3, 6.8)), Ball(0, 7, -4, 7, "paper", 7, 1), Row(6, k => Box(-5 + 2 * k, 14 + (k * 5 % 4), -2, 1.7, 13, 1.7, "petalYellow", 0, 6 - 2.4 * k)),
+                Row(5, k => Box(-4.2 + 2.1 * k, 16.4 + (k * 3 % 4), 1.2, 1.7, 13, 1.7, "gold", 0, 5 - 2.6 * k)));
+            Add("soda-cup", Cyl(0, 8, 0, 10, 16, "paper"), Cyl(0, 8, 0, 10.6, 7), Cyl(0, 16.4, 0, 11.6, 1.6, "snow"), Cyl(0, 17.4, 0, 9, 1, "snow"), Cyl(1.6, 21, 0, 1.2, 9, "paintRed", -14), Rod(4.6, 25.2, 0, 4.4, 1.2, "paintRed"));
+            Add("picnic-basket", Box(0, 6, 0, 26, 12, 16, "woodLight"), Row(3, k => Box(0, 2.4 + 3.6 * k, 0, 26.6, 1, 16.6, "woodDark")), Row(5, k => Box(-10 + 5 * k, 6, -8.1, 1.2, 12, 0.6, "woodDark")), Box(0, 12.6, 3.4, 27.4, 1.4, 9.6, "woodLight"),
+                Box(0, 12.8, -3.4, 25, 1.6, 8), Box(0, 10.8, -8.5, 25, 3, 0.6), Hoop(12, 12.4, 12, 1.7, "woodDark"));
+            Add("sauce-bottle", Cyl(0, 6.6, 0, 8.6, 13.2), Dome(0, 14.8, 0, 8.6, 3.4), Cone(0, 19, 0, 4, 6.4, "paper"), Box(0, 6.4, -4.3, 5.4, 5.4, 0.6, "paper"), Ball(0, 6.4, -4.6, 3, null, 3, 0.8));
         }
     }
 }
