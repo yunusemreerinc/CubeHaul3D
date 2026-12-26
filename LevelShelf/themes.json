@@ -456,6 +456,13 @@
       "unlockAfter": 2,
       "levels": ["cho-taking-out-trash", "cho-washing-balcony", "cho-kneading-dough", "cho-repotting-plant", "cho-folding-laundry", "cho-duvet-cover-struggle", "cho-fluffing-pillows", "cho-sewing-a-button", "cho-polishing-shoes", "cho-chopping-vegetables", "cho-washing-dishes", "cho-hanging-laundry", "cho-shopping-list", "cho-clearing-the-table", "cho-seasonal-wardrobe-swap", "cho-pet-bath", "cho-tidying-toys", "cho-setting-the-table", "cho-hanging-curtains", "cho-sorting-laundry", "cho-drying-dishes", "cho-cleaning-oven", "cho-organizing-closet", "cho-organizing-pantry"],
       "visual": { "cover": "cho-washing-dishes", "cardColor": "#e08a5b", "cardShade": "#9c5935", "boardColor": "#fdf3ec", "tableTint": "#fae9de", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "weekend",
+      "name": "Weekend",
+      "unlockAfter": 2,
+      "levels": ["wkd-seaside-walk", "wkd-friends-meetup", "wkd-forest-hike", "wkd-tree-planting", "wkd-sleeping-in", "wkd-coffee-fortune", "wkd-movie-night", "wkd-beach-cleanup", "wkd-tea-time", "wkd-birdwatching", "wkd-afternoon-nap", "wkd-gardening-day", "wkd-tea-garden", "wkd-shelter-visit", "wkd-concert", "wkd-pajama-day", "wkd-flea-market", "wkd-karaoke-night", "wkd-rainy-day-in", "wkd-family-sunday-dinner", "wkd-long-breakfast", "wkd-balcony-coffee", "wkd-game-night", "wkd-street-festival"],
+      "visual": { "cover": "wkd-balcony-coffee", "cardColor": "#e3b341", "cardShade": "#9c7620", "boardColor": "#fdf8e2", "tableTint": "#faf1cf", "truckVariant": "standard" }
     }
   ]
 }

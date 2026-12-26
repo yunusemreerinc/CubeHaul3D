@@ -77,6 +77,7 @@
 - **Indoor Signs:** bina içinden 24 tabela, acil çıkıştan "buradasınız" haritasına, kolaydan uzmana; rafta (§3.66).
 - **Laundry Symbols:** bakım etiketlerinden 24 sembol, ağartılabilirden kurutma makinesine atılmaza, kolaydan uzmana; rafta (§3.67).
 - **Chores:** evden 24 iş, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana; rafta (§3.68).
+- **Weekend:** hafta sonundan 24 an, sahilde yürüyüşten sokak festivaline, kolaydan uzmana; rafta (§3.69).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -107,7 +108,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9334 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8777'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9358 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8801'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9884,6 +9885,53 @@ kendi çizimi; marka ve yazı yok.
 | 23 | **Organizing Closet** | `level-9333-cho-organizing-closet.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %38 | Expert |
 | 24 | **Organizing Pantry** | `level-9334-cho-organizing-pantry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %33 | Expert |
 
+### 3.69 Weekend: hafta sonu (rafta)
+
+Weekend teması 24 bölüm: tatil gününü geçirmenin yolları, sahilde yürüyüşten sokak festivaline, kolaydan uzmana
+(`Tools/level-art/draw_weekend.py`, kaynaklar `LevelSources/weekend/`). Gündüz sahnelerinde temanın açık limon rengi
+gün ışığı; gece sahnelerinde (film, konser, karaoke) lambanın, sahnenin ya da ekranın ışığı. Çizimlerin hepsi bu
+projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
+
+- **Tahta:** 48×48. Açık limon rengi (`#fbf0b8`) her resimde var; gece sahnelerinin zemini koyu; 2304 küp, 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Sahilde yürüyüş, arkadaş buluşması, orman yürüyüşü, ağaç dikimi, geç kalkma, kahve falı, film gecesi,
+  sahil temizliği, çay saati, kuş gözlemi, öğle uykusu, bahçe işleri, çay bahçesi, barınak ziyareti, konser, pijama
+  günü, antika pazarı, karaoke gecesi, yağmurlu gün, pazar sofrası, uzun kahvaltı, balkonda kahve, oyun gecesi ve
+  sokak festivali.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve weekend`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Balcony Coffee. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Seaside Walk** | `level-9335-wkd-seaside-walk.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
+| 2 | **Friends Meetup** | `level-9336-wkd-friends-meetup.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
+| 3 | **Forest Hike** | `level-9337-wkd-forest-hike.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %96 | Easy |
+| 4 | **Tree Planting** | `level-9338-wkd-tree-planting.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
+| 5 | **Sleeping In** | `level-9339-wkd-sleeping-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
+| 6 | **Coffee Fortune** | `level-9340-wkd-coffee-fortune.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %88 | Medium |
+| 7 | **Movie Night** | `level-9341-wkd-movie-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
+| 8 | **Beach Cleanup** | `level-9342-wkd-beach-cleanup.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %83 | Medium |
+| 9 | **Tea Time** | `level-9343-wkd-tea-time.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %79 | Medium |
+| 10 | **Birdwatching** | `level-9344-wkd-birdwatching.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 11 | **Afternoon Nap** | `level-9345-wkd-afternoon-nap.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
+| 12 | **Gardening Day** | `level-9346-wkd-gardening-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 13 | **Tea Garden** | `level-9347-wkd-tea-garden.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 14 | **Shelter Visit** | `level-9348-wkd-shelter-visit.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 15 | **Concert** | `level-9349-wkd-concert.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 16 | **Pajama Day** | `level-9350-wkd-pajama-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 17 | **Flea Market** | `level-9351-wkd-flea-market.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
+| 18 | **Karaoke Night** | `level-9352-wkd-karaoke-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 19 | **Rainy Day In** | `level-9353-wkd-rainy-day-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %54 | Hard |
+| 20 | **Family Sunday Dinner** | `level-9354-wkd-family-sunday-dinner.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
+| 21 | **Long Breakfast** | `level-9355-wkd-long-breakfast.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
+| 22 | **Balcony Coffee** | `level-9356-wkd-balcony-coffee.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 23 | **Game Night** | `level-9357-wkd-game-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
+| 24 | **Street Festival** | `level-9358-wkd-street-festival.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9948,7 +9996,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols ve Chores** (8777 bölüm, 43885 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores ve Weekend** (8801 bölüm, 44005 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
