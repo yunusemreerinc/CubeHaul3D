@@ -37,6 +37,8 @@ namespace CubeHaul.Gameplay.Visual
         Quilt,
         /// <summary>Little Troubles' floor: pale tiles, one mended with a sticking plaster, one cracked, one with a coffee ring.</summary>
         Mended,
+        /// <summary>Celebrations' courtyard: a pale kilim, rows of stepped diamonds between bands of little triangles.</summary>
+        Kilim,
     }
 
     /// <summary>

@@ -1035,6 +1035,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("jammed-printer", 461, 170, "coral", High, scale: 1.6), P("candlestick", 519, 215, "rose", High, scale: 1.7), P("torn-bag", 459, 262, "paintBlue", High, scale: 1.6),
                 P("spilled-mug", 522, 320, "paintGreen", High, scale: 1.6), P("broken-umbrella", 460, 352, "paintLilac", High, scale: 1.5), P("leaky-tap", 520, 420, "coral", High, scale: 1.6),
                 P("wet-floor-sign", 458, 432, "petalYellow", High, scale: 1.5), P("flat-tire", 520, 506, "paintGreen", High, scale: 1.7), P("spilled-mug", 463, 506, "paintBlue", High, scale: 1.6));
+
+            // Celebrations. A courtyard on a feast day: a kilim spread out, coffee with salt in it, a henna tray, pide, sugared almonds and a wish tree.
+            yield return Make("festive-courtyard", "Festive Courtyard", GroundKind.Kilim, "#ffffff",
+                Light("#fdf7ec", 1.15, "#dcdee2", "#b0b2b4", "#74746e"), AmbientKind.Dust, 8,
+                P("coffee-tray", 28, 510, "paintBlue", scale: 1.15), P("sugar-almonds", 72, 511, "petalPink", scale: 1.2), P("henna-tray", 111, 510, "paintRed", scale: 1.05),
+                P("pide-basket", 311, 510, "paintRed", scale: 1.1), P("sugar-almonds", 353, 511, "paintLilac", scale: 1.2), P("coffee-tray", 397, 510, "coral", scale: 1.15),
+                P("festive-torch", 50, 478.5, "paintRed", Medium, scale: 0.55), P("sugar-almonds", 90.4, 479, "teal", Medium, scale: 0.65), P("sugar-almonds", 332.2, 479, "coral", Medium, scale: 0.65),
+                P("festive-torch", 376.4, 478.5, "paintBlue", Medium, scale: 0.55), P("festive-torch", 4.8, 140, "teal", Medium, scale: 0.55), P("sugar-almonds", 415.2, 175, "petalPink", Medium, scale: 0.55),
+                P("sugar-almonds", 4.8, 255, "paintLilac", Medium, scale: 0.55), P("festive-torch", 415.2, 290, "coral", Medium, scale: 0.55), P("festive-torch", 4.8, 370, "paintRed", Medium, scale: 0.55),
+                P("sugar-almonds", 415.2, 405, "teal", Medium, scale: 0.55),
+                P("wish-tree", -41, 170, "coneOrange", High, scale: 1.6), P("bridal-car", -102, 215, "paintRed", High, scale: 1.7), P("drum", -40, 262, "paintRed", High, scale: 1.6),
+                P("henna-tray", -100, 320, "paintRed", High, scale: 1.6), P("festive-torch", -37, 350, "paintBlue", High, scale: 1.7), P("pide-basket", -100, 420, "paintGreen", High, scale: 1.6),
+                P("sugar-almonds", -40, 436, "petalPink", High, scale: 1.7), P("wish-tree", -102, 508, "teal", High, scale: 1.6), P("coffee-tray", -40, 503, "paintLilac", High, scale: 1.5),
+                P("pide-basket", 461, 170, "coral", High, scale: 1.6), P("wish-tree", 519, 215, "paintLilac", High, scale: 1.6), P("sugar-almonds", 459, 262, "paintBlue", High, scale: 1.7),
+                P("drum", 522, 320, "paintBlue", High, scale: 1.6), P("coffee-tray", 460, 352, "paintGreen", High, scale: 1.6), P("bridal-car", 520, 420, "petalPink", High, scale: 1.7),
+                P("festive-torch", 458, 432, "coral", High, scale: 1.7), P("henna-tray", 520, 506, "paintLilac", High, scale: 1.6), P("sugar-almonds", 463, 506, "coral", High, scale: 1.7));
         }
     }
 }

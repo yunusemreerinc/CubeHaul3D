@@ -76,6 +76,7 @@
 - **Labels:** kutuların, gıdaların ve şişelerin 24 etiketi, kolaydan uzmana; rafta (§3.65).
 - **Morning:** bir sabahın 24 anı, erteleme tuşundan servise, kolaydan uzmana; rafta (§3.66).
 - **Little Troubles:** gün içinde ters giden 24 küçük şey, kolaydan uzmana; rafta (§3.67).
+- **Celebrations:** bayramlardan, düğünlerden ve aile günlerinden 24 şey, kolaydan uzmana; rafta (§3.68).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -106,7 +107,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9310 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8753'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9334 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8777'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9810,6 +9811,51 @@ fişinde ve kablosuz ağ çiziminde bir marka işareti yok.
 | 23 | **Locked Out** | `level-9309-locked-out.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %38 | Expert |
 | 24 | **Paper Cut** | `level-9310-paper-cut.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %33 | Expert |
 
+### 3.68 Celebrations: kutlamalar (rafta)
+
+Celebrations teması 24 bölüm: gelinlik, kına gecesi, el öpme, iftar sofrası, ramazan pidesi, kurban bayramı, hıdırellez
+dilek ağacı, düğün takısı, gelin arabası, nikah şekeri, halay mendili, aşure, kandil simidi, nevruz ateşi, diş buğdayı,
+lohusa şerbeti, bayramlık ayakkabı, rakamlı doğum günü mumu, nişan tepsisi, tuzlu kahve, söz kurdelesi kesme, gençlik
+bayramı meşalesi, ev hayırlısı ve davul zurna; kolaydan uzmana (`Tools/level-art/draw_celebrations.py`, kaynaklar
+`LevelSources/celebrations/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil. Kurban bayramı
+süslü bir koç; temada bayrak yok.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–12 renk.
+- **Kimlikler:** öneksiz (`wedding-dress`, `iftar-table` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
+  bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+  bölüm var. Beş zorluğun hepsi bandında.
+- **Tema:** `celebrations`, bordoya çalan pembe kart, kapak Wedding Gold, iki Little Troubles bölümünden sonra açılıyor.
+  Kendi ortamı var: `festive-courtyard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için
+  `unshelve celebrations` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Eid al-Adha** | `level-9311-eid-al-adha.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %100 | Easy |
+| 2 | **Hidirellez Wish Tree** | `level-9312-wish-tree.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %100 | Easy |
+| 3 | **Youth Day Torch** | `level-9313-youth-day-torch.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %96 | Easy |
+| 4 | **Wedding Dress** | `level-9314-wedding-dress.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 5 | **Henna Night** | `level-9315-henna-night.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %92 | Easy |
+| 6 | **Holiday Shoes** | `level-9316-holiday-shoes.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %92 | Easy |
+| 7 | **Number Candles** | `level-9317-number-candles.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %88 | Medium |
+| 8 | **Iftar Table** | `level-9318-iftar-table.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %83 | Medium |
+| 9 | **Kandil Simit** | `level-9319-kandil-simit.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %83 | Medium |
+| 10 | **Housewarming Bread and Salt** | `level-9320-housewarming-bread-salt.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %79 | Medium |
+| 11 | **Nowruz Bonfire** | `level-9321-nowruz-bonfire.level.json` | 48×48 | 2304 | 12 | sides | 5 | 73 | %75 | Medium |
+| 12 | **Davul and Zurna** | `level-9322-davul-zurna.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 68 | %75 | Medium |
+| 13 | **Wedding Gold** | `level-9323-wedding-gold.level.json` | 48×48 | 2304 | 8 | sides | 5 | 64 | %71 | Medium |
+| 14 | **First Tooth Wheat** | `level-9324-dis-bugdayi.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %67 | Medium |
+| 15 | **Kissing an Elder's Hand** | `level-9325-hand-kissing.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 16 | **Bridal Car** | `level-9326-bridal-car.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %62 | Hard |
+| 17 | **Ramadan Pide** | `level-9327-ramadan-pide.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 18 | **Wedding Favor** | `level-9328-wedding-favor.level.json` | 48×48 | 2304 | 8 | sides | 5 | 63 | %58 | Hard |
+| 19 | **Cutting the Promise Ribbon** | `level-9329-promise-ribbon-cutting.level.json` | 48×48 | 2304 | 12 | sides | 5 | 66 | %54 | Hard |
+| 20 | **Salty Coffee** | `level-9330-salty-coffee.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %50 | Hard |
+| 21 | **Lohusa Sherbet** | `level-9331-lohusa-sherbet.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %46 | Hard |
+| 22 | **Ashure** | `level-9332-ashure.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
+| 23 | **Halay Handkerchief** | `level-9333-halay-handkerchief.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %38 | Expert |
+| 24 | **Engagement Tray** | `level-9334-engagement-tray.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9874,7 +9920,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning ve Little Troubles** (8753 bölüm, 43765 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning, Little Troubles ve Celebrations** (8777 bölüm, 43885 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

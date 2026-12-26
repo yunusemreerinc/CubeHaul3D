@@ -2822,6 +2822,47 @@
         { "kind": "flat-tire", "x": 520, "y": 506, "color": "paintGreen", "detail": "high", "scale": 1.7 },
         { "kind": "spilled-mug", "x": 463, "y": 506, "color": "paintBlue", "detail": "high", "scale": 1.6 }
       ]
+    },
+    {
+      "id": "festive-courtyard", "name": "Festive Courtyard", "ground": "kilim", "groundTint": "#ffffff",
+      "light": { "sun": "#fdf7ec", "intensity": 1.15, "sky": "#dcdee2", "equator": "#b0b2b4", "ground": "#74746e" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "coffee-tray", "x": 28, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.15 },
+        { "kind": "sugar-almonds", "x": 72, "y": 511, "color": "petalPink", "detail": "low", "scale": 1.2 },
+        { "kind": "henna-tray", "x": 111, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.05 },
+        { "kind": "pide-basket", "x": 311, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.1 },
+        { "kind": "sugar-almonds", "x": 353, "y": 511, "color": "paintLilac", "detail": "low", "scale": 1.2 },
+        { "kind": "coffee-tray", "x": 397, "y": 510, "color": "coral", "detail": "low", "scale": 1.15 },
+        { "kind": "festive-torch", "x": 50, "y": 478.5, "color": "paintRed", "detail": "medium", "scale": 0.55 },
+        { "kind": "sugar-almonds", "x": 90.4, "y": 479, "color": "teal", "detail": "medium", "scale": 0.65 },
+        { "kind": "sugar-almonds", "x": 332.2, "y": 479, "color": "coral", "detail": "medium", "scale": 0.65 },
+        { "kind": "festive-torch", "x": 376.4, "y": 478.5, "color": "paintBlue", "detail": "medium", "scale": 0.55 },
+        { "kind": "festive-torch", "x": 4.8, "y": 140, "color": "teal", "detail": "medium", "scale": 0.55 },
+        { "kind": "sugar-almonds", "x": 415.2, "y": 175, "color": "petalPink", "detail": "medium", "scale": 0.55 },
+        { "kind": "sugar-almonds", "x": 4.8, "y": 255, "color": "paintLilac", "detail": "medium", "scale": 0.55 },
+        { "kind": "festive-torch", "x": 415.2, "y": 290, "color": "coral", "detail": "medium", "scale": 0.55 },
+        { "kind": "festive-torch", "x": 4.8, "y": 370, "color": "paintRed", "detail": "medium", "scale": 0.55 },
+        { "kind": "sugar-almonds", "x": 415.2, "y": 405, "color": "teal", "detail": "medium", "scale": 0.55 },
+        { "kind": "wish-tree", "x": -41, "y": 170, "color": "coneOrange", "detail": "high", "scale": 1.6 },
+        { "kind": "bridal-car", "x": -102, "y": 215, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "drum", "x": -40, "y": 262, "color": "paintRed", "detail": "high", "scale": 1.6 },
+        { "kind": "henna-tray", "x": -100, "y": 320, "color": "paintRed", "detail": "high", "scale": 1.6 },
+        { "kind": "festive-torch", "x": -37, "y": 350, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "pide-basket", "x": -100, "y": 420, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "sugar-almonds", "x": -40, "y": 436, "color": "petalPink", "detail": "high", "scale": 1.7 },
+        { "kind": "wish-tree", "x": -102, "y": 508, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "coffee-tray", "x": -40, "y": 503, "color": "paintLilac", "detail": "high", "scale": 1.5 },
+        { "kind": "pide-basket", "x": 461, "y": 170, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "wish-tree", "x": 519, "y": 215, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "sugar-almonds", "x": 459, "y": 262, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "drum", "x": 522, "y": 320, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "coffee-tray", "x": 460, "y": 352, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "bridal-car", "x": 520, "y": 420, "color": "petalPink", "detail": "high", "scale": 1.7 },
+        { "kind": "festive-torch", "x": 458, "y": 432, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "henna-tray", "x": 520, "y": 506, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "sugar-almonds", "x": 463, "y": 506, "color": "coral", "detail": "high", "scale": 1.7 }
+      ]
     }
   ]
 }

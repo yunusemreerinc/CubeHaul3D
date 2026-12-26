@@ -86,6 +86,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Cardboard: return Cardboard;
                 case GroundKind.Quilt: return Quilt;
                 case GroundKind.Mended: return Mended;
+                case GroundKind.Kilim: return Kilim;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -880,6 +881,35 @@ namespace CubeHaul.Gameplay.Visual
                 c = Mix(c, Rgb(0xd3b698), 0.8 * Cover(Math.Min(ring, Dist(a - 12.4, b) - 1.5)));
             }
             return Mix(c, Rgb(0xcbd4db), Cover(edge - 0.7));
+        }
+
+        // A pale kilim: rows of stepped diamonds between narrow bands of little triangles.
+        static (byte, byte, byte) Kilim(double x, double y)
+        {
+            double row = 60, v = y - Math.Floor(y / row) * row;
+            int j = (int)Math.Floor(y / row);
+            (byte, byte, byte) c = Mix(Rgb(0xf3ebdd), Rgb(0xece2d2), 0.5 + 0.5 * Math.Sin(y * Math.PI * 2 / 3));
+            (byte, byte, byte)[] dyes = { Rgb(0xe3b3a6), Rgb(0xb9cbd3), Rgb(0xe6cf9f), Rgb(0xbfd0b4) };
+            if (v < 12)
+            {
+                // The band: a line above and below, and triangles that point up and down by turns.
+                double t = x / 12 - Math.Floor(x / 12), up = 1 - Math.Abs(2 * t - 1);
+                c = Mix(c, dyes[(j + 1) & 3], 0.75 * Cover((v - 2.4 - 7.2 * up) * 0.7));
+                c = Mix(c, Rgb(0xcfae98), 0.8 * Cover(Math.Min(Math.Abs(v - 1), Math.Abs(v - 11)) - 0.6));
+            }
+            else
+            {
+                double w = 40, shift = (j & 1) * w / 2, u = x + shift - Math.Floor((x + shift) / w) * w - w / 2, z = v - 36;
+                int i = ((int)Math.Floor((x + shift) / w) & 1) * 2;
+                // Woven in steps of three: a diamond's edge goes up like stairs.
+                double d = Math.Floor(Math.Abs(u) / 3) * 3 + Math.Floor(Math.Abs(z) / 3) * 3;
+                if (d < 20) c = Mix(c, dyes[(i + j) & 3], 0.8);
+                if (d < 14) c = Mix(Rgb(0xf6efe3), c, 0.12);
+                if (d < 8) c = Mix(c, dyes[(i + j + 2) & 3], 0.85);
+                double hook = Math.Floor((w / 2 - Math.Abs(u)) / 3) * 3 + Math.Floor((24 - Math.Abs(z)) / 3) * 3;
+                if (hook < 6) c = Mix(c, dyes[(i + j + 1) & 3], 0.6);
+            }
+            return Shade(c, Grain(x, y, 84, -0.03));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

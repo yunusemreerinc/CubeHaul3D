@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Celebrations (the ram of the feast to the engagement tray)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "eid-al-adha", "name": "Eid al-Adha", "themeId": "celebrations", "image": "eid-al-adha.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "wish-tree", "name": "Hidirellez Wish Tree", "themeId": "celebrations", "image": "wish-tree.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "youth-day-torch", "name": "Youth Day Torch", "themeId": "celebrations", "image": "youth-day-torch.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.958},
+    {"levelId": "wedding-dress", "name": "Wedding Dress", "themeId": "celebrations", "image": "wedding-dress.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "henna-night", "name": "Henna Night", "themeId": "celebrations", "image": "henna-night.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "holiday-shoes", "name": "Holiday Shoes", "themeId": "celebrations", "image": "holiday-shoes.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "number-candles", "name": "Number Candles", "themeId": "celebrations", "image": "number-candles.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "iftar-table", "name": "Iftar Table", "themeId": "celebrations", "image": "iftar-table.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "kandil-simit", "name": "Kandil Simit", "themeId": "celebrations", "image": "kandil-simit.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "housewarming-bread-salt", "name": "Housewarming Bread and Salt", "themeId": "celebrations", "image": "housewarming-bread-salt.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.791},
+    {"levelId": "nowruz-bonfire", "name": "Nowruz Bonfire", "themeId": "celebrations", "image": "nowruz-bonfire.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "davul-zurna", "name": "Davul and Zurna", "themeId": "celebrations", "image": "davul-zurna.png", "gridSize": 48, "maxColors": 10, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "wedding-gold", "name": "Wedding Gold", "themeId": "celebrations", "image": "wedding-gold.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "dis-bugdayi", "name": "First Tooth Wheat", "themeId": "celebrations", "image": "dis-bugdayi.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.666},
+    {"levelId": "hand-kissing", "name": "Kissing an Elder's Hand", "themeId": "celebrations", "image": "hand-kissing.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "bridal-car", "name": "Bridal Car", "themeId": "celebrations", "image": "bridal-car.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.625},
+    {"levelId": "ramadan-pide", "name": "Ramadan Pide", "themeId": "celebrations", "image": "ramadan-pide.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "wedding-favor", "name": "Wedding Favor", "themeId": "celebrations", "image": "wedding-favor.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.583},
+    {"levelId": "promise-ribbon-cutting", "name": "Cutting the Promise Ribbon", "themeId": "celebrations", "image": "promise-ribbon-cutting.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.541},
+    {"levelId": "salty-coffee", "name": "Salty Coffee", "themeId": "celebrations", "image": "salty-coffee.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.5},
+    {"levelId": "lohusa-sherbet", "name": "Lohusa Sherbet", "themeId": "celebrations", "image": "lohusa-sherbet.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.458},
+    {"levelId": "ashure", "name": "Ashure", "themeId": "celebrations", "image": "ashure.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "halay-handkerchief", "name": "Halay Handkerchief", "themeId": "celebrations", "image": "halay-handkerchief.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "engagement-tray", "name": "Engagement Tray", "themeId": "celebrations", "image": "engagement-tray.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

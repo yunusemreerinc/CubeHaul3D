@@ -201,6 +201,7 @@ namespace CubeHaul.Gameplay.Environments
             Packing();
             Bedroom();
             Mishaps();
+            Celebrations();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -807,6 +808,20 @@ namespace CubeHaul.Gameplay.Environments
             Add("jammed-printer", Box(0, 6, 0, 23, 11, 15), Box(0, 12, 1.6, 21, 1.4, 12, "graphite"), Box(0, 18, 6, 15, 12, 0.8, "snow", 0, 0, 12), Row(3, k => Box(0, 15.4 + 2.4 * k, 4.9 - 0.4 * k, 10, 0.7, 0.4, "ice")), Box(0, 5, -7.5, 17, 4, 0.5, "night"), Box(-2.6, 4.6, -9, 8, 3, 4.4, "snow", 18, 14), Box(3.2, 4, -9.6, 7, 2.6, 5, "paper", -22, -12), Pyr(0, 6, -9.4, 5, 3.6, 4, "snow", 30),
                 Box(7.4, 10, -7.6, 4, 1.6, 0.5, "paintRed"), Box(-8.4, 10, -7.6, 1.6, 1.6, 0.5, "lime"), Both(Box(9, 0.4, -5, 3, 0.8, 3, "charcoal")));
             Add("wet-floor-sign", Box(0, 10, -3, 12, 19, 1.4, null, 0, 0, 14), Box(0, 10, 3, 12, 19, 1.4, null, 0, 0, -14), Box(0, 19.6, 0, 6, 1.4, 1.8, "charcoal"), Pyr(0, 13, -4.2, 8, 7, 0.8, "charcoal", 0, 0, 14), Pyr(0, 12.8, -4.8, 5, 4.4, 0.8, "gold", 0, 0, 14), Box(0, 6, -5.2, 7, 1.2, 0.6, "charcoal", 0, 0, 14), Box(0, 3.6, -5.8, 7, 1.2, 0.6, "charcoal", 0, 0, 14), Ball(-3, 0.4, -9, 12, "water", 0.7, 5));
+        }
+
+        static void Celebrations()
+        {
+            Add("coffee-tray", Cyl(0, 1, 0, 24, 1.6, "gold"), Cyl(0, 2, 0, 21, 0.6, "metal"), Cyl(-3.6, 2.8, -1, 12, 0.9, "snow"), Cyl(-3.6, 6.6, -1, 8.4, 7), Cyl(-3.6, 10.2, -1, 9, 0.8, "gold"), Cyl(-3.6, 10.5, -1, 7.4, 0.5, "cocoa"), Box(-9, 6.8, -1, 2.4, 4, 1.2, "gold"),
+                Cyl(6.6, 5.6, 1, 5, 6.6, "ice"), Cyl(6.6, 9.8, 1, 5.2, 2, "graphite"), Row(3, k => Ball(5.6 + k, 10.9, 0.4 + 0.6 * (k % 2), 0.6, "charcoal")), Row(4, k => Ball(2 + 1.5 * k, 2.6, -7 + 0.8 * k, 1, "snow")), Box(3.6, 3.2, -4.6, 3, 1.8, 3, "petalPink", 20));
+            Add("henna-tray", Cyl(0, 1, 0, 25, 1.6, "metal"), Cyl(0, 2, 0, 22, 0.6), Cyl(0, 4, 0, 10, 4, "gold"), Dome(0, 5.6, 0, 9, 5, "soil"), Cyl(0, 10.4, 0, 3, 0.6, "gold"), Around(6, 8.4, (x, z, a) => Cyl(x, 5.4, z, 1.8, 6.4, "snow")), Around(6, 8.4, (x, z, a) => Ball(x, 10, z, 1.8, "coneOrange", 3)), Around(6, 8.4, (x, z, a) => Ball(x, 9.7, z, 1.1, "lampLight", 2)),
+                Around(12, 11.6, (x, z, a) => Ball(x, 2.4, z, 1.8, "paintRed")));
+            Add("pide-basket", Cyl(0, 3, 0, 22, 5, "woodLight"), Cyl(0, 5.8, 0, 23.4, 1.4, "woodDark"), Cyl(0, 6.6, 0, 20, 1, "snow"), Cyl(0, 8, 0, 18, 2.4, "gold"), Cyl(0, 9.2, 0, 14.4, 0.8, "pumpkin"), Row(3, k => Box(-4 + 4 * k, 9.7, 0, 0.8, 0.5, 13, "bark")), Row(3, k => Box(0, 9.7, -4 + 4 * k, 13, 0.5, 0.8, "bark")), Around(8, 8, (x, z, a) => Ball(x, 9.5, z, 0.9, "wallCream")), Box(0, 3, -10.4, 9, 5, 2, null), Box(0, 3, -11.5, 9.1, 1, 0.3, "gold"));
+            Add("sugar-almonds", Cyl(0, 0.8, 0, 11, 1.4, "gold"), Ball(0, 6.6, 0, 13, "petalWhite", 11.6), Ball(0, 6.4, -1.2, 11.8, null, 9.4), Cyl(0, 12.4, 0, 4.4, 2, "gold"), Cone(0, 16.4, 0, 9, 7, "petalWhite", 180), Both(Box(3.8, 12.6, -2, 4.6, 3, 1.4, null, 0, 24)), Both(Box(2, 9.6, -5.6, 1.4, 4, 0.8, null, 0, 16)), Row(3, k => Ball(-3 + 3 * k, 5.4 + (k % 2) * 2, -6.2, 2.4, "petalWhite", 1.8)));
+            Add("bridal-car", Box(0, 6.4, 0, 25, 6, 12, "snow"), Box(-1.6, 11, 0, 13.6, 4.4, 9.6, "night"), Box(-1.6, 13.5, 0, 11.4, 1, 8.4, "snow"), Box(-1.6, 11, 0, 1.2, 4.6, 9.9, "snow"), Both(Disc(7.6, 3.6, -5, 7, 2.6, "charcoal")), Both(Disc(7.6, 3.6, -5.4, 3.4, 2.6, "metal")), Both(Disc(7.6, 3.6, 5, 7, 2.6, "charcoal")), Box(0, 7.4, -6.2, 25.2, 1.2, 0.4), Both(Pyr(3, 8, -6.6, 4, 5, 1, null, 0, 90)), Ball(0, 8, -6.8, 2.2, "gold"),
+                Row(4, k => Ball(-6 + 3 * k, 14.8, 0, 3, k % 2 == 0 ? "petalPink" : "petalYellow")), Box(12.6, 7, -3.4, 0.5, 1.8, 2.4, "lampLight"), Box(0, 4, 0, 26, 1, 12.4, "metal"));
+            Add("wish-tree", Cyl(0, 6, 0, 4.4, 12, "bark"), Box(-3.6, 12, 0, 1.8, 8, 1.8, "bark", 0, 40), Box(3.6, 12, 0, 1.8, 8, 1.8, "bark", 0, -40), Ball(-6.4, 18, 0, 13, "leafDark", 11), Ball(6.4, 18, 0, 13, "leafDark", 11), Ball(0, 22, 0, 14, "leaf", 12), Row(7, k => Box(-10.5 + 3.5 * k, 13.4 + 2.6 * (k % 3), -6.2, 1.4, 6, 0.6, k % 3 == 0 ? null : k % 3 == 1 ? "snow" : "petalYellow")), Row(4, k => Box(-6 + 4 * k, 21.6 + (k % 2), -6.4, 1.3, 4.6, 0.6, k % 2 == 0 ? "paintRed" : "petalPink")), Row(3, k => Ball(-5 + 5 * k, 0.8, -4, 3, "stone", 1.8)));
+            Add("festive-torch", Cyl(0, 0.8, 0, 8, 1.6, "stone"), Cyl(0, 7.6, 0, 2.4, 13, "metal"), Cyl(0, 7, 0, 3, 1.6), Cone(0, 15.6, 0, 7.4, 5, "gold", 180), Cyl(0, 18.2, 0, 7.8, 0.9, "bark"), Ball(0, 20.4, 0, 5.4, "paintRed", 5), Cone(0, 24.2, 0, 4.6, 6.4, "paintRed"), Ball(0, 20.2, -1.6, 3.6, "coneOrange", 4.6), Ball(0, 19.8, -2.8, 2, "lampLight", 3));
         }
     }
 }
