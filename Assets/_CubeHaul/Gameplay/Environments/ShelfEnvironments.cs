@@ -1003,6 +1003,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("parcel", 461, 170, "paintGreen", High, scale: 1.7), P("label-roll", 517, 215, "paintLilac", High, scale: 1.8), P("spray-can", 457, 262, "paintBlue", High, scale: 1.8),
                 P("pallet-stack", 520, 320, "paintBlue", High, scale: 1.6), P("hazard-stand", 458, 352, "paintRed", High, scale: 1.7), P("tape-gun", 520, 420, "paintGreen", High, scale: 1.7),
                 P("open-box", 461, 428, "paintYellow", High, scale: 1.4), P("milk-carton", 520, 505, "paintGreen", High, scale: 1.8), P("parcel", 459, 508, "coral", High, scale: 1.6));
+
+            // Morning. A bedroom just after the alarm: a quilt underfoot, the bed unmade, the curtains open, toast and the cat's bowl.
+            yield return Make("morning-bedroom", "Morning Bedroom", GroundKind.Quilt, "#ffffff",
+                Light("#fff6e8", 1.15, "#e2dde6", "#b9aca6", "#7c7070"), AmbientKind.Dust, 8,
+                P("unmade-bed", 28, 509, "paintBlue", scale: 1.2), P("nightstand", 70, 509, "petalYellow", scale: 1.2), P("slippers", 111, 511, "rose", scale: 1.3),
+                P("toaster", 311, 510, "coral", scale: 1.2), P("curtain-window", 353, 509, "paintRed", scale: 1.15), P("standing-mirror", 398, 509, "gold", scale: 1.2),
+                P("cat-bowl", 50, 479, "paintRed", Medium, scale: 0.7), P("slippers", 90.4, 479, "paintBlue", Medium, scale: 0.7), P("slippers", 332.2, 479, "paintGreen", Medium, scale: 0.7),
+                P("cat-bowl", 376.4, 479, "teal", Medium, scale: 0.75), P("cat-bowl", 4.8, 140, "paintLilac", Medium, scale: 0.55), P("slippers", 415.2, 175, "coral", Medium, scale: 0.5),
+                P("slippers", 4.8, 255, "teal", Medium, scale: 0.5), P("cat-bowl", 415.2, 290, "paintBlue", Medium, scale: 0.55), P("cat-bowl", 4.8, 370, "coral", Medium, scale: 0.55),
+                P("slippers", 415.2, 405, "paintLilac", Medium, scale: 0.5),
+                P("curtain-window", -40, 170, "teal", High, scale: 1.6), P("standing-mirror", -102, 215, "paintBlue", High, scale: 1.7), P("toaster", -41, 262, "paintGreen", High, scale: 1.7),
+                P("nightstand", -100, 320, "rose", High, scale: 1.6), P("cat-bowl", -40, 348, "paintBlue", High, scale: 1.8), P("ironing-board", -99, 420, "paintLilac", High, scale: 1.6),
+                P("alarm-clock", -38, 440, "paintRed", High, scale: 1.7), P("unmade-bed", -101, 510, "rose", High, scale: 1.6), P("slippers", -39, 503, "paintBlue", High, scale: 1.7),
+                P("ironing-board", 461, 170, "paintGreen", High, scale: 1.6), P("unmade-bed", 519, 222, "paintGreen", High, scale: 1.6), P("slippers", 457, 262, "paintLilac", High, scale: 1.8),
+                P("curtain-window", 520, 320, "paintLilac", High, scale: 1.6), P("alarm-clock", 458, 350, "teal", High, scale: 1.7), P("standing-mirror", 520, 420, "coral", High, scale: 1.7),
+                P("toaster", 461, 432, "paintBlue", High, scale: 1.7), P("nightstand", 520, 508, "paintGreen", High, scale: 1.6), P("cat-bowl", 459, 510, "gold", High, scale: 1.8));
         }
     }
 }

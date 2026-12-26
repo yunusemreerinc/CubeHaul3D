@@ -84,6 +84,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Routes: return Routes;
                 case GroundKind.Apps: return Apps;
                 case GroundKind.Cardboard: return Cardboard;
+                case GroundKind.Quilt: return Quilt;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -824,6 +825,32 @@ namespace CubeHaul.Gameplay.Visual
                 default: mark = Math.Min(Math.Abs((Math.Abs(a) + Math.Abs(b)) * 0.7071 - 6.6) - 1.1, Math.Max(Math.Abs(a) - 1, Math.Abs(b) - 3.4)); break;
             }
             return Mix(c, Rgb((i + 2 * j) % 3 == 1 ? 0xd9a999 : 0xc9b08a), 0.9 * Cover(mark));
+        }
+
+        static readonly int[] quiltColors = { 0xf6e3c4, 0xd9e6ee, 0xf4d9cf, 0xdfe8d3, 0xe6dcec };
+
+        static (byte, byte, byte) Quilt(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20, edge = 20 - Math.Max(Math.Abs(u), Math.Abs(v));
+            int patch = (i * 2 + j) % 5;
+            (byte, byte, byte) c = Shade(Rgb(quiltColors[patch]), Grain(x, y, 71, -0.03)), ink = Shade(c, -0.09);
+            // Each colour has its own print: a sun, stripes, a moon, dots or nothing.
+            double print = 9, r = Dist(u, v);
+            switch (patch)
+            {
+                case 0:
+                    double ray = Math.Abs(Math.Sin(4 * Math.Atan2(v, u))) * r;
+                    print = Math.Min(r - 4.6, Math.Max(ray - 1.6, Math.Abs(r - 8.4) - 1.8)); break;
+                case 1: print = Math.Abs(Math.Abs(u) % 8 - 4) - 0.9; break;
+                case 2: print = Math.Max(r - 7, 6.2 - Dist(u - 3.4, v - 2)); break;
+                case 3: print = Dist(Math.Abs(Math.Abs(u) - 6) , Math.Abs(Math.Abs(v) - 6)) - 1.9; break;
+            }
+            c = Mix(c, ink, 0.85 * Cover(Math.Max(print, 5 - edge)));
+            // The seam sinks between the patches; a running stitch goes round each.
+            c = Shade(c, -0.10 * Math.Max(0, 1 - edge / 2.2));
+            double along = Math.Abs(u) > Math.Abs(v) ? v : u;
+            return Mix(c, Rgb(0xfffaf2), 0.9 * Cover(Math.Max(Math.Abs(edge - 3.2) - 0.55, Math.Abs((along + 40) % 5 - 2.5) - 1.5)));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

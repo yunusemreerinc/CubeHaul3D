@@ -2740,6 +2740,47 @@
         { "kind": "milk-carton", "x": 520, "y": 505, "color": "paintGreen", "detail": "high", "scale": 1.8 },
         { "kind": "parcel", "x": 459, "y": 508, "color": "coral", "detail": "high", "scale": 1.6 }
       ]
+    },
+    {
+      "id": "morning-bedroom", "name": "Morning Bedroom", "ground": "quilt", "groundTint": "#ffffff",
+      "light": { "sun": "#fff6e8", "intensity": 1.15, "sky": "#e2dde6", "equator": "#b9aca6", "ground": "#7c7070" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "unmade-bed", "x": 28, "y": 509, "color": "paintBlue", "detail": "low", "scale": 1.2 },
+        { "kind": "nightstand", "x": 70, "y": 509, "color": "petalYellow", "detail": "low", "scale": 1.2 },
+        { "kind": "slippers", "x": 111, "y": 511, "color": "rose", "detail": "low", "scale": 1.3 },
+        { "kind": "toaster", "x": 311, "y": 510, "color": "coral", "detail": "low", "scale": 1.2 },
+        { "kind": "curtain-window", "x": 353, "y": 509, "color": "paintRed", "detail": "low", "scale": 1.15 },
+        { "kind": "standing-mirror", "x": 398, "y": 509, "color": "gold", "detail": "low", "scale": 1.2 },
+        { "kind": "cat-bowl", "x": 50, "y": 479, "color": "paintRed", "detail": "medium", "scale": 0.7 },
+        { "kind": "slippers", "x": 90.4, "y": 479, "color": "paintBlue", "detail": "medium", "scale": 0.7 },
+        { "kind": "slippers", "x": 332.2, "y": 479, "color": "paintGreen", "detail": "medium", "scale": 0.7 },
+        { "kind": "cat-bowl", "x": 376.4, "y": 479, "color": "teal", "detail": "medium", "scale": 0.75 },
+        { "kind": "cat-bowl", "x": 4.8, "y": 140, "color": "paintLilac", "detail": "medium", "scale": 0.55 },
+        { "kind": "slippers", "x": 415.2, "y": 175, "color": "coral", "detail": "medium", "scale": 0.5 },
+        { "kind": "slippers", "x": 4.8, "y": 255, "color": "teal", "detail": "medium", "scale": 0.5 },
+        { "kind": "cat-bowl", "x": 415.2, "y": 290, "color": "paintBlue", "detail": "medium", "scale": 0.55 },
+        { "kind": "cat-bowl", "x": 4.8, "y": 370, "color": "coral", "detail": "medium", "scale": 0.55 },
+        { "kind": "slippers", "x": 415.2, "y": 405, "color": "paintLilac", "detail": "medium", "scale": 0.5 },
+        { "kind": "curtain-window", "x": -40, "y": 170, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "standing-mirror", "x": -102, "y": 215, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "toaster", "x": -41, "y": 262, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "nightstand", "x": -100, "y": 320, "color": "rose", "detail": "high", "scale": 1.6 },
+        { "kind": "cat-bowl", "x": -40, "y": 348, "color": "paintBlue", "detail": "high", "scale": 1.8 },
+        { "kind": "ironing-board", "x": -99, "y": 420, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "alarm-clock", "x": -38, "y": 440, "color": "paintRed", "detail": "high", "scale": 1.7 },
+        { "kind": "unmade-bed", "x": -101, "y": 510, "color": "rose", "detail": "high", "scale": 1.6 },
+        { "kind": "slippers", "x": -39, "y": 503, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "ironing-board", "x": 461, "y": 170, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "unmade-bed", "x": 519, "y": 222, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "slippers", "x": 457, "y": 262, "color": "paintLilac", "detail": "high", "scale": 1.8 },
+        { "kind": "curtain-window", "x": 520, "y": 320, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "alarm-clock", "x": 458, "y": 350, "color": "teal", "detail": "high", "scale": 1.7 },
+        { "kind": "standing-mirror", "x": 520, "y": 420, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "toaster", "x": 461, "y": 432, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "nightstand", "x": 520, "y": 508, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "cat-bowl", "x": 459, "y": 510, "color": "gold", "detail": "high", "scale": 1.8 }
+      ]
     }
   ]
 }

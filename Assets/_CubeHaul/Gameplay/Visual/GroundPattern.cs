@@ -33,6 +33,8 @@ namespace CubeHaul.Gameplay.Visual
         Apps,
         /// <summary>Labels' packing room: sheets of pale cardboard, taped, with the signs of a box printed on them.</summary>
         Cardboard,
+        /// <summary>Morning's bedroom: a pale patchwork quilt, stitched, with suns, moons and stripes on its patches.</summary>
+        Quilt,
     }
 
     /// <summary>

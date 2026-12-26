@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Morning (buttoning a shirt to waking up)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "buttoning-shirt", "name": "Buttoning a Shirt", "themeId": "morning", "image": "buttoning-shirt.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "push-ups", "name": "Push-Ups", "themeId": "morning", "image": "push-ups.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "shoehorn", "name": "Shoehorn", "themeId": "morning", "image": "shoehorn.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "bed-hair", "name": "Bed Hair", "themeId": "morning", "image": "bed-hair.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "feeding-birds", "name": "Feeding the Birds", "themeId": "morning", "image": "feeding-birds.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "combing-hair", "name": "Combing Hair", "themeId": "morning", "image": "combing-hair.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.916},
+    {"levelId": "bread-hanger", "name": "Bread on the Door", "themeId": "morning", "image": "bread-hanger.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "getting-dressed", "name": "Getting Dressed", "themeId": "morning", "image": "getting-dressed.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "finding-slippers", "name": "Finding the Slippers", "themeId": "morning", "image": "finding-slippers.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "school-drop-off", "name": "School Drop-Off", "themeId": "morning", "image": "school-drop-off.png", "gridSize": 48, "maxColors": 13, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.791},
+    {"levelId": "feeding-the-cat", "name": "Feeding the Cat", "themeId": "morning", "image": "feeding-the-cat.png", "gridSize": 48, "maxColors": 11, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "contact-lenses", "name": "Contact Lenses", "themeId": "morning", "image": "contact-lenses.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.75},
+    {"levelId": "airing-the-room", "name": "Airing the Room", "themeId": "morning", "image": "airing-the-room.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "opening-curtains", "name": "Opening the Curtains", "themeId": "morning", "image": "opening-curtains.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "snooze-button", "name": "Snooze Button", "themeId": "morning", "image": "snooze-button.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.666},
+    {"levelId": "face-washing", "name": "Face Washing", "themeId": "morning", "image": "face-washing.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.625},
+    {"levelId": "searching-for-card", "name": "Searching for the Card", "themeId": "morning", "image": "searching-for-card.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.583},
+    {"levelId": "unplugging-phone", "name": "Unplugging the Phone", "themeId": "morning", "image": "unplugging-phone.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "waiting-for-shuttle", "name": "Waiting for the Shuttle", "themeId": "morning", "image": "waiting-for-shuttle.png", "gridSize": 48, "maxColors": 15, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.541},
+    {"levelId": "fogged-mirror", "name": "Fogged Mirror", "themeId": "morning", "image": "fogged-mirror.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "morning-stretch", "name": "Morning Stretch", "themeId": "morning", "image": "morning-stretch.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.458},
+    {"levelId": "making-breakfast", "name": "Making Breakfast", "themeId": "morning", "image": "making-breakfast.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "checking-weather", "name": "Checking the Weather", "themeId": "morning", "image": "checking-weather.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "waking-up", "name": "Waking Up", "themeId": "morning", "image": "waking-up.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

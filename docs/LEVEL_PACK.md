@@ -74,6 +74,7 @@
 - **Commute:** toplu taşımadan 24 bölüm, para uzatmadan kart dolum makinesine, kolaydan uzmana; rafta (§3.63).
 - **UI Icons:** bir ekranın 24 ikonu, tam ekrandan güç düğmesine, kolaydan uzmana; rafta (§3.64).
 - **Labels:** kutuların, gıdaların ve şişelerin 24 etiketi, kolaydan uzmana; rafta (§3.65).
+- **Morning:** bir sabahın 24 anı, erteleme tuşundan servise, kolaydan uzmana; rafta (§3.66).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -104,7 +105,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9262 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8705'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9286 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8729'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9721,6 +9722,49 @@ Waste.
 | 23 | **Period After Opening** | `level-9261-period-after-opening.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
 | 24 | **Electronic Waste** | `level-9262-weee-bin.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %33 | Expert |
 
+### 3.66 Morning: sabah rutini (rafta)
+
+Morning teması 24 bölüm: erteleme tuşu, gerinme, perde açma, yüz yıkama, giyinme, kahvaltı hazırlığı, yatak kenarında
+uyanma, terlik arama, buğulu ayna, kontakt lens, şınav, kedi mamasını koyma, kartı arama, telefonu şarjdan alma, saç
+tarama, çocuğu okula bırakma, servis bekleme, ayakkabı çekeceği, kapıdaki ekmek askısı, hava durumuna bakma, kuşlara yem
+atma, gömlek düğmeleme, dağınık saç ve odayı havalandırma; kolaydan uzmana (`Tools/level-art/draw_morning.py`, kaynaklar
+`LevelSources/morning/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–15 renk.
+- **Kimlikler:** öneksiz (`snooze-button`, `push-ups` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün
+  adı değil (otelin terliği ve perdesi, saatlerin çalar saati ayrı bölümler).
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+  bölüm var. Beş zorluğun hepsi bandında.
+- **Tema:** `morning`, şeftali rengi kart, kapak Snooze Button, iki Labels bölümünden sonra açılıyor. Kendi ortamı var:
+  `morning-bedroom` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve morning` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Buttoning a Shirt** | `level-9263-buttoning-shirt.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 2 | **Push-Ups** | `level-9264-push-ups.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %100 | Easy |
+| 3 | **Shoehorn** | `level-9265-shoehorn.level.json` | 48×48 | 2304 | 15 | all | 5 | 67 | %96 | Easy |
+| 4 | **Bed Hair** | `level-9266-bed-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %96 | Easy |
+| 5 | **Feeding the Birds** | `level-9267-feeding-birds.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %92 | Easy |
+| 6 | **Combing Hair** | `level-9268-combing-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 7 | **Bread on the Door** | `level-9269-bread-hanger.level.json` | 48×48 | 2304 | 8 | sides | 5 | 68 | %88 | Medium |
+| 8 | **Getting Dressed** | `level-9270-getting-dressed.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
+| 9 | **Finding the Slippers** | `level-9271-finding-slippers.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %83 | Medium |
+| 10 | **School Drop-Off** | `level-9272-school-drop-off.level.json` | 48×48 | 2304 | 13 | sides | 5 | 69 | %79 | Medium |
+| 11 | **Feeding the Cat** | `level-9273-feeding-the-cat.level.json` | 48×48 | 2304 | 11 | bottom | 5 | 71 | %75 | Medium |
+| 12 | **Contact Lenses** | `level-9274-contact-lenses.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %75 | Medium |
+| 13 | **Airing the Room** | `level-9275-airing-the-room.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %71 | Medium |
+| 14 | **Opening the Curtains** | `level-9276-opening-curtains.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %67 | Medium |
+| 15 | **Snooze Button** | `level-9277-snooze-button.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %67 | Medium |
+| 16 | **Face Washing** | `level-9278-face-washing.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %62 | Hard |
+| 17 | **Searching for the Card** | `level-9279-searching-for-card.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %58 | Hard |
+| 18 | **Unplugging the Phone** | `level-9280-unplugging-phone.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %58 | Hard |
+| 19 | **Waiting for the Shuttle** | `level-9281-waiting-for-shuttle.level.json` | 48×48 | 2304 | 15 | sides | 5 | 70 | %54 | Hard |
+| 20 | **Fogged Mirror** | `level-9282-fogged-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %50 | Hard |
+| 21 | **Morning Stretch** | `level-9283-morning-stretch.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %46 | Hard |
+| 22 | **Making Breakfast** | `level-9284-making-breakfast.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %42 | Expert |
+| 23 | **Checking the Weather** | `level-9285-checking-weather.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %38 | Expert |
+| 24 | **Waking Up** | `level-9286-waking-up.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9785,7 +9829,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons ve Labels** (8705 bölüm, 43525 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels ve Morning** (8729 bölüm, 43645 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

@@ -435,6 +435,13 @@
       "unlockAfter": 2,
       "levels": ["expiry-date", "dishwasher-safe", "organic-badge", "keep-out-of-sun", "green-dot", "gluten-free", "health-hazard", "this-side-up", "explosive", "flammable", "food-safe", "stacking-limit", "energy-label", "vegan-badge", "freezer-safe", "fragile", "battery-disposal", "lactose-free", "gas-under-pressure", "corrosive", "environmental-hazard", "keep-dry", "period-after-opening", "weee-bin"],
       "visual": { "cover": "fragile", "cardColor": "#c2571a", "cardShade": "#7a340d", "boardColor": "#fcf4ee", "tableTint": "#f6ebe2", "truckVariant": "standard", "environment": "packing-room" }
+    },
+    {
+      "themeId": "morning",
+      "name": "Morning",
+      "unlockAfter": 2,
+      "levels": ["buttoning-shirt", "push-ups", "shoehorn", "bed-hair", "feeding-birds", "combing-hair", "bread-hanger", "getting-dressed", "finding-slippers", "school-drop-off", "feeding-the-cat", "contact-lenses", "airing-the-room", "opening-curtains", "snooze-button", "face-washing", "searching-for-card", "unplugging-phone", "waiting-for-shuttle", "fogged-mirror", "morning-stretch", "making-breakfast", "checking-weather", "waking-up"],
+      "visual": { "cover": "snooze-button", "cardColor": "#f9a26c", "cardShade": "#b3622e", "boardColor": "#fff6ee", "tableTint": "#fbeadc", "truckVariant": "standard", "environment": "morning-bedroom" }
     }
   ]
 }
