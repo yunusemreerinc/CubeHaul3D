@@ -442,6 +442,13 @@
       "unlockAfter": 2,
       "levels": ["buttoning-shirt", "push-ups", "shoehorn", "bed-hair", "feeding-birds", "combing-hair", "bread-hanger", "getting-dressed", "finding-slippers", "school-drop-off", "feeding-the-cat", "contact-lenses", "airing-the-room", "opening-curtains", "snooze-button", "face-washing", "searching-for-card", "unplugging-phone", "waiting-for-shuttle", "fogged-mirror", "morning-stretch", "making-breakfast", "checking-weather", "waking-up"],
       "visual": { "cover": "snooze-button", "cardColor": "#f9a26c", "cardShade": "#b3622e", "boardColor": "#fff6ee", "tableTint": "#fbeadc", "truckVariant": "standard", "environment": "morning-bedroom" }
+    },
+    {
+      "themeId": "little-troubles",
+      "name": "Little Troubles",
+      "unlockAfter": 2,
+      "levels": ["puddle-splash", "upside-down-usb", "stuck-zipper", "water-cut", "stubbed-toe", "dripping-faucet", "broken-glass", "burnt-tongue", "no-internet", "flat-tire", "forgotten-password", "frozen-screen", "spilled-coffee", "caught-in-rain", "shoe-blister", "burnt-toast", "missed-dolmus", "torn-bag", "broken-elevator", "power-outage", "paper-jam", "long-queue", "locked-out", "paper-cut"],
+      "visual": { "cover": "spilled-coffee", "cardColor": "#4a6fa5", "cardShade": "#2b4570", "boardColor": "#f1f5fa", "tableTint": "#e4ebf3", "truckVariant": "standard", "environment": "mishap-corner" }
     }
   ]
 }

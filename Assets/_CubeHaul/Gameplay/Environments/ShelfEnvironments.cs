@@ -1019,6 +1019,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("ironing-board", 461, 170, "paintGreen", High, scale: 1.6), P("unmade-bed", 519, 222, "paintGreen", High, scale: 1.6), P("slippers", 457, 262, "paintLilac", High, scale: 1.8),
                 P("curtain-window", 520, 320, "paintLilac", High, scale: 1.6), P("alarm-clock", 458, 350, "teal", High, scale: 1.7), P("standing-mirror", 520, 420, "coral", High, scale: 1.7),
                 P("toaster", 461, 432, "paintBlue", High, scale: 1.7), P("nightstand", 520, 508, "paintGreen", High, scale: 1.6), P("cat-bowl", 459, 510, "gold", High, scale: 1.8));
+
+            // Little Troubles. A corner where nothing goes right: mended tiles, a mug on its side, a flat tire, a bag that gave way, a tap that drips.
+            yield return Make("mishap-corner", "Mishap Corner", GroundKind.Mended, "#ffffff",
+                Light("#fdf7ec", 1.15, "#dcdee2", "#b0b2b4", "#74746e"), AmbientKind.Dust, 8,
+                P("jammed-printer", 28, 510, "paintBlue", scale: 1.2), P("spilled-mug", 72, 510, "paintRed", scale: 1.2), P("candlestick", 111, 511, "teal", scale: 1.15),
+                P("flat-tire", 311, 510, "coral", scale: 1.25), P("torn-bag", 353, 510, "paintGreen", scale: 1.15), P("leaky-tap", 397, 509, "pumpkin", scale: 1.2),
+                P("wet-floor-sign", 50, 478.5, "petalYellow", Medium, scale: 0.6), P("candlestick", 90.4, 479, "rose", Medium, scale: 0.65), P("candlestick", 332.2, 479, "paintBlue", Medium, scale: 0.65),
+                P("wet-floor-sign", 376.4, 478.5, "petalYellow", Medium, scale: 0.6), P("candlestick", 4.8, 140, "paintLilac", Medium, scale: 0.5), P("wet-floor-sign", 415.2, 175, "petalYellow", Medium, scale: 0.55),
+                P("wet-floor-sign", 4.8, 255, "petalYellow", Medium, scale: 0.55), P("candlestick", 415.2, 290, "teal", Medium, scale: 0.5), P("candlestick", 4.8, 370, "coral", Medium, scale: 0.5),
+                P("wet-floor-sign", 415.2, 405, "petalYellow", Medium, scale: 0.55),
+                P("broken-umbrella", -41, 170, "paintRed", High, scale: 1.5), P("flat-tire", -102, 215, "paintBlue", High, scale: 1.7), P("leaky-tap", -40, 262, "paintLilac", High, scale: 1.6),
+                P("torn-bag", -100, 320, "coral", High, scale: 1.6), P("spilled-mug", -37, 350, "teal", High, scale: 1.6), P("jammed-printer", -100, 420, "paintGreen", High, scale: 1.6),
+                P("candlestick", -40, 436, "paintBlue", High, scale: 1.7), P("broken-umbrella", -102, 508, "paintYellow", High, scale: 1.5), P("wet-floor-sign", -39, 502, "petalYellow", High, scale: 1.5),
+                P("jammed-printer", 461, 170, "coral", High, scale: 1.6), P("candlestick", 519, 215, "rose", High, scale: 1.7), P("torn-bag", 459, 262, "paintBlue", High, scale: 1.6),
+                P("spilled-mug", 522, 320, "paintGreen", High, scale: 1.6), P("broken-umbrella", 460, 352, "paintLilac", High, scale: 1.5), P("leaky-tap", 520, 420, "coral", High, scale: 1.6),
+                P("wet-floor-sign", 458, 432, "petalYellow", High, scale: 1.5), P("flat-tire", 520, 506, "paintGreen", High, scale: 1.7), P("spilled-mug", 463, 506, "paintBlue", High, scale: 1.6));
         }
     }
 }

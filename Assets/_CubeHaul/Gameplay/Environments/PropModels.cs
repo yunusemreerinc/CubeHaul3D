@@ -200,6 +200,7 @@ namespace CubeHaul.Gameplay.Environments
             Icons();
             Packing();
             Bedroom();
+            Mishaps();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -787,6 +788,25 @@ namespace CubeHaul.Gameplay.Environments
                 Box(10.8, 8, 0, 2.4, 1.6, 3.4, "charcoal"), Box(0, 4.4, -5.2, 17, 1, 0.5, "metal"), Row(3, k => Ball(-5 + 5 * k, 7.6, -5.2, 2, k == 1 ? "gold" : "snow", 2, 1)));
             Add("cat-bowl", Cyl(0, 0.6, 0, 15, 1.2, "charcoal"), Cyl(0, 3, 0, 14, 4.6), Cyl(0, 5.4, 0, 12.4, 0.8, "snow"), Dome(0, 5.4, 0, 11, 3.4, "cocoa"), Ring(6, 0, 0, 3.4, (x, z, a) => Ball(x, 7.6, z, 2.4, "woodDark")), Ball(0, 8.6, 0, 2.6, "bark"), Ball(0, 2.8, -7, 3, "snow", 2.4, 0.8), Row(3, k => Ball(-1.8 + 1.8 * k, 4.6, -6.9, 1.2, "snow", 1.2, 0.8)));
             Add("ironing-board", Both(Box(3.4, 6.4, 0, 1.2, 15, 1.2, "metal", 0, 42)), Both(Box(5.6, 0.6, 0, 1.4, 1.2, 9, "charcoal")), Box(-2, 13, 0, 20, 1.6, 8.4), Ball(8, 13, 0, 8.4, null, 1.6, 8.4), Row(4, k => Box(-10 + 5 * k, 13.9, 0, 1.4, 0.3, 8.5, "wallCream")), Box(-4.4, 14.6, 0, 9, 1.2, 6.4, "metal"), Box(-4, 16.6, 0, 7.4, 3, 5, "paintBlue"), Box(-4, 20.4, 0, 7.4, 1.4, 1.8, "charcoal"), Row(2, k => Box(-7 + 6 * k, 19, 0, 1.4, 2.4, 1.6, "charcoal")));
+        }
+
+        // ---- A day when nothing goes right ----
+
+        static void Mishaps()
+        {
+            Add("spilled-mug", Ball(-7, 0.5, -1, 16, "cocoa", 1, 12), Ball(-12, 0.5, -5, 8, "cocoa", 1, 6), Ball(-3, 0.6, -6, 7, "cocoa", 1, 5), Rod(4, 5.4, 0, 11, 10.4), Rod(-1.8, 5.4, 0, 0.8, 11, "snow"), Rod(-2.1, 5.4, 0, 0.6, 8.6, "cocoa"), Rod(9.8, 5.4, 0, 0.8, 10.6, "snow"),
+                Box(4, 11.4, 0, 6.6, 1.4, 1.8), Rod(4, 5.4, 0, 2.4, 10.7, "snow"));
+            Add("flat-tire", Box(0, 1.8, 0, 19, 3.6, 8, "charcoal"), Disc(0, 9, 0, 18, 7.4, "charcoal"), Disc(0, 9.4, -0.6, 11.6, 7.4, "metal"), Disc(0, 9.4, -0.9, 9, 7.4), Disc(0, 9.4, -1.4, 3.4, 7.4, "snow"), Row(5, k => Ball(3.2 * Math.Cos(k * Math.PI * 0.4), 9.4 + 3.2 * Math.Sin(k * Math.PI * 0.4), -4.9, 1.4, "graphite")),
+                Box(8, 1.4, -4.6, 5, 0.8, 0.8, "metal", 0, 24), Box(10.2, 2.4, -4.6, 0.9, 2.4, 2, "metal", 0, 24));
+            Add("torn-bag", Box(0, 10, 0, 13, 13, 8, "woodLight"), Row(4, k => Pyr(-4.9 + 3.25 * k, 17.6, 0, 3.25, 3, 8, "woodLight")), Box(0, 11, -4.1, 13.1, 3, 0.4), Both(Box(3.4, 20.4, -2, 1, 6, 0.6, "woodDark", 0, 12)), Box(0, 23.2, -2, 6, 1, 0.6, "woodDark"), Box(-1, 3.4, 0, 10, 3, 7, "night"),
+                Ball(-6.4, 2.6, -5, 5.2, "pumpkin"), Ball(0.4, 2.4, -7, 4.8, "paintRed"), Ball(6.8, 2.6, -4.4, 5.2, "pumpkin"), Ball(9.6, 2, 1, 4, "leafLight"), Box(-10, 1.4, 1, 3, 2.6, 9, "sand", 24), Ball(0.4, 4.9, -7, 1.4, "leaf"));
+            Add("broken-umbrella", Ball(0, 0.5, 0, 20, "water", 0.9, 15), Cyl(0, 9, 0, 1.2, 18, "metal"), Row(8, k => { double a = k * Math.PI / 4, x = Math.Sin(a), z = Math.Cos(a); return Box(6.4 * x, 9.4, 6.4 * z, 7.6, 1, 9, k % 2 == 0 ? null : "snow", k * 45, 0, k == 3 ? 24 : -24); }),
+                Row(8, k => { double a = (k + 0.5) * Math.PI / 4; return Ball(11 * Math.Sin(a), 11.4, 11 * Math.Cos(a), 1.4, "metal"); }), Cyl(0, 18.6, 0, 2.2, 3, "woodDark"), Box(1.6, 20.4, 0, 4.4, 1.6, 1.8, "woodDark"), Box(3.4, 19, 0, 1.4, 2.6, 1.8, "woodDark"), Box(9.4, 10, -9, 0.7, 8, 0.7, "metal", 0, -40));
+            Add("candlestick", Cyl(0, 0.8, 0, 14, 1.6), Cyl(0, 2, 0, 11, 1, "gold"), Cyl(0, 3.6, 0, 6, 2.4), Cyl(0, 9.6, 0, 4.6, 11, "snow"), Ball(1.8, 11.4, -1.6, 1.8, "snow", 5), Ball(-2, 13, -1, 1.6, "snow", 4), Cyl(0, 15.6, 0, 0.7, 1.6, "charcoal"), Ball(0, 18, 0, 4, "coneOrange", 5), Cone(0, 21.2, 0, 3.4, 5, "coneOrange"), Ball(0, 17.6, -1, 2.4, "lampLight", 3.6), Box(8, 2.2, 0, 4, 1.2, 1.4));
+            Add("leaky-tap", Box(0, 1, 5, 14, 2, 8, "stone"), Cyl(0, 10, 6, 3.6, 18, "metal"), Box(0, 18.4, 2, 3.4, 3.4, 11, "metal"), Cyl(0, 16.2, -3, 3.2, 3.6, "metal"), Cyl(0, 21, 5, 1.6, 3, "graphite"), Cyl(0, 22.8, 5, 9, 1.8), Cyl(0, 23.9, 5, 5.4, 0.5, "snow"), Ball(0, 24, 5, 3), Ball(0, 12, -3, 2.2, "water", 3.2), Cyl(0, 3.2, -3, 11, 6), Cyl(0, 6.3, -3, 11.6, 0.8, "snow"), Cyl(0, 6.6, -3, 9.6, 0.5, "water"), Ball(6.4, 0.4, -7, 7, "water", 0.7, 5));
+            Add("jammed-printer", Box(0, 6, 0, 23, 11, 15), Box(0, 12, 1.6, 21, 1.4, 12, "graphite"), Box(0, 18, 6, 15, 12, 0.8, "snow", 0, 0, 12), Row(3, k => Box(0, 15.4 + 2.4 * k, 4.9 - 0.4 * k, 10, 0.7, 0.4, "ice")), Box(0, 5, -7.5, 17, 4, 0.5, "night"), Box(-2.6, 4.6, -9, 8, 3, 4.4, "snow", 18, 14), Box(3.2, 4, -9.6, 7, 2.6, 5, "paper", -22, -12), Pyr(0, 6, -9.4, 5, 3.6, 4, "snow", 30),
+                Box(7.4, 10, -7.6, 4, 1.6, 0.5, "paintRed"), Box(-8.4, 10, -7.6, 1.6, 1.6, 0.5, "lime"), Both(Box(9, 0.4, -5, 3, 0.8, 3, "charcoal")));
+            Add("wet-floor-sign", Box(0, 10, -3, 12, 19, 1.4, null, 0, 0, 14), Box(0, 10, 3, 12, 19, 1.4, null, 0, 0, -14), Box(0, 19.6, 0, 6, 1.4, 1.8, "charcoal"), Pyr(0, 13, -4.2, 8, 7, 0.8, "charcoal", 0, 0, 14), Pyr(0, 12.8, -4.8, 5, 4.4, 0.8, "gold", 0, 0, 14), Box(0, 6, -5.2, 7, 1.2, 0.6, "charcoal", 0, 0, 14), Box(0, 3.6, -5.8, 7, 1.2, 0.6, "charcoal", 0, 0, 14), Ball(-3, 0.4, -9, 12, "water", 0.7, 5));
         }
     }
 }

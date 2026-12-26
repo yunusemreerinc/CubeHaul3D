@@ -35,6 +35,8 @@ namespace CubeHaul.Gameplay.Visual
         Cardboard,
         /// <summary>Morning's bedroom: a pale patchwork quilt, stitched, with suns, moons and stripes on its patches.</summary>
         Quilt,
+        /// <summary>Little Troubles' floor: pale tiles, one mended with a sticking plaster, one cracked, one with a coffee ring.</summary>
+        Mended,
     }
 
     /// <summary>

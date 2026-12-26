@@ -2781,6 +2781,47 @@
         { "kind": "nightstand", "x": 520, "y": 508, "color": "paintGreen", "detail": "high", "scale": 1.6 },
         { "kind": "cat-bowl", "x": 459, "y": 510, "color": "gold", "detail": "high", "scale": 1.8 }
       ]
+    },
+    {
+      "id": "mishap-corner", "name": "Mishap Corner", "ground": "mended", "groundTint": "#ffffff",
+      "light": { "sun": "#fdf7ec", "intensity": 1.15, "sky": "#dcdee2", "equator": "#b0b2b4", "ground": "#74746e" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "jammed-printer", "x": 28, "y": 510, "color": "paintBlue", "detail": "low", "scale": 1.2 },
+        { "kind": "spilled-mug", "x": 72, "y": 510, "color": "paintRed", "detail": "low", "scale": 1.2 },
+        { "kind": "candlestick", "x": 111, "y": 511, "color": "teal", "detail": "low", "scale": 1.15 },
+        { "kind": "flat-tire", "x": 311, "y": 510, "color": "coral", "detail": "low", "scale": 1.25 },
+        { "kind": "torn-bag", "x": 353, "y": 510, "color": "paintGreen", "detail": "low", "scale": 1.15 },
+        { "kind": "leaky-tap", "x": 397, "y": 509, "color": "pumpkin", "detail": "low", "scale": 1.2 },
+        { "kind": "wet-floor-sign", "x": 50, "y": 478.5, "color": "petalYellow", "detail": "medium", "scale": 0.6 },
+        { "kind": "candlestick", "x": 90.4, "y": 479, "color": "rose", "detail": "medium", "scale": 0.65 },
+        { "kind": "candlestick", "x": 332.2, "y": 479, "color": "paintBlue", "detail": "medium", "scale": 0.65 },
+        { "kind": "wet-floor-sign", "x": 376.4, "y": 478.5, "color": "petalYellow", "detail": "medium", "scale": 0.6 },
+        { "kind": "candlestick", "x": 4.8, "y": 140, "color": "paintLilac", "detail": "medium", "scale": 0.5 },
+        { "kind": "wet-floor-sign", "x": 415.2, "y": 175, "color": "petalYellow", "detail": "medium", "scale": 0.55 },
+        { "kind": "wet-floor-sign", "x": 4.8, "y": 255, "color": "petalYellow", "detail": "medium", "scale": 0.55 },
+        { "kind": "candlestick", "x": 415.2, "y": 290, "color": "teal", "detail": "medium", "scale": 0.5 },
+        { "kind": "candlestick", "x": 4.8, "y": 370, "color": "coral", "detail": "medium", "scale": 0.5 },
+        { "kind": "wet-floor-sign", "x": 415.2, "y": 405, "color": "petalYellow", "detail": "medium", "scale": 0.55 },
+        { "kind": "broken-umbrella", "x": -41, "y": 170, "color": "paintRed", "detail": "high", "scale": 1.5 },
+        { "kind": "flat-tire", "x": -102, "y": 215, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "leaky-tap", "x": -40, "y": 262, "color": "paintLilac", "detail": "high", "scale": 1.6 },
+        { "kind": "torn-bag", "x": -100, "y": 320, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "spilled-mug", "x": -37, "y": 350, "color": "teal", "detail": "high", "scale": 1.6 },
+        { "kind": "jammed-printer", "x": -100, "y": 420, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "candlestick", "x": -40, "y": 436, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "broken-umbrella", "x": -102, "y": 508, "color": "paintYellow", "detail": "high", "scale": 1.5 },
+        { "kind": "wet-floor-sign", "x": -39, "y": 502, "color": "petalYellow", "detail": "high", "scale": 1.5 },
+        { "kind": "jammed-printer", "x": 461, "y": 170, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "candlestick", "x": 519, "y": 215, "color": "rose", "detail": "high", "scale": 1.7 },
+        { "kind": "torn-bag", "x": 459, "y": 262, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "spilled-mug", "x": 522, "y": 320, "color": "paintGreen", "detail": "high", "scale": 1.6 },
+        { "kind": "broken-umbrella", "x": 460, "y": 352, "color": "paintLilac", "detail": "high", "scale": 1.5 },
+        { "kind": "leaky-tap", "x": 520, "y": 420, "color": "coral", "detail": "high", "scale": 1.6 },
+        { "kind": "wet-floor-sign", "x": 458, "y": 432, "color": "petalYellow", "detail": "high", "scale": 1.5 },
+        { "kind": "flat-tire", "x": 520, "y": 506, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "spilled-mug", "x": 463, "y": 506, "color": "paintBlue", "detail": "high", "scale": 1.6 }
+      ]
     }
   ]
 }

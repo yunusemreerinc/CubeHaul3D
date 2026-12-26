@@ -85,6 +85,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Apps: return Apps;
                 case GroundKind.Cardboard: return Cardboard;
                 case GroundKind.Quilt: return Quilt;
+                case GroundKind.Mended: return Mended;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -851,6 +852,34 @@ namespace CubeHaul.Gameplay.Visual
             c = Shade(c, -0.10 * Math.Max(0, 1 - edge / 2.2));
             double along = Math.Abs(u) > Math.Abs(v) ? v : u;
             return Mix(c, Rgb(0xfffaf2), 0.9 * Cover(Math.Max(Math.Abs(edge - 3.2) - 0.55, Math.Abs((along + 40) % 5 - 2.5) - 1.5)));
+        }
+
+        static (byte, byte, byte) Mended(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20, edge = 20 - Math.Max(Math.Abs(u), Math.Abs(v));
+            (byte, byte, byte) c = Shade(Mix(Rgb(0xe3e9ee), Rgb(0xedf0f0), Rnd(i, j, 211)), Grain(x, y, 83, -0.025));
+            int kind = (i * 3 + j * 5) % 7;
+            double turn = 0.5 + Rnd(i, j, 212) * 2.2, a = u * Math.Cos(turn) + v * Math.Sin(turn), b = v * Math.Cos(turn) - u * Math.Sin(turn), r = Dist(u, v);
+            // A crack across the tile, forked once.
+            double crack = Math.Min(Math.Abs(b - 1.6 * Math.Sin(a * 0.55) - 0.8 * Math.Sin(a * 1.3)) - 0.45, a < 2 ? 9 : Math.Abs(b - (a - 2) * 0.7) - 0.4);
+            if (kind == 1 || kind == 4) c = Mix(c, Rgb(0xb9c3cb), 0.9 * Cover(Math.Max(crack, 1.5 - edge)));
+            if (kind == 1)
+            {
+                // The plaster over it: a rounded strip, its pad, and the little holes.
+                double along = Math.Max(0, Math.Abs(b) - 8), strip = Dist(along, a) - 4.6;
+                double holes = Math.Abs(b) < 5 ? 9 : Dist(Math.Abs(Math.Abs(b) - 8.4) - 1.5, Math.Abs(a) - 1.6) - 0.55;
+                c = Mix(c, Rgb(0xf0cfae), Cover(strip));
+                c = Mix(c, Rgb(0xf8e6d2), Cover(Math.Max(Math.Abs(b) - 4, Math.Abs(a) - 3.4)));
+                c = Mix(c, Rgb(0xd9b08c), 0.8 * Cover(holes));
+            }
+            else if (kind == 5)
+            {
+                // Where a cup stood: a ring that does not quite close, and a drip.
+                double ring = Math.Abs(r - 8.6) - (0.9 + 0.5 * Math.Sin(Math.Atan2(v, u) + turn));
+                c = Mix(c, Rgb(0xd3b698), 0.8 * Cover(Math.Min(ring, Dist(a - 12.4, b) - 1.5)));
+            }
+            return Mix(c, Rgb(0xcbd4db), Cover(edge - 0.7));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)
