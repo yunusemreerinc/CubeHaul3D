@@ -205,18 +205,19 @@ namespace CubeHaul.Tests.PlayMode
         {
             GameSessionDriver driver = Launch();
             LevelCatalog catalog = driver.Catalog;
-            // Everything before Letter Z done (as if played): two levels of each theme before it opens the next.
-            foreach (string id in new[] { "fish", "chick", "leaf", "tulip", "car", "scooter" }.Concat("abcdefghijklmnopqrstuvwxy".Select(c => "letter-" + c)))
+            // Everything before Letters' last level done (as if played): two levels of each theme before it opens the next.
+            string[] letters = Themes().Find("letters").LevelIds.ToArray();
+            foreach (string id in new[] { "fish", "chick", "leaf", "tulip", "car", "scooter" }.Concat(letters.Take(letters.Length - 1)))
                 catalog.Complete(catalog.IndexOf(id));
-            Assert.That(driver.OpenLevel("letter-z"), Is.True);
-            Assert.That(driver.IsLastLevel, Is.True, "Letter Z ends Letters");
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("26/26 · Letter Z"));
-            // Letters' Expert level, played to the win in the scene.
+            Assert.That(driver.OpenLevel("small-abc"), Is.True);
+            Assert.That(driver.IsLastLevel, Is.True, "a b c on the Shelf ends Letters");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("65/65 · a b c on the Shelf"));
+            // Letters' final, played to the win in the scene.
             yield return Win(driver);
             Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("All themes"));
             scene.Flow.NextButton.onClick.Invoke();
             Assert.That(scene.Menu.Page, Is.EqualTo(MenuPage.Themes));
-            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("26/26 levels"));
+            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("65/65 levels"));
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("animal-firefly"), "the first level still to play");
         }
 
@@ -234,28 +235,28 @@ namespace CubeHaul.Tests.PlayMode
         [UnityTest]
         public IEnumerator AThemesLevelsScrollWhenTheyDoNotFit()
         {
-            // Letters is A to Z: 26 tiles, nine rows, more than a screen. They scroll under the title.
+            // Letters is A to Z, the six Turkish letters and the thirty-three small ones: 65 tiles, twenty-two rows, more than a screen. They scroll under the title.
             GameSessionDriver driver = Launch();
             driver.UnlockAllLevels = true;
             ThemeMenuView menu = scene.Menu;
             Assert.That(menu.ShowLevels(driver.Catalog.Layout.IndexOfTheme("letters")), Is.True);
             yield return null;
-            Assert.That(menu.Tiles.Count, Is.EqualTo(26));
-            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 26).Select(n => n.ToString())));
+            Assert.That(menu.Tiles.Count, Is.EqualTo(65));
+            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 65).Select(n => n.ToString())));
             UnityEngine.UI.ScrollRect scroll = menu.LevelScroll;
             Assert.That(scroll, Is.Not.Null);
             Assert.That((scroll.vertical, scroll.horizontal), Is.EqualTo((true, false)));
             Rect view = ScreenRectOf(scroll.viewport);
             Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height), "taller than the screen");
-            RectTransform first = (RectTransform)menu.Tiles[0].Button.transform, last = (RectTransform)menu.Tiles[25].Button.transform;
+            RectTransform first = (RectTransform)menu.Tiles[0].Button.transform, last = (RectTransform)menu.Tiles[64].Button.transform;
             Assert.That(Within(ScreenRectOf(first), view), Is.True, "A shows at the top");
-            Assert.That(Within(ScreenRectOf(last), view), Is.False, "Z is further down");
+            Assert.That(Within(ScreenRectOf(last), view), Is.False, "the last is further down");
             Assert.That(ScreenRectOf(scroll.viewport).yMax, Is.LessThanOrEqualTo(ScreenRectOf(menu.Title.rectTransform).yMin + 0.5f), "the tiles stay under the title");
-            // Scrolled to the bottom, Z is on screen and takes a real tap.
+            // Scrolled to the bottom, the last is on screen and takes a real tap.
             scroll.verticalNormalizedPosition = 0;
             yield return null;
-            Assert.That(Within(ScreenRectOf(last), view), Is.True, "Z scrolled into view");
-            Assert.That(Pressed(last), Is.SameAs(menu.Tiles[25].Button));
+            Assert.That(Within(ScreenRectOf(last), view), Is.True, "the last scrolled into view");
+            Assert.That(Pressed(last), Is.SameAs(menu.Tiles[64].Button));
             Assert.That(Within(ScreenRectOf(first), view), Is.False, "A scrolled out");
             // Animals (154 tiles, fifty-two rows) scrolls too, and opens at its top: Fish on screen, Fox further down.
             menu.BackButton.onClick.Invoke();

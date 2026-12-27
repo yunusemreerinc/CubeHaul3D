@@ -67,7 +67,9 @@ namespace CubeHaul.Tests.EditMode
             {
                 string[] mine = Plan.Where(p => p.ThemeId == t.ThemeId).Select(p => p.LevelId).ToArray();
                 Assert.That(mine.Length, Is.EqualTo(t.ThemeId == "food" ? 0 : 12), t.ThemeId);
-                Assert.That(t.LevelIds.Skip(t.LevelIds.Count - mine.Length), Is.EqualTo(mine), t.ThemeId + ": at its end");
+                // The small letters l to ü came later, between k and Letters' final (StarterPackTests has their place).
+                string[] theirs = t.LevelIds.Where(id => !StarterPack.SmallLetterIds.Contains(id)).ToArray();
+                Assert.That(theirs.Skip(theirs.Length - mine.Length), Is.EqualTo(mine), t.ThemeId + ": at its end");
             }
             string[] played = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).ToArray();
             Assert.That(played.Length, Is.GreaterThanOrEqualTo(100));
@@ -215,10 +217,13 @@ namespace CubeHaul.Tests.EditMode
 
         // ---- Old saves ----
 
+        /// <summary>A theme's levels an old player could have: without the small letters l to ü, which came after Task 60's a to k.</summary>
+        static List<string> EarlierOf(string themeId) => TestLevels.ClassicOf(themeId).Except(StarterPack.SmallLetterIds).ToList();
+
         /// <summary>The themes as they were before Task 60.</summary>
         static ThemeSet EarlierThemes() => ThemeSet.Of(TestLevels.Themes.Themes.Select(t => new ThemeDefinition
         {
-            ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = TestLevels.ClassicOf(t.ThemeId),
+            ThemeId = t.ThemeId, Name = t.Name, UnlockAfter = t.UnlockAfter, LevelIds = EarlierOf(t.ThemeId),
         }).ToArray()).WithRetired(TestLevels.Themes.Retired);
 
         static LevelCatalog Catalog(PlayerProgress p, ThemeSet themes = null) =>
@@ -234,13 +239,13 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void NothingAnOldPlayerHadIsLockedOrLost()
         {
-            string[] classic = TestLevels.Themes.Themes.SelectMany(t => TestLevels.ClassicOf(t.ThemeId)).ToArray();
+            string[] classic = TestLevels.Themes.Themes.SelectMany(t => EarlierOf(t.ThemeId)).ToArray();
             var random = new Random(60);
             var players = new List<string[]>
             {
                 new string[0], new[] { "fish" }, new[] { "fish", "chick" }, TestLevels.ClassicOf("animals").ToArray(), classic,
             };
-            for (int k = 0; k < 6; k++) players.Add(TestLevels.Themes.Themes.SelectMany(t => TestLevels.ClassicOf(t.ThemeId).Take(random.Next(95))).ToArray());
+            for (int k = 0; k < 6; k++) players.Add(TestLevels.Themes.Themes.SelectMany(t => EarlierOf(t.ThemeId).Take(random.Next(95))).ToArray());
             ThemeSet earlier = EarlierThemes();
             foreach (string[] won in players)
             {
@@ -261,7 +266,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void AFinishedPlayersSaveOpensTheNewLevelsAndKeepsEverythingElse()
         {
-            PlayerProgress old = Won(TestLevels.Themes.Themes.SelectMany(t => TestLevels.ClassicOf(t.ThemeId)));
+            PlayerProgress old = Won(TestLevels.Themes.Themes.SelectMany(t => EarlierOf(t.ThemeId)));
             old.SelectedLevelId = "fox-very-easy";
             old.TutorialVersion = 1;
             old.Record(new LevelResult("fish-very-easy", true, 0, 0));

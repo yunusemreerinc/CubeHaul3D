@@ -67,10 +67,13 @@ namespace CubeHaul.Tests.EditMode
                 // Then Task 60's sixty with mechanics, in its plan's order, the forty-eight more animals and last the twenty-four more dishes.
                 .Concat(ContentPackTests.PlannedIds)
                 .Concat(StarterPack.MoreAnimalIds)
-                .Concat(StarterPack.MoreFoodIds), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (628 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.MoreFoodIds)
+                // The six Turkish letters, and last the small letters l to ü.
+                .Concat(StarterPack.TurkishLetterIds)
+                .Concat(StarterPack.SmallLetterIds), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (655 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(629));
+            Assert.That(repo.Count, Is.EqualTo(656));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

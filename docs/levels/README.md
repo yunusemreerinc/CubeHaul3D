@@ -1586,51 +1586,159 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Letter Z](letter-z.png)
 
-### 27. Small a
+### 27. Letter Ç
+
+![Letter Ç](letter-c-cedilla.png)
+
+### 28. Letter Ğ
+
+![Letter Ğ](letter-g-breve.png)
+
+### 29. Letter İ
+
+![Letter İ](letter-dotted-i.png)
+
+### 30. Letter Ö
+
+![Letter Ö](letter-o-umlaut.png)
+
+### 31. Letter Ş
+
+![Letter Ş](letter-s-cedilla.png)
+
+### 32. Letter Ü
+
+![Letter Ü](letter-u-umlaut.png)
+
+### 33. Small a
 
 ![Small a](small-a.png)
 
-### 28. Small b
+### 34. Small b
 
 ![Small b](small-b.png)
 
-### 29. Small c
+### 35. Small c
 
 ![Small c](small-c.png)
 
-### 30. Small d
+### 36. Small d
 
 ![Small d](small-d.png)
 
-### 31. Small e
+### 37. Small e
 
 ![Small e](small-e.png)
 
-### 32. Small f
+### 38. Small f
 
 ![Small f](small-f.png)
 
-### 33. Small g
+### 39. Small g
 
 ![Small g](small-g.png)
 
-### 34. Small h
+### 40. Small h
 
 ![Small h](small-h.png)
 
-### 35. Small i
+### 41. Small i
 
 ![Small i](small-i.png)
 
-### 36. Small j
+### 42. Small j
 
 ![Small j](small-j.png)
 
-### 37. Small k
+### 43. Small k
 
 ![Small k](small-k.png)
 
-### 38. a b c on the Shelf
+### 44. Small l
+
+![Small l](small-l.png)
+
+### 45. Small m
+
+![Small m](small-m.png)
+
+### 46. Small n
+
+![Small n](small-n.png)
+
+### 47. Small o
+
+![Small o](small-o.png)
+
+### 48. Small p
+
+![Small p](small-p.png)
+
+### 49. Small q
+
+![Small q](small-q.png)
+
+### 50. Small r
+
+![Small r](small-r.png)
+
+### 51. Small s
+
+![Small s](small-s.png)
+
+### 52. Small t
+
+![Small t](small-t.png)
+
+### 53. Small u
+
+![Small u](small-u.png)
+
+### 54. Small v
+
+![Small v](small-v.png)
+
+### 55. Small w
+
+![Small w](small-w.png)
+
+### 56. Small x
+
+![Small x](small-x.png)
+
+### 57. Small y
+
+![Small y](small-y.png)
+
+### 58. Small z
+
+![Small z](small-z.png)
+
+### 59. Small ç
+
+![Small ç](small-c-cedilla.png)
+
+### 60. Small ğ
+
+![Small ğ](small-g-breve.png)
+
+### 61. Small ı
+
+![Small ı](small-dotless-i.png)
+
+### 62. Small ö
+
+![Small ö](small-o-umlaut.png)
+
+### 63. Small ş
+
+![Small ş](small-s-cedilla.png)
+
+### 64. Small ü
+
+![Small ü](small-u-umlaut.png)
+
+### 65. a b c on the Shelf
 
 ![a b c on the Shelf](small-abc.png)
 

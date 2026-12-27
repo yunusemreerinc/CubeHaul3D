@@ -131,7 +131,7 @@ yalnız okur. Ayrıntılar: [docs/GALLERY.md](docs/GALLERY.md).
 **Bölüm editörü** (Görev 21, 59; **CubeHaul ▸ Level Editor**) her mekaniğin bölümünü ve boss'u kod yazmadan yapar, doğrular,
 çözümünü gösterir ve dener; kataloğa yalnız doğrulanmış yeni bölüm girer. Ayrıntılar: [docs/LEVEL_EDITOR.md](docs/LEVEL_EDITOR.md).
 
-**İçerik paketi** (Görev 60): oyunda 6 temada **556 bölüm** var, 496'sı klasik, 60'ı mekanikli. Mekanikliler beş temanın
+**İçerik paketi** (Görev 60): oyunda 6 temada **655 bölüm** var, 595'i klasik, 60'ı mekanikli. Mekanikliler beş temanın
 sonunda; yeni kural ilk karşılaşmada başlangıç ekranında kısaca anlatılır, hepsi boostersız kazanılır. Ayrıntılar:
 [docs/CONTENT_PACK_100.md](docs/CONTENT_PACK_100.md), sayılar: [docs/CONTENT_REPORT.md](docs/CONTENT_REPORT.md), son test
 sonuçları: [docs/REGRESSION_REPORT.md](docs/REGRESSION_REPORT.md).
@@ -293,8 +293,8 @@ Sahnedeki garaj testleri PlayMode'da (`GarageSceneTests`); bunlar yalnızca Unit
 
 Oyundaki her tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`),
 Nature bahçe (`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Fruits meyve bahçesi
-(`orchard`), Food piknik (`picnic`). Raftaki 78 temanın 68'inin de kendi ortamı hazır (atölye, deniz tabanı, ay
-üssü, kış, sınıf…); 10'unun henüz yok, onlar düz ahşap masayı gösteriyor.
+(`orchard`), Food piknik (`picnic`). Raftaki 80 temanın 68'inin de kendi ortamı hazır (atölye, deniz tabanı, ay
+üssü, kış, sınıf…); 12'sinin henüz yok, onlar düz ahşap masayı gösteriyor.
 
 - **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
   değişmiyor.

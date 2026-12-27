@@ -547,6 +547,20 @@
       "unlockAfter": 2,
       "levels": ["origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography", "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium", "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut", "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album"],
       "visual": { "cover": "embroidery-hoop", "cardColor": "#c98a1b", "cardShade": "#865808", "boardColor": "#fdf7ea", "tableTint": "#f7ecd3", "truckVariant": "standard", "environment": "craft-room" }
+    },
+    {
+      "themeId": "gym",
+      "name": "Gym",
+      "unlockAfter": 2,
+      "levels": ["gym-treadmill", "gym-exercise-bike", "gym-elliptical-trainer", "gym-battle-ropes", "gym-aerobic-step", "gym-weight-bench", "gym-exercise-ball", "gym-yoga-mat", "gym-leg-press", "gym-kettlebell", "gym-jump-rope", "gym-resistance-band", "gym-weight-plate", "gym-squat-rack", "gym-foam-roller", "gym-medicine-ball", "gym-pull-up-bar", "gym-suspension-trainer", "gym-protein-bar", "gym-gym-bag", "gym-protein-shaker", "gym-ab-roller", "gym-chalk-bag", "gym-lifting-belt"],
+      "visual": { "cover": "gym-kettlebell", "cardColor": "#3fae8a", "cardShade": "#237059", "boardColor": "#ebf9f3", "tableTint": "#dbf3e9", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "symbols",
+      "name": "Symbols",
+      "unlockAfter": 2,
+      "levels": ["sym-inverted-question-mark", "sym-underscore", "sym-enter-key", "sym-vertical-bar", "sym-comma", "sym-guillemets", "sym-section-sign", "sym-pound-sign", "sym-lira-sign", "sym-hash-sign", "sym-space-bar", "sym-shift-key", "sym-backtick", "sym-rupee-sign", "sym-round-brackets", "sym-left-arrow-key", "sym-ellipsis", "sym-acute-accent", "sym-semicolon", "sym-question-mark", "sym-plus-sign", "sym-dollar-sign", "sym-diaeresis", "sym-equals-sign", "sym-degree-sign", "sym-control-key", "sym-apostrophe", "sym-menu-key", "sym-colon", "sym-ampersand", "sym-exclamation-mark", "sym-angle-brackets", "sym-inverted-exclamation-mark", "sym-down-arrow-key", "sym-e-acute", "sym-tilde", "sym-period", "sym-euro-sign", "sym-up-arrow-key", "sym-fn-key", "sym-hyphen", "sym-quotation-marks", "sym-backslash", "sym-at-sign", "sym-asterisk", "sym-tab-key", "sym-right-arrow-key", "sym-end-key", "sym-yen-sign", "sym-page-down-key", "sym-caret", "sym-percent-sign", "sym-pilcrow", "sym-function-keys", "sym-one-half-sign", "sym-scroll-lock-key", "sym-page-up-key", "sym-caps-lock-key", "sym-backspace-key", "sym-num-lock-key", "sym-media-keys", "sym-home-key", "sym-slash", "sym-alt-gr-key", "sym-insert-key", "sym-escape-key", "sym-square-brackets", "sym-delete-key", "sym-alt-key", "sym-pause-key", "sym-print-screen-key", "sym-curly-braces"],
+      "visual": { "cover": "sym-at-sign", "cardColor": "#5b6ee1", "cardShade": "#34429c", "boardColor": "#eef1ff", "tableTint": "#e0e6fb", "truckVariant": "standard" }
     }
   ]
 }

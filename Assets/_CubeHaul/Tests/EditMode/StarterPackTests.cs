@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols and the twenty-one small letters");
         }
 
         [Test]
@@ -4466,8 +4466,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(hobbies.LevelIds, Is.EqualTo(StarterPack.HobbyIds), "the theme is the twenty-four, the easiest first");
             Assert.That(hobbies.Visual.Cover, Is.EqualTo("embroidery-hoop"));
             Assert.That(hobbies.Visual.Environment, Is.EqualTo("craft-room"));
-            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("hobbies"), "on the shelf, after the Grocery");
-            Assert.That(ThemeBefore("hobbies"), Is.EqualTo("grocery"));
+            Assert.That(ThemeBefore("hobbies"), Is.EqualTo("grocery"), "on the shelf, after the Grocery");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Origami", "Knitting Needles", "Macrame", "Birdhouse Building", "Miniature Painting", "Pyrography",
                 "Sand Art", "RC Car", "Leatherwork", "Model Airplane", "Needle Felting", "Terrarium",
                 "Cross-Stitch", "Crochet Hook", "Embroidery Hoop", "Beading", "Paper Quilling", "Linocut",
@@ -4485,6 +4484,83 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
                 Assert.That(level.Picture.Palette.Length, Is.InRange(8, 12), e.LevelId);
+            }
+        }
+
+        [Test]
+        public void TheGymIsTwentyFourThingsToTrainWithByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadGym();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GymIds));
+            ThemeDefinition gym = Themes().Find("gym");
+            Assert.That(gym.Name, Is.EqualTo("Gym"));
+            Assert.That(gym.LevelIds, Is.EqualTo(StarterPack.GymIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("gym"), Is.EqualTo("hobbies"), "on the shelf, after Hobbies");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Treadmill", "Exercise Bike", "Elliptical Trainer", "Battle Ropes", "Aerobic Step", "Weight Bench",
+                "Exercise Ball", "Yoga Mat", "Leg Press", "Kettlebell", "Jump Rope", "Resistance Band",
+                "Weight Plate", "Squat Rack", "Foam Roller", "Medicine Ball", "Pull Up Bar", "Suspension Trainer",
+                "Protein Bar", "Gym Bag", "Protein Shaker", "Ab Roller", "Chalk Bag", "Lifting Belt"
+            }));
+            // None of them is a level of another theme (Sports has the games and their fields, here
+            // is the room to train in): every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "gym").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("gym", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // to train with, on the theme's pale mint.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#cdeee0"), e.LevelId + ": the pale mint");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheSymbolsAreSeventyTwoKeysOfAKeyboardByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadSymbols();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SymbolIds));
+            ThemeDefinition symbols = Themes().Find("symbols");
+            Assert.That(symbols.Name, Is.EqualTo("Symbols"));
+            Assert.That(symbols.LevelIds, Is.EqualTo(StarterPack.SymbolIds), "the theme is the seventy-two, the easiest first");
+            Assert.That(ThemeBefore("symbols"), Is.EqualTo("gym"), "on the shelf, after Gym");
+            Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("symbols"));
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Inverted Question Mark", "Underscore", "Enter Key", "Vertical Bar", "Comma", "Guillemets",
+                "Section Sign", "Pound Sign", "Lira Sign", "Hash Sign", "Space Bar", "Shift Key", "Backtick",
+                "Rupee Sign", "Round Brackets", "Left Arrow Key", "Ellipsis", "Acute Accent", "Semicolon",
+                "Question Mark", "Plus Sign", "Dollar Sign", "Diaeresis", "Equals Sign", "Degree Sign", "Control Key",
+                "Apostrophe", "Menu Key", "Colon", "Ampersand", "Exclamation Mark", "Angle Brackets",
+                "Inverted Exclamation Mark", "Down Arrow Key", "E Acute", "Tilde", "Period", "Euro Sign",
+                "Up Arrow Key", "Fn Key", "Hyphen", "Quotation Marks", "Backslash", "At Sign", "Asterisk", "Tab Key",
+                "Right Arrow Key", "End Key", "Yen Sign", "Page Down Key", "Caret", "Percent Sign", "Pilcrow",
+                "Function Keys", "One Half Sign", "Scroll Lock Key", "Page Up Key", "Caps Lock Key", "Backspace Key",
+                "Num Lock Key", "Media Keys", "Home Key", "Slash", "Alt Gr Key", "Insert Key", "Escape Key",
+                "Square Brackets", "Delete Key", "Alt Key", "Pause Key", "Print Screen Key", "Curly Braces"
+            }));
+            // None of them is a level of another theme (Math has its signs, Emojis its keycaps):
+            // every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "symbols").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("symbols", e.Name)));
+                // 48 x 48, every cell filled: a key or a few, on the theme's pale blue.
+                Assert.That((level.Picture.Width, level.Picture.Height, level.Picture.CubeCount), Is.EqualTo((48, 48, 48 * 48)), e.LevelId);
+                Assert.That(level.Picture.Palette, Does.Contain("#d9e2f5"), e.LevelId + ": the pale blue");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
@@ -4603,22 +4679,58 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelPack pack = StarterPack.ReadLetters();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
-            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LetterIds));
-            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo(StarterPack.LetterIds), "the Letters theme is the English alphabet, A first");
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LetterIds.Concat(StarterPack.SmallLetterIds)));
+            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo(StarterPack.LetterIds.Concat(StarterPack.SmallLetterIds)), "the Letters theme is the English alphabet, A first, then the six Turkish letters, then the small ones");
             LevelRepository repo = Repo();
-            foreach (LevelPackEntry e in pack.Levels)
+            foreach (LevelPackEntry e in pack.Levels.Take(StarterPack.LetterIds.Length))
             {
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("letters", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                Assert.That(level.Name, Is.EqualTo("Letter " + e.LevelId.Substring(7).ToUpperInvariant()));
-                // cube-hunt's design: 32 x 40, a dark background and the letter in three color bands.
+                int turkish = System.Array.IndexOf(StarterPack.TurkishLetterIds, e.LevelId);
+                Assert.That(level.Name, Is.EqualTo("Letter " + (turkish >= 0 ? "ÇĞİÖŞÜ".Substring(turkish, 1) : e.LevelId.Substring(7).ToUpperInvariant())));
+                // cube-hunt's design: 32 x 40, a dark background and the letter in three color bands (the Turkish ones' marks too).
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((32, 40)));
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
                 Assert.That(level.Edges, Is.EqualTo(OpenEdges.Bottom));
+            }
+        }
+
+        [Test]
+        public void TheSmallLettersGoOnFromTheMechanicPacksAToK()
+        {
+            LevelRepository repo = Repo();
+            string[] theme = Themes().Find("letters").LevelIds.ToArray(), small = StarterPack.SmallLetterIds;
+            string[] aToK = "abcdefghijk".Select(c => "small-" + c).ToArray();
+            Assert.That(theme.Skip(StarterPack.LetterIds.Length), Is.EqualTo(aToK.Concat(small).Concat(new[] { "small-abc" })), "after k, before the theme's final");
+            // Every letter of the English and the Turkish alphabet, big and small.
+            string[] names = theme.Select(id => repo.Get(id).Name).ToArray();
+            Assert.That(names.Where(n => n.StartsWith("Letter ")).Select(n => n.Substring(7)), Is.EquivalentTo("ABCDEFGHIJKLMNOPQRSTUVWXYZÇĞİÖŞÜ".Select(c => c.ToString())));
+            Assert.That(names.Where(n => n.StartsWith("Small ")).Select(n => n.Substring(6)), Is.EquivalentTo("abcdefghijklmnopqrstuvwxyzçğıöşü".Select(c => c.ToString())));
+            double[] win = small.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+            for (int i = 1; i < win.Length; i++)
+            {
+                Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), small[i] + ": never easier than the one before");
+                if (i >= 2) Assert.That(win[i], Is.LessThan(win[i - 2]), small[i] + ": at most two on one step");
+            }
+            Assert.That(repo.Get(small[0]).DifficultyMetadata.Label, Is.EqualTo(DifficultyLabel.Easy));
+            Assert.That(repo.Get(small[small.Length - 1]).DifficultyMetadata.Label, Is.EqualTo(DifficultyLabel.Expert));
+            var thumbs = TestLevels.Content.LevelIds.ToDictionary(id => id, id => PictureAudit.Thumbnail(repo.Get(id).Picture));
+            foreach (string id in small)
+            {
+                LevelDefinition level = repo.Get(id);
+                Assert.That(level.ThemeId, Is.EqualTo("letters"));
+                Assert.That(level.HasMechanics, Is.False, id + ": the classic rules, with five difficulties");
+                // The capitals' board, a letter and its shadow over a scene, every cell filled.
+                Assert.That((level.Picture.Width, level.Picture.Height, level.Picture.CubeCount), Is.EqualTo((32, 40, 32 * 40)), id);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 6), id);
+                Assert.That(PictureAudit.NearestColors(level.Picture), Is.GreaterThanOrEqualTo(PictureAudit.MinColorDistance), id);
+                foreach (var other in thumbs)
+                    if (other.Key != id)
+                        Assert.That(PictureAudit.Distance(thumbs[id], other.Value), Is.GreaterThan(PictureAudit.MinPictureDistance), id + " and " + other.Key);
             }
         }
 
@@ -4740,7 +4852,7 @@ namespace CubeHaul.Tests.EditMode
         static readonly HashSet<string> StepByStep = new HashSet<string>
         {
             "letters", "animals", "nature", "cars", "fruits", "food", "toys", "communication", "computers", "kitchen", "garden", "flowers",
-            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "neighborhood", "bazaar", "social", "indoor-signs", "laundry-symbols", "chores", "weekend", "seasonal-chores", "cafe", "delivery", "commute", "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "hobbies", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
+            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "neighborhood", "bazaar", "social", "indoor-signs", "laundry-symbols", "chores", "weekend", "seasonal-chores", "cafe", "delivery", "gym", "commute", "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "hobbies", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
             "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports", "zoo", "sky", "robots", "clocks", "professions", "energy", "retro", "buildings", "dinosaurs", "weather", "spacecraft", "continents", "architecture",
         };
 
@@ -4750,7 +4862,7 @@ namespace CubeHaul.Tests.EditMode
             switch (themeId)
             {
                 case "numbers": return 100;
-                case "letters": return 26;
+                case "letters": return 32;
                 case "elements": return 118;
                 case "emojis": return 1643 + 1645;
                 case "fruits": return 23;
@@ -4758,6 +4870,7 @@ namespace CubeHaul.Tests.EditMode
                 case "animals": case "cars": return 21;
                 case "nature": return 20;
                 case "traffic-signs": return 97;
+                case "symbols": return 72;
                 default: return StepByStep.Contains(themeId) ? 24 : 12;
             }
         }
@@ -4768,24 +4881,25 @@ namespace CubeHaul.Tests.EditMode
             LevelRepository repo = Repo();
             foreach (ThemeDefinition theme in Themes().Themes)
             {
-                // Task 60's levels start easy again with each new rule, after these: ContentPackTests has their curve.
-                string[] classic = theme.LevelIds.Where(id => !repo.Get(id).HasMechanics).ToArray();
+                // Task 60's levels start easy again with each new rule, after these: ContentPackTests has their curve. So do the
+                // small letters after its a to k: TheSmallLettersGoOnFromTheMechanicPacksAToK has theirs.
+                string[] classic = theme.LevelIds.Where(id => !repo.Get(id).HasMechanics && !StarterPack.SmallLetterIds.Contains(id)).ToArray();
                 double[] win = classic.Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 for (int i = 1; i < win.Length; i++)
                     Assert.That(win[i], Is.LessThanOrEqualTo(win[i - 1]), $"{theme.ThemeId}: {classic[i]} is not easier than {classic[i - 1]}");
                 // A pack's levels (the starter pack's five, the twelve robots…): each harder than the one before, up to Expert.
-                // The 26 letters and the themes of 24 cannot each be harder (24 random games measure about 16 steps): never
+                // The 32 letters and the themes of 24 cannot each be harder (24 random games measure about 16 steps): never
                 // easier, and at most two levels in a row on the same step.
                 // The 4060 levels added from LevelsToBeAdded (mostly Easy, ten, then sixty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {
-                    // The 118 elements, the 100 numbers, the emojis and the 97 road signs cannot each be harder either (nor
-                    // two to a step): never easier (checked above for every theme) is all.
-                    if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis" || theme.ThemeId == "traffic-signs") continue;
+                    // The 118 elements, the 100 numbers, the emojis, the 97 road signs and the 72 symbols cannot each be
+                    // harder either (nor two to a step): never easier (checked above for every theme) is all.
+                    if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis" || theme.ThemeId == "traffic-signs" || theme.ThemeId == "symbols") continue;
                     if (!StepByStep.Contains(theme.ThemeId)) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
                     else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"{theme.ThemeId}: three in a row on one step at {theme.LevelIds[i]}");
                 }
@@ -4794,7 +4908,7 @@ namespace CubeHaul.Tests.EditMode
             }
             // Letters and numbers keep their natural order.
             ThemeSet themes = Themes();
-            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo("abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c)));
+            Assert.That(TestLevels.ClassicOf("letters"), Is.EqualTo("abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c).Concat(StarterPack.TurkishLetterIds).Concat(StarterPack.SmallLetterIds)));
             Assert.That(themes.Find("numbers").LevelIds.Where(id => !StarterPack.RomanIds.Contains(id)), Is.EqualTo(Enumerable.Range(0, 100).Select(n => "number-" + n)));
         }
 
