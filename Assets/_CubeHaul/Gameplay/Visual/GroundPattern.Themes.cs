@@ -81,6 +81,15 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Posies: return Posies;
                 case GroundKind.Argyle: return Argyle;
                 case GroundKind.Pavers: return Pavers;
+                case GroundKind.Routes: return Routes;
+                case GroundKind.Apps: return Apps;
+                case GroundKind.Cardboard: return Cardboard;
+                case GroundKind.Quilt: return Quilt;
+                case GroundKind.Mended: return Mended;
+                case GroundKind.Kilim: return Kilim;
+                case GroundKind.Octagons: return Octagons;
+                case GroundKind.Aisle: return Aisle;
+                case GroundKind.Knit: return Knit;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -755,6 +764,243 @@ namespace CubeHaul.Gameplay.Visual
             double tone = Rnd(i * 2 + half, j, 172);
             (byte, byte, byte) c = tone > 0.8 ? Rgb(0xe3cfc4) : Mix(Rgb(0xd8d6d2), Rgb(0xe8e6e1), tone);
             return Shade(Mix(c, Rgb(0xb9b5ae), Cover(edge - 0.9)), Grain(x, y, 173, -0.04));
+        }
+
+        static (byte, byte, byte) Routes(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40, v = y - j * 40, edge = Math.Min(Math.Min(u, 40 - u), Math.Min(v, 40 - v));
+            (byte, byte, byte) c = Mix(Rgb(0xdfe1e4), Rgb(0xeae9e6), Rnd(i, j, 181));
+            c = Shade(Mix(c, Rgb(0xc6c8cc), Cover(edge - 0.7)), Grain(x, y, 97, -0.05));
+            // Three lines, one across, one up and one aslant, all of them going on into the next tile.
+            c = Mix(c, Rgb(0xdfb9b0), Cover(Math.Abs(Near(x, y)) * 0.7071 - 3));
+            c = Mix(c, Rgb(0xb4cbdf), Cover(Math.Abs(Near(x, 180)) - 3));
+            c = Mix(c, Rgb(0xbdd6b8), Cover(Math.Abs(Near(y, 60)) - 3));
+            // The stops: big where two lines meet, small along the way.
+            double change = Math.Min(Dist(Near(x, 180), Near(y, 60)), Math.Min(Dist(Near(x, 60), Near(y, 60)), Dist(Near(x, 180), Near(y, 180))));
+            double stop = Math.Min(Dist(Near(x, 120), Near(y, 60)), Math.Min(Dist(Near(x, 180), Near(y, 120)), Math.Min(Dist(Near(x, 120), Near(y, 120)), Dist(Near(x, 0), Near(y, 0)))));
+            c = Mix(Mix(c, Rgb(0xa9adb6), Cover(change - 8)), Rgb(0xf3f2ee), Cover(change - 5.4));
+            return Mix(c, Rgb(0xf3f2ee), Cover(stop - 2));
+        }
+
+        static (byte, byte, byte) Apps(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20;
+            (byte, byte, byte) c = Mix(Rgb(0xe3e4ee), Rgb(0xebeaf1), 0.5 + 0.5 * Wave(x, y, 1, 1));
+            // A rounded square to a cell, its corner a circle of 7; one soft color of six.
+            double qx = Math.Max(Math.Abs(u) - 7, 0), qy = Math.Max(Math.Abs(v) - 7, 0), tile = Dist(qx, qy) - 7;
+            int[] colors = { 0xcfdcef, 0xd3e5d2, 0xefdcd2, 0xddd4ec, 0xf0e6c8, 0xcfe5e3 };
+            (byte, byte, byte) app = Rgb(colors[Mod(i + j * 2 + (int)(Rnd(i, j, 191) * 3), 6)]);
+            c = Mix(c, Shade(app, v > 8 ? 0.03 : 0), Cover(tile));
+            // Its sign, paler than the tile: three lines, a ring, a play sign, a plus or four small squares.
+            double sign;
+            switch ((int)(Rnd(i, j, 192) * 5))
+            {
+                case 0: sign = Math.Max(Math.Abs(u) - 7, Math.Abs(Math.Abs(v) < 2.5 ? v : Math.Abs(v) - 5) - 1.2); break;
+                case 1: sign = Math.Abs(Dist(u, v) - 5.6) - 1.4; break;
+                case 2: sign = Math.Max(-4.5 - u, Math.Abs(v) * 0.86 + (u - 5.5) * 0.5); break;
+                case 3: sign = Math.Min(Math.Max(Math.Abs(u) - 6.5, Math.Abs(v) - 1.4), Math.Max(Math.Abs(v) - 6.5, Math.Abs(u) - 1.4)); break;
+                default: sign = Math.Max(Math.Abs(Math.Abs(u) - 3.6), Math.Abs(Math.Abs(v) - 3.6)) - 2.2; break;
+            }
+            return Mix(c, Rgb(0xf4f3f7), Cover(sign));
+        }
+
+        static (byte, byte, byte) Cardboard(double x, double y)
+        {
+            int i = (int)(x / 80), j = (int)(y / 80);
+            double u = x - i * 80 - 40, v = y - j * 80 - 40, edge = 40 - Math.Max(Math.Abs(u), Math.Abs(v));
+            // The flutes show through, up and down on one sheet, across on the next.
+            bool upright = (i + j) % 2 == 0;
+            (byte, byte, byte) c = Mix(Rgb(0xe6d3b6), Rgb(0xecdcc3), Rnd(i, j, 201));
+            c = Shade(c, 0.012 * Math.Sin((upright ? x : y) * Math.PI / 2.5) + Grain(x, y, 61, -0.04));
+            // Clear tape down the middle of a sheet; the sheets' cut edges.
+            double tape = Math.Abs(upright ? u : v) - 7;
+            c = Mix(c, Rgb(0xf0e6d0), 0.75 * Cover(tape));
+            c = Mix(c, Rgb(0xcdb58f), Cover(edge - 0.8));
+            // A print beside the tape: two arrows up, a ring with a bar, or a warning diamond.
+            double a = upright ? u - 24 : u - 20, b = upright ? v - 18 : v - 24, mark;
+            switch ((i * 2 + j) % 3)
+            {
+                case 0:
+                    double s = Math.Abs(a) - 5, stem = Math.Max(Math.Abs(s) - 1.3, Math.Abs(b) - 7);
+                    mark = Math.Min(stem, Math.Max(Math.Abs(s) * 0.8 + (b - 9) * 0.6, 3 - b));
+                    break;
+                case 1: mark = Math.Min(Math.Abs(Dist(a, b) - 7.4) - 1.2, Math.Max(Math.Abs(a - b) * 0.7071 - 1.1, Dist(a, b) - 7)); break;
+                default: mark = Math.Min(Math.Abs((Math.Abs(a) + Math.Abs(b)) * 0.7071 - 6.6) - 1.1, Math.Max(Math.Abs(a) - 1, Math.Abs(b) - 3.4)); break;
+            }
+            return Mix(c, Rgb((i + 2 * j) % 3 == 1 ? 0xd9a999 : 0xc9b08a), 0.9 * Cover(mark));
+        }
+
+        static readonly int[] quiltColors = { 0xf6e3c4, 0xd9e6ee, 0xf4d9cf, 0xdfe8d3, 0xe6dcec };
+
+        static (byte, byte, byte) Quilt(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20, edge = 20 - Math.Max(Math.Abs(u), Math.Abs(v));
+            int patch = (i * 2 + j) % 5;
+            (byte, byte, byte) c = Shade(Rgb(quiltColors[patch]), Grain(x, y, 71, -0.03)), ink = Shade(c, -0.09);
+            // Each colour has its own print: a sun, stripes, a moon, dots or nothing.
+            double print = 9, r = Dist(u, v);
+            switch (patch)
+            {
+                case 0:
+                    double ray = Math.Abs(Math.Sin(4 * Math.Atan2(v, u))) * r;
+                    print = Math.Min(r - 4.6, Math.Max(ray - 1.6, Math.Abs(r - 8.4) - 1.8)); break;
+                case 1: print = Math.Abs(Math.Abs(u) % 8 - 4) - 0.9; break;
+                case 2: print = Math.Max(r - 7, 6.2 - Dist(u - 3.4, v - 2)); break;
+                case 3: print = Dist(Math.Abs(Math.Abs(u) - 6) , Math.Abs(Math.Abs(v) - 6)) - 1.9; break;
+            }
+            c = Mix(c, ink, 0.85 * Cover(Math.Max(print, 5 - edge)));
+            // The seam sinks between the patches; a running stitch goes round each.
+            c = Shade(c, -0.10 * Math.Max(0, 1 - edge / 2.2));
+            double along = Math.Abs(u) > Math.Abs(v) ? v : u;
+            return Mix(c, Rgb(0xfffaf2), 0.9 * Cover(Math.Max(Math.Abs(edge - 3.2) - 0.55, Math.Abs((along + 40) % 5 - 2.5) - 1.5)));
+        }
+
+        static (byte, byte, byte) Mended(double x, double y)
+        {
+            int i = (int)(x / 40), j = (int)(y / 40);
+            double u = x - i * 40 - 20, v = y - j * 40 - 20, edge = 20 - Math.Max(Math.Abs(u), Math.Abs(v));
+            (byte, byte, byte) c = Shade(Mix(Rgb(0xe3e9ee), Rgb(0xedf0f0), Rnd(i, j, 211)), Grain(x, y, 83, -0.025));
+            int kind = (i * 3 + j * 5) % 7;
+            double turn = 0.5 + Rnd(i, j, 212) * 2.2, a = u * Math.Cos(turn) + v * Math.Sin(turn), b = v * Math.Cos(turn) - u * Math.Sin(turn), r = Dist(u, v);
+            // A crack across the tile, forked once.
+            double crack = Math.Min(Math.Abs(b - 1.6 * Math.Sin(a * 0.55) - 0.8 * Math.Sin(a * 1.3)) - 0.45, a < 2 ? 9 : Math.Abs(b - (a - 2) * 0.7) - 0.4);
+            if (kind == 1 || kind == 4) c = Mix(c, Rgb(0xb9c3cb), 0.9 * Cover(Math.Max(crack, 1.5 - edge)));
+            if (kind == 1)
+            {
+                // The plaster over it: a rounded strip, its pad, and the little holes.
+                double along = Math.Max(0, Math.Abs(b) - 8), strip = Dist(along, a) - 4.6;
+                double holes = Math.Abs(b) < 5 ? 9 : Dist(Math.Abs(Math.Abs(b) - 8.4) - 1.5, Math.Abs(a) - 1.6) - 0.55;
+                c = Mix(c, Rgb(0xf0cfae), Cover(strip));
+                c = Mix(c, Rgb(0xf8e6d2), Cover(Math.Max(Math.Abs(b) - 4, Math.Abs(a) - 3.4)));
+                c = Mix(c, Rgb(0xd9b08c), 0.8 * Cover(holes));
+            }
+            else if (kind == 5)
+            {
+                // Where a cup stood: a ring that does not quite close, and a drip.
+                double ring = Math.Abs(r - 8.6) - (0.9 + 0.5 * Math.Sin(Math.Atan2(v, u) + turn));
+                c = Mix(c, Rgb(0xd3b698), 0.8 * Cover(Math.Min(ring, Dist(a - 12.4, b) - 1.5)));
+            }
+            return Mix(c, Rgb(0xcbd4db), Cover(edge - 0.7));
+        }
+
+        // A pale kilim: rows of stepped diamonds between narrow bands of little triangles.
+        static (byte, byte, byte) Kilim(double x, double y)
+        {
+            double row = 60, v = y - Math.Floor(y / row) * row;
+            int j = (int)Math.Floor(y / row);
+            (byte, byte, byte) c = Mix(Rgb(0xf3ebdd), Rgb(0xece2d2), 0.5 + 0.5 * Math.Sin(y * Math.PI * 2 / 3));
+            (byte, byte, byte)[] dyes = { Rgb(0xe3b3a6), Rgb(0xb9cbd3), Rgb(0xe6cf9f), Rgb(0xbfd0b4) };
+            if (v < 12)
+            {
+                // The band: a line above and below, and triangles that point up and down by turns.
+                double t = x / 12 - Math.Floor(x / 12), up = 1 - Math.Abs(2 * t - 1);
+                c = Mix(c, dyes[(j + 1) & 3], 0.75 * Cover((v - 2.4 - 7.2 * up) * 0.7));
+                c = Mix(c, Rgb(0xcfae98), 0.8 * Cover(Math.Min(Math.Abs(v - 1), Math.Abs(v - 11)) - 0.6));
+            }
+            else
+            {
+                double w = 40, shift = (j & 1) * w / 2, u = x + shift - Math.Floor((x + shift) / w) * w - w / 2, z = v - 36;
+                int i = ((int)Math.Floor((x + shift) / w) & 1) * 2;
+                // Woven in steps of three: a diamond's edge goes up like stairs.
+                double d = Math.Floor(Math.Abs(u) / 3) * 3 + Math.Floor(Math.Abs(z) / 3) * 3;
+                if (d < 20) c = Mix(c, dyes[(i + j) & 3], 0.8);
+                if (d < 14) c = Mix(Rgb(0xf6efe3), c, 0.12);
+                if (d < 8) c = Mix(c, dyes[(i + j + 2) & 3], 0.85);
+                double hook = Math.Floor((w / 2 - Math.Abs(u)) / 3) * 3 + Math.Floor((24 - Math.Abs(z)) / 3) * 3;
+                if (hook < 6) c = Mix(c, dyes[(i + j + 1) & 3], 0.6);
+            }
+            return Shade(c, Grain(x, y, 84, -0.03));
+        }
+
+        // An old barbershop's floor: octagons, a small square on its point where four of them meet, and snips of hair here and there.
+        static (byte, byte, byte) Octagons(double x, double y)
+        {
+            const double cell = 30;
+            int i = (int)Math.Floor(x / cell), j = (int)Math.Floor(y / cell);
+            double u = x - i * cell - cell / 2, v = y - j * cell - cell / 2, a = Math.Abs(u), b = Math.Abs(v);
+            double cut = (a + b - 21.5) * 0.7071, side = Math.Max(a, b) - 14.4;
+            (byte, byte, byte) grout = Rgb(0xd3d9dc);
+            (byte, byte, byte) c = Mix(grout, Mix(Rgb(0xf3f1ea), Rgb(0xe9edec), Rnd(i & 7, j & 7, 221)), Cover(Math.Max(cut + 0.5, side)));
+            int corner = (int)Math.Floor(x / cell + 0.5) + (int)Math.Floor(y / cell + 0.5);
+            c = Mix(c, (corner & 1) == 0 ? Rgb(0xdfa9a4) : Rgb(0xa9bed6), Cover(0.7 - cut));
+            int kind = (i * 3 + j * 5) & 7;
+            if (kind == 1 || kind == 6)
+            {
+                // Three short curls, each half a ring turned its own way.
+                for (int k = 0; k < 3; k++)
+                {
+                    double px = u + 6 - 6 * k + 3 * Rnd(i & 7, j & 7, 222 + k), py = v - 5 + 5 * ((k * 2 + j) % 3), ring = Math.Abs(Dist(px, py) - 3.4) - 0.5;
+                    double turn = 0.6 + 1.9 * k + 1.2 * Rnd(i & 7, j & 7, 225 + k), open = px * Math.Cos(turn) + py * Math.Sin(turn);
+                    c = Mix(c, kind == 1 ? Rgb(0xb59a83) : Rgb(0xa9a39d), 0.85 * Cover(Math.Max(ring, open)));
+                }
+            }
+            return Shade(c, Grain(x, y, 85, -0.025));
+        }
+
+        // A grocery's floor: square tiles, and laid into some of them an arrow along the aisle, a bar code or a price tag.
+        static (byte, byte, byte) Aisle(double x, double y)
+        {
+            const double cell = 40;
+            int i = (int)Math.Floor(x / cell), j = (int)Math.Floor(y / cell), kind = (((i + 2 * j) % 6) + 6) % 6;
+            double u = x - i * cell - cell / 2, v = y - j * cell - cell / 2, a = Math.Abs(u), b = Math.Abs(v);
+            (byte, byte, byte) c = Mix(Rgb(0xd5dcd6), ((i + j) & 1) == 0 ? Rgb(0xf2f1e9) : Rgb(0xe8efe7), Cover(Math.Max(a, b) - 19.4));
+            if (kind == 0)
+            {
+                // Two chevrons that point the way.
+                double w = Math.Min(Math.Abs(v + 5 - a * 0.8), Math.Abs(v - 4 - a * 0.8)) - 1.8;
+                c = Mix(c, Rgb(0xb7d3a6), 0.9 * Cover(Math.Max(w, a - 10)));
+            }
+            else if (kind == 2)
+            {
+                // Bars of three widths on a white label.
+                double t = u + 11, bar = 9;
+                double[] at = { 1.2, 4.4, 7, 10.4, 13.2, 16.6, 19.6 }, wide = { 0.7, 1.3, 0.5, 1.2, 0.6, 1.5, 0.6 };
+                for (int k = 0; k < at.Length; k++) bar = Math.Min(bar, Math.Abs(t - at[k]) - wide[k]);
+                c = Mix(c, Rgb(0xfbfaf6), Cover(Math.Max(a - 13, b - 9)));
+                c = Mix(c, Rgb(0xaeb6bb), Cover(Math.Max(bar, b - 6.5)));
+            }
+            else if (kind == 4)
+            {
+                // A price tag: a corner cut away on the left, a hole, and two lines where the price would be.
+                double tag = Math.Max(Math.Max(a - 13, b - 8), (b - u - 17) * 0.7071);
+                (byte, byte, byte) paint = (j & 1) == 0 ? Rgb(0xf0d79a) : Rgb(0xecbfae);
+                c = Mix(c, paint, 0.9 * Cover(tag));
+                c = Mix(c, Rgb(0xfbfaf6), Cover(Dist(u + 8.6, v) - 1.8));
+                c = Mix(c, Rgb(0xfbfaf6), 0.9 * Cover(Math.Max(Math.Abs(u - 3.5) - 6, Math.Min(Math.Abs(v + 2.6), Math.Abs(v - 2.6)) - 1)));
+            }
+            return Shade(c, Grain(x, y, 86, -0.025));
+        }
+
+        // Twelve stitches by fifteen rows, the lowest row first: a band of dots, a zigzag and a row of hearts.
+        static readonly string[] Knitting =
+        {
+            "............", "a.a.a.a.a.a.", "............", "..b.....b...", ".bbb...bbb..", "bbbbb.bbbbb.", "bb.bb.bb.bb.", "............",
+            "cccccccccccc", "............", "d.....d.....", ".d...d.d...d", "..d.d...d.d.", "...d.....d..", "cccccccccccc",
+        };
+
+        // A knitted throw: columns of V-shaped stitches, eight units to a row, their colours read from the chart above.
+        static (byte, byte, byte) Knit(double x, double y)
+        {
+            const double wide = 10, tall = 8;
+            int i = (int)Math.Floor(x / wide);
+            double u = x - i * wide - wide / 2, a = Math.Abs(u), t = y - a * 1.1;
+            int j = (int)Math.Floor(t / tall);
+            double v = t - j * tall - tall / 2;
+            (byte, byte, byte) yarn;
+            switch (Knitting[((j % 15) + 15) % 15][((i % 12) + 12) % 12])
+            {
+                case 'a': yarn = Rgb(0xb4cbdc); break;
+                case 'b': yarn = Rgb(0xe9b6ae); break;
+                case 'c': yarn = Rgb(0xbdd2ac); break;
+                case 'd': yarn = Rgb(0xe8cf93); break;
+                default: yarn = Rgb(0xf3ebdd); break;
+            }
+            // Each leg of the V is a plump slanted loop; the wool goes darker in the gaps round it.
+            double leg = Math.Max(Math.Abs(a - 2.5) / 2.5, Math.Abs(v) / (tall / 2));
+            return Shade(yarn, -0.1 * Math.Pow(leg, 6) + Grain(x, y, 87, -0.03));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

@@ -484,6 +484,69 @@
       "unlockAfter": 2,
       "levels": ["dlv-wrong-address", "dlv-hand-truck", "dlv-courier", "dlv-box-stack", "dlv-delivery-bag", "dlv-packing-tape", "dlv-bubble-wrap", "dlv-parcel-box", "dlv-doorstep-parcel", "dlv-mail-sack", "dlv-parcel-tracking", "dlv-signature-pad", "dlv-damaged-box", "dlv-cash-on-delivery", "dlv-return-label", "dlv-unboxing", "dlv-packing-peanuts", "dlv-missed-delivery-note", "dlv-letter-slot", "dlv-padded-envelope", "dlv-courier-helmet", "dlv-packing-station", "dlv-warehouse-shelves", "dlv-poly-mailer"],
       "visual": { "cover": "dlv-parcel-box", "cardColor": "#5f8fb4", "cardShade": "#3d6485", "boardColor": "#eef4f9", "tableTint": "#e0eaf3", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "commute",
+      "name": "Commute",
+      "unlockAfter": 2,
+      "levels": ["passing-the-fare", "stop-request-button", "bus-host-service", "sleeping-passenger", "emergency-hammer", "transit-card", "hand-strap", "transit-token", "tactile-paving", "metro-map", "bus-luggage-hold", "timetable", "pier", "turnstile", "escalator", "standing-passengers", "priority-seat", "train-platform", "bike-share-dock", "route-number-sign", "emergency-brake-handle", "door-open-button", "platform-screen-door", "card-top-up-machine"],
+      "visual": { "cover": "metro-map", "cardColor": "#3949ab", "cardShade": "#232d6b", "boardColor": "#f1f3fa", "tableTint": "#e8ebf6", "truckVariant": "standard", "environment": "metro-station" }
+    },
+    {
+      "themeId": "ui-icons",
+      "name": "UI Icons",
+      "unlockAfter": 2,
+      "levels": ["fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation", "download", "copy", "share", "loading-spinner", "redo", "cursor", "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch", "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button"],
+      "visual": { "cover": "cursor", "cardColor": "#6c4ee3", "cardShade": "#3f2c94", "boardColor": "#f4f2fd", "tableTint": "#ebe8f8", "truckVariant": "standard", "environment": "home-screen" }
+    },
+    {
+      "themeId": "labels",
+      "name": "Labels",
+      "unlockAfter": 2,
+      "levels": ["expiry-date", "dishwasher-safe", "organic-badge", "keep-out-of-sun", "green-dot", "gluten-free", "health-hazard", "this-side-up", "explosive", "flammable", "food-safe", "stacking-limit", "energy-label", "vegan-badge", "freezer-safe", "fragile", "battery-disposal", "lactose-free", "gas-under-pressure", "corrosive", "environmental-hazard", "keep-dry", "period-after-opening", "weee-bin"],
+      "visual": { "cover": "fragile", "cardColor": "#c2571a", "cardShade": "#7a340d", "boardColor": "#fcf4ee", "tableTint": "#f6ebe2", "truckVariant": "standard", "environment": "packing-room" }
+    },
+    {
+      "themeId": "morning",
+      "name": "Morning",
+      "unlockAfter": 2,
+      "levels": ["buttoning-shirt", "push-ups", "shoehorn", "bed-hair", "feeding-birds", "combing-hair", "bread-hanger", "getting-dressed", "finding-slippers", "school-drop-off", "feeding-the-cat", "contact-lenses", "airing-the-room", "opening-curtains", "snooze-button", "face-washing", "searching-for-card", "unplugging-phone", "waiting-for-shuttle", "fogged-mirror", "morning-stretch", "making-breakfast", "checking-weather", "waking-up"],
+      "visual": { "cover": "snooze-button", "cardColor": "#f9a26c", "cardShade": "#b3622e", "boardColor": "#fff6ee", "tableTint": "#fbeadc", "truckVariant": "standard", "environment": "morning-bedroom" }
+    },
+    {
+      "themeId": "little-troubles",
+      "name": "Little Troubles",
+      "unlockAfter": 2,
+      "levels": ["puddle-splash", "upside-down-usb", "stuck-zipper", "water-cut", "stubbed-toe", "dripping-faucet", "broken-glass", "burnt-tongue", "no-internet", "flat-tire", "forgotten-password", "frozen-screen", "spilled-coffee", "caught-in-rain", "shoe-blister", "burnt-toast", "missed-dolmus", "torn-bag", "broken-elevator", "power-outage", "paper-jam", "long-queue", "locked-out", "paper-cut"],
+      "visual": { "cover": "spilled-coffee", "cardColor": "#4a6fa5", "cardShade": "#2b4570", "boardColor": "#f1f5fa", "tableTint": "#e4ebf3", "truckVariant": "standard", "environment": "mishap-corner" }
+    },
+    {
+      "themeId": "celebrations",
+      "name": "Celebrations",
+      "unlockAfter": 2,
+      "levels": ["eid-al-adha", "wish-tree", "youth-day-torch", "wedding-dress", "henna-night", "holiday-shoes", "number-candles", "iftar-table", "kandil-simit", "housewarming-bread-salt", "nowruz-bonfire", "davul-zurna", "wedding-gold", "dis-bugdayi", "hand-kissing", "bridal-car", "ramadan-pide", "wedding-favor", "promise-ribbon-cutting", "salty-coffee", "lohusa-sherbet", "ashure", "halay-handkerchief", "engagement-tray"],
+      "visual": { "cover": "wedding-gold", "cardColor": "#b8336a", "cardShade": "#731c40", "boardColor": "#fdf2f6", "tableTint": "#f7e4ec", "truckVariant": "standard", "environment": "festive-courtyard" }
+    },
+    {
+      "themeId": "barbershop",
+      "name": "Barbershop",
+      "unlockAfter": 2,
+      "levels": ["shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading", "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame", "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer", "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster"],
+      "visual": { "cover": "barber-chair", "cardColor": "#1f6f8b", "cardShade": "#12445a", "boardColor": "#eff7fa", "tableTint": "#e0eef4", "truckVariant": "standard", "environment": "barber-corner" }
+    },
+    {
+      "themeId": "grocery",
+      "name": "Grocery",
+      "unlockAfter": 2,
+      "levels": ["ketchup", "mustard", "water-jug", "sugar-bag", "flour", "yeast-packet", "chewing-gum", "zip-bag", "semolina", "matches", "cling-film", "lentils", "olive-oil", "tahini-halva", "tea-packet", "coffee-jar", "chickpeas", "aluminium-foil", "chips-bag", "bulgur", "sunflower-oil", "paper-towel", "chili-flakes", "baking-powder"],
+      "visual": { "cover": "sunflower-oil", "cardColor": "#4f8f2f", "cardShade": "#2f5a1a", "boardColor": "#f4faef", "tableTint": "#e7f3de", "truckVariant": "standard", "environment": "grocery-aisle" }
+    },
+    {
+      "themeId": "hobbies",
+      "name": "Hobbies",
+      "unlockAfter": 2,
+      "levels": ["origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography", "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium", "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut", "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album"],
+      "visual": { "cover": "embroidery-hoop", "cardColor": "#c98a1b", "cardShade": "#865808", "boardColor": "#fdf7ea", "tableTint": "#f7ecd3", "truckVariant": "standard", "environment": "craft-room" }
     }
   ]
 }

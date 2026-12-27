@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Hobbies (the paper crane to the stamp album)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "origami", "name": "Origami", "themeId": "hobbies", "image": "origami.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "knitting-needles", "name": "Knitting Needles", "themeId": "hobbies", "image": "knitting-needles.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "macrame", "name": "Macrame", "themeId": "hobbies", "image": "macrame.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "birdhouse-building", "name": "Birdhouse Building", "themeId": "hobbies", "image": "birdhouse-building.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "miniature-painting", "name": "Miniature Painting", "themeId": "hobbies", "image": "miniature-painting.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "pyrography", "name": "Pyrography", "themeId": "hobbies", "image": "pyrography.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "sand-art", "name": "Sand Art", "themeId": "hobbies", "image": "sand-art.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "rc-car", "name": "RC Car", "themeId": "hobbies", "image": "rc-car.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "leatherwork", "name": "Leatherwork", "themeId": "hobbies", "image": "leatherwork.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "model-airplane", "name": "Model Airplane", "themeId": "hobbies", "image": "model-airplane.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.791},
+    {"levelId": "needle-felting", "name": "Needle Felting", "themeId": "hobbies", "image": "needle-felting.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "terrarium", "name": "Terrarium", "themeId": "hobbies", "image": "terrarium.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "cross-stitch", "name": "Cross-Stitch", "themeId": "hobbies", "image": "cross-stitch.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "crochet-hook", "name": "Crochet Hook", "themeId": "hobbies", "image": "crochet-hook.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "embroidery-hoop", "name": "Embroidery Hoop", "themeId": "hobbies", "image": "embroidery-hoop.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.666},
+    {"levelId": "beading", "name": "Beading", "themeId": "hobbies", "image": "beading.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "paper-quilling", "name": "Paper Quilling", "themeId": "hobbies", "image": "paper-quilling.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "linocut", "name": "Linocut", "themeId": "hobbies", "image": "linocut.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.583},
+    {"levelId": "coin-album", "name": "Coin Album", "themeId": "hobbies", "image": "coin-album.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.541},
+    {"levelId": "ebru-marbling", "name": "Ebru Marbling", "themeId": "hobbies", "image": "ebru-marbling.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "darkroom", "name": "Darkroom", "themeId": "hobbies", "image": "darkroom.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.458},
+    {"levelId": "scrapbooking", "name": "Scrapbooking", "themeId": "hobbies", "image": "scrapbooking.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "painted-rocks", "name": "Painted Rocks", "themeId": "hobbies", "image": "painted-rocks.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "stamp-album", "name": "Stamp Album", "themeId": "hobbies", "image": "stamp-album.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

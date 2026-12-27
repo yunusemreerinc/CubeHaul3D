@@ -21,7 +21,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
-    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
+    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py),
+    /// and twenty-four more, Turkey's street dishes and sweets (Tools/level-art/draw_food_street.py); the theme also plays cube-hunt's Ice Cream.</item>
     /// <item>The Boats theme: twelve boats and ships, the canoe to the cruise ship (Tools/level-art/draw_boats.py).</item>
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
@@ -93,7 +94,17 @@ namespace CubeHaul.Tests.EditMode
     /// (Tools/level-art/draw_cafe.py).</item>
     /// <item>The Delivery theme: twenty-four things a parcel meets on its way, by difficulty
     /// (Tools/level-art/draw_delivery.py).</item>
-    /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
+    /// <item>The Commute theme: twenty-four things of public transport, by difficulty (Tools/level-art/draw_commute.py).</item>
+    /// <item>The UI Icons theme: twenty-four signs of a screen, by difficulty (Tools/level-art/draw_ui_icons.py).</item>
+    /// <item>The Labels theme: twenty-four labels of boxes, food and bottles, by difficulty (Tools/level-art/draw_labels.py).</item>
+    /// <item>The Morning theme: twenty-four moments of a morning, by difficulty (Tools/level-art/draw_morning.py).</item>
+    /// <item>The Little Troubles theme: twenty-four small things that go wrong, by difficulty (Tools/level-art/draw_little_troubles.py).</item>
+    /// <item>The Celebrations theme: twenty-four things of feasts and family days in Turkey, by difficulty (Tools/level-art/draw_celebrations.py).</item>
+    /// <item>The Barbershop theme: twenty-four things of the barber's and the hairdresser's, by difficulty (Tools/level-art/draw_barbershop.py).</item>
+    /// <item>The Grocery theme: twenty-four things from a grocery's shelves, by difficulty (Tools/level-art/draw_grocery.py).</item>
+    /// <item>The Hobbies theme: twenty-four hobbies and what they make, by difficulty (Tools/level-art/draw_hobbies.py).</item>
+    /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py),
+    /// and its forty-eight more birds, insects, spiders and small animals (Tools/level-art/draw_animals_more.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
@@ -469,6 +480,18 @@ namespace CubeHaul.Tests.EditMode
                     "park-drop-tower", "park-ticket-booth", "park-water-slide", "park-pirate-ship",
                     "park-hook-a-duck", "park-carousel", "park-sky-ride", "park-ferris-wheel", "park-roller-coaster" };
 
+        /// <summary>
+        /// The Food theme's twenty-four more: Turkey's street dishes, bakery and sweets, in their pack's order
+        /// (Tools/level-art/draw_food_street.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] MoreFoodIds =
+            {
+                "stuffed-mussels", "lahmacun", "kokorec", "fish-sandwich", "tantuni", "maras-ice-cream", "cig-kofte",
+                "lokma", "bici-bici", "fried-mussels", "chickpea-pilaf", "liver-skewer", "acma", "meatball-sandwich",
+                "cig-borek", "pisi", "tulumba", "boyoz", "patso", "sambali", "leblebi", "sira", "walnut-sucuk",
+                "kunefe"
+            };
+
         /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first, then the ten from LevelsToBeAdded (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
         public static readonly string[] FoodIds =
             new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco",
@@ -496,7 +519,21 @@ namespace CubeHaul.Tests.EditMode
                     "fo7-ethiopian-firfir-injera", "fo7-esquites-corn-cup", "fo7-kleinur-loop-knot",
                     "fo7-stoemp-vegetable-mash", "fo7-prebranac-bean-casserole", "fo7-serabi-pancake-bowl",
                     "fo7-ondeh-ondeh-palm-sugar", "fo7-maultaschen-crimped-seams", "fo7-sukuma-wiki-greens",
-                    "fo7-kroppkakor-potato-dumpling" }).ToArray();
+                    "fo7-kroppkakor-potato-dumpling" }).Concat(MoreFoodIds).ToArray();
+
+        /// <summary>
+        /// The Animals theme's forty-eight more: birds, small mammals, a carp, insects and spiders, in their pack's order
+        /// (Tools/level-art/draw_animals_more.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] MoreAnimalIds =
+            {
+                "hoopoe", "rhinoceros-beetle", "seagull", "louse", "leaf-insect", "robin", "stork", "wagtail",
+                "starling", "stink-bug", "magpie", "turtle-dove", "jay", "flea", "fruit-fly", "cormorant", "carp",
+                "kestrel", "stick-insect", "great-tit", "mole", "finch", "hornet", "silverfish", "bedbug", "tick",
+                "bee-eater", "heron", "coot", "water-strider", "earwig", "swallow", "tarantula", "jackdaw", "cicada",
+                "termite", "cockchafer", "nightingale", "bumblebee", "pill-bug", "black-widow", "weasel", "marten",
+                "sparrow", "aphid", "centipede", "horsefly", "wasp"
+            };
 
         /// <summary>The Animals theme's sixteen added animals in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first eight by difficulty).</summary>
         public static readonly string[] AnimalIds =
@@ -523,7 +560,7 @@ namespace CubeHaul.Tests.EditMode
                     "an6-sun-bear-bib-and-long-tongue", "an7-solenodon-long-snout", "an7-pika-hay-bundle",
                     "an7-blesbok-white-blaze", "an7-fisher-long-tail", "an7-thorny-devil-false-head",
                     "an7-silky-anteater-curled-tail", "an7-ringtail-striped-tail", "an7-kagu-striped-wing",
-                    "an7-duiker-forelock", "an7-four-eyed-opossum" }).ToArray();
+                    "an7-duiker-forelock", "an7-four-eyed-opossum" }).Concat(MoreAnimalIds).ToArray();
 
         /// <summary>The Nature theme's fifteen added sights in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first nine by difficulty).</summary>
         public static readonly string[] NatureIds =
@@ -2574,6 +2611,87 @@ namespace CubeHaul.Tests.EditMode
             "couple-with-heart-man-man", "couple-with-heart-woman-woman",
         };
 
+        /// <summary>The Commute theme's levels, the easiest first.</summary>
+        public static readonly string[] CommuteIds =
+        {
+            "passing-the-fare", "stop-request-button", "bus-host-service", "sleeping-passenger", "emergency-hammer", "transit-card",
+            "hand-strap", "transit-token", "tactile-paving", "metro-map", "bus-luggage-hold", "timetable",
+            "pier", "turnstile", "escalator", "standing-passengers", "priority-seat", "train-platform",
+            "bike-share-dock", "route-number-sign", "emergency-brake-handle", "door-open-button", "platform-screen-door", "card-top-up-machine",
+        };
+
+        /// <summary>The UI Icons theme's levels, the easiest first.</summary>
+        public static readonly string[] UiIconIds =
+        {
+            "fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation",
+            "download", "copy", "share", "loading-spinner", "redo", "cursor",
+            "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch",
+            "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button",
+        };
+
+        /// <summary>The Labels theme's levels, the easiest first.</summary>
+        public static readonly string[] LabelIds =
+        {
+            "expiry-date", "dishwasher-safe", "organic-badge", "keep-out-of-sun", "green-dot", "gluten-free",
+            "health-hazard", "this-side-up", "explosive", "flammable", "food-safe", "stacking-limit",
+            "energy-label", "vegan-badge", "freezer-safe", "fragile", "battery-disposal", "lactose-free",
+            "gas-under-pressure", "corrosive", "environmental-hazard", "keep-dry", "period-after-opening", "weee-bin",
+        };
+
+        /// <summary>The Morning theme's levels, the easiest first.</summary>
+        public static readonly string[] MorningIds =
+        {
+            "buttoning-shirt", "push-ups", "shoehorn", "bed-hair", "feeding-birds", "combing-hair",
+            "bread-hanger", "getting-dressed", "finding-slippers", "school-drop-off", "feeding-the-cat", "contact-lenses",
+            "airing-the-room", "opening-curtains", "snooze-button", "face-washing", "searching-for-card", "unplugging-phone",
+            "waiting-for-shuttle", "fogged-mirror", "morning-stretch", "making-breakfast", "checking-weather", "waking-up",
+        };
+
+        /// <summary>The Little Troubles theme's levels, the easiest first.</summary>
+        public static readonly string[] LittleTroubleIds =
+        {
+            "puddle-splash", "upside-down-usb", "stuck-zipper", "water-cut", "stubbed-toe", "dripping-faucet",
+            "broken-glass", "burnt-tongue", "no-internet", "flat-tire", "forgotten-password", "frozen-screen",
+            "spilled-coffee", "caught-in-rain", "shoe-blister", "burnt-toast", "missed-dolmus", "torn-bag",
+            "broken-elevator", "power-outage", "paper-jam", "long-queue", "locked-out", "paper-cut",
+        };
+
+        /// <summary>The Celebrations theme's levels, the easiest first.</summary>
+        public static readonly string[] CelebrationIds =
+        {
+            "eid-al-adha", "wish-tree", "youth-day-torch", "wedding-dress", "henna-night", "holiday-shoes",
+            "number-candles", "iftar-table", "kandil-simit", "housewarming-bread-salt", "nowruz-bonfire", "davul-zurna",
+            "wedding-gold", "dis-bugdayi", "hand-kissing", "bridal-car", "ramadan-pide", "wedding-favor",
+            "promise-ribbon-cutting", "salty-coffee", "lohusa-sherbet", "ashure", "halay-handkerchief", "engagement-tray",
+        };
+
+        /// <summary>The Barbershop theme's levels, the easiest first.</summary>
+        public static readonly string[] BarbershopIds =
+        {
+            "shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading",
+            "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame",
+            "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer",
+            "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster",
+        };
+
+        /// <summary>The Grocery theme's levels, the easiest first.</summary>
+        public static readonly string[] GroceryIds =
+        {
+            "ketchup", "mustard", "water-jug", "sugar-bag", "flour", "yeast-packet",
+            "chewing-gum", "zip-bag", "semolina", "matches", "cling-film", "lentils",
+            "olive-oil", "tahini-halva", "tea-packet", "coffee-jar", "chickpeas", "aluminium-foil",
+            "chips-bag", "bulgur", "sunflower-oil", "paper-towel", "chili-flakes", "baking-powder",
+        };
+
+        /// <summary>The Hobbies theme's levels, the easiest first.</summary>
+        public static readonly string[] HobbyIds =
+        {
+            "origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography",
+            "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium",
+            "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut",
+            "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album",
+        };
+
         /// <summary>Those emojis' levels in the five skin tones, -t1 (light) to -t5 (dark) (docs/LEVEL_PACK.md §3.34, Tools/level-art/draw_emoji_skin_tones.py).</summary>
         public static readonly string[] EmojiToneIds =
             EmojiToneBases.SelectMany(b => Enumerable.Range(1, 5).Select(t => $"emoji-{b}-t{t}")).ToArray();
@@ -4057,7 +4175,7 @@ namespace CubeHaul.Tests.EditMode
                 .Select(s => "sport-" + s).ToArray();
 
         /// <summary>Every pack level, in the game or on the shelf: the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the library things, the museum things, the hotel things, the puzzles, the mythical creatures, the element monsters, the cute monsters, the added animals, sights of nature and vehicles.</summary>
-        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(MothersDayIds).Concat(FathersDayIds).Concat(StreetIds).Concat(NeighborhoodIds).Concat(BazaarIds).Concat(SocialIds).Concat(IndoorSignIds).Concat(LaundrySymbolIds).Concat(ChoreIds).Concat(WeekendIds).Concat(SeasonalChoreIds).Concat(CafeIds).Concat(DeliveryIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds);
+        public static IEnumerable<string> PackIds => Ids.Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(MothersDayIds).Concat(FathersDayIds).Concat(StreetIds).Concat(NeighborhoodIds).Concat(BazaarIds).Concat(SocialIds).Concat(IndoorSignIds).Concat(LaundrySymbolIds).Concat(ChoreIds).Concat(WeekendIds).Concat(SeasonalChoreIds).Concat(CafeIds).Concat(DeliveryIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds).Concat(CommuteIds).Concat(UiIconIds).Concat(LabelIds).Concat(MorningIds).Concat(LittleTroubleIds).Concat(CelebrationIds).Concat(BarbershopIds).Concat(GroceryIds).Concat(HobbyIds);
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
@@ -4214,6 +4332,33 @@ namespace CubeHaul.Tests.EditMode
         public static LevelPack ReadCafe() => LevelPack.Read(File.ReadAllText(Path.Combine(CafeFolder, "pack.json")));
         public static string DeliveryFolder => ProjectPaths.Of("LevelSources/delivery");
         public static LevelPack ReadDelivery() => LevelPack.Read(File.ReadAllText(Path.Combine(DeliveryFolder, "pack.json")));
+
+        public static string CommuteFolder => ProjectPaths.Of("LevelSources/commute");
+        public static LevelPack ReadCommute() => LevelPack.Read(File.ReadAllText(Path.Combine(CommuteFolder, "pack.json")));
+
+        public static string UiIconsFolder => ProjectPaths.Of("LevelSources/ui-icons");
+        public static LevelPack ReadUiIcons() => LevelPack.Read(File.ReadAllText(Path.Combine(UiIconsFolder, "pack.json")));
+
+        public static string LabelsFolder => ProjectPaths.Of("LevelSources/labels");
+        public static LevelPack ReadLabels() => LevelPack.Read(File.ReadAllText(Path.Combine(LabelsFolder, "pack.json")));
+
+        public static string MorningFolder => ProjectPaths.Of("LevelSources/morning");
+        public static LevelPack ReadMorning() => LevelPack.Read(File.ReadAllText(Path.Combine(MorningFolder, "pack.json")));
+
+        public static string LittleTroublesFolder => ProjectPaths.Of("LevelSources/little-troubles");
+        public static LevelPack ReadLittleTroubles() => LevelPack.Read(File.ReadAllText(Path.Combine(LittleTroublesFolder, "pack.json")));
+
+        public static string CelebrationsFolder => ProjectPaths.Of("LevelSources/celebrations");
+        public static LevelPack ReadCelebrations() => LevelPack.Read(File.ReadAllText(Path.Combine(CelebrationsFolder, "pack.json")));
+
+        public static string BarbershopFolder => ProjectPaths.Of("LevelSources/barbershop");
+        public static LevelPack ReadBarbershop() => LevelPack.Read(File.ReadAllText(Path.Combine(BarbershopFolder, "pack.json")));
+
+        public static string GroceryFolder => ProjectPaths.Of("LevelSources/grocery");
+        public static LevelPack ReadGrocery() => LevelPack.Read(File.ReadAllText(Path.Combine(GroceryFolder, "pack.json")));
+
+        public static string HobbiesFolder => ProjectPaths.Of("LevelSources/hobbies");
+        public static LevelPack ReadHobbies() => LevelPack.Read(File.ReadAllText(Path.Combine(HobbiesFolder, "pack.json")));
         public static string LettersPackPath => Path.Combine(LettersFolder, "pack.json");
         public static LevelPack ReadLetters() => LevelPack.Read(File.ReadAllText(LettersPackPath));
         public static string PackPath => Path.Combine(Folder, "pack.json");
@@ -4372,6 +4517,24 @@ namespace CubeHaul.Tests.EditMode
             if (e != null) return (e, CafeFolder);
             e = ReadDelivery().Find(levelId);
             if (e != null) return (e, DeliveryFolder);
+            e = ReadCommute().Find(levelId);
+            if (e != null) return (e, CommuteFolder);
+            e = ReadUiIcons().Find(levelId);
+            if (e != null) return (e, UiIconsFolder);
+            e = ReadLabels().Find(levelId);
+            if (e != null) return (e, LabelsFolder);
+            e = ReadMorning().Find(levelId);
+            if (e != null) return (e, MorningFolder);
+            e = ReadLittleTroubles().Find(levelId);
+            if (e != null) return (e, LittleTroublesFolder);
+            e = ReadCelebrations().Find(levelId);
+            if (e != null) return (e, CelebrationsFolder);
+            e = ReadBarbershop().Find(levelId);
+            if (e != null) return (e, BarbershopFolder);
+            e = ReadGrocery().Find(levelId);
+            if (e != null) return (e, GroceryFolder);
+            e = ReadHobbies().Find(levelId);
+            if (e != null) return (e, HobbiesFolder);
             e = ReadAnimals().Find(levelId);
             if (e != null) return (e, AnimalsFolder);
             e = ReadNature().Find(levelId);

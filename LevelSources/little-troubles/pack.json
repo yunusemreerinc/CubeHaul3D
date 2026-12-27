@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Little Troubles (a puddle to a paper cut)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "puddle-splash", "name": "Puddle Splash", "themeId": "little-troubles", "image": "puddle-splash.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "upside-down-usb", "name": "Upside-Down USB", "themeId": "little-troubles", "image": "upside-down-usb.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "stuck-zipper", "name": "Stuck Zipper", "themeId": "little-troubles", "image": "stuck-zipper.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "water-cut", "name": "Water Cut Off", "themeId": "little-troubles", "image": "water-cut.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "stubbed-toe", "name": "Stubbed Toe", "themeId": "little-troubles", "image": "stubbed-toe.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "dripping-faucet", "name": "Dripping Faucet", "themeId": "little-troubles", "image": "dripping-faucet.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "broken-glass", "name": "Broken Glass", "themeId": "little-troubles", "image": "broken-glass.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.875},
+    {"levelId": "burnt-tongue", "name": "Burnt Tongue", "themeId": "little-troubles", "image": "burnt-tongue.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "no-internet", "name": "No Internet", "themeId": "little-troubles", "image": "no-internet.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.833},
+    {"levelId": "flat-tire", "name": "Flat Tire", "themeId": "little-troubles", "image": "flat-tire.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.791},
+    {"levelId": "forgotten-password", "name": "Forgotten Password", "themeId": "little-troubles", "image": "forgotten-password.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "frozen-screen", "name": "Frozen Screen", "themeId": "little-troubles", "image": "frozen-screen.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "spilled-coffee", "name": "Spilled Coffee", "themeId": "little-troubles", "image": "spilled-coffee.png", "gridSize": 48, "maxColors": 9, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "caught-in-rain", "name": "Caught in the Rain", "themeId": "little-troubles", "image": "caught-in-rain.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "shoe-blister", "name": "Shoe Blister", "themeId": "little-troubles", "image": "shoe-blister.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.666},
+    {"levelId": "burnt-toast", "name": "Burnt Toast", "themeId": "little-troubles", "image": "burnt-toast.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.625},
+    {"levelId": "missed-dolmus", "name": "Missed Dolmus", "themeId": "little-troubles", "image": "missed-dolmus.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "torn-bag", "name": "Torn Bag", "themeId": "little-troubles", "image": "torn-bag.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "broken-elevator", "name": "Broken Elevator", "themeId": "little-troubles", "image": "broken-elevator.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.541},
+    {"levelId": "power-outage", "name": "Power Outage", "themeId": "little-troubles", "image": "power-outage.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "paper-jam", "name": "Paper Jam", "themeId": "little-troubles", "image": "paper-jam.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "long-queue", "name": "Long Queue", "themeId": "little-troubles", "image": "long-queue.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.416},
+    {"levelId": "locked-out", "name": "Locked Out", "themeId": "little-troubles", "image": "locked-out.png", "gridSize": 48, "maxColors": 14, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.375},
+    {"levelId": "paper-cut", "name": "Paper Cut", "themeId": "little-troubles", "image": "paper-cut.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.333}
+  ]
+}

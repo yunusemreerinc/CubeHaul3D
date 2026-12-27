@@ -1,7 +1,7 @@
 # Temaya Özel 3D Ortamlar (Görev 39)
 
-Oyundaki her tema ve raftaki 69 temanın 59'u, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
-ve birkaç ortam parçacığı. Raftaki en yeni 10 temanın henüz ortamı yok.
+Oyundaki her tema ve raftaki 78 temanın 68'i, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
+ve birkaç ortam parçacığı. Raftaki 10 temanın henüz ortamı yok.
 
 Ortam yalnızca bir görünüş:
 
@@ -25,7 +25,7 @@ Ortam yalnızca bir görünüş:
 
 - Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Oyunda öyle bir tema yok; rafta 10 tane var:
   Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki 69 temanın (`LevelShelf/themes.json`) 59'unun kendi ortamı var: Numbers'ınki yukarıda, öteki 58'i
+- Raftaki 78 temanın (`LevelShelf/themes.json`) 68'inin kendi ortamı var: Numbers'ınki yukarıda, öteki 67'si
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
@@ -89,8 +89,8 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.3 Zeminler: `GroundPattern`
 
-- 50 zemin var: ahşap, çim, karo, raf temaları için 45 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
-  (`gingham`). Son 47'si `GroundPattern.Themes.cs`'de.
+- 59 zemin var: ahşap, çim, karo, raf temaları için 54 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
+  (`gingham`). Son 56'sı `GroundPattern.Themes.cs`'de.
 - Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
 - Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
   üstünde.
@@ -235,14 +235,14 @@ yükümlülüğü de yok.
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler: 50'sinin hepsi
+  - dikişsiz, deterministik, açık renk zeminler: 59'unun hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
 - **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
   - 7 tema × Low/Medium/High
-  - ortamı olan 65 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
+  - ortamı olan 74 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
   - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
   - 6 tur × 8 tema × 3 kalite boyunca bellek sabit
@@ -341,12 +341,39 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 | Mother's Day | `mothers-garden` | karanfil ve papatya desenli örtü (`posies`) | karanfil saksısı, kahvaltı tepsisi, bebek arabası, ördek ailesi, kalpli kupa; geniş ekranda sallanan sandalye, örgü sepeti | taç yaprağı |
 | Father's Day | `dads-backyard` | ekose (baklava) kazak örgüsü (`argyle`) | mangal, balık kovası ve olta, gömlek ve kravat, bıyıklı kupa, çadır, penguen baba ve yavrusu; geniş ekranda kamp ateşi, koltuk, kupa | yaprak |
 | Street | `street-corner` | kilit taşı kaldırım, sarı hissedilebilir yüzey şeridiyle (`pavers`) | gazete standı, park sayacı, afiş direği, otomat, kedi evi, geri dönüşüm kumbarası; geniş ekranda yaya lambası, bank, sokak lambası | — |
+| Commute | `metro-station` | açık karo istasyon zemini, içine döşenmiş üç metro hattı ve duraklarıyla (`routes`) | turnike, bilet makinesi, peron saati, yürüyen merdiven, hat haritası, metro aracı, jetonlar; geniş ekranda bank, bavul, bagaj arabası | — |
+| UI Icons | `home-screen` | telefonun ana ekranı: açık renk, yuvarlak köşeli uygulama kareleri (`apps`) | akıllı telefon, dosya klasörü, güç düğmesi, modem, indirme tepsisi, imleç, anahtar; geniş ekranda konuşma balonu | — |
+| Labels | `packing-room` | bantlı, üstüne kutu işaretleri basılmış açık renk karton (`cardboard`) | koli, etiket rulosu, uyarı levhası, bant makinesi, palet, açık kutu, sprey, süt kutusu; geniş ekranda forklift | toz |
+| Morning | `morning-bedroom` | güneşli, aylı, çizgili yamalardan dikilmiş açık renk yorgan (`quilt`) | dağınık yatak, komodin, terlik, ekmek kızartma makinesi, perdeli pencere, boy aynası, mama kabı; geniş ekranda ütü masası, çalar saat | toz |
+| Little Troubles | `mishap-corner` | çatlak, yara bantlı, kahve lekeli açık renk karo (`mended`) | sıkışmış yazıcı, devrilmiş kupa, mumluk, patlak lastik, yırtık poşet, damlayan musluk, kaygan zemin levhası; geniş ekranda ters dönmüş şemsiye | toz |
+| Celebrations | `festive-courtyard` | soluk renkli, basamaklı baklavalı kilim (`kilim`) | tuzlu kahve tepsisi, nikah şekeri, kına tepsisi, pide sepeti, şenlik meşalesi; geniş ekranda gelin arabası, dilek ağacı, davul | toz |
+| Barbershop | `barber-corner` | kırmızı ve mavi küçük karolu, üstünde saç telleri olan sekizgen karo (`octagons`) | köpüklü tıraş takımı, taraklı kavanoz, rulo havlu, berber direği, su spreyi; geniş ekranda berber koltuğu, kurutma kaskı | toz |
+| Grocery | `grocery-aisle` | ok, barkod ve fiyat etiketi desenli açık renk karo (`aisle`) | konserve yığını, un paketi, yağ şişesi, damacana; geniş ekranda market arabası, dolu sepet, market rafı | toz |
+| Hobbies | `craft-room` | ilmek ilmek örgü örtü: kalpli, zikzaklı, benekli şeritler (`knit`) | yün yumağı ve şişler, düğme kavanozu, kâğıt turna; geniş ekranda el tezgâhı, kuş evi, nakış kasnağı, model uçak | toz |
 
 ![Mother's Day](environments/mothers-day.jpg)
 
 ![Father's Day](environments/fathers-day.jpg)
 
 ![Street](environments/street.jpg)
+
+![Commute](environments/commute.jpg)
+
+![UI Icons](environments/ui-icons.jpg)
+
+![Labels](environments/labels.jpg)
+
+![Morning](environments/morning.jpg)
+
+![Little Troubles](environments/little-troubles.jpg)
+
+![Celebrations](environments/celebrations.jpg)
+
+![Barbershop](environments/barbershop.jpg)
+
+![Grocery](environments/grocery.jpg)
+
+![Hobbies](environments/hobbies.jpg)
 
 ### Önizleme
 
