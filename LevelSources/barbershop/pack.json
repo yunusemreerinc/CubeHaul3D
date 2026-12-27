@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Barbershop (the foam to the poster of haircuts)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "shaving-foam", "name": "Shaving Foam", "themeId": "barbershop", "image": "shaving-foam.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "neck-strip", "name": "Neck Strip", "themeId": "barbershop", "image": "neck-strip.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "neck-duster", "name": "Neck Duster", "themeId": "barbershop", "image": "neck-duster.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "cut-hair", "name": "Lock of Cut Hair", "themeId": "barbershop", "image": "cut-hair.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "barber-cape", "name": "Barber Cape", "themeId": "barbershop", "image": "barber-cape.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "threading", "name": "Threading", "themeId": "barbershop", "image": "threading.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "hot-towel", "name": "Hot Towel", "themeId": "barbershop", "image": "hot-towel.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "braid", "name": "Braid", "themeId": "barbershop", "image": "braid.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.833},
+    {"levelId": "beard-trim", "name": "Beard Trim", "themeId": "barbershop", "image": "beard-trim.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "kids-barber-seat", "name": "Kids Barber Seat", "themeId": "barbershop", "image": "kids-barber-seat.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.791},
+    {"levelId": "barber-chair", "name": "Barber Chair", "themeId": "barbershop", "image": "barber-chair.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.75},
+    {"levelId": "ear-hair-flame", "name": "Ear Hair Flame", "themeId": "barbershop", "image": "ear-hair-flame.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "highlight-foils", "name": "Highlight Foils", "themeId": "barbershop", "image": "highlight-foils.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.708},
+    {"levelId": "waxing", "name": "Waxing", "themeId": "barbershop", "image": "waxing.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.666},
+    {"levelId": "razor-strop", "name": "Razor Strop", "themeId": "barbershop", "image": "razor-strop.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.666},
+    {"levelId": "shaving-bowl", "name": "Shaving Bowl", "themeId": "barbershop", "image": "shaving-bowl.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "hair-clipper", "name": "Hair Clipper", "themeId": "barbershop", "image": "hair-clipper.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "hood-dryer", "name": "Hood Dryer", "themeId": "barbershop", "image": "hood-dryer.png", "gridSize": 48, "maxColors": 12, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "shampoo-chair", "name": "Shampoo Chair", "themeId": "barbershop", "image": "shampoo-chair.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.541},
+    {"levelId": "beard-oil", "name": "Beard Oil", "themeId": "barbershop", "image": "beard-oil.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "hair-bun", "name": "Hair Bun", "themeId": "barbershop", "image": "hair-bun.png", "gridSize": 48, "maxColors": 9, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "clipper-guards", "name": "Clipper Guards", "themeId": "barbershop", "image": "clipper-guards.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "hair-dye-bowl", "name": "Hair Dye Bowl", "themeId": "barbershop", "image": "hair-dye-bowl.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.375},
+    {"levelId": "hairstyle-poster", "name": "Hairstyle Poster", "themeId": "barbershop", "image": "hairstyle-poster.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.333}
+  ]
+}

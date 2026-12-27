@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Labels (expiry date to electronic waste)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "expiry-date", "name": "Expiry Date", "themeId": "labels", "image": "expiry-date.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "dishwasher-safe", "name": "Dishwasher Safe", "themeId": "labels", "image": "dishwasher-safe.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "organic-badge", "name": "Organic Badge", "themeId": "labels", "image": "organic-badge.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "keep-out-of-sun", "name": "Keep Out of the Sun", "themeId": "labels", "image": "keep-out-of-sun.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "green-dot", "name": "Green Dot", "themeId": "labels", "image": "green-dot.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "gluten-free", "name": "Gluten Free", "themeId": "labels", "image": "gluten-free.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.916},
+    {"levelId": "health-hazard", "name": "Health Hazard", "themeId": "labels", "image": "health-hazard.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.875},
+    {"levelId": "this-side-up", "name": "This Side Up", "themeId": "labels", "image": "this-side-up.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "explosive", "name": "Explosive", "themeId": "labels", "image": "explosive.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "flammable", "name": "Flammable", "themeId": "labels", "image": "flammable.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.791},
+    {"levelId": "food-safe", "name": "Food Safe", "themeId": "labels", "image": "food-safe.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.75},
+    {"levelId": "stacking-limit", "name": "Stacking Limit", "themeId": "labels", "image": "stacking-limit.png", "gridSize": 48, "maxColors": 13, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.75},
+    {"levelId": "energy-label", "name": "Energy Label", "themeId": "labels", "image": "energy-label.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.708},
+    {"levelId": "vegan-badge", "name": "Vegan Badge", "themeId": "labels", "image": "vegan-badge.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "freezer-safe", "name": "Freezer Safe", "themeId": "labels", "image": "freezer-safe.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "fragile", "name": "Fragile", "themeId": "labels", "image": "fragile.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3, "targetWinRate": 0.625},
+    {"levelId": "battery-disposal", "name": "Battery Disposal", "themeId": "labels", "image": "battery-disposal.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "lactose-free", "name": "Lactose Free", "themeId": "labels", "image": "lactose-free.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "gas-under-pressure", "name": "Gas Under Pressure", "themeId": "labels", "image": "gas-under-pressure.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.541},
+    {"levelId": "corrosive", "name": "Corrosive", "themeId": "labels", "image": "corrosive.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.5},
+    {"levelId": "environmental-hazard", "name": "Environmental Hazard", "themeId": "labels", "image": "environmental-hazard.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "keep-dry", "name": "Keep Dry", "themeId": "labels", "image": "keep-dry.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.416},
+    {"levelId": "period-after-opening", "name": "Period After Opening", "themeId": "labels", "image": "period-after-opening.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.375},
+    {"levelId": "weee-bin", "name": "Electronic Waste", "themeId": "labels", "image": "weee-bin.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.333}
+  ]
+}

@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 562 bölüm, rafta 71 tema / 8969 bölüm, toplam 9531. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 634 bölüm, rafta 80 tema / 9185 bölüm, toplam 9819. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -10,7 +10,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Bütün temalar](00-butun-temalar.png)
 
-## 1. Animals (oyunda, 106 bölüm)
+## 1. Animals (oyunda, 154 bölüm)
 
 ![Animals](01-oyun-animals.png)
 
@@ -30,7 +30,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Fruits](05-oyun-fruits.png)
 
-## 6. Food (oyunda, 94 bölüm)
+## 6. Food (oyunda, 118 bölüm)
 
 ![Food](06-oyun-food.png)
 
@@ -310,10 +310,46 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Delivery](75-raf-delivery.png)
 
-## 76. Gym (rafta, 24 bölüm)
+## 76. Commute (rafta, 24 bölüm)
 
-![Gym](76-raf-gym.png)
+![Commute](76-raf-commute.png)
 
-## 77. Symbols (rafta, 72 bölüm)
+## 77. UI Icons (rafta, 24 bölüm)
 
-![Symbols](77-raf-symbols.png)
+![UI Icons](77-raf-ui-icons.png)
+
+## 78. Labels (rafta, 24 bölüm)
+
+![Labels](78-raf-labels.png)
+
+## 79. Morning (rafta, 24 bölüm)
+
+![Morning](79-raf-morning.png)
+
+## 80. Little Troubles (rafta, 24 bölüm)
+
+![Little Troubles](80-raf-little-troubles.png)
+
+## 81. Celebrations (rafta, 24 bölüm)
+
+![Celebrations](81-raf-celebrations.png)
+
+## 82. Barbershop (rafta, 24 bölüm)
+
+![Barbershop](82-raf-barbershop.png)
+
+## 83. Grocery (rafta, 24 bölüm)
+
+![Grocery](83-raf-grocery.png)
+
+## 84. Hobbies (rafta, 24 bölüm)
+
+![Hobbies](84-raf-hobbies.png)
+
+## 85. Gym (rafta, 24 bölüm)
+
+![Gym](85-raf-gym.png)
+
+## 86. Symbols (rafta, 72 bölüm)
+
+![Symbols](86-raf-symbols.png)

@@ -27,6 +27,24 @@ namespace CubeHaul.Gameplay.Visual
         Argyle,
         /// <summary>Street's pavement: pavers laid crosswise in pairs, a yellow guide strip with studs along it.</summary>
         Pavers,
+        /// <summary>Commute's station floor: pale slabs with a metro map's lines and stops inlaid.</summary>
+        Routes,
+        /// <summary>UI Icons' home screen: rows of pale, rounded app tiles with a simple sign on each.</summary>
+        Apps,
+        /// <summary>Labels' packing room: sheets of pale cardboard, taped, with the signs of a box printed on them.</summary>
+        Cardboard,
+        /// <summary>Morning's bedroom: a pale patchwork quilt, stitched, with suns, moons and stripes on its patches.</summary>
+        Quilt,
+        /// <summary>Little Troubles' floor: pale tiles, one mended with a sticking plaster, one cracked, one with a coffee ring.</summary>
+        Mended,
+        /// <summary>Celebrations' courtyard: a pale kilim, rows of stepped diamonds between bands of little triangles.</summary>
+        Kilim,
+        /// <summary>The barbershop's floor: pale octagon tiles with small red and blue squares between them, a few snips of hair on top.</summary>
+        Octagons,
+        /// <summary>The grocery's aisle: pale floor tiles, some with an arrow, a bar code or a price tag laid into them.</summary>
+        Aisle,
+        /// <summary>The craft room's floor: a knitted throw, stitch by stitch, with bands of hearts, zigzags and dots.</summary>
+        Knit,
     }
 
     /// <summary>
