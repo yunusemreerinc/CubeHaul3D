@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Gym (the treadmill to the lifting belt)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "gym-treadmill", "name": "Treadmill", "themeId": "gym", "image": "gym-treadmill.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "gym-exercise-bike", "name": "Exercise Bike", "themeId": "gym", "image": "gym-exercise-bike.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.958},
+    {"levelId": "gym-elliptical-trainer", "name": "Elliptical Trainer", "themeId": "gym", "image": "gym-elliptical-trainer.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "gym-battle-ropes", "name": "Battle Ropes", "themeId": "gym", "image": "gym-battle-ropes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "gym-aerobic-step", "name": "Aerobic Step", "themeId": "gym", "image": "gym-aerobic-step.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 3.0, "targetWinRate": 0.875},
+    {"levelId": "gym-weight-bench", "name": "Weight Bench", "themeId": "gym", "image": "gym-weight-bench.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 1.5, "targetWinRate": 0.875},
+    {"levelId": "gym-exercise-ball", "name": "Exercise Ball", "themeId": "gym", "image": "gym-exercise-ball.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "gym-yoga-mat", "name": "Yoga Mat", "themeId": "gym", "image": "gym-yoga-mat.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "gym-leg-press", "name": "Leg Press", "themeId": "gym", "image": "gym-leg-press.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 3.0, "targetWinRate": 0.792},
+    {"levelId": "gym-kettlebell", "name": "Kettlebell", "themeId": "gym", "image": "gym-kettlebell.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "gym-jump-rope", "name": "Jump Rope", "themeId": "gym", "image": "gym-jump-rope.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.75},
+    {"levelId": "gym-resistance-band", "name": "Resistance Band", "themeId": "gym", "image": "gym-resistance-band.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.708},
+    {"levelId": "gym-weight-plate", "name": "Weight Plate", "themeId": "gym", "image": "gym-weight-plate.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "gym-squat-rack", "name": "Squat Rack", "themeId": "gym", "image": "gym-squat-rack.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 3.0, "targetWinRate": 0.667},
+    {"levelId": "gym-foam-roller", "name": "Foam Roller", "themeId": "gym", "image": "gym-foam-roller.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "gym-medicine-ball", "name": "Medicine Ball", "themeId": "gym", "image": "gym-medicine-ball.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "gym-pull-up-bar", "name": "Pull Up Bar", "themeId": "gym", "image": "gym-pull-up-bar.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "gym-suspension-trainer", "name": "Suspension Trainer", "themeId": "gym", "image": "gym-suspension-trainer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 2.0, "targetWinRate": 0.542},
+    {"levelId": "gym-protein-bar", "name": "Protein Bar", "themeId": "gym", "image": "gym-protein-bar.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "gym-gym-bag", "name": "Gym Bag", "themeId": "gym", "image": "gym-gym-bag.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "gym-protein-shaker", "name": "Protein Shaker", "themeId": "gym", "image": "gym-protein-shaker.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.458},
+    {"levelId": "gym-ab-roller", "name": "Ab Roller", "themeId": "gym", "image": "gym-ab-roller.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "gym-chalk-bag", "name": "Chalk Bag", "themeId": "gym", "image": "gym-chalk-bag.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.375},
+    {"levelId": "gym-lifting-belt", "name": "Lifting Belt", "themeId": "gym", "image": "gym-lifting-belt.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.333}
+  ]
+}

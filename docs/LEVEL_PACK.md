@@ -81,6 +81,7 @@
 - **Seasonal Chores:** yılda bir yapılan 24 iş, ceviz silkmeden üzüm sermeye, kolaydan uzmana; rafta (§3.70).
 - **Cafe:** kafede görülen 24 şey, kağıt bardaktan masa numarasına, kolaydan uzmana; rafta (§3.71).
 - **Delivery:** bir kolinin yolda karşılaştığı 24 şey, yanlış adresten kargo poşetine, kolaydan uzmana; rafta (§3.72).
+- **Gym:** spor salonunda görülen 24 şey, koşu bandından ağırlık kemerine, kolaydan uzmana; rafta (§3.73).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -111,7 +112,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9430 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8873'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9454 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8897'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -10076,6 +10077,52 @@ firmasının renkleri olarak seçilmedi.
 | 23 | **Warehouse Shelves** | `level-9429-dlv-warehouse-shelves.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %38 | Expert |
 | 24 | **Poly Mailer** | `level-9430-dlv-poly-mailer.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %33 | Expert |
 
+### 3.73 Gym: spor salonu (rafta)
+
+Gym teması 24 bölüm: spor salonundaki aletler ve spor çantasından çıkanlar, koşu bandından ağırlık kemerine, kolaydan
+uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oyunların kendisi ve sahalarıydı; burada
+çalışılan salon var. Çizimlerin hepsi bu projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
+
+- **Tahta:** 48×48. Açık nane yeşili (`#cdeee0`) her resimde var; 2304 küp, 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Koşu bandı, kondisyon bisikleti, eliptik bisiklet, savaş ipi, step tahtası, ağırlık sehpası, pilates
+  topu, yoga matı, leg press, kettlebell, atlama ipi, direnç bandı, ağırlık plakası, squat kafesi, köpük rulo, sağlık
+  topu, barfiks barı, askı bandı, protein bar, spor çantası, shaker, karın tekerleği, magnezyum torbası ve ağırlık
+  kemeri.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve gym`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Kettlebell. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Treadmill** | `level-9431-gym-treadmill.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Exercise Bike** | `level-9432-gym-exercise-bike.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %96 | Easy |
+| 3 | **Elliptical Trainer** | `level-9433-gym-elliptical-trainer.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 4 | **Battle Ropes** | `level-9434-gym-battle-ropes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 5 | **Aerobic Step** | `level-9435-gym-aerobic-step.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
+| 6 | **Weight Bench** | `level-9436-gym-weight-bench.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 7 | **Exercise Ball** | `level-9437-gym-exercise-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
+| 8 | **Yoga Mat** | `level-9438-gym-yoga-mat.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 9 | **Leg Press** | `level-9439-gym-leg-press.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %79 | Medium |
+| 10 | **Kettlebell** | `level-9440-gym-kettlebell.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
+| 11 | **Jump Rope** | `level-9441-gym-jump-rope.level.json` | 48×48 | 2304 | 5 | all | 5 | 59 | %75 | Medium |
+| 12 | **Resistance Band** | `level-9442-gym-resistance-band.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 13 | **Weight Plate** | `level-9443-gym-weight-plate.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %71 | Medium |
+| 14 | **Squat Rack** | `level-9444-gym-squat-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %67 | Medium |
+| 15 | **Foam Roller** | `level-9445-gym-foam-roller.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 16 | **Medicine Ball** | `level-9446-gym-medicine-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
+| 17 | **Pull Up Bar** | `level-9447-gym-pull-up-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
+| 18 | **Suspension Trainer** | `level-9448-gym-suspension-trainer.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %54 | Hard |
+| 19 | **Protein Bar** | `level-9449-gym-protein-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 20 | **Gym Bag** | `level-9450-gym-gym-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
+| 21 | **Protein Shaker** | `level-9451-gym-protein-shaker.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %46 | Hard |
+| 22 | **Ab Roller** | `level-9452-gym-ab-roller.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %42 | Expert |
+| 23 | **Chalk Bag** | `level-9453-gym-chalk-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %38 | Expert |
+| 24 | **Lifting Belt** | `level-9454-gym-lifting-belt.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -10140,7 +10187,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery** (8873 bölüm, 44365 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery ve Gym** (8897 bölüm, 44485 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

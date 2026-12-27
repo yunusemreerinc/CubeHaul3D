@@ -484,6 +484,13 @@
       "unlockAfter": 2,
       "levels": ["dlv-wrong-address", "dlv-hand-truck", "dlv-courier", "dlv-box-stack", "dlv-delivery-bag", "dlv-packing-tape", "dlv-bubble-wrap", "dlv-parcel-box", "dlv-doorstep-parcel", "dlv-mail-sack", "dlv-parcel-tracking", "dlv-signature-pad", "dlv-damaged-box", "dlv-cash-on-delivery", "dlv-return-label", "dlv-unboxing", "dlv-packing-peanuts", "dlv-missed-delivery-note", "dlv-letter-slot", "dlv-padded-envelope", "dlv-courier-helmet", "dlv-packing-station", "dlv-warehouse-shelves", "dlv-poly-mailer"],
       "visual": { "cover": "dlv-parcel-box", "cardColor": "#5f8fb4", "cardShade": "#3d6485", "boardColor": "#eef4f9", "tableTint": "#e0eaf3", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "gym",
+      "name": "Gym",
+      "unlockAfter": 2,
+      "levels": ["gym-treadmill", "gym-exercise-bike", "gym-elliptical-trainer", "gym-battle-ropes", "gym-aerobic-step", "gym-weight-bench", "gym-exercise-ball", "gym-yoga-mat", "gym-leg-press", "gym-kettlebell", "gym-jump-rope", "gym-resistance-band", "gym-weight-plate", "gym-squat-rack", "gym-foam-roller", "gym-medicine-ball", "gym-pull-up-bar", "gym-suspension-trainer", "gym-protein-bar", "gym-gym-bag", "gym-protein-shaker", "gym-ab-roller", "gym-chalk-bag", "gym-lifting-belt"],
+      "visual": { "cover": "gym-kettlebell", "cardColor": "#3fae8a", "cardShade": "#237059", "boardColor": "#ebf9f3", "tableTint": "#dbf3e9", "truckVariant": "standard" }
     }
   ]
 }

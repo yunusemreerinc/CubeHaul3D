@@ -1,7 +1,7 @@
 # Temaya Özel 3D Ortamlar (Görev 39)
 
-Oyundaki her tema ve raftaki 69 temanın 59'u, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
-ve birkaç ortam parçacığı. Raftaki en yeni 10 temanın henüz ortamı yok.
+Oyundaki her tema ve raftaki 70 temanın 59'u, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
+ve birkaç ortam parçacığı. Raftaki en yeni 11 temanın henüz ortamı yok.
 
 Ortam yalnızca bir görünüş:
 
@@ -23,9 +23,9 @@ Ortam yalnızca bir görünüş:
 
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
-- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Oyunda öyle bir tema yok; rafta 10 tane var:
-  Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki 69 temanın (`LevelShelf/themes.json`) 59'unun kendi ortamı var: Numbers'ınki yukarıda, öteki 58'i
+- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Oyunda öyle bir tema yok; rafta 11 tane var:
+  Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery ve Gym. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
+- Raftaki 70 temanın (`LevelShelf/themes.json`) 59'unun kendi ortamı var: Numbers'ınki yukarıda, öteki 58'i
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
