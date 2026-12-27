@@ -557,6 +557,12 @@
     { "levelId": "layers-fruit-tart", "themeId": "fruits", "sha256": "becc4b63f74071fb8e57c8bdde97cb5c5d80a5caec81ddb927a921f5e40135e9" },
     { "levelId": "crates-picnic-basket", "themeId": "fruits", "sha256": "f59821ee3c9fa2858b5aa8e7e32bf137824abdb6527bdc56addd26e82109d524" },
     { "levelId": "crossing-cellar-crates", "themeId": "fruits", "sha256": "157e5b25a72a8665c8d1bd944c2e04ea238022ab02038f09e8065d36acffe7fc" },
-    { "levelId": "crossing-harvest-market", "themeId": "fruits", "sha256": "b1adef38c683385c7a6186fd05857d6c481fbe94909b3ae9c53fe920e4d4bf9d" }
+    { "levelId": "crossing-harvest-market", "themeId": "fruits", "sha256": "b1adef38c683385c7a6186fd05857d6c481fbe94909b3ae9c53fe920e4d4bf9d" },
+    { "levelId": "letter-c-cedilla", "themeId": "letters", "sha256": "419b07b11aebae3f8399fe1a4316b1208700b7a3dd9db0f0cdf45e6da9442a7c" },
+    { "levelId": "letter-g-breve", "themeId": "letters", "sha256": "223d58f29e379f691e59d53263648e3aba585050483ee5334824c2b0e800eea0" },
+    { "levelId": "letter-dotted-i", "themeId": "letters", "sha256": "e338865f94cd12906002509a9f3860e402262c924dcc17d1186cfff4bb2d83bf" },
+    { "levelId": "letter-o-umlaut", "themeId": "letters", "sha256": "05ecd4e8078c3402b037e2c2f16e548e77653ad624f9ca1d299c6070f3ae08f2" },
+    { "levelId": "letter-s-cedilla", "themeId": "letters", "sha256": "f8e376a01b0292fe5472d803d369b59de0866b7c510f7fd4f368ca2cc41a7deb" },
+    { "levelId": "letter-u-umlaut", "themeId": "letters", "sha256": "6e4f0edb5cd72083a6542c9334cbca6dca3fb3deb9ad1048740dc364a209df1f" }
   ]
 }

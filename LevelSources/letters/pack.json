@@ -1,7 +1,7 @@
 {
   "format": "cubehaul.level-pack",
   "schemaVersion": 1,
-  "name": "Letters A-Z (cube-hunt's letter levels)",
+  "name": "Letters A-Z (cube-hunt's letter levels) and the six Turkish letters",
   "themeOrder": "pack",
   "levels": [
     {"levelId": "letter-a", "name": "Letter A", "themeId": "letters", "image": "letter-a.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.97},
@@ -29,6 +29,12 @@
     {"levelId": "letter-w", "name": "Letter W", "themeId": "letters", "image": "letter-w.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 34, "shuffle": 1.0, "targetWinRate": 0.43},
     {"levelId": "letter-x", "name": "Letter X", "themeId": "letters", "image": "letter-x.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 17, "shuffle": 1.0, "targetWinRate": 0.39},
     {"levelId": "letter-y", "name": "Letter Y", "themeId": "letters", "image": "letter-y.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 11, "shuffle": 1.0, "targetWinRate": 0.39},
-    {"levelId": "letter-z", "name": "Letter Z", "themeId": "letters", "image": "letter-z.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 54, "shuffle": 1.0, "targetWinRate": 0.34}
+    {"levelId": "letter-z", "name": "Letter Z", "themeId": "letters", "image": "letter-z.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 54, "shuffle": 1.0, "targetWinRate": 0.34},
+    {"levelId": "letter-c-cedilla", "name": "Letter Ç", "themeId": "letters", "image": "letter-c-cedilla.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 6, "shuffle": 1.0, "targetWinRate": 0.34},
+    {"levelId": "letter-g-breve", "name": "Letter Ğ", "themeId": "letters", "image": "letter-g-breve.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.3},
+    {"levelId": "letter-dotted-i", "name": "Letter İ", "themeId": "letters", "image": "letter-dotted-i.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.3},
+    {"levelId": "letter-o-umlaut", "name": "Letter Ö", "themeId": "letters", "image": "letter-o-umlaut.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.26},
+    {"levelId": "letter-s-cedilla", "name": "Letter Ş", "themeId": "letters", "image": "letter-s-cedilla.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.26},
+    {"levelId": "letter-u-umlaut", "name": "Letter Ü", "themeId": "letters", "image": "letter-u-umlaut.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.22}
   ]
 }

@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 556 |
-| Bunların klasik kurallısı | 496 |
+| Oynanan bölüm (menüdeki) | 562 |
+| Bunların klasik kurallısı | 502 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 557 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2485 | 0 | testlerde |
+| `Levels/Content` | 563 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2515 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 8897 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 44485 | 0 | testlerde |
 
@@ -32,7 +32,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Animals | 94 | 12 | 106 |
 | Nature | 94 | 12 | 106 |
 | Cars | 94 | 12 | 106 |
-| Letters | 26 | 12 | 38 |
+| Letters | 32 | 12 | 44 |
 | Fruits | 94 | 12 | 106 |
 | Food | 94 | 0 | 94 |
 
@@ -56,7 +56,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 0–299 | 0 | 6 |
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
-| 1000–1499 | 107 | 0 |
+| 1000–1499 | 113 | 0 |
 | 1500+ | 389 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı) | Klasik | Mekanikli |
@@ -64,7 +64,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Easy | 360 | 16 |
 | Medium | 72 | 17 |
 | Hard | 46 | 14 |
-| Expert | 18 | 13 |
+| Expert | 24 | 13 |
 
 ## Mekanikli bölümler
 
@@ -103,7 +103,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 103 | Aurora Over a Frozen Lake (`ice-aurora-lake`) | single | ice | 24×18 | 432 | 6 | 5 | 0.57 | 33 | evet | 70 | `na7-sunlit-penitentes` 87 |
 | 104 | Coral Shelf (`layers-coral-shelf`) | single | stacked | 22×18 | 422 | 8 | 5 | 0.47 | 41 | evet | 76 | `na4-beach-sand-cusps` 84 |
 | 105 | Giant Snow Crystal (`ice-snow-crystal`) | single | ice | 23×23 | 529 | 5 | 5 | 0.39 | 39 | evet | 66 | `ca7-camera-mirror-sedan` 92 |
-| 106 | Volcano Down to Its Heart (`layers-volcano-heart`) | final | stacked | 28×24 | 727 | 9 | 5 | 0.35 | 57 | evet | 59 | `mystery-night-owl` 78 |
+| 106 | Volcano Down to Its Heart (`layers-volcano-heart`) | final | stacked | 28×24 | 727 | 9 | 5 | 0.35 | 57 | evet | 59 | `letter-dotted-i` 67 |
 
 ### Cars
 
@@ -126,18 +126,18 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 27 | Small a (`small-a`) | intro | bigTrucks | 20×18 | 360 | 4 | 5 | 1.00 | 33 | evet | 101 | `an7-thorny-devil-false-head` 82 |
-| 28 | Small b (`small-b`) | single | bigTrucks | 18×20 | 360 | 4 | 5 | 0.94 | 33 | evet | 70 | `vehicle-jeep` 90 |
-| 29 | Small c (`small-c`) | intro | challenge | 20×18 | 360 | 4 | 5 | 0.98 | 29 | evet | 88 | `food-cookie` 72 |
-| 30 | Small d (`small-d`) | single | bigTrucks | 20×20 | 400 | 4 | 5 | 0.85 | 35 | evet | 126 | `fo4-medovik-thin-layers` 91 |
-| 31 | Small e (`small-e`) | single | challenge | 20×18 | 360 | 5 | 5 | 0.81 | 30 | evet | 96 | `na6-marsh-channel-natural-levees` 102 |
-| 32 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 46 | `an3-jerboa-leap` 76 |
-| 33 | Small g (`small-g`) | single | challenge | 18×22 | 396 | 5 | 5 | 0.66 | 38 | evet | 70 | `animal-lemur` 73 |
-| 34 | Small h (`small-h`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.63 | 38 | evet | 125 | `letter-k` 72 |
-| 35 | Small i (`small-i`) | single | challenge | 18×22 | 396 | 5 | 4 | 0.54 | 32 | evet | 68 | `layers-river-pebbles` 85 |
-| 36 | Small j (`small-j`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.50 | 35 | evet | 119 | `ca3-teardrop-fender-car` 88 |
-| 37 | Small k (`small-k`) | single | challenge | 20×22 | 440 | 6 | 5 | 0.43 | 40 | evet | 46 | `layers-river-pebbles` 87 |
-| 38 | a b c on the Shelf (`small-abc`) | final | challenge | 30×22 | 660 | 10 | 5 | 0.35 | 47 | evet | 74 | `an7-ringtail-striped-tail` 93 |
+| 33 | Small a (`small-a`) | intro | bigTrucks | 20×18 | 360 | 4 | 5 | 1.00 | 33 | evet | 101 | `an7-thorny-devil-false-head` 82 |
+| 34 | Small b (`small-b`) | single | bigTrucks | 18×20 | 360 | 4 | 5 | 0.94 | 33 | evet | 70 | `vehicle-jeep` 90 |
+| 35 | Small c (`small-c`) | intro | challenge | 20×18 | 360 | 4 | 5 | 0.98 | 29 | evet | 88 | `food-cookie` 72 |
+| 36 | Small d (`small-d`) | single | bigTrucks | 20×20 | 400 | 4 | 5 | 0.85 | 35 | evet | 126 | `fo4-medovik-thin-layers` 91 |
+| 37 | Small e (`small-e`) | single | challenge | 20×18 | 360 | 5 | 5 | 0.81 | 30 | evet | 96 | `na6-marsh-channel-natural-levees` 102 |
+| 38 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 46 | `an3-jerboa-leap` 76 |
+| 39 | Small g (`small-g`) | single | challenge | 18×22 | 396 | 5 | 5 | 0.66 | 38 | evet | 70 | `animal-lemur` 73 |
+| 40 | Small h (`small-h`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.63 | 38 | evet | 125 | `letter-k` 72 |
+| 41 | Small i (`small-i`) | single | challenge | 18×22 | 396 | 5 | 4 | 0.54 | 32 | evet | 68 | `layers-river-pebbles` 85 |
+| 42 | Small j (`small-j`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.50 | 35 | evet | 119 | `ca3-teardrop-fender-car` 88 |
+| 43 | Small k (`small-k`) | single | challenge | 20×22 | 440 | 6 | 5 | 0.43 | 40 | evet | 46 | `layers-river-pebbles` 87 |
+| 44 | a b c on the Shelf (`small-abc`) | final | challenge | 30×22 | 660 | 10 | 5 | 0.35 | 47 | evet | 74 | `an7-ringtail-striped-tail` 93 |
 
 ### Fruits
 

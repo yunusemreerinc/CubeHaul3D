@@ -62,7 +62,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Plan.Length, Is.EqualTo(60));
             Assert.That(PlannedIds, Is.Unique);
             Assert.That(TestLevels.MechanicIds, Is.EqualTo(PlannedIds), "the files, in the plan's order");
-            Assert.That(TestLevels.Content.LevelIds.Skip(Earlier), Is.EqualTo(PlannedIds), "after every earlier file");
+            Assert.That(TestLevels.Content.LevelIds.Skip(Earlier), Is.EqualTo(PlannedIds.Concat(StarterPack.TurkishLetterIds)), "after every earlier file; the Turkish letters came later");
             foreach (ThemeDefinition t in TestLevels.Themes.Themes)
             {
                 string[] mine = Plan.Where(p => p.ThemeId == t.ThemeId).Select(p => p.LevelId).ToArray();

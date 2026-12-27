@@ -120,8 +120,11 @@ namespace CubeHaul.Tests.EditMode
         /// </summary>
         public static readonly string[] RomanIds = Enumerable.Range(1, 100).Select(n => "number-roman-" + n.ToString("000", System.Globalization.CultureInfo.InvariantCulture)).ToArray();
 
-        /// <summary>The letter levels, A to Z.</summary>
-        public static readonly string[] LetterIds = "abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c).ToArray();
+        /// <summary>The letters Turkish has and English has not: Ç, Ğ, İ, Ö, Ş and Ü, after Z (their files after Task 60's).</summary>
+        public static readonly string[] TurkishLetterIds = { "letter-c-cedilla", "letter-g-breve", "letter-dotted-i", "letter-o-umlaut", "letter-s-cedilla", "letter-u-umlaut" };
+
+        /// <summary>The letter levels, A to Z, then the six Turkish letters.</summary>
+        public static readonly string[] LetterIds = "abcdefghijklmnopqrstuvwxyz".Select(c => "letter-" + c).Concat(TurkishLetterIds).ToArray();
 
         /// <summary>The Math theme's levels, plainest sign first.</summary>
         public static readonly string[] MathIds =
