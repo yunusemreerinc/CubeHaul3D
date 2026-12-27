@@ -60,20 +60,26 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.FoodIds.Skip(73).Take(10))
                 // And the ten each took from active-theme-expansion-7, after every earlier file.
                 .Concat(StarterPack.AnimalIds.Skip(76).Take(10))
-                .Concat(StarterPack.NatureIds.Skip(75))
-                .Concat(StarterPack.VehicleIds.Skip(76))
-                .Concat(StarterPack.FruitIds.Skip(83))
+                .Concat(StarterPack.NatureIds.Skip(75).Take(10))
+                .Concat(StarterPack.VehicleIds.Skip(76).Take(10))
+                .Concat(StarterPack.FruitIds.Skip(83).Take(10))
                 .Concat(StarterPack.FoodIds.Skip(83).Take(10))
                 // Then Task 60's sixty with mechanics, in its plan's order, the forty-eight more animals and last the twenty-four more dishes.
                 .Concat(ContentPackTests.PlannedIds)
                 .Concat(StarterPack.MoreAnimalIds)
                 .Concat(StarterPack.MoreFoodIds)
-                // The six Turkish letters, and last the small letters l to ü.
+                // The six Turkish letters, and the small letters l to ü.
                 .Concat(StarterPack.TurkishLetterIds)
-                .Concat(StarterPack.SmallLetterIds), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (655 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.SmallLetterIds)
+                // And last the twenty each took from active-theme-expansion-8 and -9.
+                .Concat(StarterPack.AnimalIds.Skip(134))
+                .Concat(StarterPack.NatureIds.Skip(85))
+                .Concat(StarterPack.VehicleIds.Skip(86))
+                .Concat(StarterPack.FruitIds.Skip(93))
+                .Concat(StarterPack.FoodIds.Skip(117)), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (755 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(656));
+            Assert.That(repo.Count, Is.EqualTo(756));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));

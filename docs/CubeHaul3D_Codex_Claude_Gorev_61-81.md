@@ -46,7 +46,7 @@ eklendi; öteki numaralar değişmesin diye son numarayı aldı.
 | **74** | Mağaza hazırlığı | Sen; metinlerde ajan | 69–73 |
 | **75** | Boss'ları menüye bağla | Ajan | 61 |
 | **76** | Food'a mekanikli bölümler | Ajan | |
-| **77** | expansion-8'i ekle | Ajan | 62, 68 |
+| **77** | expansion-8'i ekle (yapıldı, -9 ile birlikte) | Ajan | 62, 68 |
 | **78** | Depo boyutu | Karar sende, sonra ajan | |
 | **79** | Level Editor'e geri alma | Ajan, sonra Unity'de sen | |
 | **80** | Belgeler ve lisans | Ajan; lisans kararı sende | |
@@ -61,7 +61,7 @@ eklendi; öteki numaralar değişmesin diye son numarayı aldı.
 | 68 | Kazanınca **Next** aynı resmin zoruna mı, sıradaki resme mi gitsin? | Sıradaki resme; "daha zoru" ikinci düğme olsun |
 | 64 | CI'ye Unity lisansı eklensin mi? | Evet; PlayMode testleri her değişiklikte koşar |
 | 70 | Uygulamanın adı, şirket adı ve paket kimliği | Paket kimliği yayından sonra değiştirilemez |
-| 77 | expansion-8 ilk sürüme girsin mi? | Hayır, sonraya kalsın |
+| 77 | expansion-8 ilk sürüme girsin mi? | Karar verildi: -8 ve -9 birlikte eklendi (27 Aralık 2026) |
 | 78 | Raf bu depoda mı dursun? | Ayrı bir depoya taşınsın |
 | 80 | Depo herkese açık ve lisansı yok; böyle mi kalsın? | Oyun satılacaksa depoyu özel yap |
 
@@ -351,6 +351,10 @@ dakikada çökme yok. Sonuçlar telefon modeliyle birlikte belgede.
 **Kabul:** Yeni bölümler `mechanics report --check`'ten geçiyor. Var olan bölümler ve kilitleri değişmiyor.
 
 ### Görev 77 — expansion-8'i ekle
+
+**Durum (27 Aralık 2026):** Yapıldı. `-8` ve sonradan gelen `-9` birlikte eklendi: 1140 bölüm, 100'ü oyunda, 1040'ı rafta
+([LEVEL_PACK.md](LEVEL_PACK.md)). 28 karakterden uzun 617 ad önce kısaltıldı. Görev 62 ve 68 beklenmedi: açılış süresi bu
+bölümlerle ölçülmedi, Görev 62 yapılırken 755 bölüm ve 3480 zorluk dosyasıyla ölçülmeli.
 
 **Neden:** `LevelsToBeAdded/active-theme-expansion-8` 57 temada 570 bölümle bekliyor: 50'si oyundaki temalar, 520'si raf için.
 Acil değil: oyunda 1x hızda yaklaşık 250 saatlik içerik var (20 resimlik örneklemden tahmin). Yeni bölümler Theme Master'ı

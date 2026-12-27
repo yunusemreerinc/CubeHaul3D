@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 655 bölüm, rafta 80 tema / 9185 bölüm, toplam 9840. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 755 bölüm, rafta 80 tema / 10225 bölüm, toplam 10980. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -10,15 +10,15 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Bütün temalar](00-butun-temalar.png)
 
-## 1. Animals (oyunda, 154 bölüm)
+## 1. Animals (oyunda, 174 bölüm)
 
 ![Animals](01-oyun-animals.png)
 
-## 2. Nature (oyunda, 106 bölüm)
+## 2. Nature (oyunda, 126 bölüm)
 
 ![Nature](02-oyun-nature.png)
 
-## 3. Cars (oyunda, 106 bölüm)
+## 3. Cars (oyunda, 126 bölüm)
 
 ![Cars](03-oyun-cars.png)
 
@@ -26,11 +26,11 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Letters](04-oyun-letters.png)
 
-## 5. Fruits (oyunda, 106 bölüm)
+## 5. Fruits (oyunda, 126 bölüm)
 
 ![Fruits](05-oyun-fruits.png)
 
-## 6. Food (oyunda, 118 bölüm)
+## 6. Food (oyunda, 138 bölüm)
 
 ![Food](06-oyun-food.png)
 
@@ -38,11 +38,11 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Numbers](07-raf-numbers.png)
 
-## 8. Math (rafta, 94 bölüm)
+## 8. Math (rafta, 114 bölüm)
 
 ![Math](08-raf-math.png)
 
-## 9. Geometry (rafta, 94 bölüm)
+## 9. Geometry (rafta, 114 bölüm)
 
 ![Geometry](09-raf-geometry.png)
 
@@ -50,203 +50,203 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Elements](10-raf-elements.png)
 
-## 11. Planets (rafta, 94 bölüm)
+## 11. Planets (rafta, 114 bölüm)
 
 ![Planets](11-raf-planets.png)
 
-## 12. Traffic Signs (rafta, 167 bölüm)
+## 12. Traffic Signs (rafta, 187 bölüm)
 
 ![Traffic Signs](12-raf-traffic-signs.png)
 
-## 13. Construction (rafta, 94 bölüm)
+## 13. Construction (rafta, 114 bölüm)
 
 ![Construction](13-raf-construction.png)
 
-## 14. Sea Life (rafta, 94 bölüm)
+## 14. Sea Life (rafta, 114 bölüm)
 
 ![Sea Life](14-raf-sea-life.png)
 
-## 15. Space (rafta, 94 bölüm)
+## 15. Space (rafta, 114 bölüm)
 
 ![Space](15-raf-space.png)
 
-## 16. Vegetables (rafta, 94 bölüm)
+## 16. Vegetables (rafta, 114 bölüm)
 
 ![Vegetables](16-raf-vegetables.png)
 
-## 17. Amusement Park (rafta, 94 bölüm)
+## 17. Amusement Park (rafta, 114 bölüm)
 
 ![Amusement Park](17-raf-amusement-park.png)
 
-## 18. Boats (rafta, 94 bölüm)
+## 18. Boats (rafta, 114 bölüm)
 
 ![Boats](18-raf-boats.png)
 
-## 19. Aircraft (rafta, 94 bölüm)
+## 19. Aircraft (rafta, 114 bölüm)
 
 ![Aircraft](19-raf-aircraft.png)
 
-## 20. Land Vehicles (rafta, 94 bölüm)
+## 20. Land Vehicles (rafta, 114 bölüm)
 
 ![Land Vehicles](20-raf-land-vehicles.png)
 
-## 21. Instruments (rafta, 94 bölüm)
+## 21. Instruments (rafta, 114 bölüm)
 
 ![Instruments](21-raf-instruments.png)
 
-## 22. Sports (rafta, 94 bölüm)
+## 22. Sports (rafta, 114 bölüm)
 
 ![Sports](22-raf-sports.png)
 
-## 23. New Year (rafta, 94 bölüm)
+## 23. New Year (rafta, 114 bölüm)
 
 ![New Year](23-raf-new-year.png)
 
-## 24. Halloween (rafta, 94 bölüm)
+## 24. Halloween (rafta, 114 bölüm)
 
 ![Halloween](24-raf-halloween.png)
 
-## 25. Zoo (rafta, 94 bölüm)
+## 25. Zoo (rafta, 114 bölüm)
 
 ![Zoo](25-raf-zoo.png)
 
-## 26. Sky (rafta, 94 bölüm)
+## 26. Sky (rafta, 114 bölüm)
 
 ![Sky](26-raf-sky.png)
 
-## 27. Robots (rafta, 94 bölüm)
+## 27. Robots (rafta, 114 bölüm)
 
 ![Robots](27-raf-robots.png)
 
-## 28. Dinosaurs (rafta, 94 bölüm)
+## 28. Dinosaurs (rafta, 114 bölüm)
 
 ![Dinosaurs](28-raf-dinosaurs.png)
 
-## 29. Weather (rafta, 94 bölüm)
+## 29. Weather (rafta, 114 bölüm)
 
 ![Weather](29-raf-weather.png)
 
-## 30. Continents (rafta, 94 bölüm)
+## 30. Continents (rafta, 114 bölüm)
 
 ![Continents](30-raf-continents.png)
 
-## 31. Clocks (rafta, 94 bölüm)
+## 31. Clocks (rafta, 114 bölüm)
 
 ![Clocks](31-raf-clocks.png)
 
-## 32. Professions (rafta, 94 bölüm)
+## 32. Professions (rafta, 114 bölüm)
 
 ![Professions](32-raf-professions.png)
 
-## 33. Energy (rafta, 94 bölüm)
+## 33. Energy (rafta, 114 bölüm)
 
 ![Energy](33-raf-energy.png)
 
-## 34. Buildings (rafta, 94 bölüm)
+## 34. Buildings (rafta, 114 bölüm)
 
 ![Buildings](34-raf-buildings.png)
 
-## 35. Retro (rafta, 94 bölüm)
+## 35. Retro (rafta, 114 bölüm)
 
 ![Retro](35-raf-retro.png)
 
-## 36. Spacecraft (rafta, 94 bölüm)
+## 36. Spacecraft (rafta, 114 bölüm)
 
 ![Spacecraft](36-raf-spacecraft.png)
 
-## 37. Emojis (rafta, 3358 bölüm)
+## 37. Emojis (rafta, 3378 bölüm)
 
 ![Emojis](37-raf-emojis.png)
 
-## 38. Architecture (rafta, 94 bölüm)
+## 38. Architecture (rafta, 114 bölüm)
 
 ![Architecture](38-raf-architecture.png)
 
-## 39. Toys (rafta, 94 bölüm)
+## 39. Toys (rafta, 114 bölüm)
 
 ![Toys](39-raf-toys.png)
 
-## 40. Communication (rafta, 94 bölüm)
+## 40. Communication (rafta, 114 bölüm)
 
 ![Communication](40-raf-communication.png)
 
-## 41. Computers (rafta, 94 bölüm)
+## 41. Computers (rafta, 114 bölüm)
 
 ![Computers](41-raf-computers.png)
 
-## 42. Kitchenware (rafta, 94 bölüm)
+## 42. Kitchenware (rafta, 114 bölüm)
 
 ![Kitchenware](42-raf-kitchen.png)
 
-## 43. Garden Tools (rafta, 94 bölüm)
+## 43. Garden Tools (rafta, 114 bölüm)
 
 ![Garden Tools](43-raf-garden.png)
 
-## 44. Flowers (rafta, 94 bölüm)
+## 44. Flowers (rafta, 114 bölüm)
 
 ![Flowers](44-raf-flowers.png)
 
-## 45. Plants (rafta, 94 bölüm)
+## 45. Plants (rafta, 114 bölüm)
 
 ![Plants](45-raf-plants.png)
 
-## 46. Gifts (rafta, 94 bölüm)
+## 46. Gifts (rafta, 114 bölüm)
 
 ![Gifts](46-raf-gifts.png)
 
-## 47. Cells (rafta, 94 bölüm)
+## 47. Cells (rafta, 114 bölüm)
 
 ![Cells](47-raf-cells.png)
 
-## 48. Organs (rafta, 94 bölüm)
+## 48. Organs (rafta, 114 bölüm)
 
 ![Organs](48-raf-organs.png)
 
-## 49. Hospital (rafta, 94 bölüm)
+## 49. Hospital (rafta, 114 bölüm)
 
 ![Hospital](49-raf-hospital.png)
 
-## 50. School (rafta, 94 bölüm)
+## 50. School (rafta, 114 bölüm)
 
 ![School](50-raf-school.png)
 
-## 51. University (rafta, 94 bölüm)
+## 51. University (rafta, 114 bölüm)
 
 ![University](51-raf-university.png)
 
-## 52. Factory (rafta, 94 bölüm)
+## 52. Factory (rafta, 114 bölüm)
 
 ![Factory](52-raf-factory.png)
 
-## 53. Airport (rafta, 94 bölüm)
+## 53. Airport (rafta, 114 bölüm)
 
 ![Airport](53-raf-airport.png)
 
-## 54. Library (rafta, 94 bölüm)
+## 54. Library (rafta, 114 bölüm)
 
 ![Library](54-raf-library.png)
 
-## 55. Museum (rafta, 94 bölüm)
+## 55. Museum (rafta, 114 bölüm)
 
 ![Museum](55-raf-museum.png)
 
-## 56. Hotel (rafta, 94 bölüm)
+## 56. Hotel (rafta, 114 bölüm)
 
 ![Hotel](56-raf-hotel.png)
 
-## 57. Puzzles (rafta, 84 bölüm)
+## 57. Puzzles (rafta, 104 bölüm)
 
 ![Puzzles](57-raf-puzzles.png)
 
-## 58. Mythical Creatures (rafta, 94 bölüm)
+## 58. Mythical Creatures (rafta, 114 bölüm)
 
 ![Mythical Creatures](58-raf-mythical-creatures.png)
 
-## 59. Element Monsters (rafta, 84 bölüm)
+## 59. Element Monsters (rafta, 104 bölüm)
 
 ![Element Monsters](59-raf-element-monsters.png)
 
-## 60. Cute Monsters (rafta, 84 bölüm)
+## 60. Cute Monsters (rafta, 104 bölüm)
 
 ![Cute Monsters](60-raf-cute-monsters.png)
 
