@@ -102,7 +102,7 @@ namespace CubeHaul.Tests.EditMode
         {
             // In the game or on the shelf. A new theme may still name none: it shows the table until it gets one.
             string[] named = TestLevels.AllThemes.Themes.Select(t => t.Visual.Environment).Where(id => id != null).ToArray();
-            Assert.That(named.Length, Is.GreaterThanOrEqualTo(62), "the six played, Numbers and the shelf's other 55");
+            Assert.That(named.Length, Is.GreaterThanOrEqualTo(86), "the six played and the shelf's eighty");
             Assert.That(named, Is.Unique, "no two themes share one");
             Assert.That(Themed.Select(e => e.Id), Is.EquivalentTo(named), "every environment is some theme's, and there is one for every name");
         }
