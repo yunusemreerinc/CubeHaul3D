@@ -21,7 +21,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
-    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py); the theme also plays cube-hunt's Ice Cream.</item>
+    /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py),
+    /// and twenty-four more, Turkey's street dishes and sweets (Tools/level-art/draw_food_street.py); the theme also plays cube-hunt's Ice Cream.</item>
     /// <item>The Boats theme: twelve boats and ships, the canoe to the cruise ship (Tools/level-art/draw_boats.py).</item>
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
@@ -479,6 +480,18 @@ namespace CubeHaul.Tests.EditMode
                     "park-drop-tower", "park-ticket-booth", "park-water-slide", "park-pirate-ship",
                     "park-hook-a-duck", "park-carousel", "park-sky-ride", "park-ferris-wheel", "park-roller-coaster" };
 
+        /// <summary>
+        /// The Food theme's twenty-four more: Turkey's street dishes, bakery and sweets, in their pack's order
+        /// (Tools/level-art/draw_food_street.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] MoreFoodIds =
+            {
+                "stuffed-mussels", "lahmacun", "kokorec", "fish-sandwich", "tantuni", "maras-ice-cream", "cig-kofte",
+                "lokma", "bici-bici", "fried-mussels", "chickpea-pilaf", "liver-skewer", "acma", "meatball-sandwich",
+                "cig-borek", "pisi", "tulumba", "boyoz", "patso", "sambali", "leblebi", "sira", "walnut-sucuk",
+                "kunefe"
+            };
+
         /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first, then the ten from LevelsToBeAdded (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
         public static readonly string[] FoodIds =
             new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco",
@@ -506,7 +519,7 @@ namespace CubeHaul.Tests.EditMode
                     "fo7-ethiopian-firfir-injera", "fo7-esquites-corn-cup", "fo7-kleinur-loop-knot",
                     "fo7-stoemp-vegetable-mash", "fo7-prebranac-bean-casserole", "fo7-serabi-pancake-bowl",
                     "fo7-ondeh-ondeh-palm-sugar", "fo7-maultaschen-crimped-seams", "fo7-sukuma-wiki-greens",
-                    "fo7-kroppkakor-potato-dumpling" }).ToArray();
+                    "fo7-kroppkakor-potato-dumpling" }).Concat(MoreFoodIds).ToArray();
 
         /// <summary>
         /// The Animals theme's forty-eight more: birds, small mammals, a carp, insects and spiders, in their pack's order

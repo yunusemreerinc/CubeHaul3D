@@ -1,7 +1,7 @@
 # 100+ bölümlük içerik paketi (Görev 60)
 
 Bu görevin sonunda oyunda **556 oynanan bölüm** vardı: 496 klasik ve bu görevle gelen **60 mekanikli bölüm**. Görev en az 56 yeni bölüm istiyordu.
-Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals); şimdi 604 bölüm oynanıyor.
+Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals), Food'a da 24 lezzet (§3.14); şimdi 628 bölüm oynanıyor.
 Sayılar, dağılımlar ve bölüm bölüm ölçümler üretilen raporda: [CONTENT_REPORT.md](CONTENT_REPORT.md).
 
 Bu belge aynı zamanda mekanikli içeriğin **onaylı içerik planıdır** ([MECHANICS.md](MECHANICS.md) §12). Planın makine

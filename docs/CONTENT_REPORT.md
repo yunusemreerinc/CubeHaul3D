@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 604 |
-| Bunların klasik kurallısı | 544 |
+| Oynanan bölüm (menüdeki) | 628 |
+| Bunların klasik kurallısı | 568 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 605 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2725 | 0 | testlerde |
+| `Levels/Content` | 629 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2845 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 9089 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 45445 | 0 | testlerde |
 
@@ -34,7 +34,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Cars | 94 | 12 | 106 |
 | Letters | 26 | 12 | 38 |
 | Fruits | 94 | 12 | 106 |
-| Food | 94 | 0 | 94 |
+| Food | 118 | 0 | 118 |
 
 ## Mekanikler
 
@@ -57,14 +57,14 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 300–599 | 1 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 107 | 0 |
-| 1500+ | 436 | 0 |
+| 1500+ | 460 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı) | Klasik | Mekanikli |
 |---|---|---|
-| Easy | 372 | 16 |
-| Medium | 93 | 17 |
-| Hard | 61 | 14 |
-| Expert | 18 | 13 |
+| Easy | 378 | 16 |
+| Medium | 102 | 17 |
+| Hard | 67 | 14 |
+| Expert | 21 | 13 |
 
 ## Mekanikli bölümler
 

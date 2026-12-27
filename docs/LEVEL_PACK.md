@@ -90,6 +90,7 @@
 - **Barbershop:** berberden ve kuaförden 24 şey, kolaydan uzmana; rafta (§3.79).
 - **Grocery:** market raflarından 24 şey, kolaydan uzmana; rafta (§3.80).
 - **Hobbies:** 24 hobi, kolaydan uzmana; rafta (§3.81).
+- **Food'a 24 lezzet daha:** Türkiye'nin sokak yemekleri, fırın işleri ve tatlıları; tema artık 118 bölüm; oyunda (§3.14).
 - **Animals'a 48 hayvan daha:** kuşlar, küçük memeliler, sazan, böcekler ve örümcekler; tema artık 142 klasik bölüm; oyunda
   (§3 Animals).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
@@ -122,7 +123,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9694 bölüm var: oyunda 605'i (604'ü Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9089'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9718 bölüm var: oyunda 629'u (628'i Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9089'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -2622,6 +2623,15 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
   `active-theme-expansion-7/food/` paketinden; dosyaları raftakilerden sonraki numaralarla. Eskilerin arasına
   zorluklarına göre yerleştirildi (kazanma oranları %100–%96); eski bölümlerin dosyaları ve kendi aralarındaki
   sıraları değişmedi. Tema artık 94 bölüm.
+- **24 sokak lezzeti, fırın işi ve tatlı daha:** Stuffed Mussels, Lahmacun, Kokoreç, Fish Sandwich, Tantuni, Maraş Ice
+  Cream, Çiğ Köfte, Lokma, Bici Bici, Fried Mussels, Chickpea Pilaf, Liver Skewer, Açma, Meatball Sandwich, Çiğ Börek,
+  Pişi, Tulumba, Boyoz, Patso, Şambali, Leblebi, Şıra, Walnut Sucuk, Künefe. Her biri satıldığı ya da yendiği yerde:
+  balık ekmek deniz kenarında, lokma kâsede üstüne şerbet dökülürken, maraş dondurması dondurmacının uzun küreğinde
+  uzarken, leblebi kâğıt külahta, cevizli sucuk ipte. Çizimler `Tools/level-art/draw_food_street.py`, kaynaklar
+  `LevelSources/food/`; hepsi bu projenin kendi çizimi, marka ve yazı yok. 48×48 (2304 küp), 7–12 renk. Dosyaları en
+  sonda (`level-9695`–`level-9718`), eskilerin arasına zorluklarına göre yerleştirildi (kazanma oranları %100–%33, bir
+  basamakta en çok iki yeni bölüm); eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi, Cookie temayı
+  açıyor, Bibimbap Bowl kapatıyor. Tema artık 118 bölüm.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -2630,95 +2640,119 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
 | 3 | **Stroopwafel with a Caramel Seam** | `level-5697-fo5-stroopwafel-caramel-seam.level.json` | 48×36 | 1728 | 8 | all | 5 | 60 | %100 | Easy |
 | 4 | **Msemen with an Open Layered Corner** | `level-7965-fo6-msemen-open-layered-corner.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %100 | Easy |
 | 5 | **Ondeh-Ondeh with Palm Sugar Filling** | `level-8535-fo7-ondeh-ondeh-palm-sugar.level.json` | 48×36 | 1728 | 11 | all | 5 | 72 | %100 | Easy |
-| 6 | **Donut** | `level-391-food-donut.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %96 | Easy |
-| 7 | **Cinnamon Roll** | `level-2491-food-cinnamon-roll.level.json` | 36×36 | 1296 | 5 | all | 5 | 62 | %96 | Easy |
-| 8 | **Baklava** | `level-3346-food-baklava.level.json` | 36×36 | 1296 | 9 | all | 5 | 66 | %96 | Easy |
-| 9 | **Mantı Bowl** | `level-3348-food-manti-bowl.level.json` | 36×36 | 1296 | 10 | all | 5 | 64 | %96 | Easy |
-| 10 | **Belgian Waffle** | `level-3350-food-belgian-waffle.level.json` | 36×36 | 1296 | 10 | all | 5 | 62 | %96 | Easy |
-| 11 | **Cheese Ravioli** | `level-3351-food-cheese-ravioli.level.json` | 36×36 | 1296 | 10 | all | 5 | 51 | %96 | Easy |
-| 12 | **Samosa** | `level-3352-food-samosa.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %96 | Easy |
-| 13 | **Gyoza Fan** | `level-3353-food-gyoza-fan.level.json` | 36×36 | 1296 | 11 | all | 5 | 60 | %96 | Easy |
-| 14 | **Marble Cake** | `level-3354-food-marble-cake.level.json` | 36×36 | 1296 | 9 | all | 5 | 61 | %96 | Easy |
-| 15 | **Paella Pan** | `level-3355-food-paella-pan.level.json` | 36×36 | 1296 | 11 | all | 5 | 65 | %96 | Easy |
-| 16 | **Onigiri** | `level-3996-food-onigiri.level.json` | 48×36 | 1728 | 14 | all | 5 | 68 | %96 | Easy |
-| 17 | **Kumpir** | `level-3999-food-kumpir.level.json` | 48×36 | 1728 | 15 | all | 5 | 62 | %96 | Easy |
-| 18 | **Churros Cone** | `level-4001-food-churros-cone.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
-| 19 | **Lemon Tart** | `level-4002-food-lemon-tart.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %96 | Easy |
-| 20 | **Tres Leches Slices** | `level-4003-food-tres-leches-slices.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %96 | Easy |
-| 21 | **Cracked Creme Brulee** | `level-4006-fo3-creme-brulee-crust.level.json` | 48×36 | 1728 | 15 | all | 5 | 75 | %96 | Easy |
-| 22 | **Omurice with a Ketchup Stripe** | `level-4007-fo3-omurice-ketchup.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %96 | Easy |
-| 23 | **Three-Egg Shakshuka** | `level-4008-fo3-shakshuka-three-eggs.level.json` | 48×36 | 1728 | 13 | all | 6 | 74 | %96 | Easy |
-| 24 | **Purple Potato Causa Stack** | `level-4010-fo3-purple-potato-causa.level.json` | 48×36 | 1728 | 15 | all | 5 | 71 | %96 | Easy |
-| 25 | **Cold Beet Saltibarsciai** | `level-4011-fo3-beet-saltibarsciai.level.json` | 48×36 | 1728 | 12 | all | 5 | 71 | %96 | Easy |
-| 26 | **Fish-Shaped Taiyaki** | `level-4012-fo3-fish-shaped-taiyaki.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
-| 27 | **Boat-Shaped Khachapuri** | `level-4013-fo3-boat-shaped-khachapuri.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %96 | Easy |
-| 28 | **Layered Mille-Feuille Slice** | `level-4014-fo3-mille-feuille-slice.level.json` | 48×36 | 1728 | 14 | all | 5 | 71 | %96 | Easy |
-| 29 | **Nasi Lemak on a Banana Leaf** | `level-4015-fo3-banana-leaf-nasi-lemak.level.json` | 48×36 | 1728 | 12 | all | 5 | 67 | %96 | Easy |
-| 30 | **Folded Spinach Gozleme** | `level-4016-fo4-spinach-gozleme-fold.level.json` | 48×36 | 1728 | 12 | all | 5 | 64 | %96 | Easy |
-| 31 | **Three Colorful Mochi Halves** | `level-4019-fo4-three-color-mochi-halves.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %96 | Easy |
-| 32 | **Purple Sticky Rice with Mango** | `level-4020-fo4-purple-sticky-rice-mango.level.json` | 48×36 | 1728 | 14 | all | 5 | 64 | %96 | Easy |
-| 33 | **Freekeh Pilaf with a Vegetable Ring** | `level-4021-fo4-freekeh-vegetable-ring.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
-| 34 | **White Idli in a Perforated Tray** | `level-4022-fo4-idli-perforated-tray.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
-| 35 | **Griddled Arepa with Avocado Filling** | `level-4023-fo4-avocado-filled-arepa.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %96 | Easy |
-| 36 | **Medovik with Thin Honey Layers** | `level-4024-fo4-medovik-thin-layers.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %96 | Easy |
-| 37 | **Satay Skewers on a Banana Leaf** | `level-5700-fo5-satay-banana-leaf-fan.level.json` | 48×36 | 1728 | 12 | all | 5 | 67 | %96 | Easy |
-| 38 | **Spanish Tortilla with Potato Layers** | `level-5701-fo5-spanish-tortilla-wedge.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %96 | Easy |
-| 39 | **Tequeño with a Spiral Wrap and White Cheese** | `level-5703-fo5-tequeno-spiral-seam.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %96 | Easy |
-| 40 | **Brigadeiros in Colorful Paper Cups** | `level-5704-fo5-brigadeiro-paper-cups.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
-| 41 | **Lancashire Hotpot in a Crock** | `level-5705-fo5-lancashire-hotpot.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %96 | Easy |
-| 42 | **Georgian Lobiani with Bean Filling** | `level-7959-fo6-georgian-lobiani-bean-cross-section.level.json` | 48×36 | 1728 | 12 | all | 5 | 68 | %96 | Easy |
-| 43 | **Pão de Queijo with Cracked Crusts** | `level-7960-fo6-pao-de-queijo-cracked-buns.level.json` | 48×36 | 1728 | 11 | all | 5 | 74 | %96 | Easy |
-| 44 | **Khao Soi with Crispy Noodles** | `level-7961-fo6-khao-soi-crunchy-noodles.level.json` | 48×36 | 1728 | 13 | all | 5 | 69 | %96 | Easy |
-| 45 | **Bobotie with an Egg Custard Top** | `level-7962-fo6-bobotie-egg-custard-top.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
-| 46 | **Oyakodon with Egg and Scallions** | `level-7963-fo6-oyakodon-egg-and-scallions.level.json` | 48×36 | 1728 | 13 | all | 5 | 60 | %96 | Easy |
-| 47 | **Pastel de Nata with Caramel Spots** | `level-7964-fo6-pasteis-de-nata-caramel-top.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %96 | Easy |
-| 48 | **Haleem with Fried Onions and Lemon** | `level-7966-fo6-haleem-with-fried-onions-and-lemon.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %96 | Easy |
-| 49 | **Spanakopita with a Spinach Corner** | `level-7967-fo6-spanakopita-spinach-corner.level.json` | 48×36 | 1728 | 11 | all | 5 | 74 | %96 | Easy |
-| 50 | **Ethiopian Firfir on Injera** | `level-8529-fo7-ethiopian-firfir-injera.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %96 | Easy |
-| 51 | **Esquites with Corn, Cheese and Lime** | `level-8530-fo7-esquites-corn-cup.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %96 | Easy |
-| 52 | **Icelandic Kleinur with a Twisted Knot** | `level-8531-fo7-kleinur-loop-knot.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %96 | Easy |
-| 53 | **Belgian Stoemp with Vegetable Pieces** | `level-8532-fo7-stoemp-vegetable-mash.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %96 | Easy |
-| 54 | **Prebranac with Baked Beans and Onions** | `level-8533-fo7-prebranac-bean-casserole.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %96 | Easy |
-| 55 | **Serabi Pancake and its Toasted Rim** | `level-8534-fo7-serabi-pancake-bowl.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %96 | Easy |
-| 56 | **Maultaschen with Crimped Edges** | `level-8536-fo7-maultaschen-crimped-seams.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %96 | Easy |
-| 57 | **Sukuma Wiki with Tomato Strips** | `level-8537-fo7-sukuma-wiki-greens.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %96 | Easy |
-| 58 | **Kroppkakor and Onion Filling** | `level-8538-fo7-kroppkakor-potato-dumpling.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %96 | Easy |
-| 59 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
-| 60 | **Hummus Plate** | `level-3349-food-hummus-plate.level.json` | 36×36 | 1296 | 11 | all | 5 | 63 | %92 | Easy |
-| 61 | **Imam Bayildi** | `level-3998-food-imam-bayildi.level.json` | 48×36 | 1728 | 15 | all | 5 | 70 | %92 | Easy |
-| 62 | **Preserved-Lemon Chicken Tagine** | `level-4009-fo3-lemon-chicken-tagine.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %92 | Easy |
-| 63 | **Flammkuchen Slice with Onions** | `level-4018-fo4-onion-flammkuchen-slice.level.json` | 48×36 | 1728 | 14 | all | 5 | 66 | %92 | Easy |
-| 64 | **Olive Khobz with Cross Scores** | `level-4025-fo4-olive-khobz-cross-score.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %92 | Easy |
-| 65 | **Circassian Chicken with Paprika Oil** | `level-5696-fo5-circassian-chicken.level.json` | 48×36 | 1728 | 14 | all | 6 | 71 | %92 | Easy |
-| 66 | **Split Scone with Butter and Jam** | `level-5698-fo5-scone-jam-butter.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %92 | Easy |
-| 67 | **Karaage with a Lemon Wedge** | `level-5699-fo5-karaage-lemon.level.json` | 48×36 | 1728 | 11 | all | 6 | 61 | %92 | Easy |
-| 68 | **Almond Pastilla with Cinnamon Lattice** | `level-5702-fo5-pastilla-cinnamon-crosshatch.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %92 | Easy |
-| 69 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
-| 70 | **Onion Rings** | `level-2492-food-onion-rings.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %88 | Medium |
-| 71 | **Okonomiyaki with Zigzag Sauce** | `level-4017-fo4-okonomiyaki-zigzag-sauce.level.json` | 48×36 | 1728 | 12 | all | 5 | 58 | %88 | Medium |
-| 72 | **Layered Halo-Halo with Ube** | `level-7968-fo6-halo-halo-ube-layered-glass.level.json` | 48×36 | 1728 | 14 | all | 5 | 63 | %88 | Medium |
-| 73 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
-| 74 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
-| 75 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 36×36 | 1296 | 6 | all | 5 | 56 | %79 | Medium |
-| 76 | **Cilbir Poached Eggs** | `level-4005-food-cilbir.level.json` | 48×36 | 1728 | 14 | all | 5 | 67 | %79 | Medium |
-| 77 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
-| 78 | **Brownie** | `level-2494-food-brownie.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
-| 79 | **Milkshake** | `level-2495-food-milkshake.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
-| 80 | **Tarhana Soup** | `level-4000-food-tarhana-soup.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %71 | Medium |
-| 81 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
-| 82 | **Macaron** | `level-2496-food-macaron.level.json` | 36×36 | 1296 | 7 | all | 5 | 65 | %62 | Hard |
-| 83 | **Muffin** | `level-2497-food-muffin.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %62 | Hard |
-| 84 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
-| 85 | **Nachos** | `level-2498-food-nachos.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %54 | Hard |
-| 86 | **Kebab** | `level-2499-food-kebab.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %54 | Hard |
-| 87 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
-| 88 | **Simit** | `level-2500-food-simit.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %46 | Hard |
-| 89 | **Lasagna** | `level-2501-food-lasagna.level.json` | 36×36 | 1296 | 8 | all | 5 | 64 | %46 | Hard |
-| 90 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
-| 91 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
-| 92 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×36 | 1728 | 15 | all | 5 | 76 | %38 | Expert |
-| 93 | **Omelette** | `level-2502-food-omelette.level.json` | 36×36 | 1296 | 9 | all | 5 | 64 | %33 | Expert |
-| 94 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×36 | 1728 | 15 | all | 5 | 67 | %21 | Expert |
+| 6 | **Fish Sandwich** | `level-9698-fish-sandwich.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
+| 7 | **Meatball Sandwich** | `level-9708-meatball-sandwich.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 8 | **Donut** | `level-391-food-donut.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %96 | Easy |
+| 9 | **Cinnamon Roll** | `level-2491-food-cinnamon-roll.level.json` | 36×36 | 1296 | 5 | all | 5 | 62 | %96 | Easy |
+| 10 | **Baklava** | `level-3346-food-baklava.level.json` | 36×36 | 1296 | 9 | all | 5 | 66 | %96 | Easy |
+| 11 | **Mantı Bowl** | `level-3348-food-manti-bowl.level.json` | 36×36 | 1296 | 10 | all | 5 | 64 | %96 | Easy |
+| 12 | **Belgian Waffle** | `level-3350-food-belgian-waffle.level.json` | 36×36 | 1296 | 10 | all | 5 | 62 | %96 | Easy |
+| 13 | **Cheese Ravioli** | `level-3351-food-cheese-ravioli.level.json` | 36×36 | 1296 | 10 | all | 5 | 51 | %96 | Easy |
+| 14 | **Samosa** | `level-3352-food-samosa.level.json` | 36×36 | 1296 | 9 | all | 5 | 62 | %96 | Easy |
+| 15 | **Gyoza Fan** | `level-3353-food-gyoza-fan.level.json` | 36×36 | 1296 | 11 | all | 5 | 60 | %96 | Easy |
+| 16 | **Marble Cake** | `level-3354-food-marble-cake.level.json` | 36×36 | 1296 | 9 | all | 5 | 61 | %96 | Easy |
+| 17 | **Paella Pan** | `level-3355-food-paella-pan.level.json` | 36×36 | 1296 | 11 | all | 5 | 65 | %96 | Easy |
+| 18 | **Onigiri** | `level-3996-food-onigiri.level.json` | 48×36 | 1728 | 14 | all | 5 | 68 | %96 | Easy |
+| 19 | **Kumpir** | `level-3999-food-kumpir.level.json` | 48×36 | 1728 | 15 | all | 5 | 62 | %96 | Easy |
+| 20 | **Churros Cone** | `level-4001-food-churros-cone.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
+| 21 | **Lemon Tart** | `level-4002-food-lemon-tart.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %96 | Easy |
+| 22 | **Tres Leches Slices** | `level-4003-food-tres-leches-slices.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %96 | Easy |
+| 23 | **Cracked Creme Brulee** | `level-4006-fo3-creme-brulee-crust.level.json` | 48×36 | 1728 | 15 | all | 5 | 75 | %96 | Easy |
+| 24 | **Omurice with a Ketchup Stripe** | `level-4007-fo3-omurice-ketchup.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %96 | Easy |
+| 25 | **Three-Egg Shakshuka** | `level-4008-fo3-shakshuka-three-eggs.level.json` | 48×36 | 1728 | 13 | all | 6 | 74 | %96 | Easy |
+| 26 | **Purple Potato Causa Stack** | `level-4010-fo3-purple-potato-causa.level.json` | 48×36 | 1728 | 15 | all | 5 | 71 | %96 | Easy |
+| 27 | **Cold Beet Saltibarsciai** | `level-4011-fo3-beet-saltibarsciai.level.json` | 48×36 | 1728 | 12 | all | 5 | 71 | %96 | Easy |
+| 28 | **Fish-Shaped Taiyaki** | `level-4012-fo3-fish-shaped-taiyaki.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
+| 29 | **Boat-Shaped Khachapuri** | `level-4013-fo3-boat-shaped-khachapuri.level.json` | 48×36 | 1728 | 11 | all | 5 | 65 | %96 | Easy |
+| 30 | **Layered Mille-Feuille Slice** | `level-4014-fo3-mille-feuille-slice.level.json` | 48×36 | 1728 | 14 | all | 5 | 71 | %96 | Easy |
+| 31 | **Nasi Lemak on a Banana Leaf** | `level-4015-fo3-banana-leaf-nasi-lemak.level.json` | 48×36 | 1728 | 12 | all | 5 | 67 | %96 | Easy |
+| 32 | **Folded Spinach Gozleme** | `level-4016-fo4-spinach-gozleme-fold.level.json` | 48×36 | 1728 | 12 | all | 5 | 64 | %96 | Easy |
+| 33 | **Three Colorful Mochi Halves** | `level-4019-fo4-three-color-mochi-halves.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %96 | Easy |
+| 34 | **Purple Sticky Rice with Mango** | `level-4020-fo4-purple-sticky-rice-mango.level.json` | 48×36 | 1728 | 14 | all | 5 | 64 | %96 | Easy |
+| 35 | **Freekeh Pilaf with a Vegetable Ring** | `level-4021-fo4-freekeh-vegetable-ring.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
+| 36 | **White Idli in a Perforated Tray** | `level-4022-fo4-idli-perforated-tray.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
+| 37 | **Griddled Arepa with Avocado Filling** | `level-4023-fo4-avocado-filled-arepa.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %96 | Easy |
+| 38 | **Medovik with Thin Honey Layers** | `level-4024-fo4-medovik-thin-layers.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %96 | Easy |
+| 39 | **Satay Skewers on a Banana Leaf** | `level-5700-fo5-satay-banana-leaf-fan.level.json` | 48×36 | 1728 | 12 | all | 5 | 67 | %96 | Easy |
+| 40 | **Spanish Tortilla with Potato Layers** | `level-5701-fo5-spanish-tortilla-wedge.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %96 | Easy |
+| 41 | **Tequeño with a Spiral Wrap and White Cheese** | `level-5703-fo5-tequeno-spiral-seam.level.json` | 48×36 | 1728 | 10 | all | 5 | 66 | %96 | Easy |
+| 42 | **Brigadeiros in Colorful Paper Cups** | `level-5704-fo5-brigadeiro-paper-cups.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
+| 43 | **Lancashire Hotpot in a Crock** | `level-5705-fo5-lancashire-hotpot.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %96 | Easy |
+| 44 | **Georgian Lobiani with Bean Filling** | `level-7959-fo6-georgian-lobiani-bean-cross-section.level.json` | 48×36 | 1728 | 12 | all | 5 | 68 | %96 | Easy |
+| 45 | **Pão de Queijo with Cracked Crusts** | `level-7960-fo6-pao-de-queijo-cracked-buns.level.json` | 48×36 | 1728 | 11 | all | 5 | 74 | %96 | Easy |
+| 46 | **Khao Soi with Crispy Noodles** | `level-7961-fo6-khao-soi-crunchy-noodles.level.json` | 48×36 | 1728 | 13 | all | 5 | 69 | %96 | Easy |
+| 47 | **Bobotie with an Egg Custard Top** | `level-7962-fo6-bobotie-egg-custard-top.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
+| 48 | **Oyakodon with Egg and Scallions** | `level-7963-fo6-oyakodon-egg-and-scallions.level.json` | 48×36 | 1728 | 13 | all | 5 | 60 | %96 | Easy |
+| 49 | **Pastel de Nata with Caramel Spots** | `level-7964-fo6-pasteis-de-nata-caramel-top.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %96 | Easy |
+| 50 | **Haleem with Fried Onions and Lemon** | `level-7966-fo6-haleem-with-fried-onions-and-lemon.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %96 | Easy |
+| 51 | **Spanakopita with a Spinach Corner** | `level-7967-fo6-spanakopita-spinach-corner.level.json` | 48×36 | 1728 | 11 | all | 5 | 74 | %96 | Easy |
+| 52 | **Ethiopian Firfir on Injera** | `level-8529-fo7-ethiopian-firfir-injera.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %96 | Easy |
+| 53 | **Esquites with Corn, Cheese and Lime** | `level-8530-fo7-esquites-corn-cup.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %96 | Easy |
+| 54 | **Icelandic Kleinur with a Twisted Knot** | `level-8531-fo7-kleinur-loop-knot.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %96 | Easy |
+| 55 | **Belgian Stoemp with Vegetable Pieces** | `level-8532-fo7-stoemp-vegetable-mash.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %96 | Easy |
+| 56 | **Prebranac with Baked Beans and Onions** | `level-8533-fo7-prebranac-bean-casserole.level.json` | 48×36 | 1728 | 7 | all | 5 | 63 | %96 | Easy |
+| 57 | **Serabi Pancake and its Toasted Rim** | `level-8534-fo7-serabi-pancake-bowl.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %96 | Easy |
+| 58 | **Maultaschen with Crimped Edges** | `level-8536-fo7-maultaschen-crimped-seams.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %96 | Easy |
+| 59 | **Sukuma Wiki with Tomato Strips** | `level-8537-fo7-sukuma-wiki-greens.level.json` | 48×36 | 1728 | 12 | all | 5 | 65 | %96 | Easy |
+| 60 | **Kroppkakor and Onion Filling** | `level-8538-fo7-kroppkakor-potato-dumpling.level.json` | 48×36 | 1728 | 12 | all | 5 | 63 | %96 | Easy |
+| 61 | **Chickpea Pilaf** | `level-9705-chickpea-pilaf.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %96 | Easy |
+| 62 | **Açma** | `level-9707-acma.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 63 | **Fries** | `level-392-food-fries.level.json` | 36×36 | 1296 | 5 | all | 5 | 64 | %92 | Easy |
+| 64 | **Hummus Plate** | `level-3349-food-hummus-plate.level.json` | 36×36 | 1296 | 11 | all | 5 | 63 | %92 | Easy |
+| 65 | **Imam Bayildi** | `level-3998-food-imam-bayildi.level.json` | 48×36 | 1728 | 15 | all | 5 | 70 | %92 | Easy |
+| 66 | **Preserved-Lemon Chicken Tagine** | `level-4009-fo3-lemon-chicken-tagine.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %92 | Easy |
+| 67 | **Flammkuchen Slice with Onions** | `level-4018-fo4-onion-flammkuchen-slice.level.json` | 48×36 | 1728 | 14 | all | 5 | 66 | %92 | Easy |
+| 68 | **Olive Khobz with Cross Scores** | `level-4025-fo4-olive-khobz-cross-score.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %92 | Easy |
+| 69 | **Circassian Chicken with Paprika Oil** | `level-5696-fo5-circassian-chicken.level.json` | 48×36 | 1728 | 14 | all | 6 | 71 | %92 | Easy |
+| 70 | **Split Scone with Butter and Jam** | `level-5698-fo5-scone-jam-butter.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %92 | Easy |
+| 71 | **Karaage with a Lemon Wedge** | `level-5699-fo5-karaage-lemon.level.json` | 48×36 | 1728 | 11 | all | 6 | 61 | %92 | Easy |
+| 72 | **Almond Pastilla with Cinnamon Lattice** | `level-5702-fo5-pastilla-cinnamon-crosshatch.level.json` | 48×36 | 1728 | 11 | all | 5 | 60 | %92 | Easy |
+| 73 | **Boyoz** | `level-9712-boyoz.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %92 | Easy |
+| 74 | **Patso** | `level-9713-patso.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %92 | Easy |
+| 75 | **Cupcake** | `level-393-food-cupcake.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %88 | Medium |
+| 76 | **Onion Rings** | `level-2492-food-onion-rings.level.json` | 36×36 | 1296 | 6 | all | 5 | 66 | %88 | Medium |
+| 77 | **Okonomiyaki with Zigzag Sauce** | `level-4017-fo4-okonomiyaki-zigzag-sauce.level.json` | 48×36 | 1728 | 12 | all | 5 | 58 | %88 | Medium |
+| 78 | **Layered Halo-Halo with Ube** | `level-7968-fo6-halo-halo-ube-layered-glass.level.json` | 48×36 | 1728 | 14 | all | 5 | 63 | %88 | Medium |
+| 79 | **Lokma** | `level-9702-lokma.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %88 | Medium |
+| 80 | **Sandwich** | `level-394-food-sandwich.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %83 | Medium |
+| 81 | **Maraş Ice Cream** | `level-9700-maras-ice-cream.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %83 | Medium |
+| 82 | **Tulumba** | `level-9711-tulumba.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %83 | Medium |
+| 83 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 36×36 | 1296 | 6 | all | 5 | 57 | %79 | Medium |
+| 84 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 36×36 | 1296 | 6 | all | 5 | 56 | %79 | Medium |
+| 85 | **Cilbir Poached Eggs** | `level-4005-food-cilbir.level.json` | 48×36 | 1728 | 14 | all | 5 | 67 | %79 | Medium |
+| 86 | **Tantuni** | `level-9699-tantuni.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %79 | Medium |
+| 87 | **Burger** | `level-396-food-burger.level.json` | 36×36 | 1296 | 7 | all | 5 | 66 | %75 | Medium |
+| 88 | **Şıra** | `level-9716-sira.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %75 | Medium |
+| 89 | **Künefe** | `level-9718-kunefe.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 90 | **Brownie** | `level-2494-food-brownie.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 91 | **Milkshake** | `level-2495-food-milkshake.level.json` | 36×36 | 1296 | 6 | all | 5 | 61 | %71 | Medium |
+| 92 | **Tarhana Soup** | `level-4000-food-tarhana-soup.level.json` | 48×36 | 1728 | 15 | all | 5 | 72 | %71 | Medium |
+| 93 | **Lahmacun** | `level-9696-lahmacun.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %71 | Medium |
+| 94 | **Pizza** | `level-397-food-pizza.level.json` | 36×36 | 1296 | 6 | all | 5 | 54 | %67 | Medium |
+| 95 | **Fried Mussels** | `level-9704-fried-mussels.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
+| 96 | **Walnut Sucuk** | `level-9717-walnut-sucuk.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %67 | Medium |
+| 97 | **Macaron** | `level-2496-food-macaron.level.json` | 36×36 | 1296 | 7 | all | 5 | 65 | %62 | Hard |
+| 98 | **Muffin** | `level-2497-food-muffin.level.json` | 36×36 | 1296 | 7 | all | 5 | 62 | %62 | Hard |
+| 99 | **Liver Skewer** | `level-9706-liver-skewer.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %62 | Hard |
+| 100 | **Taco** | `level-398-food-taco.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %58 | Hard |
+| 101 | **Kokoreç** | `level-9697-kokorec.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %58 | Hard |
+| 102 | **Çiğ Börek** | `level-9709-cig-borek.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %58 | Hard |
+| 103 | **Nachos** | `level-2498-food-nachos.level.json` | 36×36 | 1296 | 7 | all | 5 | 54 | %54 | Hard |
+| 104 | **Kebab** | `level-2499-food-kebab.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %54 | Hard |
+| 105 | **Çiğ Köfte** | `level-9701-cig-kofte.level.json` | 48×48 | 2304 | 7 | sides | 5 | 74 | %54 | Hard |
+| 106 | Ice Cream | `level-09-ice-cream.level.json` | 36×46 | 1656 | 7 | bottom | 5 | 62 | %50 | Hard |
+| 107 | **Leblebi** | `level-9715-leblebi.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %50 | Hard |
+| 108 | **Simit** | `level-2500-food-simit.level.json` | 36×36 | 1296 | 7 | all | 5 | 61 | %46 | Hard |
+| 109 | **Lasagna** | `level-2501-food-lasagna.level.json` | 36×36 | 1296 | 8 | all | 5 | 64 | %46 | Hard |
+| 110 | **Bici Bici** | `level-9703-bici-bici.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %46 | Hard |
+| 111 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
+| 112 | **Stuffed Mussels** | `level-9695-stuffed-mussels.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
+| 113 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
+| 114 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×36 | 1728 | 15 | all | 5 | 76 | %38 | Expert |
+| 115 | **Şambali** | `level-9714-sambali.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %38 | Expert |
+| 116 | **Omelette** | `level-2502-food-omelette.level.json` | 36×36 | 1296 | 9 | all | 5 | 64 | %33 | Expert |
+| 117 | **Pişi** | `level-9710-pisi.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %33 | Expert |
+| 118 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×36 | 1728 | 15 | all | 5 | 67 | %21 | Expert |
 
 ### 3.15 Boats: deniz araçları (rafta)
 
@@ -10598,7 +10632,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (604 bölüm; emekli Strawberry ile 605 bölüm ve klasiklerin 2725 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (628 bölüm; emekli Strawberry ile 629 bölüm ve klasiklerin 2845 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery ve Hobbies** (9089 bölüm, 45445 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

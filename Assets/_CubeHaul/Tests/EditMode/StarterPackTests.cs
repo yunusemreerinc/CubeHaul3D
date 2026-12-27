@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals and the twenty-four Hobbies");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes");
         }
 
         [Test]
@@ -780,40 +780,48 @@ namespace CubeHaul.Tests.EditMode
                 "Icelandic Kleinur with a Twisted Knot", "Belgian Stoemp with Vegetable Pieces",
                 "Prebranac with Baked Beans and Onions", "Serabi Pancake and its Toasted Rim",
                 "Ondeh-Ondeh with Palm Sugar Filling", "Maultaschen with Crimped Edges",
-                "Sukuma Wiki with Tomato Strips", "Kroppkakor and Onion Filling" }));
+                "Sukuma Wiki with Tomato Strips", "Kroppkakor and Onion Filling",
+                "Stuffed Mussels", "Lahmacun", "Kokoreç", "Fish Sandwich", "Tantuni", "Maraş Ice Cream", "Çiğ Köfte",
+                "Lokma", "Bici Bici", "Fried Mussels", "Chickpea Pilaf", "Liver Skewer", "Açma", "Meatball Sandwich",
+                "Çiğ Börek", "Pişi", "Tulumba", "Boyoz", "Patso", "Şambali", "Leblebi", "Şıra", "Walnut Sucuk",
+                "Künefe" }));
             ThemeDefinition food = TestLevels.Themes.Find("food");
             Assert.That(food.Name, Is.EqualTo("Food"));
             Assert.That(TestLevels.Themes.Themes.Last().ThemeId, Is.EqualTo("food"), "in the game, after Fruits");
             Assert.That(food.Visual.Cover, Is.EqualTo("food-pizza"));
             // cube-hunt's Ice Cream, moved from Nature (its file unchanged: themes.json places it), among the 23 dishes by
-            // its difficulty; the twelve added later LevelsToBeAdded's ten and its expansions' sixty among them (94 in all), the Omelette last.
-            Assert.That(food.LevelIds, Is.EqualTo(new[] { "food-cookie", "food-kol-boregi",
-                "fo5-stroopwafel-caramel-seam", "fo6-msemen-open-layered-corner", "fo7-ondeh-ondeh-palm-sugar",
-                "food-donut", "food-cinnamon-roll", "food-baklava", "food-manti-bowl", "food-belgian-waffle",
-                "food-cheese-ravioli", "food-samosa", "food-gyoza-fan", "food-marble-cake", "food-paella-pan",
-                "food-onigiri", "food-kumpir", "food-churros-cone", "food-lemon-tart", "food-tres-leches-slices",
-                "fo3-creme-brulee-crust", "fo3-omurice-ketchup", "fo3-shakshuka-three-eggs",
-                "fo3-purple-potato-causa", "fo3-beet-saltibarsciai", "fo3-fish-shaped-taiyaki",
-                "fo3-boat-shaped-khachapuri", "fo3-mille-feuille-slice", "fo3-banana-leaf-nasi-lemak",
-                "fo4-spinach-gozleme-fold", "fo4-three-color-mochi-halves", "fo4-purple-sticky-rice-mango",
-                "fo4-freekeh-vegetable-ring", "fo4-idli-perforated-tray", "fo4-avocado-filled-arepa",
-                "fo4-medovik-thin-layers", "fo5-satay-banana-leaf-fan", "fo5-spanish-tortilla-wedge",
-                "fo5-tequeno-spiral-seam", "fo5-brigadeiro-paper-cups", "fo5-lancashire-hotpot",
-                "fo6-georgian-lobiani-bean-cross-section", "fo6-pao-de-queijo-cracked-buns",
-                "fo6-khao-soi-crunchy-noodles", "fo6-bobotie-egg-custard-top", "fo6-oyakodon-egg-and-scallions",
-                "fo6-pasteis-de-nata-caramel-top", "fo6-haleem-with-fried-onions-and-lemon",
-                "fo6-spanakopita-spinach-corner", "fo7-ethiopian-firfir-injera", "fo7-esquites-corn-cup",
-                "fo7-kleinur-loop-knot", "fo7-stoemp-vegetable-mash", "fo7-prebranac-bean-casserole",
-                "fo7-serabi-pancake-bowl", "fo7-maultaschen-crimped-seams", "fo7-sukuma-wiki-greens",
-                "fo7-kroppkakor-potato-dumpling", "food-fries", "food-hummus-plate", "food-imam-bayildi",
+            // its difficulty; the twelve added later LevelsToBeAdded's ten and its expansions' sixty among them (94 in all),
+            // and the twenty-four more street dishes and sweets (118); the Bibimbap Bowl still closes the theme.
+            Assert.That(food.LevelIds, Is.EqualTo(new[] {
+                "food-cookie", "food-kol-boregi", "fo5-stroopwafel-caramel-seam", "fo6-msemen-open-layered-corner",
+                "fo7-ondeh-ondeh-palm-sugar", "fish-sandwich", "meatball-sandwich", "food-donut",
+                "food-cinnamon-roll", "food-baklava", "food-manti-bowl", "food-belgian-waffle", "food-cheese-ravioli",
+                "food-samosa", "food-gyoza-fan", "food-marble-cake", "food-paella-pan", "food-onigiri", "food-kumpir",
+                "food-churros-cone", "food-lemon-tart", "food-tres-leches-slices", "fo3-creme-brulee-crust",
+                "fo3-omurice-ketchup", "fo3-shakshuka-three-eggs", "fo3-purple-potato-causa",
+                "fo3-beet-saltibarsciai", "fo3-fish-shaped-taiyaki", "fo3-boat-shaped-khachapuri",
+                "fo3-mille-feuille-slice", "fo3-banana-leaf-nasi-lemak", "fo4-spinach-gozleme-fold",
+                "fo4-three-color-mochi-halves", "fo4-purple-sticky-rice-mango", "fo4-freekeh-vegetable-ring",
+                "fo4-idli-perforated-tray", "fo4-avocado-filled-arepa", "fo4-medovik-thin-layers",
+                "fo5-satay-banana-leaf-fan", "fo5-spanish-tortilla-wedge", "fo5-tequeno-spiral-seam",
+                "fo5-brigadeiro-paper-cups", "fo5-lancashire-hotpot", "fo6-georgian-lobiani-bean-cross-section",
+                "fo6-pao-de-queijo-cracked-buns", "fo6-khao-soi-crunchy-noodles", "fo6-bobotie-egg-custard-top",
+                "fo6-oyakodon-egg-and-scallions", "fo6-pasteis-de-nata-caramel-top",
+                "fo6-haleem-with-fried-onions-and-lemon", "fo6-spanakopita-spinach-corner",
+                "fo7-ethiopian-firfir-injera", "fo7-esquites-corn-cup", "fo7-kleinur-loop-knot",
+                "fo7-stoemp-vegetable-mash", "fo7-prebranac-bean-casserole", "fo7-serabi-pancake-bowl",
+                "fo7-maultaschen-crimped-seams", "fo7-sukuma-wiki-greens", "fo7-kroppkakor-potato-dumpling",
+                "chickpea-pilaf", "acma", "food-fries", "food-hummus-plate", "food-imam-bayildi",
                 "fo3-lemon-chicken-tagine", "fo4-onion-flammkuchen-slice", "fo4-olive-khobz-cross-score",
                 "fo5-circassian-chicken", "fo5-scone-jam-butter", "fo5-karaage-lemon",
-                "fo5-pastilla-cinnamon-crosshatch", "food-cupcake", "food-onion-rings",
-                "fo4-okonomiyaki-zigzag-sauce", "fo6-halo-halo-ube-layered-glass", "food-sandwich", "food-hot-dog",
-                "food-cheesecake", "food-cilbir", "food-burger", "food-brownie", "food-milkshake",
-                "food-tarhana-soup", "food-pizza", "food-macaron", "food-muffin", "food-taco", "food-nachos",
-                "food-kebab", "ice-cream", "food-simit", "food-lasagna", "food-pancakes", "food-sushi",
-                "food-focaccia-tray", "food-omelette", "food-bibimbap-bowl" }));
+                "fo5-pastilla-cinnamon-crosshatch", "boyoz", "patso", "food-cupcake", "food-onion-rings",
+                "fo4-okonomiyaki-zigzag-sauce", "fo6-halo-halo-ube-layered-glass", "lokma", "food-sandwich",
+                "maras-ice-cream", "tulumba", "food-hot-dog", "food-cheesecake", "food-cilbir", "tantuni",
+                "food-burger", "sira", "kunefe", "food-brownie", "food-milkshake", "food-tarhana-soup", "lahmacun",
+                "food-pizza", "fried-mussels", "walnut-sucuk", "food-macaron", "food-muffin", "liver-skewer",
+                "food-taco", "kokorec", "cig-borek", "food-nachos", "food-kebab", "cig-kofte", "ice-cream", "leblebi",
+                "food-simit", "food-lasagna", "bici-bici", "food-pancakes", "stuffed-mussels", "food-sushi",
+                "food-focaccia-tray", "sambali", "food-omelette", "pisi", "food-bibimbap-bowl" }));
             Assert.That(TestLevels.Themes.Find("nature").LevelIds, Does.Not.Contain("ice-cream"));
             LevelRepository repo = Repo();
             Assert.That(repo.Get("ice-cream").ThemeId, Is.EqualTo(ThemeLayout.UnassignedTheme));
@@ -825,6 +833,14 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("food", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.MoreFoodIds.Contains(e.LevelId))
+                {
+                    // The twenty-four more, each where it is sold or served: 48 x 48, every cell filled.
+                    Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
+                    Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 48), e.LevelId);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(7, 12), e.LevelId);
+                    continue;
+                }
                 // A dish on a warm peach board with a soft shadow: 36 x 36, every cell filled, the peach the first colour.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
                 Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
@@ -4762,8 +4778,8 @@ namespace CubeHaul.Tests.EditMode
                 // easier, and at most two levels in a row on the same step.
                 // The 4060 levels added from LevelsToBeAdded (mostly Easy, ten, then sixty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
-                // animals, three or four to a step from 100% to 46%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // animals, three or four to a step from 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

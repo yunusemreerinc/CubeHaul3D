@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 604 bölüm, rafta 78 tema / 9089 bölüm, toplam 9693. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 628 bölüm, rafta 78 tema / 9089 bölüm, toplam 9717. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -30,7 +30,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Fruits](05-oyun-fruits.png)
 
-## 6. Food (oyunda, 94 bölüm)
+## 6. Food (oyunda, 118 bölüm)
 
 ![Food](06-oyun-food.png)
 
