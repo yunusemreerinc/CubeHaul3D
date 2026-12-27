@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 634 |
-| Bunların klasik kurallısı | 574 |
+| Oynanan bölüm (menüdeki) | 655 |
+| Bunların klasik kurallısı | 595 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 635 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2875 | 0 | testlerde |
+| `Levels/Content` | 656 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 2980 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 9185 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 45925 | 0 | testlerde |
 
@@ -32,7 +32,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Animals | 142 | 12 | 154 |
 | Nature | 94 | 12 | 106 |
 | Cars | 94 | 12 | 106 |
-| Letters | 32 | 12 | 44 |
+| Letters | 53 | 12 | 65 |
 | Fruits | 94 | 12 | 106 |
 | Food | 118 | 0 | 118 |
 
@@ -56,15 +56,15 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 0–299 | 0 | 6 |
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
-| 1000–1499 | 113 | 0 |
+| 1000–1499 | 134 | 0 |
 | 1500+ | 461 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı) | Klasik | Mekanikli |
 |---|---|---|
-| Easy | 378 | 16 |
-| Medium | 102 | 17 |
-| Hard | 67 | 14 |
-| Expert | 27 | 13 |
+| Easy | 384 | 16 |
+| Medium | 107 | 17 |
+| Hard | 74 | 14 |
+| Expert | 30 | 13 |
 
 ## Mekanikli bölümler
 
@@ -131,26 +131,26 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 35 | Small c (`small-c`) | intro | challenge | 20×18 | 360 | 4 | 5 | 0.98 | 29 | evet | 88 | `food-cookie` 72 |
 | 36 | Small d (`small-d`) | single | bigTrucks | 20×20 | 400 | 4 | 5 | 0.85 | 35 | evet | 126 | `fo4-medovik-thin-layers` 91 |
 | 37 | Small e (`small-e`) | single | challenge | 20×18 | 360 | 5 | 5 | 0.81 | 30 | evet | 96 | `na6-marsh-channel-natural-levees` 102 |
-| 38 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 46 | `an3-jerboa-leap` 76 |
+| 38 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 46 | `small-t` 69 |
 | 39 | Small g (`small-g`) | single | challenge | 18×22 | 396 | 5 | 5 | 0.66 | 38 | evet | 70 | `animal-lemur` 73 |
-| 40 | Small h (`small-h`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.63 | 38 | evet | 125 | `letter-k` 72 |
+| 40 | Small h (`small-h`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.63 | 38 | evet | 125 | `small-n` 68 |
 | 41 | Small i (`small-i`) | single | challenge | 18×22 | 396 | 5 | 4 | 0.54 | 32 | evet | 68 | `layers-river-pebbles` 85 |
-| 42 | Small j (`small-j`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.50 | 35 | evet | 119 | `ca3-teardrop-fender-car` 88 |
+| 42 | Small j (`small-j`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.50 | 35 | evet | 119 | `small-s` 76 |
 | 43 | Small k (`small-k`) | single | challenge | 20×22 | 440 | 6 | 5 | 0.43 | 40 | evet | 46 | `layers-river-pebbles` 87 |
-| 44 | a b c on the Shelf (`small-abc`) | final | challenge | 30×22 | 660 | 10 | 5 | 0.35 | 47 | evet | 74 | `an7-ringtail-striped-tail` 93 |
+| 65 | a b c on the Shelf (`small-abc`) | final | challenge | 30×22 | 660 | 10 | 5 | 0.35 | 47 | evet | 74 | `an7-ringtail-striped-tail` 93 |
 
 ### Fruits
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 95 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `vehicle-mail-truck` 95 |
-| 96 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `an5-long-eared-bilby` 102 |
+| 96 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `small-t` 102 |
 | 97 | Melon Slice in Layers (`layers-melon-slice`) | single | stacked | 22×16 | 364 | 8 | 5 | 0.91 | 34 | evet | 70 | `cat` 84 |
 | 98 | Rainbow Fruit Skewer (`crates-fruit-skewer`) | single | multiColor | 16×24 | 384 | 11 | 5 | 0.78 | 31 | evet | 69 | `layers-river-pebbles` 80 |
 | 99 | Orchard Behind the Gate (`keys-orchard-gate`) | single | keys | 24×18 | 428 | 9 | 5 | 0.71 | 41 | evet | 70 | `nature-waterfall` 86 |
 | 100 | Juice Stand Rush (`roads-juice-stand`) | single | roads | 24×20 | 480 | 10 | 5 | 0.67 | 45 | evet | 70 | `nature-wind-sculpted-dunes` 98 |
 | 101 | Fruit Vending Machine (`mystery-fruit-vending`) | single | mystery | 24×22 | 528 | 11 | 5 | 0.57 | 44 | evet | 69 | `na4-dark-desert-varnish` 105 |
-| 102 | Kiwi Ice Pops (`ice-kiwi-pops`) | single | ice | 22×20 | 440 | 7 | 5 | 0.51 | 43 | evet | 59 | `small-k` 96 |
+| 102 | Kiwi Ice Pops (`ice-kiwi-pops`) | single | ice | 22×20 | 440 | 7 | 5 | 0.51 | 43 | evet | 59 | `small-p` 90 |
 | 103 | Fruit Tart, Two Deep (`layers-fruit-tart`) | single | stacked | 24×18 | 502 | 9 | 5 | 0.47 | 46 | evet | 70 | `food-belgian-waffle` 73 |
 | 104 | Picnic Fruit Basket (`crates-picnic-basket`) | single | multiColor | 24×22 | 528 | 9 | 4 | 0.39 | 43 | evet | 74 | `fo5-tequeno-spiral-seam` 73 |
 | 105 | Crates in the Fruit Cellar (`crossing-cellar-crates`) | combination | keys + roads | 26×20 | 520 | 8 | 5 | 0.42 | 39 | evet | 74 | `crossing-parking-barrier` 79 |

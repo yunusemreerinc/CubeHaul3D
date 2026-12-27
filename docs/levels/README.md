@@ -1654,7 +1654,91 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Small k](small-k.png)
 
-### 44. a b c on the Shelf
+### 44. Small l
+
+![Small l](small-l.png)
+
+### 45. Small m
+
+![Small m](small-m.png)
+
+### 46. Small n
+
+![Small n](small-n.png)
+
+### 47. Small o
+
+![Small o](small-o.png)
+
+### 48. Small p
+
+![Small p](small-p.png)
+
+### 49. Small q
+
+![Small q](small-q.png)
+
+### 50. Small r
+
+![Small r](small-r.png)
+
+### 51. Small s
+
+![Small s](small-s.png)
+
+### 52. Small t
+
+![Small t](small-t.png)
+
+### 53. Small u
+
+![Small u](small-u.png)
+
+### 54. Small v
+
+![Small v](small-v.png)
+
+### 55. Small w
+
+![Small w](small-w.png)
+
+### 56. Small x
+
+![Small x](small-x.png)
+
+### 57. Small y
+
+![Small y](small-y.png)
+
+### 58. Small z
+
+![Small z](small-z.png)
+
+### 59. Small ç
+
+![Small ç](small-c-cedilla.png)
+
+### 60. Small ğ
+
+![Small ğ](small-g-breve.png)
+
+### 61. Small ı
+
+![Small ı](small-dotless-i.png)
+
+### 62. Small ö
+
+![Small ö](small-o-umlaut.png)
+
+### 63. Small ş
+
+![Small ş](small-s-cedilla.png)
+
+### 64. Small ü
+
+![Small ü](small-u-umlaut.png)
+
+### 65. a b c on the Shelf
 
 ![a b c on the Shelf](small-abc.png)
 

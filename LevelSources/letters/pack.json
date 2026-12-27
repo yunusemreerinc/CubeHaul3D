@@ -1,7 +1,7 @@
 {
   "format": "cubehaul.level-pack",
   "schemaVersion": 1,
-  "name": "Letters A-Z (cube-hunt's letter levels) and the six Turkish letters",
+  "name": "Letters A-Z (cube-hunt's letter levels) the six Turkish letters and the small letters l-z, ç ğ ı ö ş ü",
   "themeOrder": "pack",
   "levels": [
     {"levelId": "letter-a", "name": "Letter A", "themeId": "letters", "image": "letter-a.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.97},
@@ -35,6 +35,27 @@
     {"levelId": "letter-dotted-i", "name": "Letter İ", "themeId": "letters", "image": "letter-dotted-i.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.3},
     {"levelId": "letter-o-umlaut", "name": "Letter Ö", "themeId": "letters", "image": "letter-o-umlaut.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.26},
     {"levelId": "letter-s-cedilla", "name": "Letter Ş", "themeId": "letters", "image": "letter-s-cedilla.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.26},
-    {"levelId": "letter-u-umlaut", "name": "Letter Ü", "themeId": "letters", "image": "letter-u-umlaut.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.22}
+    {"levelId": "letter-u-umlaut", "name": "Letter Ü", "themeId": "letters", "image": "letter-u-umlaut.png", "gridSize": 40, "maxColors": 4, "edges": "bottom", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.22},
+    {"levelId": "small-l", "name": "Small l", "themeId": "letters", "image": "small-l.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 1.0},
+    {"levelId": "small-m", "name": "Small m", "themeId": "letters", "image": "small-m.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 1.0},
+    {"levelId": "small-n", "name": "Small n", "themeId": "letters", "image": "small-n.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.96},
+    {"levelId": "small-o", "name": "Small o", "themeId": "letters", "image": "small-o.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.96},
+    {"levelId": "small-p", "name": "Small p", "themeId": "letters", "image": "small-p.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.92},
+    {"levelId": "small-q", "name": "Small q", "themeId": "letters", "image": "small-q.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 11, "shuffle": 1.0, "targetWinRate": 0.92},
+    {"levelId": "small-r", "name": "Small r", "themeId": "letters", "image": "small-r.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.84},
+    {"levelId": "small-s", "name": "Small s", "themeId": "letters", "image": "small-s.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.88},
+    {"levelId": "small-t", "name": "Small t", "themeId": "letters", "image": "small-t.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 11, "shuffle": 0.5, "targetWinRate": 0.75},
+    {"levelId": "small-u", "name": "Small u", "themeId": "letters", "image": "small-u.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 23, "shuffle": 1.0, "targetWinRate": 0.71},
+    {"levelId": "small-v", "name": "Small v", "themeId": "letters", "image": "small-v.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 1.0, "targetWinRate": 0.67},
+    {"levelId": "small-w", "name": "Small w", "themeId": "letters", "image": "small-w.png", "gridSize": 40, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.62},
+    {"levelId": "small-x", "name": "Small x", "themeId": "letters", "image": "small-x.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 21, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "small-y", "name": "Small y", "themeId": "letters", "image": "small-y.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.58},
+    {"levelId": "small-z", "name": "Small z", "themeId": "letters", "image": "small-z.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.54},
+    {"levelId": "small-c-cedilla", "name": "Small ç", "themeId": "letters", "image": "small-c-cedilla.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 4, "shuffle": 1.0, "targetWinRate": 0.54},
+    {"levelId": "small-g-breve", "name": "Small ğ", "themeId": "letters", "image": "small-g-breve.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "small-dotless-i", "name": "Small ı", "themeId": "letters", "image": "small-dotless-i.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 16, "shuffle": 0.5, "targetWinRate": 0.5},
+    {"levelId": "small-o-umlaut", "name": "Small ö", "themeId": "letters", "image": "small-o-umlaut.png", "gridSize": 40, "maxColors": 6, "edges": "sides", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.38},
+    {"levelId": "small-s-cedilla", "name": "Small ş", "themeId": "letters", "image": "small-s-cedilla.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 19, "shuffle": 1.0, "targetWinRate": 0.33},
+    {"levelId": "small-u-umlaut", "name": "Small ü", "themeId": "letters", "image": "small-u-umlaut.png", "gridSize": 40, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.33}
   ]
 }

@@ -27,7 +27,7 @@
       "themeId": "letters",
       "name": "Letters",
       "unlockAfter": 2,
-      "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h", "letter-i", "letter-j", "letter-k", "letter-l", "letter-m", "letter-n", "letter-o", "letter-p", "letter-q", "letter-r", "letter-s", "letter-t", "letter-u", "letter-v", "letter-w", "letter-x", "letter-y", "letter-z", "letter-c-cedilla", "letter-g-breve", "letter-dotted-i", "letter-o-umlaut", "letter-s-cedilla", "letter-u-umlaut", "small-a", "small-b", "small-c", "small-d", "small-e", "small-f", "small-g", "small-h", "small-i", "small-j", "small-k", "small-abc"],
+      "levels": ["letter-a", "letter-b", "letter-c", "letter-d", "letter-e", "letter-f", "letter-g", "letter-h", "letter-i", "letter-j", "letter-k", "letter-l", "letter-m", "letter-n", "letter-o", "letter-p", "letter-q", "letter-r", "letter-s", "letter-t", "letter-u", "letter-v", "letter-w", "letter-x", "letter-y", "letter-z", "letter-c-cedilla", "letter-g-breve", "letter-dotted-i", "letter-o-umlaut", "letter-s-cedilla", "letter-u-umlaut", "small-a", "small-b", "small-c", "small-d", "small-e", "small-f", "small-g", "small-h", "small-i", "small-j", "small-k", "small-l", "small-m", "small-n", "small-o", "small-p", "small-q", "small-r", "small-s", "small-t", "small-u", "small-v", "small-w", "small-x", "small-y", "small-z", "small-c-cedilla", "small-g-breve", "small-dotless-i", "small-o-umlaut", "small-s-cedilla", "small-u-umlaut", "small-abc"],
       "visual": { "cover": "letter-a", "cardColor": "#3a86ff", "cardShade": "#1f4fa8", "boardColor": "#e8f0fb", "tableTint": "#e9eefa", "truckVariant": "standard", "environment": "desk" }
     },
     {

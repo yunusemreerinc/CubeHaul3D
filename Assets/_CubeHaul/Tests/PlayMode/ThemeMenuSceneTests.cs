@@ -211,13 +211,13 @@ namespace CubeHaul.Tests.PlayMode
                 catalog.Complete(catalog.IndexOf(id));
             Assert.That(driver.OpenLevel("small-abc"), Is.True);
             Assert.That(driver.IsLastLevel, Is.True, "a b c on the Shelf ends Letters");
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("44/44 · a b c on the Shelf"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("65/65 · a b c on the Shelf"));
             // Letters' final, played to the win in the scene.
             yield return Win(driver);
             Assert.That(scene.Flow.NextLabel.text, Is.EqualTo("All themes"));
             scene.Flow.NextButton.onClick.Invoke();
             Assert.That(scene.Menu.Page, Is.EqualTo(MenuPage.Themes));
-            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("44/44 levels"));
+            Assert.That(scene.Menu.Cards[3].Progress.text, Is.EqualTo("65/65 levels"));
             Assert.That(ProgressCodec.Read(File.ReadAllText(SavePath)).Progress.SelectedLevelId, Is.EqualTo("animal-firefly"), "the first level still to play");
         }
 
@@ -235,20 +235,20 @@ namespace CubeHaul.Tests.PlayMode
         [UnityTest]
         public IEnumerator AThemesLevelsScrollWhenTheyDoNotFit()
         {
-            // Letters is A to Z, the six Turkish letters and the twelve small ones: 44 tiles, fifteen rows, more than a screen. They scroll under the title.
+            // Letters is A to Z, the six Turkish letters and the thirty-three small ones: 65 tiles, twenty-two rows, more than a screen. They scroll under the title.
             GameSessionDriver driver = Launch();
             driver.UnlockAllLevels = true;
             ThemeMenuView menu = scene.Menu;
             Assert.That(menu.ShowLevels(driver.Catalog.Layout.IndexOfTheme("letters")), Is.True);
             yield return null;
-            Assert.That(menu.Tiles.Count, Is.EqualTo(44));
-            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 44).Select(n => n.ToString())));
+            Assert.That(menu.Tiles.Count, Is.EqualTo(65));
+            Assert.That(menu.Tiles.Select(t => t.Number.text), Is.EqualTo(Enumerable.Range(1, 65).Select(n => n.ToString())));
             UnityEngine.UI.ScrollRect scroll = menu.LevelScroll;
             Assert.That(scroll, Is.Not.Null);
             Assert.That((scroll.vertical, scroll.horizontal), Is.EqualTo((true, false)));
             Rect view = ScreenRectOf(scroll.viewport);
             Assert.That(scroll.content.rect.height, Is.GreaterThan(scroll.viewport.rect.height), "taller than the screen");
-            RectTransform first = (RectTransform)menu.Tiles[0].Button.transform, last = (RectTransform)menu.Tiles[43].Button.transform;
+            RectTransform first = (RectTransform)menu.Tiles[0].Button.transform, last = (RectTransform)menu.Tiles[64].Button.transform;
             Assert.That(Within(ScreenRectOf(first), view), Is.True, "A shows at the top");
             Assert.That(Within(ScreenRectOf(last), view), Is.False, "the last is further down");
             Assert.That(ScreenRectOf(scroll.viewport).yMax, Is.LessThanOrEqualTo(ScreenRectOf(menu.Title.rectTransform).yMin + 0.5f), "the tiles stay under the title");
@@ -256,7 +256,7 @@ namespace CubeHaul.Tests.PlayMode
             scroll.verticalNormalizedPosition = 0;
             yield return null;
             Assert.That(Within(ScreenRectOf(last), view), Is.True, "the last scrolled into view");
-            Assert.That(Pressed(last), Is.SameAs(menu.Tiles[43].Button));
+            Assert.That(Pressed(last), Is.SameAs(menu.Tiles[64].Button));
             Assert.That(Within(ScreenRectOf(first), view), Is.False, "A scrolled out");
             // Animals (154 tiles, fifty-two rows) scrolls too, and opens at its top: Fish on screen, Fox further down.
             menu.BackButton.onClick.Invoke();

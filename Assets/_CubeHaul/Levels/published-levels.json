@@ -635,6 +635,27 @@
     { "levelId": "letter-dotted-i", "themeId": "letters", "sha256": "e338865f94cd12906002509a9f3860e402262c924dcc17d1186cfff4bb2d83bf" },
     { "levelId": "letter-o-umlaut", "themeId": "letters", "sha256": "05ecd4e8078c3402b037e2c2f16e548e77653ad624f9ca1d299c6070f3ae08f2" },
     { "levelId": "letter-s-cedilla", "themeId": "letters", "sha256": "f8e376a01b0292fe5472d803d369b59de0866b7c510f7fd4f368ca2cc41a7deb" },
-    { "levelId": "letter-u-umlaut", "themeId": "letters", "sha256": "6e4f0edb5cd72083a6542c9334cbca6dca3fb3deb9ad1048740dc364a209df1f" }
+    { "levelId": "letter-u-umlaut", "themeId": "letters", "sha256": "6e4f0edb5cd72083a6542c9334cbca6dca3fb3deb9ad1048740dc364a209df1f" },
+    { "levelId": "small-l", "themeId": "letters", "sha256": "88f850cce88f897e939f3faac1df9c599a05ad71f7815a1f44b81344235c283f" },
+    { "levelId": "small-m", "themeId": "letters", "sha256": "f33dda084285c933de69966d2437b4822e4764bb230f7d00d6e32410ce1eb3ae" },
+    { "levelId": "small-n", "themeId": "letters", "sha256": "ef4ba5af3b10c78241a4d4519fadaffccdeb9977ac6f78cc0aaa4aee30d6b40e" },
+    { "levelId": "small-o", "themeId": "letters", "sha256": "056e6424cbd8c84e58f64f17ff029a29cd16f9a7d28c8b2af784926c5bd499f6" },
+    { "levelId": "small-p", "themeId": "letters", "sha256": "f17fe6f69d4951b7f4d686de5a1ef4cea7c2e21251abcf8c41eb40ff57b0de67" },
+    { "levelId": "small-q", "themeId": "letters", "sha256": "87340f74ede75a596d38e4c7a1ad566e630e58d1e1d47a5bad057f352c433c02" },
+    { "levelId": "small-r", "themeId": "letters", "sha256": "7c5bbe9168f306918f6b9a38c5c89dc62b563c06ebc2cea7ead66ff480734fbd" },
+    { "levelId": "small-s", "themeId": "letters", "sha256": "b1632d376cafeb5f9ebfedec420d3cb2902fd79fa3a0cb8b9a2cccb8d1a1c5bb" },
+    { "levelId": "small-t", "themeId": "letters", "sha256": "0ae223ece90e7da6256d3e8af194038fd2f626068b524e8a6eb758364d877e7e" },
+    { "levelId": "small-u", "themeId": "letters", "sha256": "a2472e00bf8dde9ddc7513b0509ea7b1046bd669125f2907f3e3dc25d96aca30" },
+    { "levelId": "small-v", "themeId": "letters", "sha256": "8bf47392ecc906600f738bc1cba90a87bdd7a966ef1d867f3fdfbfe94ed74f0a" },
+    { "levelId": "small-w", "themeId": "letters", "sha256": "c2cd339324e9eee8e9dcd47f2fdb37b34265477fe52d8ead3555e2dd3dd6b948" },
+    { "levelId": "small-x", "themeId": "letters", "sha256": "f2ed90acc676255bd46792df8861a20a27867ed935f33bf3e37c6544aa017d59" },
+    { "levelId": "small-y", "themeId": "letters", "sha256": "572f2226f74d655df333ae1c8c077ca12aeb08cea5f02e301ec3716d5d50b848" },
+    { "levelId": "small-z", "themeId": "letters", "sha256": "735893b0f25401b024de3f84a36980bf7a6c35ffcffaf1217cc1cf309b46763e" },
+    { "levelId": "small-c-cedilla", "themeId": "letters", "sha256": "2e1d27efa3d79801d1a306694befd6908de0f28837d79dc78fad720e5d455984" },
+    { "levelId": "small-g-breve", "themeId": "letters", "sha256": "d5d1ea7a8571dab767f76e0355659ce167e8e8f6f2f25146eaf5f62091fc9c22" },
+    { "levelId": "small-dotless-i", "themeId": "letters", "sha256": "40a39220bab24f48bf70f64b1456132ef1d960adde01ee496ac926892cfa48ff" },
+    { "levelId": "small-o-umlaut", "themeId": "letters", "sha256": "136ac5ca14d0ef5c099f9043aa614424d0ec57b0b0aad9c2dba0c54f22b28287" },
+    { "levelId": "small-s-cedilla", "themeId": "letters", "sha256": "2251ef30daf26e073e7aae76ebd86d334b8fada2acd0a657ef91bf57076033eb" },
+    { "levelId": "small-u-umlaut", "themeId": "letters", "sha256": "dfabeed4f36aeedf8c838361567132f565ca6dfd350b414441c714bede0fb875" }
   ]
 }

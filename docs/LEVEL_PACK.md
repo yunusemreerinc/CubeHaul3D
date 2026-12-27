@@ -9,7 +9,7 @@
 - **Sayılar 0–99:** cube-hunt'ın sayı bölümlerinin tasarımıyla (`src/levels/numbers.ts`; 10–99 aynı tarzda, 56×40)
   Numbers temasının tamamı, 0'dan 99'a sırayla ve kolaydan uzmana (§3.1, §3.1.1).
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
-  İngiliz alfabesi sırasıyla ve kolaydan uzmana, Z'den sonra Türkçe harfler Ç, Ğ, İ, Ö, Ş, Ü (§3.2).
+  İngiliz alfabesi sırasıyla ve kolaydan uzmana, Z'den sonra Türkçe harfler Ç, Ğ, İ, Ö, Ş, Ü; hepsinin küçükleri de var (§3.2).
 - **Math:** artıdan türeve 24 matematik işareti (12 yeni), kara tahtada, kolaydan uzmana (§3.3).
 - **Geometry:** daireden piramide 24 geometrik şekil (12 yeni), mavi teknik çizim üzerinde, kolaydan uzmana (§3.4).
 - **Elements:** periyodik tablonun 118 elementi, atom numarası sırasıyla, kolaydan uzmana (§3.5).
@@ -125,7 +125,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9820 bölüm var: oyunda 635'i (634'ü Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9185'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9841 bölüm var: oyunda 656'sı (655'i Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9185'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -861,6 +861,32 @@ aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm
 | 31 | **Letter Ş** | `level-9747-letter-s-cedilla.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 59 | %29 | Expert |
 | 32 | **Letter Ü** | `level-9748-letter-u-umlaut.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 56 | %25 | Expert |
 
+Küçük harfler (33–43 arası a–k, [CONTENT_REPORT.md](CONTENT_REPORT.md)'de):
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 44 | **Small l** | `level-9821-small-l.level.json` | 32×40 | 1280 | 5 | all | 5 | 67 | %100 | Easy |
+| 45 | **Small m** | `level-9822-small-m.level.json` | 32×40 | 1280 | 5 | all | 5 | 67 | %100 | Easy |
+| 46 | **Small n** | `level-9823-small-n.level.json` | 32×40 | 1280 | 6 | all | 5 | 63 | %96 | Easy |
+| 47 | **Small o** | `level-9824-small-o.level.json` | 32×40 | 1280 | 5 | all | 5 | 66 | %96 | Easy |
+| 48 | **Small p** | `level-9825-small-p.level.json` | 32×40 | 1280 | 5 | all | 5 | 63 | %92 | Easy |
+| 49 | **Small q** | `level-9826-small-q.level.json` | 32×40 | 1280 | 5 | all | 5 | 56 | %92 | Easy |
+| 50 | **Small r** | `level-9827-small-r.level.json` | 32×40 | 1280 | 6 | sides | 5 | 61 | %88 | Medium |
+| 51 | **Small s** | `level-9828-small-s.level.json` | 32×40 | 1280 | 5 | sides | 5 | 56 | %88 | Medium |
+| 52 | **Small t** | `level-9829-small-t.level.json` | 32×40 | 1280 | 5 | bottom | 5 | 57 | %75 | Medium |
+| 53 | **Small u** | `level-9830-small-u.level.json` | 32×40 | 1280 | 5 | sides | 5 | 65 | %71 | Medium |
+| 54 | **Small v** | `level-9831-small-v.level.json` | 32×40 | 1280 | 5 | all | 5 | 64 | %67 | Medium |
+| 55 | **Small w** | `level-9832-small-w.level.json` | 32×40 | 1280 | 5 | all | 5 | 54 | %63 | Hard |
+| 56 | **Small x** | `level-9833-small-x.level.json` | 32×40 | 1280 | 5 | sides | 5 | 58 | %58 | Hard |
+| 57 | **Small y** | `level-9834-small-y.level.json` | 32×40 | 1280 | 5 | bottom | 5 | 60 | %58 | Hard |
+| 58 | **Small z** | `level-9835-small-z.level.json` | 32×40 | 1280 | 6 | sides | 5 | 58 | %54 | Hard |
+| 59 | **Small ç** | `level-9836-small-c-cedilla.level.json` | 32×40 | 1280 | 4 | bottom | 5 | 58 | %54 | Hard |
+| 60 | **Small ğ** | `level-9837-small-g-breve.level.json` | 32×40 | 1280 | 5 | bottom | 5 | 61 | %50 | Hard |
+| 61 | **Small ı** | `level-9838-small-dotless-i.level.json` | 32×40 | 1280 | 6 | bottom | 5 | 67 | %50 | Hard |
+| 62 | **Small ö** | `level-9839-small-o-umlaut.level.json` | 32×40 | 1280 | 4 | sides | 5 | 48 | %38 | Expert |
+| 63 | **Small ş** | `level-9840-small-s-cedilla.level.json` | 32×40 | 1280 | 5 | bottom | 5 | 55 | %33 | Expert |
+| 64 | **Small ü** | `level-9841-small-u-umlaut.level.json` | 32×40 | 1280 | 6 | bottom | 5 | 67 | %33 | Expert |
+
 ### Numbers
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
@@ -886,12 +912,16 @@ dönüyor), açık kenar alt, `shuffle 1`; yalnızca `seed` ve `targetWinRate` s
   yoklar; aynı üslupta çizildiler: yalın harfin glifi aynı yerde, işareti üstteki ya da alttaki boş satırlarda. Renk
   bantları yalın harfinkinden iki renk ileriden başlıyor ki ikisi renkle de ayrılsın. Eski harflerin dosyaları ve sırası
   aynı.
+- **Küçük harfler:** a–k Görev 60'ın mekanikli bölümleri ([CONTENT_PACK_100.md](CONTENT_PACK_100.md)). Kalan 21'i, l–z ve
+  ç, ğ, ı, ö, ş, ü (`level-9821` … `level-9841`), k'den sonra ve finalden (a b c on the Shelf) önce; klasik kurallı ve beş
+  zorluklu. a–k'nin üslubunda bu projenin çizimi: gölgeli harf, arkasında sade bir sahne, tahta büyük harflerinki gibi
+  32×40, 4–6 renk. Kendi eğrileri var: l'de kolay (%100) başlayıp ü'de uzmanda (%33) bitiyor.
 - **Neden aynı kademede harfler var:** Zorluk 24 rastgele oyunla ölçülüyor, bu da yaklaşık 16 kademe veriyor. 32 harfin
   her biri bir öncekinden zor olamıyor. Zorluk hiç düşmüyor ve en fazla iki komşu harf aynı kademede.
 - **Eski harfler:** `letter-a` … `letter-h` aynı dosyalarda ve kilitteki aynı yerlerinde yeniden yazıldı (`--replace`).
   `letter-i` … `letter-z` (`level-47` … `level-64`) eklendi.
 - **Başlangıç paketi:** Harflerini bıraktı; 15 bölümü kaldı.
-- **Tema menüsü:** 44 karo on beş sıra tutuyor, ekrana sığmıyor. Bu yüzden bir temanın bölüm sayfası artık başlığın
+- **Tema menüsü:** 65 karo yirmi iki sıra tutuyor, ekrana sığmıyor. Bu yüzden bir temanın bölüm sayfası artık başlığın
   altında dikey kaydırılıyor (`ThemeMenuView.LevelScroll`).
 
 ```bash
@@ -10765,7 +10795,7 @@ testler de sınıyor. Fruits'in dördüncü bölümü artık Apple değil Salal 
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-Oyundaki 635 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki üç bölümü yalnızca 1× hızda
+Oyundaki 656 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki üç bölümü yalnızca 1× hızda
 kaybediyor: Land Vehicles'ın Multi-Axle Heavy Hauler'ı (`land-multi-axle-heavy-hauler`), Airport'un Two-Level Air Cargo
 Pallet Transfer'i ve Dinosaurs'ın Edmontosaurus with Broad Bill and Fossil Skin'i; üçünü de `solveGreedy` çözüyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
 (ve Görev 22'deki eski Letter H'yi) ise kaybediyordu. Motor düzeyindeki `solveGreedy` seçimi de oturumda kamyonlar zaman alarak döndüğü için
@@ -10789,7 +10819,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (634 bölüm; emekli Strawberry ile 635 bölüm ve klasiklerin 2875 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (655 bölüm; emekli Strawberry ile 656 bölüm ve klasiklerin 2980 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery, Hobbies, Gym ve Symbols** (9185 bölüm, 45925 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

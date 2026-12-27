@@ -1,7 +1,7 @@
 # 100+ bölümlük içerik paketi (Görev 60)
 
 Bu görevin sonunda oyunda **556 oynanan bölüm** vardı: 496 klasik ve bu görevle gelen **60 mekanikli bölüm**. Görev en az 56 yeni bölüm istiyordu.
-Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals), Food'a da 24 lezzet (§3.14), Letters'a da altı Türkçe harf (§3.2); şimdi 634 bölüm oynanıyor.
+Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals), Food'a da 24 lezzet (§3.14), Letters'a da altı Türkçe büyük harf ve 21 küçük harf (§3.2); şimdi 655 bölüm oynanıyor.
 Sayılar, dağılımlar ve bölüm bölüm ölçümler üretilen raporda: [CONTENT_REPORT.md](CONTENT_REPORT.md).
 
 Bu belge aynı zamanda mekanikli içeriğin **onaylı içerik planıdır** ([MECHANICS.md](MECHANICS.md) §12). Planın makine
@@ -16,7 +16,7 @@ Beş temanın her birinin **sonuna** 12 bölüm eklendi. Altıncı tema Food old
 | Animals (143–154) | Gizemli küp, çok renkli kasa | İkisi sırayla, zorlaşarak | Grand Peacock Fan |
 | Nature (95–106) | Buz, katmanlı küp | İkisi sırayla | Volcano Down to Its Heart |
 | Cars (95–106) | Anahtar ve kilit, yol açılması | 103–105: ikisi birlikte | Grand Garage (anahtar + yol) |
-| Letters (33–44) | Büyük kamyon, taktik bütçeli challenge | a–k küçük harfleri | a b c on the Shelf |
+| Letters (33–43, 65) | Büyük kamyon, taktik bütçeli challenge | a–k küçük harfleri | a b c on the Shelf |
 | Fruits (95–106) | Yeni kural yok | Altı mekanikten birer ikişer, 105: anahtar + yol | Harvest Market Day (anahtar + yol) |
 
 - **Her mekanik önce tek başına** ve kolay bir bölümde görülür (24 rastgele oyunun en az %90'ı kazanılır). Birleşim, iki kuralın
@@ -92,7 +92,8 @@ olamaz (12×12 küçük resimlerin ortalama farkı). İkisi de testte. Konu tekr
 - 497 eski bölümün dosyası, sırası, kimliği ve hash'i aynı. Yeni bölümler temaların ve `published-levels.json`'ın sonunda.
 - Eski kayıtta açık olan hiçbir bölüm ya da tema kilitlenmez; coin, yıldız, skin, başarım korunur (`ContentPackTests`).
 - Temayı bitirmiş oyuncuda 95. bölüm hemen açılır. Letters'ta Z'den sonraya altı Türkçe harf eklendi: orada
-  önce onlar açılır, mekanikliler 33'ten başlar; oynanmış mekanikli bölüm açık kalır.
+  önce onlar açılır, mekanikliler 33'ten başlar; oynanmış mekanikli bölüm açık kalır. k'den sonraya da l–z, ç, ğ, ı, ö,
+  ş, ü küçük harfleri eklendi (44–64): final (a b c on the Shelf) henüz oynanmadıysa onlardan sonra açılır.
 - Tema ilerlemesi artık 106 (48 hayvandan sonra Animals'ta 154) üzerinden: 94/94 gören oyuncu 94/106 görür.
 - **Theme Master** başarımı bir temanın *bütün* bölümlerini ister. Açılmışsa açık kalır ve bir daha ödenmez. Henüz
   açılmamışsa artık yeni bölümler de gerekir.
