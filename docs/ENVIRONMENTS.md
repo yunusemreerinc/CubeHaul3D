@@ -22,9 +22,10 @@ Ortam yalnızca bir görünüş:
 
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
-- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 66'sı
-  [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
+- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an raftaki on tema öyle (aşağıda). Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
+- Raftaki temaların (`LevelShelf/themes.json`) 67'sinin kendi ortamı var: Numbers'ınki yukarıda, öteki 66'sı
+  [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır. Neighborhood Shops, Bazaar,
+  Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery'nin ortamı henüz yok.
 
 ## 1. Veri: `environments.json`
 

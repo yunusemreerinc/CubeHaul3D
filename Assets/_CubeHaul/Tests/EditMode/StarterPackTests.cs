@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop and the twenty-four of the Grocery");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop and the twenty-four of the Grocery");
         }
 
         [Test]
@@ -3826,6 +3826,344 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
+        public void TheNeighborhoodShopsAreTwentyFourShopsByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadNeighborhood();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.NeighborhoodIds));
+            ThemeDefinition shops = Themes().Find("neighborhood");
+            Assert.That(shops.Name, Is.EqualTo("Neighborhood Shops"));
+            Assert.That(shops.LevelIds, Is.EqualTo(StarterPack.NeighborhoodIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("neighborhood"), Is.EqualTo("street"), "on the shelf, after Street");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Corner Shop", "Greengrocer",
+                "Butcher Shop", "Hair Salon", "Pharmacy", "Florist", "Stationery Shop", "Tea House", "Shoeshine Box",
+                "Dry Cleaner", "Hardware Store", "Locksmith", "Nut Shop", "Doner Shop", "Toy Shop", "Phone Shop",
+                "Optician", "Glassware Shop", "Haberdashery", "Bookshop", "Herbalist", "Print Shop", "Bike Shop",
+                "Diner" }));
+            // None of them is a level of another theme (the jobs' baker and tailor and the emojis' barber pole are):
+            // every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "neighborhood").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("neighborhood", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a shop under a
+                // pale sky.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#cddff2"), e.LevelId + ": the pale sky");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheBazaarIsTwentyFourSightsOfAStreetMarketByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadBazaar();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.BazaarIds));
+            ThemeDefinition bazaar = Themes().Find("bazaar");
+            Assert.That(bazaar.Name, Is.EqualTo("Bazaar"));
+            Assert.That(bazaar.LevelIds, Is.EqualTo(StarterPack.BazaarIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("bazaar"), Is.EqualTo("neighborhood"), "on the shelf, after Neighborhood Shops");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Awning", "Scale Weights",
+                "Shopping Trolley", "String Bag", "Spice Sacks", "Parsley Bunch", "Gozleme Griddle", "Tea Tray",
+                "Produce Crate", "Plastic Stool", "Hanging Stall Lamp", "Tarp", "Tasting Slice", "Paper Bag",
+                "Sapling Stall", "Lace Stall", "Pottery Stall", "Shouting Vendor", "Market Setup", "Closing Time Sale",
+                "Seed Cone", "Headscarf Stall", "Cookware Stall", "Cash Tin" }));
+            // None of them is a level of another theme (the emojis' shopping cart and balance scale are): every level name
+            // is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "bazaar").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("bazaar", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a sight of the
+                // market on a pale straw.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#f4e9d3"), e.LevelId + ": the pale straw");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheSocialMediaAreTwentyFourThingsOfAPhoneByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadSocial();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SocialIds));
+            ThemeDefinition social = Themes().Find("social");
+            Assert.That(social.Name, Is.EqualTo("Social Media"));
+            Assert.That(social.LevelIds, Is.EqualTo(StarterPack.SocialIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("social"), Is.EqualTo("bazaar"), "on the shelf, after Bazaar");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Read Receipts", "Typing Indicator", "Trending Arrow", "Notification Badge", "Follow Button", "Voice Message",
+                "Story Ring", "Profile Picture", "Sticker", "Last Seen", "Poll", "Floating Hearts", "Photo Filter",
+                "Live Stream", "Emoji Reaction", "GIF", "Verification Code", "Photo Carousel", "Video Call",
+                "Group Chat", "Timeline", "Audio Room", "Post Grid", "Spoiler Blur" }));
+            // None of them is a level of another theme (the emojis' bell, speech balloon and two hearts are): every
+            // level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "social").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("social", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing of
+                // social media on a pale periwinkle.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#d9e1fa"), e.LevelId + ": the pale periwinkle");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheIndoorSignsAreTwentyFourSignsOfABuildingByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadIndoorSigns();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.IndoorSignIds));
+            ThemeDefinition signs = Themes().Find("indoor-signs");
+            Assert.That(signs.Name, Is.EqualTo("Indoor Signs"));
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.IndoorSignIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("indoor-signs"), Is.EqualTo("social"), "on the shelf, after Social Media");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Emergency Exit", "Push Sign", "Pull Sign", "Stairs Sign", "Open Sign", "Closed Sign", "Fire Alarm",
+                "Wet Floor", "No Pets", "No Food or Drink", "No Photography", "Remove Shoes", "Do Not Touch",
+                "Staff Only", "Assembly Point", "Nursing Room", "Wash Your Hands", "CCTV Sign", "Take a Number",
+                "Prayer Room", "Mind the Step", "Occupied or Vacant", "Opening Hours", "You Are Here Map" }));
+            // None of them is a level of another theme (the hotel's Do Not Disturb Sign and the traffic signs are
+            // others): every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "indoor-signs").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("indoor-signs", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a sign on a
+                // pale mint wall.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#d6ebe0"), e.LevelId + ": the pale mint wall");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheLaundrySymbolsAreTwentyFourCareLabelsByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadLaundrySymbols();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LaundrySymbolIds));
+            ThemeDefinition laundry = Themes().Find("laundry-symbols");
+            Assert.That(laundry.Name, Is.EqualTo("Laundry Symbols"));
+            Assert.That(laundry.LevelIds, Is.EqualTo(StarterPack.LaundrySymbolIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("laundry-symbols"), Is.EqualTo("indoor-signs"), "on the shelf, after Indoor Signs");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Bleach Allowed", "Wash at 30", "Line Dry", "Iron Low", "Dry Flat", "Non-Chlorine Bleach", "Wash at 40",
+                "Drip Dry", "Gentle Wash", "Hand Wash Symbol", "Iron Medium", "Tumble Dry Low", "Do Not Wash",
+                "Wash at 90", "Do Not Iron", "Wet Clean", "Tumble Dry Normal", "Wash at 60", "Do Not Bleach",
+                "Dry in Shade", "Iron High", "Do Not Dry Clean", "Dry Clean", "Do Not Tumble Dry" }));
+            // None of them is a level of another theme (Iron and Clothes Hanger, of other themes, are things, not
+            // symbols): every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "laundry-symbols").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("laundry-symbols", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a care label on
+                // a pale rose.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#f3d7df"), e.LevelId + ": the pale rose");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheChoresAreTwentyFourJobsByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadChores();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ChoreIds));
+            ThemeDefinition chores = Themes().Find("chores");
+            Assert.That(chores.Name, Is.EqualTo("Chores"));
+            Assert.That(chores.LevelIds, Is.EqualTo(StarterPack.ChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("chores"), Is.EqualTo("laundry-symbols"), "on the shelf, after Laundry Symbols");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Taking Out Trash", "Washing Balcony", "Kneading Dough", "Repotting Plant", "Folding Laundry",
+                "Duvet Cover Struggle", "Fluffing Pillows", "Sewing a Button", "Polishing Shoes",
+                "Chopping Vegetables", "Washing Dishes", "Hanging Laundry", "Shopping List", "Clearing the Table",
+                "Seasonal Wardrobe Swap", "Pet Bath", "Tidying Toys", "Setting the Table", "Hanging Curtains",
+                "Sorting Laundry", "Drying Dishes", "Cleaning Oven", "Organizing Closet", "Organizing Pantry" }));
+            // None of them is a level of another theme (the kitchen's things are tools; these are the jobs): every
+            // level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "chores").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("chores", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a job about
+                // the house on a pale peach.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#fbe1cf"), e.LevelId + ": the pale peach");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheWeekendIsTwentyFourWaysToSpendADayOffByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadWeekend();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.WeekendIds));
+            ThemeDefinition weekend = Themes().Find("weekend");
+            Assert.That(weekend.Name, Is.EqualTo("Weekend"));
+            Assert.That(weekend.LevelIds, Is.EqualTo(StarterPack.WeekendIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("weekend"), Is.EqualTo("chores"), "on the shelf, after Chores");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Seaside Walk", "Friends Meetup", "Forest Hike", "Tree Planting", "Sleeping In", "Coffee Fortune",
+                "Movie Night", "Beach Cleanup", "Tea Time", "Birdwatching", "Afternoon Nap", "Gardening Day",
+                "Tea Garden", "Shelter Visit", "Concert", "Pajama Day", "Flea Market", "Karaoke Night",
+                "Rainy Day In", "Family Sunday Dinner", "Long Breakfast", "Balcony Coffee", "Game Night",
+                "Street Festival"
+            }));
+            // None of them is a level of another theme (the chores are the week's work; these are its rest): every
+            // level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "weekend").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("weekend", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a way to spend a day
+                // off, with the theme's pale lemon as its light.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#fbf0b8"), e.LevelId + ": the pale lemon");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheSeasonalChoresAreTwentyFourJobsOfTheYearByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadSeasonalChores();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SeasonalChoreIds));
+            ThemeDefinition seasonal = Themes().Find("seasonal-chores");
+            Assert.That(seasonal.Name, Is.EqualTo("Seasonal Chores"));
+            Assert.That(seasonal.LevelIds, Is.EqualTo(StarterPack.SeasonalChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("seasonal-chores"), Is.EqualTo("weekend"), "on the shelf, after Weekend");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Walnut Harvest", "Tea Picking", "Shoveling Snow", "Making Tomato Paste", "Pickling", "Making Jam",
+                "Cutting Noodles", "Highland Migration", "Boiling Molasses", "Chopping Firewood", "Grape Harvest",
+                "Sheep Shearing", "Olive Harvest", "Hazelnut Picking", "Hay Bale", "Sun Drying Tomatoes",
+                "Pepper String", "Setting Up Stove", "Winter Coal", "Spring Cleaning", "Carpet Washing",
+                "Sorting Beans", "Rolling Yufka", "Drying Grapes"
+            }));
+            // None of them is a level of another theme (Chores has the work of every week, Weekend the days
+            // off; these come round once a year): every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "seasonal-chores").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("seasonal-chores", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a job of the
+                // year, on the theme's pale sage.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#e2e8cb"), e.LevelId + ": the pale sage");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void TheCafeIsTwentyFourThingsOnAndAroundItsTablesByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadCafe();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CafeIds));
+            ThemeDefinition cafe = Themes().Find("cafe");
+            Assert.That(cafe.Name, Is.EqualTo("Cafe"));
+            Assert.That(cafe.LevelIds, Is.EqualTo(StarterPack.CafeIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("cafe"), Is.EqualTo("seasonal-chores"), "on the shelf, after Seasonal Chores");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Paper Cup", "Barista", "Table Flower", "Cafe Menu", "Sugar Cube", "Coffee Stirrer", "Tip Jar",
+                "Pour Over", "Moka Pot", "Cup Lid", "Napkin Holder", "Cup Sleeve", "Coffee Beans", "Milk Frother",
+                "Serving Tray", "Order Pager", "Cake Dome", "Bar Stool", "Named Cup", "Coffee Bag",
+                "Coffee Ring Stain", "Chocolate Syrup", "Saucer", "Table Number"
+            }));
+            // None of them is a level of another theme (Kitchen has the coffee maker of a home,
+            // here is what a cafe has): every level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "cafe").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cafe", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // of the cafe, on the theme's pale latte.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#f5e2cb"), e.LevelId + ": the pale latte");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
+        public void DeliveryIsTwentyFourThingsAParcelMeetsByDifficulty()
+        {
+            LevelPack pack = StarterPack.ReadDelivery();
+            Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
+            Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.DeliveryIds));
+            ThemeDefinition delivery = Themes().Find("delivery");
+            Assert.That(delivery.Name, Is.EqualTo("Delivery"));
+            Assert.That(delivery.LevelIds, Is.EqualTo(StarterPack.DeliveryIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(ThemeBefore("delivery"), Is.EqualTo("cafe"), "on the shelf, after Cafe");
+            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            {
+                "Wrong Address", "Hand Truck", "Courier", "Box Stack", "Delivery Bag", "Packing Tape", "Bubble Wrap",
+                "Parcel Box", "Doorstep Parcel", "Mail Sack", "Parcel Tracking", "Signature Pad", "Damaged Box",
+                "Cash on Delivery", "Return Label", "Unboxing", "Packing Peanuts", "Missed Delivery Note",
+                "Letter Slot", "Padded Envelope", "Courier Helmet", "Packing Station", "Warehouse Shelves",
+                "Poly Mailer"
+            }));
+            // None of them is a level of another theme (the parcels, not the vans that carry them): every
+            // level name is its own.
+            LevelRepository repo = Repo();
+            var others = Themes().Themes.Where(t => t.ThemeId != "delivery").SelectMany(t => t.LevelIds).Select(id => repo.Get(id).Name);
+            Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty);
+            foreach (LevelPackEntry e in pack.Levels)
+            {
+                LevelDefinition level = repo.Get(e.LevelId);
+                Assert.That(level, Is.Not.Null, e.LevelId);
+                Assert.That((level.ThemeId, level.Name), Is.EqualTo(("delivery", e.Name)));
+                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // a parcel meets, on the theme's pale ice blue.
+                AssertDrawn48x36OrPadded(level);
+                Assert.That(level.Picture.Palette, Does.Contain("#d6e4f0"), e.LevelId + ": the pale ice blue");
+                Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
+            }
+        }
+
+        [Test]
         public void TheCommuteIsTwentyFourThingsOfPublicTransportByDifficulty()
         {
             LevelPack pack = StarterPack.ReadCommute();
@@ -3836,7 +4174,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(commute.LevelIds, Is.EqualTo(StarterPack.CommuteIds), "the theme is the twenty-four, the easiest first");
             Assert.That(commute.Visual.Cover, Is.EqualTo("metro-map"));
             Assert.That(commute.Visual.Environment, Is.EqualTo("metro-station"));
-            Assert.That(ThemeBefore("commute"), Is.EqualTo("street"));
+            Assert.That(ThemeBefore("commute"), Is.EqualTo("delivery"));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Passing the Fare", "Stop Request Button", "Bus Host Service", "Sleeping Passenger", "Emergency Hammer", "Transit Card",
                 "Hand Strap", "Transit Token", "Tactile Paving", "Metro Map", "Bus Luggage Hold", "Timetable",
                 "Pier", "Turnstile", "Escalator", "Standing Passengers", "Priority Seat", "Train Platform",
@@ -4334,7 +4672,7 @@ namespace CubeHaul.Tests.EditMode
         static readonly HashSet<string> StepByStep = new HashSet<string>
         {
             "letters", "animals", "nature", "cars", "fruits", "food", "toys", "communication", "computers", "kitchen", "garden", "flowers",
-            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "commute", "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
+            "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "neighborhood", "bazaar", "social", "indoor-signs", "laundry-symbols", "chores", "weekend", "seasonal-chores", "cafe", "delivery", "commute", "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
             "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports", "zoo", "sky", "robots", "clocks", "professions", "energy", "retro", "buildings", "dinosaurs", "weather", "spacecraft", "continents", "architecture",
         };
 

@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Cafe (the paper cup to the table number)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "caf-paper-cup", "name": "Paper Cup", "themeId": "cafe", "image": "caf-paper-cup.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "caf-barista", "name": "Barista", "themeId": "cafe", "image": "caf-barista.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "caf-table-flower", "name": "Table Flower", "themeId": "cafe", "image": "caf-table-flower.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.958},
+    {"levelId": "caf-cafe-menu", "name": "Cafe Menu", "themeId": "cafe", "image": "caf-cafe-menu.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "caf-sugar-cube", "name": "Sugar Cube", "themeId": "cafe", "image": "caf-sugar-cube.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "caf-coffee-stirrer", "name": "Coffee Stirrer", "themeId": "cafe", "image": "caf-coffee-stirrer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "caf-tip-jar", "name": "Tip Jar", "themeId": "cafe", "image": "caf-tip-jar.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.833},
+    {"levelId": "caf-pour-over", "name": "Pour Over", "themeId": "cafe", "image": "caf-pour-over.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "caf-moka-pot", "name": "Moka Pot", "themeId": "cafe", "image": "caf-moka-pot.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "caf-cup-lid", "name": "Cup Lid", "themeId": "cafe", "image": "caf-cup-lid.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "caf-napkin-holder", "name": "Napkin Holder", "themeId": "cafe", "image": "caf-napkin-holder.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "caf-cup-sleeve", "name": "Cup Sleeve", "themeId": "cafe", "image": "caf-cup-sleeve.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "caf-coffee-beans", "name": "Coffee Beans", "themeId": "cafe", "image": "caf-coffee-beans.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "caf-milk-frother", "name": "Milk Frother", "themeId": "cafe", "image": "caf-milk-frother.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "caf-serving-tray", "name": "Serving Tray", "themeId": "cafe", "image": "caf-serving-tray.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "caf-order-pager", "name": "Order Pager", "themeId": "cafe", "image": "caf-order-pager.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "caf-cake-dome", "name": "Cake Dome", "themeId": "cafe", "image": "caf-cake-dome.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "caf-bar-stool", "name": "Bar Stool", "themeId": "cafe", "image": "caf-bar-stool.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "caf-named-cup", "name": "Named Cup", "themeId": "cafe", "image": "caf-named-cup.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "caf-coffee-bag", "name": "Coffee Bag", "themeId": "cafe", "image": "caf-coffee-bag.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.5},
+    {"levelId": "caf-coffee-ring-stain", "name": "Coffee Ring Stain", "themeId": "cafe", "image": "caf-coffee-ring-stain.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "caf-chocolate-syrup", "name": "Chocolate Syrup", "themeId": "cafe", "image": "caf-chocolate-syrup.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "caf-saucer", "name": "Saucer", "themeId": "cafe", "image": "caf-saucer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "caf-table-number", "name": "Table Number", "themeId": "cafe", "image": "caf-table-number.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

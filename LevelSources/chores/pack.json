@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Chores (taking out the trash to organizing the pantry)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "cho-taking-out-trash", "name": "Taking Out Trash", "themeId": "chores", "image": "cho-taking-out-trash.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "cho-washing-balcony", "name": "Washing Balcony", "themeId": "chores", "image": "cho-washing-balcony.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "cho-kneading-dough", "name": "Kneading Dough", "themeId": "chores", "image": "cho-kneading-dough.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "cho-repotting-plant", "name": "Repotting Plant", "themeId": "chores", "image": "cho-repotting-plant.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.917},
+    {"levelId": "cho-folding-laundry", "name": "Folding Laundry", "themeId": "chores", "image": "cho-folding-laundry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "cho-duvet-cover-struggle", "name": "Duvet Cover Struggle", "themeId": "chores", "image": "cho-duvet-cover-struggle.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "cho-fluffing-pillows", "name": "Fluffing Pillows", "themeId": "chores", "image": "cho-fluffing-pillows.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2.0, "targetWinRate": 0.833},
+    {"levelId": "cho-sewing-a-button", "name": "Sewing a Button", "themeId": "chores", "image": "cho-sewing-a-button.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "cho-polishing-shoes", "name": "Polishing Shoes", "themeId": "chores", "image": "cho-polishing-shoes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "cho-chopping-vegetables", "name": "Chopping Vegetables", "themeId": "chores", "image": "cho-chopping-vegetables.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "cho-washing-dishes", "name": "Washing Dishes", "themeId": "chores", "image": "cho-washing-dishes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "cho-hanging-laundry", "name": "Hanging Laundry", "themeId": "chores", "image": "cho-hanging-laundry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "cho-shopping-list", "name": "Shopping List", "themeId": "chores", "image": "cho-shopping-list.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "cho-clearing-the-table", "name": "Clearing the Table", "themeId": "chores", "image": "cho-clearing-the-table.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 3.0, "targetWinRate": 0.667},
+    {"levelId": "cho-seasonal-wardrobe-swap", "name": "Seasonal Wardrobe Swap", "themeId": "chores", "image": "cho-seasonal-wardrobe-swap.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "cho-pet-bath", "name": "Pet Bath", "themeId": "chores", "image": "cho-pet-bath.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "cho-tidying-toys", "name": "Tidying Toys", "themeId": "chores", "image": "cho-tidying-toys.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "cho-setting-the-table", "name": "Setting the Table", "themeId": "chores", "image": "cho-setting-the-table.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "cho-hanging-curtains", "name": "Hanging Curtains", "themeId": "chores", "image": "cho-hanging-curtains.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.542},
+    {"levelId": "cho-sorting-laundry", "name": "Sorting Laundry", "themeId": "chores", "image": "cho-sorting-laundry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 2.0, "targetWinRate": 0.5},
+    {"levelId": "cho-drying-dishes", "name": "Drying Dishes", "themeId": "chores", "image": "cho-drying-dishes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "cho-cleaning-oven", "name": "Cleaning Oven", "themeId": "chores", "image": "cho-cleaning-oven.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.417},
+    {"levelId": "cho-organizing-closet", "name": "Organizing Closet", "themeId": "chores", "image": "cho-organizing-closet.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "cho-organizing-pantry", "name": "Organizing Pantry", "themeId": "chores", "image": "cho-organizing-pantry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

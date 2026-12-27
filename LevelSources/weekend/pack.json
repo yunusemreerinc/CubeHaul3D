@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Weekend (a walk by the sea to the street festival)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "wkd-seaside-walk", "name": "Seaside Walk", "themeId": "weekend", "image": "wkd-seaside-walk.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "wkd-friends-meetup", "name": "Friends Meetup", "themeId": "weekend", "image": "wkd-friends-meetup.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.958},
+    {"levelId": "wkd-forest-hike", "name": "Forest Hike", "themeId": "weekend", "image": "wkd-forest-hike.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "wkd-tree-planting", "name": "Tree Planting", "themeId": "weekend", "image": "wkd-tree-planting.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.917},
+    {"levelId": "wkd-sleeping-in", "name": "Sleeping In", "themeId": "weekend", "image": "wkd-sleeping-in.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "wkd-coffee-fortune", "name": "Coffee Fortune", "themeId": "weekend", "image": "wkd-coffee-fortune.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "wkd-movie-night", "name": "Movie Night", "themeId": "weekend", "image": "wkd-movie-night.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "wkd-beach-cleanup", "name": "Beach Cleanup", "themeId": "weekend", "image": "wkd-beach-cleanup.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "wkd-tea-time", "name": "Tea Time", "themeId": "weekend", "image": "wkd-tea-time.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 2.0, "targetWinRate": 0.792},
+    {"levelId": "wkd-birdwatching", "name": "Birdwatching", "themeId": "weekend", "image": "wkd-birdwatching.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.792},
+    {"levelId": "wkd-afternoon-nap", "name": "Afternoon Nap", "themeId": "weekend", "image": "wkd-afternoon-nap.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "wkd-gardening-day", "name": "Gardening Day", "themeId": "weekend", "image": "wkd-gardening-day.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.708},
+    {"levelId": "wkd-tea-garden", "name": "Tea Garden", "themeId": "weekend", "image": "wkd-tea-garden.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.708},
+    {"levelId": "wkd-shelter-visit", "name": "Shelter Visit", "themeId": "weekend", "image": "wkd-shelter-visit.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "wkd-concert", "name": "Concert", "themeId": "weekend", "image": "wkd-concert.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.625},
+    {"levelId": "wkd-pajama-day", "name": "Pajama Day", "themeId": "weekend", "image": "wkd-pajama-day.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 2.0, "targetWinRate": 0.625},
+    {"levelId": "wkd-flea-market", "name": "Flea Market", "themeId": "weekend", "image": "wkd-flea-market.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "wkd-karaoke-night", "name": "Karaoke Night", "themeId": "weekend", "image": "wkd-karaoke-night.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "wkd-rainy-day-in", "name": "Rainy Day In", "themeId": "weekend", "image": "wkd-rainy-day-in.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "wkd-family-sunday-dinner", "name": "Family Sunday Dinner", "themeId": "weekend", "image": "wkd-family-sunday-dinner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 15, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "wkd-long-breakfast", "name": "Long Breakfast", "themeId": "weekend", "image": "wkd-long-breakfast.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.458},
+    {"levelId": "wkd-balcony-coffee", "name": "Balcony Coffee", "themeId": "weekend", "image": "wkd-balcony-coffee.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "wkd-game-night", "name": "Game Night", "themeId": "weekend", "image": "wkd-game-night.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "wkd-street-festival", "name": "Street Festival", "themeId": "weekend", "image": "wkd-street-festival.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

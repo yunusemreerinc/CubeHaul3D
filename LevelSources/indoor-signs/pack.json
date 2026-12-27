@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Indoor Signs (the emergency exit to the you are here map)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "ins-emergency-exit", "name": "Emergency Exit", "themeId": "indoor-signs", "image": "ins-emergency-exit.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "ins-push-sign", "name": "Push Sign", "themeId": "indoor-signs", "image": "ins-push-sign.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "ins-pull-sign", "name": "Pull Sign", "themeId": "indoor-signs", "image": "ins-pull-sign.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "ins-stairs-sign", "name": "Stairs Sign", "themeId": "indoor-signs", "image": "ins-stairs-sign.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "ins-open-sign", "name": "Open Sign", "themeId": "indoor-signs", "image": "ins-open-sign.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "ins-closed-sign", "name": "Closed Sign", "themeId": "indoor-signs", "image": "ins-closed-sign.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "ins-fire-alarm", "name": "Fire Alarm", "themeId": "indoor-signs", "image": "ins-fire-alarm.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "ins-wet-floor", "name": "Wet Floor", "themeId": "indoor-signs", "image": "ins-wet-floor.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.833},
+    {"levelId": "ins-no-pets", "name": "No Pets", "themeId": "indoor-signs", "image": "ins-no-pets.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "ins-no-food-or-drink", "name": "No Food or Drink", "themeId": "indoor-signs", "image": "ins-no-food-or-drink.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.792},
+    {"levelId": "ins-no-photography", "name": "No Photography", "themeId": "indoor-signs", "image": "ins-no-photography.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "ins-remove-shoes", "name": "Remove Shoes", "themeId": "indoor-signs", "image": "ins-remove-shoes.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "ins-do-not-touch", "name": "Do Not Touch", "themeId": "indoor-signs", "image": "ins-do-not-touch.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "ins-staff-only", "name": "Staff Only", "themeId": "indoor-signs", "image": "ins-staff-only.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "ins-assembly-point", "name": "Assembly Point", "themeId": "indoor-signs", "image": "ins-assembly-point.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "ins-nursing-room", "name": "Nursing Room", "themeId": "indoor-signs", "image": "ins-nursing-room.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "ins-wash-your-hands", "name": "Wash Your Hands", "themeId": "indoor-signs", "image": "ins-wash-your-hands.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "ins-cctv-sign", "name": "CCTV Sign", "themeId": "indoor-signs", "image": "ins-cctv-sign.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "ins-take-a-number", "name": "Take a Number", "themeId": "indoor-signs", "image": "ins-take-a-number.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "ins-prayer-room", "name": "Prayer Room", "themeId": "indoor-signs", "image": "ins-prayer-room.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.5},
+    {"levelId": "ins-mind-the-step", "name": "Mind the Step", "themeId": "indoor-signs", "image": "ins-mind-the-step.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "ins-occupied-vacant", "name": "Occupied or Vacant", "themeId": "indoor-signs", "image": "ins-occupied-vacant.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "ins-opening-hours", "name": "Opening Hours", "themeId": "indoor-signs", "image": "ins-opening-hours.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "ins-you-are-here-map", "name": "You Are Here Map", "themeId": "indoor-signs", "image": "ins-you-are-here-map.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}

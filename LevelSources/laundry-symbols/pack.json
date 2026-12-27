@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Laundry Symbols (bleach allowed to do not tumble dry)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "lau-bleach-allowed", "name": "Bleach Allowed", "themeId": "laundry-symbols", "image": "lau-bleach-allowed.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "lau-wash-30", "name": "Wash at 30", "themeId": "laundry-symbols", "image": "lau-wash-30.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "lau-line-dry", "name": "Line Dry", "themeId": "laundry-symbols", "image": "lau-line-dry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "lau-iron-low", "name": "Iron Low", "themeId": "laundry-symbols", "image": "lau-iron-low.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "lau-dry-flat", "name": "Dry Flat", "themeId": "laundry-symbols", "image": "lau-dry-flat.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "lau-non-chlorine-bleach", "name": "Non-Chlorine Bleach", "themeId": "laundry-symbols", "image": "lau-non-chlorine-bleach.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "lau-wash-40", "name": "Wash at 40", "themeId": "laundry-symbols", "image": "lau-wash-40.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "lau-drip-dry", "name": "Drip Dry", "themeId": "laundry-symbols", "image": "lau-drip-dry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "lau-gentle-wash", "name": "Gentle Wash", "themeId": "laundry-symbols", "image": "lau-gentle-wash.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "lau-hand-wash-symbol", "name": "Hand Wash Symbol", "themeId": "laundry-symbols", "image": "lau-hand-wash-symbol.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "lau-iron-medium", "name": "Iron Medium", "themeId": "laundry-symbols", "image": "lau-iron-medium.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "lau-tumble-dry-low", "name": "Tumble Dry Low", "themeId": "laundry-symbols", "image": "lau-tumble-dry-low.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "lau-do-not-wash", "name": "Do Not Wash", "themeId": "laundry-symbols", "image": "lau-do-not-wash.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.708},
+    {"levelId": "lau-wash-90", "name": "Wash at 90", "themeId": "laundry-symbols", "image": "lau-wash-90.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.667},
+    {"levelId": "lau-do-not-iron", "name": "Do Not Iron", "themeId": "laundry-symbols", "image": "lau-do-not-iron.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "lau-wet-clean", "name": "Wet Clean", "themeId": "laundry-symbols", "image": "lau-wet-clean.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "lau-tumble-dry-normal", "name": "Tumble Dry Normal", "themeId": "laundry-symbols", "image": "lau-tumble-dry-normal.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.583},
+    {"levelId": "lau-wash-60", "name": "Wash at 60", "themeId": "laundry-symbols", "image": "lau-wash-60.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "lau-do-not-bleach", "name": "Do Not Bleach", "themeId": "laundry-symbols", "image": "lau-do-not-bleach.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.542},
+    {"levelId": "lau-dry-in-shade", "name": "Dry in Shade", "themeId": "laundry-symbols", "image": "lau-dry-in-shade.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "lau-iron-high", "name": "Iron High", "themeId": "laundry-symbols", "image": "lau-iron-high.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "lau-do-not-dry-clean", "name": "Do Not Dry Clean", "themeId": "laundry-symbols", "image": "lau-do-not-dry-clean.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.417},
+    {"levelId": "lau-dry-clean", "name": "Dry Clean", "themeId": "laundry-symbols", "image": "lau-dry-clean.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.375},
+    {"levelId": "lau-do-not-tumble-dry", "name": "Do Not Tumble Dry", "themeId": "laundry-symbols", "image": "lau-do-not-tumble-dry.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.333}
+  ]
+}
