@@ -78,6 +78,7 @@
 - **Little Troubles:** gün içinde ters giden 24 küçük şey, kolaydan uzmana; rafta (§3.67).
 - **Celebrations:** bayramlardan, düğünlerden ve aile günlerinden 24 şey, kolaydan uzmana; rafta (§3.68).
 - **Barbershop:** berberden ve kuaförden 24 şey, kolaydan uzmana; rafta (§3.69).
+- **Grocery:** market raflarından 24 şey, kolaydan uzmana; rafta (§3.70).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -108,7 +109,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9358 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8801'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9382 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8825'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -9900,6 +9901,48 @@ bu projenin kendi çizimi; insanlar belirli kişiler değil, şişelerde ve maki
 | 23 | **Hair Dye Bowl** | `level-9357-hair-dye-bowl.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %38 | Expert |
 | 24 | **Hairstyle Poster** | `level-9358-hairstyle-poster.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %33 | Expert |
 
+### 3.70 Grocery: market rafları (rafta)
+
+Grocery teması 24 bölüm: un, toz şeker, bulgur, mercimek, pul biber, ayçiçek yağı, zeytinyağı, çay paketi, kahve kavanozu,
+kağıt havlu, nohut, irmik, maya, kabartma tozu, cips paketi, ketçap, hardal, sakız, helva, damacana, alüminyum folyo, streç
+film, buzdolabı poşeti ve kibrit; kolaydan uzmana (`Tools/level-art/draw_grocery.py`, kaynaklar `LevelSources/grocery/`).
+Çizimlerin hepsi bu projenin kendi çizimi; ambalajlarda marka ya da yazı yok, paketin üstünde içindeki şeyin resmi var.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 7–11 renk.
+- **Kimlikler:** öneksiz (`flour`, `olive-oil` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
+  değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+  bölüm var. Beş zorluğun hepsi bandında.
+- **Tema:** `grocery`, yeşil kart, kapak Sunflower Oil, iki Barbershop bölümünden sonra açılıyor. Kendi ortamı var:
+  `grocery-aisle` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve grocery` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Ketchup** | `level-9359-ketchup.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 2 | **Mustard** | `level-9360-mustard.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
+| 3 | **Water Jug** | `level-9361-water-jug.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
+| 4 | **Bag of Sugar** | `level-9362-sugar-bag.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 5 | **Bag of Flour** | `level-9363-flour.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %92 | Easy |
+| 6 | **Yeast Packet** | `level-9364-yeast-packet.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
+| 7 | **Chewing Gum** | `level-9365-chewing-gum.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %88 | Medium |
+| 8 | **Zip Bag** | `level-9366-zip-bag.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %83 | Medium |
+| 9 | **Semolina** | `level-9367-semolina.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %83 | Medium |
+| 10 | **Box of Matches** | `level-9368-matches.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %79 | Medium |
+| 11 | **Cling Film** | `level-9369-cling-film.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
+| 12 | **Red and Green Lentils** | `level-9370-lentils.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %75 | Medium |
+| 13 | **Olive Oil** | `level-9371-olive-oil.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %71 | Medium |
+| 14 | **Tahini Halva** | `level-9372-tahini-halva.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %67 | Medium |
+| 15 | **Tea Packet** | `level-9373-tea-packet.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %67 | Medium |
+| 16 | **Coffee Jar** | `level-9374-coffee-jar.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %62 | Hard |
+| 17 | **Chickpeas** | `level-9375-chickpeas.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %58 | Hard |
+| 18 | **Aluminium Foil** | `level-9376-aluminium-foil.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 19 | **Bag of Chips** | `level-9377-chips-bag.level.json` | 48×48 | 2304 | 11 | all | 5 | 78 | %54 | Hard |
+| 20 | **Bulgur** | `level-9378-bulgur.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
+| 21 | **Sunflower Oil** | `level-9379-sunflower-oil.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %46 | Hard |
+| 22 | **Paper Towel** | `level-9380-paper-towel.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
+| 23 | **Chili Flakes** | `level-9381-chili-flakes.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
+| 24 | **Baking Powder** | `level-9382-baking-powder.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -9964,7 +10007,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations ve Barbershop** (8801 bölüm, 44005 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop ve Grocery** (8825 bölüm, 44125 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

@@ -203,6 +203,7 @@ namespace CubeHaul.Gameplay.Environments
             Mishaps();
             Celebrations();
             Barbershop();
+            Grocery();
         }
 
         // ---- Mathematics, geometry, science, school ----
@@ -835,6 +836,20 @@ namespace CubeHaul.Gameplay.Environments
             Add("towel-stack", Box(0, 0.7, 0, 23, 1.4, 17, "woodLight"), Row(2, k => Rod(0, 5, -3.9 + 7.8 * k, 19, 7.4, k == 0 ? "snow" : null)), Rod(0, 11.4, 0, 19, 7.4), Both(Rod(5.4, 5, -3.9, 1.6, 7.7)), Both(Rod(5.4, 11.4, 0, 1.6, 7.7, "snow")), Both(Rod(9.4, 5, -3.9, 0.6, 5, "ice")), Both(Rod(9.4, 11.4, 0, 0.6, 5, "snow")), Box(0, 14.8, -1.6, 7, 0.6, 3, "leaf", 20), Ball(0, 15.6, -1.4, 2.6, "petalWhite", 1.6));
             Add("salon-dryer", Cyl(4, 0.8, 4, 14, 1.6, "metal"), Cyl(6, 13, 6, 2, 24, "metal"), Box(3, 24.4, 4, 7.4, 1.8, 3, "metal", 24), Dome(-1, 16.4, 0, 17, 9), Cyl(-1, 15.6, 0, 17.4, 1.8, "snow"), Cyl(-1, 14.6, 0, 14, 0.8, "graphite"), Ball(-4, 21, -5.4, 3, "snow", 1.6), Cyl(-1, 25.4, 0, 5, 1.4, "gold"));
             Add("water-spray", Cyl(0, 5, 0, 8, 10), Dome(0, 10, 0, 8, 3.6), Cyl(0, 13.8, 0, 3, 2, "snow"), Box(0, 16, -1.4, 3, 3, 7, "charcoal"), Box(0, 13.6, -3.4, 1.2, 3.4, 1.2, "charcoal", 0, 0, 20), Cyl(0, 16, -5.4, 1.6, 1.6, "gold", 0, 90), Box(0, 5, -4, 4.4, 4.6, 0.5, "snow"), Ball(0, 5, -4.4, 2.2, "water", 2.8));
+        }
+
+        static void Grocery()
+        {
+            Add("can-pyramid", Row(3, k => Cyl(-7.4 + 7.4 * k, 4, 0, 7, 8)), Row(3, k => Cyl(-7.4 + 7.4 * k, 4, 0, 7.2, 3.4, "snow")), Row(3, k => Cyl(-7.4 + 7.4 * k, 8.1, 0, 7, 0.5, "metal")), Row(2, k => Cyl(-3.7 + 7.4 * k, 12.4, 0, 7, 8)), Row(2, k => Cyl(-3.7 + 7.4 * k, 12.4, 0, 7.2, 3.4, "snow")), Row(2, k => Cyl(-3.7 + 7.4 * k, 16.5, 0, 7, 0.5, "metal")),
+                Row(3, k => Ball(-7.4 + 7.4 * k, 4, -3.5, 2.4, "paintGreen", 2.4, 0.8)), Row(2, k => Ball(-3.7 + 7.4 * k, 12.4, -3.5, 2.4, "paintGreen", 2.4, 0.8)));
+            Add("flour-bag", Box(0, 7, 0, 12, 14, 8, "wallCream"), Box(0, 15, 0, 11, 2.4, 6, "snow"), Box(0, 16.6, 0, 11.4, 1.4, 3, "snow"), Box(0, 3, 0, 12.3, 2.4, 8.3), Box(0, 12.6, 0, 12.3, 1, 8.3), Ball(0, 8, -4, 6.4, "gold", 6.4, 0.8), Box(0, 8, -4.6, 0.8, 5.4, 0.4, "bark"), Row(3, k => Box(0, 6.8 + 1.6 * k, -4.7, 3.2, 0.7, 0.4, "bark")));
+            Add("oil-bottle", Cyl(0, 6, 0, 8, 12, "petalYellow"), Cone(0, 13.8, 0, 8, 4.4, "petalYellow"), Cyl(0, 15, 0, 3.4, 3, "petalYellow"), Cyl(0, 17.4, 0, 4, 2.4), Cyl(0, 6, 0, 8.3, 6, "snow"), Ball(0, 6, -4.1, 4.4, "coneOrange", 4.4, 0.8), Ball(0, 6, -4.5, 2, "bark", 2, 0.6));
+            Add("shopping-basket", Box(0, 1, 0, 20, 1.6, 12), Box(0, 5, -6, 21, 7, 1), Box(0, 5, 6, 21, 7, 1), Both(Box(10.4, 5, 0, 1, 7, 12)), Box(0, 8.8, 0, 22.4, 1.2, 14, "charcoal"), Box(0, 9, 0, 19.6, 1.2, 11.4, "wallCream"), Both(Box(10, 13, 0, 1, 8, 1, "metal")), Box(0, 17, 0, 21, 1.2, 1.2, "metal"), Ball(-6, 10.6, -1, 6, "paintRed"), Ball(-0.6, 10.4, 2, 5.4, "leafLight"), Box(5, 12, 0, 4.4, 8, 4, "paintBlue", 12), Box(5, 16.6, 0, 4, 1.4, 2, "snow", 12), Rod(-1.4, 11.4, -3, 9, 2.6, "sand"),
+                Row(4, k => Box(-7.5 + 5 * k, 4.8, -6.6, 2.4, 3.4, 0.3, "charcoal")));
+            Add("shopping-cart", Both(Ball(6.6, 1.4, -6, 2.8, "charcoal")), Both(Ball(6.6, 1.4, 6, 2.8, "charcoal")), Both(Box(6.6, 3.4, 0, 1, 1, 14, "metal")), Both(Box(6.6, 6.4, 5.4, 1, 6, 1, "metal")), Box(0, 9, 0, 15, 1, 15, "metal"), Box(0, 13, -7.6, 15, 8, 0.8, "metal"), Both(Box(7.4, 13, 0, 0.8, 8, 15, "metal")), Box(0, 14, 7.6, 15, 10, 0.8, "metal"), Box(0, 20, 9, 17, 1.8, 1.8), Row(4, k => Box(-5.4 + 3.6 * k, 13, -8.1, 0.7, 7, 0.4, "graphite")),
+                Box(-3.4, 14.6, 1, 6, 10, 6, "petalYellow", 8), Box(3.6, 13, -2, 5, 7, 6, "paintRed"), Ball(-3, 15, -4, 5.4, "leafLight"), Cyl(3.6, 15, 4, 4.4, 10, "snow"));
+            Add("grocery-shelf", Both(Box(11.4, 12, 2, 1.4, 24, 8, "woodDark")), Box(0, 12, 5.6, 22, 24, 1, "wallCream"), Row(3, k => Box(0, 1 + 8 * k, 1.4, 22, 1.4, 9, "woodLight")), Box(0, 24.4, 2, 24.4, 1.4, 9), Row(4, k => Cyl(-8.1 + 5.4 * k, 4.6, 0.4, 4.4, 6, k % 2 == 0 ? "paintRed" : "teal")), Row(4, k => Box(-8.1 + 5.4 * k, 12.8, 0.4, 4.2, 6.4, 4, k % 2 == 0 ? "petalYellow" : "paintBlue")), Row(3, k => Box(-7 + 7 * k, 20.4, 0.4, 5.4, 5.6, 4, k == 1 ? "paintGreen" : "coral")), Row(3, k => Box(-6 + 6 * k, 1 + 8 * (k % 3), -3.3, 3, 1.6, 0.3, "gold")));
+            Add("refill-jug", Cyl(0, 8, 0, 13, 15, "water"), Cone(0, 17.4, 0, 13, 5, "water"), Cyl(0, 19, 0, 4.4, 3, "water"), Cyl(0, 21, 0, 5, 1.8), Row(3, k => Cyl(0, 3.4 + 4.6 * k, 0, 13.4, 0.9, "paintBlue")), Box(0, 8, -6.5, 6.4, 3.4, 0.5, "snow"), Ball(0, 8, -6.9, 2.2, "water", 2.8, 0.6), Box(0, 22.4, -1.4, 1.6, 1.8, 6, "snow"), Box(0, 21, -4.4, 1.2, 2.6, 1.2, "snow"));
         }
     }
 }

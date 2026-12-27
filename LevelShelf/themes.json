@@ -463,6 +463,13 @@
       "unlockAfter": 2,
       "levels": ["shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading", "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame", "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer", "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster"],
       "visual": { "cover": "barber-chair", "cardColor": "#1f6f8b", "cardShade": "#12445a", "boardColor": "#eff7fa", "tableTint": "#e0eef4", "truckVariant": "standard", "environment": "barber-corner" }
+    },
+    {
+      "themeId": "grocery",
+      "name": "Grocery",
+      "unlockAfter": 2,
+      "levels": ["ketchup", "mustard", "water-jug", "sugar-bag", "flour", "yeast-packet", "chewing-gum", "zip-bag", "semolina", "matches", "cling-film", "lentils", "olive-oil", "tahini-halva", "tea-packet", "coffee-jar", "chickpeas", "aluminium-foil", "chips-bag", "bulgur", "sunflower-oil", "paper-towel", "chili-flakes", "baking-powder"],
+      "visual": { "cover": "sunflower-oil", "cardColor": "#4f8f2f", "cardShade": "#2f5a1a", "boardColor": "#f4faef", "tableTint": "#e7f3de", "truckVariant": "standard", "environment": "grocery-aisle" }
     }
   ]
 }

@@ -41,6 +41,8 @@ namespace CubeHaul.Gameplay.Visual
         Kilim,
         /// <summary>The barbershop's floor: pale octagon tiles with small red and blue squares between them, a few snips of hair on top.</summary>
         Octagons,
+        /// <summary>The grocery's aisle: pale floor tiles, some with an arrow, a bar code or a price tag laid into them.</summary>
+        Aisle,
     }
 
     /// <summary>

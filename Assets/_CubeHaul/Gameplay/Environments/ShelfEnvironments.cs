@@ -1067,6 +1067,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("salon-dryer", 461, 170, "paintBlue", High, scale: 1.6), P("barber-seat", 519, 215, "teal", High, scale: 1.6), P("water-spray", 459, 262, "paintLilac", High, scale: 1.8),
                 P("shaving-set", 522, 320, "paintRed", High, scale: 1.6), P("barber-pole", 460, 352, "gold", High, scale: 1.7), P("towel-stack", 520, 420, "petalYellow", High, scale: 1.5),
                 P("comb-jar", 458, 432, "paintBlue", High, scale: 1.7), P("salon-dryer", 520, 508, "coral", High, scale: 1.6), P("barber-seat", 463, 506, "paintRed", High, scale: 1.5));
+
+            // The grocery. Tiles with arrows, bar codes and price tags; cans in a pile, flour, sunflower oil, a full basket, a cart and the shelves.
+            yield return Make("grocery-aisle", "Grocery Aisle", GroundKind.Aisle, "#ffffff",
+                Light("#fdf7ec", 1.15, "#dcdee2", "#b0b2b4", "#74746e"), AmbientKind.Dust, 8,
+                P("can-pyramid", 28, 510, "paintRed", scale: 1.15), P("flour-bag", 72, 511, "paintBlue", scale: 1.15), P("oil-bottle", 111, 511, "paintRed", scale: 1.25),
+                P("oil-bottle", 311, 511, "paintGreen", scale: 1.25), P("flour-bag", 353, 511, "coral", scale: 1.15), P("can-pyramid", 397, 510, "teal", scale: 1.15),
+                P("oil-bottle", 50, 478.5, "paintBlue", Medium, scale: 0.7), P("flour-bag", 90.4, 479, "coral", Medium, scale: 0.65), P("flour-bag", 332.2, 479, "paintGreen", Medium, scale: 0.65),
+                P("oil-bottle", 376.4, 478.5, "paintRed", Medium, scale: 0.7), P("oil-bottle", 4.8, 140, "paintRed", Medium, scale: 0.65), P("refill-jug", 415.2, 175, "paintBlue", Medium, scale: 0.55),
+                P("flour-bag", 4.8, 255, "teal", Medium, scale: 0.55), P("oil-bottle", 415.2, 290, "paintGreen", Medium, scale: 0.65), P("refill-jug", 4.8, 370, "coral", Medium, scale: 0.55),
+                P("flour-bag", 415.2, 405, "paintLilac", Medium, scale: 0.55),
+                P("grocery-shelf", -41, 170, "paintGreen", High, scale: 1.5), P("shopping-cart", -102, 215, "paintRed", High, scale: 1.6), P("refill-jug", -40, 262, "paintBlue", High, scale: 1.6),
+                P("can-pyramid", -100, 320, "coral", High, scale: 1.7), P("shopping-basket", -37, 350, "paintGreen", High, scale: 1.5), P("grocery-shelf", -100, 420, "paintRed", High, scale: 1.5),
+                P("flour-bag", -40, 436, "paintLilac", High, scale: 1.8), P("shopping-cart", -102, 508, "teal", High, scale: 1.6), P("oil-bottle", -40, 503, "coral", High, scale: 1.8),
+                P("shopping-cart", 461, 170, "paintBlue", High, scale: 1.6), P("grocery-shelf", 519, 215, "coral", High, scale: 1.5), P("can-pyramid", 459, 262, "petalYellow", High, scale: 1.6),
+                P("shopping-basket", 522, 320, "paintRed", High, scale: 1.6), P("flour-bag", 460, 352, "paintBlue", High, scale: 1.8), P("refill-jug", 520, 420, "teal", High, scale: 1.6),
+                P("oil-bottle", 458, 432, "paintGreen", High, scale: 1.8), P("shopping-cart", 520, 508, "paintLilac", High, scale: 1.6), P("shopping-basket", 461, 506, "coral", High, scale: 1.5));
         }
     }
 }

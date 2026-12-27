@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Grocery (the ketchup to the baking powder)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "ketchup", "name": "Ketchup", "themeId": "grocery", "image": "ketchup.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "mustard", "name": "Mustard", "themeId": "grocery", "image": "mustard.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1},
+    {"levelId": "water-jug", "name": "Water Jug", "themeId": "grocery", "image": "water-jug.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "sugar-bag", "name": "Bag of Sugar", "themeId": "grocery", "image": "sugar-bag.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.958},
+    {"levelId": "flour", "name": "Bag of Flour", "themeId": "grocery", "image": "flour.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.916},
+    {"levelId": "yeast-packet", "name": "Yeast Packet", "themeId": "grocery", "image": "yeast-packet.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.916},
+    {"levelId": "chewing-gum", "name": "Chewing Gum", "themeId": "grocery", "image": "chewing-gum.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.875},
+    {"levelId": "zip-bag", "name": "Zip Bag", "themeId": "grocery", "image": "zip-bag.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "semolina", "name": "Semolina", "themeId": "grocery", "image": "semolina.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "matches", "name": "Box of Matches", "themeId": "grocery", "image": "matches.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.791},
+    {"levelId": "cling-film", "name": "Cling Film", "themeId": "grocery", "image": "cling-film.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "lentils", "name": "Red and Green Lentils", "themeId": "grocery", "image": "lentils.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.75},
+    {"levelId": "olive-oil", "name": "Olive Oil", "themeId": "grocery", "image": "olive-oil.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.708},
+    {"levelId": "tahini-halva", "name": "Tahini Halva", "themeId": "grocery", "image": "tahini-halva.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 3, "targetWinRate": 0.666},
+    {"levelId": "tea-packet", "name": "Tea Packet", "themeId": "grocery", "image": "tea-packet.png", "gridSize": 48, "maxColors": 7, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 2, "targetWinRate": 0.666},
+    {"levelId": "coffee-jar", "name": "Coffee Jar", "themeId": "grocery", "image": "coffee-jar.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "chickpeas", "name": "Chickpeas", "themeId": "grocery", "image": "chickpeas.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "aluminium-foil", "name": "Aluminium Foil", "themeId": "grocery", "image": "aluminium-foil.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.583},
+    {"levelId": "chips-bag", "name": "Bag of Chips", "themeId": "grocery", "image": "chips-bag.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.541},
+    {"levelId": "bulgur", "name": "Bulgur", "themeId": "grocery", "image": "bulgur.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "sunflower-oil", "name": "Sunflower Oil", "themeId": "grocery", "image": "sunflower-oil.png", "gridSize": 48, "maxColors": 9, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "paper-towel", "name": "Paper Towel", "themeId": "grocery", "image": "paper-towel.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.416},
+    {"levelId": "chili-flakes", "name": "Chili Flakes", "themeId": "grocery", "image": "chili-flakes.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "baking-powder", "name": "Baking Powder", "themeId": "grocery", "image": "baking-powder.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

@@ -88,6 +88,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Mended: return Mended;
                 case GroundKind.Kilim: return Kilim;
                 case GroundKind.Octagons: return Octagons;
+                case GroundKind.Aisle: return Aisle;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -936,6 +937,40 @@ namespace CubeHaul.Gameplay.Visual
                 }
             }
             return Shade(c, Grain(x, y, 85, -0.025));
+        }
+
+        // A grocery's floor: square tiles, and laid into some of them an arrow along the aisle, a bar code or a price tag.
+        static (byte, byte, byte) Aisle(double x, double y)
+        {
+            const double cell = 40;
+            int i = (int)Math.Floor(x / cell), j = (int)Math.Floor(y / cell), kind = (((i + 2 * j) % 6) + 6) % 6;
+            double u = x - i * cell - cell / 2, v = y - j * cell - cell / 2, a = Math.Abs(u), b = Math.Abs(v);
+            (byte, byte, byte) c = Mix(Rgb(0xd5dcd6), ((i + j) & 1) == 0 ? Rgb(0xf2f1e9) : Rgb(0xe8efe7), Cover(Math.Max(a, b) - 19.4));
+            if (kind == 0)
+            {
+                // Two chevrons that point the way.
+                double w = Math.Min(Math.Abs(v + 5 - a * 0.8), Math.Abs(v - 4 - a * 0.8)) - 1.8;
+                c = Mix(c, Rgb(0xb7d3a6), 0.9 * Cover(Math.Max(w, a - 10)));
+            }
+            else if (kind == 2)
+            {
+                // Bars of three widths on a white label.
+                double t = u + 11, bar = 9;
+                double[] at = { 1.2, 4.4, 7, 10.4, 13.2, 16.6, 19.6 }, wide = { 0.7, 1.3, 0.5, 1.2, 0.6, 1.5, 0.6 };
+                for (int k = 0; k < at.Length; k++) bar = Math.Min(bar, Math.Abs(t - at[k]) - wide[k]);
+                c = Mix(c, Rgb(0xfbfaf6), Cover(Math.Max(a - 13, b - 9)));
+                c = Mix(c, Rgb(0xaeb6bb), Cover(Math.Max(bar, b - 6.5)));
+            }
+            else if (kind == 4)
+            {
+                // A price tag: a corner cut away on the left, a hole, and two lines where the price would be.
+                double tag = Math.Max(Math.Max(a - 13, b - 8), (b - u - 17) * 0.7071);
+                (byte, byte, byte) paint = (j & 1) == 0 ? Rgb(0xf0d79a) : Rgb(0xecbfae);
+                c = Mix(c, paint, 0.9 * Cover(tag));
+                c = Mix(c, Rgb(0xfbfaf6), Cover(Dist(u + 8.6, v) - 1.8));
+                c = Mix(c, Rgb(0xfbfaf6), 0.9 * Cover(Math.Max(Math.Abs(u - 3.5) - 6, Math.Min(Math.Abs(v + 2.6), Math.Abs(v - 2.6)) - 1)));
+            }
+            return Shade(c, Grain(x, y, 86, -0.025));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)
