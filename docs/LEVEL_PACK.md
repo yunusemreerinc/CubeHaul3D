@@ -335,6 +335,10 @@ göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`
   sonraki numaralarla. Eskilerin arasına zorluklarına göre yerleştirildi (kazanma oranları %100–%96); eski bölümlerin
   dosyaları ve kendi aralarındaki sıraları değişmedi. Tema artık 34 bölüm. Eklenenlerin çoğu Easy olduğundan aynı
   kademede ikiden fazla bölüm yan yana gelebiliyor.
+- **Firefly'ın zemini:** Paketteki resim 32×26'ydı ve zemini saydamdı: 309 küp, 523 boş hücre. Easy'den başlayarak boş
+  zemin desenle doldurulduğu için küp sayısı Very Easy'den Easy'ye 309'dan 832'ye sıçrıyordu (eski çilekteki gibi,
+  §3.11.1). Aynı böcek artık temanın gökyüzü ve çimeni önünde, 44×36: beş zorluğu da 1584 küp. Kimliği, dosya adı ve
+  temadaki yeri aynı; dosyası ve beş zorluğu `build --replace` ve `tiers --redo animal-firefly` ile bilerek değişti.
 - **active-theme-expansion eklemesi:** 30 bölüm daha (Aardvark, Winter Stoat, Spectacled Bear, Indian Peafowl, Striped
   Skunk, Long-Tailed Chinchilla, Scarlet Ibis, Sun Moth, Millipede, Leaf-Tailed Gecko, White-Tufted Marmoset,
   Long-Legged Jerboa, Star-Nosed Mole, Tasmanian Devil Chest Stripe, Kakapo Face Disc, Flying Fox Wing Cape,
@@ -380,7 +384,7 @@ göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | Fish | `level-11-fish.level.json` | 44×32 | 1408 | 9 | all | 5 | 70 | %100 | Easy |
 | 2 | **Chick** | `level-20-chick.level.json` | 40×36 | 1440 | 9 | all | 5 | 63 | %100 | Easy |
-| 3 | **Firefly** | `level-3306-animal-firefly.level.json` | 32×26 | 309 | 3 | all | 5 | 28 | %100 | Easy |
+| 3 | **Firefly** | `level-3306-animal-firefly.level.json` | 44×36 | 1584 | 5 | all | 5 | 66 | %100 | Easy |
 | 4 | **Praying Mantis** | `level-3308-animal-praying-mantis.level.json` | 44×36 | 1584 | 6 | all | 5 | 70 | %100 | Easy |
 | 5 | **Flying Squirrel** | `level-3310-animal-flying-squirrel.level.json` | 44×36 | 1584 | 8 | all | 5 | 72 | %100 | Easy |
 | 6 | **Wombat** | `level-3311-animal-wombat.level.json` | 44×36 | 1584 | 8 | all | 5 | 68 | %100 | Easy |

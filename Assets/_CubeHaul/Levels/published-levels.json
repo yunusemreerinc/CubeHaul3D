@@ -148,7 +148,7 @@
     { "levelId": "vehicle-convertible", "themeId": "cars", "sha256": "84d31e02bb93de5b5bb4bfeb7757454b8bfb964149c61a198e489562e5d4eb46" },
     { "levelId": "vehicle-car-transporter", "themeId": "cars", "sha256": "8cf757af2335829aa3776a53abf4b7ed6f968e4decef989dce5545766b2c1749" },
     { "levelId": "fruit-strawberry", "themeId": "fruits", "sha256": "9182734e792431c678530ffca07a06c55f8c57c4e362459198048fc099794c4e" },
-    { "levelId": "animal-firefly", "themeId": "animals", "sha256": "fde05561dcaacbb0f78a49d50de0a81134a3dc9da9a55bf2276faa12f3c338e5" },
+    { "levelId": "animal-firefly", "themeId": "animals", "sha256": "a7c1bb6e58e65f328e8174c71a86fabb946118d90cab7debeaa8604c19d311fe" },
     { "levelId": "animal-dragonfly", "themeId": "animals", "sha256": "6b73494bbc623fea695f816d0748ed489f4bc13b67c500e507190b60f56a51ac" },
     { "levelId": "animal-praying-mantis", "themeId": "animals", "sha256": "e3392b1613b2ee82d81161975a699ae05ffe1512fa2d8d9548833facbe371df5" },
     { "levelId": "animal-stag-beetle", "themeId": "animals", "sha256": "680f325f514966db64f55747571087dca2e532349e1fc43d698c99e0616ac1f9" },

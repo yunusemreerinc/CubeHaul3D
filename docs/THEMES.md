@@ -175,8 +175,8 @@ bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
 - **Ortam (Görev 39, şema 2):**
   - Tema, `visual.environment` ile çevresindeki 3D ortamı adlandırabiliyor: zemin, ışık, dekor ve ortam parçacığı
     ([ENVIRONMENTS.md](ENVIRONMENTS.md)).
-  - Animals `wild`, Nature `garden`, Cars `town`, Letters `desk`, Fruits `orchard`, Food `picnic` kullanıyor; raftaki 56 temanın her birinin
-    kendi ortamı var. Alanı olmayan tema düz masayı gösteriyor.
+  - Animals `wild`, Nature `garden`, Cars `town`, Letters `desk`, Fruits `orchard`, Food `picnic` kullanıyor; raftaki 78 temanın 68'inin
+    kendi ortamı var. Alanı olmayan tema düz masayı gösteriyor; raftaki 10 tema şimdilik böyle.
   - Bu alanla `schemaVersion` 2 oldu. Şema 1 dosyalar aynen okunuyor; geçersiz bir ortam id'si raporlanıyor ve masa
     kullanılıyor.
 - **Oynanış:** Tema motoru değiştirmiyor; her bölüm `LevelDefinition.CreateGame()` ile aynı `GameEngine`'i kuruyor.
