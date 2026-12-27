@@ -11,7 +11,8 @@ eklendi; öteki numaralar değişmesin diye son numarayı aldı.
 - **Biten:** Görev 29–57, 59 ve 60 `main`'de. Fruits ve Food'un 3D ortamları da geldi (PR #224); artık altı temanın hepsinin
   ortamı var. Görev 58 (Türkçe ve İngilizce) atlandı; burada Görev 69.
 - **Bekleyen:** Görev 24–28 (mobil build, cihaz performansı, mağaza). Burada Görev 70–74.
-- **İçerik:** Oyunda 6 tema, 556 bölüm ve 2.485 zorluk dosyası var. Rafta 56 tema ve 8.561 bölüm duruyor.
+- **İçerik:** Oyunda 6 tema, 556 bölüm ve 2.485 zorluk dosyası var. Rafta 69 tema ve 8.873 bölüm duruyor
+  (27 Aralık 2026, `93ebf670c`; bu liste yazılırken 56 tema ve 8.561 bölümdü).
 
 | Kontrol (26 Aralık 2026) | Sonuç |
 |---|---|

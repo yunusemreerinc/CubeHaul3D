@@ -1,6 +1,7 @@
 # Temaya Özel 3D Ortamlar (Görev 39)
 
-Her tema, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor ve birkaç ortam parçacığı.
+Oyundaki her tema ve raftaki 69 temanın 59'u, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
+ve birkaç ortam parçacığı. Raftaki en yeni 10 temanın henüz ortamı yok.
 
 Ortam yalnızca bir görünüş:
 
@@ -22,8 +23,9 @@ Ortam yalnızca bir görünüş:
 
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
-- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki temaların (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 58'i
+- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Oyunda öyle bir tema yok; rafta 10 tane var:
+  Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
+- Raftaki 69 temanın (`LevelShelf/themes.json`) 59'unun kendi ortamı var: Numbers'ınki yukarıda, öteki 58'i
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
@@ -169,9 +171,9 @@ Dekor yalnızca şu yerlere yerleşiyor:
 | Ortam parçacığı | yok | sayının %75'i | tam sayı |
 
 - Efektler kapalıyken (Görev 23) ortam parçacığı yok.
-- Low her temada en az 5 prop gösteriyor. İlk beş ortamla `orchard` ve `picnic`'in Low prop türleri hiç ortak değil. Raftakilerle birlikte her
-  ortamın zemini (tonuyla) kendine ait ve Low'da en az bir prop türü başka hiçbir ortamda yok; böylece Low'da bile her
-  tema ayırt ediliyor.
+- Low, ortamı olan her temada en az 5 prop gösteriyor. İlk beş ortamla `orchard` ve `picnic`'in Low prop türleri hiç ortak değil. Raftakilerle birlikte her
+  ortamın zemini (tonuyla) kendine ait ve Low'da en az bir prop türü başka hiçbir ortamda yok; böylece Low'da bile ortamı
+  olan her tema ayırt ediliyor.
 
 ## 5. Sunum: `EnvironmentView`
 
@@ -270,7 +272,7 @@ cd Tools/dotnet && dotnet test CubeHaul.Tests --filter "FullyQualifiedName~Envir
 
 ## 9. Raftaki temaların ortamları
 
-Tanımlar `ShelfEnvironments.cs`'de, her tema için bir blok. Bir prop'un yerini, rengini ya da türünü değiştirmek için
+Tanımlar `ShelfEnvironments.cs`'de, ortamı olan her tema için bir blok. Bir prop'un yerini, rengini ya da türünü değiştirmek için
 satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(EnvironmentCatalog.Builtin)` çıktısıyla yenile ve
 `EnvironmentTests`'i çalıştır.
 
