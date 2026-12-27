@@ -101,7 +101,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Celebrations theme: twenty-four things of feasts and family days in Turkey, by difficulty (Tools/level-art/draw_celebrations.py).</item>
     /// <item>The Barbershop theme: twenty-four things of the barber's and the hairdresser's, by difficulty (Tools/level-art/draw_barbershop.py).</item>
     /// <item>The Grocery theme: twenty-four things from a grocery's shelves, by difficulty (Tools/level-art/draw_grocery.py).</item>
-    /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py).</item>
+    /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py),
+    /// and its forty-eight more birds, insects, spiders and small animals (Tools/level-art/draw_animals_more.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
@@ -506,6 +507,20 @@ namespace CubeHaul.Tests.EditMode
                     "fo7-ondeh-ondeh-palm-sugar", "fo7-maultaschen-crimped-seams", "fo7-sukuma-wiki-greens",
                     "fo7-kroppkakor-potato-dumpling" }).ToArray();
 
+        /// <summary>
+        /// The Animals theme's forty-eight more: birds, small mammals, a carp, insects and spiders, in their pack's order
+        /// (Tools/level-art/draw_animals_more.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] MoreAnimalIds =
+            {
+                "hoopoe", "rhinoceros-beetle", "seagull", "louse", "leaf-insect", "robin", "stork", "wagtail",
+                "starling", "stink-bug", "magpie", "turtle-dove", "jay", "flea", "fruit-fly", "cormorant", "carp",
+                "kestrel", "stick-insect", "great-tit", "mole", "finch", "hornet", "silverfish", "bedbug", "tick",
+                "bee-eater", "heron", "coot", "water-strider", "earwig", "swallow", "tarantula", "jackdaw", "cicada",
+                "termite", "cockchafer", "nightingale", "bumblebee", "pill-bug", "black-widow", "weasel", "marten",
+                "sparrow", "aphid", "centipede", "horsefly", "wasp"
+            };
+
         /// <summary>The Animals theme's sixteen added animals in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first eight by difficulty).</summary>
         public static readonly string[] AnimalIds =
             new[] { "armadillo", "corgi", "axolotl", "meerkat", "chameleon", "platypus", "pelican", "puffin",
@@ -531,7 +546,7 @@ namespace CubeHaul.Tests.EditMode
                     "an6-sun-bear-bib-and-long-tongue", "an7-solenodon-long-snout", "an7-pika-hay-bundle",
                     "an7-blesbok-white-blaze", "an7-fisher-long-tail", "an7-thorny-devil-false-head",
                     "an7-silky-anteater-curled-tail", "an7-ringtail-striped-tail", "an7-kagu-striped-wing",
-                    "an7-duiker-forelock", "an7-four-eyed-opossum" }).ToArray();
+                    "an7-duiker-forelock", "an7-four-eyed-opossum" }).Concat(MoreAnimalIds).ToArray();
 
         /// <summary>The Nature theme's fifteen added sights in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first nine by difficulty).</summary>
         public static readonly string[] NatureIds =

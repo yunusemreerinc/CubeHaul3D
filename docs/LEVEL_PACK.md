@@ -89,6 +89,8 @@
 - **Celebrations:** bayramlardan, düğünlerden ve aile günlerinden 24 şey, kolaydan uzmana; rafta (§3.78).
 - **Barbershop:** berberden ve kuaförden 24 şey, kolaydan uzmana; rafta (§3.79).
 - **Grocery:** market raflarından 24 şey, kolaydan uzmana; rafta (§3.80).
+- **Animals'a 48 hayvan daha:** kuşlar, küçük memeliler, sazan, böcekler ve örümcekler; tema artık 142 klasik bölüm; oyunda
+  (§3 Animals).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -119,7 +121,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9622 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9065'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9670 bölüm var: oyunda 605'i (604'ü Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9065'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -360,6 +362,17 @@ göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`
   Forelock, Four-Eyed Opossum and Pale Eye Spots), `LevelsToBeAdded/`'daki `active-theme-expansion-7/animals/`
   paketinden; dosyaları raftakilerden sonraki numaralarla. Eskilerin arasına zorluklarına göre yerleştirildi (kazanma
   oranları %100–%96); eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi. Tema artık 94 bölüm.
+- **48 hayvan daha:** Hoopoe, Rhinoceros Beetle, Seagull, Louse, Leaf Insect, Robin, Stork, Wagtail, Starling, Stink
+  Bug, Magpie, Turtle Dove, Jay, Flea, Fruit Fly, Cormorant, Carp, Kestrel, Stick Insect, Great Tit, Mole, Finch,
+  Hornet, Silverfish, Bedbug, Tick, Bee-Eater, Heron, Coot, Water Strider, Earwig, Swallow, Tarantula, Jackdaw,
+  Cicada, Termite, Cockchafer, Nightingale, Bumblebee, Pill Bug, Black Widow, Weasel, Marten, Sparrow, Aphid,
+  Centipede, Horsefly, Wasp. Kuşlar, birkaç küçük memeli, sazan, böcekler ve örümcekler; her biri görüldüğü yerde:
+  martı iskele direğinde, leylek bacadaki yuvasında, alakarga ağzında bir palamutla, gümüşçün banyo karosunda, pire
+  kürkün içinde. Çizimler `Tools/level-art/draw_animals_more.py`, kaynaklar `LevelSources/animals/`; hepsi bu projenin
+  kendi çizimi. 48×48 (2304 küp), 5–12 renk. Dosyaları en sonda (`level-9623`–`level-9670`), eskilerin arasına
+  zorluklarına göre yerleştirildi (kazanma oranları %100–%46, bir basamakta üç ya da dört bölüm); eski bölümlerin
+  dosyaları ve kendi aralarındaki sıraları değişmedi, Fish temayı açıyor, Fox klasikleri kapatıyor. Temanın eski
+  Bumblebee in Stripes ve Leaf Insect Wing Veins'i başka resimler. Tema artık 142 klasik bölüm (mekaniklilerle 154).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -390,73 +403,121 @@ göre 16 hayvan daha eklendi, tema 24 bölüm (`Tools/level-art/draw_animals.py`
 | 25 | **Kagu with a Crested Head and Striped Wing** | `level-8496-an7-kagu-striped-wing.level.json` | 48×36 | 1728 | 7 | all | 5 | 68 | %100 | Easy |
 | 26 | **Duiker with a Dark Forelock** | `level-8497-an7-duiker-forelock.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %100 | Easy |
 | 27 | **Four-Eyed Opossum and Pale Eye Spots** | `level-8498-an7-four-eyed-opossum.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %100 | Easy |
-| 28 | **Armadillo** | `level-2503-animal-armadillo.level.json` | 44×36 | 1584 | 6 | all | 5 | 64 | %96 | Easy |
-| 29 | **Corgi** | `level-2504-animal-corgi.level.json` | 44×36 | 1584 | 7 | all | 5 | 65 | %96 | Easy |
-| 30 | **Dragonfly** | `level-3307-animal-dragonfly.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %96 | Easy |
-| 31 | **Stag Beetle** | `level-3309-animal-stag-beetle.level.json` | 44×36 | 1584 | 7 | all | 5 | 67 | %96 | Easy |
-| 32 | **Sugar Glider** | `level-3312-animal-sugar-glider.level.json` | 44×36 | 1584 | 8 | all | 5 | 63 | %96 | Easy |
-| 33 | **Kingfisher** | `level-3314-animal-kingfisher.level.json` | 44×36 | 1584 | 10 | all | 5 | 61 | %96 | Easy |
-| 34 | **Shoebill** | `level-3315-animal-shoebill.level.json` | 44×36 | 1584 | 9 | all | 5 | 61 | %96 | Easy |
-| 35 | **Aardvark** | `level-3876-animal-aardvark.level.json` | 48×36 | 1728 | 11 | all | 5 | 61 | %96 | Easy |
-| 36 | **Spectacled Bear** | `level-3878-animal-spectacled-bear.level.json` | 48×36 | 1728 | 12 | all | 5 | 73 | %96 | Easy |
-| 37 | **Indian Peafowl** | `level-3879-animal-peacock.level.json` | 48×36 | 1728 | 13 | all | 5 | 68 | %96 | Easy |
-| 38 | **Striped Skunk** | `level-3880-animal-striped-skunk.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %96 | Easy |
-| 39 | **Long-Tailed Chinchilla** | `level-3881-animal-long-tailed-chinchilla.level.json` | 48×36 | 1728 | 12 | all | 5 | 68 | %96 | Easy |
-| 40 | **Scarlet Ibis** | `level-3882-animal-scarlet-ibis.level.json` | 48×36 | 1728 | 12 | all | 5 | 74 | %96 | Easy |
-| 41 | **Millipede** | `level-3884-animal-millipede.level.json` | 48×36 | 1728 | 14 | all | 5 | 66 | %96 | Easy |
-| 42 | **Leaf-Tailed Gecko** | `level-3885-animal-leaf-tailed-gecko.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %96 | Easy |
-| 43 | **White-Tufted Marmoset** | `level-3886-an3-marmoset-ear-tufts.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %96 | Easy |
-| 44 | **Long-Legged Jerboa** | `level-3887-an3-jerboa-leap.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %96 | Easy |
-| 45 | **Kakapo Face Disc** | `level-3890-an3-kakapo-face-disc.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %96 | Easy |
-| 46 | **Flying Fox Wing Cape** | `level-3891-an3-flying-fox-wing-cape.level.json` | 48×36 | 1728 | 12 | all | 5 | 71 | %96 | Easy |
-| 47 | **Long-Billed Kiwi** | `level-3893-an3-kiwi-long-bill.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
-| 48 | **Leaf Insect Wing Veins** | `level-3895-an3-leaf-insect-veins.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %96 | Easy |
-| 49 | **Honey Badger with a Silver Mantle** | `level-3896-an4-honey-badger-silver-mantle.level.json` | 48×36 | 1728 | 10 | all | 5 | 69 | %96 | Easy |
-| 50 | **Gharial's Long Snout and Tip** | `level-3898-an4-gharial-snout-bulb.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %96 | Easy |
-| 51 | **Giant Anteater with a Sweeping Tail** | `level-3900-an4-giant-anteater-sweep-tail.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %96 | Easy |
-| 52 | **Dik-Dik with a Pointed Nose** | `level-3901-an4-dik-dik-pointed-nose.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %96 | Easy |
-| 53 | **White-Spotted Quoll** | `level-3902-an4-spotted-quoll.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %96 | Easy |
-| 54 | **Dormouse with a Bushy Tail** | `level-3903-an4-dormouse-branch-tail.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %96 | Easy |
-| 55 | **Flying Dragon Lizard's Fan** | `level-3904-an4-draco-fanned-patagium.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %96 | Easy |
-| 56 | **Common Adder's Dorsal Zigzag** | `level-3905-an4-viper-dorsal-zigzag.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %96 | Easy |
-| 57 | **Greater Bilby with a Two-Tone Tail** | `level-5656-an5-long-eared-bilby.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %96 | Easy |
-| 58 | **Spotted Linsang with a Banded Tail** | `level-5657-an5-spotted-linsang.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %96 | Easy |
-| 59 | **Sengi with a Flexible Snout** | `level-5658-an5-sengi-flexible-snout.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %96 | Easy |
-| 60 | **Male Hammer-Headed Bat** | `level-5660-an5-hammer-headed-bat.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %96 | Easy |
-| 61 | **Cassowary with Casque and Red Wattles** | `level-5661-an5-cassowary-casque.level.json` | 48×36 | 1728 | 13 | all | 5 | 61 | %96 | Easy |
-| 62 | **Mole Cricket with Shovel Forelegs** | `level-5664-an5-mole-cricket-shovels.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
-| 63 | **Bagworm Caterpillar with a Pyramidal Case** | `level-5665-an5-bagworm-case.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %96 | Easy |
-| 64 | **Bornean Bearded Pig** | `level-7921-an6-borneo-bearded-pig.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %96 | Easy |
-| 65 | **Pronghorn and Forked Horns** | `level-7923-an6-pronghorn-forked-horns.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %96 | Easy |
-| 66 | **Crested Gecko Lashes and Toepads** | `level-7924-an6-crested-gecko-lashes.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %96 | Easy |
-| 67 | **Markhor with Two Spiral Horns** | `level-7927-an6-markhor-double-spiral-horns.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %96 | Easy |
-| 68 | **Sun Bear and the Crescent Bib** | `level-7928-an6-sun-bear-bib-and-long-tongue.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
-| 69 | **Pika Carrying a Bundle of Grass** | `level-8490-an7-pika-hay-bundle.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %96 | Easy |
-| 70 | **Thorny Devil and False Head** | `level-8493-an7-thorny-devil-false-head.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %96 | Easy |
-| 71 | **Ringtail and Long Banded Tail** | `level-8495-an7-ringtail-striped-tail.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %96 | Easy |
-| 72 | **Frog** | `level-21-frog.level.json` | 44×34 | 1496 | 8 | all | 4 | 55 | %92 | Easy |
-| 73 | **Axolotl** | `level-2505-animal-axolotl.level.json` | 44×36 | 1584 | 6 | all | 5 | 62 | %92 | Easy |
-| 74 | **Sun Moth** | `level-3883-animal-sun-moth.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %92 | Easy |
-| 75 | **Long-Eared Desert Hedgehog** | `level-3892-an3-long-eared-hedgehog.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %92 | Easy |
-| 76 | **Aye-Aye Reaching into a Branch** | `level-5663-an5-aye-aye-foraging-finger.level.json` | 48×36 | 1728 | 13 | all | 5 | 73 | %92 | Easy |
-| 77 | **Meerkat** | `level-2506-animal-meerkat.level.json` | 44×36 | 1584 | 7 | all | 5 | 71 | %88 | Medium |
-| 78 | **Chameleon** | `level-2507-animal-chameleon.level.json` | 44×36 | 1584 | 7 | all | 5 | 70 | %88 | Medium |
-| 79 | **Platypus** | `level-2508-animal-platypus.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %83 | Medium |
-| 80 | **Pelican** | `level-2509-animal-pelican.level.json` | 44×36 | 1584 | 9 | all | 5 | 64 | %83 | Medium |
-| 81 | **Puffin** | `level-2510-animal-puffin.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %79 | Medium |
-| 82 | **Turtle** | `level-22-turtle.level.json` | 46×32 | 1472 | 8 | sides | 5 | 64 | %75 | Medium |
-| 83 | **Red Panda** | `level-2511-animal-red-panda.level.json` | 44×36 | 1584 | 6 | all | 5 | 60 | %75 | Medium |
-| 84 | Rubber Duck | `level-08-rubber-duck.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 60 | %71 | Medium |
-| 85 | **Lemur** | `level-2512-animal-lemur.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %71 | Medium |
-| 86 | **Narwhal** | `level-2513-animal-narwhal.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %67 | Medium |
-| 87 | **Hummingbird** | `level-2514-animal-hummingbird.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %67 | Medium |
-| 88 | **Woodpecker** | `level-2515-animal-woodpecker.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
-| 89 | **Guinea Pig** | `level-2516-animal-guinea-pig.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
-| 90 | **Penguin** | `level-23-penguin.level.json` | 36×44 | 1584 | 7 | bottom | 5 | 63 | %58 | Hard |
-| 91 | **Squirrel** | `level-2517-animal-squirrel.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %54 | Hard |
-| 92 | **Toucan** | `level-2518-animal-toucan.level.json` | 44×36 | 1584 | 9 | all | 5 | 66 | %50 | Hard |
-| 93 | Cat | `level-05-cat.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 64 | %42 | Expert |
-| 94 | **Fox** | `level-24-fox.level.json` | 46×36 | 1656 | 9 | bottom | 5 | 67 | %42 | Expert |
+| 28 | **Hoopoe** | `level-9623-hoopoe.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %100 | Easy |
+| 29 | **Rhinoceros Beetle** | `level-9624-rhinoceros-beetle.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
+| 30 | **Seagull** | `level-9625-seagull.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 31 | **Louse** | `level-9626-louse.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %100 | Easy |
+| 32 | **Armadillo** | `level-2503-animal-armadillo.level.json` | 44×36 | 1584 | 6 | all | 5 | 64 | %96 | Easy |
+| 33 | **Corgi** | `level-2504-animal-corgi.level.json` | 44×36 | 1584 | 7 | all | 5 | 65 | %96 | Easy |
+| 34 | **Dragonfly** | `level-3307-animal-dragonfly.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %96 | Easy |
+| 35 | **Stag Beetle** | `level-3309-animal-stag-beetle.level.json` | 44×36 | 1584 | 7 | all | 5 | 67 | %96 | Easy |
+| 36 | **Sugar Glider** | `level-3312-animal-sugar-glider.level.json` | 44×36 | 1584 | 8 | all | 5 | 63 | %96 | Easy |
+| 37 | **Kingfisher** | `level-3314-animal-kingfisher.level.json` | 44×36 | 1584 | 10 | all | 5 | 61 | %96 | Easy |
+| 38 | **Shoebill** | `level-3315-animal-shoebill.level.json` | 44×36 | 1584 | 9 | all | 5 | 61 | %96 | Easy |
+| 39 | **Aardvark** | `level-3876-animal-aardvark.level.json` | 48×36 | 1728 | 11 | all | 5 | 61 | %96 | Easy |
+| 40 | **Spectacled Bear** | `level-3878-animal-spectacled-bear.level.json` | 48×36 | 1728 | 12 | all | 5 | 73 | %96 | Easy |
+| 41 | **Indian Peafowl** | `level-3879-animal-peacock.level.json` | 48×36 | 1728 | 13 | all | 5 | 68 | %96 | Easy |
+| 42 | **Striped Skunk** | `level-3880-animal-striped-skunk.level.json` | 48×36 | 1728 | 12 | all | 5 | 69 | %96 | Easy |
+| 43 | **Long-Tailed Chinchilla** | `level-3881-animal-long-tailed-chinchilla.level.json` | 48×36 | 1728 | 12 | all | 5 | 68 | %96 | Easy |
+| 44 | **Scarlet Ibis** | `level-3882-animal-scarlet-ibis.level.json` | 48×36 | 1728 | 12 | all | 5 | 74 | %96 | Easy |
+| 45 | **Millipede** | `level-3884-animal-millipede.level.json` | 48×36 | 1728 | 14 | all | 5 | 66 | %96 | Easy |
+| 46 | **Leaf-Tailed Gecko** | `level-3885-animal-leaf-tailed-gecko.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %96 | Easy |
+| 47 | **White-Tufted Marmoset** | `level-3886-an3-marmoset-ear-tufts.level.json` | 48×36 | 1728 | 12 | all | 5 | 70 | %96 | Easy |
+| 48 | **Long-Legged Jerboa** | `level-3887-an3-jerboa-leap.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %96 | Easy |
+| 49 | **Kakapo Face Disc** | `level-3890-an3-kakapo-face-disc.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %96 | Easy |
+| 50 | **Flying Fox Wing Cape** | `level-3891-an3-flying-fox-wing-cape.level.json` | 48×36 | 1728 | 12 | all | 5 | 71 | %96 | Easy |
+| 51 | **Long-Billed Kiwi** | `level-3893-an3-kiwi-long-bill.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
+| 52 | **Leaf Insect Wing Veins** | `level-3895-an3-leaf-insect-veins.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %96 | Easy |
+| 53 | **Honey Badger with a Silver Mantle** | `level-3896-an4-honey-badger-silver-mantle.level.json` | 48×36 | 1728 | 10 | all | 5 | 69 | %96 | Easy |
+| 54 | **Gharial's Long Snout and Tip** | `level-3898-an4-gharial-snout-bulb.level.json` | 48×36 | 1728 | 10 | all | 5 | 70 | %96 | Easy |
+| 55 | **Giant Anteater with a Sweeping Tail** | `level-3900-an4-giant-anteater-sweep-tail.level.json` | 48×36 | 1728 | 8 | all | 5 | 59 | %96 | Easy |
+| 56 | **Dik-Dik with a Pointed Nose** | `level-3901-an4-dik-dik-pointed-nose.level.json` | 48×36 | 1728 | 10 | all | 5 | 62 | %96 | Easy |
+| 57 | **White-Spotted Quoll** | `level-3902-an4-spotted-quoll.level.json` | 48×36 | 1728 | 8 | all | 5 | 67 | %96 | Easy |
+| 58 | **Dormouse with a Bushy Tail** | `level-3903-an4-dormouse-branch-tail.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %96 | Easy |
+| 59 | **Flying Dragon Lizard's Fan** | `level-3904-an4-draco-fanned-patagium.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %96 | Easy |
+| 60 | **Common Adder's Dorsal Zigzag** | `level-3905-an4-viper-dorsal-zigzag.level.json` | 48×36 | 1728 | 7 | all | 5 | 58 | %96 | Easy |
+| 61 | **Greater Bilby with a Two-Tone Tail** | `level-5656-an5-long-eared-bilby.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %96 | Easy |
+| 62 | **Spotted Linsang with a Banded Tail** | `level-5657-an5-spotted-linsang.level.json` | 48×36 | 1728 | 8 | all | 5 | 69 | %96 | Easy |
+| 63 | **Sengi with a Flexible Snout** | `level-5658-an5-sengi-flexible-snout.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %96 | Easy |
+| 64 | **Male Hammer-Headed Bat** | `level-5660-an5-hammer-headed-bat.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %96 | Easy |
+| 65 | **Cassowary with Casque and Red Wattles** | `level-5661-an5-cassowary-casque.level.json` | 48×36 | 1728 | 13 | all | 5 | 61 | %96 | Easy |
+| 66 | **Mole Cricket with Shovel Forelegs** | `level-5664-an5-mole-cricket-shovels.level.json` | 48×36 | 1728 | 5 | all | 5 | 68 | %96 | Easy |
+| 67 | **Bagworm Caterpillar with a Pyramidal Case** | `level-5665-an5-bagworm-case.level.json` | 48×36 | 1728 | 10 | all | 5 | 65 | %96 | Easy |
+| 68 | **Bornean Bearded Pig** | `level-7921-an6-borneo-bearded-pig.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %96 | Easy |
+| 69 | **Pronghorn and Forked Horns** | `level-7923-an6-pronghorn-forked-horns.level.json` | 48×36 | 1728 | 10 | all | 5 | 71 | %96 | Easy |
+| 70 | **Crested Gecko Lashes and Toepads** | `level-7924-an6-crested-gecko-lashes.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %96 | Easy |
+| 71 | **Markhor with Two Spiral Horns** | `level-7927-an6-markhor-double-spiral-horns.level.json` | 48×36 | 1728 | 9 | all | 5 | 60 | %96 | Easy |
+| 72 | **Sun Bear and the Crescent Bib** | `level-7928-an6-sun-bear-bib-and-long-tongue.level.json` | 48×36 | 1728 | 11 | all | 5 | 68 | %96 | Easy |
+| 73 | **Pika Carrying a Bundle of Grass** | `level-8490-an7-pika-hay-bundle.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %96 | Easy |
+| 74 | **Thorny Devil and False Head** | `level-8493-an7-thorny-devil-false-head.level.json` | 48×36 | 1728 | 7 | all | 5 | 60 | %96 | Easy |
+| 75 | **Ringtail and Long Banded Tail** | `level-8495-an7-ringtail-striped-tail.level.json` | 48×36 | 1728 | 7 | all | 5 | 69 | %96 | Easy |
+| 76 | **Leaf Insect** | `level-9627-leaf-insect.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 77 | **Robin** | `level-9628-robin.level.json` | 48×48 | 2304 | 8 | sides | 5 | 66 | %96 | Easy |
+| 78 | **Stork** | `level-9629-stork.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %96 | Easy |
+| 79 | **Wagtail** | `level-9630-wagtail.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %96 | Easy |
+| 80 | **Frog** | `level-21-frog.level.json` | 44×34 | 1496 | 8 | all | 4 | 55 | %92 | Easy |
+| 81 | **Axolotl** | `level-2505-animal-axolotl.level.json` | 44×36 | 1584 | 6 | all | 5 | 62 | %92 | Easy |
+| 82 | **Sun Moth** | `level-3883-animal-sun-moth.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %92 | Easy |
+| 83 | **Long-Eared Desert Hedgehog** | `level-3892-an3-long-eared-hedgehog.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %92 | Easy |
+| 84 | **Aye-Aye Reaching into a Branch** | `level-5663-an5-aye-aye-foraging-finger.level.json` | 48×36 | 1728 | 13 | all | 5 | 73 | %92 | Easy |
+| 85 | **Starling** | `level-9631-starling.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 86 | **Stink Bug** | `level-9632-stink-bug.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %92 | Easy |
+| 87 | **Magpie** | `level-9633-magpie.level.json` | 48×48 | 2304 | 8 | sides | 5 | 66 | %92 | Easy |
+| 88 | **Turtle Dove** | `level-9634-turtle-dove.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %92 | Easy |
+| 89 | **Meerkat** | `level-2506-animal-meerkat.level.json` | 44×36 | 1584 | 7 | all | 5 | 71 | %88 | Medium |
+| 90 | **Chameleon** | `level-2507-animal-chameleon.level.json` | 44×36 | 1584 | 7 | all | 5 | 70 | %88 | Medium |
+| 91 | **Jay** | `level-9635-jay.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %88 | Medium |
+| 92 | **Flea** | `level-9636-flea.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %88 | Medium |
+| 93 | **Fruit Fly** | `level-9637-fruit-fly.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %88 | Medium |
+| 94 | **Cormorant** | `level-9638-cormorant.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %88 | Medium |
+| 95 | **Platypus** | `level-2508-animal-platypus.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %83 | Medium |
+| 96 | **Pelican** | `level-2509-animal-pelican.level.json` | 44×36 | 1584 | 9 | all | 5 | 64 | %83 | Medium |
+| 97 | **Carp** | `level-9639-carp.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %83 | Medium |
+| 98 | **Kestrel** | `level-9640-kestrel.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %83 | Medium |
+| 99 | **Stick Insect** | `level-9641-stick-insect.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %83 | Medium |
+| 100 | **Great Tit** | `level-9642-great-tit.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %83 | Medium |
+| 101 | **Puffin** | `level-2510-animal-puffin.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %79 | Medium |
+| 102 | **Mole** | `level-9643-mole.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %79 | Medium |
+| 103 | **Finch** | `level-9644-finch.level.json` | 48×48 | 2304 | 8 | all | 5 | 77 | %79 | Medium |
+| 104 | **Hornet** | `level-9645-hornet.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %79 | Medium |
+| 105 | **Silverfish** | `level-9646-silverfish.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %79 | Medium |
+| 106 | **Turtle** | `level-22-turtle.level.json` | 46×32 | 1472 | 8 | sides | 5 | 64 | %75 | Medium |
+| 107 | **Red Panda** | `level-2511-animal-red-panda.level.json` | 44×36 | 1584 | 6 | all | 5 | 60 | %75 | Medium |
+| 108 | **Bedbug** | `level-9647-bedbug.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %75 | Medium |
+| 109 | **Tick** | `level-9648-tick.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %75 | Medium |
+| 110 | **Bee-Eater** | `level-9649-bee-eater.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %75 | Medium |
+| 111 | Rubber Duck | `level-08-rubber-duck.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 60 | %71 | Medium |
+| 112 | **Lemur** | `level-2512-animal-lemur.level.json` | 44×36 | 1584 | 7 | all | 5 | 64 | %71 | Medium |
+| 113 | **Heron** | `level-9650-heron.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %71 | Medium |
+| 114 | **Coot** | `level-9651-coot.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %71 | Medium |
+| 115 | **Water Strider** | `level-9652-water-strider.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %71 | Medium |
+| 116 | **Narwhal** | `level-2513-animal-narwhal.level.json` | 44×36 | 1584 | 8 | all | 5 | 65 | %67 | Medium |
+| 117 | **Hummingbird** | `level-2514-animal-hummingbird.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %67 | Medium |
+| 118 | **Earwig** | `level-9653-earwig.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %67 | Medium |
+| 119 | **Swallow** | `level-9654-swallow.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %67 | Medium |
+| 120 | **Tarantula** | `level-9655-tarantula.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %67 | Medium |
+| 121 | **Woodpecker** | `level-2515-animal-woodpecker.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
+| 122 | **Guinea Pig** | `level-2516-animal-guinea-pig.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %62 | Hard |
+| 123 | **Jackdaw** | `level-9656-jackdaw.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %62 | Hard |
+| 124 | **Cicada** | `level-9657-cicada.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %62 | Hard |
+| 125 | **Termite** | `level-9658-termite.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %62 | Hard |
+| 126 | **Penguin** | `level-23-penguin.level.json` | 36×44 | 1584 | 7 | bottom | 5 | 63 | %58 | Hard |
+| 127 | **Cockchafer** | `level-9659-cockchafer.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 70 | %58 | Hard |
+| 128 | **Nightingale** | `level-9660-nightingale.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 73 | %58 | Hard |
+| 129 | **Bumblebee** | `level-9661-bumblebee.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %58 | Hard |
+| 130 | **Squirrel** | `level-2517-animal-squirrel.level.json` | 44×36 | 1584 | 8 | all | 5 | 67 | %54 | Hard |
+| 131 | **Pill Bug** | `level-9662-pill-bug.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %54 | Hard |
+| 132 | **Black Widow** | `level-9663-black-widow.level.json` | 48×48 | 2304 | 5 | sides | 5 | 70 | %54 | Hard |
+| 133 | **Weasel** | `level-9664-weasel.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %54 | Hard |
+| 134 | **Toucan** | `level-2518-animal-toucan.level.json` | 44×36 | 1584 | 9 | all | 5 | 66 | %50 | Hard |
+| 135 | **Marten** | `level-9665-marten.level.json` | 48×48 | 2304 | 9 | sides | 5 | 63 | %50 | Hard |
+| 136 | **Sparrow** | `level-9666-sparrow.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %50 | Hard |
+| 137 | **Aphid** | `level-9667-aphid.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %50 | Hard |
+| 138 | **Centipede** | `level-9668-centipede.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %46 | Hard |
+| 139 | **Horsefly** | `level-9669-horsefly.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %46 | Hard |
+| 140 | **Wasp** | `level-9670-wasp.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %46 | Hard |
+| 141 | Cat | `level-05-cat.level.json` | 43×43 | 1849 | 6 | bottom | 5 | 64 | %42 | Expert |
+| 142 | **Fox** | `level-24-fox.level.json` | 46×36 | 1656 | 9 | bottom | 5 | 67 | %42 | Expert |
 
 ### Nature
 
@@ -10493,7 +10554,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (604 bölüm; emekli Strawberry ile 605 bölüm ve klasiklerin 2725 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop ve Grocery** (9065 bölüm, 45325 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

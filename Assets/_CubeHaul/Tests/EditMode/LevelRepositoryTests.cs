@@ -59,16 +59,17 @@ namespace CubeHaul.Tests.EditMode
                 .Concat(StarterPack.FruitIds.Skip(73).Take(10))
                 .Concat(StarterPack.FoodIds.Skip(73).Take(10))
                 // And the ten each took from active-theme-expansion-7, after every earlier file.
-                .Concat(StarterPack.AnimalIds.Skip(76))
+                .Concat(StarterPack.AnimalIds.Skip(76).Take(10))
                 .Concat(StarterPack.NatureIds.Skip(75))
                 .Concat(StarterPack.VehicleIds.Skip(76))
                 .Concat(StarterPack.FruitIds.Skip(83))
                 .Concat(StarterPack.FoodIds.Skip(83))
-                // And last Task 60's sixty with mechanics, in its plan's order.
-                .Concat(ContentPackTests.PlannedIds), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (556 played) and cube-hunt's retired Strawberry; the other
+                // Then Task 60's sixty with mechanics, in its plan's order, and last the forty-eight more animals.
+                .Concat(ContentPackTests.PlannedIds)
+                .Concat(StarterPack.MoreAnimalIds), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (604 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(557));
+            Assert.That(repo.Count, Is.EqualTo(605));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));
