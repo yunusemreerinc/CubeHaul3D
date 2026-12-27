@@ -54,10 +54,10 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Küp | Klasik | Mekanikli |
 |---|---|---|
 | 0–299 | 0 | 6 |
-| 300–599 | 1 | 49 |
+| 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 107 | 0 |
-| 1500+ | 388 | 0 |
+| 1500+ | 389 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı) | Klasik | Mekanikli |
 |---|---|---|
