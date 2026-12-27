@@ -80,6 +80,7 @@
 - **Weekend:** hafta sonundan 24 an, sahilde yürüyüşten sokak festivaline, kolaydan uzmana; rafta (§3.69).
 - **Seasonal Chores:** yılda bir yapılan 24 iş, ceviz silkmeden üzüm sermeye, kolaydan uzmana; rafta (§3.70).
 - **Cafe:** kafede görülen 24 şey, kağıt bardaktan masa numarasına, kolaydan uzmana; rafta (§3.71).
+- **Delivery:** bir kolinin yolda karşılaştığı 24 şey, yanlış adresten kargo poşetine, kolaydan uzmana; rafta (§3.72).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -110,7 +111,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9406 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8849'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9430 bölüm var: oyunda 557'si (556'sı Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8873'ü (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -10028,6 +10029,53 @@ numarasındaki 7.
 | 23 | **Saucer** | `level-9405-caf-saucer.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
 | 24 | **Table Number** | `level-9406-caf-table-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %33 | Expert |
 
+### 3.72 Delivery: kargo ve teslimat (rafta)
+
+Delivery teması 24 bölüm: bir kolinin paketleme masasından kapıya kadar karşılaştıkları, yanlış adresten kargo
+poşetine, kolaydan uzmana (`Tools/level-art/draw_delivery.py`, kaynaklar `LevelSources/delivery/`). Çizimlerin hepsi bu
+projenin kendi çizimi; marka, gerçek kişi ve yazı yok: etiketlerdeki yazılar düz çizgi, renkler belli bir kargo
+firmasının renkleri olarak seçilmedi.
+
+- **Tahta:** 48×48. Açık buz mavisi (`#d6e4f0`) her resimde var; 2304 küp, 5–6 renk.
+- **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
+  üste 6, alta 6 satır ekledi (§1.2).
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
+- **Bölümler:** Yanlış adres, el arabası, kargo kuryesi, koli yığını, kurye çantası, koli bandı, balonlu naylon,
+  teslimat kutusu, kapıya bırakılan paket, posta çuvalı, kargo takip ekranı, imza cihazı, hasarlı koli, kapıda ödeme,
+  iade etiketi, kutu açma, strafor dolgu, kapı notu, mektup yarığı, baloncuklu zarf, kurye kaskı, paketleme masası,
+  depo rafları ve kargo poşeti.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
+  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve delivery`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı Parcel Box. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Wrong Address** | `level-9407-dlv-wrong-address.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
+| 2 | **Hand Truck** | `level-9408-dlv-hand-truck.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %96 | Easy |
+| 3 | **Courier** | `level-9409-dlv-courier.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %96 | Easy |
+| 4 | **Box Stack** | `level-9410-dlv-box-stack.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %92 | Easy |
+| 5 | **Delivery Bag** | `level-9411-dlv-delivery-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %88 | Medium |
+| 6 | **Packing Tape** | `level-9412-dlv-packing-tape.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %88 | Medium |
+| 7 | **Bubble Wrap** | `level-9413-dlv-bubble-wrap.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
+| 8 | **Parcel Box** | `level-9414-dlv-parcel-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
+| 9 | **Doorstep Parcel** | `level-9415-dlv-doorstep-parcel.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 10 | **Mail Sack** | `level-9416-dlv-mail-sack.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 11 | **Parcel Tracking** | `level-9417-dlv-parcel-tracking.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %75 | Medium |
+| 12 | **Signature Pad** | `level-9418-dlv-signature-pad.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 13 | **Damaged Box** | `level-9419-dlv-damaged-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 14 | **Cash on Delivery** | `level-9420-dlv-cash-on-delivery.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
+| 15 | **Return Label** | `level-9421-dlv-return-label.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 16 | **Unboxing** | `level-9422-dlv-unboxing.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 17 | **Packing Peanuts** | `level-9423-dlv-packing-peanuts.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
+| 18 | **Missed Delivery Note** | `level-9424-dlv-missed-delivery-note.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
+| 19 | **Letter Slot** | `level-9425-dlv-letter-slot.level.json` | 48×48 | 2304 | 6 | all | 5 | 56 | %54 | Hard |
+| 20 | **Padded Envelope** | `level-9426-dlv-padded-envelope.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %50 | Hard |
+| 21 | **Courier Helmet** | `level-9427-dlv-courier-helmet.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 22 | **Packing Station** | `level-9428-dlv-packing-station.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 23 | **Warehouse Shelves** | `level-9429-dlv-warehouse-shelves.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %38 | Expert |
+| 24 | **Poly Mailer** | `level-9430-dlv-poly-mailer.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -10092,7 +10140,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (556 bölüm; emekli Strawberry ile 557 bölüm ve klasiklerin 2485 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores ve Cafe** (8849 bölüm, 44245 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe ve Delivery** (8873 bölüm, 44365 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

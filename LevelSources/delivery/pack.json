@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Delivery (the wrong address to the poly mailer)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "dlv-wrong-address", "name": "Wrong Address", "themeId": "delivery", "image": "dlv-wrong-address.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "dlv-hand-truck", "name": "Hand Truck", "themeId": "delivery", "image": "dlv-hand-truck.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "dlv-courier", "name": "Courier", "themeId": "delivery", "image": "dlv-courier.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.5, "targetWinRate": 0.958},
+    {"levelId": "dlv-box-stack", "name": "Box Stack", "themeId": "delivery", "image": "dlv-box-stack.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 3.0, "targetWinRate": 0.917},
+    {"levelId": "dlv-delivery-bag", "name": "Delivery Bag", "themeId": "delivery", "image": "dlv-delivery-bag.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "dlv-packing-tape", "name": "Packing Tape", "themeId": "delivery", "image": "dlv-packing-tape.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "dlv-bubble-wrap", "name": "Bubble Wrap", "themeId": "delivery", "image": "dlv-bubble-wrap.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "dlv-parcel-box", "name": "Parcel Box", "themeId": "delivery", "image": "dlv-parcel-box.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.6, "targetWinRate": 0.833},
+    {"levelId": "dlv-doorstep-parcel", "name": "Doorstep Parcel", "themeId": "delivery", "image": "dlv-doorstep-parcel.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "dlv-mail-sack", "name": "Mail Sack", "themeId": "delivery", "image": "dlv-mail-sack.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.792},
+    {"levelId": "dlv-parcel-tracking", "name": "Parcel Tracking", "themeId": "delivery", "image": "dlv-parcel-tracking.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "dlv-signature-pad", "name": "Signature Pad", "themeId": "delivery", "image": "dlv-signature-pad.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "dlv-damaged-box", "name": "Damaged Box", "themeId": "delivery", "image": "dlv-damaged-box.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.708},
+    {"levelId": "dlv-cash-on-delivery", "name": "Cash on Delivery", "themeId": "delivery", "image": "dlv-cash-on-delivery.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.667},
+    {"levelId": "dlv-return-label", "name": "Return Label", "themeId": "delivery", "image": "dlv-return-label.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "dlv-unboxing", "name": "Unboxing", "themeId": "delivery", "image": "dlv-unboxing.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.625},
+    {"levelId": "dlv-packing-peanuts", "name": "Packing Peanuts", "themeId": "delivery", "image": "dlv-packing-peanuts.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 1.0, "targetWinRate": 0.583},
+    {"levelId": "dlv-missed-delivery-note", "name": "Missed Delivery Note", "themeId": "delivery", "image": "dlv-missed-delivery-note.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "dlv-letter-slot", "name": "Letter Slot", "themeId": "delivery", "image": "dlv-letter-slot.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.542},
+    {"levelId": "dlv-padded-envelope", "name": "Padded Envelope", "themeId": "delivery", "image": "dlv-padded-envelope.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.5, "targetWinRate": 0.5},
+    {"levelId": "dlv-courier-helmet", "name": "Courier Helmet", "themeId": "delivery", "image": "dlv-courier-helmet.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "dlv-packing-station", "name": "Packing Station", "themeId": "delivery", "image": "dlv-packing-station.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.417},
+    {"levelId": "dlv-warehouse-shelves", "name": "Warehouse Shelves", "themeId": "delivery", "image": "dlv-warehouse-shelves.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.375},
+    {"levelId": "dlv-poly-mailer", "name": "Poly Mailer", "themeId": "delivery", "image": "dlv-poly-mailer.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.333}
+  ]
+}

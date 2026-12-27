@@ -477,6 +477,13 @@
       "unlockAfter": 2,
       "levels": ["caf-paper-cup", "caf-barista", "caf-table-flower", "caf-cafe-menu", "caf-sugar-cube", "caf-coffee-stirrer", "caf-tip-jar", "caf-pour-over", "caf-moka-pot", "caf-cup-lid", "caf-napkin-holder", "caf-cup-sleeve", "caf-coffee-beans", "caf-milk-frother", "caf-serving-tray", "caf-order-pager", "caf-cake-dome", "caf-bar-stool", "caf-named-cup", "caf-coffee-bag", "caf-coffee-ring-stain", "caf-chocolate-syrup", "caf-saucer", "caf-table-number"],
       "visual": { "cover": "caf-moka-pot", "cardColor": "#a9744a", "cardShade": "#744b2b", "boardColor": "#fbf2e7", "tableTint": "#f7e9d8", "truckVariant": "standard" }
+    },
+    {
+      "themeId": "delivery",
+      "name": "Delivery",
+      "unlockAfter": 2,
+      "levels": ["dlv-wrong-address", "dlv-hand-truck", "dlv-courier", "dlv-box-stack", "dlv-delivery-bag", "dlv-packing-tape", "dlv-bubble-wrap", "dlv-parcel-box", "dlv-doorstep-parcel", "dlv-mail-sack", "dlv-parcel-tracking", "dlv-signature-pad", "dlv-damaged-box", "dlv-cash-on-delivery", "dlv-return-label", "dlv-unboxing", "dlv-packing-peanuts", "dlv-missed-delivery-note", "dlv-letter-slot", "dlv-padded-envelope", "dlv-courier-helmet", "dlv-packing-station", "dlv-warehouse-shelves", "dlv-poly-mailer"],
+      "visual": { "cover": "dlv-parcel-box", "cardColor": "#5f8fb4", "cardShade": "#3d6485", "boardColor": "#eef4f9", "tableTint": "#e0eaf3", "truckVariant": "standard" }
     }
   ]
 }
