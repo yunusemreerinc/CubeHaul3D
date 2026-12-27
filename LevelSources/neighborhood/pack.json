@@ -1,0 +1,32 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Neighborhood Shops (the corner shop to the diner)",
+  "themeOrder": "pack",
+  "levels": [
+    {"levelId": "nbh-corner-shop", "name": "Corner Shop", "themeId": "neighborhood", "image": "nbh-corner-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.97},
+    {"levelId": "nbh-shoeshine-box", "name": "Shoeshine Box", "themeId": "neighborhood", "image": "nbh-shoeshine-box.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nbh-greengrocer", "name": "Greengrocer", "themeId": "neighborhood", "image": "nbh-greengrocer.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "nbh-florist", "name": "Florist", "themeId": "neighborhood", "image": "nbh-florist.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.917},
+    {"levelId": "nbh-butcher-shop", "name": "Butcher Shop", "themeId": "neighborhood", "image": "nbh-butcher-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "nbh-pharmacy", "name": "Pharmacy", "themeId": "neighborhood", "image": "nbh-pharmacy.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.875},
+    {"levelId": "nbh-bookshop", "name": "Bookshop", "themeId": "neighborhood", "image": "nbh-bookshop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "nbh-toy-shop", "name": "Toy Shop", "themeId": "neighborhood", "image": "nbh-toy-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.833},
+    {"levelId": "nbh-bike-shop", "name": "Bike Shop", "themeId": "neighborhood", "image": "nbh-bike-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 35, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "nbh-locksmith", "name": "Locksmith", "themeId": "neighborhood", "image": "nbh-locksmith.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.792},
+    {"levelId": "nbh-optician", "name": "Optician", "themeId": "neighborhood", "image": "nbh-optician.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.75},
+    {"levelId": "nbh-stationery-shop", "name": "Stationery Shop", "themeId": "neighborhood", "image": "nbh-stationery-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "nbh-hair-salon", "name": "Hair Salon", "themeId": "neighborhood", "image": "nbh-hair-salon.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.708},
+    {"levelId": "nbh-tea-house", "name": "Tea House", "themeId": "neighborhood", "image": "nbh-tea-house.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.667},
+    {"levelId": "nbh-doner-shop", "name": "Doner Shop", "themeId": "neighborhood", "image": "nbh-doner-shop.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.625},
+    {"levelId": "nbh-nut-shop", "name": "Nut Shop", "themeId": "neighborhood", "image": "nbh-nut-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 0.2, "targetWinRate": 0.625},
+    {"levelId": "nbh-dry-cleaner", "name": "Dry Cleaner", "themeId": "neighborhood", "image": "nbh-dry-cleaner.png", "gridSize": 48, "maxColors": 5, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 0.2, "targetWinRate": 0.583},
+    {"levelId": "nbh-glassware-shop", "name": "Glassware Shop", "themeId": "neighborhood", "image": "nbh-glassware-shop.png", "gridSize": 48, "maxColors": 4, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "nbh-phone-shop", "name": "Phone Shop", "themeId": "neighborhood", "image": "nbh-phone-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.542},
+    {"levelId": "nbh-hardware-store", "name": "Hardware Store", "themeId": "neighborhood", "image": "nbh-hardware-store.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.2, "targetWinRate": 0.5},
+    {"levelId": "nbh-haberdashery", "name": "Haberdashery", "themeId": "neighborhood", "image": "nbh-haberdashery.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.6, "targetWinRate": 0.458},
+    {"levelId": "nbh-herbalist", "name": "Herbalist", "themeId": "neighborhood", "image": "nbh-herbalist.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 6, "shuffle": 0.6, "targetWinRate": 0.417},
+    {"levelId": "nbh-print-shop", "name": "Print Shop", "themeId": "neighborhood", "image": "nbh-print-shop.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 1.0, "targetWinRate": 0.375},
+    {"levelId": "nbh-diner", "name": "Diner", "themeId": "neighborhood", "image": "nbh-diner.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.2, "targetWinRate": 0.333}
+  ]
+}

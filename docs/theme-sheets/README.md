@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 59 tema / 8633 bölüm, toplam 9189. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 556 bölüm, rafta 69 tema / 8873 bölüm, toplam 9429. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -269,3 +269,43 @@ python3 Tools/level-art/draw_theme_sheets.py
 ## 65. Street (rafta, 24 bölüm)
 
 ![Street](65-raf-street.png)
+
+## 66. Neighborhood Shops (rafta, 24 bölüm)
+
+![Neighborhood Shops](66-raf-neighborhood.png)
+
+## 67. Bazaar (rafta, 24 bölüm)
+
+![Bazaar](67-raf-bazaar.png)
+
+## 68. Social Media (rafta, 24 bölüm)
+
+![Social Media](68-raf-social.png)
+
+## 69. Indoor Signs (rafta, 24 bölüm)
+
+![Indoor Signs](69-raf-indoor-signs.png)
+
+## 70. Laundry Symbols (rafta, 24 bölüm)
+
+![Laundry Symbols](70-raf-laundry-symbols.png)
+
+## 71. Chores (rafta, 24 bölüm)
+
+![Chores](71-raf-chores.png)
+
+## 72. Weekend (rafta, 24 bölüm)
+
+![Weekend](72-raf-weekend.png)
+
+## 73. Seasonal Chores (rafta, 24 bölüm)
+
+![Seasonal Chores](73-raf-seasonal-chores.png)
+
+## 74. Cafe (rafta, 24 bölüm)
+
+![Cafe](74-raf-cafe.png)
+
+## 75. Delivery (rafta, 24 bölüm)
+
+![Delivery](75-raf-delivery.png)
