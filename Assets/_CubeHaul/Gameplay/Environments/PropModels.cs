@@ -70,7 +70,7 @@ namespace CubeHaul.Gameplay.Environments
     /// parts, so a model can never stick out of it, and the model is moved to stand on the ground in its middle. Models face
     /// the camera (-z). Engine-free.
     /// </summary>
-    public static class PropModels
+    public static partial class PropModels
     {
         static readonly Dictionary<string, PropPart[]> Models = new Dictionary<string, PropPart[]>(StringComparer.Ordinal);
         static readonly List<PropShape> Measured = new List<PropShape>();
@@ -205,6 +205,19 @@ namespace CubeHaul.Gameplay.Environments
             Barbershop();
             Grocery();
             Hobbies();
+            // PropModels.Daily.cs
+            Shops();
+            Bazaar();
+            Social();
+            Signs();
+            Laundry();
+            Chores();
+            Weekend();
+            Seasons();
+            Cafe();
+            Delivery();
+            Gym();
+            Keys();
         }
 
         // ---- Mathematics, geometry, science, school ----

@@ -90,6 +90,18 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Octagons: return Octagons;
                 case GroundKind.Aisle: return Aisle;
                 case GroundKind.Knit: return Knit;
+                case GroundKind.Herringbone: return Herringbone;
+                case GroundKind.Burlap: return Burlap;
+                case GroundKind.Chat: return Chat;
+                case GroundKind.Wayfinding: return Wayfinding;
+                case GroundKind.Suds: return Suds;
+                case GroundKind.Encaustic: return Encaustic;
+                case GroundKind.Sunrise: return Sunrise;
+                case GroundKind.Seasons: return Seasons;
+                case GroundKind.Beans: return Beans;
+                case GroundKind.Bubblewrap: return Bubblewrap;
+                case GroundKind.Court: return Court;
+                case GroundKind.Keycaps: return Keycaps;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }

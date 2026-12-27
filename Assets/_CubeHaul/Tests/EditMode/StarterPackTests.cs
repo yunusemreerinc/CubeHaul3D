@@ -3870,6 +3870,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition shops = Themes().Find("neighborhood");
             Assert.That(shops.Name, Is.EqualTo("Neighborhood Shops"));
             Assert.That(shops.LevelIds, Is.EqualTo(StarterPack.NeighborhoodIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(shops.Visual.Environment, Is.EqualTo("shopping-street"));
             Assert.That(ThemeBefore("neighborhood"), Is.EqualTo("street"), "on the shelf, after Street");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Corner Shop", "Greengrocer",
                 "Butcher Shop", "Hair Salon", "Pharmacy", "Florist", "Stationery Shop", "Tea House", "Shoeshine Box",
@@ -3903,6 +3904,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition bazaar = Themes().Find("bazaar");
             Assert.That(bazaar.Name, Is.EqualTo("Bazaar"));
             Assert.That(bazaar.LevelIds, Is.EqualTo(StarterPack.BazaarIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(bazaar.Visual.Environment, Is.EqualTo("market-day"));
             Assert.That(ThemeBefore("bazaar"), Is.EqualTo("neighborhood"), "on the shelf, after Neighborhood Shops");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Awning", "Scale Weights",
                 "Shopping Trolley", "String Bag", "Spice Sacks", "Parsley Bunch", "Gozleme Griddle", "Tea Tray",
@@ -3936,6 +3938,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition social = Themes().Find("social");
             Assert.That(social.Name, Is.EqualTo("Social Media"));
             Assert.That(social.LevelIds, Is.EqualTo(StarterPack.SocialIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(social.Visual.Environment, Is.EqualTo("social-feed"));
             Assert.That(ThemeBefore("social"), Is.EqualTo("bazaar"), "on the shelf, after Bazaar");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Read Receipts", "Typing Indicator", "Trending Arrow", "Notification Badge", "Follow Button", "Voice Message",
                 "Story Ring", "Profile Picture", "Sticker", "Last Seen", "Poll", "Floating Hearts", "Photo Filter",
@@ -3968,6 +3971,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition signs = Themes().Find("indoor-signs");
             Assert.That(signs.Name, Is.EqualTo("Indoor Signs"));
             Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.IndoorSignIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(signs.Visual.Environment, Is.EqualTo("public-lobby"));
             Assert.That(ThemeBefore("indoor-signs"), Is.EqualTo("social"), "on the shelf, after Social Media");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Emergency Exit", "Push Sign", "Pull Sign", "Stairs Sign", "Open Sign", "Closed Sign", "Fire Alarm",
                 "Wet Floor", "No Pets", "No Food or Drink", "No Photography", "Remove Shoes", "Do Not Touch",
@@ -4000,6 +4004,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition laundry = Themes().Find("laundry-symbols");
             Assert.That(laundry.Name, Is.EqualTo("Laundry Symbols"));
             Assert.That(laundry.LevelIds, Is.EqualTo(StarterPack.LaundrySymbolIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(laundry.Visual.Environment, Is.EqualTo("laundry-room"));
             Assert.That(ThemeBefore("laundry-symbols"), Is.EqualTo("indoor-signs"), "on the shelf, after Indoor Signs");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Bleach Allowed", "Wash at 30", "Line Dry", "Iron Low", "Dry Flat", "Non-Chlorine Bleach", "Wash at 40",
                 "Drip Dry", "Gentle Wash", "Hand Wash Symbol", "Iron Medium", "Tumble Dry Low", "Do Not Wash",
@@ -4032,6 +4037,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition chores = Themes().Find("chores");
             Assert.That(chores.Name, Is.EqualTo("Chores"));
             Assert.That(chores.LevelIds, Is.EqualTo(StarterPack.ChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(chores.Visual.Environment, Is.EqualTo("tidy-home"));
             Assert.That(ThemeBefore("chores"), Is.EqualTo("laundry-symbols"), "on the shelf, after Laundry Symbols");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Taking Out Trash", "Washing Balcony", "Kneading Dough", "Repotting Plant", "Folding Laundry",
                 "Duvet Cover Struggle", "Fluffing Pillows", "Sewing a Button", "Polishing Shoes",
@@ -4065,6 +4071,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition weekend = Themes().Find("weekend");
             Assert.That(weekend.Name, Is.EqualTo("Weekend"));
             Assert.That(weekend.LevelIds, Is.EqualTo(StarterPack.WeekendIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(weekend.Visual.Environment, Is.EqualTo("day-off"));
             Assert.That(ThemeBefore("weekend"), Is.EqualTo("chores"), "on the shelf, after Chores");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
             {
@@ -4101,6 +4108,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition seasonal = Themes().Find("seasonal-chores");
             Assert.That(seasonal.Name, Is.EqualTo("Seasonal Chores"));
             Assert.That(seasonal.LevelIds, Is.EqualTo(StarterPack.SeasonalChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(seasonal.Visual.Environment, Is.EqualTo("village-yard"));
             Assert.That(ThemeBefore("seasonal-chores"), Is.EqualTo("weekend"), "on the shelf, after Weekend");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
             {
@@ -4137,6 +4145,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition cafe = Themes().Find("cafe");
             Assert.That(cafe.Name, Is.EqualTo("Cafe"));
             Assert.That(cafe.LevelIds, Is.EqualTo(StarterPack.CafeIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(cafe.Visual.Environment, Is.EqualTo("coffee-corner"));
             Assert.That(ThemeBefore("cafe"), Is.EqualTo("seasonal-chores"), "on the shelf, after Seasonal Chores");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
             {
@@ -4172,6 +4181,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition delivery = Themes().Find("delivery");
             Assert.That(delivery.Name, Is.EqualTo("Delivery"));
             Assert.That(delivery.LevelIds, Is.EqualTo(StarterPack.DeliveryIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(delivery.Visual.Environment, Is.EqualTo("dispatch-depot"));
             Assert.That(ThemeBefore("delivery"), Is.EqualTo("cafe"), "on the shelf, after Cafe");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
             {
@@ -4496,6 +4506,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition gym = Themes().Find("gym");
             Assert.That(gym.Name, Is.EqualTo("Gym"));
             Assert.That(gym.LevelIds, Is.EqualTo(StarterPack.GymIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(gym.Visual.Environment, Is.EqualTo("gym-hall"));
             Assert.That(ThemeBefore("gym"), Is.EqualTo("hobbies"), "on the shelf, after Hobbies");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
             {
@@ -4531,6 +4542,7 @@ namespace CubeHaul.Tests.EditMode
             ThemeDefinition symbols = Themes().Find("symbols");
             Assert.That(symbols.Name, Is.EqualTo("Symbols"));
             Assert.That(symbols.LevelIds, Is.EqualTo(StarterPack.SymbolIds), "the theme is the seventy-two, the easiest first");
+            Assert.That(symbols.Visual.Environment, Is.EqualTo("big-keyboard"));
             Assert.That(ThemeBefore("symbols"), Is.EqualTo("gym"), "on the shelf, after Gym");
             Assert.That(Themes().Themes.Last().ThemeId, Is.EqualTo("symbols"));
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]

@@ -45,6 +45,30 @@ namespace CubeHaul.Gameplay.Visual
         Aisle,
         /// <summary>The craft room's floor: a knitted throw, stitch by stitch, with bands of hearts, zigzags and dots.</summary>
         Knit,
+        /// <summary>The shopping street: warm brick paving laid in a herringbone.</summary>
+        Herringbone,
+        /// <summary>The market: a sackcloth weave printed with tomatoes, peppers and lemons.</summary>
+        Burlap,
+        /// <summary>The social feed: rows of pale speech bubbles with hearts, dots and lines of text.</summary>
+        Chat,
+        /// <summary>The lobby: large pale tiles with a green guide line, arrows and footprints set in.</summary>
+        Wayfinding,
+        /// <summary>The laundry room: soap suds, bubble against bubble.</summary>
+        Suds,
+        /// <summary>The tidy home: patterned cement tiles, a flower in each and a star where four meet.</summary>
+        Encaustic,
+        /// <summary>The weekend: rows of half suns, one behind the other.</summary>
+        Sunrise,
+        /// <summary>The village yard: four patches, blossom, sun, fallen leaves and snowflakes.</summary>
+        Seasons,
+        /// <summary>The cafe: a pale cloth with coffee beans and the rings cups leave.</summary>
+        Beans,
+        /// <summary>The depot: bubble wrap, row by row.</summary>
+        Bubblewrap,
+        /// <summary>The gym hall: a pale mint floor with the lines of three games.</summary>
+        Court,
+        /// <summary>The keyboard: staggered rows of pale keys with signs on them.</summary>
+        Keycaps,
     }
 
     /// <summary>

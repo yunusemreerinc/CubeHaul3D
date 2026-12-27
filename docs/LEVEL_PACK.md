@@ -9769,7 +9769,8 @@ dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkâ
   bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Lostra sandığı az küplü ve kolay çıktığı
   için ikinci sırada. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve neighborhood`; tema oyunun temalarının sonuna
-  eklenir, 2 bölümle açılır, kapağı Corner Shop. Kendi ortamı henüz yok, masayı gösteriyor.
+  eklenir, 2 bölümle açılır, kapağı Corner Shop. Kendi ortamı var:
+  `shopping-street` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -9820,7 +9821,8 @@ yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek
   bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Az ayrıntılı resimler (külah, tabure, kasa)
   kolay uçta. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve bazaar`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Awning. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Awning. Kendi ortamı var:
+  `market-day` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -9867,7 +9869,8 @@ turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayac�
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve social`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Notification Badge. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Notification Badge. Kendi ortamı var:
+  `social-feed` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -9914,7 +9917,8 @@ her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); 
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve indoor-signs`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Emergency Exit. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Emergency Exit. Kendi ortamı var:
+  `public-lobby` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -9962,7 +9966,8 @@ kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yaln�
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve laundry-symbols`; tema oyunun temalarının sonuna eklenir, 2
-  bölümle açılır, kapağı Wash at 30. Kendi ortamı henüz yok, masayı gösteriyor.
+  bölümle açılır, kapağı Wash at 30. Kendi ortamı var:
+  `laundry-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10009,7 +10014,8 @@ kendi çizimi; marka ve yazı yok.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Washing Dishes. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Washing Dishes. Kendi ortamı var:
+  `tidy-home` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10056,7 +10062,8 @@ projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve weekend`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Balcony Coffee. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Balcony Coffee. Kendi ortamı var:
+  `day-off` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10103,7 +10110,8 @@ erişte, pekmez, reçel), hasatlar, soba ile odun, kömür, kar ve bahar işleri
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve seasonal-chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Pepper String. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Pepper String. Kendi ortamı var:
+  `village-yard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10150,7 +10158,8 @@ numarasındaki 7.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve cafe`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Moka Pot. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Moka Pot. Kendi ortamı var:
+  `coffee-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10197,7 +10206,8 @@ firmasının renkleri olarak seçilmedi.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve delivery`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Parcel Box. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Parcel Box. Kendi ortamı var:
+  `dispatch-depot` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10632,7 +10642,8 @@ uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oy
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
   oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve gym`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Kettlebell. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı Kettlebell. Kendi ortamı var:
+  `gym-hall` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -10679,7 +10690,8 @@ bazıları ve bütün simgeler elle çizildi. Bir markanın tuşu (Windows ya da
   72 bölüm 24 oyunla ölçülen 18 kademeye dağılıyor, bu yüzden aynı oranda beşe kadar bölüm yan yana. Her bölümün beş
   zorluğu kendi aralığında.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve symbols`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı At Sign. Kendi ortamı henüz yok, masayı gösteriyor.
+  açılır, kapağı At Sign. Kendi ortamı var:
+  `big-keyboard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|

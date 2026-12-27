@@ -1099,6 +1099,198 @@ namespace CubeHaul.Gameplay.Environments
                 P("button-jar", 459, 262, "petalYellow", High, scale: 1.8), P("display-plane", 522, 320, "paintRed", High, scale: 1.5), P("yarn-ball", 460, 352, "paintGreen", High, scale: 1.7),
                 P("hoop-stand", 520, 420, "coral", High, scale: 1.5), P("paper-crane", 458, 432, "paintBlue", High, scale: 1.7), P("nest-box", 520, 508, "paintLilac", High, scale: 1.5),
                 P("button-jar", 461, 506, "coral", High, scale: 1.8));
+
+            // Neighborhood Shops. A brick street of little shops: a gumball machine, buckets of flowers, a shoeshine box, a bicycle and a chalkboard.
+            yield return Make("shopping-street", "Shopping Street", GroundKind.Herringbone, "#ffffff",
+                Light("#fcf6ef", 1.15, "#dbd5d1", "#b4a9a1", "#7a6d64"), AmbientKind.None, 0,
+                P("flower-bucket", 28.3, 509, "rose", scale: 1.65), P("gumball-machine", 65.4, 511.4, "paintRed", scale: 1.35), P("sidewalk-board", 104.5, 510.4, "paintYellow", scale: 1.75),
+                P("shoeshine-box", 318.8, 509, "gold", scale: 1.75), P("flower-bucket", 363.8, 508.7, "petalLilac", scale: 1.65), P("gumball-machine", 397.5, 511.4, "paintBlue", scale: 1.35),
+                P("gumball-machine", 46.2, 479.5, "paintGreen", Medium, scale: 0.5), P("flower-bucket", 90.4, 479.7, "coral", Medium, scale: 0.65), P("mailbox", 332.2, 479.4, "paintBlue", Medium, scale: 0.6),
+                P("sidewalk-board", 376.4, 479.3, "paintRed", Medium, scale: 0.65), P("gumball-machine", 4.8, 140, "paintGreen", Medium, scale: 0.7), P("flower-bucket", 415.4, 175, "coral", Medium, scale: 0.7),
+                P("mailbox", 4.6, 255, "paintBlue", Medium, scale: 0.95), P("sidewalk-board", 415.1, 290, "paintRed", Medium, scale: 0.6), P("gumball-machine", 4.8, 370, "paintGreen", Medium, scale: 0.7),
+                P("flower-bucket", 415.4, 405, "coral", Medium, scale: 0.7),
+                P("corner-shop", -35, 170, "paintRed", High, scale: 1.6), P("bicycle", -100, 215, "paintBlue", High, scale: 1.65), P("sidewalk-board", -41, 262, "coral", High, scale: 1.9),
+                P("corner-shop", -98.5, 320, "paintGreen", High, scale: 1.6), P("gumball-machine", -39.5, 352, "paintRed", High, scale: 1.8), P("corner-shop", -97, 420, "paintBlue", High, scale: 1.6),
+                P("flower-bucket", -38, 440, "petalYellow", High, scale: 1.9), P("corner-shop", -105, 506.6, "plum", High, scale: 1.6), P("shoeshine-box", -34.5, 512, "gold", High, scale: 1.9),
+                P("gumball-machine", 459.5, 170, "paintRed", High, scale: 1.8), P("corner-shop", 517, 215, "plum", High, scale: 1.6), P("corner-shop", 458, 262, "paintRed", High, scale: 1.6),
+                P("corner-shop", 523, 320, "paintGreen", High, scale: 1.6), P("flower-bucket", 456.5, 352, "petalYellow", High, scale: 1.9), P("bicycle", 521.5, 420, "teal", High, scale: 1.65),
+                P("sidewalk-board", 455, 440, "coral", High, scale: 1.9), P("corner-shop", 522, 506.6, "paintBlue", High, scale: 1.6), P("shoeshine-box", 459, 512, "gold", High, scale: 1.9));
+
+            // Bazaar. Sackcloth printed with the harvest: spices in sacks, a brass scale, tea on its tray, clay pots, stools and stalls.
+            yield return Make("market-day", "Market Day", GroundKind.Burlap, "#ffffff",
+                Light("#fcf6ef", 1.15, "#dad6d0", "#b3a99f", "#796d61"), AmbientKind.None, 0,
+                P("spice-sacks", 31.9, 509, "paintRed", scale: 1.75), P("tea-tray", 78.1, 505.7, "paintRed", scale: 1.45), P("plastic-stool", 113.7, 509, "paintBlue", scale: 1.75),
+                P("market-scale", 316, 509, "paintRed", scale: 1.5), P("clay-pots", 364.3, 503, "teal", scale: 1.5), P("plastic-stool", 400.8, 509, "coral", scale: 1.5),
+                P("plastic-stool", 46.2, 479.1, "paintGreen", Medium, scale: 0.75), P("tea-tray", 90.4, 479.5, "paintBlue", Medium, scale: 0.6), P("spice-sacks", 332.2, 479.2, "coral", Medium, scale: 0.8),
+                P("plastic-stool", 376.4, 479.1, "paintRed", Medium, scale: 0.75), P("plastic-stool", 4.6, 140, "paintGreen", Medium, scale: 0.6), P("tea-tray", 415.4, 175, "paintBlue", Medium, scale: 0.5),
+                P("spice-sacks", 4.6, 255, "coral", Medium, 90, scale: 0.65), P("plastic-stool", 415.4, 290, "paintRed", Medium, scale: 0.6), P("plastic-stool", 4.6, 370, "paintGreen", Medium, scale: 0.6),
+                P("tea-tray", 415.4, 405, "paintBlue", Medium, scale: 0.5),
+                P("fruit-stall", -35, 170, "paintBlue", High, scale: 1.6), P("market-trolley", -100, 215, "paintRed", High, scale: 1.85), P("spice-sacks", -41, 262, "pumpkin", High, scale: 1.8),
+                P("market-scale", -98.5, 320, "teal", High, scale: 1.6), P("fruit-stall", -39.5, 352, "paintRed", High, scale: 1.6), P("clay-pots", -97, 420, "paintBlue", High, scale: 1.9),
+                P("plastic-stool", -38, 440, "paintYellow", High, scale: 1.9), P("crop-crate", -105, 510, "paintRed", High, scale: 1.9), P("market-trolley", -34.5, 512, "paintGreen", High, scale: 1.85),
+                P("fruit-stall", 459.5, 170, "paintRed", High, scale: 1.6), P("crop-crate", 517, 215, "paintRed", High, scale: 1.9), P("fruit-stall", 458, 262, "paintBlue", High, scale: 1.6),
+                P("market-scale", 523, 320, "teal", High, scale: 1.6), P("plastic-stool", 456.5, 352, "paintYellow", High, scale: 1.9), P("fruit-stall", 521.5, 420, "paintGreen", High, scale: 1.6),
+                P("spice-sacks", 455, 440, "pumpkin", High, scale: 1.8), P("clay-pots", 522, 507.1, "paintBlue", High, scale: 1.9), P("market-trolley", 459, 512, "paintGreen", High, scale: 1.85));
+
+            // Social Media. Speech bubbles underfoot, a bell with its red badge, a camera, a ring light, a microphone and hearts.
+            yield return Make("social-feed", "Social Feed", GroundKind.Chat, "#ffffff",
+                Light("#f9f6f3", 1.15, "#d6d6d7", "#aeaaa8", "#726e6e"), AmbientKind.None, 0,
+                P("heart-bubble", 29.4, 509, "rose", scale: 1.75), P("bell-badge", 78, 507.4, "paintRed", scale: 1.45), P("podcast-mic", 116.1, 511.1, "paintBlue", scale: 1.5),
+                P("photo-camera", 311.8, 509, "paintLilac", scale: 1.65), P("heart-bubble", 357.4, 503, "paintBlue", scale: 1.65), P("ring-light", 398.1, 513.8, "petalPink", scale: 1.45),
+                P("podcast-mic", 46.2, 479.2, "teal", Medium, scale: 0.55), P("bell-badge", 90.4, 478.5, "paintRed", Medium, scale: 0.55), P("podcast-mic", 332.2, 479.2, "coral", Medium, scale: 0.55),
+                P("bell-badge", 376.4, 478.5, "paintBlue", Medium, scale: 0.55), P("podcast-mic", 4.6, 140, "teal", Medium, scale: 0.75), P("bell-badge", 417.2, 175, "paintRed", Medium, scale: 0.5),
+                P("podcast-mic", 4.6, 255, "coral", Medium, scale: 0.75), P("bell-badge", 417.2, 290, "paintBlue", Medium, scale: 0.5), P("podcast-mic", 4.6, 370, "teal", Medium, scale: 0.75),
+                P("bell-badge", 417.2, 405, "paintRed", Medium, scale: 0.5),
+                P("ring-light", -35, 170, "rose", High, scale: 1.85), P("photo-prints", -100, 215, "paintBlue", High, scale: 1.8), P("play-tile", -41, 262, "paintRed", High, scale: 1.9),
+                P("trend-chart", -98.5, 320, "coral", High, scale: 1.9), P("heart-bubble", -39.5, 352, "paintBlue", High, scale: 1.9), P("photo-camera", -97, 420, "teal", High, scale: 1.9),
+                P("bell-badge", -38, 440, "paintRed", High, scale: 1.9), P("play-tile", -105, 510, "paintLilac", High, scale: 1.9), P("smartphone", -34.5, 512, "paintBlue", High, scale: 1.9),
+                P("heart-bubble", 459.5, 170, "paintBlue", High, scale: 1.9), P("play-tile", 517, 215, "paintLilac", High, scale: 1.9), P("ring-light", 458, 262, "rose", High, scale: 1.85),
+                P("trend-chart", 523, 320, "coral", High, scale: 1.9), P("bell-badge", 456.5, 352, "paintRed", High, scale: 1.9), P("podcast-mic", 521.5, 420, "coral", High, scale: 1.9),
+                P("play-tile", 455, 440, "paintRed", High, scale: 1.9), P("photo-camera", 522, 510, "teal", High, scale: 1.9), P("smartphone", 459, 512, "paintBlue", High, scale: 1.9));
+
+            // Indoor Signs. A lobby with a green line to follow: the exit sign, an extinguisher, tickets, a camera, a floor map and a few steps.
+            yield return Make("public-lobby", "Public Lobby", GroundKind.Wayfinding, "#ffffff",
+                Light("#f8f7f1", 1.15, "#d4d8d4", "#acaca4", "#6f7168"), AmbientKind.None, 0,
+                P("fire-extinguisher", 33.5, 511.2, "paintRed", scale: 1.75), P("exit-sign", 90.4, 511.1, "paintGreen", scale: 1.75), P("ticket-stand", 313.1, 512.2, "paintRed", scale: 1.6),
+                P("sanitizer-post", 350.3, 510.4, "paintBlue", scale: 1.55), P("cctv-post", 389.7, 510.7, "paintBlue", scale: 1.3),
+                P("ticket-stand", 46.2, 478.4, "paintBlue", Medium, scale: 0.55), P("sanitizer-post", 90.4, 478.4, "teal", Medium, scale: 0.55), P("fire-extinguisher", 332.2, 479.5, "paintRed", Medium, scale: 0.65),
+                P("ticket-stand", 376.4, 478.4, "paintBlue", Medium, scale: 0.55), P("ticket-stand", 4.6, 140, "paintBlue", Medium, scale: 0.7), P("sanitizer-post", 415.4, 175, "teal", Medium, scale: 0.8),
+                P("fire-extinguisher", 4.8, 255, "paintRed", Medium, scale: 0.65), P("ticket-stand", 415.4, 290, "paintBlue", Medium, scale: 0.7), P("sanitizer-post", 4.6, 370, "teal", Medium, scale: 0.8),
+                P("fire-extinguisher", 415.2, 405, "paintRed", Medium, scale: 0.65),
+                P("step-stairs", -35, 170, "paintRed", High, scale: 1.85), P("floor-map", -100, 215, "teal", High, scale: 1.9), P("exit-sign", -41, 262, "paintGreen", High, scale: 1.9),
+                P("wet-floor-sign", -98.5, 320, "paintYellow", High, scale: 1.9), P("room-door", -39.5, 352, "paintBlue", High, scale: 1.9), P("cctv-post", -97, 420, "coral", High, scale: 1.75),
+                P("ticket-stand", -38, 440, "paintRed", High, scale: 1.9), P("floor-map", -105, 510, "paintBlue", High, scale: 1.9), P("rope-stand", -34.5, 512, "gold", High, scale: 1.9),
+                P("room-door", 459.5, 170, "paintBlue", High, scale: 1.9), P("floor-map", 517, 215, "paintBlue", High, scale: 1.9), P("step-stairs", 458, 262, "paintRed", High, scale: 1.85),
+                P("wet-floor-sign", 523, 320, "paintYellow", High, scale: 1.9), P("ticket-stand", 456.5, 352, "paintRed", High, scale: 1.9), P("fire-extinguisher", 521.5, 420, "paintRed", High, scale: 1.9),
+                P("exit-sign", 455, 440, "paintGreen", High, scale: 1.9), P("cctv-post", 522, 510, "coral", High, scale: 1.75), P("rope-stand", 459, 512, "gold", High, scale: 1.9));
+
+            // Laundry Symbols. Suds from wall to wall: a washing machine, a basket, an iron, detergent, a clothesline and pegs.
+            yield return Make("laundry-room", "Laundry Room", GroundKind.Suds, "#ffffff",
+                Light("#fcf6f1", 1.15, "#dbd5d3", "#b4a8a3", "#7a6c67"), AmbientKind.Bubbles, 16,
+                P("laundry-basket", 31.4, 508.5, "rose", scale: 1.65), P("detergent-bottle", 74.1, 509.8, "paintBlue", scale: 1.75), P("clothes-peg", 110.2, 509, "paintYellow", scale: 1.75),
+                P("steam-iron", 319.5, 509, "teal", scale: 1.75), P("clothes-peg", 363, 504.3, "paintRed", scale: 1.75), P("washing-machine", 396, 509.1, "rose", scale: 1.3),
+                P("clothes-peg", 46.2, 479.6, "woodLight", Medium, scale: 0.75), P("detergent-bottle", 90.4, 479, "paintGreen", Medium, scale: 0.65), P("clothes-peg", 332.2, 479.6, "paintBlue", Medium, scale: 0.75),
+                P("detergent-bottle", 376.4, 479, "rose", Medium, scale: 0.65), P("clothes-peg", 4.7, 140, "woodLight", Medium, scale: 0.9), P("detergent-bottle", 415.4, 175, "paintGreen", Medium, scale: 0.75),
+                P("clothes-peg", 4.7, 255, "paintBlue", Medium, scale: 0.9), P("detergent-bottle", 415.4, 290, "rose", Medium, scale: 0.75), P("clothes-peg", 4.7, 370, "woodLight", Medium, scale: 0.9),
+                P("detergent-bottle", 415.4, 405, "paintGreen", Medium, scale: 0.75),
+                P("clothesline", -35, 170, "rose", High, scale: 1.45), P("washing-machine", -100, 215, "paintBlue", High, scale: 1.8), P("wash-tub", -41, 262, "paintLilac", High, scale: 1.9),
+                P("laundry-basket", -98.5, 320, "paintGreen", High, scale: 1.9), P("detergent-bottle", -39.5, 352, "gold", High, scale: 1.9), P("clothesline", -97, 420, "paintBlue", High, scale: 1.45),
+                P("towel-stack", -38, 440, "petalPink", High, scale: 1.9), P("washing-machine", -105, 507.1, "teal", High, scale: 1.8), P("steam-iron", -34.5, 512, "paintRed", High, scale: 1.9),
+                P("detergent-bottle", 459.5, 170, "gold", High, scale: 1.9), P("washing-machine", 517, 215, "teal", High, scale: 1.8), P("clothesline", 458, 262, "rose", High, scale: 1.45),
+                P("laundry-basket", 523, 320, "paintGreen", High, scale: 1.9), P("towel-stack", 456.5, 352, "petalPink", High, scale: 1.9), P("wash-tub", 521.5, 420, "coral", High, scale: 1.9),
+                P("wash-tub", 455, 440, "paintLilac", High, scale: 1.9), P("clothesline", 522, 510, "paintBlue", High, scale: 1.45), P("steam-iron", 459, 512, "paintRed", High, scale: 1.9));
+
+            // Chores. Patterned tiles just mopped: a bucket and mop, a broom, a vacuum cleaner, clean dishes and a feather duster.
+            yield return Make("tidy-home", "Tidy Home", GroundKind.Encaustic, "#ffffff",
+                Light("#fcf6ef", 1.15, "#dbd5d0", "#b4a9a0", "#7a6d62"), AmbientKind.Bubbles, 8,
+                P("mop-bucket", 27.2, 511.5, "paintBlue", scale: 1.25), P("feather-duster", 64, 512.4, "petalPink", scale: 1.6), P("trash-bin", 104.3, 509.8, "paintGreen", scale: 1.35),
+                P("broom-dustpan", 312.9, 509.3, "paintRed", scale: 1.3), P("sponge-soap", 357.7, 503, "paintGreen", scale: 1.75), P("feather-duster", 397.4, 512.4, "teal", scale: 1.6),
+                P("sponge-soap", 46.2, 479.7, "rose", Medium, scale: 0.8), P("feather-duster", 90.4, 478.5, "paintLilac", Medium, scale: 0.55), P("sponge-soap", 332.2, 479.7, "teal", Medium, scale: 0.8),
+                P("sponge-soap", 376.4, 479.7, "rose", Medium, scale: 0.8), P("sponge-soap", 4.7, 140, "rose", Medium, scale: 0.5), P("feather-duster", 415.1, 175, "paintLilac", Medium, scale: 0.75),
+                P("mop-bucket", 4.9, 255, "paintRed", Medium, scale: 0.5), P("sponge-soap", 415.3, 290, "teal", Medium, scale: 0.5), P("sponge-soap", 4.7, 370, "rose", Medium, scale: 0.5),
+                P("feather-duster", 415.1, 405, "paintLilac", Medium, scale: 0.75),
+                P("vacuum-cleaner", -35, 170, "paintRed", High, scale: 1.9), P("dish-rack", -100, 215, "paintBlue", High, scale: 1.9), P("mop-bucket", -41, 262, "teal", High, scale: 1.65),
+                P("trash-bin", -98.5, 320, "paintGreen", High, scale: 1.85), P("broom-dustpan", -39.5, 352, "gold", High, scale: 1.8), P("vacuum-cleaner", -97, 420, "paintBlue", High, scale: 1.9),
+                P("dish-rack", -38, 440, "coral", High, scale: 1.9), P("feather-duster", -105, 510, "petalYellow", High, scale: 1.9), P("trash-bin", -34.5, 508.9, "coral", High, scale: 1.85),
+                P("broom-dustpan", 459.5, 170, "gold", High, scale: 1.8), P("feather-duster", 517, 215, "petalYellow", High, scale: 1.9), P("vacuum-cleaner", 458, 262, "paintRed", High, scale: 1.9),
+                P("trash-bin", 523, 320, "paintGreen", High, scale: 1.85), P("dish-rack", 456.5, 352, "coral", High, scale: 1.9), P("mop-bucket", 521.5, 420, "paintLilac", High, scale: 1.65),
+                P("mop-bucket", 455, 440, "teal", High, scale: 1.65), P("vacuum-cleaner", 522, 509.8, "paintBlue", High, scale: 1.9), P("trash-bin", 459, 508.9, "coral", High, scale: 1.85));
+
+            // Weekend. Rows of little suns: tea for two, popcorn, a board game, a parasol, a guitar and a hammock under the lights.
+            yield return Make("day-off", "Day Off", GroundKind.Sunrise, "#ffffff",
+                Light("#fbf6ee", 1.15, "#dad6cf", "#b2aa9e", "#786e60"), AmbientKind.None, 0,
+                P("teapot-set", 25.2, 506.2, "paintRed", scale: 1.5), P("popcorn-bucket", 68.4, 509.5, "paintRed", scale: 1.75), P("binoculars", 110.7, 509, "teal", scale: 1.75),
+                P("guitar-stand", 303, 515.2, "pumpkin", scale: 1.3), P("backgammon", 343.6, 503, "paintRed", scale: 1.75), P("popcorn-bucket", 393.1, 509.5, "paintBlue", scale: 1.75),
+                P("popcorn-bucket", 46.2, 478.9, "coral", Medium, scale: 0.65), P("binoculars", 90.4, 479.1, "paintBlue", Medium, scale: 0.85), P("popcorn-bucket", 332.2, 478.9, "paintGreen", Medium, scale: 0.65),
+                P("popcorn-bucket", 376.4, 478.9, "coral", Medium, scale: 0.65), P("popcorn-bucket", 4.9, 140, "coral", Medium, 90, scale: 0.75), P("binoculars", 415, 175, "paintBlue", Medium, 90),
+                P("popcorn-bucket", 4.9, 255, "paintGreen", Medium, 90, scale: 0.75), P("popcorn-bucket", 415.1, 290, "coral", Medium, 90, scale: 0.75), P("binoculars", 5, 370, "paintBlue", Medium, 90),
+                P("popcorn-bucket", 415.1, 405, "paintGreen", Medium, 90, scale: 0.75),
+                P("hammock", -35, 170, "paintBlue", High, scale: 1.3), P("beach-parasol", -100, 215, "paintRed", High, scale: 1.6), P("guitar-stand", -41, 262, "brick", High, scale: 1.65),
+                P("string-lights", -98.5, 320, "coral", High, scale: 1.3), P("teapot-set", -39.5, 352, "paintBlue", High, scale: 1.8), P("hammock", -97, 420, "paintRed", High, scale: 1.3),
+                P("beach-parasol", -38, 440, "teal", High, scale: 1.6), P("backgammon", -105, 509.2, "paintGreen", High, scale: 1.9), P("string-lights", -34.5, 512, "paintGreen", High, scale: 1.3),
+                P("teapot-set", 459.5, 170, "paintBlue", High, scale: 1.8), P("backgammon", 517, 215, "paintGreen", High, scale: 1.9), P("hammock", 458, 262, "paintBlue", High, scale: 1.3),
+                P("string-lights", 523, 320, "coral", High, scale: 1.3), P("beach-parasol", 456.5, 352, "teal", High, scale: 1.6), P("binoculars", 521.5, 420, "paintRed", High, scale: 1.9),
+                P("guitar-stand", 455, 440, "brick", High, scale: 1.65), P("hammock", 522, 510, "paintRed", High, scale: 1.3), P("string-lights", 459, 512, "paintGreen", High, scale: 1.3));
+
+            // Seasonal Chores. Four seasons patched together: jars of jam, grapes, a sheep, strings of peppers, firewood, hay and a cauldron.
+            yield return Make("village-yard", "Village Yard", GroundKind.Seasons, "#ffffff",
+                Light("#faf7ef", 1.15, "#d8d7d0", "#b0aba0", "#756f62"), AmbientKind.Leaves, 14,
+                P("preserve-jars", 41.6, 509, "paintRed", scale: 1.75), P("grape-basket", 99.4, 507.6, "plum", scale: 1.65), P("sheep", 309, 509, "paintRed", scale: 1.45),
+                P("preserve-jars", 351.2, 503, "gold", scale: 1.45), P("chopping-stump", 394.7, 509, "paintRed", scale: 1.45),
+                P("preserve-jars", 46.2, 479.9, "paintBlue", Medium, scale: 0.85), P("grape-basket", 90.4, 479.3, "leafLight", Medium, scale: 0.65), P("preserve-jars", 332.2, 479.9, "paintGreen", Medium, scale: 0.85),
+                P("grape-basket", 376.4, 479.3, "coral", Medium, scale: 0.65), P("preserve-jars", 4.8, 140, "paintBlue", Medium, 90, scale: 0.7), P("grape-basket", 415.4, 175, "leafLight", Medium, scale: 0.5),
+                P("preserve-jars", 4.8, 255, "paintGreen", Medium, 90, scale: 0.7), P("grape-basket", 415.4, 290, "coral", Medium, scale: 0.5), P("preserve-jars", 4.8, 370, "paintBlue", Medium, 90, scale: 0.7),
+                P("grape-basket", 415.4, 405, "leafLight", Medium, scale: 0.5),
+                P("pepper-frame", -35, 170, "paintRed", High, scale: 1.9), P("hay-bale", -100, 215, "woodDark", High, scale: 1.85), P("sheep", -41, 262, "paintBlue", High, scale: 1.9),
+                P("copper-cauldron", -98.5, 320, "paintRed", High, scale: 1.65), P("wood-stove", -39.5, 352, "paintRed", High, scale: 1.65), P("chopping-stump", -97, 420, "coral", High, scale: 1.9),
+                P("pepper-frame", -38, 440, "rose", High, scale: 1.9), P("grape-basket", -105, 507.9, "plum", High, scale: 1.9), P("hay-bale", -34.5, 502.3, "woodDark", High, scale: 1.85),
+                P("wood-stove", 459.5, 170, "paintRed", High, scale: 1.65), P("grape-basket", 517, 215, "plum", High, scale: 1.9), P("pepper-frame", 458, 262, "paintRed", High, scale: 1.9),
+                P("copper-cauldron", 523, 320, "paintRed", High, scale: 1.65), P("pepper-frame", 456.5, 352, "rose", High, scale: 1.9), P("copper-cauldron", 521.5, 420, "plum", High, scale: 1.65),
+                P("sheep", 455, 440, "paintBlue", High, scale: 1.9), P("chopping-stump", 522, 508.9, "coral", High, scale: 1.9), P("hay-bale", 459, 502.3, "woodDark", High, scale: 1.85));
+
+            // Cafe. Coffee beans and cup rings: a moka pot, a paper cup, a pour-over, a cake under glass and a table for two.
+            yield return Make("coffee-corner", "Coffee Corner", GroundKind.Beans, "#ffffff",
+                Light("#fbf6f0", 1.15, "#d9d6d1", "#b2a9a1", "#786e64"), AmbientKind.None, 0,
+                P("moka-pot", 29.7, 511.2, "paintRed", scale: 1.4), P("coffee-cup-togo", 69.3, 503, "paintGreen", scale: 1.75), P("cake-dome", 107.1, 509, "paintRed", scale: 1.35),
+                P("pour-over", 312.1, 509, "coral", scale: 1.7), P("coffee-cup-togo", 349.1, 503, "paintRed", scale: 1.75), P("coffee-sack", 389.5, 509, "brick", scale: 1.75),
+                P("coffee-cup-togo", 46.2, 479, "paintBlue", Medium, scale: 0.75), P("coffee-sack", 90.4, 479.8, "teal", Medium, scale: 0.7), P("coffee-cup-togo", 332.2, 479, "gold", Medium, scale: 0.75),
+                P("moka-pot", 376.4, 478.8, "coral", Medium, scale: 0.5), P("coffee-cup-togo", 4.8, 140, "paintBlue", Medium, scale: 0.8), P("coffee-sack", 415.5, 175, "teal", Medium, scale: 0.5),
+                P("coffee-cup-togo", 4.8, 255, "gold", Medium, scale: 0.8), P("moka-pot", 416.2, 290, "coral", Medium, scale: 0.5), P("coffee-cup-togo", 4.8, 370, "paintBlue", Medium, scale: 0.8),
+                P("coffee-sack", 415.5, 405, "teal", Medium, scale: 0.5),
+                P("bistro-set", -35, 170, "paintGreen", High, scale: 1.45), P("espresso-machine", -100, 215, "paintRed", High, scale: 1.8), P("coffee-sack", -41, 262, "paintBlue", High, scale: 1.9),
+                P("sidewalk-board", -98.5, 320, "coral", High, scale: 1.9), P("cake-dome", -39.5, 352, "petalPink", High, scale: 1.9), P("bistro-set", -97, 420, "coral", High, scale: 1.45),
+                P("espresso-machine", -38, 440, "teal", High, scale: 1.8), P("moka-pot", -105, 510, "gold", High, scale: 1.85), P("coffee-cup-togo", -34.5, 512, "brick", High, scale: 1.9),
+                P("cake-dome", 459.5, 170, "petalPink", High, scale: 1.9), P("moka-pot", 517, 215, "gold", High, scale: 1.85), P("bistro-set", 458, 262, "paintGreen", High, scale: 1.45),
+                P("sidewalk-board", 523, 320, "coral", High, scale: 1.9), P("espresso-machine", 456.5, 352, "teal", High, scale: 1.8), P("pour-over", 521.5, 420, "paintBlue", High, scale: 1.9),
+                P("coffee-sack", 455, 440, "paintBlue", High, scale: 1.9), P("bistro-set", 522, 510, "coral", High, scale: 1.45), P("coffee-cup-togo", 459, 512, "brick", High, scale: 1.9));
+
+            // Delivery. Bubble wrap underfoot: a scooter, a loaded hand truck, a sack of mail, a helmet, letters and a van.
+            yield return Make("dispatch-depot", "Dispatch Depot", GroundKind.Bubblewrap, "#ffffff",
+                Light("#faf7f1", 1.15, "#d7d6d5", "#afaaa5", "#736f6a"), AmbientKind.None, 0,
+                P("courier-helmet", 27.5, 507.7, "coneOrange", scale: 1.6), P("mail-sack", 68.7, 508.7, "paintBlue", scale: 1.55), P("thermal-bag", 108.7, 509, "paintRed", scale: 1.55),
+                P("parcel", 312.2, 509, "coral", scale: 1.75), P("hand-truck", 352.4, 512.9, "paintBlue", scale: 1.45), P("courier-helmet", 392.7, 507.7, "paintBlue", scale: 1.6),
+                P("envelope-stack", 46.2, 479.9, "paintBlue", Medium, scale: 0.85), P("courier-helmet", 90.4, 479.9, "paintRed", Medium, scale: 0.7), P("mail-sack", 332.2, 479.4, "coral", Medium, scale: 0.6),
+                P("envelope-stack", 376.4, 479.9, "teal", Medium, scale: 0.85), P("envelope-stack", 3.7, 140, "paintBlue", Medium, scale: 0.5), P("courier-helmet", 415.7, 175, "paintRed", Medium, scale: 0.5),
+                P("mail-sack", 4.6, 255, "coral", Medium, scale: 0.55), P("envelope-stack", 416.3, 290, "teal", Medium, scale: 0.5), P("envelope-stack", 3.7, 370, "paintBlue", Medium, scale: 0.5),
+                P("courier-helmet", 415.7, 405, "paintRed", Medium, scale: 0.5),
+                P("delivery-scooter", -35, 170, "paintRed", High, scale: 1.7), P("delivery-van", -100, 215, "paintBlue", High, scale: 1.55), P("mail-sack", -41, 262, "paintRed", High, scale: 1.9),
+                P("hand-truck", -98.5, 320, "coral", High, scale: 1.9), P("envelope-stack", -39.5, 352, "paintBlue", High, scale: 1.9), P("delivery-van", -97, 420, "gold", High, scale: 1.55),
+                P("thermal-bag", -38, 440, "teal", High, scale: 1.9), P("delivery-scooter", -105, 510, "teal", High, scale: 1.7), P("parcel", -34.5, 508.7, "paintBlue", High, scale: 1.9),
+                P("envelope-stack", 459.5, 170, "paintBlue", High, scale: 1.9), P("delivery-scooter", 517, 215, "teal", High, scale: 1.7), P("delivery-scooter", 458, 262, "paintRed", High, scale: 1.7),
+                P("hand-truck", 523, 320, "coral", High, scale: 1.9), P("thermal-bag", 456.5, 352, "teal", High, scale: 1.9), P("courier-helmet", 521.5, 420, "coneOrange", High, scale: 1.9),
+                P("mail-sack", 455, 440, "paintRed", High, scale: 1.9), P("delivery-van", 522, 510, "gold", High, scale: 1.55), P("parcel", 459, 508.7, "paintBlue", High, scale: 1.9));
+
+            // Gym. A hall floor with the lines of three games: kettlebells, a ball, a mat, a treadmill, a bench and a bike.
+            yield return Make("gym-hall", "Gym Hall", GroundKind.Court, "#ffffff",
+                Light("#f9f7f1", 1.15, "#d5d7d3", "#adaba3", "#717067"), AmbientKind.None, 0,
+                P("kettlebell", 24.2, 509, "paintRed", scale: 1.55), P("yoga-mat", 71.4, 503, "paintLilac", scale: 1.75), P("shaker-bottle", 114.7, 509, "paintBlue", scale: 1.75),
+                P("exercise-ball", 312.6, 509, "coral", scale: 1.55), P("gym-bag", 364.3, 506, "paintBlue", scale: 1.75), P("shaker-bottle", 404.1, 509, "gold", scale: 1.75),
+                P("shaker-bottle", 46.2, 479.2, "paintGreen", Medium, scale: 0.8), P("kettlebell", 90.4, 479.1, "paintBlue", Medium, scale: 0.6), P("shaker-bottle", 332.2, 479.2, "coral", Medium, scale: 0.8),
+                P("kettlebell", 376.4, 479.1, "gold", Medium, scale: 0.6), P("shaker-bottle", 4.8, 140, "paintGreen", Medium, scale: 0.95), P("kettlebell", 415.3, 175, "paintBlue", Medium, scale: 0.6),
+                P("shaker-bottle", 4.8, 255, "coral", Medium, scale: 0.95), P("kettlebell", 415.3, 290, "gold", Medium, scale: 0.6), P("shaker-bottle", 4.8, 370, "paintGreen", Medium, scale: 0.95),
+                P("kettlebell", 415.3, 405, "paintBlue", Medium, scale: 0.6),
+                P("treadmill", -35, 170, "paintRed", High, scale: 1.55), P("weight-bench", -100, 215, "paintBlue", High, scale: 1.4), P("kettlebell", -41, 262, "teal", High, scale: 1.9),
+                P("exercise-bike", -98.5, 320, "paintYellow", High, scale: 1.9), P("exercise-ball", -39.5, 352, "paintLilac", High, scale: 1.9), P("weight-bench", -97, 420, "coral", High, scale: 1.4),
+                P("treadmill", -38, 440, "paintBlue", High, scale: 1.55), P("gym-bag", -105, 510, "paintRed", High, scale: 1.85), P("yoga-mat", -34.5, 512, "teal", High, scale: 1.9),
+                P("exercise-ball", 459.5, 170, "paintLilac", High, scale: 1.9), P("gym-bag", 517, 215, "paintRed", High, scale: 1.85), P("treadmill", 458, 262, "paintRed", High, scale: 1.55),
+                P("exercise-bike", 523, 320, "paintYellow", High, scale: 1.9), P("treadmill", 456.5, 352, "paintBlue", High, scale: 1.55), P("exercise-bike", 521.5, 420, "coral", High, scale: 1.9),
+                P("kettlebell", 455, 440, "teal", High, scale: 1.9), P("weight-bench", 522, 510, "coral", High, scale: 1.4), P("yoga-mat", 459, 512, "teal", High, scale: 1.9));
+
+            // Symbols. A keyboard for a floor: key caps with arrows, a hash and a percent sign, a question mark and an exclamation mark.
+            yield return Make("big-keyboard", "Big Keyboard", GroundKind.Keycaps, "#ffffff",
+                Light("#faf6f3", 1.15, "#d7d6d8", "#afa9a9", "#746e6f"), AmbientKind.None, 0,
+                P("question-mark", 18.3, 509, "paintBlue", scale: 1.55), P("arrow-keys", 65.5, 503, "paintLilac", scale: 1.55), P("hash-key", 114.7, 509, "coral", scale: 1.55),
+                P("percent-key", 310.8, 508.7, "teal", scale: 1.75), P("exclamation-mark", 345.5, 514.5, "paintRed", scale: 1.65), P("enter-key", 387.2, 509, "paintBlue", scale: 1.75),
+                P("exclamation-mark", 46.2, 478.6, "gold", Medium, scale: 0.55), P("exclamation-mark", 90.4, 478.6, "teal", Medium, scale: 0.55), P("hash-key", 332.2, 477.4, "paintGreen", Medium),
+                P("exclamation-mark", 376.4, 478.6, "gold", Medium, scale: 0.55), P("hash-key", 4.7, 140, "paintGreen", Medium, scale: 0.55), P("exclamation-mark", 415.3, 175, "gold", Medium, scale: 0.85),
+                P("percent-key", 4.7, 255, "paintRed", Medium, scale: 0.55), P("exclamation-mark", 415.3, 290, "teal", Medium, scale: 0.85), P("hash-key", 4.7, 370, "paintGreen", Medium, scale: 0.55),
+                P("exclamation-mark", 415.3, 405, "gold", Medium, scale: 0.85),
+                P("space-key", -35, 170, "paintBlue", High, scale: 1.35), P("question-mark", -100, 215, "coral", High, scale: 1.9), P("enter-key", -41, 262, "paintGreen", High, scale: 1.9),
+                P("asterisk-sign", -98.5, 320, "gold", High, scale: 1.9), P("arrow-keys", -39.5, 352, "teal", High, scale: 1.35), P("exclamation-mark", -97, 420, "rose", High, scale: 1.9),
+                P("percent-key", -38, 440, "paintLilac", High, scale: 1.9), P("hash-key", -105, 507.3, "paintYellow", High, scale: 1.9), P("question-mark", -34.5, 512, "plum", High, scale: 1.9),
+                P("arrow-keys", 459.5, 170, "teal", High, scale: 1.35), P("hash-key", 517, 215, "paintYellow", High, scale: 1.9), P("space-key", 458, 262, "paintBlue", High, scale: 1.35),
+                P("asterisk-sign", 523, 320, "gold", High, scale: 1.9), P("percent-key", 456.5, 352, "paintLilac", High, scale: 1.9), P("space-key", 521.5, 420, "coral", High, scale: 1.35),
+                P("enter-key", 455, 440, "paintGreen", High, scale: 1.9), P("exclamation-mark", 522, 510, "rose", High, scale: 1.9), P("question-mark", 459, 512, "plum", High, scale: 1.9));
         }
     }
 }

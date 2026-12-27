@@ -1,7 +1,7 @@
 # Temaya Özel 3D Ortamlar (Görev 39)
 
-Oyundaki her tema ve raftaki 80 temanın 68'i, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor
-ve birkaç ortam parçacığı. Raftaki 12 temanın henüz ortamı yok.
+Oyundaki ve raftaki her tema, oyun alanının çevresinde kendi ortamını gösteriyor: zemin, ışık, dekor ve birkaç ortam
+parçacığı.
 
 Ortam yalnızca bir görünüş:
 
@@ -23,9 +23,8 @@ Ortam yalnızca bir görünüş:
 
 (Fruits ve Food önizlemesi; Unity ekran görüntüsü değil, bkz. Bölüm 9.)
 
-- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Oyunda öyle bir tema yok; rafta 12 tane var:
-  Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Gym ve Symbols. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
-- Raftaki 80 temanın (`LevelShelf/themes.json`) 68'inin kendi ortamı var: Numbers'ınki yukarıda, öteki 67'si
+- Ortam adlandırmayan tema düz ahşap masayı (`table`) gösteriyor. Şu an öyle bir tema yok. Bir temaya ortam vermek themes.json'da tek satırlık bir değişiklik.
+- Raftaki 80 temanın (`LevelShelf/themes.json`) hepsinin kendi ortamı var: Numbers'ınki yukarıda, öteki 79'u
   [Bölüm 9](#9-raftaki-temaların-ortamları)'da. Bölümleri oyuna alındığında ortamları hazır.
 
 ## 1. Veri: `environments.json`
@@ -41,14 +40,14 @@ duruyor; bir test dosyanın onun bayt bayt yazılmış hali olduğunu denetliyor
       "props": [ { "kind": "tree", "x": 40, "y": 506, "color": "leaf", "detail": "low" }, … ] } ] }
 ```
 
-- **Zemin (`ground`):** `wood`, `grass`, `tiles` ya da `GroundPattern.Themes.cs`'deki 44 zeminden biri (Bölüm 1.3).
+- **Zemin (`ground`):** `wood`, `grass`, `tiles` ya da temalara özel 68 zeminden biri (Bölüm 1.3).
 - **Zemin tonu (`groundTint`):** Zemin dokusunu çarpıyor. Temanın kendi `tableTint` değeri de üstüne çarpıyor.
 - **Işık (`light`):** Güneşin rengi ve gücü ile üç ortam rengi. Güneşin yönü her ortamda aynı: sol üstten.
 - **Ortam parçacığı (`ambient`):** `none`, `leaves`, `petals`, `dust`, `snow`, `bubbles` ya da `confetti`, aynı anda
   yaşayan en fazla sayıyla.
 - **Dekor (`props`):**
-  - Her prop'un bir türü var: `PropKinds`, 287 tür. İlk 29'unu `PropBuilder` kuruyor, raf temalarının, Fruits'in ve Food'un
-    258'i veri (`PropModels`, Bölüm 1.4).
+  - Her prop'un bir türü var: `PropKinds`, 461 tür. İlk 29'unu `PropBuilder` kuruyor, raf temalarının, Fruits'in ve Food'un
+    432'si veri (`PropModels`, Bölüm 1.4).
   - Merkezi tasarım koordinatıyla veriliyor (420×900 tasarım ekranı, y aşağı doğru).
   - İsteğe bağlı alanlar: `yaw` (derece) ve `scale` (0,5–2,5).
   - `color` ortak paletten bir isim.
@@ -89,8 +88,9 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
 
 ### 1.3 Zeminler: `GroundPattern`
 
-- 59 zemin var: ahşap, çim, karo, raf temaları için 54 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
-  (`gingham`). Son 56'sı `GroundPattern.Themes.cs`'de.
+- 71 zemin var: ahşap, çim, karo, raf temaları için 66 desen, Fruits'in yoncası (`clover`) ve Food'un kareli örtüsü
+  (`gingham`). Bunların 56'sı `GroundPattern.Themes.cs`'de, günlük hayat temalarının 12'si
+  (`herringbone` … `keycaps`) `GroundPattern.Daily.cs`'de.
 - Her biri kodla üretilen 256×256 bir doku; 240 tasarım biriminde bir tekrar ediyor.
 - Testler her zeminde şunları denetliyor: iki yönde de dikişsiz, her üretimde aynı baytlar, ortalama parlaklık 0,7'nin
   üstünde.
@@ -104,7 +104,8 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
   yazılmıyor, dolayısıyla modelle uyuşmaması mümkün değil.
 - Küre, koni, piramit ve yarım küre `PropBuilder`'da az üçgenle bir kez kuruluyor ve paylaşılıyor. Unity'nin küresi 768
   üçgen, buradaki 288. En ağır ortam High'da yaklaşık 90 bin, Low'da yaklaşık 17 bin üçgen.
-- Yeni tür: `PropModels`'a bir `Add(...)` satırı.
+- Yeni tür: `PropModels`'a bir `Add(...)` satırı. Günlük hayat temalarının (Neighborhood Shops … Symbols) modelleri
+  `PropModels.Daily.cs`'de.
 
 ## 2. Oyun alanı korunuyor: `EnvironmentRules`
 
@@ -223,7 +224,7 @@ yükümlülüğü de yok.
 
 ## 7. Testler
 
-- **EditMode — `EnvironmentTests`, 83 test:**
+- **EditMode — `EnvironmentTests`, 107 test:**
   - dosya = Builtin, bayt bayt
   - ilk temalar, Fruits ve Food → kendi ortamları; ortamsız tema masada kalıyor
   - Low'da bile ayırt edilme
@@ -235,14 +236,14 @@ yükümlülüğü de yok.
   - parçacık bantları oyun alanından ve çubuklardan uzak
   - Low/Medium/High prop, gölge ve parçacık kuralları
   - palet ve ışık dili
-  - dikişsiz, deterministik, açık renk zeminler: 59'unun hepsi
+  - dikişsiz, deterministik, açık renk zeminler: 71'inin hepsi
   - bozuk dosyalar: 21 durum
   - themes.json şema 2 ve geri uyumluluk
   - ortam yalnızca görünüş: oturumda ortam alanı yok
 - **PlayMode — `EnvironmentSceneTests`, 9 test:**
   - her tür kendi kutusunda ve collider'sız
   - 7 tema × Low/Medium/High
-  - ortamı olan 74 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
+  - ortamı olan 86 tema × Low/Medium/High: kendi ortamı, zemini, parçacığı ve üçgen sınırı
   - aynı temanın sonraki bölümü bir şey kurmuyor; kalite değişince yeniden kuruluyor; efektler kapalı
   - 10 ekranda kurulan geometri oyun alanını ve çubukları kapatmıyor, ortamı olan her temada
   - 6 tur × 8 tema × 3 kalite boyunca bellek sabit
@@ -350,6 +351,18 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 | Barbershop | `barber-corner` | kırmızı ve mavi küçük karolu, üstünde saç telleri olan sekizgen karo (`octagons`) | köpüklü tıraş takımı, taraklı kavanoz, rulo havlu, berber direği, su spreyi; geniş ekranda berber koltuğu, kurutma kaskı | toz |
 | Grocery | `grocery-aisle` | ok, barkod ve fiyat etiketi desenli açık renk karo (`aisle`) | konserve yığını, un paketi, yağ şişesi, damacana; geniş ekranda market arabası, dolu sepet, market rafı | toz |
 | Hobbies | `craft-room` | ilmek ilmek örgü örtü: kalpli, zikzaklı, benekli şeritler (`knit`) | yün yumağı ve şişler, düğme kavanozu, kâğıt turna; geniş ekranda el tezgâhı, kuş evi, nakış kasnağı, model uçak | toz |
+| Neighborhood Shops | `shopping-street` | balık sırtı döşenmiş sıcak tonlu tuğla kaldırım (`herringbone`) | çiçek kovası, sakız makinesi, kara tahta, boyacı sandığı; geniş ekranda çizgili tenteli dükkânlar, sepetli bisiklet | — |
+| Bazaar | `market-day` | üstüne domates, biber, limon basılmış çuval bezi (`burlap`) | baharat çuvalları, askılı tepside çay, plastik tabure, kefeli terazi, toprak kaplar; geniş ekranda tezgâhlar, pazar arabası, sebze kasası | — |
+| Social Media | `social-feed` | konuşma balonları: kalp, onay, ses kaydı, üç nokta (`chat`) | kalpli balon, rozetli zil, mikrofon, fotoğraf makinesi, halka ışık; geniş ekranda oynat düğmesi, baskı fotoğraflar, yükselen grafik | — |
+| Indoor Signs | `public-lobby` | yeşil yol çizgili, oklu, yuvarlak işaretli açık renk karo (`wayfinding`) | yangın söndürücü, çıkış levhası, numaratör, el dezenfektanı, güvenlik kamerası; geniş ekranda kat planı, basamaklar, kapı, şerit | — |
+| Laundry Symbols | `laundry-room` | üst üste sabun köpükleri (`suds`) | çamaşır sepeti, deterjan, mandal, ütü, çamaşır makinesi; geniş ekranda çamaşır ipi, leğen ve tokaç tahtası, havlular | kabarcık |
+| Chores | `tidy-home` | çiçekli, yıldızlı desenli karo (`encaustic`) | paspas ve kovası, tüy toz alıcı, çöp kutusu, süpürge ve faraş, sünger ve sabun; geniş ekranda elektrikli süpürge, bulaşıklık | kabarcık |
+| Weekend | `day-off` | sıra sıra yarım güneşler (`sunrise`) | çaydanlık ve ince belli bardaklar, patlamış mısır, dürbün, gitar, tavla; geniş ekranda hamak, plaj şemsiyesi, ışık dizisi | — |
+| Seasonal Chores | `village-yard` | dört mevsim yaması: çiçek, güneş, yaprak, kar tanesi (`seasons`) | kavanozlar, üzüm sepeti, koyun, odun kütüğü ve balta; geniş ekranda biber dizisi, saman balyası, salça kazanı, soba | yaprak |
+| Cafe | `coffee-corner` | kahve çekirdekleri ve fincan izleri (`beans`) | moka pot, karton bardak, fanuslu pasta, filtre kahve, kahve paketi; geniş ekranda iki kişilik masa, espresso makinesi, kara tahta | — |
+| Delivery | `dispatch-depot` | patlatmalı naylon, birkaçı patlamış (`bubblewrap`) | kurye kaskı, posta çuvalı, termal çanta, koli, el arabası; geniş ekranda kurye motosikleti, kargo minibüsü, zarflar | — |
+| Gym | `gym-hall` | üç ayrı oyunun çizgileri olan açık renk salon parkesi (`court`) | gülle (kettlebell), yoga matı, matara, pilates topu, spor çantası; geniş ekranda koşu bandı, halter sehpası, kondisyon bisikleti | — |
+| Symbols | `big-keyboard` | sıra sıra klavye tuşları (`+`, `#`, `%`, oklar…) (`keycaps`) | ok tuşları, `#`, `%` ve Enter tuşları, soru ve ünlem işareti; geniş ekranda boşluk tuşu, yıldız işareti | — |
 
 ![Mother's Day](environments/mothers-day.jpg)
 
@@ -374,6 +387,10 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 ![Grocery](environments/grocery.jpg)
 
 ![Hobbies](environments/hobbies.jpg)
+
+![Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores](environments/daily-1.jpg)
+
+![Weekend, Seasonal Chores, Cafe, Delivery, Gym, Symbols](environments/daily-2.jpg)
 
 ### Önizleme
 

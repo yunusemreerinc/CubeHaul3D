@@ -420,70 +420,70 @@
       "name": "Neighborhood Shops",
       "unlockAfter": 2,
       "levels": ["nbh-corner-shop", "nbh-shoeshine-box", "nbh-greengrocer", "nbh-florist", "nbh-butcher-shop", "nbh-pharmacy", "nbh-bookshop", "nbh-toy-shop", "nbh-bike-shop", "nbh-locksmith", "nbh-optician", "nbh-stationery-shop", "nbh-hair-salon", "nbh-tea-house", "nbh-doner-shop", "nbh-nut-shop", "nbh-dry-cleaner", "nbh-glassware-shop", "nbh-phone-shop", "nbh-hardware-store", "nbh-haberdashery", "nbh-herbalist", "nbh-print-shop", "nbh-diner"],
-      "visual": { "cover": "nbh-corner-shop", "cardColor": "#c75b39", "cardShade": "#8a3e27", "boardColor": "#f9f1ea", "tableTint": "#f4ebe2", "truckVariant": "standard" }
+      "visual": { "cover": "nbh-corner-shop", "cardColor": "#c75b39", "cardShade": "#8a3e27", "boardColor": "#f9f1ea", "tableTint": "#f4ebe2", "truckVariant": "standard", "environment": "shopping-street" }
     },
     {
       "themeId": "bazaar",
       "name": "Bazaar",
       "unlockAfter": 2,
       "levels": ["bzr-seed-cone", "bzr-plastic-stool", "bzr-produce-crate", "bzr-paper-bag", "bzr-scale-weights", "bzr-string-bag", "bzr-parsley-bunch", "bzr-tea-tray", "bzr-tarp", "bzr-lace-stall", "bzr-pottery-stall", "bzr-spice-sacks", "bzr-awning", "bzr-hanging-stall-lamp", "bzr-sapling-stall", "bzr-tasting-slice", "bzr-shopping-trolley", "bzr-gozleme-griddle", "bzr-cash-tin", "bzr-market-setup", "bzr-closing-time-sale", "bzr-cookware-stall", "bzr-shouting-vendor", "bzr-headscarf-stall"],
-      "visual": { "cover": "bzr-awning", "cardColor": "#d9822b", "cardShade": "#94561a", "boardColor": "#f8f0de", "tableTint": "#f3e9d4", "truckVariant": "standard" }
+      "visual": { "cover": "bzr-awning", "cardColor": "#d9822b", "cardShade": "#94561a", "boardColor": "#f8f0de", "tableTint": "#f3e9d4", "truckVariant": "standard", "environment": "market-day" }
     },
     {
       "themeId": "social",
       "name": "Social Media",
       "unlockAfter": 2,
       "levels": ["soc-read-receipts", "soc-typing-indicator", "soc-trending-arrow", "soc-notification-badge", "soc-follow-button", "soc-voice-message", "soc-story-ring", "soc-profile-picture", "soc-sticker", "soc-last-seen", "soc-poll", "soc-floating-hearts", "soc-photo-filter", "soc-live-stream", "soc-emoji-reaction", "soc-gif", "soc-verification-code", "soc-photo-carousel", "soc-video-call", "soc-group-chat", "soc-timeline", "soc-audio-room", "soc-post-grid", "soc-spoiler-blur"],
-      "visual": { "cover": "soc-notification-badge", "cardColor": "#5b8def", "cardShade": "#345aa6", "boardColor": "#f0f3fd", "tableTint": "#e6ebfa", "truckVariant": "standard" }
+      "visual": { "cover": "soc-notification-badge", "cardColor": "#5b8def", "cardShade": "#345aa6", "boardColor": "#f0f3fd", "tableTint": "#e6ebfa", "truckVariant": "standard", "environment": "social-feed" }
     },
     {
       "themeId": "indoor-signs",
       "name": "Indoor Signs",
       "unlockAfter": 2,
       "levels": ["ins-emergency-exit", "ins-push-sign", "ins-pull-sign", "ins-stairs-sign", "ins-open-sign", "ins-closed-sign", "ins-fire-alarm", "ins-wet-floor", "ins-no-pets", "ins-no-food-or-drink", "ins-no-photography", "ins-remove-shoes", "ins-do-not-touch", "ins-staff-only", "ins-assembly-point", "ins-nursing-room", "ins-wash-your-hands", "ins-cctv-sign", "ins-take-a-number", "ins-prayer-room", "ins-mind-the-step", "ins-occupied-vacant", "ins-opening-hours", "ins-you-are-here-map"],
-      "visual": { "cover": "ins-emergency-exit", "cardColor": "#00936b", "cardShade": "#00634a", "boardColor": "#eef8f3", "tableTint": "#e1f1e9", "truckVariant": "standard" }
+      "visual": { "cover": "ins-emergency-exit", "cardColor": "#00936b", "cardShade": "#00634a", "boardColor": "#eef8f3", "tableTint": "#e1f1e9", "truckVariant": "standard", "environment": "public-lobby" }
     },
     {
       "themeId": "laundry-symbols",
       "name": "Laundry Symbols",
       "unlockAfter": 2,
       "levels": ["lau-bleach-allowed", "lau-wash-30", "lau-line-dry", "lau-iron-low", "lau-dry-flat", "lau-non-chlorine-bleach", "lau-wash-40", "lau-drip-dry", "lau-gentle-wash", "lau-hand-wash-symbol", "lau-iron-medium", "lau-tumble-dry-low", "lau-do-not-wash", "lau-wash-90", "lau-do-not-iron", "lau-wet-clean", "lau-tumble-dry-normal", "lau-wash-60", "lau-do-not-bleach", "lau-dry-in-shade", "lau-iron-high", "lau-do-not-dry-clean", "lau-dry-clean", "lau-do-not-tumble-dry"],
-      "visual": { "cover": "lau-wash-30", "cardColor": "#c9638a", "cardShade": "#8c3f5e", "boardColor": "#fcf1f4", "tableTint": "#f8e6eb", "truckVariant": "standard" }
+      "visual": { "cover": "lau-wash-30", "cardColor": "#c9638a", "cardShade": "#8c3f5e", "boardColor": "#fcf1f4", "tableTint": "#f8e6eb", "truckVariant": "standard", "environment": "laundry-room" }
     },
     {
       "themeId": "chores",
       "name": "Chores",
       "unlockAfter": 2,
       "levels": ["cho-taking-out-trash", "cho-washing-balcony", "cho-kneading-dough", "cho-repotting-plant", "cho-folding-laundry", "cho-duvet-cover-struggle", "cho-fluffing-pillows", "cho-sewing-a-button", "cho-polishing-shoes", "cho-chopping-vegetables", "cho-washing-dishes", "cho-hanging-laundry", "cho-shopping-list", "cho-clearing-the-table", "cho-seasonal-wardrobe-swap", "cho-pet-bath", "cho-tidying-toys", "cho-setting-the-table", "cho-hanging-curtains", "cho-sorting-laundry", "cho-drying-dishes", "cho-cleaning-oven", "cho-organizing-closet", "cho-organizing-pantry"],
-      "visual": { "cover": "cho-washing-dishes", "cardColor": "#e08a5b", "cardShade": "#9c5935", "boardColor": "#fdf3ec", "tableTint": "#fae9de", "truckVariant": "standard" }
+      "visual": { "cover": "cho-washing-dishes", "cardColor": "#e08a5b", "cardShade": "#9c5935", "boardColor": "#fdf3ec", "tableTint": "#fae9de", "truckVariant": "standard", "environment": "tidy-home" }
     },
     {
       "themeId": "weekend",
       "name": "Weekend",
       "unlockAfter": 2,
       "levels": ["wkd-seaside-walk", "wkd-friends-meetup", "wkd-forest-hike", "wkd-tree-planting", "wkd-sleeping-in", "wkd-coffee-fortune", "wkd-movie-night", "wkd-beach-cleanup", "wkd-tea-time", "wkd-birdwatching", "wkd-afternoon-nap", "wkd-gardening-day", "wkd-tea-garden", "wkd-shelter-visit", "wkd-concert", "wkd-pajama-day", "wkd-flea-market", "wkd-karaoke-night", "wkd-rainy-day-in", "wkd-family-sunday-dinner", "wkd-long-breakfast", "wkd-balcony-coffee", "wkd-game-night", "wkd-street-festival"],
-      "visual": { "cover": "wkd-balcony-coffee", "cardColor": "#e3b341", "cardShade": "#9c7620", "boardColor": "#fdf8e2", "tableTint": "#faf1cf", "truckVariant": "standard" }
+      "visual": { "cover": "wkd-balcony-coffee", "cardColor": "#e3b341", "cardShade": "#9c7620", "boardColor": "#fdf8e2", "tableTint": "#faf1cf", "truckVariant": "standard", "environment": "day-off" }
     },
     {
       "themeId": "seasonal-chores",
       "name": "Seasonal Chores",
       "unlockAfter": 2,
       "levels": ["szn-walnut-harvest", "szn-tea-picking", "szn-shoveling-snow", "szn-making-tomato-paste", "szn-pickling", "szn-making-jam", "szn-cutting-noodles", "szn-highland-migration", "szn-boiling-molasses", "szn-chopping-firewood", "szn-grape-harvest", "szn-sheep-shearing", "szn-olive-harvest", "szn-hazelnut-picking", "szn-hay-bale", "szn-sun-drying-tomatoes", "szn-pepper-string", "szn-setting-up-stove", "szn-winter-coal", "szn-spring-cleaning", "szn-carpet-washing", "szn-sorting-beans", "szn-rolling-yufka", "szn-drying-grapes"],
-      "visual": { "cover": "szn-pepper-string", "cardColor": "#7f9b3c", "cardShade": "#566b26", "boardColor": "#f3f6e6", "tableTint": "#e9eed7", "truckVariant": "standard" }
+      "visual": { "cover": "szn-pepper-string", "cardColor": "#7f9b3c", "cardShade": "#566b26", "boardColor": "#f3f6e6", "tableTint": "#e9eed7", "truckVariant": "standard", "environment": "village-yard" }
     },
     {
       "themeId": "cafe",
       "name": "Cafe",
       "unlockAfter": 2,
       "levels": ["caf-paper-cup", "caf-barista", "caf-table-flower", "caf-cafe-menu", "caf-sugar-cube", "caf-coffee-stirrer", "caf-tip-jar", "caf-pour-over", "caf-moka-pot", "caf-cup-lid", "caf-napkin-holder", "caf-cup-sleeve", "caf-coffee-beans", "caf-milk-frother", "caf-serving-tray", "caf-order-pager", "caf-cake-dome", "caf-bar-stool", "caf-named-cup", "caf-coffee-bag", "caf-coffee-ring-stain", "caf-chocolate-syrup", "caf-saucer", "caf-table-number"],
-      "visual": { "cover": "caf-moka-pot", "cardColor": "#a9744a", "cardShade": "#744b2b", "boardColor": "#fbf2e7", "tableTint": "#f7e9d8", "truckVariant": "standard" }
+      "visual": { "cover": "caf-moka-pot", "cardColor": "#a9744a", "cardShade": "#744b2b", "boardColor": "#fbf2e7", "tableTint": "#f7e9d8", "truckVariant": "standard", "environment": "coffee-corner" }
     },
     {
       "themeId": "delivery",
       "name": "Delivery",
       "unlockAfter": 2,
       "levels": ["dlv-wrong-address", "dlv-hand-truck", "dlv-courier", "dlv-box-stack", "dlv-delivery-bag", "dlv-packing-tape", "dlv-bubble-wrap", "dlv-parcel-box", "dlv-doorstep-parcel", "dlv-mail-sack", "dlv-parcel-tracking", "dlv-signature-pad", "dlv-damaged-box", "dlv-cash-on-delivery", "dlv-return-label", "dlv-unboxing", "dlv-packing-peanuts", "dlv-missed-delivery-note", "dlv-letter-slot", "dlv-padded-envelope", "dlv-courier-helmet", "dlv-packing-station", "dlv-warehouse-shelves", "dlv-poly-mailer"],
-      "visual": { "cover": "dlv-parcel-box", "cardColor": "#5f8fb4", "cardShade": "#3d6485", "boardColor": "#eef4f9", "tableTint": "#e0eaf3", "truckVariant": "standard" }
+      "visual": { "cover": "dlv-parcel-box", "cardColor": "#5f8fb4", "cardShade": "#3d6485", "boardColor": "#eef4f9", "tableTint": "#e0eaf3", "truckVariant": "standard", "environment": "dispatch-depot" }
     },
     {
       "themeId": "commute",
@@ -553,14 +553,14 @@
       "name": "Gym",
       "unlockAfter": 2,
       "levels": ["gym-treadmill", "gym-exercise-bike", "gym-elliptical-trainer", "gym-battle-ropes", "gym-aerobic-step", "gym-weight-bench", "gym-exercise-ball", "gym-yoga-mat", "gym-leg-press", "gym-kettlebell", "gym-jump-rope", "gym-resistance-band", "gym-weight-plate", "gym-squat-rack", "gym-foam-roller", "gym-medicine-ball", "gym-pull-up-bar", "gym-suspension-trainer", "gym-protein-bar", "gym-gym-bag", "gym-protein-shaker", "gym-ab-roller", "gym-chalk-bag", "gym-lifting-belt"],
-      "visual": { "cover": "gym-kettlebell", "cardColor": "#3fae8a", "cardShade": "#237059", "boardColor": "#ebf9f3", "tableTint": "#dbf3e9", "truckVariant": "standard" }
+      "visual": { "cover": "gym-kettlebell", "cardColor": "#3fae8a", "cardShade": "#237059", "boardColor": "#ebf9f3", "tableTint": "#dbf3e9", "truckVariant": "standard", "environment": "gym-hall" }
     },
     {
       "themeId": "symbols",
       "name": "Symbols",
       "unlockAfter": 2,
       "levels": ["sym-inverted-question-mark", "sym-underscore", "sym-enter-key", "sym-vertical-bar", "sym-comma", "sym-guillemets", "sym-section-sign", "sym-pound-sign", "sym-lira-sign", "sym-hash-sign", "sym-space-bar", "sym-shift-key", "sym-backtick", "sym-rupee-sign", "sym-round-brackets", "sym-left-arrow-key", "sym-ellipsis", "sym-acute-accent", "sym-semicolon", "sym-question-mark", "sym-plus-sign", "sym-dollar-sign", "sym-diaeresis", "sym-equals-sign", "sym-degree-sign", "sym-control-key", "sym-apostrophe", "sym-menu-key", "sym-colon", "sym-ampersand", "sym-exclamation-mark", "sym-angle-brackets", "sym-inverted-exclamation-mark", "sym-down-arrow-key", "sym-e-acute", "sym-tilde", "sym-period", "sym-euro-sign", "sym-up-arrow-key", "sym-fn-key", "sym-hyphen", "sym-quotation-marks", "sym-backslash", "sym-at-sign", "sym-asterisk", "sym-tab-key", "sym-right-arrow-key", "sym-end-key", "sym-yen-sign", "sym-page-down-key", "sym-caret", "sym-percent-sign", "sym-pilcrow", "sym-function-keys", "sym-one-half-sign", "sym-scroll-lock-key", "sym-page-up-key", "sym-caps-lock-key", "sym-backspace-key", "sym-num-lock-key", "sym-media-keys", "sym-home-key", "sym-slash", "sym-alt-gr-key", "sym-insert-key", "sym-escape-key", "sym-square-brackets", "sym-delete-key", "sym-alt-key", "sym-pause-key", "sym-print-screen-key", "sym-curly-braces"],
-      "visual": { "cover": "sym-at-sign", "cardColor": "#5b6ee1", "cardShade": "#34429c", "boardColor": "#eef1ff", "tableTint": "#e0e6fb", "truckVariant": "standard" }
+      "visual": { "cover": "sym-at-sign", "cardColor": "#5b6ee1", "cardShade": "#34429c", "boardColor": "#eef1ff", "tableTint": "#e0e6fb", "truckVariant": "standard", "environment": "big-keyboard" }
     }
   ]
 }
