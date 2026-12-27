@@ -82,6 +82,7 @@
 - **Cafe:** kafede görülen 24 şey, kağıt bardaktan masa numarasına, kolaydan uzmana; rafta (§3.71).
 - **Delivery:** bir kolinin yolda karşılaştığı 24 şey, yanlış adresten kargo poşetine, kolaydan uzmana; rafta (§3.72).
 - **Gym:** spor salonunda görülen 24 şey, koşu bandından ağırlık kemerine, kolaydan uzmana; rafta (§3.73).
+- **Symbols:** klavyedeki 72 tuş: @ & ₺ { } gibi karakterler ve Enter, Shift, oklar gibi tuşlar, kolaydan uzmana; rafta (§3.74).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -112,7 +113,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9460 bölüm var: oyunda 563'ü (562'si Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8897'si (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9532 bölüm var: oyunda 563'ü (562'si Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 8969'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -10137,6 +10138,101 @@ uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oy
 | 23 | **Chalk Bag** | `level-9453-gym-chalk-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %38 | Expert |
 | 24 | **Lifting Belt** | `level-9454-gym-lifting-belt.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
 
+### 3.74 Symbols: klavye karakterleri ve tuşları (rafta)
+
+Symbols teması 72 bölüm: klavyenin karakterleri (44) ve iş yapan tuşları (28), her biri büyük bir tuş kapağında, kolaydan
+uzmana (`Tools/level-art/draw_symbols.py`, kaynaklar `LevelSources/symbols/`). Rakamlar Numbers'ta, harfler (Türkçeler dahil)
+Letters'ta olduğu için burada yok. Karakterler ve tuş yazıları oyunun kendi yazı tipiyle (Nunito Black, OFL) yazıldı,
+bazıları ve bütün simgeler elle çizildi. Bir markanın tuşu (Windows ya da Apple logosu) yok.
+
+- **Tahta:** 48×48. Açık mavi (`#d9e2f5`) her resimde var; 2304 küp, 4–8 renk. Resimler doğrudan 48×48 çizildi.
+- **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 8'den çok renk bulursa durur.
+- **Bölümler:** ¿, alt çizgi, Enter, |, virgül, «», §, £, ₺, #, boşluk, Shift, ters kesme, ₹, (), sol ok, …, ´,
+  noktalı virgül, ?, +, $, ¨, =, °, Ctrl, kesme, menü, iki nokta, &, !, küçüktür-büyüktür, ¡, aşağı ok, é, dalga,
+  nokta, €, yukarı ok, Fn, tire, tırnak, ters bölü, @, yıldız, Tab, sağ ok, End, ¥, Page Down, ^, %, ¶, F1–F4, ½,
+  Scroll Lock, Page Up, Caps Lock, Backspace, Num Lock, medya tuşları, Home, /, Alt Gr, Insert, Esc, [], Delete, Alt,
+  Pause, Print Screen ve {}.
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %29'a: hiçbir bölüm öncekinden kolay değil.
+  72 bölüm 24 oyunla ölçülen 18 kademeye dağılıyor, bu yüzden aynı oranda beşe kadar bölüm yan yana. Her bölümün beş
+  zorluğu kendi aralığında.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve symbols`; tema oyunun temalarının sonuna eklenir, 2 bölümle
+  açılır, kapağı At Sign. Kendi ortamı henüz yok, masayı gösteriyor.
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Inverted Question Mark** | `level-9461-sym-inverted-question-mark.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 2 | **Underscore** | `level-9462-sym-underscore.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %100 | Easy |
+| 3 | **Enter Key** | `level-9463-sym-enter-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %100 | Easy |
+| 4 | **Vertical Bar** | `level-9464-sym-vertical-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 5 | **Comma** | `level-9465-sym-comma.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %96 | Easy |
+| 6 | **Guillemets** | `level-9466-sym-guillemets.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
+| 7 | **Section Sign** | `level-9467-sym-section-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %96 | Easy |
+| 8 | **Pound Sign** | `level-9468-sym-pound-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %92 | Easy |
+| 9 | **Lira Sign** | `level-9469-sym-lira-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %92 | Easy |
+| 10 | **Hash Sign** | `level-9470-sym-hash-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %92 | Easy |
+| 11 | **Space Bar** | `level-9471-sym-space-bar.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %92 | Easy |
+| 12 | **Shift Key** | `level-9472-sym-shift-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 13 | **Backtick** | `level-9473-sym-backtick.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
+| 14 | **Rupee Sign** | `level-9474-sym-rupee-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 15 | **Round Brackets** | `level-9475-sym-round-brackets.level.json` | 48×48 | 2304 | 6 | all | 5 | 58 | %88 | Medium |
+| 16 | **Left Arrow Key** | `level-9476-sym-left-arrow-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %83 | Medium |
+| 17 | **Ellipsis** | `level-9477-sym-ellipsis.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
+| 18 | **Acute Accent** | `level-9478-sym-acute-accent.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 19 | **Semicolon** | `level-9479-sym-semicolon.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %83 | Medium |
+| 20 | **Question Mark** | `level-9480-sym-question-mark.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %79 | Medium |
+| 21 | **Plus Sign** | `level-9481-sym-plus-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 22 | **Dollar Sign** | `level-9482-sym-dollar-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %79 | Medium |
+| 23 | **Diaeresis** | `level-9483-sym-diaeresis.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %79 | Medium |
+| 24 | **Equals Sign** | `level-9484-sym-equals-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 25 | **Degree Sign** | `level-9485-sym-degree-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
+| 26 | **Control Key** | `level-9486-sym-control-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %75 | Medium |
+| 27 | **Apostrophe** | `level-9487-sym-apostrophe.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
+| 28 | **Menu Key** | `level-9488-sym-menu-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %75 | Medium |
+| 29 | **Colon** | `level-9489-sym-colon.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %71 | Medium |
+| 30 | **Ampersand** | `level-9490-sym-ampersand.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %71 | Medium |
+| 31 | **Exclamation Mark** | `level-9491-sym-exclamation-mark.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %71 | Medium |
+| 32 | **Angle Brackets** | `level-9492-sym-angle-brackets.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %71 | Medium |
+| 33 | **Inverted Exclamation Mark** | `level-9493-sym-inverted-exclamation-mark.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %67 | Medium |
+| 34 | **Down Arrow Key** | `level-9494-sym-down-arrow-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %67 | Medium |
+| 35 | **E Acute** | `level-9495-sym-e-acute.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
+| 36 | **Tilde** | `level-9496-sym-tilde.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %67 | Medium |
+| 37 | **Period** | `level-9497-sym-period.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %62 | Hard |
+| 38 | **Euro Sign** | `level-9498-sym-euro-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
+| 39 | **Up Arrow Key** | `level-9499-sym-up-arrow-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %62 | Hard |
+| 40 | **Fn Key** | `level-9500-sym-fn-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %62 | Hard |
+| 41 | **Hyphen** | `level-9501-sym-hyphen.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %58 | Hard |
+| 42 | **Quotation Marks** | `level-9502-sym-quotation-marks.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %58 | Hard |
+| 43 | **Backslash** | `level-9503-sym-backslash.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %58 | Hard |
+| 44 | **At Sign** | `level-9504-sym-at-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %58 | Hard |
+| 45 | **Asterisk** | `level-9505-sym-asterisk.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
+| 46 | **Tab Key** | `level-9506-sym-tab-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 47 | **Right Arrow Key** | `level-9507-sym-right-arrow-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %54 | Hard |
+| 48 | **End Key** | `level-9508-sym-end-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %54 | Hard |
+| 49 | **Yen Sign** | `level-9509-sym-yen-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 50 | **Page Down Key** | `level-9510-sym-page-down-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %50 | Hard |
+| 51 | **Caret** | `level-9511-sym-caret.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 52 | **Percent Sign** | `level-9512-sym-percent-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %50 | Hard |
+| 53 | **Pilcrow** | `level-9513-sym-pilcrow.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %50 | Hard |
+| 54 | **Function Keys** | `level-9514-sym-function-keys.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %46 | Hard |
+| 55 | **One Half Sign** | `level-9515-sym-one-half-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
+| 56 | **Scroll Lock Key** | `level-9516-sym-scroll-lock-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %46 | Hard |
+| 57 | **Page Up Key** | `level-9517-sym-page-up-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %46 | Hard |
+| 58 | **Caps Lock Key** | `level-9518-sym-caps-lock-key.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %42 | Expert |
+| 59 | **Backspace Key** | `level-9519-sym-backspace-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %42 | Expert |
+| 60 | **Num Lock Key** | `level-9520-sym-num-lock-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 61 | **Media Keys** | `level-9521-sym-media-keys.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %42 | Expert |
+| 62 | **Home Key** | `level-9522-sym-home-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
+| 63 | **Slash** | `level-9523-sym-slash.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %38 | Expert |
+| 64 | **Alt Gr Key** | `level-9524-sym-alt-gr-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
+| 65 | **Insert Key** | `level-9525-sym-insert-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
+| 66 | **Escape Key** | `level-9526-sym-escape-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %33 | Expert |
+| 67 | **Square Brackets** | `level-9527-sym-square-brackets.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %33 | Expert |
+| 68 | **Delete Key** | `level-9528-sym-delete-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
+| 69 | **Alt Key** | `level-9529-sym-alt-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 70 | **Pause Key** | `level-9530-sym-pause-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %29 | Expert |
+| 71 | **Print Screen Key** | `level-9531-sym-print-screen-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %29 | Expert |
+| 72 | **Curly Braces** | `level-9532-sym-curly-braces.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %29 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -10201,7 +10297,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (562 bölüm; emekli Strawberry ile 563 bölüm ve klasiklerin 2515 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery ve Gym** (8897 bölüm, 44485 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Gym ve Symbols** (8969 bölüm, 44845 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.
