@@ -291,10 +291,10 @@ Sahnedeki garaj testleri PlayMode'da (`GarageSceneTests`); bunlar yalnızca Unit
 
 ## Tema ortamları
 
-Oyundaki ve raftaki her tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`),
+Oyundaki her tema, oyun alanının çevresinde kendi 3D ortamını gösteriyor: Animals doğal yaşam (`wild`),
 Nature bahçe (`garden`), Cars minyatür şehir ve garaj (`town`), Letters çalışma masası (`desk`), Fruits meyve bahçesi
-(`orchard`), Food piknik (`picnic`). Raftaki 56 temanın da kendi ortamı hazır (atölye, deniz tabanı, ay üssü, kış,
-sınıf…).
+(`orchard`), Food piknik (`picnic`). Raftaki 69 temanın 59'unun da kendi ortamı hazır (atölye, deniz tabanı, ay
+üssü, kış, sınıf…); en yeni 10'unun henüz yok, onlar düz ahşap masayı gösteriyor.
 
 - **Yalnızca görünüş:** Zemin, ışık, dekor ve ortam parçacığı değişiyor. Rotalar, tahta koordinatları ve dokunmalar
   değişmiyor.
