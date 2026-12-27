@@ -1083,6 +1083,22 @@ namespace CubeHaul.Gameplay.Environments
                 P("shopping-cart", 461, 170, "paintBlue", High, scale: 1.6), P("grocery-shelf", 519, 215, "coral", High, scale: 1.5), P("can-pyramid", 459, 262, "petalYellow", High, scale: 1.6),
                 P("shopping-basket", 522, 320, "paintRed", High, scale: 1.6), P("flour-bag", 460, 352, "paintBlue", High, scale: 1.8), P("refill-jug", 520, 420, "teal", High, scale: 1.6),
                 P("oil-bottle", 458, 432, "paintGreen", High, scale: 1.8), P("shopping-cart", 520, 508, "paintLilac", High, scale: 1.6), P("shopping-basket", 461, 506, "coral", High, scale: 1.5));
+
+            // The hobbies. A knitted throw; wool and needles, a jar of buttons, paper cranes, a hoop, a loom, a birdhouse and a model plane.
+            yield return Make("craft-room", "Craft Room", GroundKind.Knit, "#ffffff",
+                Light("#fff4e6", 1.15, "#ded8d2", "#b6aca2", "#7c7066"), AmbientKind.Dust, 8,
+                P("yarn-ball", 28, 510, "coral", scale: 1.05), P("button-jar", 72, 511, "paintBlue", scale: 1.2), P("paper-crane", 111, 511, "paintRed", scale: 0.95),
+                P("paper-crane", 311, 511, "paintGreen", scale: 0.95), P("button-jar", 353, 511, "paintLilac", scale: 1.2), P("yarn-ball", 397, 510, "teal", scale: 1.05),
+                P("button-jar", 50, 478.5, "paintRed", Medium, scale: 0.7), P("paper-crane", 90.4, 479, "petalLilac", Medium, scale: 0.55), P("yarn-ball", 332.2, 479, "paintBlue", Medium, scale: 0.55),
+                P("button-jar", 376.4, 478.5, "teal", Medium, scale: 0.7), P("button-jar", 4.8, 140, "paintGreen", Medium, scale: 0.55), P("yarn-ball", 415.2, 175, "paintRed", Medium, scale: 0.5),
+                P("button-jar", 4.8, 255, "coral", Medium, scale: 0.55), P("button-jar", 415.2, 290, "coral", Medium, scale: 0.55), P("yarn-ball", 4.8, 370, "paintLilac", Medium, scale: 0.5),
+                P("button-jar", 415.2, 405, "paintLilac", Medium, scale: 0.55), P("hand-loom", -41, 170, "paintBlue", High, scale: 1.5), P("nest-box", -102, 215, "paintRed", High, scale: 1.5),
+                P("paper-crane", -40, 262, "petalLilac", High, scale: 1.7), P("yarn-ball", -100, 320, "coral", High, scale: 1.7), P("hoop-stand", -37, 350, "paintLilac", High, scale: 1.5),
+                P("hand-loom", -100, 420, "paintGreen", High, scale: 1.5), P("button-jar", -40, 436, "paintRed", High, scale: 1.8), P("display-plane", -102, 508, "teal", High, scale: 1.5),
+                P("yarn-ball", -40, 503, "paintBlue", High, scale: 1.6), P("nest-box", 461, 170, "teal", High, scale: 1.5), P("hand-loom", 519, 215, "coral", High, scale: 1.5),
+                P("button-jar", 459, 262, "petalYellow", High, scale: 1.8), P("display-plane", 522, 320, "paintRed", High, scale: 1.5), P("yarn-ball", 460, 352, "paintGreen", High, scale: 1.7),
+                P("hoop-stand", 520, 420, "coral", High, scale: 1.5), P("paper-crane", 458, 432, "paintBlue", High, scale: 1.7), P("nest-box", 520, 508, "paintLilac", High, scale: 1.5),
+                P("button-jar", 461, 506, "coral", High, scale: 1.8));
         }
     }
 }

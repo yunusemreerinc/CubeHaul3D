@@ -89,6 +89,7 @@ namespace CubeHaul.Gameplay.Visual
                 case GroundKind.Kilim: return Kilim;
                 case GroundKind.Octagons: return Octagons;
                 case GroundKind.Aisle: return Aisle;
+                case GroundKind.Knit: return Knit;
                 default: throw new ArgumentOutOfRangeException(nameof(kind));
             }
         }
@@ -971,6 +972,35 @@ namespace CubeHaul.Gameplay.Visual
                 c = Mix(c, Rgb(0xfbfaf6), 0.9 * Cover(Math.Max(Math.Abs(u - 3.5) - 6, Math.Min(Math.Abs(v + 2.6), Math.Abs(v - 2.6)) - 1)));
             }
             return Shade(c, Grain(x, y, 86, -0.025));
+        }
+
+        // Twelve stitches by fifteen rows, the lowest row first: a band of dots, a zigzag and a row of hearts.
+        static readonly string[] Knitting =
+        {
+            "............", "a.a.a.a.a.a.", "............", "..b.....b...", ".bbb...bbb..", "bbbbb.bbbbb.", "bb.bb.bb.bb.", "............",
+            "cccccccccccc", "............", "d.....d.....", ".d...d.d...d", "..d.d...d.d.", "...d.....d..", "cccccccccccc",
+        };
+
+        // A knitted throw: columns of V-shaped stitches, eight units to a row, their colours read from the chart above.
+        static (byte, byte, byte) Knit(double x, double y)
+        {
+            const double wide = 10, tall = 8;
+            int i = (int)Math.Floor(x / wide);
+            double u = x - i * wide - wide / 2, a = Math.Abs(u), t = y - a * 1.1;
+            int j = (int)Math.Floor(t / tall);
+            double v = t - j * tall - tall / 2;
+            (byte, byte, byte) yarn;
+            switch (Knitting[((j % 15) + 15) % 15][((i % 12) + 12) % 12])
+            {
+                case 'a': yarn = Rgb(0xb4cbdc); break;
+                case 'b': yarn = Rgb(0xe9b6ae); break;
+                case 'c': yarn = Rgb(0xbdd2ac); break;
+                case 'd': yarn = Rgb(0xe8cf93); break;
+                default: yarn = Rgb(0xf3ebdd); break;
+            }
+            // Each leg of the V is a plump slanted loop; the wool goes darker in the gaps round it.
+            double leg = Math.Max(Math.Abs(a - 2.5) / 2.5, Math.Abs(v) / (tall / 2));
+            return Shade(yarn, -0.1 * Math.Pow(leg, 6) + Grain(x, y, 87, -0.03));
         }
 
         static (byte, byte, byte) Confetti(double x, double y)

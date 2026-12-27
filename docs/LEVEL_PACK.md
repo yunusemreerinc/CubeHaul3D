@@ -89,6 +89,7 @@
 - **Celebrations:** bayramlardan, düğünlerden ve aile günlerinden 24 şey, kolaydan uzmana; rafta (§3.78).
 - **Barbershop:** berberden ve kuaförden 24 şey, kolaydan uzmana; rafta (§3.79).
 - **Grocery:** market raflarından 24 şey, kolaydan uzmana; rafta (§3.80).
+- **Hobbies:** 24 hobi, kolaydan uzmana; rafta (§3.81).
 - **Animals'a 48 hayvan daha:** kuşlar, küçük memeliler, sazan, böcekler ve örümcekler; tema artık 142 klasik bölüm; oyunda
   (§3 Animals).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
@@ -121,7 +122,7 @@
   girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`,
   `-6` için `5690067b0`, `-7` için `e723d0b84`).
 
-Toplam 9670 bölüm var: oyunda 605'i (604'ü Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9065'i (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
+Toplam 9694 bölüm var: oyunda 605'i (604'ü Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 9089'u (§6). cube-hunt'ın 10 bölümü değişmedi; yayın kilidi bunu denetliyor. Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -10491,6 +10492,49 @@ film, buzdolabı poşeti ve kibrit; kolaydan uzmana (`Tools/level-art/draw_groce
 | 23 | **Chili Flakes** | `level-9621-chili-flakes.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
 | 24 | **Baking Powder** | `level-9622-baking-powder.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %33 | Expert |
 
+### 3.81 Hobbies: hobiler (rafta)
+
+Hobbies teması 24 bölüm: örgü şişi, model uçak, pul albümü, origami, boncuk işi, makrome, ebru, kum boyama, kuş evi yapımı,
+teraryum, deri işi, nakış kasnağı, goblen, keçe işi, albüm süsleme, uzaktan kumandalı araba, taş boyama, ahşap yakma, lino
+baskı, karanlık oda, madeni para albümü, tığ işi, quilling ve minyatür figür boyama; kolaydan uzmana
+(`Tools/level-art/draw_hobbies.py`, kaynaklar `LevelSources/hobbies/`). Çizimlerin hepsi bu projenin kendi çizimi: yapılan
+şey, yanında onu yapan aletle. Pullarda ve paralarda ülke bayrağı, arması ya da portre yok; düz resimler var.
+
+- **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–12 renk.
+- **Kimlikler:** öneksiz (`origami`, `rc-car` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
+  değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+  bölüm var. Beş zorluğun hepsi bandında.
+- **Tema:** `hobbies`, hardal sarısı kart, kapak Embroidery Hoop, iki Grocery bölümünden sonra açılıyor. Kendi ortamı var:
+  `craft-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve hobbies` (§6).
+
+| # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | **Origami** | `level-9671-origami.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 2 | **Knitting Needles** | `level-9672-knitting-needles.level.json` | 48×48 | 2304 | 10 | all | 5 | 76 | %100 | Easy |
+| 3 | **Macrame** | `level-9673-macrame.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 4 | **Birdhouse Building** | `level-9674-birdhouse-building.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %96 | Easy |
+| 5 | **Miniature Painting** | `level-9675-miniature-painting.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %92 | Easy |
+| 6 | **Pyrography** | `level-9676-pyrography.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %92 | Easy |
+| 7 | **Sand Art** | `level-9677-sand-art.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
+| 8 | **RC Car** | `level-9678-rc-car.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %83 | Medium |
+| 9 | **Leatherwork** | `level-9679-leatherwork.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
+| 10 | **Model Airplane** | `level-9680-model-airplane.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %79 | Medium |
+| 11 | **Needle Felting** | `level-9681-needle-felting.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 12 | **Terrarium** | `level-9682-terrarium.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 13 | **Cross-Stitch** | `level-9683-cross-stitch.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %71 | Medium |
+| 14 | **Crochet Hook** | `level-9684-crochet-hook.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %67 | Medium |
+| 15 | **Embroidery Hoop** | `level-9685-embroidery-hoop.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %67 | Medium |
+| 16 | **Beading** | `level-9686-beading.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %62 | Hard |
+| 17 | **Paper Quilling** | `level-9687-paper-quilling.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %58 | Hard |
+| 18 | **Linocut** | `level-9688-linocut.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %58 | Hard |
+| 19 | **Coin Album** | `level-9689-coin-album.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %54 | Hard |
+| 20 | **Ebru Marbling** | `level-9690-ebru-marbling.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %50 | Hard |
+| 21 | **Darkroom** | `level-9691-darkroom.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %46 | Hard |
+| 22 | **Scrapbooking** | `level-9692-scrapbooking.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 23 | **Painted Rocks** | `level-9693-painted-rocks.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %38 | Expert |
+| 24 | **Stamp Album** | `level-9694-stamp-album.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %33 | Expert |
+
 ## 4. Testler
 
 | Test | Nerede | Ne sınar |
@@ -10555,7 +10599,7 @@ görmek mümkün. Unity'de:
 ## 6. Raf: oyuna bağlı olmayan temalar
 
 Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (604 bölüm; emekli Strawberry ile 605 bölüm ve klasiklerin 2725 zorluk dosyası).
-**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop ve Grocery** (9065 bölüm, 45325 zorluk dosyası) rafta, `LevelShelf/`:
+**Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery ve Hobbies** (9089 bölüm, 45445 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler
   görmüyor. Testler yaklaşık 9.400'den birkaç yüze iniyor.

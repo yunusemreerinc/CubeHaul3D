@@ -540,6 +540,13 @@
       "unlockAfter": 2,
       "levels": ["ketchup", "mustard", "water-jug", "sugar-bag", "flour", "yeast-packet", "chewing-gum", "zip-bag", "semolina", "matches", "cling-film", "lentils", "olive-oil", "tahini-halva", "tea-packet", "coffee-jar", "chickpeas", "aluminium-foil", "chips-bag", "bulgur", "sunflower-oil", "paper-towel", "chili-flakes", "baking-powder"],
       "visual": { "cover": "sunflower-oil", "cardColor": "#4f8f2f", "cardShade": "#2f5a1a", "boardColor": "#f4faef", "tableTint": "#e7f3de", "truckVariant": "standard", "environment": "grocery-aisle" }
+    },
+    {
+      "themeId": "hobbies",
+      "name": "Hobbies",
+      "unlockAfter": 2,
+      "levels": ["origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography", "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium", "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut", "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album"],
+      "visual": { "cover": "embroidery-hoop", "cardColor": "#c98a1b", "cardShade": "#865808", "boardColor": "#fdf7ea", "tableTint": "#f7ecd3", "truckVariant": "standard", "environment": "craft-room" }
     }
   ]
 }

@@ -43,6 +43,8 @@ namespace CubeHaul.Gameplay.Visual
         Octagons,
         /// <summary>The grocery's aisle: pale floor tiles, some with an arrow, a bar code or a price tag laid into them.</summary>
         Aisle,
+        /// <summary>The craft room's floor: a knitted throw, stitch by stitch, with bands of hearts, zigzags and dots.</summary>
+        Knit,
     }
 
     /// <summary>

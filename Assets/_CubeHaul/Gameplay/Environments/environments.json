@@ -2945,6 +2945,47 @@
         { "kind": "shopping-cart", "x": 520, "y": 508, "color": "paintLilac", "detail": "high", "scale": 1.6 },
         { "kind": "shopping-basket", "x": 461, "y": 506, "color": "coral", "detail": "high", "scale": 1.5 }
       ]
+    },
+    {
+      "id": "craft-room", "name": "Craft Room", "ground": "knit", "groundTint": "#ffffff",
+      "light": { "sun": "#fff4e6", "intensity": 1.15, "sky": "#ded8d2", "equator": "#b6aca2", "ground": "#7c7066" },
+      "ambient": { "kind": "dust", "count": 8 },
+      "props": [
+        { "kind": "yarn-ball", "x": 28, "y": 510, "color": "coral", "detail": "low", "scale": 1.05 },
+        { "kind": "button-jar", "x": 72, "y": 511, "color": "paintBlue", "detail": "low", "scale": 1.2 },
+        { "kind": "paper-crane", "x": 111, "y": 511, "color": "paintRed", "detail": "low", "scale": 0.95 },
+        { "kind": "paper-crane", "x": 311, "y": 511, "color": "paintGreen", "detail": "low", "scale": 0.95 },
+        { "kind": "button-jar", "x": 353, "y": 511, "color": "paintLilac", "detail": "low", "scale": 1.2 },
+        { "kind": "yarn-ball", "x": 397, "y": 510, "color": "teal", "detail": "low", "scale": 1.05 },
+        { "kind": "button-jar", "x": 50, "y": 478.5, "color": "paintRed", "detail": "medium", "scale": 0.7 },
+        { "kind": "paper-crane", "x": 90.4, "y": 479, "color": "petalLilac", "detail": "medium", "scale": 0.55 },
+        { "kind": "yarn-ball", "x": 332.2, "y": 479, "color": "paintBlue", "detail": "medium", "scale": 0.55 },
+        { "kind": "button-jar", "x": 376.4, "y": 478.5, "color": "teal", "detail": "medium", "scale": 0.7 },
+        { "kind": "button-jar", "x": 4.8, "y": 140, "color": "paintGreen", "detail": "medium", "scale": 0.55 },
+        { "kind": "yarn-ball", "x": 415.2, "y": 175, "color": "paintRed", "detail": "medium", "scale": 0.5 },
+        { "kind": "button-jar", "x": 4.8, "y": 255, "color": "coral", "detail": "medium", "scale": 0.55 },
+        { "kind": "button-jar", "x": 415.2, "y": 290, "color": "coral", "detail": "medium", "scale": 0.55 },
+        { "kind": "yarn-ball", "x": 4.8, "y": 370, "color": "paintLilac", "detail": "medium", "scale": 0.5 },
+        { "kind": "button-jar", "x": 415.2, "y": 405, "color": "paintLilac", "detail": "medium", "scale": 0.55 },
+        { "kind": "hand-loom", "x": -41, "y": 170, "color": "paintBlue", "detail": "high", "scale": 1.5 },
+        { "kind": "nest-box", "x": -102, "y": 215, "color": "paintRed", "detail": "high", "scale": 1.5 },
+        { "kind": "paper-crane", "x": -40, "y": 262, "color": "petalLilac", "detail": "high", "scale": 1.7 },
+        { "kind": "yarn-ball", "x": -100, "y": 320, "color": "coral", "detail": "high", "scale": 1.7 },
+        { "kind": "hoop-stand", "x": -37, "y": 350, "color": "paintLilac", "detail": "high", "scale": 1.5 },
+        { "kind": "hand-loom", "x": -100, "y": 420, "color": "paintGreen", "detail": "high", "scale": 1.5 },
+        { "kind": "button-jar", "x": -40, "y": 436, "color": "paintRed", "detail": "high", "scale": 1.8 },
+        { "kind": "display-plane", "x": -102, "y": 508, "color": "teal", "detail": "high", "scale": 1.5 },
+        { "kind": "yarn-ball", "x": -40, "y": 503, "color": "paintBlue", "detail": "high", "scale": 1.6 },
+        { "kind": "nest-box", "x": 461, "y": 170, "color": "teal", "detail": "high", "scale": 1.5 },
+        { "kind": "hand-loom", "x": 519, "y": 215, "color": "coral", "detail": "high", "scale": 1.5 },
+        { "kind": "button-jar", "x": 459, "y": 262, "color": "petalYellow", "detail": "high", "scale": 1.8 },
+        { "kind": "display-plane", "x": 522, "y": 320, "color": "paintRed", "detail": "high", "scale": 1.5 },
+        { "kind": "yarn-ball", "x": 460, "y": 352, "color": "paintGreen", "detail": "high", "scale": 1.7 },
+        { "kind": "hoop-stand", "x": 520, "y": 420, "color": "coral", "detail": "high", "scale": 1.5 },
+        { "kind": "paper-crane", "x": 458, "y": 432, "color": "paintBlue", "detail": "high", "scale": 1.7 },
+        { "kind": "nest-box", "x": 520, "y": 508, "color": "paintLilac", "detail": "high", "scale": 1.5 },
+        { "kind": "button-jar", "x": 461, "y": 506, "color": "coral", "detail": "high", "scale": 1.8 }
+      ]
     }
   ]
 }
