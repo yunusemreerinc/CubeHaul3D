@@ -67,12 +67,16 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 
 - **Sıra:** Her bölümün beş zorluğu, kendi resimleriyle Very Easy'den Extreme'e sırayla üretiliyor; her biri bir alttakinden
   kesin olarak daha zor olmak zorunda.
-- **Hedef kazanma oranları** (24 rastgele oyunda): Very Easy %100 (en az %90), Easy %85, Medium %65, Hard %45,
-  Extreme %25 (%35'in altında).
+- **Hedef kazanma oranları** (rastgele oyunlarda): Very Easy %100 (en az %90), Easy %85 (%75–95), Medium %65 (%55–75),
+  Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
   Bunların hiçbiri zorluğun aralığına düşmezse ayarlar 13–48 seed'le bir daha deneniyor. İlk turda aralıkta bir tepsi
   bulan bölümlerin sonucu bu yüzden değişmiyor. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
+- **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
+  (`LongWinRate`, mekanikli bölümlerin aracındaki gibi); tepsiyi bu oran seçiyor, bantta olup olmadığına ve bir alttaki
+  zorluktan daha zor olduğuna da bakılıyor. Eskiden 24 oyun seçiyordu ve şansla iyi görünen tepsiler kalıyordu: oyundaki
+  Hard'ların 202'si Extreme gibi oynanıyordu.
 - **Seçim kuralı:** Seçilen tepsi doğrulanmış (`solveGreedy`) ve hedefe en yakın olan oluyor. Ayrıca **dikkatli oyuncu
   onu oyunun gerçek oturumunda, kamyonların zamanlamasıyla ve ek slot kullanmadan kazanmak zorunda**; kazanamıyorsa
   seçilmiyor.
@@ -80,8 +84,8 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   - `--check`: her dosyanın kendi ayarlarından bayt bayt aynı çıktığını denetliyor.
   - `--rebuild`: hepsini, yayın kiliditleriyle birlikte yeniden yapıyor. Bu yalnızca zorluklar yayınlanmadan önce
     yapılır.
-  - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde, yeniden yapıyor; kilit
-    girdileri yerinde kalıp yeni parmak izini alıyor.
+  - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde ya da bir zorluk başka bir
+    zorluk gibi oynandığında, yeniden yapıyor; kilit girdileri yerinde kalıp yeni parmak izini alıyor.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
