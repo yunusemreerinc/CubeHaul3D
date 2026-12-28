@@ -118,6 +118,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.LoadLevel(driver.Catalog.IndexOf(levelId)), Is.True);
             Assert.That((driver.Screen, driver.NewMechanic), Is.EqualTo((FlowScreen.Playing, (string)null)));
             driver.OpenLevel("fish");
+            yield return null; // the panel follows the driver at the end of the frame
             Assert.That((driver.Screen, driver.NewMechanic, scene.Flow.StartBody.text), Is.EqualTo((FlowScreen.Start, (string)null, plain)));
         }
 
@@ -149,7 +150,11 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             var old = new PlayerProgress { SelectedLevelId = "fox", TutorialVersion = 1 };
             LevelRepository levels = Levels();
-            foreach (string id in Themes().Find("animals").LevelIds.Where(id => !levels.Get(id).HasMechanics)) old.MarkCompleted(id);
+            foreach (string id in Themes().Find("animals").LevelIds.Where(id => !levels.Get(id).HasMechanics))
+            {
+                old.MarkCompleted(id);
+                old.Wallet.MarkRewarded(id, old.BestStars(id)); // as the game writes it: opening the economy settles every level won before
+            }
             old.Wallet.TryCredit(777, "test", null, out _);
             old.Wallet.MarkStarterGranted();
             Directory.CreateDirectory(dir);
