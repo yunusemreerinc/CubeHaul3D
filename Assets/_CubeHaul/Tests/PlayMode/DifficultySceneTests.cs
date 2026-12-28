@@ -80,7 +80,9 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(menu.ShowLevels(0), Is.True);
             yield return null;
             Assert.That(menu.Tiles.Count, Is.EqualTo(174), "a tile a level, not a tile a difficulty");
-            Assert.That(menu.Tiles.Select(t => t.TiersDone), Is.All.EqualTo(0));
+            // None won yet; the levels with a mechanic (Task 60) have no difficulties: -1, and no dots.
+            Assert.That(menu.Tiles.Select(t => t.TiersDone), Is.EqualTo(menu.Tiles.Select(t => driver.Catalog.Layout.HasTiers(t.Level) ? 0 : -1)));
+            Assert.That(menu.Tiles.Count(t => t.TiersDone < 0), Is.EqualTo(12), "Task 60's twelve in Animals");
             Assert.That(menu.Tiles[0].Locked, Is.False);
             Assert.That(menu.Tiles.Skip(1).All(t => t.Locked), Is.True);
 
