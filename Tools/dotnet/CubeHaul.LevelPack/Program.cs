@@ -82,7 +82,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 

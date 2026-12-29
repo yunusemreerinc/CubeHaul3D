@@ -94,9 +94,9 @@
     "columns": 4
   },
   "difficultyMetadata": {
-    "winRate": 0.4166666666666667,
-    "label": "Expert",
-    "randomGames": 24,
+    "winRate": 0.478125,
+    "label": "Hard",
+    "randomGames": 960,
     "greedy": {"solved": true, "ticks": 110, "taps": 39}
   }
 }

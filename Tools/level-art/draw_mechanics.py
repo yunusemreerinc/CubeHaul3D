@@ -71,9 +71,10 @@ class Pic:
     def crates(self, pairs): self.on('multiColor'); self.mix = pairs
 
 
-def level(theme, id, name, w, h, ground, goal, role='single'):
+def level(theme, id, name, w, h, ground, goal, role='single', games=None):
+    """games: the random games the file's win rate and label are from, where the usual 24 gave the wrong label."""
     def add(draw):
-        LEVELS.append(dict(theme=theme, id=id, name=name, w=w, h=h, ground=ground, goal=goal, role=role, draw=draw))
+        LEVELS.append(dict(theme=theme, id=id, name=name, w=w, h=h, ground=ground, goal=goal, role=role, games=games, draw=draw))
         return draw
     return add
 
@@ -140,7 +141,7 @@ def _(p):
     p.mystery(p.of(CREAM), 'neighborCollected')
 
 
-@level('animals', 'crates-parrot-feathers', 'Parrot of Many Feathers', 18, 22, PALE, .6)
+@level('animals', 'crates-parrot-feathers', 'Parrot of Many Feathers', 18, 22, PALE, .6, games=960)
 def _(p):
     p.rect(0, 15, 17, 16, BROWN); p.ell(4, 1, 12, 9, RED); p.ell(4, 5, 13, 17, RED); p.poly([(8, 8), (13, 9), (12, 18), (9, 18)], BLUE)
     p.poly([(8, 8), (12, 8), (11, 12), (8, 12)], YEL); p.poly([(8, 17), (12, 17), (13, 21), (10, 21)], BLUE); p.line([(9, 17), (9, 21)], GRASS, 2)
@@ -156,7 +157,7 @@ def _(p):
     p.mystery(p.of(RED) + p.of(CREAM)); p.mystery(p.of(BROWN, (10, 6, 11, 13)), 'neighborCollected')
 
 
-@level('animals', 'crates-tiger-gaze', 'Tiger Gaze', 22, 20, DGRN, .48)
+@level('animals', 'crates-tiger-gaze', 'Tiger Gaze', 22, 20, DGRN, .48, games=960)
 def _(p):
     p.ell(2, 1, 7, 6, ORA); p.ell(3, 2, 6, 5, PINK); p.ell(2, 2, 19, 18, ORA); p.ell(6, 11, 15, 18, WHT); p.ell(4, 7, 8, 10, WHT)
     p.rect(6, 8, 7, 9, INK); p.rect(9, 11, 10, 12, PINK); p.line([(10, 13), (10, 15)], INK); p.line([(8, 15), (10, 15)], INK)
@@ -307,7 +308,7 @@ def _(p):
     p.edges = 'bottom'; p.road(0, 6, 'left', collect=(4, 14)); p.road(17, 7, 'right', collect=(10, 14))
 
 
-@level('cars', 'keys-patrol-car', 'Patrol Car Keys', 22, 14, PALE, .9)
+@level('cars', 'keys-patrol-car', 'Patrol Car Keys', 22, 14, PALE, .9, games=960)
 def _(p):
     car(p, 1, 11, 20, BLUE, WHT); p.rect(1, 9, 20, 9, WHT); p.rect(9, 3, 10, 3, RED); p.rect(11, 3, 12, 3, SEA); p.dots([(20, 8), (1, 8)], YEL); p.rect(0, 12, 21, 13, GREY); p.dots([(3, 12), (10, 12), (17, 12)], YEL)
     p.edges = 'bottom'; p.key(10, 12, 'gold'); p.lock([(7, 8), (10, 8), (13, 8), (10, 9)], 'gold')
@@ -371,7 +372,7 @@ def _(p):
     p.edges = 'bottom'; p.key(10, 18, 'gold'); p.key(5, 15, 'silver'); p.lock([(11, 14), (12, 14)], 'gold'); p.lock([(9, 8), (14, 8), (11, 9)], 'silver'); p.road(0, 8, 'left', key='silver'); p.road(23, 8, 'right', collect=(16, 17))
 
 
-@level('cars', 'crossing-pit-stop', 'Pit Stop', 26, 18, LGREY, .4, 'combination')
+@level('cars', 'crossing-pit-stop', 'Pit Stop', 26, 18, LGREY, .4, 'combination', games=960)
 def _(p):
     for x in range(26):
         for y in range(2):
@@ -645,6 +646,7 @@ def main(folder):
         open(path, 'w').write(text + '\n')
         e = dict(levelId=l['id'], themeId=l['theme'], role=l['role'], mechanics=level['rules']['mechanics'], goal=l['goal'])
         if mix: e['mixedCrates'] = mix
+        if l['games']: e['randomGames'] = l['games']
         plan.append(e)
     body = ',\n'.join('    ' + json.dumps(e) for e in plan)
     open(os.path.join(folder, 'plan.json'), 'w').write('{\n  "format": "cubehaul.mechanic-plan",\n  "schemaVersion": 1,\n  "levels": [\n' + body + '\n  ]\n}\n')
