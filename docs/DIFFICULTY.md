@@ -100,7 +100,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   - `--shelf`: hepsini oyundaki yerine raftaki bölümlerde yapıyor ([LEVEL_PACK.md §6](LEVEL_PACK.md)).
 - **Hız:** Aramadaki oyunları `FastGames` oynuyor: `RandomPlayer` ve `GreedySolver` ile aynı oyunlar, birkaç kat hızlı.
   Sonucu artık değiştiremeyecek oyunlar oynanmıyor (`TrayFinder`). Seçilen tepsiyi yine oyunun kendi kodu üretiyor ve
-  yazıyor; aynısı çıkmazsa araç duruyor. Dört çekirdekte bir bölüm yaklaşık 1,5 saniye.
+  yazıyor; aynısı çıkmazsa araç duruyor. Dört çekirdekte bir bölüm ortalama 2–3 saniye.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
@@ -122,7 +122,8 @@ River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümü eski öl
 
 **Rafta yeniden üretilen 5.373 bölüm:** Aynı şekilde belirgin sapan 5.200 raf bölümüyle resmi ya da deseni düzeltilen
 bölümler `tiers --shelf` ile yeniden üretildi (267'si "yalnızca dışarısı" işaretiyle: 118 element ve 149 bölüm).
-Zorluk başına 960 yeni oyunla ölçüldüğünde 26.865 zorluğun 125'i bandının dışında (önceki ölçümde 6.800'ü dışındaydı);
+Zorluk başına 960 yeni oyunla ölçüldüğünde 26.865 zorluğun 125'i bandının dışında (rastgele 200
+bölümün eski dosyaları aynı oyunlarla ölçüldüğünde 1.000 zorluğun 316'sı dışındaydı);
 100'ü 2,5 puandan az, yalnızca 13'ü 5 puandan çok sapıyor. O 13'ü 11 bölümde:
 - On bölümün Very Easy'si %77–85: resimleri en hafif ayarda bile (6 slot, `shuffle` 0–0,2) zor. Print Screen Key, Video
   Call, Tethered Observation Balloon, Because Symbol, Conference Room Direction Sign, Tabletop Token Changer, Observatory
