@@ -217,7 +217,7 @@ def _s(d):
 
 
 def _t(d):
-    d.rectangle((15, 0, 31, H - 1), fill=SAND)
+    d.rectangle((15, 0, 31, H - 1), fill='#dcb468')  # SAND is too near CREAM
     floor(d, 35, BROWN)
 
 

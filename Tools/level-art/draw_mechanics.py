@@ -20,6 +20,7 @@ SKY, PALE, NIGHT, GRASS, DGRN, LGRN = '#bfe3f7', '#cde6c8', '#25305c', '#6cbf4a'
 INK, WHT, ORA, YEL, RED, PINK = '#17101f', '#ffffff', '#ff8c1a', '#ffd23f', '#e0394a', '#ff9ec4'
 BROWN, TAN, GREY, LGREY, BLUE, SEA = '#7a4a21', '#d9a066', '#7f8894', '#aab3c0', '#2f6fe0', '#2a93b8'
 CREAM, PURP, LILAC, SAND, RUST, TEAL = '#f6deb0', '#7b4bb3', '#c4a3e8', '#e8c98a', '#b5471b', '#1fa38a'
+MILK, OCHRE = '#fff0d2', '#dcb468'  # for CREAM beside SAND and SAND beside CREAM, which are hard to tell apart
 LEVELS = []
 
 
@@ -168,8 +169,8 @@ def _(p):
 def _(p):
     p.rect(0, 0, 23, 3, GRASS); p.ell(2, 4, 21, 19, SAND); p.ell(4, 6, 17, 17, INK); p.rect(2, 16, 21, 17, TAN)
     for x, y in ((6, 8), (9, 7), (12, 7), (7, 11), (10, 10), (13, 10), (8, 14), (11, 13)): p.line([(x, y), (x + 1, y + 1)], GREY)
-    p.ell(13, 10, 19, 16, CREAM); p.poly([(18, 12), (21, 14), (18, 15)], CREAM); p.dots([(20, 14), (16, 12)], RED); p.dots([(3, 1), (18, 2)], RED)
-    p.mystery(p.of(GREY) + p.of(INK, (8, 9, 13, 14))); p.mystery(p.of(CREAM, (14, 11, 16, 13)), 'neighborCollected')
+    p.ell(13, 10, 19, 16, MILK); p.poly([(18, 12), (21, 14), (18, 15)], MILK); p.dots([(20, 14), (16, 12)], RED); p.dots([(3, 1), (18, 2)], RED)
+    p.mystery(p.of(GREY) + p.of(INK, (8, 9, 13, 14))); p.mystery(p.of(MILK, (14, 11, 16, 13)), 'neighborCollected')
 
 
 @level('animals', 'mystery-peacock-fan', 'Grand Peacock Fan', 28, 24, PALE, .33, 'final')
@@ -445,7 +446,7 @@ def _(p):
     p.rect(0, 0, 1, 17, DGRN); p.rect(18, 0, 19, 17, DGRN); glyph(p, 'e', 2, 2, 2, WHT, INK); p.rect(2, 16, 17, 17, YEL); p.tactics(5, hint=1, undo=1, shuffle=2)
 
 
-@level('letters', 'small-f', 'Small f', 18, 22, SAND, .75)
+@level('letters', 'small-f', 'Small f', 18, 22, OCHRE, .75)
 def _(p):
     for i in range(-22, 18, 6): p.line([(i, 21), (i + 21, 0)], CREAM, 2)
     glyph(p, 'f', 3, 3, 2, TEAL, INK); p.rect(0, 19, 17, 21, RUST); p.cargo(3)
@@ -474,7 +475,7 @@ def _(p):
 
 @level('letters', 'small-k', 'Small k', 20, 22, CREAM, .4)
 def _(p):
-    for x in range(0, 20, 5): p.rect(x, 0, x, 18, SAND)
+    for x in range(0, 20, 5): p.rect(x, 0, x, 18, OCHRE)
     glyph(p, 'k', 4, 2, 2, GRASS, INK); p.rect(0, 18, 19, 21, BLUE); p.dots([(2, 20), (8, 20), (14, 20)], WHT); p.tactics(3, hint=1, undo=2, shuffle=3)
 
 

@@ -89,7 +89,8 @@ olamaz (12×12 küçük resimlerin ortalama farkı). İkisi de testte. Konu tekr
 
 ## 6. Eski oyuncular
 
-- 497 eski bölümün dosyası, sırası, kimliği ve hash'i aynı. Yeni bölümler temaların ve `published-levels.json`'ın sonunda.
+- 497 eski bölümün dosyası, sırası, kimliği ve hash'i aynı. (Sonradan bilerek değişenler: Firefly'ın zemini ve
+  12 bölümün renkleri; [LEVEL_PACK.md](LEVEL_PACK.md) §1.4.) Yeni bölümler temaların ve `published-levels.json`'ın sonunda.
 - Eski kayıtta açık olan hiçbir bölüm ya da tema kilitlenmez; coin, yıldız, skin, başarım korunur (`ContentPackTests`).
 - Temayı bitirmiş oyuncuda 95. bölüm hemen açılır. Letters'ta Z'den sonraya altı Türkçe harf eklendi: orada
   önce onlar açılır, mekanikliler 33'ten başlar; oynanmış mekanikli bölüm açık kalır. k'den sonraya da l–z, ç, ğ, ı, ö,

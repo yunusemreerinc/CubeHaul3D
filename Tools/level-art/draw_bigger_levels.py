@@ -132,7 +132,7 @@ pics['animals/turtle'] = turtle()
 
 
 def penguin():
-    SKY, ICE, K, W, O, R, SN = '#7ec4ef', '#d6eef9', '#1d2333', '#f7f7f2', '#ff9a1f', '#e8424f', '#ffffff'
+    SKY, ICE, K, W, O, R, SN = '#7ec4ef', '#d6eef9', '#1d2333', '#ffefc9', '#ff9a1f', '#e8424f', '#ffffff'
     p = Pic(36, 44, SKY)
     p.rect((0, 36, 35, 43), ICE); p.poly([(0, 36), (8, 32), (14, 36)], ICE); p.poly([(24, 36), (31, 31), (35, 34), (35, 36)], ICE)
     for (x, y) in ((3, 4), (30, 7), (6, 17), (32, 20), (2, 27), (27, 2), (14, 1)):
@@ -220,7 +220,7 @@ pics['nature/pine-tree'] = pine_tree()
 
 
 def rainbow():
-    SKY, CL, SUN = '#8fd0f2', '#ffffff', '#ffd23f'
+    SKY, CL, SUN = '#8fd0f2', '#ffffff', '#fff6b8'
     bands = ['#e8424f', '#ff8c1a', '#ffe14d', '#5cc464', '#3f7de8', '#8e5bd6']
     p = Pic(48, 30, SKY)
     p.ell((38, 1, 46, 9), SUN)
@@ -258,7 +258,7 @@ pics['nature/sunflower'] = sunflower()
 # ---------------- Cars ----------------
 
 def car():
-    GR, R, RD, GL, K, HUB, ROAD, LT, TL = '#c9efc0', '#e8424f', '#a8222f', '#e8f7ff', '#2b2d3a', '#b9c0cc', '#7a7f8c', '#fffbe6', '#ffc72c'
+    GR, R, RD, GL, K, HUB, ROAD, LT, TL = '#c9efc0', '#e8424f', '#a8222f', '#93cdea', '#2b2d3a', '#b9c0cc', '#7a7f8c', '#fffbe6', '#ffc72c'
     p = Pic(46, 28, GR)
     p.road(24, ROAD, TL)
     p.poly([(12, 5), (30, 5), (36, 11), (12, 11)], R)                  # roof and cabin
@@ -293,7 +293,7 @@ pics['cars/scooter'] = scooter()
 
 
 def taxi():
-    SKY, Y, K, GL, HUB, ROAD, LT, BLD = '#cdeefd', '#ffc72c', '#2b2d3a', '#e8f7ff', '#b9c0cc', '#7a7f8c', '#fffbe6', '#9aa7c7'
+    SKY, Y, K, GL, HUB, ROAD, LT, BLD = '#cdeefd', '#ffc72c', '#2b2d3a', '#93cdea', '#b9c0cc', '#7a7f8c', '#fffbe6', '#9aa7c7'
     p = Pic(44, 28, SKY)
     for (x0, x1, top) in ((0, 7, 4), (9, 15, 1), (30, 36, 3), (38, 43, 6)):  # city
         p.rect((x0, top, x1, 21), BLD)
@@ -312,9 +312,9 @@ pics['cars/taxi'] = taxi()
 
 
 def tractor():
-    SKY, FIELD, ROW, G, GD, K, HUB, GL = '#cdeefd', '#a0703f', '#7a4f26', '#3fa34d', '#2a7a37', '#2b2d3a', '#ffc72c', '#e8f7ff'
+    SKY, FIELD, ROW, G, GD, K, HUB, GL = '#cdeefd', '#a0703f', '#7a4f26', '#3fa34d', '#2a7a37', '#2b2d3a', '#ffc72c', '#93cdea'
     p = Pic(44, 34, SKY)
-    p.ell((33, 2, 41, 10), '#ffd23f')                                  # sun
+    p.ell((33, 2, 41, 10), '#fff1a1')                                  # sun
     p.rect((0, 26, 43, 33), FIELD)
     for y in (28, 31): p.line([(0, y), (43, y)], ROW)
     p.rect((14, 4, 27, 16), G); p.rect((16, 6, 25, 13), GL)            # cabin
@@ -329,7 +329,7 @@ pics['cars/tractor'] = tractor()
 
 
 def fire_truck():
-    SKY, R, RD, K, GL, HUB, ROAD, WH, LB = '#cdeefd', '#e8424f', '#a8222f', '#2b2d3a', '#e8f7ff', '#b9c0cc', '#7a7f8c', '#fff4e0', '#3f7de8'
+    SKY, R, RD, K, GL, HUB, ROAD, WH, LB = '#cdeefd', '#e8424f', '#a8222f', '#2b2d3a', '#93cdea', '#b9c0cc', '#7a7f8c', '#fff4e0', '#3f7de8'
     p = Pic(50, 30, SKY)
     p.road(26, ROAD, WH)
     p.rect((2, 9, 34, 22), R)                                          # body

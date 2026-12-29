@@ -41,7 +41,7 @@ class Pic:
 
 def cookie(p):
     p.ell((5, 5, 31, 31), BREAD)
-    p.ell((8, 8, 14, 13), '#f2c98a')                                     # shine
+    p.ell((8, 8, 14, 13), '#ffe3a6')                                     # shine
     for (x, y) in ((12, 17), (19, 10), (24, 18), (17, 23), (22, 26), (11, 24), (26, 12)):
         p.rect((x, y, x + 2, y + 1), BRN)                                # chocolate chips
 
@@ -127,7 +127,7 @@ def sushi(p):
     p.ell((1, 12, 17, 28), INK); p.ell((3, 14, 15, 26), WHT); p.ell((6, 17, 12, 23), '#ff8c5a')  # a maki roll
     p.d.rounded_rectangle((18, 18, 34, 27), radius=4, fill=rgb(WHT))     # nigiri rice
     p.d.rounded_rectangle((17, 12, 35, 20), radius=4, fill=rgb('#ff8c5a'))  # salmon
-    for x in (21, 26, 31): p.line([(x, 13), (x - 2, 19)], '#ffc4a3')
+    for x in (21, 26, 31): p.line([(x, 13), (x - 2, 19)], '#ffb37a')
     p.rect((24, 12, 27, 27), INK)                                        # nori band
     p.line([(4, 6), (24, 2)], BRN, 1); p.line([(6, 8), (26, 4)], BRN, 1)  # chopsticks
 
