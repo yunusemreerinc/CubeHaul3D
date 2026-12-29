@@ -364,8 +364,7 @@ namespace CubeHaul.LevelPack
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
         {
-            new[] { (OpenEdges.Sides, 0.0, 5), (OpenEdges.All, 0.0, 6), (OpenEdges.Sides, 0.2, 6), (OpenEdges.Sides, 0.0, 6), (OpenEdges.All, 0.2, 7),
-                    (OpenEdges.All, 0.0, 7) },
+            new[] { (OpenEdges.Sides, 0.0, 5), (OpenEdges.All, 0.0, 6), (OpenEdges.Sides, 0.2, 6), (OpenEdges.Sides, 0.0, 6) },
             new[] { (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 2.0, 5), (OpenEdges.Bottom, 1.0, 5) },
             new[] { (OpenEdges.All, 1.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 0.4, 5), (OpenEdges.All, 0.4, 5) },
             new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
@@ -454,7 +453,18 @@ namespace CubeHaul.LevelPack
                     // Each harder than the one below it.
                     double upper = k > 0 ? win[k - 1] : 1.0001, longUpper = k > 0 ? longWin[k - 1] : 1.0001;
                     PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id, OutsideOnly(b.id));
-                    LevelDefinition best = FindTray(k, ids[k], b.theme, level.Name, picture, upper, longUpper, out longWin[k]);
+                    LevelDefinition best;
+                    try
+                    {
+                        best = FindTray(k, ids[k], b.theme, level.Name, picture, upper, longUpper, out longWin[k]);
+                    }
+                    catch (InvalidOperationException e)
+                    {
+                        // The other levels go on; this one is named at the end, and nothing is written for it.
+                        log[ids[k]] = e.Message;
+                        System.Threading.Interlocked.Increment(ref failures);
+                        return;
+                    }
                     if (best == null)
                     {
                         log[ids[k]] = $"NO tray below {upper:0.00}";
@@ -475,7 +485,7 @@ namespace CubeHaul.LevelPack
             });
             foreach (var b in bases)
                 if (log.TryGetValue(b.id, out string line)) Console.WriteLine($"{b.id}: {line}");
-            foreach (var kv in log.Where(kv => kv.Value.StartsWith("NO") || kv.Value.StartsWith("DIFFERS"))) Console.Error.WriteLine($"{kv.Key}: {kv.Value}");
+            foreach (var kv in log.Where(kv => !result.ContainsKey(kv.Key))) Console.Error.WriteLine($"{kv.Key}: {kv.Value}");
             if (failures > 0) return 1;
 
             foreach (string id in redo)
