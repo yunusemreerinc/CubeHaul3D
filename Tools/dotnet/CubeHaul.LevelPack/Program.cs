@@ -373,16 +373,18 @@ namespace CubeHaul.LevelPack
         };
 
         /// <summary>
-        /// A last pass, only when <see cref="TierFallback"/> still gives no tray in the band (seeds 1–48): busier still,
-        /// and a slot fewer. Difficulties made before it keep theirs: they found one in the band without it.
+        /// A last pass, only when <see cref="TierFallback"/> still gives no tray in the band (seeds 1–48): busier still
+        /// and a slot fewer for a walkover's Easy, then a slot more for an Easy, a Medium or a Hard that even the gentlest of
+        /// the others leave too hard. Difficulties made before it keep theirs: they found one in the band without it.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback2 =
         {
             new (OpenEdges, double, int)[0],
             new[] { (OpenEdges.All, 2.5, 5), (OpenEdges.Sides, 2.5, 5), (OpenEdges.All, 3.0, 5), (OpenEdges.Sides, 3.0, 5), (OpenEdges.Bottom, 1.5, 5),
-                    (OpenEdges.Bottom, 2.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Sides, 1.0, 4) },
-            new (OpenEdges, double, int)[0],
-            new (OpenEdges, double, int)[0],
+                    (OpenEdges.Bottom, 2.0, 5), (OpenEdges.All, 1.0, 4), (OpenEdges.Sides, 1.0, 4),
+                    (OpenEdges.Sides, 0.2, 6), (OpenEdges.Sides, 0.6, 6), (OpenEdges.All, 0.6, 6) },
+            new[] { (OpenEdges.Sides, 0.6, 6), (OpenEdges.All, 0.6, 6), (OpenEdges.Sides, 1.0, 6), (OpenEdges.All, 1.0, 6), (OpenEdges.Sides, 0.2, 6) },
+            new[] { (OpenEdges.Sides, 1.0, 6), (OpenEdges.All, 1.0, 6), (OpenEdges.Sides, 1.5, 6), (OpenEdges.All, 1.5, 6), (OpenEdges.Sides, 0.6, 6) },
             new (OpenEdges, double, int)[0],
         };
 
