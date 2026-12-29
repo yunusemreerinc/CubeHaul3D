@@ -116,7 +116,7 @@
     {"levelId": "energy-coal-plant", "name": "Coal Plant", "themeId": "energy", "image": "energy-coal-plant.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.5},
     {"levelId": "energy-water-wheel", "name": "Water Wheel", "themeId": "energy", "image": "energy-water-wheel.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 3.0, "targetWinRate": 0.542},
     {"levelId": "energy-gas-station", "name": "Gas Station", "themeId": "energy", "image": "energy-gas-station.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.458},
-    {"levelId": "energy-biogas", "name": "Biogas", "themeId": "energy", "image": "energy-biogas.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 1.5, "targetWinRate": 0.42},
+    {"levelId": "energy-biogas", "name": "Biogas", "themeId": "energy", "image": "energy-biogas.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.42},
     {"levelId": "energy-power-grid", "name": "Power Grid", "themeId": "energy", "image": "energy-power-grid.png", "gridSize": 48, "maxColors": 8, "edges": "sides", "slotCount": 5, "seed": 19, "shuffle": 2.0, "targetWinRate": 0.38}
   ]
 }
