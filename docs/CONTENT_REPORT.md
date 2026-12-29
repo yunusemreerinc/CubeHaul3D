@@ -59,12 +59,12 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 1000–1499 | 134 | 0 |
 | 1500+ | 561 | 0 |
 
-| Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun) | Klasik | Mekanikli |
+| Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun; 5 mekaniklide 10000 oyunun) | Klasik | Mekanikli |
 |---|---|---|
 | Easy | 482 | 15 |
-| Medium | 109 | 17 |
-| Hard | 74 | 15 |
-| Expert | 30 | 13 |
+| Medium | 109 | 18 |
+| Hard | 74 | 18 |
+| Expert | 30 | 9 |
 
 ## Mekanikli bölümler
 

@@ -13,6 +13,7 @@ using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Levels.Editing;
 using CubeHaul.Levels.Generation;
+using CubeHaul.Levels.Images;
 using CubeHaul.Levels.Json;
 using NUnit.Framework;
 
@@ -146,19 +147,24 @@ namespace CubeHaul.Tests.EditMode
         }
 
         /// <summary>
-        /// Four levels whose 24 games gave the label next to the right one: theirs is from 960 (docs/CONTENT_PACK_100.md §4),
-        /// and 960 other games say the same.
+        /// Nine levels whose 24 games gave the label next to the right one: theirs is from more, 10,000 where the win rate
+        /// is close to a label's bound (docs/CONTENT_PACK_100.md §4), and as many other games say the same.
         /// </summary>
-        [TestCase("crates-parrot-feathers", DifficultyLabel.Hard)]
-        [TestCase("crates-tiger-gaze", DifficultyLabel.Hard)]
-        [TestCase("keys-patrol-car", DifficultyLabel.Medium)]
-        [TestCase("crossing-pit-stop", DifficultyLabel.Expert)]
-        public void ALabelTwentyFourGamesGotWrongIsFromMoreGames(string id, DifficultyLabel label)
+        [TestCase("crates-parrot-feathers", DifficultyLabel.Hard, 960)]
+        [TestCase("crates-tiger-gaze", DifficultyLabel.Hard, 960)]
+        [TestCase("keys-patrol-car", DifficultyLabel.Medium, 960)]
+        [TestCase("crossing-pit-stop", DifficultyLabel.Expert, 960)]
+        [TestCase("mystery-hedgehog-burrow", DifficultyLabel.Hard, 10000)]
+        [TestCase("layers-coral-shelf", DifficultyLabel.Hard, 10000)]
+        [TestCase("layers-fruit-tart", DifficultyLabel.Hard, 10000)]
+        [TestCase("small-k", DifficultyLabel.Hard, 10000)]
+        [TestCase("roads-juice-stand", DifficultyLabel.Medium, 10000)]
+        public void ALabelTwentyFourGamesGotWrongIsFromMoreGames(string id, DifficultyLabel label, int games)
         {
             LevelDefinition level = Level(id);
             Assert.That(level.DifficultyMetadata.Label, Is.EqualTo(label));
-            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(960));
-            Assert.That(DifficultyLabels.FromWinRate(RandomPlayer.WinRate(level, 960, 500001)), Is.EqualTo(label), "in other games too");
+            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(games));
+            Assert.That(DifficultyLabels.FromWinRate(RandomPlayer.WinRate(level, games, 500001)), Is.EqualTo(label), "in other games too");
         }
 
         [Test]
@@ -202,6 +208,17 @@ namespace CubeHaul.Tests.EditMode
                 s.SetSpeed(speed);
                 Assert.That((CarefulPlayer.Play(s, Dt), s.TrucksOut, s.SlotBoostUsed), Is.EqualTo((GameStatus.Won, 0, false)), $"{id} at {speed}x");
             }
+        }
+
+        /// <summary>docs/level-pack/&lt;id&gt;.png shows the level as it is, with the difficulty its file has.</summary>
+        [TestCaseSource(nameof(Levels))]
+        public void ItsPreviewShowsIt(string id)
+        {
+            LevelDefinition level = Level(id);
+            RgbaImage expected = LevelPreview.Render(level, TestLevels.Themes.Find(level.ThemeId).Visual.BoardColor.ToString());
+            RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(StarterPack.PreviewPath(id)));
+            Assert.That((shipped.Width, shipped.Height), Is.EqualTo((expected.Width, expected.Height)));
+            Assert.That(shipped.Rgba.SequenceEqual(expected.Rgba), Is.True, "run mechanics build or relabel to draw it");
         }
 
         [TestCaseSource(nameof(Levels))]

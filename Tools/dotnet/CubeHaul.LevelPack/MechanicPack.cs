@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using CubeHaul.Domain;
 using CubeHaul.Gameplay.Publishing;
 using CubeHaul.Gameplay.Session;
+using CubeHaul.Gameplay.Themes;
 using CubeHaul.Levels;
 using CubeHaul.Levels.Editing;
 using CubeHaul.Levels.Generation;
@@ -194,7 +195,21 @@ namespace CubeHaul.LevelPack
                 Console.WriteLine(FormattableString.Invariant($"{id}: {before.WinRate:0.000} {before.Label} ({before.RandomGames} games) -> {r.WinRate:0.000} {level.DifficultyMetadata.Label} ({r.RandomGames} games)"));
             }
             Relock(LockPath, ids.Select(id => files[id]));
-            return 0;
+            return MechanicPreviews(ids);
+        }
+
+        /// <summary>
+        /// These levels' pictures in docs/level-pack, with their difficulty in the heading (docs/levels too, by
+        /// <see cref="Previews"/>). Only those that look different are written.
+        /// </summary>
+        static int MechanicPreviews(IEnumerable<string> ids)
+        {
+            ThemeSet themes = ReadThemes(ThemesPath);
+            LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
+            foreach (string id in ids)
+                if (WritePicture(Path.Combine(PreviewDir, id + ".png"), LevelPreview.Render(repo.Get(id), themes.Themes.First(t => t.LevelIds.Contains(id)).Visual?.BoardColor.ToString())))
+                    Console.WriteLine($"written: docs/level-pack/{id}.png");
+            return Previews(false);
         }
 
         static int BuildMechanics()
@@ -244,7 +259,7 @@ namespace CubeHaul.LevelPack
             }
             Console.WriteLine($"{requests.Count} levels added, {plan.Count - requests.Count} already in the game and the same");
             File.WriteAllText(SolutionsPath, Solutions(plan, made.ToDictionary(m => m.Key, m => m.Value.item)));
-            return Previews(false);
+            return MechanicPreviews(plan.Select(p => p.LevelId));
         }
 
         /// <summary>

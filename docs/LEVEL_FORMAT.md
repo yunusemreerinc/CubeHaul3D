@@ -104,7 +104,7 @@ Slot sayısı ve kenarlar üretimde de kökteki `slotCount` ve `edges`'ten alın
 |---|---|:-:|---|
 | `winRate` | sayı | ✔ | 0–1, statik tepsinin rastgele oyuncu kazanma oranı |
 | `label` | string | ✔ | `Easy` \| `Medium` \| `Hard` \| `Expert`; `winRate`'ten türetilenle **aynı** olmalı (≥0.9 / ≥0.65 / ≥0.45 / altı, B-25) |
-| `randomGames` | tamsayı | – | Oranın ölçüldüğü oyun sayısı (cube-hunt: 24; mekanikli dört bölümde 960, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §4) |
+| `randomGames` | tamsayı | – | Oranın ölçüldüğü oyun sayısı (cube-hunt: 24; mekanikli dokuz bölümde 960 ya da 10.000, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §4) |
 | `greedy` | `{solved, ticks, taps}` | – | Açgözlü çözücü sonucu |
 
 ### 2.6 `rules` — opsiyonel mekanikler (yalnızca v2)
