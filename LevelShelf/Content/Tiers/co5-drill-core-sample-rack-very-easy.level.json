@@ -144,7 +144,7 @@
     "targetWinRate": 1,
     "columns": 5,
     "bigChance": 0.15,
-    "candidates": 2
+    "candidates": 16
   },
   "difficultyMetadata": {
     "winRate": 1,
