@@ -216,7 +216,7 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
 
 ### 1.3 Raftaki renk düzeltmeleri
 
-125 raf resmi `LevelSources`'ta düzeltilip `repaint` ile yeniden kuruldu; bölümlerin kazanma oranı ve temadaki sırası aynı:
+131 raf resmi `LevelSources`'ta düzeltilip `repaint` ile yeniden kuruldu; bölümlerin kazanma oranı ve temadaki sırası aynı:
 
 - **106 resimde** birbirine çok yakın iki renk (ör. beyaz ile çok açık gri) ayrıldı.
 - **Adı pembe olan 12 resimde** pembe yoktu (kırmızı ya da lila idi): Many-Armed Yellow and Pink Sun Star, Pink Garnet
@@ -224,11 +224,18 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
 - **Altı resimde** kenar çizgisi kopuktu, zemin deseni nesnenin içine giriyordu (Terminal Two Timetable Faces, Laptop
   Cooling Stand, Dual-Color Test Matrix, Half Mannequin, Folding Desk Privacy Panels, Reversible Whiteboard Stand); çizgi
   kapatıldı. **Runway Turnoff Lights**'ın pisti gökyüzüyle aynı siyahtı, griye döndü.
+- **Altı resimde** nesnenin bir parçası zeminle aynı renkteydi ve resmin kenarına kadar uzanıyordu; "yalnızca dışarısı"
+  işareti yetmiyordu, desen o parçaya giriyordu. Artık desen gerçek zeminde:
+  - Cadmium Yellow Cape: canavarın iki yanındaki paneller başıyla aynı lacivertti, mor oldu.
+  - Long Jump Tape Measure: kum havuzunun dışı ayak izleriyle aynı kahverengiydi, çim oldu.
+  - Night Runway Stop Bar: pistin dışı pistle aynı siyahtı, Runway Turnoff Lights'taki gibi gece mavisi oldu.
+  - Opening the Curtains: perdenin en dış kıvrımı deseni alıyordu, orası lila duvar oldu.
+  - Rodent Habitat Drains ve Goblet Cell: alt kenarın rengi değişti, desen gökyüzüne ve hücrelerin üstündeki boşluğa geçti.
 - **11 temanın** tahtası (Symbols, Vegetables, Instruments, Element Monsters, Bazaar, Robots, Airport, Sports, Professions,
   Little Troubles, Barbershop) resimlerinin zeminiyle neredeyse aynı renkteydi; tahta rengi ayrıldı.
 
 Kaynak artık bu PNG'ler: `Tools/level-art`'taki çizim betikleri eski renkleri çiziyor, yeniden çalıştırılırsa bu
-düzeltmeler kaybolur.
+düzeltmeler kaybolur (Opening the Curtains hariç, `draw_morning.py` onu yeni haliyle çiziyor).
 
 ### 1.4 Oyundaki renk düzeltmeleri
 
@@ -244,6 +251,11 @@ yalnızca kendi girdileri değişti.
   zeminle aynı renkti.
 - **Honeycomb Sandstone** ve **Submarine Canyon Edge**'de desen kayanın ve kanyonun üstündeydi. Kenar satırlarının rengi
   değişti, artık desen gökyüzünde ve denizde.
+- **Limestone Pavement** ve **Polygonal Dry Mud Cracks**'te işarete rağmen desen kenardaki taşlara ve çamur plakalarına
+  giriyordu. İlkinde üstteki çim tek renk oldu, desen yalnızca çimde. İkincisinin üstüne kardeş bölümlerin açık mavi
+  gökyüzü geldi, desen gökyüzünde.
+- **Food**'un tahtası (`#fdf1e6`) 33 resminin zeminiyle neredeyse aynı renkteydi; `#e0d8d8` oldu, temanın bütün küp
+  renklerinden en az 8,8 (CIEDE2000) uzakta.
 - **Tundra Stone Polygons** bilerek aynı kaldı: taş çemberlerinin içi zeminin kendisi.
 
 `Tools/level-art`'taki betikler bu bölümlerden kendi çizdiklerini yeni renkleriyle çiziyor.
@@ -665,7 +677,7 @@ aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm
 | 10 | **Solifluction Terraces** | `level-3919-na3-solifluction-terraces.level.json` | 48×36 | 1728 | 11 | all | 5 | 72 | %100 | Easy |
 | 11 | **Coastal Blowhole** | `level-3921-na3-coastal-blowhole.level.json` | 48×36 | 1728 | 9 | all | 5 | 70 | %100 | Easy |
 | 12 | **Mossy Freshwater Tufa** | `level-3923-na3-freshwater-tufa.level.json` | 48×36 | 1728 | 12 | all | 5 | 73 | %100 | Easy |
-| 13 | **Polygonal Dry Mud Cracks** | `level-3924-na3-polygonal-mudcracks.level.json` | 48×36 | 1728 | 5 | all | 5 | 69 | %100 | Easy |
+| 13 | **Polygonal Dry Mud Cracks** | `level-3924-na3-polygonal-mudcracks.level.json` | 48×36 | 1728 | 6 | all | 6 | 64 | %100 | Easy |
 | 14 | **Layered Lava Tube Cutaway** | `level-3928-na4-layered-lava-tube.level.json` | 48×36 | 1728 | 9 | all | 5 | 73 | %100 | Easy |
 | 15 | **Striped Slot Canyon** | `level-3932-na4-striped-slot-canyon.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %100 | Easy |
 | 16 | **Beach Sand Cusps** | `level-3934-na4-beach-sand-cusps.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
@@ -703,7 +715,7 @@ aralarına zorluklarına göre 15 doğa manzarası daha eklendi, tema 24 bölüm
 | 48 | **Coral Atoll** | `level-3324-nature-coral-atoll.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %96 | Easy |
 | 49 | **Hoodoo Spires** | `level-3325-nature-hoodoo-spires.level.json` | 44×36 | 1584 | 8 | all | 5 | 66 | %96 | Easy |
 | 50 | **Glacial Striations** | `level-3907-nature-glacial-striations.level.json` | 48×36 | 1728 | 9 | all | 5 | 71 | %96 | Easy |
-| 51 | **Limestone Pavement** | `level-3910-nature-limestone-pavement.level.json` | 48×36 | 1728 | 10 | all | 5 | 60 | %96 | Easy |
+| 51 | **Limestone Pavement** | `level-3910-nature-limestone-pavement.level.json` | 48×36 | 1728 | 9 | all | 5 | 65 | %96 | Easy |
 | 52 | **Petrified Wood Section** | `level-3911-nature-petrified-wood.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %96 | Easy |
 | 53 | **Subsidence Lake** | `level-3913-nature-subsidence-lake.level.json` | 48×36 | 1728 | 11 | all | 5 | 70 | %96 | Easy |
 | 54 | **Tundra Stone Polygons** | `level-3914-nature-tundra-stone-polygons.level.json` | 48×36 | 1728 | 7 | all | 5 | 61 | %96 | Easy |
@@ -4066,7 +4078,7 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 | 24 | **Figure Skates with Toothed Blade Guards** | `level-8677-st7-figure-skating-blade-guards.level.json` | 48×36 | 1728 | 7 | all | 5 | 72 | %100 | Easy |
 | 25 | **Mountain Run Checkpoint** | `level-10203-so8-mountain-run-checkpoint-three-stones.level.json` | 48×36 | 1728 | 10 | all | 5 | 69 | %100 | Easy |
 | 26 | **Canoe slalom gates and turn** | `level-10206-so8-canoe-slalom-alt-color-gates.level.json` | 48×36 | 1728 | 10 | all | 5 | 69 | %100 | Easy |
-| 27 | **Long Jump Tape Measure** | `level-10207-so8-long-jump-two-prints-and-tape.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
+| 27 | **Long Jump Tape Measure** | `level-10207-so8-long-jump-two-prints-and-tape.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
 | 28 | **Roller hockey crossed sticks** | `level-10210-so8-roller-hockey-crossed-stick-heads.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %100 | Easy |
 | 29 | **Fencing Footwork Distance** | `level-10211-so8-fencing-piste-foot-and-distance.level.json` | 48×36 | 1728 | 8 | all | 5 | 71 | %100 | Easy |
 | 30 | **Cricket Airborne Bail** | `level-10212-so9-cricket-airborne-bail.level.json` | 48×36 | 1728 | 11 | all | 5 | 72 | %100 | Easy |
@@ -4681,7 +4693,7 @@ Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığ
 | 84 | **Antelope overlook wire ramp** | `level-10262-zo8-antelope-overlook-wire-ramp.level.json` | 48×36 | 1728 | 9 | all | 5 | 67 | %96 | Easy |
 | 85 | **Tortoise on a Warm Stone** | `level-10263-zo8-tortoise-warm-stones-and-water.level.json` | 48×36 | 1728 | 14 | all | 5 | 62 | %96 | Easy |
 | 86 | **Bird Rehab Net Passage** | `level-10264-zo8-bird-rehab-branch-net-passage.level.json` | 48×36 | 1728 | 10 | all | 5 | 68 | %96 | Easy |
-| 87 | **Rodent Habitat Drains** | `level-10265-zo8-rodent-habitat-two-drains.level.json` | 48×36 | 1728 | 10 | all | 5 | 73 | %96 | Easy |
+| 87 | **Rodent Habitat Drains** | `level-10265-zo8-rodent-habitat-two-drains.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %96 | Easy |
 | 88 | **Aviary Waterer and Trees** | `level-10266-zo8-aviary-waterer-and-tree-supports.level.json` | 48×36 | 1728 | 12 | all | 5 | 67 | %96 | Easy |
 | 89 | **Butterfly House Feeders** | `level-10268-zo8-butterfly-house-four-flower-groups.level.json` | 48×36 | 1728 | 12 | all | 5 | 73 | %96 | Easy |
 | 90 | **Feather Shaft Table** | `level-10271-zo8-feather-table-three-shaft-shapes.level.json` | 48×36 | 1728 | 10 | all | 5 | 60 | %96 | Easy |
@@ -8652,7 +8664,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 | 16 | **Wood Vessel Cross-Section** | `level-3737-cell-wood-vessel-section.level.json` | 48×36 | 1728 | 6 | all | 5 | 71 | %96 | Easy |
 | 17 | **Pollen Tube** | `level-3738-cell-pollen-tube.level.json` | 48×36 | 1728 | 10 | all | 5 | 63 | %96 | Easy |
 | 18 | **Leaf Mesophyll** | `level-3739-cell-leaf-mesophyll.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %96 | Easy |
-| 19 | **Goblet Cell** | `level-3740-cell-goblet-cell.level.json` | 48×36 | 1728 | 11 | all | 5 | 64 | %96 | Easy |
+| 19 | **Goblet Cell** | `level-3740-cell-goblet-cell.level.json` | 48×36 | 1728 | 11 | all | 5 | 66 | %96 | Easy |
 | 20 | **Sensory Hair Cell** | `level-3741-cell-sensory-hair-cell.level.json` | 48×36 | 1728 | 12 | all | 5 | 66 | %96 | Easy |
 | 21 | **Schwann Cell** | `level-3743-cell-schwann-cell.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %96 | Easy |
 | 22 | **Striped Algal Colony** | `level-3744-cell-striped-algal-colony.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %96 | Easy |
@@ -9821,7 +9833,7 @@ arma hiçbir ülkenin değil.
 | 58 | **Windsock and Semicircular Service Road** | `level-6153-ap5-windsock-semicircular-service-road.level.json` | 48×36 | 1728 | 9 | all | 5 | 64 | %96 | Easy |
 | 59 | **Three Runway-View Windows from a Small Terminal** | `level-6155-ap5-three-gates-runway-view-windows.level.json` | 48×36 | 1728 | 5 | all | 6 | 60 | %96 | Easy |
 | 60 | **Belt Loader at an Aircraft Hold** | `level-8411-ap6-apron-belt-loader-aircraft-hold.level.json` | 48×36 | 1728 | 10 | all | 5 | 61 | %96 | Easy |
-| 61 | **Night Runway Stop Bar** | `level-8412-ap6-night-runway-stop-bar.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %96 | Easy |
+| 61 | **Night Runway Stop Bar** | `level-8412-ap6-night-runway-stop-bar.level.json` | 48×36 | 1728 | 8 | all | 5 | 66 | %96 | Easy |
 | 62 | **Transfer Corridor between Terminal Piers** | `level-8413-ap6-terminal-pier-transfer-corridor.level.json` | 48×36 | 1728 | 9 | all | 5 | 61 | %96 | Easy |
 | 63 | **Four Marked Light-Aircraft Tiedowns** | `level-8415-ap6-four-light-aircraft-tiedowns.level.json` | 48×36 | 1728 | 9 | all | 5 | 69 | %96 | Easy |
 | 64 | **Terminal Bus Route to a Remote Stand** | `level-8416-ap6-terminal-bus-remote-stand-route.level.json` | 48×36 | 1728 | 10 | all | 5 | 67 | %96 | Easy |
@@ -10889,7 +10901,7 @@ bölüm adları bütün temalarda tek.
 | 12 | **Ice Violin Monster and Three Frozen Strings** | `level-8476-elm6-ice-violin-three-frozen-strings.level.json` | 48×36 | 1728 | 8 | all | 5 | 72 | %100 | Easy |
 | 13 | **Sulfur Monster with Layered Slabs** | `level-9044-elm7-sulfur-layered-slabs.level.json` | 48×36 | 1728 | 7 | all | 5 | 70 | %100 | Easy |
 | 14 | **Boron Creature with Diagonal Crystal Spines** | `level-9045-elm7-boron-diagonal-crystal-spines.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
-| 15 | **Cadmium Yellow Cape** | `level-10944-el8-cadmium-yellow-cape-three-dark-streaks.level.json` | 48×36 | 1728 | 9 | all | 5 | 72 | %100 | Easy |
+| 15 | **Cadmium Yellow Cape** | `level-10944-el8-cadmium-yellow-cape-three-dark-streaks.level.json` | 48×36 | 1728 | 10 | all | 5 | 68 | %100 | Easy |
 | 16 | **Scandium Ceramic Roofs** | `level-10953-el9-scandium-three-ceramic-roofs.level.json` | 48×36 | 1728 | 6 | all | 5 | 70 | %100 | Easy |
 | 17 | **Dysprosium Shell Shoulders** | `level-10961-el9-dysprosium-heavy-shell-shoulders.level.json` | 48×36 | 1728 | 6 | all | 5 | 69 | %100 | Easy |
 | 18 | **Wave Ray** | `level-3259-elm-wave-ray.level.json` | 48×36 | 1728 | 5 | all | 5 | 57 | %96 | Easy |
@@ -12011,7 +12023,7 @@ atma, gömlek düğmeleme, dağınık saç ve odayı havalandırma; kolaydan uzm
 | 11 | **Feeding the Cat** | `level-9513-feeding-the-cat.level.json` | 48×48 | 2304 | 11 | bottom | 5 | 71 | %75 | Medium |
 | 12 | **Contact Lenses** | `level-9514-contact-lenses.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %75 | Medium |
 | 13 | **Airing the Room** | `level-9515-airing-the-room.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %71 | Medium |
-| 14 | **Opening the Curtains** | `level-9516-opening-curtains.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %67 | Medium |
+| 14 | **Opening the Curtains** | `level-9516-opening-curtains.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %67 | Medium |
 | 15 | **Snooze Button** | `level-9517-snooze-button.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %67 | Medium |
 | 16 | **Face Washing** | `level-9518-face-washing.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %62 | Hard |
 | 17 | **Searching for the Card** | `level-9519-searching-for-card.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %58 | Hard |

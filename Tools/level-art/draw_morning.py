@@ -67,6 +67,7 @@ def opening_curtains(p):
     for s in (0, 1):
         f = lambda x: 47 - x if s else x
         p.poly([(f(0), 3), (f(17), 3), (f(12), 22), (f(9), 44), (f(0), 44)], RED)
+        p.poly([(f(0), 3), (f(4), 3), (f(3), 44), (f(0), 44)], LPURP)       # the wall beside it: the picture's background
         for a, b in ((4, 3), (10, 7)): p.line([(f(a), 3), (f(b), 44)], DRED, 2)
         p.circle(f(12), 24, 3, TAN); p.line([(f(13), 26), (f(17), 40), (f(17), 47)], TEAL, 5)   # a hand on each, from below
 

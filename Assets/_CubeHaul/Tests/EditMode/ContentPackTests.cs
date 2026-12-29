@@ -83,15 +83,16 @@ namespace CubeHaul.Tests.EditMode
         /// The lock's entries from before Task 60 (the 44 classic levels among them) are what they were: id, theme and
         /// content. PublishedLevelsTests checks that the files match the lock; this, that nobody rewrote the lock.
         /// Entries changed on purpose since: animal-firefly, its empty background filled (docs/LEVEL_PACK.md, Animals), and
-        /// 12 whose colours were corrected (car, penguin, rainbow, taxi, tractor,
-        /// fire-truck, food-cookie, food-sushi, fruit-quince, an3-kakapo-face-disc, nature-limestone-pavement, an5-mole-cricket-shovels; docs/LEVEL_PACK.md §1.4).
+        /// 13 whose colours were corrected (car, penguin, rainbow, taxi, tractor,
+        /// fire-truck, food-cookie, food-sushi, fruit-quince, an3-kakapo-face-disc, nature-limestone-pavement,
+        /// na3-polygonal-mudcracks, an5-mole-cricket-shovels; docs/LEVEL_PACK.md §1.4).
         /// </summary>
         [Test]
         public void TheEarlierLevelsAreUntouched()
         {
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/published-levels.json")));
             string text = string.Join("\n", published.Take(Earlier).Select(p => p.LevelId + "|" + p.ThemeId + "|" + p.Sha256));
-            Assert.That(Sha256(text), Is.EqualTo("f0843d53661ce1dcf63af2b2221ddbe95519ef24ab6062fa2acce6fa594ac09e"));
+            Assert.That(Sha256(text), Is.EqualTo("1c5de272c32c0aad5c6b3a4f268a5c08e0d1c33d0ea7fa3133416d52535a8bfd"));
             Assert.That(published.Take(Earlier).Any(p => PlannedIds.Contains(p.LevelId)), Is.False);
         }
 
