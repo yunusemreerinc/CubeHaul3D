@@ -77,7 +77,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
   Bunların hiçbiri zorluğun aralığına rahatça düşmezse ayarlar 13–48 seed'le bir daha deneniyor, sonra da yedek ayarlar
-  (Medium ile Hard için daha yumuşak olanlar). Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  (Medium ile Hard için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
 - **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
   (`LongWinRate`, mekanikli bölümlerin aracındaki gibi), seçilmek üzere olan tepsi de 240 oyunla bir kez daha; tepsiyi bu
@@ -106,10 +106,9 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
-- University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
-- `active-theme-expansion-2/3/4`'ten raftaki 21 bölümün Medium'u bandın altında (%29–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
-- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla tek istisnası.
+**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar:
+- Rafta Observatory Dome Console ile Video Call'un Easy'si %67 ve %71 (aşağıdaki "Rafta yeniden üretilen" bölümüne bakın).
+- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla istisnası; rafta aynı sebeple 10 istisna daha var (`HardAtAnySettings`).
 - Focaccia Tray'in (oyunda, Food) Medium'u dosyadaki 24 oyunda %83, 960 oyunda %69.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
@@ -119,10 +118,20 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin sapan 360 bölümün beş zorluğu
 `tiers --redo` ile yeniden üretildi. Zorluk başına 960 yeni oyunla ölçüldüğünde 357'sinin beşi de bantta (öncesinde
 1800 zorluğun 610'u dışındaydı, şimdi 6'sı). Kalan üçü: Bibimbap Bowl, Focaccia Tray'in Very Easy'si (%87) ve Braided
-River around Gravel Bars'ın Hard'ı (%33). Raftaki bölümler ve oyunun öteki 336 bölümü eski ölçümle seçilmiş
-tepsilerini koruyor.
+River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümü eski ölçümle seçilmiş tepsilerini koruyor.
 
-Very Easy, Bibimbap Bowl (%62) ile raftaki Video Call (%88) dışında ≥ %90. Kalabalık
+**Rafta yeniden üretilen 5.373 bölüm:** Aynı şekilde belirgin sapan 5.200 raf bölümüyle resmi ya da deseni düzeltilen
+bölümler `tiers --shelf` ile yeniden üretildi (267'si "yalnızca dışarısı" işaretiyle: 118 element ve 149 bölüm).
+Zorluk başına 960 yeni oyunla ölçüldüğünde 26.865 zorluğun 125'i bandının dışında (önceki ölçümde 6.800'ü dışındaydı);
+100'ü 2,5 puandan az, yalnızca 13'ü 5 puandan çok sapıyor. O 13'ü 11 bölümde:
+- On bölümün Very Easy'si %77–85: resimleri en hafif ayarda bile (6 slot, `shuffle` 0–0,2) zor. Print Screen Key, Video
+  Call, Tethered Observation Balloon, Because Symbol, Conference Room Direction Sign, Tabletop Token Changer, Observatory
+  Dome Console, Mobile Library, Parking Meter ve Vending Machine. Print Screen Key ile Video Call'un Easy'si de %68.
+- Regulus Moon Occultation'ın Medium'u %50.
+
+Beş zorluk her bölümde kesin olarak azalıyor. Rafın öteki 4.852 bölümünde belirgin sapma ölçülmedi; tepsileri aynı.
+
+Oyundaki bölümlerin Very Easy'si, Bibimbap Bowl (%62) dışında ≥ %90. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
@@ -167,7 +176,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `DifficultyTests` (460) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (oyundaki 270 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (oyundaki 54 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
+| `DifficultyTests` (460) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (oyundaki 270 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. Zeminin getirdiği hiçbir renk ötekilerden biri sanılmıyor (CIEDE2000 en az 7). "Yalnızca dışarısı" işaretli bölümde desen nesnenin içine girmiyor, işaret dosyada kalıyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (oyundaki 54 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
 | `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (beş düğme, Very Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Very Easy oynanıyor, çipte "Very Easy"; kazanınca Next aynı resmin Easy'sini açıyor, çipte "Easy"; Easy'nin resmi Very Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-very-easy … cat-extreme |
 | `UnityProjectTests` (değişti) | `dotnet test` | `LevelLibrary.asset` bölümleri, zorlukları ve `difficulties.json`'ı dosya sırasıyla listeliyor |
 
