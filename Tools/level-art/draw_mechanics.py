@@ -166,7 +166,7 @@ def _(p):
     p.crates(6)
 
 
-@level('animals', 'mystery-hedgehog-burrow', 'Hedgehog in Its Burrow', 24, 18, BROWN, .4)
+@level('animals', 'mystery-hedgehog-burrow', 'Hedgehog in Its Burrow', 24, 18, BROWN, .4, games=10000)
 def _(p):
     p.rect(0, 0, 23, 3, GRASS); p.ell(2, 4, 21, 19, SAND); p.ell(4, 6, 17, 17, INK); p.rect(2, 16, 21, 17, TAN)
     for x, y in ((6, 8), (9, 7), (12, 7), (7, 11), (10, 10), (13, 10), (8, 14), (11, 13)): p.line([(x, y), (x + 1, y + 1)], GREY)
@@ -254,7 +254,7 @@ def _(p):
     p.ice(p.of(WHT, (5, 12, 17, 16)), 1); p.ice(p.of(SKY, (8, 11, 16, 12)), 2)
 
 
-@level('nature', 'layers-coral-shelf', 'Coral Shelf', 22, 18, BLUE, .48)
+@level('nature', 'layers-coral-shelf', 'Coral Shelf', 22, 18, BLUE, .48, games=10000)
 def _(p):
     p.poly([(0, 11), (6, 9), (13, 12), (21, 10), (21, 17), (0, 17)], SAND)
     p.line([(4, 11), (4, 5)], RED, 2); p.line([(4, 8), (1, 6)], RED, 2); p.line([(5, 7), (7, 5)], RED, 2)
@@ -474,7 +474,7 @@ def _(p):
     glyph(p, 'j', 4, 3, 2, ORA, INK); p.rect(0, 19, 19, 21, SAND); p.cargo(4)
 
 
-@level('letters', 'small-k', 'Small k', 20, 22, CREAM, .4)
+@level('letters', 'small-k', 'Small k', 20, 22, CREAM, .4, games=10000)
 def _(p):
     for x in range(0, 20, 5): p.rect(x, 0, x, 18, OCHRE)
     glyph(p, 'k', 4, 2, 2, GRASS, INK); p.rect(0, 18, 19, 21, BLUE); p.dots([(2, 20), (8, 20), (14, 20)], WHT); p.tactics(3, hint=1, undo=2, shuffle=3)
@@ -527,7 +527,7 @@ def _(p):
     p.edges = 'bottom'; p.key(4, 15, 'gold'); p.key(19, 15, 'silver'); p.lock(p.box(10, 13, 13, 13), 'gold'); p.lock([(3, 6), (11, 6), (19, 6)], 'silver')
 
 
-@level('fruits', 'roads-juice-stand', 'Juice Stand Rush', 24, 20, LGRN, .65)
+@level('fruits', 'roads-juice-stand', 'Juice Stand Rush', 24, 20, LGRN, .65, games=10000)
 def _(p):
     for x in range(0, 24, 4): p.rect(x, 0, x + 1, 4, RED); p.rect(x + 2, 0, x + 3, 4, WHT)
     p.rect(2, 5, 2, 12, BROWN); p.rect(21, 5, 21, 12, BROWN); p.rect(4, 7, 7, 12, ORA); p.rect(10, 7, 13, 12, YEL); p.rect(16, 7, 19, 12, PURP)
@@ -552,7 +552,7 @@ def _(p):
     p.ice(p.of(LGRN) + p.of(WHT), 1); p.ice(p.of(INK), 2)
 
 
-@level('fruits', 'layers-fruit-tart', 'Fruit Tart, Two Deep', 24, 18, SKY, .46)
+@level('fruits', 'layers-fruit-tart', 'Fruit Tart, Two Deep', 24, 18, SKY, .46, games=10000)
 def _(p):
     p.poly([(1, 8), (22, 8), (19, 16), (4, 16)], TAN)
     for x in (5, 9, 13, 17): p.line([(x, 9), (x, 15)], BROWN)

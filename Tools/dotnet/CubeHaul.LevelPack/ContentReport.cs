@@ -111,7 +111,7 @@ namespace CubeHaul.LevelPack
             }
             Line();
             // A few levels' labels are from more games than the others' 24 (plan.json's randomGames).
-            string more = string.Concat(plan.Where(p => p.RandomGames != RandomPlayer.DefaultGames).GroupBy(p => p.RandomGames).Select(g => $"; {g.Count()} mekaniklide {g.Key} oyunun"));
+            string more = string.Concat(plan.Where(p => p.RandomGames != RandomPlayer.DefaultGames).GroupBy(p => p.RandomGames).OrderBy(g => g.Key).Select(g => $"; {g.Count()} mekaniklide {g.Key} oyunun"));
             Line($"| Zorluk ({RandomPlayer.DefaultGames} rastgele oyunun kazanılanı{more}) | Klasik | Mekanikli |");
             Line("|---|---|---|");
             foreach (DifficultyLabel label in new[] { DifficultyLabel.Easy, DifficultyLabel.Medium, DifficultyLabel.Hard, DifficultyLabel.Expert })

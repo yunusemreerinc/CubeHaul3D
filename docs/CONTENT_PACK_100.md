@@ -67,21 +67,30 @@ Yayınlanmış bölümde `build` bir şey değiştirmez, aynı sonucu ürettiği
   boostersız kazanılmalı. Yalnız biri kazanıyorsa o tepsi atılır.
 - **Çözüm kaydı:** 60 bölümün hepsinin kazanan oyunu `LevelSources/mechanics/solutions.json`'da (adım, sütun). Bölümün
   içerik anahtarıyla saklanır, testler yeniden oynatır.
-- **Önizleme:** `docs/levels/<id>.png`.
+- **Önizleme:** `docs/levels/<id>.png` ve `docs/level-pack/<id>.png`. Başlıklarında zorluk yazar; `mechanics build` ve
+  `mechanics relabel` ikisini de yeniler.
 
 ## 4. Zorluk
 
 Tek ölçüm yanıltıyordu: 24 oyunla %33 görünen bir bölüm başka 24 oyunda %54 çıktı. Ayar artık **240 başka oyunla** doğrulanıyor.
 
-**Etiketi 960 oyundan gelen dört bölüm.** Dosyadaki oran ve etiket 24 oyundan gelir. Dört bölümde bu, komşu etiketi yazdırmıştı;
-şimdi oranları 960 oyundan (`plan.json`'da `"randomGames": 960`). Resim, kurallar ve tepsi aynı; bölümler eskisi gibi oynanır.
+**Etiketi daha çok oyundan gelen dokuz bölüm.** Dosyadaki oran ve etiket 24 oyundan gelir. Dokuz bölümde bu, komşu etiketi
+yazdırmıştı; şimdi oranları daha çok oyundan (`plan.json`'da `"randomGames"`). Oranı bir etiketin sınırına yakın olan beşinde
+sayı, biçimin izin verdiği en çok: 10.000. Resim, kurallar ve tepsi aynı; bölümler eskisi gibi oynanır.
 
-| Bölüm | Eski etiket (24 oyun) | Yeni etiket (960 oyun) |
-|---|---|---|
-| Parrot of Many Feathers | Medium (%67) | Hard (%62) |
-| Tiger Gaze | Expert (%42) | Hard (%48) |
-| Patrol Car Keys | Easy (%92) | Medium (%86) |
-| Pit Stop | Hard (%46) | Expert (%40) |
+| Bölüm | Eski etiket (24 oyun) | Yeni etiket | Oyun |
+|---|---|---|---|
+| Parrot of Many Feathers | Medium (%67) | Hard (%62) | 960 |
+| Tiger Gaze | Expert (%42) | Hard (%48) | 960 |
+| Patrol Car Keys | Easy (%92) | Medium (%86) | 960 |
+| Pit Stop | Hard (%46) | Expert (%40) | 960 |
+| Hedgehog in Its Burrow | Expert (%42) | Hard (%49) | 10.000 |
+| Coral Shelf | Expert (%42) | Hard (%47) | 10.000 |
+| Fruit Tart, Two Deep | Expert (%42) | Hard (%46) | 10.000 |
+| Small k | Expert (%33) | Hard (%45,3) | 10.000 |
+| Juice Stand Rush | Hard (%58) | Medium (%67) | 10.000 |
+
+Small k sınırın (%45) hemen üstünde; 380.000 başka oyunda %45,5 çıktı. Öteki 51 bölümün etiketi 10.000 oyunda da aynı.
 
 Yayınlanmış bir bölümün etiketini yeniden ölçmek için `plan.json`'daki sayı `Tools/level-art/draw_mechanics.py`'de `games=` ile verilir,
 sonra `mechanics relabel <id,id>` çalıştırılır: dosyada yalnızca zorluk, kilitte yalnızca o bölümlerin kaydı değişir.
@@ -94,7 +103,7 @@ Son klasik bölümden (ör. Fox, Expert) sonra ilk yeni bölüm yine kolaydır. 
 
 **İnsan testi yapılmadı, ayrı iştir.** Rakamlar rastgele oynayan bir oyuncuya aittir. Gerçek oyuncunun zorluk hissi, bölüm süresi,
 yıldız ve bütçe değerleri insanla denenip ayarlanmalı. Yayınlanmış bölümün dosyası değişmez; düzeltme yeni bölüm demektir
-(tek istisna yukarıdaki dört etiket).
+(tek istisna yukarıdaki dokuz etiket).
 
 ## 5. Görsel denetim
 
@@ -124,7 +133,7 @@ Mekanikli bölümün tek tepsisi vardır, beş zorluğu yoktur: menüde dokununc
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `ContentPackTests` | EditMode + `dotnet test` | Sıra ve sayı, eski kilidin aynılığı, mekanik sırası, zorluk adımları, renk ve benzerlik; her bölümde şema, çözüm, boostersız kazanma, çözüm kaydı, kaynaktan aynı bölüm; eski kayıt; tanıtım metni; `MixCrates` |
+| `ContentPackTests` | EditMode + `dotnet test` | Sıra ve sayı, eski kilidin aynılığı, mekanik sırası, zorluk adımları, renk ve benzerlik; her bölümde şema, çözüm, boostersız kazanma, çözüm kaydı, önizleme, kaynaktan aynı bölüm; eski kayıt; tanıtım metni; `MixCrates` |
 | `ContentPackSceneTests` | **PlayMode** (yalnız Unity) | Her mekanik ve beş tema için sahnede tanıtım, restart, kazanma; booster; eski kayıtla menü ve galeri |
 | `mechanics report --check` | araç | Rapor güncel mi, bütün dosyalar geçerli mi |
 
