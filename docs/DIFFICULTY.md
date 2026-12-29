@@ -35,8 +35,12 @@ karışıklaşıyor.
   - Zeminin kendi rengi varsa ilk renk o oluyor; yeni renkler onun açık-koyu tonları ve renk tekerleğinde döndürülmüş
     halleri.
   - Boş zemin yumuşak pastel renklerle dolduruluyor (küp sayısı artıyor).
-- **Renk mesafesi:** Yeni renkler resmin renklerinden ve birbirinden en az 60 birim (RGB) uzakta seçiliyor. Yer kalmazsa
-  sınır adım adım düşürülüyor.
+- **Yalnızca dışarısı:** Zeminle aynı renk nesnenin içinde de varsa (karosundaki harf, camın arkası, kapalı bir çerçevenin
+  içi) desen oraya da giriyordu. `difficulties.json`'da `"background": "outside"` işaretli bölümde desen yalnızca resmin
+  kenarından başlayıp zemin rengiyle birbirine bağlanan hücrelere uygulanıyor, içeridekiler kendi renginde kalıyor.
+- **Renk mesafesi:** Yeni renkler resmin renklerinden ve birbirinden en az 60 birim (RGB) uzakta seçiliyor; yer kalmazsa
+  bu sınır adım adım düşürülüyor. Gözün gördüğü fark ise hiç düşürülmüyor: iki renk arasında en az 7 (CIEDE2000,
+  `MinDifference`; 5'in altındakiler aynı renk sanılıyor). Resmin renkleri kalabalıksa aday tonlar çoğaltılıyor.
 - **Mozaik:** Bölüm kimliğiyle tohumlanıyor; her seferinde aynı. Hard'da bir 2×2 blok solundakiyle, Extreme'de bir hücre
   solundaki ve üstündeki zemin hücresiyle aynı renk olmuyor.
 
@@ -54,6 +58,8 @@ karışıklaşıyor.
   ```json
   { "level": "cat", "tiers": ["cat-very-easy", "cat-easy", "cat-medium", "cat-hard", "cat-extreme"] }
   ```
+
+  Deseni nesnenin dışında kalan bölümün satırı `"background": "outside"` ile bitiyor (§1); işareti `tiers --outside` koyuyor.
 - **`Levels/published-tiers.json`:** Zorluk dosyalarının kendi yayın kilidi. Yayınlanmış bir zorluk değişmez.
 - **`LevelLibrary.asset`:** Bölümleri (`levels`), zorlukları (`tierLevels`) ve `difficulties`'i tutuyor. Oyun hepsini tek
   bir bölüm listesinde yüklüyor.
@@ -71,7 +77,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
   Bunların hiçbiri zorluğun aralığına rahatça düşmezse ayarlar 13–48 seed'le bir daha deneniyor, sonra da yedek ayarlar
-  (Medium ile Hard için daha yumuşak olanlar). Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  (Medium ile Hard için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
 - **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
   (`LongWinRate`, mekanikli bölümlerin aracındaki gibi), seçilmek üzere olan tepsi de 240 oyunla bir kez daha; tepsiyi bu
@@ -87,15 +93,22 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
     yapılır.
   - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde ya da bir zorluk başka bir
     zorluk gibi oynandığında, yeniden yapıyor; kilit girdileri yerinde kalıp yeni parmak izini alıyor.
+  - `--outside id,id`: bu bölümlere "yalnızca dışarısı" işaretini koyup beş zorluklarını yeniden yapıyor.
+  - `--recolor`: hücreleri aynı kalıp yalnızca renkleri değişen zorlukları (renk seçimi ya da bölümün kendi paleti
+    değişince) yeni renkleriyle yazıyor. Tepsi renge değil hücrelere bağlı olduğu için tepsi ve zorluk aynı kalıyor.
+    Hücreleri de değişmiş bölümleri yalnızca söylüyor; onlar `--redo` istiyor.
+  - `--shelf`: hepsini oyundaki yerine raftaki bölümlerde yapıyor ([LEVEL_PACK.md §6](LEVEL_PACK.md)).
+- **Hız:** Aramadaki oyunları `FastGames` oynuyor: `RandomPlayer` ve `GreedySolver` ile aynı oyunlar, birkaç kat hızlı.
+  Sonucu artık değiştiremeyecek oyunlar oynanmıyor (`TrayFinder`). Seçilen tepsiyi yine oyunun kendi kodu üretiyor ve
+  yazıyor; aynısı çıkmazsa araç duruyor. Dört çekirdekte bir bölüm ortalama 2–3 saniye.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
-- University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
-- `active-theme-expansion-2/3/4`'ten raftaki 21 bölümün Medium'u bandın altında (%29–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
-- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla tek istisnası.
+**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar:
+- Rafta Observatory Dome Console ile Video Call'un Easy'si %67 ve %71 (aşağıdaki "Rafta yeniden üretilen" bölümüne bakın).
+- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla istisnası; rafta aynı sebeple 10 istisna daha var (`HardAtAnySettings`).
 - Focaccia Tray'in (oyunda, Food) Medium'u dosyadaki 24 oyunda %83, 960 oyunda %69.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
@@ -105,10 +118,21 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin sapan 360 bölümün beş zorluğu
 `tiers --redo` ile yeniden üretildi. Zorluk başına 960 yeni oyunla ölçüldüğünde 357'sinin beşi de bantta (öncesinde
 1800 zorluğun 610'u dışındaydı, şimdi 6'sı). Kalan üçü: Bibimbap Bowl, Focaccia Tray'in Very Easy'si (%87) ve Braided
-River around Gravel Bars'ın Hard'ı (%33). Raftaki bölümler ve oyunun öteki 336 bölümü eski ölçümle seçilmiş
-tepsilerini koruyor.
+River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümü eski ölçümle seçilmiş tepsilerini koruyor.
 
-Very Easy, Bibimbap Bowl (%62) ile raftaki Video Call (%88) dışında ≥ %90. Kalabalık
+**Rafta yeniden üretilen 5.373 bölüm:** Aynı şekilde belirgin sapan 5.200 raf bölümüyle resmi ya da deseni düzeltilen
+bölümler `tiers --shelf` ile yeniden üretildi (267'si "yalnızca dışarısı" işaretiyle: 118 element ve 149 bölüm).
+Zorluk başına 960 yeni oyunla ölçüldüğünde 26.865 zorluğun 125'i bandının dışında (rastgele 200
+bölümün eski dosyaları aynı oyunlarla ölçüldüğünde 1.000 zorluğun 316'sı dışındaydı);
+100'ü 2,5 puandan az, yalnızca 13'ü 5 puandan çok sapıyor. O 13'ü 11 bölümde:
+- On bölümün Very Easy'si %77–85: resimleri en hafif ayarda bile (6 slot, `shuffle` 0–0,2) zor. Print Screen Key, Video
+  Call, Tethered Observation Balloon, Because Symbol, Conference Room Direction Sign, Tabletop Token Changer, Observatory
+  Dome Console, Mobile Library, Parking Meter ve Vending Machine. Print Screen Key ile Video Call'un Easy'si de %68.
+- Regulus Moon Occultation'ın Medium'u %50.
+
+Beş zorluk her bölümde kesin olarak azalıyor. Rafın öteki 4.852 bölümünde belirgin sapma ölçülmedi; tepsileri aynı.
+
+Oyundaki bölümlerin Very Easy'si, Bibimbap Bowl (%62) dışında ≥ %90. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 
@@ -153,7 +177,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 | Test | Nerede | Ne sınar |
 |---|---|---|
-| `DifficultyTests` (460) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (oyundaki 270 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (oyundaki 54 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
+| `DifficultyTests` (460) | EditMode + `dotnet test` | `difficulties.json` sorunsuz ve okuyup yazınca aynı. Temaların her bölümünün beş zorluğu var, bölümün adı ve temasıyla; her birinin resmi `TierPictures`'ın o zorluk için verdiği resim. **Kalabalık zemin:** Very Easy resmin aynısı; Easy/Medium/Hard/Extreme'de zemin 2/3/5/7 renk, resmin kendisi aynı, her zorlukta renk sayısı artıyor; Extreme'de komşu zemin hücreleri hep farklı renk; yeni renkler birbirinden ayrı, mozaik hep aynı. Her bölümde zorluk kesin olarak artıyor; Very Easy kolay, Easy %95'in altında, Extreme uzman. Her zorluk dosyası okunuyor, `solveGreedy` ile çözülüyor ve ayarlarından bayt bayt aynı yeniden üretiliyor (oyundaki 270 durum). Dikkatli oyuncu oyunun oturumunda hepsini ek slotsuz kazanıyor. Zorluk kilidi güncel. Bozuk `difficulties.json` atmadan okunuyor. Zeminin getirdiği hiçbir renk ötekilerden biri sanılmıyor (CIEDE2000 en az 7). "Yalnızca dışarısı" işaretli bölümde desen nesnenin içine girmiyor, işaret dosyada kalıyor. **Bölüm resimleri:** `docs/levels`'taki her resim yeniden çiziliyor ve piksel piksel aynı (oyundaki 54 durum); klasörde yalnızca temaların bölümleri ve `README.md` var. **Kurallar:** Very Easy kazanılınca Easy ve sonraki bölüm açılıyor, Next sırayla Easy, Medium, Hard, Extreme ve sonraki bölümün Very Easy'si; bölümün kendi dosyası beşinden biri değil, Cat cat-very-easy'den açılıyor; zorluklardan önceki bir kayıt ilerlemesini koruyor ve seçili bölümüne Very Easy'den dönüyor; üst çubuk zorluğu koruyor |
 | `DifficultySceneTests` (2) | **PlayMode** | Tema menüsünde bölüm başına bir karo; karo zorluk sayfasını açıyor (beş düğme, Very Easy açık, diğerleri kilitli; kilitli olan bir şey yapmıyor; geri düğmesi çalışıyor). Very Easy oynanıyor, çipte "Very Easy"; kazanınca Next aynı resmin Easy'sini açıyor, çipte "Easy"; Easy'nin resmi Very Easy'ninkinden daha çok renkli; menüde karonun bir noktası dolu, sonraki bölüm açık. Cat'in sayfası cat-very-easy … cat-extreme |
 | `UnityProjectTests` (değişti) | `dotnet test` | `LevelLibrary.asset` bölümleri, zorlukları ve `difficulties.json`'ı dosya sırasıyla listeliyor |
 
@@ -162,6 +186,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 755 bölümün resmi (Görev 60'ın 60 mekanikli bölümünde zorluk yok: tek resim) (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
+- Paletli PNG (`SmallPng`), aynı resmin eskisinden üçte bir yer tutanı.
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,
   renk ve slot sayısı, açık kenarları (sarı), tahtası (temanın tahta rengiyle) ve tepsideki bütün kasaları.
 - Her makinede aynı çiziliyor; `DifficultyTests` resimlerin güncel olduğunu denetliyor.

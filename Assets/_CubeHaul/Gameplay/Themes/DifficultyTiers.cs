@@ -15,7 +15,8 @@ namespace CubeHaul.Gameplay.Themes
     ///   { "level": "fish", "tiers": ["fish-very-easy", "fish-easy", "fish-medium", "fish-hard", "fish-extreme"] }, … ] }
     /// </code>
     /// "level" is the id the themes list (the tile in the theme menu, its picture); the level's own file stays as it was
-    /// (cube-hunt's, the published one, what saves from before difficulties won) and is not one of the five. Read never
+    /// (cube-hunt's, the published one, what saves from before difficulties won) and is not one of the five. An entry with
+    /// <c>"background": "outside"</c> keeps the background's pattern outside the object (<see cref="OutsideOnly"/>). Read never
     /// throws: what it cannot use is left out and said in <see cref="Problems"/>. Engine-free.
     /// </summary>
     public sealed class DifficultyTiers
@@ -33,7 +34,10 @@ namespace CubeHaul.Gameplay.Themes
         readonly List<string> order = new List<string>();
         readonly Dictionary<string, string[]> tiersOf = new Dictionary<string, string[]>(StringComparer.Ordinal);
         readonly Dictionary<string, (string level, int tier)> owner = new Dictionary<string, (string, int)>(StringComparer.Ordinal);
+        readonly HashSet<string> outside = new HashSet<string>(StringComparer.Ordinal);
         readonly List<string> problems = new List<string>();
+
+        const string Outside = "outside";
 
         /// <summary>The levels that have difficulties (the themes' ids), in the file's order.</summary>
         public IReadOnlyList<string> Levels => order;
@@ -43,6 +47,13 @@ namespace CubeHaul.Gameplay.Themes
 
         /// <summary>The ids of a level's five difficulties (Very Easy first), or null for a level without difficulties.</summary>
         public IReadOnlyList<string> TiersOf(string levelId) => levelId != null && tiersOf.TryGetValue(levelId, out string[] t) ? t : null;
+
+        /// <summary>
+        /// Whether the harder difficulties' pattern is on the outside of the level's picture only: its object has cells of the
+        /// background's colour inside it (a letter on its tile, a window, a belly) that stay as they are
+        /// (Levels.Editing.TierPictures.Background).
+        /// </summary>
+        public bool OutsideOnly(string levelId) => levelId != null && outside.Contains(levelId);
 
         /// <summary>Which level and difficulty a level file is. False for other files (the themes' levels among them).</summary>
         public bool TryFind(string levelId, out string level, out int tier)
@@ -59,10 +70,15 @@ namespace CubeHaul.Gameplay.Themes
         }
 
         /// <summary>Difficulties built in code (tests, tools). Each entry: the level's id and its five ids, Very Easy first.</summary>
-        public static DifficultyTiers Of(IEnumerable<KeyValuePair<string, string[]>> levels)
+        /// <param name="outsideOnly">The levels whose pattern stays outside the object (<see cref="OutsideOnly"/>); null: none.</param>
+        public static DifficultyTiers Of(IEnumerable<KeyValuePair<string, string[]>> levels, Func<string, bool> outsideOnly = null)
         {
             var set = new DifficultyTiers();
-            foreach (KeyValuePair<string, string[]> l in levels) set.Add(l.Key, l.Value, "level \"" + l.Key + "\"");
+            foreach (KeyValuePair<string, string[]> l in levels)
+            {
+                set.Add(l.Key, l.Value, "level \"" + l.Key + "\"");
+                if (outsideOnly != null && set.tiersOf.ContainsKey(l.Key) && outsideOnly(l.Key)) set.outside.Add(l.Key);
+            }
             return set;
         }
 
@@ -151,6 +167,10 @@ namespace CubeHaul.Gameplay.Themes
                 if (tiers != null && tiers.IsArray)
                     foreach (JsonValue t in tiers.Items) ids.Add(t.Kind == JsonKind.String ? t.String : null);
                 set.Add(id, tiers != null && tiers.IsArray ? ids : null, where);
+                JsonValue background = l.IsObject ? l.Get("background") : null;
+                if (background == null) continue;
+                if (background.Kind != JsonKind.String || background.String != Outside) set.problems.Add(where + $": its background can only be \"{Outside}\"");
+                else if (set.tiersOf.ContainsKey(id)) set.outside.Add(id);
             }
             return set;
         }
@@ -175,7 +195,9 @@ namespace CubeHaul.Gameplay.Themes
                     if (k > 0) sb.Append(", ");
                     JsonWriter.WriteString(sb, ids[k]);
                 }
-                sb.Append("] }");
+                sb.Append("]");
+                if (set.outside.Contains(set.order[i])) sb.Append(", \"background\": \"").Append(Outside).Append('"');
+                sb.Append(" }");
             }
             sb.Append("\n  ]\n}\n");
             return sb.ToString();

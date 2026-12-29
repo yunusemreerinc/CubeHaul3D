@@ -214,6 +214,22 @@ python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
   olan 48×36 resim kalmadığını `AssertDrawn48x36OrPadded` ile denetliyor. Instruments, Professions ve Retro'da
   genişletilecek resim yoktu.
 
+### 1.3 Raftaki renk düzeltmeleri
+
+125 raf resmi `LevelSources`'ta düzeltilip `repaint` ile yeniden kuruldu; bölümlerin kazanma oranı ve temadaki sırası aynı:
+
+- **106 resimde** birbirine çok yakın iki renk (ör. beyaz ile çok açık gri) ayrıldı.
+- **Adı pembe olan 12 resimde** pembe yoktu (kırmızı ya da lila idi): Many-Armed Yellow and Pink Sun Star, Pink Garnet
+  Elephant Ear Monster, Erbium Pink Clear Belly Ring, Total Eclipse with a Pink Prominence, White Radish ve 7 çiçek.
+- **Altı resimde** kenar çizgisi kopuktu, zemin deseni nesnenin içine giriyordu (Terminal Two Timetable Faces, Laptop
+  Cooling Stand, Dual-Color Test Matrix, Half Mannequin, Folding Desk Privacy Panels, Reversible Whiteboard Stand); çizgi
+  kapatıldı. **Runway Turnoff Lights**'ın pisti gökyüzüyle aynı siyahtı, griye döndü.
+- **11 temanın** tahtası (Symbols, Vegetables, Instruments, Element Monsters, Bazaar, Robots, Airport, Sports, Professions,
+  Little Troubles, Barbershop) resimlerinin zeminiyle neredeyse aynı renkteydi; tahta rengi ayrıldı.
+
+Kaynak artık bu PNG'ler: `Tools/level-art`'taki çizim betikleri eski renkleri çiziyor, yeniden çalıştırılırsa bu
+düzeltmeler kaybolur.
+
 ## 2. Bölümler nasıl yapıldı
 
 `LevelSources/starter-pack/pack.json` (`cubehaul.level-pack`) her bölüm için Level Editor'e verilen ayarları
@@ -12439,7 +12455,19 @@ Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Car
 - **Yeni bölüm numarası:** Paket aracı ve Level Editor'ün **Add to catalog**'u yeni dosyaya raftakilerden de sonraki
   numarayı veriyor; dönen bir tema dosya adlarıyla çakışmıyor.
 - **Raftaki bir paketi yeniden kurmak** (`build LevelSources/numbers/pack.json`) önce temanın oyuna alınmasını ister
-  (tema `themes.json`'da olmalı).
+  (tema `themes.json`'da olmalı). Tek tek bölümler için gerekmiyor:
+
+  ```bash
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- repaint --shelf planet-saturn,sport-tennis
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- tiers --shelf --redo planet-saturn,sport-tennis
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- previews --shelf --levels planet-saturn,sport-tennis
+  ```
+
+  `repaint` (`--shelf` olmadan oyundaki bölümlerde) `LevelSources`'taki resmi değişen bölümü yeniden kuruyor: dosyasının
+  adı, temasındaki yeri ve kilitteki sırası kalıyor. Temadaki sıra kazanma oranına bağlı olduğu için bölümün eski oranını
+  yeniden veren seed'i (gerekirse `shuffle`'ı, kenarları, slotu) arayıp `pack.json`'a yazıyor. `tiers` ve `previews`'un
+  `--shelf` hali DIFFICULTY.md'deki işleri raftaki dosyalarda yapıyor; `previews --shelf` `--levels` verilmezse bütün rafa
+  bakıyor.
 - **Testler:** `ShelfTests` rafın eksiksiz olduğunu denetliyor: her raftaki bölümün dosyası, beş zorluğu, kilit
   girdileri ve resmi; oyunla raf arasında ortak tema, bölüm ya da dosya adı yok. Raftaki bölümlerin içeriği oyuna
   döndüklerinde sınanıyor. Paket testleri (`StarterPackTests`) paketleri raftakilerle birlikte bütün olarak

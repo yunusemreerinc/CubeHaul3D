@@ -117,6 +117,6 @@
     {"levelId": "music-harp", "name": "Harp", "themeId": "instruments", "image": "music-harp.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.5},
     {"levelId": "music-pipe-organ", "name": "Pipe Organ", "themeId": "instruments", "image": "music-pipe-organ.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 7, "shuffle": 0.6, "targetWinRate": 0.458},
     {"levelId": "music-accordion", "name": "Accordion", "themeId": "instruments", "image": "music-accordion.png", "gridSize": 48, "maxColors": 8, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 1.0, "targetWinRate": 0.42},
-    {"levelId": "music-piano", "name": "Piano", "themeId": "instruments", "image": "music-piano.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.6, "targetWinRate": 0.38}
+    {"levelId": "music-piano", "name": "Piano", "themeId": "instruments", "image": "music-piano.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.38}
   ]
 }

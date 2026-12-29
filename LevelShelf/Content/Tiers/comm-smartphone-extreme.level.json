@@ -146,15 +146,15 @@
     ]
   },
   "generation": {
-    "seed": 4,
-    "shuffle": 3,
+    "seed": 6,
+    "shuffle": 2,
     "targetWinRate": 0.25,
     "columns": 5,
     "bigChance": 0.15,
     "candidates": 16
   },
   "difficultyMetadata": {
-    "winRate": 0.16666666666666666,
+    "winRate": 0.08333333333333333,
     "label": "Expert",
     "randomGames": 24,
     "greedy": {"solved": true, "ticks": 928, "taps": 71}

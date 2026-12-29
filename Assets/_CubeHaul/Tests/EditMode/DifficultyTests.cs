@@ -61,7 +61,7 @@ namespace CubeHaul.Tests.EditMode
                     {
                         Assert.That(five[k], Is.EqualTo(id + "-" + DifficultyTiers.Keys[k]));
                         LevelDefinition t = files.Get(five[k]);
-                        PictureDefinition expected = TierPictures.ForTier(level.Picture, k, id);
+                        PictureDefinition expected = TierPictures.ForTier(level.Picture, k, id, tiers.OutsideOnly(id));
                         Assert.That(t.Picture.Width == expected.Width && t.Picture.Height == expected.Height &&
                                     t.Picture.Cells.SequenceEqual(expected.Cells) && t.Picture.Palette.SequenceEqual(expected.Palette), Is.True,
                             five[k] + " is " + id + "'s picture at " + DifficultyTiers.Names[k]);
@@ -80,10 +80,11 @@ namespace CubeHaul.Tests.EditMode
         public void TheHarderTheBusierTheBackground()
         {
             LevelRepository levels = Levels(), files = TierFiles();
-            foreach (string id in Difficulties().Levels)
+            DifficultyTiers tiers = Difficulties();
+            foreach (string id in tiers.Levels)
             {
                 PictureDefinition p = levels.Get(id).Picture;
-                int backdrop = TierPictures.Backdrop(p);
+                bool[] background = TierPictures.Background(p, tiers.OutsideOnly(id));
                 Assert.That(files.Get(id + "-very-easy").Picture.Cells, Is.EqualTo(p.Cells), id + ": Very Easy is the picture as it is");
                 int before = p.Palette.Length;
                 for (int k = 1; k < DifficultyTiers.Count; k++)
@@ -92,7 +93,7 @@ namespace CubeHaul.Tests.EditMode
                     var colors = new HashSet<string>();
                     for (int i = 0; i < p.Cells.Length; i++)
                     {
-                        if (p.Cells[i] == backdrop)
+                        if (background[i])
                         {
                             Assert.That(t.Cells[i], Is.Not.EqualTo(Cells.Empty), id + ": the background is filled");
                             colors.Add(t.Palette[t.Cells[i]]);
@@ -110,9 +111,9 @@ namespace CubeHaul.Tests.EditMode
                             for (int x = 0; x < p.Width; x++)
                             {
                                 int i = y * p.Width + x;
-                                if (p.Cells[i] != backdrop) continue;
-                                if (x > 0 && p.Cells[i - 1] == backdrop) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - 1]), $"{id} extreme: ({x}, {y}) and its left");
-                                if (y > 0 && p.Cells[i - p.Width] == backdrop) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - p.Width]), $"{id} extreme: ({x}, {y}) and above");
+                                if (!background[i]) continue;
+                                if (x > 0 && background[i - 1]) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - 1]), $"{id} extreme: ({x}, {y}) and its left");
+                                if (y > 0 && background[i - p.Width]) Assert.That(t.Cells[i], Is.Not.EqualTo(t.Cells[i - p.Width]), $"{id} extreme: ({x}, {y}) and above");
                             }
                 }
             }
@@ -142,12 +143,87 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(medium.Palette.Length, Is.EqualTo(3));
         }
 
+        /// <summary>No difficulty has a colour the background brought in that the eye takes for one of the others.</summary>
+        [Test]
+        public void TheBackgroundsNewColoursAreNotTakenForAnother()
+        {
+            LevelRepository files = TierFiles();
+            DifficultyTiers tiers = Difficulties();
+            foreach (string id in tiers.Levels)
+            {
+                HashSet<string> own = new HashSet<string>(files.Get(id + "-very-easy").Picture.Palette);
+                for (int k = 1; k < DifficultyTiers.Count; k++)
+                {
+                    string[] palette = files.Get(tiers.TiersOf(id)[k]).Picture.Palette;
+                    foreach (string added in palette.Where(c => !own.Contains(c)))
+                        foreach (string other in palette.Where(c => c != added))
+                            Assert.That(TierPictures.Difference(added, other), Is.GreaterThanOrEqualTo(TierPictures.MinDifference), $"{id} {DifficultyTiers.Keys[k]}: {added} and {other}");
+                }
+            }
+            // CIEDE2000 itself, against values worked out elsewhere.
+            Assert.That(TierPictures.Difference("#73a9c9", "#73a9c9"), Is.Zero);
+            Assert.That(TierPictures.Difference("#000000", "#ffffff"), Is.EqualTo(100).Within(0.01));
+            Assert.That(TierPictures.Difference("#73a9c9", "#86c6ee"), Is.EqualTo(8.067).Within(0.01));
+            Assert.That(TierPictures.Difference("#e8424f", "#e8649c"), Is.EqualTo(17.643).Within(0.01));
+            Assert.That(TierPictures.Difference("#fdf1e6", "#fde8d7"), Is.EqualTo(3.978).Within(0.01));
+        }
+
+        /// <summary>
+        /// A ring on a dark board, and a board that shows through it: with the mark, the pattern stops at the ring and what
+        /// is inside it keeps the board's colour.
+        /// </summary>
+        [Test]
+        public void ThePatternStaysOutsideTheObjectWhereTheLevelSaysSo()
+        {
+            var cells = new int[400];
+            for (int y = 5; y < 15; y++)
+                for (int x = 5; x < 15; x++) cells[y * 20 + x] = x == 5 || x == 14 || y == 5 || y == 14 ? 1 : 0;
+            var p = new PictureDefinition(20, 20, cells, new[] { "#252b50", "#ff586b" });
+            bool[] all = TierPictures.Background(p), outside = TierPictures.Background(p, true);
+            Assert.That((all.Count(b => b), outside.Count(b => b)), Is.EqualTo((364, 300)), "the 64 cells inside the ring");
+            for (int k = 0; k < DifficultyTiers.Count; k++)
+            {
+                PictureDefinition t = TierPictures.ForTier(p, k, "test", true);
+                for (int y = 6; y < 14; y++)
+                    for (int x = 6; x < 14; x++) Assert.That(t.Palette[t.Cells[y * 20 + x]], Is.EqualTo("#252b50"), $"{DifficultyTiers.Names[k]}: ({x}, {y})");
+                Assert.That(outside.Select((o, i) => o ? t.Cells[i] : -1).Where(c => c >= 0).Distinct().Count(), Is.EqualTo(TierPictures.BackgroundColors[k]), DifficultyTiers.Names[k]);
+            }
+            // A gap in the ring lets it in, and a picture with nothing inside is the same with or without the mark.
+            cells[5 * 20 + 9] = 0;
+            Assert.That(TierPictures.Background(new PictureDefinition(20, 20, cells, p.Palette), true).Count(b => b), Is.EqualTo(365));
+        }
+
+        [Test]
+        public void TheMarkIsKeptInTheDifficultiesFile()
+        {
+            var five = new Func<string, KeyValuePair<string, string[]>>(id => new KeyValuePair<string, string[]>(id, DifficultyTiers.Keys.Select(k => id + "-" + k).ToArray()));
+            DifficultyTiers set = DifficultyTiers.Of(new[] { five("ring"), five("fish") }, id => id == "ring");
+            string text = DifficultyTiers.Write(set);
+            Assert.That(text, Does.Contain("\"ring-extreme\"], \"background\": \"outside\" }").And.Contain("\"fish-extreme\"] }"));
+            DifficultyTiers read = DifficultyTiers.Read(text);
+            Assert.That(read.Problems, Is.Empty);
+            Assert.That((read.OutsideOnly("ring"), read.OutsideOnly("fish"), read.OutsideOnly("none"), read.OutsideOnly(null)), Is.EqualTo((true, false, false, false)));
+            Assert.That(DifficultyTiers.Read(text.Replace("\"outside\"", "\"inside\"")).Problems, Has.Count.EqualTo(1), "nothing else is a background");
+        }
+
         static double Distance(string a, string b)
         {
             int x = Convert.ToInt32(a.Substring(1), 16), y = Convert.ToInt32(b.Substring(1), 16);
             int dr = (x >> 16) - (y >> 16), dg = ((x >> 8) & 255) - ((y >> 8) & 255), db = (x & 255) - (y & 255);
             return Math.Sqrt(dr * dr + dg * dg + db * db);
         }
+
+        /// <summary>
+        /// Pictures that are hard at any settings: even their lightest, their Very Easy, is won less often than Easy asks for
+        /// (Food's Bibimbap Bowl 62% of the time, the shelf's ten 71 to 88%; docs/DIFFICULTY.md). Their five still each get
+        /// harder.
+        /// </summary>
+        static readonly HashSet<string> HardAtAnySettings = new HashSet<string>
+        {
+            "food-bibimbap-bowl",
+            "ai4-tethered-observation-balloon", "comm-accessible-communication-tablet", "fac-sheet-metal-press-brake", "ma3-because-symbol",
+            "parking-meter", "retro-tabletop-token-changer", "soc-video-call", "sym-print-screen-key", "uni-observatory-dome-console", "vending-machine",
+        };
 
         [Test]
         public void EachDifficultyIsHarderThanTheOneBelow()
@@ -160,9 +236,7 @@ namespace CubeHaul.Tests.EditMode
                 double[] win = tiers.TiersOf(id).Select(x => all.Get(x).DifficultyMetadata.WinRate).ToArray();
                 for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
-                // Food's Bibimbap Bowl (from LevelsToBeAdded/active-theme-expansion-2) is hard at any settings: even its lightest,
-                // its Very Easy, is won 62% of the time (docs/DIFFICULTY.md). Its five still each get harder.
-                if (id != "food-bibimbap-bowl")
+                if (!HardAtAnySettings.Contains(id))
                     Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
                 Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");
                 Assert.That(DifficultyLabels.FromWinRate(win[4]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");

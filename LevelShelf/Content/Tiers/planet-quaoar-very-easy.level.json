@@ -47,7 +47,7 @@
     ]
   },
   "edges": "all",
-  "slotCount": 5,
+  "slotCount": 6,
   "tray": {
     "columns": [
       [
@@ -137,6 +137,6 @@
     "winRate": 1,
     "label": "Easy",
     "randomGames": 24,
-    "greedy": {"solved": true, "ticks": 382, "taps": 63}
+    "greedy": {"solved": true, "ticks": 323, "taps": 63}
   }
 }
