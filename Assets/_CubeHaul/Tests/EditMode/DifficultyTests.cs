@@ -161,7 +161,7 @@ namespace CubeHaul.Tests.EditMode
                 for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
                 // Food's Bibimbap Bowl (from LevelsToBeAdded/active-theme-expansion-2) is hard at any settings: even its lightest,
-                // its Very Easy, is won 79% of the time (docs/DIFFICULTY.md). Its five still each get harder.
+                // its Very Easy, is won 62% of the time (docs/DIFFICULTY.md). Its five still each get harder.
                 if (id != "food-bibimbap-bowl")
                     Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
                 Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");

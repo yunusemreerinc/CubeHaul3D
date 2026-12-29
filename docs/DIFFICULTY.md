@@ -67,12 +67,17 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 
 - **Sıra:** Her bölümün beş zorluğu, kendi resimleriyle Very Easy'den Extreme'e sırayla üretiliyor; her biri bir alttakinden
   kesin olarak daha zor olmak zorunda.
-- **Hedef kazanma oranları** (24 rastgele oyunda): Very Easy %100 (en az %90), Easy %85, Medium %65, Hard %45,
-  Extreme %25 (%35'in altında).
+- **Hedef kazanma oranları** (rastgele oyunlarda): Very Easy %100 (en az %90), Easy %85 (%75–95), Medium %65 (%55–75),
+  Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
-  Bunların hiçbiri zorluğun aralığına düşmezse ayarlar 13–48 seed'le bir daha deneniyor. İlk turda aralıkta bir tepsi
-  bulan bölümlerin sonucu bu yüzden değişmiyor. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  Bunların hiçbiri zorluğun aralığına rahatça düşmezse ayarlar 13–48 seed'le bir daha deneniyor, sonra da yedek ayarlar
+  (Medium ile Hard için daha yumuşak olanlar). Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
+- **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
+  (`LongWinRate`, mekanikli bölümlerin aracındaki gibi), seçilmek üzere olan tepsi de 240 oyunla bir kez daha; tepsiyi bu
+  oran seçiyor. Bandın kenarına 3 puandan ya da bir alttaki zorluğa 6 puandan yakın bir tepsi ancak daha iyisi yoksa
+  alınıyor. Eskiden 24 oyun seçiyordu ve şansla iyi görünen tepsiler kalıyordu: oyundaki
+  Hard'ların 202'si Extreme gibi oynanıyordu.
 - **Seçim kuralı:** Seçilen tepsi doğrulanmış (`solveGreedy`) ve hedefe en yakın olan oluyor. Ayrıca **dikkatli oyuncu
   onu oyunun gerçek oturumunda, kamyonların zamanlamasıyla ve ek slot kullanmadan kazanmak zorunda**; kazanamıyorsa
   seçilmiyor.
@@ -80,8 +85,8 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   - `--check`: her dosyanın kendi ayarlarından bayt bayt aynı çıktığını denetliyor.
   - `--rebuild`: hepsini, yayın kiliditleriyle birlikte yeniden yapıyor. Bu yalnızca zorluklar yayınlanmadan önce
     yapılır.
-  - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde, yeniden yapıyor; kilit
-    girdileri yerinde kalıp yeni parmak izini alıyor.
+  - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde ya da bir zorluk başka bir
+    zorluk gibi oynandığında, yeniden yapıyor; kilit girdileri yerinde kalıp yeni parmak izini alıyor.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
@@ -89,14 +94,21 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 
 **Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar LevelsToBeAdded'den gelen hazır zorluk dosyaları:
 - University'nin Observatory Dome Console'unun Medium'u %46. Denenen ayarların hiçbiri bantta tepsi vermedi, araç en yakınını seçti; tema rafta.
-- `active-theme-expansion-2/3/4`'ten 25 bölümün Medium'u bandın altında (%21–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
-- Bu 25 bölümün dördü oyunda: Food'un Bibimbap Bowl'u (Very Easy %79, Easy %71, Medium %21) ile Focaccia Tray'i (Medium %42), Fruits'in Black Sapote'u (%54) ile Cornelian Cherry'si (%50).
-- Bibimbap Bowl hangi ayarla olursa olsun zor: `tiers --redo food-bibimbap-bowl` aynı beş dosyayı veriyor, en hafif ayarları bile %79. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla tek istisnası.
+- `active-theme-expansion-2/3/4`'ten raftaki 21 bölümün Medium'u bandın altında (%29–54). Geometry'nin Stereographic Sphere'inin Easy'si de %71.
+- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla tek istisnası.
+- Focaccia Tray'in (oyunda, Food) Medium'u dosyadaki 24 oyunda %83, 960 oyunda %69.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
 `active-theme-expansion-5`, `-6`, `-7`, `-8` ve `-9`'un 570'er bölümünün hepsi bantlarda; istisnaları yok.
 
-Very Easy, Bibimbap Bowl (%79) ile iki raf bölümü dışında ≥ %90: Aircraft'ın Paraglider'ı (%83) ve Water Bomber'ı (%79) en hafif ayarlarla bile daha kolay olmuyor. Kalabalık
+**Yeniden üretilen 360 bölüm:** Yukarıdaki oranlar dosyalardaki 24 oyunun; tepsi 240 oyunla seçilmeden önce üretilen
+zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin sapan 360 bölümün beş zorluğu
+`tiers --redo` ile yeniden üretildi. Zorluk başına 960 yeni oyunla ölçüldüğünde 357'sinin beşi de bantta (öncesinde
+1800 zorluğun 610'u dışındaydı, şimdi 6'sı). Kalan üçü: Bibimbap Bowl, Focaccia Tray'in Very Easy'si (%87) ve Braided
+River around Gravel Bars'ın Hard'ı (%33). Raftaki bölümler ve oyunun öteki 336 bölümü eski ölçümle seçilmiş
+tepsilerini koruyor.
+
+Very Easy, Bibimbap Bowl (%62) ile raftaki Video Call (%88) dışında ≥ %90. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 

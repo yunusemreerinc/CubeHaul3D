@@ -304,6 +304,24 @@ namespace CubeHaul.LevelPack
         static readonly double[] TierLow = { 0.9, 0.75, 0.55, 0.35, 0.0 };
         static readonly double[] TierHigh = { 1.0, 0.95, 0.75, 0.55, 0.35 };
 
+        /// <summary>Whether a win rate is in a difficulty's band. The upper end belongs to the difficulty below, but for Very Easy's 1.</summary>
+        static bool InTierBand(int tier, double rate) => rate >= TierLow[tier] && (tier == 0 ? rate <= TierHigh[tier] : rate < TierHigh[tier]);
+
+        /// <summary>How much closer to its target a tray may turn out over 240 games than its own 24 say.</summary>
+        const double FewGamesSlack = 0.05;
+
+        /// <summary>
+        /// What 240 games can be off by (one standard error at a win rate of a half). A tray this near an end of its band may
+        /// well be outside it, and one within twice this of the difficulty below plays like it: such a tray is taken only
+        /// when nothing better is found.
+        /// </summary>
+        const double LongGamesSlack = 0.03;
+
+        /// <summary>Whether a win rate over 240 games, in the band, is clear of its ends and of the difficulty below.</summary>
+        static bool ClearlyInTierBand(int tier, double rate, double below) =>
+            (tier == DifficultyTiers.Count - 1 || rate >= TierLow[tier] + LongGamesSlack) &&
+            (tier == 0 || (rate < TierHigh[tier] - LongGamesSlack && rate < below - 2 * LongGamesSlack));
+
         /// <summary>Settings tried for each difficulty, gentlest first: (open edges, shuffle, slots).</summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierPresets =
         {
@@ -327,8 +345,8 @@ namespace CubeHaul.LevelPack
         /// Settings tried only when none of <see cref="TierPresets"/> gives a tray in the band, with seeds 1–48: busier
         /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground), and an
         /// extra slot or none of the shuffle for a Very Easy that the presets leave below its band (a picture of many
-        /// colours, padded to 48 x 48), and gentler ones for a Hard that the presets leave out of reach (a picture of
-        /// many colours no one wins from the bottom edge alone, which would leave no Extreme below it). Levels whose
+        /// colours, padded to 48 x 48), and gentler ones for a Medium or a Hard that the presets leave out of reach (a
+        /// picture of many colours no one wins from the bottom edge alone, which would leave no Extreme below it). Levels whose
         /// difficulties were made before these keep them: they found one in the band without them.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
@@ -336,7 +354,7 @@ namespace CubeHaul.LevelPack
             new[] { (OpenEdges.Sides, 0.0, 5), (OpenEdges.All, 0.0, 6), (OpenEdges.Sides, 0.2, 6), (OpenEdges.Sides, 0.0, 6), (OpenEdges.All, 0.2, 7),
                     (OpenEdges.All, 0.0, 7) },
             new[] { (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 2.0, 5), (OpenEdges.Bottom, 1.0, 5) },
-            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 1.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 0.4, 5), (OpenEdges.All, 0.4, 5) },
             new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
                     (OpenEdges.Sides, 2.0, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5) },
             new (OpenEdges, double, int)[0],
@@ -360,11 +378,12 @@ namespace CubeHaul.LevelPack
         /// Every level of the themes in five difficulties (docs/DIFFICULTY.md), each a file of its own in Content/Tiers:
         /// Very Easy is the level's picture, Easy to Extreme the picture with a busier background
         /// (<see cref="TierPictures"/>). Each tray is the closest to its difficulty's target win rate among the settings
-        /// tried, strictly harder than the difficulty below. Levels that have their five already are left as they are
+        /// tried, strictly harder than the difficulty below: by the 24 games its file keeps, and by 240 others
+        /// (<see cref="LongWinRate"/>), which choose it. Levels that have their five already are left as they are
         /// (with --check, each file must come out the same from its settings); --rebuild makes them all again (and the
         /// published-tiers lock with them: only before the difficulties ship).
-        /// --redo id,id makes these levels' difficulties again (their picture changed on purpose): their tier-lock
-        /// entries keep their place and take the new fingerprints.
+        /// --redo id,id makes these levels' difficulties again (their picture changed on purpose, or a difficulty plays like
+        /// another one): their tier-lock entries keep their place and take the new fingerprints.
         /// </summary>
         static int Tiers(bool check, bool rebuild, string[] redo)
         {
@@ -376,8 +395,8 @@ namespace CubeHaul.LevelPack
                 foreach (string f in Directory.GetFiles(TiersDir)) File.Delete(f);
                 if (File.Exists(TiersLockPath)) File.Delete(TiersLockPath);
             }
-            // --redo: these levels' difficulties are made again (their picture changed on purpose); their tier-lock
-            // entries keep their place and take the new fingerprints.
+            // --redo: these levels' difficulties are made again; their tier-lock entries keep their place and take the new
+            // fingerprints.
             foreach (string id in redo)
                 foreach (string key in DifficultyTiers.Keys)
                     foreach (string f in new[] { id + "-" + key + LevelFiles.Extension, id + "-" + key + LevelFiles.Extension + ".meta" })
@@ -409,18 +428,19 @@ namespace CubeHaul.LevelPack
                     return;
                 }
                 var win = new double[DifficultyTiers.Count];
+                var longWin = new double[DifficultyTiers.Count];
                 var made = new LevelDefinition[DifficultyTiers.Count];
                 for (int k = 0; k < DifficultyTiers.Count; k++)
                 {
                     // Each harder than the one below it.
-                    double upper = k > 0 ? win[k - 1] : 1.0001;
+                    double upper = k > 0 ? win[k - 1] : 1.0001, longUpper = k > 0 ? longWin[k - 1] : 1.0001;
                     PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id);
                     LevelDefinition best = null;
                     double bestScore = double.PositiveInfinity;
-                    // Seeds 1–12 first; only when none of them gives a tray in the band, 13–48 as well (a level whose
+                    // Seeds 1–12 first; only when none of them gives a tray clearly in the band, 13–48 as well (a level whose
                     // difficulties were made before this second pass keeps them: it found one in the first).
-                    // Then, only when still none is in the band, the fallback settings with seeds 1–48, and then the last ones.
-                    for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 10); pass++)
+                    // Then, only when still none is, the fallback settings with seeds 1–48, and then the last ones.
+                    for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 1); pass++)
                     foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : pass == 2 ? TierFallback[k] : TierFallback2[k])
                     {
                         for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
@@ -439,17 +459,29 @@ namespace CubeHaul.LevelPack
                             d.TargetWinRate = Math.Max(TierLow[k], Math.Min(TierHigh[k], TierTarget[k]));
                             d.Generate();
                             if (d.Problems().Count > 0) continue;
-                            double w = d.Difficulty.WinRate;
-                            if (!(w < upper)) continue;
-                            bool inBand = w >= TierLow[k] && (k == 0 ? w <= TierHigh[k] : w < TierHigh[k]);
-                            double score = Math.Abs(w - TierTarget[k]) + (inBand ? 0 : 10);
-                            // Only a tray a careful player wins in the game's session (trucks' timing, no booster).
-                            if (score < bestScore && CarefulWins(d.ToDefinition()))
+                            double few = d.Difficulty.WinRate;
+                            if (!(few < upper)) continue;
+                            // Picked by its 24 games alone, a tray is often just a lucky one: many a Hard was won as rarely as
+                            // an Extreme. Those only say which trays are near enough to be worth 240 more, which decide.
+                            bool inBand = InTierBand(k, few);
+                            if (Math.Abs(few - TierTarget[k]) + (inBand ? 0 : 10) - FewGamesSlack >= bestScore) continue;
+                            double Score(double rate) => Math.Abs(rate - TierTarget[k]) +
+                                (!inBand || !InTierBand(k, rate) ? 10 : !ClearlyInTierBand(k, rate, longUpper) ? 1 : 0);
+                            LevelDefinition tray = d.ToDefinition();
+                            double w = LongWinRate(tray);
+                            if (w < longUpper && Score(w) < bestScore)
                             {
-                                bestScore = score;
-                                best = d.ToDefinition();
+                                // The best of many trays is a lucky one again, if less so: 240 others, and all of them count.
+                                w = (w + RandomPlayer.WinRate(tray, LongGames, 50001)) / 2;
+                                // Only a tray a careful player wins in the game's session (trucks' timing, no booster).
+                                if (w < longUpper && Score(w) < bestScore && CarefulWins(tray))
+                                {
+                                    bestScore = Score(w);
+                                    best = tray;
+                                    longWin[k] = w;
+                                }
                             }
-                            if (inBand && Math.Abs(w - TierTarget[k]) < 0.05) break;
+                            if (Score(w) < 0.05) break;
                         }
                         if (bestScore < 0.05) break;
                     }
@@ -469,7 +501,7 @@ namespace CubeHaul.LevelPack
                 }
                 result[b.id] = ids;
                 log[b.id] = string.Join("  ", Enumerable.Range(0, DifficultyTiers.Count).Select(k =>
-                    $"{DifficultyTiers.Names[k]} {win[k]:0.00} [{made[k].Picture.Palette.Length}c {made[k].Picture.CubeCount}q {OpenEdgesJson.ToJson(made[k].Edges)} s{made[k].SlotCount} x{made[k].Generation.Shuffle:0.#}]"));
+                    $"{DifficultyTiers.Names[k]} {longWin[k]:0.00} [{made[k].Picture.Palette.Length}c {made[k].Picture.CubeCount}q {OpenEdgesJson.ToJson(made[k].Edges)} s{made[k].SlotCount} x{made[k].Generation.Shuffle:0.#}]"));
             });
             foreach (var b in bases)
                 if (log.TryGetValue(b.id, out string line)) Console.WriteLine($"{b.id}: {line}");
