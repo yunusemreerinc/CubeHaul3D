@@ -85,7 +85,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 170 | Parrot of Many Feathers (`crates-parrot-feathers`) | single | multiColor | 18×22 | 396 | 9 | 5 | 0.61 | 36 | evet | 78 | `layers-river-pebbles` 79 |
 | 171 | Moth by the Lantern (`mystery-lantern-moth`) | single | mystery | 22×18 | 396 | 7 | 5 | 0.55 | 34 | evet | 74 | `animal-sun-moth` 85 |
 | 172 | Tiger Gaze (`crates-tiger-gaze`) | single | multiColor | 22×20 | 440 | 5 | 5 | 0.50 | 39 | evet | 114 | `fruit-kumquat` 103 |
-| 173 | Hedgehog in Its Burrow (`mystery-hedgehog-burrow`) | single | mystery | 24×18 | 432 | 8 | 5 | 0.42 | 44 | evet | 46 | `an9-tayra-pale-throat-and-blunt-tail` 97 |
+| 173 | Hedgehog in Its Burrow (`mystery-hedgehog-burrow`) | single | mystery | 24×18 | 432 | 8 | 5 | 0.42 | 44 | evet | 57 | `an9-tayra-pale-throat-and-blunt-tail` 100 |
 | 174 | Grand Peacock Fan (`mystery-peacock-fan`) | final | mystery | 28×24 | 672 | 9 | 5 | 0.33 | 55 | evet | 72 | `nature-waterfall` 86 |
 
 ### Nature
@@ -131,12 +131,12 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 35 | Small c (`small-c`) | intro | challenge | 20×18 | 360 | 4 | 5 | 0.98 | 29 | evet | 88 | `food-cookie` 72 |
 | 36 | Small d (`small-d`) | single | bigTrucks | 20×20 | 400 | 4 | 5 | 0.85 | 35 | evet | 126 | `fo4-medovik-thin-layers` 91 |
 | 37 | Small e (`small-e`) | single | challenge | 20×18 | 360 | 5 | 5 | 0.81 | 30 | evet | 96 | `na6-marsh-channel-natural-levees` 102 |
-| 38 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 46 | `small-t` 69 |
+| 38 | Small f (`small-f`) | single | bigTrucks | 18×22 | 396 | 5 | 5 | 0.76 | 34 | evet | 87 | `small-t` 78 |
 | 39 | Small g (`small-g`) | single | challenge | 18×22 | 396 | 5 | 5 | 0.66 | 38 | evet | 70 | `animal-lemur` 73 |
 | 40 | Small h (`small-h`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.63 | 38 | evet | 125 | `small-n` 68 |
 | 41 | Small i (`small-i`) | single | challenge | 18×22 | 396 | 5 | 4 | 0.54 | 32 | evet | 68 | `layers-river-pebbles` 85 |
 | 42 | Small j (`small-j`) | single | bigTrucks | 20×22 | 440 | 5 | 5 | 0.50 | 35 | evet | 119 | `small-s` 76 |
-| 43 | Small k (`small-k`) | single | challenge | 20×22 | 440 | 6 | 5 | 0.43 | 40 | evet | 46 | `layers-river-pebbles` 87 |
+| 43 | Small k (`small-k`) | single | challenge | 20×22 | 440 | 6 | 5 | 0.43 | 40 | evet | 86 | `layers-river-pebbles` 90 |
 | 65 | a b c on the Shelf (`small-abc`) | final | challenge | 30×22 | 660 | 10 | 5 | 0.35 | 47 | evet | 74 | `an7-ringtail-striped-tail` 93 |
 
 ### Fruits
@@ -144,7 +144,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 115 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `vehicle-mail-truck` 95 |
-| 116 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `small-t` 102 |
+| 116 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `an5-long-eared-bilby` 102 |
 | 117 | Melon Slice in Layers (`layers-melon-slice`) | single | stacked | 22×16 | 364 | 8 | 5 | 0.91 | 34 | evet | 70 | `fo9-sopaipilla-three-fork-holes` 81 |
 | 118 | Rainbow Fruit Skewer (`crates-fruit-skewer`) | single | multiColor | 16×24 | 384 | 11 | 5 | 0.78 | 31 | evet | 69 | `layers-river-pebbles` 80 |
 | 119 | Orchard Behind the Gate (`keys-orchard-gate`) | single | keys | 24×18 | 428 | 9 | 5 | 0.71 | 41 | evet | 70 | `nature-waterfall` 86 |

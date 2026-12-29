@@ -118,7 +118,13 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin sapan 360 bölümün beş zorluğu
 `tiers --redo` ile yeniden üretildi. Zorluk başına 960 yeni oyunla ölçüldüğünde 357'sinin beşi de bantta (öncesinde
 1800 zorluğun 610'u dışındaydı, şimdi 6'sı). Kalan üçü: Bibimbap Bowl, Focaccia Tray'in Very Easy'si (%87) ve Braided
-River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümü eski ölçümle seçilmiş tepsilerini koruyor.
+River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümünün 316'sı eski ölçümle seçilmiş
+tepsilerini koruyor.
+
+**Rengi düzeltilen 37 bölüm:** Oyunda resmi ya da deseni düzeltilen bölümlerden ([LEVEL_PACK.md](LEVEL_PACK.md) §1.4)
+34'ünün beş zorluğu `tiers --outside` ve `tiers --redo` ile yeniden üretildi (yukarıdaki 360'ın 14'ü de içlerinde).
+23'ü "yalnızca dışarısı" işaretli. Car, Sushi ve Small t'nin tepsileri aynı, yalnızca renkleri değişti. Zorluk başına 960
+yeni oyunda 185 zorluğun 183'ü bantta; kalan ikisi tepsisi değişmeyen Small t'nin Easy'si (%95,9) ve Hard'ı (%33,2).
 
 **Rafta yeniden üretilen 5.373 bölüm:** Aynı şekilde belirgin sapan 5.200 raf bölümüyle resmi ya da deseni düzeltilen
 bölümler `tiers --shelf` ile yeniden üretildi (267'si "yalnızca dışarısı" işaretiyle: 118 element ve 149 bölüm).
