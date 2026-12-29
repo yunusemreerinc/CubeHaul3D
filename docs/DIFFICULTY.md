@@ -35,8 +35,12 @@ karışıklaşıyor.
   - Zeminin kendi rengi varsa ilk renk o oluyor; yeni renkler onun açık-koyu tonları ve renk tekerleğinde döndürülmüş
     halleri.
   - Boş zemin yumuşak pastel renklerle dolduruluyor (küp sayısı artıyor).
-- **Renk mesafesi:** Yeni renkler resmin renklerinden ve birbirinden en az 60 birim (RGB) uzakta seçiliyor. Yer kalmazsa
-  sınır adım adım düşürülüyor.
+- **Yalnızca dışarısı:** Zeminle aynı renk nesnenin içinde de varsa (karosundaki harf, camın arkası, kapalı bir çerçevenin
+  içi) desen oraya da giriyordu. `difficulties.json`'da `"background": "outside"` işaretli bölümde desen yalnızca resmin
+  kenarından başlayıp zemin rengiyle birbirine bağlanan hücrelere uygulanıyor, içeridekiler kendi renginde kalıyor.
+- **Renk mesafesi:** Yeni renkler resmin renklerinden ve birbirinden en az 60 birim (RGB) uzakta seçiliyor; yer kalmazsa
+  bu sınır adım adım düşürülüyor. Gözün gördüğü fark ise hiç düşürülmüyor: iki renk arasında en az 7 (CIEDE2000,
+  `MinDifference`; 5'in altındakiler aynı renk sanılıyor). Resmin renkleri kalabalıksa aday tonlar çoğaltılıyor.
 - **Mozaik:** Bölüm kimliğiyle tohumlanıyor; her seferinde aynı. Hard'da bir 2×2 blok solundakiyle, Extreme'de bir hücre
   solundaki ve üstündeki zemin hücresiyle aynı renk olmuyor.
 
@@ -54,6 +58,8 @@ karışıklaşıyor.
   ```json
   { "level": "cat", "tiers": ["cat-very-easy", "cat-easy", "cat-medium", "cat-hard", "cat-extreme"] }
   ```
+
+  Deseni nesnenin dışında kalan bölümün satırı `"background": "outside"` ile bitiyor (§1); işareti `tiers --outside` koyuyor.
 - **`Levels/published-tiers.json`:** Zorluk dosyalarının kendi yayın kilidi. Yayınlanmış bir zorluk değişmez.
 - **`LevelLibrary.asset`:** Bölümleri (`levels`), zorlukları (`tierLevels`) ve `difficulties`'i tutuyor. Oyun hepsini tek
   bir bölüm listesinde yüklüyor.
@@ -87,6 +93,14 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
     yapılır.
   - `--redo id,id`: yalnızca bu bölümlerin beş zorluğunu, resimleri bilerek değiştiğinde ya da bir zorluk başka bir
     zorluk gibi oynandığında, yeniden yapıyor; kilit girdileri yerinde kalıp yeni parmak izini alıyor.
+  - `--outside id,id`: bu bölümlere "yalnızca dışarısı" işaretini koyup beş zorluklarını yeniden yapıyor.
+  - `--recolor`: hücreleri aynı kalıp yalnızca renkleri değişen zorlukları (renk seçimi ya da bölümün kendi paleti
+    değişince) yeni renkleriyle yazıyor. Tepsi renge değil hücrelere bağlı olduğu için tepsi ve zorluk aynı kalıyor.
+    Hücreleri de değişmiş bölümleri yalnızca söylüyor; onlar `--redo` istiyor.
+  - `--shelf`: hepsini oyundaki yerine raftaki bölümlerde yapıyor ([LEVEL_PACK.md §6](LEVEL_PACK.md)).
+- **Hız:** Aramadaki oyunları `FastGames` oynuyor: `RandomPlayer` ve `GreedySolver` ile aynı oyunlar, birkaç kat hızlı.
+  Sonucu artık değiştiremeyecek oyunlar oynanmıyor (`TrayFinder`). Seçilen tepsiyi yine oyunun kendi kodu üretiyor ve
+  yazıyor; aynısı çıkmazsa araç duruyor. Dört çekirdekte bir bölüm yaklaşık 1,5 saniye.
 
 **Yeni bölüm:** Level Editor'ün **Add to catalog**'u ya da bir paket yeni bir bölüm ekleyince `tiers` yeniden çalıştırılır;
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
@@ -162,6 +176,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 755 bölümün resmi (Görev 60'ın 60 mekanikli bölümünde zorluk yok: tek resim) (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
+- Paletli PNG (`SmallPng`), aynı resmin eskisinden üçte bir yer tutanı.
 - Unity'nin ekran görüntüsü değil, motorsuz önizleme (`LevelPreview.Sheet`): her zorluğun adı, kazanma oranı, boyutu,
   renk ve slot sayısı, açık kenarları (sarı), tahtası (temanın tahta rengiyle) ve tepsideki bütün kasaları.
 - Her makinede aynı çiziliyor; `DifficultyTests` resimlerin güncel olduğunu denetliyor.
