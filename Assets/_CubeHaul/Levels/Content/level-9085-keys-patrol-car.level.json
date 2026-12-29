@@ -87,9 +87,9 @@
     "columns": 4
   },
   "difficultyMetadata": {
-    "winRate": 0.9166666666666666,
-    "label": "Easy",
-    "randomGames": 24,
+    "winRate": 0.85625,
+    "label": "Medium",
+    "randomGames": 960,
     "greedy": {"solved": true, "ticks": 71, "taps": 27}
   }
 }

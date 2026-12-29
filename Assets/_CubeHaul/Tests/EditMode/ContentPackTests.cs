@@ -35,7 +35,7 @@ namespace CubeHaul.Tests.EditMode
             public string LevelId, ThemeId, Role;
             public string[] Mechanics;
             public double Goal;
-            public int MixedCrates;
+            public int MixedCrates, RandomGames;
         }
 
         static string Folder => ProjectPaths.Of("LevelSources/mechanics");
@@ -45,6 +45,7 @@ namespace CubeHaul.Tests.EditMode
         {
             LevelId = l.Get("levelId").String, ThemeId = l.Get("themeId").String, Role = l.Get("role").String, Goal = l.Get("goal").Number,
             Mechanics = l.Get("mechanics").Items.Select(m => m.String).ToArray(), MixedCrates = (int)(l.Get("mixedCrates")?.Number ?? 0),
+            RandomGames = (int)(l.Get("randomGames")?.Number ?? RandomPlayer.DefaultGames),
         }).ToArray());
 
         /// <summary>The pack's levels in their published order.</summary>
@@ -144,6 +145,22 @@ namespace CubeHaul.Tests.EditMode
             }
         }
 
+        /// <summary>
+        /// Four levels whose 24 games gave the label next to the right one: theirs is from 960 (docs/CONTENT_PACK_100.md §4),
+        /// and 960 other games say the same.
+        /// </summary>
+        [TestCase("crates-parrot-feathers", DifficultyLabel.Hard)]
+        [TestCase("crates-tiger-gaze", DifficultyLabel.Hard)]
+        [TestCase("keys-patrol-car", DifficultyLabel.Medium)]
+        [TestCase("crossing-pit-stop", DifficultyLabel.Expert)]
+        public void ALabelTwentyFourGamesGotWrongIsFromMoreGames(string id, DifficultyLabel label)
+        {
+            LevelDefinition level = Level(id);
+            Assert.That(level.DifficultyMetadata.Label, Is.EqualTo(label));
+            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(960));
+            Assert.That(DifficultyLabels.FromWinRate(RandomPlayer.WinRate(level, 960, 500001)), Is.EqualTo(label), "in other games too");
+        }
+
         [Test]
         public void NoNewPictureLooksLikeAnotherOfTheGame()
         {
@@ -174,9 +191,11 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(level.HasStaticTray, Is.True);
             Assert.That(level.Picture.Palette.Length, Is.EqualTo(Enumerable.Range(0, level.Picture.Palette.Length).Count(c => level.CreateBoard().RemainingOf(c) > 0)), "every colour is used");
             Assert.That(PictureAudit.NearestColors(level.Picture), Is.GreaterThanOrEqualTo(PictureAudit.MinColorDistance), "its colours are told apart");
-            VerifyReport r = LevelVerifier.Verify(level, new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(2), Attempts = 0 });
+            int games = Plan.Single(p => p.LevelId == id).RandomGames;
+            VerifyReport r = LevelVerifier.Verify(level, new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(2), Attempts = 0, RandomGames = games });
             Assert.That(r.ByGreedy, Is.True, r.Message);
             Assert.That(r.WinRate, Is.EqualTo(level.DifficultyMetadata.WinRate), "its difficulty is the one measured");
+            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(games), "over the plan's number of games");
             foreach (int speed in new[] { 1, 3 })
             {
                 GameSession s = GameSession.For(level);

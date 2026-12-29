@@ -190,7 +190,9 @@ namespace CubeHaul.Tests.EditMode
             SolveResult greedy = GreedySolver.Solve(level);
             Assert.That(greedy.Solved, Is.True, id);
             Assert.That((greedy.Ticks, greedy.Taps), Is.EqualTo((level.DifficultyMetadata.Greedy.Ticks, level.DifficultyMetadata.Greedy.Taps)), id);
-            Assert.That(RandomPlayer.WinRate(level, 24, level.HasMechanics ? 1 : level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
+            // The number of games the file names: 24, or more in a few levels with mechanics (ContentPackTests, plan.json).
+            int games = level.HasMechanics ? level.DifficultyMetadata.RandomGames.Value : 24;
+            Assert.That(RandomPlayer.WinRate(level, games, level.HasMechanics ? 1 : level.Generation.Seed), Is.EqualTo(level.DifficultyMetadata.WinRate), id);
         }
 
         [Test]

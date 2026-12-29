@@ -72,6 +72,20 @@ Yayınlanmış bölümde `build` bir şey değiştirmez, aynı sonucu ürettiği
 ## 4. Zorluk
 
 Tek ölçüm yanıltıyordu: 24 oyunla %33 görünen bir bölüm başka 24 oyunda %54 çıktı. Ayar artık **240 başka oyunla** doğrulanıyor.
+
+**Etiketi 960 oyundan gelen dört bölüm.** Dosyadaki oran ve etiket 24 oyundan gelir. Dört bölümde bu, komşu etiketi yazdırmıştı;
+şimdi oranları 960 oyundan (`plan.json`'da `"randomGames": 960`). Resim, kurallar ve tepsi aynı; bölümler eskisi gibi oynanır.
+
+| Bölüm | Eski etiket (24 oyun) | Yeni etiket (960 oyun) |
+|---|---|---|
+| Parrot of Many Feathers | Medium (%67) | Hard (%62) |
+| Tiger Gaze | Expert (%42) | Hard (%48) |
+| Patrol Car Keys | Easy (%92) | Medium (%86) |
+| Pit Stop | Hard (%46) | Expert (%40) |
+
+Yayınlanmış bir bölümün etiketini yeniden ölçmek için `plan.json`'daki sayı `Tools/level-art/draw_mechanics.py`'de `games=` ile verilir,
+sonra `mechanics relabel <id,id>` çalıştırılır: dosyada yalnızca zorluk, kilitte yalnızca o bölümlerin kaydı değişir.
+
 Her temada hedef %100/95'ten %33'e küçük adımlarla iner; art arda iki bölüm arasındaki en büyük artış raporda yazar.
 
 Son klasik bölümden (ör. Fox, Expert) sonra ilk yeni bölüm yine kolaydır. Bilerek: oyuncu yeni kuralı rahat bir bölümde görür.
@@ -79,7 +93,8 @@ Son klasik bölümden (ör. Fox, Expert) sonra ilk yeni bölüm yine kolaydır. 
 **Booster ihtiyacı: yok.** 60 bölümün hepsi boostersız kazanılıyor.
 
 **İnsan testi yapılmadı, ayrı iştir.** Rakamlar rastgele oynayan bir oyuncuya aittir. Gerçek oyuncunun zorluk hissi, bölüm süresi,
-yıldız ve bütçe değerleri insanla denenip ayarlanmalı. Yayınlanmış bölümün dosyası değişmez; düzeltme yeni bölüm demektir.
+yıldız ve bütçe değerleri insanla denenip ayarlanmalı. Yayınlanmış bölümün dosyası değişmez; düzeltme yeni bölüm demektir
+(tek istisna yukarıdaki dört etiket).
 
 ## 5. Görsel denetim
 

@@ -22,7 +22,8 @@ namespace CubeHaul.LevelPack
     /// Tools/level-art/draw_mechanics.py) made into levels with Task 59's own steps: <see cref="LevelDraft"/> makes the tray,
     /// <see cref="LevelBatch"/> checks and measures, <see cref="CatalogPublisher"/> adds. <c>mechanics tune</c> looks for each
     /// draft's settings, <c>mechanics build</c> writes the levels, their solutions and previews; a level already in the game
-    /// must come out the same, byte for byte.
+    /// must come out the same, byte for byte. <c>mechanics relabel</c> measures published levels again whose plan's
+    /// <c>randomGames</c> was changed on purpose.
     /// </summary>
     static partial class Program
     {
@@ -31,13 +32,15 @@ namespace CubeHaul.LevelPack
             public string LevelId, ThemeId, Role;
             public double Goal;
             public int MixedCrates;
+            /// <summary>The random games its file's win rate and label are from: 24, or more where 24 gave the wrong label.</summary>
+            public int RandomGames;
             public string Path => System.IO.Path.Combine(MechanicsDir, LevelId + ".draft.json");
         }
 
         static string MechanicsDir => Path.Combine(root, "LevelSources/mechanics");
         static string SolutionsPath => Path.Combine(MechanicsDir, "solutions.json");
         /// <summary>No clock in what is written: a slow machine must give the same files.</summary>
-        static VerifyOptions Patient => new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(10) };
+        static VerifyOptions Patient(Planned p) => new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(10), RandomGames = p.RandomGames };
 
         static List<Planned> ReadPlan()
         {
@@ -46,6 +49,7 @@ namespace CubeHaul.LevelPack
             {
                 LevelId = l.Get("levelId").String, ThemeId = l.Get("themeId").String, Role = l.Get("role").String,
                 Goal = l.Get("goal").Number, MixedCrates = (int)(l.Get("mixedCrates")?.Number ?? 0),
+                RandomGames = (int)(l.Get("randomGames")?.Number ?? RandomPlayer.DefaultGames),
             }).ToList();
         }
 
@@ -89,8 +93,9 @@ namespace CubeHaul.LevelPack
             {
                 case "tune": return TuneMechanics(args.Skip(1).SelectMany(a => a.Split(',')).ToArray());
                 case "build": return BuildMechanics();
+                case "relabel": return Relabel(args.Skip(1).SelectMany(a => a.Split(',')).ToArray());
                 case "report": return Report(args.Contains("--check"));
-                default: throw new FormatException("mechanics tune [id,id] | mechanics build | mechanics report [--check]");
+                default: throw new FormatException("mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check]");
             }
         }
 
@@ -133,9 +138,9 @@ namespace CubeHaul.LevelPack
                             MakeTray(d, p);
                             LevelDefinition level = d.ToDefinition();
                             // Its difficulty first: most trays are not near enough to be worth the rest.
-                            r = LevelVerifier.Verify(level, new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(10), Attempts = 0 });
+                            r = LevelVerifier.Verify(level, new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(10), Attempts = 0, RandomGames = p.RandomGames });
                             if (!r.ByGreedy || !r.WinRate.HasValue) continue;
-                            // Then over many more games: picked by its 24 games alone, a tray is often just a lucky one.
+                            // Then over many more games: picked by its file's games alone, a tray is often just a lucky one.
                             double few = Math.Abs(r.WinRate.Value - p.Goal) - 0.05;
                             if (few >= (best?.off ?? 0.2)) continue;
                             // A level meant to be easy is labelled so.
@@ -168,6 +173,30 @@ namespace CubeHaul.LevelPack
             return failures > 0 ? 1 : 0;
         }
 
+        /// <summary>
+        /// Published levels measured again over the games their plan now asks for: only the difficulty in the file changes
+        /// (win rate, label, number of games) and the level's fingerprint in the lock. The picture, the rules and the tray
+        /// stay, so the level plays the same and its recorded solution is still its own.
+        /// </summary>
+        static int Relabel(string[] ids)
+        {
+            Dictionary<string, Planned> plan = ReadPlan().ToDictionary(p => p.LevelId);
+            Dictionary<string, string> files = Directory.GetFiles(Content, "*" + LevelFiles.Extension).ToDictionary(LevelIdOf);
+            foreach (string id in ids)
+                if (!plan.ContainsKey(id) || !files.ContainsKey(id)) throw new FormatException($"no level \"{id}\" with mechanics in the game");
+            foreach (string id in ids)
+            {
+                LevelDefinition level = LevelDefinitionReader.Read(File.ReadAllText(files[id])).Level;
+                DifficultyMetadata before = level.DifficultyMetadata;
+                VerifyReport r = LevelVerifier.Verify(level, Patient(plan[id]));
+                level.DifficultyMetadata = r.ToDifficulty() ?? throw new FormatException($"{id}: {r.Message}");
+                File.WriteAllText(files[id], LevelDefinitionWriter.ToJson(level));
+                Console.WriteLine(FormattableString.Invariant($"{id}: {before.WinRate:0.000} {before.Label} ({before.RandomGames} games) -> {r.WinRate:0.000} {level.DifficultyMetadata.Label} ({r.RandomGames} games)"));
+            }
+            Relock(LockPath, ids.Select(id => files[id]));
+            return 0;
+        }
+
         static int BuildMechanics()
         {
             CatalogState state = CatalogState.Load(root);
@@ -179,7 +208,7 @@ namespace CubeHaul.LevelPack
                 if (d.LevelId != p.LevelId || d.ThemeId != p.ThemeId) throw new FormatException($"{p.LevelId}: the draft says {d.LevelId} in {d.ThemeId}");
                 MakeTray(d, p);
                 BatchItem item = LevelBatch.Run(new[] { new BatchSource(p.LevelId + LevelFiles.Extension, Encoding.UTF8.GetBytes(d.ToJson())) },
-                    new BatchOptions { Bake = false, Verify = Patient })[0];
+                    new BatchOptions { Bake = false, Verify = Patient(p) })[0];
                 if (item.Draft == null || !item.Ready) throw new FormatException(item.ToString());
                 item.Draft.TakeDifficulty(item.Report);
                 if (!CarefulWinsAtBothSpeeds(item.Draft.ToDefinition())) throw new FormatException(p.LevelId + ": the careful player does not win it without boosters");
