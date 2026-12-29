@@ -260,6 +260,31 @@ yalnızca kendi girdileri değişti.
 
 `Tools/level-art`'taki betikler bu bölümlerden kendi çizdiklerini yeni renkleriyle çiziyor.
 
+### 1.5 Çok kolay oynanabilsin diye sadeleştirilen resimler
+
+13 bölümün Very Easy'si en hafif ayarla bile bandının (%90) altındaydı ([DIFFICULTY.md](DIFFICULTY.md)). Resimlerinde
+nesnenin içini kapatan çerçeveler açıldı, tek tük küpler komşularına katıldı. Kimlikleri, temadaki yerleri ve kazanma
+oranları aynı; yayın kilidinde yalnızca kendi girdileri değişti.
+
+| Bölüm | Ne değişti | Renk |
+|---|---|---|
+| Bibimbap Bowl (oyunda) | kâsenin iç içe üç halkası ikiye indi, malzemelerin tek küplük kırıntıları gitti | 15 → 13 |
+| Focaccia Tray (oyunda) | tepsinin parlama çizgisi ve koyu iç halkası gitti, örtü tek yeşil oldu | 15 → 12 |
+| Three-Dot Because Symbol | tahtadaki iki leke ve toplardaki parıltı noktaları gitti | 13 → 11 |
+| British Low Emission Area Entrance | yeşil levhadaki açık leke gitti, öndeki çim koyu yeşil oldu | 7 → 8 |
+| Tethered Balloon with Camera Ring | balonun lacivert dış çizgisi bej oldu | 10 → 9 |
+| Mobile Library | aracın siyah dış çizgisi gitti, ön direği aracın yeşili oldu | 15 |
+| Tabletop Token Changer | gövdenin siyah çerçevesi gövdenin renklerini aldı | 11 → 10 |
+| Observatory Dome Console | kubbenin koyu dış çizgisi gitti | 10 |
+| Conference Room Direction Sign | tabelanın iç içe iki çerçevesi tek koyu çerçeve oldu | 9 → 8 |
+| Parking Meter | göstergenin gri kenarı gitti | 10 |
+| Vending Machine | tabeladaki mavi üçgenler makinenin kırmızısı oldu | 12 → 11 |
+| Video Call | ekranların siyah çerçevesi gitti, görüntüler kenara dayandı | 6 |
+| Print Screen Key | resim simgesinin beyaz çerçevesi gitti | 6 |
+
+Parking Meter, Vending Machine, Video Call ve Print Screen Key'i `Tools/level-art`'taki betikleri de yeni halleriyle çiziyor;
+ötekilerin kaynağı PNG'leri.
+
 ## 2. Bölümler nasıl yapıldı
 
 `LevelSources/starter-pack/pack.json` (`cubehaul.level-pack`) her bölüm için Level Editor'e verilen ayarları
@@ -1228,7 +1253,7 @@ yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle seçildi.
 | 95 | **Equals** | `level-69-math-equals.level.json` | 40×40 | 1600 | 4 | all | 5 | 60 | %83 | Medium |
 | 96 | **Less Than** | `level-2553-math-less-than.level.json` | 40×40 | 1600 | 4 | all | 5 | 53 | %83 | Medium |
 | 97 | **Odd and Even Sequences** | `level-4133-math-odd-even-sequences.level.json` | 48×36 | 1728 | 8 | all | 5 | 61 | %83 | Medium |
-| 98 | **Three-Dot Because Symbol** | `level-4138-ma3-because-symbol.level.json` | 48×36 | 1728 | 13 | all | 6 | 61 | %83 | Medium |
+| 98 | **Three-Dot Because Symbol** | `level-4138-ma3-because-symbol.level.json` | 48×36 | 1728 | 11 | all | 6 | 69 | %83 | Medium |
 | 99 | **Percent** | `level-70-math-percent.level.json` | 40×40 | 1600 | 4 | all | 5 | 64 | %79 | Medium |
 | 100 | **Greater Than** | `level-2554-math-greater-than.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %79 | Medium |
 | 101 | **Square Root** | `level-71-math-square-root.level.json` | 40×40 | 1600 | 4 | all | 5 | 61 | %75 | Medium |
@@ -1865,7 +1890,7 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 | 131 | **Height Limit** | `level-2922-sign-height-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %67 | Medium |
 | 132 | **Weight Limit** | `level-2923-sign-weight-limit.level.json` | 40×40 | 1600 | 5 | all | 5 | 73 | %67 | Medium |
 | 133 | **Double Bend** | `level-2924-sign-double-bend.level.json` | 40×40 | 1600 | 5 | all | 5 | 65 | %67 | Medium |
-| 134 | **British Low Emission Area Entrance** | `level-5737-ts5-british-low-emission-zone.level.json` | 48×36 | 1728 | 7 | all | 6 | 55 | %67 | Medium |
+| 134 | **British Low Emission Area Entrance** | `level-5737-ts5-british-low-emission-zone.level.json` | 48×36 | 1728 | 8 | all | 6 | 65 | %67 | Medium |
 | 135 | **Bicycle Lane** | `level-2595-sign-bicycle-lane.level.json` | 40×40 | 1600 | 4 | all | 5 | 59 | %62 | Hard |
 | 136 | **No Overtaking** | `level-2596-sign-no-overtaking.level.json` | 40×40 | 1600 | 5 | all | 5 | 64 | %62 | Hard |
 | 137 | **Motorway Start** | `level-2925-sign-motorway.level.json` | 40×40 | 1600 | 4 | all | 5 | 67 | %62 | Hard |
@@ -3238,11 +3263,11 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
 | 131 | **Pancakes** | `level-399-food-pancakes.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %42 | Expert |
 | 132 | **Stuffed Mussels** | `level-9695-stuffed-mussels.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
 | 133 | **Sushi** | `level-400-food-sushi.level.json` | 36×36 | 1296 | 7 | all | 5 | 60 | %38 | Expert |
-| 134 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×36 | 1728 | 15 | all | 5 | 76 | %38 | Expert |
+| 134 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×36 | 1728 | 12 | all | 5 | 66 | %38 | Expert |
 | 135 | **Şambali** | `level-9714-sambali.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %38 | Expert |
 | 136 | **Omelette** | `level-2502-food-omelette.level.json` | 36×36 | 1296 | 9 | all | 5 | 64 | %33 | Expert |
 | 137 | **Pişi** | `level-9710-pisi.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %33 | Expert |
-| 138 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×36 | 1728 | 15 | all | 5 | 67 | %21 | Expert |
+| 138 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×36 | 1728 | 13 | bottom | 5 | 71 | %21 | Expert |
 
 ### 3.15 Boats: deniz araçları (rafta)
 
@@ -3611,7 +3636,7 @@ Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/l
 | 108 | **Drone** | `level-421-air-drone.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %58 | Hard |
 | 109 | **Control Tower** | `level-2669-air-control-tower.level.json` | 48×36 | 1728 | 10 | all | 5 | 72 | %54 | Hard |
 | 110 | **Fighter Jet** | `level-422-air-fighter-jet.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %50 | Hard |
-| 111 | **Tethered Balloon with Camera Ring** | `level-4450-ai4-tethered-observation-balloon.level.json` | 48×36 | 1728 | 10 | all | 6 | 66 | %50 | Hard |
+| 111 | **Tethered Balloon with Camera Ring** | `level-4450-ai4-tethered-observation-balloon.level.json` | 48×36 | 1728 | 9 | bottom | 6 | 57 | %50 | Hard |
 | 112 | **Airport** | `level-2670-air-airport.level.json` | 48×48 | 2304 | 11 | all | 5 | 77 | %46 | Hard |
 | 113 | **Cargo Plane** | `level-423-air-cargo-plane.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %42 | Expert |
 | 114 | **Airliner** | `level-424-air-airliner.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %38 | Expert |
@@ -3802,7 +3827,7 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 | 111 | **Monster Truck** | `level-434-land-monster-truck.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %50 | Hard |
 | 112 | **Tram** | `level-435-land-tram.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
 | 113 | **Steam Train** | `level-436-land-steam-train.level.json` | 48×36 | 1728 | 11 | sides | 5 | 72 | %38 | Expert |
-| 114 | **Mobile Library** | `level-3469-land-mobile-library.level.json` | 48×36 | 1728 | 15 | all | 5 | 66 | %38 | Expert |
+| 114 | **Mobile Library** | `level-3469-land-mobile-library.level.json` | 48×36 | 1728 | 15 | bottom | 5 | 70 | %38 | Expert |
 
 ### 3.18 Instruments: müzik aletleri (rafta)
 
@@ -6579,7 +6604,7 @@ edilmedi.
 | 100 | **Roller Disco** | `level-2812-retro-roller-disco.level.json` | 48×36 | 1728 | 8 | sides | 5 | 62 | %75 | Medium |
 | 101 | **Pocket Calculator** | `level-2813-retro-pocket-calculator.level.json` | 48×36 | 1728 | 9 | all | 5 | 58 | %71 | Medium |
 | 102 | **Phone Booth** | `level-2814-retro-phone-booth.level.json` | 48×36 | 1728 | 9 | all | 5 | 57 | %71 | Medium |
-| 103 | **Tabletop Token Changer** | `level-3625-retro-tabletop-token-changer.level.json` | 48×36 | 1728 | 11 | all | 5 | 69 | %71 | Medium |
+| 103 | **Tabletop Token Changer** | `level-3625-retro-tabletop-token-changer.level.json` | 48×36 | 1728 | 10 | bottom | 5 | 67 | %71 | Medium |
 | 104 | **Typewriter** | `level-615-retro-typewriter.level.json` | 48×36 | 1728 | 8 | all | 5 | 64 | %67 | Medium |
 | 105 | **Instant Camera** | `level-2815-retro-instant-camera.level.json` | 48×36 | 1728 | 11 | all | 5 | 67 | %62 | Hard |
 | 106 | **Pinball Machine** | `level-2816-retro-pinball-machine.level.json` | 48×36 | 1728 | 11 | all | 5 | 74 | %62 | Hard |
@@ -9511,7 +9536,7 @@ da renkleri değil.
 | 111 | **Campus Map** | `level-3086-uni-campus-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
 | 112 | **Periodic Table** | `level-3087-uni-periodic-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
 | 113 | **Noticeboard** | `level-3088-uni-noticeboard.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
-| 114 | **Observatory Dome Console** | `level-3779-uni-observatory-dome-console.level.json` | 48×36 | 1728 | 10 | all | 5 | 59 | %8 | Expert |
+| 114 | **Observatory Dome Console** | `level-3779-uni-observatory-dome-console.level.json` | 48×36 | 1728 | 10 | bottom | 5 | 70 | %8 | Expert |
 
 ### 3.49 Factory: fabrika (rafta)
 
@@ -10444,7 +10469,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel ad�
 | 104 | **Do Not Disturb Sign** | `level-3200-htl-do-not-disturb-sign.level.json` | 48×36 | 1728 | 6 | all | 5 | 74 | %62 | Hard |
 | 105 | **Key Rack** | `level-3201-htl-key-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
 | 106 | **Minibar** | `level-3202-htl-minibar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %58 | Hard |
-| 107 | **Conference Room Direction Sign** | `level-5543-htl-conference-room-direction-sign.level.json` | 48×36 | 1728 | 9 | all | 5 | 63 | %58 | Hard |
+| 107 | **Conference Room Direction Sign** | `level-5543-htl-conference-room-direction-sign.level.json` | 48×36 | 1728 | 8 | all | 5 | 73 | %58 | Hard |
 | 108 | **Toiletries** | `level-3203-htl-toiletries.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
 | 109 | **Ice Bucket** | `level-3204-htl-ice-bucket.level.json` | 48×36 | 1728 | 6 | all | 5 | 60 | %54 | Hard |
 | 110 | **Room Safe** | `level-3205-htl-room-safe.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
@@ -11371,9 +11396,9 @@ hepsi bu projenin kendi çizimi.
 | 18 | **Street Cabinet** | `level-9184-street-cabinet.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
 | 19 | **Utility Pole** | `level-9185-utility-pole.level.json` | 48×48 | 2304 | 12 | all | 5 | 78 | %54 | Hard |
 | 20 | **Newsstand** | `level-9186-newsstand.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %50 | Hard |
-| 21 | **Parking Meter** | `level-9187-parking-meter.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 21 | **Parking Meter** | `level-9187-parking-meter.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %46 | Hard |
 | 22 | **Convex Mirror** | `level-9188-convex-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %42 | Expert |
-| 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 12 | sides | 5 | 68 | %38 | Expert |
+| 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %38 | Expert |
 | 24 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
 
 ### 3.63 Neighborhood Shops: mahalle dükkânları (rafta)
@@ -11519,7 +11544,7 @@ turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayac�
 | 16 | **GIF** | `level-9254-soc-gif.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
 | 17 | **Verification Code** | `level-9255-soc-verification-code.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %58 | Hard |
 | 18 | **Photo Carousel** | `level-9256-soc-photo-carousel.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
-| 19 | **Video Call** | `level-9257-soc-video-call.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
+| 19 | **Video Call** | `level-9257-soc-video-call.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
 | 20 | **Group Chat** | `level-9258-soc-group-chat.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 21 | **Timeline** | `level-9259-soc-timeline.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %46 | Hard |
 | 22 | **Audio Room** | `level-9260-soc-audio-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
@@ -12392,7 +12417,7 @@ bazıları ve bütün simgeler elle çizildi. Bir markanın tuşu (Windows ya da
 | 68 | **Delete Key** | `level-9816-sym-delete-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %33 | Expert |
 | 69 | **Alt Key** | `level-9817-sym-alt-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
 | 70 | **Pause Key** | `level-9818-sym-pause-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %29 | Expert |
-| 71 | **Print Screen Key** | `level-9819-sym-print-screen-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %29 | Expert |
+| 71 | **Print Screen Key** | `level-9819-sym-print-screen-key.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %29 | Expert |
 | 72 | **Curly Braces** | `level-9820-sym-curly-braces.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %29 | Expert |
 
 ## 4. Testler

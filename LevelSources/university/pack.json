@@ -117,6 +117,6 @@
     {"levelId": "uni-campus-map", "name": "Campus Map", "themeId": "university", "image": "uni-campus-map.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 3, "shuffle": 0.2, "targetWinRate": 0.458},
     {"levelId": "uni-periodic-table", "name": "Periodic Table", "themeId": "university", "image": "uni-periodic-table.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.2, "targetWinRate": 0.375},
     {"levelId": "uni-noticeboard", "name": "Noticeboard", "themeId": "university", "image": "uni-noticeboard.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 4, "shuffle": 0.6, "targetWinRate": 0.333},
-    {"levelId": "uni-observatory-dome-console", "name": "Observatory Dome Console", "themeId": "university", "image": "uni-observatory-dome-console.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
+    {"levelId": "uni-observatory-dome-console", "name": "Observatory Dome Console", "themeId": "university", "image": "uni-observatory-dome-console.png", "gridSize": 48, "maxColors": 10, "edges": "bottom", "slotCount": 5, "seed": 8, "shuffle": 1.5, "targetWinRate": 0.958}
   ]
 }

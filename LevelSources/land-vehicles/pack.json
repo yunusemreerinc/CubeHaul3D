@@ -117,6 +117,6 @@
     {"levelId": "land-monster-truck", "name": "Monster Truck", "themeId": "land-vehicles", "image": "land-monster-truck.png", "gridSize": 48, "maxColors": 10, "edges": "all", "slotCount": 5, "seed": 24, "shuffle": 1.0, "targetWinRate": 0.5},
     {"levelId": "land-tram", "name": "Tram", "themeId": "land-vehicles", "image": "land-tram.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.6, "targetWinRate": 0.417},
     {"levelId": "land-steam-train", "name": "Steam Train", "themeId": "land-vehicles", "image": "land-steam-train.png", "gridSize": 48, "maxColors": 11, "edges": "sides", "slotCount": 5, "seed": 1, "shuffle": 3.0, "targetWinRate": 0.38},
-    {"levelId": "land-mobile-library", "name": "Mobile Library", "themeId": "land-vehicles", "image": "land-mobile-library.png", "gridSize": 48, "maxColors": 15, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 0.958}
+    {"levelId": "land-mobile-library", "name": "Mobile Library", "themeId": "land-vehicles", "image": "land-mobile-library.png", "gridSize": 48, "maxColors": 15, "edges": "bottom", "slotCount": 5, "seed": 17, "shuffle": 0.6, "targetWinRate": 0.958}
   ]
 }
