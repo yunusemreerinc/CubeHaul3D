@@ -77,9 +77,11 @@ namespace CubeHaul.LevelPack
         }
 
         const int LongGames = 240;
+        /// <summary>The seeds of the 240 games, and of 240 others.</summary>
+        const int LongSeed = 1001, OtherSeed = 50001;
 
         /// <summary>The careless player's win rate over ten times the games the level file's own figure is from, and other ones.</summary>
-        static double LongWinRate(LevelDefinition level) => RandomPlayer.WinRate(level, LongGames, 1001);
+        static double LongWinRate(LevelDefinition level) => RandomPlayer.WinRate(level, LongGames, LongSeed);
 
         static int MechanicPack(string[] args)
         {

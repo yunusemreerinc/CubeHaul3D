@@ -26,17 +26,27 @@ namespace CubeHaul.LevelPack
     static partial class Program
     {
         static string root;
-        static string Content => Path.Combine(root, "Assets/_CubeHaul/Levels/Content");
-        static string ThemesPath => Path.Combine(root, "Assets/_CubeHaul/Levels/themes.json");
-        static string LockPath => Path.Combine(root, "Assets/_CubeHaul/Levels/published-levels.json");
+        /// <summary>--shelf: the command works on the shelved themes (LevelShelf/, docs/LEVEL_PACK.md §6), not on the game's.</summary>
+        static bool onShelf;
+        static string Content => onShelf ? ShelfContent : Path.Combine(root, "Assets/_CubeHaul/Levels/Content");
+        static string ThemesPath => onShelf ? ShelfThemes : Path.Combine(root, "Assets/_CubeHaul/Levels/themes.json");
+        static string LockPath => onShelf ? ShelfLock : Path.Combine(root, "Assets/_CubeHaul/Levels/published-levels.json");
         static string LibraryPath => Path.Combine(root, "Assets/_CubeHaul/Levels/LevelLibrary.asset");
-        static string PreviewDir => Path.Combine(root, "docs/level-pack");
+        static string PreviewDir => Path.Combine(onShelf ? Shelf : root, "docs/level-pack");
 
         static int Main(string[] args)
         {
             CultureInfo.DefaultThreadCurrentCulture = CultureInfo.InvariantCulture;
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
             root = FindRoot();
+            onShelf = args.Contains("--shelf");
+            args = args.Where(a => a != "--shelf").ToArray();
+            // "--name id,id": the levels named after an option.
+            string[] Named(string option)
+            {
+                int at = Array.IndexOf(args, option);
+                return at >= 0 && at + 1 < args.Length ? args[at + 1].Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[0];
+            }
             try
             {
                 switch (args.Length > 0 ? args[0] : "")
@@ -48,13 +58,14 @@ namespace CubeHaul.LevelPack
                         return Build(rest.Length > 0 ? rest[0] : DefaultPack(), replace);
                     }
                     case "tiers":
-                    {
-                        int r = Array.IndexOf(args, "--redo");
-                        string[] redo = r >= 0 && r + 1 < args.Length ? args[r + 1].Split(',', StringSplitOptions.RemoveEmptyEntries) : new string[0];
-                        return Tiers(args.Contains("--check"), args.Contains("--rebuild"), redo);
-                    }
+                        return args.Contains("--recolor")
+                            ? Recolor()
+                            : Tiers(args.Contains("--check"), args.Contains("--rebuild"), Named("--redo"), Named("--outside"));
+                    case "repaint":
+                        if (args.Length < 2) break;
+                        return Repaint(args[1].Split(',', StringSplitOptions.RemoveEmptyEntries));
                     case "previews":
-                        return Previews(args.Contains("--check"));
+                        return onShelf ? ShelfPreviews(Named("--levels")) : Previews(args.Contains("--check"));
                     case "mechanics":
                         return MechanicPack(args.Skip(1).ToArray());
                     case "shelve":
@@ -71,7 +82,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--check] [--rebuild] [--redo id,id] | previews [--check] | mechanics tune [id,id] | mechanics build | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -221,7 +232,7 @@ namespace CubeHaul.LevelPack
             return 0;
         }
 
-        static string SheetsDir => Path.Combine(root, "docs/levels");
+        static string SheetsDir => Path.Combine(onShelf ? Shelf : root, "docs/levels");
 
         /// <summary>
         /// docs/levels: a picture of every level of the themes with its five difficulties side by side, and README.md
@@ -235,7 +246,9 @@ namespace CubeHaul.LevelPack
             LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
             LevelRepository tierFiles = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
             Directory.CreateDirectory(SheetsDir);
+            // The bytes to write, or null when the picture there shows the same.
             var expected = new System.Collections.Concurrent.ConcurrentDictionary<string, byte[]>();
+            void Expect(string file, RgbaImage image) => expected[file] = Shows(Path.Combine(SheetsDir, file), image) ? null : SmallPng.Encode(image);
             var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t, id))).ToList();
             System.Threading.Tasks.Parallel.ForEach(bases, b =>
             {
@@ -245,11 +258,11 @@ namespace CubeHaul.LevelPack
                     // A level with mechanics has one tray, its own (docs/CONTENT_PACK_100.md); a classic one has its five.
                     LevelDefinition own = repo.Get(b.id);
                     if (own == null || !own.HasMechanics) throw new FormatException($"\"{b.id}\" has no difficulties: run tiers first");
-                    expected[b.id + ".png"] = PngCodec.Encode(LevelPreview.Render(own, b.theme.Visual?.BoardColor.ToString()));
+                    Expect(b.id + ".png", LevelPreview.Render(own, b.theme.Visual?.BoardColor.ToString()));
                     return;
                 }
                 LevelDefinition[] levels = ids.Select(id => tierFiles.Get(id) ?? throw new FormatException($"no level file \"{id}\"")).ToArray();
-                expected[b.id + ".png"] = PngCodec.Encode(LevelPreview.Sheet(levels, DifficultyTiers.Names, b.theme.Visual?.BoardColor.ToString()));
+                Expect(b.id + ".png", LevelPreview.Sheet(levels, DifficultyTiers.Names, b.theme.Visual?.BoardColor.ToString()));
             });
             expected["README.md"] = Encoding.UTF8.GetBytes(SheetsIndex(themes, repo));
 
@@ -264,7 +277,7 @@ namespace CubeHaul.LevelPack
             foreach (KeyValuePair<string, byte[]> e in expected.OrderBy(e => e.Key, StringComparer.Ordinal))
             {
                 string path = Path.Combine(SheetsDir, e.Key);
-                if (File.Exists(path) && File.ReadAllBytes(path).SequenceEqual(e.Value)) continue;
+                if (e.Value == null || File.Exists(path) && File.ReadAllBytes(path).SequenceEqual(e.Value)) continue;
                 stale++;
                 Console.WriteLine((check ? "out of date: " : "written: ") + e.Key);
                 if (!check) File.WriteAllBytes(path, e.Value);
@@ -296,8 +309,8 @@ namespace CubeHaul.LevelPack
         }
 
         static string TiersDir => Path.Combine(Content, "Tiers");
-        static string DifficultiesPath => Path.Combine(root, "Assets/_CubeHaul/Levels/difficulties.json");
-        static string TiersLockPath => Path.Combine(root, "Assets/_CubeHaul/Levels/published-tiers.json");
+        static string DifficultiesPath => onShelf ? ShelfDifficulties : Path.Combine(root, "Assets/_CubeHaul/Levels/difficulties.json");
+        static string TiersLockPath => onShelf ? ShelfTiersLock : Path.Combine(root, "Assets/_CubeHaul/Levels/published-tiers.json");
 
         /// <summary>The win rate each difficulty aims at, and its band (Very Easy ≥ 0.9, Easy 0.75–0.95, … Extreme &lt; 0.35).</summary>
         static readonly double[] TierTarget = { 1.0, 0.85, 0.65, 0.45, 0.25 };
@@ -384,9 +397,15 @@ namespace CubeHaul.LevelPack
         /// published-tiers lock with them: only before the difficulties ship).
         /// --redo id,id makes these levels' difficulties again (their picture changed on purpose, or a difficulty plays like
         /// another one): their tier-lock entries keep their place and take the new fingerprints.
+        /// --outside id,id does the same for levels whose background has to keep out of the object from now on
+        /// (<see cref="DifficultyTiers.OutsideOnly"/>).
+        /// With --shelf, all of this on the shelved levels.
         /// </summary>
-        static int Tiers(bool check, bool rebuild, string[] redo)
+        static int Tiers(bool check, bool rebuild, string[] redo, string[] outside)
         {
+            DifficultyTiers before = ReadDifficulties(DifficultiesPath);
+            bool OutsideOnly(string id) => before.OutsideOnly(id) || outside.Contains(id);
+            redo = redo.Union(outside).ToArray();
             ThemeSet themes = ThemeSet.Read(File.ReadAllText(ThemesPath));
             LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
             Directory.CreateDirectory(TiersDir);
@@ -434,57 +453,8 @@ namespace CubeHaul.LevelPack
                 {
                     // Each harder than the one below it.
                     double upper = k > 0 ? win[k - 1] : 1.0001, longUpper = k > 0 ? longWin[k - 1] : 1.0001;
-                    PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id);
-                    LevelDefinition best = null;
-                    double bestScore = double.PositiveInfinity;
-                    // Seeds 1–12 first; only when none of them gives a tray clearly in the band, 13–48 as well (a level whose
-                    // difficulties were made before this second pass keeps them: it found one in the first).
-                    // Then, only when still none is, the fallback settings with seeds 1–48, and then the last ones.
-                    for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 1); pass++)
-                    foreach ((OpenEdges edges, double shuffle, int slots) in pass < 2 ? TierPresets[k] : pass == 2 ? TierFallback[k] : TierFallback2[k])
-                    {
-                        for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
-                        {
-                            LevelDraft d = LevelDraft.FromDefinition(new LevelDefinition
-                            {
-                                LevelId = ids[k],
-                                ThemeId = b.theme,
-                                Name = level.Name,
-                                Picture = picture.DeepCopy(),
-                                Edges = edges,
-                                SlotCount = slots,
-                            });
-                            d.Shuffle = shuffle;
-                            d.Seed = seed;
-                            d.TargetWinRate = Math.Max(TierLow[k], Math.Min(TierHigh[k], TierTarget[k]));
-                            d.Generate();
-                            if (d.Problems().Count > 0) continue;
-                            double few = d.Difficulty.WinRate;
-                            if (!(few < upper)) continue;
-                            // Picked by its 24 games alone, a tray is often just a lucky one: many a Hard was won as rarely as
-                            // an Extreme. Those only say which trays are near enough to be worth 240 more, which decide.
-                            bool inBand = InTierBand(k, few);
-                            if (Math.Abs(few - TierTarget[k]) + (inBand ? 0 : 10) - FewGamesSlack >= bestScore) continue;
-                            double Score(double rate) => Math.Abs(rate - TierTarget[k]) +
-                                (!inBand || !InTierBand(k, rate) ? 10 : !ClearlyInTierBand(k, rate, longUpper) ? 1 : 0);
-                            LevelDefinition tray = d.ToDefinition();
-                            double w = LongWinRate(tray);
-                            if (w < longUpper && Score(w) < bestScore)
-                            {
-                                // The best of many trays is a lucky one again, if less so: 240 others, and all of them count.
-                                w = (w + RandomPlayer.WinRate(tray, LongGames, 50001)) / 2;
-                                // Only a tray a careful player wins in the game's session (trucks' timing, no booster).
-                                if (w < longUpper && Score(w) < bestScore && CarefulWins(tray))
-                                {
-                                    bestScore = Score(w);
-                                    best = tray;
-                                    longWin[k] = w;
-                                }
-                            }
-                            if (Score(w) < 0.05) break;
-                        }
-                        if (bestScore < 0.05) break;
-                    }
+                    PictureDefinition picture = TierPictures.ForTier(level.Picture, k, b.id, OutsideOnly(b.id));
+                    LevelDefinition best = FindTray(k, ids[k], b.theme, level.Name, picture, upper, longUpper, out longWin[k]);
                     if (best == null)
                     {
                         log[ids[k]] = $"NO tray below {upper:0.00}";
@@ -497,7 +467,7 @@ namespace CubeHaul.LevelPack
                 for (int k = 0; k < ids.Length; k++)
                 {
                     File.WriteAllText(Path.Combine(TiersDir, ids[k] + LevelFiles.Extension), LevelDefinitionWriter.ToJson(made[k]));
-                    WriteMeta("Assets/_CubeHaul/Levels/Content/Tiers/" + ids[k] + LevelFiles.Extension);
+                    if (!onShelf) WriteMeta("Assets/_CubeHaul/Levels/Content/Tiers/" + ids[k] + LevelFiles.Extension);
                 }
                 result[b.id] = ids;
                 log[b.id] = string.Join("  ", Enumerable.Range(0, DifficultyTiers.Count).Select(k =>
@@ -508,19 +478,22 @@ namespace CubeHaul.LevelPack
             foreach (var kv in log.Where(kv => kv.Value.StartsWith("NO") || kv.Value.StartsWith("DIFFERS"))) Console.Error.WriteLine($"{kv.Key}: {kv.Value}");
             if (failures > 0) return 1;
 
-            DifficultyTiers set = DifficultyTiers.Of(bases.Select(b => new KeyValuePair<string, string[]>(b.id, result[b.id])));
+            foreach (string id in redo)
+                if (!result.ContainsKey(id)) throw new FormatException($"no level \"{id}\" in the themes");
+            DifficultyTiers set = DifficultyTiers.Of(bases.Select(b => new KeyValuePair<string, string[]>(b.id, result[b.id])), OutsideOnly);
             if (set.Problems.Count > 0) throw new FormatException("difficulties: " + string.Join("; ", set.Problems));
             File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(set));
-            WriteMeta("Assets/_CubeHaul/Levels/difficulties.json");
 
             // Their own lock, as the levels' (published difficulties never change).
-            LevelRepository tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
-            List<PublishedLevel> published = File.Exists(TiersLockPath) ? PublishedLevels.Read(File.ReadAllText(TiersLockPath)) : new List<PublishedLevel>();
-            if (redo.Length > 0)
+            if (redo.Length > 0) Relock(TiersLockPath, redo.SelectMany(id => result[id]).Select(id => Path.Combine(TiersDir, id + LevelFiles.Extension)));
+            if (onShelf)
             {
-                Dictionary<string, PublishedLevel> now = PublishedLevels.Of(tiers).ToDictionary(x => x.LevelId);
-                published = published.Select(x => set.TryFind(x.LevelId, out string of, out _) && redo.Contains(of) && now.ContainsKey(x.LevelId) ? now[x.LevelId] : x).ToList();
+                Console.WriteLine($"LevelShelf/difficulties.json: {set.Levels.Count} levels; {redo.Length} made again");
+                return 0;
             }
+            WriteMeta("Assets/_CubeHaul/Levels/difficulties.json");
+            LevelRepository tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
+            List<PublishedLevel> published = ReadLock(TiersLockPath);
             // Difficulty files are named after their level, so a new level's sort in among the old: compared by id.
             List<string> problems = PublishedLevels.Compare(published, PublishedLevels.InPublishedOrder(published, PublishedLevels.Of(tiers)), out List<PublishedLevel> added);
             if (problems.Count > 0) throw new FormatException("published-tiers.json: " + string.Join("; ", problems));
@@ -529,6 +502,261 @@ namespace CubeHaul.LevelPack
             Console.WriteLine($"difficulties.json: {set.Levels.Count} levels; published-tiers.json: {added.Count} added");
             WriteLibrary();
             return 0;
+        }
+
+        /// <summary>
+        /// The levels in these files were changed on purpose: their entries in a publish lock keep their places and take the
+        /// new fingerprints.
+        /// </summary>
+        static void Relock(string lockPath, IEnumerable<string> files)
+        {
+            var now = files.Select(f => LevelDefinitionReader.Read(File.ReadAllText(f)).Level)
+                .ToDictionary(d => d.LevelId, d => new PublishedLevel(d.LevelId, d.ThemeId, PublishedLevels.Fingerprint(d)));
+            File.WriteAllText(lockPath, PublishedLevels.Write(ReadLock(lockPath).Select(p => now.TryGetValue(p.LevelId, out PublishedLevel n) ? n : p).ToList()));
+        }
+
+        /// <summary>
+        /// Difficulties whose picture's colours are no longer what <see cref="TierPictures"/> gives (its choice of new colours
+        /// or the level's own palette changed) take the new ones. The cells and the tray stay as they are, so the level
+        /// plays the same; a difficulty whose cells are different too is only named: it has to be made again (--redo).
+        /// </summary>
+        static int Recolor()
+        {
+            ThemeSet themes = ReadThemes(ThemesPath);
+            DifficultyTiers tiers = ReadDifficulties(DifficultiesPath);
+            LevelRepository repo = LevelRepository.LoadDirectory(Content).ThrowIfErrors();
+            var changed = new System.Collections.Concurrent.ConcurrentBag<string>();
+            var other = new System.Collections.Concurrent.ConcurrentBag<string>();
+            System.Threading.Tasks.Parallel.ForEach(themes.Themes.SelectMany(t => t.LevelIds).Where(id => tiers.TiersOf(id) != null), id =>
+            {
+                for (int k = 0; k < DifficultyTiers.Count; k++)
+                {
+                    string path = Path.Combine(TiersDir, tiers.TiersOf(id)[k] + LevelFiles.Extension);
+                    LevelDefinition tier = LevelDefinitionReader.Read(File.ReadAllText(path)).Level;
+                    PictureDefinition picture = TierPictures.ForTier(repo.Get(id).Picture, k, id, tiers.OutsideOnly(id));
+                    if (!picture.Cells.SequenceEqual(tier.Picture.Cells) || picture.Palette.Length != tier.Picture.Palette.Length)
+                    {
+                        other.Add(id);
+                        return;
+                    }
+                    if (picture.Palette.SequenceEqual(tier.Picture.Palette)) continue;
+                    tier.Picture = picture;
+                    string text = LevelDefinitionWriter.ToJson(tier);
+                    if (LevelBaker.BakeFile(RemoveTray(text)).Text != text) throw new InvalidOperationException($"{tier.LevelId}: another tray from its settings");
+                    File.WriteAllText(path, text);
+                    changed.Add(tier.LevelId);
+                }
+            });
+            if (changed.Count > 0) Relock(TiersLockPath, changed.Select(id => Path.Combine(TiersDir, id + LevelFiles.Extension)));
+            foreach (string id in changed.OrderBy(x => x, StringComparer.Ordinal)) Console.WriteLine("recoloured: " + id);
+            foreach (string id in other.Distinct().OrderBy(x => x, StringComparer.Ordinal)) Console.WriteLine("other cells, run --redo: " + id);
+            Console.WriteLine($"{changed.Count} difficulties recoloured, {other.Distinct().Count()} levels to make again");
+            return 0;
+        }
+
+        /// <summary>
+        /// Levels whose source picture was changed on purpose: each is made again from its entry in LevelSources/*/pack.json and
+        /// written over its file; its place in its theme and in the lock stays. The order of a theme's levels is their win
+        /// rate, and other colours or cells give another tray: when the level's own settings no longer give the win rate it
+        /// had, the seed (then the shuffle, the open edges, the slots) that does is looked for and written in the pack. Its
+        /// difficulties are not made here (tiers --recolor or --redo).
+        /// </summary>
+        static int Repaint(string[] ids)
+        {
+            var entries = new Dictionary<string, (LevelPackEntry entry, string pack)>();
+            foreach (string pack in Directory.GetFiles(Path.Combine(root, "LevelSources"), "pack.json", SearchOption.AllDirectories))
+                foreach (LevelPackEntry e in ReadPack(pack).Levels)
+                    if (ids.Contains(e.LevelId)) entries[e.LevelId] = (e, pack);
+            var files = Directory.GetFiles(Content, "*" + LevelFiles.Extension).ToDictionary(f => LevelIdOf(f), f => f);
+            ThemeSet themes = ReadThemes(ThemesPath);
+            foreach (string id in ids)
+            {
+                if (!entries.ContainsKey(id)) throw new FormatException($"no level \"{id}\" in LevelSources");
+                if (!files.ContainsKey(id)) throw new FormatException($"no level file for \"{id}\"");
+            }
+            object gate = new object();
+            System.Threading.Tasks.Parallel.ForEach(ids, id =>
+            {
+                (LevelPackEntry e, string pack) = entries[id];
+                double win = LevelDefinitionReader.Read(File.ReadAllText(files[id])).Level.DifficultyMetadata.WinRate;
+                (int seed, double shuffle, OpenEdges edges, int slots) = (e.Seed, e.Shuffle, e.Edges, e.SlotCount);
+                RgbaImage image = PngCodec.Decode(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(pack), e.Image)));
+                PictureDefinition picture = Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).Picture;
+                var finder = new TrayFinder(picture);
+                LevelDraft Try(int n, double s, OpenEdges o, int slotCount)
+                {
+                    (e.Seed, e.Shuffle, e.Edges, e.SlotCount) = (n, s, o, slotCount);
+                    GenerationOptions options = GenerationOptions.For(Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).ToDefinition());
+                    if (finder.Build(options, out double quick) == null || Math.Abs(quick - win) >= 0.005) return null;
+                    LevelDraft d = Make(e, pack, out List<string> problems);
+                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWins(d.ToDefinition()) ? d : null;
+                }
+                LevelDraft made = Try(seed, shuffle, edges, slots);
+                foreach (int slotCount in new[] { slots, 5, 6, 4 }.Distinct())
+                foreach (OpenEdges o in new[] { edges, OpenEdges.All, OpenEdges.Sides, OpenEdges.Bottom }.Distinct())
+                    foreach (double s in new[] { shuffle, 0.2, 0.6, 1, 1.5, 2, 3 }.Distinct())
+                        for (int n = 1; n <= 30 && made == null; n++) made = Try(n, s, o, slotCount);
+                if (made == null) throw new FormatException($"{id}: no settings give its win rate, {win:0.00}, again");
+                File.WriteAllText(files[id], made.ToJson());
+                LevelDefinition now = made.ToDefinition();
+                WritePicture(Path.Combine(PreviewDir, id + ".png"), LevelPreview.Render(now, themes.Themes.First(t => t.LevelIds.Contains(id)).Visual?.BoardColor.ToString()));
+                lock (gate)
+                {
+                    string text = File.ReadAllText(pack);
+                    string Set(string entry, string key, string value) => Regex.Replace(entry, $"(\"{key}\": )(\"[^\"]*\"|[-0-9.]+)", m => m.Groups[1].Value + value);
+                    string next = Regex.Replace(text, @"\{""levelId"": """ + id + @"""[^{}]*\}", m =>
+                    {
+                        string entry = m.Value;
+                        if (e.Seed != seed) entry = Set(entry, "seed", e.Seed.ToString(CultureInfo.InvariantCulture));
+                        if (e.Shuffle != shuffle) entry = Set(entry, "shuffle", e.Shuffle.ToString("0.0##", CultureInfo.InvariantCulture));
+                        if (e.Edges != edges) entry = Set(entry, "edges", "\"" + OpenEdgesJson.ToJson(e.Edges) + "\"");
+                        if (e.SlotCount != slots) entry = Set(entry, "slotCount", e.SlotCount.ToString(CultureInfo.InvariantCulture));
+                        return entry;
+                    });
+                    if (next != text) File.WriteAllText(pack, next);
+                    Console.WriteLine($"{id}: win {win:0.00}, seed {seed} -> {e.Seed}, shuffle {shuffle} -> {e.Shuffle}, edges {edges} -> {e.Edges}, slots {slots} -> {e.SlotCount}");
+                }
+            });
+            Relock(LockPath, ids.Select(id => files[id]));
+            return 0;
+        }
+
+        /// <summary>The level id in a level file's name ("level-0012-fish.level.json").</summary>
+        static string LevelIdOf(string file) => Regex.Replace(Path.GetFileName(file), @"^level-\d+-|\.level\.json$", "");
+
+        /// <summary>
+        /// The shelved levels' pictures again: docs/levels (the five difficulties side by side) and docs/level-pack (the level
+        /// as it is), of the levels named or of all. Only pictures that look different are written.
+        /// </summary>
+        static int ShelfPreviews(string[] ids)
+        {
+            ThemeSet themes = ReadThemes(ThemesPath);
+            DifficultyTiers tiers = ReadDifficulties(DifficultiesPath);
+            var files = Directory.GetFiles(Content, "*" + LevelFiles.Extension).ToDictionary(f => LevelIdOf(f), f => f);
+            var wanted = new HashSet<string>(ids);
+            int written = 0, looked = 0;
+            LevelDefinition Read(string path) => LevelDefinitionReader.Read(File.ReadAllText(path)).Level;
+            System.Threading.Tasks.Parallel.ForEach(themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t, id))).Where(b => wanted.Count == 0 || wanted.Contains(b.id)), b =>
+            {
+                string board = b.theme.Visual?.BoardColor.ToString();
+                LevelDefinition[] five = tiers.TiersOf(b.id).Select(id => Read(Path.Combine(TiersDir, id + LevelFiles.Extension))).ToArray();
+                if (WritePicture(Path.Combine(SheetsDir, b.id + ".png"), LevelPreview.Sheet(five, DifficultyTiers.Names, board))) System.Threading.Interlocked.Increment(ref written);
+                if (WritePicture(Path.Combine(PreviewDir, b.id + ".png"), LevelPreview.Render(Read(files[b.id]), board))) System.Threading.Interlocked.Increment(ref written);
+                System.Threading.Interlocked.Increment(ref looked);
+            });
+            Console.WriteLine($"LevelShelf/docs: {looked} levels, {written} pictures written");
+            return 0;
+        }
+
+        /// <summary>Whether the file is a picture with these very pixels (however it is packed).</summary>
+        static bool Shows(string path, RgbaImage image)
+        {
+            if (!File.Exists(path)) return false;
+            RgbaImage there = PngCodec.Decode(File.ReadAllBytes(path));
+            return there.Width == image.Width && there.Height == image.Height && there.Rgba.AsSpan().SequenceEqual(image.Rgba);
+        }
+
+        /// <summary>Writes a picture, unless the file there shows the same already.</summary>
+        static bool WritePicture(string path, RgbaImage image)
+        {
+            if (Shows(path, image)) return false;
+            File.WriteAllBytes(path, SmallPng.Encode(image));
+            return true;
+        }
+
+        /// <summary>
+        /// The tray for a difficulty of a picture: the closest to its target win rate among the settings tried, harder than
+        /// the difficulty below (<paramref name="upper"/>, <paramref name="longUpper"/>), one a careful player wins. Null
+        /// when there is none. <paramref name="winRate"/>: over 480 games, which choose it.
+        /// </summary>
+        static LevelDefinition FindTray(int k, string id, string themeId, string name, PictureDefinition picture, double upper, double longUpper, out double winRate)
+        {
+            var finder = new TrayFinder(picture);
+            LevelDraft Draft((OpenEdges edges, double shuffle, int slots) preset, int seed)
+            {
+                LevelDraft d = LevelDraft.FromDefinition(new LevelDefinition
+                {
+                    LevelId = id,
+                    ThemeId = themeId,
+                    Name = name,
+                    Picture = picture.DeepCopy(),
+                    Edges = preset.edges,
+                    SlotCount = preset.slots,
+                });
+                d.Shuffle = preset.shuffle;
+                d.Seed = seed;
+                d.TargetWinRate = Math.Max(TierLow[k], Math.Min(TierHigh[k], TierTarget[k]));
+                return d;
+            }
+            var built = new Dictionary<((OpenEdges, double, int), int), (LevelDefinition level, double few)>();
+            var lost = new HashSet<((OpenEdges, double, int), int)>();
+            while (true)
+            {
+                LevelDefinition best = null;
+                ((OpenEdges, double, int) preset, int seed) bestKey = default;
+                double bestScore = double.PositiveInfinity, bestRate = 0;
+                // Seeds 1–12 first; only when none of them gives a tray clearly in the band, 13–48 as well (a level whose
+                // difficulties were made before this second pass keeps them: it found one in the first).
+                // Then, only when still none is, the fallback settings with seeds 1–48, and then the last ones.
+                for (int pass = 0; pass < 4 && (pass == 0 || bestScore >= 1); pass++)
+                foreach ((OpenEdges, double, int) preset in pass < 2 ? TierPresets[k] : pass == 2 ? TierFallback[k] : TierFallback2[k])
+                {
+                    for (int seed = pass == 1 ? 13 : 1; seed <= (pass == 0 ? 12 : 48); seed++)
+                    {
+                        var key = (preset, seed);
+                        if (!built.TryGetValue(key, out (LevelDefinition level, double few) t))
+                        {
+                            t.level = Draft(preset, seed).ForGenerator();
+                            t.level.Tray = finder.Build(GenerationOptions.For(t.level), out t.few);
+                            built[key] = t;
+                        }
+                        double few = t.few;
+                        if (t.level.Tray == null || !(few < upper)) continue;
+                        // Picked by its 24 games alone, a tray is often just a lucky one: many a Hard was won as rarely as
+                        // an Extreme. Those only say which trays are near enough to be worth 240 more, which decide.
+                        bool inBand = InTierBand(k, few);
+                        if (Math.Abs(few - TierTarget[k]) + (inBand ? 0 : 10) - FewGamesSlack >= bestScore) continue;
+                        double Score(double rate) => Math.Abs(rate - TierTarget[k]) +
+                            (!inBand || !InTierBand(k, rate) ? 10 : !ClearlyInTierBand(k, rate, longUpper) ? 1 : 0);
+                        bool Better(double rate) => rate < longUpper && Score(rate) < bestScore;
+                        // Its games stop as soon as it cannot end better than the best so far (-1).
+                        double first = finder.WinRate(t.level.Tray, t.level.Edges, t.level.SlotCount, LongGames, LongSeed, Better);
+                        if (first < 0) continue;
+                        // The best of many trays is a lucky one again, if less so: 240 others, and all of them count.
+                        double w = finder.WinRate(t.level.Tray, t.level.Edges, t.level.SlotCount, LongGames, OtherSeed, rate => Better((first + rate) / 2));
+                        if (w < 0) continue;
+                        w = (first + w) / 2;
+                        if (!lost.Contains(key))
+                        {
+                            bestScore = Score(w);
+                            bestRate = w;
+                            best = t.level;
+                            bestKey = key;
+                        }
+                        if (Score(w) < 0.05) break;
+                    }
+                    if (bestScore < 0.05) break;
+                }
+                winRate = bestRate;
+                if (best == null) return null;
+                // Only a tray a careful player wins in the game's session (trucks' timing, no booster): else look again.
+                if (!CarefulWins(best))
+                {
+                    lost.Add(bestKey);
+                    continue;
+                }
+                // Written as the game's own code makes and measures it, which must be the same.
+                LevelDraft d = Draft(bestKey.preset, bestKey.seed);
+                d.Generate();
+                List<string> problems = d.Problems();
+                if (problems.Count > 0) throw new InvalidOperationException($"{id}: {string.Join("; ", problems)}");
+                LevelDefinition made = d.ToDefinition();
+                const int sample = 24;
+                if (!TrayFinder.Same(made.Tray, best.Tray) || made.DifficultyMetadata.WinRate != built[bestKey].few ||
+                    RandomPlayer.WinRate(made, sample, LongSeed) != finder.WinRate(best.Tray, best.Edges, best.SlotCount, sample, LongSeed, _ => true))
+                    throw new InvalidOperationException($"{id}: the fast games are not the game's");
+                return made;
+            }
         }
 
         /// <summary>Whether CarefulPlayer wins the level in a game session at speed 3, without the booster.</summary>
@@ -621,7 +849,8 @@ namespace CubeHaul.LevelPack
 
             // Difficulties: each file lists its own themes' levels, in their themes' order.
             var all = gameTiers.Levels.Concat(shelfTiers.Levels).Distinct().ToDictionary(id => id, id => (gameTiers.TiersOf(id) ?? shelfTiers.TiersOf(id)).ToArray());
-            DifficultyTiers For(ThemeSet set) => DifficultyTiers.Of(set.Themes.SelectMany(t => t.LevelIds).Concat(set.Retired).Where(all.ContainsKey).Select(id => new KeyValuePair<string, string[]>(id, all[id])));
+            DifficultyTiers For(ThemeSet set) => DifficultyTiers.Of(set.Themes.SelectMany(t => t.LevelIds).Concat(set.Retired).Where(all.ContainsKey).Select(id => new KeyValuePair<string, string[]>(id, all[id])),
+                id => gameTiers.OutsideOnly(id) || shelfTiers.OutsideOnly(id));
             ThemeSet newGame = toShelf ? newFrom : newTo, newShelf = toShelf ? newTo : newFrom;
             File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(For(newGame)));
             File.WriteAllText(ShelfDifficulties, DifficultyTiers.Write(For(newShelf)));
