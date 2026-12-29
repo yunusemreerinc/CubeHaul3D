@@ -477,7 +477,9 @@ namespace CubeHaul.Tests.EditMode
                 // A machine on a building site: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over
                 // dirt, every cell filled, the sky the first colour.
                 AssertDrawn48x36OrPadded(level);
-                Assert.That(level.Picture.Palette[0], Is.EqualTo("#cdeefd"), "the sky");
+                // Deeper where the pale one was taken for another light colour of the machine (docs/LEVEL_PACK.md §1.3).
+                bool pale = new[] { "construction-hard-hat", "construction-jackhammer", "construction-forklift", "construction-scissor-lift" }.Contains(e.LevelId);
+                Assert.That(level.Picture.Palette[0], Is.EqualTo(pale ? "#cdeefd" : "#a9dcf5"), e.LevelId + ": the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 10));
             }
         }
@@ -1510,6 +1512,19 @@ namespace CubeHaul.Tests.EditMode
             }
         }
 
+        /// <summary>
+        /// Sports and Robots whose pale wall was taken for another light colour in the picture: their wall is
+        /// bluer (docs/LEVEL_PACK.md §1.3).
+        /// </summary>
+        static readonly HashSet<string> BluerWalls = new HashSet<string>
+        {
+            "sport-dumbbell", "sport-soccer-ball", "sport-basketball", "sport-rugby-ball", "sport-shuttlecock",
+            "sport-baseball", "sport-tennis", "sport-ping-pong", "sport-cricket-bat", "sport-golf",
+            "sport-surfboard", "sport-bowling", "sport-archery-target", "sport-boxing-glove", "sport-hockey",
+            "sport-roller-skate", "robot-drone-bot", "robot-butler", "robot-delivery-bot", "robot-helper-bot",
+            "robot-chef-bot", "robot-band"
+        };
+
         [Test]
         public void TheSportsAreLevelsFromTheDumbbellToTheSkiSlope()
         {
@@ -1569,7 +1584,7 @@ namespace CubeHaul.Tests.EditMode
                 AssertDrawn48x36OrPadded(level);
                 if (!StarterPack.SportSceneIds.Contains(e.LevelId))
                 {
-                    Assert.That(level.Picture.Palette[0], Is.EqualTo("#e6eef6"), "the wall");
+                    Assert.That(level.Picture.Palette[0], Is.EqualTo(BluerWalls.Contains(e.LevelId) ? "#bfe0ea" : "#e6eef6"), e.LevelId + ": the wall");
                     Assert.That(level.Picture.Palette, Does.Contain("#d7a46b"), "the court");
                 }
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
@@ -1902,7 +1917,7 @@ namespace CubeHaul.Tests.EditMode
                 // robot's space instead, with no floor in space).
                 bool sea = e.LevelId == "robot-underwater-robot", space = e.LevelId == "robot-space-robot";
                 AssertDrawn48x36OrPadded(level);
-                Assert.That(level.Picture.Palette[0], Is.EqualTo(sea ? "#3f8fd1" : space ? "#1d2333" : "#dfe6ee"), e.LevelId + ": the wall");
+                Assert.That(level.Picture.Palette[0], Is.EqualTo(sea ? "#3f8fd1" : space ? "#1d2333" : BluerWalls.Contains(e.LevelId) ? "#c4d1e0" : "#dfe6ee"), e.LevelId + ": the wall");
                 if (!space) Assert.That(level.Picture.Palette, Does.Contain("#4a5263"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
             }
@@ -2310,7 +2325,8 @@ namespace CubeHaul.Tests.EditMode
                 // tidal turbine.
                 AssertDrawn48x36OrPadded(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
-                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" || e.LevelId == "energy-tidal-turbine" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" : "#5aa64a";
+                string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" || e.LevelId == "energy-tidal-turbine" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" :
+                    e.LevelId == "energy-electric-pylon" || e.LevelId == "energy-charging-station" || e.LevelId == "energy-biogas" ? "#86bf5a" : "#5aa64a";
                 Assert.That(level.Picture.Palette, Does.Contain(ground), e.LevelId + ": its ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 12));
             }
