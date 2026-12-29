@@ -106,10 +106,8 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). İstisnalar:
-- Rafta Observatory Dome Console ile Video Call'un Easy'si %67 ve %71 (aşağıdaki "Rafta yeniden üretilen" bölümüne bakın).
-- Bibimbap Bowl (oyunda, Food) hangi ayarla olursa olsun zor: en hafif ayarları bile (6 slot, `shuffle` 0) %62; Easy %50, Medium %38. Bu yüzden `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla istisnası; rafta aynı sebeple 10 istisna daha var (`HardAtAnySettings`).
-- Focaccia Tray'in (oyunda, Food) Medium'u dosyadaki 24 oyunda %83, 960 oyunda %69.
+**Sonuç:** 10921 klasik bölümün hepsinde (oyundaki 696'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Notlar:
+- Very Easy her bölümde en az %92. İki raf bölümü istisna: Sheet Metal Press Brake %83 ve Accessible Communication Tablet %88 (960 oyunda %91 ve %89). Bu yüzden ikisi `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla istisnası (`JustBelowVeryEasy`).
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
 `active-theme-expansion-5`, `-6`, `-7`, `-8` ve `-9`'un 570'er bölümünün hepsi bantlarda; istisnaları yok.
@@ -117,9 +115,9 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 **Yeniden üretilen 360 bölüm:** Yukarıdaki oranlar dosyalardaki 24 oyunun; tepsi 240 oyunla seçilmeden önce üretilen
 zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin sapan 360 bölümün beş zorluğu
 `tiers --redo` ile yeniden üretildi. Zorluk başına 960 yeni oyunla ölçüldüğünde 357'sinin beşi de bantta (öncesinde
-1800 zorluğun 610'u dışındaydı, şimdi 6'sı). Kalan üçü: Bibimbap Bowl, Focaccia Tray'in Very Easy'si (%87) ve Braided
-River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336 bölümünün 316'sı eski ölçümle seçilmiş
-tepsilerini koruyor.
+1800 zorluğun 610'u dışındaydı, sonra 6'sı). Kalan üçü: Bibimbap Bowl ile Focaccia Tray (ikisi de sonra düzeltildi,
+aşağıda "Resmi sadeleştirilen 13 bölüm") ve Braided River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336
+bölümünün 316'sı eski ölçümle seçilmiş tepsilerini koruyor.
 
 **Rengi düzeltilen 37 bölüm:** Oyunda resmi ya da deseni düzeltilen bölümlerden ([LEVEL_PACK.md](LEVEL_PACK.md) §1.4)
 34'ünün beş zorluğu `tiers --outside` ve `tiers --redo` ile yeniden üretildi (yukarıdaki 360'ın 14'ü de içlerinde).
@@ -131,14 +129,22 @@ bölümler `tiers --shelf` ile yeniden üretildi (267'si "yalnızca dışarısı
 Zorluk başına 960 yeni oyunla ölçüldüğünde 26.865 zorluğun 125'i bandının dışında (rastgele 200
 bölümün eski dosyaları aynı oyunlarla ölçüldüğünde 1.000 zorluğun 316'sı dışındaydı);
 100'ü 2,5 puandan az, yalnızca 13'ü 5 puandan çok sapıyor. O 13'ü 11 bölümde:
-- On bölümün Very Easy'si %77–85: resimleri en hafif ayarda bile (6 slot, `shuffle` 0–0,2) zor. Print Screen Key, Video
-  Call, Tethered Observation Balloon, Because Symbol, Conference Room Direction Sign, Tabletop Token Changer, Observatory
-  Dome Console, Mobile Library, Parking Meter ve Vending Machine. Print Screen Key ile Video Call'un Easy'si de %68.
+- On bölümün Very Easy'si %77–85'ti: resimleri en hafif ayarda bile zordu. Hepsi sonra düzeltildi (hemen aşağıda).
 - Regulus Moon Occultation'ın Medium'u %50.
 
 Beş zorluk her bölümde kesin olarak azalıyor. Rafın öteki 4.852 bölümünde belirgin sapma ölçülmedi; tepsileri aynı.
 
-Oyundaki bölümlerin Very Easy'si, Bibimbap Bowl (%62) dışında ≥ %90. Kalabalık
+**Resmi sadeleştirilen 13 bölüm:** Very Easy'si belirgin biçimde zor kalan 13 bölümün (oyunda Bibimbap Bowl ve Focaccia
+Tray, rafta 11) ayarları zaten en hafifiydi; zorluk resimden geliyordu. Resimleri sadeleştirildi
+([LEVEL_PACK.md](LEVEL_PACK.md) §1.5) ve beş zorlukları `tiers --redo` ile yeniden üretildi. Zorluk başına 1.920 yeni
+oyunda 65 zorluğun hepsi bantta; Very Easy'leri %63–87'den %94–100'e çıktı.
+
+**Zor resim nasıl anlaşılır:** Bir rengin ince, kapalı bir çerçevesi (koyu dış çizgi, iç içe halkalar) nesnenin içini
+kapatıyorsa içerideki hiçbir küpe çerçeve bitmeden ulaşılamıyor; rastgele oyuncunun slotları içerideki renklerle doluyor.
+Renk sayısından çok bu belirliyor: Tethered Observation Balloon'da çerçevenin tek bir küpünü açmak bile denemelerde
+ortalama kazanma oranını %13'ten %98'e çıkardı.
+
+Oyundaki bölümlerin Very Easy'si ≥ %90. Kalabalık
 zemin sayesinde en küçük resimler (Chick, Scooter, Leaf) de 5 slotla zorlaşıyor. Extreme'in hücre hücre zemini büyük
 resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar da açık.
 

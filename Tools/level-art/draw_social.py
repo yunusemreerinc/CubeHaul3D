@@ -139,10 +139,10 @@ def voice_message(p):
 
 
 def video_call(p):
-    p.rrect((1, 1, 46, 34), 3, INK)
-    p.rect((3, 3, 22, 25), SKY); p.rect((25, 3, 44, 25), YEL)              # two callers side by side
+    p.rrect((1, 1, 46, 34), 3, YEL); p.rrect((1, 1, 30, 34), 3, SKY); p.rect((25, 1, 34, 34), YEL)   # two callers side by side,
+    p.rect((23, 1, 24, 25), INK)                                           # to the edge: a frame would shut them in
     person(p, 13, 12, 5, SKIN, INK, RED); person(p, 34, 12, 5, SKIN, RED, SKY)
-    p.rect((1, 26, 46, 32), INK)
+    p.rect((1, 26, 46, 31), INK); p.rrect((1, 27, 46, 34), 3, INK)
     p.rect((4, 5, 6, 9), YEL); p.rect((39, 4, 42, 7), SKY)                 # a lamp, a window
     p.rrect((19, 27, 28, 32), 2, RED); p.rect((21, 29, 26, 30), SKIN)      # hang up
     p.circle(10, 29, 2, SKY); p.circle(37, 29, 2, YEL)                     # mute, camera

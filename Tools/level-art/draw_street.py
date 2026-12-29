@@ -140,7 +140,7 @@ def manhole_cover(p):
 
 def vending_machine(p):
     ground(p, 41)
-    p.rrect((7, 2, 41, 45), 2, RED); p.rect((7, 42, 41, 45), DRED); p.rect((9, 4, 39, 8), WHT); p.poly([(12, 8), (15, 4), (18, 8), (21, 4), (24, 8), (27, 4), (30, 8), (33, 4), (36, 8)], SKY)
+    p.rrect((7, 2, 41, 45), 2, RED); p.rect((7, 42, 41, 45), DRED); p.rect((9, 4, 39, 8), WHT); p.poly([(12, 8), (15, 4), (18, 8), (21, 4), (24, 8), (27, 4), (30, 8), (33, 4), (36, 8)], RED)
     p.rect((10, 11, 30, 34), NAVY)
     for y, c in ((12, ORG), (20, GRN), (28, YEL)):                         # a drink to a shelf
         for x in (12, 17, 22, 27): p.rect((x, y, x + 1, y + 1), c); p.rect((x - 1, y + 2, x + 2, y + 5), c)
@@ -189,7 +189,7 @@ def parking_meter(p):
     skyline(p, 33, LBLUE, None, ((0, 12), (14, 17), (30, 9))); p.rect((0, 34, 47, 39), DGREY); p.rect((0, 40, 47, 47), LGREY); p.rect((0, 40, 47, 41), WHT)
     p.poly([(26, 26), (31, 18), (47, 18), (47, 26)], RED); p.rect((23, 26, 47, 35), RED); p.poly([(30, 25), (33, 20), (47, 20), (47, 25)], SKY); p.circle(33, 36, 4, INK); p.circle(33, 36, 1, LGREY); p.rect((23, 28, 25, 30), YEL)   # a car waits
     p.rect((17, 30, 20, 47), INK); p.rect((14, 45, 23, 47), INK)
-    p.rrect((7, 9, 30, 30), 3, GREY); p.chord((7, 1, 30, 24), 180, 360, GREY); p.chord((9, 3, 28, 22), 180, 360, WHT); p.rect((9, 12, 28, 13), DGREY)
+    p.rrect((7, 9, 30, 30), 3, GREY); p.chord((7, 1, 30, 24), 180, 360, WHT); p.rect((9, 12, 28, 13), DGREY)   # no rim around the glass: it would shut the white in
     for x, y in ((11, 10), (13, 6), (18, 4), (24, 6), (26, 10)): p.rect((x, y, x, y + 1), INK)
     p.line([(19, 12), (24, 7)], RED, 2)
     p.rect((10, 16, 18, 27), BLUE); p.big(12, 19, FONT['P'], WHT, 1); p.rect((21, 16, 27, 20), INK); p.rect((23, 18, 25, 18), GOLD); p.circle(24, 25, 2, GOLD)

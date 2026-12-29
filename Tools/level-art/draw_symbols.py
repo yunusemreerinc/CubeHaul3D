@@ -271,7 +271,7 @@ def right_arrow_key(p): arrows(p, 'r', 'orange', 'sky')
 
 
 def print_screen_key(p):
-    cap(p, 'dark', light=False); p.rrect((8, 5, 39, 25), 2, WHT); p.rect((10, 7, 37, 23), '#5bb8ff')  # a screen
+    cap(p, 'dark', light=False); p.rect((10, 7, 37, 23), '#5bb8ff')        # a screen, with no frame that would shut it in
     p.poly([(12, 23), (20, 13), (25, 19), (29, 15), (36, 23)], WHT); p.ell((30, 9, 34, 13), '#ffd84d')
     write(p, 'prt sc', (8, 27, 39, 37), WHT, biggest=12)
 

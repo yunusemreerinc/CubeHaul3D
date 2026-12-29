@@ -214,15 +214,12 @@ namespace CubeHaul.Tests.EditMode
         }
 
         /// <summary>
-        /// Pictures that are hard at any settings: even their lightest, their Very Easy, is won less often than Easy asks for
-        /// (Food's Bibimbap Bowl 62% of the time, the shelf's ten 71 to 88%; docs/DIFFICULTY.md). Their five still each get
-        /// harder.
+        /// Two of the shelf's levels whose Very Easy is won just less often than Easy asks for in its file's 24 games (83 and
+        /// 88%; 91 and 89% of 960 games; docs/DIFFICULTY.md). Their five still each get harder.
         /// </summary>
-        static readonly HashSet<string> HardAtAnySettings = new HashSet<string>
+        static readonly HashSet<string> JustBelowVeryEasy = new HashSet<string>
         {
-            "food-bibimbap-bowl",
-            "ai4-tethered-observation-balloon", "comm-accessible-communication-tablet", "fac-sheet-metal-press-brake", "ma3-because-symbol",
-            "parking-meter", "retro-tabletop-token-changer", "soc-video-call", "sym-print-screen-key", "uni-observatory-dome-console", "vending-machine",
+            "comm-accessible-communication-tablet", "fac-sheet-metal-press-brake",
         };
 
         [Test]
@@ -236,7 +233,7 @@ namespace CubeHaul.Tests.EditMode
                 double[] win = tiers.TiersOf(id).Select(x => all.Get(x).DifficultyMetadata.WinRate).ToArray();
                 for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
-                if (!HardAtAnySettings.Contains(id))
+                if (!JustBelowVeryEasy.Contains(id))
                     Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
                 Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");
                 Assert.That(DifficultyLabels.FromWinRate(win[4]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");

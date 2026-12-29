@@ -85,14 +85,15 @@ namespace CubeHaul.Tests.EditMode
         /// Entries changed on purpose since: animal-firefly, its empty background filled (docs/LEVEL_PACK.md, Animals), and
         /// 13 whose colours were corrected (car, penguin, rainbow, taxi, tractor,
         /// fire-truck, food-cookie, food-sushi, fruit-quince, an3-kakapo-face-disc, nature-limestone-pavement,
-        /// na3-polygonal-mudcracks, an5-mole-cricket-shovels; docs/LEVEL_PACK.md §1.4).
+        /// na3-polygonal-mudcracks, an5-mole-cricket-shovels; docs/LEVEL_PACK.md §1.4), and 2 whose pictures were made
+        /// simpler for their Very Easy (food-bibimbap-bowl, food-focaccia-tray; docs/LEVEL_PACK.md §1.5).
         /// </summary>
         [Test]
         public void TheEarlierLevelsAreUntouched()
         {
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/published-levels.json")));
             string text = string.Join("\n", published.Take(Earlier).Select(p => p.LevelId + "|" + p.ThemeId + "|" + p.Sha256));
-            Assert.That(Sha256(text), Is.EqualTo("1c5de272c32c0aad5c6b3a4f268a5c08e0d1c33d0ea7fa3133416d52535a8bfd"));
+            Assert.That(Sha256(text), Is.EqualTo("3d20998cbf9fba6cf5229ec5f4245e1f1f56e1814a16c49c7458156165ae1fb2"));
             Assert.That(published.Take(Earlier).Any(p => PlannedIds.Contains(p.LevelId)), Is.False);
         }
 
