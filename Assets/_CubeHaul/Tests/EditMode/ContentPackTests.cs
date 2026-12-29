@@ -156,7 +156,8 @@ namespace CubeHaul.Tests.EditMode
         public void ALabelTwentyFourGamesGotWrongIsFromMoreGames(string id, DifficultyLabel label)
         {
             LevelDefinition level = Level(id);
-            Assert.That((level.DifficultyMetadata.Label, level.DifficultyMetadata.RandomGames), Is.EqualTo((label, (int?)960)));
+            Assert.That(level.DifficultyMetadata.Label, Is.EqualTo(label));
+            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(960));
             Assert.That(DifficultyLabels.FromWinRate(RandomPlayer.WinRate(level, 960, 500001)), Is.EqualTo(label), "in other games too");
         }
 
@@ -193,7 +194,8 @@ namespace CubeHaul.Tests.EditMode
             int games = Plan.Single(p => p.LevelId == id).RandomGames;
             VerifyReport r = LevelVerifier.Verify(level, new VerifyOptions { TimeLimit = TimeSpan.FromMinutes(2), Attempts = 0, RandomGames = games });
             Assert.That(r.ByGreedy, Is.True, r.Message);
-            Assert.That((level.DifficultyMetadata.WinRate, level.DifficultyMetadata.RandomGames), Is.EqualTo((r.WinRate, (int?)games)), "its difficulty is the one measured");
+            Assert.That(r.WinRate, Is.EqualTo(level.DifficultyMetadata.WinRate), "its difficulty is the one measured");
+            Assert.That(level.DifficultyMetadata.RandomGames, Is.EqualTo(games), "over the plan's number of games");
             foreach (int speed in new[] { 1, 3 })
             {
                 GameSession s = GameSession.For(level);
