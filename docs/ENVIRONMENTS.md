@@ -401,6 +401,10 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 Geniş pencere, High. Bu resimler oyunun verisini (zemin, tonlar, ışık, modeller, yerler) aynı kamera açısıyla çizen
 küçük bir yazılım çizicisinden; Unity ekran görüntüsü değil. Unity'de gölge ve parlaklık biraz farklı görünebilir.
 
+Oyundaki ve raftaki 86 temanın her birinin tahtasız, rampasız arka planı da aynı çiziciyle 1920×1080 PNG olarak
+[`environments/png/`](environments/png) klasöründe, adı temanın kimliği (`cafe.png`). Oyun bunları kullanmıyor ve
+kendiliğinden yenilenmiyorlar: bir ortam değişirse resmi eski kalır. Uçuşan parçacıklar (yaprak, kar…) resimlerde yok.
+
 ![Raf ortamları, 1](environments/shelf-1.jpg)
 ![Raf ortamları, 2](environments/shelf-2.jpg)
 ![Raf ortamları, 3](environments/shelf-3.jpg)
