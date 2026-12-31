@@ -1302,7 +1302,7 @@ yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle seçildi.
 | 91 | **Divide** | `level-68-math-divide.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %88 | Medium |
 | 92 | **Not Equal** | `level-2552-math-not-equal.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %88 | Medium |
 | 93 | **Three Strokes of an Identity Sign** | `level-4137-ma3-identity-three-strokes.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %88 | Medium |
-| 94 | **AND and OR Truth Tables** | `level-4152-ma4-and-or-truth-tables.level.json` | 48×48 | 2304 | 8 | all | 6 | 67 | %88 | Medium |
+| 94 | **AND and OR Truth Tables** | `level-4152-ma4-and-or-truth-tables.level.json` | 48×48 | 2304 | 8 | all | 6 | 72 | %88 | Medium |
 | 95 | **Equals** | `level-69-math-equals.level.json` | 48×48 | 2304 | 4 | all | 5 | 65 | %83 | Medium |
 | 96 | **Less Than** | `level-2553-math-less-than.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %83 | Medium |
 | 97 | **Odd and Even Sequences** | `level-4133-math-odd-even-sequences.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %83 | Medium |
