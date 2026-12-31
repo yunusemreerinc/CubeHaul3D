@@ -19,7 +19,7 @@
     {
       "name": "strawberry-r0",
       "description": "Strawberry, all edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "all",
       "eaten": [],
       "claimed": [],
@@ -180,7 +180,7 @@
     {
       "name": "strawberry-r6",
       "description": "Strawberry, all edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "all",
       "eaten": [826, 150, 42, 555, 797, 168, 71, 796, 151, 100, 798, 167, 101, 795, 152, 102, 799, 181, 72],
       "claimed": [],
@@ -341,7 +341,7 @@
     {
       "name": "strawberry-r18",
       "description": "Strawberry, all edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "all",
       "eaten": [826, 150, 42, 555, 797, 168, 71, 796, 151, 100, 798, 167, 101, 795, 152, 102, 799, 181, 72, 768, 182, 73, 767, 211, 44, 769, 183, 43, 766, 184, 13, 770, 185, 15, 765, 186, 14, 771, 187, 739, 188, 738, 189, 740, 190, 737, 191, 741, 192],
       "claimed": [],
@@ -502,7 +502,7 @@
     {
       "name": "strawberry-r12-claimed",
       "description": "Strawberry after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "all",
       "eaten": [826, 150, 42, 555, 797, 168, 71, 796, 151, 100, 798, 167, 101, 795, 152, 102, 799, 181, 72, 768, 182, 73, 767, 211, 44, 769, 183, 43, 766, 184, 13, 770, 185, 15, 765, 186, 14],
       "claimed": [771, 187],
@@ -663,7 +663,7 @@
     {
       "name": "mushroom-r0",
       "description": "Mushroom, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -824,7 +824,7 @@
     {
       "name": "mushroom-r6",
       "description": "Mushroom, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "edges": "bottom",
       "eaten": [1277, 1278, 1276, 1279, 1275, 1280],
       "claimed": [],
@@ -985,7 +985,7 @@
     {
       "name": "mushroom-r18",
       "description": "Mushroom, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "edges": "bottom",
       "eaten": [1277, 1278, 1276, 1279, 1275, 1280, 1274, 1281, 1273, 1282, 1272, 1283, 1271, 1284, 1270, 1285, 1269, 1286],
       "claimed": [],
@@ -1146,7 +1146,7 @@
     {
       "name": "mushroom-r12-claimed",
       "description": "Mushroom after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "edges": "bottom",
       "eaten": [1277, 1278, 1276, 1279, 1275, 1280, 1274, 1281, 1273, 1282, 1272, 1283],
       "claimed": [1271],
@@ -1307,7 +1307,7 @@
     {
       "name": "sunset-r0",
       "description": "Sunset, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -1468,7 +1468,7 @@
     {
       "name": "sunset-r6",
       "description": "Sunset, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "edges": "bottom",
       "eaten": [1277, 1274, 1278, 1273, 1276, 1283, 1279, 1284, 1275, 1285, 1280, 1264],
       "claimed": [],
@@ -1629,7 +1629,7 @@
     {
       "name": "sunset-r18",
       "description": "Sunset, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "edges": "bottom",
       "eaten": [1277, 1274, 1278, 1273, 1276, 1283, 1279, 1284, 1275, 1285, 1280, 1264, 1281, 1263, 1282, 1294, 1272, 1295, 1271, 1240, 1270, 1239, 1269, 1286, 1250, 1268, 1251, 1287, 1267, 1288, 1266, 1230],
       "claimed": [],
@@ -1790,7 +1790,7 @@
     {
       "name": "sunset-r12-claimed",
       "description": "Sunset after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "edges": "bottom",
       "eaten": [1277, 1274, 1278, 1273, 1276, 1283, 1279, 1284, 1275, 1285, 1280, 1264, 1281, 1263, 1282, 1294, 1272, 1295, 1271, 1240, 1270, 1239, 1269],
       "claimed": [1286],
@@ -1951,7 +1951,7 @@
     {
       "name": "ringed-planet-r0",
       "description": "Ringed Planet, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -2112,7 +2112,7 @@
     {
       "name": "ringed-planet-r6",
       "description": "Ringed Planet, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "edges": "bottom",
       "eaten": [2092, 2093, 2091, 2094, 2090, 2095],
       "claimed": [],
@@ -2273,7 +2273,7 @@
     {
       "name": "ringed-planet-r18",
       "description": "Ringed Planet, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "edges": "bottom",
       "eaten": [2092, 2093, 2091, 2094, 2090, 2095, 2089, 2096, 2088, 2097, 2087, 2098, 2086, 2099, 2085, 2100, 2084, 2101],
       "claimed": [],
@@ -2434,7 +2434,7 @@
     {
       "name": "ringed-planet-r12-claimed",
       "description": "Ringed Planet after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "edges": "bottom",
       "eaten": [2092, 2093, 2091, 2094, 2090, 2095, 2089, 2096, 2088, 2097, 2087, 2098],
       "claimed": [2086],
@@ -2595,7 +2595,7 @@
     {
       "name": "cat-r0",
       "description": "Cat, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -2756,7 +2756,7 @@
     {
       "name": "cat-r6",
       "description": "Cat, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824],
       "claimed": [],
@@ -2917,7 +2917,7 @@
     {
       "name": "cat-r18",
       "description": "Cat, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823, 1831, 1822, 1832, 1821, 1833, 1820, 1834, 1819, 1835, 1818],
       "claimed": [],
@@ -3078,7 +3078,7 @@
     {
       "name": "cat-r12-claimed",
       "description": "Cat after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823, 1831, 1822, 1832, 1821],
       "claimed": [1833],
@@ -3239,7 +3239,7 @@
     {
       "name": "cactus-r0",
       "description": "Cactus, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -3400,7 +3400,7 @@
     {
       "name": "cactus-r6",
       "description": "Cactus, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "edges": "bottom",
       "eaten": [1692, 1699, 1707, 1700, 1691, 1698, 1708, 1701, 1690, 1697, 1709, 1702],
       "claimed": [],
@@ -3561,7 +3561,7 @@
     {
       "name": "cactus-r18",
       "description": "Cactus, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "edges": "bottom",
       "eaten": [1692, 1699, 1707, 1700, 1691, 1698, 1708, 1701, 1690, 1697, 1709, 1702, 1689, 1696, 1710, 1703, 1688, 1695, 1711, 1704, 1687, 1694, 1712, 1705, 1686, 1693, 1713, 1706, 1685, 1659, 1714, 1660, 1684, 1658, 1715, 1661],
       "claimed": [],
@@ -3722,7 +3722,7 @@
     {
       "name": "cactus-r12-claimed",
       "description": "Cactus after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "edges": "bottom",
       "eaten": [1692, 1699, 1707, 1700, 1691, 1698, 1708, 1701, 1690, 1697, 1709, 1702, 1689, 1696, 1710, 1703, 1688, 1695, 1711, 1704, 1687, 1694, 1712, 1705],
       "claimed": [1686, 1693],
@@ -3883,7 +3883,7 @@
     {
       "name": "rocket-r0",
       "description": "Rocket, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -4044,7 +4044,7 @@
     {
       "name": "rocket-r6",
       "description": "Rocket, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "edges": "bottom",
       "eaten": [1773, 1774, 1775, 1735, 1772, 1696, 1776, 1695, 1771, 1697, 1777, 1657],
       "claimed": [],
@@ -4205,7 +4205,7 @@
     {
       "name": "rocket-r18",
       "description": "Rocket, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "edges": "bottom",
       "eaten": [1773, 1774, 1775, 1735, 1772, 1696, 1776, 1695, 1771, 1697, 1777, 1657, 1770, 1618, 1656, 1778, 1579, 1658, 1769, 1540, 1617, 1779, 1539, 1619, 1768, 1541, 1616, 1780, 1501, 1620, 1767, 1500, 1578, 1781, 1502, 1580, 1766, 1462, 1577, 1782, 1461, 1581, 1765, 1463, 1538, 1783, 1423, 1542],
       "claimed": [],
@@ -4366,7 +4366,7 @@
     {
       "name": "rocket-r12-claimed",
       "description": "Rocket after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "edges": "bottom",
       "eaten": [1773, 1774, 1775, 1735, 1772, 1696, 1776, 1695, 1771, 1697, 1777, 1657, 1770, 1618, 1656, 1778, 1579, 1658, 1769, 1540, 1617, 1779, 1539, 1619, 1768, 1541, 1616, 1780, 1501, 1620],
       "claimed": [1767, 1500, 1578],
@@ -4527,7 +4527,7 @@
     {
       "name": "rubber-duck-r0",
       "description": "Rubber Duck, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -4688,7 +4688,7 @@
     {
       "name": "rubber-duck-r6",
       "description": "Rubber Duck, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824],
       "claimed": [],
@@ -4849,7 +4849,7 @@
     {
       "name": "rubber-duck-r18",
       "description": "Rubber Duck, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823, 1831, 1822, 1832, 1821, 1833, 1820, 1834, 1819, 1835, 1818],
       "claimed": [],
@@ -5010,7 +5010,7 @@
     {
       "name": "rubber-duck-r12-claimed",
       "description": "Rubber Duck after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "edges": "bottom",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823, 1831, 1822, 1832, 1821],
       "claimed": [1833],
@@ -5171,7 +5171,7 @@
     {
       "name": "ice-cream-r0",
       "description": "Ice Cream, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -5332,7 +5332,7 @@
     {
       "name": "ice-cream-r6",
       "description": "Ice Cream, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "edges": "bottom",
       "eaten": [1637, 1601, 1602, 1638, 1565, 1636, 1566, 1639, 1530, 1529, 1635, 1531, 1528, 1640, 1493, 1494],
       "claimed": [],
@@ -5493,7 +5493,7 @@
     {
       "name": "ice-cream-r18",
       "description": "Ice Cream, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "edges": "bottom",
       "eaten": [1637, 1601, 1602, 1638, 1565, 1636, 1566, 1639, 1530, 1529, 1635, 1531, 1528, 1640, 1493, 1494, 1634, 1495, 1492, 1641, 1496, 1491, 1633, 1457, 1459, 1642, 1458, 1455, 1632, 1456, 1643, 1460, 1424, 1631, 1421, 1644, 1422, 1630, 1420, 1645, 1423, 1387, 1629, 1419, 1418, 1646, 1425, 1383],
       "claimed": [],
@@ -5654,7 +5654,7 @@
     {
       "name": "ice-cream-r12-claimed",
       "description": "Ice Cream after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "edges": "bottom",
       "eaten": [1637, 1601, 1602, 1638, 1565, 1636, 1566, 1639, 1530, 1529, 1635, 1531, 1528, 1640, 1493, 1494, 1634, 1495, 1492, 1641, 1496, 1491, 1633, 1457, 1459, 1642, 1458, 1455, 1632, 1456, 1643, 1460, 1424],
       "claimed": [1631, 1421],
@@ -5815,7 +5815,7 @@
     {
       "name": "watermelon-r0",
       "description": "Watermelon, bottom edges, after 0 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "edges": "bottom",
       "eaten": [],
       "claimed": [],
@@ -5976,7 +5976,7 @@
     {
       "name": "watermelon-r6",
       "description": "Watermelon, bottom edges, after 6 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "edges": "bottom",
       "eaten": [1586, 1587, 1585, 1588, 1584, 1589],
       "claimed": [],
@@ -6137,7 +6137,7 @@
     {
       "name": "watermelon-r18",
       "description": "Watermelon, bottom edges, after 18 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "edges": "bottom",
       "eaten": [1586, 1587, 1585, 1588, 1584, 1589, 1583, 1590, 1582, 1591, 1581, 1592, 1580, 1593, 1579, 1594, 1578, 1595],
       "claimed": [],
@@ -6298,7 +6298,7 @@
     {
       "name": "watermelon-r12-claimed",
       "description": "Watermelon after 12 rounds, every color's next cube claimed (claimed cubes are not driven through)",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "edges": "bottom",
       "eaten": [1586, 1587, 1585, 1588, 1584, 1589, 1583, 1590, 1582, 1591, 1581, 1592],
       "claimed": [1580],
@@ -6459,7 +6459,7 @@
     {
       "name": "strawberry-bottom-r8",
       "description": "Strawberry with bottom edges, after 8 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "bottom",
       "eaten": [826, 555, 797, 796, 798, 795, 799, 768, 767],
       "claimed": [],
@@ -6620,7 +6620,7 @@
     {
       "name": "strawberry-sides-r8",
       "description": "Strawberry with sides edges, after 8 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "sides",
       "eaten": [826, 150, 42, 555, 797, 168, 71, 796, 151, 100, 798, 167, 101, 795, 152, 102, 799, 181, 72, 768, 182, 73, 767, 211, 44],
       "claimed": [],
@@ -6781,7 +6781,7 @@
     {
       "name": "cat-all-r8",
       "description": "Cat with all edges, after 8 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "all",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823],
       "claimed": [],
@@ -6942,7 +6942,7 @@
     {
       "name": "cat-sides-r8",
       "description": "Cat with sides edges, after 8 peel rounds",
-      "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "sides",
       "eaten": [1827, 1826, 1828, 1825, 1829, 1824, 1830, 1823],
       "claimed": [],

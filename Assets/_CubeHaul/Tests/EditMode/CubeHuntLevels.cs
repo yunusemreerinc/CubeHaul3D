@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using CubeHaul.Levels;
 
 namespace CubeHaul.Tests.EditMode
 {
@@ -11,6 +12,17 @@ namespace CubeHaul.Tests.EditMode
     /// </summary>
     static class CubeHuntLevels
     {
+        /// <summary>
+        /// The ten as exported from cube-hunt (level-01 … level-10, byte for byte): what the TypeScript fixtures were made
+        /// from. The game's own files of them (Levels/Content) are 48 × 48 since every level is (docs/LEVEL_PACK.md §1.6);
+        /// only Strawberry, which is not played, is the same in both.
+        /// </summary>
+        public const string Dir = "Assets/_CubeHaul/Tests/CubeHunt";
+
+        static LevelRepository repo;
+
+        public static LevelRepository Repo => repo ?? (repo = LevelRepository.LoadDirectory(ProjectPaths.Of(Dir)).ThrowIfErrors());
+
         public static readonly string[] Ids = { "strawberry", "mushroom", "sunset", "ringed-planet", "cat", "cactus", "rocket", "rubber-duck", "ice-cream", "watermelon" };
 
         public static IEnumerable<string> Files => Ids.Select((id, i) => $"level-{i + 1:00}-{id}.level.json");

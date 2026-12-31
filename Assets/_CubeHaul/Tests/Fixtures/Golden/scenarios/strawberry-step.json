@@ -8,7 +8,7 @@
   "description": "Built-in level 1 played with step() (every truck collects at once) by a simple player.",
   "name": "strawberry-step",
   "detail": false,
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
   "steps": [
     {
       "op": "start",

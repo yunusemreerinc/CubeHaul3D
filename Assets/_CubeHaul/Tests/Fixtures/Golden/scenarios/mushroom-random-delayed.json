@@ -8,7 +8,7 @@
   "description": "Built-in level 2, seeded random play with trucks collecting out of order and slots held back.",
   "name": "mushroom-random-delayed",
   "detail": false,
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
   "steps": [
     {
       "op": "start",

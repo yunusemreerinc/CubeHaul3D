@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p08-sunset-built-sides-delayed",
   "scenario": "Sunset on a tray built from seed 99 (target 0.5, 4 candidates), sides edges; held slots and out-of-order pickups.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
   "edges": "sides",
   "slotCount": 5,
   "tray": {

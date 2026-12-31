@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p06-mushroom-all-edges-fifo0",
   "scenario": "Mushroom's tray with all edges open; every truck collects right after its tick.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
   "edges": "all",
   "slotCount": 5,
   "tray": {

@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p03-strawberry-one-slot-random",
   "scenario": "Strawberry with a single slot: careless random taps, stuck often, +1 Slot up to 6.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
   "edges": "all",
   "slotCount": 1,
   "tray": {

@@ -500,7 +500,7 @@ yeniden yazılır):
 **Veri kaybı yok.** JSON'da olan her şey modelde durur: isteğe bağlı üretim alanları yazılmadıysa `null` kalır
 (varsayılan değer uydurulmaz, kullanılacak değer `EffectiveColumns` gibi özelliklerden okunur), `$schema` ve
 `extensions` olduğu gibi saklanır, palet renkleri yazıldığı gibi kalır. `LevelDefinitionWriter.ToJson` TS yazıcısının
-kanonik metnini bayt bayt üretir; 10 bölüm dosyası okunup geri yazılınca aynı dosya çıkar. Ayrıca tepsilerin özeti TS
+kanonik metnini bayt bayt üretir; cube-hunt'ın 10 bölüm dosyası okunup geri yazılınca aynı dosya çıkar. Ayrıca tepsilerin özeti TS
 üreticisinin `build.json`'a kaydettiğiyle aynıdır. `JsonWriter` sayıları ve metinleri JavaScript'in `JSON.stringify`'ı
 gibi yazar; bunun için her .NET çalışma zamanında (Mono ve IL2CPP dahil) doğru çalışan bir yöntem kullanılır.
 

@@ -88,8 +88,8 @@ namespace CubeHaul.Tests.EditMode
         [TestCase("{", "nope")]
         [TestCase("cubehaul.difficulty-bands", "other")]
         [TestCase("\"schemaVersion\": 1", "\"schemaVersion\": 2")]
-        [TestCase("\"algorithm\": 1", "\"algorithm\": 2")]
-        [TestCase("\"attempts\": 3", "\"attempts\": 0")]
+        [TestCase("\"algorithm\": 2", "\"algorithm\": 3")]
+        [TestCase("\"attempts\": 4", "\"attempts\": 0")]
         [TestCase("\"candidates\": 4", "\"candidates\": 1.5")]
         [TestCase("\"id\": \"medium\"", "\"id\": \"easy\"")]
         [TestCase("\"id\": \"medium\"", "\"id\": \"Medium 1\"")]
@@ -103,8 +103,8 @@ namespace CubeHaul.Tests.EditMode
         [TestCase("\"slots\": [5, 6]", "\"slots\": [0, 6]")]
         [TestCase("\"slots\": [5, 6]", "\"slots\": [5, 5.5]")]
         [TestCase("\"colors\": [3, 18]", "\"colors\": [3, 18, 20]")]
-        [TestCase("\"edges\": [\"all\", \"sides\", \"bottom\"]", "\"edges\": [\"all\", \"top\"]")]
-        [TestCase("\"edges\": [\"all\", \"sides\", \"bottom\"]", "\"edges\": []")]
+        [TestCase("\"edges\": [\"all\", \"sides\"]", "\"edges\": [\"all\", \"top\"]")]
+        [TestCase("\"edges\": [\"all\", \"sides\"]", "\"edges\": []")]
         [TestCase("\"mechanics\": [0, 0]", "\"mechanics\": [0, 1]")]
         [TestCase("\"mechanics\": [0, 0]", "\"mechanics\": [0, 0], \"lives\": 1")]
         public void ABadFileIsRefused(string from, string to)
@@ -174,10 +174,10 @@ namespace CubeHaul.Tests.EditMode
         }
 
         // Pinned: the same on every device and version. Another needs a higher DifficultyBands.Algorithm.
-        [TestCase("easy", "na4-glacial-cirque 280703731 Sides 6 0.46")]
-        [TestCase("medium", "ca5-fender-mounted-spare 280703731 Sides 5 1.12")]
-        [TestCase("hard", "ca5-fender-mounted-spare 263926112 All 5 2.07")]
-        [TestCase("expert", "fo3-boat-shaped-khachapuri 289092540 All 4 2.69")]
+        [TestCase("easy", "ca6-rear-engine-exposed-radiator 1793397540 All 6 0.22")]
+        [TestCase("medium", "food-cupcake 1793397540 All 5 1.35")]
+        [TestCase("hard", "fruit-starfruit 1793397540 Sides 5 1.2")]
+        [TestCase("expert", "ca5-fender-mounted-spare 1793397540 Sides 5 1.87")]
         public void TheSameSeedGivesTheSameLevel(string id, string pinned)
         {
             EndlessStage first = Make(id, 3, 42);

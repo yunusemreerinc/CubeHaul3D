@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p02-strawberry-generated-delayed",
   "scenario": "Strawberry on a tray generated from seed 3, shuffle 1.5, bottom edge, 3 slots; random taps, held slots, pickups out of order.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
   "edges": "bottom",
   "slotCount": 3,
   "tray": {

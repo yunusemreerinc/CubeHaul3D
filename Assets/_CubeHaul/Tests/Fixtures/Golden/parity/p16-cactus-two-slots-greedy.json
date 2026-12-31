@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p16-cactus-two-slots-greedy",
   "scenario": "Cactus with 2 slots: greedy step play, +1 Slot when stuck.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
   "edges": "bottom",
   "slotCount": 2,
   "tray": {
