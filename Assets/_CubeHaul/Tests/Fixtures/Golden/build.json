@@ -9,7 +9,7 @@
   "levels": [
     {
       "levelId": "strawberry",
-      "file": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "options": {
         "seed": 11,
         "shuffle": 0.2,
@@ -35,7 +35,7 @@
     },
     {
       "levelId": "mushroom",
-      "file": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "options": {
         "seed": 10,
         "shuffle": 0.2,
@@ -142,7 +142,7 @@
     },
     {
       "levelId": "sunset",
-      "file": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "options": {
         "seed": 12,
         "shuffle": 0.2,
@@ -303,7 +303,7 @@
     },
     {
       "levelId": "ringed-planet",
-      "file": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "options": {
         "seed": 2,
         "shuffle": 2,
@@ -415,7 +415,7 @@
     },
     {
       "levelId": "cat",
-      "file": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "options": {
         "seed": 5,
         "shuffle": 1.5,
@@ -520,7 +520,7 @@
     },
     {
       "levelId": "cactus",
-      "file": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "options": {
         "seed": 1,
         "shuffle": 1,
@@ -546,7 +546,7 @@
     },
     {
       "levelId": "rocket",
-      "file": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "options": {
         "seed": 1,
         "shuffle": 1,
@@ -581,7 +581,7 @@
     },
     {
       "levelId": "rubber-duck",
-      "file": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "options": {
         "seed": 1,
         "shuffle": 0.2,
@@ -634,7 +634,7 @@
     },
     {
       "levelId": "ice-cream",
-      "file": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "options": {
         "seed": 1,
         "shuffle": 1.5,
@@ -791,7 +791,7 @@
     },
     {
       "levelId": "watermelon",
-      "file": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "file": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "options": {
         "seed": 1,
         "shuffle": 1.5,

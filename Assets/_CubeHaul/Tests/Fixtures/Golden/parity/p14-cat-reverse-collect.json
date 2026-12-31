@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p14-cat-reverse-collect",
   "scenario": "Cat, its own tray, greedy taps; each tick's trucks collect last-sent first.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
   "edges": "bottom",
   "slotCount": 5,
   "tray": {

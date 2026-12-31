@@ -624,7 +624,7 @@ namespace CubeHaul.LevelPack
                     GenerationOptions options = GenerationOptions.For(Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).ToDefinition());
                     if (finder.Build(options, out double quick) == null || Math.Abs(quick - win) >= 0.005) return null;
                     LevelDraft d = Make(e, pack, out List<string> problems);
-                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && !taken.Contains(TrayOf(d.ToDefinition())) && CarefulWins(d.ToDefinition()) ? d : null;
+                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && !taken.Contains(TrayOf(d.ToDefinition())) && CarefulWinsAtBothSpeeds(d.ToDefinition()) ? d : null;
                 }
                 LevelDraft made = Try(seed, shuffle, edges, slots);
                 // Thirty seeds of every setting first; a rare win rate (one game lost of 24) can take many more.

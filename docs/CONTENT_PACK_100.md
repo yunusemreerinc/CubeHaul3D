@@ -24,7 +24,7 @@ Beş temanın her birinin **sonuna** 12 bölüm eklendi. Altıncı tema Food old
 - Motor bugün yalnız **anahtar + yol** birleşimini destekliyor. Başka birleşim denenmedi.
 - **Finaller** en büyük ve en zor bölümlerdir. Boss değildir: boss'ların menüde bir girişi yok ([BOSS.md](BOSS.md)), bu yüzden
   yayınlanmadılar.
-- Küçük resimler bilerek seçildi (256–727 küp). Yeni kuralı görmek için kısa bölüm, klasik bölümler ise 1000–2304 küp.
+- Küçük resimler bilerek seçildi (256–727 küp). Yeni kuralı görmek için kısa bölüm, klasik bölümler ise 48×48, 2304 küp ([LEVEL_PACK.md §1.6](LEVEL_PACK.md)).
 
 ## 2. Yeni kuralın tanıtımı
 

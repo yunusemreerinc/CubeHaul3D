@@ -26,7 +26,8 @@ export const SOURCE = {
   repo: "https://github.com/yunusemreerinc/cube-hunt",
   commit: "559dfd90977b1e15367bd7de25aec9fbae4b52f6",
 };
-export const LEVELS_DIR = "Assets/_CubeHaul/Levels/Content";
+/** cube-hunt's ten levels as exported: the reference data of the golden and parity tests. The game's own files of them (Levels/Content) are 48 x 48 now. */
+export const LEVELS_DIR = "Assets/_CubeHaul/Tests/CubeHunt";
 export const GOLDEN_DIR = "Assets/_CubeHaul/Tests/Fixtures/Golden";
 
 /** levelId and file name of each built-in level, in game order. */

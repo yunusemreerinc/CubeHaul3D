@@ -33,8 +33,8 @@ Her aşama bir adım zorlaşır, sınırda durur (`endless.json`):
 | Hedef kazanma oranı (rastgele oyuncu) | 1,00 | −0,03 | 0,40 (21. aşama) |
 
 Bantlar oyunun kendi etiketleridir: Easy 1–4, Medium 5–12, Hard 13–19, Expert 20+. Üretilen tepsi hedeften biraz kolay
-ya da zor çıkabilir; bölümün etiketi ölçülen oranı gösterir. Bu eğri havuzdan 32 resimle ölçüldü: karıştırma 0,4'ten
-3,2'ye çıkarken ortalama oran 0,96'dan 0,40'a düzenli iniyor.
+ya da zor çıkabilir; bölümün etiketi ölçülen oranı gösterir. Bu eğri aşama başına 32 koşuyla ölçüldü (sürüm 2): karıştırma 0,4'ten
+2,6'ya çıkarken ortalama oran 0,96'dan 0,43'e düzenli iniyor.
 
 ## 3. Aşama nasıl oluşuyor
 

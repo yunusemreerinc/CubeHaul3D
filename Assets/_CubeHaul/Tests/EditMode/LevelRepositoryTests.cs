@@ -82,7 +82,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(repo.Count, Is.EqualTo(756));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
-            Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(46));
+            Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(48));
         }
 
         [Test]

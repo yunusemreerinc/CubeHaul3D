@@ -88,14 +88,15 @@ namespace CubeHaul.Tests.EditMode
         /// 13 whose colours were corrected (car, penguin, rainbow, taxi, tractor,
         /// fire-truck, food-cookie, food-sushi, fruit-quince, an3-kakapo-face-disc, nature-limestone-pavement,
         /// na3-polygonal-mudcracks, an5-mole-cricket-shovels; docs/LEVEL_PACK.md §1.4), and 2 whose pictures were made
-        /// simpler for their Very Easy (food-bibimbap-bowl, food-focaccia-tray; docs/LEVEL_PACK.md §1.5).
+        /// simpler for their Very Easy (food-bibimbap-bowl, food-focaccia-tray; docs/LEVEL_PACK.md §1.5). Then 470 of them grew to
+        /// 48 x 48, at the win rates they had (docs/LEVEL_PACK.md §1.6); the others are as they were.
         /// </summary>
         [Test]
         public void TheEarlierLevelsAreUntouched()
         {
             List<PublishedLevel> published = PublishedLevels.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/published-levels.json")));
             string text = string.Join("\n", published.Take(Earlier).Select(p => p.LevelId + "|" + p.ThemeId + "|" + p.Sha256));
-            Assert.That(Sha256(text), Is.EqualTo("3d20998cbf9fba6cf5229ec5f4245e1f1f56e1814a16c49c7458156165ae1fb2"));
+            Assert.That(Sha256(text), Is.EqualTo("006af34ca908c6ed2fbf638454841bf83cdbe90bc33d8b6da9f9147c52cc747f"));
             Assert.That(published.Take(Earlier).Any(p => PlannedIds.Contains(p.LevelId)), Is.False);
         }
 

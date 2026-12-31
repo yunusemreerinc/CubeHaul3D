@@ -230,7 +230,7 @@
     {
       "name": "strawberry-f4-block-bounds",
       "description": "F-4: minBlock 40 and maxBlock 12 given by hand; crate sizes leave the bounds, kept as in TypeScript",
-      "pictureFrom": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "pictureFrom": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "edges": "all",
       "slotCount": 5,
       "generation": {
@@ -350,7 +350,7 @@
     {
       "name": "cat-one-column-no-big",
       "description": "One tray column, bigChance 0: every crate small",
-      "pictureFrom": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "pictureFrom": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "edges": "bottom",
       "slotCount": 5,
       "generation": {
@@ -568,7 +568,7 @@
     {
       "name": "rocket-ten-columns-all-big",
       "description": "Ten columns (a ragged last row), bigChance 1: big crates whenever there is room",
-      "pictureFrom": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "pictureFrom": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "edges": "sides",
       "slotCount": 6,
       "generation": {
@@ -736,7 +736,7 @@
     {
       "name": "sunset-max-seed",
       "description": "seed 2147483647: seed + 7919k passes 2^31 (int overflow in C#) and mulberry32 takes it modulo 2^32",
-      "pictureFrom": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "pictureFrom": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "edges": "sides",
       "slotCount": 5,
       "generation": {
@@ -960,7 +960,7 @@
     {
       "name": "mushroom-seed-0-max-shuffle",
       "description": "seed 0, shuffle 100 (the schema maximum): the order is almost all noise",
-      "pictureFrom": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "pictureFrom": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "edges": "bottom",
       "slotCount": 5,
       "generation": {

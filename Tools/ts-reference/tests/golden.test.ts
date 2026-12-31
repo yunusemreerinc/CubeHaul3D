@@ -39,10 +39,7 @@ describe("regeneration", () => {
       readdirSync(join(REPO, dir), { withFileTypes: true }).flatMap((e) =>
         e.isDirectory() ? list(`${dir}/${e.name}`) : e.name.endsWith(".json") ? [`${dir}/${e.name}`] : [],
       );
-    // In the levels folder only cube-hunt's ten exported files (level-01 … level-10) are the exporter's; CubeHaul's own
-    // levels (level-11 on: Tasks 20 and 22) are not, as in scripts/export-golden.ts.
-    const exported = (path: string) => !path.startsWith(LEVELS_DIR + "/") || /\/level-(0[1-9]|10)-[^/]*$/.test(path);
-    expect([...list(GOLDEN_DIR), ...list(LEVELS_DIR)].filter(exported).sort()).toEqual(Object.keys(generated).sort());
+    expect([...list(GOLDEN_DIR), ...list(LEVELS_DIR)].sort()).toEqual(Object.keys(generated).sort());
   });
 
   it("the exporter is deterministic: a second run gives identical files", () => {
@@ -115,7 +112,7 @@ describe("parity scenarios replay exactly from their recorded calls (docs/PARITY
   const dir = `${GOLDEN_DIR}/parity`;
   const names = readdirSync(join(REPO, dir)).filter((f) => f.endsWith(".json")).sort();
   const levelFiles = Object.fromEntries(
-    // Level files only (the folder also holds .meta files and the Tiers folder of the levels' other difficulties).
+    // Level files only (the folder also holds .meta files).
     readdirSync(join(REPO, LEVELS_DIR))
       .filter((f) => f.endsWith(".level.json"))
       .map((f) => [`${LEVELS_DIR}/${f}`, disk(`${LEVELS_DIR}/${f}`)]),

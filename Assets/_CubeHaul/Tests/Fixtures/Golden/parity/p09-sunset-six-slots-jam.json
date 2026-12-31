@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p09-sunset-six-slots-jam",
   "scenario": "Sunset with 6 slots, jammed on purpose with blocked crates, +1 Slot up to 8.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
   "edges": "bottom",
   "slotCount": 6,
   "tray": {

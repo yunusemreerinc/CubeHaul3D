@@ -150,7 +150,7 @@ namespace CubeHaul.Gameplay.Difficulty
         public const string Format = "cubehaul.difficulty-bands";
         public const int SchemaVersion = 1;
         /// <summary>Anything that changes what level a band and a seed give (the file's numbers too) needs a new one.</summary>
-        public const int Algorithm = 1;
+        public const int Algorithm = 2;
 
         readonly DifficultyBand[] bands;
 
@@ -187,7 +187,7 @@ namespace CubeHaul.Gameplay.Difficulty
         /// <summary>
         /// Reads difficulty-bands.json:
         /// <code>
-        /// { "format": "cubehaul.difficulty-bands", "schemaVersion": 1, "algorithm": 1, "attempts": 3, "candidates": 4,
+        /// { "format": "cubehaul.difficulty-bands", "schemaVersion": 1, "algorithm": 2, "attempts": 4, "candidates": 4,
         ///   "bands": [{ "id": "easy", "name": "Easy", "description": "...", "winRate": { "min": 0.9, "max": 1, "target": 1 },
         ///     "grid": [28, 48], "cubes": [800, 2304], "colors": [2, 11], "edges": ["all", "sides"], "shuffle": [0.2, 0.8],
         ///     "slots": [5, 6], "mechanics": [0, 0] }, ...] }

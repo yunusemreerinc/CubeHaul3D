@@ -77,7 +77,7 @@ namespace CubeHaul.Tests.EditMode
         public void PeelLayersOfTheTenLevelsMatch()
         {
             JsonValue peel = Json(GoldenDir + "/peel-layers.json");
-            LevelRepository repo = LevelRepository.LoadDirectory(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content")).ThrowIfErrors();
+            LevelRepository repo = CubeHuntLevels.Repo;
             Assert.That(peel.Get("levels").Items.Count, Is.EqualTo(10));
             foreach (JsonValue entry in peel.Get("levels").Items)
             {

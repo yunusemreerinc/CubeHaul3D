@@ -8,7 +8,7 @@
   "description": "Built-in level 5, seeded random play with trucks collecting out of order and slots held back.",
   "name": "cat-random-delayed",
   "detail": false,
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
   "steps": [
     {
       "op": "start",
