@@ -620,10 +620,12 @@ namespace CubeHaul.LevelPack
                     return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWins(d.ToDefinition()) ? d : null;
                 }
                 LevelDraft made = Try(seed, shuffle, edges, slots);
+                // Thirty seeds of every setting first; a rare win rate (one game lost of 24) can take many more.
+                foreach ((int from, int to) in new[] { (1, 30), (31, 300) })
                 foreach (int slotCount in new[] { slots, 5, 6, 4 }.Distinct())
                 foreach (OpenEdges o in new[] { edges, OpenEdges.All, OpenEdges.Sides, OpenEdges.Bottom }.Distinct())
                     foreach (double s in new[] { shuffle, 0.2, 0.6, 1, 1.5, 2, 3 }.Distinct())
-                        for (int n = 1; n <= 30 && made == null; n++) made = Try(n, s, o, slotCount);
+                        for (int n = from; n <= to && made == null; n++) made = Try(n, s, o, slotCount);
                 if (made == null)
                 {
                     failed[id] = $"no settings give its win rate, {win:0.00}, again";
