@@ -77,7 +77,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
   Bunların hiçbiri zorluğun aralığına rahatça düşmezse ayarlar 13–48 seed'le bir daha deneniyor, sonra da yedek ayarlar
-  (Medium ile Hard için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  (Medium, Hard ve ilk ayarlarıyla dikkatli oyuncunun da kazanamadığı Extreme için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
 - **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
   (`LongWinRate`, mekanikli bölümlerin aracındaki gibi), seçilmek üzere olan tepsi de 240 oyunla bir kez daha; tepsiyi bu

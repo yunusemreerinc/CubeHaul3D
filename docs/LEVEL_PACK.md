@@ -306,6 +306,7 @@ oranları aynı; yayın kilidinde yalnızca kendi girdileri değişti.
 | Vending Machine | tabeladaki mavi üçgenler makinenin kırmızısı oldu | 12 → 11 |
 | Video Call | ekranların siyah çerçevesi gitti, görüntüler kenara dayandı | 6 |
 | Print Screen Key | resim simgesinin beyaz çerçevesi gitti | 6 |
+| And/Or Truth Tables (48×48 olunca) | siyah dış çerçevenin altı ortada lacivert oldu | 8 |
 
 Parking Meter, Vending Machine, Video Call ve Print Screen Key'i `Tools/level-art`'taki betikleri de yeni halleriyle çiziyor;
 ötekilerin kaynağı PNG'leri.
