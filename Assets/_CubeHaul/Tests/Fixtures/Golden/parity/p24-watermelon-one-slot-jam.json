@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p24-watermelon-one-slot-jam",
   "scenario": "Watermelon on a tray generated from seed 42, shuffle 2, one slot: jammed, +1 Slot up to 6.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
   "edges": "bottom",
   "slotCount": 1,
   "tray": {

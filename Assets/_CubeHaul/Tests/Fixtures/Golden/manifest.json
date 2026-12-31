@@ -8,59 +8,59 @@
   "description": "Every golden file with its sha256 and size in bytes (UTF-8, LF line endings). Regenerate with `npm run export:golden` in Tools/ts-reference.",
   "files": [
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
       "bytes": 5573,
       "sha256": "87155a070bdbecd879732a79cb654de9ee0094a9ac4ab944c41b556acfb27006"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-02-mushroom.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-02-mushroom.level.json",
       "bytes": 7791,
       "sha256": "e8276b2fcf87eea1c123eb9fe5e3f56fc50e1f12477dd6e8fa093332d0bab202"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-03-sunset.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-03-sunset.level.json",
       "bytes": 7226,
       "sha256": "6ea5200d616db7ec97edfb6a31c32f8e7d8c06ee9e89a3cea608ed7fbdcf2848"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
       "bytes": 10553,
       "sha256": "0a777287aaa8f59d3d95c3f530c692ccee43d90630daf336e3faa3d2874b8f7b"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
       "bytes": 9635,
       "sha256": "2de2c948e6d497a652ffb7e554007ecd31d6d70699766daf4c56f7fab2d7ae3a"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
       "bytes": 9627,
       "sha256": "c86274777665bf6e1d8648983ffea1aa1dfa6c354991a7e47cb2762c6fa5d2d8"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
       "bytes": 9543,
       "sha256": "95ea7a19991b14fa5304ea10d633914087068ba9b054343b905b260701c3b7ff"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
       "bytes": 9463,
       "sha256": "7361aa71b2cae977f9f2720bb885e80003a5af7104937bced0c33e23b308976a"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-09-ice-cream.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-09-ice-cream.level.json",
       "bytes": 8988,
       "sha256": "af0bc431b6c999081119fd1bbd2e6fe314ef12b176ba38023cbb7dd1f86d4508"
     },
     {
-      "path": "Assets/_CubeHaul/Levels/Content/level-10-watermelon.level.json",
+      "path": "Assets/_CubeHaul/Tests/CubeHunt/level-10-watermelon.level.json",
       "bytes": 8772,
       "sha256": "8832259d9f95493a684b3439e01615313a7cd8a2820d0131557c1c84df6726d3"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/build.json",
       "bytes": 29082,
-      "sha256": "dd218a22389c3c5f7aabeefb1fc93e5bc835e2cbf5a70c75ec72f6b2866eab60"
+      "sha256": "74541827a148cb14b67b3cc09cfae07fd6ea7867384abc37984fa0d4289bf710"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/generate.json",
@@ -70,127 +70,127 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/generator-cases.json",
       "bytes": 66677,
-      "sha256": "66a8f03352fce524f5529f2472e3d61bf7c025ac223b7ff412dee6b5341caa22"
+      "sha256": "6faab8d3c6fc69fb37df6c4c486eb90a288e1775ff29ab5e56e821c68f60a151"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p01-strawberry-greedy-step.json",
       "bytes": 43232,
-      "sha256": "68333854e7f28ae8f28c8c579521a91e1e75f6b7770c312aefd2be753bc471f7"
+      "sha256": "a1a221381d7ab91fbf63fe200db0b094af426efe8e4a1fd8112ac3f33ba3e776"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p02-strawberry-generated-delayed.json",
       "bytes": 55574,
-      "sha256": "89808c3bcee7ffc9254a4b9b4a1d4d8d04e4dfda59eb21e522ca2a289889364e"
+      "sha256": "b79ee2ad52fae508a74899fc536d920e8316edfe8adfae8e9d96f1b4b82b00c9"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p03-strawberry-one-slot-random.json",
       "bytes": 54090,
-      "sha256": "8650b2cd6ccbc1a9dde9ca2218ba11d28f30f1e63b2415b907ffbd9128709a96"
+      "sha256": "3206dc5e9930a70b652d335a49326f51ed7b44bd90b34efdfdd0bfefd2eeb6cf"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p04-mushroom-fifo.json",
       "bytes": 78779,
-      "sha256": "9537f4891511649875265b65e9da10f262fbc9196741a3c8b448037139d6a2eb"
+      "sha256": "8087d67dbae55b28068c998d5de97b14a3fba132e3a6c71d630c85533539db84"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p05-mushroom-abuse.json",
       "bytes": 61608,
-      "sha256": "b7a8c708d80751bbdd1fc82d9c94a5e0d8d7427b8e0c5c6ea335e7d8408afb7d"
+      "sha256": "61ab888a7d0bbe9332deb0b0c36e2cbb53152fc972d795fbf8f10a1543300b03"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p06-mushroom-all-edges-fifo0.json",
       "bytes": 72978,
-      "sha256": "d90b0db5867e6678505083f40dc8469498abff134fb7208e3dcac4415c263203"
+      "sha256": "d57d903c339275edc93e86b3ca5f85e25253a765f84b6bbaff231e51c3b50944"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p07-sunset-random-step.json",
       "bytes": 39056,
-      "sha256": "28419dcddf5470dd7a11c09af6d3f165352d3c187a4955c3fdb06fb0ab747937"
+      "sha256": "ff79fdbcd58300af1b485815437eee9de521fc1231a6eedcc7162f76254efd42"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p08-sunset-built-sides-delayed.json",
       "bytes": 82207,
-      "sha256": "9675822d0d5e8efa86c681c7a29d662981f9cfd5431bf9c677423389ff167ca7"
+      "sha256": "38239ba318c88400e0d154f197514568dd52b41141dcbe7243e06456fee91d75"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p09-sunset-six-slots-jam.json",
       "bytes": 76725,
-      "sha256": "c83d7edf1700783a1abe0717f9da524fa85c9d9465024507b3cd387fe250c686"
+      "sha256": "59c68ed94d24b639685997aac47c53f529fe66c089b559f63045f9cd58091f16"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p10-planet-greedy-step.json",
       "bytes": 160816,
-      "sha256": "02172f5224c11d2770a2a4d9ea507ac02183533063b872528b3e3dbfc2f136d6"
+      "sha256": "3382d168b00b0e5b98fff9d31b9ec5e556739036d3c1bcd517f0a7e8fa5dd9fc"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p11-planet-generated-seven-slots-fifo.json",
       "bytes": 76303,
-      "sha256": "5963476157b3149fc39b634e499ac7097ba513bc54afbde956ab8d64c8397629"
+      "sha256": "f0715968ff0873eb30091d8da394b7311a00fd760bd73f033fa720bf388f9bb4"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p12-cat-jam.json",
       "bytes": 30401,
-      "sha256": "34a96f9539b06d662d10d2f407d1f0a0a194fc2255b78cc7c1a091f7f5394457"
+      "sha256": "c3c68736afe6976ff709a8652c61cd1279e6ccba69559f9b920d4288176af0f8"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p13-cat-generated-max-seed-random.json",
       "bytes": 100114,
-      "sha256": "9d79bcbf5735c7643770165f15d8d2b872e491292f81e76a0cdcf42855a2701e"
+      "sha256": "2a07f333a505a01eb6f04554cfda4730123b56dbf670424fe2da2692935ba726"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p14-cat-reverse-collect.json",
       "bytes": 75808,
-      "sha256": "c50cb9b9f2eb01d099ac0af3d3086865983b9302559f51ebfbe80a9528902485"
+      "sha256": "ec4ed77c7a4df3aebf7b6a0541ea03431f141e3c84bfc000ceae3f37619aa36e"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p15-cactus-delayed.json",
       "bytes": 75956,
-      "sha256": "dea39dc587522997be85863006ac0b264ebe68d3cc61e694d4b06d240df70449"
+      "sha256": "ecb41be1233219698bbf47d08b1a77412da99a059db165bc255355283de5a12b"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p16-cactus-two-slots-greedy.json",
       "bytes": 86181,
-      "sha256": "3d255cc5285050433825a3006998f5426b5c53f49e1df3df9f9ea1d36c135de7"
+      "sha256": "848ab2b240d1794746afa901ae6225ced9f8813536018053bb24235b2c82c225"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p17-rocket-random-step.json",
       "bytes": 92843,
-      "sha256": "896f057659c43ab065ec5df33b0c183a4e56b804226cc19f31eabd89200409b4"
+      "sha256": "be00156fdbd2c9c94fe32d71e00f14baf7defb4f1de0a0e5d8468cb310172099"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p18-rocket-generated-shuffle100-fifo.json",
       "bytes": 78039,
-      "sha256": "37a1c388f142dca9a5be2a246c6a45ee21439a92307f125b97edbd803fc38542"
+      "sha256": "6246a11225fc874c9172d5a06c9d987f90b3a8a6da2ee096ace6d409673095c6"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p19-duck-abuse.json",
       "bytes": 62717,
-      "sha256": "3ca986d19e49a5b6930bb778c6b6321d93d6624156f00a46dce90a5b2be3009c"
+      "sha256": "08940f07d81520d527500f810b581c4668636259417e8d32da23d09de92f563c"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p20-duck-built-greedy.json",
       "bytes": 147598,
-      "sha256": "3a0ca2be9fc73e61538a94ea5b5523573c434132199e8cabb56d4ea5b297598c"
+      "sha256": "d7ab4ee3d68f6b16881268acf97662d77d9d52b239db97c8b1c67fbbcf4050d8"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p21-icecream-sides-delayed.json",
       "bytes": 61702,
-      "sha256": "a16d176dc7bfddf94309855fa72dd209a7c97743374718912ab2c3f19e3d2ab6"
+      "sha256": "57c44bdb2468ac10d0f4b78d3fdd1bb66e70e42a8c9d056d2a32fd2efe1ebd21"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p22-icecream-mostly-held.json",
       "bytes": 66414,
-      "sha256": "30da7c83956b53924e08d4bdcc0bad1410e862bd757254bc867389346c915414"
+      "sha256": "b411ab5b184d0b8f53046f5f3e2e0147cb6405bc31a343b748acf3f33c09b521"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p23-watermelon-greedy-step.json",
       "bytes": 114658,
-      "sha256": "983cb16f566dc39afe21373804d01e8f853f87b847bdb013fd36a438dc4165e2"
+      "sha256": "48c8747806ef8f5ddcfddc5dd20fe23e33c74f6d489874e445a85ff95011f7be"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/parity/p24-watermelon-one-slot-jam.json",
       "bytes": 48475,
-      "sha256": "62804cc60ac25671870f1760fb0b2f8b57b1ee9eda87ccd603688f696c9ad15b"
+      "sha256": "8376517eddfd019c55c4cf6589b4673833a22bbf0cdda64d92fcfaa8f977dea8"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/peel-layers.json",
@@ -210,7 +210,7 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/roads.json",
       "bytes": 389154,
-      "sha256": "2bf430cee2e70d7372eb6c04c7a39a038e00aa37697d715602a253745850968f"
+      "sha256": "a0008b385db7436ea7dd35263199c31d1ab4ca48568fae9cfbcec4ca0b9eb2e6"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/all-edges-top-row.json",
@@ -220,7 +220,7 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/cat-random-delayed.json",
       "bytes": 681983,
-      "sha256": "c1173be280b7d76204e3f324672ef446849261782206bc20d4cc6faa5688b0bd"
+      "sha256": "1fca7fe43e05af3577897393fad1fc91486148152c7d25a2b5e44eca8edcc0a3"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/claim-blocks-until-collect.json",
@@ -230,7 +230,7 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/mushroom-random-delayed.json",
       "bytes": 620419,
-      "sha256": "7dd33e0eae3a55653f44a2172c2dcdec5bd39b83a2aac2c4c24e82ac17b45aa9"
+      "sha256": "29d0386377995bd06f576a17aa46f3b31d7fd6c4b9baff8505ba6858c213e73c"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/ready-mask-middle-out.json",
@@ -255,7 +255,7 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/strawberry-step.json",
       "bytes": 151473,
-      "sha256": "9cb3423317545fc0ea32ab468cf48e1d4d48a4c23f3b659311427d917ee40aab"
+      "sha256": "4f5ef72fc87d157f35115f3721f8f77773e28cedaec6d1f19fc6b712db04d803"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/scenarios/stuck-addslot-won.json",
@@ -265,92 +265,92 @@
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-1x-120fps.json",
       "bytes": 339066,
-      "sha256": "8a79f058c3dfc60d005ac4780ce25a2c03dd16ff1ecaf108075e3dd8039b17e9"
+      "sha256": "ef3613f820108dd383aa4066c774776ade4002e8a0ab15baafa4f0737d685ddc"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-1x-30fps.json",
       "bytes": 261708,
-      "sha256": "baa19b1e2ce7220ebe9b167bda574d84a6800a6d12b6f356140fcea9a6b8dd52"
+      "sha256": "49d72e383d3202ab95d82130ca68dd6d56d9c0ce8a86a4bddf7f2d50b2a34583"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-1x-60fps.json",
       "bytes": 342439,
-      "sha256": "03a8359c2f23b1b0c68162d62b2ffccafcae579d99bccd42c22564e05d032e54"
+      "sha256": "c9b937c47b32be979bc2df0627293f0ab80ab854551716c955a3134d6cb5f948"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-2x-60fps.json",
       "bytes": 181463,
-      "sha256": "b3fc3bbcefdea84f79789a2f458ced854263fcf9fcbd87a260fa28cc1cd90394"
+      "sha256": "e570a927a07965ea20d803f8843b7a0802a734237931e52679d5860f9e782f01"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-3x-144fps.json",
       "bytes": 128514,
-      "sha256": "24a1a9766f15817e3f103f56c15ef16bb84fcab44891c43947ec6c6385b978a5"
+      "sha256": "a6a1fbe4ece302015b0c0d7fcb3e5ced19e382374f7bb096bc52105c8a304dc7"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-01-strawberry-3x-60fps.json",
       "bytes": 126270,
-      "sha256": "1828bdf9227d84c7a01e7dac81ba82da8a134629c5981cb25cd0d505d98bdee8"
+      "sha256": "91e5f60c2b7c7b57d0970058215271ff191636a31214561ee399c418386ed583"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-02-mushroom-1x-60fps.json",
       "bytes": 55797,
-      "sha256": "9b4dce2388337ca97afb97bef5b1f9a27ef51a5746989a9b7041d4d0fff9dc23"
+      "sha256": "40343c0925e6596a41a1f7a5cd457b8f1731f0ada3bce7f8c59033adf4488478"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-03-sunset-1x-60fps.json",
       "bytes": 55628,
-      "sha256": "7f821ebdf2ad4af685694f479d6eb7f354e6ed46636b82b9d438529af65b3a61"
+      "sha256": "c8150eb4ee226817d1b439194a633d191e8f6f9ac80b3a948b692f2544195883"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-04-ringed-planet-1x-60fps.json",
       "bytes": 91188,
-      "sha256": "10c9b0a2c52f2452d358e47931407759b347ab21fee015565f18739c00e45ae6"
+      "sha256": "77d5c2509bbaaa77f2f5f6ed966689ea250c5592c2cb2a5ab77218618f64e3c4"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-04-ringed-planet-3x-60fps.json",
       "bytes": 91102,
-      "sha256": "5fd0b34e151a990900c3d5c2615214fbeb67aed73c38e1380e7ad39b525e33f0"
+      "sha256": "9ea27f4cc83bc4da4daedbf0568f366067368e83a30f22f5b73daf8adf295995"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-05-cat-1x-60fps.json",
       "bytes": 79596,
-      "sha256": "0e3950e31f5b789d9d93d817609af2c8f3c217049e4f89630e2cfd6e94af391e"
+      "sha256": "fb4241b584547529c7e14625b5441871ca377e6b1d8544ec425c45466196cd97"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-06-cactus-1x-60fps.json",
       "bytes": 74222,
-      "sha256": "052efcc741cc4431371e4a54cad36592c03fab3d8e7f44664de04eb864ae5e50"
+      "sha256": "c9ea69e62733b02bee2685aaf76937739f195cf9465cc5c50bb989214743c7a6"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-07-rocket-1x-60fps.json",
       "bytes": 52158,
-      "sha256": "992910e58e048fb7e20b0891b0b90a504cb572053a9f7c0dcc928b0ed18029e7"
+      "sha256": "b4d743cf481795f2219c0b523681ed4554275f6c5ce1336ff79539558504f515"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-07-rocket-2x-60fps.json",
       "bytes": 50911,
-      "sha256": "fd233c1e9b20bb172cc1b4117b1e3fe3af3fdbf96582700fd91eaa25d3b06ef1"
+      "sha256": "45dd2f0a194d098b38b659aad915d0719c199a496fa3670509cd460d159e4619"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-08-rubber-duck-1x-60fps.json",
       "bytes": 79546,
-      "sha256": "e681c3a89011303407575035e1f35eea50b10eac3a3e8c8f1ec28a6a64108668"
+      "sha256": "023908f53cdc8dfbb80d928738bf6beb2ea936a79a4db0d7a8eea02392b0395f"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-09-ice-cream-1x-60fps.json",
       "bytes": 71304,
-      "sha256": "b0e05fac3322387f1cfab03c1e290d64b3139a279c65d6ddcb525f55d87a766d"
+      "sha256": "1db83a5eb27832e0312b105e7cf371a89cd49040d2929e63222184d3dc26437f"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-10-watermelon-1x-60fps.json",
       "bytes": 69364,
-      "sha256": "54922ad54f61227174b4e2d33e59896c866064dee3355050e3e91dd7d312345f"
+      "sha256": "ec9c6fd7e6a451766a39aed34125c63c18babdcb3f311e0042a0a93f53fef8ae"
     },
     {
       "path": "Assets/_CubeHaul/Tests/Fixtures/Golden/sessions/s-10-watermelon-2x-60fps.json",
       "bytes": 69271,
-      "sha256": "47f551d03298d5dd6eb7e5a46a4ae6fd73ad2df820a81531bf871b91ce4a269d"
+      "sha256": "9277f97f425a14c0defb3bfb63b7003e434afdb5f8fce68e41e25747a6d98ab6"
     }
   ]
 }

@@ -64,11 +64,11 @@ namespace CubeHaul.Tests.Domain
         [Test]
         public void ABoardForTheLargestLevelStaysSmall()
         {
-            LevelDefinition planet = repo.Get("ringed-planet"); // 46 x 46 = 2116 cells
+            LevelDefinition planet = repo.Get("ringed-planet"); // 48 x 48 = 2304 cells
             long before = GC.GetAllocatedBytesForCurrentThread();
             Board b = planet.CreateBoard();
             long size = GC.GetAllocatedBytesForCurrentThread() - before;
-            Assert.That(b.CellCount, Is.EqualTo(2116));
+            Assert.That(b.CellCount, Is.EqualTo(2304));
             Assert.That(size, Is.LessThan(200_000), size + " bytes");
             TestContext.WriteLine($"Board for {b.Width}x{b.Height}: {size:N0} bytes");
         }

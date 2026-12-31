@@ -33,7 +33,7 @@ bağlı hiçbir girdi kullanılmaz.
 
 | Yol | İçerik | Plan kimliği |
 |---|---|---|
-| `Assets/_CubeHaul/Levels/Content/level-NN-<id>.level.json` | 10 yerleşik bölüm, [LevelDefinition v1](LEVEL_FORMAT.md) olarak: resim matrisi (`cells`), palet, `buildLevel`'in seçtiği kolonlar (`tray.columns`), üretim ayarları ve zorluk | G-02, G-06 |
+| `Assets/_CubeHaul/Tests/CubeHunt/level-NN-<id>.level.json` | cube-hunt'ın 10 yerleşik bölümü, özgün ölçüleriyle (oyundakiler 48×48'e büyütüldü: [LEVEL_PACK.md §1.6](LEVEL_PACK.md)), [LevelDefinition v1](LEVEL_FORMAT.md) olarak: resim matrisi (`cells`), palet, `buildLevel`'in seçtiği kolonlar (`tray.columns`), üretim ayarları ve zorluk | G-02, G-06 |
 | `Assets/_CubeHaul/Tests/Fixtures/Golden/rng.json` | `mulberry32` — 6 tohum × ilk 256 değer, uint32 olarak | G-01 |
 | `…/Golden/peel-layers.json` | Her bölümün kendi kenar türüyle `peelLayers` sonucu | G-03 |
 | `…/Golden/generate.json` | Her bölüm için `generateLevel`, tohum {1, 77} × karıştırma {0, 1.5}: kasa sayısı, kolon uzunlukları, öndeki kasalar, kolon özeti | G-05 |

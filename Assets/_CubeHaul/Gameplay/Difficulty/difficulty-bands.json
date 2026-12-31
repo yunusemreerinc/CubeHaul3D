@@ -1,8 +1,8 @@
 {
   "format": "cubehaul.difficulty-bands",
   "schemaVersion": 1,
-  "algorithm": 1,
-  "attempts": 3,
+  "algorithm": 2,
+  "attempts": 4,
   "candidates": 4,
   "bands": [
     {
@@ -21,7 +21,7 @@
       "id": "hard", "name": "Hard", "description": "Well mixed, sometimes with fewer open sides. Plan ahead.",
       "winRate": { "min": 0.45, "max": 0.65, "target": 0.55 },
       "grid": [28, 48], "cubes": [800, 2304], "colors": [4, 20],
-      "edges": ["all", "sides", "bottom"], "shuffle": [1, 2.2], "slots": [5, 5], "mechanics": [0, 0]
+      "edges": ["all", "sides"], "shuffle": [1, 2.2], "slots": [5, 5], "mechanics": [0, 0]
     },
     {
       "id": "expert", "name": "Expert", "description": "Fully mixed, now and then with one slot less. Every crate counts.",

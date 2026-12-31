@@ -17,7 +17,7 @@ namespace CubeHaul.Tests.EditMode.Parity
     /// </summary>
     public class ParityTests
     {
-        const string Content = "Assets/_CubeHaul/Levels/Content";
+        const string Content = CubeHuntLevels.Dir;
 
         static readonly Dictionary<string, ParityScenario> Loaded = new Dictionary<string, ParityScenario>();
 

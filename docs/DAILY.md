@@ -38,9 +38,14 @@ bulmaca kendiliğinden açılır. Oyuncu başka yere giderse bulmaca açılmaz a
 
 ### Havuz
 
-İlk sürümdeki 396 klasik resmin her biri 3 ayrı seed'le denendi (1188 tepsi). Havuza yalnız şunlar girdi: üç tepsi de
-doğrulandı, dikkatli oyuncu hepsini 1x, 2x ve 3x'te kazandı ve rastgele oyuncunun kazanma oranı hep 0,30–0,95
-arasında kaldı. Resimler henüz kilitli temalardan da gelebilir; oynamak o temayı açmaz.
+Her resim 3 ayrı seed'le denendi. Havuza yalnız şunlar girdi: üç tepsi de doğrulandı, dikkatli oyuncu hepsini 1x, 2x ve
+3x'te kazandı ve rastgele oyuncunun kazanma oranı hep 0,30–0,95 arasında kaldı. Resimler henüz kilitli temalardan da
+gelebilir; oynamak o temayı açmaz.
+
+- **Sürüm 1:** o günkü 396 klasik resimden 190'ı.
+- **Sürüm 2:** klasik bölümler 48×48 olunca ([LEVEL_PACK.md §1.6](LEVEL_PACK.md)) havuz yeniden ölçüldü. Eski 190 resmin 113'ü yine
+  geçti; düz zemini büyüyen 77'sinin tepsileri çoğunlukla fazla kolaydı. Yerlerine, ölçülen 265 başka resmin geçen 98'inden 77'si
+  geldi (elden geldiğince aynı temadan). Henüz oynanmamış günlerin bulmacası değişti; kazanılmış günler, yıldızlar ve coin aynı.
 
 Bir tema rafa kaldırılırsa havuzdaki resimleri atlanır, ama `DailyTests` bunu hata sayar: havuz yeni bir algoritma
 sürümüyle güncellenmelidir. Endless ([ENDLESS.md](ENDLESS.md)) aynı havuzu kullanır: havuz değişirse onun ve zorluk bantlarının ([DIFFICULTY_BANDS.md](DIFFICULTY_BANDS.md)) sürümü de artmalıdır.

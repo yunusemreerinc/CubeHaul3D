@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p11-planet-generated-seven-slots-fifo",
   "scenario": "Ringed Planet on a tray generated from seed 1234, shuffle 0, 7 slots; trucks arrive in order a tick later.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
   "edges": "bottom",
   "slotCount": 7,
   "tray": {

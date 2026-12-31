@@ -19,6 +19,9 @@ namespace CubeHaul.Tests.EditMode
 
         static LevelDefinition Level(string id) => Repo.Get(id);
 
+        /// <summary>One of cube-hunt's ten as it was there, for the findings with its numbers (the game's own is 48 x 48).</summary>
+        static LevelDefinition Original(string id) => CubeHuntLevels.Repo.Get(id);
+
         /// <summary>Rows of characters: '.' empty, a digit is that color; row 0 is the top.</summary>
         static PictureDefinition Pic(params string[] rows)
         {
@@ -244,7 +247,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void CactusHasAFourTruckCrateBecauseItsFlowerCentreHasOnlyFourCubes()
         {
-            LevelDefinition cactus = Level("cactus");
+            LevelDefinition cactus = Original("cactus");
             CrateSizes sizes = CrateSizes.For(cactus.Picture.CubeCount, GenerationOptions.For(cactus));
             BlockDefinition[] small = cactus.Tray.Columns.SelectMany(c => c).Where(k => k.Count < sizes.Min).ToArray();
             Assert.That(small.Select(k => k.Count), Is.EqualTo(new[] { 4 }));
@@ -266,7 +269,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void Finding_F4_MinAndMaxBlockOverridesAreNotHonouredWhenTheyClash()
         {
-            PictureDefinition p = Level("mushroom").Picture;
+            PictureDefinition p = Original("mushroom").Picture;
             var capped = Opts(4, 0, OpenEdges.All);
             capped.MinBlock = 20;
             capped.MaxBlock = 30;

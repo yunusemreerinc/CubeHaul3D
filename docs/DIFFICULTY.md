@@ -119,6 +119,10 @@ zorluklar gerçekte başka bir zorluk gibi oynanabiliyor. Oyunda böyle belirgin
 aşağıda "Resmi sadeleştirilen 13 bölüm") ve Braided River around Gravel Bars'ın Hard'ı (%33). Oyunun öteki 336
 bölümünün 316'sı eski ölçümle seçilmiş tepsilerini koruyor.
 
+**48×48'e büyüyen 597 bölüm:** Oyunun klasik bölümleri 48×48 olunca ([LEVEL_PACK.md](LEVEL_PACK.md) §1.6) 597'sinin beş
+zorluğu `tiers --redo` ile yeniden üretildi; 2985 zorluğun hepsi bantta (24 oyunda da, seçimdeki 240 oyunda da). Yukarıdaki
+360 ve aşağıdaki 37 bölümün oyunda olanlarının ölçümleri eski boydaki tepsilerin.
+
 **Rengi düzeltilen 37 bölüm:** Oyunda resmi ya da deseni düzeltilen bölümlerden ([LEVEL_PACK.md](LEVEL_PACK.md) §1.4)
 34'ünün beş zorluğu `tiers --outside` ve `tiers --redo` ile yeniden üretildi (yukarıdaki 360'ın 14'ü de içlerinde).
 23'ü "yalnızca dışarısı" işaretli. Car, Sushi ve Small t'nin tepsileri aynı, yalnızca renkleri değişti. Zorluk başına 960

@@ -16,7 +16,7 @@ namespace CubeHaul.Gameplay.Endless
     public static class EndlessAlgorithm
     {
         public const string Namespace = "cubehaul.endless";
-        public const int Version = 1;
+        public const int Version = 2;
         /// <summary>Trays tried a generation (the classic levels: 16): few, since it runs on the phone.</summary>
         public const int Candidates = 4;
         /// <summary>Seeds tried a stage before the baked tray is used.</summary>
@@ -109,7 +109,7 @@ namespace CubeHaul.Gameplay.Endless
         /// <summary>
         /// Reads endless.json:
         /// <code>
-        /// { "format": "cubehaul.endless", "schemaVersion": 1, "algorithm": 1,
+        /// { "format": "cubehaul.endless", "schemaVersion": 1, "algorithm": 2,
         ///   "shuffle": { "start": 0.4, "step": 0.1, "max": 2.6 }, "targetWinRate": { "start": 1, "step": 0.03, "min": 0.4 },
         ///   "retries": 3, "timeoutSeconds": 10, "rewards": { "coins": 10, "stages": 30 } }
         /// </code>

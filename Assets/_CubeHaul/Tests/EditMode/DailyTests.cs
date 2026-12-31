@@ -123,12 +123,12 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(next, Is.Not.EqualTo(first), "each round in an order of its own");
         }
 
-        [TestCase("\"algorithm\": 1", "\"algorithm\": 2", "algorithm")]
+        [TestCase("\"algorithm\": 2", "\"algorithm\": 3", "algorithm")]
         [TestCase("\"schemaVersion\": 1", "\"schemaVersion\": 2", "schemaVersion")]
         [TestCase("cubehaul.daily-pool", "cubehaul.other", "daily pool")]
         [TestCase("\"pictures\"", "\"images\"", "pictures")]
         [TestCase("\"chick\"", "7", "picture")]
-        [TestCase("\"chick\"", "\"animal-dragonfly\"", "twice")]
+        [TestCase("\"chick\"", "\"cat\"", "twice")]
         public void ABadPoolIsRefused(string from, string to, string problem)
         {
             StringAssert.Contains(from, PoolText);
@@ -138,12 +138,12 @@ namespace CubeHaul.Tests.EditMode
         }
 
         /// <summary>
-        /// The published days: algorithm version 1 must go on giving these. If this fails, the pool, the settings or the
+        /// The published days: algorithm version 2 must go on giving these. If this fails, the pool, the settings or the
         /// generator changed: give DailyAlgorithm a new Version (and the pool file with it) rather than new numbers here.
         /// </summary>
-        [TestCase("2026-12-24", "letter-b", 864252797, "43981cbb")]
-        [TestCase("2027-01-01", "fruit-peach", 104916738, "ce229886")]
-        [TestCase("2028-02-29", "letter-t", 324175306, "2dfe6929")]
+        [TestCase("2026-12-24", "ca9-fixed-triangle-window-divider", 1237969546, "6275e2e0")]
+        [TestCase("2027-01-01", "fo5-stroopwafel-caramel-seam", 1475470197, "573afd13")]
+        [TestCase("2028-02-29", "ca6-three-piece-rear-glass", 920231243, "e618d5b8")]
         public void AVersionAndADateAlwaysGiveTheSamePuzzle(string date, string picture, int seed, string tray)
         {
             DailyPuzzle a = DailyGenerator.Create(Day(date), Pool, Find);

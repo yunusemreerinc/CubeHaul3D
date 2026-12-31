@@ -601,7 +601,7 @@ namespace CubeHaul.LevelPack
                     GenerationOptions options = GenerationOptions.For(Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).ToDefinition());
                     if (finder.Build(options, out double quick) == null || Math.Abs(quick - win) >= 0.005) return null;
                     LevelDraft d = Make(e, pack, out List<string> problems);
-                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWins(d.ToDefinition()) ? d : null;
+                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWinsAtBothSpeeds(d.ToDefinition()) ? d : null;
                 }
                 LevelDraft made = Try(seed, shuffle, edges, slots);
                 foreach (int slotCount in new[] { slots, 5, 6, 4 }.Distinct())

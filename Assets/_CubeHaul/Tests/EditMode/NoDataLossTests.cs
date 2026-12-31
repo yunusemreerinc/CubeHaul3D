@@ -52,13 +52,13 @@ namespace CubeHaul.Tests.EditMode
         {
             JsonValue build = JsonParser.Parse(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Tests/Fixtures/Golden/build.json"), Encoding.UTF8));
             // The ten from cube-hunt (build.json has no entries for CubeHaul's own levels).
-            string[] files = FileNames().Where(CubeHuntLevels.IsPortedFile).ToArray();
+            string[] files = CubeHuntLevels.Files.ToArray();
             Assert.That(build.Get("levels").Items.Count, Is.EqualTo(files.Length));
             for (int i = 0; i < files.Length; i++)
             {
                 JsonValue entry = build.Get("levels").Items[i];
                 JsonValue chosen = entry.Get("candidates").Items[(int)entry.Get("chosen").Number];
-                LevelDefinition level = Read(files[i]);
+                LevelDefinition level = CubeHuntLevels.Repo.Get(CubeHuntLevels.Ids[i]);
                 Assert.That(level.LevelId, Is.EqualTo(entry.Get("levelId").String));
                 Assert.That(ColumnsSha256(level.Tray), Is.EqualTo(chosen.Get("columnsSha256").String), files[i]);
                 Assert.That(level.DifficultyMetadata.WinRate, Is.EqualTo(entry.Get("winRate").Number), files[i]);

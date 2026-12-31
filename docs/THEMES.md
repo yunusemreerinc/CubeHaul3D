@@ -35,7 +35,7 @@ Bütün temaların bölümleri tema tema tek sayfada: [theme-sheets/README.md](t
 | Nature | Leaf, Geyser, Glacier, Canyon, Waterfall, Iceberg, Tulip, Cave, Mushroom, Acorn, Cactus, Pinecone, Pine Tree, Cocoon, Oasis, Hot Spring, Tree Stump, Geode, Rainbow, Pebbles, Sunset, Ringed Planet, Honeycomb, Sunflower (Strawberry ve Watermelon Fruits'e, Ice Cream Food'a taşındı; Strawberry sonradan emekliye ayrıldı) | 2 Animals bölümü |
 | Cars | Car, Scooter, Bus, Dune Buggy, Taxi, Snowmobile, Quad Bike, Jeep, Mail Truck, School Bus, Tractor, Tanker Truck, Double-Decker Bus, Golf Cart, Rocket, Vintage Car, Street Sweeper, Limousine, Ice Cream Truck, Fire Truck, Tow Truck, Convertible, Car Transporter, Race Car | 2 Nature bölümü |
 | Letters | Letter A … Letter Z, sonra Letter Ç, Ğ, İ, Ö, Ş, Ü; aynı harflerin küçükleri (Small a … Small ü) ve sonda a b c on the Shelf (büyükler cube-hunt'ın harf tasarımı, [LEVEL_PACK.md §3.2](LEVEL_PACK.md)) | 2 Cars bölümü |
-| Fruits | Strawberry, Apple, Pomegranate, Cherry, Lemon, Grapefruit, Orange, Pear, Papaya, Banana, Raspberry, Persimmon, Peach, Dragon Fruit, Blackberry, Kiwi, Lychee, Plum, Grapes, Fig, Passion Fruit, Pineapple, Apricot, Watermelon (meyveler; Strawberry 36×36, cube-hunt'ın 29×29 Strawberry'sinin yerine; Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
+| Fruits | Strawberry, Apple, Pomegranate, Cherry, Lemon, Grapefruit, Orange, Pear, Papaya, Banana, Raspberry, Persimmon, Peach, Dragon Fruit, Blackberry, Kiwi, Lychee, Plum, Grapes, Fig, Passion Fruit, Pineapple, Apricot, Watermelon (meyveler; Strawberry, cube-hunt'ın 29×29 Strawberry'sinin yerine; Watermelon cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.11](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Food | Cookie, Donut, Cinnamon Roll, Fries, Cupcake, Onion Rings, Sandwich, Hot Dog, Cheesecake, Burger, Brownie, Milkshake, Pizza, Macaron, Muffin, Taco, Nachos, Kebab, Ice Cream, Simit, Lasagna, Pancakes, Sushi, Omelette; sonra eklenen 24 lezzet: Stuffed Mussels, Lahmacun, Kokoreç, Fish Sandwich, Tantuni, Maraş Ice Cream, Çiğ Köfte, Lokma, Bici Bici, Fried Mussels, Chickpea Pilaf, Liver Skewer, Açma, Meatball Sandwich, Çiğ Börek, Pişi, Tulumba, Boyoz, Patso, Şambali, Leblebi, Şıra, Walnut Sucuk, Künefe (yemekler; Ice Cream cube-hunt'ın, Nature'dan taşındı; [LEVEL_PACK.md §3.14](LEVEL_PACK.md)) | 2 Fruits bölümü |
 | Numbers | Number 0 … Number 99 (cube-hunt'ın sayı tasarımı, 10–99 aynı tarzda; [LEVEL_PACK.md §3.1](LEVEL_PACK.md)) | 2 Letters bölümü |
 | Math | Plus, Minus, Therefore, Times, Plus-Minus, Divide, Not Equal, Equals, Less Than, Percent, Greater Than, Square Root, Fraction, Parentheses, Approximately Equal, Pi, Exponent, Infinity, Angle, Factorial, Sigma, Empty Set, Integral, Derivative (kara tahtada matematik işaretleri, [LEVEL_PACK.md §3.3](LEVEL_PACK.md)) | 2 Numbers bölümü |
@@ -132,8 +132,8 @@ bölüm Very Easy'yi kazanınca açılıyor ([DIFFICULTY.md](DIFFICULTY.md)).
   resimle yeniden çizildi; yayın kilidindeki girdisi bilerek güncellendi). Tepsileri mevcut C# üreticisiyle
   (`LevelBaker`) önceden üretildi ve çözülebilir oldukları doğrulandı. Bölüm dosyaları `level-11` … `level-19`,
   temalarını kendi dosyalarında yazıyorlar.
-- **cube-hunt'tan gelen 10 bölüm:** Dosyaları TypeScript'in yazdığı gibi bayt bayt aynı kalıyor (golden manifest);
-  `themeId` alanları `"default"`. Hangi temada oldukları yalnızca `themes.json`'da yazıyor.
+- **cube-hunt'tan gelen 10 bölüm:** TypeScript'in yazdığı özgün dosyaları `Assets/_CubeHaul/Tests/CubeHunt`'ta bayt bayt aynı kalıyor
+  (golden manifest); oynanan 9'u oyunda 48×48 ([LEVEL_PACK.md §1.6](LEVEL_PACK.md)). `themeId` alanları `"default"`. Hangi temada oldukları yalnızca `themes.json`'da yazıyor.
 - **Yayın kilidi:** Yeni 9 bölüm yayın kilidine sona eklendi; eski 10 girdi değişmedi ([PROGRESS.md §2](PROGRESS.md)).
 
 ## 3. Kilit kuralları

@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p13-cat-generated-max-seed-random",
   "scenario": "Cat on a tray generated from seed 2147483647, shuffle 0.5, all edges; careless random play.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-05-cat.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-05-cat.level.json",
   "edges": "all",
   "slotCount": 5,
   "tray": {

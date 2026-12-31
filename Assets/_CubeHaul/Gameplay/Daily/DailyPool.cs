@@ -14,7 +14,7 @@ namespace CubeHaul.Gameplay.Daily
     public static class DailyAlgorithm
     {
         public const string Namespace = "cubehaul.daily";
-        public const int Version = 1;
+        public const int Version = 2;
 
         // The trays are mixed more than the classic levels' (they aim at Medium).
         public const double Shuffle = 1.5;
@@ -27,7 +27,7 @@ namespace CubeHaul.Gameplay.Daily
         /// <summary>The seed of a day's tray, 0 to int.MaxValue; each attempt has its own.</summary>
         public static int SeedFor(DailyDay day, int attempt = 0) => (int)(Hash($"day|{day.Id}|{Text(attempt)}") >> 1);
 
-        /// <summary>FNV-1a over "cubehaul.daily|v1|" and the text.</summary>
+        /// <summary>FNV-1a over "cubehaul.daily|v&lt;version&gt;|" and the text.</summary>
         public static uint Hash(string text) => Fnv($"{Namespace}|v{Text(Version)}|{text}");
 
         /// <summary>FNV-1a, 32 bits, over the text alone (the weekly tasks have a namespace of their own, Task 54).</summary>
@@ -97,7 +97,7 @@ namespace CubeHaul.Gameplay.Daily
 
         /// <summary>
         /// Reads daily-pool.json:
-        /// <code>{ "format": "cubehaul.daily-pool", "schemaVersion": 1, "algorithm": 1, "pictures": ["fish", ...] }</code>
+        /// <code>{ "format": "cubehaul.daily-pool", "schemaVersion": 1, "algorithm": 2, "pictures": ["fish", ...] }</code>
         /// Null, with the problem, when it is not valid or is for another algorithm version.
         /// </summary>
         public static DailyPool Read(string text, out string problem)

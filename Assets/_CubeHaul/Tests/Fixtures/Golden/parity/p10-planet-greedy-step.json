@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p10-planet-greedy-step",
   "scenario": "Ringed Planet (46x46), its own tray, greedy taps and step.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-04-ringed-planet.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-04-ringed-planet.level.json",
   "edges": "bottom",
   "slotCount": 5,
   "tray": {

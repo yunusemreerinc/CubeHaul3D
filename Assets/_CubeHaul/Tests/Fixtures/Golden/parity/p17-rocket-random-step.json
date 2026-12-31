@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p17-rocket-random-step",
   "scenario": "Rocket, its own tray, careless random play with step.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-07-rocket.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-07-rocket.level.json",
   "edges": "bottom",
   "slotCount": 5,
   "tray": {
