@@ -56,7 +56,7 @@ namespace CubeHaul.Tests.EditMode
         public void EveryClassicLevelInTheGameIs48By48AndItsDifficultiesToo()
         {
             string[] classic = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).ToArray();
-            Assert.That(classic.Length, Is.EqualTo(695));
+            Assert.That(classic.Length, Is.EqualTo(721));
             foreach (string id in classic)
             {
                 AssertFull48x48(TestLevels.Content.Get(id));
@@ -93,7 +93,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, and the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, and the twenty-six animals that bring Animals to two hundred");
         }
 
         [Test]
@@ -997,12 +997,16 @@ namespace CubeHaul.Tests.EditMode
                 "Kokako and Blue Wattles", "Rock Hyrax in the Sun", "Binturong tail and whiskers",
                 "Saiga wide drooping nose", "Tarsier amber eyes", "Short-Horned Takin", "Leaping Springhare",
                 "Musk ox horn boss and coat", "Pale-Throated Tayra", "Cuban Hutia on a Branch", "Striped Nyala",
-                "White-Tailed Zorilla" }));
+                "White-Tailed Zorilla",
+                "Dalmatian", "Husky", "Dachshund", "Pug", "Kangal", "Siamese Cat", "Van Cat", "Alpaca",
+                "Highland Cow", "Ibex", "Puma", "Serval", "Wolverine", "Coati", "Marmot", "Emu", "Macaw", "Budgie",
+                "Kookaburra", "Vulture", "Barn Owl", "Pheasant", "Mallard", "Cobra", "Iguana", "Fire Salamander" }));
             ThemeDefinition animals = TestLevels.Themes.Find("animals");
             Assert.That(TestLevels.Themes.Themes.First().ThemeId, Is.EqualTo("animals"), "in the game, first");
             // The first eight (cube-hunt's Fish, Rubber Duck and Cat, the starter pack's five; their files unchanged) and
             // the sixteen added animals and LevelsToBeAdded's ten and its expansions' eighty among them by difficulty (114 in all),
-            // and the forty-eight more birds, insects and small animals (162); the Fox still closes the theme.
+            // the forty-eight more birds, insects and small animals (162 with the last expansions' twenty), and the twenty-six
+            // that bring the theme to two hundred with Task 60's twelve (188); the Fox still closes the classics.
             Assert.That(TestLevels.ClassicOf("animals"), Is.EqualTo(new[] {
                 "fish", "chick", "animal-firefly", "animal-praying-mantis", "animal-flying-squirrel", "animal-wombat",
                 "animal-echidna", "animal-winter-stoat", "an3-star-nosed-mole", "an3-tasmanian-devil-chest-stripe",
@@ -1015,10 +1019,10 @@ namespace CubeHaul.Tests.EditMode
                 "an8-aardwolf-erect-mane", "an8-black-backed-jackal-saddle", "an8-red-rock-wallaby-ledge",
                 "an8-gundi-rock-grip", "an8-rock-hyrax-sunning", "an9-binturong-branch-tail-and-whiskers",
                 "an9-cuban-hutia-cheeks-grasp", "an9-nyala-side-stripes-yellow-legs",
-                "an9-zorilla-split-forehead-and-tail", "animal-armadillo", "animal-corgi", "animal-dragonfly",
-                "animal-stag-beetle", "animal-sugar-glider", "animal-kingfisher", "animal-shoebill",
-                "animal-aardvark", "animal-spectacled-bear", "animal-peacock", "animal-striped-skunk",
-                "animal-long-tailed-chinchilla", "animal-scarlet-ibis", "animal-millipede",
+                "an9-zorilla-split-forehead-and-tail", "coati", "animal-armadillo", "animal-corgi",
+                "animal-dragonfly", "animal-stag-beetle", "animal-sugar-glider", "animal-kingfisher",
+                "animal-shoebill", "animal-aardvark", "animal-spectacled-bear", "animal-peacock",
+                "animal-striped-skunk", "animal-long-tailed-chinchilla", "animal-scarlet-ibis", "animal-millipede",
                 "animal-leaf-tailed-gecko", "an3-marmoset-ear-tufts", "an3-jerboa-leap", "an3-kakapo-face-disc",
                 "an3-flying-fox-wing-cape", "an3-kiwi-long-bill", "an3-leaf-insect-veins",
                 "an4-honey-badger-silver-mantle", "an4-gharial-snout-bulb", "an4-giant-anteater-sweep-tail",
@@ -1032,16 +1036,20 @@ namespace CubeHaul.Tests.EditMode
                 "an8-yellow-cheeked-gibbon-hanging-arm", "an8-uakari-red-face", "an8-gelada-red-chest-patch",
                 "an8-kokako-blue-wattles", "an9-saiga-wide-drooping-nose", "an9-tarsier-amber-eyes-nose-bridge",
                 "an9-takin-high-shoulder-short-horns", "an9-springhare-long-hind-feet",
-                "an9-musk-ox-horn-boss-and-coat", "an9-tayra-pale-throat-and-blunt-tail", "frog", "animal-axolotl",
-                "animal-sun-moth", "an3-long-eared-hedgehog", "an5-aye-aye-foraging-finger", "starling", "stink-bug",
-                "magpie", "turtle-dove", "animal-meerkat", "animal-chameleon", "jay", "flea", "fruit-fly",
-                "cormorant", "animal-platypus", "animal-pelican", "carp", "kestrel", "stick-insect", "great-tit",
-                "animal-puffin", "mole", "finch", "hornet", "silverfish", "turtle", "animal-red-panda", "bedbug",
-                "tick", "bee-eater", "rubber-duck", "animal-lemur", "heron", "coot", "water-strider",
-                "animal-narwhal", "animal-hummingbird", "earwig", "swallow", "tarantula", "animal-woodpecker",
-                "animal-guinea-pig", "jackdaw", "cicada", "termite", "penguin", "cockchafer", "nightingale",
-                "bumblebee", "animal-squirrel", "pill-bug", "black-widow", "weasel", "animal-toucan", "marten",
-                "sparrow", "aphid", "centipede", "horsefly", "wasp", "cat", "fox" }));
+                "an9-musk-ox-horn-boss-and-coat", "an9-tayra-pale-throat-and-blunt-tail", "highland-cow", "frog",
+                "animal-axolotl", "animal-sun-moth", "an3-long-eared-hedgehog", "an5-aye-aye-foraging-finger",
+                "starling", "stink-bug", "magpie", "turtle-dove", "ibex", "pheasant", "animal-meerkat",
+                "animal-chameleon", "jay", "flea", "fruit-fly", "cormorant", "dachshund", "marmot", "animal-platypus",
+                "animal-pelican", "carp", "kestrel", "stick-insect", "great-tit", "dalmatian", "iguana",
+                "animal-puffin", "mole", "finch", "hornet", "silverfish", "husky", "mallard", "turtle",
+                "animal-red-panda", "bedbug", "tick", "bee-eater", "kookaburra", "barn-owl", "rubber-duck",
+                "animal-lemur", "heron", "coot", "water-strider", "pug", "macaw", "animal-narwhal",
+                "animal-hummingbird", "earwig", "swallow", "tarantula", "emu", "vulture", "animal-woodpecker",
+                "animal-guinea-pig", "jackdaw", "cicada", "termite", "alpaca", "budgie", "penguin", "cockchafer",
+                "nightingale", "bumblebee", "siamese-cat", "cobra", "animal-squirrel", "pill-bug", "black-widow",
+                "weasel", "kangal", "wolverine", "animal-toucan", "marten", "sparrow", "aphid", "van-cat", "serval",
+                "centipede", "horsefly", "wasp", "puma", "fire-salamander", "cat", "fox" }));
+            Assert.That(animals.LevelIds.Count, Is.EqualTo(200), "with the mechanics' twelve");
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1051,9 +1059,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("animals", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                if (StarterPack.MoreAnimalIds.Contains(e.LevelId))
+                if (StarterPack.MoreAnimalIds.Contains(e.LevelId) || StarterPack.AnimalsTo200Ids.Contains(e.LevelId))
                 {
-                    // The forty-eight more, each where it is met: 48 x 48, every cell filled.
+                    // The forty-eight and the twenty-six more, each where it is met: 48 x 48, every cell filled.
                     Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                     Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 48), e.LevelId);
                     Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12), e.LevelId);
@@ -5338,8 +5346,9 @@ namespace CubeHaul.Tests.EditMode
                 // easier, and at most two levels in a row on the same step.
                 // The 5200 levels added from LevelsToBeAdded (mostly Easy, ten, then eighty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
-                // animals, three or four to a step from 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // animals, three or four to a step from 100% to 46%, the twenty-six after them, at most two to a step from
+                // 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

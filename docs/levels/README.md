@@ -172,539 +172,643 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![White-Tailed Zorilla](an9-zorilla-split-forehead-and-tail.png)
 
-### 41. Armadillo
+### 41. Coati
+
+![Coati](coati.png)
+
+### 42. Armadillo
 
 ![Armadillo](animal-armadillo.png)
 
-### 42. Corgi
+### 43. Corgi
 
 ![Corgi](animal-corgi.png)
 
-### 43. Dragonfly
+### 44. Dragonfly
 
 ![Dragonfly](animal-dragonfly.png)
 
-### 44. Stag Beetle
+### 45. Stag Beetle
 
 ![Stag Beetle](animal-stag-beetle.png)
 
-### 45. Sugar Glider
+### 46. Sugar Glider
 
 ![Sugar Glider](animal-sugar-glider.png)
 
-### 46. Kingfisher
+### 47. Kingfisher
 
 ![Kingfisher](animal-kingfisher.png)
 
-### 47. Shoebill
+### 48. Shoebill
 
 ![Shoebill](animal-shoebill.png)
 
-### 48. Aardvark
+### 49. Aardvark
 
 ![Aardvark](animal-aardvark.png)
 
-### 49. Spectacled Bear
+### 50. Spectacled Bear
 
 ![Spectacled Bear](animal-spectacled-bear.png)
 
-### 50. Indian Peafowl
+### 51. Indian Peafowl
 
 ![Indian Peafowl](animal-peacock.png)
 
-### 51. Striped Skunk
+### 52. Striped Skunk
 
 ![Striped Skunk](animal-striped-skunk.png)
 
-### 52. Long-Tailed Chinchilla
+### 53. Long-Tailed Chinchilla
 
 ![Long-Tailed Chinchilla](animal-long-tailed-chinchilla.png)
 
-### 53. Scarlet Ibis
+### 54. Scarlet Ibis
 
 ![Scarlet Ibis](animal-scarlet-ibis.png)
 
-### 54. Millipede
+### 55. Millipede
 
 ![Millipede](animal-millipede.png)
 
-### 55. Leaf-Tailed Gecko
+### 56. Leaf-Tailed Gecko
 
 ![Leaf-Tailed Gecko](animal-leaf-tailed-gecko.png)
 
-### 56. White-Tufted Marmoset
+### 57. White-Tufted Marmoset
 
 ![White-Tufted Marmoset](an3-marmoset-ear-tufts.png)
 
-### 57. Long-Legged Jerboa
+### 58. Long-Legged Jerboa
 
 ![Long-Legged Jerboa](an3-jerboa-leap.png)
 
-### 58. Kakapo Face Disc
+### 59. Kakapo Face Disc
 
 ![Kakapo Face Disc](an3-kakapo-face-disc.png)
 
-### 59. Flying Fox Wing Cape
+### 60. Flying Fox Wing Cape
 
 ![Flying Fox Wing Cape](an3-flying-fox-wing-cape.png)
 
-### 60. Long-Billed Kiwi
+### 61. Long-Billed Kiwi
 
 ![Long-Billed Kiwi](an3-kiwi-long-bill.png)
 
-### 61. Leaf Insect Wing Veins
+### 62. Leaf Insect Wing Veins
 
 ![Leaf Insect Wing Veins](an3-leaf-insect-veins.png)
 
-### 62. Honey Badger with a Silver Mantle
+### 63. Honey Badger with a Silver Mantle
 
 ![Honey Badger with a Silver Mantle](an4-honey-badger-silver-mantle.png)
 
-### 63. Gharial's Long Snout and Tip
+### 64. Gharial's Long Snout and Tip
 
 ![Gharial's Long Snout and Tip](an4-gharial-snout-bulb.png)
 
-### 64. Giant Anteater with a Sweeping Tail
+### 65. Giant Anteater with a Sweeping Tail
 
 ![Giant Anteater with a Sweeping Tail](an4-giant-anteater-sweep-tail.png)
 
-### 65. Dik-Dik with a Pointed Nose
+### 66. Dik-Dik with a Pointed Nose
 
 ![Dik-Dik with a Pointed Nose](an4-dik-dik-pointed-nose.png)
 
-### 66. White-Spotted Quoll
+### 67. White-Spotted Quoll
 
 ![White-Spotted Quoll](an4-spotted-quoll.png)
 
-### 67. Dormouse with a Bushy Tail
+### 68. Dormouse with a Bushy Tail
 
 ![Dormouse with a Bushy Tail](an4-dormouse-branch-tail.png)
 
-### 68. Flying Dragon Lizard's Fan
+### 69. Flying Dragon Lizard's Fan
 
 ![Flying Dragon Lizard's Fan](an4-draco-fanned-patagium.png)
 
-### 69. Common Adder's Dorsal Zigzag
+### 70. Common Adder's Dorsal Zigzag
 
 ![Common Adder's Dorsal Zigzag](an4-viper-dorsal-zigzag.png)
 
-### 70. Greater Bilby with a Two-Tone Tail
+### 71. Greater Bilby with a Two-Tone Tail
 
 ![Greater Bilby with a Two-Tone Tail](an5-long-eared-bilby.png)
 
-### 71. Spotted Linsang with a Banded Tail
+### 72. Spotted Linsang with a Banded Tail
 
 ![Spotted Linsang with a Banded Tail](an5-spotted-linsang.png)
 
-### 72. Sengi with a Flexible Snout
+### 73. Sengi with a Flexible Snout
 
 ![Sengi with a Flexible Snout](an5-sengi-flexible-snout.png)
 
-### 73. Male Hammer-Headed Bat
+### 74. Male Hammer-Headed Bat
 
 ![Male Hammer-Headed Bat](an5-hammer-headed-bat.png)
 
-### 74. Cassowary with Casque and Red Wattles
+### 75. Cassowary with Casque and Red Wattles
 
 ![Cassowary with Casque and Red Wattles](an5-cassowary-casque.png)
 
-### 75. Mole Cricket with Shovel Forelegs
+### 76. Mole Cricket with Shovel Forelegs
 
 ![Mole Cricket with Shovel Forelegs](an5-mole-cricket-shovels.png)
 
-### 76. Bagworm Caterpillar with a Pyramidal Case
+### 77. Bagworm Caterpillar with a Pyramidal Case
 
 ![Bagworm Caterpillar with a Pyramidal Case](an5-bagworm-case.png)
 
-### 77. Bornean Bearded Pig
+### 78. Bornean Bearded Pig
 
 ![Bornean Bearded Pig](an6-borneo-bearded-pig.png)
 
-### 78. Pronghorn and Forked Horns
+### 79. Pronghorn and Forked Horns
 
 ![Pronghorn and Forked Horns](an6-pronghorn-forked-horns.png)
 
-### 79. Crested Gecko Lashes and Toepads
+### 80. Crested Gecko Lashes and Toepads
 
 ![Crested Gecko Lashes and Toepads](an6-crested-gecko-lashes.png)
 
-### 80. Markhor with Two Spiral Horns
+### 81. Markhor with Two Spiral Horns
 
 ![Markhor with Two Spiral Horns](an6-markhor-double-spiral-horns.png)
 
-### 81. Sun Bear and the Crescent Bib
+### 82. Sun Bear and the Crescent Bib
 
 ![Sun Bear and the Crescent Bib](an6-sun-bear-bib-and-long-tongue.png)
 
-### 82. Pika Carrying a Bundle of Grass
+### 83. Pika Carrying a Bundle of Grass
 
 ![Pika Carrying a Bundle of Grass](an7-pika-hay-bundle.png)
 
-### 83. Thorny Devil and False Head
+### 84. Thorny Devil and False Head
 
 ![Thorny Devil and False Head](an7-thorny-devil-false-head.png)
 
-### 84. Ringtail and Long Banded Tail
+### 85. Ringtail and Long Banded Tail
 
 ![Ringtail and Long Banded Tail](an7-ringtail-striped-tail.png)
 
-### 85. Leaf Insect
+### 86. Leaf Insect
 
 ![Leaf Insect](leaf-insect.png)
 
-### 86. Robin
+### 87. Robin
 
 ![Robin](robin.png)
 
-### 87. Stork
+### 88. Stork
 
 ![Stork](stork.png)
 
-### 88. Wagtail
+### 89. Wagtail
 
 ![Wagtail](wagtail.png)
 
-### 89. Fennec with Dark Ear Tips
+### 90. Fennec with Dark Ear Tips
 
 ![Fennec with Dark Ear Tips](an8-fennec-dark-ear-tips.png)
 
-### 90. Yellow-Cheeked Gibbon
+### 91. Yellow-Cheeked Gibbon
 
 ![Yellow-Cheeked Gibbon](an8-yellow-cheeked-gibbon-hanging-arm.png)
 
-### 91. Red-Faced Uakari
+### 92. Red-Faced Uakari
 
 ![Red-Faced Uakari](an8-uakari-red-face.png)
 
-### 92. Gelada with Red Chest Patch
+### 93. Gelada with Red Chest Patch
 
 ![Gelada with Red Chest Patch](an8-gelada-red-chest-patch.png)
 
-### 93. Kokako and Blue Wattles
+### 94. Kokako and Blue Wattles
 
 ![Kokako and Blue Wattles](an8-kokako-blue-wattles.png)
 
-### 94. Saiga wide drooping nose
+### 95. Saiga wide drooping nose
 
 ![Saiga wide drooping nose](an9-saiga-wide-drooping-nose.png)
 
-### 95. Tarsier amber eyes
+### 96. Tarsier amber eyes
 
 ![Tarsier amber eyes](an9-tarsier-amber-eyes-nose-bridge.png)
 
-### 96. Short-Horned Takin
+### 97. Short-Horned Takin
 
 ![Short-Horned Takin](an9-takin-high-shoulder-short-horns.png)
 
-### 97. Leaping Springhare
+### 98. Leaping Springhare
 
 ![Leaping Springhare](an9-springhare-long-hind-feet.png)
 
-### 98. Musk ox horn boss and coat
+### 99. Musk ox horn boss and coat
 
 ![Musk ox horn boss and coat](an9-musk-ox-horn-boss-and-coat.png)
 
-### 99. Pale-Throated Tayra
+### 100. Pale-Throated Tayra
 
 ![Pale-Throated Tayra](an9-tayra-pale-throat-and-blunt-tail.png)
 
-### 100. Frog
+### 101. Highland Cow
+
+![Highland Cow](highland-cow.png)
+
+### 102. Frog
 
 ![Frog](frog.png)
 
-### 101. Axolotl
+### 103. Axolotl
 
 ![Axolotl](animal-axolotl.png)
 
-### 102. Sun Moth
+### 104. Sun Moth
 
 ![Sun Moth](animal-sun-moth.png)
 
-### 103. Long-Eared Desert Hedgehog
+### 105. Long-Eared Desert Hedgehog
 
 ![Long-Eared Desert Hedgehog](an3-long-eared-hedgehog.png)
 
-### 104. Aye-Aye Reaching into a Branch
+### 106. Aye-Aye Reaching into a Branch
 
 ![Aye-Aye Reaching into a Branch](an5-aye-aye-foraging-finger.png)
 
-### 105. Starling
+### 107. Starling
 
 ![Starling](starling.png)
 
-### 106. Stink Bug
+### 108. Stink Bug
 
 ![Stink Bug](stink-bug.png)
 
-### 107. Magpie
+### 109. Magpie
 
 ![Magpie](magpie.png)
 
-### 108. Turtle Dove
+### 110. Turtle Dove
 
 ![Turtle Dove](turtle-dove.png)
 
-### 109. Meerkat
+### 111. Ibex
+
+![Ibex](ibex.png)
+
+### 112. Pheasant
+
+![Pheasant](pheasant.png)
+
+### 113. Meerkat
 
 ![Meerkat](animal-meerkat.png)
 
-### 110. Chameleon
+### 114. Chameleon
 
 ![Chameleon](animal-chameleon.png)
 
-### 111. Jay
+### 115. Jay
 
 ![Jay](jay.png)
 
-### 112. Flea
+### 116. Flea
 
 ![Flea](flea.png)
 
-### 113. Fruit Fly
+### 117. Fruit Fly
 
 ![Fruit Fly](fruit-fly.png)
 
-### 114. Cormorant
+### 118. Cormorant
 
 ![Cormorant](cormorant.png)
 
-### 115. Platypus
+### 119. Dachshund
+
+![Dachshund](dachshund.png)
+
+### 120. Marmot
+
+![Marmot](marmot.png)
+
+### 121. Platypus
 
 ![Platypus](animal-platypus.png)
 
-### 116. Pelican
+### 122. Pelican
 
 ![Pelican](animal-pelican.png)
 
-### 117. Carp
+### 123. Carp
 
 ![Carp](carp.png)
 
-### 118. Kestrel
+### 124. Kestrel
 
 ![Kestrel](kestrel.png)
 
-### 119. Stick Insect
+### 125. Stick Insect
 
 ![Stick Insect](stick-insect.png)
 
-### 120. Great Tit
+### 126. Great Tit
 
 ![Great Tit](great-tit.png)
 
-### 121. Puffin
+### 127. Dalmatian
+
+![Dalmatian](dalmatian.png)
+
+### 128. Iguana
+
+![Iguana](iguana.png)
+
+### 129. Puffin
 
 ![Puffin](animal-puffin.png)
 
-### 122. Mole
+### 130. Mole
 
 ![Mole](mole.png)
 
-### 123. Finch
+### 131. Finch
 
 ![Finch](finch.png)
 
-### 124. Hornet
+### 132. Hornet
 
 ![Hornet](hornet.png)
 
-### 125. Silverfish
+### 133. Silverfish
 
 ![Silverfish](silverfish.png)
 
-### 126. Turtle
+### 134. Husky
+
+![Husky](husky.png)
+
+### 135. Mallard
+
+![Mallard](mallard.png)
+
+### 136. Turtle
 
 ![Turtle](turtle.png)
 
-### 127. Red Panda
+### 137. Red Panda
 
 ![Red Panda](animal-red-panda.png)
 
-### 128. Bedbug
+### 138. Bedbug
 
 ![Bedbug](bedbug.png)
 
-### 129. Tick
+### 139. Tick
 
 ![Tick](tick.png)
 
-### 130. Bee-Eater
+### 140. Bee-Eater
 
 ![Bee-Eater](bee-eater.png)
 
-### 131. Rubber Duck
+### 141. Kookaburra
+
+![Kookaburra](kookaburra.png)
+
+### 142. Barn Owl
+
+![Barn Owl](barn-owl.png)
+
+### 143. Rubber Duck
 
 ![Rubber Duck](rubber-duck.png)
 
-### 132. Lemur
+### 144. Lemur
 
 ![Lemur](animal-lemur.png)
 
-### 133. Heron
+### 145. Heron
 
 ![Heron](heron.png)
 
-### 134. Coot
+### 146. Coot
 
 ![Coot](coot.png)
 
-### 135. Water Strider
+### 147. Water Strider
 
 ![Water Strider](water-strider.png)
 
-### 136. Narwhal
+### 148. Pug
+
+![Pug](pug.png)
+
+### 149. Macaw
+
+![Macaw](macaw.png)
+
+### 150. Narwhal
 
 ![Narwhal](animal-narwhal.png)
 
-### 137. Hummingbird
+### 151. Hummingbird
 
 ![Hummingbird](animal-hummingbird.png)
 
-### 138. Earwig
+### 152. Earwig
 
 ![Earwig](earwig.png)
 
-### 139. Swallow
+### 153. Swallow
 
 ![Swallow](swallow.png)
 
-### 140. Tarantula
+### 154. Tarantula
 
 ![Tarantula](tarantula.png)
 
-### 141. Woodpecker
+### 155. Emu
+
+![Emu](emu.png)
+
+### 156. Vulture
+
+![Vulture](vulture.png)
+
+### 157. Woodpecker
 
 ![Woodpecker](animal-woodpecker.png)
 
-### 142. Guinea Pig
+### 158. Guinea Pig
 
 ![Guinea Pig](animal-guinea-pig.png)
 
-### 143. Jackdaw
+### 159. Jackdaw
 
 ![Jackdaw](jackdaw.png)
 
-### 144. Cicada
+### 160. Cicada
 
 ![Cicada](cicada.png)
 
-### 145. Termite
+### 161. Termite
 
 ![Termite](termite.png)
 
-### 146. Penguin
+### 162. Alpaca
+
+![Alpaca](alpaca.png)
+
+### 163. Budgie
+
+![Budgie](budgie.png)
+
+### 164. Penguin
 
 ![Penguin](penguin.png)
 
-### 147. Cockchafer
+### 165. Cockchafer
 
 ![Cockchafer](cockchafer.png)
 
-### 148. Nightingale
+### 166. Nightingale
 
 ![Nightingale](nightingale.png)
 
-### 149. Bumblebee
+### 167. Bumblebee
 
 ![Bumblebee](bumblebee.png)
 
-### 150. Squirrel
+### 168. Siamese Cat
+
+![Siamese Cat](siamese-cat.png)
+
+### 169. Cobra
+
+![Cobra](cobra.png)
+
+### 170. Squirrel
 
 ![Squirrel](animal-squirrel.png)
 
-### 151. Pill Bug
+### 171. Pill Bug
 
 ![Pill Bug](pill-bug.png)
 
-### 152. Black Widow
+### 172. Black Widow
 
 ![Black Widow](black-widow.png)
 
-### 153. Weasel
+### 173. Weasel
 
 ![Weasel](weasel.png)
 
-### 154. Toucan
+### 174. Kangal
+
+![Kangal](kangal.png)
+
+### 175. Wolverine
+
+![Wolverine](wolverine.png)
+
+### 176. Toucan
 
 ![Toucan](animal-toucan.png)
 
-### 155. Marten
+### 177. Marten
 
 ![Marten](marten.png)
 
-### 156. Sparrow
+### 178. Sparrow
 
 ![Sparrow](sparrow.png)
 
-### 157. Aphid
+### 179. Aphid
 
 ![Aphid](aphid.png)
 
-### 158. Centipede
+### 180. Van Cat
+
+![Van Cat](van-cat.png)
+
+### 181. Serval
+
+![Serval](serval.png)
+
+### 182. Centipede
 
 ![Centipede](centipede.png)
 
-### 159. Horsefly
+### 183. Horsefly
 
 ![Horsefly](horsefly.png)
 
-### 160. Wasp
+### 184. Wasp
 
 ![Wasp](wasp.png)
 
-### 161. Cat
+### 185. Puma
+
+![Puma](puma.png)
+
+### 186. Fire Salamander
+
+![Fire Salamander](fire-salamander.png)
+
+### 187. Cat
 
 ![Cat](cat.png)
 
-### 162. Fox
+### 188. Fox
 
 ![Fox](fox.png)
 
-### 163. Spotted Ladybug
+### 189. Spotted Ladybug
 
 ![Spotted Ladybug](mystery-ladybug.png)
 
-### 164. Owl on a Night Watch
+### 190. Owl on a Night Watch
 
 ![Owl on a Night Watch](mystery-night-owl.png)
 
-### 165. Bumblebee in Stripes
+### 191. Bumblebee in Stripes
 
 ![Bumblebee in Stripes](crates-bumble-bee.png)
 
-### 166. Clownfish at the Reef
+### 192. Clownfish at the Reef
 
 ![Clownfish at the Reef](crates-reef-clownfish.png)
 
-### 167. Turtle with a Secret Shell
+### 193. Turtle with a Secret Shell
 
 ![Turtle with a Secret Shell](mystery-pond-turtle.png)
 
-### 168. Zebra in Black and White
+### 194. Zebra in Black and White
 
 ![Zebra in Black and White](crates-zebra-portrait.png)
 
-### 169. Hen Hiding Her Eggs
+### 195. Hen Hiding Her Eggs
 
 ![Hen Hiding Her Eggs](mystery-nesting-hen.png)
 
-### 170. Parrot of Many Feathers
+### 196. Parrot of Many Feathers
 
 ![Parrot of Many Feathers](crates-parrot-feathers.png)
 
-### 171. Moth by the Lantern
+### 197. Moth by the Lantern
 
 ![Moth by the Lantern](mystery-lantern-moth.png)
 
-### 172. Tiger Gaze
+### 198. Tiger Gaze
 
 ![Tiger Gaze](crates-tiger-gaze.png)
 
-### 173. Hedgehog in Its Burrow
+### 199. Hedgehog in Its Burrow
 
 ![Hedgehog in Its Burrow](mystery-hedgehog-burrow.png)
 
-### 174. Grand Peacock Fan
+### 200. Grand Peacock Fan
 
 ![Grand Peacock Fan](mystery-peacock-fan.png)
 

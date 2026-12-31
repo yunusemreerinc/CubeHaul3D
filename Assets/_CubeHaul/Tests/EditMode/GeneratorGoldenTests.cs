@@ -275,7 +275,7 @@ namespace CubeHaul.Tests.EditMode
         [Test]
         public void TheBakeMenuFixesAStaleFile()
         {
-            string text = File.ReadAllText(Directory.GetFiles(ProjectPaths.Of(Shipped), "*-cat.level.json").Single(), Encoding.UTF8);
+            string text = File.ReadAllText(Directory.GetFiles(ProjectPaths.Of(Shipped), "level-05-cat.level.json").Single(), Encoding.UTF8);
             LevelDefinition stale = LevelDefinitionReader.Read(text).Level;
             BlockDefinition[] col = stale.Tray.Columns[0];
             (col[0], col[1]) = (col[1], col[0]);
