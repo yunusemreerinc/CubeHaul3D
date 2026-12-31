@@ -6,7 +6,7 @@
   (`Levels/Content/level-20-chick.level.json` … `level-34-race-car.level.json`).
 - **Animals, Nature, Cars eklemeleri:** 16 hayvan, 15 doğa manzarası ve 16 araç; üç tema da 24 bölüm, yeni bölümler
   eskilerin arasında zorluklarına göre; oyunda (§3 Animals, Nature, Cars).
-- **Sayılar 0–99:** cube-hunt'ın sayı bölümlerinin tasarımıyla (`src/levels/numbers.ts`; 10–99 aynı tarzda, 56×40)
+- **Sayılar 0–99:** cube-hunt'ın sayı bölümlerinin tasarımıyla (`src/levels/numbers.ts`; 10–99 aynı tarzda, iki rakam yan yana)
   Numbers temasının tamamı, 0'dan 99'a sırayla ve kolaydan uzmana (§3.1, §3.1.1).
 - **Harfler A–Z:** cube-hunt'ın harf bölümlerinin tasarımıyla (`src/levels/letters.ts`) Letters temasının tamamı,
   İngiliz alfabesi sırasıyla ve kolaydan uzmana, Z'den sonra Türkçe harfler Ç, Ğ, İ, Ö, Ş, Ü; hepsinin küçükleri de var (§3.2).
@@ -189,30 +189,50 @@ yapımında kullanılıyor.
 
 ### 1.2 48×48'e genişletilen resimler
 
-48×36 çizilen bazı resimler yeniden çizilmeden 48×48'e genişletildi: üst satırı tek renk (gökyüzü, uzay, duvar…) ve alt
-satırı tek renk (deniz, yol, zemin…) olan bir resmin üst satırı üste 6 kez, alt satırı alta 6 kez eklendi. Sahne
-kenarlara doğru sürüyor, resim aynı kalıyor ve yeni renk eklenmiyor; tahtada 1728 yerine 2304 küp var.
+Raftaki 10225 bölümün hepsi 48×48, her hücresi dolu: 2304 küp. Başka boyda çizilen resimler yeniden çizilmeden 48×48'e
+genişletildi: çizim piksel piksel aynı kalıyor, çevresi (gökyüzü, deniz, yol, duvar, zemin…) kenarlara doğru sürüyor ve yeni
+renk eklenmiyor. `ShelfTests` 48×48 olmayan bölüm kalmadığını denetliyor.
+
+**İki kenarı tek renk olan 48×36 resimler** (1500 raf bölümü, Boats, oyundaki Cars): üst satır üste 6 kez, alt satır alta 6
+kez eklendi. Kenarında çizim olanları araç olduğu gibi bırakıp listeliyor.
 
 ```bash
 python3 Tools/level-art/pad_to_48x48.py LevelSources/boats
 ```
 
-- **Hangileri:** Araç bir resmi yalnızca iki kenarı da tek renkse genişletiyor; kenarında çizim olanları (ör. Tugboat'ın
-  dumanı) olduğu gibi bırakıp listeliyor. Zaten 48×48 olanı atlıyor, yeniden çalıştırmak bir şey değiştirmiyor.
-  Çizim betikleri resimleri 48×36 çiziyor; yeniden çizilirse araç ardından yeniden çalıştırılmalı.
-- **Ayarlar:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
+**Öteki 7435 raf bölümü** (6874'ü 48×36; 40×40, 44×44, 36×36, 32×40, 56×40 ve Roma rakamlarının 30–57 küp genişliğindeki
+kartları):
+
+```bash
+python3 Tools/level-art/grow_to_48x48.py LevelSources/space [id …] [--dry]
+```
+
+- **Kenardaki kırıntılar** (yıldız, parıltı, küçük dalga) sürmüyor; çevrelerindeki renk sürüyor.
+- **Kenara yalnızca değen nesneler** (top, şapka, yuvarlak köşeli kart) orada kapanıyor, dışarıda zemin sürüyor. Boş zemindeki
+  emojilerde tahtanın yarısından dar her nesne böyle.
+- **Kenarda aynı kalan satırlar** (tahta zemin, gövde, tavandan inen ip) sürüyor.
+- **Sürünce iz bırakacak bir kenar** (kenara basan ayaklar, eğik çizgiler) yerinde kalıyor; yeni satırların hepsi karşı
+  tarafa ekleniyor. İki kenar da böyleyse her nesne kenardaki haliyle sürüyor (95 bölüm, çoğu harita ve manzara).
+- **48'den dar resimler** iki yana aynı kurallarla, eşit genişliyor.
+- **10–99 sayıları** (56×40) iki yandan boş 4'er sütun kaybetti, üstten ve alttan 4'er satır kazandı.
+- **Roma rakamları** kendi pikselleriyle 48×48 bir çerçeveye yeniden dizildi: rakam iki kat yüksek (sığarsa iki kat geniş),
+  sayı iki kat büyük. XXXVIII, LXXXVII ve LXXXVIII'in X ve V'si sığsın diye daha dar.
+- Araç `pack.json`'daki `gridSize`'ı da 48 yapıyor. Zaten 48×48 olanı atlıyor. Çizim betikleri resimleri eski boylarında
+  çiziyor; bir resim yeniden çizilirse araç ardından yeniden çalıştırılmalı.
+
+**Ayarlar ve zorluklar:**
+
+- **Öteki 7435 bölüm:** Her biri eski kazanma oranını birebir verecek ayarlarla yeniden kuruluyor (`repaint --shelf`), temalardaki
+  sıralar değişmiyor; ardından beş zorluğu yeniden üretiliyor (`tiers --shelf --redo`).
+- **İlk 1500 bölüm:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
   Submarine de %67). Cars'ın 16 aracının hepsi eski oranını tuttu (Tanker Truck `sides`, Street Sweeper ve Convertible
   `bottom` açık kenarla). Raftaki 1500 bölümden 1497'si eski oranını birebir tuttu; Sea Life'ta Crab %92'den %96'ya
   çıktı (önündeki Jellyfish de %96'dan %100'e), Sky'da Storm Front %62,5'ten %58'e indi. Emojis'te iki bölüm eski
   oranına yalnızca başka bir slot sayısıyla döndü: White Small Square 4 slotla (%96), Military Helmet 6 slotla (%83).
   Seçilen tepsiyi dikkatli oyuncu ek slotsuz kazanıyor.
-- **Paket:** `build --replace` bölümleri aynı dosya adları ve kimliklerle yeniden yazdı, yayın kilidindeki yerleri
-  korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
-- **Şimdiye kadar:** Boats'un 23 bölümü (§3.15), oyundaki Cars temasının 16 aracı (§3, Cars) ve raftaki 43 temanın
-  1500 bölümü (Emojis'in 882'si dahil; her temanın kendi bölümünde). Bu 43 temanın testi, iki kenarı da tek renk
-  olan 48×36 resim kalmadığını `AssertDrawn48x36OrPadded` ile denetliyor. Instruments, Professions ve Retro'da
-  genişletilecek resim yoktu.
+- **Paket:** İlk 1500'ü `build --replace`, ötekileri `repaint --shelf` aynı dosya adları ve kimliklerle yeniden yazdı; yayın
+  kilidindeki yerleri korundu. `tiers --redo <id,…>` beş zorluklarını yeniden üretti.
 
 ### 1.3 Raftaki renk düzeltmeleri
 
@@ -382,7 +402,7 @@ ilerleme bozulmaz: bitirilmiş bir rakam bölümü bitirilmiş sayılır, yalnı
 Numbers teması sonradan 0'dan 99'a 100 bölüme çıktı (`number-10` … `number-99`, adları "Number 10" … "Number 99").
 
 - **Resim:** Rakamlarla aynı tarzda (`draw_numbers.py`): koyu zemin, iki 5×7 glif yan yana, her glif pikseli 4×4 küp,
-  aralarında bir glif pikseli boşluk, her kenardan 6 küp içeride: 56×40 tahta. Renk bantları sayıyla dönüyor
+  aralarında bir glif pikseli boşluk, üst ve alttan 10, yanlardan 2 küp içeride: 48×48 tahta (56×40 çizildi, §1.2). Renk bantları sayıyla dönüyor
   (`(n + o) % 5`). 0–9'un resimleri piksel piksel aynı kaldı.
 - **Zorluk:** 0'dan 99'a tek bir eğri: %100'den %32 civarına. 100 bölüm 24 oyunla ölçülen basamaklardan fazla olduğu
   için komşu bölümler aynı basamakta olabiliyor; hiçbiri öncekinden kolay değil. Bu yüzden 0–9'un ayarları yeniden
@@ -391,7 +411,7 @@ Numbers teması sonradan 0'dan 99'a 100 bölüme çıktı (`number-10` … `numb
   kenardan açılıyor; dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor.
 - **active-theme-expansion eklemesi:** Roma rakamlarıyla 1'den 100'e 100 bölüm daha (`number-roman-001` …
   `number-roman-100`, adları "Roman I (1)" … "Roman C (100)"), `LevelsToBeAdded/active-theme-expansion-3/numbers/`
-  paketinden: harfler 25 ya da 31 küp yüksekliğinde, genişlik rakamın uzunluğuyla 30–57 küp, 5 renk, yalnızca alt kenar;
+  paketinden: 48×48 bir kart, üstte rakam, altta sayı (30–57 küp genişliğinde kartlardan yeniden dizildi, §1.2), 5 renk, yalnızca alt kenar;
   hepsi Easy (%96–%92). Eskilerin arasına zorluklarına göre yerleştirildi: 0–9'dan sonra 97'si sırayla, XIX, XXXVII ve
   LXXXV (%92) Number 15'ten sonra. 0–99 kendi aralarındaki sırada ve dosyaları değişmedi; Number 99 temayı kapatıyor.
   Tema artık 200 bölüm.
@@ -1094,7 +1114,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- build LevelSources/lette
 Math teması 24 bölüm: artıdan türeve kadar birer matematik işareti, kara tahtada. Rakam ve harf bölümlerinin üslubunda
 çizildi (`Tools/level-art/draw_math.py`, kaynaklar `LevelSources/math/`):
 
-- 40×40 tahta, koyu yeşil zemin (`#1f3a33`, palet rengi 0), 1600 küp.
+- 48×48 tahta, koyu yeşil zemin (`#1f3a33`, palet rengi 0), 2304 küp.
 - İşaretin 16×16'lık glifi; her glif pikseli 2×2 küp, sol üstten 4 küp içeride.
 - Üç yatay tebeşir rengi bandı (glif satırları 0–4, 5–10, 11–15); renkler bölümle altı tebeşir rengi arasında dönüyor.
   Eksi gibi tek banda düşen işaretlerde renk sayısı az.
@@ -1286,7 +1306,7 @@ Tema `themes.json`'da Numbers'tan sonra geliyor ve 2 Numbers bölümüyle açıl
 Geometry teması 24 bölüm: daireden piramide birer geometrik şekil, mavi bir teknik çizim (blueprint) üzerinde
 (`Tools/level-art/draw_geometry.py`, kaynaklar `LevelSources/geometry/`):
 
-- 40×40 tahta, mavi zemin (`#1b3a5c`, palet rengi 0), 1600 küp.
+- 48×48 tahta, mavi zemin (`#1b3a5c`, palet rengi 0), 2304 küp.
 - Düz şekiller açık renk tek küplük bir çizgiyle çevrili; içleri üç yatay renk bandında (şeklin üst, orta, alt üçte biri).
 - Cisimler (küp, piramit) bant yerine üç tonda yüzlerini gösteriyor; piramidin üçüncü tonu yerdeki gölgesi.
 - Renkler bölümle altı renk arasında dönüyor; her bölüm 5 renk.
@@ -1471,11 +1491,11 @@ kartları alçaltıyor (beş temaya kadar 128, fazlasında en çok 112 piksel; y
 Elements teması periyodik tablonun 118 elementinin hepsi, atom numarası sırasıyla: her element bir bölüm
 (`Tools/level-art/draw_elements.py`, kaynaklar `LevelSources/elements/`).
 
-- Bölüm, elementin tablodaki karesi: 40×40 tahta, koyu zemin (`#1d2333`, palet rengi 0), elementin grubunun renginde
+- Bölüm, elementin tablodaki karesi: 48×48 tahta, koyu zemin (`#1d2333`, palet rengi 0), elementin grubunun renginde
   bir kare ve bir ton koyu kenarı.
 - Sol üstte küçük atom numarası (3×5 rakamlar), ortada büyük sembol. Sembolün büyük harfleri harf bölümlerininki
   (`draw_letters.py`'nin `LETTERS` listesi), küçük harfleri aynı tarzda burada çizildi; glif pikseli 3×3 küp. Yazı
-  zeminle aynı koyu renkte; her bölüm 3 renk, 1600 küp.
+  zeminle aynı koyu renkte; her bölüm 3 renk, 2304 küp.
 - Grup renkleri: alkali metaller, toprak alkali metaller, geçiş metalleri, diğer metaller, yarı metaller, ametaller,
   halojenler, soy gazlar, lantanitler ve aktinitler.
 - Bölümlerin adları elementlerin İngilizce adları (Hydrogen … Oganesson), kimlikleri `element-<sembol>`
@@ -1498,7 +1518,7 @@ kayıyor. Tema menüsü sekiz kartı sığdırmak için kartları ve kapak resim
 Planets teması 24 bölüm: Güneş, sekiz gezegen, Ay ve Plüton; sonradan cüce gezegenler ve büyük uydular eklendi
 (`Tools/level-art/draw_planets.py`, kaynaklar `LevelSources/planets/`).
 
-- 44×44 gece gökyüzü (`#0f1530`, palet rengi 0), birkaç yıldız (her bölümde hep aynı yerlerde), ortada gök cismi: 1936 küp, 5–7 renk.
+- 48×48 gece gökyüzü (`#0f1530`, palet rengi 0), birkaç yıldız (her bölümde hep aynı yerlerde), ortada gök cismi: 2304 küp, 5–7 renk.
 - Ayrıntılar yalnızca basit şekillerle çizildi:
   - Güneş'in lekeleri ve ışınları, Merkür'ün ve Ay'ın kraterleri, Venüs'ün bulut bantları;
   - Dünya'nın denizleri, kıtaları, bulutları ve kutup buzulları; Mars'ın koyu düzlükleri ve kutup başlığı;
@@ -1681,7 +1701,7 @@ için kartları yaklaşık 79 piksele indiriyor.
 Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kalabalığa
 (`Tools/level-art/draw_traffic_signs.py`, kaynaklar `LevelSources/traffic-signs/`).
 
-- **Tahta:** 40×40; gökyüzü zemin (`#bfe3f5`, palet rengi 0), ortada direği üzerinde işaret; 1600 küp, 4–7 renk.
+- **Tahta:** 48×48; gökyüzü zemin (`#bfe3f5`, palet rengi 0), ortada direği üzerinde işaret; 2304 küp, 4–7 renk.
 - **İşaretler:** Dur, yol ver, giriş yok, park yeri, yaya geçidi, hız sınırı 50, sola dönülmez, U dönüşü yasak, okul
   geçidi, kaygan yol, yol çalışması ve trafik ışığı.
 - **Çizim:** Yaygın (Viyana Sözleşmesi) biçim ve renkler, ızgaraya göre sadeleştirildi; yalnızca basit şekiller ve
@@ -1950,11 +1970,11 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden en kalabalığa
 (`Tools/level-art/draw_construction.py`, kaynaklar `LevelSources/construction/`).
 
-- **Tahta:** 48×48 (6 resim 48×36); toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48; toprak üzerinde gökyüzü (`#cdeefd`, palet rengi 0). 2304 küp,
   6–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı: Hard
-  Hat, Jackhammer, Pile Driver, Trencher, Drill Rig, Cherry Picker.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Makineler:** Damperli kamyon, buldozer, silindir, forklift, beton mikseri, lastikli yükleyici, ekskavatör, kazıcı
   yükleyici, mini yükleyici, asfalt serici, mobil vinç ve kule vinç.
 - **Çizim:** Yalnızca basit şekiller kullanıldı.
@@ -2135,12 +2155,12 @@ Construction teması 24 bölüm: bir şantiyede inşaat makineleri, en sadeden e
 Sea Life teması 24 bölüm: su altında deniz canlıları, en sadeden en kalabalığa (`Tools/level-art/draw_sea_life.py`,
 kaynaklar `LevelSources/sea-life/`).
 
-- **Tahta:** 48×48 (2 resim 48×36). Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz
-  samuru yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48. Kumlu bir dip üzerinde deniz (`#2f8fd1`, palet rengi 0) ve birkaç kabarcık; deniz
+  samuru yüzeyde, açık renkli bir gökyüzünün altında yüzüyor (deniz ilk renk değil); 2304 küp,
   5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Sea
-  Anemone, Stingray.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Canlılar:** Deniz yıldızı, denizanası, yengeç, denizatı, balon balığı, ahtapot, yunus, balina, köpekbalığı,
   vatoz, ıstakoz ve kalamar.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -2320,11 +2340,11 @@ kaynaklar `LevelSources/sea-life/`).
 Space teması 24 bölüm: uzayda gezegen dışındaki şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_space.py`,
 kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 
-- **Tahta:** 48×48 (7 resim 48×36). Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay
-  yüzeyinde; ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 4–10 renk.
+- **Tahta:** 48×48. Birkaç yıldızlı gece gökyüzü (`#141a3a`, palet rengi 0); teleskop ve keşif aracı Ay
+  yüzeyinde; ötegezegen tahtanın çoğunu kaplıyor (gökyüzü ilk renk değil); 2304 küp, 4–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Space
-  Rocket, Alien, Pulsar, Telescope, Space Helmet, Radio Telescope, Exoplanet.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Kayan yıldız, kuyruklu yıldız, roket, UFO, uydu, uzaylı, teleskop, astronot, keşif aracı, uzay mekiği,
   uzay istasyonu ve galaksi.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -2697,7 +2717,7 @@ sıçrıyordu. Bunun yerine Fruits'i artık öteki meyveler gibi çizilmiş bir 
 Vegetables teması 24 bölüm: sebzeler, en sadeden en kalabalığa (`Tools/level-art/draw_vegetables.py`, kaynaklar
 `LevelSources/vegetables/`).
 
-- **Tahta:** 36×36. Açık yeşil zemin (`#eef6e0`, palet rengi 0), altında yumuşak bir gölge; 1296 küp, 5–9 renk.
+- **Tahta:** 48×48. Açık yeşil zemin (`#eef6e0`, palet rengi 0), altında yumuşak bir gölge; 2304 küp, 5–9 renk.
 - **Sebzeler:** Domates, havuç, patates, soğan, turp, biber, salatalık, patlıcan, mısır, bezelye, brokoli ve
   balkabağı.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -2876,12 +2896,11 @@ Vegetables teması 24 bölüm: sebzeler, en sadeden en kalabalığa (`Tools/leve
 Amusement Park teması 24 bölüm: lunaparktan görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_amusement_park.py`, kaynaklar `LevelSources/amusement-park/`).
 
-- **Tahta:** 48×48 (10 resim 48×36). Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48. Çimen üzerinde gökyüzü (`#bde4ff`, palet rengi 0); 2304 küp,
   5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
-  Balloons, Cotton Candy, Popcorn, Circus Tent, Bumper Car, Drop Tower, Pirate Ship, Hook-a-Duck, Carousel, Roller
-  Coaster.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Balonlar, pamuk şeker, patlamış mısır, bilet, sirk çadırı, çarpışan araba, salıncak, serbest düşüş
   kulesi, salıncak gemi, atlıkarınca, dönme dolap ve hız treni.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -3274,11 +3293,11 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
 Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tools/level-art/draw_boats.py`, kaynaklar
 `LevelSources/boats/`).
 
-- **Tahta:** 48×48 (Tugboat 48×36). Denizin üstünde gökyüzü (`#cfeaff`, palet rengi 0; deniz `#2f7fc1`) ve küçük
-  dalgalar; 2304 küp (Tugboat 1728), 7–11 renk.
+- **Tahta:** 48×48. Denizin üstünde gökyüzü (`#cfeaff`, palet rengi 0; deniz `#2f7fc1`) ve küçük
+  dalgalar; 2304 küp, 7–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı tek renk gökyüzü, alt satırı tek renk deniz olan 23'üne
-  `Tools/level-art/pad_to_48x48.py` üste 6 satır gökyüzü, alta 6 satır deniz ekledi (§1.2). Tugboat'ın dumanı üst
-  kenara değdiği için 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6 satır gökyüzü, alta 6 satır deniz ekledi. Tugboat'ın dumanı üst
+  kenara değdiği için onu `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Kano, sandal, yelkenli, jet ski, sürat teknesi, balıkçı teknesi, römorkör, denizaltı, feribot, yat,
   yük gemisi ve yolcu gemisi.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -3459,11 +3478,11 @@ Boats teması 24 bölüm: tekneler ve gemiler, en sadeden en kalabalığa (`Tool
 Aircraft teması 24 bölüm: uçan şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_aircraft.py`, kaynaklar
 `LevelSources/aircraft/`).
 
-- **Tahta:** 48×48 (2 resim 48×36). Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 2304
-  küp (48×36 olanlarda 1728), 4–11 renk.
+- **Tahta:** 48×48. Birkaç bulutlu gökyüzü (`#a9d8ff`, palet rengi 0); deniz uçağının altında su; 2304
+  küp, 4–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Hot
-  Air Balloon, Control Tower.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Kâğıt uçak, sıcak hava balonu, zeplin, planör, çift kanatlı uçak, pervaneli uçak, deniz uçağı,
   helikopter, drone, savaş uçağı, kargo uçağı ve yolcu uçağı.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -3647,11 +3666,11 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 (`Tools/level-art/draw_land_vehicles.py`, kaynaklar `LevelSources/land-vehicles/`). Cars (oyunda) ve Construction
 (rafta) temalarındaki araçlar tekrar edilmedi.
 
-- **Tahta:** 48×48 (3 resim 48×36). Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro
-  treni çoğu karanlık tünelinde (gökyüzü ilk renk değil); 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **Tahta:** 48×48. Şeritli bir yolun (`#7d8597`) üstünde gökyüzü (`#cde9fb`, palet rengi 0); metro
+  treni çoğu karanlık tünelinde (gökyüzü ilk renk değil); 2304 küp, 6–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
-  Snowplow, Funicular, Steam Train.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Kaykay, bisiklet, motosiklet, go-kart, kargo minibüsü, ambulans, polis arabası, karavan, çöp kamyonu,
   canavar kamyon, tramvay ve buharlı tren.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -3834,8 +3853,8 @@ Land Vehicles teması 24 bölüm: karada giden araçlar, en sadeden en kalabalı
 Instruments teması 24 bölüm: müzik aletleri, en sadeden en kalabalığa (`Tools/level-art/draw_instruments.py`,
 kaynaklar `LevelSources/instruments/`).
 
-- **Tahta:** 48×36. Ahşap bir sahnenin (`#c8935a`) üstünde lavanta rengi duvar (`#efe6ff`, palet rengi 0); bazı
-  bölümlerde küçük notalar; 1728 küp, 5–13 renk.
+- **Tahta:** 48×48. Ahşap bir sahnenin (`#c8935a`) üstünde lavanta rengi duvar (`#efe6ff`, palet rengi 0); bazı
+  bölümlerde küçük notalar; 2304 küp, 5–13 renk.
 - **Bölümler:** Üçgen zil, marakas, tef, davul, trompet, ksilofon, gitar, keman, saksafon, arp, akordeon ve piyano.
 - **Çizim:** Yalnızca basit şekillerle. Piyanonun kasasında açık renkli bir panel var: tek renkli koyu kasa, Hard
   seviyesini kazanılabilir tepsisi olmayacak kadar zorlaştırıyordu.
@@ -4012,17 +4031,17 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 `LevelSources/sports/`).
 
 - **Aletler (12):** Dambıl, futbol topu, basketbol topu, badminton topu, beyzbol, tenis, masa tenisi, golf, bowling,
-  boks eldiveni, hokey ve paten. 48×36; çizgili ahşap sahanın (`#d7a46b`) üstünde açık renkli spor salonu duvarı
+  boks eldiveni, hokey ve paten. 48×48; çizgili ahşap sahanın (`#d7a46b`) üstünde açık renkli spor salonu duvarı
   (`#e6eef6`, palet rengi 0). Voleybol topu bu ölçekte tanınmadığı için badminton topu kondu.
 - **Sahneler (8):** Masa tenisi masası, tenis kortu, futbol kalesi, basketbol potası, futbol sahası, plaj voleybolu,
-  yüzme havuzu ve kayak pisti. Her biri 48×36'lık kendi yerini çiziyor (kort, saha, kumsal, havuz, pist).
+  yüzme havuzu ve kayak pisti. Her biri 48×48'lik kendi yerini çiziyor (kort, saha, kumsal, havuz, pist).
 - **Ekleme:** Sahneler aletlerden sonra eklendi. Alet bölümleri değişmedi (yayın kilidinde). İlk dört sahne aletlerin
   arasındaki zorluk boşluklarına oturdu (%71, %63, %54, %46), son dördü patenden sonra geliyor (%33, %29, %25, %21).
   Tema baştan sona her bölümde biraz daha zor.
-- **Renk:** 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **Renk:** 2304 küp, 5–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
-  Cricket Bat, Soccer Field.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Eklenenler:** Sonradan eklenen 4 bölüm (Rugby Ball, Cricket Bat, Surfboard ve Archery Target), eskilerin arasına
   zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, kazanma oranı %100 ile %21 arasında. Hiçbir bölüm
@@ -4197,11 +4216,11 @@ Sports teması 24 bölüm: 12 spor aleti ve 8 spor sahnesi, kolaydan zora (`Tool
 New Year teması 24 bölüm: yılbaşından görüntüler, en sadeden en kalabalığa (`Tools/level-art/draw_new_year.py`,
 kaynaklar `LevelSources/new-year/`).
 
-- **Tahta:** 48×48 (11 resim 48×36). Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 2304 küp (48×36
-  olanlarda 1728), 5–11 renk. Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge
+- **Tahta:** 48×48. Karlı bir gece (`#1d2b5a`, palet rengi 0), yerde kar (`#d6e2f5`); 2304 küp, 5–11 renk. Kar ilk çizimde beyaza çok yakındı (`#f4f8ff`) ve bazı bölümlerde ikisi tek renge
   birleşiyordu; açık maviye boyandı, kar taneleri de ondan ayrışıyor.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Bölümler:** Yılbaşı süsü, baston şeker, hediye, çan, Noel Baba şapkası, çorap, zencefilli kurabiye adam, kardan
   adam, ren geyiği, kızak, yılbaşı ağacı ve havai fişekler.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -4382,11 +4401,11 @@ kaynaklar `LevelSources/new-year/`).
 Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en kalabalığa
 (`Tools/level-art/draw_halloween.py`, kaynaklar `LevelSources/halloween/`).
 
-- **Tahta:** 48×48 (4 resim 48×36). Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç
-  yıldız; 2304 küp (48×36 olanlarda 1728), 5–10 renk.
+- **Tahta:** 48×48. Koyu bir tepenin (`#1f3a33`) üstünde mor bir gece (`#3b2a5c`, palet rengi 0), birkaç
+  yıldız; 2304 küp, 5–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Spider
-  Web, Cauldron, Scarecrow, Broomstick.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Birbirine çok yakın renk yok (her resimde en yakın iki renk arası RGB'de 48 ve üstü). New Year'da kar ile
   beyaz gibi birleşen çiftler bu yüzden çıkmıyor.
 - **Bölümler:** Şeker, hayalet, yarasa, cadı şapkası, balkabağı feneri, örümcek ağı, mum, kazan, kara kedi, süpürge,
@@ -4569,11 +4588,11 @@ Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en
 Zoo teması 24 bölüm: hayvanat bahçesi hayvanları, en sadeden en kalabalığa (`Tools/level-art/draw_zoo.py`, kaynaklar
 `LevelSources/zoo/`). Animals (oyunda) ve Sea Life (rafta) temalarındaki hayvanlar tekrar edilmedi.
 
-- **Tahta:** 48×48 (10 resim 48×36). Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah
-  suda; 2304 küp (48×36 olanlarda 1728), 4–11 renk.
+- **Tahta:** 48×48. Çimenin (`#6cbf4a`) üstünde gökyüzü (`#bfe3f5`, palet rengi 0); suaygırı ve timsah
+  suda; 2304 küp, 4–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
-  Panda, Gazelle, Ostrich, Monkey, Okapi, Giraffe, Komodo Dragon, Lynx, Koala, Kangaroo.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur; birleşen renk çıkmasın diye.
 - **Hayvanlar:** Flamingo, panda, fil, suaygırı, aslan, maymun, zürafa, zebra, koala, kanguru, timsah ve kaplan.
 - **Çizim:** Yalnızca basit şekillerle.
@@ -4753,15 +4772,15 @@ Sky teması 24 bölüm: gökyüzündeki şeyler ve olaylar, en sadeden en kalaba
 `LevelSources/sky/`). Space, Planets, Aircraft (rafta) ve Nature (oyunda; gökkuşağı, gün batımı) temalarındaki
 bölümler tekrar edilmedi.
 
-- **Tahta:** 48×48 (9 resim 48×36). Üç gökyüzü var:
+- **Tahta:** 48×48. Üç gökyüzü var:
   - gündüz (`#8ecdf2`), çimenin üstünde;
   - fırtına (`#5f6f86`), ıslak toprağın üstünde;
   - gece (`#16204a`), koyu bir tepenin üstünde (yarım ayda ıslak tepelerin üstünde).
 
-  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 2304 küp (48×36 olanlarda 1728), 3–11 renk.
+  Gökyüzü palet rengi 0 (fırtına cephesinde önündeki koyu bulut duvarı); 2304 küp, 3–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
-  Thundercloud, Sunbeams, Rain Shower, Lightning, Contrail, Half Moon, Sun Halo, Tornado, Constellation.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Bulut, yağmur damlası, kar tanesi, hilal, şimşek, uçurtma, kuşlar, yağmurda şemsiye, hortum, rüzgâr
   gülü, takımyıldız ve kuzey ışıkları.
@@ -4940,11 +4959,11 @@ bölümler tekrar edilmedi.
 Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-art/draw_robots.py`, kaynaklar
 `LevelSources/robots/`). Raftaki drone (Aircraft) ve keşif aracı (Space) tekrar edilmedi.
 
-- **Tahta:** 48×48 (9 resim 48×36). Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet
-  rengi 0); su altı robotu denizde (`#3f8fd1`), uzay robotu uzayda; 2304 küp (48×36 olanlarda 1728), 6–11 renk.
+- **Tahta:** 48×48. Koyu bir zeminin (`#4a5263`) üstünde açık renkli atölye duvarı (`#dfe6ee`, palet
+  rengi 0); su altı robotu denizde (`#3f8fd1`), uzay robotu uzayda; 2304 küp, 6–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Robot
-  Head, Wheel Bot, Robot Dog, Delivery Bot, Giant Robot, Chef Bot, Robot Band, Mech, Robot Factory.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Robot kafası, tekerlekli robot, robot süpürge, kurmalı robot, robot köpek, robot kol, örümcek robot,
   yardımcı robot, şef robot, jetpaketli robot, dev robot (mech) ve robot fabrikası.
@@ -5127,13 +5146,11 @@ Robots teması 24 bölüm: robotlar, en sadeden en kalabalığa (`Tools/level-ar
 Dinosaurs teması 24 bölüm: dinozor çağından şeyler, en sadeden en kalabalığa (`Tools/level-art/draw_dinosaurs.py`,
 kaynaklar `LevelSources/dinosaurs/`).
 
-- **Tahta:** 48×48 (9 resim 48×36). Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`);
-  plesiozor mavi gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 2304 küp
-  (48×36 olanlarda 1728), 4–13 renk.
+- **Tahta:** 48×48. Kumlu bir zeminin (`#d9b26f`) üstünde açık renkli tarih öncesi gökyüzü (`#cdeef2`);
+  plesiozor mavi gökyüzü altında denizde, mozasor derin suda, fosil kazısı kahverengi toprakta (`#a0703a`); 2304 küp, 4–13 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
-  Ammonite, Dinosaur Nest, Brachiosaurus, Parasaurolophus, Spinosaurus, Hatchling, Fossil Dig, Volcano, Prehistoric
-  Valley.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dinozor yumurtası, dinozor kafatası, ammonit fosili, stegosaurus, brachiosaurus, triceratops,
   pteranodon, T. rex, ankylosaurus, yumurtadan çıkan yavru, yanardağ ve tarih öncesi vadi.
@@ -5314,12 +5331,13 @@ Weather teması 24 bölüm: hava durumları, en sadeden en kalabalığa (`Tools/
 `LevelSources/weather/`). Sky'ın bulutu, yağmur damlası, kar tanesi, şimşeği, şemsiyesi, hortumu ve rüzgar gülü,
 Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın kardan adamı tekrar edilmedi.
 
-- **Tahta:** 48×48 (14 resim 48×36). Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` /
+- **Tahta:** 48×48. Her havanın kendi gökyüzü ve zemini: açık gökyüzü çimen üstünde (`#7cc6f2` /
   `#5aa64a`), gri gökyüzü soluk çimen üstünde (`#a7b1c2` / `#4d7a4a`), fırtına koyu çimen üstünde (`#55617a` /
   `#2f4a36`), kış gökyüzü kar üstünde (`#c3d0e6` / `#f7f9fc`), sıcak gökyüzü kum üstünde (`#ffc46b` / `#c98d4f`); 2304
-  küp (48×36 olanlarda 1728), 4–11 renk.
+  küp, 4–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (10 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 14 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Güneşli gün, parçalı bulutlu, termometre, rüzgar hortumu (windsock), yağmur çizmeleri, dolu, buz
   sarkıtları, sis, kasırga, tipi, sıcak hava dalgası ve hava durumu haritası.
@@ -5498,11 +5516,12 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren dünya haritası, en sadeden en kalabalığa
 (`Tools/level-art/draw_continents.py`, kaynaklar `LevelSources/continents/`).
 
-- **Tahta:** 48×48 (15 resim 48×36). Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`);
+- **Tahta:** 48×48. Mavi deniz (`#2f7fd1`) ve üstünde birkaç enlem ya da boylam çizgisi (`#5aa0e6`);
   bir denizi ya da adayı yakından gösteren haritalarda çizgi yok, Karayip Denizi'nde sığ ve ılık deniz (`#3fc9c9`) her
-  yeri dolduruyor; 2304 küp (48×36 olanlarda 1728), 4–9 renk.
+  yeri dolduruyor; 2304 küp, 4–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (9 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 15 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Çizim:** Kıyılar burada kaba boylam/enlem noktalarından çiziliyor ve tahtaya izdüşürülüyor (Antarktika Güney
   Kutbu'nun üstünden). Kıtaların içinde çöller, ormanlar, dağlar, buzlar ve büyük nehirler aşağı yukarı yerlerinde:
   Sahra, Amazon, And Dağları, Alpler, Himalayalar, Nil, Mississippi gibi. Dünya haritasında her kıtanın kendi rengi
@@ -5686,12 +5705,11 @@ Continents teması 24 bölüm: yedi kıta ve sonunda hepsini birlikte gösteren 
 Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalığa (`Tools/level-art/draw_clocks.py`, kaynaklar
 `LevelSources/clocks/`).
 
-- **Tahta:** 48×48 (6 resim 48×36). İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş
-  saati, saat kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 2304 küp (48×36
-  olanlarda 1728), 5–12 renk.
+- **Tahta:** 48×48. İçeride sıcak renkli bir duvar ahşap zeminin üstünde (`#f2e3c6` / `#9c6b3e`); güneş
+  saati, saat kulesi ve istasyon saati dışarıda, gökyüzü çimenin üstünde (`#9fd4f5` / `#5aa64a`); 2304 küp, 5–12 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (18 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 6 resim 48×36 kaldı:
-  Wristwatch, Clock Radio, Cuckoo Clock, Grandfather Clock, Astronomical Clock, Clock Tower.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Duvar saati (saat üç), kum saati, çalar saat (yedi), kol saati (ona on var), kronometre, dijital saat
   (07:30), cep saati, güneş saati, guguklu saat (öğlen), sarkaçlı ayaklı saat, saat kulesi ve saatçi dükkanı.
@@ -5875,8 +5893,8 @@ Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalı�
 Professions teması 24 bölüm: meslekler, en sadeden en kalabalığa (`Tools/level-art/draw_professions.py`, kaynaklar
 `LevelSources/professions/`). Space'in astronotu tekrar edilmedi.
 
-- **Tahta:** 48×36. Her bölüm belden yukarısı görünen bir kişi: mesleğinin şapkası, kıyafeti ve aletleriyle, çalıştığı
-  yerin önünde (mutfak, hastane, şantiye, tarla, atölye, sınıf, laboratuvar, kütüphane…); 1728 küp, 6–15 renk.
+- **Tahta:** 48×48. Her bölüm belden yukarısı görünen bir kişi: mesleğinin şapkası, kıyafeti ve aletleriyle, çalıştığı
+  yerin önünde (mutfak, hastane, şantiye, tarla, atölye, sınıf, laboratuvar, kütüphane…); 2304 küp, 6–15 renk.
 - **İnsanlar:** Üç ten rengi var (`#f3cfa6`, `#c68642`, `#8d5524`): on, yedi ve yedi kişi.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Aşçı, doktor, inşaat işçisi, polis, itfaiyeci, çiftçi, ressam, postacı, pilot, öğretmen, bilim insanı ve
@@ -6061,12 +6079,12 @@ Professions teması 24 bölüm: meslekler, en sadeden en kalabalığa (`Tools/le
 Energy teması 24 bölüm: enerji türleri ve enerjiyi üreten, saklayan ya da taşıyan şeyler, en sadeden en kalabalığa
 (`Tools/level-art/draw_energy.py`, kaynaklar `LevelSources/energy/`).
 
-- **Tahta:** 48×48 (8 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil
+- **Tahta:** 48×48. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), rüzgar türbininde yeşil
   tepeler (`#4c9a3e`), petrol pompasında çöl kumu (`#e0c07a`), dalga enerjisinde ve gelgit türbininde deniz (`#2f6fd1`);
-  2304 küp (48×36 olanlarda 1728), 4–11 renk.
+  2304 küp, 4–11 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı: Wind
-  Turbine, Wind Farm, Hydro Dam, Geothermal Plant, Coal Plant, Water Wheel, Biogas, Power Grid.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Pil, güneş paneli, rüzgar türbini, petrol pompası, elektrikli araç şarj istasyonu, hidroelektrik barajı,
   nükleer santral, jeotermal santral, dalga enerjisi, kömür santrali, biyogaz ve enerji şebekesi.
@@ -6249,12 +6267,12 @@ Buildings teması 24 bölüm: bina türleri, en sadeden en kalabalığa (`Tools/
 `LevelSources/buildings/`). Halloween'in perili evi, Clocks'un saat kulesi, Geometry'nin piramidi ve Amusement Park'ın
 sirk çadırı tekrar edilmedi.
 
-- **Tahta:** 48×48 (10 resim 48×36). Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`),
-  deniz fenerinde ve asma köprüde deniz (`#2f6fd1`); 2304 küp (48×36 olanlarda 1728), 5–11 renk. Alışveriş merkezi
+- **Tahta:** 48×48. Hepsinde gökyüzü (`#9fd4f5`); altında çimen (`#5aa64a`), igloda kar (`#c9d9ee`),
+  deniz fenerinde ve asma köprüde deniz (`#2f6fd1`); 2304 küp, 5–11 renk. Alışveriş merkezi
   otoparksız, çimenin üstünde: tam genişlikte bir yapı en zor zorluğunun yapılmasına izin vermedi.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
-  Lighthouse, Windmill, Skyscraper, Schoolhouse, Treehouse, Fire Station, Castle, Shopping Mall, Pagoda, Stadium.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** İglo, kamp çadırı, kütük ev, deniz feneri, yel değirmeni, gökdelen, ağaç ev, kale, pagoda, asma köprü ve
   stadyum. İlk planda olan cami çıkarıldı.
@@ -6438,8 +6456,8 @@ Retro teması 24 bölüm: akıllı telefonlardan önceki günlerden eşyalar, en
 (`Tools/level-art/draw_retro.py`, kaynaklar `LevelSources/retro/`). Land Vehicles'ın kaykayı ve Sports'un pateni tekrar
 edilmedi.
 
-- **Tahta:** 48×36. Turuncu ahşap zeminin (`#c9773e`, tahta araları `#9c5a2c`) üstünde turkuaz bir duvar (`#8fd0c8`); disko
-  topu ve paten diskosunda koyu disko duvarı (`#2b2350`), telefon kulübesinde dışarıda kaldırım (`#9aa1ad`); 1728 küp,
+- **Tahta:** 48×48. Turuncu ahşap zeminin (`#c9773e`, tahta araları `#9c5a2c`) üstünde turkuaz bir duvar (`#8fd0c8`); disko
+  topu ve paten diskosunda koyu disko duvarı (`#2b2350`), telefon kulübesinde dışarıda kaldırım (`#9aa1ad`); 2304 küp,
   6–12 renk.
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Disket, kaset, lav lambası, çevirmeli telefon, fotoğraf makinesi, tüplü televizyon, oyun kolu, daktilo,
@@ -6623,11 +6641,12 @@ Spacecraft teması 24 bölüm: uzay araçları, en sadeden en kalabalığa (`Too
 `LevelSources/spacecraft/`). Space'in roketi, UFO'su, uydusu, keşif aracı, uzay mekiği, uzay istasyonu ve teleskobu,
 Cars'ın roketi tekrar edilmedi.
 
-- **Tahta:** 48×48 (12 resim 48×36). Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın
+- **Tahta:** 48×48. Yıldızlı uzay (`#0f1640`, yıldızlar `#ffffff`); Ay iniş aracının altında Ay'ın
   yüzeyi, Mars helikopterinin altında Mars, fırlatma rampasının altında Dünya (sonradan eklenen ay arabası, Mars üssü ve
-  yer istasyonu da öyle); 2304 küp (48×36 olanlarda 1728), 6–13 renk.
+  yer istasyonu da öyle); 2304 küp, 6–13 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dönüş kapsülü, Ay iniş aracı, uzay sondası, güneş yelkeni, kaçış kapsülü, Mars helikopteri, uzay
   uçağı, kargo gemisi (Space Freighter), yıldız savaşçısı, asteroit madencisi, fırlatma rampası ve uzay limanı.
@@ -6833,11 +6852,12 @@ dini semboller, 13 burç, müzik çalar düğmeleri, ünlem ve soru işaretleri,
 renkli daireler, kareler ve elmaslar (`Tools/level-art/draw_emojis.py`, kaynaklar `LevelSources/emojis/`). Middle
 Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka emoji grupları da alacak.
 
-- **Tahta:** 48×48 (761 resim 48×36), yumuşak lila zemin (`#d6cdea`) üstünde emoji; 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48, yumuşak lila zemin (`#d6cdea`) üstünde emoji; 2304 küp,
   2–10 renk (eller 3–5, insanlar ve vücut 2–10, hayvanlar ve bitkiler 2–9, yiyecek ve içecekler 3–10, seyahat ve yerler
   2–9, aktiviteler 2–9, nesneler 2–8, semboller 2–6).
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (882 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 761 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Çizim:** Hiçbir şirketin emoji tasarımı kopyalanmadı; her emoji ne olduğuna göre basit şekillerle burada çizildi.
   Yüzler ortak parçalarla (yüz, göz, ağız, kaş, gözyaşı, el…) kuruluyor; Rolling on the Floor Laughing ve Upside-Down
   Face aynı yüzün döndürülmüşü. Eller parçalardan (avuç, yuvarlak uçlu parmaklar, başparmak) kuruluyor: parçalar önce
@@ -6890,27 +6910,27 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
   `docs/theme-sheets`'te.
 - **LevelsToBeAdded eklemesi:** 10 bölüm daha (Telescope and Star, Mug and Rain, Kite and Cloud, Book and Magnifier,
   Turtle and Traffic Light, Jar and Daisy, Thermometer and Snowflake, Wheel and Rainbow, Compass and Wave, Violin and
-  Moon), `LevelsToBeAdded/emojis/` paketinden: iki nesnenin yan yana durduğu "pair" resimleri, 48×36, emojilerin lila
+  Moon), `LevelsToBeAdded/emojis/` paketinden: iki nesnenin yan yana durduğu "pair" resimleri, 48×48, emojilerin lila
   zemini olmadan ve 7–12 renkle (Unicode'un emojilerinden değil, bu yüzden adlarında **Emoji** eki yok). Dosyaları
   raftakilerden sonraki numaralarla (`level-3636-…` – `level-3645-…`). Eskilerin arasına zorluklarına göre
   yerleştirildi (kazanma oranları %100–%92); eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi. Tema
   artık 1653 bölüm.
 - **active-theme-expansion eklemesi:** 30 bölüm daha, `LevelsToBeAdded/`'daki `active-theme-expansion-2/emojis/`,
   `-3/emojis/` ve `-4/emojis/` paketlerinden: yine Unicode'un emojilerinden olmayan sahneler (Snail Tea Under an
-  Umbrella, Penguin with Backpack and Compass, Octopus Playing Bagpipes to a Pineapple…), 48×36, hepsi Easy (%100–%92).
+  Umbrella, Penguin with Backpack and Compass, Octopus Playing Bagpipes to a Pineapple…), 48×48, hepsi Easy (%100–%92).
   Eskilerin arasına zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları
   değişmedi. Tema artık 1683 bölüm.
 - **active-theme-expansion-5 eklemesi:** 10 bölüm daha, `LevelsToBeAdded/`'daki `active-theme-expansion-5/emojis/`
   paketinden: aynı tarzda sahneler (Lamb Muting a Bell, Crab and Sunflower Lighthouse, Finned Sock Inside a Bubble…),
-  48×36, hepsi Easy (%100–%96). Eskilerin arasına zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi
+  48×48, hepsi Easy (%100–%96). Eskilerin arasına zorluklarına göre yerleştirildi; eski bölümlerin dosyaları ve kendi
   aralarındaki sıraları değişmedi. Tema artık 1693 bölüm.
 - **active-theme-expansion-6 eklemesi:** 10 bölüm daha, `LevelsToBeAdded/`'daki `active-theme-expansion-6/emojis/`
   paketinden: bu kez eşya grupları ve simgeler (Inside-Out Umbrella and Sun, Fragile Parcel with Arrow and Glass, Mirror,
-  Bow and Handkerchief in a Bag…), 48×36, hepsi Easy (%100–%96). Eskilerin (ten renkleri de dahil) arasına zorluklarına
+  Bow and Handkerchief in a Bag…), 48×48, hepsi Easy (%100–%96). Eskilerin (ten renkleri de dahil) arasına zorluklarına
   göre yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi. Tema artık 3348 bölüm.
 - **active-theme-expansion-7 eklemesi:** 10 bölüm daha, `LevelsToBeAdded/`'daki `active-theme-expansion-7/emojis/`
   paketinden: yüzler ve hayvanlar (Face with Slipped Round Glasses, Little Bird Inspecting a Coin, Warm Face with a
-  Red Flask…), 48×36, kazanma oranları %96–%92. Eskilerin (ten renkleri de dahil) arasına zorluklarına göre
+  Red Flask…), 48×48, kazanma oranları %96–%92. Eskilerin (ten renkleri de dahil) arasına zorluklarına göre
   yerleştirildi; eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi. Tema artık 3358 bölüm.
 - **active-theme-expansion-8 ve -9 eklemesi:** 20 bölüm daha (Frosted Glasses and Scarf, Skeptical face turning a key,
   Raised-Brow Bird with Seed, Kitten chasing a raindrop, Puppy face and snowflake, Surprise Heart Letter, Duck in a
@@ -6934,7 +6954,7 @@ Finger (orta parmak) bilerek konmadı. Toplam 1643 bölüm; tema ileride başka 
     koyulaşıyor. Fabrika işçisinin yüzü maskeyle kapalı olduğundan, tonlu olanlarda çalışan eli de görünüyor.
   - **Olmayanlar:** Unicode'un ton vermedikleri (yüzler, aileler, cin, zombi, trol, kayakçı, eskrimci) ve iki kişinin
     farklı tonda olduğu karışık çiftler. İki kişili resimlerde ikisi aynı tonda.
-  - **Tahta:** 595'i 48×48, 1050'si 48×36 (sarı eşiyle aynı).
+  - **Tahta:** 48×48.
   - **Zorluk:** Hedefler sarı emojinin ölçülen kazanma oranı ve onun bir, iki basamak altı ile üstü; hangi tonun daha
     kolay olduğu emojiden emojiye değişiyor, bu yüzden beş tonun ortalaması aynı (%70). Her ton kendi seed'iyle kuruldu:
     aynı resmin beş tonu ve sarısı altı ayrı bulmaca. Dikkatli oyuncu hepsini 1×, 2× ve 3× hızda ek slotsuz kazanıyor.
@@ -6949,10 +6969,11 @@ kaynaklar `LevelSources/architecture/`). Tek bir ünlü yapı değil, yapı tür
 kulübesi, deniz feneri, yel değirmeni, gökdeleni, ağaç evi, kalesi, pagodası, asma köprüsü ve stadyumu, Geometry'nin
 piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kulesi).
 
-- **Tahta:** 48×48 (18 resim 48×36). Gündüz gökyüzü (`#a9d8f5`), altında yapının durduğu zemin (kum, çimen, yol ya da
-  nehir), bazılarında güneş ve bulut; 2304 küp (48×36 olanlarda 1728), 5–12 renk.
+- **Tahta:** 48×48. Gündüz gökyüzü (`#a9d8f5`), altında yapının durduğu zemin (kum, çimen, yol ya da
+  nehir), bazılarında güneş ve bulut; 2304 küp, 5–12 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (6 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 18 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Dikilitaş, taş çember, basamaklı piramit, zafer takı, su kemeri, Yunan tapınağı, çan kulesi, zigurat,
   soğan kubbeler, Gotik katedral, jeodezik kubbe ve amfitiyatro.
@@ -7136,10 +7157,10 @@ Toys teması 24 bölüm: oyun odasında oyuncaklar, kolaydan uzmana (`Tools/leve
 ve iç içe bebekleri, Robots'un kurmalı robotu, Amusement Park'ın atlıkarınca atı ve oyundaki lastik ördek (Rubber Duck) tekrar edilmedi; bu yüzden ördeğin adı Toy Duck; bölüm adları bütün
 temalarda tek.
 
-- **Tahta:** 48×48 (11 resim 48×36). Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 2304 küp (48×36
-  olanlarda 1728), 5–14 renk.
+- **Tahta:** 48×48. Krem duvar (`#fbe7c6`) ve altında tahta zemin (`#c98b52`); 2304 küp, 5–14 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yapı blokları, değnek at, topaç, oyuncak ördek, oyuncak davul, oyuncak tren, oyuncak yelkenli, sallanan at,
   bez bebek, kutudan fırlayan palyaço, bilyeler, çekme köpek, halka kule, kurmalı fare, kaleydoskop, oyuncak asker,
@@ -7320,11 +7341,11 @@ Communication teması 24 bölüm: eskiden yeniye haber göndermenin yolları, ko
 çağrı cihazı, faksı, uydu anteni, radyosu, megafonu ve zarfları, Retro'nun çevirmeli telefonu tekrar edilmedi; bölüm
 adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (2 resim 48×36). Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz,
-  kum ya da kaldırım; 2304 küp (48×36 olanlarda 1728), 5–13 renk.
+- **Tahta:** 48×48. Açık mavi arka plan (`#cfe0f0`), altında cihazın durduğu yer: masa, çimen, deniz,
+  kum ya da kaldırım; 2304 küp, 5–13 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı:
-  Cordless Phone, Smartwatch.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Teneke kutu telefon, duman işareti, kulaklık, telsiz, işaret lambası, ankesörlü telefon, telgraf anahtarı,
   uydu çanağı, radyo kulesi, konuşan davul, Wi-Fi modem, şişedeki mektup, telsiz telefon, kapaklı telefon, telesekreter,
@@ -7508,11 +7529,10 @@ kaynaklar `LevelSources/computers/`). Hiçbir marka çizilmedi. Emojilerin masa�
 klavyesi, faresi, yazıcısı ve diski, Retro'nun disketi, Communication'ın web kamerası ve Wi-Fi modemi tekrar edilmedi;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (2 resim 48×36). Lila arka plan (`#ddd6f3`), altında masa (`#a07850`); 2304 küp (48×36 olanlarda
-  1728), 5–10 renk.
+- **Tahta:** 48×48. Lila arka plan (`#ddd6f3`), altında masa (`#a07850`); 2304 küp, 5–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Server
-  Rack, All-in-One PC.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Delikli kart, USB bellek, SSD, RAM, işlemci, sanal gerçeklik gözlüğü, monitör, e-kitap okuyucu, sabit
   disk, sunucu dolabı, soğutma fanı, güç kaynağı, çizim tableti, tarayıcı, mekanik klavye, anakart, kasa, tablet,
@@ -7692,11 +7712,10 @@ Kitchenware teması 24 bölüm: mutfak aletleri ve mutfak cihazları, kolaydan u
 kaynaklar `LevelSources/kitchen/`). Hiçbir marka çizilmedi. Emojilerin çaydanlığı (teapot), mutfak bıçağı, kaşığı,
 çatal bıçağı, kâsesi, kavanozu ve tavası (cooking) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (7 resim 48×36). Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 2304 küp (48×36
-  olanlarda 1728), 5–9 renk.
+- **Tahta:** 48×48. Mint yeşili fayans duvar (`#d6ede4`), altında tezgâh (`#9c7a5a`); 2304 küp, 5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (17 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 7 resim 48×36 kaldı: Oven
-  Mitt, Kettle, Ladle, Mortar and Pestle, Grater, French Press, Waffle Iron.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oklava, fırın eldiveni, biber değirmeni, çaydanlık, kepçe, havan, çırpma teli, süzgeç, spatula,
   narenciye sıkacağı, stand mikser, tava, yumurta zamanlayıcısı, ekmek kızartma makinesi, rende, sos tenceresi, French
@@ -7874,10 +7893,10 @@ Garden Tools teması 24 bölüm: bahçe aletleri, kolaydan uzmana (`Tools/level-
 `LevelSources/garden/`). Hiçbir marka çizilmedi. Emojilerin küreği, eldiveni, baltası, merdiveni, kovası, kazması,
 süpürgesi ve saksı bitkisi tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (11 resim 48×36). Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 2304 küp (48×36 olanlarda
-  1728), 5–10 renk.
+- **Tahta:** 48×48. Açık mavi gökyüzü (`#cde9f7`), altında çimen (`#6dbb45`); 2304 küp, 5–10 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Sulama kabı, dikim çubuğu, bahçe beli, el küreği, el çatalı, yaba, fıskiye, bahçe dizlik taburesi,
   tırmık, tırpan, çapa, çim biçme makinesi, çit kesme makinesi, çit makası, bahçe hortumu, budama makası, motorlu
@@ -8055,11 +8074,10 @@ Flowers teması 24 bölüm: çiçekler, kolaydan uzmana (`Tools/level-art/draw_f
 Emojilerin gülü, lalesi, ayçiçeği, nilüferi (Lotus), sümbülü, hibiskusu, çiçek açmış dalı, kiraz çiçeği, beyaz çiçeği,
 buketi ve dört yapraklı yoncası tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (9 resim 48×36). Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 2304 küp (48×36
-  olanlarda 1728), 5–9 renk.
+- **Tahta:** 48×48. Açık yeşil arka plan (`#cfe8d4`), altında toprak (`#8a5a3c`); 2304 küp, 5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
-  Carnation, Calla Lily, Magnolia, Morning Glory, Marigold, Dandelion, Bird of Paradise, Forget-Me-Not, Dahlia.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Papatya, karanfil, kardelen, gala zambağı, gelincik, lavanta, nergis, şakayık, manolya, çan çiçeği,
   gündüzsefası, su zambağı, süsen, kadife çiçeği, karahindiba, leylak, cennet kuşu çiçeği, unutmabeni, hercai menekşe,
@@ -8240,10 +8258,10 @@ Plants teması 24 bölüm: çiçek dışındaki bitkiler, kolaydan uzmana (`Tool
 `LevelSources/plants/`). Emojilerin kaktüsü, saksı bitkisi, fidesi, otu (Herb), yoncaları, palmiye, çam ve öteki
 ağaçları, yaprakları ve mantarları ile Flowers temasının çiçekleri tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (15 resim 48×36). Krem arka plan (`#f3e6cf`), altında toprak (`#8c6a48`); 2304 küp (48×36 olanlarda
-  1728), 5–9 renk.
+- **Tahta:** 48×48. Krem arka plan (`#f3e6cf`), altında toprak (`#8c6a48`); 2304 küp, 5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (9 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 15 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Deve tabanı, aloe vera, bambu, eğrelti otu, çalı topu, pamuk, buğday, ibrik bitkisi, meşe, paşa kılıcı,
   salkım söğüt, sukulent, fesleğen, sarmaşık, para ağacı, yosun, baobab, papirüs, su kamışı, biberiye, bonsai, kurdele
@@ -8425,11 +8443,10 @@ Gifts teması 24 bölüm: hediyeler ve hediye paketleri, kolaydan uzmana (`Tools
 ayısı ve yüzüğü, New Year temasının hediyesi, yılbaşı topu ve çorabı ile Toys temasının oyuncakları tekrar edilmedi;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (3 resim 48×36). Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 2304 küp (48×36
-  olanlarda 1728), 5–9 renk.
+- **Tahta:** 48×48. Açık leylak arka plan (`#e2d4f0`), altında mor masa (`#6d4a8f`); 2304 küp, 5–9 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (21 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 3 resim 48×36 kaldı:
-  Locket, Mittens, Pinata.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hediye kutusu, kurdele fiyonk, hediye etiketi, hediye kartı, tebrik kartı, madalyon, hediye çantası,
   anahtarlık, yüzük kutusu, kumbara, Noel krakeri, eldiven, parfüm, müzik kutusu, advent takvimi, parti şapkası,
@@ -8608,11 +8625,11 @@ Cells teması 24 bölüm: mikroskop altında canlı hücreler ve hücre parçala
 (`Tools/level-art/draw_cells.py`, kaynaklar `LevelSources/cells/`). Emojilerin mikrobu (Microbe), DNA'sı ve kan damlası
 tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (2 resim 48×36). Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle
-  bir hücre; 2304 küp (48×36 olanlarda 1728), 4–7 renk.
+- **Tahta:** 48×48. Mikroskobun açık krem ışık alanı (`#f3efdc`) üzerinde, boyanmış preparat renkleriyle
+  bir hücre; 2304 küp, 4–7 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (22 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 2 resim 48×36 kaldı: Egg
-  Cell, Stem Cell.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hayvan hücresi, bitki hücresi, bakteri, alyuvar, akyuvar, kan pulcukları, sinir hücresi, kas hücresi,
   yağ hücresi, kemik hücresi, deri hücreleri, yumurta hücresi, silli hücre, maya hücresi, amip, paramesyum, öglena,
@@ -8793,10 +8810,10 @@ Organs teması 24 bölüm: insan vücudunun organları, bir okul anatomi şemas�
 (Eye) ve dişi (Tooth) tekrar edilmedi; burada Human Brain, Lungs and Windpipe, Human Eye ve Molar var, bölüm adları
 bütün temalarda tek.
 
-- **Tahta:** 48×48 (16 resim 48×36). Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 2304 küp (48×36
-  olanlarda 1728), 4–6 renk.
+- **Tahta:** 48×48. Şemanın açık klinik mavisi (`#d8ecf2`) üzerinde bir organ; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kalp, beyin, akciğerler ve soluk borusu, karaciğer, mide, böbrekler, ince bağırsak, kalın bağırsak,
   pankreas, dalak, safra kesesi, mesane, göz, iç kulak, azı dişi, deri, pazı kası, tiroit, yemek borusu, apandis,
@@ -8977,11 +8994,10 @@ Hospital teması 24 bölüm: bir hastanenin eşyaları, yataktan helikopter pist
 ambulansı, Professions'ın hemşiresi ve doktoru tekrar edilmedi; bölüm adları bütün temalarda tek. Kızıl haç kullanılmadı:
 ilk yardım çantasında yeşil üstüne beyaz haç var.
 
-- **Tahta:** 48×48 (8 resim 48×36). Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
-  1728), 4–6 renk.
+- **Tahta:** 48×48. Koğuşların açık nane yeşili (`#d3ece2`) üzerinde bir eşya; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (16 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 8 resim 48×36 kaldı:
-  Hospital Gown, Helipad, Medicine Bottle, Operating Lamp, Drip Stand, Heart Monitor, Arm Sling, Oxygen Tank.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hasta yatağı, tekerlekli sandalye, sedye, serum askısı, kalp monitörü, ilk yardım çantası, ilaç şişesi,
   neşter, cerrahi maske, eldivenler, ameliyat lambası, kan torbası, alçı, kol askısı, defibrilatör, oksijen tüpü, göz
@@ -9166,11 +9182,10 @@ Cap), Continents'ın küresi (Globe), Cars'ın okul otobüsü (School Bus), Buil
 Professions'ın öğretmeni (Teacher) tekrar edilmedi; bölüm adları bütün temalarda tek. Bayrak direğindeki bayrak hiçbir
 ülkenin bayrağı değil.
 
-- **Tahta:** 48×48 (4 resim 48×36). Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 2304 küp (48×36 olanlarda
-  1728), 4–6 renk.
+- **Tahta:** 48×48. Sınıf duvarının açık sarısı (`#f4ecc8`) üzerinde bir eşya; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (20 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 4 resim 48×36 kaldı: Pencil
-  Sharpener, Locker, Bookcase, Flagpole.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kara tahta, sıra, okul zili, kalem kutusu, silgi, kalemtıraş, cetvel, iletki, gönye, yapıştırıcı,
   beslenme çantası, dolap, su matarası, alıştırma defteri, klasör, zımba, boya paleti, şövale, kitaplık, karne,
@@ -9353,12 +9368,11 @@ mikroskobu (Microscope), laboratuvar önlüğü (Lab Coat), petri kabı (Petri D
 (Easel) tekrar edilmedi; bölüm adları bütün temalarda tek. Arma ve flama hiçbir gerçek üniversitenin adı, arması ya
 da renkleri değil.
 
-- **Tahta:** 48×48 (10 resim 48×36). Açık lavanta (`#e2def0`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 4–6
+- **Tahta:** 48×48. Açık lavanta (`#e2def0`) üzerinde bir şey; 2304 küp, 4–6
   renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (14 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 10 resim 48×36 kaldı:
-  Graduation Gown, Laurel Wreath, College Pennant, Pipette, Lanyard, Lectern, Dormitory, Bunsen Burner, Projector
-  Screen, Scientific Calculator.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Diploma, amfi, kürsü, mezuniyet cübbesi, kampüs kapısı, yurt, öğrenci kartı, tez, erlenmeyer,
   bunsen beki, molekül modeli, projeksiyon perdesi, defne çelengi, üniversite arması, masa lambası, bilimsel hesap
@@ -9546,10 +9560,11 @@ Factory teması 24 bölüm: bir fabrikanın şeyleri, yürüyen banttan boru van
 Construction'ın forklifti (Forklift) ve baretı (Hard Hat), Robots'un robot kolu (Robot Arm) ve Computers'ın delikli
 kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde marka ya da şirket logosu yok.
 
-- **Tahta:** 48×48 (12 resim 48×36). Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728), 5–6
+- **Tahta:** 48×48. Açık beton grisi (`#e6e1d6`) üzerinde bir şey; 2304 küp, 5–6
   renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (12 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 12 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Yürüyen bant, şişeleme hattı, fabrika bacası, makara, transpalet, yağdanlık, karton koli, torna,
   matkap tezgâhı, örs, kaynak maskesi, basınç göstergesi, kontrol paneli, mesai saati, tavan vinci, pota, çelik
@@ -9732,10 +9747,11 @@ kulesi (Control Tower), yolcu uçağı (Airliner) ve helikopteri (Helicopter) ve
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde havayolu adı, logosu ya da boyası yok; pasaporttaki
 arma hiçbir ülkenin değil.
 
-- **Tahta:** 48×48 (11 resim 48×36). Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün
-  tahtayı kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **Tahta:** 48×48. Açık gök mavisi (`#dbe9f4`) üzerinde bir şey (uçak penceresinde kabin duvarı bütün
+  tahtayı kaplıyor); 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (13 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 11 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Biniş kartı, kalkış panosu, pasaport, X-ışını tarayıcı, metal dedektörü, yolcu köprüsü, pist, bagaj
   traktörü, bagaj arabası, uçak çekici, yönlendirme çubukları, radar ekranı, check-in bankosu, boyun yastığı, bavul
@@ -9922,11 +9938,11 @@ Index), Buildings'in kütüphanesi (Library), University'nin masa lambası (Desk
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde yayınevi ya da kütüphane adı, logosu ya da amblemi
 yok.
 
-- **Tahta:** 48×48 (9 resim 48×36). Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48. Açık adaçayı yeşili (`#d5e3cf`) üzerinde bir şey; 2304 küp,
   5–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı: Quiet
-  Sign, Bean Bag, Card Catalog, Bookshelf, Quill and Inkwell, Book Cart, Circulation Desk, Pop-Up Book, Rare Book.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Kütüphane kartı, atlas, tarih damgası, okuma koltuğu, çalışma bölmesi, sessizlik levhası, kitap kurdu,
   armut koltuk, kart katalog dolabı, kitaplık, kitap desteği, kitap iade kutusu, tüy kalem ve hokka, kitap arabası,
@@ -10111,10 +10127,10 @@ ve zafer takı (Triumphal Arch), Buildings'in müzesi (Museum), Clocks'un cep sa
 (Pendulum Ride) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde müze adı, logosu ya da amblemi yok;
 hiçbiri gerçek bir sanat eserinin kopyası değil.
 
-- **Tahta:** 48×48 (13 resim 48×36). Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 2304 küp (48×36
-  olanlarda 1728), 4–6 renk.
+- **Tahta:** 48×48. Açık leylak rengi galeri duvarı (`#e6dce6`) üzerinde bir şey; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (11 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 13 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çivi yazılı tablet, armiller küre, kadife bariyer ipi, zırh takımı, lahit, sesli rehber, asılı mobil,
   duvar halısı, mağara resmi, İon sütunu, skarabe muska, hiyeroglifler, trilobit, usturlap, Foucault sarkacı, çıkrık,
@@ -10299,10 +10315,11 @@ Bell), yatağı (Bed), kapısı (Door), anahtarı (Key), asansörü (Elevator), 
 bankosu (Check-in Desk), Library'nin ödünç verme bankosu (Circulation Desk) ve Kitchenware'in su ısıtıcısı (Kettle)
 tekrar edilmedi; bölüm adları bütün temalarda tek. Hiçbir resimde otel adı, logosu ya da amblemi yok.
 
-- **Tahta:** 48×48 (16 resim 48×36). Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48. Açık şeftali rengi (`#f1e0d2`) üzerinde bir şey; 2304 küp,
   4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (8 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 16 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Oda numarası, döner kapı, bornoz, terlikler, rulo havlular, şezlong, yastık şekeri, oda servisi tepsisi,
   saç kurutma makinesi, ütü masası, avize, elbise askısı, jakuzi, kartlı kapı kilidi, rahatsız etmeyin kartı, anahtar
@@ -10486,12 +10503,11 @@ işaretleri, Toys'un zeka küpü (Puzzle Cube) tekrar edilmedi; bölüm adları 
 logo ya da bir kitaptan veya oyundan alınmış bulmaca yok: ızgaralar, harfler ve rakamlar betiğin kendi küçük yazı
 tipiyle çizildi.
 
-- **Tahta:** 48×48 (9 resim 48×36). Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını
-  kaplıyor); 2304 küp (48×36 olanlarda 1728), 4–6 renk.
+- **Tahta:** 48×48. Açık pembe (`#f7dde6`) üzerinde bir bulmaca (nonogramın sayfası tahtanın tamamını
+  kaplıyor); 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (15 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 9 resim 48×36 kaldı:
-  Crossword, Nonogram, Sudoku, Sliding Tile Puzzle, Peg Solitaire, Jigsaw Box, Secret Box, Word Search, Connect the
-  Dots.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Çengel bulmaca, nonogram, kibrit çöpü bulmacası, para üçgeni, köprü bulmacası, sudoku, labirent,
   kaydırmalı sayı bulmacası, pentomino, tek taş, tel bulmaca, geçmeli tahta bulmaca, yapboz kutusu, boru bulmacası,
@@ -10663,10 +10679,10 @@ ejderhası (Dragon), tek boynuzlu atı (Unicorn), denizkızı (Mermaid), anka ku
 vampiri (Vampire), zombisi (Zombie), trolü (Troll), devi (Ogre), goblini (Goblin) ve elfi (Elf), Halloween'in hayaleti
 (Ghost) tekrar edilmedi; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (17 resim 48×36). Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 2304 küp (48×36 olanlarda
-  1728), 5–6 renk.
+- **Tahta:** 48×48. Açık zeytin yeşili (`#e3e6c6`) üzerinde bir yaratık; 2304 küp, 5–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Hidra, basilisk, pegasus, kentaur, kerberos, yeti, dokuz kuyruklu tilki (kitsune), kraken, rok kuşu,
   golem, grifon, minotor, deniz yılanı, kiklop, medusa, sfenks, kimera, harpi, şahmeran, qilin, baku, kappa, satir ve
@@ -10851,10 +10867,11 @@ bilerek uzak duruldu. Başka temalardaki sade yengeç, salyangoz, fok, midye, b�
 yılanbalığı, kertenkele, yarasa, mors ve kar tanesi bölümleriyle karışmasın diye her canavarın adı elementini söylüyor;
 bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (17 resim 48×36). Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 2304 küp (48×36 olanlarda 1728),
+- **Tahta:** 48×48. Açık kum rengi (`#e9e2cf`) üzerinde bir canavar; 2304 küp,
   5–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (7 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 17 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Lav yengeci, dalga vatozu, bulut balina, kıvılcım küresi, yıldırım kertenkelesi, kar tanesi perisi, kor
   cini, alev güvesi, magma salyangozu, kabarcık denizanası, fırtına şahini, midye bekçisi, çakıl böceği, fıskiye foku,
@@ -11026,10 +11043,10 @@ tasarımı: hiçbiri bir oyunun, çizgi filmin, filmin ya da oyuncağın canavar
 şemsiyeli gri orman ruhu gibi) bilerek uzak duruldu. Emojilerdeki uzaylı canavar ve Halloween'deki canavar maskesiyle
 karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor; bölüm adları bütün temalarda tek.
 
-- **Tahta:** 48×48 (19 resim 48×36). Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 2304 küp (48×36 olanlarda
-  1728), 5–6 renk.
+- **Tahta:** 48×48. Açık limon yeşili (`#ecf6c8`) üzerinde bir canavar; 2304 küp, 5–6 renk.
 - **48×48:** Resimler 48×36 çizildi; üst satırı ve alt satırı tek renk olan resimlere (5 bölüm)
-  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi (§1.2). Kenarında çizim olan 19 resim 48×36 kaldı.
+  `Tools/level-art/pad_to_48x48.py` üste 6, alta 6 satır ekledi,
+  kenarında çizim olanları `Tools/level-art/grow_to_48x48.py` büyüttü (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk bulursa durur.
 - **Bölümler:** Tüylü canavar, sırık canavar, dişlek canavar, üç gözlü canavar, küçük boynuzlu canavar, çizgili canavar,
   puantiyeli canavar, erişte kollu canavar, ponponlu canavar, minik kanatlı canavar, çorap canavarı, su birikintisi
