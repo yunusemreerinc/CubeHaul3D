@@ -212,7 +212,8 @@ python3 Tools/level-art/grow_to_48x48.py LevelSources/space [id …] [--dry]
   emojilerde tahtanın yarısından dar her nesne böyle.
 - **Kenarda aynı kalan satırlar** (tahta zemin, gövde, tavandan inen ip) sürüyor.
 - **Sürünce iz bırakacak bir kenar** (kenara basan ayaklar, eğik çizgiler) yerinde kalıyor; yeni satırların hepsi karşı
-  tarafa ekleniyor. İki kenar da böyleyse her nesne kenardaki haliyle sürüyor (95 bölüm, çoğu harita ve manzara).
+  tarafa ekleniyor. İki kenar da böyleyse her nesne kenardaki haliyle sürüyor (94 bölüm, çoğu harita ve manzara).
+- **Köşeler:** Sunbeams, Hangar ve Baguette Bread'de köşede kalan renk zemin sayılıyor (araçta `CORNERS`).
 - **48'den dar resimler** iki yana aynı kurallarla, eşit genişliyor.
 - **10–99 sayıları** (56×40) iki yandan boş 4'er sütun kaybetti, üstten ve alttan 4'er satır kazandı.
 - **Roma rakamları** kendi pikselleriyle 48×48 bir çerçeveye yeniden dizildi: rakam iki kat yüksek (sığarsa iki kat geniş),
@@ -222,9 +223,10 @@ python3 Tools/level-art/grow_to_48x48.py LevelSources/space [id …] [--dry]
 
 **Ayarlar ve zorluklar:**
 
-- **Öteki 7435 bölüm:** Hepsi eski kazanma oranını birebir tuttu, temalardaki sıralar değişmedi (`repaint --shelf`). 4059'u
-  bütün ayarlarını korudu; ötekilerde önce seed, sonra `shuffle` (888), açık kenar (146) ve slot sayısı (34: 26'sı 6, 8'i 4
-  slot) değişti. Üç bölümün oranını (24 oyunun 23'ü) ancak 30'dan sonraki seed'ler verdi. Ardından beş zorlukları yeniden
+- **Öteki 7435 bölüm:** Hepsi eski kazanma oranını birebir tuttu, temalardaki sıralar değişmedi (`repaint --shelf`).
+  4047'si bütün ayarlarını korudu; ötekilerde önce seed, sonra `shuffle` (895), açık kenar (148) ve slot sayısı (35:
+  26'sı 6, 9'u 4 slot) değişti. On altı ten rengi bir kardeşinin tepsisine düştüğü için `--new-tray` ile kendi tepsisini
+  aldı. Üç bölümün oranını (24 oyunun 23'ü) ancak 30'dan sonraki seed'ler verdi. Ardından beş zorlukları yeniden
   üretildi (`tiers --shelf --redo`).
 - **İlk 1500 bölüm:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
@@ -4892,7 +4894,7 @@ bölümler tekrar edilmedi.
 | 49 | **Airport Cloud-Base Glow** | `level-10300-sk9-airport-cloud-glow.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
 | 50 | **Hill Shadow in Morning Fog** | `level-10301-sk9-hill-shadow-fog-rays.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
 | 51 | **Raindrop** | `level-506-sky-raindrop.level.json` | 48×48 | 2304 | 5 | sides | 5 | 76 | %96 | Easy |
-| 52 | **Sunbeams** | `level-2748-sky-sunbeams.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %96 | Easy |
+| 52 | **Sunbeams** | `level-2748-sky-sunbeams.level.json` | 48×48 | 2304 | 4 | all | 4 | 64 | %96 | Easy |
 | 53 | **Sun Dogs** | `level-3526-sky-sun-dogs.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %96 | Easy |
 | 54 | **Winged Seed Shower** | `level-3532-sky-winged-seed-shower.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %96 | Easy |
 | 55 | **Lunar Halo** | `level-3533-sky-lunar-halo.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %96 | Easy |
@@ -9923,7 +9925,7 @@ arma hiçbir ülkenin değil.
 | 105 | **Baggage Tractor** | `level-3127-apt-baggage-tractor.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %67 | Medium |
 | 106 | **Luggage Trolley** | `level-3128-apt-luggage-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
 | 107 | **Check-in Desk** | `level-3129-apt-check-in-desk.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 71 | %54 | Hard |
-| 108 | **Hangar** | `level-3130-apt-hangar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 108 | **Hangar** | `level-3130-apt-hangar.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %54 | Hard |
 | 109 | **Jet Engine** | `level-3131-apt-jet-engine.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %50 | Hard |
 | 110 | **Seat Belt Sign** | `level-3132-apt-seat-belt-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 77 | %46 | Hard |
 | 111 | **Drinks Trolley** | `level-3133-apt-drinks-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %46 | Hard |
@@ -12539,7 +12541,8 @@ Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Car
 
   `repaint` (`--shelf` olmadan oyundaki bölümlerde) `LevelSources`'taki resmi değişen bölümü yeniden kuruyor: dosyasının
   adı, temasındaki yeri ve kilitteki sırası kalıyor. Temadaki sıra kazanma oranına bağlı olduğu için bölümün eski oranını
-  yeniden veren seed'i (gerekirse `shuffle`'ı, kenarları, slotu) arayıp `pack.json`'a yazıyor. `tiers` ve `previews`'un
+  yeniden veren seed'i (gerekirse `shuffle`'ı, kenarları, slotu) arayıp `pack.json`'a yazıyor. `--new-tray` bölümün ve öteki
+  ten renklerinin şimdiki tepsilerini kabul etmiyor. `tiers` ve `previews`'un
   `--shelf` hali DIFFICULTY.md'deki işleri raftaki dosyalarda yapıyor; `previews --shelf` `--levels` verilmezse bütün rafa
   bakıyor.
 - **Testler:** `ShelfTests` rafın eksiksiz olduğunu denetliyor: her raftaki bölümün dosyası, beş zorluğu, kilit

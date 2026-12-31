@@ -30,6 +30,8 @@ SIZE = 48
 SPECK = 8          # a patch on the edge of at most this many cells, or
 SPECK_DEPTH = 2    # this shallow and at most a quarter of the edge long, does not go on
 DEEP = 5           # rows that have to be the same for an edge to go on as it is
+# The ground shows in the corners only, or an object ends in one: a cloud, a round hangar, a loaf across the board.
+CORNERS = {'sky-sunbeams', 'apt-hangar', 'emoji-baguette-bread'}
 ALONE = {'pzl-nonogram', 'mus-suit-of-armor'}  # closed as the emojis are: a digit and a plume end at the top edge
 
 
@@ -50,10 +52,12 @@ def image_of(rows):
 def turned(rows): return [list(c) for c in zip(*rows)]
 
 
-def without_specks(rows):
-    """The first rows, the small patches that touch the edge painted over with what is round them."""
+def without_specks(rows, corners=False):
+    """The first rows, the small patches that touch the edge painted over with what is round them. corners: what is in
+    both corners is the ground, however small."""
     top = [list(r) for r in rows[:DEEP + 3]]
     w, h = len(top[0]), len(top)
+    ends = top[0][0] if corners and top[0][0] == top[0][-1] else None
     for _ in range(4):
         seen, changed = set(), False
         for x in range(w):
@@ -69,6 +73,7 @@ def without_specks(rows):
                     elif (nx, ny) not in seen:
                         seen.add((nx, ny))
                         todo.append((nx, ny))
+            if colour == ends: continue
             deep = max(y for _, y in patch) + 1
             wide = max(x for x, _ in patch) - min(x for x, _ in patch) + 1
             if deep >= h or not round_it: continue
@@ -93,10 +98,11 @@ def objects_on(row, ground):
     return out
 
 
-def edge(rows, alone):
+def edge(rows, alone, corners=False):
     """(the row that goes on, how it goes on): 'plain', 'same' (all along, mostly covered), 'stands' (the same, but only
-    objects on a ground) or 'busy'. alone: things on an empty background (emojis), whole when they end at the edge."""
-    top = without_specks(rows)
+    objects on a ground) or 'busy'. alone: things on an empty background (emojis), whole when they end at the edge.
+    corners: see CORNERS."""
+    top = without_specks(rows, corners)
     row, w = list(top[0]), len(top[0])
     ground, n = Counter(row).most_common(1)[0]
     # The ground is what most of the edge is; an edge all of drawing (a wide chest) has its ground in its corners.
@@ -107,7 +113,7 @@ def edge(rows, alone):
         wide, within = b - a + 1, max((q for _, q in inner), default=0) - min((p for p, _ in inner), default=0) + 1
         # A lone object closes when it narrows at all (a card with round corners), one of several when it clearly does.
         closes = not inner or wide < (within if len(objects) == 1 else 0.8 * within) or (alone and wide <= w // 2)
-        if closes and a > 0 and b < w - 1:
+        if closes and (corners or a > 0 and b < w - 1):
             for x in range(a, b + 1): row[x] = ground
     if len(set(row)) == 1: return row, 'plain'
     same = sum(all(top[y][x] == top[0][x] for y in range(1, DEEP)) or row[x] != top[0][x] for x in range(w))
@@ -116,10 +122,10 @@ def edge(rows, alone):
     return row, 'same' if covered >= w / 2 else 'stands'
 
 
-def taller(rows, height, poles, alone):
+def taller(rows, height, poles, alone, corners):
     more = height - len(rows)
     if more == 0: return rows, 'as it is'
-    (above, top), (below, bottom) = edge(rows, alone), edge(rows[::-1], alone)
+    (above, top), (below, bottom) = edge(rows, alone, corners), edge(rows[::-1], alone, corners)
     up = more // 2
     if bottom == 'stands' and not poles: bottom = 'busy'
     how = 'both'
@@ -207,7 +213,7 @@ def grow(im, level_id, name, theme):
     how = ''
     if im.width > SIZE: rows, how = narrower(rows, SIZE), 'sides cut, '
     if im.height > SIZE or im.width < SIZE and im.height < 30: raise ValueError(f'{im.width} x {im.height}')
-    rows, up = taller(rows, SIZE, level_id.startswith('sign-'), theme == 'emojis' or level_id in ALONE)
+    rows, up = taller(rows, SIZE, level_id.startswith('sign-'), theme == 'emojis' or level_id in ALONE, level_id in CORNERS)
     return image_of(wider(rows, SIZE)), how + up
 
 

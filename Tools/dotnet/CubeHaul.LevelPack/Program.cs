@@ -63,7 +63,7 @@ namespace CubeHaul.LevelPack
                             : Tiers(args.Contains("--check"), args.Contains("--rebuild"), Named("--redo"), Named("--outside"));
                     case "repaint":
                         if (args.Length < 2) break;
-                        return Repaint(args[1].Split(',', StringSplitOptions.RemoveEmptyEntries));
+                        return Repaint(args[1].Split(',', StringSplitOptions.RemoveEmptyEntries), args.Contains("--new-tray"));
                     case "previews":
                         return onShelf ? ShelfPreviews(Named("--levels")) : Previews(args.Contains("--check"));
                     case "mechanics":
@@ -82,7 +82,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id [--new-tray] | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -586,9 +586,10 @@ namespace CubeHaul.LevelPack
         /// rate, and other colours or cells give another tray: when the level's own settings no longer give the win rate it
         /// had, the seed (then the shuffle, the open edges, the slots) that does is looked for and written in the pack. Its
         /// difficulties are not made here (tiers --recolor or --redo). A level no settings give that win rate again is left as
-        /// it was and named at the end; the others are written all the same.
+        /// it was and named at the end; the others are written all the same. newTray: the tray must also be one that neither the
+        /// level nor its other skin tones (emoji-…, emoji-…-t1 to -t5) have now: each tone is a puzzle of its own.
         /// </summary>
-        static int Repaint(string[] ids)
+        static int Repaint(string[] ids, bool newTray)
         {
             var entries = new Dictionary<string, (LevelPackEntry entry, string pack)>();
             foreach (string pack in Directory.GetFiles(Path.Combine(root, "LevelSources"), "pack.json", SearchOption.AllDirectories))
@@ -611,13 +612,17 @@ namespace CubeHaul.LevelPack
                 RgbaImage image = PngCodec.Decode(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(pack), e.Image)));
                 PictureDefinition picture = Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).Picture;
                 var finder = new TrayFinder(picture);
+                static string TrayOf(LevelDefinition d) => string.Join("|", d.Tray.Columns.Select(c => string.Join(" ", c.Select(x => $"{x.Color}:{x.Count}"))));
+                string family = Regex.Replace(id, "-t[1-5]$", "");
+                var taken = new HashSet<string>(!newTray ? new string[0] : files.Keys.Where(k => Regex.Replace(k, "-t[1-5]$", "") == family)
+                    .Select(k => TrayOf(LevelDefinitionReader.Read(File.ReadAllText(files[k])).Level)));
                 LevelDraft Try(int n, double s, OpenEdges o, int slotCount)
                 {
                     (e.Seed, e.Shuffle, e.Edges, e.SlotCount) = (n, s, o, slotCount);
                     GenerationOptions options = GenerationOptions.For(Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).ToDefinition());
                     if (finder.Build(options, out double quick) == null || Math.Abs(quick - win) >= 0.005) return null;
                     LevelDraft d = Make(e, pack, out List<string> problems);
-                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWins(d.ToDefinition()) ? d : null;
+                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && !taken.Contains(TrayOf(d.ToDefinition())) && CarefulWins(d.ToDefinition()) ? d : null;
                 }
                 LevelDraft made = Try(seed, shuffle, edges, slots);
                 // Thirty seeds of every setting first; a rare win rate (one game lost of 24) can take many more.
