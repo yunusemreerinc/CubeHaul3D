@@ -102,6 +102,9 @@ Yeni bir alan `schemaVersion` ile birlikte geliyor.
   cismin yeri, boyu, dönüşü ve rengi var. Renk verilmemişse prop'un kendi rengi kullanılıyor.
 - Model kendini ortalıyor, yere oturtuyor ve kutusunu ölçüyor; `PropKinds.All` bu ölçüyü kullanıyor. Kutu elle
   yazılmıyor, dolayısıyla modelle uyuşmaması mümkün değil.
+- İki farklı renk aynı düzlemde durmuyor: derinlikleri eşit olduğu için hangisinin çizileceği pikselden piksele değişir,
+  yüzey benekli görünür ve titreşir. Üstteki parça 0,1–0,2 birim öne çıkıyor. `PropModels`'takileri bir EditMode testi
+  denetliyor; `PropBuilder`'da elle kurulan ilk 29 türe elle dikkat edilmeli.
 - Küre, koni, piramit ve yarım küre `PropBuilder`'da az üçgenle bir kez kuruluyor ve paylaşılıyor. Unity'nin küresi 768
   üçgen, buradaki 288. En ağır ortam High'da yaklaşık 90 bin, Low'da yaklaşık 17 bin üçgen.
 - Yeni tür: `PropModels`'a bir `Add(...)` satırı. Günlük hayat temalarının (Neighborhood Shops … Symbols) modelleri
@@ -224,13 +227,14 @@ yükümlülüğü de yok.
 
 ## 7. Testler
 
-- **EditMode — `EnvironmentTests`, 107 test:**
+- **EditMode — `EnvironmentTests`, 108 test:**
   - dosya = Builtin, bayt bayt
   - ilk temalar, Fruits ve Food → kendi ortamları; ortamsız tema masada kalıyor
   - Low'da bile ayırt edilme
   - her ortam tek bir temanın: iki tema aynı ortamı paylaşmıyor, sahipsiz ortam yok; zemin ve Low'da en az bir prop
     türü yalnız onda (rafa eklenen yeni bir tema ortamsız kalabilir, masayı gösterir)
   - her prop modeli yerde ve kutusunun içinde, renkleri paletten, kullanılmayan model yok
+  - hiçbir prop modelinde kameranın gördüğü iki renk aynı düzlemde değil
   - her prop oyun alanının dışında; 11 ekran × 4 açı ekran izdüşümü
   - telefonda Low prop'ları görünüyor
   - parçacık bantları oyun alanından ve çubuklardan uzak
@@ -396,6 +400,10 @@ satırını düzelt, `environments.json`'ı `EnvironmentCatalog.Write(Environmen
 
 Geniş pencere, High. Bu resimler oyunun verisini (zemin, tonlar, ışık, modeller, yerler) aynı kamera açısıyla çizen
 küçük bir yazılım çizicisinden; Unity ekran görüntüsü değil. Unity'de gölge ve parlaklık biraz farklı görünebilir.
+
+Oyundaki ve raftaki 86 temanın her birinin tahtasız, rampasız arka planı da aynı çiziciyle 1920×1080 PNG olarak
+[`environments/png/`](environments/png) klasöründe, adı temanın kimliği (`cafe.png`). Oyun bunları kullanmıyor ve
+kendiliğinden yenilenmiyorlar: bir ortam değişirse resmi eski kalır. Uçuşan parçacıklar (yaprak, kar…) resimlerde yok.
 
 ![Raf ortamları, 1](environments/shelf-1.jpg)
 ![Raf ortamları, 2](environments/shelf-2.jpg)
