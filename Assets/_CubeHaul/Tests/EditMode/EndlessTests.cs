@@ -97,7 +97,7 @@ namespace CubeHaul.Tests.EditMode
         [TestCase("{", "nope")]
         [TestCase("cubehaul.endless", "other")]
         [TestCase("\"schemaVersion\": 1", "\"schemaVersion\": 2")]
-        [TestCase("\"algorithm\": 1", "\"algorithm\": 2")]
+        [TestCase("\"algorithm\": 2", "\"algorithm\": 3")]
         [TestCase("\"max\": 2.6", "\"max\": 0.1")]
         [TestCase("\"min\": 0.4", "\"min\": 1.5")]
         [TestCase("\"retries\": 3", "\"retries\": -1")]
@@ -154,7 +154,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(Json(EndlessGenerator.Create(1, 42, 6, Config, Pool, Find)), Is.EqualTo(Json(first)));
             Assert.That(Json(EndlessGenerator.Create(1, 42, 6, Config, Pool, Find, EndlessSource.Generated)), Is.EqualTo(Json(first)), "and once it was started");
             // Pinned: the same on every device and version. Another needs a higher EndlessAlgorithm.Version.
-            Assert.That((first.PictureLevelId, first.Level.Generation.Seed), Is.EqualTo(("letter-t", 854341770)));
+            Assert.That((first.PictureLevelId, first.Level.Generation.Seed), Is.EqualTo(("vehicle-three-wheel-delivery-truck", 1565833785)));
             EndlessStage other = EndlessGenerator.Create(1, 43, 6, Config, Pool, Find);
             Assert.That((other.PictureLevelId, other.Level.Generation.Seed), Is.Not.EqualTo((first.PictureLevelId, first.Level.Generation.Seed)));
         }

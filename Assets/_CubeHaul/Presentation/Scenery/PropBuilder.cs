@@ -330,7 +330,8 @@ namespace CubeHaul.Presentation.Scenery
 
         static void Garage(Parts b)
         {
-            b.Box("Walls", 0, 9, 0, 36, 18, 28, b.Of("concrete"));
+            // The door stands clear of the wall: two colors on one plane would flicker.
+            b.Box("Walls", 0, 9, 0.1f, 36, 18, 27.8f, b.Of("concrete"));
             b.Box("Roof", 0, 19, 0, 34, 2, 26, b.Of("stoneDark"));
             b.Box("Door", 0, 6.5f, -13.9f, 20, 13, 0.2f, b.Main);
             b.Box("Sign", 0, 22, -12, 14, 4, 1, b.Of("lampLight"));
@@ -394,16 +395,17 @@ namespace CubeHaul.Presentation.Scenery
 
         static void Block(Parts b)
         {
-            b.Box("Block", 0, 4.75f, 0, 10, 9.5f, 10, b.Main);
+            // The mark stands clear of the front: two colors on one plane would flicker.
+            b.Box("Block", 0, 4.75f, 0.05f, 10, 9.5f, 9.9f, b.Main);
             b.Box("Top Mark", 0, 9.75f, 0, 6, 0.5f, 6, b.Of("petalWhite"));
             b.Box("Front Mark", 0, 4.75f, -4.95f, 6, 6, 0.1f, b.Of("petalWhite"));
         }
 
         static void Mug(Parts b)
         {
-            // Body and handle centered together across the box.
+            // Body and handle centered together across the box; the tea stands clear of the rim (one plane would flicker).
             b.Cyl("Body", -0.6f, 5.25f, 0, 7.6f, 10.5f, 7.6f, b.Main);
-            b.Cyl("Tea", -0.6f, 10.3f, 0, 6.4f, 0.4f, 6.4f, b.Of("bark"));
+            b.Cyl("Tea", -0.6f, 10.4f, 0, 6.4f, 0.4f, 6.4f, b.Of("bark"));
             b.Box("Handle", 3.8f, 5.5f, 0, 1.2f, 5, 1.4f, b.Main);
         }
 

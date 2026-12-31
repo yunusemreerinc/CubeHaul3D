@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p15-cactus-delayed",
   "scenario": "Cactus, its own tray, held slots and out-of-order pickups.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-06-cactus.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-06-cactus.level.json",
   "edges": "bottom",
   "slotCount": 5,
   "tray": {

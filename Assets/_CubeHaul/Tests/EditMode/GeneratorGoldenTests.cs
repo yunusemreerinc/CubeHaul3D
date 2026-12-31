@@ -20,7 +20,8 @@ namespace CubeHaul.Tests.EditMode
     public class GeneratorGoldenTests
     {
         const string Golden = GoldenScenarios.GoldenDir;
-        const string Content = "Assets/_CubeHaul/Levels/Content";
+        const string Content = CubeHuntLevels.Dir;
+        const string Shipped = "Assets/_CubeHaul/Levels/Content";
 
         static LevelRepository repo;
 
@@ -267,14 +268,14 @@ namespace CubeHaul.Tests.EditMode
         [TestCaseSource(nameof(ShippedFiles))]
         public void TheBakeMenuLeavesAnUpToDateFileAlone(string file)
         {
-            BakeFileResult fresh = LevelBaker.BakeFile(File.ReadAllText(Path.Combine(ProjectPaths.Of(Content), file), Encoding.UTF8));
+            BakeFileResult fresh = LevelBaker.BakeFile(File.ReadAllText(Path.Combine(ProjectPaths.Of(Shipped), file), Encoding.UTF8));
             Assert.That((fresh.ReadFailed, fresh.HasGeneration, fresh.Changed), Is.EqualTo((false, true, false)), file);
         }
 
         [Test]
         public void TheBakeMenuFixesAStaleFile()
         {
-            string text = File.ReadAllText(Directory.GetFiles(ProjectPaths.Of(Content), "*-cat.level.json").Single(), Encoding.UTF8);
+            string text = File.ReadAllText(Directory.GetFiles(ProjectPaths.Of(Shipped), "*-cat.level.json").Single(), Encoding.UTF8);
             LevelDefinition stale = LevelDefinitionReader.Read(text).Level;
             BlockDefinition[] col = stale.Tray.Columns[0];
             (col[0], col[1]) = (col[1], col[0]);

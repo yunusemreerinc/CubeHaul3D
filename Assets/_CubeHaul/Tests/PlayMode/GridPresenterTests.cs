@@ -31,7 +31,8 @@ namespace CubeHaul.Tests.PlayMode
         [SetUp]
         public void SetUp()
         {
-            repo = LevelRepository.LoadDirectory("Assets/_CubeHaul/Levels/Content").ThrowIfErrors();
+            // cube-hunt's originals: three sizes (527, 1610 and 1720 cubes); the game's own are all 48 x 48.
+            repo = LevelRepository.LoadDirectory("Assets/_CubeHaul/Tests/CubeHunt").ThrowIfErrors();
         }
 
         [TearDown]

@@ -77,7 +77,9 @@ namespace CubeHaul.Tests.Domain
 
             GameEngine game = level.CreateGame();
             var player = new Player(game);
-            game.AddSlot(); // the slot list's one growth happens here, before measuring (capacity is at least 6)
+            // The slot list's one growth (6 to 12) happens here, before measuring: this careless player may need two more slots.
+            game.AddSlot();
+            game.AddSlot();
             long before = GC.GetAllocatedBytesForCurrentThread();
             player.Play();
             long allocated = GC.GetAllocatedBytesForCurrentThread() - before;

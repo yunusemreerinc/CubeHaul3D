@@ -1,235 +1,258 @@
-"""Makes level pictures of any other size 48 x 48 without drawing them again (docs/LEVEL_PACK.md 1.2).
+"""Makes every classic picture of the game 48 x 48 without drawing it again: the scene goes on past its edges.
 
-The drawing stays as it is, pixel for pixel; only what is round it (sky, ground, a wall, a table) goes on. No colour is
-added. A picture already 48 x 48 is left alone, so running it again changes nothing.
+    python3 Tools/level-art/grow_to_48x48.py LevelSources/animals [id ...]
 
-    python3 Tools/level-art/grow_to_48x48.py LevelSources/space [id ...] [--dry]
+Grows every source PNG in the folder that is smaller (or only the levels named: their file name without .png); a picture
+already 48 x 48 is skipped, so running it again changes nothing. Nothing of the old picture is lost but one column of
+background on each side of the two that were 50 wide (Fire Truck, Race Car). No colour is added (FLOORS changes one in two
+small letters). How an edge goes on:
 
-Grows every source PNG in the folder, or only the levels named (their file name without .png), and sets their "gridSize"
-in the folder's pack.json to 48. The levels are then rebuilt with the pack tool's `repaint`, `tiers --redo` and
-`previews` (--shelf). --dry writes nothing and only says what each picture would get. Needs Pillow.
+- PLAIN: its last row or column is repeated (sky, ground, sea). Taken when nothing of the object is cut at the edge.
+- GOES_ON: something does cross the edge, and should: a branch, a trunk, a river, layers of rock. Repeated as well.
+- otherwise the object ends there: only the background goes on, and the object stands in the middle.
+- OWN: neither fits the whole edge. What to leave out of it: a colour, or the run that starts at that index.
+- DRAWN: a slanting or round thing meets the edge, so a rule draws the rest of it (Sunset, the small letters' SCENES).
+  Wind-Sculpted Dunes gets two streaks of blown sand there.
 
-How each edge goes on:
-- Specks on the edge (a star, a glint, a ripple) do not go on; what is round them does.
-- An object that only touches the edge, narrowing towards it (a ball, a hat), is closed: the background goes on. So is
-  every object of an emoji that is at most half as wide as the board: it stands alone on an empty background.
-- An edge that is one colour then, or whose last rows are the same all along (planks, a chest, a rope from above), goes on.
-- When a drawing stands on the bottom edge (feet, wheels) or meets an edge in a way that would leave streaks, that edge
-  stays where it is and all the new rows go on the other side.
-- When neither edge can go on, both do, each object as it meets the edge.
-Pictures narrower than 48 go on to the left and the right in the same way, half on each side.
-
-Two kinds of the Numbers theme are laid out again instead, from their own pixels: the numbers 10-99 (56 wide) lose 4 of the
-6 empty columns on each side, and the Roman numerals' cards (30-57 wide) are set again in a 48 x 48 frame.
+The levels are then built again at their old win rate with the pack tool's `repaint`, and their difficulties with
+`tiers --redo` (docs/LEVEL_PACK.md 1.6). The scripts that draw these pictures draw the old size: after one of them, run this
+again. Needs Pillow.
 """
-import json, os, re, sys
+import os, sys
 from collections import Counter
 from PIL import Image
 
-SIZE = 48
-SPECK = 8          # a patch on the edge of at most this many cells, or
-SPECK_DEPTH = 2    # this shallow and at most a quarter of the edge long, does not go on
-DEEP = 5           # rows that have to be the same for an edge to go on as it is
-# The ground shows in the corners only, or an object ends in one: a cloud, a round hangar, a loaf across the board.
-CORNERS = {'sky-sunbeams', 'apt-hangar', 'emoji-baguette-bread'}
-ALONE = {'pzl-nonogram', 'mus-suit-of-armor'}  # closed as the emojis are: a digit and a plume end at the top edge
+SIDE = 48
 
+GOES_ON = set("""
+    animal-praying-mantis animal-flying-squirrel animal-wombat an5-striped-tenrec an7-silky-anteater-curled-tail
+    animal-dragonfly an3-marmoset-ear-tufts an3-flying-fox-wing-cape an3-leaf-insect-veins an4-draco-fanned-patagium
+    animal-chameleon animal-toucan nature-basalt-columns nature-ice-cave nature-avalanche-fan
+    nature-living-root-bridge nature-inclined-shale na3-solifluction-terraces na3-freshwater-tufa
+    na3-polygonal-mudcracks na4-layered-lava-tube na4-striped-slot-canyon na5-tidal-sand-ridges
+    na5-stalactite-stalagmite-column na5-medial-moraine-confluence na6-lagoon-flood-tide-delta
+    na6-anticline-syncline-strata na7-alluvial-fan-three-branches na7-sharp-arete-two-valleys na7-sunlit-penitentes
+    na7-paired-barchan-dunes na7-salt-pressure-ridge na7-pingo-split-crest na7-flood-imbricated-pebbles
+    na8-dark-lava-dike-crosscut na8-submarine-canyon-shelf-edge nature-glacier nature-canyon nature-sea-arch
+    nature-salt-flat nature-wind-sculpted-dunes nature-glacial-striations nature-limestone-pavement
+    nature-subsidence-lake na3-ring-moraine na3-travertine-terraces na3-cliff-debris-cone
+    na4-snow-crescent-behind-rock na4-oxbow-lake-cutoff na5-tombolo-sand-link na5-braided-river-bars
+    na5-desert-stone-pavement na6-sea-stack-foam-ring na6-esker-gravel-snake na6-marsh-channel-natural-levees
+    na7-lake-parallel-wave-ridges na8-wind-eroded-mushroom-rock na8-landslide-scar-and-debris-tongue
+    na9-basalt-column-three-hexagonal-tops na9-travertine-overflow-terraces na9-river-meander-two-pale-scrolls
+    na3-sandstone-tafoni na9-wind-carved-snow-cornice cactus rainbow ca3-tandem-two-seat-car taxi tractor small-l
+    small-t
+    fr3-jabuticaba-tree fr3-rose-apple fr5-blue-sausage-pods food-tres-leches-slices
+""".split())
 
-# ---- A picture as rows of colours; every edge is looked at as the top one ----
-
-def rows_of(im):
-    im = im.convert('RGB')
-    px = list(im.get_flattened_data() if hasattr(im, 'get_flattened_data') else im.getdata())
-    return [px[y * im.width:(y + 1) * im.width] for y in range(im.height)]
-
-
-def image_of(rows):
-    im = Image.new('RGB', (len(rows[0]), len(rows)))
-    im.putdata([c for r in rows for c in r])
-    return im
-
-
-def turned(rows): return [list(c) for c in zip(*rows)]
-
-
-def without_specks(rows, corners=False):
-    """The first rows, the small patches that touch the edge painted over with what is round them. corners: what is in
-    both corners is the ground, however small."""
-    top = [list(r) for r in rows[:DEEP + 3]]
-    w, h = len(top[0]), len(top)
-    ends = top[0][0] if corners and top[0][0] == top[0][-1] else None
-    for _ in range(4):
-        seen, changed = set(), False
-        for x in range(w):
-            if (x, 0) in seen: continue
-            colour, patch, todo, round_it = top[0][x], [], [(x, 0)], Counter()
-            seen.add((x, 0))
-            while todo:
-                cx, cy = todo.pop()
-                patch.append((cx, cy))
-                for nx, ny in ((cx - 1, cy), (cx + 1, cy), (cx, cy - 1), (cx, cy + 1)):
-                    if not (0 <= nx < w and 0 <= ny < h): continue
-                    if top[ny][nx] != colour: round_it[top[ny][nx]] += 1
-                    elif (nx, ny) not in seen:
-                        seen.add((nx, ny))
-                        todo.append((nx, ny))
-            if colour == ends: continue
-            deep = max(y for _, y in patch) + 1
-            wide = max(x for x, _ in patch) - min(x for x, _ in patch) + 1
-            if deep >= h or not round_it: continue
-            if len(patch) <= SPECK or (deep <= SPECK_DEPTH and wide <= w // 4):
-                # What lies on the edge beside it, or else what is round it most.
-                beside = Counter({c: n for c, n in round_it.items() if c in top[0]})
-                fill = max((beside or round_it).items(), key=lambda t: (t[1], t[0]))[0]
-                for cx, cy in patch: top[cy][cx] = fill
-                changed = True
-        if not changed: break
-    return top
-
-
-def objects_on(row, ground):
-    """The stretches of the row that are not the ground's colour."""
-    out, start = [], None
-    for x, c in enumerate(row + [ground]):
-        if c != ground and start is None: start = x
-        elif c == ground and start is not None:
-            out.append((start, x - 1))
-            start = None
-    return out
-
-
-def edge(rows, alone, corners=False):
-    """(the row that goes on, how it goes on): 'plain', 'same' (all along, mostly covered), 'stands' (the same, but only
-    objects on a ground) or 'busy'. alone: things on an empty background (emojis), whole when they end at the edge.
-    corners: see CORNERS."""
-    top = without_specks(rows, corners)
-    row, w = list(top[0]), len(top[0])
-    ground, n = Counter(row).most_common(1)[0]
-    # The ground is what most of the edge is; an edge all of drawing (a wide chest) has its ground in its corners.
-    if row[0] == row[-1] and row[0] != ground and row.count(row[0]) >= 4: ground = row[0]
-    objects = objects_on(row, ground)
-    for a, b in objects:
-        inner = [(p, q) for p, q in objects_on(top[3], ground) if q >= a and p <= b]
-        wide, within = b - a + 1, max((q for _, q in inner), default=0) - min((p for p, _ in inner), default=0) + 1
-        # A lone object closes when it narrows at all (a card with round corners), one of several when it clearly does.
-        closes = not inner or wide < (within if len(objects) == 1 else 0.8 * within) or (alone and wide <= w // 2)
-        if closes and (corners or a > 0 and b < w - 1):
-            for x in range(a, b + 1): row[x] = ground
-    if len(set(row)) == 1: return row, 'plain'
-    same = sum(all(top[y][x] == top[0][x] for y in range(1, DEEP)) or row[x] != top[0][x] for x in range(w))
-    if same < w - 2: return row, 'busy'
-    covered = sum(b - a + 1 for a, b in objects_on(row, ground))
-    return row, 'same' if covered >= w / 2 else 'stands'
-
-
-def taller(rows, height, poles, alone, corners):
-    more = height - len(rows)
-    if more == 0: return rows, 'as it is'
-    (above, top), (below, bottom) = edge(rows, alone, corners), edge(rows[::-1], alone, corners)
-    up = more // 2
-    if bottom == 'stands' and not poles: bottom = 'busy'
-    how = 'both'
-    if top == 'busy' and bottom != 'busy': up, how = 0, 'below'
-    elif bottom == 'busy' and top != 'busy': up, how = more, 'above'
-    elif top == 'busy': how = 'both, each object as it is'
-    return [list(above) for _ in range(up)] + rows + [list(below) for _ in range(more - up)], how
-
-
-def wider(rows, width):
-    more = width - len(rows[0])
-    if more == 0: return rows
-    turn = turned(rows)
-    left, right = edge(turn, False)[0], edge(turn[::-1], False)[0]
-    return turned([list(left) for _ in range(more // 2)] + turn + [list(right) for _ in range(more - more // 2)])
-
-
-def narrower(rows, width):
-    """Empty columns off both sides."""
-    less = len(rows[0]) - width
-    a = less // 2
-    ground = rows[0][0]
-    if any(c != ground for r in rows for c in r[:a] + r[len(r) - (less - a):]): raise ValueError('drawn up to its sides')
-    return [r[a:len(r) - (less - a)] for r in rows]
-
-
-# ---- The Roman numerals' cards: a frame, the numeral in two shades, a line, the number ----
-
-NARROW = {
-    'X': ['##.##', '##.##', '##.##', '.###.', '.###.', '.###.', '##.##', '##.##', '##.##'],
-    'V': ['##.##', '##.##', '##.##', '##.##', '##.##', '.###.', '.###.', '..#..', '..#..'],
+OWN = {
+    'animal-kingfisher': dict(r=['#282538']),
+    'animal-pelican': dict(up=12, left=2, r=['#ffd23f']),
+    'rubber-duck': dict(l=['#ffffff']),
+    'animal-narwhal': dict(l=['#f6deb0']),
+    'animal-woodpecker': dict(b=['#2b2340']),
+    'nature-geyser': dict(up=6, t=['#ffffff']),
+    'na3-sinking-stream': dict(b=['#9b6b47']),
+    'nature-tide-pool': dict(up=6, t=['#a3e7d8']),
+    'nature-meander': dict(t=['#345d50']),
+    'nature-hoodoo-spires': dict(up=6, l=['#483542', '#78434b', '#e69c5e'], b=['#e69c5e']),
+    'nature-tundra-stone-polygons': dict(t=['#649350']),
+    'na3-rock-glacier-tongue': dict(t=[11]),
+    'na6-karst-spring-fan': dict(t=[33]),
+    'nature-pinecone': dict(up=0, r=['#2e7d4f']),
+    'nature-cocoon': dict(up=6, t=['#6cbf4a']),
+    'nature-pebbles': dict(up=6, t=['#d9a066']),
+    'nature-honeycomb': dict(up=6, b=['#f4a300']),
+    'small-q': dict(left=8, r=['#17101f']),
+    'fo3-omurice-ketchup': dict(up=6, b=['#563943']),
 }
 
 
-def crop(rows, ground):
-    ys = [y for y, r in enumerate(rows) if any(c != ground for c in r)]
-    xs = [x for x in range(len(rows[0])) if any(r[x] != ground for r in rows)]
-    return [r[xs[0]:xs[-1] + 1] for r in rows[ys[0]:ys[-1] + 1]]
+def rgb(h): return tuple(int(h[k:k + 2], 16) for k in (1, 3, 5))
 
 
-def scaled(rows, sx, sy): return [[c for c in r for _ in range(sx)] for r in rows for _ in range(sy)]
-
-
-def roman(rows, numeral):
-    w, h = len(rows[0]), len(rows)
-    ground, frame = rows[0][0], rows[1][2]
-    line = next(y for y in range(3, h - 3) if rows[y][4] == frame and rows[y][w - 5] == frame and rows[y].count(frame) > w - 10)
-    ends = rows[line][3]
-    sign, number = crop([r[2:-2] for r in rows[2:line]], ground), crop([r[2:-2] for r in rows[line + 1:h - 2]], ground)
-    if len(sign) == 9:
-        if len(sign[0]) > 42:
-            # Too long for the frame: the same letters with a narrow X and V.
-            light, dark = sign[0][0], sign[-1][0] if sign[-1][0] != ground else sign[-1][1]
-            letters, x = [], 0
-            for k, letter in enumerate(numeral):
-                wide = {'I': 3, 'V': 7, 'X': 7, 'L': 5, 'C': 5}[letter]
-                own = [r[x:x + wide] for r in sign]
-                x += wide + 1
-                if letter in NARROW: own = [[ground if p == '.' else light if y < 4 else dark for p in s] for y, s in enumerate(NARROW[letter])]
-                letters.append(own)
-            if x - 1 != len(sign[0]): raise ValueError(f'{numeral}: letters {x - 1} wide, drawn {len(sign[0])}')
-            sign = [[c for k, l in enumerate(letters) for c in ([ground] if k else []) + l[y]] for y in range(9)]
-        sign = scaled(sign, 2 if 2 * len(sign[0]) <= 42 else 1, 2)
-    number = scaled(number, 2, 2)
-    out = [[ground] * SIZE for _ in range(SIZE)]
-    for k in range(2, SIZE - 2): out[1][k] = out[SIZE - 2][k] = out[k][1] = out[k][SIZE - 2] = frame
-
-    def put(what, y):
-        x = (SIZE - len(what[0])) // 2
-        for dy, r in enumerate(what): out[y + dy][x:x + len(r)] = r
-    put(sign, 6)
-    put([[ends] + [frame] * (SIZE - 8) + [ends]], 28)
-    put(number, 33)
+def runs(line):
+    """[colour, from, to) of each run of one colour."""
+    out = []
+    for n, v in enumerate(line):
+        if out and out[-1][0] == v: out[-1][2] = n + 1
+        else: out.append([v, n, n + 1])
     return out
 
 
-# ---- A folder ----
+def flat(line): return [Counter(line).most_common(1)[0][0]] * len(line)
 
-def grow(im, level_id, name, theme):
-    """(the 48 x 48 picture, what was done)."""
-    if im.size == (SIZE, SIZE): return im, 'already 48 x 48'
-    if im.convert('RGBA').getextrema()[3][0] < 255: raise ValueError('see-through cells')
-    rows = rows_of(im)
-    if level_id.startswith('number-roman-'): return image_of(roman(rows, re.match(r'Roman ([IVXLC]+) ', name).group(1))), 'set again'
-    how = ''
-    if im.width > SIZE: rows, how = narrower(rows, SIZE), 'sides cut, '
-    if im.height > SIZE or im.width < SIZE and im.height < 30: raise ValueError(f'{im.width} x {im.height}')
-    rows, up = taller(rows, SIZE, level_id.startswith('sign-'), theme == 'emojis' or level_id in ALONE, level_id in CORNERS)
-    return image_of(wider(rows, SIZE)), how + up
+
+def without(line, drop):
+    """The line with these runs given to the one before them (the first ones: to the first that stays)."""
+    rs = runs(line)
+    stays = lambda r: r[0] not in drop and r[1] not in drop
+    out, last = [], next(r[0] for r in rs if stays(r))
+    for r in rs:
+        if stays(r): last = r[0]
+        out += [last] * (r[2] - r[1])
+    return out
+
+
+def background(line):
+    """A side column with only the colours at its two ends: what stands between them is the object's."""
+    ends = {line[0], line[-1]}
+    return without(line, {v for v in line if v not in ends})
+
+
+def column(g, x): return [r[x] for r in g]
+
+
+def grow(g, up=None, left=None, top=list, bottom=list, side_l=list, side_r=list):
+    w = len(g[0])
+    if w > SIDE: g = [r[(w - SIDE) // 2:(w - SIDE) // 2 + SIDE] for r in g]
+    n = SIDE - len(g)
+    up = n // 2 if up is None else up
+    g = [top(g[0])] * up + g + [bottom(g[-1])] * (n - up)
+    n = SIDE - len(g[0])
+    left = n // 2 if left is None else left
+    l, r = side_l(column(g, 0)), side_r(column(g, -1))
+    return [[l[y]] * left + row + [r[y]] * (n - left) for y, row in enumerate(g)]
+
+
+def repeated(g):
+    """Every edge repeated; all of it on one side when only that side is plain."""
+    kw = {}
+    a, b = len(runs(g[0])) == 1, len(runs(g[-1])) == 1
+    if a != b: kw['up'] = SIDE - len(g) if a else 0
+    a, b = len(runs(column(g, 0))) <= 3, len(runs(column(g, -1))) <= 3
+    if a != b: kw['left'] = SIDE - len(g[0]) if a else 0
+    return grow(g, **kw)
+
+
+def plain(g):
+    if len(g) < SIDE and (len(runs(g[0])) > 1 or len(runs(g[-1])) > 1): return False
+    if len(g[0]) >= SIDE: return len(g[0]) == SIDE
+    sides = [runs(column(g, x)) for x in (0, -1)]
+    crossed = any(rs[k - 1][0] == rs[k + 1][0] for rs in sides for k in range(1, len(rs) - 1))
+    return not crossed and any(len(rs) <= 3 for rs in sides)
+
+
+def sunset(g):
+    """Sunset: its slanting clouds and waves stop where they did, only sky and sea go on above and below."""
+    g = grow(g, up=6)
+    return [flat(g[6])] * 6 + g[6:-6] + [flat(g[-7])] * 6
+
+
+def dust(g):
+    """Wind-Sculpted Dunes: two streaks of blown sand in the new sky, without which its Easy was a walkover."""
+    g = repeated(g)
+    for y, x0, x1 in ((5, 5, 19), (6, 2, 15), (10, 14, 27), (11, 10, 23)): g[y][x0:x1] = [rgb('#d8a180')] * (x1 - x0)
+    return g
+
+
+def waves(g):
+    """Small w: the waves under it go on, mirrored at both sides."""
+    up, side = (SIDE - len(g)) // 2, (SIDE - len(g[0])) // 2
+    out = grow(g, bottom=lambda r: without(r, {rgb('#ffffff')}))
+    for y in range(31, len(g)):
+        r = g[y]
+        out[y + up] = r[side:0:-1] + r + r[-2:-2 - side:-1]
+    return out
+
+
+def stripes(g):
+    """Small c with a cedilla: its slanting stripes go on."""
+    white, pink = rgb('#ffffff'), rgb('#ff9ec4')
+    h, w = len(g), len(g[0])
+
+    def at(x, y):
+        v = g[y][x] if 0 <= y < h and 0 <= x < w else pink
+        return v if v not in (white, pink) else white if (x + y) % 12 in (9, 10, 11, 0, 1) else pink
+    return [[at(x - (SIDE - w) // 2, y - (SIDE - h) // 2) for x in range(SIDE)] for y in range(SIDE)]
+
+
+def oval(x, y, x0, y0, x1, y1):
+    """In the oval that fits these corners (as PIL draws it)."""
+    return ((x - (x0 + x1) / 2) / ((x1 - x0) / 2)) ** 2 + ((y - (y0 + y1) / 2) / ((y1 - y0) / 2)) ** 2 <= 1
+
+
+def hill(x, y, left, top_x, top, right):
+    return left + (top_x - left) * (34 - y) / (34 - top) <= x <= right - (right - top_x) * (34 - y) / (34 - top)
+
+
+def arch(x, y, inset):
+    """A band of the rainbow, three cubes wide."""
+    y = min(y, 31)
+    return oval(x, y, inset - 6, inset + 2, 37 - inset, 60) and not oval(x, y, inset - 3, inset + 5, 34 - inset, 57)
+
+
+def ray(x, y):
+    """Between the sun's rays: the four wedges from its middle."""
+    dx, dy = x - 16, y - 20
+    return any(ax * dy - ay * dx >= 0 and dx * by - dy * bx >= 0 for (ax, ay), (bx, by) in
+               (((-16, -20), (-4, -20)), ((4, -20), (15, -20)), ((15, -12), (15, 2)), ((-16, 2), (-16, -12))))
+
+
+def ripple(x, y): return any(0 <= w + 1 - y <= 1 for w in (r - round(3 * (1 - abs(x % 16 - 7.5) / 7.5)) for r in (6, 16, 26)))
+
+
+# The small letters stand before a scene drawn by a rule (Tools/level-art/draw_letters.py): the floor's first row and its
+# colour, then what is behind the letter at a cell of the 32 x 40 picture. It goes on past the picture's edges.
+SCENES = {
+    'small-m': (34, '#1fa38a', lambda x, y: '#c4a3e8' if hill(x, y, -4, 8, 12, 20) or hill(x, y, 12, 25, 8, 38) else '#f6deb0'),
+    'small-o': (36, '#2a93b8', lambda x, y: '#ffd23f' if oval(x, y, -2, 2, 33, 37) else '#bfe6f7'),
+    'small-r': (35, '#6cbf4a', lambda x, y: '#ffd23f' if arch(x, y, 0) else '#ffffff' if arch(x, y, 4) else '#bfe6f7'),
+    'small-s': (34, '#e8c98a', lambda x, y: '#bfe6f7' if ripple(x, y) else '#2a93b8'),
+    'small-u': (34, '#7b4bb3', lambda x, y: '#ff9ec4' if x / 31 + y / 39 <= 1 else '#ffd23f'),
+    'small-v': (34, '#2f7d4a', lambda x, y: '#f6deb0' if x % 8 < 4 else '#cde6c8'),
+    'small-x': (36, '#2f6fe0', lambda x, y: '#d9a066' if (x // 8 + y // 8) % 2 else '#e8c98a'),
+    'small-y': (36, '#b5471b', lambda x, y: '#f6deb0' if ray(x, y) and not oval(x, y, 5, 9, 26, 30) else '#ffd23f'),
+    'small-g-breve': (37, '#2f6fe0', lambda x, y: '#ff9ec4' if oval(x, y, 0, 6, 31, 34) else '#f6deb0'),
+    'small-dotless-i': (34, '#7a4a21', lambda x, y: '#ffffff' if y <= 7 and x % 8 < 4 else '#e0394a' if y <= 5 else '#bfe6f7'),
+    'small-u-umlaut': (36, '#e0394a', lambda x, y: '#bfe6f7' if oval(x, y, 1, 8, 30, 37) else '#2a93b8' if oval(x, y, -4, 3, 35, 42) else '#2f6fe0'),
+}
+
+
+def scene(level_id):
+    floor, ground, behind = SCENES[level_id]
+
+    def draw(g):
+        h, w = len(g), len(g[0])
+        up, left = (SIDE - h) // 2, (SIDE - w) // 2
+        at = lambda x, y: g[y][x] if 0 <= y < h and 0 <= x < w else rgb(ground if y >= floor else behind(x, y))
+        return [[at(x - left, y - up) for x in range(SIDE)] for y in range(SIDE)]
+    return draw
+
+
+DRAWN = {'sunset': sunset, 'nature-wind-sculpted-dunes': dust, 'small-w': waves, 'small-c-cedilla': stripes, **{i: scene(i) for i in SCENES}}
+
+
+# With so much of them now, these floors made the letters look like other levels (PictureAudit): another colour.
+FLOORS = {'small-l': ('#6cbf4a', '#2f6fe0'), 'small-n': ('#7b4bb3', '#6cbf4a')}
+
+
+def grown(level_id, g):
+    if level_id in FLOORS:
+        a, b = map(rgb, FLOORS[level_id])
+        g = [[b if v == a else v for v in r] for r in g]
+    if level_id in DRAWN: return DRAWN[level_id](g)
+    if level_id in OWN:
+        own = OWN[level_id]
+        leave = lambda k: (lambda line: without(line, {v if isinstance(v, int) else rgb(v) for v in own.get(k, ())}))
+        return grow(g, own.get('up'), own.get('left'), leave('t'), leave('b'), leave('l'), leave('r'))
+    if level_id in GOES_ON or plain(g): return repeated(g)
+    return grow(g, top=flat, bottom=flat, side_l=background, side_r=background)
+
+
+def grow_file(path):
+    im = Image.open(path).convert('RGB')
+    if im.size == (SIDE, SIDE): return 'already 48 x 48'
+    px = list(im.getdata())
+    g = grown(os.path.basename(path)[:-4], [px[y * im.width:(y + 1) * im.width] for y in range(im.height)])
+    out = Image.new('RGB', (SIDE, SIDE))
+    out.putdata([v for r in g for v in r])
+    out.save(path, optimize=True)
+    return f'{im.width} x {im.height} -> 48 x 48'
 
 
 if __name__ == '__main__':
-    args = [a for a in sys.argv[1:] if a != '--dry']
-    dry, folder, only = '--dry' in sys.argv, args[0], set(args[1:])
-    pack = os.path.join(folder, 'pack.json')
-    text = open(pack, encoding='utf-8', newline='').read()
-    for e in json.loads(text)['levels']:
-        path = os.path.join(folder, e['image'])
-        if only and e['levelId'] not in only: continue
-        im = Image.open(path)
-        made, how = grow(im, e['levelId'], e['name'], e['themeId'])
-        print(f"{e['levelId']}: {how}")
-        if dry: continue
-        if made is not im: made.save(path)
-        text, n = re.subn(r'(\{"levelId": "' + re.escape(e['levelId']) + r'",[^{}]*"gridSize": )\d+', r'\g<1>48', text)
-        if n != 1: raise ValueError(f"{e['levelId']}: no gridSize in {pack}")
-    if not dry: open(pack, 'w', encoding='utf-8', newline='').write(text)
+    folder, only = sys.argv[1], set(sys.argv[2:])
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith('.png') or (only and name[:-4] not in only): continue
+        print(f'{name[:-4]}: {grow_file(os.path.join(folder, name))}')

@@ -155,6 +155,145 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(PropModels.TryGet("castle", out _), Is.False);
         }
 
+        /// <summary>
+        /// Two colors on one plane have the same depth: which one is drawn changes from pixel to pixel and flickers. So
+        /// where faces of two colors lie on each other and the camera sees them, in any of the turns the environments give
+        /// the model, one has to stand clear of the other.
+        /// </summary>
+        [Test]
+        public void NoTwoColorsOfAPropModelShareAPlaneTheCameraSees()
+        {
+            // The game's camera looks down at 55°, without perspective.
+            const double clear = 0.02, step = 0.25, Rad = Math.PI / 180, CameraPitch = 55;
+            ILookup<string, double> turns = Builtin.Environments.SelectMany(e => e.Props).ToLookup(p => p.Kind, p => p.Yaw);
+            var problems = new List<string>();
+            foreach (PropShape shape in PropModels.Shapes)
+            {
+                PropModels.TryGet(shape.Kind, out IReadOnlyList<PropPart> parts);
+                Solid[] solids = parts.Select(p => new Solid(p)).ToArray();
+                // Towards the camera, from a model turned by each of its yaws.
+                Vec[] views = turns[shape.Kind].Distinct().Select(yaw => new Vec(
+                    Math.Sin(yaw * Rad) * Math.Cos(CameraPitch * Rad), Math.Sin(CameraPitch * Rad), -Math.Cos(yaw * Rad) * Math.Cos(CameraPitch * Rad))).ToArray();
+                double far = shape.Width + shape.Depth + shape.Height;
+                bool Seen(Vec p, Vec normal) => views.Any(view =>
+                {
+                    if (Vec.Dot(normal, view) < 0.05) return false;
+                    for (double d = clear * 4; d < far; d += step)
+                        if (solids.Any(s => s.Has(p + normal * clear + view * d))) return false;
+                    return true;
+                });
+                for (int a = 0; a < solids.Length; a++)
+                    for (int b = a + 1; b < solids.Length; b++)
+                    {
+                        if (parts[a].Color == parts[b].Color) continue;
+                        double area = 0;
+                        foreach (Face f in solids[a].Faces)
+                            foreach (Face g in solids[b].Faces)
+                            {
+                                if (Vec.Dot(f.Normal, g.Normal) < 0.9999 || Math.Abs(Vec.Dot(f.Normal, g.Center - f.Center)) > clear - 1e-6) continue;
+                                for (double u = -f.Across + step / 2; u < f.Across; u += step)
+                                    for (double v = -f.Along + step / 2; v < f.Along; v += step)
+                                    {
+                                        Vec p = f.Center + f.U * u + f.V * v;
+                                        if (f.Has(p) && g.Has(p) && Seen(p, f.Normal)) area += step * step;
+                                    }
+                            }
+                        if (area > 0.2) problems.Add($"{shape.Kind}: parts {a} and {b} ({parts[a].Color ?? "own color"}, {parts[b].Color ?? "own color"}) share {area:0.0}");
+                    }
+            }
+            Assert.That(problems, Is.Empty, string.Join("\n", problems));
+        }
+
+        readonly struct Vec
+        {
+            public Vec(double x, double y, double z)
+            {
+                X = x;
+                Y = y;
+                Z = z;
+            }
+
+            public double X { get; }
+            public double Y { get; }
+            public double Z { get; }
+            public static Vec operator +(Vec a, Vec b) => new Vec(a.X + b.X, a.Y + b.Y, a.Z + b.Z);
+            public static Vec operator -(Vec a, Vec b) => new Vec(a.X - b.X, a.Y - b.Y, a.Z - b.Z);
+            public static Vec operator *(Vec a, double k) => new Vec(a.X * k, a.Y * k, a.Z * k);
+            public static double Dot(Vec a, Vec b) => a.X * b.X + a.Y * b.Y + a.Z * b.Z;
+        }
+
+        /// <summary>A flat side of a solid: a rectangle, or the ellipse in it.</summary>
+        sealed class Face
+        {
+            public Vec Center, Normal, U, V;
+            public double Across, Along;
+            public bool Round;
+
+            public bool Has(Vec p)
+            {
+                double u = Vec.Dot(p - Center, U) / Across, v = Vec.Dot(p - Center, V) / Along;
+                return Round ? u * u + v * v < 1 : Math.Abs(u) < 1 && Math.Abs(v) < 1;
+            }
+        }
+
+        /// <summary>A model's part with its own axes (Unity's Ry * Rx * Rz).</summary>
+        sealed class Solid
+        {
+            readonly PropPart part;
+            readonly Vec center, right, up, far;
+
+            public Solid(PropPart p)
+            {
+                part = p;
+                center = new Vec(p.X, p.Y, p.Z);
+                right = Turn(1, 0, 0);
+                up = Turn(0, 1, 0);
+                far = Turn(0, 0, 1);
+                bool box = p.Shape == PartShape.Box;
+                if (box || p.Shape == PartShape.Cylinder) Side(up, p.H, right, p.W, far, p.D, !box);
+                if (!box) return;
+                Side(right, p.W, up, p.H, far, p.D, false);
+                Side(far, p.D, right, p.W, up, p.H, false);
+            }
+
+            public List<Face> Faces { get; } = new List<Face>();
+
+            public bool Has(Vec p)
+            {
+                double x = Vec.Dot(p - center, right) / part.W * 2, y = Vec.Dot(p - center, up) / part.H * 2, z = Vec.Dot(p - center, far) / part.D * 2;
+                if (Math.Abs(y) >= 1) return false;
+                double round = Math.Sqrt(x * x + z * z), low = (y + 1) / 2;
+                switch (part.Shape)
+                {
+                    case PartShape.Box: return Math.Abs(x) < 1 && Math.Abs(z) < 1;
+                    case PartShape.Cylinder: return round < 1;
+                    case PartShape.Ball: return round * round + y * y < 1;
+                    case PartShape.Dome: return round * round + low * low < 1;
+                    case PartShape.Cone: return round < 1 - low;
+                    default: return Math.Max(Math.Abs(x), Math.Abs(z)) < 1 - low;
+                }
+            }
+
+            void Side(Vec normal, double thick, Vec u, double across, Vec v, double along, bool round)
+            {
+                foreach (int way in new[] { -1, 1 })
+                    Faces.Add(new Face { Center = center + normal * (way * thick / 2), Normal = normal * way, U = u, V = v, Across = across / 2, Along = along / 2, Round = round });
+            }
+
+            Vec Turn(double x, double y, double z)
+            {
+                const double Rad = Math.PI / 180;
+                double c = Math.Cos(part.Roll * Rad), s = Math.Sin(part.Roll * Rad);
+                (x, y) = (c * x - s * y, s * x + c * y);
+                c = Math.Cos(part.Pitch * Rad);
+                s = Math.Sin(part.Pitch * Rad);
+                (y, z) = (c * y - s * z, s * y + c * z);
+                c = Math.Cos(part.Yaw * Rad);
+                s = Math.Sin(part.Yaw * Rad);
+                return new Vec(c * x + s * z, y, c * z - s * x);
+            }
+        }
+
         // ---- The play area stays clear ----
 
         [Test]

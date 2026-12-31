@@ -31,7 +31,7 @@ Bir bölüm ancak **hepsini** karşılıyorsa o banttandır (`DifficultyBand.Pro
 | Kenar uzunluğu (en ve boy) | 28–48 | 28–48 | 28–48 | 28–48 |
 | Küp | 800–2304 | 800–2304 | 800–2304 | 800–2304 |
 | Renk | 2–11 | 3–18 | 4–20 | 5–24 |
-| Açık kenarlar | all, sides | all, sides | all, sides, bottom | all, sides |
+| Açık kenarlar | all, sides | all, sides | all, sides | all, sides |
 | Karıştırma | 0,2–0,8 | 0,4–1,6 | 1–2,2 | 1,8–3 |
 | Slot | 5–6 | 5 | 5 | 4–5 |
 | Mekanik | 0 | 0 | 0 | 0 |
@@ -54,7 +54,7 @@ Bir bölüm ancak **hepsini** karşılıyorsa o banttandır (`DifficultyBand.Pro
 
 1. **Resim:** Günlük havuzdan ([DAILY.md](DAILY.md)) yalnız bandın boyut, küp ve renk aralığındaki resimler, koşunun seed'iyle karışık.
 2. **Ayarlar:** Kenar, slot ve karıştırma aşamanın seed'iyle aralıklarından seçilir. Seed `(koşu, aşama, deneme)`'den gelir.
-3. **Tepsi:** Resim başına en çok 3 seed (`attempts`), seed başına 4 aday (`candidates`). Bant dışında ölçülen ya da kazanılamayan
+3. **Tepsi:** Resim başına en çok 4 seed (`attempts`), seed başına 4 aday (`candidates`). Bant dışında ölçülen ya da kazanılamayan
    tepsi reddedilir. Üreticinin karıştırmayı azaltan son çaresi de reddedilir: o daha kolay bir bandın tepsisi olurdu.
 4. **Yedek:** Denemeler geçmezse ya da süre dolarsa resmin yayınlanmış altı tepsisinden (kendi dosyası ve beş zorluğu) bu banda uyan
    ilki oynanır. Hiçbiri uymuyorsa sıradaki resme geçilir. **Yedek de aynı bölümün ölçütlerini karşılar**; başka bandın bölümü
@@ -63,14 +63,18 @@ Bir bölüm ancak **hepsini** karşılıyorsa o banttandır (`DifficultyBand.Pro
 Aynı koşu, zorluk, seed ve aşama hep aynı bölümdür. Dosyadaki sayıları, havuzu ya da üreticiyi değiştiren bir iş
 `DifficultyBands.Algorithm`'i (ve dosyadaki `algorithm`'i) artırmalıdır.
 
-**Ölçüm** (bant başına 40 aşama, tek seed, bu geliştirme makinesi; telefon ölçülmedi):
+**Ölçüm** (sürüm 2, 48×48 resimlerle; bant başına 40 aşama, tek seed, bu geliştirme makinesi; telefon ölçülmedi):
 
 | | Resim | Üretilen / hazır | Ölçülen oran (ort.) | Süre, ortanca / en çok |
 |---|---|---|---|---|
-| Easy | 145 | 39 / 1 | 0,92–1,00 (0,99) | 0,4 / 2,6 sn |
-| Medium | 190 | 38 / 2 | 0,67–0,88 (0,79) | 0,5 / 1,8 sn |
-| Hard | 190 | 28 / 12 | 0,46–0,63 (0,55) | 0,7 / 2,9 sn |
-| Expert | 173 | 36 / 4 | 0,13–0,42 (0,27) | 0,4 / 1,6 sn |
+| Easy | 134 | 40 / 0 | 0,92–1,00 (0,99) | 0,4 / 1,3 sn |
+| Medium | 190 | 37 / 3 | 0,67–0,88 (0,78) | 0,5 / 2,9 sn |
+| Hard | 190 | 35 / 5 | 0,46–0,63 (0,55) | 0,6 / 2,7 sn |
+| Expert | 180 | 37 / 3 | 0,17–0,42 (0,29) | 0,8 / 3,1 sn |
+
+Sürüm 1'de Hard yalnız alt kenarı açık (`bottom`) tepsiler de istiyordu. 48×48'lik resimlerde bunların yarısından çoğu hiç
+kazanılamıyor, bantta kalan %5–15; bu yüzden sürüm 2'de Hard'da da `all` ve `sides` var,
+resim başına deneme de 3 yerine 4.
 
 ## 4. Seçim
 

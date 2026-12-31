@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p01-strawberry-greedy-step",
   "scenario": "Strawberry, its own tray, greedy taps and step to the win; then input after the win.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-01-strawberry.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-01-strawberry.level.json",
   "edges": "all",
   "slotCount": 5,
   "tray": {

@@ -12,7 +12,7 @@ namespace CubeHaul.Tests.EditMode
     {
         static LevelDefinition Load(string file)
         {
-            LevelReadResult r = LevelDefinitionReader.Read(File.ReadAllText(ProjectPaths.Of("Assets/_CubeHaul/Levels/Content/" + file), Encoding.UTF8));
+            LevelReadResult r = LevelDefinitionReader.Read(File.ReadAllText(ProjectPaths.Of(CubeHuntLevels.Dir + "/" + file), Encoding.UTF8));
             Assert.That(r.Ok, Is.True, r.Describe());
             CollectionAssert.IsEmpty(r.Warnings);
             return r.Level;

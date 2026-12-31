@@ -1,0 +1,19 @@
+{
+  "format": "cubehaul.level-pack",
+  "schemaVersion": 1,
+  "name": "Classics",
+  "levels": [
+    {"levelId": "fish", "name": "Fish", "themeId": "animals", "image": "fish.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1.0},
+    {"levelId": "rubber-duck", "name": "Rubber Duck", "themeId": "default", "image": "rubber-duck.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 9, "shuffle": 0.2, "targetWinRate": 0.7},
+    {"levelId": "cat", "name": "Cat", "themeId": "default", "image": "cat.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 5, "shuffle": 1.5, "targetWinRate": 0.4},
+    {"levelId": "mushroom", "name": "Mushroom", "themeId": "default", "image": "mushroom.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 5, "seed": 2, "shuffle": 0.2, "targetWinRate": 0.85},
+    {"levelId": "cactus", "name": "Cactus", "themeId": "default", "image": "cactus.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.8},
+    {"levelId": "sunset", "name": "Sunset", "themeId": "default", "image": "sunset.png", "gridSize": 48, "maxColors": 6, "edges": "all", "slotCount": 4, "seed": 2, "shuffle": 3.0, "targetWinRate": 0.6},
+    {"levelId": "ringed-planet", "name": "Ringed Planet", "themeId": "default", "image": "ringed-planet.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 4, "shuffle": 2.0, "targetWinRate": 0.48},
+    {"levelId": "car", "name": "Car", "themeId": "cars", "image": "car.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 0.2, "targetWinRate": 1.0},
+    {"levelId": "bus", "name": "Bus", "themeId": "cars", "image": "bus.png", "gridSize": 48, "maxColors": 10, "edges": "sides", "slotCount": 5, "seed": 15, "shuffle": 3.0, "targetWinRate": 0.85},
+    {"levelId": "rocket", "name": "Rocket", "themeId": "default", "image": "rocket.png", "gridSize": 48, "maxColors": 6, "edges": "bottom", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.72},
+    {"levelId": "watermelon", "name": "Watermelon", "themeId": "default", "image": "watermelon.png", "gridSize": 48, "maxColors": 5, "edges": "bottom", "slotCount": 5, "seed": 18, "shuffle": 1.5, "targetWinRate": 0.35},
+    {"levelId": "ice-cream", "name": "Ice Cream", "themeId": "default", "image": "ice-cream.png", "gridSize": 48, "maxColors": 7, "edges": "bottom", "slotCount": 5, "seed": 6, "shuffle": 1.5, "targetWinRate": 0.5}
+  ]
+}

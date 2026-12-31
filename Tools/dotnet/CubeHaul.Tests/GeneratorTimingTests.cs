@@ -16,8 +16,7 @@ namespace CubeHaul.Tests.Domain
         [Test]
         public void BakingEveryLevelTakesSeconds()
         {
-            string dir = Path.Combine(Path.GetDirectoryName(Fixtures.Root), "Assets", "_CubeHaul", "Levels", "Content");
-            LevelRepository repo = LevelRepository.LoadDirectory(dir).ThrowIfErrors();
+            LevelRepository repo = EditMode.CubeHuntLevels.Repo;
             LevelBaker.Bake(repo.Get("strawberry")); // warm up the JIT
             var total = Stopwatch.StartNew();
             // cube-hunt's ten, the bound's reference (docs/LEVEL_GENERATION.md §5); the other levels' baking is checked,

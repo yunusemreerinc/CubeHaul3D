@@ -8,7 +8,7 @@
   "description": "One parity scenario: the calls made (op, col, ready, cell) with their results (result, sent) and, after each call, what the rules report. docs/PARITY.md.",
   "name": "p19-duck-abuse",
   "scenario": "Rubber Duck with invalid and ignored input mixed into random play.",
-  "levelFile": "Assets/_CubeHaul/Levels/Content/level-08-rubber-duck.level.json",
+  "levelFile": "Assets/_CubeHaul/Tests/CubeHunt/level-08-rubber-duck.level.json",
   "edges": "bottom",
   "slotCount": 5,
   "tray": {

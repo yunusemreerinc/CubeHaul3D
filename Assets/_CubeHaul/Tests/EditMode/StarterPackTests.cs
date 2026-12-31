@@ -31,13 +31,22 @@ namespace CubeHaul.Tests.EditMode
         static ThemeSet Themes() => TestLevels.AllThemes;
 
         /// <summary>
-        /// A shelved level's board: 48 x 48, every cell filled. Pictures drawn at another size were grown to it, the drawing
-        /// as it was (Tools/level-art/pad_to_48x48.py and grow_to_48x48.py, docs/LEVEL_PACK.md §1.2).
+        /// The board of every classic level, in the game and on the shelf: 48 x 48, every cell filled. Pictures drawn at another
+        /// size were grown to it, the drawing as it was (docs/LEVEL_PACK.md §1.2, §1.6).
         /// </summary>
-        static void AssertFull48x48(LevelDefinition level)
+        static void AssertFull48x48(LevelDefinition level) =>
+            Assert.That((level.Picture.Width, level.Picture.Height, level.Picture.CubeCount), Is.EqualTo((48, 48, 48 * 48)), level.LevelId);
+
+        [Test]
+        public void EveryClassicLevelInTheGameIs48By48AndItsDifficultiesToo()
         {
-            Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), level.LevelId);
-            Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 48), level.LevelId);
+            string[] classic = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).ToArray();
+            Assert.That(classic.Length, Is.EqualTo(695));
+            foreach (string id in classic)
+            {
+                AssertFull48x48(TestLevels.Content.Get(id));
+                foreach (string key in DifficultyTiers.Keys) AssertFull48x48(TestLevels.Tiers.Get(id + "-" + key));
+            }
         }
 
         static string FileText(string levelId)
@@ -684,9 +693,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("fruits", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A fruit on a cream board with a soft shadow: 36 x 36, every cell filled, the cream the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
+                // A fruit on a cream board with a soft shadow, the cream the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.CubeCount, Is.GreaterThan(repo.Get("strawberry").Picture.CubeCount), "more cubes than cube-hunt's 527");
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#fff4dc"), "the cream board");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
@@ -920,9 +928,8 @@ namespace CubeHaul.Tests.EditMode
                     Assert.That(level.Picture.Palette.Length, Is.InRange(7, 12), e.LevelId);
                     continue;
                 }
-                // A dish on a warm peach board with a soft shadow: 36 x 36, every cell filled, the peach the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
+                // A dish on a warm peach board with a soft shadow, the peach the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#fde8d7"), "the peach board");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
@@ -1030,9 +1037,8 @@ namespace CubeHaul.Tests.EditMode
                     Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12), e.LevelId);
                     continue;
                 }
-                // An animal under a pale sky on a strip of grass: 44 x 36, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((44, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(44 * 36));
+                // An animal under a pale sky on a strip of grass, the sky the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cdeefd"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
@@ -1122,9 +1128,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("nature", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A sight under a pale sky: 44 x 36, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((44, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(44 * 36));
+                // A sight under a pale sky, the sky the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cdeefd"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 8));
             }
@@ -5103,8 +5108,8 @@ namespace CubeHaul.Tests.EditMode
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
                 int turkish = System.Array.IndexOf(StarterPack.TurkishLetterIds, e.LevelId);
                 Assert.That(level.Name, Is.EqualTo("Letter " + (turkish >= 0 ? "ÇĞİÖŞÜ".Substring(turkish, 1) : e.LevelId.Substring(7).ToUpperInvariant())));
-                // cube-hunt's design: 32 x 40, a dark background and the letter in three color bands (the Turkish ones' marks too).
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((32, 40)));
+                // cube-hunt's design: a dark background and the letter in three color bands (the Turkish ones' marks too).
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
                 Assert.That(level.Edges, Is.EqualTo(OpenEdges.Bottom));
@@ -5137,7 +5142,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That(level.ThemeId, Is.EqualTo("letters"));
                 Assert.That(level.HasMechanics, Is.False, id + ": the classic rules, with five difficulties");
                 // The capitals' board, a letter and its shadow over a scene, every cell filled.
-                Assert.That((level.Picture.Width, level.Picture.Height, level.Picture.CubeCount), Is.EqualTo((32, 40, 32 * 40)), id);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 6), id);
                 Assert.That(PictureAudit.NearestColors(level.Picture), Is.GreaterThanOrEqualTo(PictureAudit.MinColorDistance), id);
                 foreach (var other in thumbs)
@@ -5305,7 +5310,7 @@ namespace CubeHaul.Tests.EditMode
                 // The 5200 levels added from LevelsToBeAdded (mostly Easy, ten, then eighty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {
@@ -5360,7 +5365,8 @@ namespace CubeHaul.Tests.EditMode
         public void ThePreviewShowsTheLevel(string levelId)
         {
             LevelDefinition level = Repo().Get(levelId);
-            string board = Themes().Find(level.ThemeId).Visual.BoardColor.ToString();
+            // The theme that plays it: cube-hunt's ten name none of the game's in their files.
+            string board = Themes().Themes.First(t => t.LevelIds.Contains(levelId)).Visual.BoardColor.ToString();
             RgbaImage expected = LevelPreview.Render(level, board);
             Assert.That(File.Exists(StarterPack.PreviewPath(levelId)), Is.True, "run the pack tool's build to draw it");
             RgbaImage shipped = PngCodec.Decode(File.ReadAllBytes(StarterPack.PreviewPath(levelId)));

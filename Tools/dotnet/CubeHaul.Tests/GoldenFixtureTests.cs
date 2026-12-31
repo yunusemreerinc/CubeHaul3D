@@ -19,7 +19,7 @@ namespace CubeHaul.Tests.LevelFormat
     {
         static readonly string Repo = Path.GetDirectoryName(Fixtures.Root);
         const string GoldenDir = "Assets/_CubeHaul/Tests/Fixtures/Golden";
-        const string LevelsDir = "Assets/_CubeHaul/Levels/Content";
+        const string LevelsDir = EditMode.CubeHuntLevels.Dir;
 
         static string ReadRepo(string path) => new UTF8Encoding(false).GetString(File.ReadAllBytes(Path.Combine(Repo, path)));
         static JsonValue Json(string path) => JsonParser.Parse(ReadRepo(path));
