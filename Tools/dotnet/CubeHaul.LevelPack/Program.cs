@@ -359,7 +359,8 @@ namespace CubeHaul.LevelPack
         /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground), and an
         /// extra slot or none of the shuffle for a Very Easy that the presets leave below its band (a picture of many
         /// colours, padded to 48 x 48), and gentler ones for a Medium or a Hard that the presets leave out of reach (a
-        /// picture of many colours no one wins from the bottom edge alone, which would leave no Extreme below it). Levels whose
+        /// picture of many colours no one wins from the bottom edge alone, which would leave no Extreme below it), or for an
+        /// Extreme that not even a careful player wins with the presets. Levels whose
         /// difficulties were made before these keep them: they found one in the band without them.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
@@ -369,7 +370,8 @@ namespace CubeHaul.LevelPack
             new[] { (OpenEdges.All, 1.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 0.4, 5), (OpenEdges.All, 0.4, 5) },
             new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
                     (OpenEdges.Sides, 2.0, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5) },
-            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 2.0, 5), (OpenEdges.All, 3.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.0, 5),
+                    (OpenEdges.All, 1.0, 5), (OpenEdges.All, 2.0, 6), (OpenEdges.All, 3.0, 6), (OpenEdges.Sides, 2.0, 6) },
         };
 
         /// <summary>
