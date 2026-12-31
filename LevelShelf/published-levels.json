@@ -3805,7 +3805,7 @@
     { "levelId": "ma4-fibonacci-pair-sum", "themeId": "math", "sha256": "9a782349b37285aed3d8654330d8385a4f05fdada83db4bda0d24f870cb127d2" },
     { "levelId": "ma4-identity-matrix-two", "themeId": "math", "sha256": "eb71e3523e06db5a223df17e873bf6d1d405e3f9d6c6ae12c95c49c687820898" },
     { "levelId": "ma4-triangular-number-dots", "themeId": "math", "sha256": "3bb02c3920c0f27caeb1ec99573458192ac4fc5e8d3e5808da3237e1b72a3eff" },
-    { "levelId": "ma4-and-or-truth-tables", "themeId": "math", "sha256": "b4efb3deb55450b7e1bdb5b11854704cbde09457b2c306f374a180637f25b499" },
+    { "levelId": "ma4-and-or-truth-tables", "themeId": "math", "sha256": "04070ebea2559685911dddae72dcad95374b05a4eb5339f24ae719ca4bf0d193" },
     { "levelId": "ma4-exponential-linear-curves", "themeId": "math", "sha256": "0e3571e787a09ef5b43e0b3d23e9e4d636d71e12abb2abfef8bb707134c6d55e" },
     { "levelId": "ma4-directed-closed-cycle", "themeId": "math", "sha256": "dbbe5f3867804993bab1d5f30f54cdc4fc521d7156b37cb7111eb7ff7dac2619" },
     { "levelId": "ma4-dashed-fold-reflection", "themeId": "math", "sha256": "6e17d66d87f1b5caaeb1b79481bf493e78c8050c2e4c967f9eea603836e5dfc7" },
