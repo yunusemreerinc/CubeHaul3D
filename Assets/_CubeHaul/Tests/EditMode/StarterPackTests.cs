@@ -31,24 +31,9 @@ namespace CubeHaul.Tests.EditMode
         static ThemeSet Themes() => TestLevels.AllThemes;
 
         /// <summary>
-        /// A picture drawn 48 x 36 and given to Tools/level-art/pad_to_48x48.py: 48 x 48 when its top row and its bottom
-        /// row are each one colour (the top row six more times above, the bottom row six more times below), else left
-        /// 48 x 36 (a drawing on its top or bottom edge). Every cell filled either way.
+        /// The board of every classic level, in the game and on the shelf: 48 x 48, every cell filled. Pictures drawn at another
+        /// size were grown to it, the drawing as it was (docs/LEVEL_PACK.md §1.2, §1.6).
         /// </summary>
-        static void AssertDrawn48x36OrPadded(LevelDefinition level)
-        {
-            PictureDefinition p = level.Picture;
-            bool OneColour(int y, int rows) => Enumerable.Range(y * 48, rows * 48).All(i => p.Cells[i] == p.Cells[y * 48]);
-            Assert.That(p.Width, Is.EqualTo(48), level.LevelId);
-            Assert.That(p.Height, Is.EqualTo(48).Or.EqualTo(36), level.LevelId);
-            Assert.That(p.CubeCount, Is.EqualTo(48 * p.Height), level.LevelId);
-            if (p.Height == 48)
-                Assert.That(OneColour(0, 7) && OneColour(41, 7), Is.True, level.LevelId + ": padded with its one-colour top and bottom rows");
-            else
-                Assert.That(OneColour(0, 1) && OneColour(35, 1), Is.False, level.LevelId + ": both edges one colour, so it should be 48 x 48");
-        }
-
-        /// <summary>The size of every classic level in the game (Tools/level-art/grow_to_48x48.py), every cell filled.</summary>
         static void AssertFull48x48(LevelDefinition level) =>
             Assert.That((level.Picture.Width, level.Picture.Height, level.Picture.CubeCount), Is.EqualTo((48, 48, 48 * 48)), level.LevelId);
 
@@ -115,11 +100,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("numbers", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // cube-hunt's design: a dark background and the digits in three color bands, 32 x 40 for one digit and
-                // 56 x 40 for two (the glyphs side by side).
+                // cube-hunt's design: a dark background and the digits in three color bands, one glyph or two side by side.
                 int number = int.Parse(e.LevelId.Substring("number-".Length), System.Globalization.CultureInfo.InvariantCulture);
                 Assert.That(e.Name, Is.EqualTo("Number " + number));
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((number < 10 ? 32 : 56, 40)), e.LevelId);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#252b50"), "the background");
             }
@@ -179,9 +163,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("math", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A chalkboard: 40 x 40, a dark green background and the sign in up to three chalk colours.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                // A chalkboard: 48 x 48, a dark green background and the sign in up to three chalk colours.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.InRange(2, 4));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1f3a33"), "the chalkboard");
             }
@@ -242,9 +225,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("geometry", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A blueprint: 40 x 40, a blue background, the shape in a light outline and three colours.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                // A blueprint: 48 x 48, a blue background, the shape in a light outline and three colours.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(5));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1b3a5c"), "the blueprint");
             }
@@ -296,9 +278,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("elements", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // An element's square: 40 x 40, a dark background (also the ink of the symbol), its group's fill and rim.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                // An element's square: 48 x 48, a dark background (also the ink of the symbol), its group's fill and rim.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.EqualTo(3));
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1d2333"), "the background");
             }
@@ -354,9 +335,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("planets", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A body on the night sky: 44 x 44, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((44, 44)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(44 * 44));
+                // A body on the night sky: 48 x 48, every cell filled, the sky the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#0f1530"), "the night sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 7));
             }
@@ -427,9 +407,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("traffic-signs", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A sign on its post against the sky: 40 x 40, every cell filled, the sky the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((40, 40)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(1600));
+                // A sign on its post against the sky: 48 x 48, every cell filled, the sky the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#bfe3f5"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 7));
             }
@@ -490,9 +469,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("construction", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A machine on a building site: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over
+                // A machine on a building site: 48 x 48, sky over
                 // dirt, every cell filled, the sky the first colour.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 // Deeper where the pale one was taken for another light colour of the machine (docs/LEVEL_PACK.md §1.3).
                 bool pale = new[] { "construction-hard-hat", "construction-jackhammer", "construction-forklift", "construction-scissor-lift" }.Contains(e.LevelId);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo(pale ? "#cdeefd" : "#a9dcf5"), e.LevelId + ": the sky");
@@ -553,10 +532,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sea-life", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A creature under water: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sea over sand,
+                // A creature under water: 48 x 48, sea over sand,
                 // every cell filled, the sea in every picture (the first colour of all but the Sea Otter, floating at
                 // the surface under a pale sky).
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#2f8fd1"), "the sea");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
@@ -617,10 +596,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("space", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // Out in space: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), a starry night sky,
+                // Out in space: 48 x 48, a starry night sky,
                 // every cell filled, the sky in every picture (the first colour of all but the Exoplanet, which fills
                 // most of its board).
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#141a3a"), "the night sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10));
             }
@@ -773,9 +752,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("vegetables", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A vegetable on a pale green board with a soft shadow: 36 x 36, every cell filled, the board the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((36, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(36 * 36));
+                // A vegetable on a pale green board with a soft shadow: 48 x 48, every cell filled, the board the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#eef6e0"), "the pale green board");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
             }
@@ -835,9 +813,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("amusement-park", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A fairground sight: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over grass,
+                // A fairground sight: 48 x 48, sky over grass,
                 // every cell filled, the sky the first colour.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#bde4ff"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
             }
@@ -1323,12 +1301,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("boats", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A boat on the water: sky over the sea, every cell filled, the sky the first colour. 48 x 48: the 48 x 36
-                // picture with six more rows of sky above and six of sea below (Tools/level-art/pad_to_48x48.py), but
-                // the Tugboat, whose smoke reaches the top edge, stays 48 x 36.
-                int height = e.LevelId == "boat-tugboat" ? 36 : 48;
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, height)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * height));
+                // A boat on the water: sky over the sea, every cell filled, the sky the first colour. 48 x 48.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cfeaff"), "the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#2f7fc1"), "the sea");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
@@ -1395,9 +1369,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("aircraft", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // In the sky: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), a few clouds, every cell
+                // In the sky: 48 x 48, a few clouds, every cell
                 // filled, the sky the first colour.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#a9d8ff"), "the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 11));
             }
@@ -1464,10 +1438,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("land-vehicles", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // On the road: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over a road, every
+                // On the road: 48 x 48, sky over a road, every
                 // cell filled, the sky in every picture (the first colour of all but the Subway Train, mostly its dark
                 // tunnel).
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cde9fb"), "the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#7d8597"), "the road");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
@@ -1523,9 +1497,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("instruments", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // On stage: 48 x 36, a lavender wall over a wooden stage, every cell filled, the wall the first colour.
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                // On stage: 48 x 48, a lavender wall over a wooden stage, every cell filled, the wall the first colour.
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#efe6ff"), "the wall");
                 Assert.That(level.Picture.Palette, Does.Contain("#c8935a"), "the stage");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 13));
@@ -1598,10 +1571,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sports", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled. The equipment is in
+                // 48 x 48, every cell filled. The equipment is in
                 // the gym (a pale wall over a wooden court, the wall the first colour); each scene paints its own
                 // place: a court, a pitch, a beach, a pool, a slope, a wave.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 if (!StarterPack.SportSceneIds.Contains(e.LevelId))
                 {
                     Assert.That(level.Picture.Palette[0], Is.EqualTo(BluerWalls.Contains(e.LevelId) ? "#bfe0ea" : "#e6eef6"), e.LevelId + ": the wall");
@@ -1668,9 +1641,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("new-year", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A snowy night: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled, the
+                // A snowy night: 48 x 48, every cell filled, the
                 // night the first colour, the snow kept apart from white.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#1d2b5a"), "the night");
                 Assert.That(level.Picture.Palette, Does.Contain("#d6e2f5"), "the snow");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
@@ -1733,9 +1706,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("halloween", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // A purple night over a dark hill: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every
+                // A purple night over a dark hill: 48 x 48, every
                 // cell filled, the night the first colour.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#3b2a5c"), "the night");
                 Assert.That(level.Picture.Palette, Does.Contain("#1f3a33"), "the hill");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
@@ -1797,9 +1770,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("zoo", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // At the zoo: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), sky over grass (the
+                // At the zoo: 48 x 48, sky over grass (the
                 // hippo's pool covers it all), every cell filled, the sky the first colour.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#bfe3f5"), "the sky");
                 Assert.That(level.Picture.Palette.Contains("#6cbf4a") || level.Picture.Palette.Contains("#3f8fd1"), Is.True, e.LevelId + ": grass or water");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 11));
@@ -1864,11 +1837,11 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("sky", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled, the sky the first
+                // 48 x 48, every cell filled, the sky the first
                 // colour (the storm front's wall of cloud before it) and its own ground under it (the wet hills under
                 // the half moon).
                 string own = e.LevelId == "sky-storm-front" ? "#5f6f86" : level.Picture.Palette[0];
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(skies.Keys, Does.Contain(own), e.LevelId + ": a sky");
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "sky-half-moon" ? "#33503a" : skies[own]), e.LevelId + ": its ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(3, 11));
@@ -1932,11 +1905,11 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("robots", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // In the workshop: 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), a pale wall over a
+                // In the workshop: 48 x 48, a pale wall over a
                 // dark floor, every cell filled, the wall the first colour (the underwater robot's sea and the space
                 // robot's space instead, with no floor in space).
                 bool sea = e.LevelId == "robot-underwater-robot", space = e.LevelId == "robot-space-robot";
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo(sea ? "#3f8fd1" : space ? "#1d2333" : BluerWalls.Contains(e.LevelId) ? "#c4d1e0" : "#dfe6ee"), e.LevelId + ": the wall");
                 if (!space) Assert.That(level.Picture.Palette, Does.Contain("#4a5263"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 11));
@@ -1998,11 +1971,11 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("dinosaurs", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), a pale prehistoric sky over sandy
+                // 48 x 48, a pale prehistoric sky over sandy
                 // ground, every cell filled (the plesiosaur's sea under a blue sky, the mosasaur deep under water, the
                 // fossil dig's brown earth).
                 string sky = e.LevelId == "dino-plesiosaur" ? "#7fc8f0" : e.LevelId == "dino-mosasaur" ? "#1f4f8a" : "#cdeef2";
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain(sky), e.LevelId + ": the sky");
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "dino-fossil-dig" ? "#a0703a" : "#d9b26f"), e.LevelId + ": the sand");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 13));
@@ -2068,8 +2041,8 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("weather", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled.
-                AssertDrawn48x36OrPadded(level);
+                // 48 x 48, every cell filled.
+                AssertFull48x48(level);
                 // (A storm can gather over a grey day, a weather station's clouds can be grey: some sky has its own ground.)
                 Assert.That(skies.Keys.Any(k => level.Picture.Palette.Contains(k) && level.Picture.Palette.Contains(skies[k])), Is.True, e.LevelId + ": a sky over its own ground");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 11));
@@ -2131,12 +2104,12 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("continents", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the blue sea with
+                // 48 x 48, every cell filled: the blue sea with
                 // lines of latitude or longitude (none on the close-up maps of a sea or an island; the Caribbean's warm
                 // shallow sea fills its map).
                 bool closeUp = new[] { "continent-mediterranean-sea", "continent-caribbean-sea", "continent-madagascar",
                     "continent-iceland", "continent-iberian-peninsula", "continent-arabian-peninsula" }.Contains(e.LevelId);
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "continent-caribbean-sea" ? "#3fc9c9" : "#2f7fd1"), e.LevelId + ": the sea");
                 if (!closeUp) Assert.That(level.Picture.Palette, Does.Contain("#5aa0e6"), e.LevelId + ": the grid lines");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10));
@@ -2200,10 +2173,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("clocks", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: indoors a warm wall
+                // 48 x 48, every cell filled: indoors a warm wall
                 // over a wooden floor, the sundial, the clock tower and the station clock outdoors under the sky over
                 // grass.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 bool outdoors = e.LevelId == "clock-sundial" || e.LevelId == "clock-clock-tower" || e.LevelId == "clock-station-clock";
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#9fd4f5" : "#f2e3c6"), e.LevelId + ": the sky or the wall");
                 Assert.That(level.Picture.Palette, Does.Contain(outdoors ? "#5aa64a" : "#9c6b3e"), e.LevelId + ": the grass or the floor");
@@ -2274,8 +2247,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("professions", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                AssertFull48x48(level);
                 tones.Add(skins.Single(level.Picture.Palette.Contains));
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15));
             }
@@ -2340,10 +2312,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("energy", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the sky over grass
+                // 48 x 48, every cell filled: the sky over grass
                 // (the wind turbine's hills cover it all), the oil pump's desert sand or the sea of the waves and the
                 // tidal turbine.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
                 string ground = e.LevelId == "energy-oil-pump" ? "#e0c07a" : e.LevelId == "energy-wave-energy" || e.LevelId == "energy-tidal-turbine" ? "#2f6fd1" : e.LevelId == "energy-wind-turbine" ? "#4c9a3e" :
                     e.LevelId == "energy-electric-pylon" || e.LevelId == "energy-charging-station" || e.LevelId == "energy-biogas" ? "#86bf5a" : "#5aa64a";
@@ -2414,9 +2386,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("buildings", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the sky over grass,
+                // 48 x 48, every cell filled: the sky over grass,
                 // the igloo's snow or the sea under the lighthouse and the bridge.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#9fd4f5"), e.LevelId + ": the sky");
                 string ground = e.LevelId == "building-igloo" ? "#c9d9ee" : e.LevelId == "building-lighthouse" || e.LevelId == "building-suspension-bridge" ? "#2f6fd1" : "#5aa64a";
                 Assert.That(level.Picture.Palette, Does.Contain(ground), e.LevelId + ": its ground");
@@ -2484,11 +2456,10 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("retro", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 36, every cell filled: a teal wall (the disco's dark one for the disco ball and the roller disco)
+                // 48 x 48, every cell filled: a teal wall (the disco's dark one for the disco ball and the roller disco)
                 // over an orange wooden floor (the phone booth's pavement outside).
                 bool disco = e.LevelId == "retro-disco-ball" || e.LevelId == "retro-roller-disco";
-                Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 36)));
-                Assert.That(level.Picture.CubeCount, Is.EqualTo(48 * 36));
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain(disco ? "#2b2350" : "#8fd0c8"), e.LevelId + ": the wall");
                 Assert.That(level.Picture.Palette, Does.Contain(e.LevelId == "retro-phone-booth" ? "#9aa1ad" : "#c9773e"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 12));
@@ -2557,9 +2528,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("spacecraft", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: starry space, over
+                // 48 x 48, every cell filled: starry space, over
                 // the Moon, Mars or the Earth where a craft lands or lifts off.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#0f1640"), e.LevelId + ": space");
                 Assert.That(level.Picture.Palette, Does.Contain("#ffffff"), e.LevelId + ": the stars");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 13));
@@ -2625,9 +2596,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("architecture", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a structure under a
+                // 48 x 48, every cell filled: a structure under a
                 // daytime sky.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#a9d8f5"), e.LevelId + ": the sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12));
             }
@@ -2692,9 +2663,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("toys", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a toy in a
+                // 48 x 48, every cell filled: a toy in a
                 // playroom, a cream wall over a wooden floor.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#fbe7c6"), e.LevelId + ": the wall");
                 Assert.That(level.Picture.Palette, Does.Contain("#c98b52"), e.LevelId + ": the floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14));
@@ -2762,9 +2733,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("communication", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a device over a
+                // 48 x 48, every cell filled: a device over a
                 // pale blue backdrop, on a desk or on the ground.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cfe0f0"), e.LevelId + ": the backdrop");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14));
             }
@@ -2829,9 +2800,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("computers", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a machine or a part
+                // 48 x 48, every cell filled: a machine or a part
                 // over a lavender backdrop, on a desk.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#ddd6f3"), e.LevelId + ": the backdrop");
                 Assert.That(level.Picture.Palette, Does.Contain("#a07850"), e.LevelId + ": the desk");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
@@ -2896,9 +2867,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("kitchen", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a kitchen tool
+                // 48 x 48, every cell filled: a kitchen tool
                 // against a mint wall, on a worktop.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d6ede4"), e.LevelId + ": the wall");
                 Assert.That(level.Picture.Palette, Does.Contain("#9c7a5a"), e.LevelId + ": the worktop");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
@@ -2963,9 +2934,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("garden", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a garden tool under
+                // 48 x 48, every cell filled: a garden tool under
                 // a pale sky, on the grass.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cde9f7"), e.LevelId + ": the sky");
                 Assert.That(level.Picture.Palette, Does.Contain("#6dbb45"), e.LevelId + ": the grass");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 10));
@@ -3032,9 +3003,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("flowers", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a flower against a
+                // 48 x 48, every cell filled: a flower against a
                 // soft green background, in a bed of earth.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cfe8d4"), e.LevelId + ": the background");
                 Assert.That(level.Picture.Palette, Does.Contain("#8a5a3c"), e.LevelId + ": the earth");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
@@ -3101,9 +3072,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("plants", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a plant against a
+                // 48 x 48, every cell filled: a plant against a
                 // warm cream background, on brown earth.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f3e6cf"), e.LevelId + ": the background");
                 Assert.That(level.Picture.Palette, Does.Contain("#8c6a48"), e.LevelId + ": the earth");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
@@ -3168,9 +3139,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("gifts", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a gift against a
+                // 48 x 48, every cell filled: a gift against a
                 // pale lilac background, on a plum table.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e2d4f0"), e.LevelId + ": the background");
                 Assert.That(level.Picture.Palette, Does.Contain("#6d4a8f"), e.LevelId + ": the table");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 9));
@@ -3235,9 +3206,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cells", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a cell under the
+                // 48 x 48, every cell filled: a cell under the
                 // microscope, on the pale cream field of light.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f3efdc"), e.LevelId + ": the field of light");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3302,9 +3273,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("organs", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: an organ as in an
+                // 48 x 48, every cell filled: an organ as in an
                 // anatomy chart, on a pale clinic blue.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d8ecf2"), e.LevelId + ": the chart's blue");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3371,9 +3342,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("hospital", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a hospital thing on
+                // 48 x 48, every cell filled: a hospital thing on
                 // the pale mint of the wards.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d3ece2"), e.LevelId + ": the wards' mint");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3438,9 +3409,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("school", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a school thing on
+                // 48 x 48, every cell filled: a school thing on
                 // the pale yellow of the classroom wall.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f4ecc8"), e.LevelId + ": the classroom wall");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3508,9 +3479,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("university", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a university thing
+                // 48 x 48, every cell filled: a university thing
                 // on a pale lavender.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e2def0"), e.LevelId + ": the pale lavender");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3575,9 +3546,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("factory", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a factory thing on
+                // 48 x 48, every cell filled: a factory thing on
                 // a pale concrete grey.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e6e1d6"), e.LevelId + ": the concrete floor");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3647,9 +3618,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("airport", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: an airport thing on
+                // 48 x 48, every cell filled: an airport thing on
                 // a pale sky blue (but the airplane window, whose cabin wall fills the board).
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 if (e.LevelId != "apt-airplane-window")
                     Assert.That(level.Picture.Palette, Does.Contain("#dbe9f4"), e.LevelId + ": the pale sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
@@ -3718,9 +3689,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("library", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a library thing on
+                // 48 x 48, every cell filled: a library thing on
                 // a pale sage green.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d5e3cf"), e.LevelId + ": the pale sage");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3790,9 +3761,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("museum", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a museum thing on a
+                // 48 x 48, every cell filled: a museum thing on a
                 // pale mauve gallery wall.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e6dce6"), e.LevelId + ": the gallery wall");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3860,9 +3831,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("hotel", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a hotel thing on a
+                // 48 x 48, every cell filled: a hotel thing on a
                 // pale peach.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f1e0d2"), e.LevelId + ": the pale peach");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3924,9 +3895,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("puzzles", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a puzzle, most on a
+                // 48 x 48, every cell filled: a puzzle, most on a
                 // pale pink (the nonogram's page fills its board).
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 if (e.LevelId != "pzl-nonogram") Assert.That(level.Picture.Palette, Does.Contain("#f7dde6"), e.LevelId + ": the pale pink");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -3989,9 +3960,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("mythical-creatures", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a creature on a
+                // 48 x 48, every cell filled: a creature on a
                 // pale olive.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e3e6c6"), e.LevelId + ": the pale olive");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4053,9 +4024,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("element-monsters", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a monster on a pale
+                // 48 x 48, every cell filled: a monster on a pale
                 // sand.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e9e2cf"), e.LevelId + ": the pale sand");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4119,9 +4090,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cute-monsters", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a monster on a pale
+                // 48 x 48, every cell filled: a monster on a pale
                 // lime.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#ecf6c8"), e.LevelId + ": the pale lime");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4161,7 +4132,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("valentines", e.Name)));
                 // Every picture was made 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.InRange(6, 13), e.LevelId);
             }
         }
@@ -4195,7 +4166,7 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("birthday", e.Name)));
                 // Every picture was made 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12), e.LevelId);
             }
         }
@@ -4329,9 +4300,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("neighborhood", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a shop under a
+                // 48 x 48, every cell filled: a shop under a
                 // pale sky.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cddff2"), e.LevelId + ": the pale sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4363,9 +4334,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("bazaar", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a sight of the
+                // 48 x 48, every cell filled: a sight of the
                 // market on a pale straw.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f4e9d3"), e.LevelId + ": the pale straw");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4396,9 +4367,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("social", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing of
+                // 48 x 48, every cell filled: a thing of
                 // social media on a pale periwinkle.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d9e1fa"), e.LevelId + ": the pale periwinkle");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4429,9 +4400,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("indoor-signs", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a sign on a
+                // 48 x 48, every cell filled: a sign on a
                 // pale mint wall.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d6ebe0"), e.LevelId + ": the pale mint wall");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4462,9 +4433,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("laundry-symbols", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a care label on
+                // 48 x 48, every cell filled: a care label on
                 // a pale rose.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f3d7df"), e.LevelId + ": the pale rose");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4496,9 +4467,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("chores", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a job about
+                // 48 x 48, every cell filled: a job about
                 // the house on a pale peach.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#fbe1cf"), e.LevelId + ": the pale peach");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4533,9 +4504,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("weekend", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a way to spend a day
+                // 48 x 48, every cell filled: a way to spend a day
                 // off, with the theme's pale lemon as its light.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#fbf0b8"), e.LevelId + ": the pale lemon");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4570,9 +4541,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("seasonal-chores", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a job of the
+                // 48 x 48, every cell filled: a job of the
                 // year, on the theme's pale sage.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#e2e8cb"), e.LevelId + ": the pale sage");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4606,9 +4577,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cafe", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // 48 x 48, every cell filled: a thing
                 // of the cafe, on the theme's pale latte.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#f5e2cb"), e.LevelId + ": the pale latte");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4643,9 +4614,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("delivery", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // 48 x 48, every cell filled: a thing
                 // a parcel meets, on the theme's pale ice blue.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d6e4f0"), e.LevelId + ": the pale ice blue");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -4967,9 +4938,9 @@ namespace CubeHaul.Tests.EditMode
                 LevelDefinition level = repo.Get(e.LevelId);
                 Assert.That(level, Is.Not.Null, e.LevelId);
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("gym", e.Name)));
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: a thing
+                // 48 x 48, every cell filled: a thing
                 // to train with, on the theme's pale mint.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#cdeee0"), e.LevelId + ": the pale mint");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -5084,9 +5055,9 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("emojis", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
-                // 48 x 48 (48 x 36 if a drawing reaches the top or bottom edge), every cell filled: the emoji on soft
+                // 48 x 48, every cell filled: the emoji on soft
                 // lilac.
-                AssertDrawn48x36OrPadded(level);
+                AssertFull48x48(level);
                 Assert.That(level.Picture.Palette, Does.Contain("#d6cdea"), e.LevelId + ": the lilac background");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(2, 10));
                 // By difficulty: never easier than the one before.

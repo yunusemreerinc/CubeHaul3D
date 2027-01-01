@@ -63,7 +63,7 @@ namespace CubeHaul.LevelPack
                             : Tiers(args.Contains("--check"), args.Contains("--rebuild"), Named("--redo"), Named("--outside"));
                     case "repaint":
                         if (args.Length < 2) break;
-                        return Repaint(args[1].Split(',', StringSplitOptions.RemoveEmptyEntries));
+                        return Repaint(args[1].Split(',', StringSplitOptions.RemoveEmptyEntries), args.Contains("--new-tray"));
                     case "previews":
                         return onShelf ? ShelfPreviews(Named("--levels")) : Previews(args.Contains("--check"));
                     case "mechanics":
@@ -82,7 +82,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id [--new-tray] | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -359,7 +359,8 @@ namespace CubeHaul.LevelPack
         /// shuffles for an Easy that the presets leave a walkover (a 48 x 48 picture padded with sky or ground), and an
         /// extra slot or none of the shuffle for a Very Easy that the presets leave below its band (a picture of many
         /// colours, padded to 48 x 48), and gentler ones for a Medium or a Hard that the presets leave out of reach (a
-        /// picture of many colours no one wins from the bottom edge alone, which would leave no Extreme below it). Levels whose
+        /// picture of many colours no one wins from the bottom edge alone, which would leave no Extreme below it), or for an
+        /// Extreme that not even a careful player wins with the presets. Levels whose
         /// difficulties were made before these keep them: they found one in the band without them.
         /// </summary>
         static readonly (OpenEdges edges, double shuffle, int slots)[][] TierFallback =
@@ -369,7 +370,8 @@ namespace CubeHaul.LevelPack
             new[] { (OpenEdges.All, 1.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5), (OpenEdges.Sides, 0.4, 5), (OpenEdges.All, 0.4, 5) },
             new[] { (OpenEdges.Sides, 1.0, 5), (OpenEdges.All, 1.0, 5), (OpenEdges.Bottom, 1.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5),
                     (OpenEdges.Sides, 2.0, 5), (OpenEdges.All, 2.0, 5), (OpenEdges.Sides, 0.6, 5), (OpenEdges.All, 0.6, 5) },
-            new (OpenEdges, double, int)[0],
+            new[] { (OpenEdges.All, 2.0, 5), (OpenEdges.All, 3.0, 5), (OpenEdges.Sides, 1.5, 5), (OpenEdges.All, 1.5, 5), (OpenEdges.Sides, 1.0, 5),
+                    (OpenEdges.All, 1.0, 5), (OpenEdges.All, 2.0, 6), (OpenEdges.All, 3.0, 6), (OpenEdges.Sides, 2.0, 6) },
         };
 
         /// <summary>
@@ -397,7 +399,8 @@ namespace CubeHaul.LevelPack
         /// (with --check, each file must come out the same from its settings); --rebuild makes them all again (and the
         /// published-tiers lock with them: only before the difficulties ship).
         /// --redo id,id makes these levels' difficulties again (their picture changed on purpose, or a difficulty plays like
-        /// another one): their tier-lock entries keep their place and take the new fingerprints.
+        /// another one): their tier-lock entries keep their place and take the new fingerprints. A level that finds no five
+        /// new ones keeps those it had and is named at the end; the others are written all the same.
         /// --outside id,id does the same for levels whose background has to keep out of the object from now on
         /// (<see cref="DifficultyTiers.OutsideOnly"/>).
         /// With --shelf, all of this on the shelved levels.
@@ -417,10 +420,16 @@ namespace CubeHaul.LevelPack
             }
             // --redo: these levels' difficulties are made again; their tier-lock entries keep their place and take the new
             // fingerprints.
+            var old = new Dictionary<string, string>();
             foreach (string id in redo)
                 foreach (string key in DifficultyTiers.Keys)
                     foreach (string f in new[] { id + "-" + key + LevelFiles.Extension, id + "-" + key + LevelFiles.Extension + ".meta" })
-                        if (File.Exists(Path.Combine(TiersDir, f))) File.Delete(Path.Combine(TiersDir, f));
+                    {
+                        string path = Path.Combine(TiersDir, f);
+                        if (!File.Exists(path)) continue;
+                        old[path] = File.ReadAllText(path);
+                        File.Delete(path);
+                    }
             // The retired levels keep their difficulties (they are never made again: their files stay as published).
             // A level with mechanics has no difficulties: its rules sit on one picture and one checked tray (Task 60).
             var bases = themes.Themes.SelectMany(t => t.LevelIds.Select(id => (theme: t.ThemeId, id))).Where(b => repo.Get(b.id)?.HasMechanics != true)
@@ -488,10 +497,17 @@ namespace CubeHaul.LevelPack
             foreach (var b in bases)
                 if (log.TryGetValue(b.id, out string line)) Console.WriteLine($"{b.id}: {line}");
             foreach (var kv in log.Where(kv => !result.ContainsKey(kv.Key))) Console.Error.WriteLine($"{kv.Key}: {kv.Value}");
-            if (failures > 0) return 1;
+            foreach (string id in redo.Where(id => !result.ContainsKey(id)))
+            {
+                // Its five as they were, when it had them.
+                string[] ids = DifficultyTiers.Keys.Select(k => id + "-" + k).ToArray();
+                if (!bases.Any(b => b.id == id)) throw new FormatException($"no level \"{id}\" in the themes");
+                if (!ids.All(t => old.ContainsKey(Path.Combine(TiersDir, t + LevelFiles.Extension)))) continue;
+                foreach (KeyValuePair<string, string> f in old.Where(f => ids.Any(t => Path.GetFileName(f.Key).StartsWith(t + ".")))) File.WriteAllText(f.Key, f.Value);
+                result[id] = ids;
+            }
+            if (bases.Any(b => !result.ContainsKey(b.id)) || (redo.Length == 0 && failures > 0)) return 1;
 
-            foreach (string id in redo)
-                if (!result.ContainsKey(id)) throw new FormatException($"no level \"{id}\" in the themes");
             DifficultyTiers set = DifficultyTiers.Of(bases.Select(b => new KeyValuePair<string, string[]>(b.id, result[b.id])), OutsideOnly);
             if (set.Problems.Count > 0) throw new FormatException("difficulties: " + string.Join("; ", set.Problems));
             File.WriteAllText(DifficultiesPath, DifficultyTiers.Write(set));
@@ -500,8 +516,8 @@ namespace CubeHaul.LevelPack
             if (redo.Length > 0) Relock(TiersLockPath, redo.SelectMany(id => result[id]).Select(id => Path.Combine(TiersDir, id + LevelFiles.Extension)));
             if (onShelf)
             {
-                Console.WriteLine($"LevelShelf/difficulties.json: {set.Levels.Count} levels; {redo.Length} made again");
-                return 0;
+                Console.WriteLine($"LevelShelf/difficulties.json: {set.Levels.Count} levels; {redo.Length} made again, {failures} without a tray");
+                return failures > 0 ? 1 : 0;
             }
             WriteMeta("Assets/_CubeHaul/Levels/difficulties.json");
             LevelRepository tiers = LevelRepository.LoadDirectory(TiersDir).ThrowIfErrors();
@@ -513,7 +529,7 @@ namespace CubeHaul.LevelPack
             WriteMeta("Assets/_CubeHaul/Levels/published-tiers.json");
             Console.WriteLine($"difficulties.json: {set.Levels.Count} levels; published-tiers.json: {added.Count} added");
             WriteLibrary();
-            return 0;
+            return failures > 0 ? 1 : 0;
         }
 
         /// <summary>
@@ -571,9 +587,11 @@ namespace CubeHaul.LevelPack
         /// written over its file; its place in its theme and in the lock stays. The order of a theme's levels is their win
         /// rate, and other colours or cells give another tray: when the level's own settings no longer give the win rate it
         /// had, the seed (then the shuffle, the open edges, the slots) that does is looked for and written in the pack. Its
-        /// difficulties are not made here (tiers --recolor or --redo).
+        /// difficulties are not made here (tiers --recolor or --redo). A level no settings give that win rate again is left as
+        /// it was and named at the end; the others are written all the same. newTray: the tray must also be one that neither the
+        /// level nor its other skin tones (emoji-…, emoji-…-t1 to -t5) have now: each tone is a puzzle of its own.
         /// </summary>
-        static int Repaint(string[] ids)
+        static int Repaint(string[] ids, bool newTray)
         {
             var entries = new Dictionary<string, (LevelPackEntry entry, string pack)>();
             foreach (string pack in Directory.GetFiles(Path.Combine(root, "LevelSources"), "pack.json", SearchOption.AllDirectories))
@@ -587,6 +605,7 @@ namespace CubeHaul.LevelPack
                 if (!files.ContainsKey(id)) throw new FormatException($"no level file for \"{id}\"");
             }
             object gate = new object();
+            var failed = new System.Collections.Concurrent.ConcurrentDictionary<string, string>();
             System.Threading.Tasks.Parallel.ForEach(ids, id =>
             {
                 (LevelPackEntry e, string pack) = entries[id];
@@ -595,20 +614,30 @@ namespace CubeHaul.LevelPack
                 RgbaImage image = PngCodec.Decode(File.ReadAllBytes(Path.Combine(Path.GetDirectoryName(pack), e.Image)));
                 PictureDefinition picture = Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).Picture;
                 var finder = new TrayFinder(picture);
+                static string TrayOf(LevelDefinition d) => string.Join("|", d.Tray.Columns.Select(c => string.Join(" ", c.Select(x => $"{x.Color}:{x.Count}"))));
+                string family = Regex.Replace(id, "-t[1-5]$", "");
+                var taken = new HashSet<string>(!newTray ? new string[0] : files.Keys.Where(k => Regex.Replace(k, "-t[1-5]$", "") == family)
+                    .Select(k => TrayOf(LevelDefinitionReader.Read(File.ReadAllText(files[k])).Level)));
                 LevelDraft Try(int n, double s, OpenEdges o, int slotCount)
                 {
                     (e.Seed, e.Shuffle, e.Edges, e.SlotCount) = (n, s, o, slotCount);
                     GenerationOptions options = GenerationOptions.For(Levels.Editing.LevelPack.Draft(e, image.Rgba, image.Width, image.Height, false).ToDefinition());
                     if (finder.Build(options, out double quick) == null || Math.Abs(quick - win) >= 0.005) return null;
                     LevelDraft d = Make(e, pack, out List<string> problems);
-                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && CarefulWinsAtBothSpeeds(d.ToDefinition()) ? d : null;
+                    return problems.Count == 0 && Math.Abs(d.Difficulty.WinRate - win) < 0.005 && !taken.Contains(TrayOf(d.ToDefinition())) && CarefulWinsAtBothSpeeds(d.ToDefinition()) ? d : null;
                 }
                 LevelDraft made = Try(seed, shuffle, edges, slots);
+                // Thirty seeds of every setting first; a rare win rate (one game lost of 24) can take many more.
+                foreach ((int from, int to) in new[] { (1, 30), (31, 300) })
                 foreach (int slotCount in new[] { slots, 5, 6, 4 }.Distinct())
                 foreach (OpenEdges o in new[] { edges, OpenEdges.All, OpenEdges.Sides, OpenEdges.Bottom }.Distinct())
                     foreach (double s in new[] { shuffle, 0.2, 0.6, 1, 1.5, 2, 3 }.Distinct())
-                        for (int n = 1; n <= 30 && made == null; n++) made = Try(n, s, o, slotCount);
-                if (made == null) throw new FormatException($"{id}: no settings give its win rate, {win:0.00}, again");
+                        for (int n = from; n <= to && made == null; n++) made = Try(n, s, o, slotCount);
+                if (made == null)
+                {
+                    failed[id] = $"no settings give its win rate, {win:0.00}, again";
+                    return;
+                }
                 File.WriteAllText(files[id], made.ToJson());
                 LevelDefinition now = made.ToDefinition();
                 WritePicture(Path.Combine(PreviewDir, id + ".png"), LevelPreview.Render(now, themes.Themes.First(t => t.LevelIds.Contains(id)).Visual?.BoardColor.ToString()));
@@ -629,8 +658,9 @@ namespace CubeHaul.LevelPack
                     Console.WriteLine($"{id}: win {win:0.00}, seed {seed} -> {e.Seed}, shuffle {shuffle} -> {e.Shuffle}, edges {edges} -> {e.Edges}, slots {slots} -> {e.SlotCount}");
                 }
             });
-            Relock(LockPath, ids.Select(id => files[id]));
-            return 0;
+            Relock(LockPath, ids.Where(id => !failed.ContainsKey(id)).Select(id => files[id]));
+            foreach (KeyValuePair<string, string> f in failed.OrderBy(f => f.Key, StringComparer.Ordinal)) Console.Error.WriteLine($"{f.Key}: {f.Value}");
+            return failed.Count > 0 ? 1 : 0;
         }
 
         /// <summary>The level id in a level file's name ("level-0012-fish.level.json").</summary>

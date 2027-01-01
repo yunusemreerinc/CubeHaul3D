@@ -213,15 +213,6 @@ namespace CubeHaul.Tests.EditMode
             return Math.Sqrt(dr * dr + dg * dg + db * db);
         }
 
-        /// <summary>
-        /// Two of the shelf's levels whose Very Easy is won just less often than Easy asks for in its file's 24 games (83 and
-        /// 88%; 91 and 89% of 960 games; docs/DIFFICULTY.md). Their five still each get harder.
-        /// </summary>
-        static readonly HashSet<string> JustBelowVeryEasy = new HashSet<string>
-        {
-            "comm-accessible-communication-tablet", "fac-sheet-metal-press-brake",
-        };
-
         [Test]
         public void EachDifficultyIsHarderThanTheOneBelow()
         {
@@ -233,8 +224,7 @@ namespace CubeHaul.Tests.EditMode
                 double[] win = tiers.TiersOf(id).Select(x => all.Get(x).DifficultyMetadata.WinRate).ToArray();
                 for (int k = 1; k < DifficultyTiers.Count; k++)
                     Assert.That(win[k], Is.LessThan(win[k - 1]), $"{id}: {DifficultyTiers.Names[k]} is harder than {DifficultyTiers.Names[k - 1]}");
-                if (!JustBelowVeryEasy.Contains(id))
-                    Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
+                Assert.That(DifficultyLabels.FromWinRate(win[0]), Is.EqualTo(DifficultyLabel.Easy), id + "'s Very Easy is easy");
                 Assert.That(win[1], Is.LessThan(0.95), id + "'s Easy is no walkover");
                 Assert.That(DifficultyLabels.FromWinRate(win[4]), Is.EqualTo(DifficultyLabel.Expert), id + "'s Extreme is for experts");
                 // Medium and Hard aim at their labels; a big picture may come out harder (said, not hidden).
