@@ -83,6 +83,7 @@ def leaf(x, y, dx, dy, c, vein=None):
     _b.d.polygon([(x, y), at(.2, .13), at(.45, .19), at(.75, .11), (x + dx, y + dy), at(.75, -.11), at(.45, -.19), at(.2, -.13)], fill=_c(c))
     if vein: _b.d.line([(x, y), at(.8, 0)], fill=_c(vein))
 def wave(c, y, amp=2, per=12, w=1, x0=0, x1=47, ph=0): _b.d.line([(x, round(y + amp * math.sin((x + ph) * 2 * math.pi / per))) for x in range(x0, x1 + 1)], fill=_c(c), width=w)
+def wave_v(x, y0, y1, c, amp=2, per=12, w=2): _b.d.line([(round(x + amp * math.sin(y * 2 * math.pi / per)), y) for y in range(y0, y1 + 1)], fill=_c(c), width=w)   # a weed
 def mirror(): _b.im.paste(_b.im.crop((0, 0, 24, 48)).transpose(Image.FLIP_LEFT_RIGHT), (24, 0))     # the left half again on the right
 @contextmanager
 def obj(line=None, turn=0, dx=0, dy=0, flip=False, at=(23.5, 23.5)):       # what is drawn inside, turned or flipped, gets an outline
