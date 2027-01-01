@@ -115,7 +115,7 @@
     {"levelId": "retro-overhead-projector", "name": "Overhead Projector", "themeId": "retro", "image": "retro-overhead-projector.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 12, "shuffle": 1.0, "targetWinRate": 0.542},
     {"levelId": "retro-boombox", "name": "Boombox", "themeId": "retro", "image": "retro-boombox.png", "gridSize": 48, "maxColors": 9, "edges": "all", "slotCount": 5, "seed": 9, "shuffle": 0.6, "targetWinRate": 0.5},
     {"levelId": "retro-slide-projector", "name": "Slide Projector", "themeId": "retro", "image": "retro-slide-projector.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 10, "shuffle": 0.6, "targetWinRate": 0.458},
-    {"levelId": "retro-lcd-pocket-address-book", "name": "Pocket LCD Address Book", "themeId": "retro", "image": "retro-lcd-pocket-address-book.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 18, "shuffle": 0.2, "targetWinRate": 0.958},
+    {"levelId": "retro-lcd-pocket-address-book", "name": "Pocket LCD Address Book", "themeId": "retro", "image": "retro-lcd-pocket-address-book.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 20, "shuffle": 0.6, "targetWinRate": 0.958},
     {"levelId": "retro-arcade-machine", "name": "Arcade Machine", "themeId": "retro", "image": "retro-arcade-machine.png", "gridSize": 48, "maxColors": 11, "edges": "all", "slotCount": 5, "seed": 21, "shuffle": 0.6, "targetWinRate": 0.42},
     {"levelId": "retro-jukebox", "name": "Jukebox", "themeId": "retro", "image": "retro-jukebox.png", "gridSize": 48, "maxColors": 12, "edges": "all", "slotCount": 5, "seed": 1, "shuffle": 1.0, "targetWinRate": 0.38}
   ]

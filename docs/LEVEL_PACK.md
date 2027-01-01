@@ -225,10 +225,10 @@ python3 Tools/level-art/grow_shelf_to_48x48.py LevelSources/space [id …] [--dr
 **Ayarlar ve zorluklar:**
 
 - **Öteki 7435 bölüm:** Hepsi eski kazanma oranını birebir tuttu, temalardaki sıralar değişmedi (`repaint --shelf`).
-  4047'si bütün ayarlarını korudu; ötekilerde önce seed, sonra `shuffle` (895), açık kenar (148) ve slot sayısı (35:
-  26'sı 6, 9'u 4 slot) değişti. On altı ten rengi bir kardeşinin tepsisine düştüğü için `--new-tray` ile kendi tepsisini
+  4046'sı bütün ayarlarını korudu; ötekilerde önce seed, sonra `shuffle` (896), açık kenar (149) ve slot sayısı (38:
+  27'si 6, 11'i 4 slot) değişti. On altı ten rengi bir kardeşinin tepsisine düştüğü için `--new-tray` ile kendi tepsisini
   aldı. Üç bölümün oranını (24 oyunun 23'ü) ancak 30'dan sonraki seed'ler verdi. Ardından beş zorlukları yeniden
-  üretildi (`tiers --shelf --redo`).
+  üretildi (`tiers --shelf --redo`); bandının dışında kalan 32 bölümün resmi düzeltildi (§1.5).
 - **İlk 1500 bölüm:** Her bölümün açık kenarı, `shuffle`'ı ve seed'i eski kazanma oranını tutacak şekilde yeniden seçildi;
   temalardaki sıralar değişmedi. Boats'ta 22 bölüm eski oranını birebir tuttu; Gondola %71'den %67'ye indi (ardındaki
   Submarine de %67). Cars'ın 16 aracının hepsi eski oranını tuttu (Tanker Truck `sides`, Street Sweeper ve Convertible
@@ -306,7 +306,42 @@ oranları aynı; yayın kilidinde yalnızca kendi girdileri değişti.
 | Vending Machine | tabeladaki mavi üçgenler makinenin kırmızısı oldu | 12 → 11 |
 | Video Call | ekranların siyah çerçevesi gitti, görüntüler kenara dayandı | 6 |
 | Print Screen Key | resim simgesinin beyaz çerçevesi gitti | 6 |
-| And/Or Truth Tables (48×48 olunca) | siyah dış çerçevenin altı ortada lacivert oldu | 8 |
+
+#### 48×48 olunca
+
+Raf 48×48'e genişletilince (§1.2) 29 bölümün Very Easy'si yeniden fazla zor, üçünün Easy'si fazla kolay çıktı. Zor olanlarda
+sebep hep aynıydı: nesnenin çevresindeki ince çerçeve artık tahtanın kenarına değmiyor ya da bir renk hem zeminde hem en
+içeride duruyordu. Kolay olanlarda yeni gelen gökyüzü ve zemin bomboştu. Hiçbirine yeni renk eklenmedi; kazanma oranları aynı.
+
+| Bölüm | Ne değişti | Renk |
+|---|---|---|
+| AND and OR Truth Tables | siyah dış çerçeve lacivert iç çerçeveye katıldı | 8 → 7 |
+| Disjoint Prime-Factor Sets | tahtanın lacivert çerçevesi ve iki halkanın dış çizgisi gitti | 13 → 11 |
+| Rubber-Eye Candy Dispenser | makinenin iki koyu çerçevesi gövdenin ve camın rengini aldı | 15 → 14 |
+| Solar Coronal Hole in Ultraviolet | Güneş'in mor dış halkası turuncu oldu | 11 |
+| Interstellar Bow Shock | yıldızın siyah halkası mavi oldu | 12 → 11 |
+| Solar Probe Heat Shield | kalkanın ve aracın koyu dış çizgileri, Güneş'in beyaz çizgisi gitti | 14 → 12 |
+| Hail, Sleet | bulut tahtanın üst kenarına yeniden dayandı | 6 |
+| Linear Strip Clock | cetvelin lacivert çizgileri ekranın siyahı oldu | 11 |
+| Accessible Ramp Direction | levhanın gri kenarı beyaz çerçeveye katıldı | 7 |
+| Swedish Snowmobile Route | levhanın beyaz çerçevesi direğin grisi oldu | 6 |
+| Spiral Calendar | yaprak tahtanın alt kenarına kadar uzadı | 5 |
+| Shadow Joint Between Metal and Stone | üstteki ve yanlardaki lacivert dış çizgi gri çerçeveye katıldı | 12 |
+| Overlapping Canopy Roof Tiles | siyah çerçeve lacivert zemine katıldı | 12 → 11 |
+| Raised Pollen Exine around Pores | siyah çerçeve lacivert zemine katıldı | 13 → 12 |
+| Sensory Neuron with a T Junction | siyah ve mavi kırıntılar komşularına katıldı, çekirdek tek mor oldu | 12 → 10 |
+| Accessible Communication Tablet | lacivert dış çizgi turkuaz gövdeye katıldı | 13 |
+| Pocket LCD Address Book | siyah dış çizgi lacivert oldu | 11 |
+| Bilingual Queue Number Display, Gate Change Board with Both Codes, Lost Baggage Service Shelf, Tube-Squeeze Filling Head, Magnetic Book-Cover Route Board | iç içe lacivert–gri–lacivert çerçeve tek kalın lacivert çerçeve oldu | aynı |
+| Specimen Drop-Off Window | gri çerçeve lacivert oldu, cam tek açık mavi | 11 |
+| Isolation Room Observation Window | turkuaz iç çerçeve lacivert oldu, camın içi sadeleşti | 10 |
+| Color Triage Wayfinding Board | gri çerçeve lacivert oldu, okların koyu dış çizgileri gitti | 11 → 8 |
+| Textile Color Printing Drums | gri iç çerçeve lacivert oldu, kumaşın siyah dış çizgisi gitti | 13 → 12 |
+| Shelf Books with Language Corner Tapes | rafın lacivert ve bej çerçeveleri kahverengi oldu | 13 |
+| Sealed Newspaper Archive Tubes | rafın kahverengi arkası lacivert oldu, dört bant iki renge indi | 11 → 7 |
+| Undulating Cloud Deck (kolaydı) | boş göğe iki bulut şeridi, yere iki tepe çizgisi | 7 |
+| Moon and Saturn Meeting (kolaydı) | karanlık zemine ışıklar | 6 |
+| Wind-Scoured Open Patches in Snow (kolaydı) | göğe iki bulut, kara iki rüzgâr izi | 5 |
 
 Parking Meter, Vending Machine, Video Call ve Print Screen Key'i `Tools/level-art`'taki betikleri de yeni halleriyle çiziyor;
 ötekilerin kaynağı PNG'leri.
@@ -1289,7 +1324,7 @@ yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle seçildi.
 | 78 | **Complement outside two sets** | `level-9961-ma9-set-union-complement-outside.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %96 | Easy |
 | 79 | **Times** | `level-67-math-times.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %92 | Easy |
 | 80 | **Plus-Minus** | `level-2551-math-plus-minus.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %92 | Easy |
-| 81 | **Disjoint Prime-Factor Sets** | `level-4140-ma3-coprime-factors.level.json` | 48×48 | 2304 | 13 | all | 6 | 63 | %92 | Easy |
+| 81 | **Disjoint Prime-Factor Sets** | `level-4140-ma3-coprime-factors.level.json` | 48×48 | 2304 | 11 | all | 6 | 64 | %92 | Easy |
 | 82 | **Four Areas in a Binomial Product** | `level-4146-ma4-binomial-product-areas.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %92 | Easy |
 | 83 | **Five Equal Steps Between 3 and 8** | `level-5707-ma5-five-equal-number-line-steps.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %92 | Easy |
 | 84 | **Set Difference as a Left Crescent** | `level-7976-ma6-set-difference-left-crescent.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %92 | Easy |
@@ -1302,7 +1337,7 @@ yakın, dikkatli oyuncunun ek slotsuz kazandığı tepsiyle seçildi.
 | 91 | **Divide** | `level-68-math-divide.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %88 | Medium |
 | 92 | **Not Equal** | `level-2552-math-not-equal.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %88 | Medium |
 | 93 | **Three Strokes of an Identity Sign** | `level-4137-ma3-identity-three-strokes.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %88 | Medium |
-| 94 | **AND and OR Truth Tables** | `level-4152-ma4-and-or-truth-tables.level.json` | 48×48 | 2304 | 8 | all | 6 | 72 | %88 | Medium |
+| 94 | **AND and OR Truth Tables** | `level-4152-ma4-and-or-truth-tables.level.json` | 48×48 | 2304 | 7 | all | 6 | 64 | %88 | Medium |
 | 95 | **Equals** | `level-69-math-equals.level.json` | 48×48 | 2304 | 4 | all | 5 | 65 | %83 | Medium |
 | 96 | **Less Than** | `level-2553-math-less-than.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %83 | Medium |
 | 97 | **Odd and Even Sequences** | `level-4133-math-odd-even-sequences.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %83 | Medium |
@@ -1836,7 +1871,7 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 | 24 | **Variable Speed Display** | `level-3395-sign-variable-speed-display.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %96 | Easy |
 | 25 | **Shared Cycle and Pedestrian Path** | `level-4216-sign-shared-cycle-pedestrian-path.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %96 | Easy |
 | 26 | **Cycle Path Ends** | `level-4217-sign-cycle-path-ends.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
-| 27 | **Accessible Ramp Direction** | `level-4218-sign-accessible-ramp-direction.level.json` | 48×48 | 2304 | 7 | all | 6 | 68 | %96 | Easy |
+| 27 | **Accessible Ramp Direction** | `level-4218-sign-accessible-ramp-direction.level.json` | 48×48 | 2304 | 7 | all | 6 | 73 | %96 | Easy |
 | 28 | **Recycling Point Direction** | `level-4219-sign-recycling-point-direction.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %96 | Easy |
 | 29 | **Rest Area Direction** | `level-4220-sign-rest-area-direction.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %96 | Easy |
 | 30 | **Car Ferry Direction** | `level-4221-sign-car-ferry-direction.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %96 | Easy |
@@ -1937,7 +1972,7 @@ Traffic Signs teması 97 bölüm: bilinen trafik işaretleri, en sadeden en kala
 | 125 | **Priority over Oncoming** | `level-2918-sign-priority-over-oncoming.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %71 | Medium |
 | 126 | **Pass Either Side** | `level-2919-sign-pass-either-side.level.json` | 48×48 | 2304 | 4 | all | 5 | 57 | %71 | Medium |
 | 127 | **No Right Turn** | `level-2920-sign-no-right-turn.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %71 | Medium |
-| 128 | **Swedish Snowmobile Route** | `level-5744-ts5-swedish-snowmobile-route.level.json` | 48×48 | 2304 | 6 | all | 6 | 64 | %71 | Medium |
+| 128 | **Swedish Snowmobile Route** | `level-5744-ts5-swedish-snowmobile-route.level.json` | 48×48 | 2304 | 6 | bottom | 6 | 67 | %71 | Medium |
 | 129 | **No U-Turn** | `level-315-sign-no-u-turn.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %67 | Medium |
 | 130 | **Width Limit** | `level-2921-sign-width-limit.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %67 | Medium |
 | 131 | **Height Limit** | `level-2922-sign-height-limit.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %67 | Medium |
@@ -2440,7 +2475,7 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 | 1 | **Shooting Star** | `level-344-space-shooting-star.level.json` | 48×48 | 2304 | 4 | all | 5 | 71 | %100 | Easy |
 | 2 | **Brown Dwarf Cloud Bands** | `level-4323-sp3-brown-dwarf-cloud-bands.level.json` | 48×48 | 2304 | 13 | all | 5 | 63 | %100 | Easy |
 | 3 | **Barred Spiral Galaxy** | `level-4333-sp4-barred-spiral-galaxy.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %100 | Easy |
-| 4 | **Solar Coronal Hole in Ultraviolet** | `level-5771-sp5-euv-solar-coronal-hole.level.json` | 48×48 | 2304 | 11 | all | 6 | 74 | %100 | Easy |
+| 4 | **Solar Coronal Hole in Ultraviolet** | `level-5771-sp5-euv-solar-coronal-hole.level.json` | 48×48 | 2304 | 11 | all | 6 | 73 | %100 | Easy |
 | 5 | **Hot Gas Cavities in a Galaxy Cluster** | `level-5774-sp5-galaxy-cluster-hot-gas-bubbles.level.json` | 48×48 | 2304 | 11 | all | 6 | 78 | %100 | Easy |
 | 6 | **HH 30 Edge-On Disk and Jets** | `level-8032-sp6-hh30-edge-on-disk-jets.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %100 | Easy |
 | 7 | **Bok Globule in a Bright Nebula** | `level-8601-sp7-bok-globule-silhouette.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %100 | Easy |
@@ -2543,7 +2578,7 @@ kaynaklar `LevelSources/space/`). Gezegenlerin kendi teması var (Planets).
 | 104 | **Astronaut** | `level-351-space-astronaut.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %67 | Medium |
 | 105 | **Space Helmet** | `level-2631-space-helmet.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %62 | Hard |
 | 106 | **Radio Telescope** | `level-2632-space-radio-telescope.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %62 | Hard |
-| 107 | **Interstellar Bow Shock** | `level-4310-space-interstellar-bow-shock.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %62 | Hard |
+| 107 | **Interstellar Bow Shock** | `level-4310-space-interstellar-bow-shock.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %62 | Hard |
 | 108 | **Rover** | `level-352-space-rover.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %58 | Hard |
 | 109 | **Exoplanet** | `level-2633-space-exoplanet.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %54 | Hard |
 | 110 | **Space Shuttle** | `level-353-space-shuttle.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
@@ -4534,7 +4569,7 @@ Halloween teması 24 bölüm: cadılar bayramından görüntüler, en sadeden en
 | 31 | **Witch Broom Parking Rack** | `level-4581-halloween-witch-broom-parking-rack.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %96 | Easy |
 | 32 | **Glowing-Tooth Doorway** | `level-4582-halloween-glowing-tooth-doorway.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %96 | Easy |
 | 33 | **Pet Costume Parade** | `level-4583-halloween-pet-costume-parade.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
-| 34 | **Rubber-Eye Candy Dispenser** | `level-4586-ha3-rubber-eye-candy-machine.level.json` | 48×48 | 2304 | 15 | all | 5 | 76 | %96 | Easy |
+| 34 | **Rubber-Eye Candy Dispenser** | `level-4586-ha3-rubber-eye-candy-machine.level.json` | 48×48 | 2304 | 14 | all | 5 | 69 | %96 | Easy |
 | 35 | **Monster Costume Fitting** | `level-4587-ha3-monster-costume-fitting.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
 | 36 | **Glow Chalk Labyrinth** | `level-4588-ha3-glow-chalk-labyrinth.level.json` | 48×48 | 2304 | 11 | all | 5 | 78 | %96 | Easy |
 | 37 | **Bat-Wing Shadow Fan** | `level-4589-ha3-bat-wing-shadow-fan.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %96 | Easy |
@@ -4878,7 +4913,7 @@ bölümler tekrar edilmedi.
 | 4 | **Twilight Rays** | `level-3529-sky-twilight-rays.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
 | 5 | **Noctilucent Clouds** | `level-3531-sky-noctilucent-clouds.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %100 | Easy |
 | 6 | **Blue Hour Horizon** | `level-3534-sky-blue-hour-horizon.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
-| 7 | **Undulating Cloud Deck** | `level-3535-sky-undulating-cloud-deck.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 7 | **Undulating Cloud Deck** | `level-3535-sky-undulating-cloud-deck.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %100 | Easy |
 | 8 | **Green Flash on the Horizon** | `level-4636-sky-green-flash.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %100 | Easy |
 | 9 | **Earth's Shadow at Dawn** | `level-4637-sky-earth-shadow-dawn.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
 | 10 | **Milky Way Great Rift** | `level-4642-sky-milky-way-rift.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %100 | Easy |
@@ -4909,7 +4944,7 @@ bölümler tekrar edilmedi.
 | 35 | **Total Eclipse with a Pink Prominence** | `level-8714-sk7-eclipse-pink-prominence.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %100 | Easy |
 | 36 | **Stars Through a Cloud Dome** | `level-8716-sk7-cloud-dome-star-window.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %100 | Easy |
 | 37 | **Anticrepuscular Rays Above the Eastern Horizon** | `level-8718-sk7-anticrepuscular-rays.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %100 | Easy |
-| 38 | **Moon and Saturn Meeting** | `level-10283-sk8-low-moon-saturn-conjunction.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %100 | Easy |
+| 38 | **Moon and Saturn Meeting** | `level-10283-sk8-low-moon-saturn-conjunction.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
 | 39 | **Crescent Above Tidal Fog** | `level-10284-sk8-low-tide-fog-lone-crescent.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %100 | Easy |
 | 40 | **Eclipse Through Leaves** | `level-10286-sk8-eclipse-three-leaf-apertures.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %100 | Easy |
 | 41 | **Palm Frond and Low Moon** | `level-10287-sk8-palm-frond-across-low-moon.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
@@ -5463,7 +5498,7 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 | 32 | **Mountain Cap Cloud with a Long Skirt** | `level-8744-we7-mountain-cap-cloud.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
 | 33 | **Snow Front with a Clear Opening** | `level-8746-we7-snow-front-opening.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
 | 34 | **Mountain Wind Shadow and Two Cloud Bands** | `level-8747-we7-mountain-wind-shadow.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
-| 35 | **Wind-Scoured Open Patches in Snow** | `level-8748-we7-wind-scoured-snow-islands.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %100 | Easy |
+| 35 | **Wind-Scoured Open Patches in Snow** | `level-8748-we7-wind-scoured-snow-islands.level.json` | 48×48 | 2304 | 5 | all | 5 | 74 | %100 | Easy |
 | 36 | **Snowmelt in the Gutter** | `level-10342-we8-snowmelt-widening-gutter.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %100 | Easy |
 | 37 | **Wet snow on top of a branch** | `level-10344-we8-wet-snow-on-upper-branch.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
 | 38 | **Gaps in the Coastal Fog** | `level-10351-we8-coastal-fog-three-openings.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
@@ -5528,11 +5563,11 @@ Nature'ın gökkuşağı ve gün batımı, Planets'ın Güneş'i ve New Year'ın
 | 97 | **Frost** | `level-2846-weather-frost.level.json` | 48×48 | 2304 | 4 | all | 5 | 70 | %88 | Medium |
 | 98 | **Rain Boots** | `level-545-weather-rain-boots.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %83 | Medium |
 | 99 | **Rainbow After Rain** | `level-2847-weather-rainbow-after-rain.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %83 | Medium |
-| 100 | **Sleet** | `level-2848-weather-sleet.level.json` | 48×48 | 2304 | 6 | sides | 5 | 67 | %79 | Medium |
+| 100 | **Sleet** | `level-2848-weather-sleet.level.json` | 48×48 | 2304 | 6 | all | 4 | 71 | %79 | Medium |
 | 101 | **Thunderstorm** | `level-2849-weather-thunderstorm.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %79 | Medium |
 | 102 | **Rain Gauge** | `level-2850-weather-rain-gauge.level.json` | 48×48 | 2304 | 7 | all | 5 | 61 | %75 | Medium |
 | 103 | **Weather Balloon** | `level-2851-weather-balloon.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %75 | Medium |
-| 104 | **Hail** | `level-546-weather-hail.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %71 | Medium |
+| 104 | **Hail** | `level-546-weather-hail.level.json` | 48×48 | 2304 | 6 | all | 4 | 69 | %71 | Medium |
 | 105 | **Dust Storm** | `level-2852-weather-dust-storm.level.json` | 48×48 | 2304 | 6 | all | 4 | 63 | %71 | Medium |
 | 106 | **Icicles** | `level-547-weather-icicles.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %67 | Medium |
 | 107 | **Windy Day** | `level-2853-weather-windy-day.level.json` | 48×48 | 2304 | 8 | all | 5 | 75 | %67 | Medium |
@@ -5914,7 +5949,7 @@ Clocks teması 24 bölüm: saatler ve zaman ölçerler, en sadeden en kalabalı�
 | 106 | **Station Clock** | `level-2779-clock-station-clock.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %62 | Hard |
 | 107 | **Calendar Clock** | `level-2780-clock-calendar-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %62 | Hard |
 | 108 | **Cuckoo Clock** | `level-569-clock-cuckoo-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %58 | Hard |
-| 109 | **Linear Strip Clock** | `level-4792-clock-linear-strip-clock.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %58 | Hard |
+| 109 | **Linear Strip Clock** | `level-4792-clock-linear-strip-clock.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %58 | Hard |
 | 110 | **Atomic Clock** | `level-2781-clock-atomic-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %54 | Hard |
 | 111 | **Grandfather Clock** | `level-570-clock-grandfather-clock.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %50 | Hard |
 | 112 | **Astronomical Clock** | `level-2782-clock-astronomical-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %46 | Hard |
@@ -6664,7 +6699,7 @@ edilmedi.
 | 109 | **Overhead Projector** | `level-2817-retro-overhead-projector.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %54 | Hard |
 | 110 | **Boombox** | `level-617-retro-boombox.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %50 | Hard |
 | 111 | **Slide Projector** | `level-2818-retro-slide-projector.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %46 | Hard |
-| 112 | **Pocket LCD Address Book** | `level-4914-retro-lcd-pocket-address-book.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %46 | Hard |
+| 112 | **Pocket LCD Address Book** | `level-4914-retro-lcd-pocket-address-book.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %46 | Hard |
 | 113 | **Arcade Machine** | `level-618-retro-arcade-machine.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %42 | Expert |
 | 114 | **Jukebox** | `level-619-retro-jukebox.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %38 | Expert |
 
@@ -6770,7 +6805,7 @@ Cars'ın roketi tekrar edilmedi.
 | 24 | **Gas Giant Atmosphere Probe** | `level-3633-craft-gas-giant-atmosphere-probe.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %96 | Easy |
 | 25 | **Orbital Maintenance Platform** | `level-3634-craft-orbital-maintenance-platform.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
 | 26 | **Briny-Ice Moon Surface Robot** | `level-3635-craft-icy-moon-surface-robot.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
-| 27 | **Solar Probe Heat Shield** | `level-4937-craft-solar-probe-heat-shield.level.json` | 48×48 | 2304 | 14 | all | 5 | 68 | %96 | Easy |
+| 27 | **Solar Probe Heat Shield** | `level-4937-craft-solar-probe-heat-shield.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %96 | Easy |
 | 28 | **Asteroid-Anchored Sampling Arm** | `level-4938-craft-asteroid-sampling-arm.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %96 | Easy |
 | 29 | **Orbital Fuel Depot Module** | `level-4941-craft-orbital-fuel-depot.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %96 | Easy |
 | 30 | **Radar Array Earth Observation Satellite** | `level-4942-craft-radar-array-earth-satellite.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %96 | Easy |
@@ -7108,7 +7143,7 @@ piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kules
 | 38 | **Radial Arch and Keystone** | `level-5016-ar4-radial-keystone-arch.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %96 | Easy |
 | 39 | **Alternating Brick and Limestone Courses** | `level-5017-ar4-alternating-brick-limestone.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
 | 40 | **Diagonal Timber Floor on Joists** | `level-5018-ar4-diagonal-timber-floor.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %96 | Easy |
-| 41 | **Shadow Joint Between Metal and Stone** | `level-5019-ar4-metal-stone-shadow-joint.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %96 | Easy |
+| 41 | **Shadow Joint Between Metal and Stone** | `level-5019-ar4-metal-stone-shadow-joint.level.json` | 48×48 | 2304 | 12 | sides | 5 | 72 | %96 | Easy |
 | 42 | **Corner Window in a Cantilever** | `level-5020-ar4-cantilever-corner-window.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %96 | Easy |
 | 43 | **King-Post Roof Truss** | `level-5022-ar4-king-post-roof-truss.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %96 | Easy |
 | 44 | **Cistern Column Bases Above Water** | `level-5023-ar4-cistern-column-bases.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %96 | Easy |
@@ -7158,7 +7193,7 @@ piramidi ve Clocks'un saat kulesi tekrar edilmedi (saat kulesi yerine çan kules
 | 88 | **Two-Story Courtyard Light Well** | `level-5009-ar3-courtyard-light-well.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %92 | Easy |
 | 89 | **Zigzag Folded Concrete Plate Roof** | `level-5010-ar3-folded-concrete-plate-roof.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %92 | Easy |
 | 90 | **Colored Rammed-Earth Wall Layers** | `level-5014-ar3-rammed-earth-layers.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %92 | Easy |
-| 91 | **Overlapping Canopy Roof Tiles** | `level-5015-ar3-overlapping-roof-tile-section.level.json` | 48×48 | 2304 | 12 | all | 6 | 79 | %92 | Easy |
+| 91 | **Overlapping Canopy Roof Tiles** | `level-5015-ar3-overlapping-roof-tile-section.level.json` | 48×48 | 2304 | 11 | all | 6 | 77 | %92 | Easy |
 | 92 | **Carved stone diamond screen** | `level-10527-at8-carved-stone-diamond-screen.level.json` | 48×48 | 2304 | 6 | all | 6 | 59 | %92 | Easy |
 | 93 | **Ogee Arches on Slim Piers** | `level-10529-at8-ogee-arches-between-piers.level.json` | 48×48 | 2304 | 6 | all | 6 | 62 | %92 | Easy |
 | 94 | **Double-Shell Dome on Piers** | `level-10533-ar9-double-shell-dome-piers.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %92 | Easy |
@@ -7529,7 +7564,7 @@ adları bütün temalarda tek.
 | 87 | **Signal Lamp** | `level-2315-comm-signal-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
 | 88 | **Payphone** | `level-2316-comm-payphone.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %88 | Medium |
 | 89 | **Sign Language Video Call Screen** | `level-5062-comm-sign-language-video-screen.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %88 | Medium |
-| 90 | **Bilingual Queue Number Display** | `level-5077-cm4-bilingual-queue-display.level.json` | 48×48 | 2304 | 8 | sides | 5 | 64 | %88 | Medium |
+| 90 | **Bilingual Queue Number Display** | `level-5077-cm4-bilingual-queue-display.level.json` | 48×48 | 2304 | 8 | bottom | 6 | 64 | %88 | Medium |
 | 91 | **Postal Money Order and Tear-Off Edge** | `level-8280-cm6-postal-money-order-perforations.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %88 | Medium |
 | 92 | **Waveform and Aligned Transcript** | `level-8284-cm6-waveform-and-transcript-alignment.level.json` | 48×48 | 2304 | 7 | all | 6 | 65 | %88 | Medium |
 | 93 | **Whisper Pipe Two Mouthpieces** | `level-10575-cm9-whisper-pipe-two-mouthpieces.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
@@ -7539,7 +7574,7 @@ adları bütün temalarda tek.
 | 97 | **Talking Drum** | `level-2320-comm-talking-drum.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %79 | Medium |
 | 98 | **Wi-Fi Router** | `level-2321-comm-wi-fi-router.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %75 | Medium |
 | 99 | **Message in a Bottle** | `level-2322-comm-message-in-a-bottle.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %75 | Medium |
-| 100 | **Accessible Communication Tablet** | `level-5058-comm-accessible-communication-tablet.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %75 | Medium |
+| 100 | **Accessible Communication Tablet** | `level-5058-comm-accessible-communication-tablet.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %75 | Medium |
 | 101 | **Cordless Phone** | `level-2323-comm-cordless-phone.level.json` | 48×48 | 2304 | 8 | sides | 5 | 63 | %71 | Medium |
 | 102 | **Stage Cue Light Panel** | `level-5065-comm-stage-cue-light-panel.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %71 | Medium |
 | 103 | **Flip Phone** | `level-2324-comm-flip-phone.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
@@ -8777,7 +8812,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 | 54 | **Storage Cell and Central Vacuole** | `level-8352-ce6-plant-storage-central-vacuole.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
 | 55 | **Chloroplast Mosaic in a Moss Leaf** | `level-8354-ce6-moss-leaf-chloroplast-mosaic.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %96 | Easy |
 | 56 | **Plant Cell Wall and Plasmodesma** | `level-8356-ce6-plant-plasmodesma-channel.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
-| 57 | **Sensory Neuron with a T Junction** | `level-8357-ce6-sensory-neuron-t-junction.level.json` | 48×48 | 2304 | 12 | all | 6 | 64 | %96 | Easy |
+| 57 | **Sensory Neuron with a T Junction** | `level-8357-ce6-sensory-neuron-t-junction.level.json` | 48×48 | 2304 | 10 | all | 6 | 67 | %96 | Easy |
 | 58 | **Adipocyte and a Peripheral Nucleus** | `level-8358-ce6-adipocyte-lipid-droplet.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %96 | Easy |
 | 59 | **Root Cap and Sloughing Cells** | `level-8920-ce7-root-cap-shedding-cells.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %96 | Easy |
 | 60 | **Red Blood Cells in a Narrow Capillary** | `level-8922-ce7-erythrocytes-capillary-three-stages.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %96 | Easy |
@@ -8801,7 +8836,7 @@ tekrar edilmedi; bölüm adları bütün temalarda tek.
 | 78 | **Septate Fungal Hyphae** | `level-3745-cell-septate-fungal-hyphae.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %92 | Easy |
 | 79 | **Taste Bud Cell Cluster** | `level-5280-ce3-taste-bud-cells.level.json` | 48×48 | 2304 | 12 | all | 5 | 74 | %92 | Easy |
 | 80 | **Two Cell Types in a Pancreatic Islet** | `level-5283-ce3-pancreatic-islet.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
-| 81 | **Raised Pollen Exine around Pores** | `level-5289-ce4-raised-pollen-exine.level.json` | 48×48 | 2304 | 13 | all | 6 | 75 | %92 | Easy |
+| 81 | **Raised Pollen Exine around Pores** | `level-5289-ce4-raised-pollen-exine.level.json` | 48×48 | 2304 | 12 | all | 6 | 61 | %92 | Easy |
 | 82 | **Ringed Starch Grain in an Amyloplast** | `level-5291-ce4-ringed-amyloplast-grain.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %92 | Easy |
 | 83 | **Collar Cell of a Sea Sponge** | `level-5294-ce4-sponge-collar-cell.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
 | 84 | **Coccolithophore Calcite Shields** | `level-6088-cl5-coccolith-calcite-shields.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
@@ -9173,7 +9208,7 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 | 80 | **Exam Lamp Lowering Shield** | `level-10761-ho9-exam-lamp-lowering-shield.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %96 | Easy |
 | 81 | **Walking Frame** | `level-3021-hosp-walking-frame.level.json` | 48×48 | 2304 | 4 | all | 5 | 63 | %92 | Easy |
 | 82 | **Sterile Transport Case** | `level-3764-hosp-sterile-transport-case.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %92 | Easy |
-| 83 | **Color Triage Wayfinding Board** | `level-5327-hosp-color-triage-wayfinding.level.json` | 48×48 | 2304 | 11 | bottom | 6 | 70 | %92 | Easy |
+| 83 | **Color Triage Wayfinding Board** | `level-5327-hosp-color-triage-wayfinding.level.json` | 48×48 | 2304 | 8 | all | 6 | 65 | %92 | Easy |
 | 84 | **Surgical Cap Cabinet** | `level-5329-hosp-scrub-cap-cabinet.level.json` | 48×48 | 2304 | 15 | all | 5 | 74 | %92 | Easy |
 | 85 | **Ceiling-Rail Patient Lift Sling** | `level-5342-hs3-ceiling-patient-lift.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %92 | Easy |
 | 86 | **Handwashing Pictogram Wall** | `level-5344-hs3-handwashing-wall.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %92 | Easy |
@@ -9193,7 +9228,7 @@ ilk yardım çantasında yeşil üstüne beyaz haç var.
 | 100 | **Blood Bag** | `level-3027-hosp-blood-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
 | 101 | **Reflex Hammer** | `level-3028-hosp-reflex-hammer.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
 | 102 | **Blood Pressure Cuff** | `level-3029-hosp-blood-pressure-cuff.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
-| 103 | **Specimen Drop-Off Window** | `level-5334-hosp-specimen-dropoff-window.level.json` | 48×48 | 2304 | 11 | sides | 5 | 76 | %67 | Medium |
+| 103 | **Specimen Drop-Off Window** | `level-5334-hosp-specimen-dropoff-window.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %67 | Medium |
 | 104 | **Hospital Bed** | `level-3030-hosp-hospital-bed.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
 | 105 | **Stretcher** | `level-3031-hosp-stretcher.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
 | 106 | **Drip Stand** | `level-3032-hosp-drip-stand.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
@@ -9740,7 +9775,7 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | 82 | **PCB Pick-and-Place Head** | `level-5425-fac-pcb-placement-head.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %92 | Easy |
 | 83 | **Centrifugal Pipe Casting** | `level-5427-fa3-centrifugal-pipe-casting.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %92 | Easy |
 | 84 | **Tire Tread Vulcanizing Mold** | `level-5430-fa3-tire-tread-vulcanizing-mold.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %92 | Easy |
-| 85 | **Textile Color Printing Drums** | `level-5436-fa4-textile-color-print-drums.level.json` | 48×48 | 2304 | 13 | all | 6 | 73 | %92 | Easy |
+| 85 | **Textile Color Printing Drums** | `level-5436-fa4-textile-color-print-drums.level.json` | 48×48 | 2304 | 12 | all | 6 | 69 | %92 | Easy |
 | 86 | **Circular Cord Braider with Bobbins** | `level-6137-fa5-circular-cord-braider-bobbins.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %92 | Easy |
 | 87 | **Glass Bottle Annealing Tunnel** | `level-6139-fa5-bottle-annealing-tunnel.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %92 | Easy |
 | 88 | **Oil-Water Separator and Single Baffle** | `level-8408-fa6-oil-water-separator-baffle.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %92 | Easy |
@@ -9765,7 +9800,7 @@ kartı (Punch Card) tekrar edilmedi; bölüm adları bütün temalarda tek. Hiç
 | 107 | **Overhead Crane** | `level-3106-fac-overhead-crane.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 68 | %54 | Hard |
 | 108 | **Crucible** | `level-3107-fac-crucible.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 69 | %54 | Hard |
 | 109 | **Storage Tank** | `level-3108-fac-storage-tank.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %50 | Hard |
-| 110 | **Tube-Squeeze Filling Head** | `level-5418-fac-tube-squeeze-filling-head.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %50 | Hard |
+| 110 | **Tube-Squeeze Filling Head** | `level-5418-fac-tube-squeeze-filling-head.level.json` | 48×48 | 2304 | 13 | bottom | 5 | 68 | %50 | Hard |
 | 111 | **Shipping Container** | `level-3109-fac-shipping-container.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %46 | Hard |
 | 112 | **Loading Dock** | `level-3110-fac-loading-dock.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %42 | Expert |
 | 113 | **Sewing Machine** | `level-3111-fac-sewing-machine.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %38 | Expert |
@@ -9891,7 +9926,7 @@ arma hiçbir ülkenin değil.
 | 42 | **Chocked Aircraft Wheel Close-up** | `level-5463-ap3-chocked-aircraft-wheel.level.json` | 48×48 | 2304 | 12 | all | 5 | 79 | %96 | Easy |
 | 43 | **Pushback Crew Towbar and Cones** | `level-5464-ap3-pushback-towbar-cones.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
 | 44 | **Terminal Rainwater Parking Canopy** | `level-5465-ap3-rainwater-parking-canopy.level.json` | 48×48 | 2304 | 14 | all | 5 | 71 | %96 | Easy |
-| 45 | **Gate Change Board with Both Codes** | `level-5466-ap4-gate-change-board.level.json` | 48×48 | 2304 | 8 | all | 6 | 66 | %96 | Easy |
+| 45 | **Gate Change Board with Both Codes** | `level-5466-ap4-gate-change-board.level.json` | 48×48 | 2304 | 8 | all | 6 | 59 | %96 | Easy |
 | 46 | **Domestic and International Wayfinding** | `level-5467-ap4-domestic-international-wayfinding.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %96 | Easy |
 | 47 | **Maintenance Tire and Rim Section Rack** | `level-5469-ap4-wheel-rim-section-rack.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %96 | Easy |
 | 48 | **Flatbed Baggage Cart** | `level-5470-ap4-flatbed-baggage-cart.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
@@ -9942,7 +9977,7 @@ arma hiçbir ülkenin değil.
 | 93 | **Two-Level Air Cargo Pallet Transfer** | `level-6154-ap5-two-tier-air-cargo-pallets.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %92 | Easy |
 | 94 | **Two-Sided Terminal Timetable** | `level-8984-ap7-terminal-two-timetable-faces.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
 | 95 | **Passport** | `level-3118-apt-passport.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
-| 96 | **Lost Baggage Service Shelf** | `level-5447-apt-lost-baggage-shelf.level.json` | 48×48 | 2304 | 14 | all | 5 | 77 | %88 | Medium |
+| 96 | **Lost Baggage Service Shelf** | `level-5447-apt-lost-baggage-shelf.level.json` | 48×48 | 2304 | 14 | all | 5 | 73 | %88 | Medium |
 | 97 | **Radar Screen** | `level-3119-apt-radar-screen.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %83 | Medium |
 | 98 | **Boarding Stairs** | `level-3120-apt-boarding-stairs.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 64 | %79 | Medium |
 | 99 | **Airplane Window** | `level-3121-apt-airplane-window.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %79 | Medium |
@@ -10072,7 +10107,7 @@ yok.
 | 36 | **Brush-Lined Shelf Edge** | `level-5492-lb3-brush-shelf-edge.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %96 | Easy |
 | 37 | **Ceiling Letters for Shelf Navigation** | `level-5494-lb3-ceiling-shelf-letters.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %96 | Easy |
 | 38 | **Large-Print Books Box** | `level-5496-lb4-large-print-book-box.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
-| 39 | **Magnetic Book-Cover Route Board** | `level-5497-lb4-book-cover-magnetic-route.level.json` | 48×48 | 2304 | 10 | all | 6 | 62 | %96 | Easy |
+| 39 | **Magnetic Book-Cover Route Board** | `level-5497-lb4-book-cover-magnetic-route.level.json` | 48×48 | 2304 | 10 | all | 6 | 69 | %96 | Easy |
 | 40 | **Shared Library Puzzle Bench** | `level-5498-lb4-shared-library-puzzle-bench.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %96 | Easy |
 | 41 | **Three Paperback Spine Bindings** | `level-5499-lb4-three-paperback-spine-bindings.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
 | 42 | **Low Folding Archive Desk** | `level-5500-lb4-folding-low-archive-desk.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
@@ -10117,7 +10152,7 @@ yok.
 | 81 | **Shelf Aisle Wall Plan** | `level-3812-lib-shelf-aisle-wall-plan.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %92 | Easy |
 | 82 | **Sliding Shelf of Map Volumes** | `level-5488-lb3-sliding-map-volumes.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %92 | Easy |
 | 83 | **Desktop Video Magnifier** | `level-5489-lb3-desktop-video-magnifier.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %92 | Easy |
-| 84 | **Sealed Newspaper Archive Tubes** | `level-5493-lb3-sealed-newspaper-tubes.level.json` | 48×48 | 2304 | 11 | all | 6 | 68 | %92 | Easy |
+| 84 | **Sealed Newspaper Archive Tubes** | `level-5493-lb3-sealed-newspaper-tubes.level.json` | 48×48 | 2304 | 7 | all | 6 | 68 | %92 | Easy |
 | 85 | **Reading Milestone Wall** | `level-5495-lb3-reading-goal-wall.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %92 | Easy |
 | 86 | **Periodicals Rack and Bound Issues** | `level-8420-lb6-periodicals-current-and-bound.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %92 | Easy |
 | 87 | **Shelf Mirror and Two Narrow Lights** | `level-8425-lb6-shelf-mirror-and-two-light-sources.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %92 | Easy |
