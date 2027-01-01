@@ -20,10 +20,10 @@ def _():
     R(15, 29, 24, 30, 's'); C(19, 30, 1, 'r'); C(36, 30, 2, 'o')
 
 
-@X('Petri Dish of Colourful Spots', '1')
+@X('Petri Dish of Bright Spots', '1')
 def _():
     fill('1'); C(23.5, 23.5, 22, 'w'); C(23.5, 23.5, 20, 'c')
-    for x, y, r, c, e in ((15, 14, 6, 'r', 'P'), (31, 13, 4, 'y', 'o'), (34, 25, 5, 'g', 'G'), (14, 29, 4, 'b', 'B'), (25, 34, 6, 'v', 'V'), (23, 22, 3, 'O', 'e')): C(x, y, r, c); C(x, y, max(1, r - 3), e)
+    for x, y, r, c, e in ((15, 14, 6, 'r', 'P'), (31, 13, 4, 'y', 'o'), (34, 25, 5, 'g', 'G'), (14, 29, 4, 'b', 'B'), (25, 34, 6, 'v', 'V'), (23, 22, 3, 'o', 'b')): C(x, y, r, c); C(x, y, max(1, r - 3), e)
 
 
 @X('Twisted DNA Ladder', 'B')
@@ -112,7 +112,7 @@ def _():
     for x, y in ((7, 9), (41, 11), (5, 38), (43, 36), (13, 43), (35, 44), (23, 6), (32, 4)): C(x, y, 2, 'y')
 
 
-@X('Ribosomes on a Message String', 'B')
+@X('Ribosomes on a String', 'B')
 def _():
     fill('V'); wave('s', 26, 5, 24, 3)
     for x, y in ((8, 20), (24, 30), (40, 20)):
@@ -204,7 +204,7 @@ def _():
     D('w', 2, 2, 17, 17, 29, 16, 16, 31, 32, 29)
 
 
-@X('Butterfly Wing Scales Close-Up', 'O')
+@X('Butterfly Wing Scales', 'O')
 def _():
     fill('4')
     for j in range(8, -1, -1):
@@ -273,3 +273,40 @@ def _():
         with obj('R'): P('k', x, -2, x + 10, -2, x + 10 + dx, 24, x + 10, 50, x, 50, x + dx, 24)
         for y in range(1, 48, 4): R(x + 2, y, x + 8, y, 'p')
         E(x + 3, 10 + i * 7, x + 8, 17 + i * 7, 'v')
+
+
+@X('Cell Cake with Candy Parts', 'm')
+def _():
+    fill('m'); R(0, 40, 47, 47, 'n'); E(2, 33, 45, 45, 'w')
+    with obj('4'): R(6, 20, 41, 38, 'p'); E(6, 10, 41, 28, 'q')
+    for x in range(8, 41, 6): C(x, 29, 2, 'w')
+    with obj('P'): C(20, 18, 5, 'v')
+    C(20, 18, 2, 'y'); E(28, 20, 36, 24, 'O'); C(31, 15, 2, 'g'); C(12, 20, 2, 'r')
+
+
+@X('Two Rod Germs Dancing', 'y')
+def _():
+    fill('o'); [C(x, y, 2, 'y') for x, y in ((4, 5), (43, 7), (23, 4), (4, 41), (44, 42))]
+    for a, x, c in ((20, 14, 'g'), (-20, 33, 'P')):
+        with obj('4', turn=a, at=(x, 24)): Q(x - 6, 9, x + 6, 37, 6, c); [L(c, 1, x + s * 6, y, x + s * 10, y - 2) for s in (-1, 1) for y in (15, 22, 29)]; L(c, 1, x, 38, x + 3, 42, x - 2, 46)
+        with obj(None, turn=a, at=(x, 24)): R(x - 3, 16, x - 2, 18, 'w'); R(x + 2, 16, x + 3, 18, 'w'); R(x - 2, 23, x + 2, 24, 'w')
+
+
+@X('Green Cells of a Water Leaf', 'G')
+def _():
+    fill('G')
+    for j in range(4):
+        for i in range(-1, 4):
+            x, y = i * 16 + (j % 2) * 8, j * 12; Q(x, y, x + 14, y + 10, 2, 'l'); E(x + 4, y + 2, x + 10, y + 8, 'm')
+            for dx, dy in ((2, 2), (12, 3), (3, 8), (11, 8)): C(x + dx, y + dy, 1, 'g')
+
+
+@X('Pill-Shaped Algae Necklace', 'P')
+def _():
+    fill('T'); R(0, 0, 47, 8, 't')
+    for i, (x, y) in enumerate(((7, 14), (15, 22), (25, 27), (35, 26), (43, 18))):
+        with obj('4'): C(x, y, 6, 'l' if i != 2 else 'y')
+        C(x, y, 3, 'g' if i != 2 else 'o')
+    for i, (x, y) in enumerate(((5, 33), (14, 40), (25, 42), (36, 39))):
+        with obj('4'): C(x, y, 5, 'p')
+        C(x, y, 2, 'P')
