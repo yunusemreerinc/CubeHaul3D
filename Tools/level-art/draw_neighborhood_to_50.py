@@ -53,9 +53,10 @@ def cheese_shop(p):
     x, y = shop(p, YEL, RED, ORG, (RED, CREAM), WHT); p.poly([(18, 8), (30, 8), (30, 3)], GOLD); p.circle(27, 6, 1, RED); [p.rect((4, v, 28, v), RED) for v in (25, 34)]; p.ell((5, 18, 15, 24), GOLD); p.rect((5, 21, 15, 24), GOLD); p.poly([(17, 24), (27, 24), (27, 18)], ORG); p.circle(24, 22, 1, CREAM); p.rrect((5, 28, 12, 33), 2, RED); p.poly([(14, 33), (20, 27), (20, 33)], CREAM); p.poly([(21, 33), (28, 33), (28, 28)], GOLD); p.circle(25, 31, 1, ORG); p.rect((3, 37, 29, 41), BRN)
 
 
-def pet_shop(p):
-    x, y = shop(p, LBLUE, GRN, YEL, None, CREAM); p.art(20, 2, ('.#.#.', '.#.#.', '#...#', '.###.', '#####', '.#.#.'), WHT); p.rect((0, 10, 47, 14), LBLUE); p.circle(11, 27, 5, ORG); p.poly([(6, 26), (6, 18), (10, 23)], ORG); p.poly([(16, 26), (16, 18), (12, 23)], ORG); p.dots(((9, 26), (13, 26)), INK); p.rect((10, 28, 12, 29), PINK); p.rect((6, 31, 16, 34), ORG)
-    p.circle(23, 28, 5, BRN); p.ell((17, 23, 20, 31), DBRN); p.ell((26, 23, 29, 31), DBRN); p.rect((21, 29, 25, 32), WHT); p.dots(((21, 27), (25, 27)), INK); p.rect((22, 29, 24, 30), INK); p.rect((19, 33, 27, 34), BRN); p.rect((3, 37, 29, 41), RED); p.line([(38, 3), (38, 7)], YEL, 1); p.circle(38, 12, 2, YEL); p.poly([(40, 10), (43, 9), (41, 13)], YEL)
+def pet_shop(p):                                                          # the window close up: a cat and a dog looking out
+    p.rect((0, 0, 47, 47), CREAM); p.rect((0, 0, 47, 10), GRN); p.art(20, 2, ('.#.#.', '.#.#.', '#...#', '.###.', '#####', '.#.#.'), WHT); p.rect((0, 41, 47, 47), RED)
+    p.circle(12, 27, 8, ORG); p.poly([(4, 26), (4, 14), (11, 20)], ORG); p.poly([(20, 26), (20, 14), (13, 20)], ORG); p.rect((5, 34, 19, 40), ORG); p.rect((8, 25, 9, 27), INK); p.rect((15, 25, 16, 27), INK)
+    p.circle(35, 27, 8, BRN); p.rrect((24, 20, 29, 34), 2, INK); p.rrect((41, 20, 46, 34), 2, INK); p.rect((28, 34, 42, 40), BRN); p.rect((32, 28, 38, 34), WHT); p.rect((34, 28, 36, 30), INK); p.rect((31, 24, 32, 26), INK); p.rect((38, 24, 39, 26), INK)
 
 
 def watchmaker(p):

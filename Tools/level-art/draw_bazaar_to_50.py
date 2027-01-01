@@ -169,10 +169,10 @@ def basket_stall(p):
     bk(2, 19, 17, 9, GOLD, BRN); bk(26, 19, 19, 9, RUST, DBRN); bk(1, 36, 21, 9, TAN, BRN); bk(27, 36, 19, 9, GOLD, BRN); [p.circle(x, 35, 2, c) for x, c in ((32, RED), (37, YEL), (41, RED))]; p.rect((27, 36, 46, 37), BRN)
 
 
-def market_from_above(p):
-    p.rect((0, 0, 47, 47), LGREY); cs = ((RED, WHT), (YEL, ORG), (TEAL, WHT), (PURP, WHT), (GRN, WHT), (BLUE, WHT), (ORG, WHT), (RED, YEL))
-    for k, (a, b) in enumerate(cs): x, y = (1, 27)[k % 2], 1 + k // 2 * 12; [p.rect((x + i * 4, y, x + i * 4 + 3, y + 8), a if i % 2 else b) for i in range(5)]; [p.circle(x + 2 + i * 4, y + 10, 1, (RED, GRN, YEL)[(i + k) % 3]) for i in range(5)]
-    for x, y, c in ((23, 4, INK), (24, 14, BRN), (22, 22, INK), (25, 31, INK), (23, 41, BRN), (23, 36, BRN)): p.circle(x, y, 1, c)
+def market_from_above(p):                                                 # four striped awnings either side of a lane, two shoppers in it
+    p.rect((0, 0, 47, 47), CREAM)
+    for x, y, c in ((0, 0, RED), (30, 0, BLUE), (0, 25, GRN), (30, 25, ORG)): p.rect((x, y, x + 17, y + 22), c); p.rect((x + 6, y, x + 11, y + 22), WHT)
+    p.ell((18, 8, 29, 15), YEL); p.circle(23, 11, 3, BRN); p.ell((18, 32, 29, 39), PURP); p.circle(24, 35, 3, INK)
 
 
 BACK = {k[len(P):]: CREAM for k in NAMES}

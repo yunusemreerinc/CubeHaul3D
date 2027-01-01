@@ -152,8 +152,8 @@ def fogged_glasses(p):
 
 
 def stuck_snack(p):                                                       # the window close up, no frame round it: rings inside rings play hard
-    p.rect((0, 0, 47, 47), LBLUE); [p.rrect((x, 2, x + 12, 14), 2, c) for x, c in ((2, GRN), (33, GRN))]; p.rrect((17, 2, 29, 14), 2, YEL); p.rect((0, 15, 47, 18), GREY)
-    p.poly([(14, 20), (30, 15), (38, 33), (22, 38)], ORG); p.poly([(19, 24), (29, 21), (32, 28), (22, 31)], WHT); p.rect((0, 41, 47, 47), RED); p.rect((8, 43, 39, 47), INK)
+    p.rect((0, 0, 47, 47), LBLUE); [p.rect((x, 0, x + 12, 13), c) for x, c in ((2, GRN), (33, GRN))]; p.rect((17, 0, 29, 13), YEL); p.rect((0, 14, 47, 17), GREY)
+    p.poly([(12, 18), (32, 18), (38, 36), (18, 36)], ORG); p.rect((20, 23, 29, 30), WHT); p.rect((0, 40, 47, 47), RED)
 
 
 def keys_down_the_drain(p):

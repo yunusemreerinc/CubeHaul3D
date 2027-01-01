@@ -145,10 +145,10 @@ def wet_umbrellas(p):
     p.rect((3, 29, 45, 30), GREY); p.rect((2, 29, 3, 44), GREY); p.rect((44, 29, 45, 44), GREY)
 
 
-def car_pool(p):
-    p.rect((0, 0, 47, 47), LBLUE); p.rect((0, 40, 47, 47), GREY); p.rect((5, 38, 12, 45), INK); p.rect((35, 38, 42, 45), INK); p.rrect((2, 21, 45, 41), 4, RED); p.poly([(6, 23), (41, 23), (36, 3), (11, 3)], RED); p.poly([(10, 21), (37, 21), (33, 6), (14, 6)], SKY)
-    for x, h, s in ((16, BRN, SKIN), (31, INK, SKIN)): p.circle(x, 14, 5, s); p.chord((x - 5, 8, x + 5, 17), 180, 360, h); p.rect((x - 5, 19, x + 5, 21), YEL)
-    p.circle(9, 28, 4, YEL); p.circle(38, 28, 4, YEL); p.rect((16, 26, 31, 32), INK); p.rect((16, 35, 31, 39), WHT)
+def car_pool(p):                                                          # three heads over an open car, seen from the side
+    p.rect((0, 0, 47, 47), LBLUE); p.rect((0, 41, 47, 47), GREY)
+    for x, h, c in ((8, BRN, YEL), (21, INK, GRN), (34, ORG, PURP)): p.rect((x - 1, 17, x + 8, 24), c); p.rect((x, 7, x + 7, 16), SKIN); p.rect((x - 1, 4, x + 7, 9), h)
+    p.rrect((1, 24, 46, 39), 4, RED); p.circle(11, 39, 6, INK); p.circle(36, 39, 6, INK); p.circle(11, 39, 2, WHT); p.circle(36, 39, 2, WHT); p.rect((43, 27, 46, 31), YEL)
 
 
 def last_metro(p):
