@@ -151,9 +151,9 @@ def fogged_glasses(p):
     p.rrect((15, 32, 32, 46), 3, TEAL); p.rect((15, 32, 32, 34), WHT); p.arc((30, 34, 38, 43), 270, 90, TEAL, 2); p.rect((12, 36, 15, 42), SKIN); steam(p, (18, 23, 28), 31, 8, WHT); p.rect((4, 31, 10, 45), RED); p.rect((37, 42, 47, 47), RED)
 
 
-def stuck_snack(p):
-    p.rect((0, 0, 47, 47), RED); p.rect((4, 2, 35, 35), INK); p.rect((6, 4, 33, 33), LBLUE); p.rect((6, 14, 33, 15), GREY); [p.rect((x, 6, x + 7, 13), c) for x, c in ((7, GRN), (16, YEL), (25, GRN))]
-    p.poly([(13, 19), (22, 14), (29, 27), (20, 32)], ORG); p.poly([(16, 21), (22, 18), (24, 22), (18, 25)], WHT); p.rect((4, 38, 35, 45), INK); p.rect((38, 4, 44, 12), YEL); p.rect((40, 20, 42, 28), INK); p.rect((38, 33, 44, 43), YEL); p.rect((40, 35, 42, 38), RED); p.rect((40, 40, 42, 41), RED)   # hung up on its spring
+def stuck_snack(p):                                                       # the window close up, no frame round it: rings inside rings play hard
+    p.rect((0, 0, 47, 47), LBLUE); [p.rrect((x, 2, x + 12, 14), 2, c) for x, c in ((2, GRN), (33, GRN))]; p.rrect((17, 2, 29, 14), 2, YEL); p.rect((0, 15, 47, 18), GREY)
+    p.poly([(14, 20), (30, 15), (38, 33), (22, 38)], ORG); p.poly([(19, 24), (29, 21), (32, 28), (22, 31)], WHT); p.rect((0, 41, 47, 47), RED); p.rect((8, 43, 39, 47), INK)
 
 
 def keys_down_the_drain(p):
