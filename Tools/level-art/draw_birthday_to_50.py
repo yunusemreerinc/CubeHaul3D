@@ -13,7 +13,7 @@ from fifty import *
 
 P = 'bday-'
 NAMES = {P + k: v for k, v in {
-    'cupcake-stand': 'Cupcake Stand', 'candles-out': 'Blowing Out the Candles', 'dino-cake': 'Dinosaur Cake', 'treasure-hunt': 'Party Treasure Hunt', 'bouncy-castle': 'Bouncy Castle', 'pass-the-parcel': 'Pass the Parcel', 'face-paint': 'Tiger Face Paint', 'magic-wand': 'Birthday Magic Show',
+    'cupcake-stand': 'Cupcake Stand', 'candles-out': 'Blowing Out the Candles', 'dino-cake': 'Dinosaur Cake', 'treasure-hunt': 'Party Treasure Hunt', 'bouncy-castle': 'Bouncy Castle', 'pass-the-parcel': 'Pass the Parcel', 'face-paint': 'Face Painted like a Tiger', 'magic-wand': 'Birthday Magic Show',
     'sack-race': 'Party Sack Race', 'unicorn-cake': 'Unicorn Cake', 'party-robot': 'Robot in a Party Hat', 'balloon-arch': 'Balloon Arch', 'goody-bags': 'Party Goody Bags', 'photo-booth': 'Party Photo Booth', 'number-five-cake': 'Number Five Cake', 'party-blower': 'Party Blower',
     'donut-tower': 'Birthday Donut Tower', 'party-hats': 'Row of Party Hats', 'rocket-cake': 'Rocket Cake', 'dance-floor': 'Birthday Dance Floor', 'party-plate': 'Party Plate', 'bubble-machine': 'Bubbles at the Party', 'birthday-calendar': 'Birthday on the Calendar', 'puppet-show': 'Birthday Puppet Show',
     'giant-lollipops': 'Giant Lollipops', 'dog-steals-cake': 'Dog Steals the Cake'}.items()}

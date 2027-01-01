@@ -12,7 +12,7 @@ from fifty import *
 
 NAMES = {'candle-making': 'Candle Making', 'soap-making': 'Soap Making', 'whittling': 'Whittling', 'throwing-clay': 'Throwing Clay', 'table-loom': 'Table Loom',
          'metal-detecting': 'Metal Detecting', 'hobby-beekeeping': 'Keeping Bees', 'bonsai-trimming': 'Trimming a Bonsai', 'kite-making': 'Kite Making',
-         'model-railway': 'Model Railway', 'ship-in-a-bottle': 'Ship in a Bottle', 'brush-lettering': 'Brush Lettering', 'watercolor-painting': 'Watercolor Painting',
+         'model-railway': 'Model Railway', 'ship-in-a-bottle': 'Building a Bottle Ship', 'brush-lettering': 'Brush Lettering', 'watercolor-painting': 'Watercolor Painting',
          'card-tricks': 'Card Tricks', 'juggling-balls': 'Juggling', 'yo-yo-tricks': 'Yo-Yo Tricks', 'drone-flying': 'Drone Flying', 'fossil-hunting': 'Fossil Hunting',
          'pressed-flowers': 'Pressed Flowers', 'patchwork-quilt': 'Patchwork Quilt', 'mosaic-making': 'Mosaic Making', 'tie-dye': 'Tie-Dye', 'record-collecting': 'Record Collecting',
          'fly-tying': 'Fly Tying', 'dollhouse-rooms': 'Furnishing a Dollhouse', 'string-art': 'String Art'}

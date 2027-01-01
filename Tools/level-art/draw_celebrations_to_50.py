@@ -15,7 +15,7 @@ from fifty import *
 P = 'cel-'
 NAMES = {P + k: v for k, v in {
     'wedding-cake': 'Three-Tier Wedding Cake', 'wedding-rings': 'Rings on a Cushion', 'bouquet-toss': 'Throwing the Bouquet', 'first-dance': 'First Dance', 'just-married': 'Tins on a String', 'ramadan-drummer': 'Ramadan Drummer', 'eid-sweets': 'Bowl of Eid Sweets',
-    'pocket-money': 'Holiday Pocket Money', 'lantern-walk': 'Lantern Walk', 'water-lanterns': 'Lanterns on the Water', 'caps-in-air': 'Caps in the Air', 'diploma': 'Diploma and Ribbon', 'baby-shower': 'Baby Shower', 'golden-anniversary': 'Golden Anniversary', 'ribbon-opening': 'Opening a New Door',
+    'pocket-money': 'Holiday Pocket Money', 'lantern-walk': 'Lantern Walk', 'water-lanterns': 'Paper Lanterns Afloat', 'caps-in-air': 'Caps in the Air', 'diploma': 'Diploma and Ribbon', 'baby-shower': 'Baby Shower', 'golden-anniversary': 'Golden Anniversary', 'ribbon-opening': 'Opening a New Door',
     'oil-lamps': 'Row of Oil Lamps', 'painted-eggs': 'Painted Eggs', 'lion-dance': 'Lion Dance', 'maypole': 'Round the Maypole', 'colour-powder': 'Day of Colours', 'pinata': 'Star Pinata', 'paper-dragon': 'Paper Dragon Parade', 'childrens-day': 'Children\'s Day Ring', 'confetti-popper': 'Confetti Popper',
     'harvest-table': 'Harvest Supper', 'retirement-clock': 'Retirement Party'}.items()}
 
