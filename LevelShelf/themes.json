@@ -475,7 +475,7 @@
       "themeId": "cafe",
       "name": "Cafe",
       "unlockAfter": 2,
-      "levels": ["caf-paper-cup", "caf-barista", "caf-table-flower", "caf-cafe-menu", "caf-sugar-cube", "caf-coffee-stirrer", "caf-tip-jar", "caf-pour-over", "caf-moka-pot", "caf-cup-lid", "caf-napkin-holder", "caf-cup-sleeve", "caf-coffee-beans", "caf-milk-frother", "caf-serving-tray", "caf-order-pager", "caf-cake-dome", "caf-bar-stool", "caf-named-cup", "caf-coffee-bag", "caf-coffee-ring-stain", "caf-chocolate-syrup", "caf-saucer", "caf-table-number"],
+      "levels": ["caf-paper-cup", "caf-cafe-cat", "caf-pendant-lamps", "caf-barista", "caf-table-flower", "caf-tea-infuser", "caf-affogato", "caf-cafe-menu", "caf-iced-coffee", "caf-cheesecake", "caf-sugar-cube", "caf-coffee-stirrer", "caf-croissant-plate", "caf-marshmallow-cocoa", "caf-tip-jar", "caf-pour-over", "caf-press-pot", "caf-laptop-corner", "caf-moka-pot", "caf-cup-lid", "caf-layered-latte", "caf-rosetta", "caf-napkin-holder", "caf-siphon-brewer", "caf-cinnamon-sticks", "caf-cup-sleeve", "caf-coffee-beans", "caf-loyalty-card", "caf-milk-frother", "caf-portafilter", "caf-cold-drip", "caf-serving-tray", "caf-order-pager", "caf-window-seat", "caf-cake-dome", "caf-tamper", "caf-cookie-jar", "caf-bar-stool", "caf-named-cup", "caf-takeaway-tray", "caf-coffee-bag", "caf-cafe-terrace", "caf-coffee-ring-stain", "caf-espresso-machine", "caf-chocolate-syrup", "caf-berry-waffle", "caf-saucer", "caf-turkish-coffee", "caf-table-number", "caf-coffee-grinder"],
       "visual": { "cover": "caf-moka-pot", "cardColor": "#a9744a", "cardShade": "#744b2b", "boardColor": "#fbf2e7", "tableTint": "#f7e9d8", "truckVariant": "standard", "environment": "coffee-corner" }
     },
     {
