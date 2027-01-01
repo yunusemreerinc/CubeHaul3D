@@ -3225,8 +3225,8 @@ namespace CubeHaul.Tests.EditMode
                     "pzl-safe-dial", "pzl-two-dice", "pzl-round-jigsaw", "pzl-pipe-puzzle", "pzl-secret-box",
                     "pzl-skyscraper-visibility-grid", "pzl-last-missing-piece", "pzl-ball-sort", "pzl-magic-triangle",
                     "pzl-fruit-sudoku", "pzl-riddle-scroll", "pzl-growing-squares", "pzl-fruit-equation",
-                    "pzl-t-puzzle", "pzl-snake-cube", "pzl-knights-tour", "pzl-tangram", "pzl-samurai-sudoku",
-                    "pzl-tangled-balloons", "pzl-hidden-objects", "pzl-tower-of-hanoi", "pzl-word-search",
+                    "pzl-t-puzzle", "pzl-snake-cube", "pzl-tangled-balloons", "pzl-knights-tour", "pzl-tangram",
+                    "pzl-samurai-sudoku", "pzl-hidden-objects", "pzl-tower-of-hanoi", "pzl-word-search",
                     "pzl-connect-the-dots", "pzl-spot-the-difference", "pzl-water-sort-puzzle", "pzl-number-pyramid" };
 
         /// <summary>

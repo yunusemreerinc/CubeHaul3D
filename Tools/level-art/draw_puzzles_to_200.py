@@ -650,11 +650,12 @@ def _(p):
         for x, s in ((a, -1), (b, 1)): p.line([(x, y - 1), (x - s * d * 5, y - 6)], INK, 2); p.line([(x, y), (x - s * d * 5, y + 5)], INK, 2)
 
 
-@art('hidden-objects', 'Find the Hidden Objects', GOLD)
+@art('hidden-objects', 'Find the Hidden Objects', CREAM)
 def _(p):
-    p.rect((0, 32, 47, 47), BRN); p.rect((3, 5, 19, 19), BRN); p.rect((5, 7, 17, 17), SKY); p.poly([(5, 17), (11, 10), (17, 17)], GRN); p.rect((26, 12, 45, 33), RUST); p.rect((28, 14, 43, 20), DBRN); p.rect((28, 23, 43, 31), DBRN)
-    for x, c, h in ((29, RED, 6), (32, TEAL, 5), (35, YEL, 6), (40, WHT, 4)): p.rect((x, 20 - h + 1, x + 2, 20), c)
-    p.ell((4, 29, 22, 42), RED); p.rect((4, 34, 22, 40), RED); p.rect((6, 39, 8, 44), DBRN); p.rect((18, 39, 20, 44), DBRN); p.circle(36, 27, 3, CORAL); p.rect((34, 2, 37, 6), TEAL); p.poly([(31, 11), (40, 11), (38, 5), (33, 5)], YEL); p.line([(28, 42), (35, 42)], YEL, 1); p.circle(27, 42, 1, YEL); p.circle(42, 41, 3, WHT); p.rect((41, 40, 43, 42), BRN); p.ell((11, 26, 16, 31), INK); p.rect((11, 25, 11, 26), INK); p.rect((15, 25, 15, 26), INK)
+    p.rect((0, 30, 47, 47), BRN); p.rect((3, 5, 19, 19), RUST); p.rect((5, 7, 17, 17), TEAL); p.poly([(5, 17), (11, 10), (17, 17)], YEL); p.rect((26, 12, 45, 33), RUST); p.rect((28, 14, 43, 20), DBRN); p.rect((28, 23, 43, 31), DBRN)
+    for x, c, h in ((29, RED, 6), (32, TEAL, 5), (35, YEL, 6), (40, RED, 4)): p.rect((x, 20 - h + 1, x + 2, 20), c)
+    p.ell((4, 29, 22, 42), RED); p.rect((4, 34, 22, 40), RED); p.rect((6, 39, 8, 44), DBRN); p.rect((18, 39, 20, 44), DBRN); p.circle(36, 27, 3, YEL); p.rect((34, 2, 37, 6), TEAL); p.poly([(31, 11), (40, 11), (38, 5), (33, 5)], RED)
+    p.line([(28, 42), (35, 42)], YEL, 1); p.circle(27, 42, 1, YEL); p.circle(42, 41, 3, YEL); p.rect((41, 40, 43, 42), BRN); p.ell((11, 26, 16, 31), DBRN); p.rect((11, 25, 11, 26), DBRN); p.rect((15, 25, 15, 26), DBRN)
 
 
 # ---- wood and metal ----
@@ -670,11 +671,12 @@ def _(p):
             x, y = 3 + c * 7, 15 + r * 8 + c * 3.5; p.poly([(x, y), (x + 6, y + 3), (x + 6, y + 10), (x, y + 7)], pal[left[r][c]][1]); x, y = 25 + c * 7, 25.5 + r * 8 - c * 3.5; p.poly([(x, y), (x + 6, y - 3), (x + 6, y + 4), (x, y + 7)], pal[right[r][c]][2])
 
 
-@art('snake-cube', 'Wooden Snake Cube', DGRN)
+@art('snake-cube', 'Wooden Snake Cube', LBLUE)
 def _(p):
+    p.rect((0, 24, 47, 47), DGRN)
     path = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (1, 2), (0, 2), (0, 3), (0, 4), (1, 4), (2, 4), (3, 4), (3, 3), (3, 2), (4, 2), (4, 1), (4, 0)]
     for (a, b), (c, d) in zip(path, path[1:]): p.line([(6 + a * 9, 6 + b * 9), (6 + c * 9, 6 + d * 9)], RED, 2)
-    for i, (c, r) in enumerate(path): x, y = 2 + c * 9, 2 + r * 9; p.rect((x, y, x + 7, y + 7), CREAM if i % 2 else BRN); p.rect((x, y, x + 7, y + 1), WHT if i % 2 else TAN)
+    for i, (c, r) in enumerate(path): x, y = 2 + c * 9, 2 + r * 9; p.rect((x, y, x + 7, y + 7), CREAM if i % 2 else BRN)
 
 
 @art('ball-pyramid', 'Ball Pyramid Puzzle', NAVY)
@@ -774,10 +776,10 @@ def _(p):
 
 @art('tangled-balloons', 'Whose Balloon Is It', LBLUE)
 def _(p):
-    p.rect((0, 43, 47, 47), GRN)
-    for pts, c in (([(8, 14), (12, 22), (34, 27), (39, 34)], RED), ([(24, 13), (16, 23), (20, 29), (8, 35)], ORG), ([(40, 14), (33, 20), (14, 27), (24, 35)], PURP)): p.line(pts, INK, 1)
-    for x, c in ((8, RED), (24, ORG), (40, PURP)): p.ell((x - 6, 1, x + 6, 14), c); p.rect((x - 3, 4, x - 2, 6), WHT)
-    for x, c in ((8, BLUE), (24, YEL), (40, DGRN)): p.rect((x - 3, 39, x + 3, 45), c); p.circle(x, 35, 3, CREAM); p.chord((x - 3, 31, x + 3, 37), 180, 360, BRN)
+    p.rect((0, 26, 47, 47), GRN)
+    for pts in ([(8, 14), (12, 22), (34, 27), (39, 34)], [(24, 13), (16, 23), (20, 29), (8, 35)], [(40, 14), (33, 20), (14, 27), (24, 35)]): p.line(pts, INK, 1)
+    for x, c in ((8, RED), (24, ORG), (40, PURP)): p.ell((x - 7, 0, x + 7, 14), c)
+    for x in (8, 24, 40): p.rect((x - 4, 39, x + 4, 47), RED); p.circle(x, 35, 3, CREAM); p.chord((x - 3, 31, x + 3, 37), 180, 360, INK)
 
 
 @art('ball-under-cup', 'Which Cup Hides the Ball', DGRN)
