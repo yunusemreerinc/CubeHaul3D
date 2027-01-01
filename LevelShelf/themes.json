@@ -531,7 +531,7 @@
       "themeId": "barbershop",
       "name": "Barbershop",
       "unlockAfter": 2,
-      "levels": ["shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading", "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame", "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer", "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster"],
+      "levels": ["shaving-foam", "neck-strip", "mohawk", "lemon-cologne", "neck-duster", "cut-hair", "hair-straightener", "afro-pick", "barber-cape", "threading", "curling-iron", "brush-stand", "hot-towel", "sweeping-hair", "tea-while-waiting", "braid", "beard-trim", "ponytail", "handlebar-mustache", "kids-barber-seat", "barber-tool-belt", "appointment-book", "barber-chair", "ear-hair-flame", "water-spray", "waiting-chairs", "highlight-foils", "section-clips", "waxing", "razor-strop", "hair-rollers", "barbershop-window", "shaving-bowl", "hair-wax-tin", "hair-clipper", "hood-dryer", "thinning-scissors", "dreadlocks", "shampoo-chair", "round-brush", "beard-oil", "fade-cut", "hair-bun", "back-mirror", "clipper-guards", "comb-jar", "hair-dye-bowl", "alum-block", "hairstyle-poster", "first-haircut"],
       "visual": { "cover": "barber-chair", "cardColor": "#1f6f8b", "cardShade": "#12445a", "boardColor": "#e1f0eb", "tableTint": "#e0eef4", "truckVariant": "standard", "environment": "barber-corner" }
     },
     {
