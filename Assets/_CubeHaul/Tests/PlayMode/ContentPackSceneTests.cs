@@ -181,10 +181,10 @@ namespace CubeHaul.Tests.PlayMode
 
             scene.Home.Show();
             yield return null;
-            Assert.That(scene.Home.GalleryLine.text, Is.EqualTo("189/929 pictures"));
+            Assert.That(scene.Home.GalleryLine.text, Is.EqualTo("189/941 pictures"));
             Assert.That(scene.Home.OpenGallery(), Is.True);
             yield return null;
-            Assert.That(scene.Home.Gallery.Listed.Count, Is.EqualTo(929));
+            Assert.That(scene.Home.Gallery.Listed.Count, Is.EqualTo(941));
             Assert.That(scene.Home.Gallery.Listed.Count(e => e.IsCollected), Is.EqualTo(189));
         }
     }

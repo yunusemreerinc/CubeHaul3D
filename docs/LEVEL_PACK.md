@@ -112,6 +112,8 @@
   Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery, Hobbies ve Gym'e 26'şar bölüm, 650 bölüm;
   hepsi rafta. Yukarıdaki 24'ler bu eklemeden öncesini anlatıyor. Adları ve çizim betikleri §3.58–§3.82'deki "50 bölüme
   çıkış" maddelerinde.
+- **Food 150 bölüm:** 12 lezzet daha: döner, İskender, sarma, ramen, biftek, tiramisu ve benzerleri; tema artık 150 bölüm;
+  oyunda (§3.14).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -148,7 +150,7 @@
   `pack.json` girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`, `-6` için `5690067b0`, `-7`
   için `e723d0b84`, `-8` ve `-9` için `1318e20a3`).
 
-Toplam 13798 bölüm var: oyunda 930'u (929'u Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 12868'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
+Toplam 13810 bölüm var: oyunda 942'si (941'i Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 12868'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3863,6 +3865,15 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
   Edge), `LevelsToBeAdded/`'daki `active-theme-expansion-8/food/` ve `-9/food/` paketlerinden; dosyaları en sonda.
   Eskilerin arasına zorluklarına göre yerleştirildi (kazanma oranları %100–%88); eski bölümlerin dosyaları ve kendi
   aralarındaki sıraları değişmedi. Tema artık 138 bölüm.
+- **150 bölüme tamamlayan 12 bölüm:** Döner, İskender, Yaprak Sarma, İçli Köfte, Ramen, Spaghetti and Meatballs, Dim
+  Sum Basket, T-Bone Steak, Roast Chicken, Tiramisu, Profiteroles, Banana Split. Türkiye'den döner, İskender, yaprak
+  sarma ve içli köfte; dünyadan ramen, köfteli spagetti, dim sum, T-bone biftek ve fırında tavuk; tatlılardan
+  tiramisu, profiterol ve banana split; adlarının hiçbiri başka bir bölümde yok. Çizimler
+  `Tools/level-art/draw_food_to_150.py`, kaynaklar `LevelSources/food/`; hepsi bu projenin kendi çizimi, marka ve yazı
+  yok. 48×48 (2304 küp), 10–14 renk. Dosyaları en sonda (`level-13799`–`level-13810`), eskilerin arasına zorluklarına
+  göre yerleştirildi: eski 138 bölümün 92'si %92 ve üstündeydi, yeniler %88–%42 arasında her basamakta bir tane. Eski
+  bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi, Cookie temayı açıyor, Bibimbap Bowl kapatıyor. Tema
+  artık 150 bölüm.
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -3965,45 +3976,57 @@ kilidi aynı). Bölümler zorluk sırasıyla dizili; Ice Cream (%50) Kebab ile S
 | 97 | **Lokma** | `level-9702-lokma.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %88 | Medium |
 | 98 | **Manoushe Zaatar Flatbread** | `level-9922-fo8-manoushe-curled-zaatar-flatbread.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %88 | Medium |
 | 99 | **Saltah foam and red rim** | `level-9927-fo8-saltah-foam-and-red-rim.level.json` | 48×48 | 2304 | 14 | all | 5 | 69 | %88 | Medium |
-| 100 | **Sandwich** | `level-394-food-sandwich.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %83 | Medium |
-| 101 | **Maraş Ice Cream** | `level-9700-maras-ice-cream.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %83 | Medium |
-| 102 | **Tulumba** | `level-9711-tulumba.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %83 | Medium |
-| 103 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 104 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 105 | **Cilbir Poached Eggs** | `level-4005-food-cilbir.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %79 | Medium |
-| 106 | **Tantuni** | `level-9699-tantuni.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %79 | Medium |
-| 107 | **Burger** | `level-396-food-burger.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %75 | Medium |
-| 108 | **Şıra** | `level-9716-sira.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %75 | Medium |
-| 109 | **Künefe** | `level-9718-kunefe.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
-| 110 | **Brownie** | `level-2494-food-brownie.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
-| 111 | **Milkshake** | `level-2495-food-milkshake.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
-| 112 | **Tarhana Soup** | `level-4000-food-tarhana-soup.level.json` | 48×48 | 2304 | 15 | all | 5 | 82 | %71 | Medium |
-| 113 | **Lahmacun** | `level-9696-lahmacun.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %71 | Medium |
-| 114 | **Pizza** | `level-397-food-pizza.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
-| 115 | **Fried Mussels** | `level-9704-fried-mussels.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
-| 116 | **Walnut Sucuk** | `level-9717-walnut-sucuk.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %67 | Medium |
-| 117 | **Macaron** | `level-2496-food-macaron.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %62 | Hard |
-| 118 | **Muffin** | `level-2497-food-muffin.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %62 | Hard |
-| 119 | **Liver Skewer** | `level-9706-liver-skewer.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %62 | Hard |
-| 120 | **Taco** | `level-398-food-taco.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %58 | Hard |
-| 121 | **Kokoreç** | `level-9697-kokorec.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %58 | Hard |
-| 122 | **Çiğ Börek** | `level-9709-cig-borek.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %58 | Hard |
-| 123 | **Nachos** | `level-2498-food-nachos.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
-| 124 | **Kebab** | `level-2499-food-kebab.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %54 | Hard |
-| 125 | **Çiğ Köfte** | `level-9701-cig-kofte.level.json` | 48×48 | 2304 | 7 | sides | 5 | 74 | %54 | Hard |
-| 126 | Ice Cream | `level-09-ice-cream.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 70 | %50 | Hard |
-| 127 | **Leblebi** | `level-9715-leblebi.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %50 | Hard |
-| 128 | **Simit** | `level-2500-food-simit.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %46 | Hard |
-| 129 | **Lasagna** | `level-2501-food-lasagna.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %46 | Hard |
-| 130 | **Bici Bici** | `level-9703-bici-bici.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %46 | Hard |
-| 131 | **Pancakes** | `level-399-food-pancakes.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %42 | Expert |
-| 132 | **Stuffed Mussels** | `level-9695-stuffed-mussels.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
-| 133 | **Sushi** | `level-400-food-sushi.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %38 | Expert |
-| 134 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 60 | %38 | Expert |
-| 135 | **Şambali** | `level-9714-sambali.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %38 | Expert |
-| 136 | **Omelette** | `level-2502-food-omelette.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %33 | Expert |
-| 137 | **Pişi** | `level-9710-pisi.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %33 | Expert |
-| 138 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×48 | 2304 | 13 | bottom | 5 | 74 | %21 | Expert |
+| 100 | **Tiramisu** | `level-13808-tiramisu.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %88 | Medium |
+| 101 | **Sandwich** | `level-394-food-sandwich.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %83 | Medium |
+| 102 | **Maraş Ice Cream** | `level-9700-maras-ice-cream.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %83 | Medium |
+| 103 | **Tulumba** | `level-9711-tulumba.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %83 | Medium |
+| 104 | **Döner** | `level-13799-doner.level.json` | 48×48 | 2304 | 12 | sides | 5 | 76 | %83 | Medium |
+| 105 | **Hot Dog** | `level-395-food-hot-dog.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 106 | **Cheesecake** | `level-2493-food-cheesecake.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 107 | **Cilbir Poached Eggs** | `level-4005-food-cilbir.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %79 | Medium |
+| 108 | **Tantuni** | `level-9699-tantuni.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %79 | Medium |
+| 109 | **T-Bone Steak** | `level-13806-t-bone-steak.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %79 | Medium |
+| 110 | **Burger** | `level-396-food-burger.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %75 | Medium |
+| 111 | **Şıra** | `level-9716-sira.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %75 | Medium |
+| 112 | **Künefe** | `level-9718-kunefe.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 113 | **Banana Split** | `level-13810-banana-split.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %75 | Medium |
+| 114 | **Brownie** | `level-2494-food-brownie.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
+| 115 | **Milkshake** | `level-2495-food-milkshake.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 116 | **Tarhana Soup** | `level-4000-food-tarhana-soup.level.json` | 48×48 | 2304 | 15 | all | 5 | 82 | %71 | Medium |
+| 117 | **Lahmacun** | `level-9696-lahmacun.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %71 | Medium |
+| 118 | **Roast Chicken** | `level-13807-roast-chicken.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %71 | Medium |
+| 119 | **Pizza** | `level-397-food-pizza.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 120 | **Fried Mussels** | `level-9704-fried-mussels.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
+| 121 | **Walnut Sucuk** | `level-9717-walnut-sucuk.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %67 | Medium |
+| 122 | **İçli Köfte** | `level-13802-icli-kofte.level.json` | 48×48 | 2304 | 11 | sides | 5 | 75 | %67 | Medium |
+| 123 | **Macaron** | `level-2496-food-macaron.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %62 | Hard |
+| 124 | **Muffin** | `level-2497-food-muffin.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %62 | Hard |
+| 125 | **Liver Skewer** | `level-9706-liver-skewer.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %62 | Hard |
+| 126 | **Yaprak Sarma** | `level-13801-yaprak-sarma.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %62 | Hard |
+| 127 | **Taco** | `level-398-food-taco.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %58 | Hard |
+| 128 | **Kokoreç** | `level-9697-kokorec.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %58 | Hard |
+| 129 | **Çiğ Börek** | `level-9709-cig-borek.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %58 | Hard |
+| 130 | **Dim Sum Basket** | `level-13805-dim-sum.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %58 | Hard |
+| 131 | **Nachos** | `level-2498-food-nachos.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
+| 132 | **Kebab** | `level-2499-food-kebab.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %54 | Hard |
+| 133 | **Çiğ Köfte** | `level-9701-cig-kofte.level.json` | 48×48 | 2304 | 7 | sides | 5 | 74 | %54 | Hard |
+| 134 | **Spaghetti and Meatballs** | `level-13804-spaghetti-and-meatballs.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %54 | Hard |
+| 135 | Ice Cream | `level-09-ice-cream.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 70 | %50 | Hard |
+| 136 | **Leblebi** | `level-9715-leblebi.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %50 | Hard |
+| 137 | **İskender** | `level-13800-iskender.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %50 | Hard |
+| 138 | **Simit** | `level-2500-food-simit.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %46 | Hard |
+| 139 | **Lasagna** | `level-2501-food-lasagna.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %46 | Hard |
+| 140 | **Bici Bici** | `level-9703-bici-bici.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %46 | Hard |
+| 141 | **Profiteroles** | `level-13809-profiteroles.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %46 | Hard |
+| 142 | **Pancakes** | `level-399-food-pancakes.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %42 | Expert |
+| 143 | **Stuffed Mussels** | `level-9695-stuffed-mussels.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
+| 144 | **Ramen** | `level-13803-ramen.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %42 | Expert |
+| 145 | **Sushi** | `level-400-food-sushi.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %38 | Expert |
+| 146 | **Focaccia Tray** | `level-4004-food-focaccia-tray.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 60 | %38 | Expert |
+| 147 | **Şambali** | `level-9714-sambali.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %38 | Expert |
+| 148 | **Omelette** | `level-2502-food-omelette.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %33 | Expert |
+| 149 | **Pişi** | `level-9710-pisi.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %33 | Expert |
+| 150 | **Bibimbap Bowl** | `level-3997-food-bibimbap-bowl.level.json` | 48×48 | 2304 | 13 | bottom | 5 | 74 | %21 | Expert |
 
 ### 3.15 Boats: deniz araçları (rafta)
 
@@ -16320,7 +16343,7 @@ bölüm" kuralı onlara uygulanmıyor. Dikkatli oyuncu 1692'sinin hepsini 1× ve
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-Oyundaki 930 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki dört bölümü yalnızca 1× hızda
+Oyundaki 942 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki dört bölümü yalnızca 1× hızda
 kaybediyor: Land Vehicles'ın Multi-Axle Heavy Hauler'ı (`land-multi-axle-heavy-hauler`) ve Transit Door Deploying Step'i
 (`lv9-transit-door-deploying-step`), Airport'un Two-Level Air Cargo
 Pallet Transfer'i ve Dinosaurs'ın Edmontosaurus with Broad Bill and Fossil Skin'i; dördünü de `solveGreedy` çözüyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
@@ -16345,7 +16368,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (929 bölüm; emekli Strawberry ile 930 bölüm ve klasiklerin 4350 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (941 bölüm; emekli Strawberry ile 942 bölüm ve klasiklerin 4410 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery, Hobbies, Gym ve Symbols** (12218 bölüm, 61090 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

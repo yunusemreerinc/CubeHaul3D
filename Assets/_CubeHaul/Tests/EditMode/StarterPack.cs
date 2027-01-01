@@ -23,7 +23,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
     /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py),
-    /// and twenty-four more, Turkey's street dishes and sweets (Tools/level-art/draw_food_street.py); the theme also plays cube-hunt's Ice Cream.</item>
+    /// twenty-four more, Turkey's street dishes and sweets (Tools/level-art/draw_food_street.py), and the twelve that bring it to
+    /// a hundred and fifty levels (Tools/level-art/draw_food_to_150.py); the theme also plays cube-hunt's Ice Cream.</item>
     /// <item>The Boats theme: twelve boats and ships, the canoe to the cruise ship (Tools/level-art/draw_boats.py).</item>
     /// <item>The Aircraft theme: twelve things that fly, the paper plane to the airliner (Tools/level-art/draw_aircraft.py).</item>
     /// <item>The Land Vehicles theme: twelve vehicles on land, the skateboard to the steam train (Tools/level-art/draw_land_vehicles.py).</item>
@@ -739,6 +740,17 @@ namespace CubeHaul.Tests.EditMode
                 "kunefe"
             };
 
+        /// <summary>
+        /// The Food theme's last twelve, which bring it to a hundred and fifty levels: four dishes of Turkey, five of the world
+        /// and three desserts, in their pack's order (Tools/level-art/draw_food_to_150.py). Published after every other
+        /// level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] FoodTo150Ids =
+            {
+                "doner", "iskender", "yaprak-sarma", "icli-kofte", "ramen", "spaghetti-and-meatballs", "dim-sum",
+                "t-bone-steak", "roast-chicken", "tiramisu", "profiteroles", "banana-split"
+            };
+
         /// <summary>The Food theme's own levels in their pack's order: the first eleven, the plainest first, then the twelve added later, the plainest first, then the ten from LevelsToBeAdded (the theme plays all of them by difficulty, cube-hunt's Ice Cream among them).</summary>
         public static readonly string[] FoodIds =
             new[] { "cookie", "donut", "fries", "cupcake", "sandwich", "hot-dog", "burger", "pizza", "taco",
@@ -777,7 +789,8 @@ namespace CubeHaul.Tests.EditMode
                     "fo9-bungeoppang-tail-and-bean-filling", "fo9-cachapa-folded-corn-and-cheese",
                     "fo9-sopaipilla-three-fork-holes", "fo9-pupusa-blisters-purple-cabbage",
                     "fo9-fesenjan-walnut-sauce-pomegranate", "fo9-koshari-layered-grains-fried-onion",
-                    "fo9-ningyoyaki-embossed-face-bean-paste", "fo9-calzone-crimped-edge-two-vents" }).ToArray();
+                    "fo9-ningyoyaki-embossed-face-bean-paste", "fo9-calzone-crimped-edge-two-vents" })
+                .Concat(FoodTo150Ids).ToArray();
 
         /// <summary>
         /// The Animals theme's forty-eight more: birds, small mammals, a carp, insects and spiders, in their pack's order
