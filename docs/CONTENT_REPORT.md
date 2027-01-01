@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 755 |
-| Bunların klasik kurallısı | 695 |
+| Oynanan bölüm (menüdeki) | 781 |
+| Bunların klasik kurallısı | 721 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 756 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 3480 | 0 | testlerde |
+| `Levels/Content` | 782 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 3610 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 10225 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 51125 | 0 | testlerde |
 
@@ -29,7 +29,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Tema | Klasik | Mekanikli | Toplam |
 |---|---|---|---|
-| Animals | 162 | 12 | 174 |
+| Animals | 188 | 12 | 200 |
 | Nature | 114 | 12 | 126 |
 | Cars | 114 | 12 | 126 |
 | Letters | 53 | 12 | 65 |
@@ -57,13 +57,13 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 0 | 0 |
-| 1500+ | 695 | 0 |
+| 1500+ | 721 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun; 5 mekaniklide 10000 oyunun) | Klasik | Mekanikli |
 |---|---|---|
-| Easy | 482 | 15 |
-| Medium | 109 | 18 |
-| Hard | 74 | 18 |
+| Easy | 486 | 15 |
+| Medium | 121 | 18 |
+| Hard | 84 | 18 |
 | Expert | 30 | 9 |
 
 ## Mekanikli bölümler
@@ -75,18 +75,18 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 163 | Spotted Ladybug (`mystery-ladybug`) | intro | mystery | 16×16 | 256 | 4 | 5 | 1.00 | 23 | evet | 156 | `fr3-mamey-sapote` 91 |
-| 164 | Owl on a Night Watch (`mystery-night-owl`) | single | mystery | 18×18 | 324 | 7 | 5 | 0.98 | 31 | evet | 59 | `letter-s-cedilla` 76 |
-| 165 | Bumblebee in Stripes (`crates-bumble-bee`) | intro | multiColor | 18×16 | 288 | 6 | 5 | 0.93 | 27 | evet | 70 | `nature-tree-stump` 84 |
-| 166 | Clownfish at the Reef (`crates-reef-clownfish`) | single | multiColor | 20×16 | 320 | 6 | 5 | 0.87 | 29 | evet | 76 | `fr8-naranjilla-green-seed-chambers` 99 |
-| 167 | Turtle with a Secret Shell (`mystery-pond-turtle`) | single | mystery | 20×16 | 320 | 6 | 5 | 0.79 | 28 | evet | 59 | `fr4-pawpaw-dark-seeds` 72 |
-| 168 | Zebra in Black and White (`crates-zebra-portrait`) | single | multiColor | 20×18 | 360 | 5 | 5 | 0.74 | 31 | evet | 94 | `race-car` 89 |
-| 169 | Hen Hiding Her Eggs (`mystery-nesting-hen`) | single | mystery | 20×18 | 360 | 9 | 5 | 0.68 | 38 | evet | 70 | `nature-geyser` 65 |
-| 170 | Parrot of Many Feathers (`crates-parrot-feathers`) | single | multiColor | 18×22 | 396 | 9 | 5 | 0.61 | 36 | evet | 78 | `layers-river-pebbles` 79 |
-| 171 | Moth by the Lantern (`mystery-lantern-moth`) | single | mystery | 22×18 | 396 | 7 | 5 | 0.55 | 34 | evet | 74 | `nature-petrified-wood` 89 |
-| 172 | Tiger Gaze (`crates-tiger-gaze`) | single | multiColor | 22×20 | 440 | 5 | 5 | 0.50 | 39 | evet | 114 | `fr6-ripe-bitter-melon-red-arils` 106 |
-| 173 | Hedgehog in Its Burrow (`mystery-hedgehog-burrow`) | single | mystery | 24×18 | 432 | 8 | 5 | 0.42 | 44 | evet | 57 | `an9-tayra-pale-throat-and-blunt-tail` 100 |
-| 174 | Grand Peacock Fan (`mystery-peacock-fan`) | final | mystery | 28×24 | 672 | 9 | 5 | 0.33 | 55 | evet | 72 | `nature-waterfall` 89 |
+| 189 | Spotted Ladybug (`mystery-ladybug`) | intro | mystery | 16×16 | 256 | 4 | 5 | 1.00 | 23 | evet | 156 | `fr3-mamey-sapote` 91 |
+| 190 | Owl on a Night Watch (`mystery-night-owl`) | single | mystery | 18×18 | 324 | 7 | 5 | 0.98 | 31 | evet | 59 | `letter-s-cedilla` 76 |
+| 191 | Bumblebee in Stripes (`crates-bumble-bee`) | intro | multiColor | 18×16 | 288 | 6 | 5 | 0.93 | 27 | evet | 70 | `nature-tree-stump` 84 |
+| 192 | Clownfish at the Reef (`crates-reef-clownfish`) | single | multiColor | 20×16 | 320 | 6 | 5 | 0.87 | 29 | evet | 76 | `fr8-naranjilla-green-seed-chambers` 99 |
+| 193 | Turtle with a Secret Shell (`mystery-pond-turtle`) | single | mystery | 20×16 | 320 | 6 | 5 | 0.79 | 28 | evet | 59 | `fr4-pawpaw-dark-seeds` 72 |
+| 194 | Zebra in Black and White (`crates-zebra-portrait`) | single | multiColor | 20×18 | 360 | 5 | 5 | 0.74 | 31 | evet | 94 | `race-car` 89 |
+| 195 | Hen Hiding Her Eggs (`mystery-nesting-hen`) | single | mystery | 20×18 | 360 | 9 | 5 | 0.68 | 38 | evet | 70 | `nature-geyser` 65 |
+| 196 | Parrot of Many Feathers (`crates-parrot-feathers`) | single | multiColor | 18×22 | 396 | 9 | 5 | 0.61 | 36 | evet | 78 | `layers-river-pebbles` 79 |
+| 197 | Moth by the Lantern (`mystery-lantern-moth`) | single | mystery | 22×18 | 396 | 7 | 5 | 0.55 | 34 | evet | 74 | `nature-petrified-wood` 89 |
+| 198 | Tiger Gaze (`crates-tiger-gaze`) | single | multiColor | 22×20 | 440 | 5 | 5 | 0.50 | 39 | evet | 114 | `fr6-ripe-bitter-melon-red-arils` 106 |
+| 199 | Hedgehog in Its Burrow (`mystery-hedgehog-burrow`) | single | mystery | 24×18 | 432 | 8 | 5 | 0.42 | 44 | evet | 57 | `an9-tayra-pale-throat-and-blunt-tail` 100 |
+| 200 | Grand Peacock Fan (`mystery-peacock-fan`) | final | mystery | 28×24 | 672 | 9 | 5 | 0.33 | 55 | evet | 72 | `nature-waterfall` 89 |
 
 ### Nature
 

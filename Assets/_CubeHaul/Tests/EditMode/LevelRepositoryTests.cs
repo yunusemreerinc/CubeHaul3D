@@ -71,15 +71,17 @@ namespace CubeHaul.Tests.EditMode
                 // The six Turkish letters, and the small letters l to ü.
                 .Concat(StarterPack.TurkishLetterIds)
                 .Concat(StarterPack.SmallLetterIds)
-                // And last the twenty each took from active-theme-expansion-8 and -9.
-                .Concat(StarterPack.AnimalIds.Skip(134))
+                // The twenty each took from active-theme-expansion-8 and -9.
+                .Concat(StarterPack.AnimalIds.Skip(134).Take(20))
                 .Concat(StarterPack.NatureIds.Skip(85))
                 .Concat(StarterPack.VehicleIds.Skip(86))
                 .Concat(StarterPack.FruitIds.Skip(93))
-                .Concat(StarterPack.FoodIds.Skip(117)), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (755 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.FoodIds.Skip(117))
+                // And last the twenty-six animals that bring Animals to two hundred.
+                .Concat(StarterPack.AnimalsTo200Ids), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (781 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(756));
+            Assert.That(repo.Count, Is.EqualTo(782));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(48));

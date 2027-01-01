@@ -108,7 +108,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Symbols theme: seventy-two keys of a keyboard, by difficulty
     /// (Tools/level-art/draw_symbols.py).</item>
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py),
-    /// and its forty-eight more birds, insects, spiders and small animals (Tools/level-art/draw_animals_more.py).</item>
+    /// its forty-eight more birds, insects, spiders and small animals (Tools/level-art/draw_animals_more.py),
+    /// and the twenty-six that bring it to two hundred levels (Tools/level-art/draw_animals_to_200.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
@@ -644,6 +645,18 @@ namespace CubeHaul.Tests.EditMode
                 "sparrow", "aphid", "centipede", "horsefly", "wasp"
             };
 
+        /// <summary>
+        /// The Animals theme's twenty-six more, which bring it to two hundred levels: dogs, cats, other mammals, birds,
+        /// reptiles and the fire salamander, in their pack's order (Tools/level-art/draw_animals_to_200.py). Published after
+        /// every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] AnimalsTo200Ids =
+            {
+                "dalmatian", "husky", "dachshund", "pug", "kangal", "siamese-cat", "van-cat", "alpaca",
+                "highland-cow", "ibex", "puma", "serval", "wolverine", "coati", "marmot", "emu", "macaw", "budgie",
+                "kookaburra", "vulture", "barn-owl", "pheasant", "mallard", "cobra", "iguana", "fire-salamander"
+            };
+
         /// <summary>The Animals theme's sixteen added animals in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first eight by difficulty).</summary>
         public static readonly string[] AnimalIds =
             new[] { "armadillo", "corgi", "axolotl", "meerkat", "chameleon", "platypus", "pelican", "puffin",
@@ -679,7 +692,8 @@ namespace CubeHaul.Tests.EditMode
                     "an9-takin-high-shoulder-short-horns", "an9-springhare-long-hind-feet",
                     "an9-musk-ox-horn-boss-and-coat", "an9-tayra-pale-throat-and-blunt-tail",
                     "an9-cuban-hutia-cheeks-grasp", "an9-nyala-side-stripes-yellow-legs",
-                    "an9-zorilla-split-forehead-and-tail" }).ToArray();
+                    "an9-zorilla-split-forehead-and-tail" })
+                .Concat(AnimalsTo200Ids).ToArray();
 
         /// <summary>The Nature theme's fifteen added sights in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first nine by difficulty).</summary>
         public static readonly string[] NatureIds =
