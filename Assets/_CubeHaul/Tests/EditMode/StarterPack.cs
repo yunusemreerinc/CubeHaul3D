@@ -69,42 +69,65 @@ namespace CubeHaul.Tests.EditMode
     /// (Tools/level-art/draw_element_monsters.py).</item>
     /// <item>The Cute Monsters theme: twenty-four friendly made-up monsters, by difficulty
     /// (Tools/level-art/draw_cute_monsters.py).</item>
-    /// <item>The Valentine's Day theme: twenty-four things of the fourteenth of February, by difficulty
-    /// (Tools/level-art/draw_valentines.py).</item>
-    /// <item>The Birthday theme: twenty-four things of a birthday party, by difficulty (Tools/level-art/draw_birthday.py).</item>
-    /// <item>The Mother's Day theme: twenty-four things of a Mother's Day, by difficulty (Tools/level-art/draw_mothers_day.py).</item>
-    /// <item>The Father's Day theme: twenty-four things of a Father's Day, by difficulty (Tools/level-art/draw_fathers_day.py).</item>
-    /// <item>The Street theme: twenty-four things that stand on a street, by difficulty (Tools/level-art/draw_street.py).</item>
-    /// <item>The Neighborhood Shops theme: twenty-four shops of a neighbourhood street, by difficulty
-    /// (Tools/level-art/draw_neighborhood.py).</item>
-    /// <item>The Bazaar theme: twenty-four sights of a neighbourhood street market, by difficulty
-    /// (Tools/level-art/draw_bazaar.py).</item>
-    /// <item>The Social Media theme: twenty-four things of social media and chats, by difficulty
-    /// (Tools/level-art/draw_social.py).</item>
-    /// <item>The Indoor Signs theme: twenty-four signs seen inside a building, by difficulty
-    /// (Tools/level-art/draw_indoor_signs.py).</item>
-    /// <item>The Laundry Symbols theme: twenty-four things a care label says, by difficulty
-    /// (Tools/level-art/draw_laundry_symbols.py).</item>
-    /// <item>The Chores theme: twenty-four jobs about the house, by difficulty (Tools/level-art/draw_chores.py).</item>
-    /// <item>The Weekend theme: twenty-four ways to spend a day off, by difficulty
-    /// (Tools/level-art/draw_weekend.py).</item>
-    /// <item>The Seasonal Chores theme: twenty-four jobs that come round once a year, by difficulty
-    /// (Tools/level-art/draw_seasonal_chores.py).</item>
-    /// <item>The Cafe theme: twenty-four things seen in a cafe, by difficulty
-    /// (Tools/level-art/draw_cafe.py).</item>
-    /// <item>The Delivery theme: twenty-four things a parcel meets on its way, by difficulty
-    /// (Tools/level-art/draw_delivery.py).</item>
-    /// <item>The Commute theme: twenty-four things of public transport, by difficulty (Tools/level-art/draw_commute.py).</item>
-    /// <item>The UI Icons theme: twenty-four signs of a screen, by difficulty (Tools/level-art/draw_ui_icons.py).</item>
-    /// <item>The Labels theme: twenty-four labels of boxes, food and bottles, by difficulty (Tools/level-art/draw_labels.py).</item>
-    /// <item>The Morning theme: twenty-four moments of a morning, by difficulty (Tools/level-art/draw_morning.py).</item>
-    /// <item>The Little Troubles theme: twenty-four small things that go wrong, by difficulty (Tools/level-art/draw_little_troubles.py).</item>
-    /// <item>The Celebrations theme: twenty-four things of feasts and family days in Turkey, by difficulty (Tools/level-art/draw_celebrations.py).</item>
-    /// <item>The Barbershop theme: twenty-four things of the barber's and the hairdresser's, by difficulty (Tools/level-art/draw_barbershop.py).</item>
-    /// <item>The Grocery theme: twenty-four things from a grocery's shelves, by difficulty (Tools/level-art/draw_grocery.py).</item>
-    /// <item>The Hobbies theme: twenty-four hobbies and what they make, by difficulty (Tools/level-art/draw_hobbies.py).</item>
-    /// <item>The Gym theme: twenty-four things of a gym, by difficulty
-    /// (Tools/level-art/draw_gym.py).</item>
+    /// <item>The Valentine's Day theme: fifty things of the fourteenth of February, by difficulty
+    /// (Tools/level-art/draw_valentines.py and, for the twenty-six that brought it to fifty,
+    /// draw_valentines_to_50.py).</item>
+    /// <item>The Birthday theme: fifty things of a birthday party, by difficulty (Tools/level-art/draw_birthday.py and,
+    /// for the twenty-six that brought it to fifty, draw_birthday_to_50.py).</item>
+    /// <item>The Mother's Day theme: fifty things of a Mother's Day, by difficulty (Tools/level-art/draw_mothers_day.py
+    /// and, for the twenty-six that brought it to fifty, draw_mothers_day_to_50.py).</item>
+    /// <item>The Father's Day theme: fifty things of a Father's Day, by difficulty (Tools/level-art/draw_fathers_day.py
+    /// and, for the twenty-six that brought it to fifty, draw_fathers_day_to_50.py).</item>
+    /// <item>The Street theme: fifty things that stand on a street, by difficulty (Tools/level-art/draw_street.py and,
+    /// for the twenty-six that brought it to fifty, draw_street_to_50.py).</item>
+    /// <item>The Neighborhood Shops theme: fifty shops of a neighbourhood street, by difficulty
+    /// (Tools/level-art/draw_neighborhood.py and, for the twenty-six that brought it to fifty,
+    /// draw_neighborhood_to_50.py).</item>
+    /// <item>The Bazaar theme: fifty sights of a neighbourhood street market, by difficulty
+    /// (Tools/level-art/draw_bazaar.py and, for the twenty-six that brought it to fifty, draw_bazaar_to_50.py).</item>
+    /// <item>The Social Media theme: fifty things of social media and chats, by difficulty
+    /// (Tools/level-art/draw_social.py and, for the twenty-six that brought it to fifty, draw_social_to_50.py).</item>
+    /// <item>The Indoor Signs theme: fifty signs seen inside a building, by difficulty
+    /// (Tools/level-art/draw_indoor_signs.py and, for the twenty-six that brought it to fifty,
+    /// draw_indoor_signs_to_50.py).</item>
+    /// <item>The Laundry Symbols theme: fifty things a care label says, by difficulty
+    /// (Tools/level-art/draw_laundry_symbols.py and, for the twenty-six that brought it to fifty,
+    /// draw_laundry_symbols_to_50.py).</item>
+    /// <item>The Chores theme: fifty jobs about the house, by difficulty (Tools/level-art/draw_chores.py and, for the
+    /// twenty-six that brought it to fifty, draw_chores_to_50.py).</item>
+    /// <item>The Weekend theme: fifty ways to spend a day off, by difficulty (Tools/level-art/draw_weekend.py and, for
+    /// the twenty-six that brought it to fifty, draw_weekend_to_50.py).</item>
+    /// <item>The Seasonal Chores theme: fifty jobs that come round once a year, by difficulty
+    /// (Tools/level-art/draw_seasonal_chores.py and, for the twenty-six that brought it to fifty,
+    /// draw_seasonal_chores_to_50.py).</item>
+    /// <item>The Cafe theme: fifty things seen in a cafe, by difficulty (Tools/level-art/draw_cafe.py and, for the
+    /// twenty-six that brought it to fifty, draw_cafe_to_50.py).</item>
+    /// <item>The Delivery theme: fifty things a parcel meets on its way, by difficulty
+    /// (Tools/level-art/draw_delivery.py and, for the twenty-six that brought it to fifty,
+    /// draw_delivery_to_50.py).</item>
+    /// <item>The Commute theme: fifty things of public transport, by difficulty (Tools/level-art/draw_commute.py and,
+    /// for the twenty-six that brought it to fifty, draw_commute_to_50.py).</item>
+    /// <item>The UI Icons theme: fifty signs of a screen, by difficulty (Tools/level-art/draw_ui_icons.py and, for the
+    /// twenty-six that brought it to fifty, draw_ui_icons_to_50.py).</item>
+    /// <item>The Labels theme: fifty labels of boxes, food and bottles, by difficulty (Tools/level-art/draw_labels.py
+    /// and, for the twenty-six that brought it to fifty, draw_labels_to_50.py).</item>
+    /// <item>The Morning theme: fifty moments of a morning, by difficulty (Tools/level-art/draw_morning.py and, for the
+    /// twenty-six that brought it to fifty, draw_morning_to_50.py).</item>
+    /// <item>The Little Troubles theme: fifty small things that go wrong, by difficulty
+    /// (Tools/level-art/draw_little_troubles.py and, for the twenty-six that brought it to fifty,
+    /// draw_little_troubles_to_50.py).</item>
+    /// <item>The Celebrations theme: fifty things of feasts and family days in Turkey, by difficulty
+    /// (Tools/level-art/draw_celebrations.py and, for the twenty-six that brought it to fifty,
+    /// draw_celebrations_to_50.py).</item>
+    /// <item>The Barbershop theme: fifty things of the barber's and the hairdresser's, by difficulty
+    /// (Tools/level-art/draw_barbershop.py and, for the twenty-six that brought it to fifty,
+    /// draw_barbershop_to_50.py).</item>
+    /// <item>The Grocery theme: fifty things from a grocery's shelves, by difficulty (Tools/level-art/draw_grocery.py
+    /// and, for the twenty-six that brought it to fifty, draw_grocery_to_50.py).</item>
+    /// <item>The Hobbies theme: fifty hobbies and what they make, by difficulty (Tools/level-art/draw_hobbies.py and,
+    /// for the twenty-six that brought it to fifty, draw_hobbies_to_50.py).</item>
+    /// <item>The Gym theme: fifty things of a gym, by difficulty (Tools/level-art/draw_gym.py and, for the twenty-six
+    /// that brought it to fifty, draw_gym_to_50.py).</item>
     /// <item>The Symbols theme: seventy-two keys of a keyboard, by difficulty
     /// (Tools/level-art/draw_symbols.py).</item>
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py),
@@ -2674,133 +2697,231 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>The Valentine's Day theme's levels, the easiest first.</summary>
         public static readonly string[] ValentineIds =
-            new[] { "val-cupids-arrow", "val-rose-in-a-vase", "val-love-potion", "val-valentine-teddy",
-                    "val-heart-cake", "val-toast-for-two", "val-swan-couple", "val-penguin-couple",
-                    "val-heart-lollipop", "val-tandem-ride", "val-heart-balloons", "val-rose-bouquet",
-                    "val-valentine-mailbox", "val-lovebirds", "val-february-fourteenth", "val-shared-umbrella",
-                    "val-heart-locket", "val-carved-heart-tree", "val-candlelight-dinner", "val-heart-latte",
-                    "val-candy-hearts", "val-love-lock", "val-dipped-strawberries", "val-tunnel-of-love" };
+        {
+            "val-cupids-arrow", "val-rose-in-a-vase", "val-fox-couple", "val-matching-mugs", "val-love-potion",
+            "val-valentine-teddy", "val-cloud-heart", "val-paper-hearts", "val-message-bottle", "val-heart-cake",
+            "val-toast-for-two", "val-snow-heart", "val-swan-couple", "val-hedgehog-hug", "val-ferris-date",
+            "val-penguin-couple", "val-heart-lollipop", "val-chocolate-box", "val-glass-heart", "val-tandem-ride",
+            "val-sealed-letter", "val-heart-pizza", "val-heart-balloons", "val-rose-bouquet", "val-picnic-for-two",
+            "val-heart-kite", "val-valentine-mailbox", "val-heart-cookies", "val-lovebirds", "val-february-fourteenth",
+            "val-ring-box", "val-park-bench-pair", "val-shared-umbrella", "val-rose-petals", "val-heart-locket",
+            "val-carved-heart-tree", "val-key-to-heart", "val-heart-waffles", "val-candlelight-dinner", "val-serenade",
+            "val-heart-latte", "val-cross-stitch", "val-candy-hearts", "val-cat-tails", "val-love-lock",
+            "val-heart-balloon-ride", "val-dipped-strawberries", "val-heart-keys", "val-tunnel-of-love",
+            "val-giraffe-kiss",
+        };
 
         /// <summary>The Birthday theme's levels, the easiest first.</summary>
         public static readonly string[] BirthdayIds =
-            new[] { "bday-three-tier-cake", "bday-musical-chairs", "bday-balloon-dog", "bday-present-stack",
-                    "bday-birthday-train", "bday-kitten-cupcake", "bday-birthday-sundae", "bday-party-balloons",
-                    "bday-make-a-wish", "bday-party-puppy", "bday-surprise-box", "bday-cake-slice",
-                    "bday-rabbit-in-the-hat", "bday-party-clown", "bday-punch-bowl", "bday-party-bunting",
-                    "bday-birthday-card", "bday-party-invitation", "bday-birthday-badge", "bday-paper-crown",
-                    "bday-number-ten", "bday-cake-pops", "bday-sweet-jar", "bday-pin-the-tail" };
+        {
+            "bday-three-tier-cake", "bday-musical-chairs", "bday-dance-floor", "bday-dog-steals-cake",
+            "bday-balloon-dog", "bday-present-stack", "bday-dino-cake", "bday-balloon-arch", "bday-birthday-train",
+            "bday-kitten-cupcake", "bday-bouncy-castle", "bday-donut-tower", "bday-birthday-sundae",
+            "bday-cupcake-stand", "bday-sack-race", "bday-party-balloons", "bday-make-a-wish", "bday-goody-bags",
+            "bday-rocket-cake", "bday-party-puppy", "bday-treasure-hunt", "bday-giant-lollipops", "bday-surprise-box",
+            "bday-cake-slice", "bday-face-paint", "bday-magic-wand", "bday-rabbit-in-the-hat", "bday-unicorn-cake",
+            "bday-party-clown", "bday-punch-bowl", "bday-party-hats", "bday-bubble-machine", "bday-party-bunting",
+            "bday-puppet-show", "bday-birthday-card", "bday-party-invitation", "bday-candles-out",
+            "bday-pass-the-parcel", "bday-birthday-badge", "bday-party-robot", "bday-paper-crown", "bday-party-blower",
+            "bday-number-ten", "bday-party-plate", "bday-cake-pops", "bday-birthday-calendar", "bday-sweet-jar",
+            "bday-photo-booth", "bday-pin-the-tail", "bday-number-five-cake",
+        };
 
         /// <summary>The Mother's Day theme's levels, the easiest first.</summary>
         public static readonly string[] MothersDayIds =
-            new[] { "mom-duck-family", "mom-hand-in-hand", "mom-pram-in-the-park", "mom-cat-and-kittens",
-                    "mom-crib-mobile", "mom-mom-cake", "mom-moms-mug", "mom-hen-and-chicks",
-                    "mom-tea-for-mom", "mom-breakfast-in-bed", "mom-nestlings", "mom-macaroni-necklace",
-                    "mom-elephant-calf", "mom-bear-cub", "mom-moms-apron", "mom-knitting-basket",
-                    "mom-kangaroo-joey", "mom-carnations", "mom-handprint-flowers", "mom-crayon-card",
-                    "mom-bedtime-story", "mom-fridge-drawing", "mom-second-sunday", "mom-rocking-chair" };
+        {
+            "mom-duck-family", "mom-hand-in-hand", "mom-whale-and-calf", "mom-sheep-and-lamb", "mom-pram-in-the-park",
+            "mom-cat-and-kittens", "mom-mare-and-foal", "mom-sewing-machine", "mom-crib-mobile", "mom-mom-cake",
+            "mom-plaiting-hair", "mom-garden-together", "mom-moms-mug", "mom-swan-and-cygnets", "mom-pushing-swing",
+            "mom-hen-and-chicks", "mom-tea-for-mom", "mom-koala-and-joey", "mom-photo-album", "mom-breakfast-in-bed",
+            "mom-owl-and-owlets", "mom-hug-for-mom", "mom-nestlings", "mom-macaroni-necklace", "mom-bubble-bath",
+            "mom-mom-necklace", "mom-elephant-calf", "mom-scarf-from-mom", "mom-bear-cub", "mom-moms-apron",
+            "mom-baking-together", "mom-mom-balloon", "mom-knitting-basket", "mom-slippers-gift", "mom-kangaroo-joey",
+            "mom-carnations", "mom-baby-in-sling", "mom-flower-crown", "mom-handprint-flowers", "mom-rainy-walk",
+            "mom-crayon-card", "mom-super-mom", "mom-bedtime-story", "mom-giraffe-and-calf", "mom-fridge-drawing",
+            "mom-painted-vase", "mom-second-sunday", "mom-tulip-pot", "mom-rocking-chair", "mom-lullaby",
+        };
 
         /// <summary>The Father's Day theme's levels, the easiest first.</summary>
         public static readonly string[] FathersDayIds =
-            new[] { "dad-penguin-father", "dad-little-hand", "dad-barbecue", "dad-tree-house",
-                    "dad-game-of-catch", "dad-lion-cub", "dad-mustache-mug", "dad-camping-night",
-                    "dad-evening-paper", "dad-pancake-stack", "dad-wolf-and-pup", "dad-car-wash",
-                    "dad-shaving-shelf", "dad-fishing-trip", "dad-watch-gift", "dad-shirt-card",
-                    "dad-kite-day", "dad-seahorse-father", "dad-first-bike-ride", "dad-two-pairs-of-boots",
-                    "dad-shoulder-ride", "dad-third-sunday", "dad-dad-cup", "dad-workbench" };
+        {
+            "dad-penguin-father", "dad-little-hand", "dad-fox-and-kit", "dad-number-one-medal", "dad-barbecue",
+            "dad-tree-house", "dad-sandcastle", "dad-snowman-with-dad", "dad-game-of-catch", "dad-lion-cub",
+            "dad-elephant-shower", "dad-mowing-lawn", "dad-mustache-mug", "dad-chess-with-dad", "dad-football-with-dad",
+            "dad-camping-night", "dad-evening-paper", "dad-dads-tool-box", "dad-old-car", "dad-pancake-stack",
+            "dad-gorilla-and-son", "dad-dad-asleep", "dad-wolf-and-pup", "dad-car-wash", "dad-hat-and-moustache",
+            "dad-dad-socks", "dad-shaving-shelf", "dad-swimming-lesson", "dad-fishing-trip", "dad-watch-gift",
+            "dad-bow-ties", "dad-high-five", "dad-shirt-card", "dad-rowing-boat", "dad-kite-day", "dad-seahorse-father",
+            "dad-first-tie", "dad-dads-records", "dad-first-bike-ride", "dad-eagle-and-chick", "dad-two-pairs-of-boots",
+            "dad-glasses-and-book", "dad-shoulder-ride", "dad-grill-apron", "dad-third-sunday", "dad-dad-cap",
+            "dad-dad-cup", "dad-super-dad", "dad-workbench", "dad-train-set",
+        };
 
         /// <summary>The Street theme's levels, the easiest first.</summary>
         public static readonly string[] StreetIds =
-            new[] { "sidewalk", "grit-bin", "bollard", "street-lamp", "planter-barrier", "recycling-bin",
-                    "street-name-sign", "bench", "dog-waste-bin", "cat-shelter", "fire-hydrant",
-                    "traffic-camera", "signpost", "storm-drain", "manhole-cover", "advertising-column",
-                    "pedestrian-light", "street-cabinet", "utility-pole", "newsstand", "parking-meter",
-                    "convex-mirror", "vending-machine", "billboard" };
+        {
+            "sidewalk", "grit-bin", "str-drinking-tap", "str-tree-grille", "bollard", "street-lamp",
+            "str-charging-post", "str-road-hump", "planter-barrier", "recycling-bin", "str-statue-pigeons",
+            "str-roadworks", "street-name-sign", "str-pavement-cafe", "str-bottle-bank", "bench", "dog-waste-bin",
+            "str-post-box", "str-flower-baskets", "cat-shelter", "str-square-fountain", "str-zebra-crossing",
+            "fire-hydrant", "traffic-camera", "str-chestnut-cart", "str-after-rain", "signpost", "str-washing-alley",
+            "storm-drain", "manhole-cover", "str-street-clock", "str-umbrella-street", "advertising-column",
+            "str-graffiti-wall", "pedestrian-light", "street-cabinet", "str-bikes-parked", "str-painted-steps",
+            "utility-pole", "str-street-sweeper", "newsstand", "str-phone-box", "parking-meter", "str-book-exchange",
+            "convex-mirror", "str-hopscotch", "vending-machine", "str-simit-cart", "billboard", "str-cash-machine",
+        };
 
         /// <summary>The Neighborhood Shops theme's levels, the easiest first.</summary>
         public static readonly string[] NeighborhoodIds =
-            new[] { "corner-shop", "shoeshine-box", "greengrocer", "florist", "butcher-shop", "pharmacy", "bookshop",
-                "toy-shop", "bike-shop", "locksmith", "optician", "stationery-shop", "hair-salon", "tea-house",
-                "doner-shop", "nut-shop", "dry-cleaner", "glassware-shop", "phone-shop", "hardware-store",
-                "haberdashery", "herbalist", "print-shop", "diner" }
-                .Select(s => "nbh-" + s).ToArray();
+        {
+            "nbh-corner-shop", "nbh-pet-shop", "nbh-playground", "nbh-shoeshine-box", "nbh-greengrocer",
+            "nbh-ice-cream-parlour", "nbh-car-wash", "nbh-florist", "nbh-coffee-roaster", "nbh-vet", "nbh-butcher-shop",
+            "nbh-pharmacy", "nbh-fire-station", "nbh-music-shop", "nbh-bookshop", "nbh-toy-shop", "nbh-tailor",
+            "nbh-fishmonger", "nbh-bike-shop", "nbh-locksmith", "nbh-watchmaker", "nbh-post-office", "nbh-optician",
+            "nbh-pizzeria", "nbh-bank-branch", "nbh-stationery-shop", "nbh-hair-salon", "nbh-plant-nursery",
+            "nbh-tea-house", "nbh-bakery", "nbh-photo-studio", "nbh-doner-shop", "nbh-nut-shop", "nbh-cheese-shop",
+            "nbh-dry-cleaner", "nbh-laundrette", "nbh-primary-school", "nbh-glassware-shop", "nbh-phone-shop",
+            "nbh-record-shop", "nbh-hardware-store", "nbh-sweet-shop", "nbh-haberdashery", "nbh-cobbler",
+            "nbh-herbalist", "nbh-antique-shop", "nbh-print-shop", "nbh-dentist", "nbh-diner", "nbh-hat-shop",
+        };
 
         /// <summary>The Bazaar theme's levels, the easiest first.</summary>
         public static readonly string[] BazaarIds =
-            new[] { "seed-cone", "plastic-stool", "produce-crate", "paper-bag", "scale-weights", "string-bag",
-                "parsley-bunch", "tea-tray", "tarp", "lace-stall", "pottery-stall", "spice-sacks", "awning",
-                "hanging-stall-lamp", "sapling-stall", "tasting-slice", "shopping-trolley", "gozleme-griddle",
-                "cash-tin", "market-setup", "closing-time-sale", "cookware-stall", "shouting-vendor",
-                "headscarf-stall" }
-                .Select(s => "bzr-" + s).ToArray();
+        {
+            "bzr-seed-cone", "bzr-tomato-pyramid", "bzr-market-from-above", "bzr-plastic-stool", "bzr-produce-crate",
+            "bzr-pickle-tubs", "bzr-hanging-scale", "bzr-paper-bag", "bzr-fish-on-ice", "bzr-cheese-wheels",
+            "bzr-lemonade-seller", "bzr-scale-weights", "bzr-string-bag", "bzr-cut-flowers", "bzr-parsley-bunch",
+            "bzr-tea-tray", "bzr-baby-chicks", "bzr-basket-stall", "bzr-tarp", "bzr-lace-stall", "bzr-sock-stall",
+            "bzr-stall-cat", "bzr-pottery-stall", "bzr-honey-jars", "bzr-corn-seller", "bzr-spice-sacks", "bzr-awning",
+            "bzr-village-bread", "bzr-hanging-stall-lamp", "bzr-egg-trays", "bzr-dress-rail", "bzr-sapling-stall",
+            "bzr-tasting-slice", "bzr-dried-aubergines", "bzr-shopping-trolley", "bzr-porters-basket", "bzr-toy-stall",
+            "bzr-gozleme-griddle", "bzr-cash-tin", "bzr-apple-crates", "bzr-market-setup", "bzr-watermelon-stall",
+            "bzr-closing-time-sale", "bzr-price-sign", "bzr-cookware-stall", "bzr-rug-seller", "bzr-shouting-vendor",
+            "bzr-copper-stall", "bzr-headscarf-stall", "bzr-olive-stall",
+        };
 
         /// <summary>The Social Media theme's levels, the easiest first.</summary>
         public static readonly string[] SocialIds =
-            new[] { "read-receipts", "typing-indicator", "trending-arrow", "notification-badge", "follow-button",
-                "voice-message", "story-ring", "profile-picture", "sticker", "last-seen", "poll", "floating-hearts",
-                "photo-filter", "live-stream", "emoji-reaction", "gif", "verification-code", "photo-carousel",
-                "video-call", "group-chat", "timeline", "audio-room", "post-grid", "spoiler-blur" }
-                .Select(s => "soc-" + s).ToArray();
+        {
+            "soc-read-receipts", "soc-blocked-user", "soc-new-followers", "soc-typing-indicator", "soc-trending-arrow",
+            "soc-pinned-message", "soc-verified-badge", "soc-notification-badge", "soc-double-tap", "soc-hashtag",
+            "soc-follow-button", "soc-voice-message", "soc-mention", "soc-saved-posts", "soc-story-ring",
+            "soc-profile-picture", "soc-muted-chat", "soc-check-in", "soc-sticker", "soc-last-seen", "soc-dance-video",
+            "soc-food-photo", "soc-poll", "soc-share-post", "soc-event-invite", "soc-floating-hearts",
+            "soc-photo-filter", "soc-vanishing-photo", "soc-live-stream", "soc-selfie-stick", "soc-memories",
+            "soc-emoji-reaction", "soc-gif", "soc-link-in-bio", "soc-verification-code", "soc-online-friends",
+            "soc-screen-time", "soc-photo-carousel", "soc-video-call", "soc-friend-request", "soc-group-chat",
+            "soc-face-filter", "soc-timeline", "soc-missed-call", "soc-audio-room", "soc-ring-light", "soc-post-grid",
+            "soc-birthday-reminder", "soc-spoiler-blur", "soc-comment-thread",
+        };
 
         /// <summary>The Indoor Signs theme's levels, the easiest first.</summary>
         public static readonly string[] IndoorSignIds =
-            new[] { "emergency-exit", "push-sign", "pull-sign", "stairs-sign", "open-sign", "closed-sign",
-                "fire-alarm", "wet-floor", "no-pets", "no-food-or-drink", "no-photography", "remove-shoes",
-                "do-not-touch", "staff-only", "assembly-point", "nursing-room", "wash-your-hands", "cctv-sign",
-                "take-a-number", "prayer-room", "mind-the-step", "occupied-vacant", "opening-hours",
-                "you-are-here-map" }
-                .Select(s => "ins-" + s).ToArray();
+        {
+            "ins-emergency-exit", "ins-third-floor", "ins-ring-the-bell", "ins-push-sign", "ins-pull-sign",
+            "ins-toilets", "ins-reserved", "ins-stairs-sign", "ins-first-aid-point", "ins-baby-changing",
+            "ins-open-sign", "ins-closed-sign", "ins-fire-hose", "ins-no-smoking", "ins-fire-alarm", "ins-wet-floor",
+            "ins-cloakroom", "ins-guide-dogs", "ins-no-pets", "ins-no-food-or-drink", "ins-lift", "ins-step-free-route",
+            "ins-no-photography", "ins-information-desk", "ins-shock-risk", "ins-remove-shoes", "ins-do-not-touch",
+            "ins-fitting-rooms", "ins-staff-only", "ins-phones-off", "ins-no-running", "ins-assembly-point",
+            "ins-nursing-room", "ins-keep-door-shut", "ins-wash-your-hands", "ins-extinguisher-sign",
+            "ins-meeting-in-progress", "ins-cctv-sign", "ins-take-a-number", "ins-watch-your-head", "ins-prayer-room",
+            "ins-showers-sign", "ins-mind-the-step", "ins-pay-here", "ins-occupied-vacant", "ins-lost-and-found",
+            "ins-opening-hours", "ins-drinking-water", "ins-you-are-here-map", "ins-quiet-please",
+        };
 
         /// <summary>The Laundry Symbols theme's levels, the easiest first.</summary>
         public static readonly string[] LaundrySymbolIds =
-            new[] { "bleach-allowed", "wash-30", "line-dry", "iron-low", "dry-flat", "non-chlorine-bleach", "wash-40",
-                "drip-dry", "gentle-wash", "hand-wash-symbol", "iron-medium", "tumble-dry-low", "do-not-wash",
-                "wash-90", "do-not-iron", "wet-clean", "tumble-dry-normal", "wash-60", "do-not-bleach",
-                "dry-in-shade", "iron-high", "do-not-dry-clean", "dry-clean", "do-not-tumble-dry" }
-                .Select(s => "lau-" + s).ToArray();
+        {
+            "lau-bleach-allowed", "lau-wash-50", "lau-no-steam", "lau-wash-30", "lau-line-dry", "lau-steam-iron",
+            "lau-out-of-sun", "lau-iron-low", "lau-wash-20", "lau-very-gentle", "lau-dry-flat",
+            "lau-non-chlorine-bleach", "lau-dry-high", "lau-no-wet-clean", "lau-wash-40", "lau-drip-dry",
+            "lau-press-cloth", "lau-slow-spin", "lau-gentle-wash", "lau-hand-wash-symbol", "lau-easy-care",
+            "lau-drip-shade", "lau-iron-medium", "lau-gentle-clean", "lau-do-not-soak", "lau-tumble-dry-low",
+            "lau-do-not-wash", "lau-wool-wash", "lau-wash-90", "lau-wash-70", "lau-close-zips", "lau-do-not-iron",
+            "lau-wet-clean", "lau-dry-no-heat", "lau-tumble-dry-normal", "lau-do-not-wring", "lau-laundry-bag",
+            "lau-wash-60", "lau-do-not-bleach", "lau-reshape", "lau-dry-in-shade", "lau-half-load", "lau-iron-high",
+            "lau-like-colours", "lau-do-not-dry-clean", "lau-inside-out", "lau-dry-clean", "lau-cold-wash",
+            "lau-do-not-tumble-dry", "lau-flat-shade",
+        };
 
         /// <summary>The Chores theme's levels, the easiest first.</summary>
         public static readonly string[] ChoreIds =
-            new[] { "taking-out-trash", "washing-balcony", "kneading-dough", "repotting-plant", "folding-laundry",
-                "duvet-cover-struggle", "fluffing-pillows", "sewing-a-button", "polishing-shoes",
-                "chopping-vegetables", "washing-dishes", "hanging-laundry", "shopping-list", "clearing-the-table",
-                "seasonal-wardrobe-swap", "pet-bath", "tidying-toys", "setting-the-table", "hanging-curtains",
-                "sorting-laundry", "drying-dishes", "cleaning-oven", "organizing-closet", "organizing-pantry" }
-                .Select(s => "cho-" + s).ToArray();
+        {
+            "cho-taking-out-trash", "cho-vacuuming", "cho-raking", "cho-washing-balcony", "cho-kneading-dough",
+            "cho-mowing", "cho-painting-wall", "cho-repotting-plant", "cho-mopping", "cho-making-bed",
+            "cho-folding-laundry", "cho-duvet-cover-struggle", "cho-litter-box", "cho-descaling",
+            "cho-fluffing-pillows", "cho-sewing-a-button", "cho-watering", "cho-compost", "cho-polishing-shoes",
+            "cho-chopping-vegetables", "cho-polishing-mirror", "cho-sweeping-steps", "cho-washing-dishes", "cho-cobweb",
+            "cho-chore-chart", "cho-hanging-laundry", "cho-shopping-list", "cho-sorting-recycling",
+            "cho-clearing-the-table", "cho-window-cleaning", "cho-pairing-socks", "cho-seasonal-wardrobe-swap",
+            "cho-pet-bath", "cho-fridge-shelf", "cho-tidying-toys", "cho-light-bulb", "cho-scrubbing-bath",
+            "cho-setting-the-table", "cho-hanging-curtains", "cho-hanging-picture", "cho-sorting-laundry",
+            "cho-beating-rug", "cho-drying-dishes", "cho-dusting", "cho-cleaning-oven", "cho-washing-machine",
+            "cho-organizing-closet", "cho-loading-dishwasher", "cho-organizing-pantry", "cho-ironing",
+        };
 
         /// <summary>The Weekend theme's levels, the easiest first.</summary>
         public static readonly string[] WeekendIds =
-            new[] { "seaside-walk", "friends-meetup", "forest-hike", "tree-planting", "sleeping-in", "coffee-fortune",
-                "movie-night", "beach-cleanup", "tea-time", "birdwatching", "afternoon-nap", "gardening-day",
-                "tea-garden", "shelter-visit", "concert", "pajama-day", "flea-market", "karaoke-night",
-                "rainy-day-in", "family-sunday-dinner", "long-breakfast", "balcony-coffee", "game-night",
-                "street-festival" }
-                .Select(s => "wkd-" + s).ToArray();
+        {
+            "wkd-seaside-walk", "wkd-ferry-trip", "wkd-apple-picking", "wkd-friends-meetup", "wkd-forest-hike",
+            "wkd-ice-skating", "wkd-zoo-trip", "wkd-tree-planting", "wkd-bowling", "wkd-dog-park", "wkd-sleeping-in",
+            "wkd-coffee-fortune", "wkd-stargazing", "wkd-mini-golf", "wkd-movie-night", "wkd-beach-cleanup",
+            "wkd-bike-ride", "wkd-campfire-songs", "wkd-tea-time", "wkd-birdwatching", "wkd-canoe", "wkd-pool-day",
+            "wkd-afternoon-nap", "wkd-hammock", "wkd-pizza-night", "wkd-gardening-day", "wkd-tea-garden", "wkd-jigsaw",
+            "wkd-shelter-visit", "wkd-park-picnic", "wkd-funfair", "wkd-concert", "wkd-pajama-day", "wkd-photo-walk",
+            "wkd-flea-market", "wkd-bubble-bath", "wkd-museum-day", "wkd-karaoke-night", "wkd-rainy-day-in",
+            "wkd-road-trip", "wkd-family-sunday-dinner", "wkd-lakeside-fishing", "wkd-long-breakfast",
+            "wkd-open-air-cinema", "wkd-balcony-coffee", "wkd-baking-day", "wkd-game-night", "wkd-library-visit",
+            "wkd-street-festival", "wkd-chess-in-park",
+        };
 
         /// <summary>The Seasonal Chores theme's levels, the easiest first.</summary>
         public static readonly string[] SeasonalChoreIds =
-            new[] { "walnut-harvest", "tea-picking", "shoveling-snow", "making-tomato-paste", "pickling",
-                "making-jam", "cutting-noodles", "highland-migration", "boiling-molasses", "chopping-firewood",
-                "grape-harvest", "sheep-shearing", "olive-harvest", "hazelnut-picking", "hay-bale",
-                "sun-drying-tomatoes", "pepper-string", "setting-up-stove", "winter-coal", "spring-cleaning",
-                "carpet-washing", "sorting-beans", "rolling-yufka", "drying-grapes" }
-                .Select(s => "szn-" + s).ToArray();
+        {
+            "szn-walnut-harvest", "szn-sowing-seeds", "szn-roof-snow", "szn-tea-picking", "szn-shoveling-snow",
+            "szn-flour-milling", "szn-airing-quilts", "szn-making-tomato-paste", "szn-potato-digging",
+            "szn-onion-braiding", "szn-pickling", "szn-making-jam", "szn-butter-churning", "szn-cotton-picking",
+            "szn-cutting-noodles", "szn-highland-migration", "szn-wheat-reaping", "szn-sunflower-heads",
+            "szn-boiling-molasses", "szn-chopping-firewood", "szn-apricot-drying", "szn-chimney-sweep",
+            "szn-grape-harvest", "szn-honey-harvest", "szn-strawberry-picking", "szn-sheep-shearing",
+            "szn-olive-harvest", "szn-pruning", "szn-hazelnut-picking", "szn-cherry-picking", "szn-whitewashing",
+            "szn-hay-bale", "szn-sun-drying-tomatoes", "szn-pumpkin-storing", "szn-pepper-string", "szn-cheese-making",
+            "szn-soap-boiling", "szn-setting-up-stove", "szn-winter-coal", "szn-winter-tyres", "szn-spring-cleaning",
+            "szn-fly-screen", "szn-carpet-washing", "szn-ploughing", "szn-sorting-beans", "szn-corn-harvest",
+            "szn-rolling-yufka", "szn-seedling-trays", "szn-drying-grapes", "szn-boat-painting",
+        };
 
         /// <summary>The Cafe theme's levels, the easiest first.</summary>
         public static readonly string[] CafeIds =
-            new[] { "paper-cup", "barista", "table-flower", "cafe-menu", "sugar-cube", "coffee-stirrer", "tip-jar",
-                "pour-over", "moka-pot", "cup-lid", "napkin-holder", "cup-sleeve", "coffee-beans", "milk-frother",
-                "serving-tray", "order-pager", "cake-dome", "bar-stool", "named-cup", "coffee-bag",
-                "coffee-ring-stain", "chocolate-syrup", "saucer", "table-number" }
-                .Select(s => "caf-" + s).ToArray();
+        {
+            "caf-paper-cup", "caf-cafe-cat", "caf-pendant-lamps", "caf-barista", "caf-table-flower", "caf-tea-infuser",
+            "caf-affogato", "caf-cafe-menu", "caf-iced-coffee", "caf-cheesecake", "caf-sugar-cube",
+            "caf-coffee-stirrer", "caf-croissant-plate", "caf-marshmallow-cocoa", "caf-tip-jar", "caf-pour-over",
+            "caf-press-pot", "caf-laptop-corner", "caf-moka-pot", "caf-cup-lid", "caf-layered-latte", "caf-rosetta",
+            "caf-napkin-holder", "caf-siphon-brewer", "caf-cinnamon-sticks", "caf-cup-sleeve", "caf-coffee-beans",
+            "caf-loyalty-card", "caf-milk-frother", "caf-portafilter", "caf-cold-drip", "caf-serving-tray",
+            "caf-order-pager", "caf-window-seat", "caf-cake-dome", "caf-tamper", "caf-cookie-jar", "caf-bar-stool",
+            "caf-named-cup", "caf-takeaway-tray", "caf-coffee-bag", "caf-cafe-terrace", "caf-coffee-ring-stain",
+            "caf-espresso-machine", "caf-chocolate-syrup", "caf-berry-waffle", "caf-saucer", "caf-turkish-coffee",
+            "caf-table-number", "caf-coffee-grinder",
+        };
 
         /// <summary>The Delivery theme's levels, the easiest first.</summary>
         public static readonly string[] DeliveryIds =
-            new[] { "wrong-address", "hand-truck", "courier", "box-stack", "delivery-bag", "packing-tape",
-                "bubble-wrap", "parcel-box", "doorstep-parcel", "mail-sack", "parcel-tracking", "signature-pad",
-                "damaged-box", "cash-on-delivery", "return-label", "unboxing", "packing-peanuts",
-                "missed-delivery-note", "letter-slot", "padded-envelope", "courier-helmet", "packing-station",
-                "warehouse-shelves", "poly-mailer" }
-                .Select(s => "dlv-" + s).ToArray();
+        {
+            "dlv-wrong-address", "dlv-piano-delivery", "dlv-delivery-robot", "dlv-hand-truck", "dlv-courier",
+            "dlv-delivery-van", "dlv-courier-scooter", "dlv-box-stack", "dlv-cargo-bike", "dlv-cargo-ship-boxes",
+            "dlv-delivery-bag", "dlv-packing-tape", "dlv-door-camera", "dlv-gift-wrap-desk", "dlv-bubble-wrap",
+            "dlv-parcel-box", "dlv-parcel-scanner", "dlv-pizza-box", "dlv-doorstep-parcel", "dlv-mail-sack",
+            "dlv-neighbour-parcel", "dlv-rainy-delivery", "dlv-parcel-tracking", "dlv-parcel-drone", "dlv-rating-stars",
+            "dlv-signature-pad", "dlv-damaged-box", "dlv-parcel-scales", "dlv-cash-on-delivery", "dlv-parcel-locker",
+            "dlv-cold-box", "dlv-return-label", "dlv-unboxing", "dlv-parcel-plane", "dlv-packing-peanuts",
+            "dlv-parcel-string", "dlv-grocery-delivery", "dlv-missed-delivery-note", "dlv-letter-slot",
+            "dlv-flower-delivery", "dlv-padded-envelope", "dlv-cat-in-box", "dlv-courier-helmet", "dlv-dog-at-gate",
+            "dlv-packing-station", "dlv-house-number", "dlv-warehouse-shelves", "dlv-forklift", "dlv-poly-mailer",
+            "dlv-conveyor-belt",
+        };
 
         /// <summary>The Emojis theme's levels in Unicode's order, the Smileys &amp; Emotion group, People &amp; Body, Animals &amp; Nature, Food &amp; Drink, Travel &amp; Places, Activities, Objects and the Symbols (the theme plays them by difficulty).</summary>
         public static readonly string[] EmojiIds =
@@ -3215,92 +3336,138 @@ namespace CubeHaul.Tests.EditMode
         /// <summary>The Commute theme's levels, the easiest first.</summary>
         public static readonly string[] CommuteIds =
         {
-            "passing-the-fare", "stop-request-button", "bus-host-service", "sleeping-passenger", "emergency-hammer", "transit-card",
-            "hand-strap", "transit-token", "tactile-paving", "metro-map", "bus-luggage-hold", "timetable",
-            "pier", "turnstile", "escalator", "standing-passengers", "priority-seat", "train-platform",
-            "bike-share-dock", "route-number-sign", "emergency-brake-handle", "door-open-button", "platform-screen-door", "card-top-up-machine",
+            "passing-the-fare", "stop-request-button", "com-minibus", "com-gull-and-ferry", "bus-host-service",
+            "sleeping-passenger", "com-morning-bridge", "com-chasing-bus", "emergency-hammer", "transit-card",
+            "com-mind-gap", "com-level-crossing", "hand-strap", "com-folding-bike", "com-kick-scooter", "transit-token",
+            "tactile-paving", "com-metro-arriving", "com-last-metro", "metro-map", "com-traffic-jam", "com-taxi-rank",
+            "bus-luggage-hold", "timetable", "com-cable-car", "com-wet-umbrellas", "pier", "com-car-pool", "turnstile",
+            "escalator", "com-metro-tunnel", "com-by-the-window", "standing-passengers", "com-bus-stop",
+            "priority-seat", "train-platform", "com-travel-mug", "com-funicular", "bike-share-dock",
+            "com-headphones-ride", "route-number-sign", "com-busker", "emergency-brake-handle", "com-tram-street",
+            "door-open-button", "com-next-buses", "platform-screen-door", "com-reading-ride", "card-top-up-machine",
+            "com-bus-driver",
         };
 
         /// <summary>The UI Icons theme's levels, the easiest first.</summary>
         public static readonly string[] UiIconIds =
         {
-            "fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation",
-            "download", "copy", "share", "loading-spinner", "redo", "cursor",
-            "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch",
-            "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button",
+            "fullscreen", "upload", "ui-settings", "ui-link", "hotspot", "dark-mode", "ui-search", "ui-airplane-mode",
+            "undo", "screen-rotation", "ui-volume-up", "ui-wifi", "download", "ui-zoom-in", "ui-color-picker", "copy",
+            "share", "ui-print-page", "ui-equalizer", "loading-spinner", "ui-brightness", "ui-fingerprint", "redo",
+            "cursor", "ui-mute", "ui-crop", "paste", "ui-location", "qr-code", "hamburger-menu", "ui-show-password",
+            "ui-voice-input", "nfc", "ui-delete", "charging-icon", "toggle-switch", "ui-bookmark-page", "ui-torch",
+            "bluetooth", "ui-drag-and-drop", "cloud-sync", "ui-save", "screenshot", "ui-do-not-disturb",
+            "screen-record", "ui-home-screen", "face-id", "ui-filter-list", "power-button", "ui-layers",
         };
 
         /// <summary>The Labels theme's levels, the easiest first.</summary>
         public static readonly string[] LabelIds =
         {
-            "expiry-date", "dishwasher-safe", "organic-badge", "keep-out-of-sun", "green-dot", "gluten-free",
-            "health-hazard", "this-side-up", "explosive", "flammable", "food-safe", "stacking-limit",
-            "energy-label", "vegan-badge", "freezer-safe", "fragile", "battery-disposal", "lactose-free",
-            "gas-under-pressure", "corrosive", "environmental-hazard", "keep-dry", "period-after-opening", "weee-bin",
+            "expiry-date", "dishwasher-safe", "lbl-out-of-reach", "lbl-pure-cotton", "organic-badge", "keep-out-of-sun",
+            "lbl-plastic-code", "lbl-serve-chilled", "green-dot", "gluten-free", "lbl-toxic", "lbl-waterproof",
+            "health-hazard", "lbl-price-tag", "lbl-half-price", "this-side-up", "explosive", "lbl-sugar-free",
+            "lbl-three-chillies", "flammable", "lbl-barcode", "lbl-use-the-bin", "food-safe", "stacking-limit",
+            "lbl-do-not-stack", "lbl-shake-well", "energy-label", "lbl-cruelty-free", "vegan-badge", "freezer-safe",
+            "lbl-keep-cool", "lbl-centre-of-gravity", "fragile", "lbl-no-knives", "battery-disposal", "lactose-free",
+            "lbl-microwave-safe", "lbl-size-medium", "gas-under-pressure", "lbl-contains-nuts", "corrosive",
+            "lbl-nutrition-facts", "environmental-hazard", "lbl-two-person-lift", "keep-dry", "lbl-handmade-tag",
+            "period-after-opening", "lbl-oven-safe", "weee-bin", "lbl-under-threes",
         };
 
         /// <summary>The Morning theme's levels, the easiest first.</summary>
         public static readonly string[] MorningIds =
         {
-            "buttoning-shirt", "push-ups", "shoehorn", "bed-hair", "feeding-birds", "combing-hair",
-            "bread-hanger", "getting-dressed", "finding-slippers", "school-drop-off", "feeding-the-cat", "contact-lenses",
-            "airing-the-room", "opening-curtains", "snooze-button", "face-washing", "searching-for-card", "unplugging-phone",
-            "waiting-for-shuttle", "fogged-mirror", "morning-stretch", "making-breakfast", "checking-weather", "waking-up",
+            "buttoning-shirt", "push-ups", "rooftop-sunrise", "knotting-the-tie", "shoehorn", "bed-hair",
+            "soft-boiled-egg", "tying-laces", "feeding-birds", "combing-hair", "squeezing-oranges", "watering-the-pots",
+            "bread-hanger", "rooster-call", "brushing-teeth", "morning-shower", "getting-dressed", "finding-slippers",
+            "taking-vitamins", "school-drop-off", "first-coffee", "bowl-of-cereal", "feeding-the-cat", "contact-lenses",
+            "dew-on-the-web", "icy-windscreen", "airing-the-room", "making-the-bed", "opening-curtains",
+            "snooze-button", "locking-the-door", "blow-drying", "face-washing", "morning-run", "searching-for-card",
+            "unplugging-phone", "toast-pops-up", "morning-headlines", "waiting-for-shuttle", "packing-lunch",
+            "fogged-mirror", "ironing-the-shirt", "morning-stretch", "catching-the-bus", "making-breakfast",
+            "sun-salutation", "checking-weather", "list-for-today", "waking-up", "morning-dog-walk",
         };
 
         /// <summary>The Little Troubles theme's levels, the easiest first.</summary>
         public static readonly string[] LittleTroubleIds =
         {
-            "puddle-splash", "upside-down-usb", "stuck-zipper", "water-cut", "stubbed-toe", "dripping-faucet",
-            "broken-glass", "burnt-tongue", "no-internet", "flat-tire", "forgotten-password", "frozen-screen",
-            "spilled-coffee", "caught-in-rain", "shoe-blister", "burnt-toast", "missed-dolmus", "torn-bag",
-            "broken-elevator", "power-outage", "paper-jam", "long-queue", "locked-out", "paper-cut",
+            "puddle-splash", "upside-down-usb", "broken-heel", "stuck-snack", "stuck-zipper", "water-cut", "wet-paint",
+            "fogged-glasses", "stubbed-toe", "dripping-faucet", "gum-on-the-shoe", "sauce-stain", "broken-glass",
+            "dropped-ice-cream", "lost-button", "burnt-tongue", "no-internet", "missing-sock", "melted-chocolate",
+            "flat-tire", "night-mosquito", "lost-balloon", "forgotten-password", "frozen-screen", "cracked-phone",
+            "overflowing-sink", "spilled-coffee", "empty-roll", "caught-in-rain", "shoe-blister", "stuck-lid",
+            "cat-on-the-keyboard", "burnt-toast", "pigeon-surprise", "missed-dolmus", "torn-bag", "shrunken-sweater",
+            "splinter", "broken-elevator", "snapped-pencil", "power-outage", "sunburn", "paper-jam", "parking-ticket",
+            "long-queue", "keys-down-the-drain", "locked-out", "inside-out-umbrella", "paper-cut", "tangled-earphones",
         };
 
         /// <summary>The Celebrations theme's levels, the easiest first.</summary>
         public static readonly string[] CelebrationIds =
         {
-            "eid-al-adha", "wish-tree", "youth-day-torch", "wedding-dress", "henna-night", "holiday-shoes",
-            "number-candles", "iftar-table", "kandil-simit", "housewarming-bread-salt", "nowruz-bonfire", "davul-zurna",
-            "wedding-gold", "dis-bugdayi", "hand-kissing", "bridal-car", "ramadan-pide", "wedding-favor",
-            "promise-ribbon-cutting", "salty-coffee", "lohusa-sherbet", "ashure", "halay-handkerchief", "engagement-tray",
+            "eid-al-adha", "wish-tree", "cel-eid-sweets", "cel-colour-powder", "youth-day-torch", "wedding-dress",
+            "cel-ramadan-drummer", "cel-ribbon-opening", "henna-night", "holiday-shoes", "cel-wedding-cake",
+            "cel-caps-in-air", "cel-painted-eggs", "number-candles", "cel-pocket-money", "iftar-table", "kandil-simit",
+            "cel-lantern-walk", "cel-paper-dragon", "housewarming-bread-salt", "cel-first-dance", "cel-diploma",
+            "nowruz-bonfire", "davul-zurna", "cel-baby-shower", "cel-maypole", "wedding-gold", "cel-harvest-table",
+            "dis-bugdayi", "hand-kissing", "cel-golden-anniversary", "cel-lion-dance", "bridal-car",
+            "cel-confetti-popper", "ramadan-pide", "wedding-favor", "cel-water-lanterns", "cel-oil-lamps",
+            "promise-ribbon-cutting", "cel-bouquet-toss", "salty-coffee", "cel-wedding-rings", "lohusa-sherbet",
+            "cel-pinata", "ashure", "cel-childrens-day", "halay-handkerchief", "cel-just-married", "engagement-tray",
+            "cel-retirement-clock",
         };
 
         /// <summary>The Barbershop theme's levels, the easiest first.</summary>
         public static readonly string[] BarbershopIds =
         {
-            "shaving-foam", "neck-strip", "neck-duster", "cut-hair", "barber-cape", "threading",
-            "hot-towel", "braid", "beard-trim", "kids-barber-seat", "barber-chair", "ear-hair-flame",
-            "highlight-foils", "waxing", "razor-strop", "shaving-bowl", "hair-clipper", "hood-dryer",
-            "shampoo-chair", "beard-oil", "hair-bun", "clipper-guards", "hair-dye-bowl", "hairstyle-poster",
+            "shaving-foam", "neck-strip", "mohawk", "lemon-cologne", "neck-duster", "cut-hair", "hair-straightener",
+            "afro-pick", "barber-cape", "threading", "curling-iron", "brush-stand", "hot-towel", "sweeping-hair",
+            "tea-while-waiting", "braid", "beard-trim", "ponytail", "handlebar-mustache", "kids-barber-seat",
+            "barber-tool-belt", "appointment-book", "barber-chair", "ear-hair-flame", "water-spray", "waiting-chairs",
+            "highlight-foils", "section-clips", "waxing", "razor-strop", "hair-rollers", "barbershop-window",
+            "shaving-bowl", "hair-wax-tin", "hair-clipper", "hood-dryer", "thinning-scissors", "dreadlocks",
+            "shampoo-chair", "round-brush", "beard-oil", "fade-cut", "hair-bun", "back-mirror", "clipper-guards",
+            "comb-jar", "hair-dye-bowl", "alum-block", "hairstyle-poster", "first-haircut",
         };
 
         /// <summary>The Grocery theme's levels, the easiest first.</summary>
         public static readonly string[] GroceryIds =
         {
-            "ketchup", "mustard", "water-jug", "sugar-bag", "flour", "yeast-packet",
-            "chewing-gum", "zip-bag", "semolina", "matches", "cling-film", "lentils",
-            "olive-oil", "tahini-halva", "tea-packet", "coffee-jar", "chickpeas", "aluminium-foil",
-            "chips-bag", "bulgur", "sunflower-oil", "paper-towel", "chili-flakes", "baking-powder",
+            "ketchup", "mustard", "dish-soap", "till-receipt", "water-jug", "sugar-bag", "cat-food", "shopping-basket",
+            "flour", "yeast-packet", "milk-carton", "grape-vinegar", "chewing-gum", "yogurt-tub", "biscuit-packet",
+            "zip-bag", "semolina", "pickle-jar", "toilet-rolls", "matches", "feta-block", "honey-jar", "cling-film",
+            "lentils", "rice-bag", "frozen-peas", "olive-oil", "hazelnut-spread", "tahini-halva", "tea-packet",
+            "washing-powder", "kitchen-sponges", "coffee-jar", "tuna-tin", "chickpeas", "aluminium-foil", "cereal-box",
+            "ice-cream-tub", "chips-bag", "mayonnaise", "bulgur", "egg-box", "sunflower-oil", "tomato-paste-tin",
+            "paper-towel", "olive-jar", "chili-flakes", "bulb-box", "baking-powder", "spaghetti-packet",
         };
 
         /// <summary>The Hobbies theme's levels, the easiest first.</summary>
         public static readonly string[] HobbyIds =
         {
-            "origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography",
-            "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium",
-            "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut",
-            "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album",
+            "origami", "knitting-needles", "patchwork-quilt", "record-collecting", "macrame", "birdhouse-building",
+            "whittling", "juggling-balls", "miniature-painting", "pyrography", "hobby-beekeeping", "bonsai-trimming",
+            "sand-art", "candle-making", "drone-flying", "rc-car", "leatherwork", "metal-detecting", "ship-in-a-bottle",
+            "model-airplane", "card-tricks", "pressed-flowers", "needle-felting", "terrarium", "fly-tying",
+            "string-art", "cross-stitch", "soap-making", "crochet-hook", "embroidery-hoop", "throwing-clay",
+            "table-loom", "beading", "watercolor-painting", "paper-quilling", "linocut", "yo-yo-tricks",
+            "fossil-hunting", "coin-album", "tie-dye", "ebru-marbling", "kite-making", "darkroom", "dollhouse-rooms",
+            "scrapbooking", "brush-lettering", "painted-rocks", "model-railway", "stamp-album", "mosaic-making",
         };
 
         /// <summary>The Gym theme's levels, the easiest first.</summary>
         public static readonly string[] GymIds =
-            new[] { "treadmill", "exercise-bike", "elliptical-trainer", "battle-ropes", "aerobic-step",
-                "weight-bench", "exercise-ball", "yoga-mat", "leg-press", "kettlebell", "jump-rope",
-                "resistance-band", "weight-plate", "squat-rack", "foam-roller", "medicine-ball", "pull-up-bar",
-                "suspension-trainer", "protein-bar", "gym-bag", "protein-shaker", "ab-roller", "chalk-bag",
-                "lifting-belt" }
-                .Select(s => "gym-" + s).ToArray();
+        {
+            "gym-treadmill", "gym-hand-gripper", "gym-waist-tape", "gym-exercise-bike", "gym-elliptical-trainer",
+            "gym-ankle-weights", "gym-sweat-towel", "gym-battle-ropes", "gym-rowing-machine", "gym-sled-push",
+            "gym-aerobic-step", "gym-weight-bench", "gym-speed-bag", "gym-tire-flip", "gym-exercise-ball",
+            "gym-yoga-mat", "gym-balance-board", "gym-gym-lockers", "gym-leg-press", "gym-kettlebell", "gym-sauna",
+            "gym-training-gloves", "gym-jump-rope", "gym-heavy-bag", "gym-dumbbell-rack", "gym-resistance-band",
+            "gym-weight-plate", "gym-stair-climber", "gym-squat-rack", "gym-deadlift", "gym-pulse-watch",
+            "gym-foam-roller", "gym-medicine-ball", "gym-plyo-box", "gym-pull-up-bar", "gym-weight-stack",
+            "gym-flexing", "gym-suspension-trainer", "gym-protein-bar", "gym-lat-pulldown", "gym-gym-bag",
+            "gym-workout-plan", "gym-protein-shaker", "gym-sandbag-carry", "gym-ab-roller", "gym-plank",
+            "gym-chalk-bag", "gym-weigh-in", "gym-lifting-belt", "gym-interval-timer",
+        };
 
         /// <summary>The Symbols theme's levels, the easiest first.</summary>
         public static readonly string[] SymbolIds =

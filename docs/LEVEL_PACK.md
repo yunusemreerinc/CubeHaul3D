@@ -101,6 +101,11 @@
   manzaralar; tema artık 188 klasik, mekaniklilerle 200 bölüm; oyunda (§3 Nature).
 - **Cars 200 bölüm:** 74 bölüm daha: her çağdan arabalar, yarışçılar, motosikletler, iş araçları, yol sahneleri ve araba
   parçaları; tema artık 188 klasik, mekaniklilerle 200 bölüm; oyunda (§3 Cars).
+- **25 raf teması 50 bölüm:** Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops,
+  Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI
+  Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery, Hobbies ve Gym'e 26'şar bölüm, 650 bölüm;
+  hepsi rafta. Yukarıdaki 24'ler bu eklemeden öncesini anlatıyor. Adları ve çizim betikleri §3.58–§3.82'deki "50 bölüme
+  çıkış" maddelerinde.
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -137,7 +142,7 @@
   `pack.json` girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`, `-6` için `5690067b0`, `-7`
   için `e723d0b84`, `-8` ve `-9` için `1318e20a3`).
 
-Toplam 11155 bölüm var: oyunda 930'u (929'u Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 10225'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
+Toplam 11805 bölüm var: oyunda 930'u (929'u Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 10875'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -196,7 +201,7 @@ yapımında kullanılıyor.
 
 ### 1.2 48×48'e genişletilen resimler
 
-Raftaki 10225 bölümün hepsi 48×48, her hücresi dolu: 2304 küp. Başka boyda çizilen resimler yeniden çizilmeden 48×48'e
+Raftaki 10875 bölümün hepsi 48×48, her hücresi dolu: 2304 küp. Başka boyda çizilen resimler yeniden çizilmeden 48×48'e
 genişletildi: çizim piksel piksel aynı kalıyor, çevresi (gökyüzü, deniz, yol, duvar, zemin…) kenarlara doğru sürüyor ve yeni
 renk eklenmiyor. `ShelfTests` 48×48 olmayan bölüm kalmadığını denetliyor.
 
@@ -11504,16 +11509,25 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 
 ### 3.58 Valentine's Day: Sevgililer Günü (rafta)
 
-Valentine's Day teması 24 bölüm: 14 Şubat'ın kalpleri, gülleri, tatlıları ve çiftleri, Cupid'in okundan aşk tüneline,
-kolaydan uzmana (`Tools/level-art/draw_valentines.py`, kaynaklar `LevelSources/valentines/`). Çizimlerin hepsi bu projenin
-kendi çizimi.
+Valentine's Day teması 50 bölüm; ilk 24'ü: 14 Şubat'ın kalpleri, gülleri, tatlıları ve çiftleri, Cupid'in okundan aşk
+tüneline, kolaydan uzmana (`Tools/level-art/draw_valentines.py`, kaynaklar `LevelSources/valentines/`). Çizimlerin
+hepsi bu projenin kendi çizimi.
 
 - **Çizim:** 48×36 çizildi, `pad_to_48x48.py` ile üst ve alt satır tekrarlanarak 48×48'e tamamlandı; her hücre dolu
-  (2304 küp), 6–13 renk. Çoğunun zemini soluk pembe; sahnelerin (akşam yemeği, tünel, bisiklet, şemsiye) kendi zemini var.
+  (2304 küp), 6–13 renk. Çoğunun zemini soluk pembe; sahnelerin (akşam yemeği, tünel, bisiklet, şemsiye) kendi zemini
+  var.
 - **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil; emojilerin kalpleri ve Gifts'in
   hediyeleri burada tekrarlanmıyor.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok iki bölüm
-  var. Dikkatli oyuncu 24 bölümü 1×, 2× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok dört bölüm
+  var. Dikkatli oyuncu 50 bölümü 1× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_valentines_to_50.py`): Two Foxes, Two Mugs, One Heart,
+  Heart-Shaped Cloud, String of Paper Hearts, Love Note in a Bottle, Heart in the Snow, Hedgehogs in Love, Top of the
+  Big Wheel, Box of Chocolates, Heart in the Window, Letter Sealed with Wax, Heart-Shaped Pizza, Picnic for Two, Heart
+  Kite, Heart Cookies, Ring in a Box, Pair on a Park Bench, Rose Petal Path, Key to My Heart, Heart Waffles, Serenade
+  at the Balcony, Cross-Stitch Heart, Cats with Heart Tails, Heart Balloon Ride, Heart on the Keys, Giraffe Kiss.
+  Doğrudan 48×48 çizildi, her hücre dolu, 6–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre
+  eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla
+  ölçülüp bandında bulundu.
 - **Tema:** `valentines`, pembe kart, kapak Cupid's Arrow, iki Cute Monsters bölümünden sonra açılıyor. Rafta; oyuna
   almak için `unshelve valentines` (§6).
 
@@ -11521,41 +11535,75 @@ kendi çizimi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Cupid's Arrow** | `level-6226-val-cupids-arrow.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
 | 2 | **Red Rose in a Vase** | `level-6227-val-rose-in-a-vase.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
-| 3 | **Love Potion** | `level-6228-val-love-potion.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
-| 4 | **Valentine Teddy** | `level-6229-val-valentine-teddy.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
-| 5 | **Heart Cake** | `level-6230-val-heart-cake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 73 | %92 | Easy |
-| 6 | **Toast for Two** | `level-6231-val-toast-for-two.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %92 | Easy |
-| 7 | **Swan Couple** | `level-6232-val-swan-couple.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %88 | Medium |
-| 8 | **Penguin Couple** | `level-6233-val-penguin-couple.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %83 | Medium |
-| 9 | **Heart Lollipop** | `level-6234-val-heart-lollipop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
-| 10 | **Tandem Ride** | `level-6235-val-tandem-ride.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %79 | Medium |
-| 11 | **Heart Balloons** | `level-6236-val-heart-balloons.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %75 | Medium |
-| 12 | **Bouquet of Roses** | `level-6237-val-rose-bouquet.level.json` | 48×48 | 2304 | 8 | sides | 5 | 60 | %75 | Medium |
-| 13 | **Valentine Mailbox** | `level-6238-val-valentine-mailbox.level.json` | 48×48 | 2304 | 11 | sides | 5 | 73 | %71 | Medium |
-| 14 | **Two Lovebirds** | `level-6239-val-lovebirds.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %67 | Medium |
-| 15 | **February Fourteenth** | `level-6240-val-february-fourteenth.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %67 | Medium |
-| 16 | **Shared Umbrella** | `level-6241-val-shared-umbrella.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %62 | Hard |
-| 17 | **Heart Locket** | `level-6242-val-heart-locket.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %58 | Hard |
-| 18 | **Carved Heart Tree** | `level-6243-val-carved-heart-tree.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %58 | Hard |
-| 19 | **Candlelight Dinner** | `level-6244-val-candlelight-dinner.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %54 | Hard |
-| 20 | **Heart Latte** | `level-6245-val-heart-latte.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %50 | Hard |
-| 21 | **Candy Hearts** | `level-6246-val-candy-hearts.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %46 | Hard |
-| 22 | **Love Lock** | `level-6247-val-love-lock.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %42 | Expert |
-| 23 | **Dipped Strawberries** | `level-6248-val-dipped-strawberries.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %38 | Expert |
-| 24 | **Tunnel of Love** | `level-6249-val-tunnel-of-love.level.json` | 48×48 | 2304 | 13 | sides | 5 | 63 | %33 | Expert |
+| 3 | **Two Foxes** | `level-11520-val-fox-couple.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
+| 4 | **Two Mugs, One Heart** | `level-11521-val-matching-mugs.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %100 | Easy |
+| 5 | **Love Potion** | `level-6228-val-love-potion.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 6 | **Valentine Teddy** | `level-6229-val-valentine-teddy.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
+| 7 | **Heart-Shaped Cloud** | `level-11522-val-cloud-heart.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
+| 8 | **String of Paper Hearts** | `level-11523-val-paper-hearts.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %96 | Easy |
+| 9 | **Love Note in a Bottle** | `level-11524-val-message-bottle.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %92 | Easy |
+| 10 | **Heart Cake** | `level-6230-val-heart-cake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 73 | %92 | Easy |
+| 11 | **Toast for Two** | `level-6231-val-toast-for-two.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %92 | Easy |
+| 12 | **Heart in the Snow** | `level-11525-val-snow-heart.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 13 | **Swan Couple** | `level-6232-val-swan-couple.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %88 | Medium |
+| 14 | **Hedgehogs in Love** | `level-11526-val-hedgehog-hug.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %88 | Medium |
+| 15 | **Top of the Big Wheel** | `level-11527-val-ferris-date.level.json` | 48×48 | 2304 | 12 | all | 5 | 63 | %88 | Medium |
+| 16 | **Penguin Couple** | `level-6233-val-penguin-couple.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %83 | Medium |
+| 17 | **Heart Lollipop** | `level-6234-val-heart-lollipop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
+| 18 | **Box of Chocolates** | `level-11528-val-chocolate-box.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %83 | Medium |
+| 19 | **Heart in the Window** | `level-11529-val-glass-heart.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %83 | Medium |
+| 20 | **Tandem Ride** | `level-6235-val-tandem-ride.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %79 | Medium |
+| 21 | **Letter Sealed with Wax** | `level-11530-val-sealed-letter.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %79 | Medium |
+| 22 | **Heart-Shaped Pizza** | `level-11531-val-heart-pizza.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %79 | Medium |
+| 23 | **Heart Balloons** | `level-6236-val-heart-balloons.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 71 | %75 | Medium |
+| 24 | **Bouquet of Roses** | `level-6237-val-rose-bouquet.level.json` | 48×48 | 2304 | 8 | sides | 5 | 60 | %75 | Medium |
+| 25 | **Picnic for Two** | `level-11532-val-picnic-for-two.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
+| 26 | **Heart Kite** | `level-11533-val-heart-kite.level.json` | 48×48 | 2304 | 13 | sides | 5 | 68 | %75 | Medium |
+| 27 | **Valentine Mailbox** | `level-6238-val-valentine-mailbox.level.json` | 48×48 | 2304 | 11 | sides | 5 | 73 | %71 | Medium |
+| 28 | **Heart Cookies** | `level-11534-val-heart-cookies.level.json` | 48×48 | 2304 | 7 | all | 5 | 61 | %71 | Medium |
+| 29 | **Two Lovebirds** | `level-6239-val-lovebirds.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %67 | Medium |
+| 30 | **February Fourteenth** | `level-6240-val-february-fourteenth.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %67 | Medium |
+| 31 | **Ring in a Box** | `level-11535-val-ring-box.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %67 | Medium |
+| 32 | **Pair on a Park Bench** | `level-11536-val-park-bench-pair.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 76 | %67 | Medium |
+| 33 | **Shared Umbrella** | `level-6241-val-shared-umbrella.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %62 | Hard |
+| 34 | **Rose Petal Path** | `level-11537-val-rose-petals.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %62 | Hard |
+| 35 | **Heart Locket** | `level-6242-val-heart-locket.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %58 | Hard |
+| 36 | **Carved Heart Tree** | `level-6243-val-carved-heart-tree.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %58 | Hard |
+| 37 | **Key to My Heart** | `level-11538-val-key-to-heart.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %58 | Hard |
+| 38 | **Heart Waffles** | `level-11539-val-heart-waffles.level.json` | 48×48 | 2304 | 9 | sides | 5 | 75 | %58 | Hard |
+| 39 | **Candlelight Dinner** | `level-6244-val-candlelight-dinner.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %54 | Hard |
+| 40 | **Serenade at the Balcony** | `level-11540-val-serenade.level.json` | 48×48 | 2304 | 14 | all | 5 | 71 | %54 | Hard |
+| 41 | **Heart Latte** | `level-6245-val-heart-latte.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %50 | Hard |
+| 42 | **Cross-Stitch Heart** | `level-11541-val-cross-stitch.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %50 | Hard |
+| 43 | **Candy Hearts** | `level-6246-val-candy-hearts.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %46 | Hard |
+| 44 | **Cats with Heart Tails** | `level-11542-val-cat-tails.level.json` | 48×48 | 2304 | 7 | sides | 5 | 68 | %46 | Hard |
+| 45 | **Love Lock** | `level-6247-val-love-lock.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %42 | Expert |
+| 46 | **Heart Balloon Ride** | `level-11543-val-heart-balloon-ride.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %42 | Expert |
+| 47 | **Dipped Strawberries** | `level-6248-val-dipped-strawberries.level.json` | 48×48 | 2304 | 8 | sides | 5 | 62 | %38 | Expert |
+| 48 | **Heart on the Keys** | `level-11544-val-heart-keys.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %38 | Expert |
+| 49 | **Tunnel of Love** | `level-6249-val-tunnel-of-love.level.json` | 48×48 | 2304 | 13 | sides | 5 | 63 | %33 | Expert |
+| 50 | **Giraffe Kiss** | `level-11545-val-giraffe-kiss.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 61 | %33 | Expert |
 
 ### 3.59 Birthday: doğum günü (rafta)
 
-Birthday teması 24 bölüm: bir doğum günü partisinin pastaları, balonları, hediyeleri ve oyunları, üç katlı pastadan
-eşeğe kuyruk takmaya, kolaydan uzmana (`Tools/level-art/draw_birthday.py`, kaynaklar `LevelSources/birthday/`).
-Çizimlerin hepsi bu projenin kendi çizimi.
+Birthday teması 50 bölüm; ilk 24'ü: bir doğum günü partisinin pastaları, balonları, hediyeleri ve oyunları, üç katlı
+pastadan eşeğe kuyruk takmaya, kolaydan uzmana (`Tools/level-art/draw_birthday.py`, kaynaklar
+`LevelSources/birthday/`). Çizimlerin hepsi bu projenin kendi çizimi.
 
 - **Çizim:** 48×36 çizildi, `pad_to_48x48.py` ile üst ve alt satır tekrarlanarak 48×48'e tamamlandı; her hücre dolu
   (2304 küp), 5–12 renk. Zeminler bölümden bölüme değişiyor: soluk limon, nane, gökyüzü, lila, lacivert.
 - **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Gifts'in parti şapkası ve pinyatası,
   New Year'ın konfetisi ve parti düdüğü, emojilerin doğum günü pastası burada tekrarlanmıyor.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok iki bölüm
-  var. Dikkatli oyuncu 24 bölümü 1×, 2× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı kademede en çok dört bölüm
+  var. Dikkatli oyuncu 50 bölümü 1× ve 3× hızda ek slotsuz kazanıyor. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_birthday_to_50.py`): Birthday Dance Floor, Dog Steals the
+  Cake, Dinosaur Cake, Balloon Arch, Bouncy Castle, Birthday Donut Tower, Cupcake Stand, Party Sack Race, Party Goody
+  Bags, Rocket Cake, Party Treasure Hunt, Giant Lollipops, Tiger Face Paint, Birthday Magic Show, Unicorn Cake, Row of
+  Party Hats, Bubbles at the Party, Birthday Puppet Show, Blowing Out the Candles, Pass the Parcel, Robot in a Party
+  Hat, Party Blower, Party Plate, Birthday on the Calendar, Party Photo Booth, Number Five Cake. Doğrudan 48×48
+  çizildi, her hücre dolu, 8–13 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına
+  yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında
+  bulundu.
 - **Tema:** `birthday`, mor kart, kapak Three-Tier Birthday Cake, iki Valentine's Day bölümünden sonra açılıyor. Rafta;
   oyuna almak için `unshelve birthday` (§6).
 
@@ -11563,124 +11611,230 @@ eşeğe kuyruk takmaya, kolaydan uzmana (`Tools/level-art/draw_birthday.py`, kay
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Three-Tier Birthday Cake** | `level-6250-bday-three-tier-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
 | 2 | **Musical Chairs** | `level-6251-bday-musical-chairs.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
-| 3 | **Balloon Dog** | `level-6252-bday-balloon-dog.level.json` | 48×48 | 2304 | 5 | sides | 5 | 61 | %96 | Easy |
-| 4 | **Stack of Presents** | `level-6253-bday-present-stack.level.json` | 48×48 | 2304 | 9 | all | 5 | 79 | %96 | Easy |
-| 5 | **Birthday Train** | `level-6254-bday-birthday-train.level.json` | 48×48 | 2304 | 10 | sides | 5 | 75 | %92 | Easy |
-| 6 | **Kitten and Cupcake** | `level-6255-bday-kitten-cupcake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %92 | Easy |
-| 7 | **Birthday Sundae** | `level-6256-bday-birthday-sundae.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %88 | Medium |
-| 8 | **Bunch of Party Balloons** | `level-6257-bday-party-balloons.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %83 | Medium |
-| 9 | **Make a Wish** | `level-6258-bday-make-a-wish.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %83 | Medium |
-| 10 | **Puppy in a Party Hat** | `level-6259-bday-party-puppy.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
-| 11 | **Surprise in the Box** | `level-6260-bday-surprise-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %75 | Medium |
-| 12 | **Slice of Birthday Cake** | `level-6261-bday-cake-slice.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %75 | Medium |
-| 13 | **Rabbit in the Hat** | `level-6262-bday-rabbit-in-the-hat.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
-| 14 | **Party Clown** | `level-6263-bday-party-clown.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %67 | Medium |
-| 15 | **Party Punch Bowl** | `level-6264-bday-punch-bowl.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
-| 16 | **Party Bunting** | `level-6265-bday-party-bunting.level.json` | 48×48 | 2304 | 10 | sides | 5 | 66 | %62 | Hard |
-| 17 | **Birthday Card** | `level-6266-bday-birthday-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
-| 18 | **Party Invitation** | `level-6267-bday-party-invitation.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %58 | Hard |
-| 19 | **Birthday Badge** | `level-6268-bday-birthday-badge.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
-| 20 | **Paper Party Crown** | `level-6269-bday-paper-crown.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %50 | Hard |
-| 21 | **Number Ten Balloons** | `level-6270-bday-number-ten.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %46 | Hard |
-| 22 | **Cake Pops** | `level-6271-bday-cake-pops.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %42 | Expert |
-| 23 | **Jar of Party Sweets** | `level-6272-bday-sweet-jar.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %38 | Expert |
-| 24 | **Pin the Tail** | `level-6273-bday-pin-the-tail.level.json` | 48×48 | 2304 | 7 | sides | 5 | 71 | %33 | Expert |
+| 3 | **Birthday Dance Floor** | `level-11546-bday-dance-floor.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %100 | Easy |
+| 4 | **Dog Steals the Cake** | `level-11547-bday-dog-steals-cake.level.json` | 48×48 | 2304 | 12 | all | 5 | 77 | %100 | Easy |
+| 5 | **Balloon Dog** | `level-6252-bday-balloon-dog.level.json` | 48×48 | 2304 | 5 | sides | 5 | 61 | %96 | Easy |
+| 6 | **Stack of Presents** | `level-6253-bday-present-stack.level.json` | 48×48 | 2304 | 9 | all | 5 | 79 | %96 | Easy |
+| 7 | **Dinosaur Cake** | `level-11548-bday-dino-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 8 | **Balloon Arch** | `level-11549-bday-balloon-arch.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %96 | Easy |
+| 9 | **Birthday Train** | `level-6254-bday-birthday-train.level.json` | 48×48 | 2304 | 10 | sides | 5 | 75 | %92 | Easy |
+| 10 | **Kitten and Cupcake** | `level-6255-bday-kitten-cupcake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %92 | Easy |
+| 11 | **Bouncy Castle** | `level-11550-bday-bouncy-castle.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %92 | Easy |
+| 12 | **Birthday Donut Tower** | `level-11551-bday-donut-tower.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %92 | Easy |
+| 13 | **Birthday Sundae** | `level-6256-bday-birthday-sundae.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %88 | Medium |
+| 14 | **Cupcake Stand** | `level-11552-bday-cupcake-stand.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %88 | Medium |
+| 15 | **Party Sack Race** | `level-11553-bday-sack-race.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %88 | Medium |
+| 16 | **Bunch of Party Balloons** | `level-6257-bday-party-balloons.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %83 | Medium |
+| 17 | **Make a Wish** | `level-6258-bday-make-a-wish.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %83 | Medium |
+| 18 | **Party Goody Bags** | `level-11554-bday-goody-bags.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %83 | Medium |
+| 19 | **Rocket Cake** | `level-11555-bday-rocket-cake.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %83 | Medium |
+| 20 | **Puppy in a Party Hat** | `level-6259-bday-party-puppy.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
+| 21 | **Party Treasure Hunt** | `level-11556-bday-treasure-hunt.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %79 | Medium |
+| 22 | **Giant Lollipops** | `level-11557-bday-giant-lollipops.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %79 | Medium |
+| 23 | **Surprise in the Box** | `level-6260-bday-surprise-box.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %75 | Medium |
+| 24 | **Slice of Birthday Cake** | `level-6261-bday-cake-slice.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %75 | Medium |
+| 25 | **Tiger Face Paint** | `level-11558-bday-face-paint.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %75 | Medium |
+| 26 | **Birthday Magic Show** | `level-11559-bday-magic-wand.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %75 | Medium |
+| 27 | **Rabbit in the Hat** | `level-6262-bday-rabbit-in-the-hat.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 28 | **Unicorn Cake** | `level-11560-bday-unicorn-cake.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %71 | Medium |
+| 29 | **Party Clown** | `level-6263-bday-party-clown.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %67 | Medium |
+| 30 | **Party Punch Bowl** | `level-6264-bday-punch-bowl.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %67 | Medium |
+| 31 | **Row of Party Hats** | `level-11561-bday-party-hats.level.json` | 48×48 | 2304 | 10 | sides | 5 | 65 | %67 | Medium |
+| 32 | **Bubbles at the Party** | `level-11562-bday-bubble-machine.level.json` | 48×48 | 2304 | 12 | all | 5 | 74 | %67 | Medium |
+| 33 | **Party Bunting** | `level-6265-bday-party-bunting.level.json` | 48×48 | 2304 | 10 | sides | 5 | 66 | %62 | Hard |
+| 34 | **Birthday Puppet Show** | `level-11563-bday-puppet-show.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %62 | Hard |
+| 35 | **Birthday Card** | `level-6266-bday-birthday-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 36 | **Party Invitation** | `level-6267-bday-party-invitation.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %58 | Hard |
+| 37 | **Blowing Out the Candles** | `level-11564-bday-candles-out.level.json` | 48×48 | 2304 | 13 | sides | 5 | 68 | %58 | Hard |
+| 38 | **Pass the Parcel** | `level-11565-bday-pass-the-parcel.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %58 | Hard |
+| 39 | **Birthday Badge** | `level-6268-bday-birthday-badge.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
+| 40 | **Robot in a Party Hat** | `level-11566-bday-party-robot.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %54 | Hard |
+| 41 | **Paper Party Crown** | `level-6269-bday-paper-crown.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %50 | Hard |
+| 42 | **Party Blower** | `level-11567-bday-party-blower.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %50 | Hard |
+| 43 | **Number Ten Balloons** | `level-6270-bday-number-ten.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %46 | Hard |
+| 44 | **Party Plate** | `level-11568-bday-party-plate.level.json` | 48×48 | 2304 | 10 | sides | 5 | 63 | %46 | Hard |
+| 45 | **Cake Pops** | `level-6271-bday-cake-pops.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %42 | Expert |
+| 46 | **Birthday on the Calendar** | `level-11569-bday-birthday-calendar.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %42 | Expert |
+| 47 | **Jar of Party Sweets** | `level-6272-bday-sweet-jar.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %38 | Expert |
+| 48 | **Party Photo Booth** | `level-11570-bday-photo-booth.level.json` | 48×48 | 2304 | 12 | sides | 5 | 77 | %38 | Expert |
+| 49 | **Pin the Tail** | `level-6273-bday-pin-the-tail.level.json` | 48×48 | 2304 | 7 | sides | 5 | 71 | %33 | Expert |
+| 50 | **Number Five Cake** | `level-11571-bday-number-five-cake.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %33 | Expert |
 
 ### 3.60 Mother's Day: anneler günü (rafta)
 
-Mother's Day teması 24 bölüm: karanfiller, yatakta kahvaltı, boya kalemiyle yapılmış kart, el izinden çiçekler, makarna
-kolye ve yavrularıyla anne hayvanlar, ördek ailesinden sallanan sandalyeye, kolaydan uzmana
-(`Tools/level-art/draw_mothers_day.py`, kaynaklar `LevelSources/mothers-day/`). Çizimlerin hepsi bu projenin kendi çizimi.
+Mother's Day teması 50 bölüm; ilk 24'ü: karanfiller, yatakta kahvaltı, boya kalemiyle yapılmış kart, el izinden
+çiçekler, makarna kolye ve yavrularıyla anne hayvanlar, ördek ailesinden sallanan sandalyeye, kolaydan uzmana
+(`Tools/level-art/draw_mothers_day.py`, kaynaklar `LevelSources/mothers-day/`). Çizimlerin hepsi bu projenin kendi
+çizimi.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–14 renk.
 - **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Valentine's Day'in gül buketi, Gifts'in
   seramik kupası ve parfümü, emojilerin ailesi ve çaydanlığı burada tekrarlanmıyor.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_mothers_day_to_50.py`): Whale and Her Calf, Ewe and Lamb,
+  Mare and Foal, Mom's Sewing Machine, Plaiting Her Hair, Planting with Mom, Swan and Her Cygnets, Push on the Swing,
+  Koala on Mom's Back, Mom's Photo Album, Owl and Her Owlets, Hug for Mom, Bubble Bath for Mom, Heart Necklace for Mom,
+  Scarf Mom Knitted, Baking with Mom, Balloon for Mom, Slippers with a Bow, Baby in a Sling, Flower Crown, Under Mom's
+  Umbrella, Super Mom, Giraffe and Her Little One, Hand-Painted Vase, Tulips for Mom, Lullaby by the Window. Doğrudan
+  48×48 çizildi, her hücre dolu, 7–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin
+  arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp
+  bandında bulundu.
 - **Tema:** `mothers-day`, gül kurusu kart, kapak Carnations in Paper, iki Birthday bölümünden sonra açılıyor. Kendi
-  ortamı var: `mothers-garden` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve mothers-day` (§6).
+  ortamı var: `mothers-garden` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve mothers-day`
+  (§6).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Mother Duck and Ducklings** | `level-9119-mom-duck-family.level.json` | 48×48 | 2304 | 10 | all | 5 | 76 | %100 | Easy |
 | 2 | **Walking Hand in Hand** | `level-9120-mom-hand-in-hand.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %100 | Easy |
-| 3 | **Pram in the Park** | `level-9121-mom-pram-in-the-park.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
-| 4 | **Cat and Her Kittens** | `level-9122-mom-cat-and-kittens.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %96 | Easy |
-| 5 | **Crib Under a Mobile** | `level-9123-mom-crib-mobile.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
-| 6 | **Cake for Mom** | `level-9124-mom-mom-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
-| 7 | **Mom's Morning Mug** | `level-9125-mom-moms-mug.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %88 | Medium |
-| 8 | **Mother Hen and Chicks** | `level-9126-mom-hen-and-chicks.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %83 | Medium |
-| 9 | **Tea for Mom and Me** | `level-9127-mom-tea-for-mom.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %83 | Medium |
-| 10 | **Breakfast in Bed** | `level-9128-mom-breakfast-in-bed.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %79 | Medium |
-| 11 | **Feeding the Nestlings** | `level-9129-mom-nestlings.level.json` | 48×48 | 2304 | 14 | sides | 5 | 72 | %75 | Medium |
-| 12 | **Macaroni Necklace** | `level-9130-mom-macaroni-necklace.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %75 | Medium |
-| 13 | **Elephant and Her Calf** | `level-9131-mom-elephant-calf.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %71 | Medium |
-| 14 | **Mother Bear and Cub** | `level-9132-mom-bear-cub.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %67 | Medium |
-| 15 | **Mom's Pocket Apron** | `level-9133-mom-moms-apron.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %67 | Medium |
-| 16 | **Knitting Basket** | `level-9134-mom-knitting-basket.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %62 | Hard |
-| 17 | **Kangaroo and Joey** | `level-9135-mom-kangaroo-joey.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %58 | Hard |
-| 18 | **Carnations in Paper** | `level-9136-mom-carnations.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %58 | Hard |
-| 19 | **Handprint Flowers** | `level-9137-mom-handprint-flowers.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 70 | %54 | Hard |
-| 20 | **Crayon Card for Mom** | `level-9138-mom-crayon-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %50 | Hard |
-| 21 | **Bedtime Story** | `level-9139-mom-bedtime-story.level.json` | 48×48 | 2304 | 13 | sides | 5 | 66 | %46 | Hard |
-| 22 | **Drawing on the Fridge** | `level-9140-mom-fridge-drawing.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %42 | Expert |
-| 23 | **Second Sunday of May** | `level-9141-mom-second-sunday.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %38 | Expert |
-| 24 | **Grandma's Rocking Chair** | `level-9142-mom-rocking-chair.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %33 | Expert |
+| 3 | **Whale and Her Calf** | `level-11754-mom-whale-and-calf.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %100 | Easy |
+| 4 | **Ewe and Lamb** | `level-11755-mom-sheep-and-lamb.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 5 | **Pram in the Park** | `level-9121-mom-pram-in-the-park.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
+| 6 | **Cat and Her Kittens** | `level-9122-mom-cat-and-kittens.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %96 | Easy |
+| 7 | **Mare and Foal** | `level-11756-mom-mare-and-foal.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %96 | Easy |
+| 8 | **Mom's Sewing Machine** | `level-11757-mom-sewing-machine.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %96 | Easy |
+| 9 | **Crib Under a Mobile** | `level-9123-mom-crib-mobile.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 10 | **Cake for Mom** | `level-9124-mom-mom-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 11 | **Plaiting Her Hair** | `level-11758-mom-plaiting-hair.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %92 | Easy |
+| 12 | **Planting with Mom** | `level-11759-mom-garden-together.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %92 | Easy |
+| 13 | **Mom's Morning Mug** | `level-9125-mom-moms-mug.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %88 | Medium |
+| 14 | **Swan and Her Cygnets** | `level-11760-mom-swan-and-cygnets.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 15 | **Push on the Swing** | `level-11761-mom-pushing-swing.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %88 | Medium |
+| 16 | **Mother Hen and Chicks** | `level-9126-mom-hen-and-chicks.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %83 | Medium |
+| 17 | **Tea for Mom and Me** | `level-9127-mom-tea-for-mom.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %83 | Medium |
+| 18 | **Koala on Mom's Back** | `level-11762-mom-koala-and-joey.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %83 | Medium |
+| 19 | **Mom's Photo Album** | `level-11763-mom-photo-album.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %83 | Medium |
+| 20 | **Breakfast in Bed** | `level-9128-mom-breakfast-in-bed.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %79 | Medium |
+| 21 | **Owl and Her Owlets** | `level-11764-mom-owl-and-owlets.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
+| 22 | **Hug for Mom** | `level-11765-mom-hug-for-mom.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %79 | Medium |
+| 23 | **Feeding the Nestlings** | `level-9129-mom-nestlings.level.json` | 48×48 | 2304 | 14 | sides | 5 | 72 | %75 | Medium |
+| 24 | **Macaroni Necklace** | `level-9130-mom-macaroni-necklace.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %75 | Medium |
+| 25 | **Bubble Bath for Mom** | `level-11766-mom-bubble-bath.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %75 | Medium |
+| 26 | **Heart Necklace for Mom** | `level-11767-mom-mom-necklace.level.json` | 48×48 | 2304 | 7 | all | 5 | 61 | %75 | Medium |
+| 27 | **Elephant and Her Calf** | `level-9131-mom-elephant-calf.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %71 | Medium |
+| 28 | **Scarf Mom Knitted** | `level-11768-mom-scarf-from-mom.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %71 | Medium |
+| 29 | **Mother Bear and Cub** | `level-9132-mom-bear-cub.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %67 | Medium |
+| 30 | **Mom's Pocket Apron** | `level-9133-mom-moms-apron.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %67 | Medium |
+| 31 | **Baking with Mom** | `level-11769-mom-baking-together.level.json` | 48×48 | 2304 | 14 | all | 5 | 68 | %67 | Medium |
+| 32 | **Balloon for Mom** | `level-11770-mom-mom-balloon.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %67 | Medium |
+| 33 | **Knitting Basket** | `level-9134-mom-knitting-basket.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %62 | Hard |
+| 34 | **Slippers with a Bow** | `level-11771-mom-slippers-gift.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %62 | Hard |
+| 35 | **Kangaroo and Joey** | `level-9135-mom-kangaroo-joey.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %58 | Hard |
+| 36 | **Carnations in Paper** | `level-9136-mom-carnations.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %58 | Hard |
+| 37 | **Baby in a Sling** | `level-11772-mom-baby-in-sling.level.json` | 48×48 | 2304 | 7 | sides | 5 | 76 | %58 | Hard |
+| 38 | **Flower Crown** | `level-11773-mom-flower-crown.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %58 | Hard |
+| 39 | **Handprint Flowers** | `level-9137-mom-handprint-flowers.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 70 | %54 | Hard |
+| 40 | **Under Mom's Umbrella** | `level-11774-mom-rainy-walk.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %54 | Hard |
+| 41 | **Crayon Card for Mom** | `level-9138-mom-crayon-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %50 | Hard |
+| 42 | **Super Mom** | `level-11775-mom-super-mom.level.json` | 48×48 | 2304 | 7 | all | 5 | 75 | %50 | Hard |
+| 43 | **Bedtime Story** | `level-9139-mom-bedtime-story.level.json` | 48×48 | 2304 | 13 | sides | 5 | 66 | %46 | Hard |
+| 44 | **Giraffe and Her Little One** | `level-11776-mom-giraffe-and-calf.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %46 | Hard |
+| 45 | **Drawing on the Fridge** | `level-9140-mom-fridge-drawing.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %42 | Expert |
+| 46 | **Hand-Painted Vase** | `level-11777-mom-painted-vase.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %42 | Expert |
+| 47 | **Second Sunday of May** | `level-9141-mom-second-sunday.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %38 | Expert |
+| 48 | **Tulips for Mom** | `level-11778-mom-tulip-pot.level.json` | 48×48 | 2304 | 11 | sides | 5 | 72 | %38 | Expert |
+| 49 | **Grandma's Rocking Chair** | `level-9142-mom-rocking-chair.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %33 | Expert |
+| 50 | **Lullaby by the Window** | `level-11779-mom-lullaby.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 74 | %33 | Expert |
 
 ### 3.61 Father's Day: babalar günü (rafta)
 
-Father's Day teması 24 bölüm: babanın omzunda gezinti, balık avı, mangal, gömlek ve kravat biçiminde kart, bıyıklı kupa,
-ilk bisiklet turu, ağaç ev, çadırda bir gece ve yavrularıyla baba hayvanlar, penguen babadan çalışma tezgâhına, kolaydan
-uzmana (`Tools/level-art/draw_fathers_day.py`, kaynaklar `LevelSources/fathers-day/`). Çizimlerin hepsi bu projenin kendi
-çizimi.
+Father's Day teması 50 bölüm; ilk 24'ü: babanın omzunda gezinti, balık avı, mangal, gömlek ve kravat biçiminde kart,
+bıyıklı kupa, ilk bisiklet turu, ağaç ev, çadırda bir gece ve yavrularıyla baba hayvanlar, penguen babadan çalışma
+tezgâhına, kolaydan uzmana (`Tools/level-art/draw_fathers_day.py`, kaynaklar `LevelSources/fathers-day/`). Çizimlerin
+hepsi bu projenin kendi çizimi.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 7–15 renk.
 - **Başka temalarla çakışma yok:** adların hiçbiri başka bir bölümün adı değil. Emojilerin kravatı, kupası, tıraş
   bıçağı, alet çantası ve uçurtması burada tek başına tekrarlanmıyor.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_fathers_day_to_50.py`): Fox and His Kit, Number One Dad
+  Medal, Sandcastle with Dad, Snowman with Dad, Elephant Shower with Dad, Mowing with Dad's Machine, Chess with Dad,
+  Football with Dad, Dad's Toolbox, Dad's Old Car, Gorilla and Little One, Dad Asleep on the Sofa, Grandpa's Hat and
+  Moustache, Striped Socks for Dad, Swimming Lesson, Drawer of Bow Ties, High Five, Rowing with Dad, First Tie, Dad's
+  Record Player, Eagle Father and Eaglet, Dad's Reading Glasses, Grill Apron, Dad's Favourite Cap, Super Dad, Train Set
+  on the Floor. Doğrudan 48×48 çizildi, her hücre dolu, 6–13 renk, zemini her resmin kendisinin. Ölçülen kazanma
+  oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi
+  480 oyunla ölçülüp bandında bulundu.
 - **Tema:** `fathers-day`, mavi kart, kapak Shirt and Tie Card, iki Mother's Day bölümünden sonra açılıyor. Kendi
-  ortamı var: `dads-backyard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve fathers-day` (§6).
+  ortamı var: `dads-backyard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve fathers-day`
+  (§6).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Penguin Father and Chick** | `level-9143-dad-penguin-father.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
 | 2 | **Little Hand, Big Hand** | `level-9144-dad-little-hand.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
-| 3 | **Backyard Barbecue** | `level-9145-dad-barbecue.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %96 | Easy |
-| 4 | **Building a Tree House** | `level-9146-dad-tree-house.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %96 | Easy |
-| 5 | **Game of Catch** | `level-9147-dad-game-of-catch.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
-| 6 | **Lion and His Cub** | `level-9148-dad-lion-cub.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
-| 7 | **Mustache Mug** | `level-9149-dad-mustache-mug.level.json` | 48×48 | 2304 | 7 | sides | 5 | 70 | %88 | Medium |
-| 8 | **Camping with Dad** | `level-9150-dad-camping-night.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %83 | Medium |
-| 9 | **Dad's Evening Paper** | `level-9151-dad-evening-paper.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %83 | Medium |
-| 10 | **Pancake Stack for Dad** | `level-9152-dad-pancake-stack.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %79 | Medium |
-| 11 | **Wolf and Pup at Moonrise** | `level-9153-dad-wolf-and-pup.level.json` | 48×48 | 2304 | 9 | sides | 5 | 65 | %75 | Medium |
-| 12 | **Washing Dad's Car** | `level-9154-dad-car-wash.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %75 | Medium |
-| 13 | **Dad's Shaving Shelf** | `level-9155-dad-shaving-shelf.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %71 | Medium |
-| 14 | **Fishing with Dad** | `level-9156-dad-fishing-trip.level.json` | 48×48 | 2304 | 14 | all | 5 | 78 | %67 | Medium |
-| 15 | **Watch in a Gift Box** | `level-9157-dad-watch-gift.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %67 | Medium |
-| 16 | **Shirt and Tie Card** | `level-9158-dad-shirt-card.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 68 | %62 | Hard |
-| 17 | **Flying a Kite with Dad** | `level-9159-dad-kite-day.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %58 | Hard |
-| 18 | **Seahorse Father and Babies** | `level-9160-dad-seahorse-father.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %58 | Hard |
-| 19 | **First Bike Ride** | `level-9161-dad-first-bike-ride.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %54 | Hard |
-| 20 | **Big Boots, Little Boots** | `level-9162-dad-two-pairs-of-boots.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %50 | Hard |
-| 21 | **Ride on Dad's Shoulders** | `level-9163-dad-shoulder-ride.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %46 | Hard |
-| 22 | **Third Sunday of June** | `level-9164-dad-third-sunday.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %42 | Expert |
-| 23 | **Golden Cup for Dad** | `level-9165-dad-dad-cup.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
-| 24 | **Dad's Workbench** | `level-9166-dad-workbench.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %33 | Expert |
+| 3 | **Fox and His Kit** | `level-11780-dad-fox-and-kit.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %100 | Easy |
+| 4 | **Number One Dad Medal** | `level-11781-dad-number-one-medal.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %100 | Easy |
+| 5 | **Backyard Barbecue** | `level-9145-dad-barbecue.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %96 | Easy |
+| 6 | **Building a Tree House** | `level-9146-dad-tree-house.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %96 | Easy |
+| 7 | **Sandcastle with Dad** | `level-11782-dad-sandcastle.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %96 | Easy |
+| 8 | **Snowman with Dad** | `level-11783-dad-snowman-with-dad.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
+| 9 | **Game of Catch** | `level-9147-dad-game-of-catch.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 10 | **Lion and His Cub** | `level-9148-dad-lion-cub.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
+| 11 | **Elephant Shower with Dad** | `level-11784-dad-elephant-shower.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %92 | Easy |
+| 12 | **Mowing with Dad's Machine** | `level-11785-dad-mowing-lawn.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %92 | Easy |
+| 13 | **Mustache Mug** | `level-9149-dad-mustache-mug.level.json` | 48×48 | 2304 | 7 | sides | 5 | 70 | %88 | Medium |
+| 14 | **Chess with Dad** | `level-11786-dad-chess-with-dad.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %88 | Medium |
+| 15 | **Football with Dad** | `level-11787-dad-football-with-dad.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %88 | Medium |
+| 16 | **Camping with Dad** | `level-9150-dad-camping-night.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %83 | Medium |
+| 17 | **Dad's Evening Paper** | `level-9151-dad-evening-paper.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %83 | Medium |
+| 18 | **Dad's Toolbox** | `level-11788-dad-dads-tool-box.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %83 | Medium |
+| 19 | **Dad's Old Car** | `level-11789-dad-old-car.level.json` | 48×48 | 2304 | 12 | all | 5 | 61 | %83 | Medium |
+| 20 | **Pancake Stack for Dad** | `level-9152-dad-pancake-stack.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %79 | Medium |
+| 21 | **Gorilla and Little One** | `level-11790-dad-gorilla-and-son.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
+| 22 | **Dad Asleep on the Sofa** | `level-11791-dad-dad-asleep.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %79 | Medium |
+| 23 | **Wolf and Pup at Moonrise** | `level-9153-dad-wolf-and-pup.level.json` | 48×48 | 2304 | 9 | sides | 5 | 65 | %75 | Medium |
+| 24 | **Washing Dad's Car** | `level-9154-dad-car-wash.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %75 | Medium |
+| 25 | **Grandpa's Hat and Moustache** | `level-11792-dad-hat-and-moustache.level.json` | 48×48 | 2304 | 7 | all | 5 | 64 | %75 | Medium |
+| 26 | **Striped Socks for Dad** | `level-11793-dad-dad-socks.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 27 | **Dad's Shaving Shelf** | `level-9155-dad-shaving-shelf.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %71 | Medium |
+| 28 | **Swimming Lesson** | `level-11794-dad-swimming-lesson.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %71 | Medium |
+| 29 | **Fishing with Dad** | `level-9156-dad-fishing-trip.level.json` | 48×48 | 2304 | 14 | all | 5 | 78 | %67 | Medium |
+| 30 | **Watch in a Gift Box** | `level-9157-dad-watch-gift.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %67 | Medium |
+| 31 | **Drawer of Bow Ties** | `level-11795-dad-bow-ties.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %67 | Medium |
+| 32 | **High Five** | `level-11796-dad-high-five.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %67 | Medium |
+| 33 | **Shirt and Tie Card** | `level-9158-dad-shirt-card.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 68 | %62 | Hard |
+| 34 | **Rowing with Dad** | `level-11797-dad-rowing-boat.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %62 | Hard |
+| 35 | **Flying a Kite with Dad** | `level-9159-dad-kite-day.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %58 | Hard |
+| 36 | **Seahorse Father and Babies** | `level-9160-dad-seahorse-father.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %58 | Hard |
+| 37 | **First Tie** | `level-11798-dad-first-tie.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 72 | %58 | Hard |
+| 38 | **Dad's Record Player** | `level-11799-dad-dads-records.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %58 | Hard |
+| 39 | **First Bike Ride** | `level-9161-dad-first-bike-ride.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %54 | Hard |
+| 40 | **Eagle Father and Eaglet** | `level-11800-dad-eagle-and-chick.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %54 | Hard |
+| 41 | **Big Boots, Little Boots** | `level-9162-dad-two-pairs-of-boots.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %50 | Hard |
+| 42 | **Dad's Reading Glasses** | `level-11801-dad-glasses-and-book.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %50 | Hard |
+| 43 | **Ride on Dad's Shoulders** | `level-9163-dad-shoulder-ride.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %46 | Hard |
+| 44 | **Grill Apron** | `level-11802-dad-grill-apron.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 60 | %46 | Hard |
+| 45 | **Third Sunday of June** | `level-9164-dad-third-sunday.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %42 | Expert |
+| 46 | **Dad's Favourite Cap** | `level-11803-dad-dad-cap.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 68 | %42 | Expert |
+| 47 | **Golden Cup for Dad** | `level-9165-dad-dad-cup.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
+| 48 | **Super Dad** | `level-11804-dad-super-dad.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %38 | Expert |
+| 49 | **Dad's Workbench** | `level-9166-dad-workbench.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %33 | Expert |
+| 50 | **Train Set on the Floor** | `level-11805-dad-train-set.level.json` | 48×48 | 2304 | 9 | sides | 5 | 64 | %33 | Expert |
 
 ### 3.62 Street: sokak (rafta)
 
-Street teması 24 bölüm: yaya lambası, bank, sokak lambası, geri dönüşüm kumbarası, yangın musluğu, rögar kapağı, otomat,
-gazete standı, bolard, reklam panosu, park sayacı, sokak tabelası, elektrik direği, kaldırım, saksı bariyer, trafik
-kamerası, trafik aynası, sokak dağıtım kutusu, köpek dışkı kutusu, kedi kulübesi, yağmur ızgarası, afiş direği, tuzlama
-kutusu ve yön tabelası; kolaydan uzmana (`Tools/level-art/draw_street.py`, kaynaklar `LevelSources/street/`). Çizimlerin
-hepsi bu projenin kendi çizimi.
+Street teması 50 bölüm; ilk 24'ü: yaya lambası, bank, sokak lambası, geri dönüşüm kumbarası, yangın musluğu, rögar
+kapağı, otomat, gazete standı, bolard, reklam panosu, park sayacı, sokak tabelası, elektrik direği, kaldırım, saksı
+bariyer, trafik kamerası, trafik aynası, sokak dağıtım kutusu, köpek dışkı kutusu, kedi kulübesi, yağmur ızgarası, afiş
+direği, tuzlama kutusu ve yön tabelası; kolaydan uzmana (`Tools/level-art/draw_street.py`, kaynaklar
+`LevelSources/street/`). Çizimlerin hepsi bu projenin kendi çizimi.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 9–15 renk.
-- **Kimlikler:** öneksiz (`bench`, `street-lamp` …), başlangıç paketindeki gibi. Adların hiçbiri başka bir bölümün adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Kimlikler:** öneksiz (`bench`, `street-lamp` …), başlangıç paketindeki gibi. Adların hiçbiri başka bir bölümün adı
+  değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_street_to_50.py`): Street Fountain Tap, Tree in the
+  Pavement, Charging Post, Hump in the Road, Statue and Pigeons, Roadworks, Pavement Cafe, Bottle Bank, Post Box on the
+  Corner, Hanging Flower Baskets, Fountain on the Square, Zebra Crossing, Chestnut Cart, Puddle After the Rain, Washing
+  across the Alley, Street Clock, Umbrella Street, Painted Wall, Bikes at the Railings, Painted Steps, Street Sweeper's
+  Cart, Telephone Box, Book Exchange Box, Hopscotch on the Pavement, Simit Cart, Cash Machine in the Wall. Doğrudan
+  48×48 çizildi, her hücre dolu, 9–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin
+  arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp
+  bandında bulundu.
 - **Tema:** `street`, gri yeşil kart, kapak Street Lamp, iki Father's Day bölümünden sonra açılıyor. Kendi ortamı var:
   `street-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve street` (§6).
 
@@ -11688,32 +11842,58 @@ hepsi bu projenin kendi çizimi.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Sidewalk** | `level-9167-sidewalk.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %100 | Easy |
 | 2 | **Grit Bin** | `level-9168-grit-bin.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
-| 3 | **Bollard** | `level-9169-bollard.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %96 | Easy |
-| 4 | **Street Lamp** | `level-9170-street-lamp.level.json` | 48×48 | 2304 | 9 | all | 5 | 61 | %96 | Easy |
-| 5 | **Planter Barrier** | `level-9171-planter-barrier.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
-| 6 | **Recycling Bin** | `level-9172-recycling-bin.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %92 | Easy |
-| 7 | **Street Name Sign** | `level-9173-street-name-sign.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %88 | Medium |
-| 8 | **Model Bridge and Center Load** | `level-8391-uv6-model-bridge-test-bench.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %100 | Easy |
-| 9 | **Dog Waste Bin** | `level-9175-dog-waste-bin.level.json` | 48×48 | 2304 | 11 | sides | 5 | 67 | %83 | Medium |
-| 10 | **Cat Shelter** | `level-9176-cat-shelter.level.json` | 48×48 | 2304 | 15 | sides | 5 | 72 | %79 | Medium |
-| 11 | **Fire Hydrant** | `level-9177-fire-hydrant.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
-| 12 | **Traffic Camera** | `level-9178-traffic-camera.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %75 | Medium |
-| 13 | **Signpost** | `level-9179-signpost.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %71 | Medium |
-| 14 | **Storm Drain** | `level-9180-storm-drain.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
-| 15 | **Manhole Cover** | `level-9181-manhole-cover.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %67 | Medium |
-| 16 | **Advertising Column** | `level-9182-advertising-column.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %62 | Hard |
-| 17 | **Pedestrian Light** | `level-9183-pedestrian-light.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %58 | Hard |
-| 18 | **Street Cabinet** | `level-9184-street-cabinet.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
-| 19 | **Utility Pole** | `level-9185-utility-pole.level.json` | 48×48 | 2304 | 12 | all | 5 | 78 | %54 | Hard |
-| 20 | **Newsstand** | `level-9186-newsstand.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %50 | Hard |
-| 21 | **Parking Meter** | `level-9187-parking-meter.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %46 | Hard |
-| 22 | **Convex Mirror** | `level-9188-convex-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %42 | Expert |
-| 23 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %38 | Expert |
-| 24 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
+| 3 | **Street Fountain Tap** | `level-11468-str-drinking-tap.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %100 | Easy |
+| 4 | **Tree in the Pavement** | `level-11469-str-tree-grille.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
+| 5 | **Bollard** | `level-9169-bollard.level.json` | 48×48 | 2304 | 11 | all | 5 | 63 | %96 | Easy |
+| 6 | **Street Lamp** | `level-9170-street-lamp.level.json` | 48×48 | 2304 | 9 | all | 5 | 61 | %96 | Easy |
+| 7 | **Charging Post** | `level-11470-str-charging-post.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %96 | Easy |
+| 8 | **Hump in the Road** | `level-11471-str-road-hump.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
+| 9 | **Planter Barrier** | `level-9171-planter-barrier.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
+| 10 | **Recycling Bin** | `level-9172-recycling-bin.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %92 | Easy |
+| 11 | **Statue and Pigeons** | `level-11472-str-statue-pigeons.level.json` | 48×48 | 2304 | 13 | all | 5 | 67 | %92 | Easy |
+| 12 | **Roadworks** | `level-11473-str-roadworks.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %92 | Easy |
+| 13 | **Street Name Sign** | `level-9173-street-name-sign.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %88 | Medium |
+| 14 | **Pavement Cafe** | `level-11474-str-pavement-cafe.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %88 | Medium |
+| 15 | **Bottle Bank** | `level-11475-str-bottle-bank.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %88 | Medium |
+| 16 | **Bench** | `level-9174-bench.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %83 | Medium |
+| 17 | **Dog Waste Bin** | `level-9175-dog-waste-bin.level.json` | 48×48 | 2304 | 11 | sides | 5 | 67 | %83 | Medium |
+| 18 | **Post Box on the Corner** | `level-11476-str-post-box.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
+| 19 | **Hanging Flower Baskets** | `level-11477-str-flower-baskets.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %83 | Medium |
+| 20 | **Cat Shelter** | `level-9176-cat-shelter.level.json` | 48×48 | 2304 | 15 | sides | 5 | 72 | %79 | Medium |
+| 21 | **Fountain on the Square** | `level-11478-str-square-fountain.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %79 | Medium |
+| 22 | **Zebra Crossing** | `level-11479-str-zebra-crossing.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %79 | Medium |
+| 23 | **Fire Hydrant** | `level-9177-fire-hydrant.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
+| 24 | **Traffic Camera** | `level-9178-traffic-camera.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %75 | Medium |
+| 25 | **Chestnut Cart** | `level-11480-str-chestnut-cart.level.json` | 48×48 | 2304 | 14 | sides | 5 | 68 | %75 | Medium |
+| 26 | **Puddle After the Rain** | `level-11481-str-after-rain.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %75 | Medium |
+| 27 | **Signpost** | `level-9179-signpost.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %71 | Medium |
+| 28 | **Washing across the Alley** | `level-11482-str-washing-alley.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %71 | Medium |
+| 29 | **Storm Drain** | `level-9180-storm-drain.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 30 | **Manhole Cover** | `level-9181-manhole-cover.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %67 | Medium |
+| 31 | **Street Clock** | `level-11483-str-street-clock.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %67 | Medium |
+| 32 | **Umbrella Street** | `level-11484-str-umbrella-street.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %67 | Medium |
+| 33 | **Advertising Column** | `level-9182-advertising-column.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %62 | Hard |
+| 34 | **Painted Wall** | `level-11485-str-graffiti-wall.level.json` | 48×48 | 2304 | 12 | all | 5 | 74 | %62 | Hard |
+| 35 | **Pedestrian Light** | `level-9183-pedestrian-light.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %58 | Hard |
+| 36 | **Street Cabinet** | `level-9184-street-cabinet.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
+| 37 | **Bikes at the Railings** | `level-11486-str-bikes-parked.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %58 | Hard |
+| 38 | **Painted Steps** | `level-11487-str-painted-steps.level.json` | 48×48 | 2304 | 14 | bottom | 5 | 70 | %58 | Hard |
+| 39 | **Utility Pole** | `level-9185-utility-pole.level.json` | 48×48 | 2304 | 12 | all | 5 | 78 | %54 | Hard |
+| 40 | **Street Sweeper's Cart** | `level-11488-str-street-sweeper.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %54 | Hard |
+| 41 | **Newsstand** | `level-9186-newsstand.level.json` | 48×48 | 2304 | 15 | all | 5 | 72 | %50 | Hard |
+| 42 | **Telephone Box** | `level-11489-str-phone-box.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %50 | Hard |
+| 43 | **Parking Meter** | `level-9187-parking-meter.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %46 | Hard |
+| 44 | **Book Exchange Box** | `level-11490-str-book-exchange.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %46 | Hard |
+| 45 | **Convex Mirror** | `level-9188-convex-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %42 | Expert |
+| 46 | **Hopscotch on the Pavement** | `level-11491-str-hopscotch.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %42 | Expert |
+| 47 | **Vending Machine** | `level-9189-vending-machine.level.json` | 48×48 | 2304 | 11 | sides | 5 | 62 | %38 | Expert |
+| 48 | **Simit Cart** | `level-11492-str-simit-cart.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %38 | Expert |
+| 49 | **Billboard** | `level-9190-billboard.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %33 | Expert |
+| 50 | **Cash Machine in the Wall** | `level-11493-str-cash-machine.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %33 | Expert |
 
 ### 3.63 Neighborhood Shops: mahalle dükkânları (rafta)
 
-Neighborhood Shops teması 24 bölüm: bir mahalle sokağının dükkânları, bakkaldan lokantaya, kolaydan uzmana
+Neighborhood Shops teması 50 bölüm; ilk 24'ü: bir mahalle sokağının dükkânları, bakkaldan lokantaya, kolaydan uzmana
 (`Tools/level-art/draw_neighborhood.py`, kaynaklar `LevelSources/neighborhood/`). Lostra sandığı dışında her resim bir
 dükkân cephesi: tabelada ne satıldığını söyleyen bir resim, tente, vitrinde satılanlar, kapı ve kaldırım. Hiçbir
 dükkânın adı, logosu ya da yazısı yok. Mesleklerdeki fırıncı ve terzi, emojilerdeki berber direği ve binalardaki
@@ -11727,9 +11907,16 @@ dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkâ
   gözlükçü, kırtasiye, kuaför, çay ocağı, döner büfesi, kuruyemişçi, kuru temizlemeci, zücaciye, telefoncu, nalbur,
   tuhafiye, aktar, matbaa ve lokanta.
 - **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
-- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
-  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Lostra sandığı az küplü ve kolay çıktığı
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla dört bölüm yan yana. Lostra sandığı az küplü ve kolay çıktığı
   için ikinci sırada. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_neighborhood_to_50.py`): Pet Shop, Playground, Ice Cream
+  Parlour, Car Wash on the Avenue, Coffee Roaster, Vet on the Corner, Engine in the Fire Station, Music Shop, Tailor's
+  Window, Fishmonger, Watchmaker, Post Office on the Square, Pizzeria, Bank on the Corner, Plant Nursery, Corner
+  Bakery, Photo Studio, Cheese Shop, Laundrette, Primary School, Record Shop, Sweet Shop, Cobbler, Antique Shop,
+  Dentist's Sign, Hat Shop. Doğrudan 48×48 çizildi, her hücre dolu, 7–13 renk, zemini her resmin kendisinin. Ölçülen
+  kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş
+  zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve neighborhood`; tema oyunun temalarının sonuna
   eklenir, 2 bölümle açılır, kapağı Corner Shop. Kendi ortamı var:
   `shopping-street` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11737,38 +11924,64 @@ dükkânlarla karışmasın diye bu tema yalnızca başka temada olmayan dükkâ
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Corner Shop** | `level-9191-nbh-corner-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Shoeshine Box** | `level-9192-nbh-shoeshine-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %96 | Easy |
-| 3 | **Greengrocer** | `level-9193-nbh-greengrocer.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
-| 4 | **Florist** | `level-9194-nbh-florist.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
-| 5 | **Butcher Shop** | `level-9195-nbh-butcher-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
-| 6 | **Pharmacy** | `level-9196-nbh-pharmacy.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %88 | Medium |
-| 7 | **Bookshop** | `level-9197-nbh-bookshop.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %83 | Medium |
-| 8 | **Toy Shop** | `level-9198-nbh-toy-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
-| 9 | **Bike Shop** | `level-9199-nbh-bike-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
-| 10 | **Locksmith** | `level-9200-nbh-locksmith.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %79 | Medium |
-| 11 | **Optician** | `level-9201-nbh-optician.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %75 | Medium |
-| 12 | **Stationery Shop** | `level-9202-nbh-stationery-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
-| 13 | **Hair Salon** | `level-9203-nbh-hair-salon.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
-| 14 | **Tea House** | `level-9204-nbh-tea-house.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
-| 15 | **Doner Shop** | `level-9205-nbh-doner-shop.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %62 | Hard |
-| 16 | **Nut Shop** | `level-9206-nbh-nut-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
-| 17 | **Dry Cleaner** | `level-9207-nbh-dry-cleaner.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %58 | Hard |
-| 18 | **Glassware Shop** | `level-9208-nbh-glassware-shop.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %54 | Hard |
-| 19 | **Phone Shop** | `level-9209-nbh-phone-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
-| 20 | **Hardware Store** | `level-9210-nbh-hardware-store.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
-| 21 | **Haberdashery** | `level-9211-nbh-haberdashery.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
-| 22 | **Herbalist** | `level-9212-nbh-herbalist.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
-| 23 | **Print Shop** | `level-9213-nbh-print-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %38 | Expert |
-| 24 | **Diner** | `level-9214-nbh-diner.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %33 | Expert |
+| 2 | **Pet Shop** | `level-11676-nbh-pet-shop.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %100 | Easy |
+| 3 | **Playground** | `level-11677-nbh-playground.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %100 | Easy |
+| 4 | **Shoeshine Box** | `level-9192-nbh-shoeshine-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %96 | Easy |
+| 5 | **Greengrocer** | `level-9193-nbh-greengrocer.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 6 | **Ice Cream Parlour** | `level-11678-nbh-ice-cream-parlour.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 7 | **Car Wash on the Avenue** | `level-11679-nbh-car-wash.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %96 | Easy |
+| 8 | **Florist** | `level-9194-nbh-florist.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 9 | **Coffee Roaster** | `level-11680-nbh-coffee-roaster.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 10 | **Vet on the Corner** | `level-11681-nbh-vet.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %92 | Easy |
+| 11 | **Butcher Shop** | `level-9195-nbh-butcher-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
+| 12 | **Pharmacy** | `level-9196-nbh-pharmacy.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %88 | Medium |
+| 13 | **Engine in the Fire Station** | `level-11682-nbh-fire-station.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %88 | Medium |
+| 14 | **Music Shop** | `level-11683-nbh-music-shop.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %88 | Medium |
+| 15 | **Bookshop** | `level-9197-nbh-bookshop.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %83 | Medium |
+| 16 | **Toy Shop** | `level-9198-nbh-toy-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 17 | **Tailor's Window** | `level-11684-nbh-tailor.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %83 | Medium |
+| 18 | **Fishmonger** | `level-11685-nbh-fishmonger.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %83 | Medium |
+| 19 | **Bike Shop** | `level-9199-nbh-bike-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 20 | **Locksmith** | `level-9200-nbh-locksmith.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %79 | Medium |
+| 21 | **Watchmaker** | `level-11686-nbh-watchmaker.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %79 | Medium |
+| 22 | **Post Office on the Square** | `level-11687-nbh-post-office.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %79 | Medium |
+| 23 | **Optician** | `level-9201-nbh-optician.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %75 | Medium |
+| 24 | **Pizzeria** | `level-11688-nbh-pizzeria.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %75 | Medium |
+| 25 | **Bank on the Corner** | `level-11689-nbh-bank-branch.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %75 | Medium |
+| 26 | **Stationery Shop** | `level-9202-nbh-stationery-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 27 | **Hair Salon** | `level-9203-nbh-hair-salon.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 28 | **Plant Nursery** | `level-11690-nbh-plant-nursery.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %71 | Medium |
+| 29 | **Tea House** | `level-9204-nbh-tea-house.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %67 | Medium |
+| 30 | **Corner Bakery** | `level-11691-nbh-bakery.level.json` | 48×48 | 2304 | 9 | sides | 5 | 64 | %67 | Medium |
+| 31 | **Photo Studio** | `level-11692-nbh-photo-studio.level.json` | 48×48 | 2304 | 10 | sides | 5 | 72 | %67 | Medium |
+| 32 | **Doner Shop** | `level-9205-nbh-doner-shop.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %62 | Hard |
+| 33 | **Nut Shop** | `level-9206-nbh-nut-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 34 | **Cheese Shop** | `level-11693-nbh-cheese-shop.level.json` | 48×48 | 2304 | 8 | sides | 5 | 69 | %62 | Hard |
+| 35 | **Dry Cleaner** | `level-9207-nbh-dry-cleaner.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %58 | Hard |
+| 36 | **Laundrette** | `level-11694-nbh-laundrette.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %58 | Hard |
+| 37 | **Primary School** | `level-11695-nbh-primary-school.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %58 | Hard |
+| 38 | **Glassware Shop** | `level-9208-nbh-glassware-shop.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %54 | Hard |
+| 39 | **Phone Shop** | `level-9209-nbh-phone-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 40 | **Record Shop** | `level-11696-nbh-record-shop.level.json` | 48×48 | 2304 | 13 | all | 5 | 67 | %54 | Hard |
+| 41 | **Hardware Store** | `level-9210-nbh-hardware-store.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 42 | **Sweet Shop** | `level-11697-nbh-sweet-shop.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %50 | Hard |
+| 43 | **Haberdashery** | `level-9211-nbh-haberdashery.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 44 | **Cobbler** | `level-11698-nbh-cobbler.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %46 | Hard |
+| 45 | **Herbalist** | `level-9212-nbh-herbalist.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
+| 46 | **Antique Shop** | `level-11699-nbh-antique-shop.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %42 | Expert |
+| 47 | **Print Shop** | `level-9213-nbh-print-shop.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %38 | Expert |
+| 48 | **Dentist's Sign** | `level-11700-nbh-dentist.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %38 | Expert |
+| 49 | **Diner** | `level-9214-nbh-diner.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %33 | Expert |
+| 50 | **Hat Shop** | `level-11701-nbh-hat-shop.level.json` | 48×48 | 2304 | 10 | sides | 5 | 69 | %33 | Expert |
 
 ### 3.64 Bazaar: semt pazarı (rafta)
 
-Bazaar teması 24 bölüm: haftalık semt pazarından görüntüler, çekirdek külahından yazma tezgâhına, kolaydan uzmana
-(`Tools/level-art/draw_bazaar.py`, kaynaklar `LevelSources/bazaar/`). Pazarın eşyaları (tente, terazi ağırlıkları, pazar
-arabası, file, kese kağıdı, bozuk para kutusu), tezgâhları (fidan, dantel, çömlek, yazma, tencere tava) ve anları
-(pazar kurulumu, bağıran pazarcı, akşamüstü indirimi). Hiçbir tezgâhta yazı, marka ya da fiyat yok; indirim aşağı oklu
-bir etiketle gösteriliyor. Emojilerdeki alışveriş arabası ve terazi ile, henüz eklenmeyen paketlerdeki balık pazarı ve
-yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek.
+Bazaar teması 50 bölüm; ilk 24'ü: haftalık semt pazarından görüntüler, çekirdek külahından yazma tezgâhına, kolaydan
+uzmana (`Tools/level-art/draw_bazaar.py`, kaynaklar `LevelSources/bazaar/`). Pazarın eşyaları (tente, terazi
+ağırlıkları, pazar arabası, file, kese kağıdı, bozuk para kutusu), tezgâhları (fidan, dantel, çömlek, yazma, tencere
+tava) ve anları (pazar kurulumu, bağıran pazarcı, akşamüstü indirimi). Hiçbir tezgâhta yazı, marka ya da fiyat yok;
+indirim aşağı oklu bir etiketle gösteriliyor. Emojilerdeki alışveriş arabası ve terazi ile, henüz eklenmeyen
+paketlerdeki balık pazarı ve yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek.
 
 - **Tahta:** 48×48. Açık saman rengi (`#f4e9d3`) üzerinde bir pazar görüntüsü; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
@@ -11779,9 +11992,16 @@ yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek
   dilim, pazar arabası, gözleme sacı, bozuk para kutusu, pazar kurulumu, akşamüstü indirimi, tencere tava tezgâhı,
   bağıran pazarcı ve yazma tezgâhı.
 - **Çizim:** Yalnızca basit şekillerle; dışarıdan resim ve marka kullanılmadı.
-- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Toys ve Letters'taki kural geçerli: hiçbir
-  bölüm öncekinden kolay değil, aynı kademede en fazla iki bölüm yan yana. Az ayrıntılı resimler (külah, tabure, kasa)
+- **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e. Hiçbir
+  bölüm öncekinden kolay değil, aynı kademede en fazla dört bölüm yan yana. Az ayrıntılı resimler (külah, tabure, kasa)
   kolay uçta. Dikkatli oyuncu her tepsiyi ek slotsuz kazanıyor. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_bazaar_to_50.py`): Pyramid of Tomatoes, Market from Above,
+  Pickle Tubs, Hanging Scale, Fish on Ice, Wheels of Cheese, Lemonade Seller, Buckets of Cut Flowers, Box of Chicks,
+  Basket Stall, Sock Stall, Cat under the Stall, Honey Jar Stall, Corn on the Coals, Village Bread Stall, Trays of
+  Eggs, Rail of Dresses, Strings of Dried Aubergines, Porter's Basket, Toy Stall, Crates of Apples, Watermelon Stall,
+  Price on a Stick, Rug Seller, Copper Stall, Olive Stall. Doğrudan 48×48 çizildi, her hücre dolu, 7–14 renk, zemini
+  her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi
+  aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve bazaar`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Awning. Kendi ortamı var:
   `market-day` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11789,34 +12009,60 @@ yılbaşı tezgâhıyla karışmasın diye bölüm adları bütün temalarda tek
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Seed Cone** | `level-9215-bzr-seed-cone.level.json` | 48×48 | 2304 | 4 | all | 5 | 69 | %100 | Easy |
-| 2 | **Plastic Stool** | `level-9216-bzr-plastic-stool.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %96 | Easy |
-| 3 | **Produce Crate** | `level-9217-bzr-produce-crate.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
-| 4 | **Paper Bag** | `level-9218-bzr-paper-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
-| 5 | **Scale Weights** | `level-9219-bzr-scale-weights.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
-| 6 | **String Bag** | `level-9220-bzr-string-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %88 | Medium |
-| 7 | **Parsley Bunch** | `level-9221-bzr-parsley-bunch.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %83 | Medium |
-| 8 | **Tea Tray** | `level-9222-bzr-tea-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %83 | Medium |
-| 9 | **Tarp** | `level-9223-bzr-tarp.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
-| 10 | **Lace Stall** | `level-9224-bzr-lace-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %79 | Medium |
-| 11 | **Pottery Stall** | `level-9225-bzr-pottery-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
-| 12 | **Spice Sacks** | `level-9226-bzr-spice-sacks.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
-| 13 | **Awning** | `level-9227-bzr-awning.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
-| 14 | **Hanging Stall Lamp** | `level-9228-bzr-hanging-stall-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
-| 15 | **Sapling Stall** | `level-9229-bzr-sapling-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
-| 16 | **Tasting Slice** | `level-9230-bzr-tasting-slice.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
-| 17 | **Shopping Trolley** | `level-9231-bzr-shopping-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
-| 18 | **Gozleme Griddle** | `level-9232-bzr-gozleme-griddle.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %54 | Hard |
-| 19 | **Cash Tin** | `level-9233-bzr-cash-tin.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
-| 20 | **Market Setup** | `level-9234-bzr-market-setup.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
-| 21 | **Closing Time Sale** | `level-9235-bzr-closing-time-sale.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
-| 22 | **Cookware Stall** | `level-9236-bzr-cookware-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %42 | Expert |
-| 23 | **Shouting Vendor** | `level-9237-bzr-shouting-vendor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %38 | Expert |
-| 24 | **Headscarf Stall** | `level-9238-bzr-headscarf-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %33 | Expert |
+| 2 | **Pyramid of Tomatoes** | `level-11702-bzr-tomato-pyramid.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 3 | **Market from Above** | `level-11703-bzr-market-from-above.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
+| 4 | **Plastic Stool** | `level-9216-bzr-plastic-stool.level.json` | 48×48 | 2304 | 5 | all | 5 | 75 | %96 | Easy |
+| 5 | **Produce Crate** | `level-9217-bzr-produce-crate.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 6 | **Pickle Tubs** | `level-11704-bzr-pickle-tubs.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 7 | **Hanging Scale** | `level-11705-bzr-hanging-scale.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %96 | Easy |
+| 8 | **Paper Bag** | `level-9218-bzr-paper-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %92 | Easy |
+| 9 | **Fish on Ice** | `level-11706-bzr-fish-on-ice.level.json` | 48×48 | 2304 | 10 | all | 5 | 77 | %92 | Easy |
+| 10 | **Wheels of Cheese** | `level-11707-bzr-cheese-wheels.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %92 | Easy |
+| 11 | **Lemonade Seller** | `level-11708-bzr-lemonade-seller.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 12 | **Scale Weights** | `level-9219-bzr-scale-weights.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %88 | Medium |
+| 13 | **String Bag** | `level-9220-bzr-string-bag.level.json` | 48×48 | 2304 | 5 | all | 5 | 63 | %88 | Medium |
+| 14 | **Buckets of Cut Flowers** | `level-11709-bzr-cut-flowers.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %88 | Medium |
+| 15 | **Parsley Bunch** | `level-9221-bzr-parsley-bunch.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %83 | Medium |
+| 16 | **Tea Tray** | `level-9222-bzr-tea-tray.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %83 | Medium |
+| 17 | **Box of Chicks** | `level-11710-bzr-baby-chicks.level.json` | 48×48 | 2304 | 9 | all | 5 | 61 | %83 | Medium |
+| 18 | **Basket Stall** | `level-11711-bzr-basket-stall.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %83 | Medium |
+| 19 | **Tarp** | `level-9223-bzr-tarp.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %79 | Medium |
+| 20 | **Lace Stall** | `level-9224-bzr-lace-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %79 | Medium |
+| 21 | **Sock Stall** | `level-11712-bzr-sock-stall.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %79 | Medium |
+| 22 | **Cat under the Stall** | `level-11713-bzr-stall-cat.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %79 | Medium |
+| 23 | **Pottery Stall** | `level-9225-bzr-pottery-stall.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %75 | Medium |
+| 24 | **Honey Jar Stall** | `level-11714-bzr-honey-jars.level.json` | 48×48 | 2304 | 10 | sides | 5 | 64 | %75 | Medium |
+| 25 | **Corn on the Coals** | `level-11715-bzr-corn-seller.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %75 | Medium |
+| 26 | **Spice Sacks** | `level-9226-bzr-spice-sacks.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
+| 27 | **Awning** | `level-9227-bzr-awning.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 28 | **Village Bread Stall** | `level-11716-bzr-village-bread.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %71 | Medium |
+| 29 | **Hanging Stall Lamp** | `level-9228-bzr-hanging-stall-lamp.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %67 | Medium |
+| 30 | **Trays of Eggs** | `level-11717-bzr-egg-trays.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %67 | Medium |
+| 31 | **Rail of Dresses** | `level-11718-bzr-dress-rail.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %67 | Medium |
+| 32 | **Sapling Stall** | `level-9229-bzr-sapling-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 33 | **Tasting Slice** | `level-9230-bzr-tasting-slice.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
+| 34 | **Strings of Dried Aubergines** | `level-11719-bzr-dried-aubergines.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %62 | Hard |
+| 35 | **Shopping Trolley** | `level-9231-bzr-shopping-trolley.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
+| 36 | **Porter's Basket** | `level-11720-bzr-porters-basket.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %58 | Hard |
+| 37 | **Toy Stall** | `level-11721-bzr-toy-stall.level.json` | 48×48 | 2304 | 13 | sides | 5 | 70 | %58 | Hard |
+| 38 | **Gozleme Griddle** | `level-9232-bzr-gozleme-griddle.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %54 | Hard |
+| 39 | **Cash Tin** | `level-9233-bzr-cash-tin.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %54 | Hard |
+| 40 | **Crates of Apples** | `level-11722-bzr-apple-crates.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %54 | Hard |
+| 41 | **Market Setup** | `level-9234-bzr-market-setup.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
+| 42 | **Watermelon Stall** | `level-11723-bzr-watermelon-stall.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %50 | Hard |
+| 43 | **Closing Time Sale** | `level-9235-bzr-closing-time-sale.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 44 | **Price on a Stick** | `level-11724-bzr-price-sign.level.json` | 48×48 | 2304 | 10 | sides | 5 | 65 | %46 | Hard |
+| 45 | **Cookware Stall** | `level-9236-bzr-cookware-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %42 | Expert |
+| 46 | **Rug Seller** | `level-11725-bzr-rug-seller.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %42 | Expert |
+| 47 | **Shouting Vendor** | `level-9237-bzr-shouting-vendor.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %38 | Expert |
+| 48 | **Copper Stall** | `level-11726-bzr-copper-stall.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %38 | Expert |
+| 49 | **Headscarf Stall** | `level-9238-bzr-headscarf-stall.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %33 | Expert |
+| 50 | **Olive Stall** | `level-11727-bzr-olive-stall.level.json` | 48×48 | 2304 | 13 | all | 5 | 78 | %33 | Expert |
 
 ### 3.65 Social Media: sosyal medya (rafta)
 
-Social Media teması 24 bölüm: telefonda her gün görülenler, okundu tiklerinden bulanık spoiler'a, kolaydan uzmana
-(`Tools/level-art/draw_social.py`, kaynaklar `LevelSources/social/`). Hepsi bütün uygulamaların ortak fikirleri;
+Social Media teması 50 bölüm; ilk 24'ü: telefonda her gün görülenler, okundu tiklerinden bulanık spoiler'a, kolaydan
+uzmana (`Tools/level-art/draw_social.py`, kaynaklar `LevelSources/social/`). Hepsi bütün uygulamaların ortak fikirleri;
 hiçbiri belirli bir uygulamanın ekranı değil: logo, uygulama adı, uygulamaya özgü renk ya da simge yok (hikaye halkası
 turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayacında ve uydurma doğrulama kodunda rakam var.
 
@@ -11824,12 +12070,19 @@ turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayac�
 - **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
   üste 6, alta 6 satır ekledi (§1.2).
 - **Renkler:** Çizim betiği bir resimde birbirine 40'tan yakın (RGB) iki renk ya da 6'dan çok renk bulursa durur.
-- **Bölümler:** Okundu tikleri, yazıyor balonu, trend oku, bildirim sayacı, takip et butonu, sesli mesaj, hikaye halkası,
-  profil fotoğrafı, çıkartma, son görülme, anket, canlı yayın kalpleri, filtre, canlı yayın, emoji tepkisi, GIF,
-  doğrulama kodu, fotoğraf karuseli, görüntülü arama, grup sohbeti, zaman tüneli, sesli oda, gönderi ızgarası ve
+- **Bölümler:** Okundu tikleri, yazıyor balonu, trend oku, bildirim sayacı, takip et butonu, sesli mesaj, hikaye
+  halkası, profil fotoğrafı, çıkartma, son görülme, anket, canlı yayın kalpleri, filtre, canlı yayın, emoji tepkisi,
+  GIF, doğrulama kodu, fotoğraf karuseli, görüntülü arama, grup sohbeti, zaman tüneli, sesli oda, gönderi ızgarası ve
   bulanık spoiler.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_social_to_50.py`): Blocked User, New Followers, Pinned
+  Message, Verified Badge, Double Tap, Hashtag, Mention, Saved Posts, Muted Chat, Check In Here, Dance Video, Photo
+  Before Eating, Share the Post, Event Invite, Vanishing Photo, Selfie Stick, Memories, Link in the Bio, Friends
+  Online, Screen Time, Friend Request, Cat-Ear Filter, Missed Call, Ring Light, Birthday Reminder, Comment Thread.
+  Doğrudan 48×48 çizildi, her hücre dolu, 5–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre
+  eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla
+  ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve social`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Notification Badge. Kendi ortamı var:
   `social-feed` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11837,36 +12090,63 @@ turkuaz ve sarı, okundu tikleri sarı). Yazı da yok; yalnızca bildirim sayac�
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Read Receipts** | `level-9239-soc-read-receipts.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %100 | Easy |
-| 2 | **Typing Indicator** | `level-9240-soc-typing-indicator.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
-| 3 | **Trending Arrow** | `level-9241-soc-trending-arrow.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %96 | Easy |
-| 4 | **Notification Badge** | `level-9242-soc-notification-badge.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
-| 5 | **Follow Button** | `level-9243-soc-follow-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
-| 6 | **Voice Message** | `level-9244-soc-voice-message.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
-| 7 | **Story Ring** | `level-9245-soc-story-ring.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
-| 8 | **Profile Picture** | `level-9246-soc-profile-picture.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
-| 9 | **Sticker** | `level-9247-soc-sticker.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
-| 10 | **Last Seen** | `level-9248-soc-last-seen.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
-| 11 | **Poll** | `level-9249-soc-poll.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
-| 12 | **Floating Hearts** | `level-9250-soc-floating-hearts.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
-| 13 | **Photo Filter** | `level-9251-soc-photo-filter.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %71 | Medium |
-| 14 | **Live Stream** | `level-9252-soc-live-stream.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
-| 15 | **Emoji Reaction** | `level-9253-soc-emoji-reaction.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
-| 16 | **GIF** | `level-9254-soc-gif.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
-| 17 | **Verification Code** | `level-9255-soc-verification-code.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %58 | Hard |
-| 18 | **Photo Carousel** | `level-9256-soc-photo-carousel.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
-| 19 | **Video Call** | `level-9257-soc-video-call.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
-| 20 | **Group Chat** | `level-9258-soc-group-chat.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
-| 21 | **Timeline** | `level-9259-soc-timeline.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %46 | Hard |
-| 22 | **Audio Room** | `level-9260-soc-audio-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
-| 23 | **Post Grid** | `level-9261-soc-post-grid.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
-| 24 | **Spoiler Blur** | `level-9262-soc-spoiler-blur.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
+| 2 | **Blocked User** | `level-11728-soc-blocked-user.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 3 | **New Followers** | `level-11729-soc-new-followers.level.json` | 48×48 | 2304 | 14 | all | 5 | 73 | %100 | Easy |
+| 4 | **Typing Indicator** | `level-9240-soc-typing-indicator.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
+| 5 | **Trending Arrow** | `level-9241-soc-trending-arrow.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %96 | Easy |
+| 6 | **Pinned Message** | `level-11730-soc-pinned-message.level.json` | 48×48 | 2304 | 7 | all | 5 | 59 | %96 | Easy |
+| 7 | **Verified Badge** | `level-11731-soc-verified-badge.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %96 | Easy |
+| 8 | **Notification Badge** | `level-9242-soc-notification-badge.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
+| 9 | **Double Tap** | `level-11732-soc-double-tap.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %92 | Easy |
+| 10 | **Hashtag** | `level-11733-soc-hashtag.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 11 | **Follow Button** | `level-9243-soc-follow-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
+| 12 | **Voice Message** | `level-9244-soc-voice-message.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
+| 13 | **Mention** | `level-11734-soc-mention.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 14 | **Saved Posts** | `level-11735-soc-saved-posts.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
+| 15 | **Story Ring** | `level-9245-soc-story-ring.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 16 | **Profile Picture** | `level-9246-soc-profile-picture.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 17 | **Muted Chat** | `level-11736-soc-muted-chat.level.json` | 48×48 | 2304 | 7 | all | 5 | 60 | %83 | Medium |
+| 18 | **Check In Here** | `level-11737-soc-check-in.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
+| 19 | **Sticker** | `level-9247-soc-sticker.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
+| 20 | **Last Seen** | `level-9248-soc-last-seen.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 21 | **Dance Video** | `level-11738-soc-dance-video.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %79 | Medium |
+| 22 | **Photo Before Eating** | `level-11739-soc-food-photo.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %79 | Medium |
+| 23 | **Poll** | `level-9249-soc-poll.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 24 | **Share the Post** | `level-11740-soc-share-post.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %75 | Medium |
+| 25 | **Event Invite** | `level-11741-soc-event-invite.level.json` | 48×48 | 2304 | 7 | all | 5 | 75 | %75 | Medium |
+| 26 | **Floating Hearts** | `level-9250-soc-floating-hearts.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 27 | **Photo Filter** | `level-9251-soc-photo-filter.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %71 | Medium |
+| 28 | **Vanishing Photo** | `level-11742-soc-vanishing-photo.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 72 | %71 | Medium |
+| 29 | **Live Stream** | `level-9252-soc-live-stream.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 30 | **Selfie Stick** | `level-11743-soc-selfie-stick.level.json` | 48×48 | 2304 | 14 | all | 5 | 70 | %67 | Medium |
+| 31 | **Memories** | `level-11744-soc-memories.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %67 | Medium |
+| 32 | **Emoji Reaction** | `level-9253-soc-emoji-reaction.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 33 | **GIF** | `level-9254-soc-gif.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
+| 34 | **Link in the Bio** | `level-11745-soc-link-in-bio.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %62 | Hard |
+| 35 | **Verification Code** | `level-9255-soc-verification-code.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %58 | Hard |
+| 36 | **Friends Online** | `level-11746-soc-online-friends.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %58 | Hard |
+| 37 | **Screen Time** | `level-11747-soc-screen-time.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %58 | Hard |
+| 38 | **Photo Carousel** | `level-9256-soc-photo-carousel.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 39 | **Video Call** | `level-9257-soc-video-call.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
+| 40 | **Friend Request** | `level-11748-soc-friend-request.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %54 | Hard |
+| 41 | **Group Chat** | `level-9258-soc-group-chat.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
+| 42 | **Cat-Ear Filter** | `level-11749-soc-face-filter.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %50 | Hard |
+| 43 | **Timeline** | `level-9259-soc-timeline.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %46 | Hard |
+| 44 | **Missed Call** | `level-11750-soc-missed-call.level.json` | 48×48 | 2304 | 10 | sides | 5 | 73 | %46 | Hard |
+| 45 | **Audio Room** | `level-9260-soc-audio-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 46 | **Ring Light** | `level-11751-soc-ring-light.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %42 | Expert |
+| 47 | **Post Grid** | `level-9261-soc-post-grid.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
+| 48 | **Birthday Reminder** | `level-11752-soc-birthday-reminder.level.json` | 48×48 | 2304 | 13 | all | 5 | 57 | %38 | Expert |
+| 49 | **Spoiler Blur** | `level-9262-soc-spoiler-blur.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %33 | Expert |
+| 50 | **Comment Thread** | `level-11753-soc-comment-thread.level.json` | 48×48 | 2304 | 12 | sides | 5 | 64 | %33 | Expert |
 
 ### 3.66 Indoor Signs: bina içi tabelalar (rafta)
 
-Indoor Signs teması 24 bölüm: bir binanın içinde görülen tabelalar, acil çıkıştan "buradasınız" haritasına, kolaydan
-uzmana (`Tools/level-art/draw_indoor_signs.py`, kaynaklar `LevelSources/indoor-signs/`). Renkler böyle tabelaların her
-yerde ortak dili: yeşil güvenlik, sarı uyarı, kırmızı halka yasak. Piktogramlar bu projenin kendi çizimi. Yazı yok,
-her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); yalnızca sıra fişinde ve ekranında rakam var.
+Indoor Signs teması 50 bölüm; ilk 24'ü: bir binanın içinde görülen tabelalar, acil çıkıştan "buradasınız" haritasına,
+kolaydan uzmana (`Tools/level-art/draw_indoor_signs.py`, kaynaklar `LevelSources/indoor-signs/`). Renkler böyle
+tabelaların her yerde ortak dili: yeşil güvenlik, sarı uyarı, kırmızı halka yasak. Piktogramlar bu projenin kendi
+çizimi. Yazı yok, her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); yalnızca sıra fişinde ve
+ekranında rakam var.
 
 - **Tahta:** 48×48. Açık nane yeşili duvar (`#d6ebe0`) üzerinde bir tabela; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
@@ -11877,7 +12157,14 @@ her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); 
   alanı, emzirme odası, elinizi yıkayınız, kamera ile izlenmektedir, numara alınız, mescit, dikkat basamak, dolu boş
   tabelası, çalışma saatleri ve buradasınız haritası.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_indoor_signs_to_50.py`): Third Floor, Ring the Bell,
+  Toilets, Reserved, First Aid Point, Baby Changing, Fire Hose Reel, No Smoking Indoors, Cloakroom, Guide Dogs Welcome,
+  Lift, Step-Free Route, Information Desk, Electric Shock Risk, Fitting Rooms, Phones Off, No Running, Keep the Door
+  Shut, Fire Extinguisher Sign, Meeting in Progress, Watch Your Head, Showers This Way, Pay Here, Lost and Found,
+  Drinking Water, Quiet Please. Doğrudan 48×48 çizildi, her hücre dolu, 5–13 renk, zemini her resmin kendisinin.
+  Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı.
+  Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve indoor-signs`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Emergency Exit. Kendi ortamı var:
   `public-lobby` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11885,37 +12172,64 @@ her dilde aynı okunuyor (itiniz: kapıyı iten el ve ok; kapalı: asma kilit); 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Emergency Exit** | `level-9263-ins-emergency-exit.level.json` | 48×48 | 2304 | 4 | all | 5 | 60 | %100 | Easy |
-| 2 | **Push Sign** | `level-9264-ins-push-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
-| 3 | **Pull Sign** | `level-9265-ins-pull-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
-| 4 | **Stairs Sign** | `level-9266-ins-stairs-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %92 | Easy |
-| 5 | **Open Sign** | `level-9267-ins-open-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
-| 6 | **Closed Sign** | `level-9268-ins-closed-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
-| 7 | **Fire Alarm** | `level-9269-ins-fire-alarm.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
-| 8 | **Wet Floor** | `level-9270-ins-wet-floor.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %83 | Medium |
-| 9 | **No Pets** | `level-9271-ins-no-pets.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %79 | Medium |
-| 10 | **No Food or Drink** | `level-9272-ins-no-food-or-drink.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 11 | **No Photography** | `level-9273-ins-no-photography.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %75 | Medium |
-| 12 | **Remove Shoes** | `level-9274-ins-remove-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
-| 13 | **Do Not Touch** | `level-9275-ins-do-not-touch.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %71 | Medium |
-| 14 | **Staff Only** | `level-9276-ins-staff-only.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
-| 15 | **Assembly Point** | `level-9277-ins-assembly-point.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %62 | Hard |
-| 16 | **Nursing Room** | `level-9278-ins-nursing-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %62 | Hard |
-| 17 | **Wash Your Hands** | `level-9279-ins-wash-your-hands.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %58 | Hard |
-| 18 | **CCTV Sign** | `level-9280-ins-cctv-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %54 | Hard |
-| 19 | **Take a Number** | `level-9281-ins-take-a-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
-| 20 | **Prayer Room** | `level-9282-ins-prayer-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
-| 21 | **Mind the Step** | `level-9283-ins-mind-the-step.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %46 | Hard |
-| 22 | **Occupied or Vacant** | `level-9284-ins-occupied-vacant.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
-| 23 | **Opening Hours** | `level-9285-ins-opening-hours.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
-| 24 | **You Are Here Map** | `level-9286-ins-you-are-here-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 2 | **Third Floor** | `level-11364-ins-third-floor.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
+| 3 | **Ring the Bell** | `level-11365-ins-ring-the-bell.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 4 | **Push Sign** | `level-9264-ins-push-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
+| 5 | **Pull Sign** | `level-9265-ins-pull-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 6 | **Toilets** | `level-11366-ins-toilets.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 7 | **Reserved** | `level-11367-ins-reserved.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 8 | **Stairs Sign** | `level-9266-ins-stairs-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %92 | Easy |
+| 9 | **First Aid Point** | `level-11368-ins-first-aid-point.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
+| 10 | **Baby Changing** | `level-11369-ins-baby-changing.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %92 | Easy |
+| 11 | **Open Sign** | `level-9267-ins-open-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %88 | Medium |
+| 12 | **Closed Sign** | `level-9268-ins-closed-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
+| 13 | **Fire Hose Reel** | `level-11370-ins-fire-hose.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %88 | Medium |
+| 14 | **No Smoking Indoors** | `level-11371-ins-no-smoking.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %88 | Medium |
+| 15 | **Fire Alarm** | `level-9269-ins-fire-alarm.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 16 | **Wet Floor** | `level-9270-ins-wet-floor.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %83 | Medium |
+| 17 | **Cloakroom** | `level-11372-ins-cloakroom.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %83 | Medium |
+| 18 | **Guide Dogs Welcome** | `level-11373-ins-guide-dogs.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %83 | Medium |
+| 19 | **No Pets** | `level-9271-ins-no-pets.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %79 | Medium |
+| 20 | **No Food or Drink** | `level-9272-ins-no-food-or-drink.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 21 | **Lift** | `level-11374-ins-lift.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %79 | Medium |
+| 22 | **Step-Free Route** | `level-11375-ins-step-free-route.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
+| 23 | **No Photography** | `level-9273-ins-no-photography.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %75 | Medium |
+| 24 | **Information Desk** | `level-11376-ins-information-desk.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %75 | Medium |
+| 25 | **Electric Shock Risk** | `level-11377-ins-shock-risk.level.json` | 48×48 | 2304 | 5 | sides | 5 | 70 | %75 | Medium |
+| 26 | **Remove Shoes** | `level-9274-ins-remove-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 27 | **Do Not Touch** | `level-9275-ins-do-not-touch.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %71 | Medium |
+| 28 | **Fitting Rooms** | `level-11378-ins-fitting-rooms.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %71 | Medium |
+| 29 | **Staff Only** | `level-9276-ins-staff-only.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 30 | **Phones Off** | `level-11379-ins-phones-off.level.json` | 48×48 | 2304 | 8 | sides | 5 | 64 | %67 | Medium |
+| 31 | **No Running** | `level-11380-ins-no-running.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %67 | Medium |
+| 32 | **Assembly Point** | `level-9277-ins-assembly-point.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %62 | Hard |
+| 33 | **Nursing Room** | `level-9278-ins-nursing-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %62 | Hard |
+| 34 | **Keep the Door Shut** | `level-11381-ins-keep-door-shut.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %62 | Hard |
+| 35 | **Wash Your Hands** | `level-9279-ins-wash-your-hands.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %58 | Hard |
+| 36 | **Fire Extinguisher Sign** | `level-11382-ins-extinguisher-sign.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %58 | Hard |
+| 37 | **Meeting in Progress** | `level-11383-ins-meeting-in-progress.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %58 | Hard |
+| 38 | **CCTV Sign** | `level-9280-ins-cctv-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %54 | Hard |
+| 39 | **Take a Number** | `level-9281-ins-take-a-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %54 | Hard |
+| 40 | **Watch Your Head** | `level-11384-ins-watch-your-head.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %54 | Hard |
+| 41 | **Prayer Room** | `level-9282-ins-prayer-room.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
+| 42 | **Showers This Way** | `level-11385-ins-showers-sign.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %50 | Hard |
+| 43 | **Mind the Step** | `level-9283-ins-mind-the-step.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %46 | Hard |
+| 44 | **Pay Here** | `level-11386-ins-pay-here.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %46 | Hard |
+| 45 | **Occupied or Vacant** | `level-9284-ins-occupied-vacant.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %42 | Expert |
+| 46 | **Lost and Found** | `level-11387-ins-lost-and-found.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %42 | Expert |
+| 47 | **Opening Hours** | `level-9285-ins-opening-hours.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %38 | Expert |
+| 48 | **Drinking Water** | `level-11388-ins-drinking-water.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %38 | Expert |
+| 49 | **You Are Here Map** | `level-9286-ins-you-are-here-map.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 50 | **Quiet Please** | `level-11389-ins-quiet-please.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %33 | Expert |
 
 ### 3.67 Laundry Symbols: yıkama sembolleri (rafta)
 
-Laundry Symbols teması 24 bölüm: kıyafetlerin bakım etiketinde yazanlar, ağartılabilirden kurutma makinesine atılmaza,
-kolaydan uzmana (`Tools/level-art/draw_laundry_symbols.py`, kaynaklar `LevelSources/laundry-symbols/`). Her resimde
-kenarı dikişli bir etiket ve yanında öyle bakılan bir şey var: 60 derecede havlular, kurutma makinesinden uzak duran yün
-bere. Semboller basit şekillerden, renkli olarak bu projede çizildi; hiçbir etiketin çizimi kopyalanmadı. Harf yok:
-kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yalnızca dört yıkama sıcaklığı rakam.
+Laundry Symbols teması 50 bölüm; ilk 24'ü: kıyafetlerin bakım etiketinde yazanlar, ağartılabilirden kurutma makinesine
+atılmaza, kolaydan uzmana (`Tools/level-art/draw_laundry_symbols.py`, kaynaklar `LevelSources/laundry-symbols/`). Her
+resimde kenarı dikişli bir etiket ve yanında öyle bakılan bir şey var: 60 derecede havlular, kurutma makinesinden uzak
+duran yün bere. Semboller basit şekillerden, renkli olarak bu projede çizildi; hiçbir etiketin çizimi kopyalanmadı.
+Harf yok: kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yalnızca dört yıkama sıcaklığı
+rakam.
 
 - **Tahta:** 48×48. Açık gül rengi (`#f3d7df`) üzerinde etiket ve eşyası; 2304 küp, 4–6 renk.
 - **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
@@ -11926,7 +12240,14 @@ kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yaln�
   yıkama, ütülenmez, profesyonel ıslak temizleme, normal kurutma, 60 derece yıkama, ağartılmaz, gölgede kurutma, yüksek
   ısıda ütü, kuru temizleme yapılmaz, kuru temizleme ve kurutma makinesine atılmaz.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_laundry_symbols_to_50.py`): Wash at 50, Iron Without Steam,
+  Iron with Steam, Dry Out of the Sun, Wash at 20, Very Gentle Wash, Tumble Dry High, Do Not Wet Clean, Iron Under a
+  Cloth, Slow Spin, Easy-Care Wash, Drip Dry in Shade, Gentle Dry Clean, Do Not Soak, Wool Wash, Wash at 70, Close the
+  Zips, Tumble Dry Without Heat, Do Not Wring, Use a Laundry Bag, Reshape While Damp, Half Load Only, Wash with Like
+  Colours, Wash Inside Out, Cold Wash, Dry Flat in Shade. Doğrudan 48×48 çizildi, her hücre dolu, 5–11 renk, zemini her
+  resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi
+  aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve laundry-symbols`; tema oyunun temalarının sonuna eklenir, 2
   bölümle açılır, kapağı Wash at 30. Kendi ortamı var:
   `laundry-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11934,33 +12255,59 @@ kuru temizlemede P yerine askı, ıslak temizlemede W yerine damlalar var; yaln�
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Bleach Allowed** | `level-9287-lau-bleach-allowed.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %100 | Easy |
-| 2 | **Wash at 30** | `level-9288-lau-wash-30.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %96 | Easy |
-| 3 | **Line Dry** | `level-9289-lau-line-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
-| 4 | **Iron Low** | `level-9290-lau-iron-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
-| 5 | **Dry Flat** | `level-9291-lau-dry-flat.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
-| 6 | **Non-Chlorine Bleach** | `level-9292-lau-non-chlorine-bleach.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
-| 7 | **Wash at 40** | `level-9293-lau-wash-40.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
-| 8 | **Drip Dry** | `level-9294-lau-drip-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %83 | Medium |
-| 9 | **Gentle Wash** | `level-9295-lau-gentle-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %79 | Medium |
-| 10 | **Hand Wash Symbol** | `level-9296-lau-hand-wash-symbol.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
-| 11 | **Iron Medium** | `level-9297-lau-iron-medium.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
-| 12 | **Tumble Dry Low** | `level-9298-lau-tumble-dry-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
-| 13 | **Do Not Wash** | `level-9299-lau-do-not-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
-| 14 | **Wash at 90** | `level-9300-lau-wash-90.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
-| 15 | **Do Not Iron** | `level-9301-lau-do-not-iron.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
-| 16 | **Wet Clean** | `level-9302-lau-wet-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
-| 17 | **Tumble Dry Normal** | `level-9303-lau-tumble-dry-normal.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %58 | Hard |
-| 18 | **Wash at 60** | `level-9304-lau-wash-60.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %54 | Hard |
-| 19 | **Do Not Bleach** | `level-9305-lau-do-not-bleach.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
-| 20 | **Dry in Shade** | `level-9306-lau-dry-in-shade.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
-| 21 | **Iron High** | `level-9307-lau-iron-high.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %46 | Hard |
-| 22 | **Do Not Dry Clean** | `level-9308-lau-do-not-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
-| 23 | **Dry Clean** | `level-9309-lau-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %38 | Expert |
-| 24 | **Do Not Tumble Dry** | `level-9310-lau-do-not-tumble-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %33 | Expert |
+| 2 | **Wash at 50** | `level-11390-lau-wash-50.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %100 | Easy |
+| 3 | **Iron Without Steam** | `level-11391-lau-no-steam.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %100 | Easy |
+| 4 | **Wash at 30** | `level-9288-lau-wash-30.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %96 | Easy |
+| 5 | **Line Dry** | `level-9289-lau-line-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %96 | Easy |
+| 6 | **Iron with Steam** | `level-11392-lau-steam-iron.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %96 | Easy |
+| 7 | **Dry Out of the Sun** | `level-11393-lau-out-of-sun.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
+| 8 | **Iron Low** | `level-9290-lau-iron-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %92 | Easy |
+| 9 | **Wash at 20** | `level-11394-lau-wash-20.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
+| 10 | **Very Gentle Wash** | `level-11395-lau-very-gentle.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %92 | Easy |
+| 11 | **Dry Flat** | `level-9291-lau-dry-flat.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 12 | **Non-Chlorine Bleach** | `level-9292-lau-non-chlorine-bleach.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %88 | Medium |
+| 13 | **Tumble Dry High** | `level-11396-lau-dry-high.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
+| 14 | **Do Not Wet Clean** | `level-11397-lau-no-wet-clean.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %88 | Medium |
+| 15 | **Wash at 40** | `level-9293-lau-wash-40.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 16 | **Drip Dry** | `level-9294-lau-drip-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %83 | Medium |
+| 17 | **Iron Under a Cloth** | `level-11398-lau-press-cloth.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %83 | Medium |
+| 18 | **Slow Spin** | `level-11399-lau-slow-spin.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %83 | Medium |
+| 19 | **Gentle Wash** | `level-9295-lau-gentle-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %79 | Medium |
+| 20 | **Hand Wash Symbol** | `level-9296-lau-hand-wash-symbol.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 21 | **Easy-Care Wash** | `level-11400-lau-easy-care.level.json` | 48×48 | 2304 | 5 | all | 5 | 58 | %79 | Medium |
+| 22 | **Drip Dry in Shade** | `level-11401-lau-drip-shade.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %79 | Medium |
+| 23 | **Iron Medium** | `level-9297-lau-iron-medium.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 24 | **Gentle Dry Clean** | `level-11402-lau-gentle-clean.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %75 | Medium |
+| 25 | **Do Not Soak** | `level-11403-lau-do-not-soak.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
+| 26 | **Tumble Dry Low** | `level-9298-lau-tumble-dry-low.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 27 | **Do Not Wash** | `level-9299-lau-do-not-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %71 | Medium |
+| 28 | **Wool Wash** | `level-11404-lau-wool-wash.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %71 | Medium |
+| 29 | **Wash at 90** | `level-9300-lau-wash-90.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
+| 30 | **Wash at 70** | `level-11405-lau-wash-70.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %67 | Medium |
+| 31 | **Close the Zips** | `level-11406-lau-close-zips.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %67 | Medium |
+| 32 | **Do Not Iron** | `level-9301-lau-do-not-iron.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
+| 33 | **Wet Clean** | `level-9302-lau-wet-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
+| 34 | **Tumble Dry Without Heat** | `level-11407-lau-dry-no-heat.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %62 | Hard |
+| 35 | **Tumble Dry Normal** | `level-9303-lau-tumble-dry-normal.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %58 | Hard |
+| 36 | **Do Not Wring** | `level-11408-lau-do-not-wring.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 69 | %58 | Hard |
+| 37 | **Use a Laundry Bag** | `level-11409-lau-laundry-bag.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %58 | Hard |
+| 38 | **Wash at 60** | `level-9304-lau-wash-60.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %54 | Hard |
+| 39 | **Do Not Bleach** | `level-9305-lau-do-not-bleach.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 40 | **Reshape While Damp** | `level-11410-lau-reshape.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %54 | Hard |
+| 41 | **Dry in Shade** | `level-9306-lau-dry-in-shade.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
+| 42 | **Half Load Only** | `level-11411-lau-half-load.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %50 | Hard |
+| 43 | **Iron High** | `level-9307-lau-iron-high.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %46 | Hard |
+| 44 | **Wash with Like Colours** | `level-11412-lau-like-colours.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %46 | Hard |
+| 45 | **Do Not Dry Clean** | `level-9308-lau-do-not-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %42 | Expert |
+| 46 | **Wash Inside Out** | `level-11413-lau-inside-out.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %42 | Expert |
+| 47 | **Dry Clean** | `level-9309-lau-dry-clean.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %38 | Expert |
+| 48 | **Cold Wash** | `level-11414-lau-cold-wash.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %38 | Expert |
+| 49 | **Do Not Tumble Dry** | `level-9310-lau-do-not-tumble-dry.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %33 | Expert |
+| 50 | **Dry Flat in Shade** | `level-11415-lau-flat-shade.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %33 | Expert |
 
 ### 3.68 Chores: ev işleri (rafta)
 
-Chores teması 24 bölüm: evde her gün yapılan işler, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana
+Chores teması 50 bölüm; ilk 24'ü: evde her gün yapılan işler, çöp çıkarmadan kiler düzenlemeye, kolaydan uzmana
 (`Tools/level-art/draw_chores.py`, kaynaklar `LevelSources/chores/`). Her resim yalnızca aletleri değil, işin yapılışını
 gösteriyor: köpüklü tabağı tutan eldivenli eller, yorgan kılıfının içinde kaybolmuş biri. Çizimlerin hepsi bu projenin
 kendi çizimi; marka ve yazı yok.
@@ -11974,7 +12321,15 @@ kendi çizimi; marka ve yazı yok.
   toplama, yazlık kışlık değişimi, evcil hayvan banyosu, oyuncak toplama, sofra kurma, perde takma, çamaşır ayırma,
   bulaşık kurulama, fırın temizliği, dolap düzenleme ve kiler düzenleme.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_chores_to_50.py`): Vacuuming the Rug, Raking the Yard,
+  Mowing the Lawn, Painting the Wall, Mopping the Floor, Making the Bed Neatly, Cleaning the Litter Box, Descaling the
+  Kettle, Watering the Houseplants, Filling the Compost, Polishing the Mirror, Sweeping the Steps, Cobweb in the
+  Corner, Chore Chart, Sorting the Recycling, Cleaning the Windows, Pairing the Socks, Wiping Out the Fridge, Changing
+  a Light Bulb, Scrubbing the Bathtub, Hanging a Picture, Beating the Rug, Dusting the Shelf, Starting the Washing,
+  Loading the Dishwasher, Ironing a Shirt. Doğrudan 48×48 çizildi, her hücre dolu, 7–14 renk, zemini her resmin
+  kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki
+  sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Washing Dishes. Kendi ortamı var:
   `tidy-home` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -11982,35 +12337,61 @@ kendi çizimi; marka ve yazı yok.
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Taking Out Trash** | `level-9311-cho-taking-out-trash.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Washing Balcony** | `level-9312-cho-washing-balcony.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
-| 3 | **Kneading Dough** | `level-9313-cho-kneading-dough.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
-| 4 | **Repotting Plant** | `level-9314-cho-repotting-plant.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
-| 5 | **Folding Laundry** | `level-9315-cho-folding-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
-| 6 | **Duvet Cover Struggle** | `level-9316-cho-duvet-cover-struggle.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
-| 7 | **Fluffing Pillows** | `level-9317-cho-fluffing-pillows.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
-| 8 | **Sewing a Button** | `level-9318-cho-sewing-a-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
-| 9 | **Polishing Shoes** | `level-9319-cho-polishing-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %79 | Medium |
-| 10 | **Chopping Vegetables** | `level-9320-cho-chopping-vegetables.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 11 | **Washing Dishes** | `level-9321-cho-washing-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
-| 12 | **Hanging Laundry** | `level-9322-cho-hanging-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
-| 13 | **Shopping List** | `level-9323-cho-shopping-list.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
-| 14 | **Clearing the Table** | `level-9324-cho-clearing-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
-| 15 | **Seasonal Wardrobe Swap** | `level-9325-cho-seasonal-wardrobe-swap.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
-| 16 | **Pet Bath** | `level-9326-cho-pet-bath.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
-| 17 | **Tidying Toys** | `level-9327-cho-tidying-toys.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %58 | Hard |
-| 18 | **Setting the Table** | `level-9328-cho-setting-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
-| 19 | **Hanging Curtains** | `level-9329-cho-hanging-curtains.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %54 | Hard |
-| 20 | **Sorting Laundry** | `level-9330-cho-sorting-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %50 | Hard |
-| 21 | **Drying Dishes** | `level-9331-cho-drying-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
-| 22 | **Cleaning Oven** | `level-9332-cho-cleaning-oven.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
-| 23 | **Organizing Closet** | `level-9333-cho-organizing-closet.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %38 | Expert |
-| 24 | **Organizing Pantry** | `level-9334-cho-organizing-pantry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %33 | Expert |
+| 2 | **Vacuuming the Rug** | `level-11572-cho-vacuuming.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %100 | Easy |
+| 3 | **Raking the Yard** | `level-11573-cho-raking.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 4 | **Washing Balcony** | `level-9312-cho-washing-balcony.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
+| 5 | **Kneading Dough** | `level-9313-cho-kneading-dough.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %96 | Easy |
+| 6 | **Mowing the Lawn** | `level-11574-cho-mowing.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 7 | **Painting the Wall** | `level-11575-cho-painting-wall.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %96 | Easy |
+| 8 | **Repotting Plant** | `level-9314-cho-repotting-plant.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 9 | **Mopping the Floor** | `level-11576-cho-mopping.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %92 | Easy |
+| 10 | **Making the Bed Neatly** | `level-11577-cho-making-bed.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 11 | **Folding Laundry** | `level-9315-cho-folding-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %88 | Medium |
+| 12 | **Duvet Cover Struggle** | `level-9316-cho-duvet-cover-struggle.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %88 | Medium |
+| 13 | **Cleaning the Litter Box** | `level-11578-cho-litter-box.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %88 | Medium |
+| 14 | **Descaling the Kettle** | `level-11579-cho-descaling.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %88 | Medium |
+| 15 | **Fluffing Pillows** | `level-9317-cho-fluffing-pillows.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 16 | **Sewing a Button** | `level-9318-cho-sewing-a-button.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
+| 17 | **Watering the Houseplants** | `level-11580-cho-watering.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %83 | Medium |
+| 18 | **Filling the Compost** | `level-11581-cho-compost.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
+| 19 | **Polishing Shoes** | `level-9319-cho-polishing-shoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %79 | Medium |
+| 20 | **Chopping Vegetables** | `level-9320-cho-chopping-vegetables.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 21 | **Polishing the Mirror** | `level-11582-cho-polishing-mirror.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %79 | Medium |
+| 22 | **Sweeping the Steps** | `level-11583-cho-sweeping-steps.level.json` | 48×48 | 2304 | 14 | all | 5 | 71 | %79 | Medium |
+| 23 | **Washing Dishes** | `level-9321-cho-washing-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %75 | Medium |
+| 24 | **Cobweb in the Corner** | `level-11584-cho-cobweb.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %75 | Medium |
+| 25 | **Chore Chart** | `level-11585-cho-chore-chart.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %75 | Medium |
+| 26 | **Hanging Laundry** | `level-9322-cho-hanging-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 27 | **Shopping List** | `level-9323-cho-shopping-list.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 28 | **Sorting the Recycling** | `level-11586-cho-sorting-recycling.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 66 | %71 | Medium |
+| 29 | **Clearing the Table** | `level-9324-cho-clearing-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 30 | **Cleaning the Windows** | `level-11587-cho-window-cleaning.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %67 | Medium |
+| 31 | **Pairing the Socks** | `level-11588-cho-pairing-socks.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %67 | Medium |
+| 32 | **Seasonal Wardrobe Swap** | `level-9325-cho-seasonal-wardrobe-swap.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 33 | **Pet Bath** | `level-9326-cho-pet-bath.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 34 | **Wiping Out the Fridge** | `level-11589-cho-fridge-shelf.level.json` | 48×48 | 2304 | 13 | all | 5 | 67 | %62 | Hard |
+| 35 | **Tidying Toys** | `level-9327-cho-tidying-toys.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %58 | Hard |
+| 36 | **Changing a Light Bulb** | `level-11590-cho-light-bulb.level.json` | 48×48 | 2304 | 11 | sides | 5 | 71 | %58 | Hard |
+| 37 | **Scrubbing the Bathtub** | `level-11591-cho-scrubbing-bath.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %58 | Hard |
+| 38 | **Setting the Table** | `level-9328-cho-setting-the-table.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 39 | **Hanging Curtains** | `level-9329-cho-hanging-curtains.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %54 | Hard |
+| 40 | **Hanging a Picture** | `level-11592-cho-hanging-picture.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %54 | Hard |
+| 41 | **Sorting Laundry** | `level-9330-cho-sorting-laundry.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %50 | Hard |
+| 42 | **Beating the Rug** | `level-11593-cho-beating-rug.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %50 | Hard |
+| 43 | **Drying Dishes** | `level-9331-cho-drying-dishes.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %46 | Hard |
+| 44 | **Dusting the Shelf** | `level-11594-cho-dusting.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %46 | Hard |
+| 45 | **Cleaning Oven** | `level-9332-cho-cleaning-oven.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 46 | **Starting the Washing** | `level-11595-cho-washing-machine.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %42 | Expert |
+| 47 | **Organizing Closet** | `level-9333-cho-organizing-closet.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %38 | Expert |
+| 48 | **Loading the Dishwasher** | `level-11596-cho-loading-dishwasher.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %38 | Expert |
+| 49 | **Organizing Pantry** | `level-9334-cho-organizing-pantry.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %33 | Expert |
+| 50 | **Ironing a Shirt** | `level-11597-cho-ironing.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %33 | Expert |
 
 ### 3.69 Weekend: hafta sonu (rafta)
 
-Weekend teması 24 bölüm: tatil gününü geçirmenin yolları, sahilde yürüyüşten sokak festivaline, kolaydan uzmana
-(`Tools/level-art/draw_weekend.py`, kaynaklar `LevelSources/weekend/`). Gündüz sahnelerinde temanın açık limon rengi
-gün ışığı; gece sahnelerinde (film, konser, karaoke) lambanın, sahnenin ya da ekranın ışığı. Çizimlerin hepsi bu
+Weekend teması 50 bölüm; ilk 24'ü: tatil gününü geçirmenin yolları, sahilde yürüyüşten sokak festivaline, kolaydan
+uzmana (`Tools/level-art/draw_weekend.py`, kaynaklar `LevelSources/weekend/`). Gündüz sahnelerinde temanın açık limon
+rengi gün ışığı; gece sahnelerinde (film, konser, karaoke) lambanın, sahnenin ya da ekranın ışığı. Çizimlerin hepsi bu
 projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
 
 - **Tahta:** 48×48. Açık limon rengi (`#fbf0b8`) her resimde var; gece sahnelerinin zemini koyu; 2304 küp, 5–6 renk.
@@ -12022,7 +12403,14 @@ projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
   günü, antika pazarı, karaoke gecesi, yağmurlu gün, pazar sofrası, uzun kahvaltı, balkonda kahve, oyun gecesi ve
   sokak festivali.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_weekend_to_50.py`): Ferry to the Island, Apple Picking, Ice
+  Skating Afternoon, Trip to the Zoo, Bowling Evening, Morning at the Dog Park, Stargazing Night, Mini Golf, Saturday
+  Bike Ride, Songs by the Campfire, Canoe on the Lake, Day at the Pool, Book in a Hammock, Pizza Night, Jigsaw on the
+  Table, Picnic in the Park, Night at the Funfair, Photo Walk, Long Bubble Bath, Museum Day, Weekend Road Trip,
+  Lakeside Fishing, Open-Air Cinema, Baking Day, Library Visit, Chess in the Park. Doğrudan 48×48 çizildi, her hücre
+  dolu, 7–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin
+  dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve weekend`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Balcony Coffee. Kendi ortamı var:
   `day-off` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -12030,33 +12418,59 @@ projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Seaside Walk** | `level-9335-wkd-seaside-walk.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Friends Meetup** | `level-9336-wkd-friends-meetup.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
-| 3 | **Forest Hike** | `level-9337-wkd-forest-hike.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %96 | Easy |
-| 4 | **Tree Planting** | `level-9338-wkd-tree-planting.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
-| 5 | **Sleeping In** | `level-9339-wkd-sleeping-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
-| 6 | **Coffee Fortune** | `level-9340-wkd-coffee-fortune.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %88 | Medium |
-| 7 | **Movie Night** | `level-9341-wkd-movie-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
-| 8 | **Beach Cleanup** | `level-9342-wkd-beach-cleanup.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %83 | Medium |
-| 9 | **Tea Time** | `level-9343-wkd-tea-time.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %79 | Medium |
-| 10 | **Birdwatching** | `level-9344-wkd-birdwatching.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
-| 11 | **Afternoon Nap** | `level-9345-wkd-afternoon-nap.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
-| 12 | **Gardening Day** | `level-9346-wkd-gardening-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
-| 13 | **Tea Garden** | `level-9347-wkd-tea-garden.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
-| 14 | **Shelter Visit** | `level-9348-wkd-shelter-visit.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
-| 15 | **Concert** | `level-9349-wkd-concert.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
-| 16 | **Pajama Day** | `level-9350-wkd-pajama-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
-| 17 | **Flea Market** | `level-9351-wkd-flea-market.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
-| 18 | **Karaoke Night** | `level-9352-wkd-karaoke-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
-| 19 | **Rainy Day In** | `level-9353-wkd-rainy-day-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %54 | Hard |
-| 20 | **Family Sunday Dinner** | `level-9354-wkd-family-sunday-dinner.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
-| 21 | **Long Breakfast** | `level-9355-wkd-long-breakfast.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
-| 22 | **Balcony Coffee** | `level-9356-wkd-balcony-coffee.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
-| 23 | **Game Night** | `level-9357-wkd-game-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
-| 24 | **Street Festival** | `level-9358-wkd-street-festival.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %33 | Expert |
+| 2 | **Ferry to the Island** | `level-11416-wkd-ferry-trip.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
+| 3 | **Apple Picking** | `level-11417-wkd-apple-picking.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %100 | Easy |
+| 4 | **Friends Meetup** | `level-9336-wkd-friends-meetup.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
+| 5 | **Forest Hike** | `level-9337-wkd-forest-hike.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %96 | Easy |
+| 6 | **Ice Skating Afternoon** | `level-11418-wkd-ice-skating.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %96 | Easy |
+| 7 | **Trip to the Zoo** | `level-11419-wkd-zoo-trip.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %96 | Easy |
+| 8 | **Tree Planting** | `level-9338-wkd-tree-planting.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %92 | Easy |
+| 9 | **Bowling Evening** | `level-11420-wkd-bowling.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 10 | **Morning at the Dog Park** | `level-11421-wkd-dog-park.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %92 | Easy |
+| 11 | **Sleeping In** | `level-9339-wkd-sleeping-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %88 | Medium |
+| 12 | **Coffee Fortune** | `level-9340-wkd-coffee-fortune.level.json` | 48×48 | 2304 | 5 | all | 5 | 62 | %88 | Medium |
+| 13 | **Stargazing Night** | `level-11422-wkd-stargazing.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %88 | Medium |
+| 14 | **Mini Golf** | `level-11423-wkd-mini-golf.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %88 | Medium |
+| 15 | **Movie Night** | `level-9341-wkd-movie-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %83 | Medium |
+| 16 | **Beach Cleanup** | `level-9342-wkd-beach-cleanup.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %83 | Medium |
+| 17 | **Saturday Bike Ride** | `level-11424-wkd-bike-ride.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %83 | Medium |
+| 18 | **Songs by the Campfire** | `level-11425-wkd-campfire-songs.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %83 | Medium |
+| 19 | **Tea Time** | `level-9343-wkd-tea-time.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %79 | Medium |
+| 20 | **Birdwatching** | `level-9344-wkd-birdwatching.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 21 | **Canoe on the Lake** | `level-11426-wkd-canoe.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %79 | Medium |
+| 22 | **Day at the Pool** | `level-11427-wkd-pool-day.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %79 | Medium |
+| 23 | **Afternoon Nap** | `level-9345-wkd-afternoon-nap.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %75 | Medium |
+| 24 | **Book in a Hammock** | `level-11428-wkd-hammock.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %75 | Medium |
+| 25 | **Pizza Night** | `level-11429-wkd-pizza-night.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %75 | Medium |
+| 26 | **Gardening Day** | `level-9346-wkd-gardening-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 27 | **Tea Garden** | `level-9347-wkd-tea-garden.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %71 | Medium |
+| 28 | **Jigsaw on the Table** | `level-11430-wkd-jigsaw.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %71 | Medium |
+| 29 | **Shelter Visit** | `level-9348-wkd-shelter-visit.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %67 | Medium |
+| 30 | **Picnic in the Park** | `level-11431-wkd-park-picnic.level.json` | 48×48 | 2304 | 12 | sides | 5 | 61 | %67 | Medium |
+| 31 | **Night at the Funfair** | `level-11432-wkd-funfair.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %67 | Medium |
+| 32 | **Concert** | `level-9349-wkd-concert.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 33 | **Pajama Day** | `level-9350-wkd-pajama-day.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 34 | **Photo Walk** | `level-11433-wkd-photo-walk.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %62 | Hard |
+| 35 | **Flea Market** | `level-9351-wkd-flea-market.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
+| 36 | **Long Bubble Bath** | `level-11434-wkd-bubble-bath.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
+| 37 | **Museum Day** | `level-11435-wkd-museum-day.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %58 | Hard |
+| 38 | **Karaoke Night** | `level-9352-wkd-karaoke-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 39 | **Rainy Day In** | `level-9353-wkd-rainy-day-in.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %54 | Hard |
+| 40 | **Weekend Road Trip** | `level-11436-wkd-road-trip.level.json` | 48×48 | 2304 | 13 | sides | 5 | 73 | %54 | Hard |
+| 41 | **Family Sunday Dinner** | `level-9354-wkd-family-sunday-dinner.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %50 | Hard |
+| 42 | **Lakeside Fishing** | `level-11437-wkd-lakeside-fishing.level.json` | 48×48 | 2304 | 14 | all | 5 | 70 | %50 | Hard |
+| 43 | **Long Breakfast** | `level-9355-wkd-long-breakfast.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %46 | Hard |
+| 44 | **Open-Air Cinema** | `level-11438-wkd-open-air-cinema.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %46 | Hard |
+| 45 | **Balcony Coffee** | `level-9356-wkd-balcony-coffee.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 46 | **Baking Day** | `level-11439-wkd-baking-day.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %42 | Expert |
+| 47 | **Game Night** | `level-9357-wkd-game-night.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %38 | Expert |
+| 48 | **Library Visit** | `level-11440-wkd-library-visit.level.json` | 48×48 | 2304 | 14 | all | 5 | 66 | %38 | Expert |
+| 49 | **Street Festival** | `level-9358-wkd-street-festival.level.json` | 48×48 | 2304 | 6 | all | 5 | 76 | %33 | Expert |
+| 50 | **Chess in the Park** | `level-11441-wkd-chess-in-park.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 67 | %33 | Expert |
 
 ### 3.70 Seasonal Chores: mevsimlik işler (rafta)
 
-Seasonal Chores teması 24 bölüm: yılda bir gelen işler, ceviz silkmeden üzüm sermeye, kolaydan uzmana
+Seasonal Chores teması 50 bölüm; ilk 24'ü: yılda bir gelen işler, ceviz silkmeden üzüm sermeye, kolaydan uzmana
 (`Tools/level-art/draw_seasonal_chores.py`, kaynaklar `LevelSources/seasonal-chores/`). Kışlık hazırlığı (salça, turşu,
 erişte, pekmez, reçel), hasatlar, soba ile odun, kömür, kar ve bahar işleri. Çizimlerin hepsi bu projenin kendi
 çizimi; marka, gerçek kişi ve yazı yok.
@@ -12070,43 +12484,76 @@ erişte, pekmez, reçel), hasatlar, soba ile odun, kömür, kar ve bahar işleri
   domates kurutma, biber dizisi, soba kurma, kışlık kömür, bahar temizliği, halı yıkama, kuru fasulye ayıklama, yufka
   açma ve üzüm serme.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
-- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve seasonal-chores`; tema oyunun temalarının sonuna eklenir, 2 bölümle
-  açılır, kapağı Pepper String. Kendi ortamı var:
-  `village-yard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_seasonal_chores_to_50.py`): Sowing the Seeds, Snow off the
+  Roof, Milling the Flour, Airing the Quilts, Digging Potatoes, Braiding Onions, Churning Butter, Cotton Picking,
+  Reaping the Wheat, Sunflower Harvest, Apricots on the Roof, Sweeping the Chimney, Taking the Honey, Strawberry
+  Picking, Pruning the Trees, Cherry Picking, Whitewashing the Wall, Pumpkins for Winter, Making Cheese, Boiling Soap,
+  Winter Tyres, Fixing the Fly Screen, Ploughing the Field, Corn Harvest, Seedlings on the Sill, Painting the Boat.
+  Doğrudan 48×48 çizildi, her hücre dolu, 8–13 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre
+  eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla
+  ölçülüp bandında bulundu.
+- **Yer:** Tema rafta (§6). Oyuna almak için `unshelve seasonal-chores`; tema oyunun temalarının sonuna eklenir, 2
+  bölümle açılır, kapağı Pepper String. Kendi ortamı var: `village-yard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Walnut Harvest** | `level-9359-szn-walnut-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %100 | Easy |
-| 2 | **Tea Picking** | `level-9360-szn-tea-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
-| 3 | **Shoveling Snow** | `level-9361-szn-shoveling-snow.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
-| 4 | **Making Tomato Paste** | `level-9362-szn-making-tomato-paste.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
-| 5 | **Pickling** | `level-9363-szn-pickling.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
-| 6 | **Making Jam** | `level-9364-szn-making-jam.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
-| 7 | **Cutting Noodles** | `level-9365-szn-cutting-noodles.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
-| 8 | **Highland Migration** | `level-9366-szn-highland-migration.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
-| 9 | **Boiling Molasses** | `level-9367-szn-boiling-molasses.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %79 | Medium |
-| 10 | **Chopping Firewood** | `level-9368-szn-chopping-firewood.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
-| 11 | **Grape Harvest** | `level-9369-szn-grape-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
-| 12 | **Sheep Shearing** | `level-9370-szn-sheep-shearing.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
-| 13 | **Olive Harvest** | `level-9371-szn-olive-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
-| 14 | **Hazelnut Picking** | `level-9372-szn-hazelnut-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %67 | Medium |
-| 15 | **Hay Bale** | `level-9373-szn-hay-bale.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %62 | Hard |
-| 16 | **Sun Drying Tomatoes** | `level-9374-szn-sun-drying-tomatoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
-| 17 | **Pepper String** | `level-9375-szn-pepper-string.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %58 | Hard |
-| 18 | **Setting Up Stove** | `level-9376-szn-setting-up-stove.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
-| 19 | **Winter Coal** | `level-9377-szn-winter-coal.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
-| 20 | **Spring Cleaning** | `level-9378-szn-spring-cleaning.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
-| 21 | **Carpet Washing** | `level-9379-szn-carpet-washing.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
-| 22 | **Sorting Beans** | `level-9380-szn-sorting-beans.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
-| 23 | **Rolling Yufka** | `level-9381-szn-rolling-yufka.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
-| 24 | **Drying Grapes** | `level-9382-szn-drying-grapes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 2 | **Sowing the Seeds** | `level-11442-szn-sowing-seeds.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 3 | **Snow off the Roof** | `level-11443-szn-roof-snow.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
+| 4 | **Tea Picking** | `level-9360-szn-tea-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %96 | Easy |
+| 5 | **Shoveling Snow** | `level-9361-szn-shoveling-snow.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %96 | Easy |
+| 6 | **Milling the Flour** | `level-11444-szn-flour-milling.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %96 | Easy |
+| 7 | **Airing the Quilts** | `level-11445-szn-airing-quilts.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %96 | Easy |
+| 8 | **Making Tomato Paste** | `level-9362-szn-making-tomato-paste.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 9 | **Digging Potatoes** | `level-11446-szn-potato-digging.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %92 | Easy |
+| 10 | **Braiding Onions** | `level-11447-szn-onion-braiding.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %92 | Easy |
+| 11 | **Pickling** | `level-9363-szn-pickling.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %88 | Medium |
+| 12 | **Making Jam** | `level-9364-szn-making-jam.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
+| 13 | **Churning Butter** | `level-11448-szn-butter-churning.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %88 | Medium |
+| 14 | **Cotton Picking** | `level-11449-szn-cotton-picking.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %88 | Medium |
+| 15 | **Cutting Noodles** | `level-9365-szn-cutting-noodles.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
+| 16 | **Highland Migration** | `level-9366-szn-highland-migration.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 17 | **Reaping the Wheat** | `level-11450-szn-wheat-reaping.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %83 | Medium |
+| 18 | **Sunflower Harvest** | `level-11451-szn-sunflower-heads.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %83 | Medium |
+| 19 | **Boiling Molasses** | `level-9367-szn-boiling-molasses.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %79 | Medium |
+| 20 | **Chopping Firewood** | `level-9368-szn-chopping-firewood.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 21 | **Apricots on the Roof** | `level-11452-szn-apricot-drying.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %79 | Medium |
+| 22 | **Sweeping the Chimney** | `level-11453-szn-chimney-sweep.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %79 | Medium |
+| 23 | **Grape Harvest** | `level-9369-szn-grape-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %75 | Medium |
+| 24 | **Taking the Honey** | `level-11454-szn-honey-harvest.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %75 | Medium |
+| 25 | **Strawberry Picking** | `level-11455-szn-strawberry-picking.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %75 | Medium |
+| 26 | **Sheep Shearing** | `level-9370-szn-sheep-shearing.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
+| 27 | **Olive Harvest** | `level-9371-szn-olive-harvest.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %71 | Medium |
+| 28 | **Pruning the Trees** | `level-11456-szn-pruning.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %71 | Medium |
+| 29 | **Hazelnut Picking** | `level-9372-szn-hazelnut-picking.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %67 | Medium |
+| 30 | **Cherry Picking** | `level-11457-szn-cherry-picking.level.json` | 48×48 | 2304 | 10 | sides | 5 | 68 | %67 | Medium |
+| 31 | **Whitewashing the Wall** | `level-11458-szn-whitewashing.level.json` | 48×48 | 2304 | 10 | sides | 5 | 61 | %67 | Medium |
+| 32 | **Hay Bale** | `level-9373-szn-hay-bale.level.json` | 48×48 | 2304 | 5 | all | 5 | 60 | %62 | Hard |
+| 33 | **Sun Drying Tomatoes** | `level-9374-szn-sun-drying-tomatoes.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %62 | Hard |
+| 34 | **Pumpkins for Winter** | `level-11459-szn-pumpkin-storing.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %62 | Hard |
+| 35 | **Pepper String** | `level-9375-szn-pepper-string.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %58 | Hard |
+| 36 | **Making Cheese** | `level-11460-szn-cheese-making.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %58 | Hard |
+| 37 | **Boiling Soap** | `level-11461-szn-soap-boiling.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %58 | Hard |
+| 38 | **Setting Up Stove** | `level-9376-szn-setting-up-stove.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 39 | **Winter Coal** | `level-9377-szn-winter-coal.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %54 | Hard |
+| 40 | **Winter Tyres** | `level-11462-szn-winter-tyres.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 72 | %54 | Hard |
+| 41 | **Spring Cleaning** | `level-9378-szn-spring-cleaning.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %50 | Hard |
+| 42 | **Fixing the Fly Screen** | `level-11463-szn-fly-screen.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %50 | Hard |
+| 43 | **Carpet Washing** | `level-9379-szn-carpet-washing.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 44 | **Ploughing the Field** | `level-11464-szn-ploughing.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %46 | Hard |
+| 45 | **Sorting Beans** | `level-9380-szn-sorting-beans.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %42 | Expert |
+| 46 | **Corn Harvest** | `level-11465-szn-corn-harvest.level.json` | 48×48 | 2304 | 9 | sides | 5 | 62 | %42 | Expert |
+| 47 | **Rolling Yufka** | `level-9381-szn-rolling-yufka.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %38 | Expert |
+| 48 | **Seedlings on the Sill** | `level-11466-szn-seedling-trays.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %38 | Expert |
+| 49 | **Drying Grapes** | `level-9382-szn-drying-grapes.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 50 | **Painting the Boat** | `level-11467-szn-boat-painting.level.json` | 48×48 | 2304 | 10 | sides | 5 | 65 | %33 | Expert |
 
 ### 3.71 Cafe: kafe (rafta)
 
-Cafe teması 24 bölüm: kafede masada, tezgâhta ve kasada görülenler, kağıt bardaktan masa numarasına, kolaydan uzmana
-(`Tools/level-art/draw_cafe.py`, kaynaklar `LevelSources/cafe/`). Çizimlerin hepsi bu projenin kendi çizimi; marka,
-gerçek kişi ve yazı yok: isimli bardaktaki ad bir karalama, V60 demlemenin adı Pour Over. Tek rakam masa
+Cafe teması 50 bölüm; ilk 24'ü: kafede masada, tezgâhta ve kasada görülenler, kağıt bardaktan masa numarasına, kolaydan
+uzmana (`Tools/level-art/draw_cafe.py`, kaynaklar `LevelSources/cafe/`). Çizimlerin hepsi bu projenin kendi çizimi;
+marka, gerçek kişi ve yazı yok: isimli bardaktaki ad bir karalama, V60 demlemenin adı Pour Over. Tek rakam masa
 numarasındaki 7.
 
 - **Tahta:** 48×48. Açık latte rengi (`#f5e2cb`) her resimde var; 2304 küp, 5–6 renk.
@@ -12118,7 +12565,14 @@ numarasındaki 7.
   cihazı, kek fanusu, bar taburesi, isimli bardak, kahve torbası, kahve lekesi, çikolata sosu, fincan tabağı ve masa
   numarası.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_cafe_to_50.py`): Cafe Cat, Pendant Lamps, Tea Infuser,
+  Affogato, Iced Coffee, Slice of Cheesecake, Croissant on a Plate, Cocoa with Marshmallows, Coffee in the Press,
+  Laptop Corner, Layered Latte, Rosetta in the Foam, Siphon Brewer, Cinnamon Sticks, Loyalty Card, Portafilter, Cold
+  Drip Tower, Window Seat, Coffee Tamper, Cookie Jar, Two to Take Away, Cafe Terrace, Espresso Machine, Berry Waffle,
+  Turkish Coffee, Coffee Grinder. Doğrudan 48×48 çizildi, her hücre dolu, 6–14 renk, zemini her resmin kendisinin.
+  Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı.
+  Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve cafe`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Moka Pot. Kendi ortamı var:
   `coffee-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -12126,33 +12580,59 @@ numarasındaki 7.
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Paper Cup** | `level-9383-caf-paper-cup.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %100 | Easy |
-| 2 | **Barista** | `level-9384-caf-barista.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %96 | Easy |
-| 3 | **Table Flower** | `level-9385-caf-table-flower.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
-| 4 | **Cafe Menu** | `level-9386-caf-cafe-menu.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %92 | Easy |
-| 5 | **Sugar Cube** | `level-9387-caf-sugar-cube.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
-| 6 | **Coffee Stirrer** | `level-9388-caf-coffee-stirrer.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
-| 7 | **Tip Jar** | `level-9389-caf-tip-jar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
-| 8 | **Pour Over** | `level-9390-caf-pour-over.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
-| 9 | **Moka Pot** | `level-9391-caf-moka-pot.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %79 | Medium |
-| 10 | **Cup Lid** | `level-9392-caf-cup-lid.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
-| 11 | **Napkin Holder** | `level-9393-caf-napkin-holder.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
-| 12 | **Cup Sleeve** | `level-9394-caf-cup-sleeve.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
-| 13 | **Coffee Beans** | `level-9395-caf-coffee-beans.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %71 | Medium |
-| 14 | **Milk Frother** | `level-9396-caf-milk-frother.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %67 | Medium |
-| 15 | **Serving Tray** | `level-9397-caf-serving-tray.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
-| 16 | **Order Pager** | `level-9398-caf-order-pager.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
-| 17 | **Cake Dome** | `level-9399-caf-cake-dome.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
-| 18 | **Bar Stool** | `level-9400-caf-bar-stool.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
-| 19 | **Named Cup** | `level-9401-caf-named-cup.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
-| 20 | **Coffee Bag** | `level-9402-caf-coffee-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
-| 21 | **Coffee Ring Stain** | `level-9403-caf-coffee-ring-stain.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
-| 22 | **Chocolate Syrup** | `level-9404-caf-chocolate-syrup.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %42 | Expert |
-| 23 | **Saucer** | `level-9405-caf-saucer.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
-| 24 | **Table Number** | `level-9406-caf-table-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %33 | Expert |
+| 2 | **Cafe Cat** | `level-11260-caf-cafe-cat.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 3 | **Pendant Lamps** | `level-11261-caf-pendant-lamps.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %100 | Easy |
+| 4 | **Barista** | `level-9384-caf-barista.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %96 | Easy |
+| 5 | **Table Flower** | `level-9385-caf-table-flower.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %96 | Easy |
+| 6 | **Tea Infuser** | `level-11262-caf-tea-infuser.level.json` | 48×48 | 2304 | 14 | all | 5 | 68 | %96 | Easy |
+| 7 | **Affogato** | `level-11263-caf-affogato.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 8 | **Cafe Menu** | `level-9386-caf-cafe-menu.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %92 | Easy |
+| 9 | **Iced Coffee** | `level-11264-caf-iced-coffee.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %92 | Easy |
+| 10 | **Slice of Cheesecake** | `level-11265-caf-cheesecake.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %92 | Easy |
+| 11 | **Sugar Cube** | `level-9387-caf-sugar-cube.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
+| 12 | **Coffee Stirrer** | `level-9388-caf-coffee-stirrer.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %88 | Medium |
+| 13 | **Croissant on a Plate** | `level-11266-caf-croissant-plate.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %88 | Medium |
+| 14 | **Cocoa with Marshmallows** | `level-11267-caf-marshmallow-cocoa.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %88 | Medium |
+| 15 | **Tip Jar** | `level-9389-caf-tip-jar.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %83 | Medium |
+| 16 | **Pour Over** | `level-9390-caf-pour-over.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %83 | Medium |
+| 17 | **Coffee in the Press** | `level-11268-caf-press-pot.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %83 | Medium |
+| 18 | **Laptop Corner** | `level-11269-caf-laptop-corner.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %83 | Medium |
+| 19 | **Moka Pot** | `level-9391-caf-moka-pot.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %79 | Medium |
+| 20 | **Cup Lid** | `level-9392-caf-cup-lid.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %79 | Medium |
+| 21 | **Layered Latte** | `level-11270-caf-layered-latte.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %79 | Medium |
+| 22 | **Rosetta in the Foam** | `level-11271-caf-rosetta.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %79 | Medium |
+| 23 | **Napkin Holder** | `level-9393-caf-napkin-holder.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %75 | Medium |
+| 24 | **Siphon Brewer** | `level-11272-caf-siphon-brewer.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 25 | **Cinnamon Sticks** | `level-11273-caf-cinnamon-sticks.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %75 | Medium |
+| 26 | **Cup Sleeve** | `level-9394-caf-cup-sleeve.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %71 | Medium |
+| 27 | **Coffee Beans** | `level-9395-caf-coffee-beans.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %71 | Medium |
+| 28 | **Loyalty Card** | `level-11274-caf-loyalty-card.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %71 | Medium |
+| 29 | **Milk Frother** | `level-9396-caf-milk-frother.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %67 | Medium |
+| 30 | **Portafilter** | `level-11275-caf-portafilter.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 72 | %67 | Medium |
+| 31 | **Cold Drip Tower** | `level-11276-caf-cold-drip.level.json` | 48×48 | 2304 | 7 | bottom | 5 | 65 | %67 | Medium |
+| 32 | **Serving Tray** | `level-9397-caf-serving-tray.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %62 | Hard |
+| 33 | **Order Pager** | `level-9398-caf-order-pager.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %62 | Hard |
+| 34 | **Window Seat** | `level-11277-caf-window-seat.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %62 | Hard |
+| 35 | **Cake Dome** | `level-9399-caf-cake-dome.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %58 | Hard |
+| 36 | **Coffee Tamper** | `level-11278-caf-tamper.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %58 | Hard |
+| 37 | **Cookie Jar** | `level-11279-caf-cookie-jar.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 38 | **Bar Stool** | `level-9400-caf-bar-stool.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %54 | Hard |
+| 39 | **Named Cup** | `level-9401-caf-named-cup.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 40 | **Two to Take Away** | `level-11280-caf-takeaway-tray.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %54 | Hard |
+| 41 | **Coffee Bag** | `level-9402-caf-coffee-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %50 | Hard |
+| 42 | **Cafe Terrace** | `level-11281-caf-cafe-terrace.level.json` | 48×48 | 2304 | 11 | sides | 5 | 64 | %50 | Hard |
+| 43 | **Coffee Ring Stain** | `level-9403-caf-coffee-ring-stain.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %46 | Hard |
+| 44 | **Espresso Machine** | `level-11282-caf-espresso-machine.level.json` | 48×48 | 2304 | 10 | sides | 5 | 65 | %46 | Hard |
+| 45 | **Chocolate Syrup** | `level-9404-caf-chocolate-syrup.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %42 | Expert |
+| 46 | **Berry Waffle** | `level-11283-caf-berry-waffle.level.json` | 48×48 | 2304 | 9 | sides | 5 | 72 | %42 | Expert |
+| 47 | **Saucer** | `level-9405-caf-saucer.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %38 | Expert |
+| 48 | **Turkish Coffee** | `level-11284-caf-turkish-coffee.level.json` | 48×48 | 2304 | 10 | sides | 5 | 76 | %38 | Expert |
+| 49 | **Table Number** | `level-9406-caf-table-number.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %33 | Expert |
+| 50 | **Coffee Grinder** | `level-11285-caf-coffee-grinder.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %33 | Expert |
 
 ### 3.72 Delivery: kargo ve teslimat (rafta)
 
-Delivery teması 24 bölüm: bir kolinin paketleme masasından kapıya kadar karşılaştıkları, yanlış adresten kargo
+Delivery teması 50 bölüm; ilk 24'ü: bir kolinin paketleme masasından kapıya kadar karşılaştıkları, yanlış adresten kargo
 poşetine, kolaydan uzmana (`Tools/level-art/draw_delivery.py`, kaynaklar `LevelSources/delivery/`). Çizimlerin hepsi bu
 projenin kendi çizimi; marka, gerçek kişi ve yazı yok: etiketlerdeki yazılar düz çizgi, renkler belli bir kargo
 firmasının renkleri olarak seçilmedi.
@@ -12166,7 +12646,15 @@ firmasının renkleri olarak seçilmedi.
   iade etiketi, kutu açma, strafor dolgu, kapı notu, mektup yarığı, baloncuklu zarf, kurye kaskı, paketleme masası,
   depo rafları ve kargo poşeti.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_delivery_to_50.py`): Piano Delivery, Delivery Robot, Van
+  Full of Parcels, Courier on a Scooter, Parcels by Cargo Bike, Containers at Sea, Courier on the Door Camera,
+  Gift-Wrapping Desk, Scanning the Parcel, Pizza at the Door, Left with the Neighbour, Delivery in the Rain, Parcel by
+  Drone, Five Stars for the Courier, Weighing the Parcel, Parcel Lockers, Cold Delivery Box, Parcels by Plane, Parcel
+  Tied with String, Groceries at the Door, Flower Delivery, Cat in the Empty Box, Dog Behind the Gate, Looking for
+  Number Seven, Forklift and Pallet, Sorting Belt. Doğrudan 48×48 çizildi, her hücre dolu, 7–14 renk, zemini her resmin
+  kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki
+  sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve delivery`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Parcel Box. Kendi ortamı var:
   `dispatch-depot` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -12174,42 +12662,77 @@ firmasının renkleri olarak seçilmedi.
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Wrong Address** | `level-9407-dlv-wrong-address.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %100 | Easy |
-| 2 | **Hand Truck** | `level-9408-dlv-hand-truck.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %96 | Easy |
-| 3 | **Courier** | `level-9409-dlv-courier.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %96 | Easy |
-| 4 | **Box Stack** | `level-9410-dlv-box-stack.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %92 | Easy |
-| 5 | **Delivery Bag** | `level-9411-dlv-delivery-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %88 | Medium |
-| 6 | **Packing Tape** | `level-9412-dlv-packing-tape.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %88 | Medium |
-| 7 | **Bubble Wrap** | `level-9413-dlv-bubble-wrap.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
-| 8 | **Parcel Box** | `level-9414-dlv-parcel-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
-| 9 | **Doorstep Parcel** | `level-9415-dlv-doorstep-parcel.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 10 | **Mail Sack** | `level-9416-dlv-mail-sack.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
-| 11 | **Parcel Tracking** | `level-9417-dlv-parcel-tracking.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %75 | Medium |
-| 12 | **Signature Pad** | `level-9418-dlv-signature-pad.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
-| 13 | **Damaged Box** | `level-9419-dlv-damaged-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
-| 14 | **Cash on Delivery** | `level-9420-dlv-cash-on-delivery.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
-| 15 | **Return Label** | `level-9421-dlv-return-label.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
-| 16 | **Unboxing** | `level-9422-dlv-unboxing.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
-| 17 | **Packing Peanuts** | `level-9423-dlv-packing-peanuts.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
-| 18 | **Missed Delivery Note** | `level-9424-dlv-missed-delivery-note.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
-| 19 | **Letter Slot** | `level-9425-dlv-letter-slot.level.json` | 48×48 | 2304 | 6 | all | 5 | 56 | %54 | Hard |
-| 20 | **Padded Envelope** | `level-9426-dlv-padded-envelope.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %50 | Hard |
-| 21 | **Courier Helmet** | `level-9427-dlv-courier-helmet.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
-| 22 | **Packing Station** | `level-9428-dlv-packing-station.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
-| 23 | **Warehouse Shelves** | `level-9429-dlv-warehouse-shelves.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %38 | Expert |
-| 24 | **Poly Mailer** | `level-9430-dlv-poly-mailer.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %33 | Expert |
+| 2 | **Piano Delivery** | `level-11598-dlv-piano-delivery.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %100 | Easy |
+| 3 | **Delivery Robot** | `level-11599-dlv-delivery-robot.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %100 | Easy |
+| 4 | **Hand Truck** | `level-9408-dlv-hand-truck.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %96 | Easy |
+| 5 | **Courier** | `level-9409-dlv-courier.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %96 | Easy |
+| 6 | **Van Full of Parcels** | `level-11600-dlv-delivery-van.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %96 | Easy |
+| 7 | **Courier on a Scooter** | `level-11601-dlv-courier-scooter.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %96 | Easy |
+| 8 | **Box Stack** | `level-9410-dlv-box-stack.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %92 | Easy |
+| 9 | **Parcels by Cargo Bike** | `level-11602-dlv-cargo-bike.level.json` | 48×48 | 2304 | 14 | all | 5 | 70 | %92 | Easy |
+| 10 | **Containers at Sea** | `level-11603-dlv-cargo-ship-boxes.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %92 | Easy |
+| 11 | **Delivery Bag** | `level-9411-dlv-delivery-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %88 | Medium |
+| 12 | **Packing Tape** | `level-9412-dlv-packing-tape.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %88 | Medium |
+| 13 | **Courier on the Door Camera** | `level-11604-dlv-door-camera.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %88 | Medium |
+| 14 | **Gift-Wrapping Desk** | `level-11605-dlv-gift-wrap-desk.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %88 | Medium |
+| 15 | **Bubble Wrap** | `level-9413-dlv-bubble-wrap.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
+| 16 | **Parcel Box** | `level-9414-dlv-parcel-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %83 | Medium |
+| 17 | **Scanning the Parcel** | `level-11606-dlv-parcel-scanner.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %83 | Medium |
+| 18 | **Pizza at the Door** | `level-11607-dlv-pizza-box.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %83 | Medium |
+| 19 | **Doorstep Parcel** | `level-9415-dlv-doorstep-parcel.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 20 | **Mail Sack** | `level-9416-dlv-mail-sack.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %79 | Medium |
+| 21 | **Left with the Neighbour** | `level-11608-dlv-neighbour-parcel.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %79 | Medium |
+| 22 | **Delivery in the Rain** | `level-11609-dlv-rainy-delivery.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %79 | Medium |
+| 23 | **Parcel Tracking** | `level-9417-dlv-parcel-tracking.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %75 | Medium |
+| 24 | **Parcel by Drone** | `level-11610-dlv-parcel-drone.level.json` | 48×48 | 2304 | 11 | sides | 5 | 66 | %75 | Medium |
+| 25 | **Five Stars for the Courier** | `level-11611-dlv-rating-stars.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %75 | Medium |
+| 26 | **Signature Pad** | `level-9418-dlv-signature-pad.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 27 | **Damaged Box** | `level-9419-dlv-damaged-box.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %71 | Medium |
+| 28 | **Weighing the Parcel** | `level-11612-dlv-parcel-scales.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %71 | Medium |
+| 29 | **Cash on Delivery** | `level-9420-dlv-cash-on-delivery.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %67 | Medium |
+| 30 | **Parcel Lockers** | `level-11613-dlv-parcel-locker.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %67 | Medium |
+| 31 | **Cold Delivery Box** | `level-11614-dlv-cold-box.level.json` | 48×48 | 2304 | 9 | sides | 5 | 73 | %67 | Medium |
+| 32 | **Return Label** | `level-9421-dlv-return-label.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %62 | Hard |
+| 33 | **Unboxing** | `level-9422-dlv-unboxing.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %62 | Hard |
+| 34 | **Parcels by Plane** | `level-11615-dlv-parcel-plane.level.json` | 48×48 | 2304 | 11 | sides | 5 | 72 | %62 | Hard |
+| 35 | **Packing Peanuts** | `level-9423-dlv-packing-peanuts.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %58 | Hard |
+| 36 | **Parcel Tied with String** | `level-11616-dlv-parcel-string.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %58 | Hard |
+| 37 | **Groceries at the Door** | `level-11617-dlv-grocery-delivery.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %58 | Hard |
+| 38 | **Missed Delivery Note** | `level-9424-dlv-missed-delivery-note.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
+| 39 | **Letter Slot** | `level-9425-dlv-letter-slot.level.json` | 48×48 | 2304 | 6 | all | 5 | 56 | %54 | Hard |
+| 40 | **Flower Delivery** | `level-11618-dlv-flower-delivery.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %54 | Hard |
+| 41 | **Padded Envelope** | `level-9426-dlv-padded-envelope.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %50 | Hard |
+| 42 | **Cat in the Empty Box** | `level-11619-dlv-cat-in-box.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %50 | Hard |
+| 43 | **Courier Helmet** | `level-9427-dlv-courier-helmet.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %46 | Hard |
+| 44 | **Dog Behind the Gate** | `level-11620-dlv-dog-at-gate.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %46 | Hard |
+| 45 | **Packing Station** | `level-9428-dlv-packing-station.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %42 | Expert |
+| 46 | **Looking for Number Seven** | `level-11621-dlv-house-number.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %42 | Expert |
+| 47 | **Warehouse Shelves** | `level-9429-dlv-warehouse-shelves.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %38 | Expert |
+| 48 | **Forklift and Pallet** | `level-11622-dlv-forklift.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 72 | %38 | Expert |
+| 49 | **Poly Mailer** | `level-9430-dlv-poly-mailer.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %33 | Expert |
+| 50 | **Sorting Belt** | `level-11623-dlv-conveyor-belt.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %33 | Expert |
 
 ### 3.73 Commute: toplu taşıma (rafta)
 
-Commute teması 24 bölüm: turnike, ulaşım kartı, kart dolum makinesi, tutunma halkası, yürüyen merdiven, peron, metro
-haritası, iskele, jeton, bisiklet paylaşım istasyonu, öncelikli koltuk, durak düğmesi, hat numarası tabelası, peron
-kapısı, hissedilebilir yol, acil fren kolu, cam kırma çekici, kapı açma düğmesi, dolmuşta para uzatma, ayakta yolculuk,
-uyuyan yolcu, sefer çizelgesi, bagaj bölmesi ve otobüs ikramı; kolaydan uzmana (`Tools/level-art/draw_commute.py`,
-kaynaklar `LevelSources/commute/`). Çizimlerin hepsi bu projenin kendi çizimi; gerçek bir hattın adı ya da logosu yok.
+Commute teması 50 bölüm; ilk 24'ü: turnike, ulaşım kartı, kart dolum makinesi, tutunma halkası, yürüyen merdiven,
+peron, metro haritası, iskele, jeton, bisiklet paylaşım istasyonu, öncelikli koltuk, durak düğmesi, hat numarası
+tabelası, peron kapısı, hissedilebilir yol, acil fren kolu, cam kırma çekici, kapı açma düğmesi, dolmuşta para uzatma,
+ayakta yolculuk, uyuyan yolcu, sefer çizelgesi, bagaj bölmesi ve otobüs ikramı; kolaydan uzmana
+(`Tools/level-art/draw_commute.py`, kaynaklar `LevelSources/commute/`). Çizimlerin hepsi bu projenin kendi çizimi;
+gerçek bir hattın adı ya da logosu yok.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 6–15 renk.
 - **Kimlikler:** öneksiz (`turnstile`, `metro-map` …), Street'teki gibi. Adların hiçbiri başka bir bölümün adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_commute_to_50.py`): Minibus Dashboard, Gulls behind the
+  Ferry, Bridge in the Morning, Chasing the Bus, Mind the Gap, Level Crossing, Folding Bike, Scooter to Work, Metro
+  Pulling In, Last Metro Home, Stuck in Rush Hour, Taxi Rank, Cable Car over the Bay, Wet Umbrellas, Sharing a Car,
+  Lights in the Tunnel, Seat by the Window, Waiting at the Bus Stop, Coffee on the Way, Funicular up the Hill, Music on
+  the Ride, Busker in the Underpass, Tram down the Street, Next Buses, Reading on the Train, Bus Driver. Doğrudan 48×48
+  çizildi, her hücre dolu, 6–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına
+  yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında
+  bulundu.
 - **Tema:** `commute`, çivit mavisi kart, kapak Metro Map, iki Street bölümünden sonra açılıyor. Kendi ortamı var:
   `metro-station` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve commute` (§6).
 
@@ -12217,41 +12740,75 @@ kaynaklar `LevelSources/commute/`). Çizimlerin hepsi bu projenin kendi çizimi;
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Passing the Fare** | `level-9431-passing-the-fare.level.json` | 48×48 | 2304 | 15 | all | 5 | 75 | %100 | Easy |
 | 2 | **Stop Request Button** | `level-9432-stop-request-button.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %100 | Easy |
-| 3 | **Bus Host Service** | `level-9433-bus-host-service.level.json` | 48×48 | 2304 | 15 | all | 5 | 75 | %96 | Easy |
-| 4 | **Sleeping Passenger** | `level-9434-sleeping-passenger.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %96 | Easy |
-| 5 | **Emergency Hammer** | `level-9435-emergency-hammer.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
-| 6 | **Transit Card** | `level-9436-transit-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
-| 7 | **Hand Strap** | `level-9437-hand-strap.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %88 | Medium |
-| 8 | **Transit Token** | `level-9438-transit-token.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
-| 9 | **Tactile Paving** | `level-9439-tactile-paving.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
-| 10 | **Metro Map** | `level-9440-metro-map.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %79 | Medium |
-| 11 | **Bus Luggage Hold** | `level-9441-bus-luggage-hold.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %75 | Medium |
-| 12 | **Timetable** | `level-9442-timetable.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %75 | Medium |
-| 13 | **Pier** | `level-9443-pier.level.json` | 48×48 | 2304 | 15 | all | 5 | 63 | %71 | Medium |
-| 14 | **Turnstile** | `level-9444-turnstile.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
-| 15 | **Escalator** | `level-9445-escalator.level.json` | 48×48 | 2304 | 15 | all | 5 | 65 | %67 | Medium |
-| 16 | **Standing Passengers** | `level-9446-standing-passengers.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %62 | Hard |
-| 17 | **Priority Seat** | `level-9447-priority-seat.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %58 | Hard |
-| 18 | **Train Platform** | `level-9448-train-platform.level.json` | 48×48 | 2304 | 15 | all | 5 | 74 | %58 | Hard |
-| 19 | **Bike Share Dock** | `level-9449-bike-share-dock.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %54 | Hard |
-| 20 | **Route Number Sign** | `level-9450-route-number-sign.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %50 | Hard |
-| 21 | **Emergency Brake Handle** | `level-9451-emergency-brake-handle.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %46 | Hard |
-| 22 | **Door Open Button** | `level-9452-door-open-button.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %42 | Expert |
-| 23 | **Platform Screen Door** | `level-9453-platform-screen-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %38 | Expert |
-| 24 | **Card Top-Up Machine** | `level-9454-card-top-up-machine.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %33 | Expert |
+| 3 | **Minibus Dashboard** | `level-11624-com-minibus.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %100 | Easy |
+| 4 | **Gulls behind the Ferry** | `level-11625-com-gull-and-ferry.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %100 | Easy |
+| 5 | **Bus Host Service** | `level-9433-bus-host-service.level.json` | 48×48 | 2304 | 15 | all | 5 | 75 | %96 | Easy |
+| 6 | **Sleeping Passenger** | `level-9434-sleeping-passenger.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %96 | Easy |
+| 7 | **Bridge in the Morning** | `level-11626-com-morning-bridge.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %96 | Easy |
+| 8 | **Chasing the Bus** | `level-11627-com-chasing-bus.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %96 | Easy |
+| 9 | **Emergency Hammer** | `level-9435-emergency-hammer.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %92 | Easy |
+| 10 | **Transit Card** | `level-9436-transit-card.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
+| 11 | **Mind the Gap** | `level-11628-com-mind-gap.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %92 | Easy |
+| 12 | **Level Crossing** | `level-11629-com-level-crossing.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %92 | Easy |
+| 13 | **Hand Strap** | `level-9437-hand-strap.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %88 | Medium |
+| 14 | **Folding Bike** | `level-11630-com-folding-bike.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %88 | Medium |
+| 15 | **Scooter to Work** | `level-11631-com-kick-scooter.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %88 | Medium |
+| 16 | **Transit Token** | `level-9438-transit-token.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %83 | Medium |
+| 17 | **Tactile Paving** | `level-9439-tactile-paving.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
+| 18 | **Metro Pulling In** | `level-11632-com-metro-arriving.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %83 | Medium |
+| 19 | **Last Metro Home** | `level-11633-com-last-metro.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %83 | Medium |
+| 20 | **Metro Map** | `level-9440-metro-map.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %79 | Medium |
+| 21 | **Stuck in Rush Hour** | `level-11634-com-traffic-jam.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %79 | Medium |
+| 22 | **Taxi Rank** | `level-11635-com-taxi-rank.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %79 | Medium |
+| 23 | **Bus Luggage Hold** | `level-9441-bus-luggage-hold.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %75 | Medium |
+| 24 | **Timetable** | `level-9442-timetable.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %75 | Medium |
+| 25 | **Cable Car over the Bay** | `level-11636-com-cable-car.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 65 | %75 | Medium |
+| 26 | **Wet Umbrellas** | `level-11637-com-wet-umbrellas.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %75 | Medium |
+| 27 | **Pier** | `level-9443-pier.level.json` | 48×48 | 2304 | 15 | all | 5 | 63 | %71 | Medium |
+| 28 | **Sharing a Car** | `level-11638-com-car-pool.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %71 | Medium |
+| 29 | **Turnstile** | `level-9444-turnstile.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 30 | **Escalator** | `level-9445-escalator.level.json` | 48×48 | 2304 | 15 | all | 5 | 65 | %67 | Medium |
+| 31 | **Lights in the Tunnel** | `level-11639-com-metro-tunnel.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
+| 32 | **Seat by the Window** | `level-11640-com-by-the-window.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %67 | Medium |
+| 33 | **Standing Passengers** | `level-9446-standing-passengers.level.json` | 48×48 | 2304 | 15 | all | 5 | 73 | %62 | Hard |
+| 34 | **Waiting at the Bus Stop** | `level-11641-com-bus-stop.level.json` | 48×48 | 2304 | 12 | sides | 5 | 72 | %62 | Hard |
+| 35 | **Priority Seat** | `level-9447-priority-seat.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %58 | Hard |
+| 36 | **Train Platform** | `level-9448-train-platform.level.json` | 48×48 | 2304 | 15 | all | 5 | 74 | %58 | Hard |
+| 37 | **Coffee on the Way** | `level-11642-com-travel-mug.level.json` | 48×48 | 2304 | 9 | sides | 5 | 73 | %58 | Hard |
+| 38 | **Funicular up the Hill** | `level-11643-com-funicular.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %58 | Hard |
+| 39 | **Bike Share Dock** | `level-9449-bike-share-dock.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %54 | Hard |
+| 40 | **Music on the Ride** | `level-11644-com-headphones-ride.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %54 | Hard |
+| 41 | **Route Number Sign** | `level-9450-route-number-sign.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %50 | Hard |
+| 42 | **Busker in the Underpass** | `level-11645-com-busker.level.json` | 48×48 | 2304 | 14 | all | 5 | 70 | %50 | Hard |
+| 43 | **Emergency Brake Handle** | `level-9451-emergency-brake-handle.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %46 | Hard |
+| 44 | **Tram down the Street** | `level-11646-com-tram-street.level.json` | 48×48 | 2304 | 11 | sides | 5 | 72 | %46 | Hard |
+| 45 | **Door Open Button** | `level-9452-door-open-button.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %42 | Expert |
+| 46 | **Next Buses** | `level-11647-com-next-buses.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 62 | %42 | Expert |
+| 47 | **Platform Screen Door** | `level-9453-platform-screen-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %38 | Expert |
+| 48 | **Reading on the Train** | `level-11648-com-reading-ride.level.json` | 48×48 | 2304 | 11 | sides | 5 | 67 | %38 | Expert |
+| 49 | **Card Top-Up Machine** | `level-9454-card-top-up-machine.level.json` | 48×48 | 2304 | 9 | sides | 5 | 70 | %33 | Expert |
+| 50 | **Bus Driver** | `level-11649-com-bus-driver.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %33 | Expert |
 
 ### 3.74 UI Icons: arayüz ikonları (rafta)
 
-UI Icons teması 24 bölüm: bluetooth, şarj oluyor, yükleniyor halkası, imleç, QR kod, indir, yükle, hamburger menü,
-kopyala, yapıştır, geri al, ileri al, paylaş, ekran kaydı, yüz tanıma, karanlık mod, ekran döndürme, NFC, hotspot, tam
-ekran, bulut senkronizasyon, ekran görüntüsü, açma kapama düğmesi ve güç düğmesi; kolaydan uzmana
-(`Tools/level-art/draw_ui_icons.py`, kaynaklar `LevelSources/ui-icons/`). Çizimlerin hepsi bu projenin kendi çizimi; bir
-programın ya da üreticinin ikonu kopyalanmadı. QR kod okunmayan bir desen; `face-id` bölümünün adı Face Recognition.
+UI Icons teması 50 bölüm; ilk 24'ü: bluetooth, şarj oluyor, yükleniyor halkası, imleç, QR kod, indir, yükle, hamburger
+menü, kopyala, yapıştır, geri al, ileri al, paylaş, ekran kaydı, yüz tanıma, karanlık mod, ekran döndürme, NFC,
+hotspot, tam ekran, bulut senkronizasyon, ekran görüntüsü, açma kapama düğmesi ve güç düğmesi; kolaydan uzmana
+(`Tools/level-art/draw_ui_icons.py`, kaynaklar `LevelSources/ui-icons/`). Çizimlerin hepsi bu projenin kendi çizimi;
+bir programın ya da üreticinin ikonu kopyalanmadı. QR kod okunmayan bir desen; `face-id` bölümünün adı Face
+Recognition.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–13 renk.
-- **Kimlikler:** öneksiz (`cursor`, `qr-code` …), Street ve Commute'taki gibi. Adların hiçbiri başka bir bölümün adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Kimlikler:** öneksiz (`cursor`, `qr-code` …), Street ve Commute'taki gibi. Adların hiçbiri başka bir bölümün adı
+  değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_ui_icons_to_50.py`): Settings, Copy the Link, Search,
+  Airplane Mode, Volume Up, Wi-Fi Signal, Zoom In, Color Picker, Print the Page, Equalizer, Brightness, Fingerprint
+  Unlock, Mute, Crop, Location, Show Password, Voice Input, Delete, Bookmark This Page, Torch On, Drag and Drop, Save,
+  Do Not Disturb, Home Screen, Filter the List, Layers. Doğrudan 48×48 çizildi, her hücre dolu, 5–11 renk, zemini her
+  resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi
+  aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Tema:** `ui-icons`, mor kart, kapak Cursor, iki Commute bölümünden sonra açılıyor. Kendi ortamı var:
   `home-screen` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve ui-icons` (§6).
 
@@ -12259,44 +12816,77 @@ programın ya da üreticinin ikonu kopyalanmadı. QR kod okunmayan bir desen; `f
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Fullscreen** | `level-9455-fullscreen.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %100 | Easy |
 | 2 | **Upload** | `level-9456-upload.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
-| 3 | **Hotspot** | `level-9457-hotspot.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
-| 4 | **Dark Mode** | `level-9458-dark-mode.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %96 | Easy |
-| 5 | **Undo** | `level-9459-undo.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %92 | Easy |
-| 6 | **Screen Rotation** | `level-9460-screen-rotation.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %92 | Easy |
-| 7 | **Download** | `level-9461-download.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %88 | Medium |
-| 8 | **Copy** | `level-9462-copy.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %83 | Medium |
-| 9 | **Share** | `level-9463-share.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %83 | Medium |
-| 10 | **Loading Spinner** | `level-9464-loading-spinner.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %79 | Medium |
-| 11 | **Redo** | `level-9465-redo.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %75 | Medium |
-| 12 | **Cursor** | `level-9466-cursor.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %75 | Medium |
-| 13 | **Paste** | `level-9467-paste.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %71 | Medium |
-| 14 | **QR Code** | `level-9468-qr-code.level.json` | 48×48 | 2304 | 8 | sides | 5 | 66 | %67 | Medium |
-| 15 | **Hamburger Menu** | `level-9469-hamburger-menu.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %67 | Medium |
-| 16 | **NFC** | `level-9470-nfc.level.json` | 48×48 | 2304 | 13 | sides | 5 | 76 | %62 | Hard |
-| 17 | **Charging** | `level-9471-charging-icon.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %58 | Hard |
-| 18 | **Toggle Switch** | `level-9472-toggle-switch.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %58 | Hard |
-| 19 | **Bluetooth** | `level-9473-bluetooth.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %54 | Hard |
-| 20 | **Cloud Sync** | `level-9474-cloud-sync.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %50 | Hard |
-| 21 | **Screenshot** | `level-9475-screenshot.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %46 | Hard |
-| 22 | **Screen Record** | `level-9476-screen-record.level.json` | 48×48 | 2304 | 11 | sides | 5 | 61 | %42 | Expert |
-| 23 | **Face Recognition** | `level-9477-face-id.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %38 | Expert |
-| 24 | **Power Button** | `level-9478-power-button.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %33 | Expert |
+| 3 | **Settings** | `level-11286-ui-settings.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %100 | Easy |
+| 4 | **Copy the Link** | `level-11287-ui-link.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %100 | Easy |
+| 5 | **Hotspot** | `level-9457-hotspot.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 6 | **Dark Mode** | `level-9458-dark-mode.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %96 | Easy |
+| 7 | **Search** | `level-11288-ui-search.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %96 | Easy |
+| 8 | **Airplane Mode** | `level-11289-ui-airplane-mode.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %96 | Easy |
+| 9 | **Undo** | `level-9459-undo.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %92 | Easy |
+| 10 | **Screen Rotation** | `level-9460-screen-rotation.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %92 | Easy |
+| 11 | **Volume Up** | `level-11290-ui-volume-up.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %92 | Easy |
+| 12 | **Wi-Fi Signal** | `level-11291-ui-wifi.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %92 | Easy |
+| 13 | **Download** | `level-9461-download.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %88 | Medium |
+| 14 | **Zoom In** | `level-11292-ui-zoom-in.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %88 | Medium |
+| 15 | **Color Picker** | `level-11293-ui-color-picker.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
+| 16 | **Copy** | `level-9462-copy.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %83 | Medium |
+| 17 | **Share** | `level-9463-share.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %83 | Medium |
+| 18 | **Print the Page** | `level-11294-ui-print-page.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %83 | Medium |
+| 19 | **Equalizer** | `level-11295-ui-equalizer.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %83 | Medium |
+| 20 | **Loading Spinner** | `level-9464-loading-spinner.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %79 | Medium |
+| 21 | **Brightness** | `level-11296-ui-brightness.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %79 | Medium |
+| 22 | **Fingerprint Unlock** | `level-11297-ui-fingerprint.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %79 | Medium |
+| 23 | **Redo** | `level-9465-redo.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %75 | Medium |
+| 24 | **Cursor** | `level-9466-cursor.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %75 | Medium |
+| 25 | **Mute** | `level-11298-ui-mute.level.json` | 48×48 | 2304 | 6 | sides | 5 | 65 | %75 | Medium |
+| 26 | **Crop** | `level-11299-ui-crop.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %75 | Medium |
+| 27 | **Paste** | `level-9467-paste.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %71 | Medium |
+| 28 | **Location** | `level-11300-ui-location.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %71 | Medium |
+| 29 | **QR Code** | `level-9468-qr-code.level.json` | 48×48 | 2304 | 8 | sides | 5 | 66 | %67 | Medium |
+| 30 | **Hamburger Menu** | `level-9469-hamburger-menu.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %67 | Medium |
+| 31 | **Show Password** | `level-11301-ui-show-password.level.json` | 48×48 | 2304 | 6 | sides | 5 | 64 | %67 | Medium |
+| 32 | **Voice Input** | `level-11302-ui-voice-input.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
+| 33 | **NFC** | `level-9470-nfc.level.json` | 48×48 | 2304 | 13 | sides | 5 | 76 | %62 | Hard |
+| 34 | **Delete** | `level-11303-ui-delete.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 69 | %62 | Hard |
+| 35 | **Charging** | `level-9471-charging-icon.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %58 | Hard |
+| 36 | **Toggle Switch** | `level-9472-toggle-switch.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %58 | Hard |
+| 37 | **Bookmark This Page** | `level-11304-ui-bookmark-page.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %58 | Hard |
+| 38 | **Torch On** | `level-11305-ui-torch.level.json` | 48×48 | 2304 | 8 | sides | 5 | 75 | %58 | Hard |
+| 39 | **Bluetooth** | `level-9473-bluetooth.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %54 | Hard |
+| 40 | **Drag and Drop** | `level-11306-ui-drag-and-drop.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %54 | Hard |
+| 41 | **Cloud Sync** | `level-9474-cloud-sync.level.json` | 48×48 | 2304 | 10 | sides | 5 | 74 | %50 | Hard |
+| 42 | **Save** | `level-11307-ui-save.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %50 | Hard |
+| 43 | **Screenshot** | `level-9475-screenshot.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %46 | Hard |
+| 44 | **Do Not Disturb** | `level-11308-ui-do-not-disturb.level.json` | 48×48 | 2304 | 7 | sides | 5 | 69 | %46 | Hard |
+| 45 | **Screen Record** | `level-9476-screen-record.level.json` | 48×48 | 2304 | 11 | sides | 5 | 61 | %42 | Expert |
+| 46 | **Home Screen** | `level-11309-ui-home-screen.level.json` | 48×48 | 2304 | 11 | all | 5 | 68 | %42 | Expert |
+| 47 | **Face Recognition** | `level-9477-face-id.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %38 | Expert |
+| 48 | **Filter the List** | `level-11310-ui-filter-list.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %38 | Expert |
+| 49 | **Power Button** | `level-9478-power-button.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %33 | Expert |
+| 50 | **Layers** | `level-11311-ui-layers.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %33 | Expert |
 
 ### 3.75 Labels: ürün etiketleri (rafta)
 
-Labels teması 24 bölüm: kırılacak eşya, bu taraf yukarı, kuru tut, güneşten koru, istifleme sınırı, enerji sınıfı etiketi,
-son kullanma tarihi, organik rozeti, vegan rozeti, glütensiz, laktozsuz, bulaşık makinesine uygun, dondurucuya uygun,
-gıdaya uygun, pil atmayın, yanıcı madde, aşındırıcı, açtıktan sonra 12 ay, elektronik atık, yeşil nokta, patlayıcı,
-çevreye zararlı, basınçlı kap ve sağlığa zararlı; kolaydan uzmana (`Tools/level-art/draw_labels.py`, kaynaklar
-`LevelSources/labels/`). Çizimlerin hepsi bu projenin kendi çizimi; rozetler bir kurumun tescilli sertifika işareti değil
-(yeşil nokta, çevresinde tek ok dönen bir kutu; glütensiz, üstü çizili bir başak). `weee-bin` bölümünün adı Electronic
-Waste.
+Labels teması 50 bölüm; ilk 24'ü: kırılacak eşya, bu taraf yukarı, kuru tut, güneşten koru, istifleme sınırı, enerji
+sınıfı etiketi, son kullanma tarihi, organik rozeti, vegan rozeti, glütensiz, laktozsuz, bulaşık makinesine uygun,
+dondurucuya uygun, gıdaya uygun, pil atmayın, yanıcı madde, aşındırıcı, açtıktan sonra 12 ay, elektronik atık, yeşil
+nokta, patlayıcı, çevreye zararlı, basınçlı kap ve sağlığa zararlı; kolaydan uzmana (`Tools/level-art/draw_labels.py`,
+kaynaklar `LevelSources/labels/`). Çizimlerin hepsi bu projenin kendi çizimi; rozetler bir kurumun tescilli sertifika
+işareti değil (yeşil nokta, çevresinde tek ok dönen bir kutu; glütensiz, üstü çizili bir başak). `weee-bin` bölümünün
+adı Electronic Waste.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–13 renk.
-- **Kimlikler:** öneksiz (`fragile`, `keep-dry` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
-  değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki bölüm
+- **Kimlikler:** öneksiz (`fragile`, `keep-dry` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün
+  adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört bölüm
   var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_labels_to_50.py`): Keep Out of Reach of Children, Pure
+  Cotton, Plastic Code One, Serve Chilled, Toxic, Waterproof, Price Tag, Half-Price Sticker, Sugar Free, Three Chillies
+  Hot, Barcode Sticker, Put It in the Bin, Do Not Stack, Shake Well, Cruelty Free, Keep Between Two and Eight, Centre
+  of Gravity, Do Not Open with a Knife, Microwave Safe, Size Medium, Contains Nuts, Nutrition Facts, Two-Person Lift,
+  Handmade Tag, Oven Safe, Not for Under Threes. Doğrudan 48×48 çizildi, her hücre dolu, 5–11 renk, zemini her resmin
+  kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki
+  sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Tema:** `labels`, yanık turuncu kart, kapak Fragile, iki UI Icons bölümünden sonra açılıyor. Kendi ortamı var:
   `packing-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve labels` (§6).
 
@@ -12304,42 +12894,76 @@ Waste.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Expiry Date** | `level-9479-expiry-date.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
 | 2 | **Dishwasher Safe** | `level-9480-dishwasher-safe.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
-| 3 | **Organic Badge** | `level-9481-organic-badge.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
-| 4 | **Keep Out of the Sun** | `level-9482-keep-out-of-sun.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
-| 5 | **Green Dot** | `level-9483-green-dot.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %92 | Easy |
-| 6 | **Gluten Free** | `level-9484-gluten-free.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %92 | Easy |
-| 7 | **Health Hazard** | `level-9485-health-hazard.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
-| 8 | **This Side Up** | `level-9486-this-side-up.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
-| 9 | **Explosive** | `level-9487-explosive.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %83 | Medium |
-| 10 | **Flammable** | `level-9488-flammable.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %79 | Medium |
-| 11 | **Food Safe** | `level-9489-food-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %75 | Medium |
-| 12 | **Stacking Limit** | `level-9490-stacking-limit.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %75 | Medium |
-| 13 | **Energy Label** | `level-9491-energy-label.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %71 | Medium |
-| 14 | **Vegan Badge** | `level-9492-vegan-badge.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %67 | Medium |
-| 15 | **Freezer Safe** | `level-9493-freezer-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %67 | Medium |
-| 16 | **Fragile** | `level-9494-fragile.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %62 | Hard |
-| 17 | **Battery Disposal** | `level-9495-battery-disposal.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %58 | Hard |
-| 18 | **Lactose Free** | `level-9496-lactose-free.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
-| 19 | **Gas Under Pressure** | `level-9497-gas-under-pressure.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %54 | Hard |
-| 20 | **Corrosive** | `level-9498-corrosive.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %50 | Hard |
-| 21 | **Environmental Hazard** | `level-9499-environmental-hazard.level.json` | 48×48 | 2304 | 10 | sides | 5 | 63 | %46 | Hard |
-| 22 | **Keep Dry** | `level-9500-keep-dry.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %42 | Expert |
-| 23 | **Period After Opening** | `level-9501-period-after-opening.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
-| 24 | **Electronic Waste** | `level-9502-weee-bin.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %33 | Expert |
+| 3 | **Keep Out of Reach of Children** | `level-11338-lbl-out-of-reach.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
+| 4 | **Pure Cotton** | `level-11339-lbl-pure-cotton.level.json` | 48×48 | 2304 | 8 | all | 5 | 76 | %100 | Easy |
+| 5 | **Organic Badge** | `level-9481-organic-badge.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %96 | Easy |
+| 6 | **Keep Out of the Sun** | `level-9482-keep-out-of-sun.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 7 | **Plastic Code One** | `level-11340-lbl-plastic-code.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
+| 8 | **Serve Chilled** | `level-11341-lbl-serve-chilled.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %96 | Easy |
+| 9 | **Green Dot** | `level-9483-green-dot.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %92 | Easy |
+| 10 | **Gluten Free** | `level-9484-gluten-free.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %92 | Easy |
+| 11 | **Toxic** | `level-11342-lbl-toxic.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
+| 12 | **Waterproof** | `level-11343-lbl-waterproof.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %92 | Easy |
+| 13 | **Health Hazard** | `level-9485-health-hazard.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %88 | Medium |
+| 14 | **Price Tag** | `level-11344-lbl-price-tag.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %88 | Medium |
+| 15 | **Half-Price Sticker** | `level-11345-lbl-half-price.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %88 | Medium |
+| 16 | **This Side Up** | `level-9486-this-side-up.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %83 | Medium |
+| 17 | **Explosive** | `level-9487-explosive.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %83 | Medium |
+| 18 | **Sugar Free** | `level-11346-lbl-sugar-free.level.json` | 48×48 | 2304 | 7 | all | 5 | 68 | %83 | Medium |
+| 19 | **Three Chillies Hot** | `level-11347-lbl-three-chillies.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %83 | Medium |
+| 20 | **Flammable** | `level-9488-flammable.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %79 | Medium |
+| 21 | **Barcode Sticker** | `level-11348-lbl-barcode.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %79 | Medium |
+| 22 | **Put It in the Bin** | `level-11349-lbl-use-the-bin.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %79 | Medium |
+| 23 | **Food Safe** | `level-9489-food-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %75 | Medium |
+| 24 | **Stacking Limit** | `level-9490-stacking-limit.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %75 | Medium |
+| 25 | **Do Not Stack** | `level-11350-lbl-do-not-stack.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %75 | Medium |
+| 26 | **Shake Well** | `level-11351-lbl-shake-well.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %75 | Medium |
+| 27 | **Energy Label** | `level-9491-energy-label.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %71 | Medium |
+| 28 | **Cruelty Free** | `level-11352-lbl-cruelty-free.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %71 | Medium |
+| 29 | **Vegan Badge** | `level-9492-vegan-badge.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %67 | Medium |
+| 30 | **Freezer Safe** | `level-9493-freezer-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %67 | Medium |
+| 31 | **Keep Between Two and Eight** | `level-11353-lbl-keep-cool.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %67 | Medium |
+| 32 | **Centre of Gravity** | `level-11354-lbl-centre-of-gravity.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %67 | Medium |
+| 33 | **Fragile** | `level-9494-fragile.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %62 | Hard |
+| 34 | **Do Not Open with a Knife** | `level-11355-lbl-no-knives.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %62 | Hard |
+| 35 | **Battery Disposal** | `level-9495-battery-disposal.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %58 | Hard |
+| 36 | **Lactose Free** | `level-9496-lactose-free.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 37 | **Microwave Safe** | `level-11356-lbl-microwave-safe.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %58 | Hard |
+| 38 | **Size Medium** | `level-11357-lbl-size-medium.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %58 | Hard |
+| 39 | **Gas Under Pressure** | `level-9497-gas-under-pressure.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %54 | Hard |
+| 40 | **Contains Nuts** | `level-11358-lbl-contains-nuts.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %54 | Hard |
+| 41 | **Corrosive** | `level-9498-corrosive.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %50 | Hard |
+| 42 | **Nutrition Facts** | `level-11359-lbl-nutrition-facts.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %50 | Hard |
+| 43 | **Environmental Hazard** | `level-9499-environmental-hazard.level.json` | 48×48 | 2304 | 10 | sides | 5 | 63 | %46 | Hard |
+| 44 | **Two-Person Lift** | `level-11360-lbl-two-person-lift.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %46 | Hard |
+| 45 | **Keep Dry** | `level-9500-keep-dry.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %42 | Expert |
+| 46 | **Handmade Tag** | `level-11361-lbl-handmade-tag.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %42 | Expert |
+| 47 | **Period After Opening** | `level-9501-period-after-opening.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
+| 48 | **Oven Safe** | `level-11362-lbl-oven-safe.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %38 | Expert |
+| 49 | **Electronic Waste** | `level-9502-weee-bin.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %33 | Expert |
+| 50 | **Not for Under Threes** | `level-11363-lbl-under-threes.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %33 | Expert |
 
 ### 3.76 Morning: sabah rutini (rafta)
 
-Morning teması 24 bölüm: erteleme tuşu, gerinme, perde açma, yüz yıkama, giyinme, kahvaltı hazırlığı, yatak kenarında
-uyanma, terlik arama, buğulu ayna, kontakt lens, şınav, kedi mamasını koyma, kartı arama, telefonu şarjdan alma, saç
-tarama, çocuğu okula bırakma, servis bekleme, ayakkabı çekeceği, kapıdaki ekmek askısı, hava durumuna bakma, kuşlara yem
-atma, gömlek düğmeleme, dağınık saç ve odayı havalandırma; kolaydan uzmana (`Tools/level-art/draw_morning.py`, kaynaklar
-`LevelSources/morning/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil.
+Morning teması 50 bölüm; ilk 24'ü: erteleme tuşu, gerinme, perde açma, yüz yıkama, giyinme, kahvaltı hazırlığı, yatak
+kenarında uyanma, terlik arama, buğulu ayna, kontakt lens, şınav, kedi mamasını koyma, kartı arama, telefonu şarjdan
+alma, saç tarama, çocuğu okula bırakma, servis bekleme, ayakkabı çekeceği, kapıdaki ekmek askısı, hava durumuna bakma,
+kuşlara yem atma, gömlek düğmeleme, dağınık saç ve odayı havalandırma; kolaydan uzmana
+(`Tools/level-art/draw_morning.py`, kaynaklar `LevelSources/morning/`). Çizimlerin hepsi bu projenin kendi çizimi;
+insanlar belirli kişiler değil.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–15 renk.
-- **Kimlikler:** öneksiz (`snooze-button`, `push-ups` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün
-  adı değil (otelin terliği ve perdesi, saatlerin çalar saati ayrı bölümler).
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Kimlikler:** öneksiz (`snooze-button`, `push-ups` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
+  bölümün adı değil (otelin terliği ve perdesi, saatlerin çalar saati ayrı bölümler).
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_morning_to_50.py`): Sunrise over the Roofs, Knotting the
+  Tie, Soft-Boiled Egg, Tying the Laces, Squeezing Oranges, Watering the Pots, Rooster at Dawn, Brushing Teeth, Morning
+  Shower, Taking Vitamins, First Coffee, Bowl of Cereal, Dew on the Web, Icy Windscreen, Making the Bed, Locking the
+  Door, Blow-Drying, Morning Run, Toast Pops Up, Morning Headlines, Packing the Lunchbox, Ironing the Shirt, Running
+  for the Bus, Sun Salutation, List for Today, Morning Dog Walk. Doğrudan 48×48 çizildi, her hücre dolu, 7–14 renk,
+  zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve
+  kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Tema:** `morning`, şeftali rengi kart, kapak Snooze Button, iki Labels bölümünden sonra açılıyor. Kendi ortamı var:
   `morning-bedroom` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve morning` (§6).
 
@@ -12347,87 +12971,155 @@ atma, gömlek düğmeleme, dağınık saç ve odayı havalandırma; kolaydan uzm
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Buttoning a Shirt** | `level-9503-buttoning-shirt.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
 | 2 | **Push-Ups** | `level-9504-push-ups.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %100 | Easy |
-| 3 | **Shoehorn** | `level-9505-shoehorn.level.json` | 48×48 | 2304 | 15 | all | 5 | 67 | %96 | Easy |
-| 4 | **Bed Hair** | `level-9506-bed-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %96 | Easy |
-| 5 | **Feeding the Birds** | `level-9507-feeding-birds.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %92 | Easy |
-| 6 | **Combing Hair** | `level-9508-combing-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
-| 7 | **Bread on the Door** | `level-9509-bread-hanger.level.json` | 48×48 | 2304 | 8 | sides | 5 | 68 | %88 | Medium |
-| 8 | **Getting Dressed** | `level-9510-getting-dressed.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
-| 9 | **Finding the Slippers** | `level-9511-finding-slippers.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %83 | Medium |
-| 10 | **School Drop-Off** | `level-9512-school-drop-off.level.json` | 48×48 | 2304 | 13 | sides | 5 | 69 | %79 | Medium |
-| 11 | **Feeding the Cat** | `level-9513-feeding-the-cat.level.json` | 48×48 | 2304 | 11 | bottom | 5 | 71 | %75 | Medium |
-| 12 | **Contact Lenses** | `level-9514-contact-lenses.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %75 | Medium |
-| 13 | **Airing the Room** | `level-9515-airing-the-room.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %71 | Medium |
-| 14 | **Opening the Curtains** | `level-9516-opening-curtains.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %67 | Medium |
-| 15 | **Snooze Button** | `level-9517-snooze-button.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %67 | Medium |
-| 16 | **Face Washing** | `level-9518-face-washing.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %62 | Hard |
-| 17 | **Searching for the Card** | `level-9519-searching-for-card.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %58 | Hard |
-| 18 | **Unplugging the Phone** | `level-9520-unplugging-phone.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %58 | Hard |
-| 19 | **Waiting for the Shuttle** | `level-9521-waiting-for-shuttle.level.json` | 48×48 | 2304 | 15 | sides | 5 | 70 | %54 | Hard |
-| 20 | **Fogged Mirror** | `level-9522-fogged-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %50 | Hard |
-| 21 | **Morning Stretch** | `level-9523-morning-stretch.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %46 | Hard |
-| 22 | **Making Breakfast** | `level-9524-making-breakfast.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %42 | Expert |
-| 23 | **Checking the Weather** | `level-9525-checking-weather.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %38 | Expert |
-| 24 | **Waking Up** | `level-9526-waking-up.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %33 | Expert |
+| 3 | **Sunrise over the Roofs** | `level-11312-rooftop-sunrise.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %100 | Easy |
+| 4 | **Knotting the Tie** | `level-11313-knotting-the-tie.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 5 | **Shoehorn** | `level-9505-shoehorn.level.json` | 48×48 | 2304 | 15 | all | 5 | 67 | %96 | Easy |
+| 6 | **Bed Hair** | `level-9506-bed-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %96 | Easy |
+| 7 | **Soft-Boiled Egg** | `level-11314-soft-boiled-egg.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %96 | Easy |
+| 8 | **Tying the Laces** | `level-11315-tying-laces.level.json` | 48×48 | 2304 | 10 | all | 5 | 60 | %96 | Easy |
+| 9 | **Feeding the Birds** | `level-9507-feeding-birds.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %92 | Easy |
+| 10 | **Combing Hair** | `level-9508-combing-hair.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 11 | **Squeezing Oranges** | `level-11316-squeezing-oranges.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %92 | Easy |
+| 12 | **Watering the Pots** | `level-11317-watering-the-pots.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %92 | Easy |
+| 13 | **Bread on the Door** | `level-9509-bread-hanger.level.json` | 48×48 | 2304 | 8 | sides | 5 | 68 | %88 | Medium |
+| 14 | **Rooster at Dawn** | `level-11318-rooster-call.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
+| 15 | **Brushing Teeth** | `level-11319-brushing-teeth.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
+| 16 | **Morning Shower** | `level-11320-morning-shower.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %88 | Medium |
+| 17 | **Getting Dressed** | `level-9510-getting-dressed.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
+| 18 | **Finding the Slippers** | `level-9511-finding-slippers.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %83 | Medium |
+| 19 | **Taking Vitamins** | `level-11321-taking-vitamins.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
+| 20 | **School Drop-Off** | `level-9512-school-drop-off.level.json` | 48×48 | 2304 | 13 | sides | 5 | 69 | %79 | Medium |
+| 21 | **First Coffee** | `level-11322-first-coffee.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %79 | Medium |
+| 22 | **Bowl of Cereal** | `level-11323-bowl-of-cereal.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %79 | Medium |
+| 23 | **Feeding the Cat** | `level-9513-feeding-the-cat.level.json` | 48×48 | 2304 | 11 | bottom | 5 | 71 | %75 | Medium |
+| 24 | **Contact Lenses** | `level-9514-contact-lenses.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %75 | Medium |
+| 25 | **Dew on the Web** | `level-11324-dew-on-the-web.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %75 | Medium |
+| 26 | **Icy Windscreen** | `level-11325-icy-windscreen.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %75 | Medium |
+| 27 | **Airing the Room** | `level-9515-airing-the-room.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %71 | Medium |
+| 28 | **Making the Bed** | `level-11326-making-the-bed.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %71 | Medium |
+| 29 | **Opening the Curtains** | `level-9516-opening-curtains.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %67 | Medium |
+| 30 | **Snooze Button** | `level-9517-snooze-button.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %67 | Medium |
+| 31 | **Locking the Door** | `level-11327-locking-the-door.level.json` | 48×48 | 2304 | 12 | sides | 5 | 75 | %67 | Medium |
+| 32 | **Blow-Drying** | `level-11328-blow-drying.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %67 | Medium |
+| 33 | **Face Washing** | `level-9518-face-washing.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %62 | Hard |
+| 34 | **Morning Run** | `level-11329-morning-run.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %62 | Hard |
+| 35 | **Searching for the Card** | `level-9519-searching-for-card.level.json` | 48×48 | 2304 | 14 | all | 5 | 75 | %58 | Hard |
+| 36 | **Unplugging the Phone** | `level-9520-unplugging-phone.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %58 | Hard |
+| 37 | **Toast Pops Up** | `level-11330-toast-pops-up.level.json` | 48×48 | 2304 | 10 | sides | 5 | 66 | %58 | Hard |
+| 38 | **Morning Headlines** | `level-11331-morning-headlines.level.json` | 48×48 | 2304 | 14 | all | 5 | 66 | %58 | Hard |
+| 39 | **Waiting for the Shuttle** | `level-9521-waiting-for-shuttle.level.json` | 48×48 | 2304 | 15 | sides | 5 | 70 | %54 | Hard |
+| 40 | **Packing the Lunchbox** | `level-11332-packing-lunch.level.json` | 48×48 | 2304 | 12 | all | 5 | 61 | %54 | Hard |
+| 41 | **Fogged Mirror** | `level-9522-fogged-mirror.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %50 | Hard |
+| 42 | **Ironing the Shirt** | `level-11333-ironing-the-shirt.level.json` | 48×48 | 2304 | 11 | sides | 5 | 74 | %50 | Hard |
+| 43 | **Morning Stretch** | `level-9523-morning-stretch.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %46 | Hard |
+| 44 | **Running for the Bus** | `level-11334-catching-the-bus.level.json` | 48×48 | 2304 | 12 | sides | 5 | 70 | %46 | Hard |
+| 45 | **Making Breakfast** | `level-9524-making-breakfast.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %42 | Expert |
+| 46 | **Sun Salutation** | `level-11335-sun-salutation.level.json` | 48×48 | 2304 | 12 | sides | 5 | 69 | %42 | Expert |
+| 47 | **Checking the Weather** | `level-9525-checking-weather.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %38 | Expert |
+| 48 | **List for Today** | `level-11336-list-for-today.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %38 | Expert |
+| 49 | **Waking Up** | `level-9526-waking-up.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %33 | Expert |
+| 50 | **Morning Dog Walk** | `level-11337-morning-dog-walk.level.json` | 48×48 | 2304 | 12 | sides | 5 | 79 | %33 | Expert |
 
 ### 3.77 Little Troubles: gündelik dertler (rafta)
 
-Little Troubles teması 24 bölüm: internetin kopması, uzun kuyruk, dökülen kahve, patlak lastik, elektrik kesintisi, dolmuş
-kaçırma, yanan tost, kesilen su, ayakkabı vurması, bozuk asansör, sıkışan fermuar, kapıda kalma, yırtılan poşet, sızan
-musluk, unutulan şifre, sağanağa yakalanma, su birikintisine basma, kağıt kesiği, dil yakma, ayak parmağı çarpma, kırılan
-bardak, ekran donması, kağıt sıkışması ve ters takılan USB; kolaydan uzmana (`Tools/level-art/draw_little_troubles.py`,
-kaynaklar `LevelSources/little-troubles/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil, USB
-fişinde ve kablosuz ağ çiziminde bir marka işareti yok.
+Little Troubles teması 50 bölüm; ilk 24'ü: internetin kopması, uzun kuyruk, dökülen kahve, patlak lastik, elektrik
+kesintisi, dolmuş kaçırma, yanan tost, kesilen su, ayakkabı vurması, bozuk asansör, sıkışan fermuar, kapıda kalma,
+yırtılan poşet, sızan musluk, unutulan şifre, sağanağa yakalanma, su birikintisine basma, kağıt kesiği, dil yakma, ayak
+parmağı çarpma, kırılan bardak, ekran donması, kağıt sıkışması ve ters takılan USB; kolaydan uzmana
+(`Tools/level-art/draw_little_troubles.py`, kaynaklar `LevelSources/little-troubles/`). Çizimlerin hepsi bu projenin
+kendi çizimi; insanlar belirli kişiler değil, USB fişinde ve kablosuz ağ çiziminde bir marka işareti yok.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–14 renk.
-- **Kimlikler:** öneksiz (`no-internet`, `flat-tire` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün
-  adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Kimlikler:** öneksiz (`no-internet`, `flat-tire` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
+  bölümün adı değil.
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
-- **Tema:** `little-troubles`, yağmur mavisi kart, kapak Spilled Coffee, iki Morning bölümünden sonra açılıyor. Kendi ortamı
-  var: `mishap-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve little-troubles` (§6).
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_little_troubles_to_50.py`): Broken Heel, Snack Stuck in the
+  Machine, Wet Paint, Fogged Glasses, Gum on the Shoe, Sauce on the Shirt, Dropped Ice Cream, Lost Button, Missing
+  Sock, Melted Chocolate, Mosquito at Night, Balloon That Got Away, Cracked Phone, Overflowing Sink, Empty Toilet Roll,
+  Lid That Will Not Open, Cat on the Keyboard, Surprise from a Pigeon, Shrunken Sweater, Splinter, Snapped Pencil,
+  Sunburn, Parking Ticket, Keys Down the Drain, Inside-Out Umbrella, Tangled Earphones. Doğrudan 48×48 çizildi, her
+  hücre dolu, 7–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler;
+  eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
+- **Tema:** `little-troubles`, yağmur mavisi kart, kapak Spilled Coffee, iki Morning bölümünden sonra açılıyor. Kendi
+  ortamı var: `mishap-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve
+  little-troubles` (§6).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Puddle Splash** | `level-9527-puddle-splash.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %100 | Easy |
 | 2 | **Upside-Down USB** | `level-9528-upside-down-usb.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %100 | Easy |
-| 3 | **Stuck Zipper** | `level-9529-stuck-zipper.level.json` | 48×48 | 2304 | 10 | sides | 5 | 64 | %96 | Easy |
-| 4 | **Water Cut Off** | `level-9530-water-cut.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %96 | Easy |
-| 5 | **Stubbed Toe** | `level-9531-stubbed-toe.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %92 | Easy |
-| 6 | **Dripping Faucet** | `level-9532-dripping-faucet.level.json` | 48×48 | 2304 | 9 | sides | 5 | 71 | %92 | Easy |
-| 7 | **Broken Glass** | `level-9533-broken-glass.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
-| 8 | **Burnt Tongue** | `level-9534-burnt-tongue.level.json` | 48×48 | 2304 | 12 | sides | 5 | 62 | %83 | Medium |
-| 9 | **No Internet** | `level-9535-no-internet.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %83 | Medium |
-| 10 | **Flat Tire** | `level-9536-flat-tire.level.json` | 48×48 | 2304 | 10 | sides | 5 | 75 | %79 | Medium |
-| 11 | **Forgotten Password** | `level-9537-forgotten-password.level.json` | 48×48 | 2304 | 12 | all | 5 | 77 | %75 | Medium |
-| 12 | **Frozen Screen** | `level-9538-frozen-screen.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %75 | Medium |
-| 13 | **Spilled Coffee** | `level-9539-spilled-coffee.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %71 | Medium |
-| 14 | **Caught in the Rain** | `level-9540-caught-in-rain.level.json` | 48×48 | 2304 | 11 | sides | 5 | 70 | %67 | Medium |
-| 15 | **Shoe Blister** | `level-9541-shoe-blister.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %67 | Medium |
-| 16 | **Burnt Toast** | `level-9542-burnt-toast.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %62 | Hard |
-| 17 | **Missed Dolmus** | `level-9543-missed-dolmus.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %58 | Hard |
-| 18 | **Torn Bag** | `level-9544-torn-bag.level.json` | 48×48 | 2304 | 11 | sides | 5 | 73 | %58 | Hard |
-| 19 | **Broken Elevator** | `level-9545-broken-elevator.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %54 | Hard |
-| 20 | **Power Outage** | `level-9546-power-outage.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %50 | Hard |
-| 21 | **Paper Jam** | `level-9547-paper-jam.level.json` | 48×48 | 2304 | 10 | sides | 5 | 77 | %46 | Hard |
-| 22 | **Long Queue** | `level-9548-long-queue.level.json` | 48×48 | 2304 | 10 | sides | 5 | 67 | %42 | Expert |
-| 23 | **Locked Out** | `level-9549-locked-out.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %38 | Expert |
-| 24 | **Paper Cut** | `level-9550-paper-cut.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %33 | Expert |
+| 3 | **Broken Heel** | `level-11650-broken-heel.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %100 | Easy |
+| 4 | **Snack Stuck in the Machine** | `level-11651-stuck-snack.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
+| 5 | **Stuck Zipper** | `level-9529-stuck-zipper.level.json` | 48×48 | 2304 | 10 | sides | 5 | 64 | %96 | Easy |
+| 6 | **Water Cut Off** | `level-9530-water-cut.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %96 | Easy |
+| 7 | **Wet Paint** | `level-11652-wet-paint.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %96 | Easy |
+| 8 | **Fogged Glasses** | `level-11653-fogged-glasses.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %96 | Easy |
+| 9 | **Stubbed Toe** | `level-9531-stubbed-toe.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %92 | Easy |
+| 10 | **Dripping Faucet** | `level-9532-dripping-faucet.level.json` | 48×48 | 2304 | 9 | sides | 5 | 71 | %92 | Easy |
+| 11 | **Gum on the Shoe** | `level-11654-gum-on-the-shoe.level.json` | 48×48 | 2304 | 11 | all | 5 | 78 | %92 | Easy |
+| 12 | **Sauce on the Shirt** | `level-11655-sauce-stain.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %92 | Easy |
+| 13 | **Broken Glass** | `level-9533-broken-glass.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 14 | **Dropped Ice Cream** | `level-11656-dropped-ice-cream.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %88 | Medium |
+| 15 | **Lost Button** | `level-11657-lost-button.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %88 | Medium |
+| 16 | **Burnt Tongue** | `level-9534-burnt-tongue.level.json` | 48×48 | 2304 | 12 | sides | 5 | 62 | %83 | Medium |
+| 17 | **No Internet** | `level-9535-no-internet.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %83 | Medium |
+| 18 | **Missing Sock** | `level-11658-missing-sock.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %83 | Medium |
+| 19 | **Melted Chocolate** | `level-11659-melted-chocolate.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %83 | Medium |
+| 20 | **Flat Tire** | `level-9536-flat-tire.level.json` | 48×48 | 2304 | 10 | sides | 5 | 75 | %79 | Medium |
+| 21 | **Mosquito at Night** | `level-11660-night-mosquito.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %79 | Medium |
+| 22 | **Balloon That Got Away** | `level-11661-lost-balloon.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %79 | Medium |
+| 23 | **Forgotten Password** | `level-9537-forgotten-password.level.json` | 48×48 | 2304 | 12 | all | 5 | 77 | %75 | Medium |
+| 24 | **Frozen Screen** | `level-9538-frozen-screen.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %75 | Medium |
+| 25 | **Cracked Phone** | `level-11662-cracked-phone.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %75 | Medium |
+| 26 | **Overflowing Sink** | `level-11663-overflowing-sink.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %75 | Medium |
+| 27 | **Spilled Coffee** | `level-9539-spilled-coffee.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %71 | Medium |
+| 28 | **Empty Toilet Roll** | `level-11664-empty-roll.level.json` | 48×48 | 2304 | 9 | sides | 5 | 60 | %71 | Medium |
+| 29 | **Caught in the Rain** | `level-9540-caught-in-rain.level.json` | 48×48 | 2304 | 11 | sides | 5 | 70 | %67 | Medium |
+| 30 | **Shoe Blister** | `level-9541-shoe-blister.level.json` | 48×48 | 2304 | 12 | sides | 5 | 74 | %67 | Medium |
+| 31 | **Lid That Will Not Open** | `level-11665-stuck-lid.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %67 | Medium |
+| 32 | **Cat on the Keyboard** | `level-11666-cat-on-the-keyboard.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %67 | Medium |
+| 33 | **Burnt Toast** | `level-9542-burnt-toast.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %62 | Hard |
+| 34 | **Surprise from a Pigeon** | `level-11667-pigeon-surprise.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %62 | Hard |
+| 35 | **Missed Dolmus** | `level-9543-missed-dolmus.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %58 | Hard |
+| 36 | **Torn Bag** | `level-9544-torn-bag.level.json` | 48×48 | 2304 | 11 | sides | 5 | 73 | %58 | Hard |
+| 37 | **Shrunken Sweater** | `level-11668-shrunken-sweater.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %58 | Hard |
+| 38 | **Splinter** | `level-11669-splinter.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %58 | Hard |
+| 39 | **Broken Elevator** | `level-9545-broken-elevator.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %54 | Hard |
+| 40 | **Snapped Pencil** | `level-11670-snapped-pencil.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %54 | Hard |
+| 41 | **Power Outage** | `level-9546-power-outage.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %50 | Hard |
+| 42 | **Sunburn** | `level-11671-sunburn.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %50 | Hard |
+| 43 | **Paper Jam** | `level-9547-paper-jam.level.json` | 48×48 | 2304 | 10 | sides | 5 | 77 | %46 | Hard |
+| 44 | **Parking Ticket** | `level-11672-parking-ticket.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %46 | Hard |
+| 45 | **Long Queue** | `level-9548-long-queue.level.json` | 48×48 | 2304 | 10 | sides | 5 | 67 | %42 | Expert |
+| 46 | **Keys Down the Drain** | `level-11673-keys-down-the-drain.level.json` | 48×48 | 2304 | 9 | sides | 5 | 68 | %42 | Expert |
+| 47 | **Locked Out** | `level-9549-locked-out.level.json` | 48×48 | 2304 | 14 | all | 5 | 67 | %38 | Expert |
+| 48 | **Inside-Out Umbrella** | `level-11674-inside-out-umbrella.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %38 | Expert |
+| 49 | **Paper Cut** | `level-9550-paper-cut.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %33 | Expert |
+| 50 | **Tangled Earphones** | `level-11675-tangled-earphones.level.json` | 48×48 | 2304 | 7 | all | 5 | 65 | %33 | Expert |
 
 ### 3.78 Celebrations: kutlamalar (rafta)
 
-Celebrations teması 24 bölüm: gelinlik, kına gecesi, el öpme, iftar sofrası, ramazan pidesi, kurban bayramı, hıdırellez
-dilek ağacı, düğün takısı, gelin arabası, nikah şekeri, halay mendili, aşure, kandil simidi, nevruz ateşi, diş buğdayı,
-lohusa şerbeti, bayramlık ayakkabı, rakamlı doğum günü mumu, nişan tepsisi, tuzlu kahve, söz kurdelesi kesme, gençlik
-bayramı meşalesi, ev hayırlısı ve davul zurna; kolaydan uzmana (`Tools/level-art/draw_celebrations.py`, kaynaklar
-`LevelSources/celebrations/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil. Kurban bayramı
-süslü bir koç; temada bayrak yok.
+Celebrations teması 50 bölüm; ilk 24'ü: gelinlik, kına gecesi, el öpme, iftar sofrası, ramazan pidesi, kurban bayramı,
+hıdırellez dilek ağacı, düğün takısı, gelin arabası, nikah şekeri, halay mendili, aşure, kandil simidi, nevruz ateşi,
+diş buğdayı, lohusa şerbeti, bayramlık ayakkabı, rakamlı doğum günü mumu, nişan tepsisi, tuzlu kahve, söz kurdelesi
+kesme, gençlik bayramı meşalesi, ev hayırlısı ve davul zurna; kolaydan uzmana (`Tools/level-art/draw_celebrations.py`,
+kaynaklar `LevelSources/celebrations/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil.
+Kurban bayramı süslü bir koç; temada bayrak yok.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–12 renk.
 - **Kimlikler:** öneksiz (`wedding-dress`, `iftar-table` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
   bölümün adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_celebrations_to_50.py`): Bowl of Eid Sweets, Day of
+  Colours, Ramadan Drummer, Opening a New Door, Three-Tier Wedding Cake, Caps in the Air, Painted Eggs, Holiday Pocket
+  Money, Lantern Walk, Paper Dragon Parade, First Dance, Diploma and Ribbon, Baby Shower, Round the Maypole, Harvest
+  Supper, Golden Anniversary, Lion Dance, Confetti Popper, Lanterns on the Water, Row of Oil Lamps, Throwing the
+  Bouquet, Rings on a Cushion, Star Pinata, Children's Day Ring, Tins on a String, Retirement Party. Doğrudan 48×48
+  çizildi, her hücre dolu, 6–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına
+  yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında
+  bulundu.
 - **Tema:** `celebrations`, bordoya çalan pembe kart, kapak Wedding Gold, iki Little Troubles bölümünden sonra açılıyor.
   Kendi ortamı var: `festive-courtyard` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için
   `unshelve celebrations` (§6).
@@ -12436,84 +13128,153 @@ süslü bir koç; temada bayrak yok.
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Eid al-Adha** | `level-9551-eid-al-adha.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %100 | Easy |
 | 2 | **Hidirellez Wish Tree** | `level-9552-wish-tree.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %100 | Easy |
-| 3 | **Youth Day Torch** | `level-9553-youth-day-torch.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %96 | Easy |
-| 4 | **Wedding Dress** | `level-9554-wedding-dress.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
-| 5 | **Henna Night** | `level-9555-henna-night.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %92 | Easy |
-| 6 | **Holiday Shoes** | `level-9556-holiday-shoes.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %92 | Easy |
-| 7 | **Number Candles** | `level-9557-number-candles.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %88 | Medium |
-| 8 | **Iftar Table** | `level-9558-iftar-table.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %83 | Medium |
-| 9 | **Kandil Simit** | `level-9559-kandil-simit.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %83 | Medium |
-| 10 | **Housewarming Bread and Salt** | `level-9560-housewarming-bread-salt.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %79 | Medium |
-| 11 | **Nowruz Bonfire** | `level-9561-nowruz-bonfire.level.json` | 48×48 | 2304 | 12 | sides | 5 | 73 | %75 | Medium |
-| 12 | **Davul and Zurna** | `level-9562-davul-zurna.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 68 | %75 | Medium |
-| 13 | **Wedding Gold** | `level-9563-wedding-gold.level.json` | 48×48 | 2304 | 8 | sides | 5 | 64 | %71 | Medium |
-| 14 | **First Tooth Wheat** | `level-9564-dis-bugdayi.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %67 | Medium |
-| 15 | **Kissing an Elder's Hand** | `level-9565-hand-kissing.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
-| 16 | **Bridal Car** | `level-9566-bridal-car.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %62 | Hard |
-| 17 | **Ramadan Pide** | `level-9567-ramadan-pide.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
-| 18 | **Wedding Favor** | `level-9568-wedding-favor.level.json` | 48×48 | 2304 | 8 | sides | 5 | 63 | %58 | Hard |
-| 19 | **Cutting the Promise Ribbon** | `level-9569-promise-ribbon-cutting.level.json` | 48×48 | 2304 | 12 | sides | 5 | 66 | %54 | Hard |
-| 20 | **Salty Coffee** | `level-9570-salty-coffee.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %50 | Hard |
-| 21 | **Lohusa Sherbet** | `level-9571-lohusa-sherbet.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %46 | Hard |
-| 22 | **Ashure** | `level-9572-ashure.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
-| 23 | **Halay Handkerchief** | `level-9573-halay-handkerchief.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %38 | Expert |
-| 24 | **Engagement Tray** | `level-9574-engagement-tray.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %33 | Expert |
+| 3 | **Bowl of Eid Sweets** | `level-11494-cel-eid-sweets.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %100 | Easy |
+| 4 | **Day of Colours** | `level-11495-cel-colour-powder.level.json` | 48×48 | 2304 | 13 | all | 5 | 73 | %100 | Easy |
+| 5 | **Youth Day Torch** | `level-9553-youth-day-torch.level.json` | 48×48 | 2304 | 11 | all | 5 | 64 | %96 | Easy |
+| 6 | **Wedding Dress** | `level-9554-wedding-dress.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 7 | **Ramadan Drummer** | `level-11496-cel-ramadan-drummer.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %96 | Easy |
+| 8 | **Opening a New Door** | `level-11497-cel-ribbon-opening.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %96 | Easy |
+| 9 | **Henna Night** | `level-9555-henna-night.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %92 | Easy |
+| 10 | **Holiday Shoes** | `level-9556-holiday-shoes.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %92 | Easy |
+| 11 | **Three-Tier Wedding Cake** | `level-11498-cel-wedding-cake.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %92 | Easy |
+| 12 | **Caps in the Air** | `level-11499-cel-caps-in-air.level.json` | 48×48 | 2304 | 12 | all | 5 | 76 | %92 | Easy |
+| 13 | **Painted Eggs** | `level-11500-cel-painted-eggs.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %88 | Medium |
+| 14 | **Number Candles** | `level-9557-number-candles.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %88 | Medium |
+| 15 | **Holiday Pocket Money** | `level-11501-cel-pocket-money.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %88 | Medium |
+| 16 | **Iftar Table** | `level-9558-iftar-table.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %83 | Medium |
+| 17 | **Kandil Simit** | `level-9559-kandil-simit.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %83 | Medium |
+| 18 | **Lantern Walk** | `level-11502-cel-lantern-walk.level.json` | 48×48 | 2304 | 14 | all | 5 | 73 | %83 | Medium |
+| 19 | **Paper Dragon Parade** | `level-11503-cel-paper-dragon.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
+| 20 | **Housewarming Bread and Salt** | `level-9560-housewarming-bread-salt.level.json` | 48×48 | 2304 | 12 | all | 5 | 65 | %79 | Medium |
+| 21 | **First Dance** | `level-11504-cel-first-dance.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %79 | Medium |
+| 22 | **Diploma and Ribbon** | `level-11505-cel-diploma.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %79 | Medium |
+| 23 | **Nowruz Bonfire** | `level-9561-nowruz-bonfire.level.json` | 48×48 | 2304 | 12 | sides | 5 | 73 | %75 | Medium |
+| 24 | **Davul and Zurna** | `level-9562-davul-zurna.level.json` | 48×48 | 2304 | 10 | bottom | 5 | 68 | %75 | Medium |
+| 25 | **Baby Shower** | `level-11506-cel-baby-shower.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %75 | Medium |
+| 26 | **Round the Maypole** | `level-11507-cel-maypole.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %75 | Medium |
+| 27 | **Wedding Gold** | `level-9563-wedding-gold.level.json` | 48×48 | 2304 | 8 | sides | 5 | 64 | %71 | Medium |
+| 28 | **Harvest Supper** | `level-11508-cel-harvest-table.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %71 | Medium |
+| 29 | **First Tooth Wheat** | `level-9564-dis-bugdayi.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %67 | Medium |
+| 30 | **Kissing an Elder's Hand** | `level-9565-hand-kissing.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 31 | **Golden Anniversary** | `level-11509-cel-golden-anniversary.level.json` | 48×48 | 2304 | 6 | bottom | 5 | 67 | %67 | Medium |
+| 32 | **Lion Dance** | `level-11510-cel-lion-dance.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %67 | Medium |
+| 33 | **Bridal Car** | `level-9566-bridal-car.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %62 | Hard |
+| 34 | **Confetti Popper** | `level-11511-cel-confetti-popper.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %62 | Hard |
+| 35 | **Ramadan Pide** | `level-9567-ramadan-pide.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 36 | **Wedding Favor** | `level-9568-wedding-favor.level.json` | 48×48 | 2304 | 8 | sides | 5 | 63 | %58 | Hard |
+| 37 | **Lanterns on the Water** | `level-11512-cel-water-lanterns.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %58 | Hard |
+| 38 | **Row of Oil Lamps** | `level-11513-cel-oil-lamps.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %58 | Hard |
+| 39 | **Cutting the Promise Ribbon** | `level-9569-promise-ribbon-cutting.level.json` | 48×48 | 2304 | 12 | sides | 5 | 66 | %54 | Hard |
+| 40 | **Throwing the Bouquet** | `level-11514-cel-bouquet-toss.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %54 | Hard |
+| 41 | **Salty Coffee** | `level-9570-salty-coffee.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %50 | Hard |
+| 42 | **Rings on a Cushion** | `level-11515-cel-wedding-rings.level.json` | 48×48 | 2304 | 8 | sides | 5 | 71 | %50 | Hard |
+| 43 | **Lohusa Sherbet** | `level-9571-lohusa-sherbet.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %46 | Hard |
+| 44 | **Star Pinata** | `level-11516-cel-pinata.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %46 | Hard |
+| 45 | **Ashure** | `level-9572-ashure.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %42 | Expert |
+| 46 | **Children's Day Ring** | `level-11517-cel-childrens-day.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %42 | Expert |
+| 47 | **Halay Handkerchief** | `level-9573-halay-handkerchief.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %38 | Expert |
+| 48 | **Tins on a String** | `level-11518-cel-just-married.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %38 | Expert |
+| 49 | **Engagement Tray** | `level-9574-engagement-tray.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %33 | Expert |
+| 50 | **Retirement Party** | `level-11519-cel-retirement-clock.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %33 | Expert |
 
 ### 3.79 Barbershop: berber ve kuaför (rafta)
 
-Barbershop teması 24 bölüm: berber koltuğu, tıraş makinesi, tıraş köpüğü, saç boyası kasesi, önlük, lavabo koltuğu, sıcak
-havlu, ense fırçası, kesilmiş saç tutamı, sakal şekillendirme, kulak kılı yakma, iple alma, ağda, röfle folyosu, kurutma
-kaskı, saç modeli posteri, sakal yağı, tıraş kasesi, ustura kayışı, çocuk koltuğu, boyun kağıdı, saç örgüsü, topuz ve tarak
-başlıkları; kolaydan uzmana (`Tools/level-art/draw_barbershop.py`, kaynaklar `LevelSources/barbershop/`). Çizimlerin hepsi
-bu projenin kendi çizimi; insanlar belirli kişiler değil, şişelerde ve makinede marka yok.
+Barbershop teması 50 bölüm; ilk 24'ü: berber koltuğu, tıraş makinesi, tıraş köpüğü, saç boyası kasesi, önlük, lavabo
+koltuğu, sıcak havlu, ense fırçası, kesilmiş saç tutamı, sakal şekillendirme, kulak kılı yakma, iple alma, ağda, röfle
+folyosu, kurutma kaskı, saç modeli posteri, sakal yağı, tıraş kasesi, ustura kayışı, çocuk koltuğu, boyun kağıdı, saç
+örgüsü, topuz ve tarak başlıkları; kolaydan uzmana (`Tools/level-art/draw_barbershop.py`, kaynaklar
+`LevelSources/barbershop/`). Çizimlerin hepsi bu projenin kendi çizimi; insanlar belirli kişiler değil, şişelerde ve
+makinede marka yok.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 9–13 renk.
 - **Kimlikler:** öneksiz (`barber-chair`, `hot-towel` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir
   bölümün adı değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
-- **Tema:** `barbershop`, petrol mavisi kart, kapak Barber Chair, iki Celebrations bölümünden sonra açılıyor. Kendi ortamı
-  var: `barber-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve barbershop` (§6).
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_barbershop_to_50.py`): Mohawk, Lemon Cologne, Hair
+  Straightener, Afro Pick, Curling Iron, Shaving Brush Stand, Sweeping Up the Hair, Tea While You Wait, Ponytail,
+  Handlebar Mustache, Barber's Tool Belt, Appointment Book, Water Spray Bottle, Waiting Chairs, Sectioning Clips, Hair
+  Rollers, Barbershop Window, Hair Wax Tin, Thinning Scissors, Dreadlocks, Round Brush, Fade Cut, Look at the Back, Jar
+  of Combs, Alum Block, First Haircut. Doğrudan 48×48 çizildi, her hücre dolu, 7–12 renk, zemini her resmin kendisinin.
+  Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı.
+  Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
+- **Tema:** `barbershop`, petrol mavisi kart, kapak Barber Chair, iki Celebrations bölümünden sonra açılıyor. Kendi
+  ortamı var: `barber-corner` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve barbershop`
+  (§6).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Shaving Foam** | `level-9575-shaving-foam.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
 | 2 | **Neck Strip** | `level-9576-neck-strip.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
-| 3 | **Neck Duster** | `level-9577-neck-duster.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %96 | Easy |
-| 4 | **Lock of Cut Hair** | `level-9578-cut-hair.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
-| 5 | **Barber Cape** | `level-9579-barber-cape.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
-| 6 | **Threading** | `level-9580-threading.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %92 | Easy |
-| 7 | **Hot Towel** | `level-9581-hot-towel.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %88 | Medium |
-| 8 | **Braid** | `level-9582-braid.level.json` | 48×48 | 2304 | 10 | sides | 5 | 62 | %83 | Medium |
-| 9 | **Beard Trim** | `level-9583-beard-trim.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %83 | Medium |
-| 10 | **Kids Barber Seat** | `level-9584-kids-barber-seat.level.json` | 48×48 | 2304 | 12 | sides | 5 | 69 | %79 | Medium |
-| 11 | **Barber Chair** | `level-9585-barber-chair.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
-| 12 | **Ear Hair Flame** | `level-9586-ear-hair-flame.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %75 | Medium |
-| 13 | **Highlight Foils** | `level-9587-highlight-foils.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %71 | Medium |
-| 14 | **Waxing** | `level-9588-waxing.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %67 | Medium |
-| 15 | **Razor Strop** | `level-9589-razor-strop.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %67 | Medium |
-| 16 | **Shaving Bowl** | `level-9590-shaving-bowl.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %62 | Hard |
-| 17 | **Hair Clipper** | `level-9591-hair-clipper.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %58 | Hard |
-| 18 | **Hood Dryer** | `level-9592-hood-dryer.level.json` | 48×48 | 2304 | 12 | sides | 5 | 72 | %58 | Hard |
-| 19 | **Shampoo Chair** | `level-9593-shampoo-chair.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %54 | Hard |
-| 20 | **Beard Oil** | `level-9594-beard-oil.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %50 | Hard |
-| 21 | **Hair Bun** | `level-9595-hair-bun.level.json` | 48×48 | 2304 | 9 | sides | 5 | 75 | %46 | Hard |
-| 22 | **Clipper Guards** | `level-9596-clipper-guards.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
-| 23 | **Hair Dye Bowl** | `level-9597-hair-dye-bowl.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %38 | Expert |
-| 24 | **Hairstyle Poster** | `level-9598-hairstyle-poster.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %33 | Expert |
+| 3 | **Mohawk** | `level-11156-mohawk.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %100 | Easy |
+| 4 | **Lemon Cologne** | `level-11157-lemon-cologne.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %100 | Easy |
+| 5 | **Neck Duster** | `level-9577-neck-duster.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %96 | Easy |
+| 6 | **Lock of Cut Hair** | `level-9578-cut-hair.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 7 | **Hair Straightener** | `level-11158-hair-straightener.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %96 | Easy |
+| 8 | **Afro Pick** | `level-11159-afro-pick.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 9 | **Barber Cape** | `level-9579-barber-cape.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 10 | **Threading** | `level-9580-threading.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %92 | Easy |
+| 11 | **Curling Iron** | `level-11160-curling-iron.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %92 | Easy |
+| 12 | **Shaving Brush Stand** | `level-11161-brush-stand.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %92 | Easy |
+| 13 | **Hot Towel** | `level-9581-hot-towel.level.json` | 48×48 | 2304 | 11 | all | 5 | 62 | %88 | Medium |
+| 14 | **Sweeping Up the Hair** | `level-11162-sweeping-hair.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %88 | Medium |
+| 15 | **Tea While You Wait** | `level-11163-tea-while-waiting.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %88 | Medium |
+| 16 | **Braid** | `level-9582-braid.level.json` | 48×48 | 2304 | 10 | sides | 5 | 62 | %83 | Medium |
+| 17 | **Beard Trim** | `level-9583-beard-trim.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %83 | Medium |
+| 18 | **Ponytail** | `level-11164-ponytail.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %83 | Medium |
+| 19 | **Handlebar Mustache** | `level-11165-handlebar-mustache.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %83 | Medium |
+| 20 | **Kids Barber Seat** | `level-9584-kids-barber-seat.level.json` | 48×48 | 2304 | 12 | sides | 5 | 69 | %79 | Medium |
+| 21 | **Barber's Tool Belt** | `level-11166-barber-tool-belt.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %79 | Medium |
+| 22 | **Appointment Book** | `level-11167-appointment-book.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %79 | Medium |
+| 23 | **Barber Chair** | `level-9585-barber-chair.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 24 | **Ear Hair Flame** | `level-9586-ear-hair-flame.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %75 | Medium |
+| 25 | **Water Spray Bottle** | `level-11168-water-spray.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %75 | Medium |
+| 26 | **Waiting Chairs** | `level-11169-waiting-chairs.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %75 | Medium |
+| 27 | **Highlight Foils** | `level-9587-highlight-foils.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %71 | Medium |
+| 28 | **Sectioning Clips** | `level-11170-section-clips.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %71 | Medium |
+| 29 | **Waxing** | `level-9588-waxing.level.json` | 48×48 | 2304 | 13 | all | 5 | 64 | %67 | Medium |
+| 30 | **Razor Strop** | `level-9589-razor-strop.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %67 | Medium |
+| 31 | **Hair Rollers** | `level-11171-hair-rollers.level.json` | 48×48 | 2304 | 11 | sides | 5 | 72 | %67 | Medium |
+| 32 | **Barbershop Window** | `level-11172-barbershop-window.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %67 | Medium |
+| 33 | **Shaving Bowl** | `level-9590-shaving-bowl.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %62 | Hard |
+| 34 | **Hair Wax Tin** | `level-11173-hair-wax-tin.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %62 | Hard |
+| 35 | **Hair Clipper** | `level-9591-hair-clipper.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %58 | Hard |
+| 36 | **Hood Dryer** | `level-9592-hood-dryer.level.json` | 48×48 | 2304 | 12 | sides | 5 | 72 | %58 | Hard |
+| 37 | **Thinning Scissors** | `level-11174-thinning-scissors.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %58 | Hard |
+| 38 | **Dreadlocks** | `level-11175-dreadlocks.level.json` | 48×48 | 2304 | 8 | sides | 5 | 70 | %58 | Hard |
+| 39 | **Shampoo Chair** | `level-9593-shampoo-chair.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %54 | Hard |
+| 40 | **Round Brush** | `level-11176-round-brush.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %54 | Hard |
+| 41 | **Beard Oil** | `level-9594-beard-oil.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %50 | Hard |
+| 42 | **Fade Cut** | `level-11177-fade-cut.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %50 | Hard |
+| 43 | **Hair Bun** | `level-9595-hair-bun.level.json` | 48×48 | 2304 | 9 | sides | 5 | 75 | %46 | Hard |
+| 44 | **Look at the Back** | `level-11178-back-mirror.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %46 | Hard |
+| 45 | **Clipper Guards** | `level-9596-clipper-guards.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
+| 46 | **Jar of Combs** | `level-11179-comb-jar.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %42 | Expert |
+| 47 | **Hair Dye Bowl** | `level-9597-hair-dye-bowl.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %38 | Expert |
+| 48 | **Alum Block** | `level-11180-alum-block.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %38 | Expert |
+| 49 | **Hairstyle Poster** | `level-9598-hairstyle-poster.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %33 | Expert |
+| 50 | **First Haircut** | `level-11181-first-haircut.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %33 | Expert |
 
 ### 3.80 Grocery: market rafları (rafta)
 
-Grocery teması 24 bölüm: un, toz şeker, bulgur, mercimek, pul biber, ayçiçek yağı, zeytinyağı, çay paketi, kahve kavanozu,
-kağıt havlu, nohut, irmik, maya, kabartma tozu, cips paketi, ketçap, hardal, sakız, helva, damacana, alüminyum folyo, streç
-film, buzdolabı poşeti ve kibrit; kolaydan uzmana (`Tools/level-art/draw_grocery.py`, kaynaklar `LevelSources/grocery/`).
-Çizimlerin hepsi bu projenin kendi çizimi; ambalajlarda marka ya da yazı yok, paketin üstünde içindeki şeyin resmi var.
+Grocery teması 50 bölüm; ilk 24'ü: un, toz şeker, bulgur, mercimek, pul biber, ayçiçek yağı, zeytinyağı, çay paketi,
+kahve kavanozu, kağıt havlu, nohut, irmik, maya, kabartma tozu, cips paketi, ketçap, hardal, sakız, helva, damacana,
+alüminyum folyo, streç film, buzdolabı poşeti ve kibrit; kolaydan uzmana (`Tools/level-art/draw_grocery.py`, kaynaklar
+`LevelSources/grocery/`). Çizimlerin hepsi bu projenin kendi çizimi; ambalajlarda marka ya da yazı yok, paketin üstünde
+içindeki şeyin resmi var.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 7–11 renk.
 - **Kimlikler:** öneksiz (`flour`, `olive-oil` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
   değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_grocery_to_50.py`): Dish Soap, Till Receipt, Tin of Cat
+  Food, Shopping Basket, Carton of Milk, Grape Vinegar, Tub of Yogurt, Packet of Biscuits, Jar of Gherkins, Pack of
+  Toilet Rolls, White Cheese in Brine, Jar of Honey, Bag of Rice, Frozen Peas, Hazelnut Spread, Washing Powder, Kitchen
+  Sponges, Tin of Tuna, Box of Cereal, Ice Cream Tub, Mayonnaise, Box of Ten Eggs, Tin of Tomato Paste, Jar of Olives,
+  Light Bulb in a Box, Packet of Spaghetti. Doğrudan 48×48 çizildi, her hücre dolu, 6–12 renk, zemini her resmin
+  kendisinin. Ölçülen kazanma oranına göre eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki
+  sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında bulundu.
 - **Tema:** `grocery`, yeşil kart, kapak Sunflower Oil, iki Barbershop bölümünden sonra açılıyor. Kendi ortamı var:
   `grocery-aisle` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve grocery` (§6).
 
@@ -12521,77 +13282,137 @@ film, buzdolabı poşeti ve kibrit; kolaydan uzmana (`Tools/level-art/draw_groce
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Ketchup** | `level-9599-ketchup.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
 | 2 | **Mustard** | `level-9600-mustard.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
-| 3 | **Water Jug** | `level-9601-water-jug.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
-| 4 | **Bag of Sugar** | `level-9602-sugar-bag.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
-| 5 | **Bag of Flour** | `level-9603-flour.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %92 | Easy |
-| 6 | **Yeast Packet** | `level-9604-yeast-packet.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
-| 7 | **Chewing Gum** | `level-9605-chewing-gum.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %88 | Medium |
-| 8 | **Zip Bag** | `level-9606-zip-bag.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %83 | Medium |
-| 9 | **Semolina** | `level-9607-semolina.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %83 | Medium |
-| 10 | **Box of Matches** | `level-9608-matches.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %79 | Medium |
-| 11 | **Cling Film** | `level-9609-cling-film.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
-| 12 | **Red and Green Lentils** | `level-9610-lentils.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %75 | Medium |
-| 13 | **Olive Oil** | `level-9611-olive-oil.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %71 | Medium |
-| 14 | **Tahini Halva** | `level-9612-tahini-halva.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %67 | Medium |
-| 15 | **Tea Packet** | `level-9613-tea-packet.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %67 | Medium |
-| 16 | **Coffee Jar** | `level-9614-coffee-jar.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %62 | Hard |
-| 17 | **Chickpeas** | `level-9615-chickpeas.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %58 | Hard |
-| 18 | **Aluminium Foil** | `level-9616-aluminium-foil.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
-| 19 | **Bag of Chips** | `level-9617-chips-bag.level.json` | 48×48 | 2304 | 11 | all | 5 | 78 | %54 | Hard |
-| 20 | **Bulgur** | `level-9618-bulgur.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
-| 21 | **Sunflower Oil** | `level-9619-sunflower-oil.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %46 | Hard |
-| 22 | **Paper Towel** | `level-9620-paper-towel.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
-| 23 | **Chili Flakes** | `level-9621-chili-flakes.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
-| 24 | **Baking Powder** | `level-9622-baking-powder.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %33 | Expert |
+| 3 | **Dish Soap** | `level-11208-dish-soap.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %100 | Easy |
+| 4 | **Till Receipt** | `level-11209-till-receipt.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
+| 5 | **Water Jug** | `level-9601-water-jug.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
+| 6 | **Bag of Sugar** | `level-9602-sugar-bag.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 7 | **Tin of Cat Food** | `level-11210-cat-food.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
+| 8 | **Shopping Basket** | `level-11211-shopping-basket.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %96 | Easy |
+| 9 | **Bag of Flour** | `level-9603-flour.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %92 | Easy |
+| 10 | **Yeast Packet** | `level-9604-yeast-packet.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
+| 11 | **Carton of Milk** | `level-11212-milk-carton.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %92 | Easy |
+| 12 | **Grape Vinegar** | `level-11213-grape-vinegar.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %92 | Easy |
+| 13 | **Chewing Gum** | `level-9605-chewing-gum.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %88 | Medium |
+| 14 | **Tub of Yogurt** | `level-11214-yogurt-tub.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %88 | Medium |
+| 15 | **Packet of Biscuits** | `level-11215-biscuit-packet.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %88 | Medium |
+| 16 | **Zip Bag** | `level-9606-zip-bag.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %83 | Medium |
+| 17 | **Semolina** | `level-9607-semolina.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %83 | Medium |
+| 18 | **Jar of Gherkins** | `level-11216-pickle-jar.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %83 | Medium |
+| 19 | **Pack of Toilet Rolls** | `level-11217-toilet-rolls.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %83 | Medium |
+| 20 | **Box of Matches** | `level-9608-matches.level.json` | 48×48 | 2304 | 10 | sides | 5 | 70 | %79 | Medium |
+| 21 | **White Cheese in Brine** | `level-11218-feta-block.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %79 | Medium |
+| 22 | **Jar of Honey** | `level-11219-honey-jar.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %79 | Medium |
+| 23 | **Cling Film** | `level-9609-cling-film.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
+| 24 | **Red and Green Lentils** | `level-9610-lentils.level.json` | 48×48 | 2304 | 11 | sides | 5 | 68 | %75 | Medium |
+| 25 | **Bag of Rice** | `level-11220-rice-bag.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %75 | Medium |
+| 26 | **Frozen Peas** | `level-11221-frozen-peas.level.json` | 48×48 | 2304 | 6 | sides | 5 | 69 | %75 | Medium |
+| 27 | **Olive Oil** | `level-9611-olive-oil.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %71 | Medium |
+| 28 | **Hazelnut Spread** | `level-11222-hazelnut-spread.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %71 | Medium |
+| 29 | **Tahini Halva** | `level-9612-tahini-halva.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %67 | Medium |
+| 30 | **Tea Packet** | `level-9613-tea-packet.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %67 | Medium |
+| 31 | **Washing Powder** | `level-11223-washing-powder.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %67 | Medium |
+| 32 | **Kitchen Sponges** | `level-11224-kitchen-sponges.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %67 | Medium |
+| 33 | **Coffee Jar** | `level-9614-coffee-jar.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %62 | Hard |
+| 34 | **Tin of Tuna** | `level-11225-tuna-tin.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %62 | Hard |
+| 35 | **Chickpeas** | `level-9615-chickpeas.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %58 | Hard |
+| 36 | **Aluminium Foil** | `level-9616-aluminium-foil.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %58 | Hard |
+| 37 | **Box of Cereal** | `level-11226-cereal-box.level.json` | 48×48 | 2304 | 10 | sides | 5 | 66 | %58 | Hard |
+| 38 | **Ice Cream Tub** | `level-11227-ice-cream-tub.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %58 | Hard |
+| 39 | **Bag of Chips** | `level-9617-chips-bag.level.json` | 48×48 | 2304 | 11 | all | 5 | 78 | %54 | Hard |
+| 40 | **Mayonnaise** | `level-11228-mayonnaise.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %54 | Hard |
+| 41 | **Bulgur** | `level-9618-bulgur.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %50 | Hard |
+| 42 | **Box of Ten Eggs** | `level-11229-egg-box.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %50 | Hard |
+| 43 | **Sunflower Oil** | `level-9619-sunflower-oil.level.json` | 48×48 | 2304 | 9 | bottom | 5 | 67 | %46 | Hard |
+| 44 | **Tin of Tomato Paste** | `level-11230-tomato-paste-tin.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %46 | Hard |
+| 45 | **Paper Towel** | `level-9620-paper-towel.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %42 | Expert |
+| 46 | **Jar of Olives** | `level-11231-olive-jar.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %42 | Expert |
+| 47 | **Chili Flakes** | `level-9621-chili-flakes.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %38 | Expert |
+| 48 | **Light Bulb in a Box** | `level-11232-bulb-box.level.json` | 48×48 | 2304 | 10 | all | 5 | 60 | %38 | Expert |
+| 49 | **Baking Powder** | `level-9622-baking-powder.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %33 | Expert |
+| 50 | **Packet of Spaghetti** | `level-11233-spaghetti-packet.level.json` | 48×48 | 2304 | 10 | sides | 5 | 71 | %33 | Expert |
 
 ### 3.81 Hobbies: hobiler (rafta)
 
-Hobbies teması 24 bölüm: örgü şişi, model uçak, pul albümü, origami, boncuk işi, makrome, ebru, kum boyama, kuş evi yapımı,
-teraryum, deri işi, nakış kasnağı, goblen, keçe işi, albüm süsleme, uzaktan kumandalı araba, taş boyama, ahşap yakma, lino
-baskı, karanlık oda, madeni para albümü, tığ işi, quilling ve minyatür figür boyama; kolaydan uzmana
-(`Tools/level-art/draw_hobbies.py`, kaynaklar `LevelSources/hobbies/`). Çizimlerin hepsi bu projenin kendi çizimi: yapılan
-şey, yanında onu yapan aletle. Pullarda ve paralarda ülke bayrağı, arması ya da portre yok; düz resimler var.
+Hobbies teması 50 bölüm; ilk 24'ü: örgü şişi, model uçak, pul albümü, origami, boncuk işi, makrome, ebru, kum boyama,
+kuş evi yapımı, teraryum, deri işi, nakış kasnağı, goblen, keçe işi, albüm süsleme, uzaktan kumandalı araba, taş
+boyama, ahşap yakma, lino baskı, karanlık oda, madeni para albümü, tığ işi, quilling ve minyatür figür boyama; kolaydan
+uzmana (`Tools/level-art/draw_hobbies.py`, kaynaklar `LevelSources/hobbies/`). Çizimlerin hepsi bu projenin kendi
+çizimi: yapılan şey, yanında onu yapan aletle. Pullarda ve paralarda ülke bayrağı, arması ya da portre yok; düz
+resimler var.
 
 - **Çizim:** doğrudan 48×48 çizildi; her hücre dolu (2304 küp), 8–12 renk.
 - **Kimlikler:** öneksiz (`origami`, `rc-car` …), Street'ten bu yana olduğu gibi. Adların hiçbiri başka bir bölümün adı
   değil.
-- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok iki
+- **Zorluk:** kazanma oranı %100'den %33'e iniyor; hiçbir bölüm öncekinden kolay değil, aynı oranda en çok dört
   bölüm var. Beş zorluğun hepsi bandında.
-- **Tema:** `hobbies`, hardal sarısı kart, kapak Embroidery Hoop, iki Grocery bölümünden sonra açılıyor. Kendi ortamı var:
-  `craft-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve hobbies` (§6).
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_hobbies_to_50.py`): Patchwork Quilt, Record Collecting,
+  Whittling, Juggling, Keeping Bees, Trimming a Bonsai, Candle Making, Drone Flying, Metal Detecting, Ship in a Bottle,
+  Card Tricks, Pressed Flowers, Fly Tying, String Art, Soap Making, Throwing Clay, Table Loom, Watercolor Painting,
+  Yo-Yo Tricks, Fossil Hunting, Tie-Dye, Kite Making, Furnishing a Dollhouse, Brush Lettering, Model Railway, Mosaic
+  Making. Doğrudan 48×48 çizildi, her hücre dolu, 7–14 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre
+  eskilerin arasına yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla
+  ölçülüp bandında bulundu.
+- **Tema:** `hobbies`, hardal sarısı kart, kapak Embroidery Hoop, iki Grocery bölümünden sonra açılıyor. Kendi ortamı
+  var: `craft-room` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9). Rafta; oyuna almak için `unshelve hobbies` (§6).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Origami** | `level-9671-origami.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
 | 2 | **Knitting Needles** | `level-9672-knitting-needles.level.json` | 48×48 | 2304 | 10 | all | 5 | 76 | %100 | Easy |
-| 3 | **Macrame** | `level-9673-macrame.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
-| 4 | **Birdhouse Building** | `level-9674-birdhouse-building.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %96 | Easy |
-| 5 | **Miniature Painting** | `level-9675-miniature-painting.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %92 | Easy |
-| 6 | **Pyrography** | `level-9676-pyrography.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %92 | Easy |
-| 7 | **Sand Art** | `level-9677-sand-art.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
-| 8 | **RC Car** | `level-9678-rc-car.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %83 | Medium |
-| 9 | **Leatherwork** | `level-9679-leatherwork.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
-| 10 | **Model Airplane** | `level-9680-model-airplane.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %79 | Medium |
-| 11 | **Needle Felting** | `level-9681-needle-felting.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
-| 12 | **Terrarium** | `level-9682-terrarium.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
-| 13 | **Cross-Stitch** | `level-9683-cross-stitch.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %71 | Medium |
-| 14 | **Crochet Hook** | `level-9684-crochet-hook.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %67 | Medium |
-| 15 | **Embroidery Hoop** | `level-9685-embroidery-hoop.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %67 | Medium |
-| 16 | **Beading** | `level-9686-beading.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %62 | Hard |
-| 17 | **Paper Quilling** | `level-9687-paper-quilling.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %58 | Hard |
-| 18 | **Linocut** | `level-9688-linocut.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %58 | Hard |
-| 19 | **Coin Album** | `level-9689-coin-album.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %54 | Hard |
-| 20 | **Ebru Marbling** | `level-9690-ebru-marbling.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %50 | Hard |
-| 21 | **Darkroom** | `level-9691-darkroom.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %46 | Hard |
-| 22 | **Scrapbooking** | `level-9692-scrapbooking.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
-| 23 | **Painted Rocks** | `level-9693-painted-rocks.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %38 | Expert |
-| 24 | **Stamp Album** | `level-9694-stamp-album.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %33 | Expert |
+| 3 | **Patchwork Quilt** | `level-11234-patchwork-quilt.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %100 | Easy |
+| 4 | **Record Collecting** | `level-11235-record-collecting.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %100 | Easy |
+| 5 | **Macrame** | `level-9673-macrame.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 6 | **Birdhouse Building** | `level-9674-birdhouse-building.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %96 | Easy |
+| 7 | **Whittling** | `level-11236-whittling.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
+| 8 | **Juggling** | `level-11237-juggling-balls.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
+| 9 | **Miniature Painting** | `level-9675-miniature-painting.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %92 | Easy |
+| 10 | **Pyrography** | `level-9676-pyrography.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %92 | Easy |
+| 11 | **Keeping Bees** | `level-11238-hobby-beekeeping.level.json` | 48×48 | 2304 | 14 | all | 5 | 76 | %92 | Easy |
+| 12 | **Trimming a Bonsai** | `level-11239-bonsai-trimming.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %92 | Easy |
+| 13 | **Sand Art** | `level-9677-sand-art.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %88 | Medium |
+| 14 | **Candle Making** | `level-11240-candle-making.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %88 | Medium |
+| 15 | **Drone Flying** | `level-11241-drone-flying.level.json` | 48×48 | 2304 | 11 | all | 5 | 67 | %88 | Medium |
+| 16 | **RC Car** | `level-9678-rc-car.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %83 | Medium |
+| 17 | **Leatherwork** | `level-9679-leatherwork.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
+| 18 | **Metal Detecting** | `level-11242-metal-detecting.level.json` | 48×48 | 2304 | 13 | all | 5 | 74 | %83 | Medium |
+| 19 | **Ship in a Bottle** | `level-11243-ship-in-a-bottle.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %83 | Medium |
+| 20 | **Model Airplane** | `level-9680-model-airplane.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %79 | Medium |
+| 21 | **Card Tricks** | `level-11244-card-tricks.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %79 | Medium |
+| 22 | **Pressed Flowers** | `level-11245-pressed-flowers.level.json` | 48×48 | 2304 | 14 | all | 5 | 72 | %79 | Medium |
+| 23 | **Needle Felting** | `level-9681-needle-felting.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 24 | **Terrarium** | `level-9682-terrarium.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 25 | **Fly Tying** | `level-11246-fly-tying.level.json` | 48×48 | 2304 | 11 | all | 5 | 77 | %75 | Medium |
+| 26 | **String Art** | `level-11247-string-art.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %75 | Medium |
+| 27 | **Cross-Stitch** | `level-9683-cross-stitch.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %71 | Medium |
+| 28 | **Soap Making** | `level-11248-soap-making.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %71 | Medium |
+| 29 | **Crochet Hook** | `level-9684-crochet-hook.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %67 | Medium |
+| 30 | **Embroidery Hoop** | `level-9685-embroidery-hoop.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %67 | Medium |
+| 31 | **Throwing Clay** | `level-11249-throwing-clay.level.json` | 48×48 | 2304 | 12 | sides | 5 | 76 | %67 | Medium |
+| 32 | **Table Loom** | `level-11250-table-loom.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %67 | Medium |
+| 33 | **Beading** | `level-9686-beading.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %62 | Hard |
+| 34 | **Watercolor Painting** | `level-11251-watercolor-painting.level.json` | 48×48 | 2304 | 14 | sides | 5 | 70 | %62 | Hard |
+| 35 | **Paper Quilling** | `level-9687-paper-quilling.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %58 | Hard |
+| 36 | **Linocut** | `level-9688-linocut.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %58 | Hard |
+| 37 | **Yo-Yo Tricks** | `level-11252-yo-yo-tricks.level.json` | 48×48 | 2304 | 9 | sides | 5 | 72 | %58 | Hard |
+| 38 | **Fossil Hunting** | `level-11253-fossil-hunting.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %58 | Hard |
+| 39 | **Coin Album** | `level-9689-coin-album.level.json` | 48×48 | 2304 | 9 | sides | 5 | 74 | %54 | Hard |
+| 40 | **Tie-Dye** | `level-11254-tie-dye.level.json` | 48×48 | 2304 | 11 | bottom | 5 | 65 | %54 | Hard |
+| 41 | **Ebru Marbling** | `level-9690-ebru-marbling.level.json` | 48×48 | 2304 | 11 | all | 5 | 75 | %50 | Hard |
+| 42 | **Kite Making** | `level-11255-kite-making.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %50 | Hard |
+| 43 | **Darkroom** | `level-9691-darkroom.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %46 | Hard |
+| 44 | **Furnishing a Dollhouse** | `level-11256-dollhouse-rooms.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %46 | Hard |
+| 45 | **Scrapbooking** | `level-9692-scrapbooking.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %42 | Expert |
+| 46 | **Brush Lettering** | `level-11257-brush-lettering.level.json` | 48×48 | 2304 | 8 | bottom | 5 | 66 | %42 | Expert |
+| 47 | **Painted Rocks** | `level-9693-painted-rocks.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %38 | Expert |
+| 48 | **Model Railway** | `level-11258-model-railway.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %38 | Expert |
+| 49 | **Stamp Album** | `level-9694-stamp-album.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %33 | Expert |
+| 50 | **Mosaic Making** | `level-11259-mosaic-making.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %33 | Expert |
 
 ### 3.82 Gym: spor salonu (rafta)
 
-Gym teması 24 bölüm: spor salonundaki aletler ve spor çantasından çıkanlar, koşu bandından ağırlık kemerine, kolaydan
-uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oyunların kendisi ve sahalarıydı; burada
-çalışılan salon var. Çizimlerin hepsi bu projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
+Gym teması 50 bölüm; ilk 24'ü: spor salonundaki aletler ve spor çantasından çıkanlar, koşu bandından ağırlık kemerine,
+kolaydan uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oyunların kendisi ve
+sahalarıydı; burada çalışılan salon var. Çizimlerin hepsi bu projenin kendi çizimi; marka, gerçek kişi ve yazı yok.
 
 - **Tahta:** 48×48. Açık nane yeşili (`#cdeee0`) her resimde var; 2304 küp, 5–6 renk.
 - **48×48:** Resimler 48×36 çizildi; hepsinin üst ve alt satırı tek renk olduğu için `Tools/level-art/pad_to_48x48.py`
@@ -12602,7 +13423,14 @@ uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oy
   topu, barfiks barı, askı bandı, protein bar, spor çantası, shaker, karın tekerleği, magnezyum torbası ve ağırlık
   kemeri.
 - **Zorluk:** Bölümler ölçülen kazanma oranına göre sıralı, %100'den %33'e: hiçbir bölüm öncekinden kolay değil, aynı
-  oranda en fazla iki bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+  oranda en fazla dört bölüm yan yana. Her bölümün beş zorluğu kendi aralığında.
+- **50 bölüme çıkış:** 26 bölüm daha (`Tools/level-art/draw_gym_to_50.py`): Hand Gripper, Measuring the Waist, Ankle
+  Weights, Towel and Bottle, Rowing Machine, Sled Push, Speed Bag, Tire Flip, Balance Board, Gym Lockers, Sauna,
+  Training Gloves, Heavy Bag, Dumbbell Rack, Stair Climber, Deadlift, Pulse Watch, Jump onto the Box, Weight Stack Pin,
+  Flexing at the Mirror, Lat Pulldown, Workout Plan, Sandbag Carry, Plank, Weigh-In, Interval Timer. Doğrudan 48×48
+  çizildi, her hücre dolu, 7–13 renk, zemini her resmin kendisinin. Ölçülen kazanma oranına göre eskilerin arasına
+  yerleştiler; eskilerin dosyaları ve kendi aralarındaki sırası aynı. Beş zorluğun hepsi 480 oyunla ölçülüp bandında
+  bulundu.
 - **Yer:** Tema rafta (§6). Oyuna almak için `unshelve gym`; tema oyunun temalarının sonuna eklenir, 2 bölümle
   açılır, kapağı Kettlebell. Kendi ortamı var:
   `gym-hall` ([ENVIRONMENTS.md](ENVIRONMENTS.md) §9).
@@ -12610,29 +13438,55 @@ uzmana (`Tools/level-art/draw_gym.py`, kaynaklar `LevelSources/gym/`). Sports oy
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | **Treadmill** | `level-9719-gym-treadmill.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %100 | Easy |
-| 2 | **Exercise Bike** | `level-9720-gym-exercise-bike.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %96 | Easy |
-| 3 | **Elliptical Trainer** | `level-9721-gym-elliptical-trainer.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
-| 4 | **Battle Ropes** | `level-9722-gym-battle-ropes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
-| 5 | **Aerobic Step** | `level-9723-gym-aerobic-step.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
-| 6 | **Weight Bench** | `level-9724-gym-weight-bench.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
-| 7 | **Exercise Ball** | `level-9725-gym-exercise-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
-| 8 | **Yoga Mat** | `level-9726-gym-yoga-mat.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
-| 9 | **Leg Press** | `level-9727-gym-leg-press.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %79 | Medium |
-| 10 | **Kettlebell** | `level-9728-gym-kettlebell.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
-| 11 | **Jump Rope** | `level-9729-gym-jump-rope.level.json` | 48×48 | 2304 | 5 | all | 5 | 59 | %75 | Medium |
-| 12 | **Resistance Band** | `level-9730-gym-resistance-band.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
-| 13 | **Weight Plate** | `level-9731-gym-weight-plate.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %71 | Medium |
-| 14 | **Squat Rack** | `level-9732-gym-squat-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %67 | Medium |
-| 15 | **Foam Roller** | `level-9733-gym-foam-roller.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
-| 16 | **Medicine Ball** | `level-9734-gym-medicine-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
-| 17 | **Pull Up Bar** | `level-9735-gym-pull-up-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
-| 18 | **Suspension Trainer** | `level-9736-gym-suspension-trainer.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %54 | Hard |
-| 19 | **Protein Bar** | `level-9737-gym-protein-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
-| 20 | **Gym Bag** | `level-9738-gym-gym-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
-| 21 | **Protein Shaker** | `level-9739-gym-protein-shaker.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %46 | Hard |
-| 22 | **Ab Roller** | `level-9740-gym-ab-roller.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %42 | Expert |
-| 23 | **Chalk Bag** | `level-9741-gym-chalk-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %38 | Expert |
-| 24 | **Lifting Belt** | `level-9742-gym-lifting-belt.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 2 | **Hand Gripper** | `level-11182-gym-hand-gripper.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %100 | Easy |
+| 3 | **Measuring the Waist** | `level-11183-gym-waist-tape.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
+| 4 | **Exercise Bike** | `level-9720-gym-exercise-bike.level.json` | 48×48 | 2304 | 5 | all | 5 | 65 | %96 | Easy |
+| 5 | **Elliptical Trainer** | `level-9721-gym-elliptical-trainer.level.json` | 48×48 | 2304 | 5 | all | 5 | 71 | %96 | Easy |
+| 6 | **Ankle Weights** | `level-11184-gym-ankle-weights.level.json` | 48×48 | 2304 | 11 | all | 5 | 65 | %96 | Easy |
+| 7 | **Towel and Bottle** | `level-11185-gym-sweat-towel.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %96 | Easy |
+| 8 | **Battle Ropes** | `level-9722-gym-battle-ropes.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %92 | Easy |
+| 9 | **Rowing Machine** | `level-11186-gym-rowing-machine.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %92 | Easy |
+| 10 | **Sled Push** | `level-11187-gym-sled-push.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %92 | Easy |
+| 11 | **Aerobic Step** | `level-9723-gym-aerobic-step.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %88 | Medium |
+| 12 | **Weight Bench** | `level-9724-gym-weight-bench.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %88 | Medium |
+| 13 | **Speed Bag** | `level-11188-gym-speed-bag.level.json` | 48×48 | 2304 | 11 | all | 5 | 77 | %88 | Medium |
+| 14 | **Tire Flip** | `level-11189-gym-tire-flip.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %88 | Medium |
+| 15 | **Exercise Ball** | `level-9725-gym-exercise-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %83 | Medium |
+| 16 | **Yoga Mat** | `level-9726-gym-yoga-mat.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %83 | Medium |
+| 17 | **Balance Board** | `level-11190-gym-balance-board.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %83 | Medium |
+| 18 | **Gym Lockers** | `level-11191-gym-gym-lockers.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %83 | Medium |
+| 19 | **Leg Press** | `level-9727-gym-leg-press.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %79 | Medium |
+| 20 | **Kettlebell** | `level-9728-gym-kettlebell.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %79 | Medium |
+| 21 | **Sauna** | `level-11192-gym-sauna.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %79 | Medium |
+| 22 | **Training Gloves** | `level-11193-gym-training-gloves.level.json` | 48×48 | 2304 | 7 | all | 5 | 71 | %79 | Medium |
+| 23 | **Jump Rope** | `level-9729-gym-jump-rope.level.json` | 48×48 | 2304 | 5 | all | 5 | 59 | %75 | Medium |
+| 24 | **Heavy Bag** | `level-11194-gym-heavy-bag.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %75 | Medium |
+| 25 | **Dumbbell Rack** | `level-11195-gym-dumbbell-rack.level.json` | 48×48 | 2304 | 9 | all | 5 | 60 | %75 | Medium |
+| 26 | **Resistance Band** | `level-9730-gym-resistance-band.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %71 | Medium |
+| 27 | **Weight Plate** | `level-9731-gym-weight-plate.level.json` | 48×48 | 2304 | 6 | all | 5 | 75 | %71 | Medium |
+| 28 | **Stair Climber** | `level-11196-gym-stair-climber.level.json` | 48×48 | 2304 | 13 | all | 5 | 72 | %71 | Medium |
+| 29 | **Squat Rack** | `level-9732-gym-squat-rack.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %67 | Medium |
+| 30 | **Deadlift** | `level-11197-gym-deadlift.level.json` | 48×48 | 2304 | 12 | all | 5 | 68 | %67 | Medium |
+| 31 | **Pulse Watch** | `level-11198-gym-pulse-watch.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %67 | Medium |
+| 32 | **Foam Roller** | `level-9733-gym-foam-roller.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %62 | Hard |
+| 33 | **Medicine Ball** | `level-9734-gym-medicine-ball.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %62 | Hard |
+| 34 | **Jump onto the Box** | `level-11199-gym-plyo-box.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %62 | Hard |
+| 35 | **Pull Up Bar** | `level-9735-gym-pull-up-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 67 | %58 | Hard |
+| 36 | **Weight Stack Pin** | `level-11200-gym-weight-stack.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %58 | Hard |
+| 37 | **Flexing at the Mirror** | `level-11201-gym-flexing.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %58 | Hard |
+| 38 | **Suspension Trainer** | `level-9736-gym-suspension-trainer.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %54 | Hard |
+| 39 | **Protein Bar** | `level-9737-gym-protein-bar.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %54 | Hard |
+| 40 | **Lat Pulldown** | `level-11202-gym-lat-pulldown.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %54 | Hard |
+| 41 | **Gym Bag** | `level-9738-gym-gym-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %50 | Hard |
+| 42 | **Workout Plan** | `level-11203-gym-workout-plan.level.json` | 48×48 | 2304 | 10 | sides | 5 | 64 | %50 | Hard |
+| 43 | **Protein Shaker** | `level-9739-gym-protein-shaker.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %46 | Hard |
+| 44 | **Sandbag Carry** | `level-11204-gym-sandbag-carry.level.json` | 48×48 | 2304 | 12 | bottom | 5 | 73 | %46 | Hard |
+| 45 | **Ab Roller** | `level-9740-gym-ab-roller.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %42 | Expert |
+| 46 | **Plank** | `level-11205-gym-plank.level.json` | 48×48 | 2304 | 12 | all | 5 | 66 | %42 | Expert |
+| 47 | **Chalk Bag** | `level-9741-gym-chalk-bag.level.json` | 48×48 | 2304 | 6 | all | 5 | 71 | %38 | Expert |
+| 48 | **Weigh-In** | `level-11206-gym-weigh-in.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %38 | Expert |
+| 49 | **Lifting Belt** | `level-9742-gym-lifting-belt.level.json` | 48×48 | 2304 | 6 | all | 5 | 68 | %33 | Expert |
+| 50 | **Interval Timer** | `level-11207-gym-interval-timer.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %33 | Expert |
 
 ### 3.83 Symbols: klavye karakterleri ve tuşları (rafta)
 
@@ -12819,8 +13673,17 @@ Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Car
   kaldırmak dosyaları bayt bayt aynı bırakır.
 - **Yeni bölüm numarası:** Paket aracı ve Level Editor'ün **Add to catalog**'u yeni dosyaya raftakilerden de sonraki
   numarayı veriyor; dönen bir tema dosya adlarıyla çakışmıyor.
-- **Raftaki bir paketi yeniden kurmak** (`build LevelSources/numbers/pack.json`) önce temanın oyuna alınmasını ister
-  (tema `themes.json`'da olmalı). Tek tek bölümler için gerekmiyor:
+- **Raftaki bir temaya bölüm eklemek:** `build --shelf` paketi temayı oyuna almadan, rafın kendi dosyalarıyla kuruyor: yeni
+  bölümlerin dosyaları, yayın kilidi girdileri ve temadaki sırası rafa yazılıyor, eskilerin dosyalarına dokunulmuyor.
+  Ardından beş zorlukları ve resimleri:
+
+  ```bash
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- build --shelf LevelSources/gym/pack.json
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- tiers --shelf
+  dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- previews --shelf --levels gym-sauna,gym-plank
+  ```
+
+- **Raftaki bölümlerin resmini değiştirmek** için de temayı oyuna almak gerekmiyor:
 
   ```bash
   dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- repaint --shelf planet-saturn,sport-tennis

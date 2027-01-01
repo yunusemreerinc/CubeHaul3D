@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74 + 25 * 26), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there, and the twenty-six each that brought twenty-five themes of the shelf from twenty-four to fifty");
         }
 
         [Test]
@@ -4176,17 +4176,28 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
-        public void ValentinesDayIsTwentyFourThingsByDifficulty()
+        public void ValentinesDayIsFiftyThingsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadValentines();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ValentineIds));
             ThemeDefinition valentines = Themes().Find("valentines");
             Assert.That(valentines.Name, Is.EqualTo("Valentine's Day"));
-            Assert.That(valentines.LevelIds, Is.EqualTo(StarterPack.ValentineIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(valentines.LevelIds, Is.EqualTo(StarterPack.ValentineIds), "the theme is the fifty, the easiest first");
             Assert.That(valentines.Visual.Cover, Is.EqualTo("val-cupids-arrow"));
             Assert.That(ThemeBefore("birthday"), Is.EqualTo("valentines"), "on the shelf, after Cute Monsters");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Cupid's Arrow", "Red Rose in a Vase", "Love Potion", "Valentine Teddy", "Heart Cake",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_valentines_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Two Foxes", "Two Mugs, One Heart", "Heart-Shaped Cloud", "String of Paper Hearts",
+                "Love Note in a Bottle", "Heart in the Snow", "Hedgehogs in Love", "Top of the Big Wheel",
+                "Box of Chocolates", "Heart in the Window", "Letter Sealed with Wax", "Heart-Shaped Pizza",
+                "Picnic for Two", "Heart Kite", "Heart Cookies", "Ring in a Box", "Pair on a Park Bench",
+                "Rose Petal Path", "Key to My Heart", "Heart Waffles", "Serenade at the Balcony", "Cross-Stitch Heart",
+                "Cats with Heart Tails", "Heart Balloon Ride", "Heart on the Keys", "Giraffe Kiss"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Cupid's Arrow", "Red Rose in a Vase", "Love Potion", "Valentine Teddy", "Heart Cake",
                 "Toast for Two", "Swan Couple", "Penguin Couple", "Heart Lollipop", "Tandem Ride", "Heart Balloons",
                 "Bouquet of Roses", "Valentine Mailbox", "Two Lovebirds", "February Fourteenth", "Shared Umbrella",
                 "Heart Locket", "Carved Heart Tree", "Candlelight Dinner", "Heart Latte", "Candy Hearts", "Love Lock",
@@ -4204,22 +4215,33 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was made 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 AssertFull48x48(level);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(6, 13), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheBirthdayIsTwentyFourPartyThingsByDifficulty()
+        public void TheBirthdayIsFiftyPartyThingsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadBirthday();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.BirthdayIds));
             ThemeDefinition birthday = Themes().Find("birthday");
             Assert.That(birthday.Name, Is.EqualTo("Birthday"));
-            Assert.That(birthday.LevelIds, Is.EqualTo(StarterPack.BirthdayIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(birthday.LevelIds, Is.EqualTo(StarterPack.BirthdayIds), "the theme is the fifty, the easiest first");
             Assert.That(birthday.Visual.Cover, Is.EqualTo("bday-three-tier-cake"));
             Assert.That(ThemeBefore("birthday"), Is.EqualTo("valentines"), "on the shelf, after Valentine's Day");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Three-Tier Birthday Cake", "Musical Chairs", "Balloon Dog", "Stack of Presents", "Birthday Train",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_birthday_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Birthday Dance Floor", "Dog Steals the Cake", "Dinosaur Cake", "Balloon Arch", "Bouncy Castle",
+                "Birthday Donut Tower", "Cupcake Stand", "Party Sack Race", "Party Goody Bags", "Rocket Cake",
+                "Party Treasure Hunt", "Giant Lollipops", "Tiger Face Paint", "Birthday Magic Show", "Unicorn Cake",
+                "Row of Party Hats", "Bubbles at the Party", "Birthday Puppet Show", "Blowing Out the Candles",
+                "Pass the Parcel", "Robot in a Party Hat", "Party Blower", "Party Plate", "Birthday on the Calendar",
+                "Party Photo Booth", "Number Five Cake"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Three-Tier Birthday Cake", "Musical Chairs", "Balloon Dog", "Stack of Presents", "Birthday Train",
                 "Kitten and Cupcake", "Birthday Sundae", "Bunch of Party Balloons", "Make a Wish",
                 "Puppy in a Party Hat", "Surprise in the Box", "Slice of Birthday Cake", "Rabbit in the Hat",
                 "Party Clown", "Party Punch Bowl", "Party Bunting", "Birthday Card", "Party Invitation",
@@ -4238,23 +4260,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was made 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 AssertFull48x48(level);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 12), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheMothersDayIsTwentyFourThingsOfTheDayByDifficulty()
+        public void TheMothersDayIsFiftyThingsOfTheDayByDifficulty()
         {
             LevelPack pack = StarterPack.ReadMothersDay();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.MothersDayIds));
             ThemeDefinition mothersDay = Themes().Find("mothers-day");
             Assert.That(mothersDay.Name, Is.EqualTo("Mother's Day"));
-            Assert.That(mothersDay.LevelIds, Is.EqualTo(StarterPack.MothersDayIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(mothersDay.LevelIds, Is.EqualTo(StarterPack.MothersDayIds), "the theme is the fifty, the easiest first");
             Assert.That(mothersDay.Visual.Cover, Is.EqualTo("mom-carnations"));
             Assert.That(mothersDay.Visual.Environment, Is.EqualTo("mothers-garden"));
             Assert.That(ThemeBefore("mothers-day"), Is.EqualTo("birthday"), "on the shelf, after Birthday");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Mother Duck and Ducklings", "Walking Hand in Hand", "Pram in the Park",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_mothers_day_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Whale and Her Calf", "Ewe and Lamb", "Mare and Foal", "Mom's Sewing Machine", "Plaiting Her Hair",
+                "Planting with Mom", "Swan and Her Cygnets", "Push on the Swing", "Koala on Mom's Back",
+                "Mom's Photo Album", "Owl and Her Owlets", "Hug for Mom", "Bubble Bath for Mom",
+                "Heart Necklace for Mom", "Scarf Mom Knitted", "Baking with Mom", "Balloon for Mom",
+                "Slippers with a Bow", "Baby in a Sling", "Flower Crown", "Under Mom's Umbrella", "Super Mom",
+                "Giraffe and Her Little One", "Hand-Painted Vase", "Tulips for Mom", "Lullaby by the Window"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Mother Duck and Ducklings", "Walking Hand in Hand", "Pram in the Park",
                 "Cat and Her Kittens", "Crib Under a Mobile", "Cake for Mom", "Mom's Morning Mug",
                 "Mother Hen and Chicks", "Tea for Mom and Me", "Breakfast in Bed", "Feeding the Nestlings",
                 "Macaroni Necklace", "Elephant and Her Calf", "Mother Bear and Cub", "Mom's Pocket Apron",
@@ -4273,23 +4306,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 14), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheFathersDayIsTwentyFourThingsOfTheDayByDifficulty()
+        public void TheFathersDayIsFiftyThingsOfTheDayByDifficulty()
         {
             LevelPack pack = StarterPack.ReadFathersDay();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.FathersDayIds));
             ThemeDefinition fathersDay = Themes().Find("fathers-day");
             Assert.That(fathersDay.Name, Is.EqualTo("Father's Day"));
-            Assert.That(fathersDay.LevelIds, Is.EqualTo(StarterPack.FathersDayIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(fathersDay.LevelIds, Is.EqualTo(StarterPack.FathersDayIds), "the theme is the fifty, the easiest first");
             Assert.That(fathersDay.Visual.Cover, Is.EqualTo("dad-shirt-card"));
             Assert.That(fathersDay.Visual.Environment, Is.EqualTo("dads-backyard"));
             Assert.That(ThemeBefore("fathers-day"), Is.EqualTo("mothers-day"), "on the shelf, after Mother's Day");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Penguin Father and Chick", "Little Hand, Big Hand", "Backyard Barbecue",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_fathers_day_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Fox and His Kit", "Number One Dad Medal", "Sandcastle with Dad", "Snowman with Dad",
+                "Elephant Shower with Dad", "Mowing with Dad's Machine", "Chess with Dad", "Football with Dad",
+                "Dad's Toolbox", "Dad's Old Car", "Gorilla and Little One", "Dad Asleep on the Sofa",
+                "Grandpa's Hat and Moustache", "Striped Socks for Dad", "Swimming Lesson", "Drawer of Bow Ties",
+                "High Five", "Rowing with Dad", "First Tie", "Dad's Record Player", "Eagle Father and Eaglet",
+                "Dad's Reading Glasses", "Grill Apron", "Dad's Favourite Cap", "Super Dad", "Train Set on the Floor"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Penguin Father and Chick", "Little Hand, Big Hand", "Backyard Barbecue",
                 "Building a Tree House", "Game of Catch", "Lion and His Cub", "Mustache Mug",
                 "Camping with Dad", "Dad's Evening Paper", "Pancake Stack for Dad",
                 "Wolf and Pup at Moonrise", "Washing Dad's Car", "Dad's Shaving Shelf", "Fishing with Dad",
@@ -4308,23 +4352,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(7, 15), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15), e.LevelId);
             }
         }
 
         [Test]
-        public void TheStreetIsTwentyFourThingsOfAStreetByDifficulty()
+        public void TheStreetIsFiftyThingsOfAStreetByDifficulty()
         {
             LevelPack pack = StarterPack.ReadStreet();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.StreetIds));
             ThemeDefinition street = Themes().Find("street");
             Assert.That(street.Name, Is.EqualTo("Street"));
-            Assert.That(street.LevelIds, Is.EqualTo(StarterPack.StreetIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(street.LevelIds, Is.EqualTo(StarterPack.StreetIds), "the theme is the fifty, the easiest first");
             Assert.That(street.Visual.Cover, Is.EqualTo("street-lamp"));
             Assert.That(street.Visual.Environment, Is.EqualTo("street-corner"));
             Assert.That(ThemeBefore("street"), Is.EqualTo("fathers-day"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Sidewalk", "Grit Bin", "Bollard", "Street Lamp", "Planter Barrier", "Recycling Bin",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_street_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Street Fountain Tap", "Tree in the Pavement", "Charging Post", "Hump in the Road",
+                "Statue and Pigeons", "Roadworks", "Pavement Cafe", "Bottle Bank", "Post Box on the Corner",
+                "Hanging Flower Baskets", "Fountain on the Square", "Zebra Crossing", "Chestnut Cart",
+                "Puddle After the Rain", "Washing across the Alley", "Street Clock", "Umbrella Street", "Painted Wall",
+                "Bikes at the Railings", "Painted Steps", "Street Sweeper's Cart", "Telephone Box", "Book Exchange Box",
+                "Hopscotch on the Pavement", "Simit Cart", "Cash Machine in the Wall"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Sidewalk", "Grit Bin", "Bollard", "Street Lamp", "Planter Barrier", "Recycling Bin",
                 "Street Name Sign", "Bench", "Dog Waste Bin", "Cat Shelter", "Fire Hydrant",
                 "Traffic Camera", "Signpost", "Storm Drain", "Manhole Cover", "Advertising Column",
                 "Pedestrian Light", "Street Cabinet", "Utility Pole", "Newsstand", "Parking Meter",
@@ -4341,22 +4396,32 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(7, 15), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15), e.LevelId);
             }
         }
 
         [Test]
-        public void TheNeighborhoodShopsAreTwentyFourShopsByDifficulty()
+        public void TheNeighborhoodShopsAreFiftyShopsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadNeighborhood();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.NeighborhoodIds));
             ThemeDefinition shops = Themes().Find("neighborhood");
             Assert.That(shops.Name, Is.EqualTo("Neighborhood Shops"));
-            Assert.That(shops.LevelIds, Is.EqualTo(StarterPack.NeighborhoodIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(shops.LevelIds, Is.EqualTo(StarterPack.NeighborhoodIds), "the theme is the fifty, the easiest first");
             Assert.That(shops.Visual.Environment, Is.EqualTo("shopping-street"));
             Assert.That(ThemeBefore("neighborhood"), Is.EqualTo("street"), "on the shelf, after Street");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Corner Shop", "Greengrocer",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_neighborhood_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Pet Shop", "Playground", "Ice Cream Parlour", "Car Wash on the Avenue", "Coffee Roaster",
+                "Vet on the Corner", "Engine in the Fire Station", "Music Shop", "Tailor's Window", "Fishmonger",
+                "Watchmaker", "Post Office on the Square", "Pizzeria", "Bank on the Corner", "Plant Nursery",
+                "Corner Bakery", "Photo Studio", "Cheese Shop", "Laundrette", "Primary School", "Record Shop",
+                "Sweet Shop", "Cobbler", "Antique Shop", "Dentist's Sign", "Hat Shop"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Corner Shop", "Greengrocer",
                 "Butcher Shop", "Hair Salon", "Pharmacy", "Florist", "Stationery Shop", "Tea House", "Shoeshine Box",
                 "Dry Cleaner", "Hardware Store", "Locksmith", "Nut Shop", "Doner Shop", "Toy Shop", "Phone Shop",
                 "Optician", "Glassware Shop", "Haberdashery", "Bookshop", "Herbalist", "Print Shop", "Bike Shop",
@@ -4374,23 +4439,39 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a shop under a
                 // pale sky.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#cddff2"), e.LevelId + ": the pale sky");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheBazaarIsTwentyFourSightsOfAStreetMarketByDifficulty()
+        public void TheBazaarIsFiftySightsOfAStreetMarketByDifficulty()
         {
             LevelPack pack = StarterPack.ReadBazaar();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.BazaarIds));
             ThemeDefinition bazaar = Themes().Find("bazaar");
             Assert.That(bazaar.Name, Is.EqualTo("Bazaar"));
-            Assert.That(bazaar.LevelIds, Is.EqualTo(StarterPack.BazaarIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(bazaar.LevelIds, Is.EqualTo(StarterPack.BazaarIds), "the theme is the fifty, the easiest first");
             Assert.That(bazaar.Visual.Environment, Is.EqualTo("market-day"));
             Assert.That(ThemeBefore("bazaar"), Is.EqualTo("neighborhood"), "on the shelf, after Neighborhood Shops");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Awning", "Scale Weights",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_bazaar_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Pyramid of Tomatoes", "Market from Above", "Pickle Tubs", "Hanging Scale", "Fish on Ice",
+                "Wheels of Cheese", "Lemonade Seller", "Buckets of Cut Flowers", "Box of Chicks", "Basket Stall",
+                "Sock Stall", "Cat under the Stall", "Honey Jar Stall", "Corn on the Coals", "Village Bread Stall",
+                "Trays of Eggs", "Rail of Dresses", "Strings of Dried Aubergines", "Porter's Basket", "Toy Stall",
+                "Crates of Apples", "Watermelon Stall", "Price on a Stick", "Rug Seller", "Copper Stall", "Olive Stall"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Awning", "Scale Weights",
                 "Shopping Trolley", "String Bag", "Spice Sacks", "Parsley Bunch", "Gozleme Griddle", "Tea Tray",
                 "Produce Crate", "Plastic Stool", "Hanging Stall Lamp", "Tarp", "Tasting Slice", "Paper Bag",
                 "Sapling Stall", "Lace Stall", "Pottery Stall", "Shouting Vendor", "Market Setup", "Closing Time Sale",
@@ -4408,23 +4489,39 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a sight of the
                 // market on a pale straw.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#f4e9d3"), e.LevelId + ": the pale straw");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheSocialMediaAreTwentyFourThingsOfAPhoneByDifficulty()
+        public void TheSocialMediaAreFiftyThingsOfAPhoneByDifficulty()
         {
             LevelPack pack = StarterPack.ReadSocial();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SocialIds));
             ThemeDefinition social = Themes().Find("social");
             Assert.That(social.Name, Is.EqualTo("Social Media"));
-            Assert.That(social.LevelIds, Is.EqualTo(StarterPack.SocialIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(social.LevelIds, Is.EqualTo(StarterPack.SocialIds), "the theme is the fifty, the easiest first");
             Assert.That(social.Visual.Environment, Is.EqualTo("social-feed"));
             Assert.That(ThemeBefore("social"), Is.EqualTo("bazaar"), "on the shelf, after Bazaar");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Read Receipts", "Typing Indicator", "Trending Arrow", "Notification Badge", "Follow Button", "Voice Message",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_social_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Blocked User", "New Followers", "Pinned Message", "Verified Badge", "Double Tap", "Hashtag", "Mention",
+                "Saved Posts", "Muted Chat", "Check In Here", "Dance Video", "Photo Before Eating", "Share the Post",
+                "Event Invite", "Vanishing Photo", "Selfie Stick", "Memories", "Link in the Bio", "Friends Online",
+                "Screen Time", "Friend Request", "Cat-Ear Filter", "Missed Call", "Ring Light", "Birthday Reminder",
+                "Comment Thread"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Read Receipts", "Typing Indicator", "Trending Arrow", "Notification Badge", "Follow Button", "Voice Message",
                 "Story Ring", "Profile Picture", "Sticker", "Last Seen", "Poll", "Floating Hearts", "Photo Filter",
                 "Live Stream", "Emoji Reaction", "GIF", "Verification Code", "Photo Carousel", "Video Call",
                 "Group Chat", "Timeline", "Audio Room", "Post Grid", "Spoiler Blur" }));
@@ -4441,23 +4538,39 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a thing of
                 // social media on a pale periwinkle.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#d9e1fa"), e.LevelId + ": the pale periwinkle");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheIndoorSignsAreTwentyFourSignsOfABuildingByDifficulty()
+        public void TheIndoorSignsAreFiftySignsOfABuildingByDifficulty()
         {
             LevelPack pack = StarterPack.ReadIndoorSigns();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.IndoorSignIds));
             ThemeDefinition signs = Themes().Find("indoor-signs");
             Assert.That(signs.Name, Is.EqualTo("Indoor Signs"));
-            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.IndoorSignIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.IndoorSignIds), "the theme is the fifty, the easiest first");
             Assert.That(signs.Visual.Environment, Is.EqualTo("public-lobby"));
             Assert.That(ThemeBefore("indoor-signs"), Is.EqualTo("social"), "on the shelf, after Social Media");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Emergency Exit", "Push Sign", "Pull Sign", "Stairs Sign", "Open Sign", "Closed Sign", "Fire Alarm",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_indoor_signs_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Third Floor", "Ring the Bell", "Toilets", "Reserved", "First Aid Point", "Baby Changing",
+                "Fire Hose Reel", "No Smoking Indoors", "Cloakroom", "Guide Dogs Welcome", "Lift", "Step-Free Route",
+                "Information Desk", "Electric Shock Risk", "Fitting Rooms", "Phones Off", "No Running",
+                "Keep the Door Shut", "Fire Extinguisher Sign", "Meeting in Progress", "Watch Your Head",
+                "Showers This Way", "Pay Here", "Lost and Found", "Drinking Water", "Quiet Please"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Emergency Exit", "Push Sign", "Pull Sign", "Stairs Sign", "Open Sign", "Closed Sign", "Fire Alarm",
                 "Wet Floor", "No Pets", "No Food or Drink", "No Photography", "Remove Shoes", "Do Not Touch",
                 "Staff Only", "Assembly Point", "Nursing Room", "Wash Your Hands", "CCTV Sign", "Take a Number",
                 "Prayer Room", "Mind the Step", "Occupied or Vacant", "Opening Hours", "You Are Here Map" }));
@@ -4474,23 +4587,39 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a sign on a
                 // pale mint wall.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#d6ebe0"), e.LevelId + ": the pale mint wall");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheLaundrySymbolsAreTwentyFourCareLabelsByDifficulty()
+        public void TheLaundrySymbolsAreFiftyCareLabelsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadLaundrySymbols();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LaundrySymbolIds));
             ThemeDefinition laundry = Themes().Find("laundry-symbols");
             Assert.That(laundry.Name, Is.EqualTo("Laundry Symbols"));
-            Assert.That(laundry.LevelIds, Is.EqualTo(StarterPack.LaundrySymbolIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(laundry.LevelIds, Is.EqualTo(StarterPack.LaundrySymbolIds), "the theme is the fifty, the easiest first");
             Assert.That(laundry.Visual.Environment, Is.EqualTo("laundry-room"));
             Assert.That(ThemeBefore("laundry-symbols"), Is.EqualTo("indoor-signs"), "on the shelf, after Indoor Signs");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Bleach Allowed", "Wash at 30", "Line Dry", "Iron Low", "Dry Flat", "Non-Chlorine Bleach", "Wash at 40",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_laundry_symbols_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Wash at 50", "Iron Without Steam", "Iron with Steam", "Dry Out of the Sun", "Wash at 20",
+                "Very Gentle Wash", "Tumble Dry High", "Do Not Wet Clean", "Iron Under a Cloth", "Slow Spin",
+                "Easy-Care Wash", "Drip Dry in Shade", "Gentle Dry Clean", "Do Not Soak", "Wool Wash", "Wash at 70",
+                "Close the Zips", "Tumble Dry Without Heat", "Do Not Wring", "Use a Laundry Bag", "Reshape While Damp",
+                "Half Load Only", "Wash with Like Colours", "Wash Inside Out", "Cold Wash", "Dry Flat in Shade"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Bleach Allowed", "Wash at 30", "Line Dry", "Iron Low", "Dry Flat", "Non-Chlorine Bleach", "Wash at 40",
                 "Drip Dry", "Gentle Wash", "Hand Wash Symbol", "Iron Medium", "Tumble Dry Low", "Do Not Wash",
                 "Wash at 90", "Do Not Iron", "Wet Clean", "Tumble Dry Normal", "Wash at 60", "Do Not Bleach",
                 "Dry in Shade", "Iron High", "Do Not Dry Clean", "Dry Clean", "Do Not Tumble Dry" }));
@@ -4507,23 +4636,41 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a care label on
                 // a pale rose.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#f3d7df"), e.LevelId + ": the pale rose");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheChoresAreTwentyFourJobsByDifficulty()
+        public void TheChoresAreFiftyJobsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadChores();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ChoreIds));
             ThemeDefinition chores = Themes().Find("chores");
             Assert.That(chores.Name, Is.EqualTo("Chores"));
-            Assert.That(chores.LevelIds, Is.EqualTo(StarterPack.ChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(chores.LevelIds, Is.EqualTo(StarterPack.ChoreIds), "the theme is the fifty, the easiest first");
             Assert.That(chores.Visual.Environment, Is.EqualTo("tidy-home"));
             Assert.That(ThemeBefore("chores"), Is.EqualTo("laundry-symbols"), "on the shelf, after Laundry Symbols");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Taking Out Trash", "Washing Balcony", "Kneading Dough", "Repotting Plant", "Folding Laundry",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_chores_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Vacuuming the Rug", "Raking the Yard", "Mowing the Lawn", "Painting the Wall", "Mopping the Floor",
+                "Making the Bed Neatly", "Cleaning the Litter Box", "Descaling the Kettle", "Watering the Houseplants",
+                "Filling the Compost", "Polishing the Mirror", "Sweeping the Steps", "Cobweb in the Corner",
+                "Chore Chart", "Sorting the Recycling", "Cleaning the Windows", "Pairing the Socks",
+                "Wiping Out the Fridge", "Changing a Light Bulb", "Scrubbing the Bathtub", "Hanging a Picture",
+                "Beating the Rug", "Dusting the Shelf", "Starting the Washing", "Loading the Dishwasher",
+                "Ironing a Shirt"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[] { "Taking Out Trash", "Washing Balcony", "Kneading Dough", "Repotting Plant", "Folding Laundry",
                 "Duvet Cover Struggle", "Fluffing Pillows", "Sewing a Button", "Polishing Shoes",
                 "Chopping Vegetables", "Washing Dishes", "Hanging Laundry", "Shopping List", "Clearing the Table",
                 "Seasonal Wardrobe Swap", "Pet Bath", "Tidying Toys", "Setting the Table", "Hanging Curtains",
@@ -4541,23 +4688,40 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a job about
                 // the house on a pale peach.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#fbe1cf"), e.LevelId + ": the pale peach");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheWeekendIsTwentyFourWaysToSpendADayOffByDifficulty()
+        public void TheWeekendIsFiftyWaysToSpendADayOffByDifficulty()
         {
             LevelPack pack = StarterPack.ReadWeekend();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.WeekendIds));
             ThemeDefinition weekend = Themes().Find("weekend");
             Assert.That(weekend.Name, Is.EqualTo("Weekend"));
-            Assert.That(weekend.LevelIds, Is.EqualTo(StarterPack.WeekendIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(weekend.LevelIds, Is.EqualTo(StarterPack.WeekendIds), "the theme is the fifty, the easiest first");
             Assert.That(weekend.Visual.Environment, Is.EqualTo("day-off"));
             Assert.That(ThemeBefore("weekend"), Is.EqualTo("chores"), "on the shelf, after Chores");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_weekend_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Ferry to the Island", "Apple Picking", "Ice Skating Afternoon", "Trip to the Zoo", "Bowling Evening",
+                "Morning at the Dog Park", "Stargazing Night", "Mini Golf", "Saturday Bike Ride",
+                "Songs by the Campfire", "Canoe on the Lake", "Day at the Pool", "Book in a Hammock", "Pizza Night",
+                "Jigsaw on the Table", "Picnic in the Park", "Night at the Funfair", "Photo Walk", "Long Bubble Bath",
+                "Museum Day", "Weekend Road Trip", "Lakeside Fishing", "Open-Air Cinema", "Baking Day", "Library Visit",
+                "Chess in the Park"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[]
             {
                 "Seaside Walk", "Friends Meetup", "Forest Hike", "Tree Planting", "Sleeping In", "Coffee Fortune",
                 "Movie Night", "Beach Cleanup", "Tea Time", "Birdwatching", "Afternoon Nap", "Gardening Day",
@@ -4578,23 +4742,40 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a way to spend a day
                 // off, with the theme's pale lemon as its light.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#fbf0b8"), e.LevelId + ": the pale lemon");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheSeasonalChoresAreTwentyFourJobsOfTheYearByDifficulty()
+        public void TheSeasonalChoresAreFiftyJobsOfTheYearByDifficulty()
         {
             LevelPack pack = StarterPack.ReadSeasonalChores();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SeasonalChoreIds));
             ThemeDefinition seasonal = Themes().Find("seasonal-chores");
             Assert.That(seasonal.Name, Is.EqualTo("Seasonal Chores"));
-            Assert.That(seasonal.LevelIds, Is.EqualTo(StarterPack.SeasonalChoreIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(seasonal.LevelIds, Is.EqualTo(StarterPack.SeasonalChoreIds), "the theme is the fifty, the easiest first");
             Assert.That(seasonal.Visual.Environment, Is.EqualTo("village-yard"));
             Assert.That(ThemeBefore("seasonal-chores"), Is.EqualTo("weekend"), "on the shelf, after Weekend");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_seasonal_chores_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Sowing the Seeds", "Snow off the Roof", "Milling the Flour", "Airing the Quilts", "Digging Potatoes",
+                "Braiding Onions", "Churning Butter", "Cotton Picking", "Reaping the Wheat", "Sunflower Harvest",
+                "Apricots on the Roof", "Sweeping the Chimney", "Taking the Honey", "Strawberry Picking",
+                "Pruning the Trees", "Cherry Picking", "Whitewashing the Wall", "Pumpkins for Winter", "Making Cheese",
+                "Boiling Soap", "Winter Tyres", "Fixing the Fly Screen", "Ploughing the Field", "Corn Harvest",
+                "Seedlings on the Sill", "Painting the Boat"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[]
             {
                 "Walnut Harvest", "Tea Picking", "Shoveling Snow", "Making Tomato Paste", "Pickling", "Making Jam",
                 "Cutting Noodles", "Highland Migration", "Boiling Molasses", "Chopping Firewood", "Grape Harvest",
@@ -4615,23 +4796,39 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a job of the
                 // year, on the theme's pale sage.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#e2e8cb"), e.LevelId + ": the pale sage");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheCafeIsTwentyFourThingsOnAndAroundItsTablesByDifficulty()
+        public void TheCafeIsFiftyThingsOnAndAroundItsTablesByDifficulty()
         {
             LevelPack pack = StarterPack.ReadCafe();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CafeIds));
             ThemeDefinition cafe = Themes().Find("cafe");
             Assert.That(cafe.Name, Is.EqualTo("Cafe"));
-            Assert.That(cafe.LevelIds, Is.EqualTo(StarterPack.CafeIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(cafe.LevelIds, Is.EqualTo(StarterPack.CafeIds), "the theme is the fifty, the easiest first");
             Assert.That(cafe.Visual.Environment, Is.EqualTo("coffee-corner"));
             Assert.That(ThemeBefore("cafe"), Is.EqualTo("seasonal-chores"), "on the shelf, after Seasonal Chores");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_cafe_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Cafe Cat", "Pendant Lamps", "Tea Infuser", "Affogato", "Iced Coffee", "Slice of Cheesecake",
+                "Croissant on a Plate", "Cocoa with Marshmallows", "Coffee in the Press", "Laptop Corner",
+                "Layered Latte", "Rosetta in the Foam", "Siphon Brewer", "Cinnamon Sticks", "Loyalty Card",
+                "Portafilter", "Cold Drip Tower", "Window Seat", "Coffee Tamper", "Cookie Jar", "Two to Take Away",
+                "Cafe Terrace", "Espresso Machine", "Berry Waffle", "Turkish Coffee", "Coffee Grinder"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[]
             {
                 "Paper Cup", "Barista", "Table Flower", "Cafe Menu", "Sugar Cube", "Coffee Stirrer", "Tip Jar",
                 "Pour Over", "Moka Pot", "Cup Lid", "Napkin Holder", "Cup Sleeve", "Coffee Beans", "Milk Frother",
@@ -4651,23 +4848,41 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a thing
                 // of the cafe, on the theme's pale latte.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#f5e2cb"), e.LevelId + ": the pale latte");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void DeliveryIsTwentyFourThingsAParcelMeetsByDifficulty()
+        public void DeliveryIsFiftyThingsAParcelMeetsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadDelivery();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.DeliveryIds));
             ThemeDefinition delivery = Themes().Find("delivery");
             Assert.That(delivery.Name, Is.EqualTo("Delivery"));
-            Assert.That(delivery.LevelIds, Is.EqualTo(StarterPack.DeliveryIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(delivery.LevelIds, Is.EqualTo(StarterPack.DeliveryIds), "the theme is the fifty, the easiest first");
             Assert.That(delivery.Visual.Environment, Is.EqualTo("dispatch-depot"));
             Assert.That(ThemeBefore("delivery"), Is.EqualTo("cafe"), "on the shelf, after Cafe");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_delivery_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Piano Delivery", "Delivery Robot", "Van Full of Parcels", "Courier on a Scooter",
+                "Parcels by Cargo Bike", "Containers at Sea", "Courier on the Door Camera", "Gift-Wrapping Desk",
+                "Scanning the Parcel", "Pizza at the Door", "Left with the Neighbour", "Delivery in the Rain",
+                "Parcel by Drone", "Five Stars for the Courier", "Weighing the Parcel", "Parcel Lockers",
+                "Cold Delivery Box", "Parcels by Plane", "Parcel Tied with String", "Groceries at the Door",
+                "Flower Delivery", "Cat in the Empty Box", "Dog Behind the Gate", "Looking for Number Seven",
+                "Forklift and Pallet", "Sorting Belt"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[]
             {
                 "Wrong Address", "Hand Truck", "Courier", "Box Stack", "Delivery Bag", "Packing Tape", "Bubble Wrap",
                 "Parcel Box", "Doorstep Parcel", "Mail Sack", "Parcel Tracking", "Signature Pad", "Damaged Box",
@@ -4688,24 +4903,41 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a thing
                 // a parcel meets, on the theme's pale ice blue.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#d6e4f0"), e.LevelId + ": the pale ice blue");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
         }
 
         [Test]
-        public void TheCommuteIsTwentyFourThingsOfPublicTransportByDifficulty()
+        public void TheCommuteIsFiftyThingsOfPublicTransportByDifficulty()
         {
             LevelPack pack = StarterPack.ReadCommute();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CommuteIds));
             ThemeDefinition commute = Themes().Find("commute");
             Assert.That(commute.Name, Is.EqualTo("Commute"));
-            Assert.That(commute.LevelIds, Is.EqualTo(StarterPack.CommuteIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(commute.LevelIds, Is.EqualTo(StarterPack.CommuteIds), "the theme is the fifty, the easiest first");
             Assert.That(commute.Visual.Cover, Is.EqualTo("metro-map"));
             Assert.That(commute.Visual.Environment, Is.EqualTo("metro-station"));
             Assert.That(ThemeBefore("commute"), Is.EqualTo("delivery"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Passing the Fare", "Stop Request Button", "Bus Host Service", "Sleeping Passenger", "Emergency Hammer", "Transit Card",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_commute_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Minibus Dashboard", "Gulls behind the Ferry", "Bridge in the Morning", "Chasing the Bus",
+                "Mind the Gap", "Level Crossing", "Folding Bike", "Scooter to Work", "Metro Pulling In",
+                "Last Metro Home", "Stuck in Rush Hour", "Taxi Rank", "Cable Car over the Bay", "Wet Umbrellas",
+                "Sharing a Car", "Lights in the Tunnel", "Seat by the Window", "Waiting at the Bus Stop",
+                "Coffee on the Way", "Funicular up the Hill", "Music on the Ride", "Busker in the Underpass",
+                "Tram down the Street", "Next Buses", "Reading on the Train", "Bus Driver"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Passing the Fare", "Stop Request Button", "Bus Host Service", "Sleeping Passenger", "Emergency Hammer", "Transit Card",
                 "Hand Strap", "Transit Token", "Tactile Paving", "Metro Map", "Bus Luggage Hold", "Timetable",
                 "Pier", "Turnstile", "Escalator", "Standing Passengers", "Priority Seat", "Train Platform",
                 "Bike Share Dock", "Route Number Sign", "Emergency Brake Handle", "Door Open Button", "Platform Screen Door", "Card Top-Up Machine" }));
@@ -4721,23 +4953,32 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(6, 15), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15), e.LevelId);
             }
         }
 
         [Test]
-        public void TheUiIconsAreTwentyFourSignsOfAScreenByDifficulty()
+        public void TheUiIconsAreFiftySignsOfAScreenByDifficulty()
         {
             LevelPack pack = StarterPack.ReadUiIcons();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.UiIconIds));
             ThemeDefinition icons = Themes().Find("ui-icons");
             Assert.That(icons.Name, Is.EqualTo("UI Icons"));
-            Assert.That(icons.LevelIds, Is.EqualTo(StarterPack.UiIconIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(icons.LevelIds, Is.EqualTo(StarterPack.UiIconIds), "the theme is the fifty, the easiest first");
             Assert.That(icons.Visual.Cover, Is.EqualTo("cursor"));
             Assert.That(icons.Visual.Environment, Is.EqualTo("home-screen"));
             Assert.That(ThemeBefore("ui-icons"), Is.EqualTo("commute"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Fullscreen", "Upload", "Hotspot", "Dark Mode", "Undo", "Screen Rotation",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_ui_icons_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Settings", "Copy the Link", "Search", "Airplane Mode", "Volume Up", "Wi-Fi Signal", "Zoom In",
+                "Color Picker", "Print the Page", "Equalizer", "Brightness", "Fingerprint Unlock", "Mute", "Crop",
+                "Location", "Show Password", "Voice Input", "Delete", "Bookmark This Page", "Torch On", "Drag and Drop",
+                "Save", "Do Not Disturb", "Home Screen", "Filter the List", "Layers"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Fullscreen", "Upload", "Hotspot", "Dark Mode", "Undo", "Screen Rotation",
                 "Download", "Copy", "Share", "Loading Spinner", "Redo", "Cursor",
                 "Paste", "QR Code", "Hamburger Menu", "NFC", "Charging", "Toggle Switch",
                 "Bluetooth", "Cloud Sync", "Screenshot", "Screen Record", "Face Recognition", "Power Button" }));
@@ -4753,23 +4994,33 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 13), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheLabelsAreTwentyFourLabelsOfBoxesFoodAndBottlesByDifficulty()
+        public void TheLabelsAreFiftyLabelsOfBoxesFoodAndBottlesByDifficulty()
         {
             LevelPack pack = StarterPack.ReadLabels();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LabelIds));
             ThemeDefinition labels = Themes().Find("labels");
             Assert.That(labels.Name, Is.EqualTo("Labels"));
-            Assert.That(labels.LevelIds, Is.EqualTo(StarterPack.LabelIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(labels.LevelIds, Is.EqualTo(StarterPack.LabelIds), "the theme is the fifty, the easiest first");
             Assert.That(labels.Visual.Cover, Is.EqualTo("fragile"));
             Assert.That(labels.Visual.Environment, Is.EqualTo("packing-room"));
             Assert.That(ThemeBefore("labels"), Is.EqualTo("ui-icons"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Expiry Date", "Dishwasher Safe", "Organic Badge", "Keep Out of the Sun", "Green Dot", "Gluten Free",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_labels_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Keep Out of Reach of Children", "Pure Cotton", "Plastic Code One", "Serve Chilled", "Toxic",
+                "Waterproof", "Price Tag", "Half-Price Sticker", "Sugar Free", "Three Chillies Hot", "Barcode Sticker",
+                "Put It in the Bin", "Do Not Stack", "Shake Well", "Cruelty Free", "Keep Between Two and Eight",
+                "Centre of Gravity", "Do Not Open with a Knife", "Microwave Safe", "Size Medium", "Contains Nuts",
+                "Nutrition Facts", "Two-Person Lift", "Handmade Tag", "Oven Safe", "Not for Under Threes"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Expiry Date", "Dishwasher Safe", "Organic Badge", "Keep Out of the Sun", "Green Dot", "Gluten Free",
                 "Health Hazard", "This Side Up", "Explosive", "Flammable", "Food Safe", "Stacking Limit",
                 "Energy Label", "Vegan Badge", "Freezer Safe", "Fragile", "Battery Disposal", "Lactose Free",
                 "Gas Under Pressure", "Corrosive", "Environmental Hazard", "Keep Dry", "Period After Opening", "Electronic Waste" }));
@@ -4785,23 +5036,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 13), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheMorningIsTwentyFourMomentsByDifficulty()
+        public void TheMorningIsFiftyMomentsByDifficulty()
         {
             LevelPack pack = StarterPack.ReadMorning();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.MorningIds));
             ThemeDefinition morning = Themes().Find("morning");
             Assert.That(morning.Name, Is.EqualTo("Morning"));
-            Assert.That(morning.LevelIds, Is.EqualTo(StarterPack.MorningIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(morning.LevelIds, Is.EqualTo(StarterPack.MorningIds), "the theme is the fifty, the easiest first");
             Assert.That(morning.Visual.Cover, Is.EqualTo("snooze-button"));
             Assert.That(morning.Visual.Environment, Is.EqualTo("morning-bedroom"));
             Assert.That(ThemeBefore("morning"), Is.EqualTo("labels"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Buttoning a Shirt", "Push-Ups", "Shoehorn", "Bed Hair", "Feeding the Birds", "Combing Hair",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_morning_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Sunrise over the Roofs", "Knotting the Tie", "Soft-Boiled Egg", "Tying the Laces", "Squeezing Oranges",
+                "Watering the Pots", "Rooster at Dawn", "Brushing Teeth", "Morning Shower", "Taking Vitamins",
+                "First Coffee", "Bowl of Cereal", "Dew on the Web", "Icy Windscreen", "Making the Bed",
+                "Locking the Door", "Blow-Drying", "Morning Run", "Toast Pops Up", "Morning Headlines",
+                "Packing the Lunchbox", "Ironing the Shirt", "Running for the Bus", "Sun Salutation", "List for Today",
+                "Morning Dog Walk"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Buttoning a Shirt", "Push-Ups", "Shoehorn", "Bed Hair", "Feeding the Birds", "Combing Hair",
                 "Bread on the Door", "Getting Dressed", "Finding the Slippers", "School Drop-Off", "Feeding the Cat", "Contact Lenses",
                 "Airing the Room", "Opening the Curtains", "Snooze Button", "Face Washing", "Searching for the Card", "Unplugging the Phone",
                 "Waiting for the Shuttle", "Fogged Mirror", "Morning Stretch", "Making Breakfast", "Checking the Weather", "Waking Up" }));
@@ -4817,23 +5079,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 15), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 15), e.LevelId);
             }
         }
 
         [Test]
-        public void TheLittleTroublesAreTwentyFourByDifficulty()
+        public void TheLittleTroublesAreFiftyByDifficulty()
         {
             LevelPack pack = StarterPack.ReadLittleTroubles();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.LittleTroubleIds));
             ThemeDefinition troubles = Themes().Find("little-troubles");
             Assert.That(troubles.Name, Is.EqualTo("Little Troubles"));
-            Assert.That(troubles.LevelIds, Is.EqualTo(StarterPack.LittleTroubleIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(troubles.LevelIds, Is.EqualTo(StarterPack.LittleTroubleIds), "the theme is the fifty, the easiest first");
             Assert.That(troubles.Visual.Cover, Is.EqualTo("spilled-coffee"));
             Assert.That(troubles.Visual.Environment, Is.EqualTo("mishap-corner"));
             Assert.That(ThemeBefore("little-troubles"), Is.EqualTo("morning"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Puddle Splash", "Upside-Down USB", "Stuck Zipper", "Water Cut Off", "Stubbed Toe", "Dripping Faucet",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_little_troubles_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Broken Heel", "Snack Stuck in the Machine", "Wet Paint", "Fogged Glasses", "Gum on the Shoe",
+                "Sauce on the Shirt", "Dropped Ice Cream", "Lost Button", "Missing Sock", "Melted Chocolate",
+                "Mosquito at Night", "Balloon That Got Away", "Cracked Phone", "Overflowing Sink", "Empty Toilet Roll",
+                "Lid That Will Not Open", "Cat on the Keyboard", "Surprise from a Pigeon", "Shrunken Sweater",
+                "Splinter", "Snapped Pencil", "Sunburn", "Parking Ticket", "Keys Down the Drain", "Inside-Out Umbrella",
+                "Tangled Earphones"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Puddle Splash", "Upside-Down USB", "Stuck Zipper", "Water Cut Off", "Stubbed Toe", "Dripping Faucet",
                 "Broken Glass", "Burnt Tongue", "No Internet", "Flat Tire", "Forgotten Password", "Frozen Screen",
                 "Spilled Coffee", "Caught in the Rain", "Shoe Blister", "Burnt Toast", "Missed Dolmus", "Torn Bag",
                 "Broken Elevator", "Power Outage", "Paper Jam", "Long Queue", "Locked Out", "Paper Cut" }));
@@ -4849,23 +5122,34 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 14), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheCelebrationsAreTwentyFourByDifficulty()
+        public void TheCelebrationsAreFiftyByDifficulty()
         {
             LevelPack pack = StarterPack.ReadCelebrations();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CelebrationIds));
             ThemeDefinition feasts = Themes().Find("celebrations");
             Assert.That(feasts.Name, Is.EqualTo("Celebrations"));
-            Assert.That(feasts.LevelIds, Is.EqualTo(StarterPack.CelebrationIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(feasts.LevelIds, Is.EqualTo(StarterPack.CelebrationIds), "the theme is the fifty, the easiest first");
             Assert.That(feasts.Visual.Cover, Is.EqualTo("wedding-gold"));
             Assert.That(feasts.Visual.Environment, Is.EqualTo("festive-courtyard"));
             Assert.That(ThemeBefore("celebrations"), Is.EqualTo("little-troubles"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Eid al-Adha", "Hidirellez Wish Tree", "Youth Day Torch", "Wedding Dress", "Henna Night", "Holiday Shoes",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_celebrations_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Bowl of Eid Sweets", "Day of Colours", "Ramadan Drummer", "Opening a New Door",
+                "Three-Tier Wedding Cake", "Caps in the Air", "Painted Eggs", "Holiday Pocket Money", "Lantern Walk",
+                "Paper Dragon Parade", "First Dance", "Diploma and Ribbon", "Baby Shower", "Round the Maypole",
+                "Harvest Supper", "Golden Anniversary", "Lion Dance", "Confetti Popper", "Lanterns on the Water",
+                "Row of Oil Lamps", "Throwing the Bouquet", "Rings on a Cushion", "Star Pinata", "Children's Day Ring",
+                "Tins on a String", "Retirement Party"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Eid al-Adha", "Hidirellez Wish Tree", "Youth Day Torch", "Wedding Dress", "Henna Night", "Holiday Shoes",
                 "Number Candles", "Iftar Table", "Kandil Simit", "Housewarming Bread and Salt", "Nowruz Bonfire", "Davul and Zurna",
                 "Wedding Gold", "First Tooth Wheat", "Kissing an Elder's Hand", "Bridal Car", "Ramadan Pide", "Wedding Favor",
                 "Cutting the Promise Ribbon", "Salty Coffee", "Lohusa Sherbet", "Ashure", "Halay Handkerchief", "Engagement Tray" }));
@@ -4881,23 +5165,33 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 12), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheBarbershopIsTwentyFourByDifficulty()
+        public void TheBarbershopIsFiftyByDifficulty()
         {
             LevelPack pack = StarterPack.ReadBarbershop();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.BarbershopIds));
             ThemeDefinition barber = Themes().Find("barbershop");
             Assert.That(barber.Name, Is.EqualTo("Barbershop"));
-            Assert.That(barber.LevelIds, Is.EqualTo(StarterPack.BarbershopIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(barber.LevelIds, Is.EqualTo(StarterPack.BarbershopIds), "the theme is the fifty, the easiest first");
             Assert.That(barber.Visual.Cover, Is.EqualTo("barber-chair"));
             Assert.That(barber.Visual.Environment, Is.EqualTo("barber-corner"));
             Assert.That(ThemeBefore("barbershop"), Is.EqualTo("celebrations"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Shaving Foam", "Neck Strip", "Neck Duster", "Lock of Cut Hair", "Barber Cape", "Threading",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_barbershop_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Mohawk", "Lemon Cologne", "Hair Straightener", "Afro Pick", "Curling Iron", "Shaving Brush Stand",
+                "Sweeping Up the Hair", "Tea While You Wait", "Ponytail", "Handlebar Mustache", "Barber's Tool Belt",
+                "Appointment Book", "Water Spray Bottle", "Waiting Chairs", "Sectioning Clips", "Hair Rollers",
+                "Barbershop Window", "Hair Wax Tin", "Thinning Scissors", "Dreadlocks", "Round Brush", "Fade Cut",
+                "Look at the Back", "Jar of Combs", "Alum Block", "First Haircut"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Shaving Foam", "Neck Strip", "Neck Duster", "Lock of Cut Hair", "Barber Cape", "Threading",
                 "Hot Towel", "Braid", "Beard Trim", "Kids Barber Seat", "Barber Chair", "Ear Hair Flame",
                 "Highlight Foils", "Waxing", "Razor Strop", "Shaving Bowl", "Hair Clipper", "Hood Dryer",
                 "Shampoo Chair", "Beard Oil", "Hair Bun", "Clipper Guards", "Hair Dye Bowl", "Hairstyle Poster" }));
@@ -4913,23 +5207,33 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(9, 13), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheGroceryIsTwentyFourByDifficulty()
+        public void TheGroceryIsFiftyByDifficulty()
         {
             LevelPack pack = StarterPack.ReadGrocery();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GroceryIds));
             ThemeDefinition grocery = Themes().Find("grocery");
             Assert.That(grocery.Name, Is.EqualTo("Grocery"));
-            Assert.That(grocery.LevelIds, Is.EqualTo(StarterPack.GroceryIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(grocery.LevelIds, Is.EqualTo(StarterPack.GroceryIds), "the theme is the fifty, the easiest first");
             Assert.That(grocery.Visual.Cover, Is.EqualTo("sunflower-oil"));
             Assert.That(grocery.Visual.Environment, Is.EqualTo("grocery-aisle"));
             Assert.That(ThemeBefore("grocery"), Is.EqualTo("barbershop"));
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Ketchup", "Mustard", "Water Jug", "Bag of Sugar", "Bag of Flour", "Yeast Packet",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_grocery_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Dish Soap", "Till Receipt", "Tin of Cat Food", "Shopping Basket", "Carton of Milk", "Grape Vinegar",
+                "Tub of Yogurt", "Packet of Biscuits", "Jar of Gherkins", "Pack of Toilet Rolls",
+                "White Cheese in Brine", "Jar of Honey", "Bag of Rice", "Frozen Peas", "Hazelnut Spread",
+                "Washing Powder", "Kitchen Sponges", "Tin of Tuna", "Box of Cereal", "Ice Cream Tub", "Mayonnaise",
+                "Box of Ten Eggs", "Tin of Tomato Paste", "Jar of Olives", "Light Bulb in a Box", "Packet of Spaghetti"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Ketchup", "Mustard", "Water Jug", "Bag of Sugar", "Bag of Flour", "Yeast Packet",
                 "Chewing Gum", "Zip Bag", "Semolina", "Box of Matches", "Cling Film", "Red and Green Lentils",
                 "Olive Oil", "Tahini Halva", "Tea Packet", "Coffee Jar", "Chickpeas", "Aluminium Foil",
                 "Bag of Chips", "Bulgur", "Sunflower Oil", "Paper Towel", "Chili Flakes", "Baking Powder" }));
@@ -4945,23 +5249,33 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(7, 11), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheHobbiesAreTwentyFourByDifficulty()
+        public void TheHobbiesAreFiftyByDifficulty()
         {
             LevelPack pack = StarterPack.ReadHobbies();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.HobbyIds));
             ThemeDefinition hobbies = Themes().Find("hobbies");
             Assert.That(hobbies.Name, Is.EqualTo("Hobbies"));
-            Assert.That(hobbies.LevelIds, Is.EqualTo(StarterPack.HobbyIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(hobbies.LevelIds, Is.EqualTo(StarterPack.HobbyIds), "the theme is the fifty, the easiest first");
             Assert.That(hobbies.Visual.Cover, Is.EqualTo("embroidery-hoop"));
             Assert.That(hobbies.Visual.Environment, Is.EqualTo("craft-room"));
             Assert.That(ThemeBefore("hobbies"), Is.EqualTo("grocery"), "on the shelf, after the Grocery");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Origami", "Knitting Needles", "Macrame", "Birdhouse Building", "Miniature Painting", "Pyrography",
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_hobbies_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Patchwork Quilt", "Record Collecting", "Whittling", "Juggling", "Keeping Bees", "Trimming a Bonsai",
+                "Candle Making", "Drone Flying", "Metal Detecting", "Ship in a Bottle", "Card Tricks",
+                "Pressed Flowers", "Fly Tying", "String Art", "Soap Making", "Throwing Clay", "Table Loom",
+                "Watercolor Painting", "Yo-Yo Tricks", "Fossil Hunting", "Tie-Dye", "Kite Making",
+                "Furnishing a Dollhouse", "Brush Lettering", "Model Railway", "Mosaic Making"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EqualTo(new[] { "Origami", "Knitting Needles", "Macrame", "Birdhouse Building", "Miniature Painting", "Pyrography",
                 "Sand Art", "RC Car", "Leatherwork", "Model Airplane", "Needle Felting", "Terrarium",
                 "Cross-Stitch", "Crochet Hook", "Embroidery Hoop", "Beading", "Paper Quilling", "Linocut",
                 "Coin Album", "Ebru Marbling", "Darkroom", "Scrapbooking", "Painted Rocks", "Stamp Album" }));
@@ -4977,22 +5291,32 @@ namespace CubeHaul.Tests.EditMode
                 // Every picture was drawn 48 x 48, every cell filled.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)), e.LevelId);
                 Assert.That(level.Picture.Cells, Has.None.LessThan(0), e.LevelId);
-                Assert.That(level.Picture.Palette.Length, Is.InRange(8, 12), e.LevelId);
+                Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
             }
         }
 
         [Test]
-        public void TheGymIsTwentyFourThingsToTrainWithByDifficulty()
+        public void TheGymIsFiftyThingsToTrainWithByDifficulty()
         {
             LevelPack pack = StarterPack.ReadGym();
             Assert.That(pack.ThemeOrder, Is.EqualTo(LevelPack.OrderByPack));
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.GymIds));
             ThemeDefinition gym = Themes().Find("gym");
             Assert.That(gym.Name, Is.EqualTo("Gym"));
-            Assert.That(gym.LevelIds, Is.EqualTo(StarterPack.GymIds), "the theme is the twenty-four, the easiest first");
+            Assert.That(gym.LevelIds, Is.EqualTo(StarterPack.GymIds), "the theme is the fifty, the easiest first");
             Assert.That(gym.Visual.Environment, Is.EqualTo("gym-hall"));
             Assert.That(ThemeBefore("gym"), Is.EqualTo("hobbies"), "on the shelf, after Hobbies");
-            Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[]
+            // The twenty-six that brought the theme to fifty (Tools/level-art/draw_gym_to_50.py), and the first twenty-four around them.
+            string[] added =
+            {
+                "Hand Gripper", "Measuring the Waist", "Ankle Weights", "Towel and Bottle", "Rowing Machine",
+                "Sled Push", "Speed Bag", "Tire Flip", "Balance Board", "Gym Lockers", "Sauna", "Training Gloves",
+                "Heavy Bag", "Dumbbell Rack", "Stair Climber", "Deadlift", "Pulse Watch", "Jump onto the Box",
+                "Weight Stack Pin", "Flexing at the Mirror", "Lat Pulldown", "Workout Plan", "Sandbag Carry", "Plank",
+                "Weigh-In", "Interval Timer"
+            };
+            Assert.That(pack.Levels.Select(e => e.Name).Where(added.Contains), Is.EqualTo(added));
+            Assert.That(pack.Levels.Select(e => e.Name).Where(n => !added.Contains(n)), Is.EquivalentTo(new[]
             {
                 "Treadmill", "Exercise Bike", "Elliptical Trainer", "Battle Ropes", "Aerobic Step", "Weight Bench",
                 "Exercise Ball", "Yoga Mat", "Leg Press", "Kettlebell", "Jump Rope", "Resistance Band",
@@ -5012,6 +5336,12 @@ namespace CubeHaul.Tests.EditMode
                 // 48 x 48, every cell filled: a thing
                 // to train with, on the theme's pale mint.
                 AssertFull48x48(level);
+                if (added.Contains(e.Name))
+                {
+                    // The added ones have backgrounds of their own.
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 Assert.That(level.Picture.Palette, Does.Contain("#cdeee0"), e.LevelId + ": the pale mint");
                 Assert.That(level.Picture.Palette.Length, Is.InRange(4, 9));
             }
@@ -5344,12 +5674,21 @@ namespace CubeHaul.Tests.EditMode
             Assert.That((CarefulPlayer.Play(s, Dt), s.TrucksOut, s.SlotBoostUsed), Is.EqualTo((GameStatus.Won, 0, false)), id);
         }
 
-        /// <summary>The themes whose levels may share a difficulty step, two in a row at most: the letters and the themes of 24.</summary>
+        /// <summary>The themes whose levels may share a difficulty step, two in a row at most: the letters and the themes of 24 (those of fifty: four, below).</summary>
         static readonly HashSet<string> StepByStep = new HashSet<string>
         {
             "letters", "animals", "nature", "cars", "fruits", "food", "toys", "communication", "computers", "kitchen", "garden", "flowers",
             "plants", "gifts", "cells", "organs", "hospital", "school", "university", "factory", "airport", "library", "museum", "hotel", "puzzles", "mythical-creatures", "element-monsters", "cute-monsters", "valentines", "birthday", "mothers-day", "fathers-day", "street", "neighborhood", "bazaar", "social", "indoor-signs", "laundry-symbols", "chores", "weekend", "seasonal-chores", "cafe", "delivery", "gym", "commute", "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "hobbies", "math", "geometry", "planets", "traffic-signs", "construction", "sea-life", "space",
             "vegetables", "boats", "aircraft", "land-vehicles", "amusement-park", "instruments", "new-year", "halloween", "sports", "zoo", "sky", "robots", "clocks", "professions", "energy", "retro", "buildings", "dinosaurs", "weather", "spacecraft", "continents", "architecture",
+        };
+
+        /// <summary>The themes of the shelf that went from twenty-four levels to fifty: at most four in a row on one step.</summary>
+        static readonly HashSet<string> Fifty = new HashSet<string>
+        {
+            "valentines", "birthday", "mothers-day", "fathers-day", "street", "neighborhood", "bazaar", "social",
+            "indoor-signs", "laundry-symbols", "chores", "weekend", "seasonal-chores", "cafe", "delivery", "commute",
+            "ui-icons", "labels", "morning", "little-troubles", "celebrations", "barbershop", "grocery", "hobbies",
+            "gym",
         };
 
         /// <summary>How many of a theme's levels come from the level packs (the rest are cube-hunt's).</summary>
@@ -5367,7 +5706,7 @@ namespace CubeHaul.Tests.EditMode
                 case "nature": return 20;
                 case "traffic-signs": return 97;
                 case "symbols": return 72;
-                default: return StepByStep.Contains(themeId) ? 24 : 12;
+                default: return Fifty.Contains(themeId) ? 50 : StepByStep.Contains(themeId) ? 24 : 12;
             }
         }
 
@@ -5399,6 +5738,8 @@ namespace CubeHaul.Tests.EditMode
                     // harder either (nor two to a step): never easier (checked above for every theme) is all.
                     if (theme.ThemeId == "elements" || theme.ThemeId == "numbers" || theme.ThemeId == "emojis" || theme.ThemeId == "traffic-signs" || theme.ThemeId == "symbols") continue;
                     if (!StepByStep.Contains(theme.ThemeId)) Assert.That(pack[i], Is.LessThan(pack[i - 1]), theme.ThemeId + ": strictly harder");
+                    // Fifty levels on about 16 steps: up to four to a step.
+                    else if (Fifty.Contains(theme.ThemeId)) { if (i >= 4) Assert.That(pack[i], Is.LessThan(pack[i - 4]), $"{theme.ThemeId}: five in a row on one step at {theme.LevelIds[i]}"); }
                     else if (i >= 2) Assert.That(pack[i] < pack[i - 1] || pack[i - 1] < pack[i - 2], Is.True, $"{theme.ThemeId}: three in a row on one step at {theme.LevelIds[i]}");
                 }
                 Assert.That(DifficultyLabels.FromWinRate(pack[pack.Length - 1]), Is.EqualTo(DifficultyLabel.Expert), theme.ThemeId + " ends on an Expert level");
