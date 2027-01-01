@@ -354,7 +354,7 @@ dakikada çökme yok. Sonuçlar telefon modeliyle birlikte belgede.
 
 **Durum (27 Aralık 2026):** Yapıldı. `-8` ve sonradan gelen `-9` birlikte eklendi: 1140 bölüm, 100'ü oyunda, 1040'ı rafta
 ([LEVEL_PACK.md](LEVEL_PACK.md)). 28 karakterden uzun 617 ad önce kısaltıldı. Görev 62 ve 68 beklenmedi: açılış süresi bu
-bölümlerle ölçülmedi, Görev 62 yapılırken 929 bölüm ve 4350 zorluk dosyasıyla ölçülmeli.
+bölümlerle ölçülmedi, Görev 62 yapılırken 941 bölüm ve 4410 zorluk dosyasıyla ölçülmeli.
 
 **Neden:** `LevelsToBeAdded/active-theme-expansion-8` 57 temada 570 bölümle bekliyor: 50'si oyundaki temalar, 520'si raf için.
 Acil değil: oyunda 1x hızda yaklaşık 250 saatlik içerik var (20 resimlik örneklemden tahmin). Yeni bölümler Theme Master'ı

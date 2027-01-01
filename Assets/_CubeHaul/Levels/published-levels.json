@@ -930,6 +930,18 @@
     { "levelId": "brake-disc", "themeId": "cars", "sha256": "24acaee96532f62861f7d902c9f2ff368248404771590e92d9b633909a96b739" },
     { "levelId": "air-freshener", "themeId": "cars", "sha256": "68fba4f5716452601fa5aae382b6dad01d394fc96aeacf1f62959358e0abcb81" },
     { "levelId": "fuzzy-dice", "themeId": "cars", "sha256": "bd8f1f56881ab76181fb48d550eed8ee7e7105287bbd0dd7bef6c90435181c6b" },
-    { "levelId": "child-seat", "themeId": "cars", "sha256": "f53be54eeecc077be0406f75d348a7502d7a0306dc623d0ab4e5db554085fc12" }
+    { "levelId": "child-seat", "themeId": "cars", "sha256": "f53be54eeecc077be0406f75d348a7502d7a0306dc623d0ab4e5db554085fc12" },
+    { "levelId": "doner", "themeId": "food", "sha256": "1fbaa8ee84dcb1f4cb3c78abc5690e8ad1a11883c1f4cc2612026733859c82b6" },
+    { "levelId": "iskender", "themeId": "food", "sha256": "65a846dd24ee1da76c247bf1bbbac132cccd66bf8a0b1ad9fb0bb046d1a8332f" },
+    { "levelId": "yaprak-sarma", "themeId": "food", "sha256": "b0f0e476a1d078112afba610d7b36ec3ea6e805422de2f7990a6d466421c9860" },
+    { "levelId": "icli-kofte", "themeId": "food", "sha256": "18f1b4a49e5a563b54ac97ed59442015d496b138eebfd342b43fe3a6a54360bb" },
+    { "levelId": "ramen", "themeId": "food", "sha256": "ca4e795ad982d4fa4eb0c78a0c8725568ec1cd209f7132674fbcaf4b7b417463" },
+    { "levelId": "spaghetti-and-meatballs", "themeId": "food", "sha256": "eea15ab5ccba4f0ec6eec37f6623052472441dcafbe3fb723172cf1c4d1ad92b" },
+    { "levelId": "dim-sum", "themeId": "food", "sha256": "be29f83f7f2825fd19ee936496d25b41446985a4967baddc951bece17ce421e7" },
+    { "levelId": "t-bone-steak", "themeId": "food", "sha256": "5322c52ebec52d1e05251a3f82d80aa3b9a39d81cb980225cec02ea86b1c0491" },
+    { "levelId": "roast-chicken", "themeId": "food", "sha256": "200605bb65eb3204f1ad4d35c49cafd944e81f9b101cf4bba3b2d072fafc0716" },
+    { "levelId": "tiramisu", "themeId": "food", "sha256": "6992d9117f55d5c7579e54fc71b6ce0c53fe1ba9f5b0fbdc24473a428e37bde2" },
+    { "levelId": "profiteroles", "themeId": "food", "sha256": "c565a835c21e3e4c653fb04883b2a6976db4ecc2a92da83a9f019968b4787a8c" },
+    { "levelId": "banana-split", "themeId": "food", "sha256": "0405cf15466afcf4f49e928fc148c4d2cd9a44f4a7cda4a348dad28afe9bd688" }
   ]
 }
