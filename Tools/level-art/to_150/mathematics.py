@@ -5,7 +5,7 @@ NUM = {'0': '.##./#..#/#..#/#..#/#..#/.##.', '1': '.#./##./.#./.#./.#./###', '2'
 
 
 def num(x, y, s, c, k=2):                                                  # figures six rows high, k pixels a cell
-    for ch in s: rows = NUM[ch].split('/'); B(x, y, k, rows, c); x += (len(rows[0]) + 1) * k
+    for ch in s: B(x, y, k, NUM[ch], c); x += (NUM[ch].index('/') + 1) * k
 def squared(c='w', line='S', s=6):                                         # squared paper
     fill(c)
     for v in range(s - 1, 48, s): R(v, 0, v, 47, line); R(0, v, 47, v, line)
@@ -23,14 +23,14 @@ def _():
         for k in range(6): x = 8 + k * 4 + (9 if k >= n else 0); R(x, y - 1, x + 2, y + 3, c)
 
 
-@X('Two Plus Three on a Chalkboard', 'T')
+@X('Two Plus Three in Chalk', 'T')
 def _():
     fill('a'); 
     with obj('N'): R(2, 4, 45, 38, 'n')
     R(5, 7, 42, 35, 'T'); num(8, 11, '2+3', 'w'); num(13, 24, '=5', 'y', 2); R(0, 43, 47, 47, 'e'); R(9, 40, 15, 41, 'w'); R(18, 40, 24, 41, 'p'); R(30, 38, 38, 41, 'b')
 
 
-@X('Pocket Calculator', 'o')
+@X('Calculator Showing 425', 'o')
 def _():
     fill('o')
     with obj('4'): Q(9, 2, 38, 45, 3, 'B')
@@ -73,7 +73,7 @@ def _():
     for i in range(2): R(32 + i * 5, 27, 33 + i * 5, 40, 'c')
 
 
-@X('Roman Numeral Twelve on Stone', '1')
+@X('Roman Numeral Twelve', '1')
 def _():
     fill('o')
     with obj('4'): R(4, 8, 43, 39, '1'); P('2', 0, 8, 47, 8, 43, 3, 4, 3); R(1, 40, 46, 44, '2')
@@ -84,10 +84,10 @@ def _():
 def _():
     fill('V')
     for i, ch in enumerate('276951438'):
-        x, y = 3 + i % 3 * 14, 3 + i // 3 * 14; R(x, y, x + 12, y + 12, 'y' if i % 2 == 0 else 'u'); num(x + (4 if ch == '1' else 3), y + 1, ch, 'V', 2)
+        x, y = 3 + i % 3 * 14, 3 + i // 3 * 14; R(x, y, x + 12, y + 12, 'y' if i == 4 else 'm' if i % 2 == 0 else 'u'); num(x + (4 if ch == '1' else 3), y + 1, ch, 'V', 2)
 
 
-@X('Pie Chart with a Lifted Slice', 'w')
+@X('Pie Chart and a Lifted Slice', 'w')
 def _():
     fill('S')
     with obj('4'): W(3, 8, 39, 44, 0, 270, 'b')
@@ -95,7 +95,7 @@ def _():
     with obj('4'): W(8, 3, 44, 39, 270, 360, 'r')
 
 
-@X('Bar Chart with a Rising Arrow', 'B')
+@X('Bar Chart and Rising Arrow', 'B')
 def _():
     fill('B'); [R(0, y, 47, y, 'v') for y in range(5, 42, 9)]
     for i, (h, c) in enumerate(((8, 's'), (14, 'g'), (20, 'y'), (28, 'O'))): R(6 + i * 10, 42 - h, 12 + i * 10, 42, c)
@@ -144,7 +144,7 @@ def _():
     R(5, 23, 21, 24, 'N'); R(28, 23, 43, 24, 'c'); pips(13, 13, 5, '4', 5, 1); pips(13, 34, 3, '4', 5, 1); pips(35.5, 13, 4, 'c', 5, 1); pips(35.5, 34, 6, 'c', 5, 1)
 
 
-@X('Ten Frame with Seven Counters', 'w')
+@X('Ten Frame with Counters', 'w')
 def _():
     fill('m')
     with obj('4'): R(2, 12, 45, 35, 'w')
@@ -247,14 +247,14 @@ def _():
     with obj('4'): A(31, 12, 45, 32, 250, 110, 'S', 3); P('S', 5, 6, 37, 6, 34, 42, 11, 42, 9, 10)
     P('b', 10, 25, 35, 25, 33, 41, 12, 41)
     for y in (12, 18, 25, 32): R(13, y, 20 if y in (12, 25) else 17, y, 'r')
-    T(23, 23, '1/2', 'w') if False else num(24, 27, '2', 'w', 1); num(24, 19, '1', 'r', 1); R(23, 25, 28, 25, 'w')
+    num(24, 27, '2', 'w', 1); num(24, 19, '1', 'r', 1); R(23, 25, 28, 25, 'w')
 
 
 @X('Half Price Tag', 's')
 def _():
     fill('s')
     with obj('4', turn=-25): P('r', 3, 23, 14, 10, 45, 10, 45, 37, 14, 37)
-    with obj(None, turn=-25): C(13, 23.5, 2, 's'); num(18, 14, '50', 'w', 2); L('y', 2, 40, 15, 31, 33) if False else R(19, 29, 40, 31, 'y')
+    with obj(None, turn=-25): C(13, 23.5, 2, 's'); num(18, 14, '50', 'w', 2); R(19, 29, 40, 31, 'y')
     L('4', 1, 12, 28, 4, 38, 9, 45)
 
 
@@ -290,7 +290,7 @@ def _():
     R(25, 12, 25, 35, 'r'); stripes(40, 41, 'o', 4, 2); stripes(6, 7, 'o', 4, 2)
 
 
-@X('Math Homework with a Gold Star', 'k')
+@X('Homework with a Gold Star', 'k')
 def _():
     fill('n')
     with obj('4', turn=6): R(7, 3, 40, 45, 'w')
@@ -299,7 +299,7 @@ def _():
         R(10, 36, 24, 36, 's'); R(10, 40, 24, 40, 's'); star(32, 38, 6, 'o')
 
 
-@X('Counting Sheep Zero to Three', 'B')
+@X('Counting Sheep to Three', 'B')
 def _():
     fill('B'); night('y', 8, 12, 3); R(0, 33, 47, 47, 'g'); R(0, 26, 47, 27, 'n'); [R(x, 22, x + 2, 37, 'n') for x in (2, 23, 44)]; R(0, 31, 47, 32, 'n')
     for x, y, n in ((8, 39, '1'), (34, 39, '3'), (22, 15, '2')):
@@ -324,3 +324,10 @@ def _():
     R(21, 24, 25, 38, 'r'); C(23, 38, 5, 'r')
     for y in range(7, 32, 4): R(30, y, 34 if y == 15 else 32, y, 'y')
     num(36, 12, '0', 'y', 1); R(35, 27, 37, 27, 'y'); num(39, 24, '3', 'y', 1)
+
+
+@X('Target with Five and Ten', 'g')
+def _():
+    fill('g'); R(20, 36, 27, 47, 'n')
+    with obj('4'): C(23.5, 21, 20, 'w')
+    C(23.5, 21, 15, 'r'); C(23.5, 21, 10, 'w'); C(23.5, 21, 7, 'y'); num(18, 18, '10', 'B', 1); num(21, 6, '5', 'w', 1); num(21, 32, '5', 'w', 1); L('4', 2, 30, 14, 42, 3); P('O', 40, 1, 46, 1, 45, 8, 41, 6)
