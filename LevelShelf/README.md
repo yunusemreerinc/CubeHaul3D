@@ -20,9 +20,11 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- unshelve planets
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- shelve planets
 ```
 
-Raftaki bölümlerin zorluklarını yeniden üretmek, resmi değişen bölümü yeniden kurmak ve resimlerini çizmek (`--shelf`):
+Raftaki bir temaya bölüm eklemek, bölümlerin zorluklarını üretmek, resmi değişen bölümü yeniden kurmak ve resimlerini çizmek
+(`--shelf`):
 
 ```bash
+dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- build --shelf LevelSources/gym/pack.json
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- repaint --shelf planet-saturn
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- tiers --shelf --redo planet-saturn
 dotnet run --project Tools/dotnet/CubeHaul.LevelPack -c Release -- previews --shelf --levels planet-saturn

@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 929 bölüm, rafta 80 tema / 12218 bölüm, toplam 13147. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 929 bölüm, rafta 80 tema / 12868 bölüm, toplam 13797. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -250,103 +250,103 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Cute Monsters](60-raf-cute-monsters.png)
 
-## 61. Valentine's Day (rafta, 24 bölüm)
+## 61. Valentine's Day (rafta, 50 bölüm)
 
 ![Valentine's Day](61-raf-valentines.png)
 
-## 62. Birthday (rafta, 24 bölüm)
+## 62. Birthday (rafta, 50 bölüm)
 
 ![Birthday](62-raf-birthday.png)
 
-## 63. Mother's Day (rafta, 24 bölüm)
+## 63. Mother's Day (rafta, 50 bölüm)
 
 ![Mother's Day](63-raf-mothers-day.png)
 
-## 64. Father's Day (rafta, 24 bölüm)
+## 64. Father's Day (rafta, 50 bölüm)
 
 ![Father's Day](64-raf-fathers-day.png)
 
-## 65. Street (rafta, 24 bölüm)
+## 65. Street (rafta, 50 bölüm)
 
 ![Street](65-raf-street.png)
 
-## 66. Neighborhood Shops (rafta, 24 bölüm)
+## 66. Neighborhood Shops (rafta, 50 bölüm)
 
 ![Neighborhood Shops](66-raf-neighborhood.png)
 
-## 67. Bazaar (rafta, 24 bölüm)
+## 67. Bazaar (rafta, 50 bölüm)
 
 ![Bazaar](67-raf-bazaar.png)
 
-## 68. Social Media (rafta, 24 bölüm)
+## 68. Social Media (rafta, 50 bölüm)
 
 ![Social Media](68-raf-social.png)
 
-## 69. Indoor Signs (rafta, 24 bölüm)
+## 69. Indoor Signs (rafta, 50 bölüm)
 
 ![Indoor Signs](69-raf-indoor-signs.png)
 
-## 70. Laundry Symbols (rafta, 24 bölüm)
+## 70. Laundry Symbols (rafta, 50 bölüm)
 
 ![Laundry Symbols](70-raf-laundry-symbols.png)
 
-## 71. Chores (rafta, 24 bölüm)
+## 71. Chores (rafta, 50 bölüm)
 
 ![Chores](71-raf-chores.png)
 
-## 72. Weekend (rafta, 24 bölüm)
+## 72. Weekend (rafta, 50 bölüm)
 
 ![Weekend](72-raf-weekend.png)
 
-## 73. Seasonal Chores (rafta, 24 bölüm)
+## 73. Seasonal Chores (rafta, 50 bölüm)
 
 ![Seasonal Chores](73-raf-seasonal-chores.png)
 
-## 74. Cafe (rafta, 24 bölüm)
+## 74. Cafe (rafta, 50 bölüm)
 
 ![Cafe](74-raf-cafe.png)
 
-## 75. Delivery (rafta, 24 bölüm)
+## 75. Delivery (rafta, 50 bölüm)
 
 ![Delivery](75-raf-delivery.png)
 
-## 76. Commute (rafta, 24 bölüm)
+## 76. Commute (rafta, 50 bölüm)
 
 ![Commute](76-raf-commute.png)
 
-## 77. UI Icons (rafta, 24 bölüm)
+## 77. UI Icons (rafta, 50 bölüm)
 
 ![UI Icons](77-raf-ui-icons.png)
 
-## 78. Labels (rafta, 24 bölüm)
+## 78. Labels (rafta, 50 bölüm)
 
 ![Labels](78-raf-labels.png)
 
-## 79. Morning (rafta, 24 bölüm)
+## 79. Morning (rafta, 50 bölüm)
 
 ![Morning](79-raf-morning.png)
 
-## 80. Little Troubles (rafta, 24 bölüm)
+## 80. Little Troubles (rafta, 50 bölüm)
 
 ![Little Troubles](80-raf-little-troubles.png)
 
-## 81. Celebrations (rafta, 24 bölüm)
+## 81. Celebrations (rafta, 50 bölüm)
 
 ![Celebrations](81-raf-celebrations.png)
 
-## 82. Barbershop (rafta, 24 bölüm)
+## 82. Barbershop (rafta, 50 bölüm)
 
 ![Barbershop](82-raf-barbershop.png)
 
-## 83. Grocery (rafta, 24 bölüm)
+## 83. Grocery (rafta, 50 bölüm)
 
 ![Grocery](83-raf-grocery.png)
 
-## 84. Hobbies (rafta, 24 bölüm)
+## 84. Hobbies (rafta, 50 bölüm)
 
 ![Hobbies](84-raf-hobbies.png)
 
-## 85. Gym (rafta, 24 bölüm)
+## 85. Gym (rafta, 50 bölüm)
 
 ![Gym](85-raf-gym.png)
 
