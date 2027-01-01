@@ -17,10 +17,12 @@ sys.path.insert(0, os.path.join(HERE, 'to_150'))
 import kit
 
 MIN_DISTANCE, EACH = 40, 36
-ALL = sorted(os.path.basename(f)[:-3].replace('_', '-') for f in glob.glob(os.path.join(HERE, 'to_150', '*.py')) if not f.endswith('kit.py'))
+FILES = {'math': 'mathematics'}                                            # a math.py there would hide Python's own
+THEMES = {f: t for t, f in FILES.items()}
+ALL = sorted(THEMES.get(os.path.basename(f)[:-3], os.path.basename(f)[:-3]).replace('_', '-') for f in glob.glob(os.path.join(HERE, 'to_150', '*.py')) if not f.endswith('kit.py'))
 
 
-def read(theme): return importlib.import_module(theme.replace('-', '_')).X
+def read(theme): return importlib.import_module(FILES.get(theme, theme.replace('-', '_'))).X
 
 
 def problems(im):
