@@ -79,7 +79,7 @@ namespace CubeHaul.Tests.PlayMode
             ThemeMenuView menu = scene.Menu;
             Assert.That(menu.ShowLevels(0), Is.True);
             yield return null;
-            Assert.That(menu.Tiles.Count, Is.EqualTo(174), "a tile a level, not a tile a difficulty");
+            Assert.That(menu.Tiles.Count, Is.EqualTo(200), "a tile a level, not a tile a difficulty");
             // None won yet; the levels with a mechanic (Task 60) have no difficulties: -1, and no dots.
             Assert.That(menu.Tiles.Select(t => t.TiersDone), Is.EqualTo(menu.Tiles.Select(t => driver.Catalog.Layout.HasTiers(t.Level) ? 0 : -1)));
             Assert.That(menu.Tiles.Count(t => t.TiersDone < 0), Is.EqualTo(12), "Task 60's twelve in Animals");
@@ -102,7 +102,7 @@ namespace CubeHaul.Tests.PlayMode
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish-very-easy"));
             Assert.That(driver.Tier, Is.EqualTo(0));
             yield return null;
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/174 · Fish"));
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/200 · Fish"));
             Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Very Easy"));
 
             // Won: Next plays the same picture at Easy.
@@ -112,7 +112,7 @@ namespace CubeHaul.Tests.PlayMode
             yield return null;
             Assert.That(driver.Level.LevelId, Is.EqualTo("fish-easy"));
             Assert.That(driver.Tier, Is.EqualTo(1));
-            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/174 · Fish"), "the same level");
+            Assert.That(scene.SessionControls.Title.text, Is.EqualTo("1/200 · Fish"), "the same level");
             Assert.That(scene.SessionControls.DifficultyLabel.text, Is.EqualTo("Easy"));
             Assert.That(scene.Grid.Field.Width, Is.EqualTo(driver.Level.Picture.Width));
             Assert.That(driver.Level.Picture.Palette.Length, Is.GreaterThan(8), "Easy's background is busier than Very Easy's (Fish has eight colours)");
