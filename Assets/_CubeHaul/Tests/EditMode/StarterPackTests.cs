@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
         public void EveryClassicLevelInTheGameIs48By48AndItsDifficultiesToo()
         {
             string[] classic = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).ToArray();
-            Assert.That(classic.Length, Is.EqualTo(795));
+            Assert.That(classic.Length, Is.EqualTo(869));
             foreach (string id in classic)
             {
                 AssertFull48x48(TestLevels.Content.Get(id));
@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 301), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, and the seventy-four sights that bring Nature to two hundred");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74 + 301), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there");
         }
 
         [Test]
@@ -1221,47 +1221,76 @@ namespace CubeHaul.Tests.EditMode
                 "Dual-roll cargo cover", "Recessed parked wiper arms", "Triangular Quarter Window",
                 "Wheel Air Curtain", "Flush tow hook cover", "Mud Flap with Two Mounts",
                 "Door Handle Latch Cutaway", "Rear Window Dot Fade", "Raised Hood Rubber Stops",
-                "Mirror welcome light oval", "Wheel Cover and Spring Clip" }));
+                "Mirror welcome light oval", "Wheel Cover and Spring Clip",
+                "Steam Car", "The First Motorcar", "Brass-Era Tourer", "Art Deco Coupe", "Thirties Sedan at Night",
+                "Lowrider", "Hot Rod in Flames", "Muscle Car", "Wooden Wagon and Surfboards", "Supercar, Doors Up",
+                "Roof Tent Camp", "Safari Car", "Dragster", "Stock Car on the Banking", "Drift from Above",
+                "Rally Jump", "Endurance Racer at Dusk", "Soapbox Racer", "Solar Racer", "Jet Record Car",
+                "Rock Crawler", "Demolition Derby", "Pedal Car", "Flying Car", "Driverless Taxi", "Chopper",
+                "Motocross Jump", "Racing Motorcycle", "Pizza Moped", "Dolmuş", "Black Cab", "Log Truck",
+                "Watermelon Truck", "Moving Day Truck", "Desert Road Train", "Painted Truck", "Milk Truck",
+                "Open-Top Bus", "Flower Van", "Horse Box", "Snow Groomer", "Giant Mining Truck", "Lifeguard Truck",
+                "News Van", "Car Under the Snow", "Car Wash", "Drive-In Cinema", "Car on a Lift", "Mountain Hairpins",
+                "Cloverleaf Junction", "Traffic Jam", "Headlights in the Fog", "Light Trails",
+                "Rain on the Windshield", "Tree on the Roof", "Packed for the Holidays", "Dog in the Car Window",
+                "Scrapyard", "Car Tower", "Crash Test", "Steering Wheel", "Speedometer", "V8 Engine", "Piston",
+                "Spark Plug", "Gear Stick", "Alloy Wheel", "Winter Tyre in Chains", "Car Battery", "Car Key",
+                "Brake Disc", "Air Freshener", "Fuzzy Dice", "Child Car Seat" }));
             // The first eight (cube-hunt's Car, Bus and Rocket, the starter pack's five; their files unchanged) and the
-            // sixteen added vehicles and LevelsToBeAdded's ten and its expansions' eighty among them by difficulty (114 in all); the Race Car closes the
-            // earlier ones, LevelsToBeAdded's Single-Cab Track Maintainer (harder still) the theme.
-            Assert.That(TestLevels.ClassicOf("cars"), Is.EqualTo(new[] { "car", "scooter",
-                "ca3-short-wheelbase-forward-doors", "ca6-forward-sliding-city-door", "ca6-rear-fender-skirt",
-                "ca7-opposed-rear-doors", "ca8-u-shaped-wind-deflector", "ca9-mirror-puddle-oval-on-curb", "bus",
-                "vehicle-dune-buggy", "vehicle-city-microcar", "vehicle-gullwing-coupe", "vehicle-fastback-coupe",
-                "vehicle-popup-headlight-sportscar", "vehicle-targa-sportscar", "vehicle-glass-roof-ev-hatchback",
-                "vehicle-open-top-beach-van", "vehicle-ski-roof-car", "ca3-teardrop-fender-car",
-                "ca3-exposed-engine-hot-rod", "ca3-front-entry-cabin-car", "ca3-split-rear-window-coupe",
-                "ca3-camp-kitchen-car", "ca3-salt-flat-streamliner", "ca3-vintage-half-track",
-                "ca3-tandem-two-seat-car", "ca3-exoskeleton-track-car", "ca4-sliding-ev-battery-tray",
-                "ca4-split-tailgate-wagon", "ca4-reversible-ev-rear-seats", "ca4-rally-roof-spare-cradle",
-                "ca4-two-way-driver-cabin", "ca4-barchetta-twin-racing-screens", "ca4-low-floor-access-platform",
-                "ca4-raised-liftback-hatch", "ca5-side-hinged-bonnet", "ca5-fender-mounted-spare",
-                "ca5-reverse-rake-rear-window", "ca5-pillarless-two-tone-hardtop", "ca5-forward-folding-canvas-roof",
-                "ca5-rear-seat-engine-cutaway", "ca5-exposed-side-exhausts", "ca5-horizontal-tailfins",
-                "ca5-fender-mirror-coupe", "ca6-three-piece-rear-glass", "ca6-rear-engine-exposed-radiator",
-                "ca6-hidden-headlamp-sedan-pair", "ca6-rumble-seat-open-coupe", "ca6-cutback-city-coupe-hatch",
-                "ca6-picnic-car-upright-hatch-canopy", "ca6-split-front-family-car", "ca7-opposed-wiper-sedan",
-                "ca7-hinged-quarter-glass", "ca7-split-lamp-city-suv", "ca7-spring-fuel-cover", "ca7-rear-tow-ball",
-                "ca7-four-panel-solar-roof", "ca7-flush-door-handles", "ca8-classic-split-hood-hinges",
-                "ca8-bi-color-fog-lamp-channel", "ca8-slanted-b-pillar-trim", "ca8-low-trunk-floor",
-                "ca8-sliding-roof-rack-feet", "ca8-front-open-hood-scoop", "ca8-uneven-window-beltlines",
-                "ca8-dual-roll-cargo-cover", "ca9-recessed-parked-wiper-arms",
+            // sixteen added vehicles and LevelsToBeAdded's ten and its expansions' eighty among them by difficulty (114 in all),
+            // and the seventy-four that bring the theme to two hundred with Task 60's twelve (188); the Car still opens the
+            // theme and LevelsToBeAdded's Single-Cab Track Maintainer closes the classics.
+            Assert.That(TestLevels.ClassicOf("cars"), Is.EqualTo(new[] {
+                "car", "scooter", "ca3-short-wheelbase-forward-doors", "ca6-forward-sliding-city-door",
+                "ca6-rear-fender-skirt", "ca7-opposed-rear-doors", "ca8-u-shaped-wind-deflector",
+                "ca9-mirror-puddle-oval-on-curb", "jet-car", "motocross-jump", "fog-headlights", "light-trails",
+                "bus", "vehicle-dune-buggy", "vehicle-city-microcar", "vehicle-gullwing-coupe",
+                "vehicle-fastback-coupe", "vehicle-popup-headlight-sportscar", "vehicle-targa-sportscar",
+                "vehicle-glass-roof-ev-hatchback", "vehicle-open-top-beach-van", "vehicle-ski-roof-car",
+                "ca3-teardrop-fender-car", "ca3-exposed-engine-hot-rod", "ca3-front-entry-cabin-car",
+                "ca3-split-rear-window-coupe", "ca3-camp-kitchen-car", "ca3-salt-flat-streamliner",
+                "ca3-vintage-half-track", "ca3-tandem-two-seat-car", "ca3-exoskeleton-track-car",
+                "ca4-sliding-ev-battery-tray", "ca4-split-tailgate-wagon", "ca4-reversible-ev-rear-seats",
+                "ca4-rally-roof-spare-cradle", "ca4-two-way-driver-cabin", "ca4-barchetta-twin-racing-screens",
+                "ca4-low-floor-access-platform", "ca4-raised-liftback-hatch", "ca5-side-hinged-bonnet",
+                "ca5-fender-mounted-spare", "ca5-reverse-rake-rear-window", "ca5-pillarless-two-tone-hardtop",
+                "ca5-forward-folding-canvas-roof", "ca5-rear-seat-engine-cutaway", "ca5-exposed-side-exhausts",
+                "ca5-horizontal-tailfins", "ca5-fender-mirror-coupe", "ca6-three-piece-rear-glass",
+                "ca6-rear-engine-exposed-radiator", "ca6-hidden-headlamp-sedan-pair", "ca6-rumble-seat-open-coupe",
+                "ca6-cutback-city-coupe-hatch", "ca6-picnic-car-upright-hatch-canopy", "ca6-split-front-family-car",
+                "ca7-opposed-wiper-sedan", "ca7-hinged-quarter-glass", "ca7-split-lamp-city-suv",
+                "ca7-spring-fuel-cover", "ca7-rear-tow-ball", "ca7-four-panel-solar-roof", "ca7-flush-door-handles",
+                "ca8-classic-split-hood-hinges", "ca8-bi-color-fog-lamp-channel", "ca8-slanted-b-pillar-trim",
+                "ca8-low-trunk-floor", "ca8-sliding-roof-rack-feet", "ca8-front-open-hood-scoop",
+                "ca8-uneven-window-beltlines", "ca8-dual-roll-cargo-cover", "ca9-recessed-parked-wiper-arms",
                 "ca9-wheel-air-curtain-water-deflection", "ca9-flush-tow-hook-swing-cap",
                 "ca9-mud-flap-two-mounting-points", "ca9-door-handle-latch-section",
                 "ca9-quarter-glass-ceramic-dot-fade", "ca9-raised-hood-paired-rubber-stops",
-                "ca9-classic-wheel-cover-open-clip", "taxi", "vehicle-snowmobile", "vehicle-ev-front-trunk",
+                "ca9-classic-wheel-cover-open-clip", "flame-hot-rod", "stock-car", "chopper", "log-truck",
+                "car-under-snow", "taxi", "vehicle-snowmobile", "vehicle-ev-front-trunk",
                 "vehicle-short-bed-crew-cab", "ca4-rear-spare-touring-car", "ca6-electric-city-car-colored-trim",
                 "ca7-camera-mirror-sedan", "ca8-independent-reverse-lamps", "ca9-fixed-triangle-window-divider",
-                "vehicle-quad-bike", "vehicle-jeep", "ca4-roof-observation-bubble", "ca5-split-bumper-air-intakes",
-                "ca7-folding-rear-bumper-step", "vehicle-mail-truck", "vehicle-school-bus",
-                "vehicle-glass-canopy-ceremonial-car", "tractor", "vehicle-tanker-truck",
-                "vehicle-double-decker-bus", "vehicle-golf-cart", "rocket", "vehicle-vintage-car",
-                "vehicle-classic-station-wagon", "vehicle-street-sweeper", "vehicle-limousine",
-                "vehicle-ice-cream-truck", "vehicle-sidecar-motorcycle", "fire-truck", "vehicle-tow-truck",
-                "vehicle-convertible", "vehicle-racing-service-van", "vehicle-car-transporter",
-                "vehicle-long-nose-semi", "vehicle-pickup-and-trailer", "vehicle-road-line-painter", "race-car",
+                "thirties-sedan", "lowrider", "rally-jump", "demolition-derby", "racing-motorcycle",
+                "lifeguard-truck", "steering-wheel", "vehicle-quad-bike", "vehicle-jeep",
+                "ca4-roof-observation-bubble", "ca5-split-bumper-air-intakes", "ca7-folding-rear-bumper-step",
+                "art-deco-coupe", "endurance-racer", "mining-truck", "mountain-hairpins", "spark-plug",
+                "air-freshener", "fuzzy-dice", "vehicle-mail-truck", "vehicle-school-bus",
+                "vehicle-glass-canopy-ceremonial-car", "steam-car", "muscle-car", "pizza-moped", "moving-truck",
+                "road-train", "open-top-bus", "car-key", "tractor", "vehicle-tanker-truck", "wedge-supercar",
+                "drift-car", "snow-groomer", "tree-on-the-roof", "speedometer", "snow-chains", "car-battery",
+                "vehicle-double-decker-bus", "vehicle-golf-cart", "brass-tourer", "safari-car", "dragster",
+                "pedal-car", "news-van", "child-seat", "rocket", "vehicle-vintage-car",
+                "vehicle-classic-station-wagon", "first-motorcar", "roof-tent-camp", "solar-racer", "flower-van",
+                "dog-in-the-window", "scrapyard", "vehicle-street-sweeper", "vehicle-limousine", "surf-wagon",
+                "horse-box", "crash-test", "alloy-wheel", "brake-disc", "vehicle-ice-cream-truck",
+                "vehicle-sidecar-motorcycle", "soapbox-racer", "watermelon-truck", "car-on-a-lift", "cloverleaf",
+                "v8-engine", "fire-truck", "vehicle-tow-truck", "flying-car", "driverless-taxi", "car-wash",
+                "rainy-windshield", "holiday-luggage", "vehicle-convertible", "vehicle-racing-service-van",
+                "rock-crawler", "milk-truck", "drive-in-cinema", "piston", "gear-stick", "vehicle-car-transporter",
+                "vehicle-long-nose-semi", "dolmus", "black-cab", "painted-truck", "vehicle-pickup-and-trailer",
+                "vehicle-road-line-painter", "traffic-jam", "car-tower", "race-car",
                 "vehicle-three-wheel-delivery-truck", "vehicle-amphibious-car", "vehicle-single-cab-track-maintainer" }));
+            Assert.That(Themes().Find("cars").LevelIds.Count, Is.EqualTo(200), "with the mechanics' twelve");
             var others = Themes().Find("land-vehicles").LevelIds.Concat(Themes().Find("construction").LevelIds).Select(id => Repo().Get(id).Name);
             Assert.That(pack.Levels.Select(e => e.Name).Intersect(others), Is.Empty, "none of them is a Land Vehicles or Construction level");
             LevelRepository repo = Repo();
@@ -1273,6 +1302,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cars", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.CarsTo200Ids.Contains(e.LevelId))
+                {
+                    // The seventy-four more, each on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(8, 14), e.LevelId);
+                    continue;
+                }
                 // A vehicle under a pale sky on a road (or sand, snow or grass): 48 x 48 (drawn 48 x 36, then six more rows of
                 // sky above and six of road below by Tools/level-art/pad_to_48x48.py), every cell filled, the sky the first colour.
                 Assert.That((level.Picture.Width, level.Picture.Height), Is.EqualTo((48, 48)));
@@ -5438,9 +5474,10 @@ namespace CubeHaul.Tests.EditMode
                 // The 5200 levels added from LevelsToBeAdded (mostly Easy, ten, then eighty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, the twenty-six after them, at most two to a step from
-                // 100% to 46%, the seventy-four more sights of nature, two to eight to a step from 100% to 46%, the twenty-four
-                // more dishes, from 100% to 33%, and the 301 that bring four shelved themes to two hundred, from 100% to 50%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.ShelfTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // 100% to 46%, the seventy-four more sights of nature and the seventy-four more of Cars, two to eight to a step from
+                // 100% to 46%, the twenty-four more dishes, from 100% to 33%, and the 301 that bring four shelved themes to
+                // two hundred, from 100% to 50%.
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.CarsTo200Ids.Contains(id) && !StarterPack.ShelfTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

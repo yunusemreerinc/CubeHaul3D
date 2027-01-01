@@ -116,7 +116,8 @@ namespace CubeHaul.Tests.EditMode
     /// and the twenty-six that bring it to two hundred levels (Tools/level-art/draw_animals_to_200.py).</item>
     /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py),
     /// and the seventy-four that bring it to two hundred levels (Tools/level-art/draw_nature_to_200.py).</item>
-    /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
+    /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py),
+    /// and the seventy-four that bring it to two hundred levels (Tools/level-art/draw_cars_to_200.py).</item>
     /// </list>
     /// </summary>
     static class StarterPack
@@ -774,6 +775,27 @@ namespace CubeHaul.Tests.EditMode
                     "na9-needle-ice-lifting-bare-soil" })
                 .Concat(NatureTo200Ids).ToArray();
 
+        /// <summary>
+        /// The Cars theme's seventy-four more, which bring it to two hundred levels: cars of every age, racers and oddities,
+        /// cars of tomorrow, motorcycles, working vehicles, scenes of the road and parts of a car, in their pack's order
+        /// (Tools/level-art/draw_cars_to_200.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] CarsTo200Ids =
+            {
+                "steam-car", "first-motorcar", "brass-tourer", "art-deco-coupe", "thirties-sedan", "lowrider",
+                "flame-hot-rod", "muscle-car", "surf-wagon", "wedge-supercar", "roof-tent-camp", "safari-car",
+                "dragster", "stock-car", "drift-car", "rally-jump", "endurance-racer", "soapbox-racer", "solar-racer",
+                "jet-car", "rock-crawler", "demolition-derby", "pedal-car", "flying-car", "driverless-taxi",
+                "chopper", "motocross-jump", "racing-motorcycle", "pizza-moped", "dolmus", "black-cab", "log-truck",
+                "watermelon-truck", "moving-truck", "road-train", "painted-truck", "milk-truck", "open-top-bus",
+                "flower-van", "horse-box", "snow-groomer", "mining-truck", "lifeguard-truck", "news-van",
+                "car-under-snow", "car-wash", "drive-in-cinema", "car-on-a-lift", "mountain-hairpins", "cloverleaf",
+                "traffic-jam", "fog-headlights", "light-trails", "rainy-windshield", "tree-on-the-roof",
+                "holiday-luggage", "dog-in-the-window", "scrapyard", "car-tower", "crash-test", "steering-wheel",
+                "speedometer", "v8-engine", "piston", "spark-plug", "gear-stick", "alloy-wheel", "snow-chains",
+                "car-battery", "car-key", "brake-disc", "air-freshener", "fuzzy-dice", "child-seat"
+            };
+
         /// <summary>The Cars theme's sixteen added vehicles in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first eight by difficulty).</summary>
         public static readonly string[] VehicleIds =
             new[] { "dune-buggy", "snowmobile", "quad-bike", "jeep", "mail-truck", "school-bus",
@@ -812,7 +834,8 @@ namespace CubeHaul.Tests.EditMode
                     "ca9-flush-tow-hook-swing-cap", "ca9-mud-flap-two-mounting-points",
                     "ca9-door-handle-latch-section", "ca9-quarter-glass-ceramic-dot-fade",
                     "ca9-raised-hood-paired-rubber-stops", "ca9-mirror-puddle-oval-on-curb",
-                    "ca9-classic-wheel-cover-open-clip" }).ToArray();
+                    "ca9-classic-wheel-cover-open-clip" })
+                .Concat(CarsTo200Ids).ToArray();
 
         /// <summary>The Boats theme's levels, the plainest first.</summary>
         public static readonly string[] BoatIds =
