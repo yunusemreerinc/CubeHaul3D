@@ -496,7 +496,7 @@
       "themeId": "ui-icons",
       "name": "UI Icons",
       "unlockAfter": 2,
-      "levels": ["fullscreen", "upload", "hotspot", "dark-mode", "undo", "screen-rotation", "download", "copy", "share", "loading-spinner", "redo", "cursor", "paste", "qr-code", "hamburger-menu", "nfc", "charging-icon", "toggle-switch", "bluetooth", "cloud-sync", "screenshot", "screen-record", "face-id", "power-button"],
+      "levels": ["fullscreen", "upload", "ui-settings", "ui-link", "hotspot", "dark-mode", "ui-search", "ui-airplane-mode", "undo", "screen-rotation", "ui-volume-up", "ui-wifi", "download", "ui-zoom-in", "ui-color-picker", "copy", "share", "ui-print-page", "ui-equalizer", "loading-spinner", "ui-brightness", "ui-fingerprint", "redo", "cursor", "ui-mute", "ui-crop", "paste", "ui-location", "qr-code", "hamburger-menu", "ui-show-password", "ui-voice-input", "nfc", "ui-delete", "charging-icon", "toggle-switch", "ui-bookmark-page", "ui-torch", "bluetooth", "ui-drag-and-drop", "cloud-sync", "ui-save", "screenshot", "ui-do-not-disturb", "screen-record", "ui-home-screen", "face-id", "ui-filter-list", "power-button", "ui-layers"],
       "visual": { "cover": "cursor", "cardColor": "#6c4ee3", "cardShade": "#3f2c94", "boardColor": "#f4f2fd", "tableTint": "#ebe8f8", "truckVariant": "standard", "environment": "home-screen" }
     },
     {
