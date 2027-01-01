@@ -394,9 +394,12 @@ def _(p):
     p.poly([(14, 15), (14, 5), (21, 0), (21, 10)], PINK); p.poly([(8, 14), (17, 14), (21, 20), (15, 26), (8, 21)], WHT); p.poly([(15, 14), (28, 27), (15, 27)], ORG); p.poly([(17, 28), (37, 28), (17, 47)], GRN); p.poly([(38, 28), (18, 47), (38, 47)], BLUE); p.poly([(39, 33), (45, 39), (39, 45)], YEL); p.poly([(15, 30), (15, 41), (8, 36)], RED); p.rect((11, 17, 12, 18), INK)
 
 
-@art('heart-tangram', 'Heart Tangram', WHT)
+@art('heart-tangram', 'Heart Tangram', LBLUE)
 def _(p):
-    p.chord((2, 2, 23, 25), 180, 360, PINK); p.poly([(1, 14), (12, 14), (12, 25)], PURP); p.chord((24, 2, 45, 25), 180, 360, ORG); p.d.pieslice((24, 2, 45, 25), 270, 360, fill=rgb(YEL)); p.poly([(35, 14), (46, 14), (35, 26)], GRN); p.rect((24, 14, 34, 25), SKY); p.rect((13, 14, 23, 25), RED); p.poly([(24, 26), (34, 26), (24, 37)], BLUE)
+    # Eight flat pieces laid out on a table.
+    p.rect((0, 30, 47, 47), BRN)
+    p.chord((2, 8, 23, 31), 180, 360, RED); p.poly([(1, 20), (12, 20), (12, 31)], ORG); p.chord((24, 8, 45, 31), 180, 360, ORG); p.poly([(35, 20), (46, 20), (35, 32)], RED)
+    p.rect((24, 20, 34, 31), YEL); p.rect((13, 20, 23, 31), PINK); p.poly([(13, 32), (23, 32), (23, 43)], RED); p.poly([(24, 32), (34, 32), (24, 43)], ORG)
 
 
 @art('t-puzzle', 'Four-Piece T Puzzle', NAVY)
@@ -558,9 +561,10 @@ def _(p):
 
 @art('anagram-tiles', 'Anagram Tiles', DGRN)
 def _(p):
-    for x, y, ch, t in ((2, 3, 'P', 1), (18, 5, 'A', -1), (33, 2, 'M', 1)): p.rect((x, y, x + 12, y + 13), DGOLD); p.rect((x, y, x + 11, y + 12), CREAM); say(p, x + 3, y + 1, ch, DBRN, 2)
-    p.poly([(20, 21), (27, 21), (27, 25), (30, 25), (23, 31), (17, 25), (20, 25)], YEL)
-    for x, ch in ((2, 'M'), (18, 'A'), (33, 'P')): p.rect((x, 34, x + 11, 46), CORAL); say(p, x + 3, 35, ch, WHT, 2)
+    p.rect((0, 24, 47, 47), TEAL)
+    for x, y, ch in ((0, 4, 'P'), (17, 8, 'A'), (34, 3, 'M')): p.rect((x, y, x + 13, y + 12), CREAM); say(p, x + 4, y + 1, ch, DBRN, 2)
+    for x, ch in ((0, 'M'), (17, 'A'), (34, 'P')): p.rect((x, 35, x + 13, 47), YEL); say(p, x + 4, 36, ch, DBRN, 2)
+    p.poly([(20, 24), (27, 24), (27, 27), (30, 27), (23, 33), (17, 27), (20, 27)], CORAL)
 
 
 @art('pigpen-cipher', 'Secret Shape Cipher', TAN)
