@@ -11536,7 +11536,7 @@
     { "levelId": "arch150-porthole-house-on-stilts", "themeId": "architecture", "sha256": "e6f5b3921a426146048d09c7c4d49489e1ed7276d80c669828b06c73e145125f" },
     { "levelId": "arch150-zigzag-pleated-opera-roof", "themeId": "architecture", "sha256": "95c74c7108aec7e55fefcb29c8fb24519cc79fce8ccc9355e82d95baf446cc75" },
     { "levelId": "toy150-teddy-tea-party", "themeId": "toys", "sha256": "3ce371f6504e3ac891475000f0d33cd6546b60603b64b20e00baeeeb6708b731" },
-    { "levelId": "toy150-slinky-walking-downstairs", "themeId": "toys", "sha256": "4b2f486f10c8c48fe207996e1e3416aec641eb9b7226674ec25d4354e90b8822" },
+    { "levelId": "toy150-slinky-walking-downstairs", "themeId": "toys", "sha256": "3a7c4f89201b6cb34f5e89223194d5c54449e12d625a3e5f91fbe1159843f074" },
     { "levelId": "toy150-neon-water-blaster", "themeId": "toys", "sha256": "4ead4b215fef3c9bd8d31e427aee3a067703e7014dece01af11762f15b9fdabd" },
     { "levelId": "toy150-remote-control-monster-truck", "themeId": "toys", "sha256": "2ab38be9ec3f6f189566e1cfe997acea19aa6d0f64ae9cc1c6aa3b02587127e1" },
     { "levelId": "toy150-rolling-toy-telephone", "themeId": "toys", "sha256": "7f7a48d47977551360f804d210f157baa980ce1e8e5c6f4d6a322c2c99a8fde2" },

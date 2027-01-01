@@ -8942,84 +8942,84 @@ temalarda tek.
 | 21 | **Cloth Book Hidden Rocket** | `level-10556-ty9-cloth-book-hidden-soft-rocket.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
 | 22 | **Steerable Trailer Hitch Ring** | `level-10557-ty9-steerable-trailer-hitch-ring.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %100 | Easy |
 | 23 | **Three-Face Star Puzzle Cube** | `level-10559-ty9-three-face-star-puzzle-cube.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %100 | Easy |
-| 24 | **Slinky Walking Downstairs** | `level-12466-toy150-slinky-walking-downstairs.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
-| 25 | **Kid in a Ball Pit** | `level-12481-toy150-kid-in-a-ball-pit.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
-| 26 | **Ark with Toy Animals** | `level-12484-toy150-ark-with-toy-animals.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %100 | Easy |
-| 27 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %96 | Easy |
-| 28 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
-| 29 | **Balance Tower** | `level-3656-toy-balance-tower.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
-| 30 | **Marble Run** | `level-3658-toy-marble-run.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %96 | Easy |
-| 31 | **Magnetic Drawing Board** | `level-3659-toy-magnetic-drawing-board.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
-| 32 | **Wooden Train Bridge** | `level-3660-toy-wooden-train-bridge.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %96 | Easy |
-| 33 | **Wooden Gliding Game** | `level-3661-toy-wooden-gliding-game.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %96 | Easy |
-| 34 | **Rope Step Toy** | `level-3662-toy-rope-step-toy.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %96 | Easy |
-| 35 | **Overhead Ring Toss** | `level-3663-toy-overhead-ring-toss.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
-| 36 | **Funhouse Mirror Robot Toy** | `level-3664-toy-funhouse-mirror-robot.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
-| 37 | **Cardboard Puppet Theatre** | `level-3665-toy-cardboard-puppet-theatre.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
-| 38 | **Sticky Stretch Hand** | `level-5026-toy-sticky-stretch-hand.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %96 | Easy |
-| 39 | **Opening Clothespin Puppet** | `level-5027-toy-clothespin-puppet.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
-| 40 | **Hula Hoop** | `level-5028-toy-hula-hoop.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %96 | Easy |
-| 41 | **Cloth Button Finger Puppets** | `level-5029-toy-button-finger-puppets.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
-| 42 | **Water Ring Toss Toy** | `level-5030-toy-water-ring-toss.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
-| 43 | **Yo-Yo String Pattern** | `level-5031-toy-yo-yo-string-pattern.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
-| 44 | **Mini Sandbox Digger Toy** | `level-5032-toy-mini-sandbox-digger.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %96 | Easy |
-| 45 | **Hopscotch Marker and Cloth Bag** | `level-5033-toy-hopscotch-marker-and-bag.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %96 | Easy |
-| 46 | **Folding Caterpillar Ball Toy** | `level-5034-toy-folding-caterpillar-ball.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
-| 47 | **Foot-Pumped Foam Rocket Toy** | `level-5036-to3-foam-rocket-foot-pump.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %96 | Easy |
-| 48 | **Balanced Hanging Bird Figure** | `level-5038-to3-balanced-hanging-bird.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %96 | Easy |
-| 49 | **Rubber-Driven Helicopter Disc Toy** | `level-5039-to3-rubber-helicopter-disc.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %96 | Easy |
-| 50 | **Interlocking Gear Drawing Toy** | `level-5040-to3-gear-drawing-toy.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %96 | Easy |
-| 51 | **Air-Blown Table Football** | `level-5042-to3-air-blown-table-football.level.json` | 48×48 | 2304 | 12 | all | 5 | 61 | %96 | Easy |
-| 52 | **Wind-Up Spider Toy** | `level-5043-to3-wind-up-spider-toy.level.json` | 48×48 | 2304 | 9 | all | 5 | 59 | %96 | Easy |
-| 53 | **Ball-Sorting Ramp Toy Truck** | `level-5044-to3-ball-sorting-toy-truck.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
-| 54 | **Wooden Sound Activity Board** | `level-5045-to3-wooden-sound-activity-board.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %96 | Easy |
-| 55 | **Pull-String Crab Claw Toy** | `level-5048-to4-pull-string-crab-claw.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
-| 56 | **Spinning Balance Fork with Balls** | `level-5051-to4-rotating-balance-fork.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
-| 57 | **Opening Water Wheel Toy** | `level-5052-to4-opening-water-wheel-toy.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %96 | Easy |
-| 58 | **Magnetic Hourglass Grain Pile** | `level-5054-to4-magnetic-grain-hourglass.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %96 | Easy |
-| 59 | **Cloth Book with Fruit Pockets** | `level-5055-to4-cloth-book-fruit-pockets.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %96 | Easy |
-| 60 | **Wooden Magnetic Ball Maze** | `level-6006-ty5-magnetic-wood-ball-maze.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
-| 61 | **Wind-Up Bee with Two Wooden Jaws** | `level-6010-ty5-windup-bee-wooden-clamp.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %96 | Easy |
-| 62 | **Jointed Rod Dancing Puppet** | `level-6011-ty5-jointed-rod-dancing-puppet.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
-| 63 | **Rolling Paper Flower with Three Wheels** | `level-6012-ty5-rolling-paper-flower.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %96 | Easy |
-| 64 | **Pocket Toy with Sliding Pattern Discs** | `level-6013-ty5-sliding-pocket-color-discs.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
-| 65 | **Rolling Wood Caterpillar and Bell** | `level-6014-ty5-rolling-caterpillar-bell.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %96 | Easy |
-| 66 | **Bath Toy with Waterwheel and Three Gears** | `level-8269-ty6-bath-waterwheel-three-gears.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %96 | Easy |
-| 67 | **Children’s Weaving Frame and Loose Strips** | `level-8270-ty6-childrens-weaving-frame.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %96 | Easy |
-| 68 | **Wooden Balance Toy on Two Rings** | `level-8271-ty6-tilted-wood-balance-two-rings.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
-| 69 | **Toy Dragon Eggs in Sun and Shade** | `level-8272-ty6-sun-reactive-dragon-eggs.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %96 | Easy |
-| 70 | **Toy Camera and Pressable Ring** | `level-8273-ty6-toy-camera-pressable-ring.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %96 | Easy |
-| 71 | **Clear Spiral Tunnel and Large Marble** | `level-8275-ty6-spiral-tunnel-large-marble.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %96 | Easy |
-| 72 | **Spinning Snow Chamber Toy** | `level-8276-ty6-toy-weather-snow-chamber.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
-| 73 | **Spring Ball and Upper Ring** | `level-8277-ty6-spring-balance-ball-upper-ring.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %96 | Easy |
-| 74 | **Toy Stage and Three Shadow Discs** | `level-8278-ty6-shadow-puppet-disc-stage.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %96 | Easy |
-| 75 | **Marble Drum with Color Window** | `level-8839-ty7-marble-drum-color-window.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
-| 76 | **Cloth Cube and Button Sleeves** | `level-8840-ty7-cloth-cube-button-sleeves.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %96 | Easy |
-| 77 | **Toy Bench with Rising Wooden Beads** | `level-8841-ty7-toy-bead-piston-bench.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %96 | Easy |
-| 78 | **Toy Wagon with Two Sliding Doors** | `level-8843-ty7-toy-wagon-sliding-doors.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %96 | Easy |
-| 79 | **Bent Wire Balance Ring** | `level-8844-ty7-bent-wire-balance-ring.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
-| 80 | **Laced Matching Pawns in a Short Tube** | `level-8845-ty7-laced-matching-pawns.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %96 | Easy |
-| 81 | **Cardboard Flashlight and Shadow Disks** | `level-8846-ty7-cardboard-flashlight-shadow-disks.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %96 | Easy |
-| 82 | **Toy push pin tipping a disc** | `level-10542-ty8-push-pin-side-guides-small-wheel.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
-| 83 | **Soft Toy Windmill** | `level-10543-ty8-soft-windmill-three-wing-extensions.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %96 | Easy |
-| 84 | **Toy Castle Drawbridge** | `level-10545-ty8-rotary-castle-wall-twin-color-bridge.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %96 | Easy |
-| 85 | **Toy Rescue Ship** | `level-10546-ty8-rescue-toy-ship-detachable-bumper.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %96 | Easy |
-| 86 | **Snap Balance Toy Rings** | `level-10548-ty8-snap-balance-toy-two-wood-halves.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %96 | Easy |
-| 87 | **Cardboard Binoculars** | `level-10550-ty8-cardboard-binoculars-folding-bridge.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
-| 88 | **Sand gear toy central crank** | `level-10551-ty8-sand-gear-toy-central-crank.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
-| 89 | **Block Greenhouse Two Props** | `level-10553-ty9-block-greenhouse-two-props.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %96 | Easy |
-| 90 | **Wooden Rotary Maze Discs** | `level-10555-ty9-wooden-rotary-maze-discs.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
-| 91 | **Cardboard Ship Fold Door** | `level-10558-ty9-cardboard-ship-fold-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
-| 92 | **Threading Toy Back Row** | `level-10560-ty9-threading-toy-back-row.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %96 | Easy |
-| 93 | **Balance Bird Weighted Wings** | `level-10561-ty9-balance-bird-weighted-wings.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %96 | Easy |
-| 94 | **Little Yellow Toy Crane** | `level-12472-toy150-little-yellow-toy-crane.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %96 | Easy |
-| 95 | **Tin Rocket on Wheels** | `level-12485-toy150-tin-rocket-on-wheels.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %96 | Easy |
-| 96 | **Foam Dinosaur Puzzle Mat** | `level-12495-toy150-foam-dinosaur-puzzle-mat.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
-| 97 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %92 | Easy |
-| 98 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
-| 99 | **Spring Echo Toy Microphone** | `level-5037-to3-spring-echo-microphone.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
-| 100 | **Two-Arrow Pattern Wheel** | `level-5046-to4-two-arrow-pattern-wheel.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %92 | Easy |
-| 101 | **Teddy Tea Party** | `level-12465-toy150-teddy-tea-party.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %92 | Easy |
+| 24 | **Kid in a Ball Pit** | `level-12481-toy150-kid-in-a-ball-pit.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %100 | Easy |
+| 25 | **Ark with Toy Animals** | `level-12484-toy150-ark-with-toy-animals.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %100 | Easy |
+| 26 | **Spinning Top** | `level-2289-toy-spinning-top.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %96 | Easy |
+| 27 | **Toy Duck** | `level-2290-toy-toy-duck.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %96 | Easy |
+| 28 | **Balance Tower** | `level-3656-toy-balance-tower.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
+| 29 | **Marble Run** | `level-3658-toy-marble-run.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %96 | Easy |
+| 30 | **Magnetic Drawing Board** | `level-3659-toy-magnetic-drawing-board.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
+| 31 | **Wooden Train Bridge** | `level-3660-toy-wooden-train-bridge.level.json` | 48×48 | 2304 | 12 | all | 5 | 67 | %96 | Easy |
+| 32 | **Wooden Gliding Game** | `level-3661-toy-wooden-gliding-game.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %96 | Easy |
+| 33 | **Rope Step Toy** | `level-3662-toy-rope-step-toy.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %96 | Easy |
+| 34 | **Overhead Ring Toss** | `level-3663-toy-overhead-ring-toss.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
+| 35 | **Funhouse Mirror Robot Toy** | `level-3664-toy-funhouse-mirror-robot.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
+| 36 | **Cardboard Puppet Theatre** | `level-3665-toy-cardboard-puppet-theatre.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
+| 37 | **Sticky Stretch Hand** | `level-5026-toy-sticky-stretch-hand.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %96 | Easy |
+| 38 | **Opening Clothespin Puppet** | `level-5027-toy-clothespin-puppet.level.json` | 48×48 | 2304 | 11 | all | 5 | 73 | %96 | Easy |
+| 39 | **Hula Hoop** | `level-5028-toy-hula-hoop.level.json` | 48×48 | 2304 | 13 | all | 5 | 66 | %96 | Easy |
+| 40 | **Cloth Button Finger Puppets** | `level-5029-toy-button-finger-puppets.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
+| 41 | **Water Ring Toss Toy** | `level-5030-toy-water-ring-toss.level.json` | 48×48 | 2304 | 12 | all | 5 | 64 | %96 | Easy |
+| 42 | **Yo-Yo String Pattern** | `level-5031-toy-yo-yo-string-pattern.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
+| 43 | **Mini Sandbox Digger Toy** | `level-5032-toy-mini-sandbox-digger.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %96 | Easy |
+| 44 | **Hopscotch Marker and Cloth Bag** | `level-5033-toy-hopscotch-marker-and-bag.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %96 | Easy |
+| 45 | **Folding Caterpillar Ball Toy** | `level-5034-toy-folding-caterpillar-ball.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
+| 46 | **Foot-Pumped Foam Rocket Toy** | `level-5036-to3-foam-rocket-foot-pump.level.json` | 48×48 | 2304 | 12 | all | 5 | 69 | %96 | Easy |
+| 47 | **Balanced Hanging Bird Figure** | `level-5038-to3-balanced-hanging-bird.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %96 | Easy |
+| 48 | **Rubber-Driven Helicopter Disc Toy** | `level-5039-to3-rubber-helicopter-disc.level.json` | 48×48 | 2304 | 11 | all | 5 | 61 | %96 | Easy |
+| 49 | **Interlocking Gear Drawing Toy** | `level-5040-to3-gear-drawing-toy.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %96 | Easy |
+| 50 | **Air-Blown Table Football** | `level-5042-to3-air-blown-table-football.level.json` | 48×48 | 2304 | 12 | all | 5 | 61 | %96 | Easy |
+| 51 | **Wind-Up Spider Toy** | `level-5043-to3-wind-up-spider-toy.level.json` | 48×48 | 2304 | 9 | all | 5 | 59 | %96 | Easy |
+| 52 | **Ball-Sorting Ramp Toy Truck** | `level-5044-to3-ball-sorting-toy-truck.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
+| 53 | **Wooden Sound Activity Board** | `level-5045-to3-wooden-sound-activity-board.level.json` | 48×48 | 2304 | 13 | all | 5 | 68 | %96 | Easy |
+| 54 | **Pull-String Crab Claw Toy** | `level-5048-to4-pull-string-crab-claw.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
+| 55 | **Spinning Balance Fork with Balls** | `level-5051-to4-rotating-balance-fork.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
+| 56 | **Opening Water Wheel Toy** | `level-5052-to4-opening-water-wheel-toy.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %96 | Easy |
+| 57 | **Magnetic Hourglass Grain Pile** | `level-5054-to4-magnetic-grain-hourglass.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %96 | Easy |
+| 58 | **Cloth Book with Fruit Pockets** | `level-5055-to4-cloth-book-fruit-pockets.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %96 | Easy |
+| 59 | **Wooden Magnetic Ball Maze** | `level-6006-ty5-magnetic-wood-ball-maze.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
+| 60 | **Wind-Up Bee with Two Wooden Jaws** | `level-6010-ty5-windup-bee-wooden-clamp.level.json` | 48×48 | 2304 | 9 | all | 5 | 70 | %96 | Easy |
+| 61 | **Jointed Rod Dancing Puppet** | `level-6011-ty5-jointed-rod-dancing-puppet.level.json` | 48×48 | 2304 | 11 | all | 5 | 76 | %96 | Easy |
+| 62 | **Rolling Paper Flower with Three Wheels** | `level-6012-ty5-rolling-paper-flower.level.json` | 48×48 | 2304 | 11 | all | 5 | 66 | %96 | Easy |
+| 63 | **Pocket Toy with Sliding Pattern Discs** | `level-6013-ty5-sliding-pocket-color-discs.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
+| 64 | **Rolling Wood Caterpillar and Bell** | `level-6014-ty5-rolling-caterpillar-bell.level.json` | 48×48 | 2304 | 11 | all | 5 | 69 | %96 | Easy |
+| 65 | **Bath Toy with Waterwheel and Three Gears** | `level-8269-ty6-bath-waterwheel-three-gears.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %96 | Easy |
+| 66 | **Children’s Weaving Frame and Loose Strips** | `level-8270-ty6-childrens-weaving-frame.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %96 | Easy |
+| 67 | **Wooden Balance Toy on Two Rings** | `level-8271-ty6-tilted-wood-balance-two-rings.level.json` | 48×48 | 2304 | 8 | all | 5 | 72 | %96 | Easy |
+| 68 | **Toy Dragon Eggs in Sun and Shade** | `level-8272-ty6-sun-reactive-dragon-eggs.level.json` | 48×48 | 2304 | 11 | all | 5 | 70 | %96 | Easy |
+| 69 | **Toy Camera and Pressable Ring** | `level-8273-ty6-toy-camera-pressable-ring.level.json` | 48×48 | 2304 | 13 | all | 5 | 69 | %96 | Easy |
+| 70 | **Clear Spiral Tunnel and Large Marble** | `level-8275-ty6-spiral-tunnel-large-marble.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %96 | Easy |
+| 71 | **Spinning Snow Chamber Toy** | `level-8276-ty6-toy-weather-snow-chamber.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
+| 72 | **Spring Ball and Upper Ring** | `level-8277-ty6-spring-balance-ball-upper-ring.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %96 | Easy |
+| 73 | **Toy Stage and Three Shadow Discs** | `level-8278-ty6-shadow-puppet-disc-stage.level.json` | 48×48 | 2304 | 8 | all | 5 | 73 | %96 | Easy |
+| 74 | **Marble Drum with Color Window** | `level-8839-ty7-marble-drum-color-window.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %96 | Easy |
+| 75 | **Cloth Cube and Button Sleeves** | `level-8840-ty7-cloth-cube-button-sleeves.level.json` | 48×48 | 2304 | 13 | all | 5 | 65 | %96 | Easy |
+| 76 | **Toy Bench with Rising Wooden Beads** | `level-8841-ty7-toy-bead-piston-bench.level.json` | 48×48 | 2304 | 13 | all | 5 | 75 | %96 | Easy |
+| 77 | **Toy Wagon with Two Sliding Doors** | `level-8843-ty7-toy-wagon-sliding-doors.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %96 | Easy |
+| 78 | **Bent Wire Balance Ring** | `level-8844-ty7-bent-wire-balance-ring.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
+| 79 | **Laced Matching Pawns in a Short Tube** | `level-8845-ty7-laced-matching-pawns.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %96 | Easy |
+| 80 | **Cardboard Flashlight and Shadow Disks** | `level-8846-ty7-cardboard-flashlight-shadow-disks.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %96 | Easy |
+| 81 | **Toy push pin tipping a disc** | `level-10542-ty8-push-pin-side-guides-small-wheel.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %96 | Easy |
+| 82 | **Soft Toy Windmill** | `level-10543-ty8-soft-windmill-three-wing-extensions.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %96 | Easy |
+| 83 | **Toy Castle Drawbridge** | `level-10545-ty8-rotary-castle-wall-twin-color-bridge.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %96 | Easy |
+| 84 | **Toy Rescue Ship** | `level-10546-ty8-rescue-toy-ship-detachable-bumper.level.json` | 48×48 | 2304 | 9 | all | 5 | 63 | %96 | Easy |
+| 85 | **Snap Balance Toy Rings** | `level-10548-ty8-snap-balance-toy-two-wood-halves.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %96 | Easy |
+| 86 | **Cardboard Binoculars** | `level-10550-ty8-cardboard-binoculars-folding-bridge.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 87 | **Sand gear toy central crank** | `level-10551-ty8-sand-gear-toy-central-crank.level.json` | 48×48 | 2304 | 12 | all | 5 | 73 | %96 | Easy |
+| 88 | **Block Greenhouse Two Props** | `level-10553-ty9-block-greenhouse-two-props.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %96 | Easy |
+| 89 | **Wooden Rotary Maze Discs** | `level-10555-ty9-wooden-rotary-maze-discs.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %96 | Easy |
+| 90 | **Cardboard Ship Fold Door** | `level-10558-ty9-cardboard-ship-fold-door.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
+| 91 | **Threading Toy Back Row** | `level-10560-ty9-threading-toy-back-row.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %96 | Easy |
+| 92 | **Balance Bird Weighted Wings** | `level-10561-ty9-balance-bird-weighted-wings.level.json` | 48×48 | 2304 | 8 | all | 5 | 61 | %96 | Easy |
+| 93 | **Little Yellow Toy Crane** | `level-12472-toy150-little-yellow-toy-crane.level.json` | 48×48 | 2304 | 9 | all | 5 | 66 | %96 | Easy |
+| 94 | **Tin Rocket on Wheels** | `level-12485-toy150-tin-rocket-on-wheels.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %96 | Easy |
+| 95 | **Foam Dinosaur Puzzle Mat** | `level-12495-toy150-foam-dinosaur-puzzle-mat.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %96 | Easy |
+| 96 | **Toy Drum** | `level-2291-toy-toy-drum.level.json` | 48×48 | 2304 | 7 | all | 5 | 67 | %92 | Easy |
+| 97 | **Toy Train** | `level-2292-toy-toy-train.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %92 | Easy |
+| 98 | **Spring Echo Toy Microphone** | `level-5037-to3-spring-echo-microphone.level.json` | 48×48 | 2304 | 11 | all | 5 | 71 | %92 | Easy |
+| 99 | **Two-Arrow Pattern Wheel** | `level-5046-to4-two-arrow-pattern-wheel.level.json` | 48×48 | 2304 | 13 | all | 5 | 77 | %92 | Easy |
+| 100 | **Teddy Tea Party** | `level-12465-toy150-teddy-tea-party.level.json` | 48×48 | 2304 | 12 | all | 5 | 75 | %92 | Easy |
+| 101 | **Slinky Walking Downstairs** | `level-12466-toy150-slinky-walking-downstairs.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %92 | Easy |
 | 102 | **Patchwork Elephant Plush** | `level-12478-toy150-patchwork-elephant-plush.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %92 | Easy |
 | 103 | **Roly-Poly Bell Clown** | `level-12480-toy150-roly-poly-bell-clown.level.json` | 48×48 | 2304 | 9 | all | 5 | 67 | %92 | Easy |
 | 104 | **Dinosaur Bath Squirter** | `level-12491-toy150-dinosaur-bath-squirter.level.json` | 48×48 | 2304 | 9 | all | 5 | 74 | %92 | Easy |
