@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 855 |
-| Bunların klasik kurallısı | 795 |
+| Oynanan bölüm (menüdeki) | 929 |
+| Bunların klasik kurallısı | 869 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 856 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 3980 | 0 | testlerde |
+| `Levels/Content` | 930 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 4350 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 10225 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 51125 | 0 | testlerde |
 
@@ -31,7 +31,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 |---|---|---|---|
 | Animals | 188 | 12 | 200 |
 | Nature | 188 | 12 | 200 |
-| Cars | 114 | 12 | 126 |
+| Cars | 188 | 12 | 200 |
 | Letters | 53 | 12 | 65 |
 | Fruits | 114 | 12 | 126 |
 | Food | 138 | 0 | 138 |
@@ -57,13 +57,13 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 0 | 0 |
-| 1500+ | 795 | 0 |
+| 1500+ | 869 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun; 5 mekaniklide 10000 oyunun) | Klasik | Mekanikli |
 |---|---|---|
-| Easy | 504 | 15 |
-| Medium | 157 | 18 |
-| Hard | 104 | 18 |
+| Easy | 520 | 15 |
+| Medium | 195 | 18 |
+| Hard | 124 | 18 |
 | Expert | 30 | 9 |
 
 ## Mekanikli bölümler
@@ -109,18 +109,18 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 115 | Little Locked Garage (`keys-little-garage`) | intro | keys | 18×16 | 288 | 8 | 5 | 0.97 | 28 | evet | 70 | `scooter` 101 |
-| 116 | Toll Booth Opens (`roads-toll-booth`) | intro | roads | 18×16 | 288 | 7 | 5 | 0.97 | 25 | evet | 70 | `keys-tow-yard` 99 |
-| 117 | Patrol Car Keys (`keys-patrol-car`) | single | keys | 22×14 | 308 | 8 | 5 | 0.85 | 27 | evet | 54 | `vehicle-pickup-and-trailer` 88 |
-| 118 | Van Out of the Tunnel (`roads-tunnel-van`) | single | roads | 22×16 | 352 | 8 | 5 | 0.87 | 32 | evet | 70 | `fo3-lemon-chicken-tagine` 98 |
-| 119 | Tow Yard Gate (`keys-tow-yard`) | single | keys | 22×18 | 388 | 8 | 5 | 0.75 | 32 | evet | 70 | `na6-weathered-corestone-colluvium` 95 |
-| 120 | Bus on the River Bridge (`roads-river-bridge`) | single | roads | 22×18 | 396 | 8 | 5 | 0.69 | 36 | evet | 54 | `food-kumpir` 79 |
-| 121 | Money Truck, Triple Locked (`keys-money-truck`) | single | keys | 24×16 | 384 | 9 | 5 | 0.64 | 33 | evet | 70 | `wagtail` 89 |
-| 122 | Ferry Deck Loading (`roads-ferry-deck`) | single | roads | 24×20 | 480 | 8 | 5 | 0.58 | 43 | evet | 70 | `roads-tunnel-van` 108 |
-| 123 | Parking Barrier (`crossing-parking-barrier`) | combination | keys + roads | 24×18 | 432 | 8 | 5 | 0.55 | 36 | evet | 70 | `crossing-cellar-crates` 79 |
-| 124 | Taxi at the Drawbridge (`crossing-drawbridge-taxi`) | combination | keys + roads | 24×20 | 476 | 9 | 5 | 0.48 | 45 | evet | 59 | `fr3-gac-spiny-cut` 93 |
-| 125 | Pit Stop (`crossing-pit-stop`) | combination | keys + roads | 26×18 | 468 | 8 | 5 | 0.37 | 42 | evet | 75 | `ca6-three-piece-rear-glass` 86 |
-| 126 | Grand Garage (`crossing-grand-garage`) | final | keys + roads | 30×24 | 720 | 11 | 5 | 0.34 | 58 | evet | 65 | `an8-gelada-red-chest-patch` 104 |
+| 189 | Little Locked Garage (`keys-little-garage`) | intro | keys | 18×16 | 288 | 8 | 5 | 0.97 | 28 | evet | 70 | `scooter` 101 |
+| 190 | Toll Booth Opens (`roads-toll-booth`) | intro | roads | 18×16 | 288 | 7 | 5 | 0.97 | 25 | evet | 70 | `keys-tow-yard` 99 |
+| 191 | Patrol Car Keys (`keys-patrol-car`) | single | keys | 22×14 | 308 | 8 | 5 | 0.85 | 27 | evet | 54 | `vehicle-pickup-and-trailer` 88 |
+| 192 | Van Out of the Tunnel (`roads-tunnel-van`) | single | roads | 22×16 | 352 | 8 | 5 | 0.87 | 32 | evet | 70 | `fo3-lemon-chicken-tagine` 98 |
+| 193 | Tow Yard Gate (`keys-tow-yard`) | single | keys | 22×18 | 388 | 8 | 5 | 0.75 | 32 | evet | 70 | `na6-weathered-corestone-colluvium` 95 |
+| 194 | Bus on the River Bridge (`roads-river-bridge`) | single | roads | 22×18 | 396 | 8 | 5 | 0.69 | 36 | evet | 54 | `food-kumpir` 79 |
+| 195 | Money Truck, Triple Locked (`keys-money-truck`) | single | keys | 24×16 | 384 | 9 | 5 | 0.64 | 33 | evet | 70 | `wagtail` 89 |
+| 196 | Ferry Deck Loading (`roads-ferry-deck`) | single | roads | 24×20 | 480 | 8 | 5 | 0.58 | 43 | evet | 70 | `roads-tunnel-van` 108 |
+| 197 | Parking Barrier (`crossing-parking-barrier`) | combination | keys + roads | 24×18 | 432 | 8 | 5 | 0.55 | 36 | evet | 70 | `crossing-cellar-crates` 79 |
+| 198 | Taxi at the Drawbridge (`crossing-drawbridge-taxi`) | combination | keys + roads | 24×20 | 476 | 9 | 5 | 0.48 | 45 | evet | 59 | `fr3-gac-spiny-cut` 93 |
+| 199 | Pit Stop (`crossing-pit-stop`) | combination | keys + roads | 26×18 | 468 | 8 | 5 | 0.37 | 42 | evet | 75 | `ca6-three-piece-rear-glass` 86 |
+| 200 | Grand Garage (`crossing-grand-garage`) | final | keys + roads | 30×24 | 720 | 11 | 5 | 0.34 | 58 | evet | 65 | `moving-truck` 102 |
 
 ### Letters
 
