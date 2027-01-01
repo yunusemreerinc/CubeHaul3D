@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
         public void EveryClassicLevelInTheGameIs48By48AndItsDifficultiesToo()
         {
             string[] classic = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).ToArray();
-            Assert.That(classic.Length, Is.EqualTo(721));
+            Assert.That(classic.Length, Is.EqualTo(795));
             foreach (string id in classic)
             {
                 AssertFull48x48(TestLevels.Content.Get(id));
@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, and the twenty-six animals that bring Animals to two hundred");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, and the seventy-four sights that bring Nature to two hundred");
         }
 
         [Test]
@@ -1087,13 +1087,28 @@ namespace CubeHaul.Tests.EditMode
                 "Submarine Canyon Edge", "Ice Wedge in a Rock Fissure", "Three Hexagonal Basalt Tops",
                 "Turquoise Travertine Pools", "Curled Drying Clay", "Wind-shaped snow cornice",
                 "Shadowed Sinkhole Lake", "Honeycomb Sandstone", "Cave Calcite Waterline",
-                "Glacial erratic on pale sand", "Meander with Scroll Bars", "Needle ice lifting bare soil" }));
+                "Glacial erratic on pale sand", "Meander with Scroll Bars", "Needle ice lifting bare soil",
+                "Porcini", "Chanterelles", "Morel", "Ink Caps", "Bracket Fungus", "Fairy Ring", "Coral Fungus",
+                "Indigo Milk Cap", "Oak Leaf", "Rose Hips", "Rowan Berries", "Milkweed Pod", "Pussy Willow",
+                "Hazel Catkins", "Teasel", "Larch Cones", "Sprouting Acorn", "Dragon's Blood Tree", "Birch Grove",
+                "Wisteria", "Hollow Tree", "Roots Under an Oak", "Windswept Tree", "One Tree, Four Seasons",
+                "Joshua Tree", "Forest Path", "Inside an Anthill", "Termite Mound", "Paper Wasp Nest",
+                "Weaver Bird's Nest", "Rabbit Burrow", "Frogspawn", "Shed Antler", "Monarch Chrysalis",
+                "Firefly Meadow", "Glow-Worm Cave", "Scallop Shell", "Queen Conch", "Cowrie Shells", "Sea Glass",
+                "Driftwood", "Mermaid's Purse", "Whirlpool", "Glowing Bay", "Amethyst Cluster", "Pyrite Cubes",
+                "Malachite", "Agate Slice", "Gypsum Rose", "Watermelon Tourmaline", "Fire Opal", "Fluorite",
+                "Mosquito in Amber", "Gold in Quartz", "Cave of Crystals", "Fjord", "Alpine Lake",
+                "Savanna at Sunset", "Lavender Rows", "Poppy Field", "Rice Terraces", "Crater Lake",
+                "Lava Into the Sea", "Black Smoker", "Frozen Waterfall", "Karst Towers", "Rainbow Mountains",
+                "Balanced Rock", "Prismatic Spring", "Misty Firs", "Stepping Stones", "Ice Bubbles",
+                "Above the Clouds", "Desert Buttes" }));
             // The first nine (cube-hunt's Mushroom, Sunset and Ringed Planet, the starter pack's five, Tulip among them;
-            // their files unchanged) and the fifteen added sights and LevelsToBeAdded's ten and its expansions' eighty among them by difficulty (114 in all); the Leaf still opens
-            // the theme and the Sunflower closes it.
-            Assert.That(TestLevels.ClassicOf("nature"), Is.EqualTo(new[] { "leaf", "nature-geyser",
-                "nature-basalt-columns", "nature-ice-cave", "nature-obsidian-flow", "nature-avalanche-fan",
-                "nature-living-root-bridge", "nature-inclined-shale", "na3-sinking-stream",
+            // their files unchanged) and the fifteen added sights and LevelsToBeAdded's ten and its expansions' eighty among them by difficulty (114 in all),
+            // and the seventy-four that bring the theme to two hundred with Task 60's twelve (188); the Leaf still opens the
+            // theme and the Sunflower closes the classics.
+            Assert.That(TestLevels.ClassicOf("nature"), Is.EqualTo(new[] {
+                "leaf", "nature-geyser", "nature-basalt-columns", "nature-ice-cave", "nature-obsidian-flow",
+                "nature-avalanche-fan", "nature-living-root-bridge", "nature-inclined-shale", "na3-sinking-stream",
                 "na3-solifluction-terraces", "na3-coastal-blowhole", "na3-freshwater-tufa", "na3-polygonal-mudcracks",
                 "na4-layered-lava-tube", "na4-striped-slot-canyon", "na4-beach-sand-cusps",
                 "na4-raised-fossil-shore-terrace", "na5-tidal-sand-ridges", "na5-stalactite-stalagmite-column",
@@ -1104,9 +1119,10 @@ namespace CubeHaul.Tests.EditMode
                 "na7-flood-imbricated-pebbles", "na8-dark-lava-dike-crosscut",
                 "na8-spring-flood-ice-dam-three-breaks", "na8-temporary-interdune-lake",
                 "na8-submarine-canyon-shelf-edge", "na8-ice-wedge-in-rock-fissure",
-                "na9-drying-clay-plate-curled-edges", "na9-cave-waterline-calcite-band", "nature-glacier",
-                "nature-canyon", "nature-tide-pool", "nature-sea-arch", "nature-blue-hole", "nature-salt-flat",
-                "nature-meander", "nature-wind-sculpted-dunes", "nature-coral-atoll", "nature-hoodoo-spires",
+                "na9-drying-clay-plate-curled-edges", "na9-cave-waterline-calcite-band", "glowing-bay", "misty-firs",
+                "ice-bubbles", "above-the-clouds", "nature-glacier", "nature-canyon", "nature-tide-pool",
+                "nature-sea-arch", "nature-blue-hole", "nature-salt-flat", "nature-meander",
+                "nature-wind-sculpted-dunes", "nature-coral-atoll", "nature-hoodoo-spires",
                 "nature-glacial-striations", "nature-limestone-pavement", "nature-petrified-wood",
                 "nature-subsidence-lake", "nature-tundra-stone-polygons", "na3-ring-moraine",
                 "na3-rock-glacier-tongue", "na3-travertine-terraces", "na3-cliff-debris-cone",
@@ -1121,12 +1137,24 @@ namespace CubeHaul.Tests.EditMode
                 "na8-landslide-scar-and-debris-tongue", "na9-basalt-column-three-hexagonal-tops",
                 "na9-travertine-overflow-terraces", "na9-sinkhole-lake-layered-shadow",
                 "na9-sandstone-honeycomb-weathering", "na9-glacial-erratic-pale-sand-contact",
-                "na9-river-meander-two-pale-scrolls", "nature-waterfall", "nature-iceberg",
+                "na9-river-meander-two-pale-scrolls", "coral-fungus", "shed-antler", "amethyst-cluster",
+                "pyrite-cubes", "alpine-lake", "karst-towers", "nature-waterfall", "nature-iceberg",
                 "nature-wave-cut-platform", "na3-sandstone-tafoni", "na9-wind-carved-snow-cornice",
-                "na9-needle-ice-lifting-bare-soil", "tulip", "nature-cave", "mushroom", "nature-acorn", "cactus",
-                "nature-pinecone", "pine-tree", "nature-cocoon", "nature-oasis", "nature-hot-spring",
-                "nature-tree-stump", "nature-geode", "rainbow", "nature-pebbles", "sunset", "ringed-planet",
-                "nature-honeycomb", "sunflower" }));
+                "na9-needle-ice-lifting-bare-soil", "ink-caps", "milkweed-pod", "sprouting-acorn", "whirlpool",
+                "fjord", "savanna", "lavender-rows", "frozen-waterfall", "tulip", "nature-cave", "oak-leaf",
+                "hazel-catkins", "birch-grove", "four-seasons-tree", "joshua-tree", "black-smoker", "desert-buttes",
+                "mushroom", "nature-acorn", "rowan-berries", "oak-roots", "windswept-tree", "scallop-shell",
+                "fluorite", "gold-in-quartz", "crystal-cave", "cactus", "nature-pinecone", "morel", "anthill",
+                "firefly-meadow", "glow-worm-cave", "poppy-field", "rice-terraces", "pine-tree", "chanterelles",
+                "fairy-ring", "rabbit-burrow", "mermaids-purse", "amber-mosquito", "crater-lake", "nature-cocoon",
+                "nature-oasis", "porcini", "teasel", "termite-mound", "queen-conch", "malachite", "nature-hot-spring",
+                "bracket-fungus", "indigo-milk-cap", "larch-cones", "gypsum-rose", "watermelon-tourmaline",
+                "nature-tree-stump", "nature-geode", "pussy-willow", "monarch-chrysalis", "driftwood",
+                "rainbow-mountains", "balanced-rock", "rainbow", "nature-pebbles", "rose-hips", "dragon-blood-tree",
+                "wisteria", "forest-path", "sea-glass", "sunset", "wasp-nest", "weaver-nest", "frogspawn",
+                "agate-slice", "stepping-stones", "ringed-planet", "hollow-tree", "fire-opal", "lava-into-the-sea",
+                "nature-honeycomb", "cowries", "prismatic-spring", "sunflower" }));
+            Assert.That(Themes().Find("nature").LevelIds.Count, Is.EqualTo(200), "with the mechanics' twelve");
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -1136,6 +1164,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("nature", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.NatureTo200Ids.Contains(e.LevelId))
+                {
+                    // The seventy-four more, each under a sky or on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(5, 14), e.LevelId);
+                    continue;
+                }
                 // A sight under a pale sky, the sky the first colour.
                 AssertFull48x48(level);
                 Assert.That(level.Picture.Palette[0], Is.EqualTo("#cdeefd"), "the sky");
@@ -5318,8 +5353,9 @@ namespace CubeHaul.Tests.EditMode
                 // The 5200 levels added from LevelsToBeAdded (mostly Easy, ten, then eighty more, to a theme) are left out
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, the twenty-six after them, at most two to a step from
-                // 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // 100% to 46%, the seventy-four more sights of nature, two to eight to a step from 100% to 46%, and the twenty-four
+                // more dishes, from 100% to 33%.
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

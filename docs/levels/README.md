@@ -970,351 +970,647 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Cave Calcite Waterline](na9-cave-waterline-calcite-band.png)
 
-### 40. Glacier
+### 40. Glowing Bay
+
+![Glowing Bay](glowing-bay.png)
+
+### 41. Misty Firs
+
+![Misty Firs](misty-firs.png)
+
+### 42. Ice Bubbles
+
+![Ice Bubbles](ice-bubbles.png)
+
+### 43. Above the Clouds
+
+![Above the Clouds](above-the-clouds.png)
+
+### 44. Glacier
 
 ![Glacier](nature-glacier.png)
 
-### 41. Canyon
+### 45. Canyon
 
 ![Canyon](nature-canyon.png)
 
-### 42. Tide Pool
+### 46. Tide Pool
 
 ![Tide Pool](nature-tide-pool.png)
 
-### 43. Sea Arch
+### 47. Sea Arch
 
 ![Sea Arch](nature-sea-arch.png)
 
-### 44. Blue Hole
+### 48. Blue Hole
 
 ![Blue Hole](nature-blue-hole.png)
 
-### 45. Salt Flat
+### 49. Salt Flat
 
 ![Salt Flat](nature-salt-flat.png)
 
-### 46. Meander
+### 50. Meander
 
 ![Meander](nature-meander.png)
 
-### 47. Wind-Sculpted Dunes
+### 51. Wind-Sculpted Dunes
 
 ![Wind-Sculpted Dunes](nature-wind-sculpted-dunes.png)
 
-### 48. Coral Atoll
+### 52. Coral Atoll
 
 ![Coral Atoll](nature-coral-atoll.png)
 
-### 49. Hoodoo Spires
+### 53. Hoodoo Spires
 
 ![Hoodoo Spires](nature-hoodoo-spires.png)
 
-### 50. Glacial Striations
+### 54. Glacial Striations
 
 ![Glacial Striations](nature-glacial-striations.png)
 
-### 51. Limestone Pavement
+### 55. Limestone Pavement
 
 ![Limestone Pavement](nature-limestone-pavement.png)
 
-### 52. Petrified Wood Section
+### 56. Petrified Wood Section
 
 ![Petrified Wood Section](nature-petrified-wood.png)
 
-### 53. Subsidence Lake
+### 57. Subsidence Lake
 
 ![Subsidence Lake](nature-subsidence-lake.png)
 
-### 54. Tundra Stone Polygons
+### 58. Tundra Stone Polygons
 
 ![Tundra Stone Polygons](nature-tundra-stone-polygons.png)
 
-### 55. Glacial Terminal Moraine Arc
+### 59. Glacial Terminal Moraine Arc
 
 ![Glacial Terminal Moraine Arc](na3-ring-moraine.png)
 
-### 56. Rock Glacier Tongue
+### 60. Rock Glacier Tongue
 
 ![Rock Glacier Tongue](na3-rock-glacier-tongue.png)
 
-### 57. Spring-Fed Travertine Terraces
+### 61. Spring-Fed Travertine Terraces
 
 ![Spring-Fed Travertine Terraces](na3-travertine-terraces.png)
 
-### 58. Cliff-Foot Debris Cone
+### 62. Cliff-Foot Debris Cone
 
 ![Cliff-Foot Debris Cone](na3-cliff-debris-cone.png)
 
-### 59. Snow Crescent Behind a Rock
+### 63. Snow Crescent Behind a Rock
 
 ![Snow Crescent Behind a Rock](na4-snow-crescent-behind-rock.png)
 
-### 60. Desert Varnish on Stone Islands
+### 64. Desert Varnish on Stone Islands
 
 ![Desert Varnish on Stone Islands](na4-dark-desert-varnish.png)
 
-### 61. Crescent Oxbow Lake
+### 65. Crescent Oxbow Lake
 
 ![Crescent Oxbow Lake](na4-oxbow-lake-cutoff.png)
 
-### 62. Underwater Pillow Lavas
+### 66. Underwater Pillow Lavas
 
 ![Underwater Pillow Lavas](na4-underwater-pillow-lavas.png)
 
-### 63. Horseshoe Glacial Cirque
+### 67. Horseshoe Glacial Cirque
 
 ![Horseshoe Glacial Cirque](na4-glacial-cirque.png)
 
-### 64. Sandstone Cross-Bedding
+### 68. Sandstone Cross-Bedding
 
 ![Sandstone Cross-Bedding](na4-sandstone-cross-beds.png)
 
-### 65. Branched Fulgurite in Dark Sand
+### 69. Branched Fulgurite in Dark Sand
 
 ![Branched Fulgurite in Dark Sand](na5-fulgurite-dark-sand.png)
 
-### 66. Soil Rings in a Circular Sinkhole
+### 70. Soil Rings in a Circular Sinkhole
 
 ![Soil Rings in a Circular Sinkhole](na5-sinkhole-soil-rings.png)
 
-### 67. Tombolo Linking Island and Coast
+### 71. Tombolo Linking Island and Coast
 
 ![Tombolo Linking Island and Coast](na5-tombolo-sand-link.png)
 
-### 68. Braided River around Gravel Bars
+### 72. Braided River around Gravel Bars
 
 ![Braided River around Gravel Bars](na5-braided-river-bars.png)
 
-### 69. Glowing Mycelium Around a Log
+### 73. Glowing Mycelium Around a Log
 
 ![Glowing Mycelium Around a Log](na5-glowing-mycelium.png)
 
-### 70. Wind-Exposed Desert Pavement
+### 74. Wind-Exposed Desert Pavement
 
 ![Wind-Exposed Desert Pavement](na5-desert-stone-pavement.png)
 
-### 71. Rocky Karst Spring Fan
+### 75. Rocky Karst Spring Fan
 
 ![Rocky Karst Spring Fan](na6-karst-spring-fan.png)
 
-### 72. Sea Stack and Foam Ring
+### 76. Sea Stack and Foam Ring
 
 ![Sea Stack and Foam Ring](na6-sea-stack-foam-ring.png)
 
-### 73. Esker Ridge Across the Plain
+### 77. Esker Ridge Across the Plain
 
 ![Esker Ridge Across the Plain](na6-esker-gravel-snake.png)
 
-### 74. River Rock Pothole with a Pebble
+### 78. River Rock Pothole with a Pebble
 
 ![River Rock Pothole with a Pebble](na6-river-rock-pothole.png)
 
-### 75. Lake Ice-Push Ridge
+### 79. Lake Ice-Push Ridge
 
 ![Lake Ice-Push Ridge](na6-ice-push-lake-ridge.png)
 
-### 76. Marsh Channel and Natural Levees
+### 80. Marsh Channel and Natural Levees
 
 ![Marsh Channel and Natural Levees](na6-marsh-channel-natural-levees.png)
 
-### 77. Limestone Grooves and a Shared Hollow
+### 81. Limestone Grooves and a Shared Hollow
 
 ![Limestone Grooves and a Shared Hollow](na7-limestone-runoff-grooves.png)
 
-### 78. Three Wave Ridges on a Lakeshore
+### 82. Three Wave Ridges on a Lakeshore
 
 ![Three Wave Ridges on a Lakeshore](na7-lake-parallel-wave-ridges.png)
 
-### 79. Submerged Forest Stumps
+### 83. Submerged Forest Stumps
 
 ![Submerged Forest Stumps](na7-submerged-forest-stumps.png)
 
-### 80. Rockfall Impact Pits
+### 84. Rockfall Impact Pits
 
 ![Rockfall Impact Pits](na8-rockfall-three-impact-pits.png)
 
-### 81. Wave-Cut Rock Notch
+### 85. Wave-Cut Rock Notch
 
 ![Wave-Cut Rock Notch](na8-wave-cut-coastal-notch.png)
 
-### 82. Bubbling Mud Pot
+### 86. Bubbling Mud Pot
 
 ![Bubbling Mud Pot](na8-mud-pot-three-bubbles.png)
 
-### 83. Wind-Eroded Pedestal Rock
+### 87. Wind-Eroded Pedestal Rock
 
 ![Wind-Eroded Pedestal Rock](na8-wind-eroded-mushroom-rock.png)
 
-### 84. Landslide Scar and Debris
+### 88. Landslide Scar and Debris
 
 ![Landslide Scar and Debris](na8-landslide-scar-and-debris-tongue.png)
 
-### 85. Three Hexagonal Basalt Tops
+### 89. Three Hexagonal Basalt Tops
 
 ![Three Hexagonal Basalt Tops](na9-basalt-column-three-hexagonal-tops.png)
 
-### 86. Turquoise Travertine Pools
+### 90. Turquoise Travertine Pools
 
 ![Turquoise Travertine Pools](na9-travertine-overflow-terraces.png)
 
-### 87. Shadowed Sinkhole Lake
+### 91. Shadowed Sinkhole Lake
 
 ![Shadowed Sinkhole Lake](na9-sinkhole-lake-layered-shadow.png)
 
-### 88. Honeycomb Sandstone
+### 92. Honeycomb Sandstone
 
 ![Honeycomb Sandstone](na9-sandstone-honeycomb-weathering.png)
 
-### 89. Glacial erratic on pale sand
+### 93. Glacial erratic on pale sand
 
 ![Glacial erratic on pale sand](na9-glacial-erratic-pale-sand-contact.png)
 
-### 90. Meander with Scroll Bars
+### 94. Meander with Scroll Bars
 
 ![Meander with Scroll Bars](na9-river-meander-two-pale-scrolls.png)
 
-### 91. Waterfall
+### 95. Coral Fungus
+
+![Coral Fungus](coral-fungus.png)
+
+### 96. Shed Antler
+
+![Shed Antler](shed-antler.png)
+
+### 97. Amethyst Cluster
+
+![Amethyst Cluster](amethyst-cluster.png)
+
+### 98. Pyrite Cubes
+
+![Pyrite Cubes](pyrite-cubes.png)
+
+### 99. Alpine Lake
+
+![Alpine Lake](alpine-lake.png)
+
+### 100. Karst Towers
+
+![Karst Towers](karst-towers.png)
+
+### 101. Waterfall
 
 ![Waterfall](nature-waterfall.png)
 
-### 92. Iceberg
+### 102. Iceberg
 
 ![Iceberg](nature-iceberg.png)
 
-### 93. Wave-Cut Platform
+### 103. Wave-Cut Platform
 
 ![Wave-Cut Platform](nature-wave-cut-platform.png)
 
-### 94. Sandstone Tafoni Cavities
+### 104. Sandstone Tafoni Cavities
 
 ![Sandstone Tafoni Cavities](na3-sandstone-tafoni.png)
 
-### 95. Wind-shaped snow cornice
+### 105. Wind-shaped snow cornice
 
 ![Wind-shaped snow cornice](na9-wind-carved-snow-cornice.png)
 
-### 96. Needle ice lifting bare soil
+### 106. Needle ice lifting bare soil
 
 ![Needle ice lifting bare soil](na9-needle-ice-lifting-bare-soil.png)
 
-### 97. Tulip
+### 107. Ink Caps
+
+![Ink Caps](ink-caps.png)
+
+### 108. Milkweed Pod
+
+![Milkweed Pod](milkweed-pod.png)
+
+### 109. Sprouting Acorn
+
+![Sprouting Acorn](sprouting-acorn.png)
+
+### 110. Whirlpool
+
+![Whirlpool](whirlpool.png)
+
+### 111. Fjord
+
+![Fjord](fjord.png)
+
+### 112. Savanna at Sunset
+
+![Savanna at Sunset](savanna.png)
+
+### 113. Lavender Rows
+
+![Lavender Rows](lavender-rows.png)
+
+### 114. Frozen Waterfall
+
+![Frozen Waterfall](frozen-waterfall.png)
+
+### 115. Tulip
 
 ![Tulip](tulip.png)
 
-### 98. Cave
+### 116. Cave
 
 ![Cave](nature-cave.png)
 
-### 99. Mushroom
+### 117. Oak Leaf
+
+![Oak Leaf](oak-leaf.png)
+
+### 118. Hazel Catkins
+
+![Hazel Catkins](hazel-catkins.png)
+
+### 119. Birch Grove
+
+![Birch Grove](birch-grove.png)
+
+### 120. One Tree, Four Seasons
+
+![One Tree, Four Seasons](four-seasons-tree.png)
+
+### 121. Joshua Tree
+
+![Joshua Tree](joshua-tree.png)
+
+### 122. Black Smoker
+
+![Black Smoker](black-smoker.png)
+
+### 123. Desert Buttes
+
+![Desert Buttes](desert-buttes.png)
+
+### 124. Mushroom
 
 ![Mushroom](mushroom.png)
 
-### 100. Acorn
+### 125. Acorn
 
 ![Acorn](nature-acorn.png)
 
-### 101. Cactus
+### 126. Rowan Berries
+
+![Rowan Berries](rowan-berries.png)
+
+### 127. Roots Under an Oak
+
+![Roots Under an Oak](oak-roots.png)
+
+### 128. Windswept Tree
+
+![Windswept Tree](windswept-tree.png)
+
+### 129. Scallop Shell
+
+![Scallop Shell](scallop-shell.png)
+
+### 130. Fluorite
+
+![Fluorite](fluorite.png)
+
+### 131. Gold in Quartz
+
+![Gold in Quartz](gold-in-quartz.png)
+
+### 132. Cave of Crystals
+
+![Cave of Crystals](crystal-cave.png)
+
+### 133. Cactus
 
 ![Cactus](cactus.png)
 
-### 102. Pinecone
+### 134. Pinecone
 
 ![Pinecone](nature-pinecone.png)
 
-### 103. Pine Tree
+### 135. Morel
+
+![Morel](morel.png)
+
+### 136. Inside an Anthill
+
+![Inside an Anthill](anthill.png)
+
+### 137. Firefly Meadow
+
+![Firefly Meadow](firefly-meadow.png)
+
+### 138. Glow-Worm Cave
+
+![Glow-Worm Cave](glow-worm-cave.png)
+
+### 139. Poppy Field
+
+![Poppy Field](poppy-field.png)
+
+### 140. Rice Terraces
+
+![Rice Terraces](rice-terraces.png)
+
+### 141. Pine Tree
 
 ![Pine Tree](pine-tree.png)
 
-### 104. Cocoon
+### 142. Chanterelles
+
+![Chanterelles](chanterelles.png)
+
+### 143. Fairy Ring
+
+![Fairy Ring](fairy-ring.png)
+
+### 144. Rabbit Burrow
+
+![Rabbit Burrow](rabbit-burrow.png)
+
+### 145. Mermaid's Purse
+
+![Mermaid's Purse](mermaids-purse.png)
+
+### 146. Mosquito in Amber
+
+![Mosquito in Amber](amber-mosquito.png)
+
+### 147. Crater Lake
+
+![Crater Lake](crater-lake.png)
+
+### 148. Cocoon
 
 ![Cocoon](nature-cocoon.png)
 
-### 105. Oasis
+### 149. Oasis
 
 ![Oasis](nature-oasis.png)
 
-### 106. Hot Spring
+### 150. Porcini
+
+![Porcini](porcini.png)
+
+### 151. Teasel
+
+![Teasel](teasel.png)
+
+### 152. Termite Mound
+
+![Termite Mound](termite-mound.png)
+
+### 153. Queen Conch
+
+![Queen Conch](queen-conch.png)
+
+### 154. Malachite
+
+![Malachite](malachite.png)
+
+### 155. Hot Spring
 
 ![Hot Spring](nature-hot-spring.png)
 
-### 107. Tree Stump
+### 156. Bracket Fungus
+
+![Bracket Fungus](bracket-fungus.png)
+
+### 157. Indigo Milk Cap
+
+![Indigo Milk Cap](indigo-milk-cap.png)
+
+### 158. Larch Cones
+
+![Larch Cones](larch-cones.png)
+
+### 159. Gypsum Rose
+
+![Gypsum Rose](gypsum-rose.png)
+
+### 160. Watermelon Tourmaline
+
+![Watermelon Tourmaline](watermelon-tourmaline.png)
+
+### 161. Tree Stump
 
 ![Tree Stump](nature-tree-stump.png)
 
-### 108. Geode
+### 162. Geode
 
 ![Geode](nature-geode.png)
 
-### 109. Rainbow
+### 163. Pussy Willow
+
+![Pussy Willow](pussy-willow.png)
+
+### 164. Monarch Chrysalis
+
+![Monarch Chrysalis](monarch-chrysalis.png)
+
+### 165. Driftwood
+
+![Driftwood](driftwood.png)
+
+### 166. Rainbow Mountains
+
+![Rainbow Mountains](rainbow-mountains.png)
+
+### 167. Balanced Rock
+
+![Balanced Rock](balanced-rock.png)
+
+### 168. Rainbow
 
 ![Rainbow](rainbow.png)
 
-### 110. Pebbles
+### 169. Pebbles
 
 ![Pebbles](nature-pebbles.png)
 
-### 111. Sunset
+### 170. Rose Hips
+
+![Rose Hips](rose-hips.png)
+
+### 171. Dragon's Blood Tree
+
+![Dragon's Blood Tree](dragon-blood-tree.png)
+
+### 172. Wisteria
+
+![Wisteria](wisteria.png)
+
+### 173. Forest Path
+
+![Forest Path](forest-path.png)
+
+### 174. Sea Glass
+
+![Sea Glass](sea-glass.png)
+
+### 175. Sunset
 
 ![Sunset](sunset.png)
 
-### 112. Ringed Planet
+### 176. Paper Wasp Nest
+
+![Paper Wasp Nest](wasp-nest.png)
+
+### 177. Weaver Bird's Nest
+
+![Weaver Bird's Nest](weaver-nest.png)
+
+### 178. Frogspawn
+
+![Frogspawn](frogspawn.png)
+
+### 179. Agate Slice
+
+![Agate Slice](agate-slice.png)
+
+### 180. Stepping Stones
+
+![Stepping Stones](stepping-stones.png)
+
+### 181. Ringed Planet
 
 ![Ringed Planet](ringed-planet.png)
 
-### 113. Honeycomb
+### 182. Hollow Tree
+
+![Hollow Tree](hollow-tree.png)
+
+### 183. Fire Opal
+
+![Fire Opal](fire-opal.png)
+
+### 184. Lava Into the Sea
+
+![Lava Into the Sea](lava-into-the-sea.png)
+
+### 185. Honeycomb
 
 ![Honeycomb](nature-honeycomb.png)
 
-### 114. Sunflower
+### 186. Cowrie Shells
+
+![Cowrie Shells](cowries.png)
+
+### 187. Prismatic Spring
+
+![Prismatic Spring](prismatic-spring.png)
+
+### 188. Sunflower
 
 ![Sunflower](sunflower.png)
 
-### 115. Feather Caught in Ice
+### 189. Feather Caught in Ice
 
 ![Feather Caught in Ice](ice-lost-feather.png)
 
-### 116. Reeds in a Frozen Pond
+### 190. Reeds in a Frozen Pond
 
 ![Reeds in a Frozen Pond](ice-winter-reeds.png)
 
-### 117. River Pebble Tower
+### 191. River Pebble Tower
 
 ![River Pebble Tower](layers-river-pebbles.png)
 
-### 118. Rolling Hills in Layers
+### 192. Rolling Hills in Layers
 
 ![Rolling Hills in Layers](layers-rolling-hills.png)
 
-### 119. Snowed-In Cabin
+### 193. Snowed-In Cabin
 
 ![Snowed-In Cabin](ice-snowed-cabin.png)
 
-### 120. Autumn Leaf Pile
+### 194. Autumn Leaf Pile
 
 ![Autumn Leaf Pile](layers-autumn-pile.png)
 
-### 121. Fish Under the Ice Hole
+### 195. Fish Under the Ice Hole
 
 ![Fish Under the Ice Hole](ice-fishing-hole.png)
 
-### 122. Beaver Dam, Stick on Stick
+### 196. Beaver Dam, Stick on Stick
 
 ![Beaver Dam, Stick on Stick](layers-beaver-dam.png)
 
-### 123. Aurora Over a Frozen Lake
+### 197. Aurora Over a Frozen Lake
 
 ![Aurora Over a Frozen Lake](ice-aurora-lake.png)
 
-### 124. Coral Shelf
+### 198. Coral Shelf
 
 ![Coral Shelf](layers-coral-shelf.png)
 
-### 125. Giant Snow Crystal
+### 199. Giant Snow Crystal
 
 ![Giant Snow Crystal](ice-snow-crystal.png)
 
-### 126. Volcano Down to Its Heart
+### 200. Volcano Down to Its Heart
 
 ![Volcano Down to Its Heart](layers-volcano-heart.png)
 

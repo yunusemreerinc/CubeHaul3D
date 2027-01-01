@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 781 |
-| Bunların klasik kurallısı | 721 |
+| Oynanan bölüm (menüdeki) | 855 |
+| Bunların klasik kurallısı | 795 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 782 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 3610 | 0 | testlerde |
+| `Levels/Content` | 856 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 3980 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 10225 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 51125 | 0 | testlerde |
 
@@ -30,7 +30,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Tema | Klasik | Mekanikli | Toplam |
 |---|---|---|---|
 | Animals | 188 | 12 | 200 |
-| Nature | 114 | 12 | 126 |
+| Nature | 188 | 12 | 200 |
 | Cars | 114 | 12 | 126 |
 | Letters | 53 | 12 | 65 |
 | Fruits | 114 | 12 | 126 |
@@ -57,13 +57,13 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 0 | 0 |
-| 1500+ | 721 | 0 |
+| 1500+ | 795 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun; 5 mekaniklide 10000 oyunun) | Klasik | Mekanikli |
 |---|---|---|
-| Easy | 486 | 15 |
-| Medium | 121 | 18 |
-| Hard | 84 | 18 |
+| Easy | 504 | 15 |
+| Medium | 157 | 18 |
+| Hard | 104 | 18 |
 | Expert | 30 | 9 |
 
 ## Mekanikli bölümler
@@ -84,7 +84,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 195 | Hen Hiding Her Eggs (`mystery-nesting-hen`) | single | mystery | 20×18 | 360 | 9 | 5 | 0.68 | 38 | evet | 70 | `nature-geyser` 65 |
 | 196 | Parrot of Many Feathers (`crates-parrot-feathers`) | single | multiColor | 18×22 | 396 | 9 | 5 | 0.61 | 36 | evet | 78 | `layers-river-pebbles` 79 |
 | 197 | Moth by the Lantern (`mystery-lantern-moth`) | single | mystery | 22×18 | 396 | 7 | 5 | 0.55 | 34 | evet | 74 | `nature-petrified-wood` 89 |
-| 198 | Tiger Gaze (`crates-tiger-gaze`) | single | multiColor | 22×20 | 440 | 5 | 5 | 0.50 | 39 | evet | 114 | `fr6-ripe-bitter-melon-red-arils` 106 |
+| 198 | Tiger Gaze (`crates-tiger-gaze`) | single | multiColor | 22×20 | 440 | 5 | 5 | 0.50 | 39 | evet | 114 | `chanterelles` 106 |
 | 199 | Hedgehog in Its Burrow (`mystery-hedgehog-burrow`) | single | mystery | 24×18 | 432 | 8 | 5 | 0.42 | 44 | evet | 57 | `an9-tayra-pale-throat-and-blunt-tail` 100 |
 | 200 | Grand Peacock Fan (`mystery-peacock-fan`) | final | mystery | 28×24 | 672 | 9 | 5 | 0.33 | 55 | evet | 72 | `nature-waterfall` 89 |
 
@@ -92,18 +92,18 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 115 | Feather Caught in Ice (`ice-lost-feather`) | intro | ice | 16×16 | 256 | 6 | 5 | 1.00 | 25 | evet | 70 | `leaf` 79 |
-| 116 | Reeds in a Frozen Pond (`ice-winter-reeds`) | single | ice | 18×18 | 324 | 6 | 5 | 0.96 | 25 | evet | 86 | `small-z` 95 |
-| 117 | River Pebble Tower (`layers-river-pebbles`) | intro | stacked | 16×16 | 260 | 6 | 5 | 0.95 | 24 | evet | 62 | `car` 66 |
-| 118 | Rolling Hills in Layers (`layers-rolling-hills`) | single | stacked | 20×16 | 329 | 7 | 5 | 0.88 | 31 | evet | 66 | `nature-hot-spring` 67 |
-| 119 | Snowed-In Cabin (`ice-snowed-cabin`) | single | ice | 20×18 | 360 | 7 | 5 | 0.82 | 34 | evet | 59 | `pine-tree` 88 |
-| 120 | Autumn Leaf Pile (`layers-autumn-pile`) | single | stacked | 20×16 | 342 | 6 | 5 | 0.76 | 33 | evet | 79 | `animal-flying-squirrel` 93 |
-| 121 | Fish Under the Ice Hole (`ice-fishing-hole`) | single | ice | 20×20 | 400 | 11 | 5 | 0.66 | 37 | evet | 59 | `na9-glacial-erratic-pale-sand-contact` 101 |
-| 122 | Beaver Dam, Stick on Stick (`layers-beaver-dam`) | single | stacked | 22×18 | 441 | 9 | 5 | 0.57 | 40 | evet | 57 | `fr9-medlar-open-calyx-wings` 101 |
-| 123 | Aurora Over a Frozen Lake (`ice-aurora-lake`) | single | ice | 24×18 | 432 | 6 | 5 | 0.57 | 33 | evet | 70 | `na7-sunlit-penitentes` 88 |
-| 124 | Coral Shelf (`layers-coral-shelf`) | single | stacked | 22×18 | 422 | 8 | 5 | 0.47 | 41 | evet | 76 | `an8-rock-hyrax-sunning` 80 |
-| 125 | Giant Snow Crystal (`ice-snow-crystal`) | single | ice | 23×23 | 529 | 5 | 5 | 0.39 | 39 | evet | 66 | `water-strider` 87 |
-| 126 | Volcano Down to Its Heart (`layers-volcano-heart`) | final | stacked | 28×24 | 727 | 9 | 5 | 0.35 | 57 | evet | 59 | `letter-dotted-i` 67 |
+| 189 | Feather Caught in Ice (`ice-lost-feather`) | intro | ice | 16×16 | 256 | 6 | 5 | 1.00 | 25 | evet | 70 | `leaf` 79 |
+| 190 | Reeds in a Frozen Pond (`ice-winter-reeds`) | single | ice | 18×18 | 324 | 6 | 5 | 0.96 | 25 | evet | 86 | `small-z` 95 |
+| 191 | River Pebble Tower (`layers-river-pebbles`) | intro | stacked | 16×16 | 260 | 6 | 5 | 0.95 | 24 | evet | 62 | `car` 66 |
+| 192 | Rolling Hills in Layers (`layers-rolling-hills`) | single | stacked | 20×16 | 329 | 7 | 5 | 0.88 | 31 | evet | 66 | `nature-hot-spring` 67 |
+| 193 | Snowed-In Cabin (`ice-snowed-cabin`) | single | ice | 20×18 | 360 | 7 | 5 | 0.82 | 34 | evet | 59 | `pine-tree` 88 |
+| 194 | Autumn Leaf Pile (`layers-autumn-pile`) | single | stacked | 20×16 | 342 | 6 | 5 | 0.76 | 33 | evet | 79 | `animal-flying-squirrel` 93 |
+| 195 | Fish Under the Ice Hole (`ice-fishing-hole`) | single | ice | 20×20 | 400 | 11 | 5 | 0.66 | 37 | evet | 59 | `na9-glacial-erratic-pale-sand-contact` 101 |
+| 196 | Beaver Dam, Stick on Stick (`layers-beaver-dam`) | single | stacked | 22×18 | 441 | 9 | 5 | 0.57 | 40 | evet | 57 | `mermaids-purse` 101 |
+| 197 | Aurora Over a Frozen Lake (`ice-aurora-lake`) | single | ice | 24×18 | 432 | 6 | 5 | 0.57 | 33 | evet | 70 | `na7-sunlit-penitentes` 88 |
+| 198 | Coral Shelf (`layers-coral-shelf`) | single | stacked | 22×18 | 422 | 8 | 5 | 0.47 | 41 | evet | 76 | `an8-rock-hyrax-sunning` 80 |
+| 199 | Giant Snow Crystal (`ice-snow-crystal`) | single | ice | 23×23 | 529 | 5 | 5 | 0.39 | 39 | evet | 66 | `water-strider` 87 |
+| 200 | Volcano Down to Its Heart (`layers-volcano-heart`) | final | stacked | 28×24 | 727 | 9 | 5 | 0.35 | 57 | evet | 59 | `letter-dotted-i` 67 |
 
 ### Cars
 
@@ -143,7 +143,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 115 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `vehicle-mail-truck` 95 |
+| 115 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `pussy-willow` 88 |
 | 116 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `small-m` 88 |
 | 117 | Melon Slice in Layers (`layers-melon-slice`) | single | stacked | 22×16 | 364 | 8 | 5 | 0.91 | 34 | evet | 70 | `cat` 79 |
 | 118 | Rainbow Fruit Skewer (`crates-fruit-skewer`) | single | multiColor | 16×24 | 384 | 11 | 5 | 0.78 | 31 | evet | 69 | `layers-river-pebbles` 80 |
@@ -151,7 +151,7 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 | 120 | Juice Stand Rush (`roads-juice-stand`) | single | roads | 24×20 | 480 | 10 | 5 | 0.67 | 45 | evet | 70 | `fr4-sapodilla-glossy-seeds` 96 |
 | 121 | Fruit Vending Machine (`mystery-fruit-vending`) | single | mystery | 24×22 | 528 | 11 | 5 | 0.57 | 44 | evet | 69 | `an6-greater-kudu-body-stripes` 101 |
 | 122 | Kiwi Ice Pops (`ice-kiwi-pops`) | single | ice | 22×20 | 440 | 7 | 5 | 0.51 | 43 | evet | 59 | `fr5-monstera-open-scales` 96 |
-| 123 | Fruit Tart, Two Deep (`layers-fruit-tart`) | single | stacked | 24×18 | 502 | 9 | 5 | 0.47 | 46 | evet | 70 | `fr6-guabiroba-orange-seed-cluster` 78 |
+| 123 | Fruit Tart, Two Deep (`layers-fruit-tart`) | single | stacked | 24×18 | 502 | 9 | 5 | 0.47 | 46 | evet | 70 | `agate-slice` 74 |
 | 124 | Picnic Fruit Basket (`crates-picnic-basket`) | single | multiColor | 24×22 | 528 | 9 | 4 | 0.39 | 43 | evet | 74 | `fo5-tequeno-spiral-seam` 73 |
 | 125 | Crates in the Fruit Cellar (`crossing-cellar-crates`) | combination | keys + roads | 26×20 | 520 | 8 | 5 | 0.42 | 39 | evet | 74 | `crossing-parking-barrier` 79 |
 | 126 | Harvest Market Day (`crossing-harvest-market`) | final | keys + roads | 30×24 | 720 | 12 | 3 | 0.33 | 53 | evet | 69 | `taxi` 74 |

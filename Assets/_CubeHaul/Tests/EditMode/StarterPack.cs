@@ -110,7 +110,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Animals theme's sixteen added animals, among its first eight by difficulty (Tools/level-art/draw_animals.py),
     /// its forty-eight more birds, insects, spiders and small animals (Tools/level-art/draw_animals_more.py),
     /// and the twenty-six that bring it to two hundred levels (Tools/level-art/draw_animals_to_200.py).</item>
-    /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py).</item>
+    /// <item>The Nature theme's fifteen added sights of nature, among its first nine by difficulty (Tools/level-art/draw_nature.py),
+    /// and the seventy-four that bring it to two hundred levels (Tools/level-art/draw_nature_to_200.py).</item>
     /// <item>The Cars theme's sixteen added vehicles, among its first eight by difficulty (Tools/level-art/draw_cars.py).</item>
     /// </list>
     /// </summary>
@@ -695,6 +696,28 @@ namespace CubeHaul.Tests.EditMode
                     "an9-zorilla-split-forehead-and-tail" })
                 .Concat(AnimalsTo200Ids).ToArray();
 
+        /// <summary>
+        /// The Nature theme's seventy-four more, which bring it to two hundred levels: mushrooms, leaves and seeds, trees,
+        /// homes of animals, lights of the night, finds of the shore, minerals and landscapes, in their pack's order
+        /// (Tools/level-art/draw_nature_to_200.py). Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] NatureTo200Ids =
+            {
+                "porcini", "chanterelles", "morel", "ink-caps", "bracket-fungus", "fairy-ring", "coral-fungus",
+                "indigo-milk-cap", "oak-leaf", "rose-hips", "rowan-berries", "milkweed-pod", "pussy-willow",
+                "hazel-catkins", "teasel", "larch-cones", "sprouting-acorn", "dragon-blood-tree", "birch-grove",
+                "wisteria", "hollow-tree", "oak-roots", "windswept-tree", "four-seasons-tree", "joshua-tree",
+                "forest-path", "anthill", "termite-mound", "wasp-nest", "weaver-nest", "rabbit-burrow", "frogspawn",
+                "shed-antler", "monarch-chrysalis", "firefly-meadow", "glow-worm-cave", "scallop-shell",
+                "queen-conch", "cowries", "sea-glass", "driftwood", "mermaids-purse", "whirlpool", "glowing-bay",
+                "amethyst-cluster", "pyrite-cubes", "malachite", "agate-slice", "gypsum-rose",
+                "watermelon-tourmaline", "fire-opal", "fluorite", "amber-mosquito", "gold-in-quartz", "crystal-cave",
+                "fjord", "alpine-lake", "savanna", "lavender-rows", "poppy-field", "rice-terraces", "crater-lake",
+                "lava-into-the-sea", "black-smoker", "frozen-waterfall", "karst-towers", "rainbow-mountains",
+                "balanced-rock", "prismatic-spring", "misty-firs", "stepping-stones", "ice-bubbles",
+                "above-the-clouds", "desert-buttes"
+            };
+
         /// <summary>The Nature theme's fifteen added sights in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first nine by difficulty).</summary>
         public static readonly string[] NatureIds =
             new[] { "geyser", "glacier", "canyon", "waterfall", "iceberg", "cave", "acorn", "pinecone",
@@ -731,7 +754,8 @@ namespace CubeHaul.Tests.EditMode
                     "na9-wind-carved-snow-cornice", "na9-sinkhole-lake-layered-shadow",
                     "na9-sandstone-honeycomb-weathering", "na9-cave-waterline-calcite-band",
                     "na9-glacial-erratic-pale-sand-contact", "na9-river-meander-two-pale-scrolls",
-                    "na9-needle-ice-lifting-bare-soil" }).ToArray();
+                    "na9-needle-ice-lifting-bare-soil" })
+                .Concat(NatureTo200Ids).ToArray();
 
         /// <summary>The Cars theme's sixteen added vehicles in their pack's order, the plainest first, then the ten from LevelsToBeAdded (the theme plays them among its first eight by difficulty).</summary>
         public static readonly string[] VehicleIds =
