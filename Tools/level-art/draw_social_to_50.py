@@ -117,10 +117,9 @@ def event_invite(p):
     p.rrect((5, 6, 42, 44), 2, WHT); p.rect((5, 6, 42, 15), RED); [p.rect((x, 2, x + 2, 9), INK) for x in (12, 33)]; [p.rect((9 + i % 6 * 5, 19 + i // 6 * 5, 11 + i % 6 * 5, 21 + i // 6 * 5), LGREY) for i in range(30) if 19 + i // 6 * 5 < 42]; p.circle(20, 30, 7, ORG); p.star(17, 27, WHT); p.rrect((26, 33, 46, 45), 2, GRN); p.line([(30, 38), (34, 42), (42, 35)], WHT, 2); p.txt(18, 8, 'FRI', WHT)
 
 
-def online_friends(p):
-    p.rrect((3, 2, 44, 45), 3, WHT); p.rect((3, 2, 44, 9), BLUE); p.rect((7, 5, 22, 6), WHT)
-    for i, (h, s, c, w) in enumerate(((RUST, SKIN, LGRN, 15), (INK, TAN, LGRN, 19), (YEL, SKIN, GREY, 12))): y = 16 + i * 12; face(p, 11, y, 5, h, s); p.circle(16, y + 4, 2, c); p.rect((21, y - 3, 21 + w, y - 2), NAVY); p.rect((21, y + 2, 21 + w - 5, y + 2), LGREY); p.rect((6, y + 7, 41, y + 7), LPURP)
-    p.circle(38, 5, 2, LGRN)
+def online_friends(p):                                                    # two big rows, edge to edge: a green light and a grey one
+    p.rect((0, 0, 47, 47), WHT); p.rect((0, 0, 47, 7), BLUE); p.rect((0, 26, 47, 28), LPURP)
+    for y, h, s, c, w in ((17, RUST, SKIN, GRN, 20), (38, INK, TAN, GREY, 14)): face(p, 11, y, 7, h, s); p.circle(18, y + 5, 3, c); p.rect((24, y - 4, 24 + w, y), NAVY)
 
 
 def link_in_bio(p):
