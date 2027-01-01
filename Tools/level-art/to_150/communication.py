@@ -318,16 +318,6 @@ def _():
     wave('b', 45, 1, 10, 1)
 
 
-@X('Two Snails Sharing a Letter', 'l')
-def _():
-    fill('l'); R(0, 40, 47, 47, 'g')
-    for x, f, c, e in ((12, False, 'O', 'y'), (35, True, 'v', 'u')):
-        with obj('4', flip=f, at=(x, 24)): Q(x - 11, 34, x + 8, 41, 3, 'a'); C(x - 3, 27, 9, c); L('a', 4, x + 6, 37, x + 8, 26)
-        C(x - 3 if not f else x + 3, 27, 5, e); C(x - 3 if not f else x + 3, 27, 2, c)
-    with obj('4'): R(14, 5, 33, 17, 'w')
-    L('2', 1, 14, 5, 23, 12); L('2', 1, 33, 5, 24, 12); heart(23.5, 13, 3, 'r')
-
-
 @X('Giant Pencil Signing a Name', 's')
 def _():
     fill('s')
