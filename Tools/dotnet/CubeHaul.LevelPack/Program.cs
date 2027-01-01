@@ -519,6 +519,14 @@ namespace CubeHaul.LevelPack
             if (redo.Length > 0) Relock(TiersLockPath, redo.SelectMany(id => result[id]).Select(id => Path.Combine(TiersDir, id + LevelFiles.Extension)));
             if (onShelf)
             {
+                // The new ones join the shelf's lock; the others' files were not touched (ShelfTests compares the ids).
+                List<PublishedLevel> locked = ReadLock(TiersLockPath);
+                var has = new HashSet<string>(locked.Select(p => p.LevelId), StringComparer.Ordinal);
+                List<PublishedLevel> more = set.Levels.SelectMany(set.TiersOf).Where(id => !has.Contains(id)).AsParallel()
+                    .Select(id => LevelDefinitionReader.Read(File.ReadAllText(Path.Combine(TiersDir, id + LevelFiles.Extension))).Level)
+                    .Select(d => new PublishedLevel(d.LevelId, d.ThemeId, PublishedLevels.Fingerprint(d))).ToList();
+                if (more.Count > 0) File.WriteAllText(TiersLockPath, PublishedLevels.Write(locked.Concat(more).OrderBy(p => p.LevelId, StringComparer.Ordinal).ToList()));
+                Console.WriteLine($"LevelShelf/published-tiers.json: {more.Count} added");
                 Console.WriteLine($"LevelShelf/difficulties.json: {set.Levels.Count} levels; {redo.Length} made again, {failures} without a tray");
                 return failures > 0 ? 1 : 0;
             }
