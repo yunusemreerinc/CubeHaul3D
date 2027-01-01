@@ -15,7 +15,7 @@ P = 'nbh-'
 NAMES = {P + k: v for k, v in {
     'bakery': 'Corner Bakery', 'cobbler': 'Cobbler', 'tailor': 'Tailor\'s Window', 'fishmonger': 'Fishmonger', 'cheese-shop': 'Cheese Shop', 'pet-shop': 'Pet Shop', 'watchmaker': 'Watchmaker', 'laundrette': 'Laundrette', 'post-office': 'Post Office on the Square',
     'fire-station': 'Engine in the Fire Station', 'primary-school': 'Primary School', 'playground': 'Playground', 'coffee-roaster': 'Coffee Roaster', 'record-shop': 'Record Shop', 'ice-cream-parlour': 'Ice Cream Parlour', 'pizzeria': 'Pizzeria', 'dentist': 'Dentist\'s Sign',
-    'vet': 'Vet on the Corner', 'bank-branch': 'Bank on the Corner', 'hat-shop': 'Hat Shop', 'music-shop': 'Music Shop', 'sweet-shop': 'Sweet Shop', 'plant-nursery': 'Plant Nursery', 'car-wash': 'Car Wash', 'antique-shop': 'Antique Shop', 'photo-studio': 'Photo Studio'}.items()}
+    'vet': 'Vet on the Corner', 'bank-branch': 'Bank on the Corner', 'hat-shop': 'Hat Shop', 'music-shop': 'Music Shop', 'sweet-shop': 'Sweet Shop', 'plant-nursery': 'Plant Nursery', 'car-wash': 'Car Wash on the Avenue', 'antique-shop': 'Antique Shop', 'photo-studio': 'Photo Studio'}.items()}
 
 
 def shop(p, wall, trim, door, awn=None, glass=LBLUE, side='r', sill=True):

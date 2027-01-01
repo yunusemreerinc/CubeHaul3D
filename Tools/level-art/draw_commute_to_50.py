@@ -13,7 +13,7 @@ from fifty import *
 
 P = 'com-'
 NAMES = {P + k: v for k, v in {
-    'bus-stop': 'Waiting at the Bus Stop', 'bus-driver': 'Bus Driver', 'tram-street': 'Tram down the Street', 'minibus': 'Minibus Dashboard', 'metro-arriving': 'Metro Pulling In', 'traffic-jam': 'Traffic Jam', 'gull-and-ferry': 'Gulls behind the Ferry',
+    'bus-stop': 'Waiting at the Bus Stop', 'bus-driver': 'Bus Driver', 'tram-street': 'Tram down the Street', 'minibus': 'Minibus Dashboard', 'metro-arriving': 'Metro Pulling In', 'traffic-jam': 'Stuck in Rush Hour', 'gull-and-ferry': 'Gulls behind the Ferry',
     'morning-bridge': 'Bridge in the Morning', 'chasing-bus': 'Chasing the Bus', 'folding-bike': 'Folding Bike', 'kick-scooter': 'Scooter to Work', 'headphones-ride': 'Music on the Ride', 'reading-ride': 'Reading on the Train', 'metro-tunnel': 'Lights in the Tunnel',
     'mind-gap': 'Mind the Gap', 'next-buses': 'Next Buses', 'by-the-window': 'Seat by the Window', 'travel-mug': 'Coffee on the Way', 'taxi-rank': 'Taxi Rank', 'level-crossing': 'Level Crossing', 'cable-car': 'Cable Car over the Bay',
     'funicular': 'Funicular up the Hill', 'busker': 'Busker in the Underpass', 'wet-umbrellas': 'Wet Umbrellas', 'car-pool': 'Sharing a Car', 'last-metro': 'Last Metro Home'}.items()}

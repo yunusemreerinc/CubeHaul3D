@@ -102,9 +102,8 @@ def glasses_and_book(p):
     p.rect((0, 0, 47, 47), DGRN); p.poly([(2, 10), (22, 7), (24, 9), (26, 7), (45, 10), (45, 42), (24, 44), (2, 42)], RED); p.poly([(4, 9), (22, 7), (24, 10), (24, 41), (4, 40)], CREAM); p.poly([(26, 7), (43, 9), (43, 40), (24, 41), (24, 10)], WHT); [p.rect((7, y, 20, y), TAN) for y in range(12, 38, 4)]; [p.rect((28, y, 40, y), GREY) for y in range(12, 38, 4)]; ring(p, 15, 28, 8, INK, 2); ring(p, 33, 28, 8, INK, 2); p.circle(15, 28, 6, LBLUE); p.circle(33, 28, 6, LBLUE); p.rect((22, 26, 26, 28), INK); p.line([(7, 26), (2, 19)], INK, 2); p.line([(41, 26), (46, 19)], INK, 2); [p.line([(x, 30), (x + 5, 25)], WHT, 2) for x in (12, 30)]; p.rect((37, 3, 40, 10), YEL)
 
 
-def bow_ties(p):
-    p.rect((0, 0, 47, 47), BRN); p.rect((2, 2, 45, 45), DBRN); cs = ((RED, WHT), (BLUE, YEL), (GRN, CREAM), (PURP, ORG), (YEL, RED), (TEAL, WHT))
-    for k, (c, d) in enumerate(cs): x, y = 3 + k % 2 * 22, 3 + k // 2 * 14; p.rect((x, y, x + 19, y + 12), TAN); cx, cy = x + 9, y + 6; p.poly([(cx, cy), (x + 1, y + 1), (x + 1, y + 11)], c); p.poly([(cx + 1, cy), (x + 18, y + 1), (x + 18, y + 11)], c); p.rect((cx - 1, cy - 2, cx + 2, cy + 2), d); [p.dot(a, b, d) for a, b in ((x + 3, cy - 2), (x + 3, cy + 2), (x + 5, cy), (x + 16, cy - 2), (x + 16, cy + 2), (x + 14, cy))]
+def bow_ties(p):                                                          # four big ties in two rows, each on its own velvet
+    for x, y, v, c, d in ((0, 0, CREAM, RED, WHT), (24, 0, TEAL, YEL, ORG), (0, 24, NAVY, LGRN, YEL), (24, 24, TAN, PURP, WHT)): p.rect((x, y, x + 23, y + 23), v); p.poly([(x + 11, y + 11), (x + 2, y + 4), (x + 2, y + 19)], c); p.poly([(x + 12, y + 11), (x + 21, y + 4), (x + 21, y + 19)], c); p.rect((x + 9, y + 8, x + 14, y + 15), d)
 
 
 def number_one_medal(p):
