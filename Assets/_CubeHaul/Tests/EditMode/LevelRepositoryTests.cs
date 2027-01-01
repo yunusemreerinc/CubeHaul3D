@@ -74,15 +74,17 @@ namespace CubeHaul.Tests.EditMode
                 // The twenty each took from active-theme-expansion-8 and -9.
                 .Concat(StarterPack.AnimalIds.Skip(134).Take(20))
                 .Concat(StarterPack.NatureIds.Skip(85).Take(20))
-                .Concat(StarterPack.VehicleIds.Skip(86))
+                .Concat(StarterPack.VehicleIds.Skip(86).Take(20))
                 .Concat(StarterPack.FruitIds.Skip(93))
                 .Concat(StarterPack.FoodIds.Skip(117))
-                // The twenty-six animals that bring Animals to two hundred, and last the seventy-four sights that bring Nature there.
+                // The twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature there,
+                // and last the seventy-four that bring Cars there.
                 .Concat(StarterPack.AnimalsTo200Ids)
-                .Concat(StarterPack.NatureTo200Ids), repo.LevelIds.Skip(16));
-            // Animals, Nature, Cars, Letters, Fruits and Food (855 played) and cube-hunt's retired Strawberry; the other
+                .Concat(StarterPack.NatureTo200Ids)
+                .Concat(StarterPack.CarsTo200Ids), repo.LevelIds.Skip(16));
+            // Animals, Nature, Cars, Letters, Fruits and Food (929 played) and cube-hunt's retired Strawberry; the other
             // themes are on the shelf.
-            Assert.That(repo.Count, Is.EqualTo(856));
+            Assert.That(repo.Count, Is.EqualTo(930));
             Assert.That(repo.IndexOf("cat"), Is.EqualTo(4));
             Assert.That(repo.GetAt(4).Name, Is.EqualTo("Cat"));
             Assert.That(repo.Get("ringed-planet").Picture.Width, Is.EqualTo(48));
