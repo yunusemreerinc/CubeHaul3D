@@ -15,7 +15,7 @@ NAMES = {'candle-making': 'Candle Making', 'soap-making': 'Soap Making', 'whittl
          'model-railway': 'Model Railway', 'ship-in-a-bottle': 'Ship in a Bottle', 'brush-lettering': 'Brush Lettering', 'watercolor-painting': 'Watercolor Painting',
          'card-tricks': 'Card Tricks', 'juggling-balls': 'Juggling', 'yo-yo-tricks': 'Yo-Yo Tricks', 'drone-flying': 'Drone Flying', 'fossil-hunting': 'Fossil Hunting',
          'pressed-flowers': 'Pressed Flowers', 'patchwork-quilt': 'Patchwork Quilt', 'mosaic-making': 'Mosaic Making', 'tie-dye': 'Tie-Dye', 'record-collecting': 'Record Collecting',
-         'fly-tying': 'Fly Tying', 'dollhouse': 'Dollhouse', 'string-art': 'String Art'}
+         'fly-tying': 'Fly Tying', 'dollhouse-rooms': 'Furnishing a Dollhouse', 'string-art': 'String Art'}
 
 
 def table(p, y, c=BRN, e=GOLD): p.rect((0, y, 47, 47), c); p.rect((0, y, 47, y + 1), e)
@@ -211,7 +211,7 @@ def fly_tying(p):
     leaf(p, 3, 16, 8, -14, TEAL, WHT)
 
 
-def dollhouse(p):
+def dollhouse_rooms(p):
     p.poly([(23, 0), (47, 14), (0, 14)], RED); p.rect((3, 14, 44, 45), WHT); p.rect((20, 4, 27, 11), YEL); p.rect((23, 4, 24, 11), WHT)
     for (x0, y0, x1, y1), c in (((5, 16, 22, 28), PINK), ((25, 16, 42, 28), LBLUE), ((5, 31, 22, 43), YEL), ((25, 31, 42, 43), LGRN)): p.rect((x0, y0, x1, y1), c)
     p.rect((7, 22, 18, 27), PURP); p.rect((7, 20, 10, 22), WHT); p.rect((7, 27, 8, 28), BRN); p.rect((17, 27, 18, 28), BRN); p.rect((15, 17, 20, 20), SKY)   # the bedroom, the bath, the kitchen, the sitting room
@@ -231,6 +231,6 @@ def string_art(p):
 BACK = {'candle-making': TEAL, 'soap-making': SKY, 'whittling': SKY, 'throwing-clay': LBLUE, 'table-loom': SKY, 'metal-detecting': SKY, 'hobby-beekeeping': SKY,
         'bonsai-trimming': CREAM, 'kite-making': TAN, 'model-railway': LGRN, 'ship-in-a-bottle': TEAL, 'brush-lettering': TEAL, 'watercolor-painting': TAN,
         'card-tricks': GRN, 'juggling-balls': SKY, 'yo-yo-tricks': TEAL, 'drone-flying': SKY, 'fossil-hunting': TAN, 'pressed-flowers': BRN, 'patchwork-quilt': WHT,
-        'mosaic-making': WHT, 'tie-dye': SKY, 'record-collecting': ORG, 'fly-tying': SKY, 'dollhouse': SKY, 'string-art': BRN}
+        'mosaic-making': WHT, 'tie-dye': SKY, 'record-collecting': ORG, 'fly-tying': SKY, 'dollhouse-rooms': SKY, 'string-art': BRN}
 
 if __name__ == '__main__': run(NAMES, BACK, globals(), 'hobbies')

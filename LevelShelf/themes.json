@@ -545,7 +545,7 @@
       "themeId": "hobbies",
       "name": "Hobbies",
       "unlockAfter": 2,
-      "levels": ["origami", "knitting-needles", "macrame", "birdhouse-building", "miniature-painting", "pyrography", "sand-art", "rc-car", "leatherwork", "model-airplane", "needle-felting", "terrarium", "cross-stitch", "crochet-hook", "embroidery-hoop", "beading", "paper-quilling", "linocut", "coin-album", "ebru-marbling", "darkroom", "scrapbooking", "painted-rocks", "stamp-album"],
+      "levels": ["origami", "knitting-needles", "patchwork-quilt", "record-collecting", "macrame", "birdhouse-building", "whittling", "juggling-balls", "miniature-painting", "pyrography", "hobby-beekeeping", "bonsai-trimming", "sand-art", "candle-making", "drone-flying", "rc-car", "leatherwork", "metal-detecting", "ship-in-a-bottle", "model-airplane", "card-tricks", "pressed-flowers", "needle-felting", "terrarium", "fly-tying", "string-art", "cross-stitch", "soap-making", "crochet-hook", "embroidery-hoop", "throwing-clay", "table-loom", "beading", "watercolor-painting", "paper-quilling", "linocut", "yo-yo-tricks", "fossil-hunting", "coin-album", "tie-dye", "ebru-marbling", "kite-making", "darkroom", "dollhouse-rooms", "scrapbooking", "brush-lettering", "painted-rocks", "model-railway", "stamp-album", "mosaic-making"],
       "visual": { "cover": "embroidery-hoop", "cardColor": "#c98a1b", "cardShade": "#865808", "boardColor": "#fdf7ea", "tableTint": "#f7ecd3", "truckVariant": "standard", "environment": "craft-room" }
     },
     {
