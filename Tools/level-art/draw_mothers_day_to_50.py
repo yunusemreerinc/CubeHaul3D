@@ -77,10 +77,10 @@ def tulip_pot(p):
     p.rect((11, 30, 36, 33), ORG); p.poly([(13, 34), (34, 34), (31, 44), (16, 44)], ORG); p.heart(20, 35, WHT)
 
 
-def photo_album(p):
-    p.rect((0, 0, 47, 47), BRN); p.rrect((1, 7, 46, 42), 2, DRED); p.rect((3, 9, 23, 40), CREAM); p.rect((25, 9, 44, 40), CREAM); [p.rect((23, y, 25, y + 2), GOLD) for y in (12, 23, 34)]
-    for x, y, c, d, h in ((5, 11, SKY, RED, BRN), (27, 11, LGRN, PURP, YEL), (27, 26, YEL, BLUE, INK)): p.rect((x, y, x + 15, y + 12), WHT); p.rect((x + 1, y + 1, x + 14, y + 11), c); p.circle(x + 5, y + 5, 2, SKIN); p.rect((x + 3, y + 2, x + 7, y + 3), h); p.rect((x + 3, y + 8, x + 7, y + 11), d); p.circle(x + 11, y + 7, 1, SKIN); p.rect((x + 10, y + 9, x + 12, y + 11), d)
-    p.heart(10, 27, RED); [p.rect((6, y, b, y), GREY) for y, b in ((35, 20), (37, 16))]
+def photo_album(p):                                                       # the open pages edge to edge: two big photographs, a heart under each
+    p.rect((0, 0, 47, 47), CREAM); p.rect((22, 0, 25, 47), DRED)
+    for x, c, d, h in ((0, SKY, RED, BRN), (26, LGRN, PURP, INK)): p.rect((x, 4, x + 21, 29), c); p.rect((x + 3, 20, x + 13, 29), d); p.circle(x + 8, 14, 5, SKIN); p.chord((x + 3, 8, x + 13, 18), 180, 360, h); p.circle(x + 17, 21, 3, SKIN); p.rect((x + 14, 17, x + 20, 19), h); p.rect((x + 14, 24, x + 20, 29), YEL)
+    p.heart(4, 33, RED, 2); p.heart(30, 33, RED, 2)
 
 
 def bubble_bath(p):
