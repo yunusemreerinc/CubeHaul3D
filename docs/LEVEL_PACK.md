@@ -114,6 +114,8 @@
   çıkış" maddelerinde.
 - **Food 150 bölüm:** 12 lezzet daha: döner, İskender, sarma, ramen, biftek, tiramisu ve benzerleri; tema artık 150 bölüm;
   oyunda (§3.14).
+- **Fruits 150 bölüm:** 24 meyve daha: durian, guava, kavun, pomelo, mürver, dilimlenmiş mango, kare karpuz ve benzerleri;
+  tema artık 138 klasik, mekaniklilerle 150 bölüm; oyunda (§3.11).
 - **LevelsToBeAdded eklemesi:** `LevelsToBeAdded/`'daki 57 tema klasörünün her birinden 10 bölüm, 570 bölüm
   (`active-theme-expansion-2/3/4` klasörleri şimdilik alınmadı). Animals, Nature, Cars, Fruits ve Food'a (oyunda) ve raftaki
   52 temaya (Numbers, Letters ve Elements dışında hepsi) eklendi; her biri temasında eskilerin arasına zorluğuna göre
@@ -150,7 +152,7 @@
   `pack.json` girdileri `LevelSources/`'ta; klasörlerin son hâli git geçmişinde (`b893efdc4`, `-6` için `5690067b0`, `-7`
   için `e723d0b84`, `-8` ve `-9` için `1318e20a3`).
 
-Toplam 13810 bölüm var: oyunda 942'si (941'i Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 12868'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
+Toplam 13834 bölüm var: oyunda 966'sı (965'i Animals, Nature, Cars, Letters, Fruits ve Food'da oynanıyor, 60'ı mekanikli: [CONTENT_PACK_100.md](CONTENT_PACK_100.md); cube-hunt'ın 29×29 Strawberry'si emekli, §3.11.1), rafta 12868'i (§6). cube-hunt'ın 10 bölümünün özgün hâli TS karşılaştırma testleri için `Assets/_CubeHaul/Tests/CubeHunt`'ta duruyor; oynanan 9'u oyunda 48×48 (§1.6). Küçük kalan 17 bölüm (başlangıç
 paketinin 15'i, Görev 20'den Fish ve Car; Bus da önceden) sonradan daha büyük ve sahneli olarak yeniden çizildi (§1.1);
 yayın kilidindeki girdileri yerlerinde, bilerek güncellendi. Bölümlerin hiçbiri C# koduna gömülü değil.
 Oyun hepsini dosya olarak buluyor.
@@ -3200,6 +3202,19 @@ sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_frui
   `active-theme-expansion-8/fruits/` ve `-9/fruits/` paketlerinden; dosyaları en sonda. Eskilerin arasına zorluklarına
   göre yerleştirildi (kazanma oranları %96–%92); eski bölümlerin dosyaları ve kendi aralarındaki sıraları değişmedi.
   Tema artık 114 klasik bölüm (mekaniklilerle 126).
+- **150 bölüme tamamlayan 24 bölüm:** Durian, Soursop, Pink Guava, Peeled Clementine, Blood Orange, Cantaloupe,
+  Honeydew, Pomelo, Cranberry Bog, Blackcurrants, Elderberries, Sea Buckthorn, Cloudberry, Finger Lime, Mango
+  Hedgehog, Coconut with a Straw, Avocado Halves, Limes and Mint, Punnet of Blueberries, Bunch of Bananas, Square
+  Watermelon, Pineapple Rings, Apple with a Worm, Fruit Salad. 19'u temada olmayan meyveler: durian, soursop, guava,
+  mandalina, kan portakalı, kavunlar, pomelo, turna yemişi, frenk üzümü, mürver, yalancı iğde, bulut meyvesi, parmak
+  limonu, küp küp dilimlenmiş mango, pipetli hindistan cevizi, avokado yarımları, misket limonu ve sepette yaban
+  mersini; 5'i temadaki meyvelerin yeni hâlleri: muz salkımı, kare karpuz, ananas halkaları, kurtlu elma ve meyve
+  salatası. Adlarının hiçbiri başka bir bölümde yok. Çizimler `Tools/level-art/draw_fruits_to_150.py`, kaynaklar
+  `LevelSources/fruits/`; hepsi bu projenin kendi çizimi, marka ve yazı yok. 48×48 (2304 küp), 8–14 renk. Dosyaları en
+  sonda (`level-13811`–`level-13834`), eskilerin arasına zorluklarına göre yerleştirildi: eski 114 klasik bölümün
+  92'si %92 ve üstündeydi, yeniler %88–%42 arasında her basamakta ikişer tane. Eski bölümlerin dosyaları ve kendi
+  aralarındaki sıraları değişmedi; Strawberry temayı açıyor, Watermelon klasikleri kapatıyor, mekanikli 12 bölüm
+  sonda. Tema artık 138 klasik bölüm (mekaniklilerle 150).
 
 | # | Bölüm | Dosya | Izgara | Küp | Renk | Kenar | Slot | Kasa | Kazanma | Zorluk |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -3297,26 +3312,50 @@ sonradan eklenen 12'si, zorluklarına göre iç içe (`Tools/level-art/draw_frui
 | 92 | **Calamondin Segments** | `level-9917-fr9-calamondin-translucent-segments.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %92 | Easy |
 | 93 | **Lemon** | `level-358-fruit-lemon.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 68 | %88 | Medium |
 | 94 | **Grapefruit** | `level-2480-fruit-grapefruit.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %88 | Medium |
-| 95 | **Orange** | `level-359-fruit-orange.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
-| 96 | **Pear** | `level-360-fruit-pear.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
-| 97 | **Papaya** | `level-2481-fruit-papaya.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
-| 98 | **Banana** | `level-361-fruit-banana.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %75 | Medium |
-| 99 | **Cornelian Cherry** | `level-3967-fruit-cornelian-cherry.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %75 | Medium |
-| 100 | **Raspberry** | `level-2482-fruit-raspberry.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
-| 101 | **Persimmon** | `level-2483-fruit-persimmon.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
-| 102 | **Black Sapote** | `level-3974-fruit-black-sapote.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %71 | Medium |
-| 103 | **Peach** | `level-362-fruit-peach.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %67 | Medium |
-| 104 | **Dragon Fruit** | `level-2484-fruit-dragon-fruit.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
-| 105 | **Blackberry** | `level-2485-fruit-blackberry.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %62 | Hard |
-| 106 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
-| 107 | **Lychee** | `level-2486-fruit-lychee.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %54 | Hard |
-| 108 | **Plum** | `level-2487-fruit-plum.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %54 | Hard |
-| 109 | **Grapes** | `level-364-fruit-grapes.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %50 | Hard |
-| 110 | **Fig** | `level-2488-fruit-fig.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %46 | Hard |
-| 111 | **Passion Fruit** | `level-2489-fruit-passion-fruit.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %46 | Hard |
-| 112 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
-| 113 | **Apricot** | `level-2490-fruit-apricot.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %38 | Expert |
-| 114 | Watermelon | `level-10-watermelon.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 65 | %33 | Expert |
+| 95 | **Honeydew** | `level-13817-honeydew.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %88 | Medium |
+| 96 | **Cranberry Bog** | `level-13819-cranberry-bog.level.json` | 48×48 | 2304 | 13 | all | 5 | 76 | %88 | Medium |
+| 97 | **Orange** | `level-359-fruit-orange.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %83 | Medium |
+| 98 | **Finger Lime** | `level-13824-finger-lime.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %83 | Medium |
+| 99 | **Limes and Mint** | `level-13828-limes-and-mint.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %83 | Medium |
+| 100 | **Pear** | `level-360-fruit-pear.level.json` | 48×48 | 2304 | 6 | all | 5 | 64 | %79 | Medium |
+| 101 | **Papaya** | `level-2481-fruit-papaya.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %79 | Medium |
+| 102 | **Peeled Clementine** | `level-13814-peeled-clementine.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %79 | Medium |
+| 103 | **Square Watermelon** | `level-13831-square-watermelon.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %79 | Medium |
+| 104 | **Banana** | `level-361-fruit-banana.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %75 | Medium |
+| 105 | **Cornelian Cherry** | `level-3967-fruit-cornelian-cherry.level.json` | 48×48 | 2304 | 13 | all | 5 | 70 | %75 | Medium |
+| 106 | **Elderberries** | `level-13821-elderberries.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 107 | **Bunch of Bananas** | `level-13830-banana-bunch.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %75 | Medium |
+| 108 | **Raspberry** | `level-2482-fruit-raspberry.level.json` | 48×48 | 2304 | 6 | all | 5 | 63 | %71 | Medium |
+| 109 | **Persimmon** | `level-2483-fruit-persimmon.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %71 | Medium |
+| 110 | **Black Sapote** | `level-3974-fruit-black-sapote.level.json` | 48×48 | 2304 | 11 | all | 5 | 74 | %71 | Medium |
+| 111 | **Blood Orange** | `level-13815-blood-orange.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %71 | Medium |
+| 112 | **Pomelo** | `level-13818-pomelo.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %71 | Medium |
+| 113 | **Peach** | `level-362-fruit-peach.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %67 | Medium |
+| 114 | **Soursop** | `level-13812-soursop.level.json` | 48×48 | 2304 | 9 | sides | 5 | 63 | %67 | Medium |
+| 115 | **Avocado Halves** | `level-13827-avocado-halves.level.json` | 48×48 | 2304 | 12 | all | 5 | 71 | %67 | Medium |
+| 116 | **Dragon Fruit** | `level-2484-fruit-dragon-fruit.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %62 | Hard |
+| 117 | **Blackberry** | `level-2485-fruit-blackberry.level.json` | 48×48 | 2304 | 6 | all | 5 | 59 | %62 | Hard |
+| 118 | **Pink Guava** | `level-13813-pink-guava.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %62 | Hard |
+| 119 | **Blackcurrants** | `level-13820-blackcurrants.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %62 | Hard |
+| 120 | **Kiwi** | `level-363-fruit-kiwi.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %58 | Hard |
+| 121 | **Cantaloupe** | `level-13816-cantaloupe.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %58 | Hard |
+| 122 | **Coconut with a Straw** | `level-13826-coconut-with-a-straw.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %58 | Hard |
+| 123 | **Lychee** | `level-2486-fruit-lychee.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %54 | Hard |
+| 124 | **Plum** | `level-2487-fruit-plum.level.json` | 48×48 | 2304 | 7 | all | 5 | 62 | %54 | Hard |
+| 125 | **Sea Buckthorn** | `level-13822-sea-buckthorn.level.json` | 48×48 | 2304 | 8 | all | 5 | 70 | %54 | Hard |
+| 126 | **Punnet of Blueberries** | `level-13829-blueberry-punnet.level.json` | 48×48 | 2304 | 12 | all | 5 | 72 | %54 | Hard |
+| 127 | **Grapes** | `level-364-fruit-grapes.level.json` | 48×48 | 2304 | 7 | all | 5 | 72 | %50 | Hard |
+| 128 | **Mango Hedgehog** | `level-13825-mango-hedgehog.level.json` | 48×48 | 2304 | 13 | all | 5 | 71 | %50 | Hard |
+| 129 | **Fruit Salad** | `level-13834-fruit-salad.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %50 | Hard |
+| 130 | **Fig** | `level-2488-fruit-fig.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %46 | Hard |
+| 131 | **Passion Fruit** | `level-2489-fruit-passion-fruit.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %46 | Hard |
+| 132 | **Cloudberry** | `level-13823-cloudberry.level.json` | 48×48 | 2304 | 11 | all | 5 | 72 | %46 | Hard |
+| 133 | **Apple with a Worm** | `level-13833-apple-with-a-worm.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %46 | Hard |
+| 134 | **Pineapple** | `level-365-fruit-pineapple.level.json` | 48×48 | 2304 | 6 | all | 5 | 73 | %42 | Expert |
+| 135 | **Durian** | `level-13811-durian.level.json` | 48×48 | 2304 | 9 | sides | 5 | 68 | %42 | Expert |
+| 136 | **Pineapple Rings** | `level-13832-pineapple-rings.level.json` | 48×48 | 2304 | 12 | all | 5 | 70 | %42 | Expert |
+| 137 | **Apricot** | `level-2490-fruit-apricot.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %38 | Expert |
+| 138 | Watermelon | `level-10-watermelon.level.json` | 48×48 | 2304 | 5 | bottom | 5 | 65 | %33 | Expert |
 
 #### 3.11.1 Çilek: cube-hunt'ınki emekli, yerinde yeni bir çilek
 
@@ -16343,7 +16382,7 @@ bölüm" kuralı onlara uygulanmıyor. Dikkatli oyuncu 1692'sinin hepsini 1× ve
 Hesaba, aynı renkten yuvadaki kasaların hâlâ alacakları da katılıyor. Hiçbir şey hareket etmiyorsa ve hiçbir kasa
 yükleyemiyorsa `solveGreedy`'nin zorunlu seçimini yapıyor. Ek slot kullanmıyor.
 
-Oyundaki 942 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki dört bölümü yalnızca 1× hızda
+Oyundaki 966 bölümün hepsini 1× ve 3× hızda kazanıyor (testler bunu sınıyor). Raftaki dört bölümü yalnızca 1× hızda
 kaybediyor: Land Vehicles'ın Multi-Axle Heavy Hauler'ı (`land-multi-axle-heavy-hauler`) ve Transit Door Deploying Step'i
 (`lv9-transit-door-deploying-step`), Airport'un Two-Level Air Cargo
 Pallet Transfer'i ve Dinosaurs'ın Edmontosaurus with Broad Bill and Fossil Skin'i; dördünü de `solveGreedy` çözüyor. Sahnenin gösteri modundaki `AutoPlayer` bazı bölümlerde ek slot kullanıyor; Rocket'ı
@@ -16368,7 +16407,7 @@ görmek mümkün. Unity'de:
 
 ## 6. Raf: oyuna bağlı olmayan temalar
 
-Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (941 bölüm; emekli Strawberry ile 942 bölüm ve klasiklerin 4410 zorluk dosyası).
+Geliştirme sırasında oyun altı temayla çalışıyor: **Animals, Nature, Cars, Letters, Fruits, Food** (965 bölüm; emekli Strawberry ile 966 bölüm ve klasiklerin 4530 zorluk dosyası).
 **Numbers, Math, Geometry, Elements, Planets, Traffic Signs, Construction, Sea Life, Space, Vegetables, Amusement Park, Boats, Aircraft, Land Vehicles, Instruments, Sports, New Year, Halloween, Zoo, Sky, Robots, Dinosaurs, Weather, Continents, Clocks, Professions, Energy, Buildings, Retro, Spacecraft, Emojis, Architecture, Toys, Communication, Computers, Kitchenware, Garden Tools, Flowers, Plants, Gifts, Cells, Organs, Hospital, School, University, Factory, Airport, Library, Museum, Hotel, Puzzles, Mythical Creatures, Element Monsters, Cute Monsters, Valentine's Day, Birthday, Mother's Day, Father's Day, Street, Neighborhood Shops, Bazaar, Social Media, Indoor Signs, Laundry Symbols, Chores, Weekend, Seasonal Chores, Cafe, Delivery, Commute, UI Icons, Labels, Morning, Little Troubles, Celebrations, Barbershop, Grocery, Hobbies, Gym ve Symbols** (12218 bölüm, 61090 zorluk dosyası) rafta, `LevelShelf/`:
 
 - `Assets` dışında: Unity bunları içe aktarmıyor, `LevelLibrary.asset` listelemiyor, oyun ve bölüm başına testler

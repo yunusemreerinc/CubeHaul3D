@@ -51,7 +51,7 @@ karışıklaşıyor.
   - cube-hunt'ın 10 dosyası ve golden testleri,
   - yayın kilidi (`published-levels.json`),
   - zorluklardan önceki kayıtlar.
-- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 4410 (emekli Strawberry'ninkiler dahil; rafta 64340 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 68750
+- **Beş zorluk:** `Levels/Content/Tiers/<bölüm>-<zorluk>.level.json` (ör. `fish-very-easy`, `cat-extreme`). Oyunda 4530 (emekli Strawberry'ninkiler dahil; rafta 64340 daha, [LEVEL_PACK.md §6](LEVEL_PACK.md)); toplam 68870
   dosya, sıradan birer `LevelDefinition`: o zorluğun resmi, temasının kimliği, bölümün adı, kendi tepsisi.
 - **`Levels/difficulties.json`** (`cubehaul.difficulties`): her bölüm için beş dosyanın kimliği, Very Easy'den başlayarak.
 
@@ -106,7 +106,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
 yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi dosyasıyla tek zorlukta oynanır ve
 `DifficultyTests` eksik zorluğu hatırlatır.
 
-**Sonuç:** 13750 klasik bölümün hepsinde (oyundaki 882'si ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Notlar:
+**Sonuç:** 13774 klasik bölümün hepsinde (oyundaki 906'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Notlar:
 - Very Easy her bölümde en az %92; istisna yok.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
@@ -205,7 +205,7 @@ resimlerde yalnızca alt kenardan çözülemiyor; bu yüzden Extreme'de yanlar d
 
 ## 6. Bölüm resimleri (`docs/levels`)
 
-Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 941 bölümün resmi (Görev 60'ın 60 mekanikli bölümünde zorluk yok: tek resim) (raftakilerinki `LevelShelf/docs/levels`'ta).
+Her bölümün beş zorluğu tek bir PNG'de yan yana: `docs/levels/<bölüm>.png` (ör. `number-0.png`), oyundaki 965 bölümün resmi (Görev 60'ın 60 mekanikli bölümünde zorluk yok: tek resim) (raftakilerinki `LevelShelf/docs/levels`'ta).
 `docs/levels/README.md` hepsini temalarına göre sıralıyor; GitHub'da göz atmak için oradan başlanabilir.
 
 - Paletli PNG (`SmallPng`), aynı resmin eskisinden üçte bir yer tutanı.

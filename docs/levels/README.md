@@ -3056,131 +3056,227 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- previews
 
 ![Grapefruit](fruit-grapefruit.png)
 
-### 95. Orange
+### 95. Honeydew
+
+![Honeydew](honeydew.png)
+
+### 96. Cranberry Bog
+
+![Cranberry Bog](cranberry-bog.png)
+
+### 97. Orange
 
 ![Orange](fruit-orange.png)
 
-### 96. Pear
+### 98. Finger Lime
+
+![Finger Lime](finger-lime.png)
+
+### 99. Limes and Mint
+
+![Limes and Mint](limes-and-mint.png)
+
+### 100. Pear
 
 ![Pear](fruit-pear.png)
 
-### 97. Papaya
+### 101. Papaya
 
 ![Papaya](fruit-papaya.png)
 
-### 98. Banana
+### 102. Peeled Clementine
+
+![Peeled Clementine](peeled-clementine.png)
+
+### 103. Square Watermelon
+
+![Square Watermelon](square-watermelon.png)
+
+### 104. Banana
 
 ![Banana](fruit-banana.png)
 
-### 99. Cornelian Cherry
+### 105. Cornelian Cherry
 
 ![Cornelian Cherry](fruit-cornelian-cherry.png)
 
-### 100. Raspberry
+### 106. Elderberries
+
+![Elderberries](elderberries.png)
+
+### 107. Bunch of Bananas
+
+![Bunch of Bananas](banana-bunch.png)
+
+### 108. Raspberry
 
 ![Raspberry](fruit-raspberry.png)
 
-### 101. Persimmon
+### 109. Persimmon
 
 ![Persimmon](fruit-persimmon.png)
 
-### 102. Black Sapote
+### 110. Black Sapote
 
 ![Black Sapote](fruit-black-sapote.png)
 
-### 103. Peach
+### 111. Blood Orange
+
+![Blood Orange](blood-orange.png)
+
+### 112. Pomelo
+
+![Pomelo](pomelo.png)
+
+### 113. Peach
 
 ![Peach](fruit-peach.png)
 
-### 104. Dragon Fruit
+### 114. Soursop
+
+![Soursop](soursop.png)
+
+### 115. Avocado Halves
+
+![Avocado Halves](avocado-halves.png)
+
+### 116. Dragon Fruit
 
 ![Dragon Fruit](fruit-dragon-fruit.png)
 
-### 105. Blackberry
+### 117. Blackberry
 
 ![Blackberry](fruit-blackberry.png)
 
-### 106. Kiwi
+### 118. Pink Guava
+
+![Pink Guava](pink-guava.png)
+
+### 119. Blackcurrants
+
+![Blackcurrants](blackcurrants.png)
+
+### 120. Kiwi
 
 ![Kiwi](fruit-kiwi.png)
 
-### 107. Lychee
+### 121. Cantaloupe
+
+![Cantaloupe](cantaloupe.png)
+
+### 122. Coconut with a Straw
+
+![Coconut with a Straw](coconut-with-a-straw.png)
+
+### 123. Lychee
 
 ![Lychee](fruit-lychee.png)
 
-### 108. Plum
+### 124. Plum
 
 ![Plum](fruit-plum.png)
 
-### 109. Grapes
+### 125. Sea Buckthorn
+
+![Sea Buckthorn](sea-buckthorn.png)
+
+### 126. Punnet of Blueberries
+
+![Punnet of Blueberries](blueberry-punnet.png)
+
+### 127. Grapes
 
 ![Grapes](fruit-grapes.png)
 
-### 110. Fig
+### 128. Mango Hedgehog
+
+![Mango Hedgehog](mango-hedgehog.png)
+
+### 129. Fruit Salad
+
+![Fruit Salad](fruit-salad.png)
+
+### 130. Fig
 
 ![Fig](fruit-fig.png)
 
-### 111. Passion Fruit
+### 131. Passion Fruit
 
 ![Passion Fruit](fruit-passion-fruit.png)
 
-### 112. Pineapple
+### 132. Cloudberry
+
+![Cloudberry](cloudberry.png)
+
+### 133. Apple with a Worm
+
+![Apple with a Worm](apple-with-a-worm.png)
+
+### 134. Pineapple
 
 ![Pineapple](fruit-pineapple.png)
 
-### 113. Apricot
+### 135. Durian
+
+![Durian](durian.png)
+
+### 136. Pineapple Rings
+
+![Pineapple Rings](pineapple-rings.png)
+
+### 137. Apricot
 
 ![Apricot](fruit-apricot.png)
 
-### 114. Watermelon
+### 138. Watermelon
 
 ![Watermelon](watermelon.png)
 
-### 115. Jar of Fruit Gumballs
+### 139. Jar of Fruit Gumballs
 
 ![Jar of Fruit Gumballs](mystery-gumball-jar.png)
 
-### 116. Berries on Ice
+### 140. Berries on Ice
 
 ![Berries on Ice](ice-berry-bowl.png)
 
-### 117. Melon Slice in Layers
+### 141. Melon Slice in Layers
 
 ![Melon Slice in Layers](layers-melon-slice.png)
 
-### 118. Rainbow Fruit Skewer
+### 142. Rainbow Fruit Skewer
 
 ![Rainbow Fruit Skewer](crates-fruit-skewer.png)
 
-### 119. Orchard Behind the Gate
+### 143. Orchard Behind the Gate
 
 ![Orchard Behind the Gate](keys-orchard-gate.png)
 
-### 120. Juice Stand Rush
+### 144. Juice Stand Rush
 
 ![Juice Stand Rush](roads-juice-stand.png)
 
-### 121. Fruit Vending Machine
+### 145. Fruit Vending Machine
 
 ![Fruit Vending Machine](mystery-fruit-vending.png)
 
-### 122. Kiwi Ice Pops
+### 146. Kiwi Ice Pops
 
 ![Kiwi Ice Pops](ice-kiwi-pops.png)
 
-### 123. Fruit Tart, Two Deep
+### 147. Fruit Tart, Two Deep
 
 ![Fruit Tart, Two Deep](layers-fruit-tart.png)
 
-### 124. Picnic Fruit Basket
+### 148. Picnic Fruit Basket
 
 ![Picnic Fruit Basket](crates-picnic-basket.png)
 
-### 125. Crates in the Fruit Cellar
+### 149. Crates in the Fruit Cellar
 
 ![Crates in the Fruit Cellar](crossing-cellar-crates.png)
 
-### 126. Harvest Market Day
+### 150. Harvest Market Day
 
 ![Harvest Market Day](crossing-harvest-market.png)
 

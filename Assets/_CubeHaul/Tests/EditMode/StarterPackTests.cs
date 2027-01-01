@@ -41,7 +41,7 @@ namespace CubeHaul.Tests.EditMode
         public void EveryClassicLevelInTheGameIs48By48AndItsDifficultiesToo()
         {
             string[] classic = TestLevels.Themes.Themes.SelectMany(t => t.LevelIds).Where(TestLevels.IsClassic).ToArray();
-            Assert.That(classic.Length, Is.EqualTo(881));
+            Assert.That(classic.Length, Is.EqualTo(905));
             foreach (string id in classic)
             {
                 AssertFull48x48(TestLevels.Content.Get(id));
@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74 + 301 + 1692 + 25 * 26 + 12), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there, and the 1692 that bring forty-seven shelved themes to one hundred and fifty, thirty-six each, the twenty-six each that brought twenty-five themes of the shelf from twenty-four to fifty, and the twelve dishes that bring Food to a hundred and fifty");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74 + 301 + 1692 + 25 * 26 + 12 + 24), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there, and the 1692 that bring forty-seven shelved themes to one hundred and fifty, thirty-six each, the twenty-six each that brought twenty-five themes of the shelf from twenty-four to fifty, the twelve dishes that bring Food to a hundred and fifty, and the twenty-four fruits that bring Fruits there");
         }
 
         [Test]
@@ -705,7 +705,12 @@ namespace CubeHaul.Tests.EditMode
                 "Spiky Cempedak and Pods", "Sapucaia Pod with Its Lid", "Wax apple bell and dimple",
                 "Pitanga with eight red lobes", "Ilama with Pink Flesh", "Marang lobes in a hairy rind",
                 "Jocote long fibrous pit", "Rambai Cluster", "Calamondin Segments", "Cocoplum with Pink Flesh",
-                "Cherry Laurel Berries", "Golden Wampi", "Medlar with Open Calyx" }));
+                "Cherry Laurel Berries", "Golden Wampi", "Medlar with Open Calyx",
+                "Durian", "Soursop", "Pink Guava", "Peeled Clementine", "Blood Orange", "Cantaloupe", "Honeydew",
+                "Pomelo", "Cranberry Bog", "Blackcurrants", "Elderberries", "Sea Buckthorn", "Cloudberry",
+                "Finger Lime", "Mango Hedgehog", "Coconut with a Straw", "Avocado Halves", "Limes and Mint",
+                "Punnet of Blueberries", "Bunch of Bananas", "Square Watermelon", "Pineapple Rings",
+                "Apple with a Worm", "Fruit Salad" }));
             ThemeSet themes = Themes();
             ThemeDefinition fruits = themes.Find("fruits");
             Assert.That(fruits.Name, Is.EqualTo("Fruits"));
@@ -713,35 +718,47 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(fruits.Visual.Cover, Is.EqualTo("fruit-strawberry"));
             // A 36 x 36 strawberry first, in the place of cube-hunt's 29 x 29 one (retired: its file stays, no theme plays it),
             // and cube-hunt's Watermelon last, moved from Nature (its file unchanged: themes.json places it); the 22 fruits
-            // between them by difficulty, the twelve added later LevelsToBeAdded's ten and its expansions' eighty among them (114 in all).
-            Assert.That(TestLevels.ClassicOf("fruits"), Is.EqualTo(new[] { "fruit-strawberry", "fruit-gooseberry", "fruit-rambutan",
-                "fr7-salal-calyx-stars", "fruit-apple", "fruit-pomegranate", "fruit-starfruit", "fruit-quince", "fruit-loquat",
-                "fruit-mangosteen", "fruit-cherimoya", "fruit-tamarind", "fruit-salak", "fruit-black-mulberry",
-                "fruit-indian-jujube", "fruit-rosehip-branch", "fruit-kumquat", "fruit-jackfruit-wedge",
-                "fruit-buddhas-hand-citron", "fruit-feijoa-section", "fr3-pepino-cut", "fr3-longan-dark-seed", "fr3-mamey-sapote",
-                "fr3-jabuticaba-tree", "fr3-gac-spiny-cut", "fr3-rose-apple", "fr3-cupuacu-split", "fr3-noni-pebbled-skin",
-                "fr3-arbutus-cluster", "fr3-goldenberry-husk", "fr4-santol-white-segments", "fr4-safou-green-rim",
-                "fr4-sapodilla-glossy-seeds", "fr4-bilimbi-ridged-star-cut", "fr4-pawpaw-dark-seeds", "fr4-bacuri-thick-shell",
-                "fr4-pitomba-cracking-shell", "fr4-acai-berry-branch", "fr4-breadfruit-long-core", "fr4-tamarillo-seed-chambers",
+            // between them by difficulty, the twelve added later LevelsToBeAdded's ten and its expansions' eighty among them (114 in all),
+            // and the twenty-four that bring the theme to a hundred and fifty with the mechanics' twelve.
+            Assert.That(TestLevels.ClassicOf("fruits"), Is.EqualTo(new[] {
+                "fruit-strawberry", "fruit-gooseberry", "fruit-rambutan", "fr7-salal-calyx-stars", "fruit-apple",
+                "fruit-pomegranate", "fruit-starfruit", "fruit-quince", "fruit-loquat", "fruit-mangosteen",
+                "fruit-cherimoya", "fruit-tamarind", "fruit-salak", "fruit-black-mulberry", "fruit-indian-jujube",
+                "fruit-rosehip-branch", "fruit-kumquat", "fruit-jackfruit-wedge", "fruit-buddhas-hand-citron",
+                "fruit-feijoa-section", "fr3-pepino-cut", "fr3-longan-dark-seed", "fr3-mamey-sapote",
+                "fr3-jabuticaba-tree", "fr3-gac-spiny-cut", "fr3-rose-apple", "fr3-cupuacu-split",
+                "fr3-noni-pebbled-skin", "fr3-arbutus-cluster", "fr3-goldenberry-husk", "fr4-santol-white-segments",
+                "fr4-safou-green-rim", "fr4-sapodilla-glossy-seeds", "fr4-bilimbi-ridged-star-cut",
+                "fr4-pawpaw-dark-seeds", "fr4-bacuri-thick-shell", "fr4-pitomba-cracking-shell",
+                "fr4-acai-berry-branch", "fr4-breadfruit-long-core", "fr4-tamarillo-seed-chambers",
                 "fr5-kiwano-horned-jelly", "fr5-blue-sausage-pods", "fr5-split-akebia-pod", "fr5-red-aronia-cluster",
-                "fr5-monstera-open-scales", "fr5-pandan-fruit-keys", "fr5-monkey-orange-sections", "fr5-amla-six-grooves",
-                "fr5-date-cluster-two-stages", "fr6-ripe-bitter-melon-red-arils", "fr6-guabiroba-orange-seed-cluster",
-                "fr6-natal-plum-milk-line", "fr6-sea-grapes-green-to-purple", "fr6-duku-translucent-segments",
-                "fr6-white-mulberry-cluster", "fr6-mirabelle-freckled-halves", "fr6-korean-melon-white-grooves",
-                "fr6-mamey-sapote-glossy-seed", "fr6-miracle-berry-single-seed", "fr7-kepel-two-seeds", "fr7-uvaia-golden-fruit",
-                "fr7-araza-seed-cluster", "fr7-dried-monk-fruit-fibers", "fr7-atemoya-lobed-skin", "fr7-tamarillo-long-cut",
-                "fr7-pequi-open-shell", "fr7-white-sapote-seed", "fr7-cocona-orange-seed-chambers", "fr8-biriba-blunt-yellow-bumps",
-                "fr8-naranjilla-green-seed-chambers", "fr8-bael-hard-shell-cross-section", "fr8-umbu-fibrous-single-pit",
-                "fr8-achacha-point-and-white-flesh", "fr8-bacupari-translucent-segment", "fr8-cempedak-spiky-border-and-pods",
-                "fr8-sapucaia-lid-and-three-chambers", "fr8-wax-apple-bell-and-dimple", "fr9-pitanga-eight-red-ribs",
-                "fr9-ilama-pink-flesh-dark-seed", "fr9-marang-pulp-and-hairy-rind", "fr9-rambai-cluster-three-white-lobes",
-                "fr9-cocoplum-matte-skin-pink-flesh", "fr9-cherry-laurel-berry-raceme", "fr9-wampi-golden-skin-two-dark-seeds",
-                "fr9-medlar-open-calyx-wings", "fruit-cherry", "fruit-redcurrant", "fruit-marula", "fr5-bergamot-bumpy-rind",
-                "fr8-bignay-color-gradient-cluster", "fr9-jocote-fibrous-long-pit", "fr9-calamondin-translucent-segments",
-                "fruit-lemon", "fruit-grapefruit", "fruit-orange", "fruit-pear", "fruit-papaya", "fruit-banana",
-                "fruit-cornelian-cherry", "fruit-raspberry", "fruit-persimmon", "fruit-black-sapote", "fruit-peach",
-                "fruit-dragon-fruit", "fruit-blackberry", "fruit-kiwi", "fruit-lychee", "fruit-plum", "fruit-grapes", "fruit-fig",
-                "fruit-passion-fruit", "fruit-pineapple", "fruit-apricot", "watermelon" }));
+                "fr5-monstera-open-scales", "fr5-pandan-fruit-keys", "fr5-monkey-orange-sections",
+                "fr5-amla-six-grooves", "fr5-date-cluster-two-stages", "fr6-ripe-bitter-melon-red-arils",
+                "fr6-guabiroba-orange-seed-cluster", "fr6-natal-plum-milk-line", "fr6-sea-grapes-green-to-purple",
+                "fr6-duku-translucent-segments", "fr6-white-mulberry-cluster", "fr6-mirabelle-freckled-halves",
+                "fr6-korean-melon-white-grooves", "fr6-mamey-sapote-glossy-seed", "fr6-miracle-berry-single-seed",
+                "fr7-kepel-two-seeds", "fr7-uvaia-golden-fruit", "fr7-araza-seed-cluster",
+                "fr7-dried-monk-fruit-fibers", "fr7-atemoya-lobed-skin", "fr7-tamarillo-long-cut",
+                "fr7-pequi-open-shell", "fr7-white-sapote-seed", "fr7-cocona-orange-seed-chambers",
+                "fr8-biriba-blunt-yellow-bumps", "fr8-naranjilla-green-seed-chambers",
+                "fr8-bael-hard-shell-cross-section", "fr8-umbu-fibrous-single-pit",
+                "fr8-achacha-point-and-white-flesh", "fr8-bacupari-translucent-segment",
+                "fr8-cempedak-spiky-border-and-pods", "fr8-sapucaia-lid-and-three-chambers",
+                "fr8-wax-apple-bell-and-dimple", "fr9-pitanga-eight-red-ribs", "fr9-ilama-pink-flesh-dark-seed",
+                "fr9-marang-pulp-and-hairy-rind", "fr9-rambai-cluster-three-white-lobes",
+                "fr9-cocoplum-matte-skin-pink-flesh", "fr9-cherry-laurel-berry-raceme",
+                "fr9-wampi-golden-skin-two-dark-seeds", "fr9-medlar-open-calyx-wings", "fruit-cherry",
+                "fruit-redcurrant", "fruit-marula", "fr5-bergamot-bumpy-rind", "fr8-bignay-color-gradient-cluster",
+                "fr9-jocote-fibrous-long-pit", "fr9-calamondin-translucent-segments", "fruit-lemon",
+                "fruit-grapefruit", "honeydew", "cranberry-bog", "fruit-orange", "finger-lime", "limes-and-mint",
+                "fruit-pear", "fruit-papaya", "peeled-clementine", "square-watermelon", "fruit-banana",
+                "fruit-cornelian-cherry", "elderberries", "banana-bunch", "fruit-raspberry", "fruit-persimmon",
+                "fruit-black-sapote", "blood-orange", "pomelo", "fruit-peach", "soursop", "avocado-halves",
+                "fruit-dragon-fruit", "fruit-blackberry", "pink-guava", "blackcurrants", "fruit-kiwi", "cantaloupe",
+                "coconut-with-a-straw", "fruit-lychee", "fruit-plum", "sea-buckthorn", "blueberry-punnet",
+                "fruit-grapes", "mango-hedgehog", "fruit-salad", "fruit-fig", "fruit-passion-fruit", "cloudberry",
+                "apple-with-a-worm", "fruit-pineapple", "durian", "pineapple-rings", "fruit-apricot", "watermelon" }));
+            Assert.That(fruits.LevelIds.Count, Is.EqualTo(150), "with the mechanics' twelve");
             Assert.That(themes.Retired, Is.EqualTo(new[] { "strawberry" }), "cube-hunt's Strawberry is kept, not played");
             Assert.That(themes.Themes.SelectMany(t => t.LevelIds), Does.Not.Contain("strawberry"));
             Assert.That(themes.Find("nature").LevelIds, Does.Not.Contain("watermelon"));
@@ -756,6 +773,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("fruits", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.FruitsTo150Ids.Contains(e.LevelId))
+                {
+                    // The last twenty-four, each on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(8, 14), e.LevelId);
+                    continue;
+                }
                 // A fruit on a cream board with a soft shadow, the cream the first colour.
                 AssertFull48x48(level);
                 Assert.That(level.Picture.CubeCount, Is.GreaterThan(repo.Get("strawberry").Picture.CubeCount), "more cubes than cube-hunt's 527");
@@ -6343,9 +6367,9 @@ namespace CubeHaul.Tests.EditMode
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, the twenty-six after them, at most two to a step from
                 // 100% to 46%, the seventy-four more sights of nature and the seventy-four more of Cars, two to eight to a step from
-                // 100% to 46%, the twenty-four more dishes, from 100% to 33%, the twelve after them, from 88% to 42%, the 301 that bring four shelved themes to two
+                // 100% to 46%, the twenty-four more dishes, from 100% to 33%, the twelve after them and the twenty-four more fruits, from 88% to 42%, the 301 that bring four shelved themes to two
                 // hundred and the thirty-six each that bring forty-seven to one hundred and fifty, from 100% to 50%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.CarsTo200Ids.Contains(id) && !ShelfTo150Tests.Ids.Contains(id) && !StarterPack.ShelfTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.FoodTo150Ids.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.CarsTo200Ids.Contains(id) && !ShelfTo150Tests.Ids.Contains(id) && !StarterPack.ShelfTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.FoodTo150Ids.Contains(id) && !StarterPack.FruitsTo150Ids.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

@@ -1,7 +1,7 @@
 # 100+ bölümlük içerik paketi (Görev 60)
 
 Bu görevin sonunda oyunda **556 oynanan bölüm** vardı: 496 klasik ve bu görevle gelen **60 mekanikli bölüm**. Görev en az 56 yeni bölüm istiyordu.
-Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals), Food'a da 24 lezzet (§3.14), Letters'a da altı Türkçe büyük harf ve 21 küçük harf (§3.2), Letters dışındaki beş temaya da `active-theme-expansion-8` ve `-9`'dan 20'şer bölüm, son olarak Animals'ı 200'e tamamlayan 26 hayvan, Nature'ı ve Cars'ı 200'e tamamlayan 74'er bölüm ve Food'u 150'ye tamamlayan 12 lezzet; şimdi 941 bölüm oynanıyor.
+Sonradan Animals'a 48 klasik hayvan daha eklendi ([LEVEL_PACK.md](LEVEL_PACK.md) §3 Animals), Food'a da 24 lezzet (§3.14), Letters'a da altı Türkçe büyük harf ve 21 küçük harf (§3.2), Letters dışındaki beş temaya da `active-theme-expansion-8` ve `-9`'dan 20'şer bölüm, son olarak Animals'ı 200'e tamamlayan 26 hayvan, Nature'ı ve Cars'ı 200'e tamamlayan 74'er bölüm, Food'u 150'ye tamamlayan 12 lezzet ve Fruits'i 150'ye tamamlayan 24 meyve; şimdi 965 bölüm oynanıyor.
 Sayılar, dağılımlar ve bölüm bölüm ölçümler üretilen raporda: [CONTENT_REPORT.md](CONTENT_REPORT.md).
 
 Bu belge aynı zamanda mekanikli içeriğin **onaylı içerik planıdır** ([MECHANICS.md](MECHANICS.md) §12). Planın makine
@@ -17,7 +17,7 @@ Beş temanın her birinin **sonuna** 12 bölüm eklendi. Altıncı tema Food old
 | Nature (189–200) | Buz, katmanlı küp | İkisi sırayla | Volcano Down to Its Heart |
 | Cars (189–200) | Anahtar ve kilit, yol açılması | 197–199: ikisi birlikte | Grand Garage (anahtar + yol) |
 | Letters (33–43, 65) | Büyük kamyon, taktik bütçeli challenge | a–k küçük harfleri | a b c on the Shelf |
-| Fruits (115–126) | Yeni kural yok | Altı mekanikten birer ikişer, 125: anahtar + yol | Harvest Market Day (anahtar + yol) |
+| Fruits (139–150) | Yeni kural yok | Altı mekanikten birer ikişer, 149: anahtar + yol | Harvest Market Day (anahtar + yol) |
 
 - **Her mekanik önce tek başına** ve kolay bir bölümde görülür (24 rastgele oyunun en az %90'ı kazanılır). Birleşim, iki kuralın
   ikisi de o temada tek başına oynandıktan sonra gelir.
@@ -120,7 +120,7 @@ olamaz (12×12 küçük resimlerin ortalama farkı). İkisi de testte. Konu tekr
   önce onlar açılır, mekanikliler 33'ten başlar; oynanmış mekanikli bölüm açık kalır. k'den sonraya da l–z, ç, ğ, ı, ö,
   ş, ü küçük harfleri eklendi (44–64): final (a b c on the Shelf) henüz oynanmadıysa onlardan sonra açılır.
 - Tema ilerlemesi artık bu bölümlerle birlikte sayılır: 94/94 gören oyuncu bu görevden sonra 94/106 gördü. Sonradan
-  eklenen klasik bölümlerle toplam bugün 126, Animals, Nature ve Cars'ta 200.
+  eklenen klasik bölümlerle toplam bugün Fruits'te 150, Animals, Nature ve Cars'ta 200.
 - **Theme Master** başarımı bir temanın *bütün* bölümlerini ister. Açılmışsa açık kalır ve bir daha ödenmez. Henüz
   açılmamışsa artık yeni bölümler de gerekir.
 
