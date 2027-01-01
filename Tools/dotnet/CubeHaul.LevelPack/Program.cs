@@ -28,7 +28,8 @@ namespace CubeHaul.LevelPack
         static string root;
         /// <summary>--shelf: the command works on the shelved themes (LevelShelf/, docs/LEVEL_PACK.md §6), not on the game's.</summary>
         static bool onShelf;
-        static string Content => onShelf ? ShelfContent : Path.Combine(root, "Assets/_CubeHaul/Levels/Content");
+        static string Content => onShelf ? ShelfContent : GameContent;
+        static string GameContent => Path.Combine(root, "Assets/_CubeHaul/Levels/Content");
         static string ThemesPath => onShelf ? ShelfThemes : Path.Combine(root, "Assets/_CubeHaul/Levels/themes.json");
         static string LockPath => onShelf ? ShelfLock : Path.Combine(root, "Assets/_CubeHaul/Levels/published-levels.json");
         static string LibraryPath => Path.Combine(root, "Assets/_CubeHaul/Levels/LevelLibrary.asset");
@@ -82,7 +83,7 @@ namespace CubeHaul.LevelPack
                 Console.Error.WriteLine("error: " + e.Message);
                 return 1;
             }
-            Console.Error.WriteLine("usage: build [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id [--new-tray] | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
+            Console.Error.WriteLine("usage: build [--shelf] [pack.json] [--replace] | tiers [--shelf] [--check] [--rebuild] [--redo id,id] [--outside id,id] [--recolor] | repaint [--shelf] id,id [--new-tray] | previews [--check] | previews --shelf [--levels id,id] | mechanics tune [id,id] | mechanics build | mechanics relabel id,id | mechanics report [--check] | shelve <theme,theme> | unshelve <theme,theme> | tune <levelId> [firstSeed] [count] [pack.json]");
             return 2;
         }
 
@@ -135,9 +136,10 @@ namespace CubeHaul.LevelPack
             var replaced = new HashSet<string>();
             int failures = 0;
             foreach (LevelPackEntry e in pack.Levels)
-            {
                 if (themes.Find(e.ThemeId) == null) throw new FormatException($"{e.LevelId}: theme \"{e.ThemeId}\" is not in themes.json");
-                LevelDraft d = Make(e, packPath, out List<string> problems);
+            var made = pack.Levels.AsParallel().AsOrdered().Select(e => (e, d: Make(e, packPath, out List<string> problems), problems)).ToList();
+            foreach ((LevelPackEntry e, LevelDraft d, List<string> problems) in made)
+            {
                 if (problems.Count > 0)
                 {
                     Console.Error.WriteLine($"{e.LevelId}: not playable: {string.Join("; ", problems)}");
@@ -163,10 +165,11 @@ namespace CubeHaul.LevelPack
                     else Console.WriteLine($"{e.LevelId}: {existing} unchanged");
                     continue;
                 }
-                // Numbered after the shelved levels' files too: a theme brought back keeps its files' names.
-                string name = LevelFiles.NextFileName(files.Concat(ShelvedFileNames()), e.LevelId);
+                // Numbered after the other side's files too (the shelf's, or the game's for a shelved theme): a theme
+                // brought back keeps its files' names.
+                string name = LevelFiles.NextFileName(files.Concat(onShelf ? FileNamesIn(GameContent) : FileNamesIn(ShelfContent)), e.LevelId);
                 File.WriteAllText(Path.Combine(Content, name), json);
-                WriteMeta("Assets/_CubeHaul/Levels/Content/" + name);
+                if (!onShelf) WriteMeta("Assets/_CubeHaul/Levels/Content/" + name);   // Unity does not see the shelf
                 files.Add(name);
                 fileOf[e.LevelId] = name;
                 Console.WriteLine($"{e.LevelId}: wrote {name} ({d.Difficulty.Label}, win {d.Difficulty.WinRate:0.00})");
@@ -218,15 +221,15 @@ namespace CubeHaul.LevelPack
             if (added.Count > 0 || replaced.Count > 0) File.WriteAllText(LockPath, PublishedLevels.Write(published.Concat(added).ToList()));
             Console.WriteLine($"published-levels.json: {added.Count} added");
 
-            // 4. LevelLibrary.asset lists every level file, in file order (as CubeHaul > Setup builds it).
-            WriteLibrary();
+            // 4. LevelLibrary.asset lists every level file of the game, in file order (as CubeHaul > Setup builds it).
+            if (!onShelf) WriteLibrary();
 
             // 5. Previews.
             Directory.CreateDirectory(PreviewDir);
             foreach (LevelPackEntry e in pack.Levels)
             {
                 string board = themes.Find(e.ThemeId)?.Visual?.BoardColor.ToString();
-                File.WriteAllBytes(Path.Combine(PreviewDir, e.LevelId + ".png"), PngCodec.Encode(LevelPreview.Render(repo.Get(e.LevelId), board)));
+                WritePicture(Path.Combine(PreviewDir, e.LevelId + ".png"), LevelPreview.Render(repo.Get(e.LevelId), board));
             }
             Console.WriteLine($"previews: {pack.Levels.Count} in docs/level-pack");
             return 0;
@@ -829,8 +832,8 @@ namespace CubeHaul.LevelPack
         static string ShelfLock => Path.Combine(Shelf, "published-levels.json");
         static string ShelfTiersLock => Path.Combine(Shelf, "published-tiers.json");
 
-        static IEnumerable<string> ShelvedFileNames() =>
-            Directory.Exists(ShelfContent) ? Directory.GetFiles(ShelfContent, "*" + LevelFiles.Extension).Select(Path.GetFileName) : Enumerable.Empty<string>();
+        static IEnumerable<string> FileNamesIn(string content) =>
+            Directory.Exists(content) ? Directory.GetFiles(content, "*" + LevelFiles.Extension).Select(Path.GetFileName) : Enumerable.Empty<string>();
 
         static ThemeSet ReadThemes(string path) => File.Exists(path) ? ThemeSet.Read(File.ReadAllText(path)) : ThemeSet.Of();
         static DifficultyTiers ReadDifficulties(string path) => File.Exists(path) ? DifficultyTiers.Read(File.ReadAllText(path)) : DifficultyTiers.Of(new KeyValuePair<string, string[]>[0]);
