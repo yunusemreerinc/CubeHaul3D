@@ -78,7 +78,7 @@ namespace CubeHaul.Tests.EditMode
             // Task 20's nine, Task 22's twenty-five files (letter-d to -h and number-4 to -8 since remade as cube-hunt's
             // characters), number-0 and number-9, letter-i to letter-z, the twelve math signs, the twelve shapes, the
             // 118 elements, the eleven planets, the numbers 10 to 99 (in the game and on the shelf).
-            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there");
+            Assert.That(repo.Count, Is.EqualTo(CubeHuntLevels.Ids.Length + 21 + 72 + 6 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 9 + 25 + 2 + 18 + 12 + 12 + 118 + 11 + 90 + 12 + 12 + 12 + 12 + 22 + 12 + 12 + 23 + 12 + 12 + 12 + 12 + 20 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 8 + 12 + 12 + 12 + 11 + 12 + 12 + 1643 + 12 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 16 + 15 + 16 + 12 + 12 + 13 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 4 + 12 + 12 + 12 + 12 + 12 + 12 + 12 + 13 + 12 + 12 + 12 + 16 + 12 + 73 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 1 + 570 + 1780 + 570 + 570 + 570 + 24 + 24 + 1645 + 60 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 24 + 48 + 24 + 24 + 1140 + 26 + 74 + 74 + 301), "the road signs, the machines, the sea creatures and the space things, twelve each, the twenty-two fruits, the twelve vegetables, the twelve fairground sights, the twenty-three dishes, the twelve boats, the twelve aircraft, the twelve land vehicles, the twelve instruments, the twenty sports levels, the twelve New Year sights, the twelve Halloween sights, the twelve zoo animals, the twelve sky levels, the twelve robots, the twelve dinosaur levels, the twelve kinds of weather, the eight continent levels, the twelve clocks, the twelve jobs, the twelve kinds of energy, the eleven buildings, the twelve retro things, the twelve spacecraft, the 1643 emojis, the twelve structures of architecture, the twenty-four toys, the twenty-four ways of sending a message, the twenty-four computers, the twenty-four kitchen tools, the twenty-four garden tools, the twenty-four flowers, the twenty-four plants, the twenty-four gifts, the sixteen added animals, the fifteen added sights of nature, the sixteen added vehicles, the math signs, shapes, bodies of the Solar System and road signs added to reach 24 (twelve, twelve, thirteen and twelve), and the machines, sea creatures, space things, vegetables, boats, aircraft, land vehicles, fairground sights, instruments, New Year sights, Halloween sights, zoo animals, sky sights, robots, clocks, jobs, energy sources, retro things, dinosaurs, kinds of weather, spacecraft and buildings of the past added to reach 24 (twelve each), with the four sports levels, the thirteen buildings and the sixteen seas, islands and lands added to reach 24, and the 73 road signs added last, and the twenty-four cells, and the twenty-four organs, and the twenty-four hospital things, and the twenty-four school things, and the twenty-four university things, and the twenty-four factory things, and the twenty-four airport things, and the twenty-four library things, and the twenty-four museum things, and the twenty-four hotel things, and the twenty-four puzzles, and the twenty-four mythical creatures, and the twenty-four element monsters, and the twenty-four cute monsters, and the strawberry in the place of cube-hunt's, and the 570 from LevelsToBeAdded, ten to a theme, the 1780 from its active-theme-expansion-2, -3 and -4, the 570 from -5, and the 570 from -6, and the twenty-four things of Valentine's Day, and the twenty-four of a birthday party, and the twenty-four of Mother's Day, and the twenty-four of Father's Day, and the twenty-four of Street, and the twenty-four neighborhood shops, and the twenty-four bazaar sights, and the twenty-four of Social Media, and the twenty-four indoor signs, and the twenty-four laundry symbols, and the twenty-four chores, and the twenty-four of the Weekend, and the twenty-four seasonal chores, and the twenty-four of the Cafe, and the twenty-four of Delivery, and the twenty-four of Commute, and the twenty-four of UI Icons, and the twenty-four of Labels, and the twenty-four of Morning, the twenty-four of Little Troubles, the twenty-four of Celebrations, the twenty-four of the Barbershop, the twenty-four of the Grocery, the forty-eight more animals, the twenty-four Hobbies and the twenty-four more dishes, and the twenty-four of the Gym, the six Turkish letters, the seventy-two Symbols, the twenty-one small letters, the 1140 from LevelsToBeAdded's active-theme-expansion-8 and -9, twenty to a theme, the twenty-six animals that bring Animals to two hundred, the seventy-four sights that bring Nature to two hundred, and the seventy-four that bring Cars there");
         }
 
         [Test]
@@ -350,13 +350,13 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.SignIds));
             ThemeDefinition signs = Themes().Find("traffic-signs");
             Assert.That(signs.Name, Is.EqualTo("Traffic Signs"));
-            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 187 signs, stop first");
+            Assert.That(signs.LevelIds, Is.EqualTo(StarterPack.SignIds), "the theme is the 200 signs, stop first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "planets").Skip(1).First(), Is.EqualTo("traffic-signs"), "after Planets");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EqualTo(new[] { "Stop", "No Vehicles", "Priority Road",
                 "General Danger", "Crossroads", "Australian Koala Crossing", "Japanese Stop in an Inverted Triangle",
-                "No Audible Warning", "Wet-Weather Speed Supplement", "Reflective Flip Panel", "Yield", "One Way",
-                "Hospital Sign", "Straight Ahead Only", "T-Junction", "End of Loose Gravel", "Left Lane Ends",
-                "End of Road Works", "Emergency Escape Ramp", "Avalanche Zone", "Advance Cycle Box",
+                "No Audible Warning", "Wet-Weather Speed Supplement", "Reflective Flip Panel", "Penguin Crossing",
+                "Yield", "One Way", "Hospital Sign", "Straight Ahead Only", "T-Junction", "End of Loose Gravel",
+                "Left Lane Ends", "End of Road Works", "Emergency Escape Ramp", "Avalanche Zone", "Advance Cycle Box",
                 "Motorway Diversion Board", "EV Charging Direction", "Variable Speed Display",
                 "Shared Cycle and Pedestrian Path", "Cycle Path Ends", "Accessible Ramp Direction",
                 "Recycling Point Direction", "Rest Area Direction", "Car Ferry Direction", "Pedestrian Zone Start",
@@ -374,31 +374,32 @@ namespace CubeHaul.Tests.EditMode
                 "Priority Route Junction Plate", "Time-Limited Parking", "Sloping Shoulder Warning",
                 "Following Distance Panel", "Overhead Clearance Bar", "End of the Built-Up Area",
                 "U-Turn around a Small Island", "Mud Spray and Slippery Road Warning", "Pedestrian works detour",
-                "Right-Turn Lane Selection", "Trailer Axle Load at Curb", "End of speed zone",
-                "Dead End with Footpath", "Park and ride double panel", "Two-way bicycle crossing",
-                "Descent low gear reminder", "Forklift Crossing", "Campsite Distance Sign", "Junction Branch and Bay",
-                "Blue Loading Bay Stop", "Flooded Road Warning", "Tram Rail Cyclist Warning",
-                "Road Threshold and Step", "Tunnel Lane Cross and Arrow", "Pedestrian Route to Pier",
-                "Step-Free Ramp and Wheel", "No Entry", "Dead End", "Side Road", "No Stopping", "First Aid",
+                "Right-Turn Lane Selection", "Trailer Axle Load at Curb", "End of speed zone", "Dead End with Footpath",
+                "Park and ride double panel", "Two-way bicycle crossing", "Descent low gear reminder",
+                "Forklift Crossing", "Campsite Distance Sign", "Junction Branch and Bay", "Blue Loading Bay Stop",
+                "Flooded Road Warning", "Tram Rail Cyclist Warning", "Road Threshold and Step",
+                "Tunnel Lane Cross and Arrow", "Pedestrian Route to Pier", "Step-Free Ramp and Wheel",
+                "Kangaroo Crossing", "Camel Crossing", "No Entry", "Dead End", "Side Road", "No Stopping", "First Aid",
                 "Road Checkpoint Direction", "Time Zone Border Change", "Tsunami Uphill Evacuation",
                 "Bicycle Repair Pump Direction", "School Entrance Direction Panel", "Split Service-Hours Plate",
-                "Parking", "No Parking", "Tourist Information", "Keep Right", "End of Priority Road",
-                "Time-Restricted Turn Intersection", "Pedestrian Crossing", "Narrow Road", "Minimum Speed",
-                "Speed Limit 30", "Turn Right Only", "Speed Limit 50", "Two-Way Traffic", "Ahead or Right",
-                "Dangerous Bend", "Road Narrows Right", "No Left Turn", "Roundabout", "Crossing Countdown",
-                "Speed Bump", "Give Way to Oncoming", "Steep Hill", "Railroad Crossing", "Priority over Oncoming",
-                "Pass Either Side", "No Right Turn", "Swedish Snowmobile Route", "No U-Turn", "Width Limit",
-                "Height Limit", "Weight Limit", "Double Bend", "British Low Emission Area Entrance", "Bicycle Lane",
-                "No Overtaking", "Motorway Start", "End of Motorway", "Campsite", "School Crossing", "Gated Crossing",
-                "Tunnel", "Low-Flying Aircraft", "End of Restrictions", "Dead-End Cycle Route", "Falling Rocks",
-                "No Motor Vehicles", "No Buses", "Length Limit", "Axle Weight Limit", "Slippery Road", "Restaurant",
-                "Telephone Sign", "Icy Road", "Crosswind", "Deer Crossing", "Hotel Sign", "Caravan Site",
-                "Bus Stop Sign", "No Trucks", "Road Works", "No Handcarts", "Disabled Parking", "Pedestrian Path",
-                "No Horns", "Traffic Lights", "Repair Shop", "Filling Station", "Cafeteria", "Tram Stop",
-                "End of Speed Limit", "Opening Bridge", "Tram Crossing", "Snow Chains", "No Pedestrian Access",
-                "No Overtaking for Trucks", "Taxi Stand", "No Motorcycles", "Cattle Crossing", "No Tractors",
-                "No Dangerous Goods", "Loose Gravel", "Soft Verge", "No Cycling", "Bridleway", "Quayside",
-                "Cycle Crossing" }));
+                "Duck Family Crossing", "Parking", "No Parking", "Tourist Information", "Keep Right",
+                "End of Priority Road", "Time-Restricted Turn Intersection", "Hedgehog Crossing", "Pedestrian Crossing",
+                "Narrow Road", "Minimum Speed", "Speed Limit 30", "Turn Right Only", "Airport Sign", "Speed Limit 50",
+                "Two-Way Traffic", "Ahead or Right", "Dangerous Bend", "Road Narrows Right", "No Scooters",
+                "No Left Turn", "Roundabout", "Crossing Countdown", "Speed Bump", "Give Way to Oncoming",
+                "Elderly Crossing", "Steep Hill", "Railroad Crossing", "Priority over Oncoming", "Pass Either Side",
+                "No Right Turn", "Swedish Snowmobile Route", "Traffic Queue Ahead", "No U-Turn", "Width Limit",
+                "Height Limit", "Weight Limit", "Double Bend", "British Low Emission Area Entrance", "No Drones",
+                "Bicycle Lane", "No Overtaking", "Motorway Start", "End of Motorway", "Campsite", "Playground Ahead",
+                "School Crossing", "Gated Crossing", "Tunnel", "Low-Flying Aircraft", "End of Restrictions",
+                "Dead-End Cycle Route", "Turn Left Only", "Falling Rocks", "No Motor Vehicles", "No Buses",
+                "Length Limit", "Axle Weight Limit", "Slippery Road", "Restaurant", "Telephone Sign", "Icy Road",
+                "Crosswind", "Picnic Area", "Deer Crossing", "Hotel Sign", "Caravan Site", "Bus Stop Sign", "No Trucks",
+                "Road Works", "No Handcarts", "Disabled Parking", "Pedestrian Path", "No Horns", "Traffic Lights",
+                "Repair Shop", "Filling Station", "Cafeteria", "Tram Stop", "End of Speed Limit", "Opening Bridge",
+                "Tram Crossing", "Snow Chains", "No Pedestrian Access", "No Overtaking for Trucks", "Taxi Stand",
+                "No Motorcycles", "Cattle Crossing", "No Tractors", "No Dangerous Goods", "Loose Gravel", "Soft Verge",
+                "No Cycling", "Bridleway", "Quayside", "Cycle Crossing" }));
             LevelRepository repo = Repo();
             foreach (LevelPackEntry e in pack.Levels)
             {
@@ -3918,7 +3919,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.PuzzleIds));
             ThemeDefinition puzzles = Themes().Find("puzzles");
             Assert.That(puzzles.Name, Is.EqualTo("Puzzles"));
-            Assert.That(puzzles.LevelIds, Is.EqualTo(StarterPack.PuzzleIds), "the theme is the one hundred and four, the easiest first");
+            Assert.That(puzzles.LevelIds, Is.EqualTo(StarterPack.PuzzleIds), "the theme is the two hundred, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "hotel").Skip(1).First(), Is.EqualTo("puzzles"), "on the shelf, after Hotel");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Crossword", "Nonogram",
                 "Matchstick Puzzle", "Coin Triangle", "Bridges Puzzle", "Sudoku", "Maze", "Sliding Tile Puzzle",
@@ -3953,7 +3954,29 @@ namespace CubeHaul.Tests.EditMode
                 "Heyablock single room gate", "Oyakodori Two Nest Paths", "Corral seven visible cells",
                 "Araf L Region", "Hashi Bridge Junction", "Skyscrapers Sightlines", "Tile Route Turning Pieces",
                 "Chokona Four Marked Cells", "Palindrome Number Strips", "Double-U Closed Path",
-                "Knapp Daneben 3 with 2 and 4", "Parquet Matching Pieces", "Contour Island Approaches" }));
+                "Knapp Daneben 3 with 2 and 4", "Parquet Matching Pieces", "Contour Island Approaches",
+                "Which Cup Hides the Ball", "Round Maze", "Tangram Rabbit", "Garden Hedge Maze",
+                "Nine Dots, Four Lines", "Square Spiral Maze", "Riddle of the Sphinx", "Crooked Wall Tiles",
+                "Ball Pyramid Puzzle", "Wooden Elephant Jigsaw", "Mate in One", "Bridge and Torch Riddle",
+                "Tangram Sailboat", "Is It a Knot", "Honeycomb Numbers", "Nuts and Bolts Sorting",
+                "Sprouts Pencil Game", "Kite and Dart Tiles", "Dots and Dashes Message", "Impossible Triangle",
+                "Three Switches, One Bulb", "Eight Queens", "Crates in the Warehouse", "Snail Climbing a Well",
+                "Two Doors and Two Guards", "Matchstick Fish", "Three Jugs of Water", "Missing Square Triangle",
+                "Word Ladder", "Two Hourglasses Riddle", "World Map Jigsaw", "Draw the Other Half",
+                "Balance the Shapes", "Surrounded Go Stones", "Who Owns What Logic Grid", "Clipped Chessboard",
+                "Match the Shadow", "Treasure Map Riddle", "Domino Tiling", "Parking Lot Escape", "Seven-Piece Cube",
+                "Dots and Boxes", "Edge Pieces First", "Odd One Out", "Horseshoes and Ring", "Color by Number Parrot",
+                "Diagonal Sudoku", "Which Key Fits the Lock", "Four-Number Padlock", "Color Flood Grid",
+                "Flags and Mines", "Tangram Cat", "Four-Color Map", "Seven Bridges Walk", "Two Faces or a Vase",
+                "Which Line Is Longer", "Find the False Coin", "Frogs Switching Lily Pads", "How Many Triangles",
+                "Secret Shape Cipher", "Rope and Ring Puzzle", "Killer Sudoku Cages", "Fold and Punch", "Magic Square",
+                "Escape Room Door", "Word Snake", "Tilting Ball Maze", "Arrow-Word Puzzle", "Shapes and Colors Square",
+                "Battleships Puzzle", "Which Way Does It Turn", "Mouse and Cheese Maze", "Wolf, Goat and Cabbage",
+                "Missing Letter Word", "Checkers Jump", "Triangle Peg Game", "Tic-Tac-Toe Winning Move",
+                "Turn Off All the Lights", "Fish That Fit Together", "What Time Comes Next", "Combination Safe Dial",
+                "Two Dice Riddle", "Round Jigsaw", "Last Missing Piece", "Ball Sort Tubes", "Magic Triangle",
+                "Fruit Sudoku", "Growing Squares Spiral", "Fruit Equation", "Four-Piece T Puzzle", "Wooden Snake Cube",
+                "Samurai Sudoku", "Whose Balloon Is It", "Find the Hidden Objects", "Anagram Tiles", "Heart Tangram" }));
             // None of them is a level of another theme (the emojis' puzzle piece and question marks, the toys' puzzle
             // cube): every level name is its own.
             LevelRepository repo = Repo();
@@ -3966,6 +3989,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("puzzles", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.ShelfTo200Ids.Contains(e.LevelId))
+                {
+                    // The ninety-six more, each on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10), e.LevelId);
+                    continue;
+                }
                 // 48 x 48, every cell filled: a puzzle, most on a
                 // pale pink (the nonogram's page fills its board).
                 AssertFull48x48(level);
@@ -4047,7 +4077,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.ElementMonsterIds));
             ThemeDefinition monsters = Themes().Find("element-monsters");
             Assert.That(monsters.Name, Is.EqualTo("Element Monsters"));
-            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.ElementMonsterIds), "the theme is the one hundred and four, the easiest first");
+            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.ElementMonsterIds), "the theme is the two hundred, the easiest first");
             Assert.That(Themes().Themes.Select(t => t.ThemeId).SkipWhile(t => t != "mythical-creatures").Skip(1).First(), Is.EqualTo("element-monsters"), "on the shelf, after Mythical Creatures");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Lava Crab", "Wave Ray",
                 "Cloud Whale", "Spark Orb", "Lightning Lizard", "Snowflake Sprite", "Ember Imp", "Flame Moth",
@@ -4082,7 +4112,26 @@ namespace CubeHaul.Tests.EditMode
                 "Germanium Pale Seam", "Tellurium Two-Tone Collar", "Rhodium Turning Mirror Ears",
                 "Samarium Detachable Arm", "Calcium Shell Water Pores", "Erbium Pink Clear Belly Ring",
                 "Terbium Green-Light Cape", "Holmium Cream Veins", "Cerium Folded Chest Plate",
-                "Titanium Oxide Bands", "Krypton Twin-Light Eye" }));
+                "Titanium Oxide Bands", "Krypton Twin-Light Eye",
+                "Canyon Camel", "Comet Hare", "Foam Swan", "Ice-Tusk Narwhal", "Jet-Stream Swallow", "Mist Heron",
+                "Pinecone Pangolin", "Tsunami Shark", "Flame-Quilled Porcupine", "Geyser Elephant", "Wave Horse",
+                "Volcano Rhino", "Waterfall Dragon", "Oak Guardian", "Storm Crow", "Sunfire Lion", "Terracotta Horse",
+                "Aurora Serpent", "Shadow Panther", "Ash Phoenix", "Deep-Glow Anglerfish", "Frost Wolf",
+                "Raincloud Frog", "Hailstone Penguin", "Mercury Slime", "Avalanche Ram", "Iceberg-Shelled Crab",
+                "Cinder Cat", "Dewdrop Slime", "Magma Worm", "Bamboo Panda", "Nebula Whale", "Frozen Lantern Ghost",
+                "Bonfire Bear", "Glacier Mammoth", "Brook Otter", "Petal Fairy", "Wind-Spiral Snail",
+                "Autumn Leaf Squirrel", "Ruby Scarab", "Tide-Shell Turtle", "Cloud Sheep", "Furnace Golem",
+                "Plasma Globe Ghost", "Lightning-Striped Tiger", "Stalactite Troll", "Plug-Tailed Goblin",
+                "Thunderhorn Bull", "Emerald Mantis", "Whirlpool Octopus", "Circuit Snake", "Light Bulb Moth",
+                "Battery Beetle", "Air-Puffed Blowfish", "Moss Sloth", "Snowflake Stag", "Frost Spider", "Magnet Crab",
+                "Sapphire Peacock", "Geode Tortoise", "Cherry Blossom Crane", "Ember Fox", "Frostwing Dragon",
+                "Thorn-Vine Serpent", "Candle Imp", "Diamond-Backed Snake", "Fossil Fish Ghost", "Blizzard Owl",
+                "Prism Chameleon", "Gear-Shelled Snail", "Kite Ray", "Steam Lizard", "Hearth Hound", "Static-Fur Cat",
+                "Kelp Serpent", "Leaf-Antlered Deer", "Fern Raptor", "Toadstool Ogre", "Amethyst Bat",
+                "Obsidian Scorpion", "Firework Bird", "Cactus Owl", "Bronze Gorilla", "Flytrap Dragon",
+                "Pumpkin Vine Golem", "Sand Tunnel Worm", "Radio Wave Bat", "Void Squid", "Ice Block Golem",
+                "Cyclone Genie", "Lava Toad", "Neon Gecko", "Breeze Butterfly", "Smoke Serpent", "Lotus Koi",
+                "Moonlight Moth" }));
             // None of them is a level of another theme (the plain crab, snail, seal, clam, beetle, hippo, hedgehog, owl,
             // whale, eel, lizard, bat, walrus and snowflake are): every level name is its own.
             LevelRepository repo = Repo();
@@ -4095,6 +4144,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("element-monsters", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.ShelfTo200Ids.Contains(e.LevelId))
+                {
+                    // The ninety-six more, each on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10), e.LevelId);
+                    continue;
+                }
                 // 48 x 48, every cell filled: a monster on a pale
                 // sand.
                 AssertFull48x48(level);
@@ -4111,7 +4167,7 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(pack.Levels.Select(e => e.LevelId), Is.EqualTo(StarterPack.CuteMonsterIds));
             ThemeDefinition monsters = Themes().Find("cute-monsters");
             Assert.That(monsters.Name, Is.EqualTo("Cute Monsters"));
-            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.CuteMonsterIds), "the theme is the one hundred and four, the easiest first");
+            Assert.That(monsters.LevelIds, Is.EqualTo(StarterPack.CuteMonsterIds), "the theme is the two hundred, the easiest first");
             Assert.That(ThemeBefore("valentines"), Is.EqualTo("cute-monsters"), "on the shelf, after Element Monsters");
             Assert.That(pack.Levels.Select(e => e.Name), Is.EquivalentTo(new[] { "Fuzzy Monster", "Lanky Monster",
                 "Buck-Toothed Monster", "Three-Eyed Monster", "Little Horned Monster", "Striped Monster",
@@ -4148,7 +4204,29 @@ namespace CubeHaul.Tests.EditMode
                 "Wool Hat on a Chair", "Three Eyes and a Clothespin", "Two-Button Tipping Shoulder",
                 "Three Fingers, Giant Needle", "Windblown Tail and Leaf Stem", "Tea Strainer Backpack",
                 "Cardboard Shoe Three Toes", "Tall Ears in a Cup Collar", "Hat Monster's Reflection",
-                "Three-Armed Leafy Monster", "Nose Over Secret Door Star", "Peeking Saltshaker Monster" }));
+                "Three-Armed Leafy Monster", "Nose Over Secret Door Star", "Peeking Saltshaker Monster",
+                "Sneezing Monster", "Ice-Skating Monster", "Hot-Air Balloon Monster", "Bubble Bath Monster",
+                "Big-Footed Monster", "Zigzag Monster", "Chef Monster", "Noodle Bowl Monster", "Hatching Monster",
+                "Raindrop Monster", "Sunflower Monster", "Leaf Pile Monster", "Guitarist Monster",
+                "Thundercloud Monster", "Strawberry Monster", "Sofa Monster", "Mop-Haired Monster", "Wizard Monster",
+                "Glow-in-the-Dark Monster", "Pretzel Monster", "Caped Hero Monster", "Rocket-Riding Monster",
+                "Pillow Fort Monster", "Bookworm Monster", "Hide-and-Seek Monster", "Broccoli Monster",
+                "Four-Armed Monster", "Pond Monster", "Spiral-Tailed Monster", "Teapot Monster", "Suitcase Monster",
+                "Mailbox Monster", "Tissue Box Monster", "Seaweed-Haired Monster", "Fishing Monster", "Sweater Monster",
+                "Mohawk Monster", "Moustache Monster", "Diving Monster", "Monster with Braces", "Tricycle Monster",
+                "Moon Hammock Monster", "Toasted Marshmallow Monster", "Wobbly Jelly Monster", "Cowboy Monster",
+                "Rainbow-Bellied Monster", "Avocado Monster", "Surfing Monster", "Toothbrushing Monster",
+                "Long-Necked Monster", "Acorn-Capped Monster", "Little King Monster", "Drumming Monster",
+                "Jump Rope Monster", "Big-Mouthed Monster", "Little Yeti Monster", "Toast Monster", "Soap Bar Monster",
+                "Laundry Basket Monster", "Party Hat Monster", "Pancake Stack Monster", "Long-Tongued Monster",
+                "Hula Hoop Monster", "Dandelion-Puff Monster", "Popcorn Monster", "Coil-Bodied Monster",
+                "Star-Shaped Monster", "Astronaut Monster", "Alarm Clock Monster", "Detective Monster",
+                "Skateboarding Monster", "Beehive Monster", "Swinging Monster", "Boom Box Monster",
+                "Ear-Flying Monster", "Taco Monster", "Trampoline Monster", "Two-Headed Monster", "Seedling Monster",
+                "Cherry Twin Monsters", "Juggling Monster", "Pineapple Monster", "Sushi Roll Monster",
+                "Button-Eyed Ragdoll Monster", "Snowball Stack Monster", "Cactus Monster", "Many-Eyed Monster",
+                "Umbrella Monster", "Cube-Shaped Monster", "Dust Bunny Monster", "Caterpillar Monster",
+                "Cupcake Monster", "Pirate Monster", "Six-Legged Monster", "Pickle Jar Monster", "Ice Lolly Monster" }));
             // None of them is a level of another theme (the emojis' alien monster and Halloween's monster mask are):
             // every level name is its own.
             LevelRepository repo = Repo();
@@ -4161,6 +4239,13 @@ namespace CubeHaul.Tests.EditMode
                 Assert.That((level.ThemeId, level.Name), Is.EqualTo(("cute-monsters", e.Name)));
                 // LevelsToBeAdded's levels have art of their own (docs/LEVEL_PACK.md): what follows is the earlier levels'.
                 if (StarterPack.AddedIds.Contains(e.LevelId)) continue;
+                if (StarterPack.ShelfTo200Ids.Contains(e.LevelId))
+                {
+                    // The ninety-six more, each on a ground of its own: 48 x 48, every cell filled.
+                    AssertFull48x48(level);
+                    Assert.That(level.Picture.Palette.Length, Is.InRange(4, 10), e.LevelId);
+                    continue;
+                }
                 // 48 x 48, every cell filled: a monster on a pale
                 // lime.
                 AssertFull48x48(level);
@@ -5390,8 +5475,9 @@ namespace CubeHaul.Tests.EditMode
                 // of these: never easier (above) holds for them too, but not two to a step. So are the forty-eight more
                 // animals, three or four to a step from 100% to 46%, the twenty-six after them, at most two to a step from
                 // 100% to 46%, the seventy-four more sights of nature and the seventy-four more of Cars, two to eight to a step from
-                // 100% to 46%, and the twenty-four more dishes, from 100% to 33%.
-                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.CarsTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
+                // 100% to 46%, the twenty-four more dishes, from 100% to 33%, and the 301 that bring four shelved themes to
+                // two hundred, from 100% to 50%.
+                double[] pack = theme.LevelIds.Where(id => StarterPack.PackIds.Contains(id) && !StarterPack.ClassicIds.Contains(id) && !StarterPack.AddedIds.Contains(id) && !StarterPack.MoreAnimalIds.Contains(id) && !StarterPack.AnimalsTo200Ids.Contains(id) && !StarterPack.NatureTo200Ids.Contains(id) && !StarterPack.CarsTo200Ids.Contains(id) && !StarterPack.ShelfTo200Ids.Contains(id) && !StarterPack.MoreFoodIds.Contains(id) && !StarterPack.SmallLetterIds.Contains(id)).Select(id => repo.Get(id).DifficultyMetadata.WinRate).ToArray();
                 Assert.That(pack.Length, Is.EqualTo(PackLength(theme.ThemeId)), theme.ThemeId);
                 for (int i = 1; i < pack.Length; i++)
                 {

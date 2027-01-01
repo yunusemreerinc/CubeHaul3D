@@ -20,8 +20,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 |---|---|---|---|
 | `Levels/Content` | 930 | 0 | 0 |
 | `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 4350 | 0 | testlerde |
-| `LevelShelf/Content` (raftakiler) | 10225 | 0 | testlerde |
-| `LevelShelf/Content/Tiers` | 51125 | 0 | testlerde |
+| `LevelShelf/Content` (raftakiler) | 10526 | 0 | testlerde |
+| `LevelShelf/Content/Tiers` | 52630 | 0 | testlerde |
 
 "Çözülemeyen": açgözlü çözücünün, bölümün kendi kurallarıyla ve boostersız bitiremediği bölüm sayısı.
 

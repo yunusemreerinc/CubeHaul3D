@@ -14,7 +14,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Geometry theme's twelve shapes, circle to the pyramid, on a blueprint (Tools/level-art/draw_geometry.py).</item>
     /// <item>The Elements theme: the 118 elements of the periodic table in atomic order (Tools/level-art/draw_elements.py).</item>
     /// <item>The Planets theme: the Sun out to Pluto, with the Moon after the Earth (Tools/level-art/draw_planets.py).</item>
-    /// <item>The Traffic Signs theme: 97 road signs, stop to the cycle crossing (Tools/level-art/draw_traffic_signs.py).</item>
+    /// <item>The Traffic Signs theme: 97 road signs, stop to the cycle crossing (Tools/level-art/draw_traffic_signs.py), and the
+    /// thirteen that bring it to two hundred levels (Tools/level-art/draw_traffic_signs_to_200.py).</item>
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
@@ -62,13 +63,16 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Library theme: twenty-four things of a library, by difficulty (Tools/level-art/draw_library.py).</item>
     /// <item>The Museum theme: twenty-four things of a museum, by difficulty (Tools/level-art/draw_museum.py).</item>
     /// <item>The Hotel theme: twenty-four things of a hotel, by difficulty (Tools/level-art/draw_hotel.py).</item>
-    /// <item>The Puzzles theme: twenty-four puzzles, by difficulty (Tools/level-art/draw_puzzles.py).</item>
+    /// <item>The Puzzles theme: twenty-four puzzles, by difficulty (Tools/level-art/draw_puzzles.py), and the ninety-six
+    /// that bring it to two hundred levels (Tools/level-art/draw_puzzles_to_200.py).</item>
     /// <item>The Mythical Creatures theme: twenty-four creatures of myth and folklore, by difficulty
     /// (Tools/level-art/draw_mythical_creatures.py).</item>
     /// <item>The Element Monsters theme: twenty-four made-up monsters of six elements, by difficulty
-    /// (Tools/level-art/draw_element_monsters.py).</item>
+    /// (Tools/level-art/draw_element_monsters.py), and the ninety-six that bring it to two hundred
+    /// levels (Tools/level-art/draw_element_monsters_to_200.py).</item>
     /// <item>The Cute Monsters theme: twenty-four friendly made-up monsters, by difficulty
-    /// (Tools/level-art/draw_cute_monsters.py).</item>
+    /// (Tools/level-art/draw_cute_monsters.py), and the ninety-six that bring it to two hundred
+    /// levels (Tools/level-art/draw_cute_monsters_to_200.py).</item>
     /// <item>The Valentine's Day theme: twenty-four things of the fourteenth of February, by difficulty
     /// (Tools/level-art/draw_valentines.py).</item>
     /// <item>The Birthday theme: twenty-four things of a birthday party, by difficulty (Tools/level-art/draw_birthday.py).</item>
@@ -279,60 +283,73 @@ namespace CubeHaul.Tests.EditMode
         public static readonly string[] SignIds =
             new[] { "sign-stop", "sign-no-vehicles", "sign-priority-road", "sign-general-danger", "sign-crossroads",
                     "ts5-australian-koala-crossing", "ts6-japanese-inverted-triangle-stop", "ts7-no-horn",
-                    "ts7-wet-weather-speed-panel", "ts9-reflective-parking-flip", "sign-yield", "sign-one-way",
-                    "sign-hospital", "sign-straight-ahead-only", "sign-t-junction", "sign-end-of-loose-gravel",
-                    "sign-left-lane-ends", "sign-end-of-road-works", "sign-escape-ramp", "sign-avalanche-zone",
-                    "sign-advance-cycle-box", "sign-motorway-diversion-board", "sign-ev-charging-direction",
-                    "sign-variable-speed-display", "sign-shared-cycle-pedestrian-path", "sign-cycle-path-ends",
-                    "sign-accessible-ramp-direction", "sign-recycling-point-direction", "sign-rest-area-direction",
-                    "sign-car-ferry-direction", "sign-pedestrian-zone-start", "sign-park-and-ride",
-                    "ts3-frog-crossing", "ts3-shallow-ford", "ts3-mountain-goat-crossing",
+                    "ts7-wet-weather-speed-panel", "ts9-reflective-parking-flip", "sign-penguin-crossing", "sign-yield",
+                    "sign-one-way", "sign-hospital", "sign-straight-ahead-only", "sign-t-junction",
+                    "sign-end-of-loose-gravel", "sign-left-lane-ends", "sign-end-of-road-works", "sign-escape-ramp",
+                    "sign-avalanche-zone", "sign-advance-cycle-box", "sign-motorway-diversion-board",
+                    "sign-ev-charging-direction", "sign-variable-speed-display", "sign-shared-cycle-pedestrian-path",
+                    "sign-cycle-path-ends", "sign-accessible-ramp-direction", "sign-recycling-point-direction",
+                    "sign-rest-area-direction", "sign-car-ferry-direction", "sign-pedestrian-zone-start",
+                    "sign-park-and-ride", "ts3-frog-crossing", "ts3-shallow-ford", "ts3-mountain-goat-crossing",
                     "ts3-step-free-tram-platform", "ts3-carpool-meeting-point", "ts3-fog-following-markers",
                     "ts3-road-stone-paving", "ts4-emergency-phone-bay", "ts4-no-shoulder-section",
                     "ts4-blind-intersection-mirror", "ts4-truck-bypass-roundabout", "ts4-cycle-bridge-direction",
                     "ts4-double-bus-stop-panel", "ts4-desert-drifting-sand", "ts4-multi-track-crossing",
                     "ts4-transit-card-top-up", "ts5-dutch-woonerf-entry", "ts5-canadian-high-occupancy-lane",
                     "ts5-norwegian-chain-fitting-bay", "ts5-scenic-lookout-binocular-panel", "ts5-italian-ztl-zone",
-                    "ts5-underground-parking-space-counts", "ts5-french-voie-verte",
-                    "ts6-italian-mandatory-roundabout", "ts6-norwegian-moose-warning",
-                    "ts6-turkish-priority-road-diamond", "ts6-spanish-minimum-speed-forty",
-                    "ts6-american-school-crossing-pentagon", "ts6-german-bicycle-street",
-                    "ts6-british-oncoming-traffic-priority", "ts6-french-steep-descent",
+                    "ts5-underground-parking-space-counts", "ts5-french-voie-verte", "ts6-italian-mandatory-roundabout",
+                    "ts6-norwegian-moose-warning", "ts6-turkish-priority-road-diamond",
+                    "ts6-spanish-minimum-speed-forty", "ts6-american-school-crossing-pentagon",
+                    "ts6-german-bicycle-street", "ts6-british-oncoming-traffic-priority", "ts6-french-steep-descent",
                     "ts6-irish-railway-barrier-diamond", "ts7-bent-priority-junction", "ts7-time-limited-parking",
                     "ts7-soft-shoulder-tilt", "ts7-minimum-following-distance", "ts7-overhead-clearance-bar",
                     "ts7-end-of-built-up-area", "ts7-u-turn-island-panel", "ts7-mud-spray-warning",
-                    "ts8-pedestrian-works-detour", "ts8-lane-selection-right-turn",
-                    "ts8-raised-curb-trailer-axle-load", "ts8-speed-zone-end-four-stripes",
-                    "ts8-dead-end-with-footpath", "ts8-park-and-ride-double-panel", "ts8-contraflow-bicycle-arrows",
-                    "ts8-descent-low-gear-reminder", "ts8-maintenance-forklift-crossing",
-                    "ts8-campsite-direction-distance-tick", "ts9-junction-branch-empty-bay",
-                    "ts9-blue-loading-bay-stop", "ts9-flooded-road-wheel-warning", "ts9-tram-rail-cyclist-warning",
-                    "ts9-threshold-and-pedestrian-step", "ts9-tunnel-lane-cross-arrow", "ts9-pier-pedestrian-turn",
-                    "ts9-step-free-wheel-ramp", "sign-no-entry", "sign-dead-end", "sign-side-road",
-                    "sign-no-stopping", "sign-first-aid", "sign-road-checkpoint-direction", "sign-time-zone-border",
+                    "ts8-pedestrian-works-detour", "ts8-lane-selection-right-turn", "ts8-raised-curb-trailer-axle-load",
+                    "ts8-speed-zone-end-four-stripes", "ts8-dead-end-with-footpath", "ts8-park-and-ride-double-panel",
+                    "ts8-contraflow-bicycle-arrows", "ts8-descent-low-gear-reminder",
+                    "ts8-maintenance-forklift-crossing", "ts8-campsite-direction-distance-tick",
+                    "ts9-junction-branch-empty-bay", "ts9-blue-loading-bay-stop", "ts9-flooded-road-wheel-warning",
+                    "ts9-tram-rail-cyclist-warning", "ts9-threshold-and-pedestrian-step", "ts9-tunnel-lane-cross-arrow",
+                    "ts9-pier-pedestrian-turn", "ts9-step-free-wheel-ramp", "sign-kangaroo-crossing",
+                    "sign-camel-crossing", "sign-no-entry", "sign-dead-end", "sign-side-road", "sign-no-stopping",
+                    "sign-first-aid", "sign-road-checkpoint-direction", "sign-time-zone-border",
                     "ts3-tsunami-uphill-evacuation", "ts3-bicycle-repair-pump", "ts4-school-entrance-direction",
-                    "ts9-split-service-hours", "sign-parking", "sign-no-parking", "sign-information",
-                    "sign-keep-right", "sign-end-of-priority-road", "ts3-timed-turn-intersection",
-                    "sign-pedestrian-crossing", "sign-narrow-road", "sign-minimum-speed", "sign-speed-limit-30",
-                    "sign-turn-right-only", "sign-speed-limit-50", "sign-two-way-traffic", "sign-ahead-or-right",
-                    "sign-dangerous-bend", "sign-road-narrows-right", "sign-no-left-turn", "sign-roundabout",
-                    "sign-crossing-countdown", "sign-speed-bump", "sign-give-way-to-oncoming", "sign-steep-hill",
+                    "ts9-split-service-hours", "sign-duck-family-crossing", "sign-parking", "sign-no-parking",
+                    "sign-information", "sign-keep-right", "sign-end-of-priority-road", "ts3-timed-turn-intersection",
+                    "sign-hedgehog-crossing", "sign-pedestrian-crossing", "sign-narrow-road", "sign-minimum-speed",
+                    "sign-speed-limit-30", "sign-turn-right-only", "sign-airport-sign", "sign-speed-limit-50",
+                    "sign-two-way-traffic", "sign-ahead-or-right", "sign-dangerous-bend", "sign-road-narrows-right",
+                    "sign-no-scooters", "sign-no-left-turn", "sign-roundabout", "sign-crossing-countdown",
+                    "sign-speed-bump", "sign-give-way-to-oncoming", "sign-elderly-crossing", "sign-steep-hill",
                     "sign-railroad-crossing", "sign-priority-over-oncoming", "sign-pass-either-side",
-                    "sign-no-right-turn", "ts5-swedish-snowmobile-route", "sign-no-u-turn", "sign-width-limit",
-                    "sign-height-limit", "sign-weight-limit", "sign-double-bend", "ts5-british-low-emission-zone",
-                    "sign-bicycle-lane", "sign-no-overtaking", "sign-motorway", "sign-end-of-motorway",
-                    "sign-camping", "sign-school-crossing", "sign-gated-crossing", "sign-tunnel",
-                    "sign-low-flying-aircraft", "sign-end-of-restrictions", "sign-dead-end-cycle-route",
+                    "sign-no-right-turn", "ts5-swedish-snowmobile-route", "sign-traffic-queue", "sign-no-u-turn",
+                    "sign-width-limit", "sign-height-limit", "sign-weight-limit", "sign-double-bend",
+                    "ts5-british-low-emission-zone", "sign-no-drones", "sign-bicycle-lane", "sign-no-overtaking",
+                    "sign-motorway", "sign-end-of-motorway", "sign-camping", "sign-playground-ahead",
+                    "sign-school-crossing", "sign-gated-crossing", "sign-tunnel", "sign-low-flying-aircraft",
+                    "sign-end-of-restrictions", "sign-dead-end-cycle-route", "sign-turn-left-only",
                     "sign-falling-rocks", "sign-no-motor-vehicles", "sign-no-buses", "sign-length-limit",
                     "sign-axle-weight-limit", "sign-slippery-road", "sign-restaurant", "sign-telephone",
-                    "sign-icy-road", "sign-crosswind", "sign-deer-crossing", "sign-hotel", "sign-caravan-site",
-                    "sign-bus-stop", "sign-no-trucks", "sign-road-works", "sign-no-handcarts",
+                    "sign-icy-road", "sign-crosswind", "sign-picnic-area", "sign-deer-crossing", "sign-hotel",
+                    "sign-caravan-site", "sign-bus-stop", "sign-no-trucks", "sign-road-works", "sign-no-handcarts",
                     "sign-disabled-parking", "sign-pedestrian-path", "sign-no-horns", "sign-traffic-lights",
                     "sign-repair-shop", "sign-filling-station", "sign-cafeteria", "sign-tram-stop",
                     "sign-end-of-speed-limit", "sign-opening-bridge", "sign-tram-crossing", "sign-snow-chains",
                     "sign-no-pedestrians", "sign-no-overtaking-trucks", "sign-taxi-stand", "sign-no-motorcycles",
                     "sign-cattle-crossing", "sign-no-tractors", "sign-no-dangerous-goods", "sign-loose-gravel",
                     "sign-soft-verge", "sign-no-bicycles", "sign-bridleway", "sign-quayside", "sign-cycle-crossing" };
+
+        /// <summary>
+        /// The Traffic Signs theme's thirteen signs that bring it to two hundred levels: a turn, animals on the road, a
+        /// playground, elderly people, a queue, no scooters, no drones, the airport and a picnic area
+        /// (Tools/level-art/draw_traffic_signs_to_200.py), in the order of their files. The theme plays them among the
+        /// others by difficulty.
+        /// </summary>
+        public static readonly string[] SignsTo200Ids =
+            new[] { "sign-penguin-crossing", "sign-kangaroo-crossing", "sign-camel-crossing",
+                    "sign-duck-family-crossing", "sign-hedgehog-crossing", "sign-airport-sign", "sign-no-scooters",
+                    "sign-elderly-crossing", "sign-traffic-queue", "sign-no-drones", "sign-playground-ahead",
+                    "sign-turn-left-only", "sign-picnic-area" };
 
         /// <summary>The Construction theme's levels, the plainest machine first.</summary>
         public static readonly string[] ConstructionIds =
@@ -2511,15 +2528,17 @@ namespace CubeHaul.Tests.EditMode
         /// <summary>The Puzzles theme's levels, the easiest first.</summary>
         public static readonly string[] PuzzleIds =
             new[] { "pzl-crossword", "pu4-shakashaka-white-rectangles", "pz9-room-reason-corridor-door",
+                    "pzl-ball-under-cup", "pzl-round-maze", "pzl-tangram-rabbit", "pzl-hedge-maze", "pzl-nine-dots",
+                    "pzl-spiral-maze", "pzl-sphinx-riddle", "pzl-cafe-wall", "pzl-ball-pyramid", "pzl-elephant-jigsaw",
+                    "pzl-mate-in-one", "pzl-torch-and-bridge", "pzl-tangram-sailboat", "pzl-is-it-a-knot",
                     "pzl-nonogram", "pzl-matchstick-puzzle", "pzl-nine-mens-morris", "pzl-letter-wheel",
-                    "pzl-pentagram-paths", "pzl-color-wheel-lock", "pzl-number-shape-chain",
-                    "pzl-mirror-light-puzzle", "pzl-shikaku-rectangles", "pu4-fillomino-region-sizes",
-                    "pu4-numberlink-disjoint-paths", "pu4-kropki-white-black-dots", "pu4-kenken-cage-operations",
-                    "pu4-akari-light-stops-at-wall", "pu4-tetravex-four-matching-tiles", "pu4-yajilin-arrow-loop",
-                    "pu5-norinori-shaded-dominoes", "pu5-gokigen-naname-corner-counts",
-                    "pu5-thermometers-bulbs-and-totals", "pu5-magnets-polar-dominoes",
-                    "pu5-dosun-fuwari-balloon-and-iron", "pu5-choco-banana-rectangles", "pu5-nawabari-boundary-sides",
-                    "pu5-lighthouses-ships-in-sight", "pu5-snake-path-row-column-totals",
+                    "pzl-pentagram-paths", "pzl-color-wheel-lock", "pzl-number-shape-chain", "pzl-mirror-light-puzzle",
+                    "pzl-shikaku-rectangles", "pu4-fillomino-region-sizes", "pu4-numberlink-disjoint-paths",
+                    "pu4-kropki-white-black-dots", "pu4-kenken-cage-operations", "pu4-akari-light-stops-at-wall",
+                    "pu4-tetravex-four-matching-tiles", "pu4-yajilin-arrow-loop", "pu5-norinori-shaded-dominoes",
+                    "pu5-gokigen-naname-corner-counts", "pu5-thermometers-bulbs-and-totals",
+                    "pu5-magnets-polar-dominoes", "pu5-dosun-fuwari-balloon-and-iron", "pu5-choco-banana-rectangles",
+                    "pu5-nawabari-boundary-sides", "pu5-lighthouses-ships-in-sight", "pu5-snake-path-row-column-totals",
                     "pu5-binairo-balanced-zero-one", "pu6-kurotto-neighbor-cluster-area",
                     "pu6-shimaguni-separated-room-islands", "pu6-mochikoro-diagonally-linked-rectangles",
                     "pu6-sashigane-l-shaped-regions", "pu6-putteria-region-areas", "pu6-yajisan-kazusan-covered-clue",
@@ -2536,18 +2555,68 @@ namespace CubeHaul.Tests.EditMode
                     "pz9-hashi-double-single-junction", "pz9-skyscrapers-two-three-sightlines",
                     "pz9-tile-route-two-turning-pieces", "pz9-chokona-four-marked-cells",
                     "pz9-palindrome-mirrored-strips", "pz9-closed-path-double-u-center",
-                    "pz9-knapp-daneben-three-two-four", "pz9-parquet-three-matching-pieces", "pzl-coin-triangle",
-                    "pzl-edge-match-islands", "pzl-pattern-strips", "pzl-four-winds-lines",
-                    "pu4-hidato-diagonal-count", "pu7-dominosa-six-pairs", "pu7-voxas-size-orientation-dots",
-                    "pu7-aqre-region-counts-and-breaks", "pz9-contour-island-two-approaches", "pzl-bridges-puzzle",
-                    "pzl-sudoku", "pzl-folding-cube-net", "pzl-tents-and-trees-grid", "pu4-suguru-irregular-regions",
-                    "pzl-maze", "pzl-sliding-tile-puzzle", "pzl-pentomino", "pzl-domino-chain",
-                    "pzl-star-battle-grid", "pzl-peg-solitaire", "pzl-kakuro-cross-sums", "pzl-slitherlink-loop",
-                    "pzl-wire-puzzle", "pzl-burr-puzzle", "pzl-inequality-futoshiki", "pzl-jigsaw-box",
-                    "pzl-nurikabe-water-network", "pzl-yin-yang-linked-cells", "pzl-pipe-puzzle", "pzl-secret-box",
-                    "pzl-skyscraper-visibility-grid", "pzl-riddle-scroll", "pzl-knights-tour", "pzl-tangram",
-                    "pzl-tower-of-hanoi", "pzl-word-search", "pzl-connect-the-dots", "pzl-spot-the-difference",
-                    "pzl-water-sort-puzzle", "pzl-number-pyramid" };
+                    "pz9-knapp-daneben-three-two-four", "pz9-parquet-three-matching-pieces", "pzl-honeycomb-numbers",
+                    "pzl-nuts-and-bolts-sort", "pzl-sprouts-game", "pzl-kite-dart-tiles", "pzl-morse-message",
+                    "pzl-impossible-triangle", "pzl-three-switches", "pzl-eight-queens", "pzl-crate-warehouse",
+                    "pzl-snail-in-well", "pzl-two-doors-guards", "pzl-matchstick-fish", "pzl-three-jugs",
+                    "pzl-missing-square", "pzl-word-ladder", "pzl-two-hourglasses", "pzl-world-map-jigsaw",
+                    "pzl-finish-the-butterfly", "pzl-coin-triangle", "pzl-edge-match-islands", "pzl-pattern-strips",
+                    "pzl-four-winds-lines", "pu4-hidato-diagonal-count", "pu7-dominosa-six-pairs",
+                    "pu7-voxas-size-orientation-dots", "pu7-aqre-region-counts-and-breaks",
+                    "pz9-contour-island-two-approaches", "pzl-shape-balance", "pzl-go-stones", "pzl-logic-grid",
+                    "pzl-clipped-chessboard", "pzl-match-the-shadow", "pzl-treasure-map-riddle", "pzl-domino-tiling",
+                    "pzl-parking-lot-escape", "pzl-seven-piece-cube", "pzl-dots-and-boxes", "pzl-edge-pieces-first",
+                    "pzl-odd-one-out", "pzl-heart-tangram", "pzl-bridges-puzzle", "pzl-sudoku", "pzl-folding-cube-net",
+                    "pzl-tents-and-trees-grid", "pu4-suguru-irregular-regions", "pzl-horseshoe-rings",
+                    "pzl-color-by-number-parrot", "pzl-diagonal-sudoku", "pzl-which-key-fits", "pzl-number-padlock",
+                    "pzl-color-flood", "pzl-flags-and-mines", "pzl-tangram-cat", "pzl-anagram-tiles", "pzl-maze",
+                    "pzl-four-color-map", "pzl-seven-bridges", "pzl-faces-or-vase", "pzl-which-line-longer",
+                    "pzl-false-coin-scale", "pzl-frogs-lily-pads", "pzl-how-many-triangles", "pzl-pigpen-cipher",
+                    "pzl-sliding-tile-puzzle", "pzl-pentomino", "pzl-domino-chain", "pzl-star-battle-grid",
+                    "pzl-rope-and-ring", "pzl-killer-sudoku", "pzl-fold-and-punch", "pzl-magic-square",
+                    "pzl-escape-room-door", "pzl-word-snake", "pzl-ball-maze-box", "pzl-peg-solitaire",
+                    "pzl-kakuro-cross-sums", "pzl-slitherlink-loop", "pzl-arrow-word", "pzl-shape-and-color-square",
+                    "pzl-battleships", "pzl-turning-gears", "pzl-mouse-cheese-maze", "pzl-wolf-goat-cabbage",
+                    "pzl-wire-puzzle", "pzl-burr-puzzle", "pzl-inequality-futoshiki", "pzl-missing-letter",
+                    "pzl-checkers-jump", "pzl-triangle-peg-game", "pzl-tic-tac-toe", "pzl-lights-out", "pzl-jigsaw-box",
+                    "pzl-nurikabe-water-network", "pzl-yin-yang-linked-cells", "pzl-fish-tiles", "pzl-clock-puzzle",
+                    "pzl-safe-dial", "pzl-two-dice", "pzl-round-jigsaw", "pzl-pipe-puzzle", "pzl-secret-box",
+                    "pzl-skyscraper-visibility-grid", "pzl-last-missing-piece", "pzl-ball-sort", "pzl-magic-triangle",
+                    "pzl-fruit-sudoku", "pzl-riddle-scroll", "pzl-growing-squares", "pzl-fruit-equation",
+                    "pzl-t-puzzle", "pzl-snake-cube", "pzl-knights-tour", "pzl-tangram", "pzl-samurai-sudoku",
+                    "pzl-tangled-balloons", "pzl-hidden-objects", "pzl-tower-of-hanoi", "pzl-word-search",
+                    "pzl-connect-the-dots", "pzl-spot-the-difference", "pzl-water-sort-puzzle", "pzl-number-pyramid" };
+
+        /// <summary>
+        /// The Puzzles theme's ninety-six puzzles that bring it to two hundred levels: boards and stones, old riddles,
+        /// mazes, jigsaws and cut-up shapes, pencil grids, pictures to look at twice, wood and metal, sorting and
+        /// numbers (Tools/level-art/draw_puzzles_to_200.py), in the order of their files. The theme plays them among
+        /// the others by difficulty.
+        /// </summary>
+        public static readonly string[] PuzzlesTo200Ids =
+            new[] { "pzl-ball-under-cup", "pzl-round-maze", "pzl-tangram-rabbit", "pzl-hedge-maze", "pzl-nine-dots",
+                    "pzl-spiral-maze", "pzl-sphinx-riddle", "pzl-cafe-wall", "pzl-ball-pyramid", "pzl-elephant-jigsaw",
+                    "pzl-mate-in-one", "pzl-torch-and-bridge", "pzl-tangram-sailboat", "pzl-is-it-a-knot",
+                    "pzl-honeycomb-numbers", "pzl-nuts-and-bolts-sort", "pzl-sprouts-game", "pzl-kite-dart-tiles",
+                    "pzl-morse-message", "pzl-impossible-triangle", "pzl-three-switches", "pzl-eight-queens",
+                    "pzl-crate-warehouse", "pzl-snail-in-well", "pzl-two-doors-guards", "pzl-matchstick-fish",
+                    "pzl-three-jugs", "pzl-missing-square", "pzl-word-ladder", "pzl-two-hourglasses",
+                    "pzl-world-map-jigsaw", "pzl-finish-the-butterfly", "pzl-shape-balance", "pzl-go-stones",
+                    "pzl-logic-grid", "pzl-clipped-chessboard", "pzl-match-the-shadow", "pzl-treasure-map-riddle",
+                    "pzl-domino-tiling", "pzl-parking-lot-escape", "pzl-seven-piece-cube", "pzl-dots-and-boxes",
+                    "pzl-edge-pieces-first", "pzl-odd-one-out", "pzl-horseshoe-rings", "pzl-color-by-number-parrot",
+                    "pzl-diagonal-sudoku", "pzl-which-key-fits", "pzl-number-padlock", "pzl-color-flood",
+                    "pzl-flags-and-mines", "pzl-tangram-cat", "pzl-four-color-map", "pzl-seven-bridges",
+                    "pzl-faces-or-vase", "pzl-which-line-longer", "pzl-false-coin-scale", "pzl-frogs-lily-pads",
+                    "pzl-how-many-triangles", "pzl-pigpen-cipher", "pzl-rope-and-ring", "pzl-killer-sudoku",
+                    "pzl-fold-and-punch", "pzl-magic-square", "pzl-escape-room-door", "pzl-word-snake",
+                    "pzl-ball-maze-box", "pzl-arrow-word", "pzl-shape-and-color-square", "pzl-battleships",
+                    "pzl-turning-gears", "pzl-mouse-cheese-maze", "pzl-wolf-goat-cabbage", "pzl-missing-letter",
+                    "pzl-checkers-jump", "pzl-triangle-peg-game", "pzl-tic-tac-toe", "pzl-lights-out", "pzl-fish-tiles",
+                    "pzl-clock-puzzle", "pzl-safe-dial", "pzl-two-dice", "pzl-round-jigsaw", "pzl-last-missing-piece",
+                    "pzl-ball-sort", "pzl-magic-triangle", "pzl-fruit-sudoku", "pzl-growing-squares",
+                    "pzl-fruit-equation", "pzl-t-puzzle", "pzl-snake-cube", "pzl-samurai-sudoku",
+                    "pzl-tangled-balloons", "pzl-hidden-objects", "pzl-anagram-tiles", "pzl-heart-tangram" };
 
         /// <summary>The Mythical Creatures theme's levels, the easiest first.</summary>
         public static readonly string[] MythIds =
@@ -2597,12 +2666,15 @@ namespace CubeHaul.Tests.EditMode
                     "elm6-mica-armor-mountain-pangolin", "elm6-hematite-turtle-hinged-plates",
                     "elm6-ice-violin-three-frozen-strings", "elm7-sulfur-layered-slabs",
                     "elm7-boron-diagonal-crystal-spines", "el8-cadmium-yellow-cape-three-dark-streaks",
-                    "el9-scandium-three-ceramic-roofs", "el9-dysprosium-heavy-shell-shoulders", "elm-wave-ray",
-                    "elm-cloud-whale", "elm-hourglass-beetle", "elm-ember-tortoise", "elm-mist-rabbit",
-                    "elm-coral-knight", "elm-iron-dust-ladybug", "elm-salt-shield-crab", "elm-moss-hood-giant",
-                    "elm-rainbow-billfish", "elm-clay-shell-mole", "elm-pumice-elephant-calf", "elm-amber-mane-lion",
-                    "elm-mica-scale-salamander", "elm-frost-beard-rock-hyrax", "elm-coal-scale-weasel",
-                    "elm-quartz-toothed-mountain-goat", "elm-shattered-slate-fin-perch",
+                    "el9-scandium-three-ceramic-roofs", "el9-dysprosium-heavy-shell-shoulders", "elm-canyon-camel",
+                    "elm-comet-hare", "elm-foam-swan", "elm-ice-tusk-narwhal", "elm-jet-stream-swallow",
+                    "elm-mist-heron", "elm-pinecone-pangolin", "elm-tsunami-shark", "elm-flame-quilled-porcupine",
+                    "elm-geyser-elephant", "elm-wave-horse", "elm-volcano-rhino", "elm-waterfall-dragon",
+                    "elm-oak-guardian", "elm-wave-ray", "elm-cloud-whale", "elm-hourglass-beetle", "elm-ember-tortoise",
+                    "elm-mist-rabbit", "elm-coral-knight", "elm-iron-dust-ladybug", "elm-salt-shield-crab",
+                    "elm-moss-hood-giant", "elm-rainbow-billfish", "elm-clay-shell-mole", "elm-pumice-elephant-calf",
+                    "elm-amber-mane-lion", "elm-mica-scale-salamander", "elm-frost-beard-rock-hyrax",
+                    "elm-coal-scale-weasel", "elm-quartz-toothed-mountain-goat", "elm-shattered-slate-fin-perch",
                     "elm-bubble-jointed-flamingo", "elm-paper-thin-rock-wing-pigeon", "elm4-frozen-bubble-ostrich",
                     "elm4-ice-lens-cyclops-frog", "elm4-copper-foil-bat", "elm4-pumice-nosed-seal",
                     "elm4-silver-droplet-scorpion", "elm4-salt-crusted-desert-crane",
@@ -2623,13 +2695,62 @@ namespace CubeHaul.Tests.EditMode
                     "el9-rhodium-turning-mirror-ears", "el9-samarium-detachable-arm-socket",
                     "el9-calcium-shell-water-pores", "el9-erbium-pink-clear-belly-ring",
                     "el9-terbium-cape-three-green-lights", "el9-holmium-curved-back-cream-veins",
-                    "el9-cerium-folded-chest-plate", "elm-spark-orb", "elm4-pumice-ring-turtle",
+                    "el9-cerium-folded-chest-plate", "elm-storm-crow", "elm-sunfire-lion", "elm-terracotta-horse",
+                    "elm-aurora-serpent", "elm-shadow-panther", "elm-ash-phoenix", "elm-deep-glow-angler",
+                    "elm-frost-wolf", "elm-raincloud-frog", "elm-hailstone-penguin", "elm-mercury-slime",
+                    "elm-avalanche-ram", "elm-iceberg-crab", "elm-cinder-cat", "elm-dewdrop-slime", "elm-magma-worm",
+                    "elm-bamboo-panda", "elm-nebula-whale", "elm-spark-orb", "elm4-pumice-ring-turtle",
                     "el8-titanium-flat-body-three-oxide-bands", "el8-krypton-round-hollow-eye-twin-lights",
-                    "elm-lightning-lizard", "elm-snowflake-sprite", "elm-ember-imp", "elm-flame-moth",
-                    "elm-magma-snail", "elm-bubble-jelly", "elm-gale-hawk", "elm-clam-guard", "elm-pebble-beetle",
-                    "elm-fountain-seal", "elm-mud-hippo", "elm-crystal-hedgehog", "elm-stone-owl",
-                    "elm-whirlwind-spirit", "elm-dandelion-puff", "elm-glacier-walrus", "elm-volt-eel",
+                    "elm-frozen-lantern-ghost", "elm-bonfire-bear", "elm-glacier-mammoth", "elm-brook-otter",
+                    "elm-petal-fairy", "elm-breeze-snail", "elm-autumn-leaf-squirrel", "elm-ruby-scarab",
+                    "elm-island-turtle", "elm-cloud-sheep", "elm-furnace-golem", "elm-plasma-globe-ghost",
+                    "elm-lightning-lizard", "elm-snowflake-sprite", "elm-lightning-tiger", "elm-stalactite-troll",
+                    "elm-socket-goblin", "elm-thunderhorn-bull", "elm-emerald-mantis", "elm-whirlpool-octopus",
+                    "elm-circuit-snake", "elm-light-bulb-moth", "elm-ember-imp", "elm-battery-beetle",
+                    "elm-inflated-blowfish", "elm-moss-sloth", "elm-snowflake-stag", "elm-frost-spider",
+                    "elm-magnet-crab", "elm-sapphire-peacock", "elm-geode-tortoise", "elm-flame-moth",
+                    "elm-magma-snail", "elm-cherry-blossom-crane", "elm-ember-fox", "elm-frostwing-dragon",
+                    "elm-thorn-vine-serpent", "elm-candle-imp", "elm-diamondback-snake", "elm-fossil-fish-ghost",
+                    "elm-bubble-jelly", "elm-gale-hawk", "elm-blizzard-owl", "elm-prism-chameleon", "elm-gear-snail",
+                    "elm-kite-ray", "elm-steam-lizard", "elm-hearth-hound", "elm-clam-guard", "elm-static-cat",
+                    "elm-kelp-serpent", "elm-leaf-antlered-deer", "elm-fern-raptor", "elm-toadstool-ogre",
+                    "elm-pebble-beetle", "elm-amethyst-bat", "elm-obsidian-scorpion", "elm-firework-bird",
+                    "elm-cactus-owl", "elm-bronze-gorilla", "elm-fountain-seal", "elm-mud-hippo", "elm-flytrap-dragon",
+                    "elm-pumpkin-vine-golem", "elm-sand-tunnel-worm", "elm-radio-wave-bat", "elm-crystal-hedgehog",
+                    "elm-stone-owl", "elm-void-squid", "elm-ice-block-golem", "elm-cyclone-genie", "elm-lava-toad",
+                    "elm-whirlwind-spirit", "elm-neon-gecko", "elm-breeze-butterfly", "elm-smoke-serpent",
+                    "elm-dandelion-puff", "elm-glacier-walrus", "elm-lotus-koi", "elm-moonlight-moth", "elm-volt-eel",
                     "elm-zap-firefly", "elm-frost-yak", "elm-icicle-bat" };
+
+        /// <summary>
+        /// The Element Monsters theme's ninety-six monsters that bring it to two hundred levels: of fire, water, ice,
+        /// air, lightning, earth, plants, light, shadow and metal (Tools/level-art/draw_element_monsters_to_200.py), in
+        /// the order of their files. The theme plays them among the others by difficulty.
+        /// </summary>
+        public static readonly string[] ElementMonstersTo200Ids =
+            new[] { "elm-canyon-camel", "elm-comet-hare", "elm-foam-swan", "elm-ice-tusk-narwhal",
+                    "elm-jet-stream-swallow", "elm-mist-heron", "elm-pinecone-pangolin", "elm-tsunami-shark",
+                    "elm-flame-quilled-porcupine", "elm-geyser-elephant", "elm-wave-horse", "elm-volcano-rhino",
+                    "elm-waterfall-dragon", "elm-oak-guardian", "elm-storm-crow", "elm-sunfire-lion",
+                    "elm-terracotta-horse", "elm-aurora-serpent", "elm-shadow-panther", "elm-ash-phoenix",
+                    "elm-deep-glow-angler", "elm-frost-wolf", "elm-raincloud-frog", "elm-hailstone-penguin",
+                    "elm-mercury-slime", "elm-avalanche-ram", "elm-iceberg-crab", "elm-cinder-cat", "elm-dewdrop-slime",
+                    "elm-magma-worm", "elm-bamboo-panda", "elm-nebula-whale", "elm-frozen-lantern-ghost",
+                    "elm-bonfire-bear", "elm-glacier-mammoth", "elm-brook-otter", "elm-petal-fairy", "elm-breeze-snail",
+                    "elm-autumn-leaf-squirrel", "elm-ruby-scarab", "elm-island-turtle", "elm-cloud-sheep",
+                    "elm-furnace-golem", "elm-plasma-globe-ghost", "elm-lightning-tiger", "elm-stalactite-troll",
+                    "elm-socket-goblin", "elm-thunderhorn-bull", "elm-emerald-mantis", "elm-whirlpool-octopus",
+                    "elm-circuit-snake", "elm-light-bulb-moth", "elm-battery-beetle", "elm-inflated-blowfish",
+                    "elm-moss-sloth", "elm-snowflake-stag", "elm-frost-spider", "elm-magnet-crab",
+                    "elm-sapphire-peacock", "elm-geode-tortoise", "elm-cherry-blossom-crane", "elm-ember-fox",
+                    "elm-frostwing-dragon", "elm-thorn-vine-serpent", "elm-candle-imp", "elm-diamondback-snake",
+                    "elm-fossil-fish-ghost", "elm-blizzard-owl", "elm-prism-chameleon", "elm-gear-snail",
+                    "elm-kite-ray", "elm-steam-lizard", "elm-hearth-hound", "elm-static-cat", "elm-kelp-serpent",
+                    "elm-leaf-antlered-deer", "elm-fern-raptor", "elm-toadstool-ogre", "elm-amethyst-bat",
+                    "elm-obsidian-scorpion", "elm-firework-bird", "elm-cactus-owl", "elm-bronze-gorilla",
+                    "elm-flytrap-dragon", "elm-pumpkin-vine-golem", "elm-sand-tunnel-worm", "elm-radio-wave-bat",
+                    "elm-void-squid", "elm-ice-block-golem", "elm-cyclone-genie", "elm-lava-toad", "elm-neon-gecko",
+                    "elm-breeze-butterfly", "elm-smoke-serpent", "elm-lotus-koi", "elm-moonlight-moth" };
 
         /// <summary>The Cute Monsters theme's levels, the easiest first.</summary>
         public static readonly string[] CuteMonsterIds =
@@ -2638,7 +2759,10 @@ namespace CubeHaul.Tests.EditMode
                     "cu5-sequins-follow-the-footsteps", "cu5-last-puzzle-piece-traveler",
                     "cu5-gardener-tiniest-droplets-hat", "cu6-bell-and-paper-shadow-puppeteer",
                     "cu7-chalkboard-side-monster", "cu8-fluffy-paper-bell-two-tongues",
-                    "cu9-two-furry-ears-under-flowerpot", "cmo-buck-toothed-monster", "cmo-three-eyed-monster",
+                    "cu9-two-furry-ears-under-flowerpot", "cmo-big-sneeze", "cmo-ice-skater", "cmo-balloon-ride",
+                    "cmo-bubble-bath", "cmo-enormous-feet", "cmo-zigzag-fur", "cmo-soup-chef", "cmo-noodle-bowl",
+                    "cmo-hatching-egg", "cmo-raindrop-tears", "cmo-sunflower-mane", "cmo-autumn-leaf-pile",
+                    "cmo-guitar-band", "cmo-storm-cloud", "cmo-buck-toothed-monster", "cmo-three-eyed-monster",
                     "cmo-fluffy-nightlight", "cmo-spring-feet", "cmo-cloud-fringe-child", "cmo-big-slippers",
                     "cmo-cube-hat", "cmo-daisy-earring", "cmo-spinning-belly-pocket", "cmo-lantern-tail",
                     "cmo-backpack-diagonal-walker", "cmo-yellow-striped-rain-boots", "cmo-zipper-pull-spines",
@@ -2650,11 +2774,10 @@ namespace CubeHaul.Tests.EditMode
                     "cu5-accordion-neck-gum-box", "cu5-honeycomb-quilt-folds", "cu5-paper-cup-twin-tunnels",
                     "cu6-big-nose-sorting-mail", "cu6-lampshade-upside-down-hat", "cu6-jam-nose-six-fingers",
                     "cu6-turtle-backpack-spring-rainboot", "cu6-kite-knots-around-horns",
-                    "cu6-big-ears-lid-opening-signal", "cu6-shopping-basket-kiwi-wheel",
-                    "cu6-paper-fish-window-magnet", "cu7-wool-pocket-teacup", "cu7-upside-down-mushroom-smile",
-                    "cu7-oversized-baking-mitt", "cu7-twin-tails-three-mini-cones",
-                    "cu7-melting-snowflake-curled-nose", "cu7-yarn-ball-flat-paws", "cu7-three-eyed-bag-pouch",
-                    "cu7-thistle-monster-rain-beads", "cu8-hazelnut-boat-folded-blue-ears",
+                    "cu6-big-ears-lid-opening-signal", "cu6-shopping-basket-kiwi-wheel", "cu6-paper-fish-window-magnet",
+                    "cu7-wool-pocket-teacup", "cu7-upside-down-mushroom-smile", "cu7-oversized-baking-mitt",
+                    "cu7-twin-tails-three-mini-cones", "cu7-melting-snowflake-curled-nose", "cu7-yarn-ball-flat-paws",
+                    "cu7-three-eyed-bag-pouch", "cu7-thistle-monster-rain-beads", "cu8-hazelnut-boat-folded-blue-ears",
                     "cu8-two-paws-peeling-a-sticker", "cu8-chalk-monster-triangular-window",
                     "cu8-side-eye-fabric-tag-on-back-foot", "cu8-flat-nose-monster-two-wooden-pegs",
                     "cu8-belly-bucket-with-flat-water-handle", "cu8-wool-hat-toes-on-chair",
@@ -2662,15 +2785,61 @@ namespace CubeHaul.Tests.EditMode
                     "cu9-oversized-needle-three-fingers", "cu9-windblown-tail-leaf-stem",
                     "cu9-fluffy-mane-tea-strainer-backpack", "cu9-cardboard-shoe-three-toes",
                     "cu9-crumpled-cup-collar-tall-ears", "cu9-hat-monster-nose-to-nose-reflection",
-                    "cmo-little-horned-monster", "cmo-marble-eyes", "cmo-button-elbow",
+                    "cmo-strawberry-beret", "cmo-cushion-pile", "cmo-mop-hair", "cmo-star-wizard",
+                    "cmo-glow-in-the-dark", "cmo-pretzel-arms", "cmo-caped-hero", "cmo-pocket-rocket",
+                    "cmo-pillow-fort", "cmo-bedtime-reader", "cmo-hide-and-seek-curtain", "cmo-broccoli-hair",
+                    "cmo-four-hugs", "cmo-lily-pad-hat", "cmo-spiral-tail", "cmo-teapot", "cmo-little-suitcase",
+                    "cmo-mailbox", "cmo-little-horned-monster", "cmo-marble-eyes", "cmo-button-elbow",
                     "cu6-pebble-collector-numbered-cushion", "cu7-hazelnut-two-tone-tuft",
-                    "cu8-three-armed-monster-leaf-collar", "cu9-nose-over-secret-door-star", "cmo-striped-monster",
-                    "cmo-polka-dot-monster", "cu8-saltshaker-cap-one-peeking-eye", "cmo-noodle-armed-monster",
-                    "cmo-bow-ears", "cmo-bubble-head-carrier", "cmo-pom-pom-monster", "cmo-tiny-winged-monster",
-                    "cmo-sock-monster", "cmo-puddle-monster", "cmo-grumpy-monster", "cmo-sleepy-monster",
-                    "cmo-bubblegum-monster", "cmo-shy-monster", "cmo-spiky-monster", "cmo-gumdrop-monster",
-                    "cmo-antenna-monster", "cmo-under-the-bed-monster", "cmo-closet-monster",
-                    "cmo-heart-hugging-monster", "cmo-flower-crown-monster", "cmo-patchwork-monster" };
+                    "cu8-three-armed-monster-leaf-collar", "cu9-nose-over-secret-door-star", "cmo-tissue-box",
+                    "cmo-seaweed-wig", "cmo-fishing-pier", "cmo-warm-sweater", "cmo-pink-mohawk",
+                    "cmo-handlebar-moustache", "cmo-deep-diver", "cmo-shiny-braces", "cmo-tricycle", "cmo-crescent-nap",
+                    "cmo-toasted-marshmallow", "cmo-wobbly-jelly", "cmo-striped-monster", "cmo-polka-dot-monster",
+                    "cu8-saltshaker-cap-one-peeking-eye", "cmo-lasso-cowboy", "cmo-rainbow-stripes", "cmo-avocado",
+                    "cmo-surf-wave", "cmo-toothbrush-time", "cmo-giraffe-neck", "cmo-acorn-cap", "cmo-tiny-king",
+                    "cmo-noodle-armed-monster", "cmo-bow-ears", "cmo-bubble-head-carrier", "cmo-drum-solo",
+                    "cmo-jump-rope", "cmo-wide-mouth", "cmo-little-yeti", "cmo-toast-and-egg", "cmo-soap-bubbles",
+                    "cmo-laundry-basket", "cmo-party-hat", "cmo-pom-pom-monster", "cmo-tiny-winged-monster",
+                    "cmo-pancake-stack", "cmo-long-tongue", "cmo-hula-hoop", "cmo-puffball", "cmo-popcorn",
+                    "cmo-spring-body", "cmo-star-shaped", "cmo-sock-monster", "cmo-space-walk", "cmo-alarm-clock",
+                    "cmo-clue-finder", "cmo-skateboard-trick", "cmo-beehive-body", "cmo-garden-swing",
+                    "cmo-puddle-monster", "cmo-boom-box", "cmo-ear-wings", "cmo-taco", "cmo-bounce-high",
+                    "cmo-two-headed", "cmo-grumpy-monster", "cmo-sprouting-head", "cmo-cherry-twins",
+                    "cmo-juggling-act", "cmo-pineapple-hair", "cmo-sushi-roll", "cmo-sleepy-monster",
+                    "cmo-bubblegum-monster", "cmo-button-box", "cmo-snowball-trio", "cmo-cactus-flower",
+                    "cmo-peacock-eyes", "cmo-shy-monster", "cmo-spiky-monster", "cmo-rainy-umbrella", "cmo-cube-shaped",
+                    "cmo-dust-bunny", "cmo-caterpillar-long", "cmo-gumdrop-monster", "cmo-cupcake", "cmo-pirate-parrot",
+                    "cmo-caterpillar-legs", "cmo-antenna-monster", "cmo-pickle-jar", "cmo-ice-lolly",
+                    "cmo-under-the-bed-monster", "cmo-closet-monster", "cmo-heart-hugging-monster",
+                    "cmo-flower-crown-monster", "cmo-patchwork-monster" };
+
+        /// <summary>
+        /// The Cute Monsters theme's ninety-six monsters that bring it to two hundred levels: made of food and of
+        /// things in the house and the garden, at work and at play (Tools/level-art/draw_cute_monsters_to_200.py), in
+        /// the order of their files. The theme plays them among the others by difficulty.
+        /// </summary>
+        public static readonly string[] CuteMonstersTo200Ids =
+            new[] { "cmo-big-sneeze", "cmo-ice-skater", "cmo-balloon-ride", "cmo-bubble-bath", "cmo-enormous-feet",
+                    "cmo-zigzag-fur", "cmo-soup-chef", "cmo-noodle-bowl", "cmo-hatching-egg", "cmo-raindrop-tears",
+                    "cmo-sunflower-mane", "cmo-autumn-leaf-pile", "cmo-guitar-band", "cmo-storm-cloud",
+                    "cmo-strawberry-beret", "cmo-cushion-pile", "cmo-mop-hair", "cmo-star-wizard",
+                    "cmo-glow-in-the-dark", "cmo-pretzel-arms", "cmo-caped-hero", "cmo-pocket-rocket",
+                    "cmo-pillow-fort", "cmo-bedtime-reader", "cmo-hide-and-seek-curtain", "cmo-broccoli-hair",
+                    "cmo-four-hugs", "cmo-lily-pad-hat", "cmo-spiral-tail", "cmo-teapot", "cmo-little-suitcase",
+                    "cmo-mailbox", "cmo-tissue-box", "cmo-seaweed-wig", "cmo-fishing-pier", "cmo-warm-sweater",
+                    "cmo-pink-mohawk", "cmo-handlebar-moustache", "cmo-deep-diver", "cmo-shiny-braces", "cmo-tricycle",
+                    "cmo-crescent-nap", "cmo-toasted-marshmallow", "cmo-wobbly-jelly", "cmo-lasso-cowboy",
+                    "cmo-rainbow-stripes", "cmo-avocado", "cmo-surf-wave", "cmo-toothbrush-time", "cmo-giraffe-neck",
+                    "cmo-acorn-cap", "cmo-tiny-king", "cmo-drum-solo", "cmo-jump-rope", "cmo-wide-mouth",
+                    "cmo-little-yeti", "cmo-toast-and-egg", "cmo-soap-bubbles", "cmo-laundry-basket", "cmo-party-hat",
+                    "cmo-pancake-stack", "cmo-long-tongue", "cmo-hula-hoop", "cmo-puffball", "cmo-popcorn",
+                    "cmo-spring-body", "cmo-star-shaped", "cmo-space-walk", "cmo-alarm-clock", "cmo-clue-finder",
+                    "cmo-skateboard-trick", "cmo-beehive-body", "cmo-garden-swing", "cmo-boom-box", "cmo-ear-wings",
+                    "cmo-taco", "cmo-bounce-high", "cmo-two-headed", "cmo-sprouting-head", "cmo-cherry-twins",
+                    "cmo-juggling-act", "cmo-pineapple-hair", "cmo-sushi-roll", "cmo-button-box", "cmo-snowball-trio",
+                    "cmo-cactus-flower", "cmo-peacock-eyes", "cmo-rainy-umbrella", "cmo-cube-shaped", "cmo-dust-bunny",
+                    "cmo-caterpillar-long", "cmo-cupcake", "cmo-pirate-parrot", "cmo-caterpillar-legs",
+                    "cmo-pickle-jar", "cmo-ice-lolly" };
 
         /// <summary>The Valentine's Day theme's levels, the easiest first.</summary>
         public static readonly string[] ValentineIds =
@@ -5298,6 +5467,10 @@ namespace CubeHaul.Tests.EditMode
 
         /// <summary>Every pack level, in the game or on the shelf: the twelve before the packs, the starter pack's, the numbers, the letters, the math signs, the shapes, the elements, the planets, the road signs, the machines, the sea creatures, the space things, the fruits, the vegetables, the fairground, the dishes, the boats, the aircraft, the land vehicles, the instruments, the sports, the New Year and Halloween sights, the zoo animals, the sky, the robots, the dinosaurs, the weather, the continents, the clocks, the professions, the kinds of energy, the buildings, the retro things, the spacecraft, the emojis, the structures of architecture, the toys, the ways of sending a message, the computers, the kitchenware, the garden tools, the flowers, the plants, the gifts, the cells, the organs, the hospital things, the school things, the university things, the factory things, the airport things, the library things, the museum things, the hotel things, the puzzles, the mythical creatures, the element monsters, the cute monsters, the added animals, sights of nature and vehicles.</summary>
         public static IEnumerable<string> PackIds => ClassicIds.Concat(Ids).Concat(NumberIds).Concat(RomanIds).Concat(LetterIds).Concat(SmallLetterIds).Concat(MathIds).Concat(GeometryIds).Concat(ElementIds).Concat(PlanetIds).Concat(SignIds).Concat(ConstructionIds).Concat(SeaIds).Concat(SpaceIds).Concat(FruitIds).Concat(VegetableIds).Concat(ParkIds).Concat(FoodIds).Concat(BoatIds).Concat(AircraftIds).Concat(LandIds).Concat(InstrumentIds).Concat(SportIds).Concat(NewYearIds).Concat(HalloweenIds).Concat(ZooIds).Concat(SkyIds).Concat(RobotIds).Concat(DinosaurIds).Concat(WeatherIds).Concat(ContinentIds).Concat(ClockIds).Concat(ProfessionIds).Concat(EnergyIds).Concat(BuildingIds).Concat(RetroIds).Concat(SpacecraftIds).Concat(EmojiIds).Concat(EmojiToneIds).Concat(ArchitectureIds).Concat(ToyIds).Concat(CommunicationIds).Concat(ComputerIds).Concat(KitchenIds).Concat(GardenIds).Concat(FlowerIds).Concat(PlantIds).Concat(GiftIds).Concat(CellIds).Concat(OrganIds).Concat(HospitalIds).Concat(SchoolIds).Concat(UniversityIds).Concat(FactoryIds).Concat(AirportIds).Concat(LibraryIds).Concat(MuseumIds).Concat(HotelIds).Concat(PuzzleIds).Concat(MythIds).Concat(ElementMonsterIds).Concat(CuteMonsterIds).Concat(ValentineIds).Concat(BirthdayIds).Concat(MothersDayIds).Concat(FathersDayIds).Concat(StreetIds).Concat(NeighborhoodIds).Concat(BazaarIds).Concat(SocialIds).Concat(IndoorSignIds).Concat(LaundrySymbolIds).Concat(ChoreIds).Concat(WeekendIds).Concat(SeasonalChoreIds).Concat(CafeIds).Concat(DeliveryIds).Concat(AnimalIds).Concat(NatureIds).Concat(VehicleIds).Concat(CommuteIds).Concat(UiIconIds).Concat(LabelIds).Concat(MorningIds).Concat(LittleTroubleIds).Concat(CelebrationIds).Concat(BarbershopIds).Concat(GroceryIds).Concat(HobbyIds).Concat(GymIds).Concat(SymbolIds);
+
+        /// <summary>The 301 levels that bring four shelved themes to two hundred each: Cute Monsters, Element Monsters, Puzzles and Traffic Signs.</summary>
+        public static readonly HashSet<string> ShelfTo200Ids =
+            new HashSet<string>(CuteMonstersTo200Ids.Concat(ElementMonstersTo200Ids).Concat(PuzzlesTo200Ids).Concat(SignsTo200Ids));
 
         /// <summary>The pack levels in the game (the shelved themes' are left out: docs/LEVEL_PACK.md §6).</summary>
         public static IEnumerable<string> AllIds => PackIds.Where(TestLevels.InGame);
