@@ -10997,7 +10997,7 @@ tipiyle çizildi.
 | 86 | **Eight Queens** | `level-11369-pzl-eight-queens.level.json` | 48×48 | 2304 | 4 | all | 5 | 68 | %96 | Easy |
 | 87 | **Crates in the Warehouse** | `level-11370-pzl-crate-warehouse.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %96 | Easy |
 | 88 | **Snail Climbing a Well** | `level-11371-pzl-snail-in-well.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
-| 89 | **Two Doors and Two Guards** | `level-11372-pzl-two-doors-guards.level.json` | 48×48 | 2304 | 10 | all | 5 | 75 | %96 | Easy |
+| 89 | **Two Doors and Two Guards** | `level-11372-pzl-two-doors-guards.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %96 | Easy |
 | 90 | **Matchstick Fish** | `level-11373-pzl-matchstick-fish.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %96 | Easy |
 | 91 | **Three Jugs of Water** | `level-11374-pzl-three-jugs.level.json` | 48×48 | 2304 | 6 | all | 5 | 61 | %96 | Easy |
 | 92 | **Missing Square Triangle** | `level-11375-pzl-missing-square.level.json` | 48×48 | 2304 | 8 | all | 5 | 65 | %96 | Easy |
@@ -11016,7 +11016,7 @@ tipiyle çizildi.
 | 105 | **Contour Island Approaches** | `level-10921-pz9-contour-island-two-approaches.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %92 | Easy |
 | 106 | **Balance the Shapes** | `level-11380-pzl-shape-balance.level.json` | 48×48 | 2304 | 7 | all | 5 | 66 | %92 | Easy |
 | 107 | **Surrounded Go Stones** | `level-11381-pzl-go-stones.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %92 | Easy |
-| 108 | **Who Owns What Logic Grid** | `level-11382-pzl-logic-grid.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %92 | Easy |
+| 108 | **Who Owns What Logic Grid** | `level-11382-pzl-logic-grid.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %92 | Easy |
 | 109 | **Clipped Chessboard** | `level-11383-pzl-clipped-chessboard.level.json` | 48×48 | 2304 | 4 | all | 5 | 67 | %92 | Easy |
 | 110 | **Match the Shadow** | `level-11384-pzl-match-the-shadow.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %92 | Easy |
 | 111 | **Treasure Map Riddle** | `level-11385-pzl-treasure-map-riddle.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %92 | Easy |
@@ -11069,7 +11069,7 @@ tipiyle çizildi.
 | 158 | **Battleships Puzzle** | `level-11417-pzl-battleships.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %75 | Medium |
 | 159 | **Which Way Does It Turn** | `level-11418-pzl-turning-gears.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %75 | Medium |
 | 160 | **Mouse and Cheese Maze** | `level-11419-pzl-mouse-cheese-maze.level.json` | 48×48 | 2304 | 7 | all | 5 | 69 | %75 | Medium |
-| 161 | **Wolf, Goat and Cabbage** | `level-11420-pzl-wolf-goat-cabbage.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 161 | **Wolf, Goat and Cabbage** | `level-11420-pzl-wolf-goat-cabbage.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
 | 162 | **Wire Puzzle** | `level-3220-pzl-wire-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 68 | %71 | Medium |
 | 163 | **Burr Puzzle** | `level-3221-pzl-burr-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 64 | %71 | Medium |
 | 164 | **Futoshiki Inequality Grid** | `level-5567-pzl-inequality-futoshiki.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %71 | Medium |
@@ -11097,12 +11097,12 @@ tipiyle çizildi.
 | 186 | **Growing Squares Spiral** | `level-11435-pzl-growing-squares.level.json` | 48×48 | 2304 | 8 | all | 5 | 74 | %58 | Hard |
 | 187 | **Fruit Equation** | `level-11436-pzl-fruit-equation.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %58 | Hard |
 | 188 | **Four-Piece T Puzzle** | `level-11437-pzl-t-puzzle.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %58 | Hard |
-| 189 | **Wooden Snake Cube** | `level-11438-pzl-snake-cube.level.json` | 48×48 | 2304 | 6 | all | 5 | 66 | %58 | Hard |
-| 190 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
-| 191 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
-| 192 | **Samurai Sudoku** | `level-11439-pzl-samurai-sudoku.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %54 | Hard |
-| 193 | **Whose Balloon Is It** | `level-11440-pzl-tangled-balloons.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %54 | Hard |
-| 194 | **Find the Hidden Objects** | `level-11441-pzl-hidden-objects.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %54 | Hard |
+| 189 | **Wooden Snake Cube** | `level-11438-pzl-snake-cube.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %58 | Hard |
+| 190 | **Whose Balloon Is It** | `level-11440-pzl-tangled-balloons.level.json` | 48×48 | 2304 | 7 | all | 5 | 73 | %58 | Hard |
+| 191 | **Knight's Tour** | `level-3226-pzl-knights-tour.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %54 | Hard |
+| 192 | **Tangram** | `level-3227-pzl-tangram.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
+| 193 | **Samurai Sudoku** | `level-11439-pzl-samurai-sudoku.level.json` | 48×48 | 2304 | 8 | all | 5 | 67 | %54 | Hard |
+| 194 | **Find the Hidden Objects** | `level-11441-pzl-hidden-objects.level.json` | 48×48 | 2304 | 7 | all | 5 | 70 | %54 | Hard |
 | 195 | **Tower of Hanoi** | `level-3228-pzl-tower-of-hanoi.level.json` | 48×48 | 2304 | 6 | all | 5 | 74 | %50 | Hard |
 | 196 | **Word Search** | `level-3229-pzl-word-search.level.json` | 48×48 | 2304 | 6 | all | 5 | 60 | %46 | Hard |
 | 197 | **Connect the Dots** | `level-3230-pzl-connect-the-dots.level.json` | 48×48 | 2304 | 6 | sides | 5 | 71 | %42 | Expert |
@@ -11510,7 +11510,7 @@ bölüm adları bütün temalarda tek.
 | 117 | **Frozen Lantern Ghost** | `level-11284-elm-frozen-lantern-ghost.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %92 | Easy |
 | 118 | **Bonfire Bear** | `level-11285-elm-bonfire-bear.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %92 | Easy |
 | 119 | **Glacier Mammoth** | `level-11286-elm-glacier-mammoth.level.json` | 48×48 | 2304 | 6 | all | 5 | 70 | %92 | Easy |
-| 120 | **Brook Otter** | `level-11287-elm-brook-otter.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %92 | Easy |
+| 120 | **Brook Otter** | `level-11287-elm-brook-otter.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %92 | Easy |
 | 121 | **Petal Fairy** | `level-11288-elm-petal-fairy.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %92 | Easy |
 | 122 | **Wind-Spiral Snail** | `level-11289-elm-breeze-snail.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %92 | Easy |
 | 123 | **Autumn Leaf Squirrel** | `level-11290-elm-autumn-leaf-squirrel.level.json` | 48×48 | 2304 | 10 | all | 5 | 62 | %92 | Easy |
@@ -11586,7 +11586,7 @@ bölüm adları bütün temalarda tek.
 | 193 | **Dandelion Puff** | `level-3276-elm-dandelion-puff.level.json` | 48×48 | 2304 | 6 | sides | 5 | 73 | %50 | Hard |
 | 194 | **Glacier Walrus** | `level-3277-elm-glacier-walrus.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %50 | Hard |
 | 195 | **Lotus Koi** | `level-11346-elm-lotus-koi.level.json` | 48×48 | 2304 | 9 | all | 5 | 75 | %50 | Hard |
-| 196 | **Moonlight Moth** | `level-11347-elm-moonlight-moth.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %50 | Hard |
+| 196 | **Moonlight Moth** | `level-11347-elm-moonlight-moth.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %50 | Hard |
 | 197 | **Volt Eel** | `level-3278-elm-volt-eel.level.json` | 48×48 | 2304 | 6 | all | 5 | 62 | %46 | Hard |
 | 198 | **Zap Firefly** | `level-3279-elm-zap-firefly.level.json` | 48×48 | 2304 | 6 | all | 5 | 65 | %46 | Hard |
 | 199 | **Frost Yak** | `level-3280-elm-frost-yak.level.json` | 48×48 | 2304 | 6 | all | 5 | 72 | %42 | Expert |
@@ -11701,7 +11701,7 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 13 | **Furry Ears Under a Pot** | `level-10980-cu9-two-furry-ears-under-flowerpot.level.json` | 48×48 | 2304 | 9 | all | 5 | 76 | %100 | Easy |
 | 14 | **Sneezing Monster** | `level-11156-cmo-big-sneeze.level.json` | 48×48 | 2304 | 8 | all | 5 | 71 | %100 | Easy |
 | 15 | **Ice-Skating Monster** | `level-11157-cmo-ice-skater.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
-| 16 | **Hot-Air Balloon Monster** | `level-11158-cmo-balloon-ride.level.json` | 48×48 | 2304 | 10 | all | 5 | 76 | %100 | Easy |
+| 16 | **Hot-Air Balloon Monster** | `level-11158-cmo-balloon-ride.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %100 | Easy |
 | 17 | **Bubble Bath Monster** | `level-11159-cmo-bubble-bath.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %100 | Easy |
 | 18 | **Big-Footed Monster** | `level-11160-cmo-enormous-feet.level.json` | 48×48 | 2304 | 7 | all | 5 | 74 | %100 | Easy |
 | 19 | **Zigzag Monster** | `level-11161-cmo-zigzag-fur.level.json` | 48×48 | 2304 | 7 | all | 5 | 76 | %100 | Easy |
@@ -11777,21 +11777,21 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 89 | **Hat Monster's Reflection** | `level-10981-cu9-hat-monster-nose-to-nose-reflection.level.json` | 48×48 | 2304 | 14 | all | 5 | 77 | %96 | Easy |
 | 90 | **Strawberry Monster** | `level-11170-cmo-strawberry-beret.level.json` | 48×48 | 2304 | 9 | all | 5 | 62 | %96 | Easy |
 | 91 | **Sofa Monster** | `level-11171-cmo-cushion-pile.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
-| 92 | **Mop-Haired Monster** | `level-11172-cmo-mop-hair.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %96 | Easy |
+| 92 | **Mop-Haired Monster** | `level-11172-cmo-mop-hair.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
 | 93 | **Wizard Monster** | `level-11173-cmo-star-wizard.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %96 | Easy |
 | 94 | **Glow-in-the-Dark Monster** | `level-11174-cmo-glow-in-the-dark.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %96 | Easy |
 | 95 | **Pretzel Monster** | `level-11175-cmo-pretzel-arms.level.json` | 48×48 | 2304 | 5 | all | 5 | 66 | %96 | Easy |
 | 96 | **Caped Hero Monster** | `level-11176-cmo-caped-hero.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
 | 97 | **Rocket-Riding Monster** | `level-11177-cmo-pocket-rocket.level.json` | 48×48 | 2304 | 10 | all | 5 | 64 | %96 | Easy |
 | 98 | **Pillow Fort Monster** | `level-11178-cmo-pillow-fort.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %96 | Easy |
-| 99 | **Bookworm Monster** | `level-11179-cmo-bedtime-reader.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %96 | Easy |
+| 99 | **Bookworm Monster** | `level-11179-cmo-bedtime-reader.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %96 | Easy |
 | 100 | **Hide-and-Seek Monster** | `level-11180-cmo-hide-and-seek-curtain.level.json` | 48×48 | 2304 | 9 | all | 5 | 64 | %96 | Easy |
 | 101 | **Broccoli Monster** | `level-11181-cmo-broccoli-hair.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
 | 102 | **Four-Armed Monster** | `level-11182-cmo-four-hugs.level.json` | 48×48 | 2304 | 8 | all | 5 | 62 | %96 | Easy |
 | 103 | **Pond Monster** | `level-11183-cmo-lily-pad-hat.level.json` | 48×48 | 2304 | 9 | all | 5 | 72 | %96 | Easy |
 | 104 | **Spiral-Tailed Monster** | `level-11184-cmo-spiral-tail.level.json` | 48×48 | 2304 | 8 | all | 5 | 64 | %96 | Easy |
 | 105 | **Teapot Monster** | `level-11185-cmo-teapot.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %96 | Easy |
-| 106 | **Suitcase Monster** | `level-11186-cmo-little-suitcase.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %96 | Easy |
+| 106 | **Suitcase Monster** | `level-11186-cmo-little-suitcase.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %96 | Easy |
 | 107 | **Mailbox Monster** | `level-11187-cmo-mailbox.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %96 | Easy |
 | 108 | **Little Horned Monster** | `level-3286-cmo-little-horned-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 61 | %92 | Easy |
 | 109 | **Marble-Eyed Monster** | `level-3869-cmo-marble-eyes.level.json` | 48×48 | 2304 | 14 | all | 5 | 74 | %92 | Easy |
@@ -11826,7 +11826,7 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 138 | **Noodle-Armed Monster** | `level-3289-cmo-noodle-armed-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 70 | %83 | Medium |
 | 139 | **Bow-Eared Monster** | `level-3867-cmo-bow-ears.level.json` | 48×48 | 2304 | 10 | all | 5 | 74 | %83 | Medium |
 | 140 | **Bubble-Head Carrier** | `level-5638-cmo-bubble-head-carrier.level.json` | 48×48 | 2304 | 14 | all | 5 | 78 | %83 | Medium |
-| 141 | **Drumming Monster** | `level-11208-cmo-drum-solo.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %83 | Medium |
+| 141 | **Drumming Monster** | `level-11208-cmo-drum-solo.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %83 | Medium |
 | 142 | **Jump Rope Monster** | `level-11209-cmo-jump-rope.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %83 | Medium |
 | 143 | **Big-Mouthed Monster** | `level-11210-cmo-wide-mouth.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %83 | Medium |
 | 144 | **Little Yeti Monster** | `level-11211-cmo-little-yeti.level.json` | 48×48 | 2304 | 8 | all | 5 | 63 | %83 | Medium |
@@ -11845,15 +11845,15 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 157 | **Star-Shaped Monster** | `level-11222-cmo-star-shaped.level.json` | 48×48 | 2304 | 9 | all | 5 | 71 | %79 | Medium |
 | 158 | **Sock Monster** | `level-3292-cmo-sock-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 67 | %75 | Medium |
 | 159 | **Astronaut Monster** | `level-11223-cmo-space-walk.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %75 | Medium |
-| 160 | **Alarm Clock Monster** | `level-11224-cmo-alarm-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %75 | Medium |
+| 160 | **Alarm Clock Monster** | `level-11224-cmo-alarm-clock.level.json` | 48×48 | 2304 | 10 | all | 5 | 73 | %75 | Medium |
 | 161 | **Detective Monster** | `level-11225-cmo-clue-finder.level.json` | 48×48 | 2304 | 9 | all | 5 | 69 | %75 | Medium |
 | 162 | **Skateboarding Monster** | `level-11226-cmo-skateboard-trick.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %75 | Medium |
 | 163 | **Beehive Monster** | `level-11227-cmo-beehive-body.level.json` | 48×48 | 2304 | 9 | all | 5 | 68 | %75 | Medium |
-| 164 | **Swinging Monster** | `level-11228-cmo-garden-swing.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %75 | Medium |
+| 164 | **Swinging Monster** | `level-11228-cmo-garden-swing.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %75 | Medium |
 | 165 | **Puddle Monster** | `level-3293-cmo-puddle-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %71 | Medium |
-| 166 | **Boom Box Monster** | `level-11229-cmo-boom-box.level.json` | 48×48 | 2304 | 10 | all | 5 | 66 | %71 | Medium |
+| 166 | **Boom Box Monster** | `level-11229-cmo-boom-box.level.json` | 48×48 | 2304 | 10 | all | 5 | 69 | %71 | Medium |
 | 167 | **Ear-Flying Monster** | `level-11230-cmo-ear-wings.level.json` | 48×48 | 2304 | 7 | all | 5 | 63 | %71 | Medium |
-| 168 | **Taco Monster** | `level-11231-cmo-taco.level.json` | 48×48 | 2304 | 10 | all | 5 | 63 | %71 | Medium |
+| 168 | **Taco Monster** | `level-11231-cmo-taco.level.json` | 48×48 | 2304 | 10 | all | 5 | 71 | %71 | Medium |
 | 169 | **Trampoline Monster** | `level-11232-cmo-bounce-high.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %71 | Medium |
 | 170 | **Two-Headed Monster** | `level-11233-cmo-two-headed.level.json` | 48×48 | 2304 | 9 | all | 5 | 65 | %71 | Medium |
 | 171 | **Grumpy Monster** | `level-3294-cmo-grumpy-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 73 | %67 | Medium |
@@ -11861,7 +11861,7 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 173 | **Cherry Twin Monsters** | `level-11235-cmo-cherry-twins.level.json` | 48×48 | 2304 | 8 | all | 5 | 69 | %67 | Medium |
 | 174 | **Juggling Monster** | `level-11236-cmo-juggling-act.level.json` | 48×48 | 2304 | 8 | all | 5 | 59 | %67 | Medium |
 | 175 | **Pineapple Monster** | `level-11237-cmo-pineapple-hair.level.json` | 48×48 | 2304 | 10 | all | 5 | 65 | %67 | Medium |
-| 176 | **Sushi Roll Monster** | `level-11238-cmo-sushi-roll.level.json` | 48×48 | 2304 | 10 | all | 5 | 70 | %67 | Medium |
+| 176 | **Sushi Roll Monster** | `level-11238-cmo-sushi-roll.level.json` | 48×48 | 2304 | 10 | all | 5 | 72 | %67 | Medium |
 | 177 | **Sleepy Monster** | `level-3295-cmo-sleepy-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 72 | %62 | Hard |
 | 178 | **Bubblegum Monster** | `level-3296-cmo-bubblegum-monster.level.json` | 48×48 | 2304 | 5 | all | 5 | 69 | %62 | Hard |
 | 179 | **Button-Eyed Ragdoll Monster** | `level-11239-cmo-button-box.level.json` | 48×48 | 2304 | 10 | all | 5 | 77 | %62 | Hard |
@@ -11873,7 +11873,7 @@ karışmasın diye her canavarın adı ne tür bir canavar olduğunu söylüyor;
 | 185 | **Umbrella Monster** | `level-11243-cmo-rainy-umbrella.level.json` | 48×48 | 2304 | 8 | all | 5 | 66 | %58 | Hard |
 | 186 | **Cube-Shaped Monster** | `level-11244-cmo-cube-shaped.level.json` | 48×48 | 2304 | 10 | all | 5 | 77 | %58 | Hard |
 | 187 | **Dust Bunny Monster** | `level-11245-cmo-dust-bunny.level.json` | 48×48 | 2304 | 8 | all | 5 | 68 | %58 | Hard |
-| 188 | **Caterpillar Monster** | `level-11246-cmo-caterpillar-long.level.json` | 48×48 | 2304 | 10 | all | 5 | 61 | %58 | Hard |
+| 188 | **Caterpillar Monster** | `level-11246-cmo-caterpillar-long.level.json` | 48×48 | 2304 | 10 | all | 5 | 68 | %58 | Hard |
 | 189 | **Gumdrop Monster** | `level-3299-cmo-gumdrop-monster.level.json` | 48×48 | 2304 | 6 | all | 5 | 69 | %54 | Hard |
 | 190 | **Cupcake Monster** | `level-11247-cmo-cupcake.level.json` | 48×48 | 2304 | 9 | all | 5 | 73 | %54 | Hard |
 | 191 | **Pirate Monster** | `level-11248-cmo-pirate-parrot.level.json` | 48×48 | 2304 | 10 | all | 5 | 67 | %54 | Hard |

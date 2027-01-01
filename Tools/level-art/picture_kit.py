@@ -8,9 +8,9 @@ picture are nearer than MIN_DISTANCE (RGB).
 
 Needs Pillow.
 """
-import math, os, sys
+import json, math, os, sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
 from draw_mothers_day import Pic, CREAM, CORAL, close_pairs
 from draw_birthday import (RED, DRED, PINK, DPINK, LPINK, GOLD, DGOLD, YEL, GRN, DGRN, LGRN, MINT, BRN, DBRN, TAN, SKY, BLUE, NAVY, LBLUE,
                            PURP, DPURP, LPURP, TEAL, GREY, DGREY, LGREY, INK, WHT, ORG, rgb)
@@ -71,8 +71,14 @@ class Kit(Pic):
 def run(prefix, out):
     os.makedirs(out, exist_ok=True)
     bad = []
+    # A level has at most ten colors. A picture drawn with more takes the ones its level came out with, so that the picture
+    # and the level stay the same cell for cell.
+    merged = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'to_200_merged_colors.json')))
     for key, name, back, draw in ARTS:
         p = Kit(back); draw(p)
+        to = {ImageColor.getrgb(a): ImageColor.getrgb(b) for a, b in merged.get(prefix + key, {}).items()}
+        if to: p.im.putdata([to.get(c[:3], c[:3]) + c[3:] for c in p.im.getdata()])
+        if len(p.im.getcolors()) > 10: bad.append(f'{key}: {len(p.im.getcolors())} colors, a level has ten')
         bad += [f'{key}: {a} and {b} are too close' for a, b in close_pairs(p.im)]
         p.im.save(os.path.join(out, f'{prefix}{key}.png'))
     if bad: sys.exit('\n'.join(bad))
