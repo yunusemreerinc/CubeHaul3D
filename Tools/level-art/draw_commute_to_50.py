@@ -47,8 +47,7 @@ def minibus(p):
 
 
 def metro_arriving(p):
-    p.rect((0, 0, 47, 47), CREAM); tiles(p, (0, 0, 47, 12), 6, WHT, LGREY); p.rect((0, 13, 47, 15), RED); p.chord((2, 6, 45, 70), 180, 360, INK); p.rrect((8, 12, 39, 41), 5, LGREY); p.rect((11, 16, 36, 27), NAVY); p.rect((23, 16, 24, 41), GREY); p.rect((8, 30, 39, 32), RED); p.circle(13, 36, 2, YEL); p.circle(34, 36, 2, YEL); p.rect((17, 13, 30, 15), INK); p.rect((19, 14, 27, 14), ORG); p.poly([(13, 17), (17, 17), (13, 24)], SKY); p.rect((0, 42, 47, 47), GREY); p.rect((0, 42, 47, 43), YEL)
-    head(p, 4, 32, 3, SKIN, BRN, 'back'); p.rect((1, 36, 7, 47), TEAL); p.rect((42, 34, 46, 47), PURP); p.circle(44, 31, 3, INK)
+    p.rect((0, 0, 47, 47), CREAM); p.rect((0, 0, 47, 7), RED); p.chord((3, 5, 44, 75), 180, 360, INK); p.rrect((8, 11, 39, 41), 5, LGREY); p.rect((11, 16, 36, 27), SKY); p.rect((23, 16, 24, 41), INK); p.rect((8, 31, 39, 33), RED); p.circle(14, 37, 2, YEL); p.circle(33, 37, 2, YEL); p.rect((0, 42, 47, 47), YEL)
 
 
 def traffic_jam(p):
@@ -103,9 +102,8 @@ def mind_gap(p):
 
 
 def next_buses(p):
-    p.rect((0, 0, 47, 47), LBLUE); p.rect((9, 0, 10, 5), GREY); p.rect((37, 0, 38, 5), GREY); p.rrect((1, 4, 46, 43), 2, INK); p.rect((3, 6, 44, 12), BLUE); p.rect((6, 8, 15, 9), WHT); p.rect((24, 8, 36, 9), WHT)
-    for i, (n, c, w, m, e) in enumerate((('12', RED, 12, '2', LGRN), ('7', GRN, 15, '5', LGRN), ('34', PURP, 10, '9', YEL), ('5', ORG, 14, '15', YEL))): y = 15 + i * 7; p.rect((4, y - 1, 12, y + 5), c); p.txt(5 if len(n) > 1 else 7, y, n, WHT); p.rect((15, y + 1, 15 + w, y + 2), YEL); p.txt(36 if len(m) > 1 else 40, y, m, e)
-    p.rect((12, 44, 35, 47), GREY)
+    p.rect((0, 0, 47, 47), LBLUE); p.rect((9, 0, 11, 5), GREY); p.rect((36, 0, 38, 5), GREY); p.rect((2, 5, 45, 43), WHT)
+    for (n, c, m), y in zip((('12', RED, '2'), ('7', GRN, '5'), ('34', PURP, '9')), (6, 19, 32)): p.rect((3, y, 22, y + 10), c); p.txt(6 if len(n) > 1 else 10, y + 1, n, WHT, 2); p.rect((25, y, 44, y + 10), INK); p.txt(32, y + 1, m, YEL, 2)
 
 
 def by_the_window(p):
@@ -148,9 +146,9 @@ def wet_umbrellas(p):
 
 
 def car_pool(p):
-    p.rect((0, 0, 47, 47), LBLUE); p.rect((0, 38, 47, 47), GREY); p.rrect((3, 20, 44, 40), 4, BLUE); p.poly([(7, 21), (40, 21), (34, 4), (13, 4)], BLUE); p.poly([(10, 20), (37, 20), (32, 7), (15, 7)], SKY)
-    for x, h, s, c in ((16, BRN, SKIN, RED), (23, YEL, TAN, GRN), (31, INK, SKIN, ORG)): p.circle(x, 13, 3, s); p.chord((x - 3, 9, x + 3, 15), 180, 360, h); p.rect((x - 3, 17, x + 3, 20), c)
-    p.circle(8, 27, 3, YEL); p.circle(39, 27, 3, YEL); p.rect((14, 26, 33, 31), INK); [p.rect((15, y, 32, y), GREY) for y in (27, 29)]; p.rect((3, 34, 44, 37), LGREY); p.rect((18, 33, 29, 37), WHT); p.rect((5, 40, 11, 44), INK); p.rect((36, 40, 42, 44), INK)
+    p.rect((0, 0, 47, 47), LBLUE); p.rect((0, 40, 47, 47), GREY); p.rect((5, 38, 12, 45), INK); p.rect((35, 38, 42, 45), INK); p.rrect((2, 21, 45, 41), 4, RED); p.poly([(6, 23), (41, 23), (36, 3), (11, 3)], RED); p.poly([(10, 21), (37, 21), (33, 6), (14, 6)], SKY)
+    for x, h, s in ((16, BRN, SKIN), (31, INK, SKIN)): p.circle(x, 14, 5, s); p.chord((x - 5, 8, x + 5, 17), 180, 360, h); p.rect((x - 5, 19, x + 5, 21), YEL)
+    p.circle(9, 28, 4, YEL); p.circle(38, 28, 4, YEL); p.rect((16, 26, 31, 32), INK); p.rect((16, 35, 31, 39), WHT)
 
 
 def last_metro(p):
