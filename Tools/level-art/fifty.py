@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from draw_mothers_day import Pic as Base, CREAM, CORAL, HEART, close_pairs
 from draw_birthday import (RED, DRED, PINK, DPINK, LPINK, GOLD, DGOLD, YEL, GRN, DGRN, LGRN, MINT, BRN, DBRN, TAN, SKY, BLUE, NAVY, LBLUE,
                            PURP, DPURP, LPURP, TEAL, GREY, DGREY, LGREY, INK, WHT, ORG)
-from draw_animals_more import RUST, OLIVE
+from draw_animals_more import RUST, OLIVE, waves
 from draw_animals_to_200 import leaf, thick, hills, fir
 
 SKIN = '#f2c08d'
@@ -143,14 +143,14 @@ def arm(p, x, y, side, skin, sleeve, w=7, cuff=None, l=10):                # fro
     p.circle(x, y, h + 1, skin)
 
 
-def run(names, back, scope, out, folder):
-    """Draws every picture of names over its ground, checks its colours and saves it."""
-    out = sys.argv[1] if len(sys.argv) > 1 else out or 'LevelSources/' + folder
+def run(names, back, scope, folder, prefix=''):
+    """Draws every picture of names over its ground, checks its colours and saves it. prefix: of the ids, not in the functions' names."""
+    out = sys.argv[1] if len(sys.argv) > 1 else 'LevelSources/' + folder
     only = sys.argv[2].split(',') if len(sys.argv) > 2 else None
     os.makedirs(out, exist_ok=True); bad = []
     for key in names:
         if only and key not in only: continue
-        p = Pic(back[key]); scope[key.replace('-', '_')](p)
+        short = key[len(prefix):]; p = Pic(back[short]); scope[short.replace('-', '_')](p)
         bad += [f'{key}: {a} and {b} are too close' for a, b in close_pairs(p.im)]
         n = len(p.im.getcolors(4096))
         if not 5 <= n <= 14: bad.append(f'{key}: {n} colours')

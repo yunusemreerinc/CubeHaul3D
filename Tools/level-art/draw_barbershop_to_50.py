@@ -253,4 +253,4 @@ BACK = {'hair-rollers': SKY, 'water-spray': SKY, 'round-brush': MINT, 'curling-i
         'waiting-chairs': SKY, 'dreadlocks': LGRN, 'ponytail': MINT, 'section-clips': SKY, 'alum-block': CREAM, 'brush-stand': TEAL, 'comb-jar': YEL,
         'handlebar-mustache': GRN, 'first-haircut': SKY, 'fade-cut': SKY, 'barber-tool-belt': TEAL, 'appointment-book': BRN, 'barbershop-window': CORAL}
 
-if __name__ == '__main__': run(NAMES, BACK, globals(), None, 'barbershop')
+if __name__ == '__main__': run(NAMES, BACK, globals(), 'barbershop')

@@ -552,7 +552,7 @@
       "themeId": "gym",
       "name": "Gym",
       "unlockAfter": 2,
-      "levels": ["gym-treadmill", "gym-exercise-bike", "gym-elliptical-trainer", "gym-battle-ropes", "gym-aerobic-step", "gym-weight-bench", "gym-exercise-ball", "gym-yoga-mat", "gym-leg-press", "gym-kettlebell", "gym-jump-rope", "gym-resistance-band", "gym-weight-plate", "gym-squat-rack", "gym-foam-roller", "gym-medicine-ball", "gym-pull-up-bar", "gym-suspension-trainer", "gym-protein-bar", "gym-gym-bag", "gym-protein-shaker", "gym-ab-roller", "gym-chalk-bag", "gym-lifting-belt"],
+      "levels": ["gym-treadmill", "gym-hand-gripper", "gym-waist-tape", "gym-exercise-bike", "gym-elliptical-trainer", "gym-ankle-weights", "gym-sweat-towel", "gym-battle-ropes", "gym-rowing-machine", "gym-sled-push", "gym-aerobic-step", "gym-weight-bench", "gym-speed-bag", "gym-tire-flip", "gym-exercise-ball", "gym-yoga-mat", "gym-balance-board", "gym-gym-lockers", "gym-leg-press", "gym-kettlebell", "gym-sauna", "gym-training-gloves", "gym-jump-rope", "gym-heavy-bag", "gym-dumbbell-rack", "gym-resistance-band", "gym-weight-plate", "gym-stair-climber", "gym-squat-rack", "gym-deadlift", "gym-pulse-watch", "gym-foam-roller", "gym-medicine-ball", "gym-plyo-box", "gym-pull-up-bar", "gym-weight-stack", "gym-flexing", "gym-suspension-trainer", "gym-protein-bar", "gym-lat-pulldown", "gym-gym-bag", "gym-workout-plan", "gym-protein-shaker", "gym-sandbag-carry", "gym-ab-roller", "gym-plank", "gym-chalk-bag", "gym-weigh-in", "gym-lifting-belt", "gym-interval-timer"],
       "visual": { "cover": "gym-kettlebell", "cardColor": "#3fae8a", "cardShade": "#237059", "boardColor": "#ebf9f3", "tableTint": "#dbf3e9", "truckVariant": "standard", "environment": "gym-hall" }
     },
     {
