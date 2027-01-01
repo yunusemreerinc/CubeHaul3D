@@ -179,15 +179,6 @@ def _():
     with obj(None, turn=-45): C(23.5, 17, 3, 's'); fire(23.5, 30, 4, 9, 'p', 'w')
 
 
-@X('Colony Dome Lander Village', 'e')
-def _():
-    fill('O'); C(8, 9, 4, 'w'); C(15, 6, 2, 'c'); hills(32, 'e', 10, 14, 6, 38, 18, 4); R(0, 36, 47, 47, 'e')
-    for x, r in ((12, 9), (36, 8)):
-        with obj('4'): W(x - r, 36 - r, x + r, 36 + r, 180, 360, 'w')
-        R(x - 2, 32, x + 2, 36, 'b')
-    R(20, 33, 28, 36, '1'); rocket(24, 8, 3, 23, '1', 'r', 'b'); R(0, 37, 47, 38, 'R'); C(10, 43, 2, 'R'); C(34, 43, 2, 'R')
-
-
 @X('Paper Model Shuttle Kit', 'm')
 def _():
     fill('g')

@@ -23,13 +23,6 @@ def _():
         for k in range(6): x = 8 + k * 4 + (9 if k >= n else 0); R(x, y - 1, x + 2, y + 3, c)
 
 
-@X('Two Plus Three in Chalk', 'T')
-def _():
-    fill('a'); 
-    with obj('N'): R(2, 4, 45, 38, 'n')
-    R(5, 7, 42, 35, 'T'); num(8, 11, '2+3', 'w'); num(13, 24, '=5', 'y', 2); R(0, 43, 47, 47, 'e'); R(9, 40, 15, 41, 'w'); R(18, 40, 24, 41, 'p'); R(30, 38, 38, 41, 'b')
-
-
 @X('Calculator Showing 425', 'o')
 def _():
     fill('o')
@@ -178,16 +171,6 @@ def _():
     with obj('4'): R(2, 6, 45, 41, '2')
     for i in range(12):
         x, y = 8 + i % 4 * 10, 12 + i // 4 * 11; C(x + .5, y, 4, '3'); E(x - 2, y - 4, x + 3, y + 3, 'c' if i % 5 else 'e')
-
-
-@X('Coins Adding Up to Ten', 'g')
-def _():
-    fill('G')
-    for x, n, c, e in ((9, 2, 'O', 'e'), (24, 3, '1', '2'), (39, 5, 'y', 'd')):
-        for k in range(n + 2):
-            with obj('4'): E(x - 6, 34 - k * 4, x + 6, 41 - k * 4, c)
-        E(x - 3, 35 - (n + 1) * 4, x + 3, 39 - (n + 1) * 4, e)
-    num(6, 3, '2+3', 'w', 1); num(23, 3, '+5', 'w', 1); num(34, 3, '=10', 'w', 1)
 
 
 @X('Pi Baked on a Pie', 'k')

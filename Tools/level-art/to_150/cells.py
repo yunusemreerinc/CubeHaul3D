@@ -299,14 +299,3 @@ def _():
         for i in range(-1, 4):
             x, y = i * 16 + (j % 2) * 8, j * 12; Q(x, y, x + 14, y + 10, 2, 'l'); E(x + 4, y + 2, x + 10, y + 8, 'm')
             for dx, dy in ((2, 2), (12, 3), (3, 8), (11, 8)): C(x + dx, y + dy, 1, 'g')
-
-
-@X('Pill-Shaped Algae Necklace', 'P')
-def _():
-    fill('T'); R(0, 0, 47, 8, 't')
-    for i, (x, y) in enumerate(((7, 14), (15, 22), (25, 27), (35, 26), (43, 18))):
-        with obj('4'): C(x, y, 6, 'l' if i != 2 else 'y')
-        C(x, y, 3, 'g' if i != 2 else 'o')
-    for i, (x, y) in enumerate(((5, 33), (14, 40), (25, 42), (36, 39))):
-        with obj('4'): C(x, y, 5, 'p')
-        C(x, y, 2, 'P')

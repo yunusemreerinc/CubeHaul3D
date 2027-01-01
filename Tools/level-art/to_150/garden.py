@@ -141,15 +141,6 @@ def _():
     grass(46, 'G', 5, 23, 43); E(11, 21, 19, 27, 'q'); E(29, 21, 37, 27, 'q')
 
 
-@X('Rows of Lettuce and Carrots', 'n')
-def _():
-    fill('s'); hills(12, 'g', 12, 18, 5, 38, 16, 4); R(0, 12, 47, 47, 'n')
-    for y in (21, 34, 47): R(0, y - 2, 47, y, 'N')
-    for i, x in enumerate((6, 18, 30, 42)): C(x, 15, 4, 'l'); C(x, 15, 2, 'g')
-    for x in (4, 14, 24, 34, 44): P('O', x - 2, 27, x + 2, 27, x, 33); L('g', 1, x - 3, 22, x, 27, x + 3, 22); L('g', 1, x, 21, x, 27)
-    for x in (7, 20, 33, 45): C(x, 40, 5, 'u'); C(x, 40, 3, 'v'); R(x, 37, x, 43, 'u')
-
-
 @X('Prize Giant Pumpkin', 'y')
 def _():
     lawn('y', 'g', 37, 'l')

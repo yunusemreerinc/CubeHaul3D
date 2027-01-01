@@ -288,15 +288,6 @@ def _():
     R(32, 11, 33, 12, '4'); L('r', 1, 35, 13, 39, 13)
 
 
-@X('Night Ward Window Light', 'B')
-def _():
-    fill('B'); night('w', 14, 16, 47); R(0, 42, 47, 47, 'G')
-    with obj('4'): R(6, 14, 41, 42, '3')
-    for j in range(3):
-        for i in range(4): on = (i, j) in ((1, 1), (3, 0), (0, 2)); R(9 + i * 8, 18 + j * 8, 13 + i * 8, 22 + j * 8, 'y' if on else 'V')
-    cross(36, 7, 4); R(35, 11, 37, 14, '2')
-
-
 @X('Kid with a Lollipop Reward', 'O')
 def _():
     fill('O')
