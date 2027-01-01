@@ -33,6 +33,15 @@ namespace CubeHaul.Tests.EditMode
         }
 
         [Test]
+        public void EveryShelvedLevelIs48x48WithEveryCellFilled()
+        {
+            string[] other = TestLevels.Shelf.LevelIds
+                .Where(id => { var p = TestLevels.Shelf.Get(id).Picture; return p.Width != 48 || p.Height != 48 || p.CubeCount != 48 * 48; })
+                .ToArray();
+            Assert.That(other, Is.Empty, "grow its picture with Tools/level-art/grow_shelf_to_48x48.py (docs/LEVEL_PACK.md §1.2)");
+        }
+
+        [Test]
         public void EveryShelvedLevelHasItsDifficultiesItsLocksAndItsPictures()
         {
             if (TestLevels.ShelfThemes.Themes.Count == 0) Assert.Pass("nothing on the shelf");

@@ -77,7 +77,7 @@ dotnet run --project Tools/dotnet/CubeHaul.LevelPack -- tiers
   Hard %45 (%35–55), Extreme %25 (%35'in altında).
 - **Arama:** Her zorluk için yumuşaktan serte ayarlar deneniyor (kenarlar, `shuffle`, slotlar), her ayarla 12 seed.
   Bunların hiçbiri zorluğun aralığına rahatça düşmezse ayarlar 13–48 seed'le bir daha deneniyor, sonra da yedek ayarlar
-  (Medium ile Hard için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
+  (Medium, Hard ve ilk ayarlarıyla dikkatli oyuncunun da kazanamadığı Extreme için daha yumuşak olanlar), en son da 6 slot. Sky'ın Crescent Moon'unun Easy'si ilk turda yalnızca %96 bulmuştu;
   ikinci turla %83 oldu.
 - **Ölçüm:** Dosyaya yazılan 24 oyunluk oran yalnızca ön eleme. Umut veren her tepsi **240 başka oyunla** daha ölçülüyor
   (`LongWinRate`, mekanikli bölümlerin aracındaki gibi), seçilmek üzere olan tepsi de 240 oyunla bir kez daha; tepsiyi bu
@@ -107,7 +107,7 @@ yalnızca yeni bölümün beş zorluğu üretilir. O zamana kadar bölüm kendi 
 `DifficultyTests` eksik zorluğu hatırlatır.
 
 **Sonuç:** 11021 klasik bölümün hepsinde (oyundaki 796'sı ve raftakiler; mekanikli bölümlerin zorluğu yok, [CONTENT_PACK_100.md](CONTENT_PACK_100.md) §7) Very Easy > Easy (%75–92) > Medium (%58–71) > Hard > Extreme (%0–33). Notlar:
-- Very Easy her bölümde en az %92. İki raf bölümü istisna: Sheet Metal Press Brake %83 ve Accessible Communication Tablet %88 (960 oyunda %91 ve %89). Bu yüzden ikisi `DifficultyTests.EachDifficultyIsHarderThanTheOneBelow`'daki "Very Easy, Easy etiketli" kuralının adıyla istisnası (`JustBelowVeryEasy`).
+- Very Easy her bölümde en az %92; istisna yok.
 - Bu dosyalar kendi ayarlarından yeniden pişirilince aynı çıkıyor; beş zorluk yine her bölümde kesin olarak azalıyor.
 
 `active-theme-expansion-5`, `-6`, `-7`, `-8` ve `-9`'un 570'er bölümünün hepsi bantlarda; istisnaları yok.
@@ -122,6 +122,12 @@ bölümünün 316'sı eski ölçümle seçilmiş tepsilerini koruyor.
 **48×48'e büyüyen 597 bölüm:** Oyunun klasik bölümleri 48×48 olunca ([LEVEL_PACK.md](LEVEL_PACK.md) §1.6) 597'sinin beş
 zorluğu `tiers --redo` ile yeniden üretildi; 2985 zorluğun hepsi bantta (24 oyunda da, seçimdeki 240 oyunda da). Yukarıdaki
 360 ve aşağıdaki 37 bölümün oyunda olanlarının ölçümleri eski boydaki tepsilerin.
+
+**48×48'e büyüyen 7435 raf bölümü:** Rafın geri kalanı da 48×48 olunca ([LEVEL_PACK.md](LEVEL_PACK.md) §1.2) beş zorlukları
+`tiers --shelf --redo` ile yeniden üretildi. Zorluk başına 480 oyunda 37.175 zorluğun hepsi bantta: Very Easy en az %90,
+Easy %79–95, Medium %58–72, Hard %37–51, Extreme en çok %32. İlk üretimde 28 bölüm bandının dışında, dört bölüm de
+sınırda kaldı; bu 32 bölümün resmi düzeltildi (§1.5). Yirmi bölüm daha "yalnızca dışarısı" işaretli. Aşağıdaki raf
+ölçümleri (5.373 ve 13 bölüm) eski boydaki tepsilerin.
 
 **Rengi düzeltilen 37 bölüm:** Oyunda resmi ya da deseni düzeltilen bölümlerden ([LEVEL_PACK.md](LEVEL_PACK.md) §1.4)
 34'ünün beş zorluğu `tiers --outside` ve `tiers --redo` ile yeniden üretildi (yukarıdaki 360'ın 14'ü de içlerinde).
