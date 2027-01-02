@@ -1,4 +1,5 @@
-"""The drawing kit of the pictures that bring the shelf's 114-level themes to one hundred and fifty (draw_to_150.py).
+"""The drawing kit of the pictures that bring the shelf's 114-level themes to one hundred and fifty (draw_to_150.py) and
+then to two hundred (draw_to_200.py).
 
 Every picture is a 48 x 48 board, one pixel per cube. The functions draw on the board being made; a colour is one
 character of COLOURS. All shapes are this project's own: simple geometry, no outside artwork.
@@ -167,8 +168,9 @@ def head(x, y, r, skin='c', hair='n', smile='R'):                          # a f
     C(x, y, r, skin); K(x - r, y - r - 1, x + r, y + r - 1, 180, 360, hair); R(x - r + 2, y - r // 4, x + r - 2, y, skin)
     k = max(2, r // 2); D('4', 1 if r < 7 else 2, 2, x - k, y, x + k - (r > 6), y)
     L(smile, 1, x - k // 2, y + r // 2, x, y + r // 2 + 1, x + k // 2, y + r // 2)
-def person(x, y, shirt, legs='B', skin='c', hair='n', h=18, arms=None):    # standing, feet at (x, y); arms: both hands' points
+def person(x, y, shirt, legs='B', skin='c', hair='n', h=18, arms=None, hands=None):    # standing, feet at (x, y); arms: both hands from the hips, hands: their points
     k = h // 6; t = y - h
+    if hands: arms = [(a - x, b - y + 2 * k + 1) for a, b in hands]
     for s in (-1, 1): R(x + s * k // 2 - (s < 0), y - 2 * k - 1, x + s * k // 2 + (s > 0), y, legs)
     for hx, hy in (arms or ((-k - 2, 0), (k + 2, 0))): L(shirt, 2, x, y - 3 * k - 2, x + hx, y - 2 * k + hy - 1); R(x + hx - (hx < 0), y - 2 * k + hy - 1, x + hx + (hx > 0), y - 2 * k + hy, skin)
     Q(x - k, y - 4 * k - 1, x + k, y - 2 * k, 1, shirt); C(x, t + k, k, skin); K(x - k, t - 1, x + k, t + 2 * k - 1, 180, 360, hair)
@@ -176,6 +178,102 @@ def frame(c, inner=None, w=2):
     for i in range(w): _b.d.rectangle((i, i, 47 - i, 47 - i), outline=_c(c))
     if inner: _b.d.rectangle((w, w, 47 - w, 47 - w), outline=_c(inner))
 def book(x0, y0, x1, y1, c, band=None): R(x0, y0, x1, y1, c); (band and (R(x0, y0 + 2, x1, y0 + 2, band), R(x0, y1 - 2, x1, y1 - 2, band)))
+
+
+# ---- things that come back (draw_to_200.py) ----
+def dot_eyes(x, y, d=4, c='4', s=2): R(x - d, y, x - d + s - 1, y + s - 1, c); R(x + d - s + 1, y, x + d, y + s - 1, c)
+def grin(x, y, w=3, c='4', t=1): A(x - w, y - w, x + w, y + w, 25, 155, c, t)
+def pet(x, y, r, c, ears='cat', inner=None, muzzle=None, nose='4', eye='4'):   # an animal's face looking ahead
+    k = max(2, r // 3); inner = inner or c
+    for s in (-1, 1):
+        if ears == 'cat': P(c, x + s * (r - 1), y - r - k, x + s * r, y - k // 2, x + s * (r // 5), y - r + 1); P(inner, x + s * (r - 2), y - r - k + 3, x + s * (r - 2), y - r // 2, x + s * (r // 2), y - r + 2)
+        if ears == 'bear': C(x + s * (r - k + 1), y - r + k - 1, k + 1, c); C(x + s * (r - k + 1), y - r + k - 1, max(1, k - 1), inner)
+        if ears == 'mouse': C(x + s * r, y - r + 1, k + 2, c); C(x + s * r, y - r + 1, k, inner)
+        if ears == 'bunny': q = x + s * r // 2; E(q - k, y - 2 * r - k, q + k, y - r // 2, c); E(q - k + 2, y - 2 * r - k + 3, q + k - 2, y - r // 2, inner)
+    C(x, y, r, c)
+    if ears == 'dog':
+        for s in (-1, 1): E(x + s * r - k, y - r + 1, x + s * r + k, y + k + 1, inner)
+    if muzzle: E(x - r // 2 - 1, y, x + r // 2 + 1, y + r - 1, muzzle)
+    q = 1 if r < 6 else 2; dot_eyes(x, y - r // 4 - q // 2, r // 2 + (r > 8), eye, q)
+    R(x - (r > 5), y + r // 5, x + (r > 5), y + r // 5 + (r > 8), nose)
+    if r > 6: R(x, y + r // 5 + 1, x, y + r // 2, nose); A(x - 4, y + r // 2 - 3, x, y + r // 2 + 1, 20, 160, nose, 1); A(x, y + r // 2 - 3, x + 4, y + r // 2 + 1, 20, 160, nose, 1)
+def sit(x, y, h, c, ears='cat', belly=None, inner=None, muzzle=None, nose='4'):  # the whole animal sitting, feet at y
+    r = h * 3 // 10; E(x - r, y - h // 2 - 1, x + r, y, c)
+    if belly: E(x - r // 2 - 1, y - h // 2 + 2, x + r // 2 + 1, y - 2, belly)
+    E(x - r - 1, y - 3, x - 1, y + 1, c); E(x + 1, y - 3, x + r + 1, y + 1, c); pet(x, y - h + r, r, c, ears, inner, muzzle, nose)
+def bird(x, y, r, c, wing, beak='O', flip=False, legs=None, eye='4'):      # from the side, looking right (left: flip)
+    s = -1 if flip else 1; q = max(2, r * 2 // 3); hx, hy = x + s * (r - 1), y - r + 1
+    if legs: L(legs, 1, x - 2, y + r - 2, x - 2, y + r + 3); L(legs, 1, x + 2, y + r - 2, x + 2, y + r + 3)
+    P(c, x - s * (r - 1), y - 2, x - s * (r * 2), y - r // 2 - 1, x - s * (r * 2), y + 2, x - s * (r - 2), y + r // 2)
+    E(x - r, y - r + 2, x + r, y + r - 1, c); C(hx, hy, q, c); P(beak, hx + s * (q - 1), hy - 2, hx + s * (q + max(3, r // 2)), hy, hx + s * (q - 1), hy + 2)
+    E(x - s * r // 3 - r // 2 - 1, y - r // 3, x - s * r // 3 + r // 2 + 1, y + r // 2, wing); R(hx + s * (q // 3), hy - q // 3, hx + s * (q // 3) + (r > 6), hy - q // 3 + (r > 6), eye)
+def fish(x, y, w, h, c, fin, flip=False, eye='4'):                         # looking right (left: flip)
+    s = -1 if flip else 1; P(fin, x - s * (w // 2 - 2), y, x - s * (w // 2 + w // 4), y - h // 2, x - s * (w // 2 + w // 4), y + h // 2)
+    P(fin, x - s * 3, y - h // 2 + 1, x + s * 1, y - h // 2 - max(2, h // 4), x + s * (w // 5), y - h // 2 + 2); E(x - w // 2, y - h // 2, x + w // 2, y + h // 2, c)
+    P(fin, x - s * 2, y, x - s * (w // 5 + 2), y + h // 4 + 1, x + s * 1, y + h // 4); ex = x + s * (w // 4 + 1); R(ex - 1, y - h // 5 - 1, ex + 1, y - h // 5 + 1, 'w'); R(ex, y - h // 5, ex + (w > 16) * s, y - h // 5, eye)
+def car(x, y, w, c, glass='s', tyre='4', hub='1'):                         # from the side, its left at x, wheels on y
+    h = w // 4; r = max(3, w // 8); Q(x + w // 5, y - 2 * h - r, x + w * 4 // 5, y - h, 3, c); Q(x, y - h - r, x + w, y - r + 1, 2, c)
+    R(x + w // 5 + 2, y - 2 * h - r + 2, x + w // 2 - 1, y - h - r, glass); R(x + w // 2 + 1, y - 2 * h - r + 2, x + w * 4 // 5 - 2, y - h - r, glass)
+    wheel(x + w // 5 + 1, y - r, r, tyre, hub); wheel(x + w * 4 // 5 - 1, y - r, r, tyre, hub)
+def balloon(x, y, r, c, to=None, string='4'):
+    if to: L(string, 1, x, y + r + 2, *to)
+    E(x - r, y - r - 1, x + r, y + r + 1, c); P(c, x - 1, y + r + 3, x, y + r, x + 1, y + r + 3); R(x - r // 2, y - r // 2, x - r // 2 + (r > 5), y - r // 2 + 1, 'w')
+def bow(x, y, w, c): P(c, x, y, x - w, y - w // 2 - 1, x - w, y + w // 2 + 1); P(c, x, y, x + w, y - w // 2 - 1, x + w, y + w // 2 + 1); R(x - 1, y - 1, x + 1, y + 1, c)
+def gift(x, y, w, h, c, band):                                             # its left foot at (x, y)
+    m = x + w // 2; R(x, y - h, x + w, y, c); R(m - 1, y - h, m + 1, y, band); R(x, y - h // 2 - 1, x + w, y - h // 2, band); bow(m, y - h - 2, max(3, w // 4), band)
+def flag(x, y, h, c, w=10, pole='n', s=1, c2=None):                        # its pole's foot at (x, y), flying to the right (s = -1: left)
+    R(x, y - h, x + 1, y, pole); k = max(5, h // 3); P(c, x + (s > 0) * 2 - (s < 0), y - h, x + s * w, y - h + k // 2, x + (s > 0) * 2 - (s < 0), y - h + k)
+def bunting(y, *cs):                                                       # little flags on a line across
+    for i in range(6): P(cs[i % len(cs)], i * 8, y + (i % 3 > 0), i * 8 + 6, y + (i % 3 > 0), i * 8 + 3, y + 6 + (i % 3 > 0))
+    R(0, y, 47, y, '4')
+def pot(x, y, w, h, c, rim=None): P(c, x - w // 2, y, x + w // 2, y, x + w // 2 - h // 4, y + h, x - w // 2 + h // 4, y + h); R(x - w // 2 - 1, y, x + w // 2 + 1, y + 2, rim or c)   # the middle of its top at (x, y)
+def cup(x, y, w, h, c, drink=None, s=1):                                   # its top left at (x, y); s: the handle's side, 0: none
+    if s: A(x + (w - 3 if s > 0 else -5), y + 2, x + (w + 5 if s > 0 else 3), y + h - 3, 0, 360, c, 2)
+    Q(x, y, x + w, y + h, 2, c)
+    if drink: R(x + 2, y, x + w - 2, y + 1, drink)
+def boat(x, y, w, c, sail=None, mast='n'):                                 # the middle of its deck at (x, y)
+    if sail: R(x, y - w * 3 // 4, x + 1, y, mast); P(sail, x + 3, y - w * 3 // 4, x + 3, y - 2, x + w // 2, y - 2); P(sail, x - 2, y - w // 2, x - 2, y - 2, x - w // 3, y - 2)
+    P(c, x - w // 2, y, x + w // 2, y, x + w // 2 - w // 6, y + w // 5 + 1, x - w // 2 + w // 6, y + w // 5 + 1)
+def say(x0, y0, x1, y1, tx, ty, c='w'): m = (x0 + x1) // 2; k = 1 if tx > m else -1; P(c, m + k * 2, y1 - 2, m + k * 7, y1 - 2, tx, ty); Q(x0, y0, x1, y1, 3, c)    # a speech bubble
+def candle(x, y, h, c, w=2): R(x, y - h, x + w, y, c); flame(x + w // 2, y - h - 1, 5)   # standing on y
+def cactus(x, y, h, c='G', w=5): k = w // 2; Q(x - k, y - h, x + k, y, k, c); L(c, 3, x - k, y - h // 3, x - w - 1, y - h // 3, x - w - 1, y - h * 2 // 3); L(c, 3, x + k, y - h // 2, x + w + 1, y - h // 2, x + w + 1, y - h * 4 // 5)
+def palm(x, y, h, c='g', trunk='n'):
+    L(trunk, 3, x, y, x + 1, y - h // 2, x + 3, y - h)
+    for dx, dy in ((-11, 1), (-9, -6), (1, -9), (10, -5), (11, 2)): leaf(x + 3, y - h, dx, dy, c)
+def snowman(x, y, h, hat='4', scarf='r'):                                  # standing on y
+    r = h // 4; C(x, y - r, r, 'w'); q = r * 3 // 4; t = y - 2 * r - q + 2; C(x, t, q, 'w'); R(x - q, t + q - 1, x + q, t + q + 1, scarf); dot_eyes(x, t - 1, q // 2, '4', 1); P('O', x, t + 1, x + q, t + 2, x, t + 3)
+    R(x - q, t - q, x + q, t - q + 1, hat); R(x - q // 2, t - q - r // 2 - 1, x + q // 2, t - q, hat); D('4', 1, 1, x, y - r - 2, x, y - r + 1)
+def pumpkin(x, y, r, c='O', line='e', face=None, stem='G'):
+    R(x - 1, y - r - 2, x + 1, y - r + 2, stem)
+    for q in (r, r * 3 // 5, r // 4): E(x - q, y - r + 1, x + q, y + r - 1, line); E(x - q + 1, y - r + 1, x + q - 1, y + r - 1, c)
+    if face: k = max(2, r // 3); [P(face, x + s * k * 3 // 2 - k // 2 - 1, y - 1, x + s * k * 3 // 2 + k // 2 + 1, y - 1, x + s * k * 3 // 2, y - k - 1) for s in (-1, 1)]; K(x - r // 2 - 1, y - r // 2 + 1, x + r // 2 + 1, y + r * 2 // 3, 0, 180, face); R(x - 1, y + 1, x + 1, y + 3, c)
+def ghost(x, y, w, h, c='w', eye='4'):                                     # the middle of its foot at (x, y)
+    k = w // 2; Q(x - k, y - h, x + k, y - 2, k, c); R(x - k, y - h // 2, x + k, y - 3, c); [C(x - k + k // 3 + i * (2 * k // 3), y - 2, k // 3, c) for i in range(3)]; dot_eyes(x, y - h * 2 // 3, k // 2, eye, 2 if w > 9 else 1); w > 9 and E(x - 1, y - h * 2 // 3 + 4, x + 1, y - h * 2 // 3 + 7, eye)
+def bush(x, y, w, c): C(x - w // 3, y - w // 5, w // 4, c); C(x + w // 3, y - w // 5, w // 4, c); C(x, y - w // 3, w // 3, c); R(x - w // 2, y - w // 5, x + w // 2, y, c)
+def rocket(x, y, h, c='w', fin='r', glass='s', fire=True):                 # its nozzle at (x, y)
+    k = h // 5; fire and flame_down(x, y + 1, k * 2)
+    P(fin, x - k, y - k * 2, x - k * 2, y, x - k, y); P(fin, x + k, y - k * 2, x + k * 2, y, x + k, y); E(x - k, y - h, x + k, y - k, c); R(x - k, y - h // 2, x + k, y, c); K(x - k, y - h, x + k, y - h + 3 * k, 180, 360, fin); C(x, y - h // 2, max(1, k * 2 // 3), glass)
+def flame_down(x, y, h, c='O', core='y'): P(c, x - h // 3, y, x + h // 3, y, x, y + h); P(core, x - h // 6, y, x + h // 6, y, x, y + h // 2)
+def ufo(x, y, w, c='1', dome='s', light='y'): K(x - w // 4, y - w // 3, x + w // 4, y + w // 4, 180, 360, dome); E(x - w // 2, y - w // 9, x + w // 2, y + w // 6, c); [R(x + i * w // 4 - 1, y + 1, x + i * w // 4, y + 2, light) for i in (-1, 0, 1)]
+def robot(x, y, h, c, eye='y', dark='3', chest='r'):                       # standing, feet at (x, y)
+    k = h // 6; R(x - k, y - k - 1, x - k + 2, y, dark); R(x + k - 2, y - k - 1, x + k, y, dark); L(dark, 2, x - 2 * k, y - h // 2 + 1, x - 2 * k - 2, y - k - 1); L(dark, 2, x + 2 * k, y - h // 2 + 1, x + 2 * k + 2, y - k - 1)
+    Q(x - 2 * k, y - h // 2 - 1, x + 2 * k, y - k, 2, c); Q(x - 2 * k + 1, y - h + 2, x + 2 * k - 1, y - h // 2 - 2, 2, c); dot_eyes(x, y - h * 3 // 4, k, eye, 2); R(x - k, y - h // 2 - 5 + k // 2, x + k, y - h // 2 - 5 + k // 2, dark); R(x, y - h, x, y - h + 2, dark); R(x - 1, y - h - 1, x + 1, y - h, chest); R(x - 1, y - h // 2 + 2, x + 1, y - h // 2 + 4, chest)
+def crown(x, y, w, c='o', gem='r'): k = w // 2; P(c, x - k, y, x - k, y - k, x - k // 2, y - k // 2, x, y - k - 1, x + k // 2, y - k // 2, x + k, y - k, x + k, y); R(x - 1, y - k // 2 + 1, x, y - k // 2 + 2, gem)
+def specs(x, y, r, c='4', glass=None):                                     # a pair of glasses, its bridge at (x, y)
+    for s in (-1, 1): (glass and C(x + s * (r + 1), y, r, glass)); H(x + s * (r + 1), y, r, c, 1)
+    R(x - 1, y, x + 1, y, c)
+def cap(x, y, w, c='r', trim='w'): P(c, x - w // 2, y, x + w // 2, y, x + w // 2 + 2, y - w // 2); R(x - w // 2 - 1, y, x + w // 2 + 1, y + 2, trim); C(x + w // 2 + 2, y - w // 2, max(1, w // 7), trim)   # a winter cap
+def lamp(x, y, h, c='3', light='y'): R(x, y - h, x + 1, y, c); R(x - 2, y - 1, x + 3, y, c); R(x - 2, y - h - 5, x + 3, y - h, light); R(x - 3, y - h - 6, x + 4, y - h - 6, c)   # a street lamp
+def shelf(x0, x1, y, c='n'): R(x0, y, x1, y + 2, c)
+def books(x, y, *v):                                                       # upright on y, each: colour and height
+    for i in range(0, len(v), 2): R(x, y - v[i + 1], x + 3, y, v[i]); R(x, y - v[i + 1] + 2, x + 3, y - v[i + 1] + 2, 'c'); x += 5
+def screen(x0, y0, x1, y1, c='3', glass='s'): Q(x0, y0, x1, y1, 2, c); R(x0 + 2, y0 + 2, x1 - 2, y1 - 2, glass)
+def notes(c, *v):                                                          # music in the air
+    for x, y in _pts(v): R(x, y - 6, x, y, c); R(x - 2, y - 1, x, y, c); R(x, y - 6, x + 2, y - 5, c)
+def drops(c, *v):
+    for x, y in _pts(v): R(x, y, x, y + 3, c); R(x - 1, y + 2, x + 1, y + 3, c)
+def sparkle(c, *v):
+    for x, y in _pts(v): R(x - 2, y, x + 2, y, c); R(x, y - 2, x, y + 2, c)
 
 
 # ---- the theme's list ----

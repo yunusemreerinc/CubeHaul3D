@@ -31,12 +31,12 @@ def problems(im):
     return bad + ([f'{len(cs)} colours'] if not 4 <= len(cs) <= 14 else [])
 
 
-def main(themes):
+def main(themes, read=read, each=EACH):
     bad = []
     for theme in themes or ALL:
         x = read(theme)
         names = [i[1] for i in x.items]
-        if len(names) != EACH or len(set(names)) != EACH: bad.append(f'{theme}: {len(names)} pictures, {len(set(names))} names')
+        if len(names) != each or len(set(names)) != each: bad.append(f'{theme}: {len(names)} pictures, {len(set(names))} names')
         for item in x.items:
             im = x.paint(item)
             bad += [f'{item[0]}: {b}' for b in problems(im)]
