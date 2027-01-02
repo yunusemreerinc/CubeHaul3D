@@ -712,7 +712,8 @@ namespace CubeHaul.Tests.EditMode
             Assert.That(grown.Length, Is.EqualTo(47));
             foreach (ThemeDefinition t in grown)
             {
-                Assert.That(t.LevelIds.Count, Is.EqualTo(150), t.ThemeId);
+                // Without the fifty each that came after them (ShelfFrom150To200Tests).
+                Assert.That(t.LevelIds.Count(id => !ShelfFrom150To200Tests.Ids.Contains(id)), Is.EqualTo(150), t.ThemeId);
                 Assert.That(t.LevelIds.Count(Ids.Contains), Is.EqualTo(36), t.ThemeId);
                 Assert.That(Ids.Contains(t.LevelIds[0]), Is.False, t.ThemeId + " opens with the level it opened with");
                 Assert.That(Ids.Contains(t.LevelIds[t.LevelIds.Count - 1]), Is.False, t.ThemeId + " ends on the level it ended on");
