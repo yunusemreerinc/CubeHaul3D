@@ -8,8 +8,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Ne | Kaç |
 |---|---|
 | Tema | 6 |
-| Oynanan bölüm (menüdeki) | 941 |
-| Bunların klasik kurallısı | 881 |
+| Oynanan bölüm (menüdeki) | 965 |
+| Bunların klasik kurallısı | 905 |
 | Bunların mekaniklisi | 60 |
 | Emekli bölüm (dosyası duruyor, menüde yok) | 1 |
 | Mekanik | 8 |
@@ -18,8 +18,8 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 
 | Klasör | Dosya | Şema/kapasite hatası | Çözülemeyen |
 |---|---|---|---|
-| `Levels/Content` | 942 | 0 | 0 |
-| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 4410 | 0 | testlerde |
+| `Levels/Content` | 966 | 0 | 0 |
+| `Levels/Content/Tiers` (klasik bölümlerin beşer zorluğu) | 4530 | 0 | testlerde |
 | `LevelShelf/Content` (raftakiler) | 15218 | 0 | testlerde |
 | `LevelShelf/Content/Tiers` | 76090 | 0 | testlerde |
 
@@ -33,7 +33,7 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | Nature | 188 | 12 | 200 |
 | Cars | 188 | 12 | 200 |
 | Letters | 53 | 12 | 65 |
-| Fruits | 114 | 12 | 126 |
+| Fruits | 138 | 12 | 150 |
 | Food | 150 | 0 | 150 |
 
 ## Mekanikler
@@ -57,14 +57,14 @@ Bu dosya üretilir, elle değiştirilmez: `dotnet run -c Release --project Tools
 | 300–599 | 0 | 49 |
 | 600–999 | 0 | 5 |
 | 1000–1499 | 0 | 0 |
-| 1500+ | 881 | 0 |
+| 1500+ | 905 | 0 |
 
 | Zorluk (24 rastgele oyunun kazanılanı; 4 mekaniklide 960 oyunun; 5 mekaniklide 10000 oyunun) | Klasik | Mekanikli |
 |---|---|---|
 | Easy | 520 | 15 |
-| Medium | 201 | 18 |
-| Hard | 129 | 18 |
-| Expert | 31 | 9 |
+| Medium | 213 | 18 |
+| Hard | 139 | 18 |
+| Expert | 33 | 9 |
 
 ## Mekanikli bölümler
 
@@ -143,18 +143,18 @@ booster kullanmadan kazanıyor mu. "Renk": en yakın iki rengin uzaklığı. "Be
 
 | # | Bölüm | Görev | Mekanik | Resim | Küp | Renk sayısı | Rampa | Rastgele | Dokunuş | Boostersız | Renk | Benzer |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 115 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `pussy-willow` 88 |
-| 116 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `small-m` 88 |
-| 117 | Melon Slice in Layers (`layers-melon-slice`) | single | stacked | 22×16 | 364 | 8 | 5 | 0.91 | 34 | evet | 70 | `cat` 79 |
-| 118 | Rainbow Fruit Skewer (`crates-fruit-skewer`) | single | multiColor | 16×24 | 384 | 11 | 5 | 0.78 | 31 | evet | 69 | `layers-river-pebbles` 80 |
-| 119 | Orchard Behind the Gate (`keys-orchard-gate`) | single | keys | 24×18 | 428 | 9 | 5 | 0.71 | 41 | evet | 70 | `nature-waterfall` 84 |
-| 120 | Juice Stand Rush (`roads-juice-stand`) | single | roads | 24×20 | 480 | 10 | 5 | 0.67 | 45 | evet | 70 | `fr4-sapodilla-glossy-seeds` 96 |
-| 121 | Fruit Vending Machine (`mystery-fruit-vending`) | single | mystery | 24×22 | 528 | 11 | 5 | 0.57 | 44 | evet | 69 | `an6-greater-kudu-body-stripes` 101 |
-| 122 | Kiwi Ice Pops (`ice-kiwi-pops`) | single | ice | 22×20 | 440 | 7 | 5 | 0.51 | 43 | evet | 59 | `fr5-monstera-open-scales` 96 |
-| 123 | Fruit Tart, Two Deep (`layers-fruit-tart`) | single | stacked | 24×18 | 502 | 9 | 5 | 0.47 | 46 | evet | 70 | `agate-slice` 74 |
-| 124 | Picnic Fruit Basket (`crates-picnic-basket`) | single | multiColor | 24×22 | 528 | 9 | 4 | 0.39 | 43 | evet | 74 | `fo5-tequeno-spiral-seam` 73 |
-| 125 | Crates in the Fruit Cellar (`crossing-cellar-crates`) | combination | keys + roads | 26×20 | 520 | 8 | 5 | 0.42 | 39 | evet | 74 | `crossing-parking-barrier` 79 |
-| 126 | Harvest Market Day (`crossing-harvest-market`) | final | keys + roads | 30×24 | 720 | 12 | 3 | 0.33 | 53 | evet | 69 | `taxi` 74 |
+| 139 | Jar of Fruit Gumballs (`mystery-gumball-jar`) | single | mystery | 18×20 | 360 | 8 | 5 | 1.00 | 34 | evet | 66 | `pussy-willow` 88 |
+| 140 | Berries on Ice (`ice-berry-bowl`) | single | ice | 20×16 | 320 | 7 | 5 | 0.95 | 24 | evet | 54 | `small-m` 88 |
+| 141 | Melon Slice in Layers (`layers-melon-slice`) | single | stacked | 22×16 | 364 | 8 | 5 | 0.91 | 34 | evet | 70 | `cat` 79 |
+| 142 | Rainbow Fruit Skewer (`crates-fruit-skewer`) | single | multiColor | 16×24 | 384 | 11 | 5 | 0.78 | 31 | evet | 69 | `layers-river-pebbles` 80 |
+| 143 | Orchard Behind the Gate (`keys-orchard-gate`) | single | keys | 24×18 | 428 | 9 | 5 | 0.71 | 41 | evet | 70 | `nature-waterfall` 84 |
+| 144 | Juice Stand Rush (`roads-juice-stand`) | single | roads | 24×20 | 480 | 10 | 5 | 0.67 | 45 | evet | 70 | `fr4-sapodilla-glossy-seeds` 96 |
+| 145 | Fruit Vending Machine (`mystery-fruit-vending`) | single | mystery | 24×22 | 528 | 11 | 5 | 0.57 | 44 | evet | 69 | `an6-greater-kudu-body-stripes` 101 |
+| 146 | Kiwi Ice Pops (`ice-kiwi-pops`) | single | ice | 22×20 | 440 | 7 | 5 | 0.51 | 43 | evet | 59 | `fr5-monstera-open-scales` 96 |
+| 147 | Fruit Tart, Two Deep (`layers-fruit-tart`) | single | stacked | 24×18 | 502 | 9 | 5 | 0.47 | 46 | evet | 70 | `agate-slice` 74 |
+| 148 | Picnic Fruit Basket (`crates-picnic-basket`) | single | multiColor | 24×22 | 528 | 9 | 4 | 0.39 | 43 | evet | 74 | `fo5-tequeno-spiral-seam` 73 |
+| 149 | Crates in the Fruit Cellar (`crossing-cellar-crates`) | combination | keys + roads | 26×20 | 520 | 8 | 5 | 0.42 | 39 | evet | 74 | `crossing-parking-barrier` 79 |
+| 150 | Harvest Market Day (`crossing-harvest-market`) | final | keys + roads | 30×24 | 720 | 12 | 3 | 0.33 | 53 | evet | 69 | `taxi` 74 |
 
 ## Denetim özeti
 

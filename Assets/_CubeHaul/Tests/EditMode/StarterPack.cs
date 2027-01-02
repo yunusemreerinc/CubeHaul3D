@@ -19,7 +19,8 @@ namespace CubeHaul.Tests.EditMode
     /// <item>The Construction theme: twelve machines, the dump truck to the tower crane (Tools/level-art/draw_construction.py).</item>
     /// <item>The Sea Life theme: twelve sea creatures, the starfish to the squid (Tools/level-art/draw_sea_life.py).</item>
     /// <item>The Space theme: twelve things out in space, the shooting star to the galaxy (Tools/level-art/draw_space.py).</item>
-    /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py); the theme also plays cube-hunt's Strawberry and Watermelon.</item>
+    /// <item>The Fruits theme's twenty-two fruits, the apple to the pineapple and twelve more by difficulty (Tools/level-art/draw_fruits.py),
+    /// and the twenty-four that bring it to a hundred and fifty levels (Tools/level-art/draw_fruits_to_150.py); the theme also plays cube-hunt's Watermelon.</item>
     /// <item>The Vegetables theme: twelve vegetables, the tomato to the pumpkin (Tools/level-art/draw_vegetables.py).</item>
     /// <item>The Amusement Park theme: twelve fairground sights, the balloons to the roller coaster (Tools/level-art/draw_amusement_park.py).</item>
     /// <item>The Food theme's twenty-three dishes, the cookie to the sushi and twelve more by difficulty (Tools/level-art/draw_food.py),
@@ -706,6 +707,20 @@ namespace CubeHaul.Tests.EditMode
                     "space200-alien-abducts-a-pumpkin", "space-moon-base", "space-protostar-bipolar-outflow",
                     "space-station", "space-galaxy" };
 
+        /// <summary>
+        /// The Fruits theme's last twenty-four, which bring it to a hundred and fifty levels with the mechanics' twelve: nineteen
+        /// fruits it did not have and five it knows in another shape, in their pack's order (Tools/level-art/draw_fruits_to_150.py).
+        /// Published after every other level; the theme plays them by difficulty.
+        /// </summary>
+        public static readonly string[] FruitsTo150Ids =
+            {
+                "durian", "soursop", "pink-guava", "peeled-clementine", "blood-orange", "cantaloupe", "honeydew",
+                "pomelo", "cranberry-bog", "blackcurrants", "elderberries", "sea-buckthorn", "cloudberry",
+                "finger-lime", "mango-hedgehog", "coconut-with-a-straw", "avocado-halves", "limes-and-mint",
+                "blueberry-punnet", "banana-bunch", "square-watermelon", "pineapple-rings", "apple-with-a-worm",
+                "fruit-salad"
+            };
+
         /// <summary>The Fruits theme's own levels in their pack's order: the first ten, the plainest first, then the twelve added later, the plainest first, then the strawberry that took the place of cube-hunt's, then the ten from LevelsToBeAdded (the theme plays all of them by difficulty, the strawberry first; Watermelon, cube-hunt's, closes it).</summary>
         public static readonly string[] FruitIds =
             new[] { "apple", "cherry", "lemon", "orange", "pear", "banana", "peach", "kiwi", "grapes",
@@ -742,7 +757,8 @@ namespace CubeHaul.Tests.EditMode
                     "fr9-marang-pulp-and-hairy-rind", "fr9-jocote-fibrous-long-pit",
                     "fr9-rambai-cluster-three-white-lobes", "fr9-calamondin-translucent-segments",
                     "fr9-cocoplum-matte-skin-pink-flesh", "fr9-cherry-laurel-berry-raceme",
-                    "fr9-wampi-golden-skin-two-dark-seeds", "fr9-medlar-open-calyx-wings" }).ToArray();
+                    "fr9-wampi-golden-skin-two-dark-seeds", "fr9-medlar-open-calyx-wings" })
+                .Concat(FruitsTo150Ids).ToArray();
 
         /// <summary>The Vegetables theme's levels, the plainest first.</summary>
         public static readonly string[] VegetableIds =
