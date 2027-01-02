@@ -103,14 +103,6 @@ def _():
     boat(26, 24, 18, 'r', 'w'); wave('w', 30, 1, 10, 1, 8, 39); R(3, 23, 9, 24, '4'); R(38, 23, 44, 24, '4'); R(23, 3, 24, 9, '4'); R(23, 38, 24, 44, '4')
 
 
-@X('Kids Racing Walnut Boats', 'S')
-def _():
-    fill('t'); [wave('m', y, 1, 12, 1) for y in (4, 24, 45)]
-    for x, y, c in ((13, 20, 'r'), (34, 28, 'y'), (15, 42, 'p')):
-        with obj('4'): K(x - 9, y - 12, x + 9, y, 0, 180, 'n'); R(x, y - 17, x, y - 6, 'c'); P(c, x + 1, y - 17, x + 8, y - 11, x + 1, y - 8)
-        R(x - 7, y - 4, x + 7, y - 4, 'a')
-
-
 @X('Steamboat with a Big Wheel', 'c')
 def _():
     fill('c'); water(37, 't', 'm', 43); C(40, 8, 4, 'O')
@@ -219,7 +211,7 @@ def _():
     with obj('4', turn=-60, at=(37, 22)): fish(37, 22, 15, 7, 'O', 'w')
 
 
-@X('Penguins on an Ice Floe', 'b')
+@X('Penguins Adrift at Sunset', 'b')
 def _():
     fill('k'); water(33, 'B', 'b', 43)
     with obj('4'): P('w', 2, 34, 45, 34, 38, 41, 9, 41)

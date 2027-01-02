@@ -1,6 +1,6 @@
 # Tema sayfaları
 
-Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 941 bölüm, rafta 80 tema / 12868 bölüm, toplam 13809. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
+Her temanın bütün bölümleri, oyundaki sırasıyla: oyunda 6 tema / 941 bölüm, rafta 80 tema / 15218 bölüm, toplam 16159. Resimler bölüm dosyalarından küp küp çiziliyor (zorluksuz hali); bir bölümün beş zorluğu `docs/levels` ve `LevelShelf/docs/levels` klasörlerinde.
 
 Yeniden çizmek için (tema eklenince, taşınınca ya da rafa kaldırılınca):
 
@@ -38,11 +38,11 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Numbers](07-raf-numbers.png)
 
-## 8. Math (rafta, 150 bölüm)
+## 8. Math (rafta, 200 bölüm)
 
 ![Math](08-raf-math.png)
 
-## 9. Geometry (rafta, 150 bölüm)
+## 9. Geometry (rafta, 200 bölüm)
 
 ![Geometry](09-raf-geometry.png)
 
@@ -50,7 +50,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Elements](10-raf-elements.png)
 
-## 11. Planets (rafta, 150 bölüm)
+## 11. Planets (rafta, 200 bölüm)
 
 ![Planets](11-raf-planets.png)
 
@@ -58,99 +58,99 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Traffic Signs](12-raf-traffic-signs.png)
 
-## 13. Construction (rafta, 150 bölüm)
+## 13. Construction (rafta, 200 bölüm)
 
 ![Construction](13-raf-construction.png)
 
-## 14. Sea Life (rafta, 150 bölüm)
+## 14. Sea Life (rafta, 200 bölüm)
 
 ![Sea Life](14-raf-sea-life.png)
 
-## 15. Space (rafta, 150 bölüm)
+## 15. Space (rafta, 200 bölüm)
 
 ![Space](15-raf-space.png)
 
-## 16. Vegetables (rafta, 150 bölüm)
+## 16. Vegetables (rafta, 200 bölüm)
 
 ![Vegetables](16-raf-vegetables.png)
 
-## 17. Amusement Park (rafta, 150 bölüm)
+## 17. Amusement Park (rafta, 200 bölüm)
 
 ![Amusement Park](17-raf-amusement-park.png)
 
-## 18. Boats (rafta, 150 bölüm)
+## 18. Boats (rafta, 200 bölüm)
 
 ![Boats](18-raf-boats.png)
 
-## 19. Aircraft (rafta, 150 bölüm)
+## 19. Aircraft (rafta, 200 bölüm)
 
 ![Aircraft](19-raf-aircraft.png)
 
-## 20. Land Vehicles (rafta, 150 bölüm)
+## 20. Land Vehicles (rafta, 200 bölüm)
 
 ![Land Vehicles](20-raf-land-vehicles.png)
 
-## 21. Instruments (rafta, 150 bölüm)
+## 21. Instruments (rafta, 200 bölüm)
 
 ![Instruments](21-raf-instruments.png)
 
-## 22. Sports (rafta, 150 bölüm)
+## 22. Sports (rafta, 200 bölüm)
 
 ![Sports](22-raf-sports.png)
 
-## 23. New Year (rafta, 150 bölüm)
+## 23. New Year (rafta, 200 bölüm)
 
 ![New Year](23-raf-new-year.png)
 
-## 24. Halloween (rafta, 150 bölüm)
+## 24. Halloween (rafta, 200 bölüm)
 
 ![Halloween](24-raf-halloween.png)
 
-## 25. Zoo (rafta, 150 bölüm)
+## 25. Zoo (rafta, 200 bölüm)
 
 ![Zoo](25-raf-zoo.png)
 
-## 26. Sky (rafta, 150 bölüm)
+## 26. Sky (rafta, 200 bölüm)
 
 ![Sky](26-raf-sky.png)
 
-## 27. Robots (rafta, 150 bölüm)
+## 27. Robots (rafta, 200 bölüm)
 
 ![Robots](27-raf-robots.png)
 
-## 28. Dinosaurs (rafta, 150 bölüm)
+## 28. Dinosaurs (rafta, 200 bölüm)
 
 ![Dinosaurs](28-raf-dinosaurs.png)
 
-## 29. Weather (rafta, 150 bölüm)
+## 29. Weather (rafta, 200 bölüm)
 
 ![Weather](29-raf-weather.png)
 
-## 30. Continents (rafta, 150 bölüm)
+## 30. Continents (rafta, 200 bölüm)
 
 ![Continents](30-raf-continents.png)
 
-## 31. Clocks (rafta, 150 bölüm)
+## 31. Clocks (rafta, 200 bölüm)
 
 ![Clocks](31-raf-clocks.png)
 
-## 32. Professions (rafta, 150 bölüm)
+## 32. Professions (rafta, 200 bölüm)
 
 ![Professions](32-raf-professions.png)
 
-## 33. Energy (rafta, 150 bölüm)
+## 33. Energy (rafta, 200 bölüm)
 
 ![Energy](33-raf-energy.png)
 
-## 34. Buildings (rafta, 150 bölüm)
+## 34. Buildings (rafta, 200 bölüm)
 
 ![Buildings](34-raf-buildings.png)
 
-## 35. Retro (rafta, 150 bölüm)
+## 35. Retro (rafta, 200 bölüm)
 
 ![Retro](35-raf-retro.png)
 
-## 36. Spacecraft (rafta, 150 bölüm)
+## 36. Spacecraft (rafta, 200 bölüm)
 
 ![Spacecraft](36-raf-spacecraft.png)
 
@@ -158,79 +158,79 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Emojis](37-raf-emojis.png)
 
-## 38. Architecture (rafta, 150 bölüm)
+## 38. Architecture (rafta, 200 bölüm)
 
 ![Architecture](38-raf-architecture.png)
 
-## 39. Toys (rafta, 150 bölüm)
+## 39. Toys (rafta, 200 bölüm)
 
 ![Toys](39-raf-toys.png)
 
-## 40. Communication (rafta, 150 bölüm)
+## 40. Communication (rafta, 200 bölüm)
 
 ![Communication](40-raf-communication.png)
 
-## 41. Computers (rafta, 150 bölüm)
+## 41. Computers (rafta, 200 bölüm)
 
 ![Computers](41-raf-computers.png)
 
-## 42. Kitchenware (rafta, 150 bölüm)
+## 42. Kitchenware (rafta, 200 bölüm)
 
 ![Kitchenware](42-raf-kitchen.png)
 
-## 43. Garden Tools (rafta, 150 bölüm)
+## 43. Garden Tools (rafta, 200 bölüm)
 
 ![Garden Tools](43-raf-garden.png)
 
-## 44. Flowers (rafta, 150 bölüm)
+## 44. Flowers (rafta, 200 bölüm)
 
 ![Flowers](44-raf-flowers.png)
 
-## 45. Plants (rafta, 150 bölüm)
+## 45. Plants (rafta, 200 bölüm)
 
 ![Plants](45-raf-plants.png)
 
-## 46. Gifts (rafta, 150 bölüm)
+## 46. Gifts (rafta, 200 bölüm)
 
 ![Gifts](46-raf-gifts.png)
 
-## 47. Cells (rafta, 150 bölüm)
+## 47. Cells (rafta, 200 bölüm)
 
 ![Cells](47-raf-cells.png)
 
-## 48. Organs (rafta, 150 bölüm)
+## 48. Organs (rafta, 200 bölüm)
 
 ![Organs](48-raf-organs.png)
 
-## 49. Hospital (rafta, 150 bölüm)
+## 49. Hospital (rafta, 200 bölüm)
 
 ![Hospital](49-raf-hospital.png)
 
-## 50. School (rafta, 150 bölüm)
+## 50. School (rafta, 200 bölüm)
 
 ![School](50-raf-school.png)
 
-## 51. University (rafta, 150 bölüm)
+## 51. University (rafta, 200 bölüm)
 
 ![University](51-raf-university.png)
 
-## 52. Factory (rafta, 150 bölüm)
+## 52. Factory (rafta, 200 bölüm)
 
 ![Factory](52-raf-factory.png)
 
-## 53. Airport (rafta, 150 bölüm)
+## 53. Airport (rafta, 200 bölüm)
 
 ![Airport](53-raf-airport.png)
 
-## 54. Library (rafta, 150 bölüm)
+## 54. Library (rafta, 200 bölüm)
 
 ![Library](54-raf-library.png)
 
-## 55. Museum (rafta, 150 bölüm)
+## 55. Museum (rafta, 200 bölüm)
 
 ![Museum](55-raf-museum.png)
 
-## 56. Hotel (rafta, 150 bölüm)
+## 56. Hotel (rafta, 200 bölüm)
 
 ![Hotel](56-raf-hotel.png)
 
@@ -238,7 +238,7 @@ python3 Tools/level-art/draw_theme_sheets.py
 
 ![Puzzles](57-raf-puzzles.png)
 
-## 58. Mythical Creatures (rafta, 150 bölüm)
+## 58. Mythical Creatures (rafta, 200 bölüm)
 
 ![Mythical Creatures](58-raf-mythical-creatures.png)
 

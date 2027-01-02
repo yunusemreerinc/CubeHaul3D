@@ -66,15 +66,6 @@ def _():
     R(8, 3, 11, 12, 'n'); R(6, 11, 13, 17, 'r')
 
 
-@X('Screwdrivers on a Board', 'a')
-def _():
-    fill('a'); [C(x, y, 0, 'n') or R(x, y, x, y, 'n') for x in range(3, 48, 6) for y in range(3, 48, 6)]; R(2, 22, 45, 25, 'N')
-    for i, (c, h) in enumerate((('r', 42), ('b', 38), ('g', 43), ('o', 35), ('v', 40))):
-        x = 6 + i * 9
-        with obj('4'): Q(x - 2, 6, x + 2, 20, 1, c); R(x, 20, x, h, '1')
-        R(x - 1, h - 1, x + 1, h, '1'); R(x - 1, 8, x - 1, 17, 'w')
-
-
 @X('Pliers and Loose Wires', 'y')
 def _():
     fill('y'); L('r', 2, 0, 9, 14, 12, 26, 7, 47, 12); L('b', 2, 0, 15, 12, 18, 22, 14, 26, 17); L('g', 2, 32, 17, 40, 20, 47, 17)

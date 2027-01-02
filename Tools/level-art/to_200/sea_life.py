@@ -210,13 +210,6 @@ def _():
     R(13, 26, 14, 27, 'w'); R(33, 26, 34, 27, 'w')
 
 
-@X('School Bus for Fish', 'b')
-def _():
-    fill('b'); bed(40); bubbles(7, 7, 2, 12, 4, 1, 40, 6, 2)
-    with obj('4'): Q(4, 13, 44, 37, 4, 'o'); [R(x, 17, x + 8, 25, 'S') for x in (7, 18, 29)]; wheel(13, 38, 5); wheel(35, 38, 5)
-    [fish(x + 4, 21, 6, 4, c, c) for x, c in ((7, 'r'), (18, 'g'), (29, 'P'))]; R(4, 29, 44, 30, '4'); R(40, 18, 44, 26, 'S')
-
-
 @X('Sea Snail on Red Coral', 'm')
 def _():
     fill('m'); bed(42)

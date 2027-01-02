@@ -105,12 +105,6 @@ def _():
     R(37, 20, 38, 41, 'G'); leaf(37, 32, -7, -5, 'G'); leaf(38, 28, 7, -5, 'G'); bloom(37, 15, 5, 'r', 'R', 7)
 
 
-@X('Mixing Desk Sliders', '3')
-def _():
-    fill('3'); frame('4', w=2)
-    for i, (c, y) in enumerate(zip('rOygsbvp', (30, 22, 26, 34, 24, 20, 32, 28))): x = 5 + i * 5; R(x + 1, 17, x + 1, 42, '4'); R(x - 1, y, x + 3, y + 3, c); C(x + 1, 11, 1, c); R(x, 5, x + 2, 7, 'l' if i % 3 else 'r')
-
-
 @X('Kalimba on a Coconut', 'l')
 def _():
     fill('g'); leaf(0, 47, 20, -20, 'G'); leaf(47, 47, -20, -16, 'G'); leaf(47, 0, -18, 10, 'G'); leaf(0, 0, 16, 10, 'G')

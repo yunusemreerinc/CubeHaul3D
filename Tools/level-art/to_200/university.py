@@ -63,16 +63,6 @@ def _():
         dot_eyes(x, 18, 4, 'w', 2); A(x - 8, 11, x + 8, 28, 180, 360, '4', 2); R(x - 9, 17, x - 7, 22, '4'); R(x + 7, 17, x + 9, 22, '4'); E(x - 7, 28, x - 3, 40, w); R(x - 9, 2, x + 8, 8, 'w'); T(x - 8, 3, t, '4', 1); P('w', x - 1, 9, x + 2, 9, x, 11)
 
 
-@X('Exam Hall Rows from Above', 'd')
-def _():
-    fill('d'); [R(x, 0, x, 47, 'e') for x in range(0, 48, 12)]
-    for j in range(4):
-        for i in range(4):
-            x, y = 2 + i * 12, 2 + j * 12
-            with obj('e'): R(x, y, x + 7, y + 4, 'c')
-            R(x + 2, y + 1, x + 4, y + 3, 'w'); C(x + 4, y + 7, 2, 'nNOy'[(i * 3 + j) % 4])
-
-
 @X('Lab Glove Thumbs Up', 'V')
 def _():
     fill('V')
@@ -112,14 +102,6 @@ def _():
     C(20, 18, 2, 'o')
     with obj('4'): C(8, 6, 4, 'O')
     [C(x, y, 1, 'w') for x, y in ((18, 4), (28, 6), (37, 11), (43, 18))]; flag(42, 38, 10, 'r')
-
-
-@X('Flower Press Herbarium', 'c')
-def _():
-    fill('c')
-    for x, y, c, k in ((3, 3, 'w', 'P'), (26, 3, 'w', 'b'), (3, 26, 'w', 'O'), (26, 26, 'w', 'V')):
-        with obj('e'): R(x, y, x + 18, y + 18, c)
-        L('G', 1, x + 9, y + 16, x + 9, y + 8); leaf(x + 9, y + 13, 5, -3, 'g'); leaf(x + 9, y + 11, -5, -3, 'g'); bloom(x + 9, y + 6, 4, k, 'y', 5 + (x + y) % 3); R(x + 2, y + 16, x + 6, y + 16, '2')
 
 
 @X('Cheer Squad Pom Poms', 'b')
@@ -322,13 +304,6 @@ def _():
         with obj('4'): Q(x, y, x + 13, y + 13, 2, c)
         d = '4' if c != 'r' else 'w'; [C(x + 6.5 + a * 4, y + 6.5 + b * 4, 1, d) for a, b in (((0, 0),) if n == 1 else ((-1, -1), (0, 0), (1, 1)) if n == 3 else ((-1, -1), (1, -1), (0, 0), (-1, 1), (1, 1)))]
     [T(x, y, '%', 'p', 1) for x, y in ((4, 8), (40, 16), (5, 30), (39, 34))]
-
-
-@X('Sleeping Bag in the Library', 'B')
-def _():
-    fill('B'); [R(0, y, 47, y + 1, 'e') for y in (11, 24)]; [R(x, y - 8 + x % 3, x + 2, y - 1, 'rgyPtO'[(x // 3 + y) % 6]) for x in range(1, 47, 4) for y in (11, 24)]; R(0, 36, 47, 47, 'N')
-    with obj('4'): Q(4, 32, 42, 43, 5, 'O'); C(11, 34, 5, 'c')
-    K(6, 28, 16, 38, 180, 360, 'n'); R(8, 35, 9, 35, '4'); R(12, 35, 13, 35, '4'); [R(x, 33, x, 42, 'o') for x in range(20, 42, 6)]; T(20, 27, 'ZZZ', 'w', 1)
 
 
 @X('Robot Football Semi Final', 'G')

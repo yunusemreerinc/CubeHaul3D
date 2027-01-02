@@ -289,13 +289,6 @@ def _():
     car(17, 12, 13, 'b') if 0 else None; wave('w', 43, 1, 12, 1)
 
 
-@X('Opera Box Seats', 'R')
-def _():
-    fill('R')
-    for y in (3, 19, 35):
-        for x in (2, 18, 34): arch(x, y, x + 11, y + 10, 'N'); P('r', x, y + 3, x + 3, y + 1, x + 3, y + 10, x, y + 10); P('r', x + 11, y + 3, x + 8, y + 1, x + 8, y + 10, x + 11, y + 10); R(x - 1, y + 9, x + 12, y + 12, 'o'); head(x + 5.5, y + 6, 2, 'c', 'y' if (x + y) % 2 else 'n')
-
-
 @X('Ancient Harbor Lighthouse', 'b')
 def _():
     fill('V'); P('o', 23, 8, 47, 0, 47, 14); P('o', 23, 8, 0, 0, 0, 14); R(0, 38, 47, 47, 'B')
@@ -403,11 +396,3 @@ def _():
         with obj('4'): R(3 + i * 5, 33 - i * 9, 44 - i * 5, 42 - i * 9, 'a')
         i < 3 and [C(x, 32 - i * 9, 2, 'g') for x in (5 + i * 5, 42 - i * 5)]
     P('c', 19, 42, 28, 42, 26, 8, 21, 8); [R(20, y, 27, y, 'e') for y in range(11, 42, 4)]
-
-
-@X('Stained Glass Staircase', 'V')
-def _():
-    fill('V'); arch(5, 2, 42, 30, '4')
-    for i, c in enumerate('rOygbP'): W(7, 4, 40, 37, 180 + i * 30, 210 + i * 30, c)
-    [R(7 + i * 6, 21, 11 + i * 6, 29, c) for i, c in enumerate('rOygbP')]; C(23.5, 20, 5, 'w')
-    [R(0, 30 + i * 4, 47, 33 + i * 4, '2' if i % 2 else '1') for i in range(5)]; P('r', 18, 30, 29, 30, 34, 47, 13, 47); [L('R', 1, 17 - i, 33 + i * 4, 30 + i, 33 + i * 4) for i in range(4)]

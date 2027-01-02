@@ -400,20 +400,3 @@ def _():
     R(10, 13, 28, 15, '4'); dot_eyes(19, 25, 4, '4', 2); grin(19, 31, 4)
     with obj('4'): N(37, 32, 8, 5, -90, 'y')
     star(37, 32, 5, 'o'); T(36, 30, 'T', '4', 1)
-
-
-@X('Hungry White Cell Dinner', 'r')
-def _():
-    fill('r'); R(0, 37, 47, 47, 'w'); [R(x, y, x + 3, y + 4, 'p') for x in range(0, 48, 8) for y in (37,)]; [R(x, 42, x + 3, 47, 'p') for x in range(4, 48, 8)]
-    with obj('4'): C(23.5, 18, 15, 'w')
-    C(30, 12, 4, 'v'); dot_eyes(20, 13, 4, '4', 2); K(13, 14, 29, 30, 0, 180, '4'); germ(21, 24, 2, 'g', 6, face=False, line=None); L('2', 2, 4, 30, 4, 44); [L('2', 1, x, 24, x, 30) for x in (2, 4, 6)]; L('2', 2, 43, 24, 43, 44)
-    with obj('4'): E(14, 38, 33, 46, 's')
-    C(20, 41, 2, 'g'); C(27, 42, 2, 'g')
-
-
-@X('Moss Cell Checkerboard', 'G')
-def _():
-    fill('G')
-    for j in range(5):
-        for i in range(5):
-            x, y = 1 + i * 9 + (j % 2) * 4, 1 + j * 9; N(x + 4, y + 4, 5, 6, 90, 'l' if (i + j) % 2 else 'g'); C(x + 4, y + 4, 1, 'y' if (i + j) % 2 else 'l')
